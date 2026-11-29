@@ -279,6 +279,7 @@ final class QnaControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
 
         // SuperAdmin assigns Expert A to Matematik via real form -> 303 PRG -> duplicate submit keeps 1 active row for Expert A.
+        $this->useClient($saClient);
         $saClient->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari', [
             '_token' => $assignToken,
             'expert_id' => $seed['expertId'],
@@ -317,6 +318,7 @@ final class QnaControllerTest extends WebTestCase
         self::assertNotSame('', $expertARevokeToken);
 
         // 7. Expert A opens queue, answers q1 via real form, and opens q2 pre-rendered form before revocation.
+        $this->useClient($expertClient);
         $expertClient->request('GET', '/calisma-alani/soru-cevap');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Matematik');
@@ -350,6 +352,7 @@ final class QnaControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(409);
 
         // 8. Student opens q1 detail again -> sees Yanıtlandı + escaped expert answer.
+        $this->useClient($studentClient);
         $studentClient->request('GET', $detailPath);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Yanıtlandı');
@@ -359,6 +362,7 @@ final class QnaControllerTest extends WebTestCase
         self::assertStringNotContainsString('<script>alert("ans")', $studentAnswerHtml);
 
         // 9. Bad CSRF on revoke -> 403; valid revoke -> 303 PRG, preserves questions & answers.
+        $this->useClient($saClient);
         $saClient->request('POST', $expertARevokeAction, ['_token' => 'gecersiz-csrf']);
         self::assertResponseStatusCodeSame(403);
         self::assertSame(2, $this->countActiveAssignments());
@@ -371,6 +375,7 @@ final class QnaControllerTest extends WebTestCase
         self::assertSame(1, $this->countActiveAssignments()); // Only Expert B remains
 
         // 10. Revoked Expert A's subsequent requests fail closed: queue empty, detail 403, pre-rendered form POST 403.
+        $this->useClient($expertClient);
         $expertClient->request('GET', '/calisma-alani/soru-cevap');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Kapsamınızda görüntülenecek soru yok');
@@ -385,6 +390,7 @@ final class QnaControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
 
         // 11. Student still reads q1 recorded answer even after expert assignment was revoked.
+        $this->useClient($studentClient);
         $studentClient->request('GET', $detailPath);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Yanıtlandı');
@@ -559,7 +565,10 @@ final class QnaControllerTest extends WebTestCase
         $user = $factory->createAndPersist($email, 'Guclu-Parola-123!', $first, $last, $initial);
         if ($verified) {
             $user->markEmailVerified(new \DateTimeImmutable('2026-01-01 00:00:00'));
-            $user->transitionTo($active ? UserStatus::Active : UserStatus::Suspended);
+            $user->transitionTo(UserStatus::Active);
+            if (!$active) {
+                $user->transitionTo(UserStatus::Suspended);
+            }
         }
         if ($initial !== $role) {
             $user->addGlobalRole($role);
@@ -601,6 +610,11 @@ final class QnaControllerTest extends WebTestCase
         self::ensureKernelShutdown();
 
         return static::createClient();
+    }
+
+    private function useClient(KernelBrowser $client): void
+    {
+        self::getClient($client);
     }
 
     protected function tearDown(): void
