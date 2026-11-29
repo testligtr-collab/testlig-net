@@ -198,7 +198,9 @@ final class QnaControllerTest extends WebTestCase
         self::assertStringNotContainsString('alert(', $adminHtml);
         self::assertSelectorNotExists('.admin-qna-overview-page form');
         self::assertSelectorNotExists('.admin-qna-overview-page textarea');
-        self::assertStringNotContainsString('Yanıtla', $adminHtml);
+        self::assertSelectorNotExists('.admin-qna-overview-page button');
+        self::assertStringNotContainsString('Yanıtı gönder', $adminHtml);
+        self::assertStringNotContainsString('/yanitla', $adminHtml);
     }
 
     /**

@@ -144,6 +144,20 @@ final class QnaManagerTest extends KernelTestCase
             self::assertSame(QnaException::REASON_TOPIC_NOT_ACCESSIBLE, $exception->getReason());
         }
 
+        // Entitlement-required topic without license must be rejected.
+        try {
+            $manager->create(
+                $world['student'],
+                $world['platformSubject']->getSlug(),
+                $world['platformUnit']->getSlug(),
+                $world['lockedTopic']->getSlug(),
+                'Lisanssiz ucretli konu sorusu',
+            );
+            self::fail('Unlicensed entitlement-required topic must be rejected.');
+        } catch (QnaException $exception) {
+            self::assertSame(QnaException::REASON_TOPIC_NOT_ACCESSIBLE, $exception->getReason());
+        }
+
         // Draft topic must be rejected.
         try {
             $manager->create(
@@ -382,6 +396,7 @@ final class QnaManagerTest extends KernelTestCase
      *     platformSubject: CatalogSubject,
      *     platformUnit: CatalogUnit,
      *     platformTopic: CatalogTopic,
+     *     lockedTopic: CatalogTopic,
      *     draftTopic: CatalogTopic,
      *     instCatalogSubject: CatalogSubject,
      *     instUnit: CatalogUnit,
@@ -420,7 +435,9 @@ final class QnaManagerTest extends KernelTestCase
         $catalog->publishUnit($platformUnit->getId());
         $platformTopic = $catalog->createTopic($platformUnit->getId(), 'Toplama', null, 0, 15, $prefix.'-top');
         $catalog->publishTopic($platformTopic->getId());
-        $draftTopic = $catalog->createTopic($platformUnit->getId(), 'Taslak Konu', null, 1, 10, $prefix.'-draft');
+        $lockedTopic = $catalog->createTopic($platformUnit->getId(), 'Kilitli Konu', null, 1, 15, $prefix.'-locked');
+        $catalog->publishTopic($lockedTopic->getId());
+        $draftTopic = $catalog->createTopic($platformUnit->getId(), 'Taslak Konu', null, 2, 10, $prefix.'-draft');
 
         $contents = static::getContainer()->get(LearningContentManager::class);
         self::assertInstanceOf(LearningContentManager::class, $contents);
@@ -448,6 +465,26 @@ final class QnaManagerTest extends KernelTestCase
         $access->setLearningContentAccessPolicy($platformLessonContent, $admin, ResourceAccessClass::Free, 'seed');
         $placement = $placements->create($admin, $platformTopic->getId(), $platformLessonContent->getId(), 'Toplama Anlatimi', null, 0, 'seed', $prefix.'-lesson');
         $placements->publish($admin, $placement->getId(), 'seed');
+
+        $lockedLessonContent = $contents->createDraft(
+            $teacher,
+            LearningContentScope::Platform,
+            null,
+            $subject,
+            GradeLevel::Grade1,
+            LearningContentType::TopicExplanation,
+            $prefix.'_lc_locked',
+            'Kilitli Anlatim',
+            null,
+            LearningContentDocument::paragraph('Kilitli'),
+            [['learningOutcome' => $outcome, 'isPrimary' => true]],
+            'seed',
+        );
+        $contents->submitForReview($lockedLessonContent, $teacher, 'seed');
+        $contents->publish($lockedLessonContent, $admin, 'seed');
+        $access->setLearningContentAccessPolicy($lockedLessonContent, $admin, ResourceAccessClass::EntitlementRequired, 'seed');
+        $lockedPlacement = $placements->create($admin, $lockedTopic->getId(), $lockedLessonContent->getId(), 'Kilitli Anlatim', null, 0, 'seed', $prefix.'-locked-lesson');
+        $placements->publish($admin, $lockedPlacement->getId(), 'seed');
 
         // Institution-only content placed on another topic (student is enrolled in institution).
         $instCreator = static::getContainer()->get(InstitutionCreator::class);
@@ -485,10 +522,7 @@ final class QnaManagerTest extends KernelTestCase
             'seed',
         );
         $contents->submitForReview($instContent, $teacher, 'seed');
-        $contents->publish($instContent, $admin, 'seed');
-        $access->setLearningContentAccessPolicy($instContent, $admin, ResourceAccessClass::Free, 'seed');
-        $instPlacement = $placements->create($admin, $instTopic->getId(), $instContent->getId(), 'Kurum Anlatimi', null, 0, 'seed', $prefix.'-inst-lesson');
-        $placements->publish($admin, $instPlacement->getId(), 'seed');
+        $contents->publish($instContent, $owner, 'seed');
 
         return [
             'sa' => $sa,
@@ -500,6 +534,7 @@ final class QnaManagerTest extends KernelTestCase
             'platformSubject' => $platformSubject,
             'platformUnit' => $platformUnit,
             'platformTopic' => $platformTopic,
+            'lockedTopic' => $lockedTopic,
             'draftTopic' => $draftTopic,
             'instCatalogSubject' => $instCatalogSubject,
             'instUnit' => $instUnit,
