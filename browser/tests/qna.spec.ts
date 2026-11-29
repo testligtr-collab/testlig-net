@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, installVideoAbort, login, manifest, shot, watch } from './support';
+import { assertClean, assertLayout, installVideoAbort, login, manifest, shot, VIDEO_HOSTS, watch } from './support';
 
 const QNA_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -28,6 +28,72 @@ function clearExpectedStatusNotes(page: Page, status: number): void {
   }
   expect(notes.every((n) => n.includes(`status of ${status}`))).toBe(true);
   notes.length = 0;
+}
+
+async function watchStalePostPage(page: Page, expectedPostPath: string): Promise<{ armExpectedPost403: () => void }> {
+  const notes: string[] = [];
+  let armedExpectedPost403 = false;
+  let consumedExpectedPost403Console = false;
+
+  page.on('pageerror', (error) => notes.push(`pageerror: ${error.message}`));
+  page.on('console', (message) => {
+    if (message.type() !== 'error') {
+      return;
+    }
+    const text = message.text();
+    if (text.includes('net::ERR_') || VIDEO_HOSTS.some((host) => text.includes(host.replace('https://', '')))) {
+      return;
+    }
+    let locationPathname = '';
+    try {
+      locationPathname = new URL(message.location().url).pathname;
+    } catch {
+      locationPathname = '';
+    }
+    if (
+      armedExpectedPost403
+      && !consumedExpectedPost403Console
+      && locationPathname === expectedPostPath
+      && text.includes('status of 403')
+    ) {
+      consumedExpectedPost403Console = true;
+      return;
+    }
+    notes.push(`console: ${text}`);
+  });
+  page.on('requestfailed', (request) => {
+    const url = request.url();
+    const failure = request.failure()?.errorText ?? '';
+    if (VIDEO_HOSTS.some((host) => url.startsWith(host)) || failure.includes('ERR_ABORTED')) {
+      return;
+    }
+    notes.push(`failed: ${url} ${failure}`);
+  });
+  page.on('request', (request) => {
+    const url = request.url();
+    if (!url.startsWith('http')) {
+      return;
+    }
+    const origin = new URL(url).origin;
+    const allowed = new URL(process.env.BROWSER_BASE_URL ?? 'http://127.0.0.1:8080').origin;
+    if (origin === allowed || VIDEO_HOSTS.some((host) => url.startsWith(host))) {
+      return;
+    }
+    notes.push(`external: ${url}`);
+  });
+  await page.addInitScript(() => {
+    const issues: string[] = [];
+    document.addEventListener('securitypolicyviolation', (event) => {
+      issues.push(`${event.violatedDirective} ${event.blockedURI}`);
+    });
+    Object.defineProperty(window, '__cspViolations', { value: issues });
+  });
+  (page as Page & { __notes?: string[] }).__notes = notes;
+  return {
+    armExpectedPost403: () => {
+      armedExpectedPost403 = true;
+    },
+  };
 }
 
 test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert answers, student sees answer, revoke closes access at 390/1280', async ({ browser }, info: TestInfo) => {
@@ -192,9 +258,10 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
 
   // Step 3: Assigned Expert opens queue, checks 390/1280 layout, opens Question 1 & submits answer.
   // Also opens staleExpertPage on Question 2 BEFORE revocation to keep a pre-rendered HTML form ready for Step 5.
+  const stalePostPath = `/calisma-alani/soru-cevap/${secondQuestionId}/yanitla`;
   const staleExpertPage = await expertCtx.newPage();
   installVideoAbort(staleExpertPage);
-  await watch(staleExpertPage);
+  const staleWatcher = await watchStalePostPage(staleExpertPage, stalePostPath);
   await staleExpertPage.goto(`/calisma-alani/soru-cevap/${secondQuestionId}`);
   await expect(staleExpertPage.getByLabel('Yanıt metni')).toBeVisible();
 
@@ -299,16 +366,31 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
 
   // Submit the pre-rendered HTML form on staleExpertPage -> server rejects POST with 403.
   await staleExpertPage.getByLabel('Yanıt metni').fill('Iptal sonrasi eski form yanit denemesi');
+  await assertClean(staleExpertPage);
+  staleWatcher.armExpectedPost403();
   const [staleResp] = await Promise.all([
-    staleExpertPage.waitForResponse((res) => res.url().includes(`/calisma-alani/soru-cevap/${secondQuestionId}/yanitla`) && res.request().method() === 'POST'),
+    staleExpertPage.waitForResponse((res) => {
+      try {
+        return new URL(res.url()).pathname === stalePostPath && res.request().method() === 'POST';
+      } catch {
+        return false;
+      }
+    }),
     staleExpertPage.getByRole('button', { name: 'Yanıtı gönder' }).click(),
   ]);
+  expect(staleResp.request().method()).toBe('POST');
+  expect(new URL(staleResp.url()).pathname).toBe(stalePostPath);
   expect(staleResp.status()).toBe(403);
-  clearExpectedStatusNotes(staleExpertPage, 403);
+  await staleExpertPage.waitForLoadState('domcontentloaded');
+  expect(new URL(staleExpertPage.url()).pathname).toBe(stalePostPath);
   await assertClean(staleExpertPage);
   await expertCtx.close();
 
-  // Student's recorded answer and status stay preserved after revocation.
+  // Second question remains unanswered (stale 403 POST wrote nothing), and Question 1 keeps its recorded answer.
+  await studentPage.goto(`/ogrenci/soru-cevap/${secondQuestionId}`);
+  await expect(studentPage.getByText('Yanıt bekliyor').first()).toBeVisible();
+  await expect(studentPage.locator('body')).not.toContainText('Iptal sonrasi eski form yanit denemesi');
+
   await studentPage.goto(questionDetailUrl);
   await expect(studentPage.getByText('Yanıtlandı').first()).toBeVisible();
   await expect(studentPage.getByText('Birler basamagindan baslayip onlugu elde ekleyebilirsin.')).toBeVisible();
