@@ -51,6 +51,7 @@ use App\Service\Qna\QnaQuestionManager;
 use App\Service\Qna\QnaStudentQuery;
 use App\Service\Qna\QnaText;
 use App\Service\SecurityAuditRecorder;
+use App\Service\StudentProfileManager;
 use App\Service\SubjectManager;
 use App\Service\TeacherProfessionalProfileManager;
 use App\Service\UserFactory;
@@ -191,7 +192,7 @@ final class QnaManagerTest extends KernelTestCase
         $profileManager = static::getContainer()->get(TeacherProfessionalProfileManager::class);
         self::assertInstanceOf(TeacherProfessionalProfileManager::class, $profileManager);
         $req = new TeacherProfessionalProfileRequest();
-        $req->subjectId = $world['subject']->getId()->toRfc4122();
+        $req->subject = $world['subject'];
         $req->gradeLevels = [GradeLevel::Grade1];
         $profileManager->save($expert, $req);
 

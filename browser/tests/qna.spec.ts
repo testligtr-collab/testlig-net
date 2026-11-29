@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, login, manifest, shot, watch } from './support';
+import { assertClean, assertLayout, installVideoAbort, login, manifest, shot, watch } from './support';
 
 const QNA_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -38,6 +38,7 @@ test('Q&A V1 student create/list/detail, fail-closed expert queue, and read-only
 
   const studentCtx = await browser.newContext();
   const studentPage = await studentCtx.newPage();
+  installVideoAbort(studentPage);
   await watch(studentPage);
   await login(studentPage, data.users.student);
   await studentPage.setViewportSize({ width: 1280, height: 900 });
@@ -66,6 +67,12 @@ test('Q&A V1 student create/list/detail, fail-closed expert queue, and read-only
   await expect(textarea).toBeFocused();
   await studentPage.getByRole('button', { name: 'Soruyu gönder' }).click();
   await expect(studentPage.locator('[role="alert"]')).toContainText('boş olamaz');
+  // Intentional 422 validation response is expected above; verify no unexpected notes and reset before clean check.
+  const studentNotes = (studentPage as Page & { __notes?: string[] }).__notes;
+  if (studentNotes) {
+    expect(studentNotes.every((n) => n.includes('status of 422'))).toBe(true);
+    studentNotes.length = 0;
+  }
 
   // Submit real question with XSS payload + long unbroken word -> PRG redirect.
   await textarea.fill(questionText);
@@ -116,6 +123,7 @@ test('Q&A V1 student create/list/detail, fail-closed expert queue, and read-only
   // 3. ExpertTeacher opens workspace Q&A: sees nav link, fail-closed empty queue, 403 on direct detail/POST.
   const expertCtx = await browser.newContext();
   const expertPage = await expertCtx.newPage();
+  installVideoAbort(expertPage);
   await watch(expertPage);
   await login(expertPage, data.users.expert);
   await expertPage.setViewportSize({ width: 1280, height: 900 });
@@ -146,6 +154,7 @@ test('Q&A V1 student create/list/detail, fail-closed expert queue, and read-only
   // 5. SuperAdmin opens /yonetim/bolum/soru-cevap via Etkileşimli Eğitim card; sees status + context only.
   const saCtx = await browser.newContext();
   const saPage = await saCtx.newPage();
+  installVideoAbort(saPage);
   await watch(saPage);
   await login(saPage, data.users.superadmin);
   await saPage.setViewportSize({ width: 1280, height: 900 });

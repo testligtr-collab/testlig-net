@@ -243,7 +243,7 @@ final class QnaControllerTest extends WebTestCase
         $profProfiles = static::getContainer()->get(TeacherProfessionalProfileManager::class);
         self::assertInstanceOf(TeacherProfessionalProfileManager::class, $profProfiles);
         $profReq = new TeacherProfessionalProfileRequest();
-        $profReq->subjectId = $subject->getId()->toRfc4122();
+        $profReq->subject = $subject;
         $profReq->gradeLevels = [GradeLevel::Grade1];
         $profProfiles->save($expert, $profReq);
 
