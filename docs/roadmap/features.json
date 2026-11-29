@@ -970,9 +970,11 @@
       "depends_on": [],
       "evidence": [
         "V1: StudentQuestion / QuestionAnswer / PublicQna",
-        "2026-11-29: M23-qna V1 bağımsız temel dilimi eklendi (qna_questions/qna_answers migration Version20261129120000 + UNIQUE(question_id), sunucu taraflı platform konu doğrulamalı QnaStudentTopicResolver, öğrenci /ogrenci/soru-cevap oluşturma/liste/detay akışı, çalışma alanı /calisma-alani/soru-cevap fail-closed uzman kuyruğu, atomik QnaAnswerManager + QnaManagerTest/QnaControllerTest/qna.spec.ts). Eksik ilk halka: ROLE_EXPERT_TEACHER için yönetim onaylı ders/konu/kurum kapsam bağı mevcut modelde bulunmadığından (TeacherProfessionalProfile öz-düzenlenebilir olduğu için yetki kaynağı yapılmadı) canlı/HTTP uzman yanıt akışı fail-closed tutulur ve M23-qna planned kalır. Production kabulü bu turda yapılmadı."
+        "2026-11-29: M23-qna V1 bağımsız temel dilimi eklendi (qna_questions/qna_answers migration Version20261129120000 + UNIQUE(question_id), sunucu taraflı platform konu doğrulamalı QnaStudentTopicResolver, öğrenci /ogrenci/soru-cevap oluşturma/liste/detay akışı, çalışma alanı /calisma-alani/soru-cevap fail-closed uzman kuyruğu, atomik QnaAnswerManager + QnaManagerTest/QnaControllerTest/qna.spec.ts). Eksik ilk halka: ROLE_EXPERT_TEACHER için yönetim onaylı ders/konu/kurum kapsam bağı mevcut modelde bulunmadığından (TeacherProfessionalProfile öz-düzenlenebilir olduğu için yetki kaynağı yapılmadı) canlı/HTTP uzman yanıt akışı fail-closed tutulur ve M23-qna planned kalır. Production kabulü bu turda yapılmadı. Draft PR https://github.com/testligtr-collab/testlig-net/pull/245"
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/245"
+      ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
     },
@@ -1406,7 +1408,7 @@
         "2026-11-21 kullanıcı kararı: active_feature_ids X01-homework iken bu dilim açıkça yetkilendirilmiş dar Admin UI işidir. Videolar (GET /yonetim/bolum/videolar) yer tutucudan platform ders içeriğine bağlı YouTube/Vimeo envanterine alındı. SuperAdmin ADMIN_SECTION_ENTRY kapısı menüde ve doğrudan istekte aynıdır. Liste currentRevision video blokları + VideoUrlParser; kurum içeriği sorguda elenir; eski revision ve serbest metin URL taranmaz. Alanlar: güvenli içerik başlığı (mevcut app_admin_learning_content bağlantısı) ve sağlayıcı etiketi. Ham URL/sağlayıcı kimliği/kullanıcı yok. Oynatıcı/iframe/thumbnail/yükleme/silme/yayın/CSP/entity/migration yok. GET no-store/private ve yazmaz. Ekran görüntüsü canlı görsel kabulü değildir. X10 partial kalır; M20-video-library partial kalır ve bağımsız video kütüphanesi/streaming tamamlandı iddiası değildir. Draft PR https://github.com/testligtr-collab/testlig-net/pull/223",
         "2026-11-21 kullanıcı kararı: active_feature_ids X01-homework iken bu dilim açıkça yetkilendirilmiş dar Admin UI işidir. Simülasyonlar (GET /yonetim/bolum/simulasyonlar, GET/POST /yonetim/bolum/simulasyonlar/yeni) yer tutucudan platform LearningContent Simulation/Draft liste+oluşturma dilimine alındı. SuperAdmin ADMIN_SECTION_ENTRY kapısı menüde ve doğrudan istekte aynıdır. createDraft zinciri; tür/kapsam/durum sunucuda sabit; kurum kayıtları sorguda elenir. İnceleme/yayın Simulation için domain engeli; diğer içerik akışı aynı. Motor/iframe/yükleme/skor/öğrenci ekranı yok. Yeni entity/migration yok. GET liste no-store/private ve yazmaz. Ekran görüntüsü canlı görsel kabulü değildir. X10 partial kalır; M21-simulations yalnız bu taslak dilimiyle partial olur. Draft PR https://github.com/testligtr-collab/testlig-net/pull/224",
         "2026-11-22: /yonetim/bolum/simulasyonlar/yeni formunda uzun Kazanım <select> 390 px yatay taşması scoped CSS ile düzeltildi; seçenek metinleri ve sunucu kuralları aynı. Browser 390/1280 taşmama + uzun seçenek seçimi + Taslak oluştur erişilebilirliği. Ekran görüntüsü canlı görsel kabulü değildir. X10 partial kalır. Draft PR https://github.com/testligtr-collab/testlig-net/pull/226",
-        "2026-11-29: Etkileşimli Eğitim → Soru-cevap (GET /yonetim/bolum/soru-cevap) yer tutucudan AdminQnaController + AdminQnaOverviewQuery salt okunur durum/bağlam özetine alındı. Mevcut SuperAdmin ADMIN_SECTION_ENTRY kapısı korunur; ROLE_ADMIN ve diğer roller 403 alır. Öğrenci kimliği, soru metni, uzman yanıtı ve yanıt verme yetkisi yoktur. GET no-store/private ve yazmaz. Ekran görüntüsü canlı görsel kabulü değildir. X10 partial kalır."
+        "2026-11-29: Etkileşimli Eğitim → Soru-cevap (GET /yonetim/bolum/soru-cevap) yer tutucudan AdminQnaController + AdminQnaOverviewQuery salt okunur durum/bağlam özetine alındı. Mevcut SuperAdmin ADMIN_SECTION_ENTRY kapısı korunur; ROLE_ADMIN ve diğer roller 403 alır. Öğrenci kimliği, soru metni, uzman yanıtı ve yanıt verme yetkisi yoktur. GET no-store/private ve yazmaz. Ekran görüntüsü canlı görsel kabulü değildir. X10 partial kalır. Draft PR https://github.com/testligtr-collab/testlig-net/pull/245"
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
@@ -1459,7 +1461,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/222",
         "https://github.com/testligtr-collab/testlig-net/pull/223",
         "https://github.com/testligtr-collab/testlig-net/pull/224",
-        "https://github.com/testligtr-collab/testlig-net/pull/226"
+        "https://github.com/testligtr-collab/testlig-net/pull/226",
+        "https://github.com/testligtr-collab/testlig-net/pull/245"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. X10 tamamlanmış sayılmaz.",
       "scope_decision": null
