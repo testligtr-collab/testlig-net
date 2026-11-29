@@ -14,6 +14,7 @@ use App\Enum\QnaQuestionScope;
 use App\Enum\QnaQuestionStatus;
 use App\Repository\QnaAnswerRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -49,19 +50,26 @@ final class QnaExpertQuery
         }
 
         $subjectIds = $scope->subjectIds;
+        if ([] === $subjectIds) {
+            return [
+                'scope' => $scope,
+                'rows' => [],
+                'pending_count' => 0,
+                'answered_count' => 0,
+            ];
+        }
         $targetStatus = 'answered' === $statusFilter ? QnaQuestionStatus::Answered : QnaQuestionStatus::Pending;
 
-        /** @var list<array{status: mixed, total: mixed}> $countRows */
-        $countRows = $this->entityManager->createQueryBuilder()
+        $countQb = $this->entityManager->createQueryBuilder()
             ->select('q.status AS status', 'COUNT(q.id) AS total')
             ->from(QnaQuestion::class, 'q')
             ->andWhere('q.scope = :scope')
-            ->andWhere('IDENTITY(q.canonicalSubject) IN (:subjectIds)')
             ->setParameter('scope', QnaQuestionScope::Platform)
-            ->setParameter('subjectIds', $subjectIds)
-            ->groupBy('q.status')
-            ->getQuery()
-            ->getArrayResult();
+            ->groupBy('q.status');
+        $this->applySubjectScope($countQb, $subjectIds);
+
+        /** @var list<array{status: mixed, total: mixed}> $countRows */
+        $countRows = $countQb->getQuery()->getArrayResult();
 
         $pendingCount = 0;
         $answeredCount = 0;
@@ -75,8 +83,7 @@ final class QnaExpertQuery
             }
         }
 
-        /** @var list<QnaQuestion> $rows */
-        $rows = $this->entityManager->createQueryBuilder()
+        $listQb = $this->entityManager->createQueryBuilder()
             ->select('q', 'cs', 'cu', 'ct')
             ->from(QnaQuestion::class, 'q')
             ->innerJoin('q.catalogSubject', 'cs')
@@ -84,14 +91,14 @@ final class QnaExpertQuery
             ->innerJoin('q.catalogTopic', 'ct')
             ->andWhere('q.scope = :scope')
             ->andWhere('q.status = :status')
-            ->andWhere('IDENTITY(q.canonicalSubject) IN (:subjectIds)')
             ->setParameter('scope', QnaQuestionScope::Platform)
             ->setParameter('status', $targetStatus)
-            ->setParameter('subjectIds', $subjectIds)
             ->orderBy('q.createdAt', 'DESC')
-            ->addOrderBy('q.id', 'DESC')
-            ->getQuery()
-            ->getResult();
+            ->addOrderBy('q.id', 'DESC');
+        $this->applySubjectScope($listQb, $subjectIds);
+
+        /** @var list<QnaQuestion> $rows */
+        $rows = $listQb->getQuery()->getResult();
 
         $summaries = [];
         foreach ($rows as $row) {
@@ -161,5 +168,19 @@ final class QnaExpertQuery
             $answer?->getAnswerText(),
             $answer instanceof QnaAnswer ? QnaText::formatIstanbul($answer->getCreatedAt()) : null,
         );
+    }
+
+    /**
+     * @param non-empty-list<Uuid> $subjectIds
+     */
+    private function applySubjectScope(QueryBuilder $qb, array $subjectIds): void
+    {
+        $or = $qb->expr()->orX();
+        foreach ($subjectIds as $index => $subjectId) {
+            $param = 'subjectId_'.$index;
+            $or->add('IDENTITY(q.canonicalSubject) = :'.$param);
+            $qb->setParameter($param, $subjectId, 'uuid');
+        }
+        $qb->andWhere($or);
     }
 }

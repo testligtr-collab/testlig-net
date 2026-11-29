@@ -332,6 +332,11 @@ final class QnaManagerTest extends KernelTestCase
         $recorded = $answerManager->recordAnswer($expertSubjectA, $question->getId(), $firstAnswerText);
         self::assertSame($firstAnswerText, $recorded->getAnswerText());
 
+        $aAnswered = $expertQuery->listForExpert($expertSubjectA, 'answered');
+        self::assertSame(0, $aAnswered['pending_count']);
+        self::assertSame(1, $aAnswered['answered_count']);
+        self::assertCount(1, $aAnswered['rows']);
+
         // Student sees answered state + exact answer.
         $studentQuery = static::getContainer()->get(QnaStudentQuery::class);
         self::assertInstanceOf(QnaStudentQuery::class, $studentQuery);
