@@ -7382,7 +7382,8 @@ body.is-admin-panel {
     .is-admin-panel .admin-media-inventory-page .admin-result-field__label,
     .is-admin-panel .admin-documents-inventory-page .admin-result-field__label,
     .is-admin-panel .admin-videos-inventory-page .admin-result-field__label,
-    .is-admin-panel .admin-simulations-drafts-page .admin-result-field__label {
+    .is-admin-panel .admin-simulations-drafts-page .admin-result-field__label,
+    .is-admin-panel .admin-qna-overview-page .admin-result-field__label {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -7392,6 +7393,84 @@ body.is-admin-panel {
         clip: rect(0, 0, 0, 0);
         white-space: nowrap;
         border: 0;
+    }
+}
+
+/* Admin read-only Q&A overview (M23 / X10). Scoped to .admin-qna-overview-page. */
+.is-admin-panel .admin-qna-overview-page {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+.is-admin-panel .admin-qna-overview-page__summary {
+    margin-bottom: 1rem;
+}
+.is-admin-panel .admin-qna-metric-value {
+    margin: 0.25rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.is-admin-panel .admin-qna-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+.is-admin-panel .admin-qna-filters .btn {
+    min-height: 2.75rem;
+}
+.is-admin-panel .admin-qna-overview-page .admin-table-wrap {
+    overflow-x: auto;
+}
+.is-admin-panel .admin-qna-overview-page td {
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-qna-overview-page .admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 650;
+}
+.is-admin-panel .admin-qna-overview-page a:focus-visible,
+.is-admin-panel .admin-qna-overview-page .admin-table-wrap:focus-visible {
+    outline: 3px solid #0b7a6e;
+    outline-offset: 2px;
+}
+@media (max-width: 767px) {
+    .is-admin-panel .admin-qna-overview-page__table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    .is-admin-panel .admin-qna-overview-page__table,
+    .is-admin-panel .admin-qna-overview-page__table tbody,
+    .is-admin-panel .admin-qna-overview-page__table tr,
+    .is-admin-panel .admin-qna-overview-page__table td {
+        display: block;
+        width: 100%;
+    }
+    .is-admin-panel .admin-qna-overview-page__table tr {
+        margin-bottom: 0.85rem;
+        padding: 0.75rem 0.9rem;
+        border: 1px solid #d7e3ef;
+        border-radius: 12px;
+        background: #fff;
+    }
+    .is-admin-panel .admin-qna-overview-page__table td {
+        padding: 0.35rem 0;
+        border: 0;
+    }
+    .is-admin-panel .admin-qna-overview-page .admin-result-field__label {
+        display: block;
     }
 }
 

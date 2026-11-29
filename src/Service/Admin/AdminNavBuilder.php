@@ -113,6 +113,9 @@ final class AdminNavBuilder
         if ($this->adminAuthorization->canViewTestBank($actor)) {
             $items[] = $this->item('tests', 'Testler', 'app_admin_tests', $currentPath, '/yonetim/testler');
         }
+        if ($workspaceShell && $this->adminAuthorization->canAccessExpertQnaQueue($actor)) {
+            $items[] = $this->item('qna', 'Soru-Cevap', 'app_workspace_qna_index', $currentPath, '/calisma-alani/soru-cevap', false, 'questions');
+        }
         if ($this->adminAuthorization->canManageNews($actor)) {
             $items[] = $this->item('news', 'Haberler', 'app_admin_news', $currentPath, '/yonetim/haberler');
         }
@@ -137,6 +140,7 @@ final class AdminNavBuilder
             $items[] = $this->item('videos', 'Videolar', 'app_admin_videos_inventory', $currentPath, null, false, 'media_play');
             $items[] = $this->item('storage', 'Medya ve depolama', 'app_admin_media_inventory', $currentPath, null, false, 'media_cloud');
             $items[] = $this->item('simulations', 'Simülasyonlar', 'app_admin_simulations', $currentPath, null, false, 'questions');
+            $items[] = $this->item('qna', 'Soru-cevap', 'app_admin_qna', $currentPath, null, false, 'questions');
             foreach (AdminSectionCatalog::all() as $section) {
                 $items[] = $this->plannedItem($section['id'], $section['label'], $section['key'], $currentPath);
             }
@@ -176,7 +180,7 @@ final class AdminNavBuilder
             ? [
                 ['id' => 'general', 'label' => 'Genel', 'ids' => ['dashboard', 'system']],
                 ['id' => 'management', 'label' => 'Yönetim', 'ids' => ['users', 'teacher_applications', 'institution_applications', 'institutions']],
-                ['id' => 'education', 'label' => 'Eğitim', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'classrooms', 'teacher_profile']],
+                ['id' => 'education', 'label' => 'Eğitim', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'qna', 'classrooms', 'teacher_profile']],
                 ['id' => 'operations', 'label' => 'Operasyon', 'ids' => ['payments', 'webhooks', 'reconciliations', 'audit']],
             ]
             : [

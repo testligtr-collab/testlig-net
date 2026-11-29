@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Enum\GradeLevel;
+use App\Service\Qna\QnaStudentTopicResolver;
 use App\Service\StudentCatalogQuery;
 use App\Service\StudentProfileManager;
 use App\Service\StudentTopicContentQuery;
@@ -23,6 +24,7 @@ final class StudentCourseCatalogController extends AbstractController
         private readonly StudentProfileManager $profiles,
         private readonly StudentCatalogQuery $catalog,
         private readonly StudentTopicContentQuery $topicContent,
+        private readonly QnaStudentTopicResolver $qnaTopics,
     ) {
     }
 
@@ -119,6 +121,13 @@ final class StudentCourseCatalogController extends AbstractController
             'topic' => $detail->topic,
             'lessons' => $detail->lessons,
             'practiceTests' => $detail->practiceTests,
+            'qna_ask_url' => $this->qnaTopics->canStudentAskOnTopic($user, $subjectSlug, $unitSlug, $topicSlug)
+                ? $this->generateUrl('app_student_qna_new', [
+                    'ders' => $detail->subject->slug,
+                    'unite' => $detail->unit->slug,
+                    'konu' => $detail->topic->slug,
+                ])
+                : null,
         ]);
     }
 

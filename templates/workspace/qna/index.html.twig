@@ -1,0 +1,70 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Soru-Cevap Kuyruğu — Testlig{% endblock %}
+
+{% block panel_content %}
+<div class="ws-qna-page">
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        <a href="{{ path('app_workspace_dashboard') }}">Çalışma alanı</a>
+        <span aria-hidden="true">/</span>
+        <span>Soru-Cevap</span>
+    </nav>
+
+    <header class="admin-user-head">
+        <div>
+            <h1 class="panel-greeting">Soru-Cevap kuyruğu</h1>
+            <p>Kapsamınızdaki platform öğrenci sorularını burada inceleyip yanıtlayabilirsiniz.</p>
+        </div>
+    </header>
+
+    {% if not scope.hasAuthorizedSubjects %}
+        <section class="admin-section ws-qna-scope-notice" role="status" aria-live="polite">
+            <h2>Kapsam bilgisi</h2>
+            <p class="ws-qna-wrap">{{ scope.missingScopeReason }}</p>
+        </section>
+        {% include 'components/empty_state.html.twig' with {
+            title: 'Kapsamınızda görüntülenecek soru yok',
+            body: 'Yönetim tarafından doğrulanmış ders kapsamı atanmadığı sürece kuyruk boş kalır; rol adı tek başına tüm derslere erişim vermez.'
+        } %}
+    {% else %}
+        <nav class="ws-qna-tabs" aria-label="Durum filtresi">
+            <a
+                class="btn {{ active_filter == 'pending' ? 'btn--primary' : 'btn--ghost' }}"
+                href="{{ path('app_workspace_qna_index', {durum: 'bekleyen'}) }}"
+                {% if active_filter == 'pending' %}aria-current="page"{% endif %}
+            >Yanıt bekliyor ({{ pending_count }})</a>
+            <a
+                class="btn {{ active_filter == 'answered' ? 'btn--primary' : 'btn--ghost' }}"
+                href="{{ path('app_workspace_qna_index', {durum: 'yanitlanan'}) }}"
+                {% if active_filter == 'answered' %}aria-current="page"{% endif %}
+            >Yanıtlandı ({{ answered_count }})</a>
+        </nav>
+
+        {% if rows is empty %}
+            {% include 'components/empty_state.html.twig' with {
+                title: active_filter == 'answered' ? 'Henüz yanıtlanmış soru yok' : 'Bekleyen soru yok',
+                body: active_filter == 'answered' ? 'Yanıtladığınız sorular burada listelenir.' : 'Kapsamınızda yanıt bekleyen soru bulunmuyor.'
+            } %}
+        {% else %}
+            <section class="admin-section" aria-labelledby="ws-qna-list-heading">
+                <h2 id="ws-qna-list-heading">Sorular</h2>
+                <ul class="ws-qna-list">
+                    {% for row in rows %}
+                        <li class="ws-qna-card">
+                            <div class="ws-qna-card__main">
+                                <p class="ws-qna-card__context ws-qna-wrap">{{ row.contextLabel }}</p>
+                                <p class="ws-qna-card__excerpt ws-qna-wrap">{{ row.excerpt }}</p>
+                                <p class="muted">{{ row.scopeLabel }} · {{ row.createdAtLocal }} (Europe/Istanbul)</p>
+                            </div>
+                            <div class="ws-qna-card__side">
+                                <span class="ws-qna-pill ws-qna-pill--{{ row.statusKey }}">{{ row.statusLabel }}</span>
+                                <a class="btn btn--primary" href="{{ path('app_workspace_qna_show', {id: row.id}) }}">{{ row.statusKey == 'pending' ? 'Soruyu aç ve yanıtla' : 'Detayı gör' }}</a>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

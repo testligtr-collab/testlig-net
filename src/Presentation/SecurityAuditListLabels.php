@@ -243,6 +243,8 @@ final class SecurityAuditListLabels
         'homework_submission_pdf_attached' => 'Ödev teslimine PDF eklendi',
         'homework_submission_pdf_downloaded' => 'Ödev PDF eki indirildi',
         'homework_evaluation_recorded' => 'Ödev değerlendirmesi kaydedildi',
+        'qna_question_created' => 'Soru-cevap sorusu gönderildi',
+        'qna_answer_recorded' => 'Soru-cevap uzman yanıtı kaydedildi',
     ];
 
     /**

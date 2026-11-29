@@ -125,6 +125,19 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorExists('.admin-simulations-drafts-page');
         self::assertSelectorExists('a[href="/yonetim/bolum/simulasyonlar/yeni"]');
 
+        $client->request('GET', '/yonetim');
+        self::assertResponseIsSuccessful();
+        $qnaLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/soru-cevap"]');
+        self::assertCount(1, $qnaLink);
+        self::assertStringContainsString('Çalışıyor', $qnaLink->text());
+        self::assertStringNotContainsString('Geliştirme aşamasında', $qnaLink->text());
+        $client->request('GET', '/yonetim/bolum/soru-cevap');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertSelectorTextContains('h1', 'Soru-cevap');
+        self::assertSelectorNotExists('.admin-stage');
+        self::assertSelectorExists('.admin-qna-overview-page');
+
         $client->request('GET', '/yonetim/bolum/ogretmenler');
         self::assertResponseStatusCodeSame(404);
         $client->request('GET', '/yonetim/bolum/subeler');
@@ -164,6 +177,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorNotExists('a[href="/yonetim/bolum/videolar"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/medya"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/simulasyonlar"]');
+        self::assertSelectorNotExists('a[href="/yonetim/bolum/soru-cevap"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/raporlar"]');
         self::assertSelectorNotExists('article.admin-directory-card--media');
         self::assertSelectorNotExists('a[href="/yonetim/odemeler"]');
@@ -179,6 +193,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $client->request('GET', '/yonetim/bolum/simulasyonlar');
         self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/bolum/simulasyonlar/yeni');
+        self::assertResponseStatusCodeSame(403);
+        $client->request('GET', '/yonetim/bolum/soru-cevap');
         self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/ogretmenler');
         self::assertResponseIsSuccessful();
