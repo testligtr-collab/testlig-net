@@ -164,7 +164,7 @@ final class AdminQnaExpertAssignmentQuery
             }
             $key = $canonical->getId()->toRfc4122();
             $mappedDescriptions[$key] ??= [];
-            $desc = \sprintf('%s (%s)', $cs->getName(), $cs->getGradeLevel()->label());
+            $desc = \sprintf('%s (%d. sınıf)', $cs->getName(), $cs->getGradeLevel()->value);
             if (!\in_array($desc, $mappedDescriptions[$key], true)) {
                 $mappedDescriptions[$key][] = $desc;
             }

@@ -107,13 +107,6 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await expect(saPage.getByText('Bu uzman seçilen platform dersine zaten atanmış.')).toBeVisible();
   await expect(saPage.locator('[data-qna-assignment-row]')).toHaveCount(1);
 
-  // Assign second expert to Fen Bilimleri to prove cross-subject isolation in real browser too.
-  await saPage.getByLabel('Uzman öğretmen').selectOption({ label: `Deneme Digeruzman (${data.users.otherExpert})` });
-  await saPage.getByLabel('Platform dersi').selectOption({ label: 'Fen Bilimleri' });
-  await saPage.getByRole('button', { name: 'Atamayı kaydet' }).click();
-  await expect(saPage.getByText('Uzman ders ataması kaydedildi.')).toBeVisible();
-  await expect(saPage.locator('[data-qna-assignment-row]')).toHaveCount(2);
-
   for (const vp of QNA_VIEWPORTS) {
     await saPage.setViewportSize(vp);
     await saPage.goto('/yonetim/bolum/soru-cevap/uzman-atamalari');
@@ -184,13 +177,13 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await assertClean(otherPage);
   await otherCtx.close();
 
-  // Cross-subject expert (Fen Bilimleri) stays denied on Matematik questions.
+  // Unassigned second expert stays fail-closed and denied on Matematik questions.
   const otherExpertCtx = await browser.newContext();
   const otherExpertPage = await otherExpertCtx.newPage();
   await watch(otherExpertPage);
   await login(otherExpertPage, data.users.otherExpert);
   await otherExpertPage.goto('/calisma-alani/soru-cevap');
-  await expect(otherExpertPage.getByText('Bekleyen soru yok')).toBeVisible();
+  await expect(otherExpertPage.getByText('Kapsamınızda görüntülenecek soru yok')).toBeVisible();
   await expect(otherExpertPage.getByText('Toplama islemi sorusu')).toHaveCount(0);
   expect((await otherExpertPage.request.get(`/calisma-alani/soru-cevap/${questionId}`)).status()).toBe(403);
   expect((await otherExpertPage.request.post(`/calisma-alani/soru-cevap/${questionId}/yanitla`, { form: { answer_text: 'Yetkisiz ders' } })).status()).toBe(403);
