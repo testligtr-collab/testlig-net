@@ -366,7 +366,7 @@ final class QnaControllerTest extends WebTestCase
             }
             AccessEntitlementDbCleanup::deleteAll($conn);
             LearningContentDbCleanup::deleteLearningContents($conn);
-            foreach (['catalog_topics', 'catalog_units', 'catalog_subjects'] as $table) {
+            foreach (['catalog_topics', 'catalog_units', 'catalog_subjects', 'teacher_professional_profiles', 'student_profiles'] as $table) {
                 if ($sm->tablesExist([$table])) {
                     $conn->executeStatement('DELETE FROM '.$table);
                 }
@@ -381,13 +381,11 @@ final class QnaControllerTest extends WebTestCase
                 'curriculum_programs',
                 'subjects',
             ]);
-            foreach (['teacher_professional_profiles', 'student_profiles', 'users'] as $table) {
-                if ($sm->tablesExist([$table])) {
-                    $conn->executeStatement('DELETE FROM '.$table);
-                }
+            if ($sm->tablesExist(['users'])) {
+                $conn->executeStatement('DELETE FROM users');
             }
-        } catch (\Throwable) {
+        } finally {
+            parent::tearDown();
         }
-        parent::tearDown();
     }
 }

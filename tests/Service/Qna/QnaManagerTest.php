@@ -122,7 +122,7 @@ final class QnaManagerTest extends KernelTestCase
         self::assertSame(GradeLevel::Grade1, $created->getGradeLevel());
 
         $auditPayload = $this->em->getConnection()->fetchOne(
-            'SELECT metadata_json FROM security_audit_events WHERE action = :action ORDER BY occurred_at DESC LIMIT 1',
+            'SELECT metadata FROM security_audit_events WHERE action = :action ORDER BY occurred_at DESC LIMIT 1',
             ['action' => SecurityAuditAction::QnaQuestionCreated->value],
         );
         self::assertIsString($auditPayload);
@@ -371,7 +371,7 @@ final class QnaManagerTest extends KernelTestCase
 
         // Audit metadata contains zero answer/question text or student PII.
         $answerAudit = $this->em->getConnection()->fetchOne(
-            'SELECT metadata_json FROM security_audit_events WHERE action = :action ORDER BY occurred_at DESC LIMIT 1',
+            'SELECT metadata FROM security_audit_events WHERE action = :action ORDER BY occurred_at DESC LIMIT 1',
             ['action' => SecurityAuditAction::QnaAnswerRecorded->value],
         );
         self::assertIsString($answerAudit);
@@ -592,7 +592,7 @@ final class QnaManagerTest extends KernelTestCase
         }
         AccessEntitlementDbCleanup::deleteAll($conn);
         LearningContentDbCleanup::deleteLearningContents($conn);
-        foreach (['catalog_topics', 'catalog_units', 'catalog_subjects'] as $table) {
+        foreach (['catalog_topics', 'catalog_units', 'catalog_subjects', 'teacher_professional_profiles', 'student_profiles'] as $table) {
             if ($sm->tablesExist([$table])) {
                 $conn->executeStatement('DELETE FROM '.$table);
             }
@@ -607,7 +607,7 @@ final class QnaManagerTest extends KernelTestCase
             'curriculum_programs',
             'subjects',
         ]);
-        foreach (['institution_memberships', 'institutions', 'teacher_professional_profiles', 'student_profiles', 'users'] as $table) {
+        foreach (['institution_memberships', 'institutions', 'users'] as $table) {
             if ($sm->tablesExist([$table])) {
                 $conn->executeStatement('DELETE FROM '.$table);
             }
