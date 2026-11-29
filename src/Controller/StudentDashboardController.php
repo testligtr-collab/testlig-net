@@ -53,6 +53,11 @@ final class StudentDashboardController extends AbstractController
                     'soon' => false,
                 ],
                 [
+                    'label' => 'Soru-Cevap',
+                    'href' => $this->generateUrl('app_student_qna_index'),
+                    'soon' => false,
+                ],
+                [
                     'label' => 'Test geçmişim',
                     'href' => $this->generateUrl('app_student_test_history'),
                     'soon' => false,

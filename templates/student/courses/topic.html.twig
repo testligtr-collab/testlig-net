@@ -60,5 +60,17 @@
             {% endfor %}
         </ul>
     {% endif %}
+
+    {% if qna_ask_url is defined and qna_ask_url %}
+        <section class="student-topic-qna" aria-labelledby="topic-qna-heading">
+            <h2 id="topic-qna-heading" class="student-section-title">Soru-Cevap</h2>
+            <div class="empty-state">
+                <p>Bu konuyla ilgili takıldığın bir noktayı uzman öğretmenlere iletebilirsin.</p>
+                <p>
+                    <a class="btn btn--primary" href="{{ qna_ask_url }}">Bu konu hakkında soru sor</a>
+                </p>
+            </div>
+        </section>
+    {% endif %}
 </section>
 {% endblock %}

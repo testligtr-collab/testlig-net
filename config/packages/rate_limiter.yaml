@@ -177,6 +177,23 @@ framework:
             limit: 10
             interval: '15 minutes'
 
+        qna_question_create:
+            policy: 'sliding_window'
+            limit: 20
+            interval: '15 minutes'
+        qna_answer_record:
+            policy: 'sliding_window'
+            limit: 60
+            interval: '15 minutes'
+        admin_qna_expert_assign:
+            policy: 'sliding_window'
+            limit: 60
+            interval: '15 minutes'
+        admin_qna_expert_revoke:
+            policy: 'sliding_window'
+            limit: 60
+            interval: '15 minutes'
+
 when@test:
     framework:
         rate_limiter:
@@ -314,3 +331,19 @@ when@test:
                 policy: 'fixed_window'
                 limit: 40
                 interval: '15 minutes'
+            qna_question_create:
+                policy: 'fixed_window'
+                limit: 30
+                interval: '1 minute'
+            qna_answer_record:
+                policy: 'fixed_window'
+                limit: 60
+                interval: '1 minute'
+            admin_qna_expert_assign:
+                policy: 'fixed_window'
+                limit: 60
+                interval: '1 minute'
+            admin_qna_expert_revoke:
+                policy: 'fixed_window'
+                limit: 60
+                interval: '1 minute'

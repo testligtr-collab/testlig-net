@@ -176,6 +176,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
             UserRole::Moderator,
         );
         $this->account('browser-expert@example.test', 'Deneme', 'Uzman', UserRole::ExpertTeacher);
+        $this->account('browser-expert-other@example.test', 'Deneme', 'Digeruzman', UserRole::ExpertTeacher);
         $this->account('browser-teacher-empty@example.test', 'Deneme', 'Bosogretmen', UserRole::Teacher);
         $student = $this->account('browser-student@example.test', 'Deneme', 'Ogrenci', UserRole::Student);
         $otherStudent = $this->account('browser-other@example.test', 'Deneme', 'Diger', UserRole::Student);
@@ -1002,6 +1003,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
                 'moderator' => 'browser-moderator@example.test',
                 'curriculumModerator' => 'browser-curriculum-moderator@example.test',
                 'expert' => 'browser-expert@example.test',
+                'otherExpert' => 'browser-expert-other@example.test',
                 'emptyTeacher' => 'browser-teacher-empty@example.test',
                 'student' => 'browser-student@example.test',
                 'otherStudent' => 'browser-other@example.test',

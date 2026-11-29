@@ -1,0 +1,122 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Soru-cevap — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-qna-overview-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <span>Soru-cevap</span>
+        </nav>
+
+        <header class="admin-user-head">
+            <div>
+                <h1 class="panel-greeting">Soru-cevap</h1>
+                <p>Platform soru-cevap akışının salt okunur durum özeti. Öğrenci kimliği, soru metni ve uzman yanıtı bu ekranda yer almaz; yönetimden yanıt verilmez.</p>
+            </div>
+            {% if can_manage_expert_assignments|default(false) %}
+                <a class="btn btn--primary admin-qna-overview-page__cta" href="{{ path('app_admin_qna_expert_assignments') }}">Uzman ders atamaları</a>
+            {% endif %}
+        </header>
+
+        <section class="admin-section admin-qna-overview-page__summary" aria-labelledby="qna-summary-heading">
+            <h2 id="qna-summary-heading">Durum özeti</h2>
+            <div class="admin-metric-grid" data-testid="admin-qna-metrics">
+                <div class="admin-metric" data-metric="total">
+                    <h3>Toplam soru</h3>
+                    <p class="admin-qna-metric-value">{{ overview.total }}</p>
+                </div>
+                <div class="admin-metric" data-metric="pending">
+                    <h3>Yanıt bekliyor</h3>
+                    <p class="admin-qna-metric-value">{{ overview.pendingCount }}</p>
+                </div>
+                <div class="admin-metric" data-metric="answered">
+                    <h3>Yanıtlandı</h3>
+                    <p class="admin-qna-metric-value">{{ overview.answeredCount }}</p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="admin-qna-filters" aria-label="Durum filtresi">
+            <a class="btn {{ active_filter == '' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna') }}" {% if active_filter == '' %}aria-current="page"{% endif %}>Tümü ({{ overview.total }})</a>
+            <a class="btn {{ active_filter == 'bekleyen' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna', {durum: 'bekleyen'}) }}" {% if active_filter == 'bekleyen' %}aria-current="page"{% endif %}>Yanıt bekliyor ({{ overview.pendingCount }})</a>
+            <a class="btn {{ active_filter == 'yanitlanan' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna', {durum: 'yanitlanan'}) }}" {% if active_filter == 'yanitlanan' %}aria-current="page"{% endif %}>Yanıtlandı ({{ overview.answeredCount }})</a>
+        </nav>
+
+        {% if overview.rows is empty %}
+            {% include 'components/empty_state.html.twig' with {
+                title: 'Gösterilecek soru-cevap kaydı yok',
+                body: 'Öğrenciler erişebildikleri platform konularından soru gönderdiğinde durum ve konu bağlamı salt okunur olarak burada özetlenir.'
+            } %}
+        {% else %}
+            <section class="admin-section admin-qna-overview-page__list" aria-labelledby="qna-list-heading">
+                <h2 id="qna-list-heading">Kayıt özeti</h2>
+                <div class="admin-table-wrap" role="region" aria-label="Soru-cevap özet listesi" tabindex="0">
+                    <table class="admin-table admin-qna-overview-page__table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Kapsam</th>
+                                <th scope="col">Konu bağlamı</th>
+                                <th scope="col">Oluşturuldu</th>
+                                <th scope="col">Yanıtlandı</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in overview.rows %}
+                                <tr>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Durum</span>
+                                            <span class="admin-status admin-status--{{ row.statusKey == 'answered' ? 'success' : 'warning' }}">
+                                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                                <span>{{ row.statusLabel }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Kapsam</span>
+                                            <span class="admin-result-field__value">{{ row.scopeLabel }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Konu bağlamı</span>
+                                            <span class="admin-result-field__value">{{ row.contextLabel }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Oluşturuldu</span>
+                                            <span class="admin-result-field__value">{{ row.createdAtLocal }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Yanıtlandı</span>
+                                            <span class="admin-result-field__value">{{ row.answeredAtLocal ?? '—' }}</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if overview.lastPage > 1 %}
+                    <nav class="admin-pagination" aria-label="Soru-cevap sayfaları">
+                        {% if overview.page > 1 %}
+                            <a href="{{ path('app_admin_qna', {page: overview.page - 1, durum: active_filter != '' ? active_filter : null}) }}">Önceki</a>
+                        {% endif %}
+                        <span>Sayfa {{ overview.page }} / {{ overview.lastPage }}</span>
+                        {% if overview.page < overview.lastPage %}
+                            <a href="{{ path('app_admin_qna', {page: overview.page + 1, durum: active_filter != '' ? active_filter : null}) }}">Sonraki</a>
+                        {% endif %}
+                    </nav>
+                {% endif %}
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}
