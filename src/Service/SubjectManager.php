@@ -313,6 +313,8 @@ final class SubjectManager
             ['assessments', 'subject_id'],
             ['access_package_catalog_grants', 'subject_id'],
             ['catalog_subjects', 'canonical_subject_id'],
+            ['qna_questions', 'canonical_subject_id'],
+            ['qna_expert_subject_assignments', 'canonical_subject_id'],
         ];
         $total = 0;
         foreach ($pairs as [$table, $column]) {

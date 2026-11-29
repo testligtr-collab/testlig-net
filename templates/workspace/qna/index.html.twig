@@ -27,6 +27,12 @@
             body: 'Yönetim tarafından doğrulanmış ders kapsamı atanmadığı sürece kuyruk boş kalır; rol adı tek başına tüm derslere erişim vermez.'
         } %}
     {% else %}
+        {% if assigned_subjects|default([]) is not empty %}
+            <section class="admin-section ws-qna-scope-notice" aria-label="Atanmış ders kapsamı">
+                <p class="ws-qna-wrap"><strong>Atanmış ders kapsamınız:</strong> {{ assigned_subjects|join(', ') }}</p>
+            </section>
+        {% endif %}
+
         <nav class="ws-qna-tabs" aria-label="Durum filtresi">
             <a
                 class="btn {{ active_filter == 'pending' ? 'btn--primary' : 'btn--ghost' }}"

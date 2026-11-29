@@ -236,4 +236,6 @@ enum SecurityAuditAction: string
     case HomeworkSubmissionPdfDownloaded = 'homework_submission_pdf_downloaded';
     case QnaQuestionCreated = 'qna_question_created';
     case QnaAnswerRecorded = 'qna_answer_recorded';
+    case QnaExpertSubjectAssigned = 'qna_expert_subject_assigned';
+    case QnaExpertSubjectRevoked = 'qna_expert_subject_revoked';
 }

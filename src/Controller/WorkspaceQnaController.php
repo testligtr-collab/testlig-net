@@ -56,6 +56,7 @@ final class WorkspaceQnaController extends AdminBaseController
 
         return $this->renderAdmin('workspace/qna/index.html.twig', [
             'scope' => $result['scope'],
+            'assigned_subjects' => $result['assigned_subjects'],
             'rows' => $result['rows'],
             'pending_count' => $result['pending_count'],
             'answered_count' => $result['answered_count'],

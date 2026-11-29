@@ -9,11 +9,13 @@ use App\Dto\QnaExpertQuestionSummary;
 use App\Dto\QnaExpertScopeDecision;
 use App\Entity\QnaAnswer;
 use App\Entity\QnaQuestion;
+use App\Entity\Subject;
 use App\Entity\User;
 use App\Enum\QnaQuestionScope;
 use App\Enum\QnaQuestionStatus;
 use App\Repository\QnaAnswerRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\Uid\Uuid;
 
@@ -32,6 +34,7 @@ final class QnaExpertQuery
     /**
      * @return array{
      *     scope: QnaExpertScopeDecision,
+     *     assigned_subjects: list<string>,
      *     rows: list<QnaExpertQuestionSummary>,
      *     pending_count: int,
      *     answered_count: int
@@ -43,6 +46,7 @@ final class QnaExpertQuery
         if (!$scope->hasAuthorizedSubjects()) {
             return [
                 'scope' => $scope,
+                'assigned_subjects' => [],
                 'rows' => [],
                 'pending_count' => 0,
                 'answered_count' => 0,
@@ -53,11 +57,13 @@ final class QnaExpertQuery
         if ([] === $subjectIds) {
             return [
                 'scope' => $scope,
+                'assigned_subjects' => [],
                 'rows' => [],
                 'pending_count' => 0,
                 'answered_count' => 0,
             ];
         }
+        $assignedSubjects = $this->loadAssignedSubjectNames($subjectIds);
         $targetStatus = 'answered' === $statusFilter ? QnaQuestionStatus::Answered : QnaQuestionStatus::Pending;
 
         $countQb = $this->entityManager->createQueryBuilder()
@@ -125,6 +131,7 @@ final class QnaExpertQuery
 
         return [
             'scope' => $scope,
+            'assigned_subjects' => $assignedSubjects,
             'rows' => $summaries,
             'pending_count' => $pendingCount,
             'answered_count' => $answeredCount,
@@ -182,5 +189,35 @@ final class QnaExpertQuery
             $qb->setParameter($param, $subjectId, 'uuid');
         }
         $qb->andWhere($or);
+    }
+
+    /**
+     * @param non-empty-list<Uuid> $subjectIds
+     *
+     * @return list<string>
+     */
+    private function loadAssignedSubjectNames(array $subjectIds): array
+    {
+        $qb = $this->entityManager->createQueryBuilder()
+            ->select('s')
+            ->from(Subject::class, 's')
+            ->orderBy('s.name', 'ASC');
+
+        $or = $qb->expr()->orX();
+        foreach ($subjectIds as $index => $subjectId) {
+            $param = 'subId_'.$index;
+            $or->add('s.id = :'.$param);
+            $qb->setParameter($param, $subjectId, 'uuid');
+        }
+        $qb->andWhere($or);
+
+        /** @var list<Subject> $subjects */
+        $subjects = $qb->getQuery()->setHint(Query::HINT_REFRESH, true)->getResult();
+        $names = [];
+        foreach ($subjects as $subject) {
+            $names[] = $subject->getName();
+        }
+
+        return $names;
     }
 }

@@ -7383,7 +7383,8 @@ body.is-admin-panel {
     .is-admin-panel .admin-documents-inventory-page .admin-result-field__label,
     .is-admin-panel .admin-videos-inventory-page .admin-result-field__label,
     .is-admin-panel .admin-simulations-drafts-page .admin-result-field__label,
-    .is-admin-panel .admin-qna-overview-page .admin-result-field__label {
+    .is-admin-panel .admin-qna-overview-page .admin-result-field__label,
+    .is-admin-panel .admin-qna-assignments-page .admin-result-field__label {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -7401,6 +7402,10 @@ body.is-admin-panel {
     min-width: 0;
     max-width: 100%;
     overflow-x: clip;
+}
+.is-admin-panel .admin-qna-overview-page .admin-user-head > div {
+    min-width: 0;
+    flex: 1 1 16rem;
 }
 .is-admin-panel .admin-qna-overview-page__summary {
     margin-bottom: 1rem;
@@ -7474,4 +7479,124 @@ body.is-admin-panel {
     }
 }
 
+.is-admin-panel .admin-qna-overview-page__cta {
+    min-height: 2.75rem;
+    flex-shrink: 0;
+}
+
+/* Admin Q&A expert–subject assignments (M23 / X10). Scoped to .admin-qna-assignments-page. */
+.is-admin-panel .admin-qna-assignments-page {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+.is-admin-panel .admin-qna-assignments-page__head-text {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+.is-admin-panel .admin-qna-assignments-page__back,
+.is-admin-panel .admin-qna-assign-form__actions .btn,
+.is-admin-panel .admin-qna-revoke-btn {
+    min-height: 2.75rem;
+}
+.is-admin-panel .admin-qna-assignments-page__form-card {
+    margin-bottom: 1rem;
+}
+.is-admin-panel .admin-qna-assign-form__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: 0.9rem;
+    align-items: end;
+}
+.is-admin-panel .admin-qna-assign-form__field {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+}
+.is-admin-panel .admin-qna-assign-form__field label {
+    font-weight: 650;
+}
+.is-admin-panel .admin-qna-assign-form__field select {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #c9d8e8;
+    border-radius: 0.65rem;
+    background: #fff;
+    font: inherit;
+    color: inherit;
+}
+.is-admin-panel .admin-qna-assign-form__actions {
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
+}
+.is-admin-panel .admin-qna-assignments-page .admin-table-wrap {
+    overflow-x: auto;
+}
+.is-admin-panel .admin-qna-assignments-page td {
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+.is-admin-panel .admin-qna-assignments-page__email {
+    display: block;
+    font-size: 0.875rem;
+}
+.is-admin-panel .admin-qna-assignments-page .admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 650;
+}
+.is-admin-panel .admin-qna-assignments-page a:focus-visible,
+.is-admin-panel .admin-qna-assignments-page button:focus-visible,
+.is-admin-panel .admin-qna-assignments-page select:focus-visible,
+.is-admin-panel .admin-qna-assignments-page .admin-table-wrap:focus-visible {
+    outline: 3px solid #0b7a6e;
+    outline-offset: 2px;
+}
+@media (max-width: 767px) {
+    .is-admin-panel .admin-qna-assignments-page__table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    .is-admin-panel .admin-qna-assignments-page__table,
+    .is-admin-panel .admin-qna-assignments-page__table tbody,
+    .is-admin-panel .admin-qna-assignments-page__table tr,
+    .is-admin-panel .admin-qna-assignments-page__table td {
+        display: block;
+        width: 100%;
+    }
+    .is-admin-panel .admin-qna-assignments-page__table tr {
+        margin-bottom: 0.85rem;
+        padding: 0.75rem 0.9rem;
+        border: 1px solid #d7e3ef;
+        border-radius: 12px;
+        background: #fff;
+    }
+    .is-admin-panel .admin-qna-assignments-page__table td {
+        padding: 0.35rem 0;
+        border: 0;
+    }
+    .is-admin-panel .admin-qna-assignments-page .admin-result-field__label {
+        display: block;
+    }
+    .is-admin-panel .admin-qna-assign-form__actions .btn,
+    .is-admin-panel .admin-qna-revoke-btn {
+        width: 100%;
+    }
+}
 

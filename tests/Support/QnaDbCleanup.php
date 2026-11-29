@@ -15,7 +15,12 @@ final class QnaDbCleanup
     public static function deleteAll(Connection $connection): void
     {
         $schema = $connection->createSchemaManager();
-        foreach (['qna_answers', 'qna_questions'] as $table) {
+        foreach ([
+            'qna_answers',
+            'qna_questions',
+            'qna_expert_subject_active_guards',
+            'qna_expert_subject_assignments',
+        ] as $table) {
             if ($schema->tablesExist([$table])) {
                 $connection->executeStatement('DELETE FROM '.$table);
             }
@@ -26,7 +31,12 @@ final class QnaDbCleanup
     public static function assertEmpty(Connection $connection): void
     {
         $schema = $connection->createSchemaManager();
-        foreach (['qna_answers', 'qna_questions'] as $table) {
+        foreach ([
+            'qna_answers',
+            'qna_questions',
+            'qna_expert_subject_active_guards',
+            'qna_expert_subject_assignments',
+        ] as $table) {
             if (!$schema->tablesExist([$table])) {
                 continue;
             }

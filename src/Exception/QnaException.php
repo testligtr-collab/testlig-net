@@ -12,6 +12,10 @@ final class QnaException extends \RuntimeException
     public const REASON_INVALID_QUESTION = 'invalid_question';
     public const REASON_INVALID_ANSWER = 'invalid_answer';
     public const REASON_ALREADY_ANSWERED = 'already_answered';
+    public const REASON_INVALID_ASSIGNMENT = 'invalid_assignment';
+    public const REASON_ALREADY_ASSIGNED = 'already_assigned';
+    public const REASON_ASSIGNMENT_NOT_FOUND = 'assignment_not_found';
+    public const REASON_ASSIGNMENT_NOT_ACTIVE = 'assignment_not_active';
     public const REASON_RATE_LIMITED = 'rate_limited';
     public const REASON_CONFLICT = 'conflict';
 
@@ -55,6 +59,26 @@ final class QnaException extends \RuntimeException
     public static function alreadyAnswered(): self
     {
         return new self('Bu soru daha önce yanıtlandı; ikinci yanıt eklenemez.', self::REASON_ALREADY_ANSWERED);
+    }
+
+    public static function invalidAssignment(string $message): self
+    {
+        return new self($message, self::REASON_INVALID_ASSIGNMENT);
+    }
+
+    public static function alreadyAssigned(): self
+    {
+        return new self('Bu uzman seçilen platform dersine zaten atanmış.', self::REASON_ALREADY_ASSIGNED);
+    }
+
+    public static function assignmentNotFound(): self
+    {
+        return new self('Uzman ders atama kaydı bulunamadı.', self::REASON_ASSIGNMENT_NOT_FOUND);
+    }
+
+    public static function assignmentNotActive(): self
+    {
+        return new self('Bu uzman ders ataması zaten kaldırılmış.', self::REASON_ASSIGNMENT_NOT_ACTIVE);
     }
 
     public static function rateLimited(): self

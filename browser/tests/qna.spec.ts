@@ -21,106 +21,41 @@ async function assertNoHorizontalOverflow(page: Page, selector: string): Promise
   expect(metrics.rootOverflow, `${selector} root scrollWidth`).toBeLessThanOrEqual(1);
 }
 
-test('Q&A V1 student create/list/detail, fail-closed expert queue, and read-only admin summary at 390/1280', async ({ browser }, info: TestInfo) => {
+function clearExpectedStatusNotes(page: Page, status: number): void {
+  const notes = (page as Page & { __notes?: string[] }).__notes;
+  if (!notes) {
+    return;
+  }
+  expect(notes.every((n) => n.includes(`status of ${status}`))).toBe(true);
+  notes.length = 0;
+}
+
+test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert answers, student sees answer, revoke closes access at 390/1280', async ({ browser }, info: TestInfo) => {
+  test.setTimeout(180_000);
   const data = manifest();
-  const unbrokenToken = 'uzunkesintisizsorumetni'.repeat(8);
+  const unbrokenToken = 'uzunkesintisizsorumetni'.repeat(6);
+  const unbrokenAnswerToken = 'uzunkesintisizyanitmetni'.repeat(6);
   const questionText = `<script>window.__qnaXss = true;</script> Toplama islemi sorusu ${unbrokenToken}`;
+  const answerText = `Birler basamagindan baslayip onlugu elde ekleyebilirsin. <script>window.__qnaAnsXss = true;</script> ${unbrokenAnswerToken}`;
 
-  // 1. Student: empty state check on otherStudent first, then real flow on main student.
-  const otherCtx = await browser.newContext();
-  const otherPage = await otherCtx.newPage();
-  await watch(otherPage);
-  await login(otherPage, data.users.otherStudent);
-  await otherPage.goto('/ogrenci/soru-cevap');
-  await expect(otherPage.getByRole('heading', { level: 1, name: 'Soru-Cevap' })).toBeVisible();
-  await expect(otherPage.getByText('Henüz gönderdiğin bir soru yok.')).toBeVisible();
-  await assertClean(otherPage);
+  // Pre-check: Admin, Teacher, Moderator, and Expert are denied assignment routes; Expert starts fail-closed.
+  const adminCtx = await browser.newContext();
+  const adminPage = await adminCtx.newPage();
+  await login(adminPage, data.users.admin);
+  expect((await adminPage.request.get('/yonetim/bolum/soru-cevap')).status()).toBe(403);
+  expect((await adminPage.request.get('/yonetim/bolum/soru-cevap/uzman-atamalari')).status()).toBe(403);
+  expect((await adminPage.request.post('/yonetim/bolum/soru-cevap/uzman-atamalari', { form: { expert_id: '', subject_id: '' } })).status()).toBe(403);
+  await adminCtx.close();
 
-  const studentCtx = await browser.newContext();
-  const studentPage = await studentCtx.newPage();
-  installVideoAbort(studentPage);
-  await watch(studentPage);
-  await login(studentPage, data.users.student);
-  await studentPage.setViewportSize({ width: 1280, height: 900 });
-
-  // Navigate via student header -> Dersler -> Matematik -> Sayilar -> Toplama -> Bu konu hakkında soru sor.
-  await studentPage.locator('.student-header .site-nav').getByRole('link', { name: 'Soru-Cevap' }).click();
-  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap$/);
-  await studentPage.goto(data.paths.topic);
-  const askLink = studentPage.getByRole('link', { name: 'Bu konu hakkında soru sor' });
-  await expect(askLink).toBeVisible();
-  await askLink.click();
-  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap\/yeni\?ders=/);
-
-  // Check accessible form labels, keyboard focus, empty validation, and 390/1280 layout.
-  for (const vp of QNA_VIEWPORTS) {
-    await studentPage.setViewportSize(vp);
-    await assertLayout(studentPage);
-    await assertNoHorizontalOverflow(studentPage, '.sqna-page');
-  }
-  await studentPage.setViewportSize({ width: 1280, height: 900 });
-  const topicSelect = studentPage.getByLabel('Konu');
-  const textarea = studentPage.getByLabel('Sorun');
-  await expect(topicSelect).toBeVisible();
-  await expect(textarea).toBeVisible();
-  await textarea.focus();
-  await expect(textarea).toBeFocused();
-  await studentPage.getByRole('button', { name: 'Soruyu gönder' }).click();
-  await expect(studentPage.locator('[role="alert"]')).toContainText('boş olamaz');
-  // Intentional 422 validation response is expected above; verify no unexpected notes and reset before clean check.
-  const studentNotes = (studentPage as Page & { __notes?: string[] }).__notes;
-  if (studentNotes) {
-    expect(studentNotes.every((n) => n.includes('status of 422'))).toBe(true);
-    studentNotes.length = 0;
-  }
-
-  // Submit real question with XSS payload + long unbroken word -> PRG redirect.
-  await textarea.fill(questionText);
-  await studentPage.getByRole('button', { name: 'Soruyu gönder' }).click();
-  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap\/[0-9a-f-]+$/);
-  const questionDetailUrl = studentPage.url();
-  const questionId = questionDetailUrl.split('/').pop() ?? '';
-
-  await expect(studentPage.locator('[data-testid="sqna-question-body"]')).toContainText('<script>window.__qnaXss = true;</script>');
-  await expect(studentPage.getByText('Yanıt bekliyor').first()).toBeVisible();
-  const xssExecuted = await studentPage.evaluate(() => Boolean((window as unknown as { __qnaXss?: boolean }).__qnaXss));
-  expect(xssExecuted).toBe(false);
-
-  // Measure 390 and 1280 px on student detail & list with screenshots.
-  for (const vp of QNA_VIEWPORTS) {
-    await studentPage.setViewportSize(vp);
-    await studentPage.goto(questionDetailUrl);
-    await assertLayout(studentPage);
-    await assertNoHorizontalOverflow(studentPage, '.sqna-page');
-    await shot(studentPage, info, 'qna-student', 'detay', vp.name);
-
-    await studentPage.goto('/ogrenci/soru-cevap');
-    await assertLayout(studentPage);
-    await assertNoHorizontalOverflow(studentPage, '.sqna-page');
-    await shot(studentPage, info, 'qna-student', 'liste', vp.name);
-  }
-  await assertClean(studentPage);
-
-  // Other student cannot open student's question detail (404) and does not see it in list.
-  const foreignRes = await otherPage.request.get(`/ogrenci/soru-cevap/${questionId}`);
-  expect(foreignRes.status()).toBe(404);
-  await otherPage.goto('/ogrenci/soru-cevap');
-  await expect(otherPage.getByText(unbrokenToken)).toHaveCount(0);
-  await otherCtx.close();
-  await studentCtx.close();
-
-  // 2. Unauthorized teacher & moderator denied 403 on workspace Q&A.
   for (const deniedEmail of [data.users.teacher, data.users.moderator]) {
     const ctx = await browser.newContext();
     const p = await ctx.newPage();
     await login(p, deniedEmail);
     expect((await p.request.get('/calisma-alani/soru-cevap')).status()).toBe(403);
-    expect((await p.request.get(`/calisma-alani/soru-cevap/${questionId}`)).status()).toBe(403);
-    expect((await p.request.post(`/calisma-alani/soru-cevap/${questionId}/yanitla`, { form: { answer_text: 'Yetkisiz' } })).status()).toBe(403);
+    expect((await p.request.get('/yonetim/bolum/soru-cevap/uzman-atamalari')).status()).toBe(403);
     await ctx.close();
   }
 
-  // 3. ExpertTeacher opens workspace Q&A: sees nav link, fail-closed empty queue, 403 on direct detail/POST.
   const expertCtx = await browser.newContext();
   const expertPage = await expertCtx.newPage();
   installVideoAbort(expertPage);
@@ -129,29 +64,11 @@ test('Q&A V1 student create/list/detail, fail-closed expert queue, and read-only
   await expertPage.setViewportSize({ width: 1280, height: 900 });
   await expertPage.locator('#panel-sidebar').getByRole('link', { name: 'Soru-Cevap' }).click();
   await expect(expertPage).toHaveURL(/\/calisma-alani\/soru-cevap$/);
-  await expect(expertPage.getByRole('heading', { level: 1, name: 'Soru-Cevap kuyruğu' })).toBeVisible();
   await expect(expertPage.getByText('Kapsamınızda görüntülenecek soru yok')).toBeVisible();
-  await expect(expertPage.getByText(unbrokenToken)).toHaveCount(0);
+  expect((await expertPage.request.get('/yonetim/bolum/soru-cevap/uzman-atamalari')).status()).toBe(403);
+  expect((await expertPage.request.post('/yonetim/bolum/soru-cevap/uzman-atamalari', { form: { expert_id: '', subject_id: '' } })).status()).toBe(403);
 
-  for (const vp of QNA_VIEWPORTS) {
-    await expertPage.setViewportSize(vp);
-    await expertPage.goto('/calisma-alani/soru-cevap');
-    await assertLayout(expertPage);
-    await assertNoHorizontalOverflow(expertPage, '.ws-qna-page');
-    await shot(expertPage, info, 'qna-expert', 'kuyruk', vp.name);
-  }
-  expect((await expertPage.request.get(`/calisma-alani/soru-cevap/${questionId}`)).status()).toBe(403);
-  await assertClean(expertPage);
-  await expertCtx.close();
-
-  // 4. ROLE_ADMIN denied on /yonetim/bolum/soru-cevap.
-  const adminCtx = await browser.newContext();
-  const adminPage = await adminCtx.newPage();
-  await login(adminPage, data.users.admin);
-  expect((await adminPage.request.get('/yonetim/bolum/soru-cevap')).status()).toBe(403);
-  await adminCtx.close();
-
-  // 5. SuperAdmin opens /yonetim/bolum/soru-cevap via Etkileşimli Eğitim card; sees status + context only.
+  // Step 1: SuperAdmin navigates via Etkileşimli Eğitim -> Soru-cevap -> Uzman ders atamaları, assigns Matematik to Deneme Uzman.
   const saCtx = await browser.newContext();
   const saPage = await saCtx.newPage();
   installVideoAbort(saPage);
@@ -165,18 +82,193 @@ test('Q&A V1 student create/list/detail, fail-closed expert queue, and read-only
   }
   await interactiveNav.getByRole('link', { name: 'Soru-cevap' }).click();
   await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap$/);
-  await expect(saPage.getByRole('heading', { level: 1, name: 'Soru-cevap' })).toBeVisible();
-  await expect(saPage.locator('.admin-qna-overview-page__table')).toContainText('1. sınıf · Matematik · Sayilar · Toplama');
-  await expect(saPage.locator('.admin-qna-overview-page__table')).toContainText('Yanıt bekliyor');
+  await saPage.getByRole('link', { name: 'Uzman ders atamaları' }).click();
+  await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap\/uzman-atamalari$/);
+  await expect(saPage.getByRole('heading', { level: 1, name: 'Uzman ders atamaları' })).toBeVisible();
 
-  // Privacy guard: student email/name, question text, and write controls are never shown on admin summary.
-  const saHtml = await saPage.content();
-  expect(saHtml).not.toContain(data.users.student);
-  expect(saHtml).not.toContain('Deneme Ogrenci');
-  expect(saHtml).not.toContain(unbrokenToken);
-  expect(saHtml).not.toContain('__qnaXss');
-  await expect(saPage.locator('textarea')).toHaveCount(0);
+  // Empty assignment validation (422).
+  await saPage.getByRole('button', { name: 'Atamayı kaydet' }).click();
+  await expect(saPage.locator('[role="alert"]')).toContainText('Lütfen geçerli bir uzman öğretmen ve platform dersi seçin.');
+  clearExpectedStatusNotes(saPage, 422);
 
+  // Select Matematik-mapped subject & Deneme Uzman via real UI form.
+  await saPage.getByLabel('Uzman öğretmen').selectOption({ label: `Deneme Uzman (${data.users.expert})` });
+  await saPage.getByLabel('Platform dersi').selectOption({ label: 'Tarayici dersi — Matematik (1. sınıf)' });
+  await saPage.getByRole('button', { name: 'Atamayı kaydet' }).click();
+  await expect(saPage.getByText('Uzman ders ataması kaydedildi.')).toBeVisible();
+  await expect(saPage.locator('[data-qna-assignment-row]')).toHaveCount(1);
+  await expect(saPage.locator('.admin-qna-assignments-page__table')).toContainText(data.users.expert);
+  await expect(saPage.locator('.admin-qna-assignments-page__table')).toContainText('Matematik');
+
+  // Duplicate assign submit does not multiply active rows.
+  await saPage.getByLabel('Uzman öğretmen').selectOption({ label: `Deneme Uzman (${data.users.expert})` });
+  await saPage.getByLabel('Platform dersi').selectOption({ label: 'Tarayici dersi — Matematik (1. sınıf)' });
+  await saPage.getByRole('button', { name: 'Atamayı kaydet' }).click();
+  await expect(saPage.getByText('Bu uzman seçilen platform dersine zaten atanmış.')).toBeVisible();
+  await expect(saPage.locator('[data-qna-assignment-row]')).toHaveCount(1);
+
+  // Assign second expert to Fen Bilimleri to prove cross-subject isolation in real browser too.
+  await saPage.getByLabel('Uzman öğretmen').selectOption({ label: `Deneme Digeruzman (${data.users.otherExpert})` });
+  await saPage.getByLabel('Platform dersi').selectOption({ label: 'Fen Bilimleri' });
+  await saPage.getByRole('button', { name: 'Atamayı kaydet' }).click();
+  await expect(saPage.getByText('Uzman ders ataması kaydedildi.')).toBeVisible();
+  await expect(saPage.locator('[data-qna-assignment-row]')).toHaveCount(2);
+
+  for (const vp of QNA_VIEWPORTS) {
+    await saPage.setViewportSize(vp);
+    await saPage.goto('/yonetim/bolum/soru-cevap/uzman-atamalari');
+    await assertLayout(saPage);
+    await assertNoHorizontalOverflow(saPage, '.admin-qna-assignments-page');
+    await shot(saPage, info, 'qna-admin', 'atamalar', vp.name);
+  }
+  await saPage.setViewportSize({ width: 1280, height: 900 });
+
+  // Step 2: Student navigates to published Matematik topic and submits Question 1 (+ Question 2 for stale-form revoke test).
+  const otherCtx = await browser.newContext();
+  const otherPage = await otherCtx.newPage();
+  await watch(otherPage);
+  await login(otherPage, data.users.otherStudent);
+  await otherPage.goto('/ogrenci/soru-cevap');
+  await expect(otherPage.getByText('Henüz gönderdiğin bir soru yok.')).toBeVisible();
+
+  const studentCtx = await browser.newContext();
+  const studentPage = await studentCtx.newPage();
+  installVideoAbort(studentPage);
+  await watch(studentPage);
+  await login(studentPage, data.users.student);
+  await studentPage.setViewportSize({ width: 1280, height: 900 });
+
+  await studentPage.locator('.student-header .site-nav').getByRole('link', { name: 'Soru-Cevap' }).click();
+  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap$/);
+  await studentPage.goto(data.paths.topic);
+  await studentPage.getByRole('link', { name: 'Bu konu hakkında soru sor' }).click();
+  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap\/yeni\?ders=/);
+
+  for (const vp of QNA_VIEWPORTS) {
+    await studentPage.setViewportSize(vp);
+    await assertLayout(studentPage);
+    await assertNoHorizontalOverflow(studentPage, '.sqna-page');
+  }
+  await studentPage.setViewportSize({ width: 1280, height: 900 });
+
+  const textarea = studentPage.getByLabel('Sorun');
+  await textarea.focus();
+  await expect(textarea).toBeFocused();
+  await studentPage.getByRole('button', { name: 'Soruyu gönder' }).click();
+  await expect(studentPage.locator('[role="alert"]')).toContainText('boş olamaz');
+  clearExpectedStatusNotes(studentPage, 422);
+
+  await textarea.fill(questionText);
+  await studentPage.getByRole('button', { name: 'Soruyu gönder' }).click();
+  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap\/[0-9a-f-]+$/);
+  const questionDetailUrl = studentPage.url();
+  const questionId = questionDetailUrl.split('/').pop() ?? '';
+
+  await expect(studentPage.locator('[data-testid="sqna-question-body"]')).toContainText('<script>window.__qnaXss = true;</script>');
+  await expect(studentPage.getByText('Yanıt bekliyor').first()).toBeVisible();
+  expect(await studentPage.evaluate(() => Boolean((window as unknown as { __qnaXss?: boolean }).__qnaXss))).toBe(false);
+
+  // Submit 2nd question on same Matematik topic so we can keep an open pre-revoke form for Step 5.
+  await studentPage.goto(data.paths.topic);
+  await studentPage.getByRole('link', { name: 'Bu konu hakkında soru sor' }).click();
+  await studentPage.getByLabel('Sorun').fill('Eldeli toplama ornegi icin ikinci bekleyen soru');
+  await studentPage.getByRole('button', { name: 'Soruyu gönder' }).click();
+  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap\/[0-9a-f-]+$/);
+  const secondQuestionId = studentPage.url().split('/').pop() ?? '';
+  expect(secondQuestionId).not.toBe(questionId);
+
+  // Student isolation checks.
+  expect((await otherPage.request.get(`/ogrenci/soru-cevap/${questionId}`)).status()).toBe(404);
+  await otherPage.goto('/ogrenci/soru-cevap');
+  await expect(otherPage.getByText('Toplama islemi sorusu')).toHaveCount(0);
+  await assertClean(otherPage);
+  await otherCtx.close();
+
+  // Cross-subject expert (Fen Bilimleri) stays denied on Matematik questions.
+  const otherExpertCtx = await browser.newContext();
+  const otherExpertPage = await otherExpertCtx.newPage();
+  await watch(otherExpertPage);
+  await login(otherExpertPage, data.users.otherExpert);
+  await otherExpertPage.goto('/calisma-alani/soru-cevap');
+  await expect(otherExpertPage.getByText('Bekleyen soru yok')).toBeVisible();
+  await expect(otherExpertPage.getByText('Toplama islemi sorusu')).toHaveCount(0);
+  expect((await otherExpertPage.request.get(`/calisma-alani/soru-cevap/${questionId}`)).status()).toBe(403);
+  expect((await otherExpertPage.request.post(`/calisma-alani/soru-cevap/${questionId}/yanitla`, { form: { answer_text: 'Yetkisiz ders' } })).status()).toBe(403);
+  await assertClean(otherExpertPage);
+  await otherExpertCtx.close();
+
+  // Step 3: Assigned Expert opens queue, checks 390/1280 layout, opens Question 1 & submits answer.
+  // Also opens staleExpertPage on Question 2 BEFORE revocation to keep a pre-rendered HTML form ready for Step 5.
+  const staleExpertPage = await expertCtx.newPage();
+  installVideoAbort(staleExpertPage);
+  await watch(staleExpertPage);
+  await staleExpertPage.goto(`/calisma-alani/soru-cevap/${secondQuestionId}`);
+  await expect(staleExpertPage.getByLabel('Yanıt metni')).toBeVisible();
+
+  for (const vp of QNA_VIEWPORTS) {
+    await expertPage.setViewportSize(vp);
+    await expertPage.goto('/calisma-alani/soru-cevap');
+    await assertLayout(expertPage);
+    await assertNoHorizontalOverflow(expertPage, '.ws-qna-page');
+    await shot(expertPage, info, 'qna-expert', 'kuyruk', vp.name);
+  }
+  await expertPage.setViewportSize({ width: 1280, height: 900 });
+  await expect(expertPage.getByText('Tarayici dersi')).toBeVisible();
+  await expect(expertPage.getByText('Yanıt bekliyor (2)')).toBeVisible();
+  await expect(expertPage.getByText('Toplama islemi sorusu')).toBeVisible();
+
+  const q1Card = expertPage.locator('.ws-qna-card', { hasText: 'Toplama islemi sorusu' });
+  await q1Card.getByRole('link', { name: 'Soruyu aç ve yanıtla' }).click();
+  await expect(expertPage).toHaveURL(new RegExp(`/calisma-alani/soru-cevap/${questionId}$`));
+  await expect(expertPage.getByText(unbrokenToken)).toBeVisible();
+
+  for (const vp of QNA_VIEWPORTS) {
+    await expertPage.setViewportSize(vp);
+    await assertLayout(expertPage);
+    await assertNoHorizontalOverflow(expertPage, '.ws-qna-page');
+    await shot(expertPage, info, 'qna-expert', 'yanitla', vp.name);
+  }
+  await expertPage.setViewportSize({ width: 1280, height: 900 });
+
+  // Empty answer validation (422) then real answer submission.
+  const answerInput = expertPage.getByLabel('Yanıt metni');
+  await answerInput.focus();
+  await expect(answerInput).toBeFocused();
+  await expertPage.getByRole('button', { name: 'Yanıtı gönder' }).click();
+  await expect(expertPage.locator('[role="alert"]')).toContainText('boş olamaz');
+  clearExpectedStatusNotes(expertPage, 422);
+
+  await answerInput.fill(answerText);
+  await expertPage.getByRole('button', { name: 'Yanıtı gönder' }).click();
+  await expect(expertPage).toHaveURL(new RegExp(`/calisma-alani/soru-cevap/${questionId}$`));
+  await expect(expertPage.getByText('Yanıtlandı').first()).toBeVisible();
+  await expect(expertPage.getByText('Birler basamagindan baslayip onlugu elde ekleyebilirsin.')).toBeVisible();
+  await expect(expertPage.locator('form.ws-qna-form')).toHaveCount(0);
+
+  await expertPage.goto('/calisma-alani/soru-cevap?durum=yanitlanan');
+  await expect(expertPage.getByText('Yanıtlandı (1)')).toBeVisible();
+  await expect(expertPage.getByText('Toplama islemi sorusu')).toBeVisible();
+
+  // Step 4: Student reloads same question detail -> sees Yanıtlandı + expert answer, 390/1280 screenshots clean.
+  for (const vp of QNA_VIEWPORTS) {
+    await studentPage.setViewportSize(vp);
+    await studentPage.goto(questionDetailUrl);
+    await assertLayout(studentPage);
+    await assertNoHorizontalOverflow(studentPage, '.sqna-page');
+    await shot(studentPage, info, 'qna-student', 'detay', vp.name);
+
+    await studentPage.goto('/ogrenci/soru-cevap');
+    await assertLayout(studentPage);
+    await assertNoHorizontalOverflow(studentPage, '.sqna-page');
+    await shot(studentPage, info, 'qna-student', 'liste', vp.name);
+  }
+  await studentPage.goto(questionDetailUrl);
+  await expect(studentPage.getByText('Yanıtlandı').first()).toBeVisible();
+  await expect(studentPage.getByText('Birler basamagindan baslayip onlugu elde ekleyebilirsin.')).toBeVisible();
+  await expect(studentPage.getByText('<script>window.__qnaAnsXss = true;</script>')).toBeVisible();
+  expect(await studentPage.evaluate(() => Boolean((window as unknown as { __qnaAnsXss?: boolean }).__qnaAnsXss))).toBe(false);
+
+  // Admin summary shows updated counts without exposing student identity, question body, or answer text.
   for (const vp of QNA_VIEWPORTS) {
     await saPage.setViewportSize(vp);
     await saPage.goto('/yonetim/bolum/soru-cevap');
@@ -184,6 +276,49 @@ test('Q&A V1 student create/list/detail, fail-closed expert queue, and read-only
     await assertNoHorizontalOverflow(saPage, '.admin-qna-overview-page');
     await shot(saPage, info, 'qna-admin', 'ozet', vp.name);
   }
+  await saPage.setViewportSize({ width: 1280, height: 900 });
+  await expect(saPage.locator('[data-metric="answered"]')).toContainText('1');
+  const saHtml = await saPage.content();
+  expect(saHtml).not.toContain(data.users.student);
+  expect(saHtml).not.toContain('Deneme Ogrenci');
+  expect(saHtml).not.toContain('Toplama islemi sorusu');
+  expect(saHtml).not.toContain(unbrokenToken);
+  expect(saHtml).not.toContain('Birler basamagindan baslayip');
+  expect(saHtml).not.toContain(unbrokenAnswerToken);
+  await expect(saPage.locator('textarea')).toHaveCount(0);
+
+  // Step 5: SuperAdmin revokes Deneme Uzman's assignment; expert queue, direct detail, and stale form fail; student retains answer.
+  await saPage.goto('/yonetim/bolum/soru-cevap/uzman-atamalari');
+  const expertRow = saPage.locator('[data-qna-assignment-row]', { hasText: data.users.expert });
+  await expect(expertRow).toHaveCount(1);
+  await expertRow.getByRole('button', { name: 'Atamayı kaldır' }).click();
+  await expect(saPage.getByText('Uzman ders ataması kaldırıldı.')).toBeVisible();
+  await expect(saPage.locator('[data-qna-assignment-row]', { hasText: data.users.expert })).toHaveCount(0);
   await assertClean(saPage);
   await saCtx.close();
+
+  await expertPage.goto('/calisma-alani/soru-cevap');
+  await expect(expertPage.getByText('Kapsamınızda görüntülenecek soru yok')).toBeVisible();
+  await expect(expertPage.getByText('Toplama islemi sorusu')).toHaveCount(0);
+  expect((await expertPage.request.get(`/calisma-alani/soru-cevap/${questionId}`)).status()).toBe(403);
+  expect((await expertPage.request.get(`/calisma-alani/soru-cevap/${secondQuestionId}`)).status()).toBe(403);
+  await assertClean(expertPage);
+
+  // Submit the pre-rendered HTML form on staleExpertPage -> server rejects POST with 403.
+  await staleExpertPage.getByLabel('Yanıt metni').fill('Iptal sonrasi eski form yanit denemesi');
+  const [staleResp] = await Promise.all([
+    staleExpertPage.waitForResponse((res) => res.url().includes(`/calisma-alani/soru-cevap/${secondQuestionId}/yanitla`) && res.request().method() === 'POST'),
+    staleExpertPage.getByRole('button', { name: 'Yanıtı gönder' }).click(),
+  ]);
+  expect(staleResp.status()).toBe(403);
+  clearExpectedStatusNotes(staleExpertPage, 403);
+  await assertClean(staleExpertPage);
+  await expertCtx.close();
+
+  // Student's recorded answer and status stay preserved after revocation.
+  await studentPage.goto(questionDetailUrl);
+  await expect(studentPage.getByText('Yanıtlandı').first()).toBeVisible();
+  await expect(studentPage.getByText('Birler basamagindan baslayip onlugu elde ekleyebilirsin.')).toBeVisible();
+  await assertClean(studentPage);
+  await studentCtx.close();
 });

@@ -15,6 +15,9 @@
                 <h1 class="panel-greeting">Soru-cevap</h1>
                 <p>Platform soru-cevap akışının salt okunur durum özeti. Öğrenci kimliği, soru metni ve uzman yanıtı bu ekranda yer almaz; yönetimden yanıt verilmez.</p>
             </div>
+            {% if can_manage_expert_assignments|default(false) %}
+                <a class="btn btn--primary admin-qna-overview-page__cta" href="{{ path('app_admin_qna_expert_assignments') }}">Uzman ders atamaları</a>
+            {% endif %}
         </header>
 
         <section class="admin-section admin-qna-overview-page__summary" aria-labelledby="qna-summary-heading">

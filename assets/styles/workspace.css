@@ -1097,6 +1097,12 @@ body.is-workspace {
     max-width: 100%;
     overflow-x: clip;
 }
+.is-workspace .ws-qna-scope-notice {
+    margin-bottom: 1rem;
+}
+.is-workspace .ws-qna-scope-notice p {
+    margin: 0;
+}
 .is-workspace .ws-qna-wrap {
     min-width: 0;
     overflow-wrap: anywhere;

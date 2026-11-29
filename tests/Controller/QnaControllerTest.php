@@ -11,6 +11,7 @@ use App\Enum\GradeLevel;
 use App\Enum\LearningContentScope;
 use App\Enum\LearningContentType;
 use App\Enum\ResourceAccessClass;
+use App\Enum\SecurityAuditAction;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\LearningContent\Content\LearningContentDocument;
@@ -34,6 +35,7 @@ use App\Tests\Support\QuestionBankDbCleanup;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Uid\UuidV7;
 
 final class QnaControllerTest extends WebTestCase
 {
@@ -45,13 +47,14 @@ final class QnaControllerTest extends WebTestCase
             '/ogrenci/soru-cevap/yeni',
             '/calisma-alani/soru-cevap',
             '/yonetim/bolum/soru-cevap',
+            '/yonetim/bolum/soru-cevap/uzman-atamalari',
         ] as $path) {
             $client->request('GET', $path);
             self::assertResponseRedirects('/giris');
         }
     }
 
-    public function testStudentCreateValidationIsolationExpertFailClosedAndAdminReadonly(): void
+    public function testRealHttpEndToEndScopeAssignmentAnswerRevocationAndIsolation(): void
     {
         $seed = $this->seedWorld();
 
@@ -121,6 +124,19 @@ final class QnaControllerTest extends WebTestCase
         $detailPath = $studentClient->getRequest()->getPathInfo();
         $questionId = basename($detailPath);
 
+        // Ask a second pending question so we can test pre-rendered form submission after revocation.
+        $crawler2 = $studentClient->request('GET', '/ogrenci/soru-cevap/yeni?ders=matematik-qna&unite=sayilar-qna&konu=toplama-qna');
+        $token2 = (string) $crawler2->filter('input[name="_token"]')->attr('value');
+        $studentClient->request('POST', '/ogrenci/soru-cevap/yeni', [
+            '_token' => $token2,
+            'topic_key' => $seed['topicKey'],
+            'question_text' => 'Ikinci bekleyen toplama sorusu',
+        ]);
+        self::assertResponseStatusCodeSame(303);
+        $studentClient->followRedirect();
+        $secondDetailPath = $studentClient->getRequest()->getPathInfo();
+        $secondQuestionId = basename($secondDetailPath);
+
         $studentClient->request('GET', '/ogrenci/soru-cevap');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Toplama');
@@ -148,7 +164,7 @@ final class QnaControllerTest extends WebTestCase
             self::assertResponseStatusCodeSame(403);
         }
 
-        // 4. ExpertTeacher (even with self-edited profile) sees fail-closed empty queue and gets 403 on detail/POST.
+        // 4. ExpertTeacher BEFORE assignment (even with self-edited profile) sees fail-closed empty queue and 403 on detail/POST.
         $expertClient = $this->newClient();
         $this->login($expertClient, $seed['expertEmail']);
         $expertClient->request('GET', '/calisma-alani/soru-cevap');
@@ -163,15 +179,25 @@ final class QnaControllerTest extends WebTestCase
         $expertClient->request('POST', '/calisma-alani/soru-cevap/'.$questionId.'/yanitla', ['answer_text' => 'Yetkisiz yanit']);
         self::assertResponseStatusCodeSame(403);
 
-        // 5. Admin (ROLE_ADMIN) and Expert are denied /yonetim/bolum/soru-cevap (403).
-        foreach ([$seed['adminEmail'], $seed['expertEmail']] as $email) {
+        // 5. Admin (ROLE_ADMIN), Expert, Teacher are denied /yonetim/bolum/soru-cevap & assignment routes (403).
+        $fakeAssignmentId = (new UuidV7())->toRfc4122();
+        foreach ([$seed['adminEmail'], $seed['expertEmail'], $seed['teacherEmail']] as $email) {
             $denied = $this->newClient();
             $this->login($denied, $email);
             $denied->request('GET', '/yonetim/bolum/soru-cevap');
             self::assertResponseStatusCodeSame(403);
+            $denied->request('GET', '/yonetim/bolum/soru-cevap/uzman-atamalari');
+            self::assertResponseStatusCodeSame(403);
+            $denied->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari', [
+                'expert_id' => $seed['expertId'],
+                'subject_id' => $seed['subjectId'],
+            ]);
+            self::assertResponseStatusCodeSame(403);
+            $denied->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari/'.$fakeAssignmentId.'/kaldir');
+            self::assertResponseStatusCodeSame(403);
         }
 
-        // 6. SuperAdmin opens /yonetim/bolum/soru-cevap: read-only status + context, zero PII or question text.
+        // 6. SuperAdmin inspects /yonetim/bolum/soru-cevap (privacy bounds kept, CTA visible), then opens assignment screen.
         $saClient = $this->newClient();
         $this->login($saClient, $seed['saEmail']);
         $saClient->request('GET', '/yonetim');
@@ -179,14 +205,14 @@ final class QnaControllerTest extends WebTestCase
         $qnaLink = $saClient->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/soru-cevap"]');
         self::assertCount(1, $qnaLink);
         self::assertStringContainsString('Çalışıyor', $qnaLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $qnaLink->text());
 
         $saClient->request('GET', '/yonetim/bolum/soru-cevap');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Soru-cevap');
-        self::assertSelectorTextContains('[data-metric="total"]', '1');
-        self::assertSelectorTextContains('[data-metric="pending"]', '1');
+        self::assertSelectorExists('a[href="/yonetim/bolum/soru-cevap/uzman-atamalari"]');
+        self::assertSelectorTextContains('[data-metric="total"]', '2');
+        self::assertSelectorTextContains('[data-metric="pending"]', '2');
         self::assertSelectorTextContains('[data-metric="answered"]', '0');
         self::assertSelectorTextContains('.admin-qna-overview-page__table', '1. sınıf · Matematik · Sayılar · Toplama');
         self::assertSelectorTextContains('.admin-qna-overview-page__table', 'Yanıt bekliyor');
@@ -201,6 +227,185 @@ final class QnaControllerTest extends WebTestCase
         self::assertSelectorNotExists('.admin-qna-overview-page button');
         self::assertStringNotContainsString('Yanıtı gönder', $adminHtml);
         self::assertStringNotContainsString('/yanitla', $adminHtml);
+
+        $assignCrawler = $saClient->request('GET', '/yonetim/bolum/soru-cevap/uzman-atamalari');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertSelectorTextContains('h1', 'Uzman ders atamaları');
+        $assignToken = (string) $assignCrawler->filter('form.admin-qna-assign-form input[name="_token"]')->attr('value');
+
+        // Bad CSRF on assign -> 403 and zero rows inserted.
+        $saClient->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari', [
+            '_token' => 'kotu-csrf',
+            'expert_id' => $seed['expertId'],
+            'subject_id' => $seed['subjectId'],
+        ]);
+        self::assertResponseStatusCodeSame(403);
+        self::assertSame(0, $this->countActiveAssignments());
+
+        // Ineligible targets / inactive subject -> 422 and zero rows inserted.
+        foreach ([
+            [$seed['teacherId'], $seed['subjectId']],
+            [$seed['unverifiedExpertId'], $seed['subjectId']],
+            [$seed['inactiveExpertId'], $seed['subjectId']],
+            [$seed['expertId'], $seed['inactiveSubjectId']],
+        ] as [$badExpert, $badSubject]) {
+            $saClient->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari', [
+                '_token' => $assignToken,
+                'expert_id' => $badExpert,
+                'subject_id' => $badSubject,
+            ]);
+            self::assertResponseStatusCodeSame(422);
+        }
+        self::assertSame(0, $this->countActiveAssignments());
+
+        // SuperAdmin assigns Expert B to Fen Bilimleri (otherSubject) -> Matematik questions remain hidden from Expert B.
+        $saClient->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari', [
+            '_token' => $assignToken,
+            'expert_id' => $seed['otherExpertId'],
+            'subject_id' => $seed['otherSubjectId'],
+        ]);
+        self::assertResponseStatusCodeSame(303);
+
+        $otherExpertClient = $this->newClient();
+        $this->login($otherExpertClient, $seed['otherExpertEmail']);
+        $otherExpertClient->request('GET', '/calisma-alani/soru-cevap');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Bekleyen soru yok');
+        self::assertStringNotContainsString('uzunkelimesarmalama', (string) $otherExpertClient->getResponse()->getContent());
+        $otherExpertClient->request('GET', '/calisma-alani/soru-cevap/'.$questionId);
+        self::assertResponseStatusCodeSame(403);
+        $otherExpertClient->request('POST', '/calisma-alani/soru-cevap/'.$questionId.'/yanitla', ['answer_text' => 'Farkli ders']);
+        self::assertResponseStatusCodeSame(403);
+
+        // SuperAdmin assigns Expert A to Matematik via real form -> 303 PRG -> duplicate submit keeps 1 active row for Expert A.
+        $saClient->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari', [
+            '_token' => $assignToken,
+            'expert_id' => $seed['expertId'],
+            'subject_id' => $seed['subjectId'],
+        ]);
+        self::assertResponseStatusCodeSame(303);
+        $assignCrawler = $saClient->followRedirect();
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Uzman ders ataması kaydedildi.');
+        self::assertSelectorTextContains('.admin-qna-assignments-page__table', $seed['expertEmail']);
+        self::assertSelectorTextContains('.admin-qna-assignments-page__table', 'Matematik');
+
+        // Duplicate POST -> no second active row for Expert A + Matematik.
+        $saClient->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari', [
+            '_token' => $assignToken,
+            'expert_id' => $seed['expertId'],
+            'subject_id' => $seed['subjectId'],
+        ]);
+        self::assertResponseStatusCodeSame(303);
+        $assignCrawler = $saClient->followRedirect();
+        self::assertSame(2, $this->countActiveAssignments()); // Expert A + Matematik, Expert B + Fen Bilimleri
+
+        // Find the revoke form for Expert A's assignment.
+        $expertARevokeAction = '';
+        $expertARevokeToken = '';
+        foreach ($assignCrawler->filter('[data-qna-assignment-row]') as $rowNode) {
+            $rowText = $rowNode->textContent;
+            if (str_contains($rowText, $seed['expertEmail'])) {
+                $rowCrawler = new \Symfony\Component\DomCrawler\Crawler($rowNode);
+                $expertARevokeAction = (string) $rowCrawler->filter('form.admin-qna-revoke-form')->attr('action');
+                $expertARevokeToken = (string) $rowCrawler->filter('form.admin-qna-revoke-form input[name="_token"]')->attr('value');
+                break;
+            }
+        }
+        self::assertNotSame('', $expertARevokeAction);
+        self::assertNotSame('', $expertARevokeToken);
+
+        // 7. Expert A opens queue, answers q1 via real form, and opens q2 pre-rendered form before revocation.
+        $expertClient->request('GET', '/calisma-alani/soru-cevap');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Matematik');
+        self::assertSelectorTextContains('body', 'Yanıt bekliyor (2)');
+        self::assertSelectorTextContains('body', 'Toplama');
+
+        $q1DetailCrawler = $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$questionId);
+        self::assertResponseIsSuccessful();
+        $answerToken1 = (string) $q1DetailCrawler->filter('form.ws-qna-form input[name="_token"]')->attr('value');
+
+        $q2DetailCrawler = $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$secondQuestionId);
+        self::assertResponseIsSuccessful();
+        $staleAnswerToken2 = (string) $q2DetailCrawler->filter('form.ws-qna-form input[name="_token"]')->attr('value');
+
+        $expertAnswer = 'Birlikleri birler basamagindan baslayarak toplayip onlugu elde ekle. <script>alert("ans")</script>';
+        $expertClient->request('POST', '/calisma-alani/soru-cevap/'.$questionId.'/yanitla', [
+            '_token' => $answerToken1,
+            'answer_text' => $expertAnswer,
+        ]);
+        self::assertResponseStatusCodeSame(303);
+        $expertClient->followRedirect();
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Yanıtlandı');
+        self::assertSelectorNotExists('form.ws-qna-form');
+
+        // Second answer submit on q1 fails 409 without changing original answer.
+        $expertClient->request('POST', '/calisma-alani/soru-cevap/'.$questionId.'/yanitla', [
+            '_token' => $answerToken1,
+            'answer_text' => 'Ikinci ezme denemesi',
+        ]);
+        self::assertResponseStatusCodeSame(409);
+
+        // 8. Student opens q1 detail again -> sees Yanıtlandı + escaped expert answer.
+        $studentClient->request('GET', $detailPath);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Yanıtlandı');
+        $studentAnswerHtml = (string) $studentClient->getResponse()->getContent();
+        self::assertStringContainsString('Birlikleri birler basamagindan baslayarak toplayip onlugu elde ekle.', $studentAnswerHtml);
+        self::assertStringContainsString('&lt;script&gt;alert(&quot;ans&quot;)&lt;/script&gt;', $studentAnswerHtml);
+        self::assertStringNotContainsString('<script>alert("ans")', $studentAnswerHtml);
+
+        // 9. Bad CSRF on revoke -> 403; valid revoke -> 303 PRG, preserves questions & answers.
+        $saClient->request('POST', $expertARevokeAction, ['_token' => 'gecersiz-csrf']);
+        self::assertResponseStatusCodeSame(403);
+        self::assertSame(2, $this->countActiveAssignments());
+
+        $saClient->request('POST', $expertARevokeAction, ['_token' => $expertARevokeToken]);
+        self::assertResponseStatusCodeSame(303);
+        $saClient->followRedirect();
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Uzman ders ataması kaldırıldı.');
+        self::assertSame(1, $this->countActiveAssignments()); // Only Expert B remains
+
+        // 10. Revoked Expert A's subsequent requests fail closed: queue empty, detail 403, pre-rendered form POST 403.
+        $expertClient->request('GET', '/calisma-alani/soru-cevap');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Kapsamınızda görüntülenecek soru yok');
+        $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$questionId);
+        self::assertResponseStatusCodeSame(403);
+        $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$secondQuestionId);
+        self::assertResponseStatusCodeSame(403);
+        $expertClient->request('POST', '/calisma-alani/soru-cevap/'.$secondQuestionId.'/yanitla', [
+            '_token' => $staleAnswerToken2,
+            'answer_text' => 'Eski form ile iptal sonrasi yanit',
+        ]);
+        self::assertResponseStatusCodeSame(403);
+
+        // 11. Student still reads q1 recorded answer even after expert assignment was revoked.
+        $studentClient->request('GET', $detailPath);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Yanıtlandı');
+        self::assertSelectorTextContains('body', 'Birlikleri birler basamagindan baslayarak toplayip onlugu elde ekle.');
+
+        // 12. Assignment audit events never record email/question/answer/raw form payload.
+        $conn = $this->getConnection();
+        $auditRows = $conn->fetchFirstColumn(
+            'SELECT metadata FROM security_audit_events WHERE action IN (:a1, :a2)',
+            [
+                'a1' => SecurityAuditAction::QnaExpertSubjectAssigned->value,
+                'a2' => SecurityAuditAction::QnaExpertSubjectRevoked->value,
+            ],
+        );
+        self::assertGreaterThanOrEqual(2, \count($auditRows));
+        foreach ($auditRows as $metadataJson) {
+            self::assertIsString($metadataJson);
+            self::assertStringNotContainsString($seed['expertEmail'], $metadataJson);
+            self::assertStringNotContainsString('Birlikleri', $metadataJson);
+            self::assertStringNotContainsString('uzunkelimesarmalama', $metadataJson);
+        }
     }
 
     /**
@@ -208,10 +413,19 @@ final class QnaControllerTest extends WebTestCase
      *     saEmail: string,
      *     adminEmail: string,
      *     teacherEmail: string,
+     *     teacherId: string,
      *     moderatorEmail: string,
      *     expertEmail: string,
+     *     expertId: string,
+     *     otherExpertEmail: string,
+     *     otherExpertId: string,
+     *     unverifiedExpertId: string,
+     *     inactiveExpertId: string,
      *     studentEmail: string,
      *     otherStudentEmail: string,
+     *     subjectId: string,
+     *     otherSubjectId: string,
+     *     inactiveSubjectId: string,
      *     topicPath: string,
      *     topicKey: string
      * }
@@ -226,6 +440,9 @@ final class QnaControllerTest extends WebTestCase
         $teacher = $this->persistUser('qna-http-teacher@example.com', UserRole::Teacher, 'Normal', 'Ogretmen');
         $moderator = $this->persistUser('qna-http-mod@example.com', UserRole::Moderator, 'Mod', 'Kullanici');
         $expert = $this->persistUser('qna-http-expert@example.com', UserRole::ExpertTeacher, 'Uzman', 'Ogretmen');
+        $otherExpert = $this->persistUser('qna-http-expert-b@example.com', UserRole::ExpertTeacher, 'Diger', 'Uzman');
+        $unverifiedExpert = $this->persistUser('qna-http-expert-unver@example.com', UserRole::ExpertTeacher, 'Onaysiz', 'Uzman', verified: false);
+        $inactiveExpert = $this->persistUser('qna-http-expert-inact@example.com', UserRole::ExpertTeacher, 'Pasif', 'Uzman', active: false);
         $student = $this->persistUser('qna-http-student@example.com', UserRole::Student, 'OgrenciAd', 'Soyad');
         $other = $this->persistUser('qna-http-other@example.com', UserRole::Student, 'DigerAd', 'Soyad');
 
@@ -240,6 +457,9 @@ final class QnaControllerTest extends WebTestCase
         $subjects = static::getContainer()->get(SubjectManager::class);
         self::assertInstanceOf(SubjectManager::class, $subjects);
         $subject = $subjects->create($sa, 'qna_http_math', 'Matematik', 'seed');
+        $otherSubject = $subjects->create($sa, 'qna_http_fen', 'Fen Bilimleri', 'seed');
+        $inactiveSubject = $subjects->create($sa, 'qna_http_arch', 'Arsiv Ders', 'seed');
+        $subjects->archive($inactiveSubject, $sa, 'seed');
 
         // Expert claims Matematik via self-editable profile (must still stay fail-closed!).
         $profProfiles = static::getContainer()->get(TeacherProfessionalProfileManager::class);
@@ -307,23 +527,40 @@ final class QnaControllerTest extends WebTestCase
             'saEmail' => 'qna-http-sa@example.com',
             'adminEmail' => 'qna-http-admin@example.com',
             'teacherEmail' => 'qna-http-teacher@example.com',
+            'teacherId' => $teacher->getId()->toRfc4122(),
             'moderatorEmail' => 'qna-http-mod@example.com',
             'expertEmail' => 'qna-http-expert@example.com',
+            'expertId' => $expert->getId()->toRfc4122(),
+            'otherExpertEmail' => 'qna-http-expert-b@example.com',
+            'otherExpertId' => $otherExpert->getId()->toRfc4122(),
+            'unverifiedExpertId' => $unverifiedExpert->getId()->toRfc4122(),
+            'inactiveExpertId' => $inactiveExpert->getId()->toRfc4122(),
             'studentEmail' => 'qna-http-student@example.com',
             'otherStudentEmail' => 'qna-http-other@example.com',
+            'subjectId' => $subject->getId()->toRfc4122(),
+            'otherSubjectId' => $otherSubject->getId()->toRfc4122(),
+            'inactiveSubjectId' => $inactiveSubject->getId()->toRfc4122(),
             'topicPath' => '/ogrenci/dersler/matematik-qna/sayilar-qna/toplama-qna',
             'topicKey' => 'matematik-qna/sayilar-qna/toplama-qna',
         ];
     }
 
-    private function persistUser(string $email, UserRole $role, string $first, string $last): User
-    {
+    private function persistUser(
+        string $email,
+        UserRole $role,
+        string $first,
+        string $last,
+        bool $verified = true,
+        bool $active = true,
+    ): User {
         $factory = static::getContainer()->get(UserFactory::class);
         self::assertInstanceOf(UserFactory::class, $factory);
         $initial = $role->isPrivilegedBootstrapRole() ? UserRole::Teacher : $role;
         $user = $factory->createAndPersist($email, 'Guclu-Parola-123!', $first, $last, $initial);
-        $user->markEmailVerified(new \DateTimeImmutable('2026-01-01 00:00:00'));
-        $user->transitionTo(UserStatus::Active);
+        if ($verified) {
+            $user->markEmailVerified(new \DateTimeImmutable('2026-01-01 00:00:00'));
+            $user->transitionTo($active ? UserStatus::Active : UserStatus::Suspended);
+        }
         if ($initial !== $role) {
             $user->addGlobalRole($role);
         }
@@ -332,6 +569,21 @@ final class QnaControllerTest extends WebTestCase
         $users->save($user);
 
         return $user;
+    }
+
+    private function countActiveAssignments(): int
+    {
+        return (int) $this->getConnection()->fetchOne(
+            "SELECT COUNT(*) FROM qna_expert_subject_assignments WHERE status = 'active'",
+        );
+    }
+
+    private function getConnection(): \Doctrine\DBAL\Connection
+    {
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+
+        return $em->getConnection();
     }
 
     private function login(KernelBrowser $client, string $email): void
