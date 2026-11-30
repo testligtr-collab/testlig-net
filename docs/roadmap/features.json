@@ -1054,7 +1054,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/152",
         "https://github.com/testligtr-collab/testlig-net/pull/202",
         "https://github.com/testligtr-collab/testlig-net/pull/203",
-        "https://github.com/testligtr-collab/testlig-net/pull/204"
+        "https://github.com/testligtr-collab/testlig-net/pull/204",
+        "https://github.com/testligtr-collab/testlig-net/pull/249"
       ],
       "acceptance": "Yönetici haber/blog taslağı oluşturur ve başka bir yetkili yayımlar; ziyaretçi /blog üzerinden yalnızca yayındaki yazıları okur, taslak ve kaldırılanlar 404 döner, Haberler ile Blog birbirine karışmaz. Görsel yükleme ve production kabulü ayrı kanıt gerektirir.",
       "scope_decision": null
@@ -1070,7 +1071,9 @@
         "src/Controller/PublicCatalogController.php sitemap/robots mevcut",
         "2026-11-30: /sitemap.xml içine /blog ve yalnızca yayındaki /blog/{slug} girdileri eklendi; taslak ve yayından kaldırılan blog yazıları sitemap dışında kalır. SEO yönetim ekranı açık kalır."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/249"
+      ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
     },
@@ -1097,7 +1100,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/236",
         "https://github.com/testligtr-collab/testlig-net/pull/237",
         "https://github.com/testligtr-collab/testlig-net/pull/240",
-        "https://github.com/testligtr-collab/testlig-net/pull/248"
+        "https://github.com/testligtr-collab/testlig-net/pull/248",
+        "https://github.com/testligtr-collab/testlig-net/pull/249"
       ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet. Herkese açık menü dilimi: 390/1280 px Browser kanıtı (public-nav.spec.ts) PR HEAD üzerinde yeşil olmadan kabul sayılmaz; canlı kabul main merge, deploy ve production doğrulaması ister.",
       "scope_decision": null
@@ -1480,7 +1484,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/226",
         "https://github.com/testligtr-collab/testlig-net/pull/245",
         "https://github.com/testligtr-collab/testlig-net/pull/247",
-        "https://github.com/testligtr-collab/testlig-net/pull/248"
+        "https://github.com/testligtr-collab/testlig-net/pull/248",
+        "https://github.com/testligtr-collab/testlig-net/pull/249"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. X10 tamamlanmış sayılmaz.",
       "scope_decision": null
