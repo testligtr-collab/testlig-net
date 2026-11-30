@@ -70,7 +70,7 @@ final class PublicQnaControllerTest extends WebTestCase
         // Empty showcase renders clear Turkish empty state and strict no-store cache headers without setting cookies.
         $client->request('GET', '/soru-cevap');
         self::assertResponseIsSuccessful();
-        self::assertResponseHeaderSame('Cache-Control', 'no-cache, no-store, must-revalidate');
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('Pragma', 'no-cache');
         self::assertNull($client->getResponse()->headers->get('Set-Cookie'));
         self::assertSelectorTextContains('[data-testid="public-qna-empty"]', 'Henüz yayımlanmış soru-cevap yok.');
@@ -124,7 +124,7 @@ final class PublicQnaControllerTest extends WebTestCase
         // Detail page renders editorial copy + safely escaped plain text and zero private markers/UUIDs/metadata.
         $client->request('GET', '/soru-cevap/'.$seed['primarySlug']);
         self::assertResponseIsSuccessful();
-        self::assertResponseHeaderSame('Cache-Control', 'no-cache, no-store, must-revalidate');
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'CANARY_PUB_TITLE_11');
         self::assertSelectorTextContains('[data-testid="public-qna-question-text"]', 'CANARY_PUB_QUESTION_12');
         self::assertSelectorTextContains('[data-testid="public-qna-answer-text"]', 'CANARY_PUB_ANSWER_13');

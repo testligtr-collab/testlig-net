@@ -277,6 +277,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         $sa->followRedirect();
         self::assertSelectorTextContains('.admin-qna-moderation-dl a[href="/soru-cevap/carpma-isleminde-sira-onemi"]', '/soru-cevap/carpma-isleminde-sira-onemi');
 
+        $this->useClient($anon);
         $anon->request('GET', '/soru-cevap/carpma-isleminde-sira-onemi');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Güncellenmiş Çarpma Başlığı');
@@ -293,6 +294,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         ]);
         self::assertResponseStatusCodeSame(303);
 
+        $this->useClient($anon);
         $anon->request('GET', '/soru-cevap/carpma-isleminde-sira-onemi');
         self::assertResponseStatusCodeSame(404);
         $this->useClient($sa);
@@ -308,6 +310,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         ]);
         self::assertResponseStatusCodeSame(303);
 
+        $this->useClient($anon);
         $anon->request('GET', '/soru-cevap/carpma-isleminde-sira-onemi');
         self::assertResponseStatusCodeSame(404);
         $this->useClient($sa);
@@ -325,6 +328,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         $afterRepub = $sa->followRedirect();
         self::assertSelectorTextContains('[data-testid="pub-status-badge"]', 'Yayında');
 
+        $this->useClient($anon);
         $anon->request('GET', '/soru-cevap/carpma-isleminde-sira-onemi');
         self::assertResponseIsSuccessful();
         $this->useClient($sa);
@@ -337,6 +341,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         ]);
         self::assertResponseStatusCodeSame(303);
 
+        $this->useClient($anon);
         $anon->request('GET', '/soru-cevap/carpma-isleminde-sira-onemi');
         self::assertResponseStatusCodeSame(404);
     }
