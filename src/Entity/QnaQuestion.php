@@ -319,9 +319,9 @@ class QnaQuestion
     public function __debugInfo(): array
     {
         return [
-            'id' => isset($this->id) ? $this->id->toRfc4122() : null,
-            'status' => isset($this->status) ? $this->status->value : null,
-            'visibility' => isset($this->visibility) ? $this->visibility->value : null,
+            'id' => $this->id->toRfc4122(),
+            'status' => $this->status->value,
+            'visibility' => $this->visibility->value,
             'moderationVersion' => $this->moderationVersion,
         ];
     }

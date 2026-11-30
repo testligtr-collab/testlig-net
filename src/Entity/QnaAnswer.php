@@ -104,7 +104,7 @@ class QnaAnswer
     public function __debugInfo(): array
     {
         return [
-            'id' => isset($this->id) ? $this->id->toRfc4122() : null,
+            'id' => $this->id->toRfc4122(),
         ];
     }
 }
