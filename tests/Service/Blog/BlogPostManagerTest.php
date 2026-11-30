@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Tests\Service\Blog;
 
-use App\Entity\BlogCategory;
 use App\Entity\BlogPost;
 use App\Entity\SecurityAuditEvent;
 use App\Entity\User;
@@ -329,21 +328,27 @@ final class BlogPostManagerTest extends KernelTestCase
 
         $page1 = $this->posts->listPublicPage(1, 12, null);
         $page2 = $this->posts->listPublicPage(2, 12, null);
-        self::assertSame(14, $page1->total);
-        self::assertSame(2, $page1->lastPage);
-        self::assertCount(12, $page1->posts);
-        self::assertCount(2, $page2->posts);
+        self::assertSame(14, $page1['total']);
+        self::assertSame(2, $page1['lastPage']);
+        self::assertCount(12, $page1['posts']);
+        self::assertCount(2, $page2['posts']);
 
         // Clamped out-of-range page falls back safely to lastPage.
         $clamped = $this->posts->listPublicPage(99, 12, null);
-        self::assertSame(2, $clamped->page);
-        self::assertCount(2, $clamped->posts);
+        self::assertSame(2, $clamped['page']);
+        self::assertCount(2, $clamped['posts']);
 
         $catBPage = $this->posts->listPublicPage(1, 12, $catB);
-        self::assertSame(1, $catBPage->total);
-        self::assertCount(1, $catBPage->posts);
-        self::assertSame('Sayfalama Blog 14', $catBPage->posts[0]->getTitle());
+        self::assertSame(1, $catBPage['total']);
+        self::assertCount(1, $catBPage['posts']);
+        self::assertSame('Sayfalama Blog 14', $catBPage['posts'][0]->getTitle());
         self::assertCount(2, $this->categories->findWithPublishedPosts());
+
+        $adminCatA = $this->posts->listAdminPage(1, 10, BlogPostStatus::Published, $catA->getId());
+        self::assertSame(13, $adminCatA['totalAll']);
+        self::assertSame(13, $adminCatA['publishedCount']);
+        self::assertSame(13, $adminCatA['filteredTotal']);
+        self::assertCount(10, $adminCatA['posts']);
     }
 
     private function createUser(string $email, UserRole $role): User
@@ -375,7 +380,7 @@ final class BlogPostManagerTest extends KernelTestCase
                 }
             }
             if ($schema->tablesExist(['security_audit_events'])) {
-                $conn->executeStatement("DELETE FROM security_audit_events WHERE action LIKE 'blog.%'");
+                $conn->executeStatement("DELETE FROM security_audit_events WHERE action LIKE 'blog\\_%'");
             }
             if ($schema->tablesExist(['users'])) {
                 $conn->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'blog_mgr_%@example.com'");

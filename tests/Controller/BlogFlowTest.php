@@ -170,7 +170,8 @@ final class BlogFlowTest extends WebTestCase
 
         // Step 3: Author direct POST to publish own draft must return 403; second admin publishes.
         $author->request('GET', $adminShowPath);
-        self::assertSelectorExists('button[disabled]:contains("Yayımla")');
+        self::assertSelectorExists('[data-testid="blog-publish-form"] button[disabled]');
+        self::assertSelectorTextContains('[data-testid="blog-publish-form"] button[disabled]', 'Yayımla');
         $publishToken = $author->getCrawler()->filter('#blog-publish-token')->attr('value');
         self::assertIsString($publishToken);
         $author->request('POST', $adminShowPath.'/yayimla', [
@@ -251,6 +252,32 @@ final class BlogFlowTest extends WebTestCase
         self::assertSelectorTextContains('body', 'CANARY_BLOG_TITLE_11 Verimli Ders Planı');
         $publisher->request('GET', '/yonetim/blog?durum=gecersiz');
         self::assertResponseStatusCodeSame(404);
+
+        // Editing after unpublish keeps slug immutable; stale expected_version returns 409 without overwriting newer data.
+        $publisher->request('GET', $adminShowPath.'/duzenle');
+        self::assertResponseIsSuccessful();
+        $staleForm = $publisher->getCrawler()->selectButton('Değişiklikleri kaydet')->form();
+        $publisher->submit($publisher->getCrawler()->selectButton('Değişiklikleri kaydet')->form([
+            'title' => 'Güncellenmiş Başlık İlk Slug Korunur',
+            'summary' => 'Güncel kısa özet burada kaydedilir.',
+            'body' => 'Yayından kaldırılan yazı düzenlendikten sonra eski URL korunur.',
+            'category_id' => $categoryId,
+        ]));
+        self::assertResponseStatusCodeSame(303);
+        $publisher->followRedirect();
+        self::assertSelectorTextContains('h1', 'Güncellenmiş Başlık İlk Slug Korunur');
+        self::assertSelectorTextContains('.admin-blog-show-tech', '/blog/canary-blog-title-11-verimli-ders-plani');
+
+        $staleForm->setValues([
+            'title' => 'Eski Form Üzerine Yazmamalı',
+            'summary' => 'Eski form sürümü reddedilmelidir.',
+            'body' => 'Eski sürüm numarası 409 çatışma dönmelidir.',
+            'category_id' => $categoryId,
+        ]);
+        $publisher->submit($staleForm);
+        self::assertResponseStatusCodeSame(409);
+        $publisher->request('GET', $adminShowPath);
+        self::assertSelectorTextContains('h1', 'Güncellenmiş Başlık İlk Slug Korunur');
     }
 
     private function browser(): KernelBrowser
@@ -310,7 +337,7 @@ final class BlogFlowTest extends WebTestCase
                 }
             }
             if ($schema->tablesExist(['security_audit_events'])) {
-                $conn->executeStatement("DELETE FROM security_audit_events WHERE action LIKE 'blog.%'");
+                $conn->executeStatement("DELETE FROM security_audit_events WHERE action LIKE 'blog\\_%'");
             }
             if ($schema->tablesExist(['users'])) {
                 $conn->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'blog_flow_%@example.com'");

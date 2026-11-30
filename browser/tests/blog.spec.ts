@@ -189,6 +189,7 @@ test('M27-news Blog real 5-step editorial workflow, dual-admin SoD, News isolati
     await authorPage.goto('/yonetim/haberler');
     await authorPage.locator('#news-category-name').fill('Izolasyon Haber Kategorisi');
     await authorPage.getByRole('button', { name: 'Kategori ekle' }).click();
+    await authorPage.waitForURL('/yonetim/haberler');
     await authorPage.goto('/yonetim/haberler/yeni');
     await authorPage.locator('input[name="title"]').fill(isolatedNewsTitle);
     await authorPage.locator('input[name="summary"]').fill('Bu haber blog listesine hicbir zaman dusmemelidir.');
@@ -237,7 +238,7 @@ test('M27-news Blog real 5-step editorial workflow, dual-admin SoD, News isolati
   await authorPage.getByLabel('Yazı metni', { exact: true }).fill('Normal govde <script>alert(1)</script> icerdigi icin reddedilir.');
   authorWatcher.arm('/yonetim/blog', 'POST', 422);
   await authorPage.getByRole('button', { name: 'Taslağı kaydet' }).click();
-  await expect(authorPage.locator('[role="alert"]')).toContainText('HTML kullanılamaz');
+  await expect(authorPage.locator('[role="alert"]')).toContainText('HTML etiketi veya < > karakteri içeremez.');
 
   for (const vp of BLOG_VIEWPORTS) {
     await authorPage.setViewportSize(vp);
@@ -258,7 +259,7 @@ test('M27-news Blog real 5-step editorial workflow, dual-admin SoD, News isolati
   const adminDetailPath = new URL(authorPage.url()).pathname;
   const blogId = adminDetailPath.split('/').pop() ?? '';
   expect(blogId).toMatch(/^[0-9a-f-]+$/);
-  const slugText = (await authorPage.locator('code', { hasText: '/blog/' }).first().innerText()).trim();
+  const slugText = ((await authorPage.locator('code', { hasText: '/blog/' }).first().textContent()) ?? '').trim();
   expect(slugText).toMatch(/^\/blog\/[a-z0-9-]+$/);
 
   // Step 2: Author opens preview (/yonetim/blog/{id}/gorunum); anon cannot view list, direct slug (404), or preview (302).
