@@ -18,6 +18,7 @@ const NAV = [
 const SHELLS = [
   { path: '/', name: 'home', current: '/' },
   { path: '/dersler', name: 'dersler', current: '/dersler' },
+  { path: '/soru-cevap', name: 'soru-cevap', current: null },
   { path: '/haberler', name: 'haberler', current: '/haberler' },
   { path: '/giris', name: 'giris', current: null },
   { path: '/kayit', name: 'kayit', current: null },
@@ -218,8 +219,16 @@ test('homepage news preview links to /haberler and showcase cards are marked as 
     await expect(cards).toHaveCount(6);
     for (let index = 0; index < 6; index += 1) {
       const card = cards.nth(index);
-      await expect(card).toContainText('İçerikler hazırlanıyor');
-      await expect(card.locator('a, button, [role="button"]')).toHaveCount(0);
+      const cardId = await card.getAttribute('id');
+      if (cardId === 'soru-cevap') {
+        const link = card.locator('a.hp-vcard__action');
+        await expect(link).toHaveCount(1);
+        await expect(link).toHaveAttribute('href', '/soru-cevap');
+        await expect(link).toContainText('Soruları incele');
+      } else {
+        await expect(card).toContainText('İçerikler hazırlanıyor');
+        await expect(card.locator('a, button, [role="button"]')).toHaveCount(0);
+      }
     }
 
     await cards.first().scrollIntoViewIfNeeded();

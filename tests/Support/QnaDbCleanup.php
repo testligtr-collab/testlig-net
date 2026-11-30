@@ -16,6 +16,7 @@ final class QnaDbCleanup
     {
         $schema = $connection->createSchemaManager();
         foreach ([
+            'qna_public_publications',
             'qna_answers',
             'qna_questions',
             'qna_expert_subject_active_guards',
@@ -32,6 +33,7 @@ final class QnaDbCleanup
     {
         $schema = $connection->createSchemaManager();
         foreach ([
+            'qna_public_publications',
             'qna_answers',
             'qna_questions',
             'qna_expert_subject_active_guards',

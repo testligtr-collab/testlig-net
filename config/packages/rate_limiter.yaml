@@ -201,6 +201,10 @@ framework:
             policy: 'sliding_window'
             limit: 60
             interval: '15 minutes'
+        admin_qna_publication_write:
+            policy: 'sliding_window'
+            limit: 60
+            interval: '15 minutes'
 
 when@test:
     framework:
@@ -360,6 +364,10 @@ when@test:
                 limit: 60
                 interval: '1 minute'
             admin_qna_moderation_unhide:
+                policy: 'fixed_window'
+                limit: 60
+                interval: '1 minute'
+            admin_qna_publication_write:
                 policy: 'fixed_window'
                 limit: 60
                 interval: '1 minute'

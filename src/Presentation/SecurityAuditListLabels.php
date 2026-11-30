@@ -249,6 +249,10 @@ final class SecurityAuditListLabels
         'qna_expert_subject_revoked' => 'Soru-cevap uzman ders ataması kaldırıldı',
         'qna_question_hidden' => 'Soru-cevap sorusu moderasyonla gizlendi',
         'qna_question_unhidden' => 'Soru-cevap sorusu moderasyondan geri açıldı',
+        'qna_public_publication_created' => 'Soru-cevap vitrin taslağı oluşturuldu',
+        'qna_public_publication_updated' => 'Soru-cevap vitrin metinleri güncellendi',
+        'qna_public_publication_published' => 'Soru-cevap vitrin kaydı yayımlandı',
+        'qna_public_publication_unpublished' => 'Soru-cevap vitrin kaydı yayından kaldırıldı',
     ];
 
     /**

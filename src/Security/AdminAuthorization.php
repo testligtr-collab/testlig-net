@@ -250,9 +250,21 @@ final class AdminAuthorization
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
     }
 
+    public function canManageQnaPublications(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
     public function assertCanManageQnaModeration(User $actor): void
     {
         if (!$this->canManageQnaModeration($actor)) {
+            throw CommerceException::unauthorized();
+        }
+    }
+
+    public function assertCanManageQnaPublications(User $actor): void
+    {
+        if (!$this->canManageQnaPublications($actor)) {
             throw CommerceException::unauthorized();
         }
     }
