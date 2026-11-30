@@ -198,8 +198,8 @@ class BlogPostRepository extends ServiceEntityRepository
             ->setParameter('status', BlogPostStatus::Published);
 
         if ($category instanceof BlogCategory) {
-            $countQb->andWhere('p.category = :category')
-                ->setParameter('category', $category);
+            $countQb->andWhere('IDENTITY(p.category) = :categoryId')
+                ->setParameter('categoryId', $category->getId(), 'uuid');
         }
 
         $total = (int) $countQb->getQuery()
@@ -220,8 +220,8 @@ class BlogPostRepository extends ServiceEntityRepository
             ->setMaxResults($normalizedSize);
 
         if ($category instanceof BlogCategory) {
-            $listQb->andWhere('p.category = :category')
-                ->setParameter('category', $category);
+            $listQb->andWhere('IDENTITY(p.category) = :categoryId')
+                ->setParameter('categoryId', $category->getId(), 'uuid');
         }
 
         /** @var list<BlogPost> $posts */

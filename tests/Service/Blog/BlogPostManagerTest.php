@@ -212,6 +212,8 @@ final class BlogPostManagerTest extends KernelTestCase
         }
 
         // Suspended admin cannot mutate.
+        $suspended = $this->em->find(User::class, $suspended->getId());
+        self::assertInstanceOf(User::class, $suspended);
         $suspended->transitionTo(UserStatus::Suspended);
         $this->em->flush();
         try {

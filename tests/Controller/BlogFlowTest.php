@@ -145,6 +145,7 @@ final class BlogFlowTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
 
         // Cross-type: submitting a NewsCategory UUID to Blog create form must return 422.
+        self::getClient($author);
         $author->request('GET', '/yonetim/blog/yeni');
         $createToken = $author->getCrawler()->filter('input[name="create_token"]')->attr('value');
         $csrfToken = $author->getCrawler()->filter('input[name="_token"]')->attr('value');
@@ -190,6 +191,7 @@ final class BlogFlowTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="blog-status-badge"]', 'Yayında');
 
         // Step 4: Visitor accesses / -> Blog -> /blog -> /blog/{slug}; isolated from /haberler and #haberler.
+        self::getClient($anon);
         $anon->request('GET', '/');
         self::assertStringNotContainsString('CANARY_BLOG_TITLE_11', (string) $anon->getResponse()->getContent());
         self::assertSelectorTextContains('#haberler', 'CANARY_NEWS_ISOLATED_TITLE_77');
@@ -228,11 +230,13 @@ final class BlogFlowTest extends WebTestCase
         self::assertStringContainsString('/blog/canary-blog-title-11-verimli-ders-plani', (string) $anon->getResponse()->getContent());
 
         // Step 5: Unpublish removes post from /blog, /blog/{slug} -> 404, /sitemap.xml excludes it.
+        self::getClient($publisher);
         $publisher->submit($publisher->getCrawler()->selectButton('Yayından kaldır')->form());
         self::assertResponseStatusCodeSame(303);
         $publisher->followRedirect();
         self::assertSelectorTextContains('[data-testid="blog-status-badge"]', 'Yayından kaldırıldı');
 
+        self::getClient($anon);
         $anon->request('GET', '/blog');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -247,6 +251,7 @@ final class BlogFlowTest extends WebTestCase
         self::assertStringNotContainsString('/blog/canary-blog-title-11-verimli-ders-plani', (string) $anon->getResponse()->getContent());
 
         // Admin filter by status + category finds the unpublished record cleanly.
+        self::getClient($publisher);
         $publisher->request('GET', '/yonetim/blog?durum=yayindan-kaldirildi&kategori='.$categoryId);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'CANARY_BLOG_TITLE_11 Verimli Ders Planı');

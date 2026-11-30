@@ -291,6 +291,10 @@ final class BlogPostManager
     }
 
     /**
+     * Transaction helper that does not close the EntityManager on domain/conflict failure
+     * (unlike {@see EntityManagerInterface::wrapInTransaction}), so callers can safely
+     * re-read fresh DB state for 409/422 rendering or run subsequent operations.
+     *
      * @template T
      *
      * @param \Closure(): T $work
@@ -299,12 +303,40 @@ final class BlogPostManager
      */
     private function transactional(\Closure $work): mixed
     {
+        $connection = $this->entityManager->getConnection();
+        $connection->beginTransaction();
+
         try {
-            return $this->entityManager->wrapInTransaction($work);
+            $result = $work();
+            $this->entityManager->flush();
+            $connection->commit();
+
+            return $result;
         } catch (BlogPostException $e) {
+            if ($connection->isTransactionActive()) {
+                $connection->rollBack();
+            }
+            if ($this->entityManager->isOpen()) {
+                $this->entityManager->clear();
+            }
+
             throw $e;
         } catch (UniqueConstraintViolationException|DeadlockException|LockWaitTimeoutException) {
+            if ($connection->isTransactionActive()) {
+                $connection->rollBack();
+            }
+            if ($this->entityManager->isOpen()) {
+                $this->entityManager->clear();
+            }
+
             throw BlogPostException::conflict();
+        } catch (\Throwable $e) {
+            if ($connection->isTransactionActive()) {
+                $connection->rollBack();
+            }
+            $this->entityManager->close();
+
+            throw $e;
         }
     }
 
