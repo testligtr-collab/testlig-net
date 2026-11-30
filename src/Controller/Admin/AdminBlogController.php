@@ -236,7 +236,7 @@ final class AdminBlogController extends AdminBaseController
             }
             if (\in_array($e->getReason(), [BlogFailureReason::InvalidInput, BlogFailureReason::NotFound], true)) {
                 return $this->renderForm(
-                    post: $post,
+                    post: $this->post($id),
                     title: $title,
                     summary: $summary,
                     body: $body,
