@@ -78,6 +78,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorNotExists('.admin-icon-btn');
         self::assertSelectorExists('a[href="/yonetim/haberler/yeni"]');
         self::assertCount(1, $client->getCrawler()->filter('a[href="/yonetim/haberler/yeni"]'));
+        self::assertSelectorExists('#panel-sidebar a[href="/yonetim/blog"]');
         /** @var AdminShellMetrics $metrics */
         $metrics = static::getContainer()->get(AdminShellMetrics::class);
         foreach ($metrics->forActor($admin) as $card) {

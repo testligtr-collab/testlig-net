@@ -167,6 +167,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
 
         $superAdmin = $this->account('browser-sa@example.test', 'Deneme', 'Ust', UserRole::SuperAdmin);
         $admin = $this->account('browser-admin@example.test', 'Deneme', 'Yonetici', UserRole::Admin);
+        $this->account('browser-admin-2@example.test', 'Deneme', 'YoneticiIki', UserRole::Admin);
         $teacher = $this->account('browser-teacher@example.test', 'Deneme', 'Ogretmen', UserRole::Teacher);
         $this->account('browser-moderator@example.test', 'Deneme', 'Moderator', UserRole::Moderator);
         $permissionModerator = $this->account(
@@ -999,6 +1000,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
             'users' => [
                 'superadmin' => 'browser-sa@example.test',
                 'admin' => 'browser-admin@example.test',
+                'secondAdmin' => 'browser-admin-2@example.test',
                 'teacher' => 'browser-teacher@example.test',
                 'moderator' => 'browser-moderator@example.test',
                 'curriculumModerator' => 'browser-curriculum-moderator@example.test',
@@ -1119,6 +1121,10 @@ final class PrepareBrowserAcceptanceCommand extends Command
                 'newsList' => '/yonetim/haberler',
                 'newsLongTitle' => 'Uzun haber basligi dar ekranda kartta ve masaustunde hucrede sarilir ve yatay tasmadan devam eder',
                 'newsLongCategory' => 'Uzun kategori adi satira sigmaz ve kartta veya tabloda kirilmadan sarilir',
+                'blogList' => '/yonetim/blog',
+                'blogPublic' => '/blog',
+                'blogLongTitle' => 'Uzun blog yazisi basligi dar ekranda kartta ve masaustunde hucrede sarilir ve yatay tasmadan devam eder',
+                'blogLongCategory' => 'Uzun blog kategori adi satira sigmaz ve kartta veya tabloda kirilmadan sarilir',
                 'paymentsList' => $paymentScreens['list'],
                 'paymentLongReference' => $paymentScreens['longReference'],
                 'paymentFailedReference' => $paymentScreens['failedReference'],

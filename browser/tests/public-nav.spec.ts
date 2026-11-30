@@ -213,7 +213,9 @@ test('homepage news preview links to /haberler and showcase cards are marked as 
     const news = page.locator('#haberler');
     await expect(news).toContainText('Haberler ve öğrenme rehberleri');
     await expect(news.getByRole('link', { name: /Tüm haberler/ })).toHaveAttribute('href', '/haberler');
+    await expect(news.getByRole('link', { name: /^Blog/ })).toHaveAttribute('href', '/blog');
     await expect(page.locator('footer').getByRole('link', { name: 'Haberler', exact: true })).toHaveAttribute('href', '/haberler');
+    await expect(page.locator('footer').getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute('href', '/blog');
 
     const cards = page.locator('#vitrin article.hp-vcard');
     await expect(cards).toHaveCount(6);

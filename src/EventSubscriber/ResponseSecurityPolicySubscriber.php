@@ -36,6 +36,8 @@ final class ResponseSecurityPolicySubscriber implements EventSubscriberInterface
         'app_public_catalog_unit',
         'app_public_qna_index',
         'app_public_qna_show',
+        'app_blog_index',
+        'app_blog_show',
     ];
 
     public function __construct(

@@ -250,6 +250,9 @@ final class SecurityAuditMetadataSanitizer
         'qna_public_publication_id',
         'old_visibility',
         'visibility',
+        // M27-news Blog (identifiers / status / version only; never post title/summary/body, author email, or form data).
+        'blog_post_id',
+        'blog_category_id',
     ];
 
     /**

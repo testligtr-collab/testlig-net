@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }} — Blog — Testlig{% endblock %}
+{% block meta_description %}{{ post.summary }}{% endblock %}
+{% block head_extra %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:title" content="{{ post.title }} — Blog — Testlig">
+    <meta property="og:description" content="{{ post.summary }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+{% endblock %}
+{% block body_class %}public-catalog{% endblock %}
+{% block flashes %}{% endblock %}
+{% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
+{% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
+
+{% block body %}
+    <div class="catalog-wrap public-blog-page">
+        <nav class="public-blog-breadcrumb" aria-label="Konum">
+            <a href="{{ path('app_home') }}">Ana Sayfa</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_blog_index') }}">Blog</a>
+            <span aria-hidden="true">/</span>
+            <span class="public-blog-wrap">{{ post.title }}</span>
+        </nav>
+
+        {% include 'blog/_article.html.twig' with {
+            post: post,
+            published_at_label: published_at_label
+        } only %}
+
+        <p class="public-blog-detail__back">
+            <a class="public-blog-back-link" href="{{ path('app_blog_index') }}">← Tüm blog yazılarına dön</a>
+        </p>
+
+        {% include 'public_catalog/_cta.html.twig' %}
+    </div>
+{% endblock %}

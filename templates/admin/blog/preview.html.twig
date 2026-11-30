@@ -1,0 +1,40 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% set status = admin_status(post.status.value) %}
+
+{% block title %}Yönetim önizlemesi — {{ post.title }} — Blog — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-blog-preview-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_blog') }}">Blog</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_blog_show', {id: post.id.toRfc4122}) }}">{{ post.title }}</a>
+            <span aria-hidden="true">/</span>
+            <span>Önizleme</span>
+        </nav>
+
+        <section class="admin-section admin-blog-preview-banner" aria-label="Önizleme durumu">
+            <div class="admin-blog-preview-banner__copy">
+                <span class="admin-status admin-status--{{ status.variant }}" data-testid="blog-preview-status-badge">
+                    <span class="admin-status__dot" aria-hidden="true"></span>
+                    <span>{{ status.label }}</span>
+                </span>
+                <p>Yönetim önizlemesi: Aşağıdaki alan ziyaretçinin <code>/blog/{{ post.slug }}</code> adresinde göreceği çıktıyı birebir gösterir. Bu sayfa anonim erişime kapalıdır.</p>
+            </div>
+            <div class="admin-blog-preview-banner__actions">
+                <a class="btn btn--ghost" href="{{ path('app_admin_blog_show', {id: post.id.toRfc4122}) }}">Yazıya dön</a>
+            </div>
+        </section>
+
+        <section class="admin-section admin-blog-preview-surface" aria-label="Ziyaretçi görünümü önizlemesi">
+            {% include 'blog/_article.html.twig' with {
+                post: post,
+                published_at_label: published_at_label,
+                preview_mode: true
+            } only %}
+        </section>
+    </div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% set is_edit = post is not null %}
+{% set page_title = is_edit ? 'Blog yazısını düzenle' : 'Yeni blog yazısı' %}
+{% set crumb_current = is_edit ? 'Düzenle' : 'Yeni' %}
+{% set form_action = is_edit
+    ? path('app_admin_blog_update', {id: post.id.toRfc4122})
+    : path('app_admin_blog_create') %}
+{% set token_id = is_edit ? 'blog_post_update_' ~ post.id.toRfc4122 : 'blog_post_create' %}
+{% set submit_label = is_edit ? 'Değişiklikleri kaydet' : 'Taslağı kaydet' %}
+{% set back_href = is_edit
+    ? path('app_admin_blog_show', {id: post.id.toRfc4122})
+    : path('app_admin_blog') %}
+{% set back_label = is_edit ? 'Yazıya dön' : 'Listeye dön' %}
+
+{% block title %}{{ page_title }} — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-blog-page admin-blog-form-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_blog') }}">Blog</a>
+            {% if is_edit %}
+                <span aria-hidden="true">/</span>
+                <a href="{{ path('app_admin_blog_show', {id: post.id.toRfc4122}) }}">{{ post.title }}</a>
+            {% endif %}
+            <span aria-hidden="true">/</span>
+            <span>{{ crumb_current }}</span>
+        </nav>
+
+        <header class="admin-user-head admin-blog-head">
+            <div>
+                <h1 class="panel-greeting">{{ page_title }}</h1>
+                <p>{% if is_edit %}Yazı alanlarını güncelleyin. URL adresi (/blog/{{ post.slug }}) sabit kalır.{% else %}Yazı taslak olarak kaydedilir; başka bir yetkili yayımlar.{% endif %}</p>
+            </div>
+            <a class="btn btn--ghost admin-blog-back" href="{{ back_href }}"><span aria-hidden="true">← </span>{{ back_label }}</a>
+        </header>
+
+        {% if error_message is defined and error_message is not null %}
+            <div class="admin-flash admin-flash--error" role="alert" tabindex="-1">{{ error_message }}</div>
+        {% endif %}
+
+        <div class="admin-blog-form-layout">
+            <section class="admin-blog-form-card" aria-labelledby="blog-form-fields-heading">
+                <h2 id="blog-form-fields-heading">Blog içeriği</h2>
+                <form class="admin-form admin-blog-post-form" method="post" action="{{ form_action }}" novalidate>
+                    <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+                    {% if is_edit %}
+                        <input type="hidden" name="expected_version" value="{{ post.version }}">
+                        <input type="hidden" name="expected_status" value="{{ post.status.value }}">
+                    {% else %}
+                        <input type="hidden" name="create_token" value="{{ create_token|default('') }}">
+                    {% endif %}
+
+                    <div class="admin-blog-field">
+                        <label for="blog-title">Başlık</label>
+                        <input id="blog-title" type="text" name="title" value="{{ title_value }}" required maxlength="{{ title_max }}" autocomplete="off" aria-describedby="blog-title-help">
+                        <p id="blog-title-help" class="admin-blog-field__help">{{ title_min }}–{{ title_max }} karakter. Düz metin.</p>
+                    </div>
+
+                    <div class="admin-blog-field">
+                        <label for="blog-summary">Kısa özet</label>
+                        <input id="blog-summary" type="text" name="summary" value="{{ summary_value }}" required maxlength="{{ summary_max }}" autocomplete="off" aria-describedby="blog-summary-help">
+                        <p id="blog-summary-help" class="admin-blog-field__help">{{ summary_min }}–{{ summary_max }} karakter. Liste ve kart özetlerinde görünür.</p>
+                    </div>
+
+                    <div class="admin-blog-field">
+                        <label for="blog-category">Kategori</label>
+                        <select id="blog-category" name="category_id" aria-describedby="blog-category-help">
+                            <option value=""{% if category_id == '' %} selected{% endif %}>Kategori yok</option>
+                            {% for category in categories %}
+                                <option value="{{ category.id.toRfc4122 }}"{% if category_id == category.id.toRfc4122 %} selected{% endif %}>{{ category.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <p id="blog-category-help" class="admin-blog-field__help">Yayımlamada blog kategorisi gerekir. Kategoriler ana Blog ekranından eklenir.</p>
+                    </div>
+
+                    <div class="admin-blog-field">
+                        <label for="blog-body">Yazı metni</label>
+                        <textarea id="blog-body" name="body" required maxlength="{{ body_max }}" rows="12" aria-describedby="blog-body-help">{{ body_value }}</textarea>
+                        <p id="blog-body-help" class="admin-blog-field__help">{{ body_min }}–{{ body_max }} karakter. Düz metin; HTML etiketleri kabul edilmez.</p>
+                    </div>
+
+                    <div class="admin-blog-form-actions">
+                        <button type="submit" class="btn admin-blog-primary">{{ submit_label }}</button>
+                        <a class="btn btn--ghost" href="{{ back_href }}">İptal</a>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="admin-blog-form-aside" aria-labelledby="blog-form-help-heading">
+                <h2 id="blog-form-help-heading">Yayın kuralları</h2>
+                <ul class="admin-blog-form-aside__list">
+                    <li><strong>Taslak olarak başlar</strong> Kaydetme işlemi yazıyı otomatik yayımlamaz.</li>
+                    <li><strong>Çift yetkili yayın</strong> Yazıyı oluşturan veya son düzenleyen yetkili kendi yazısını yayımlayamaz.</li>
+                    <li><strong>Sabit URL</strong> Başlık güncellense bile yazının <code>/blog/...</code> adresi değişmez.</li>
+                    <li><strong>Düz metin</strong> Başlık, kısa özet ve yazı metninde HTML etiketleri kabul edilmez.</li>
+                    {% if is_edit %}
+                        <li><strong>Mevcut durum</strong> {{ post.status.labelTr }}</li>
+                    {% endif %}
+                </ul>
+            </aside>
+        </div>
+    </div>
+{% endblock %}

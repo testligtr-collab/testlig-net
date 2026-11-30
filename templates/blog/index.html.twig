@@ -1,0 +1,96 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% if selected_category %}Blog: {{ selected_category.name }}{% else %}Blog{% endif %} — Testlig{% endblock %}
+{% block meta_description %}Testlig eğitim, öğrenme stratejileri ve rehberlik blog yazıları.{% endblock %}
+{% block head_extra %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:title" content="{% if selected_category %}Blog: {{ selected_category.name }}{% else %}Blog{% endif %} — Testlig">
+    <meta property="og:description" content="Testlig eğitim, öğrenme stratejileri ve rehberlik blog yazıları.">
+    <meta property="og:url" content="{{ canonical_url }}">
+{% endblock %}
+{% block body_class %}public-catalog{% endblock %}
+{% block flashes %}{% endblock %}
+{% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
+{% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
+
+{% block body %}
+    <div class="catalog-wrap public-blog-page">
+        <header class="public-blog-hero">
+            <span class="public-blog-eyebrow">TESTLİG BLOG</span>
+            <h1>Blog</h1>
+            <p class="catalog-lead public-blog-lead">Öğrenme alışkanlıkları, ders çalışma yöntemleri ve eğitim rehberleri üzerine yayımlanmış yazıları inceleyin.</p>
+        </header>
+
+        {% if categories is not empty %}
+            <nav class="public-blog-filters" aria-label="Blog kategorisi filtresi">
+                <a
+                    class="public-blog-filter-chip{{ active_category_slug == '' ? ' is-active' : '' }}"
+                    href="{{ path('app_blog_index') }}"
+                    {% if active_category_slug == '' %}aria-current="page"{% endif %}
+                >Tüm yazılar</a>
+                {% for category in categories %}
+                    <a
+                        class="public-blog-filter-chip{{ active_category_slug == category.slug ? ' is-active' : '' }}"
+                        href="{{ path('app_blog_index', {kategori: category.slug}) }}"
+                        {% if active_category_slug == category.slug %}aria-current="page"{% endif %}
+                    >{{ category.name }}</a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+
+        {% if page.posts is empty %}
+            <section class="public-blog-empty" role="status" data-testid="public-blog-empty">
+                <h2>{% if selected_category %}Bu kategoride henüz yayımlanmış blog yazısı yok.{% else %}Henüz yayımlanmış blog yazısı yok.{% endif %}</h2>
+                <p>Yeni yazılar yayımlandığında bu sayfada listelenecektir.</p>
+                {% if selected_category %}
+                    <p><a class="public-blog-back-link" href="{{ path('app_blog_index') }}">Tüm yazıları gör</a></p>
+                {% endif %}
+            </section>
+        {% else %}
+            <p class="public-blog-count" role="status">{{ page.total }} yayımlanmış yazı listeleniyor.</p>
+            <ul class="public-blog-grid" data-testid="public-blog-list">
+                {% for post in page.posts %}
+                    <li class="public-blog-grid__item">
+                        <article class="public-blog-card" data-testid="public-blog-card">
+                            <p class="public-blog-card__meta">
+                                {% if post.category %}
+                                    <span class="public-blog-tag">{{ post.category.name }}</span>
+                                {% endif %}
+                                {% if post.publishedAt %}
+                                    <span>{{ post.publishedAt|date('d.m.Y', 'Europe/Istanbul') }}</span>
+                                {% endif %}
+                            </p>
+                            <h2 class="public-blog-card__title">
+                                <a class="public-blog-card__link" href="{{ path('app_blog_show', {slug: post.slug}) }}">{{ post.title }}</a>
+                            </h2>
+                            <p class="public-blog-card__excerpt">{{ post.summary }}</p>
+                            <div class="public-blog-card__foot">
+                                <a class="public-blog-card__cta" href="{{ path('app_blog_show', {slug: post.slug}) }}">Yazıyı oku <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            {% if page.lastPage > 1 %}
+                <nav class="public-blog-pagination" aria-label="Blog sayfaları">
+                    {% if page.page > 1 %}
+                        <a class="public-blog-pagination__link" href="{{ path('app_blog_index', {
+                            sayfa: page.page - 1,
+                            kategori: active_category_slug != '' ? active_category_slug : null
+                        }) }}">Önceki</a>
+                    {% endif %}
+                    <span class="public-blog-pagination__status">Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                    {% if page.page < page.lastPage %}
+                        <a class="public-blog-pagination__link" href="{{ path('app_blog_index', {
+                            sayfa: page.page + 1,
+                            kategori: active_category_slug != '' ? active_category_slug : null
+                        }) }}">Sonraki</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        {% endif %}
+
+        {% include 'public_catalog/_cta.html.twig' %}
+    </div>
+{% endblock %}
