@@ -75,9 +75,11 @@ final class PublicQnaControllerTest extends WebTestCase
         self::assertNull($client->getResponse()->headers->get('Set-Cookie'));
         self::assertSelectorTextContains('[data-testid="public-qna-empty"]', 'Henüz yayımlanmış soru-cevap yok.');
 
-        // Non-existent slug -> controlled 404 with noindex.
+        // Non-existent slug -> controlled 404 with noindex and no-store cache headers.
         $client->request('GET', '/soru-cevap/olmayan-soru-kaydi');
         self::assertResponseStatusCodeSame(404);
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertResponseHeaderSame('Pragma', 'no-cache');
         self::assertStringContainsString('noindex', (string) $client->getResponse()->headers->get('X-Robots-Tag'));
     }
 
