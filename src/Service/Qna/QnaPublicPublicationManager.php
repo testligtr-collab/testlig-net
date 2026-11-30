@@ -432,8 +432,9 @@ final class QnaPublicPublicationManager
     private function lockQuestionAndPublication(Uuid $publicationId): ?array
     {
         $rawQuestionId = $this->entityManager->createQueryBuilder()
-            ->select('IDENTITY(p.question) AS qid')
+            ->select('q.id AS qid')
             ->from(QnaPublicPublication::class, 'p')
+            ->innerJoin('p.question', 'q')
             ->andWhere('p.id = :id')
             ->setParameter('id', $publicationId, 'uuid')
             ->setMaxResults(1)
@@ -444,6 +445,7 @@ final class QnaPublicPublicationManager
         $questionUuid = match (true) {
             $questionIdValue instanceof Uuid => $questionIdValue,
             \is_string($questionIdValue) && Uuid::isValid($questionIdValue) => Uuid::fromString($questionIdValue),
+            \is_string($questionIdValue) && 16 === \strlen($questionIdValue) => Uuid::fromBinary($questionIdValue),
             default => null,
         };
         if (null === $questionUuid) {

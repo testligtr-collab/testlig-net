@@ -395,6 +395,7 @@ final class AdminQnaPublicationQuery
     {
         return match (true) {
             $value instanceof Uuid => $value->toRfc4122(),
+            \is_string($value) && 16 === \strlen($value) => Uuid::fromBinary($value)->toRfc4122(),
             \is_string($value) => $value,
             default => '',
         };

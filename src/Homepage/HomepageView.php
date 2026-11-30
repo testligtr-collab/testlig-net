@@ -16,7 +16,7 @@ final class HomepageView
     /**
      * @param list<array{id: string, panelId: string, grade: int, label: string, color: string, selected: bool, subjectCount: int, unitCount: int, ready: bool}>                              $gradeBooks
      * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, actionLabel: string, actionHref: string|null, status?: string, note?: string}> $levelCards
-     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, label: string, actionLabel?: string, actionHref?: string|null}> $showcaseCards
+     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, label: string, actionLabel?: string, actionHref?: string|null}>                $showcaseCards
      * @param list<array{title: string, body: string, image: string, imageAlt: string, linkLabel: string, linkHref: string, imageCaption?: string}>                                           $learningPath
      * @param list<array{title: string, items: list<string>, image: string, imageAlt: string, variant: string}>                                                                               $audiences
      * @param list<string>                                                                                                                                                                    $heroBenefits
