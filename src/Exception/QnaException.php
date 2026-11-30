@@ -20,6 +20,12 @@ final class QnaException extends \RuntimeException
     public const REASON_CONFLICT = 'conflict';
     public const REASON_QUESTION_HIDDEN = 'question_hidden';
     public const REASON_INVALID_MODERATION_REASON = 'invalid_moderation_reason';
+    public const REASON_PUBLICATION_NOT_FOUND = 'publication_not_found';
+    public const REASON_PUBLICATION_ALREADY_EXISTS = 'publication_already_exists';
+    public const REASON_INVALID_PUBLICATION_INPUT = 'invalid_publication_input';
+    public const REASON_INVALID_PUBLICATION_TRANSITION = 'invalid_publication_transition';
+    public const REASON_SOURCE_NOT_ELIGIBLE = 'source_not_eligible';
+    public const REASON_PUBLICATION_CONFLICT = 'publication_conflict';
 
     private function __construct(
         string $message,
@@ -106,5 +112,35 @@ final class QnaException extends \RuntimeException
     public static function invalidModerationReason(string $message): self
     {
         return new self($message, self::REASON_INVALID_MODERATION_REASON);
+    }
+
+    public static function publicationNotFound(): self
+    {
+        return new self('Vitrin yayın kaydı bulunamadı.', self::REASON_PUBLICATION_NOT_FOUND);
+    }
+
+    public static function publicationAlreadyExists(): self
+    {
+        return new self('Bu kaynak soru için zaten bir vitrin yayın kaydı mevcut.', self::REASON_PUBLICATION_ALREADY_EXISTS);
+    }
+
+    public static function invalidPublicationInput(string $message): self
+    {
+        return new self($message, self::REASON_INVALID_PUBLICATION_INPUT);
+    }
+
+    public static function invalidPublicationTransition(): self
+    {
+        return new self('Yayın kaydı bu durumdan istenen duruma geçirilemez.', self::REASON_INVALID_PUBLICATION_TRANSITION);
+    }
+
+    public static function sourceNotEligible(string $message = 'Yalnız görünür, yanıtlanmış ve platform kapsamındaki sorular vitrine alınabilir.'): self
+    {
+        return new self($message, self::REASON_SOURCE_NOT_ELIGIBLE);
+    }
+
+    public static function publicationConflict(): self
+    {
+        return new self('Vitrin yayın kaydı siz formu açtıktan sonra güncellendi. Sayfa güncel durumla yenilendi; lütfen kontrol edip tekrar deneyin.', self::REASON_PUBLICATION_CONFLICT);
     }
 }

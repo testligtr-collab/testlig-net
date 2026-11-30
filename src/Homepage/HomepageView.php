@@ -16,7 +16,7 @@ final class HomepageView
     /**
      * @param list<array{id: string, panelId: string, grade: int, label: string, color: string, selected: bool, subjectCount: int, unitCount: int, ready: bool}>                              $gradeBooks
      * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, actionLabel: string, actionHref: string|null, status?: string, note?: string}> $levelCards
-     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, label: string}>                                                                $showcaseCards
+     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, label: string, actionLabel?: string, actionHref?: string|null}> $showcaseCards
      * @param list<array{title: string, body: string, image: string, imageAlt: string, linkLabel: string, linkHref: string, imageCaption?: string}>                                           $learningPath
      * @param list<array{title: string, items: list<string>, image: string, imageAlt: string, variant: string}>                                                                               $audiences
      * @param list<string>                                                                                                                                                                    $heroBenefits
@@ -122,6 +122,8 @@ final class HomepageView
                     'accent' => '#138e80',
                     'tint' => '#def6ed',
                     'label' => 'VİTRİN',
+                    'actionLabel' => 'Soruları incele',
+                    'actionHref' => '/soru-cevap',
                 ],
                 [
                     'id' => 'oyunlar',
@@ -205,7 +207,7 @@ final class HomepageView
             gradeSelectionNote: $anyReady
                 ? 'Yayımlanmış dersi olan sınıflar ders kataloğuna bağlanır; diğer sınıflar hazırlanıyor olarak görünür. Ders içeriği öğrenci hesabıyla açılır.'
                 : 'Henüz yayımlanmış ders yok. İçerikler hazır oldukça sınıflar ders kataloğuna bağlanacak.',
-            showcaseStatus: 'Bu alanlar vitrin gösterimidir; içerik servisleri henüz bağlı değildir.',
+            showcaseStatus: 'Soru-Cevap vitrini yayında; diğer alanlar vitrin gösterimidir ve içerik servisleri henüz bağlı değildir.',
             newsStatus: 'Hazırlanıyor',
             devicesRoadmapNote: 'iOS ve Android uygulamaları yol haritamızda.',
         );

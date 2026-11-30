@@ -144,6 +144,9 @@ final class AdminNavBuilder
             if ($this->adminAuthorization->canManageQnaModeration($actor)) {
                 $items[] = $this->item('qna_moderation', 'Moderasyon', 'app_admin_qna_moderation', $currentPath, '/yonetim/bolum/soru-cevap/moderasyon', false, 'questions');
             }
+            if ($this->adminAuthorization->canManageQnaPublications($actor)) {
+                $items[] = $this->item('qna_publications', 'Vitrin yayınları', 'app_admin_qna_publications', $currentPath, '/yonetim/bolum/soru-cevap/vitrin', false, 'questions');
+            }
             foreach (AdminSectionCatalog::all() as $section) {
                 $items[] = $this->plannedItem($section['id'], $section['label'], $section['key'], $currentPath);
             }
@@ -192,7 +195,7 @@ final class AdminNavBuilder
                 ['id' => 'campus', 'label' => 'Kurum ve Sınıf', 'ids' => ['institutions', 'branches', 'academic_years', 'classes', 'classrooms']],
                 ['id' => 'learning', 'label' => 'Eğitim', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'reports', 'teacher_profile']],
                 ['id' => 'media', 'label' => 'Medya', 'ids' => ['storage', 'documents', 'videos']],
-                ['id' => 'interactive', 'label' => 'Etkileşimli Eğitim', 'ids' => ['simulations', 'games', 'live_lessons', 'qna', 'qna_moderation', 'guidance', 'gamification']],
+                ['id' => 'interactive', 'label' => 'Etkileşimli Eğitim', 'ids' => ['simulations', 'games', 'live_lessons', 'qna', 'qna_moderation', 'qna_publications', 'guidance', 'gamification']],
                 ['id' => 'communication', 'label' => 'İletişim', 'ids' => ['messages', 'notifications', 'support']],
                 ['id' => 'site', 'label' => 'Site Yönetimi', 'ids' => ['news', 'pages', 'home_sections', 'menu_footer', 'seo', 'traffic_ads']],
                 ['id' => 'commerce', 'label' => 'Ticaret', 'ids' => ['packages', 'orders', 'coupons', 'payments', 'webhooks', 'reconciliations']],

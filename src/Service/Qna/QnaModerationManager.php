@@ -6,8 +6,10 @@ namespace App\Service\Qna;
 
 use App\Dto\QnaModerationResult;
 use App\Dto\SecurityAuditContext;
+use App\Entity\QnaPublicPublication;
 use App\Entity\QnaQuestion;
 use App\Entity\User;
+use App\Enum\QnaPublicPublicationStatus;
 use App\Enum\QnaQuestionVisibility;
 use App\Enum\SecurityAuditAction;
 use App\Enum\SecurityAuditActorType;
@@ -153,6 +155,17 @@ final class QnaModerationManager
                     return new QnaModerationResult(false, $question);
                 }
 
+                // Hiding a source immediately withdraws any linked published showcase entry
+                // inside the same transaction lock; unhiding never auto-republishes it.
+                $withdrawnPublication = null;
+                if (QnaQuestionVisibility::Hidden === $targetVisibility) {
+                    $publication = $this->lockPublicationByQuestion($questionId);
+                    if ($publication instanceof QnaPublicPublication && QnaPublicPublicationStatus::Published === $publication->getStatus()) {
+                        $publication->unpublish($freshActor, $now);
+                        $withdrawnPublication = $publication;
+                    }
+                }
+
                 $this->entityManager->flush();
 
                 $questionIdStr = $question->getId()->toRfc4122();
@@ -177,6 +190,31 @@ final class QnaModerationManager
                     correlationId: Uuid::v7()->toRfc4122(),
                     captureRequestHashes: false,
                 ), false);
+
+                if ($withdrawnPublication instanceof QnaPublicPublication) {
+                    $pubIdStr = $withdrawnPublication->getId()->toRfc4122();
+                    $this->auditRecorder->record(new SecurityAuditContext(
+                        action: SecurityAuditAction::QnaPublicPublicationUnpublished,
+                        actorType: SecurityAuditActorType::User,
+                        outcome: SecurityAuditOutcome::Success,
+                        actorUser: $freshActor,
+                        metadata: [
+                            'resource_type' => 'qna_public_publication',
+                            'resource_id' => $pubIdStr,
+                            'qna_public_publication_id' => $pubIdStr,
+                            'qna_question_id' => $questionIdStr,
+                            'canonical_subject_id' => $question->getCanonicalSubject()->getId()->toRfc4122(),
+                            'catalog_topic_id' => $question->getCatalogTopic()->getId()->toRfc4122(),
+                            'grade_level' => $question->getGradeLevel()->value,
+                            'old_status' => QnaPublicPublicationStatus::Published->value,
+                            'status' => $withdrawnPublication->getStatus()->value,
+                            'reason_code' => 'source_hidden',
+                            'version' => $withdrawnPublication->getVersion(),
+                        ],
+                        correlationId: Uuid::v7()->toRfc4122(),
+                        captureRequestHashes: false,
+                    ), false);
+                }
 
                 $this->entityManager->flush();
 
@@ -206,5 +244,21 @@ final class QnaModerationManager
             ->getOneOrNullResult();
 
         return $question instanceof QnaQuestion ? $question : null;
+    }
+
+    private function lockPublicationByQuestion(Uuid $questionId): ?QnaPublicPublication
+    {
+        $publication = $this->entityManager->createQueryBuilder()
+            ->select('p')
+            ->from(QnaPublicPublication::class, 'p')
+            ->andWhere('IDENTITY(p.question) = :qid')
+            ->setParameter('qid', $questionId, 'uuid')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->setLockMode(LockMode::PESSIMISTIC_WRITE)
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getOneOrNullResult();
+
+        return $publication instanceof QnaPublicPublication ? $publication : null;
     }
 }

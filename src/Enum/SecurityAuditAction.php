@@ -240,4 +240,8 @@ enum SecurityAuditAction: string
     case QnaExpertSubjectRevoked = 'qna_expert_subject_revoked';
     case QnaQuestionHidden = 'qna_question_hidden';
     case QnaQuestionUnhidden = 'qna_question_unhidden';
+    case QnaPublicPublicationCreated = 'qna_public_publication_created';
+    case QnaPublicPublicationUpdated = 'qna_public_publication_updated';
+    case QnaPublicPublicationPublished = 'qna_public_publication_published';
+    case QnaPublicPublicationUnpublished = 'qna_public_publication_unpublished';
 }

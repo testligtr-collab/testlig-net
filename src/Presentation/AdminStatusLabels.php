@@ -16,6 +16,7 @@ final class AdminStatusLabels
         'draft' => ['Taslak', 'neutral'],
         'in_review' => ['İncelemede', 'warning'],
         'published' => ['Yayında', 'success'],
+        'unpublished' => ['Yayından kaldırıldı', 'warning'],
         'archived' => ['Arşivlenmiş', 'neutral'],
         'active' => ['Aktif', 'success'],
         'suspended' => ['Askıda', 'warning'],

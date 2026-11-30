@@ -247,6 +247,7 @@ final class SecurityAuditMetadataSanitizer
         'qna_answer_id',
         'qna_scope',
         'qna_expert_assignment_id',
+        'qna_public_publication_id',
         'old_visibility',
         'visibility',
     ];

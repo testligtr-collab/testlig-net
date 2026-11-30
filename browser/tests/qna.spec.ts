@@ -746,3 +746,275 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
   await expertCtx.close();
   await studentCtx.close();
 });
+
+test('M23-qna public showcase & editorial workflow: 5-step end-to-end chain across SuperAdmin, Student, Expert, and anonymous visitor at 390/1280', async ({ browser }, info: TestInfo) => {
+  test.setTimeout(180_000);
+  const data = manifest();
+  const unbrokenShowcaseToken = 'uzunvitrinkesintisizkelime'.repeat(6);
+  const origQCanary = 'CANARY_E2E_ORIG_Q_91 Deneme Ogrenci ozel icerik';
+  const origACanary = 'CANARY_E2E_ORIG_A_92 Deneme Uzman ozel yanit';
+  const modReasonCanary = 'CANARY_E2E_MOD_REASON_97 ozel gizleme gerekcesi';
+  const pubTitle = 'CANARY_E2E_PUB_TITLE_11 Kesirlerde Sıralama İpuçları <script>window.__qnaPubXss = true;</script>';
+  const pubQuestion = `CANARY_E2E_PUB_Q_12 Paydaları eşit olmayan kesirler nasıl sıralanır? <script>window.__qnaPubQXss = true;</script> ${unbrokenShowcaseToken}`;
+  const pubAnswer = `CANARY_E2E_PUB_A_13 Paydalar ortak katta eşitlenir ve paylar karşılaştırılır. <script>window.__qnaPubAXss = true;</script> ${unbrokenShowcaseToken}`;
+
+  // Pre-check: non-SuperAdmin roles cannot access Vitrin yayınları routes or sidebar menu.
+  for (const deniedEmail of [data.users.admin, data.users.moderator, data.users.teacher, data.users.expert, data.users.student]) {
+    const ctx = await browser.newContext();
+    const p = await ctx.newPage();
+    await login(p, deniedEmail);
+    expect((await p.request.get('/yonetim/bolum/soru-cevap/vitrin')).status()).toBe(403);
+    expect((await p.request.get('/yonetim/bolum/soru-cevap/vitrin/yeni')).status()).toBe(403);
+    expect((await p.request.get('/yonetim/bolum/soru-cevap/vitrin/01900000-0000-7000-8000-000000000001/onizleme')).status()).toBe(403);
+    expect((await p.request.post('/yonetim/bolum/soru-cevap/vitrin/yeni', {
+      form: { question_id: '01900000-0000-7000-8000-000000000001', public_title: 'Yetkisiz', public_question_text: 'Soru metni test', public_answer_text: 'Yanit metni test' },
+    })).status()).toBe(403);
+    if (deniedEmail === data.users.admin) {
+      await p.goto('/yonetim');
+      await expect(p.locator('#panel-sidebar a[href="/yonetim/bolum/soru-cevap/vitrin"]')).toHaveCount(0);
+    }
+    await ctx.close();
+  }
+
+  // Separate anonymous visitor context (no cookies/session): verifies homepage link & initial empty showcase.
+  const anonCtx = await browser.newContext();
+  const anonPage = await anonCtx.newPage();
+  installVideoAbort(anonPage);
+  const anonWatcher = await watchExpectedStatusOnPage(anonPage);
+  await anonPage.setViewportSize({ width: 1280, height: 900 });
+  await anonPage.goto('/');
+  await expect(anonPage.locator('#soru-cevap a[href="/soru-cevap"]')).toBeVisible();
+  await anonPage.locator('#soru-cevap a[href="/soru-cevap"]').click();
+  await expect(anonPage).toHaveURL(/\/soru-cevap$/);
+  await expect(anonPage.locator('[data-testid="public-qna-empty"]')).toContainText('Henüz yayımlanmış soru-cevap yok.');
+
+  // Step 1: SuperAdmin ensures Deneme Uzman is assigned; Student asks & Expert answers; anonymous cannot see private Q&A.
+  const saCtx = await browser.newContext();
+  const saPage = await saCtx.newPage();
+  installVideoAbort(saPage);
+  const saWatcher = await watchExpectedStatusOnPage(saPage);
+  await login(saPage, data.users.superadmin);
+  await saPage.setViewportSize({ width: 1280, height: 900 });
+
+  await saPage.goto('/yonetim/bolum/soru-cevap/uzman-atamalari');
+  if (await saPage.locator('[data-qna-assignment-row]', { hasText: data.users.expert }).count() === 0) {
+    await saPage.getByLabel('Uzman öğretmen').selectOption({ label: `Deneme Uzman (${data.users.expert})` });
+    await saPage.getByLabel('Platform dersi').selectOption({ label: 'Tarayici dersi — Matematik (1. sınıf)' });
+    await saPage.getByRole('button', { name: 'Atamayı kaydet' }).click();
+    await expect(saPage.getByText('Uzman ders ataması kaydedildi.')).toBeVisible();
+  }
+
+  const studentCtx = await browser.newContext();
+  const studentPage = await studentCtx.newPage();
+  installVideoAbort(studentPage);
+  await watch(studentPage);
+  await login(studentPage, data.users.student);
+  await studentPage.setViewportSize({ width: 1280, height: 900 });
+
+  await studentPage.goto(data.paths.topic);
+  await studentPage.getByRole('link', { name: 'Bu konu hakkında soru sor' }).click();
+  await studentPage.getByLabel('Sorun').fill(origQCanary);
+  await studentPage.getByRole('button', { name: 'Soruyu gönder' }).click();
+  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap\/[0-9a-f-]+$/);
+  const questionId = studentPage.url().split('/').pop() ?? '';
+  expect(questionId).toMatch(/^[0-9a-f-]+$/);
+
+  const expertCtx = await browser.newContext();
+  const expertPage = await expertCtx.newPage();
+  installVideoAbort(expertPage);
+  await watch(expertPage);
+  await login(expertPage, data.users.expert);
+  await expertPage.setViewportSize({ width: 1280, height: 900 });
+
+  await expertPage.goto(`/calisma-alani/soru-cevap/${questionId}`);
+  await expertPage.getByLabel('Yanıt metni').fill(origACanary);
+  await expertPage.getByRole('button', { name: 'Yanıtı gönder' }).click();
+  await expect(expertPage.getByText('Yanıtlandı').first()).toBeVisible();
+
+  await anonPage.goto('/soru-cevap');
+  const anonInitialHtml = await anonPage.content();
+  expect(anonInitialHtml).not.toContain(origQCanary);
+  expect(anonInitialHtml).not.toContain(origACanary);
+  expect(anonInitialHtml).not.toContain(questionId);
+
+  // Step 2: SuperAdmin opens Etkileşimli Eğitim -> Soru-cevap -> Vitrin yayınları, prepares separate draft (blank inputs + warning).
+  await saPage.goto('/yonetim');
+  const interactiveNav = saPage.locator('#nav-group-interactive');
+  if ((await interactiveNav.getAttribute('open')) === null) {
+    await interactiveNav.locator('summary').click();
+  }
+  const pubNavLink = interactiveNav.getByRole('link', { name: 'Vitrin yayınları' });
+  await pubNavLink.focus();
+  await expect(pubNavLink).toBeFocused();
+  await pubNavLink.click();
+  await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap\/vitrin$/);
+  await expect(saPage.locator('#panel-sidebar a[href="/yonetim/bolum/soru-cevap/vitrin"]')).toHaveAttribute('aria-current', 'page');
+
+  await saPage.goto(`/yonetim/bolum/soru-cevap/vitrin/yeni?soru=${questionId}`);
+  await expect(saPage.locator('[data-testid="qna-pub-anonymize-warning"]')).toBeVisible();
+  await expect(saPage.locator('#qna-pub-title')).toHaveValue('');
+  await expect(saPage.locator('#qna-pub-question-text')).toHaveValue('');
+  await expect(saPage.locator('#qna-pub-answer-text')).toHaveValue('');
+  await expect(saPage.locator('[data-testid="source-ref-question"]')).toContainText(origQCanary);
+  await expect(saPage.locator('[data-testid="source-ref-answer"]')).toContainText(origACanary);
+
+  // Responsive & focus check on form, plus validation error on empty submit.
+  const titleField = saPage.getByLabel('Vitrin başlığı', { exact: true });
+  await titleField.focus();
+  await expect(titleField).toBeFocused();
+  saWatcher.arm('/yonetim/bolum/soru-cevap/vitrin/yeni', 422);
+  await saPage.getByRole('button', { name: 'Taslak olarak kaydet' }).click();
+  await expect(saPage.locator('[role="alert"]')).toContainText('Vitrin başlığı boş olamaz.');
+
+  for (const vp of QNA_VIEWPORTS) {
+    await saPage.setViewportSize(vp);
+    await assertLayout(saPage);
+    await assertNoHorizontalOverflow(saPage, '.admin-qna-publications-form-page');
+    await shot(saPage, info, 'qna-admin', 'vitrin-form', vp.name);
+  }
+  await saPage.setViewportSize({ width: 1280, height: 900 });
+
+  await saPage.getByLabel('Vitrin başlığı', { exact: true }).fill(pubTitle);
+  await saPage.getByLabel('Yayımlanacak soru (anonimleştirilmiş)', { exact: true }).fill(pubQuestion);
+  await saPage.getByLabel('Yayımlanacak yanıt (anonimleştirilmiş)', { exact: true }).fill(pubAnswer);
+  await saPage.getByRole('button', { name: 'Taslak olarak kaydet' }).click();
+  await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap\/vitrin\/[0-9a-f-]+$/);
+  await expect(saPage.locator('[data-testid="pub-status-badge"]')).toHaveText('Taslak');
+
+  const pubAdminUrl = saPage.url();
+  const pubId = pubAdminUrl.split('/').pop() ?? '';
+  const slugCodeText = (await saPage.locator('code', { hasText: '/soru-cevap/' }).first().innerText()).trim();
+  const publicPath = slugCodeText.startsWith('/soru-cevap/') ? slugCodeText : '';
+  expect(publicPath).toMatch(/^\/soru-cevap\/[a-z0-9-]+$/);
+
+  // Draft & admin preview stay closed to anonymous visitors.
+  const anonPreviewResp = await anonPage.request.get(`/yonetim/bolum/soru-cevap/vitrin/${pubId}/onizleme`, { maxRedirects: 0 });
+  expect(anonPreviewResp.status()).toBe(302);
+  anonWatcher.arm(publicPath, 404);
+  const draftResp = await anonPage.goto(publicPath);
+  expect(draftResp?.status()).toBe(404);
+
+  // Step 3: SuperAdmin previews exact visitor text, then publishes; anonymous navigates from homepage -> list -> detail.
+  await saPage.getByRole('link', { name: 'Ziyaretçi önizlemesi' }).click();
+  await expect(saPage).toHaveURL(new RegExp(`/yonetim/bolum/soru-cevap/vitrin/${pubId}/onizleme$`));
+  await expect(saPage.locator('[data-testid="public-qna-detail"]')).toContainText('CANARY_E2E_PUB_TITLE_11');
+  await expect(saPage.locator('[data-testid="public-qna-question-text"]')).toContainText('CANARY_E2E_PUB_Q_12');
+  await expect(saPage.locator('[data-testid="public-qna-answer-text"]')).toContainText('CANARY_E2E_PUB_A_13');
+
+  await saPage.getByRole('link', { name: 'Düzenlemeye dön' }).click();
+  await saPage.getByRole('button', { name: 'Vitrinde yayımla' }).click();
+  await expect(saPage.locator('[data-testid="pub-status-badge"]')).toHaveText('Yayında');
+
+  for (const vp of QNA_VIEWPORTS) {
+    await saPage.setViewportSize(vp);
+    await saPage.goto('/yonetim/bolum/soru-cevap/vitrin');
+    await assertLayout(saPage);
+    await assertNoHorizontalOverflow(saPage, '.admin-qna-publications-page');
+    await shot(saPage, info, 'qna-admin', 'vitrin-liste', vp.name);
+  }
+  await saPage.setViewportSize({ width: 1280, height: 900 });
+
+  await anonPage.goto('/');
+  await anonPage.locator('#soru-cevap a[href="/soru-cevap"]').click();
+  await expect(anonPage).toHaveURL(/\/soru-cevap$/);
+  await expect(anonPage.locator('[data-testid="public-qna-list"]')).toContainText('CANARY_E2E_PUB_TITLE_11');
+
+  for (const vp of QNA_VIEWPORTS) {
+    await anonPage.setViewportSize(vp);
+    await anonPage.goto('/soru-cevap');
+    await assertLayout(anonPage);
+    await assertNoHorizontalOverflow(anonPage, '.public-qna-page');
+    await shot(anonPage, info, 'qna-public', 'vitrin-liste', vp.name);
+  }
+  await anonPage.setViewportSize({ width: 1280, height: 900 });
+
+  await anonPage.locator('.public-qna-card__link', { hasText: 'CANARY_E2E_PUB_TITLE_11' }).click();
+  await expect(anonPage).toHaveURL(new RegExp(`${publicPath}$`));
+  await expect(anonPage.locator('[data-testid="public-qna-question-text"]')).toContainText('CANARY_E2E_PUB_Q_12');
+  await expect(anonPage.locator('[data-testid="public-qna-answer-text"]')).toContainText('CANARY_E2E_PUB_A_13');
+  await expect(anonPage.locator('[data-testid="public-qna-question-text"]')).toContainText('<script>window.__qnaPubQXss = true;</script>');
+  expect(await anonPage.evaluate(() => Boolean((window as unknown as { __qnaPubXss?: boolean; __qnaPubQXss?: boolean; __qnaPubAXss?: boolean }).__qnaPubXss || (window as unknown as { __qnaPubQXss?: boolean }).__qnaPubQXss || (window as unknown as { __qnaPubAXss?: boolean }).__qnaPubAXss))).toBe(false);
+
+  const publicDetailHtml = await anonPage.content();
+  expect(publicDetailHtml).not.toContain('CANARY_E2E_ORIG_Q_91');
+  expect(publicDetailHtml).not.toContain('CANARY_E2E_ORIG_A_92');
+  expect(publicDetailHtml).not.toContain(questionId);
+  expect(publicDetailHtml).not.toContain(data.users.student);
+  expect(publicDetailHtml).not.toContain(data.users.expert);
+  expect(publicDetailHtml).not.toContain('Deneme Ogrenci');
+  expect(publicDetailHtml).not.toContain('Deneme Uzman');
+
+  for (const vp of QNA_VIEWPORTS) {
+    await anonPage.setViewportSize(vp);
+    await assertLayout(anonPage);
+    await assertNoHorizontalOverflow(anonPage, '.public-qna-page');
+    await shot(anonPage, info, 'qna-public', 'vitrin-detay', vp.name);
+  }
+  await anonPage.setViewportSize({ width: 1280, height: 900 });
+
+  // Step 4: SuperAdmin hides source in moderation -> showcase removed (404); unhide keeps showcase unpublished until explicit republish.
+  await saPage.goto(`/yonetim/bolum/soru-cevap/moderasyon/${questionId}`);
+  await saPage.getByLabel('Moderasyon gerekçesi', { exact: true }).fill(modReasonCanary);
+  await saPage.getByRole('button', { name: 'Soruyu gizle' }).click();
+  await expect(saPage.locator('[data-testid="mod-visibility-badge"]')).toHaveText('Gizli');
+
+  await anonPage.goto('/soru-cevap');
+  await expect(anonPage.locator('body')).not.toContainText('CANARY_E2E_PUB_TITLE_11');
+  anonWatcher.arm(publicPath, 404);
+  const hiddenPubResp = await anonPage.goto(publicPath);
+  expect(hiddenPubResp?.status()).toBe(404);
+  const hiddenErrHtml = await anonPage.content();
+  expect(hiddenErrHtml).not.toContain('CANARY_E2E_MOD_REASON_97');
+  expect(hiddenErrHtml).not.toContain(questionId);
+
+  // Unhide source -> publication stays Yayından kaldırıldı & invisible to visitor.
+  await saPage.goto(`/yonetim/bolum/soru-cevap/moderasyon/${questionId}`);
+  await saPage.getByLabel('Moderasyon gerekçesi', { exact: true }).fill('Inceleme sonrasi kaynak geri acildi');
+  await saPage.getByRole('button', { name: 'Soruyu geri aç' }).click();
+  await expect(saPage.locator('[data-testid="mod-visibility-badge"]')).toHaveText('Görünür');
+
+  await anonPage.goto('/soru-cevap');
+  await expect(anonPage.locator('body')).not.toContainText('CANARY_E2E_PUB_TITLE_11');
+  anonWatcher.arm(publicPath, 404);
+  const afterUnhideResp = await anonPage.goto(publicPath);
+  expect(afterUnhideResp?.status()).toBe(404);
+
+  // Explicit republish -> same URL becomes live again.
+  await saPage.goto(pubAdminUrl);
+  await expect(saPage.locator('[data-testid="pub-status-badge"]')).toHaveText('Yayından kaldırıldı');
+  await saPage.getByRole('button', { name: 'Vitrinde yayımla' }).click();
+  await expect(saPage.locator('[data-testid="pub-status-badge"]')).toHaveText('Yayında');
+
+  const republishedResp = await anonPage.goto(publicPath);
+  expect(republishedResp?.status()).toBe(200);
+  await expect(anonPage.locator('h1')).toContainText('CANARY_E2E_PUB_TITLE_11');
+
+  // Step 5: Explicit unpublish -> visitor blocked again, while Student & Expert retain their private Q&A records & permissions.
+  await saPage.goto(pubAdminUrl);
+  await saPage.getByRole('button', { name: 'Yayından kaldır' }).click();
+  await expect(saPage.locator('[data-testid="pub-status-badge"]')).toHaveText('Yayından kaldırıldı');
+
+  await anonPage.goto('/soru-cevap');
+  await expect(anonPage.locator('body')).not.toContainText('CANARY_E2E_PUB_TITLE_11');
+  anonWatcher.arm(publicPath, 404);
+  const finalUnpubResp = await anonPage.goto(publicPath);
+  expect(finalUnpubResp?.status()).toBe(404);
+
+  await studentPage.goto(`/ogrenci/soru-cevap/${questionId}`);
+  await expect(studentPage.getByText('Yanıtlandı').first()).toBeVisible();
+  await expect(studentPage.locator('[data-testid="sqna-question-body"]')).toContainText(origQCanary);
+  await expect(studentPage.locator('[data-testid="sqna-answer-body"]')).toContainText(origACanary);
+
+  await expertPage.goto(`/calisma-alani/soru-cevap/${questionId}`);
+  await expect(expertPage.getByText('Yanıtlandı').first()).toBeVisible();
+  await expect(expertPage.locator('body')).toContainText(origACanary);
+
+  await assertClean(anonPage);
+  await assertClean(saPage);
+  await assertClean(studentPage);
+  await assertClean(expertPage);
+  await anonCtx.close();
+  await saCtx.close();
+  await studentCtx.close();
+  await expertCtx.close();
+});

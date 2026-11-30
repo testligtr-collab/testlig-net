@@ -49,6 +49,7 @@ final class PublicNavigationHttpTest extends WebTestCase
     {
         yield 'homepage shell' => ['/', '/'];
         yield 'catalog shell' => ['/dersler', '/dersler'];
+        yield 'public page (qna showcase)' => ['/soru-cevap', null];
         yield 'public page (news)' => ['/haberler', '/haberler'];
         yield 'public page (login)' => ['/giris', null];
         yield 'public page (register)' => ['/kayit', null];
@@ -113,6 +114,13 @@ final class PublicNavigationHttpTest extends WebTestCase
         $cards = $crawler->filter('#vitrin article.hp-vcard');
         self::assertCount(6, $cards);
         $cards->each(static function (Crawler $card): void {
+            if ('soru-cevap' === $card->attr('id')) {
+                self::assertCount(1, $card->filter('a.hp-vcard__action[href="/soru-cevap"]'));
+                self::assertStringContainsString('Soruları incele', $card->text());
+                self::assertStringNotContainsString('İçerikler hazırlanıyor', $card->text());
+
+                return;
+            }
             self::assertStringContainsString('İçerikler hazırlanıyor', $card->text());
             self::assertCount(0, $card->filter('a, button, [role="button"]'));
             self::assertStringNotContainsString('KEŞFET', $card->text());
