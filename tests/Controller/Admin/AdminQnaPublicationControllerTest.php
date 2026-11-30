@@ -70,7 +70,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
             ['GET', '/yonetim/bolum/soru-cevap/vitrin'],
             ['GET', '/yonetim/bolum/soru-cevap/vitrin/yeni'],
             ['GET', '/yonetim/bolum/soru-cevap/vitrin/'.$fakeId],
-            ['GET', '/yonetim/bolum/soru-cevap/vitrin/'.$fakeId.'/onizleme'],
+            ['GET', '/yonetim/bolum/soru-cevap/vitrin/'.$fakeId.'/vitrin-gorunumu'],
             ['POST', '/yonetim/bolum/soru-cevap/vitrin/yeni'],
             ['POST', '/yonetim/bolum/soru-cevap/vitrin/'.$fakeId.'/guncelle'],
             ['POST', '/yonetim/bolum/soru-cevap/vitrin/'.$fakeId.'/yayimla'],
@@ -94,7 +94,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
                 '/yonetim/bolum/soru-cevap/vitrin',
                 '/yonetim/bolum/soru-cevap/vitrin/yeni',
                 '/yonetim/bolum/soru-cevap/vitrin/'.$fakeId,
-                '/yonetim/bolum/soru-cevap/vitrin/'.$fakeId.'/onizleme',
+                '/yonetim/bolum/soru-cevap/vitrin/'.$fakeId.'/vitrin-gorunumu',
             ] as $getPath) {
                 $denied->request('GET', $getPath);
                 self::assertResponseStatusCodeSame(403);
@@ -226,7 +226,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         self::assertSame(1, (int) $this->getConnection()->fetchOne('SELECT COUNT(*) FROM qna_public_publications'));
 
         // Preview works behind SuperAdmin gate with exact visitor text, while anonymous gets 404 on /soru-cevap/carpma-isleminde-sira-onemi.
-        $previewCrawler = $sa->request('GET', '/yonetim/bolum/soru-cevap/vitrin/'.$pubId.'/onizleme');
+        $previewCrawler = $sa->request('GET', '/yonetim/bolum/soru-cevap/vitrin/'.$pubId.'/vitrin-gorunumu');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('[data-testid="public-qna-detail"]', 'Çarpma İşleminde Sıra Önemi');
@@ -275,7 +275,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         ]);
         self::assertResponseStatusCodeSame(303);
         $sa->followRedirect();
-        self::assertSelectorTextContains('code, a', '/soru-cevap/carpma-isleminde-sira-onemi');
+        self::assertSelectorTextContains('.admin-qna-moderation-dl a[href="/soru-cevap/carpma-isleminde-sira-onemi"]', '/soru-cevap/carpma-isleminde-sira-onemi');
 
         $anon->request('GET', '/soru-cevap/carpma-isleminde-sira-onemi');
         self::assertResponseIsSuccessful();

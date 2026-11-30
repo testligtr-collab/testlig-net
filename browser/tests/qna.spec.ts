@@ -765,7 +765,7 @@ test('M23-qna public showcase & editorial workflow: 5-step end-to-end chain acro
     await login(p, deniedEmail);
     expect((await p.request.get('/yonetim/bolum/soru-cevap/vitrin')).status()).toBe(403);
     expect((await p.request.get('/yonetim/bolum/soru-cevap/vitrin/yeni')).status()).toBe(403);
-    expect((await p.request.get('/yonetim/bolum/soru-cevap/vitrin/01900000-0000-7000-8000-000000000001/onizleme')).status()).toBe(403);
+    expect((await p.request.get('/yonetim/bolum/soru-cevap/vitrin/01900000-0000-7000-8000-000000000001/vitrin-gorunumu')).status()).toBe(403);
     expect((await p.request.post('/yonetim/bolum/soru-cevap/vitrin/yeni', {
       form: { question_id: '01900000-0000-7000-8000-000000000001', public_title: 'Yetkisiz', public_question_text: 'Soru metni test', public_answer_text: 'Yanit metni test' },
     })).status()).toBe(403);
@@ -888,7 +888,7 @@ test('M23-qna public showcase & editorial workflow: 5-step end-to-end chain acro
   expect(publicPath).toMatch(/^\/soru-cevap\/[a-z0-9-]+$/);
 
   // Draft & admin preview stay closed to anonymous visitors.
-  const anonPreviewResp = await anonPage.request.get(`/yonetim/bolum/soru-cevap/vitrin/${pubId}/onizleme`, { maxRedirects: 0 });
+  const anonPreviewResp = await anonPage.request.get(`/yonetim/bolum/soru-cevap/vitrin/${pubId}/vitrin-gorunumu`, { maxRedirects: 0 });
   expect(anonPreviewResp.status()).toBe(302);
   anonWatcher.arm(publicPath, 404);
   const draftResp = await anonPage.goto(publicPath);
@@ -896,7 +896,7 @@ test('M23-qna public showcase & editorial workflow: 5-step end-to-end chain acro
 
   // Step 3: SuperAdmin previews exact visitor text, then publishes; anonymous navigates from homepage -> list -> detail.
   await saPage.getByRole('link', { name: 'Ziyaretçi önizlemesi' }).click();
-  await expect(saPage).toHaveURL(new RegExp(`/yonetim/bolum/soru-cevap/vitrin/${pubId}/onizleme$`));
+  await expect(saPage).toHaveURL(new RegExp(`/yonetim/bolum/soru-cevap/vitrin/${pubId}/vitrin-gorunumu$`));
   await expect(saPage.locator('[data-testid="public-qna-detail"]')).toContainText('CANARY_E2E_PUB_TITLE_11');
   await expect(saPage.locator('[data-testid="public-qna-question-text"]')).toContainText('CANARY_E2E_PUB_Q_12');
   await expect(saPage.locator('[data-testid="public-qna-answer-text"]')).toContainText('CANARY_E2E_PUB_A_13');

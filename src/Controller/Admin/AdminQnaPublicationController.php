@@ -180,7 +180,7 @@ final class AdminQnaPublicationController extends AdminBaseController
         return $this->renderDetailPage($id);
     }
 
-    #[Route('/yonetim/bolum/soru-cevap/vitrin/{id}/onizleme', name: 'app_admin_qna_publications_preview', methods: ['GET'], requirements: ['id' => self::ID], priority: 10)]
+    #[Route('/yonetim/bolum/soru-cevap/vitrin/{id}/vitrin-gorunumu', name: 'app_admin_qna_publications_preview', methods: ['GET'], requirements: ['id' => self::ID], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     #[IsGranted(AdminPermission::ADMIN_QNA_PUBLICATIONS_MANAGE)]
     public function preview(string $id): Response
