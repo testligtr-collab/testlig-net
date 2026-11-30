@@ -118,6 +118,7 @@ final class AdminNavBuilder
         }
         if ($this->adminAuthorization->canManageNews($actor)) {
             $items[] = $this->item('news', 'Haberler', 'app_admin_news', $currentPath, '/yonetim/haberler');
+            $items[] = $this->item('blog', 'Blog', 'app_admin_blog', $currentPath, '/yonetim/blog', false, 'media_page');
         }
         if ($classroomCount > 0) {
             $items[] = $this->item('classrooms', 'Sınıflarım', 'app_teacher_classrooms', $currentPath, '/ogretmen/siniflarim');
@@ -197,7 +198,7 @@ final class AdminNavBuilder
                 ['id' => 'media', 'label' => 'Medya', 'ids' => ['storage', 'documents', 'videos']],
                 ['id' => 'interactive', 'label' => 'Etkileşimli Eğitim', 'ids' => ['simulations', 'games', 'live_lessons', 'qna', 'qna_moderation', 'qna_publications', 'guidance', 'gamification']],
                 ['id' => 'communication', 'label' => 'İletişim', 'ids' => ['messages', 'notifications', 'support']],
-                ['id' => 'site', 'label' => 'Site Yönetimi', 'ids' => ['news', 'pages', 'home_sections', 'menu_footer', 'seo', 'traffic_ads']],
+                ['id' => 'site', 'label' => 'Site Yönetimi', 'ids' => ['news', 'blog', 'pages', 'home_sections', 'menu_footer', 'seo', 'traffic_ads']],
                 ['id' => 'commerce', 'label' => 'Ticaret', 'ids' => ['packages', 'orders', 'coupons', 'payments', 'webhooks', 'reconciliations']],
                 ['id' => 'integrations', 'label' => 'Entegrasyonlar', 'ids' => ['sms', 'ai', 'identity_providers', 'mobile_api']],
                 ['id' => 'system', 'label' => 'Sistem', 'ids' => ['system', 'audit', 'operations']],

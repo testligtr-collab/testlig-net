@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Dto\PublicCatalogGradeCard;
 use App\Enum\GradeLevel;
+use App\Repository\BlogPostRepository;
 use App\Service\PublicCatalogQuery;
 use App\Service\PublicSitemapDocument;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -25,6 +26,7 @@ final class PublicCatalogController extends AbstractController
 
     public function __construct(
         private readonly PublicCatalogQuery $catalog,
+        private readonly BlogPostRepository $blogPosts,
     ) {
     }
 
@@ -132,11 +134,18 @@ final class PublicCatalogController extends AbstractController
             ['loc' => $this->generateUrl('app_legal_cookies', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
             ['loc' => $this->generateUrl('app_legal_children', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
             ['loc' => $this->generateUrl('app_public_catalog', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
+            ['loc' => $this->generateUrl('app_blog_index', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
         ];
         foreach ($this->catalog->sitemapEntries() as $entry) {
             $urls[] = [
                 'loc' => $this->absolute($entry->path),
                 'lastmod' => $entry->lastModified?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'),
+            ];
+        }
+        foreach ($this->blogPosts->findPublishedSitemapEntries() as $post) {
+            $urls[] = [
+                'loc' => $this->generateUrl('app_blog_show', ['slug' => $post->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL),
+                'lastmod' => ($post->getPublishedAt() ?? $post->getUpdatedAt())->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'),
             ];
         }
         $response = new Response(PublicSitemapDocument::render($urls), Response::HTTP_OK, ['Content-Type' => 'application/xml; charset=UTF-8']);

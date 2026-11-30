@@ -253,6 +253,11 @@ final class SecurityAuditListLabels
         'qna_public_publication_updated' => 'Soru-cevap vitrin metinleri güncellendi',
         'qna_public_publication_published' => 'Soru-cevap vitrin kaydı yayımlandı',
         'qna_public_publication_unpublished' => 'Soru-cevap vitrin kaydı yayından kaldırıldı',
+        'blog_category_created' => 'Blog kategorisi oluşturuldu',
+        'blog_post_created' => 'Blog taslağı oluşturuldu',
+        'blog_post_updated' => 'Blog yazısı güncellendi',
+        'blog_post_published' => 'Blog yazısı yayımlandı',
+        'blog_post_unpublished' => 'Blog yazısı yayından kaldırıldı',
     ];
 
     /**

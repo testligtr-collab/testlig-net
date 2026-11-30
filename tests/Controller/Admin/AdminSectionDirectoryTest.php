@@ -165,8 +165,10 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('a[href="/yonetim/haberler"]');
+        self::assertSelectorExists('a[href="/yonetim/blog"]');
         self::assertSelectorExists('a[href="/yonetim/kullanicilar"]');
         self::assertGreaterThan(0, $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/haberler"]')->count());
+        self::assertGreaterThan(0, $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/blog"]')->count());
         self::assertSame(0, $client->getCrawler()->filter('a.admin-mini-link[href^="/yonetim/bolum/"]')->count());
         self::assertSame(0, $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/odemeler"]')->count());
         self::assertStringContainsString('Çalışıyor', $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/kullanicilar"]')->text());
@@ -207,6 +209,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $client->request('GET', '/yonetim/subeler');
         self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/haberler');
+        self::assertResponseIsSuccessful();
+        $client->request('GET', '/yonetim/blog');
         self::assertResponseIsSuccessful();
     }
 
