@@ -310,4 +310,19 @@ class QnaQuestion
     {
         return $this->answeredAt;
     }
+
+    /**
+     * Prevent VarDumper / Symfony debug error pages from exposing question or moderation text.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return [
+            'id' => isset($this->id) ? $this->id->toRfc4122() : null,
+            'status' => isset($this->status) ? $this->status->value : null,
+            'visibility' => isset($this->visibility) ? $this->visibility->value : null,
+            'moderationVersion' => $this->moderationVersion,
+        ];
+    }
 }

@@ -95,4 +95,16 @@ class QnaAnswer
     {
         return $this->createdAt;
     }
+
+    /**
+     * Prevent VarDumper / Symfony debug error pages from exposing answer text.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return [
+            'id' => isset($this->id) ? $this->id->toRfc4122() : null,
+        ];
+    }
 }

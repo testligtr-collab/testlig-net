@@ -575,8 +575,8 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
 
   // Chain A Step 1: SuperAdmin filters by subject + visible, opens Chain A moderation detail, tests validation & hides with reason.
   await saPage.goto('/yonetim/bolum/soru-cevap/moderasyon');
-  await saPage.getByLabel('Platform dersi').selectOption({ label: 'Tarayici dersi' });
-  await saPage.getByLabel('Görünürlük').selectOption('gorunur');
+  await saPage.getByLabel('Platform dersi', { exact: true }).selectOption({ label: 'Tarayici dersi' });
+  await saPage.getByLabel('Görünürlük', { exact: true }).selectOption('gorunur');
   await saPage.getByRole('button', { name: 'Filtrele' }).click();
   await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap\/moderasyon\?.*gorunurluk=gorunur/);
 
@@ -594,7 +594,7 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
   expect(modDetailHtmlA).not.toContain(data.users.expert);
 
   // Label + keyboard focus + empty reason validation (422) via narrow request-correlated 422 watcher.
-  const modReasonInput = saPage.getByLabel('Moderasyon gerekçesi');
+  const modReasonInput = saPage.getByLabel('Moderasyon gerekçesi', { exact: true });
   await expect(modReasonInput).toHaveAttribute('id', 'qna-mod-reason');
   await modReasonInput.focus();
   await expect(modReasonInput).toBeFocused();
@@ -608,7 +608,7 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
   await expect(saPage).toHaveURL(new RegExp(`${chainADetailPath}$`));
   await expect(saPage.locator('[data-testid="mod-visibility-badge"]')).toHaveText('Gizli');
   await expect(saPage.locator('[data-testid="mod-answer-status-badge"]')).toHaveText('Yanıt bekliyor');
-  await expect(saPage.getByText(chainAHideReason)).toBeVisible();
+  await expect(saPage.locator('[data-testid="mod-last-reason"]')).toContainText(chainAHideReason);
 
   // Check Hidden filter & 390/1280 layout + screenshots for list & detail (synthetic data only).
   for (const vp of QNA_VIEWPORTS) {
@@ -621,7 +621,7 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
     await saPage.goto(chainADetailPath);
     await assertLayout(saPage);
     await assertNoHorizontalOverflow(saPage, '.admin-qna-moderation-detail-page');
-    const vpReason = saPage.getByLabel('Moderasyon gerekçesi');
+    const vpReason = saPage.getByLabel('Moderasyon gerekçesi', { exact: true });
     await vpReason.focus();
     await expect(vpReason).toBeFocused();
     await shot(saPage, info, 'qna-admin', 'moderasyon-detay', vp.name);

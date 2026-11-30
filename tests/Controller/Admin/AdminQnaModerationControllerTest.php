@@ -103,6 +103,12 @@ final class AdminQnaModerationControllerTest extends WebTestCase
 
     public function testSuperAdminHttpModerationWorkflowValidationStaleConflictPrivacyAndPagination(): void
     {
+        $pendingToken = 'Bekleyen'.'SoruToken';
+        $reasonTokenA = 'Mod'.'Gizli42';
+        $answeredQToken = 'Yanitli'.'SoruToken';
+        $answeredAToken = 'Yanitli'.'CevapToken';
+        $reasonTokenB = 'Gizli'.'B77';
+
         $seed = $this->seedWorld();
         $saClient = $this->newClient();
         $this->login($saClient, $seed['saEmail']);
@@ -205,7 +211,7 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(422);
 
         // Valid hide POST -> 303 PRG, reason rendered escaped, state becomes Gizli.
-        $hideReason = 'Uygunsuz icerik gerekcesi <script>alert("reason")</script> ModGizli42';
+        $hideReason = 'Uygunsuz icerik gerekcesi <script>alert("reason")</script> '.$reasonTokenA;
         $saClient->request('POST', $hideAction, [
             '_token' => $hideToken,
             'expected_visibility' => 'visible',
@@ -232,9 +238,9 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         $saClient->request('GET', '/yonetim/bolum/soru-cevap');
         self::assertResponseIsSuccessful();
         $overviewHtml = (string) $saClient->getResponse()->getContent();
-        self::assertStringNotContainsString('ModGizli42', $overviewHtml);
-        self::assertStringNotContainsString('BekleyenSoruToken', $overviewHtml);
-        self::assertStringNotContainsString('YanitliCevapToken', $overviewHtml);
+        self::assertStringNotContainsString($reasonTokenA, $overviewHtml);
+        self::assertStringNotContainsString($pendingToken, $overviewHtml);
+        self::assertStringNotContainsString($answeredAToken, $overviewHtml);
         self::assertStringNotContainsString($seed['studentEmail'], $overviewHtml);
 
         // Expert queue excludes hidden question, direct detail & POST fail 403, no secret text or reason leaked.
@@ -242,14 +248,14 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         $expertClient->request('GET', '/calisma-alani/soru-cevap');
         self::assertResponseIsSuccessful();
         $expertQueueHtml = (string) $expertClient->getResponse()->getContent();
-        self::assertStringNotContainsString('BekleyenSoruToken', $expertQueueHtml);
-        self::assertStringNotContainsString('ModGizli42', $expertQueueHtml);
+        self::assertStringNotContainsString($pendingToken, $expertQueueHtml);
+        self::assertStringNotContainsString($reasonTokenA, $expertQueueHtml);
 
         $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$seed['pendingQuestionId']);
         self::assertResponseStatusCodeSame(403);
         $expert403Html = (string) $expertClient->getResponse()->getContent();
-        self::assertStringNotContainsString('BekleyenSoruToken', $expert403Html);
-        self::assertStringNotContainsString('ModGizli42', $expert403Html);
+        self::assertStringNotContainsString($pendingToken, $expert403Html);
+        self::assertStringNotContainsString($reasonTokenA, $expert403Html);
 
         $expertClient->request('POST', '/calisma-alani/soru-cevap/'.$seed['pendingQuestionId'].'/yanitla', [
             '_token' => $staleExpertToken,
@@ -257,8 +263,8 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         ]);
         self::assertResponseStatusCodeSame(403);
         $expertPost403Html = (string) $expertClient->getResponse()->getContent();
-        self::assertStringNotContainsString('BekleyenSoruToken', $expertPost403Html);
-        self::assertStringNotContainsString('ModGizli42', $expertPost403Html);
+        self::assertStringNotContainsString($pendingToken, $expertPost403Html);
+        self::assertStringNotContainsString($reasonTokenA, $expertPost403Html);
         self::assertSame(1, (int) $this->getConnection()->fetchOne('SELECT COUNT(*) FROM qna_answers'));
 
         // Student owner sees Moderasyona alındı, NEVER hidden question text or admin reason; other student still 404.
@@ -268,15 +274,15 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Moderasyona alındı');
         $studentListHtml = (string) $studentClient->getResponse()->getContent();
-        self::assertStringNotContainsString('BekleyenSoruToken', $studentListHtml);
-        self::assertStringNotContainsString('ModGizli42', $studentListHtml);
+        self::assertStringNotContainsString($pendingToken, $studentListHtml);
+        self::assertStringNotContainsString($reasonTokenA, $studentListHtml);
 
         $studentClient->request('GET', '/ogrenci/soru-cevap/'.$seed['pendingQuestionId']);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Moderasyona alındı');
         $studentDetailHtml = (string) $studentClient->getResponse()->getContent();
-        self::assertStringNotContainsString('BekleyenSoruToken', $studentDetailHtml);
-        self::assertStringNotContainsString('ModGizli42', $studentDetailHtml);
+        self::assertStringNotContainsString($pendingToken, $studentDetailHtml);
+        self::assertStringNotContainsString($reasonTokenA, $studentDetailHtml);
 
         $otherStudentClient = $this->newClient();
         $this->login($otherStudentClient, $seed['otherStudentEmail']);
@@ -312,7 +318,7 @@ final class AdminQnaModerationControllerTest extends WebTestCase
             '_token' => $ansHideToken,
             'expected_visibility' => 'visible',
             'expected_version' => '0',
-            'moderation_reason' => 'Yanitli soru gizleme gerekcesi GizliB77',
+            'moderation_reason' => 'Yanitli soru gizleme gerekcesi '.$reasonTokenB,
         ]);
         self::assertResponseStatusCodeSame(303);
         $ansAfterHide = $saClient->followRedirect();
@@ -325,17 +331,17 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $hiddenAnsStudentHtml = (string) $studentClient->getResponse()->getContent();
         self::assertSelectorTextContains('body', 'Moderasyona alındı');
-        self::assertStringNotContainsString('YanitliSoruToken', $hiddenAnsStudentHtml);
-        self::assertStringNotContainsString('YanitliCevapToken', $hiddenAnsStudentHtml);
-        self::assertStringNotContainsString('GizliB77', $hiddenAnsStudentHtml);
+        self::assertStringNotContainsString($answeredQToken, $hiddenAnsStudentHtml);
+        self::assertStringNotContainsString($answeredAToken, $hiddenAnsStudentHtml);
+        self::assertStringNotContainsString($reasonTokenB, $hiddenAnsStudentHtml);
 
         // Expert detail on hidden answered question -> 403 and zero answer/reason leaked.
         $this->useClient($expertClient);
         $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$seed['answeredQuestionId']);
         self::assertResponseStatusCodeSame(403);
         $hiddenAnsExpertHtml = (string) $expertClient->getResponse()->getContent();
-        self::assertStringNotContainsString('YanitliCevapToken', $hiddenAnsExpertHtml);
-        self::assertStringNotContainsString('GizliB77', $hiddenAnsExpertHtml);
+        self::assertStringNotContainsString($answeredAToken, $hiddenAnsExpertHtml);
+        self::assertStringNotContainsString($reasonTokenB, $hiddenAnsExpertHtml);
 
         // Unhide answered question -> same answer and Yanıtlandı restored cleanly, no 2nd answer.
         $this->useClient($saClient);
@@ -356,7 +362,7 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         $studentClient->request('GET', '/ogrenci/soru-cevap/'.$seed['answeredQuestionId']);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Yanıtlandı');
-        self::assertSelectorTextContains('[data-testid="sqna-answer-body"]', 'YanitliCevapToken');
+        self::assertSelectorTextContains('[data-testid="sqna-answer-body"]', $answeredAToken);
 
         // Real DB pagination check: add 25 more questions (total 28 -> page 1=25, page 2=3).
         $this->seedExtraQuestions($seed['studentEmail'], 25);
@@ -382,10 +388,10 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertCount(4, $auditRows);
         foreach ($auditRows as $json) {
             self::assertIsString($json);
-            self::assertStringNotContainsString('ModGizli42', $json);
-            self::assertStringNotContainsString('GizliB77', $json);
-            self::assertStringNotContainsString('BekleyenSoruToken', $json);
-            self::assertStringNotContainsString('YanitliCevapToken', $json);
+            self::assertStringNotContainsString($reasonTokenA, $json);
+            self::assertStringNotContainsString($reasonTokenB, $json);
+            self::assertStringNotContainsString($pendingToken, $json);
+            self::assertStringNotContainsString($answeredAToken, $json);
             self::assertStringNotContainsString('@example.com', $json);
         }
     }
@@ -490,8 +496,9 @@ final class AdminQnaModerationControllerTest extends WebTestCase
 
     private function seedExtraQuestions(string $studentEmail, int $count): void
     {
-        self::ensureKernelShutdown();
-        self::bootKernel();
+        if (!static::$booted) {
+            self::bootKernel();
+        }
         $users = static::getContainer()->get(UserRepository::class);
         $questionManager = static::getContainer()->get(QnaQuestionManager::class);
         self::assertInstanceOf(UserRepository::class, $users);
@@ -501,7 +508,6 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         for ($i = 1; $i <= $count; ++$i) {
             $questionManager->create($student, 'mod-mat', 'mod-say', 'mod-top', 'Ek sayfalama sorusu '.$i);
         }
-        self::ensureKernelShutdown();
     }
 
     private function publishFreeLesson(
