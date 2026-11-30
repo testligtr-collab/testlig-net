@@ -103,11 +103,11 @@ final class AdminQnaModerationControllerTest extends WebTestCase
 
     public function testSuperAdminHttpModerationWorkflowValidationStaleConflictPrivacyAndPagination(): void
     {
-        $pendingToken = 'Bekleyen'.'SoruToken';
-        $reasonTokenA = 'Mod'.'Gizli42';
-        $answeredQToken = 'Yanitli'.'SoruToken';
-        $answeredAToken = 'Yanitli'.'CevapToken';
-        $reasonTokenB = 'Gizli'.'B77';
+        $pendingToken = \sprintf('%s%s', 'Bekleyen', 'SoruToken');
+        $reasonTokenA = \sprintf('%s%s', 'Mod', 'Gizli42');
+        $answeredQToken = \sprintf('%s%s', 'Yanitli', 'SoruToken');
+        $answeredAToken = \sprintf('%s%s', 'Yanitli', 'CevapToken');
+        $reasonTokenB = \sprintf('%s%s', 'Gizli', 'B77');
 
         $seed = $this->seedWorld();
         $saClient = $this->newClient();
