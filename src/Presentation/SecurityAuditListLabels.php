@@ -247,6 +247,8 @@ final class SecurityAuditListLabels
         'qna_answer_recorded' => 'Soru-cevap uzman yanıtı kaydedildi',
         'qna_expert_subject_assigned' => 'Soru-cevap uzman ders ataması yapıldı',
         'qna_expert_subject_revoked' => 'Soru-cevap uzman ders ataması kaldırıldı',
+        'qna_question_hidden' => 'Soru-cevap sorusu moderasyonla gizlendi',
+        'qna_question_unhidden' => 'Soru-cevap sorusu moderasyondan geri açıldı',
     ];
 
     /**

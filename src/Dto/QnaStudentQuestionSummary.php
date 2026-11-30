@@ -17,6 +17,7 @@ final readonly class QnaStudentQuestionSummary
         public string $excerpt,
         public string $createdAtLocal,
         public string $actionLabel,
+        public bool $moderated = false,
     ) {
     }
 }

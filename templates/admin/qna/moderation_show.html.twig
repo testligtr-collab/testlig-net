@@ -1,0 +1,136 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Moderasyon detayı — Soru-cevap — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-qna-moderation-detail-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_qna') }}">Soru-cevap</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_qna_moderation') }}">Moderasyon</a>
+            <span aria-hidden="true">/</span>
+            <span>Soru detayı</span>
+        </nav>
+
+        <header class="admin-user-head">
+            <div class="admin-qna-moderation-detail-page__head-text">
+                <h1 class="panel-greeting">{{ detail.topicName }}</h1>
+                <p class="muted">{{ detail.gradeValue }}. sınıf · {{ detail.canonicalSubjectName }} ({{ detail.subjectName }}) · {{ detail.unitName }} · {{ detail.scopeLabel }}</p>
+            </div>
+            <div class="admin-qna-moderation-detail-page__badges">
+                <span class="admin-status admin-status--{{ detail.visibilityVariant }}" data-testid="mod-visibility-badge">
+                    <span class="admin-status__dot" aria-hidden="true"></span>
+                    <span>{{ detail.visibilityLabel }}</span>
+                </span>
+                <span class="admin-status admin-status--{{ detail.answerStatusVariant }}" data-testid="mod-answer-status-badge">
+                    <span class="admin-status__dot" aria-hidden="true"></span>
+                    <span>{{ detail.answerStatusLabel }}</span>
+                </span>
+                <a class="btn btn--ghost admin-qna-moderation-detail-page__back" href="{{ path('app_admin_qna_moderation') }}">Moderasyon listesine dön</a>
+            </div>
+        </header>
+
+        {% if error_message is not null %}
+            <div class="admin-flash admin-flash--error" role="alert" tabindex="-1">{{ error_message }}</div>
+        {% endif %}
+
+        <div class="admin-qna-moderation-detail-grid">
+            <div class="admin-qna-moderation-detail-main">
+                <section class="admin-section" aria-labelledby="mod-question-heading">
+                    <h2 id="mod-question-heading">Öğrenci sorusu</h2>
+                    <div class="admin-qna-moderation-readonly" data-testid="mod-question-body">{{ detail.questionText|nl2br }}</div>
+                    <p class="muted">Gönderim: {{ detail.createdAtLocal }} (Europe/Istanbul)</p>
+                </section>
+
+                <section class="admin-section" aria-labelledby="mod-answer-heading">
+                    <h2 id="mod-answer-heading">Uzman yanıtı</h2>
+                    {% if detail.hasAnswer and detail.answerText is not null %}
+                        <div class="admin-qna-moderation-readonly" data-testid="mod-answer-body">{{ detail.answerText|nl2br }}</div>
+                        {% if detail.answeredAtLocal %}
+                            <p class="muted">Yanıtlandı: {{ detail.answeredAtLocal }} (Europe/Istanbul)</p>
+                        {% endif %}
+                    {% else %}
+                        <p class="muted" role="status">Henüz uzman yanıtı kaydedilmedi.</p>
+                    {% endif %}
+                </section>
+            </div>
+
+            <aside class="admin-qna-moderation-detail-side">
+                <section class="admin-section" aria-labelledby="mod-meta-heading">
+                    <h2 id="mod-meta-heading">Karar özeti</h2>
+                    <dl class="admin-qna-moderation-dl">
+                        <div>
+                            <dt>Görünürlük</dt>
+                            <dd>{{ detail.visibilityLabel }}</dd>
+                        </div>
+                        <div>
+                            <dt>Yanıt durumu</dt>
+                            <dd>{{ detail.answerStatusLabel }}</dd>
+                        </div>
+                        <div>
+                            <dt>Platform dersi</dt>
+                            <dd>{{ detail.canonicalSubjectName }}</dd>
+                        </div>
+                        <div>
+                            <dt>Konu bağlamı</dt>
+                            <dd>{{ detail.gradeValue }}. sınıf · {{ detail.subjectName }} · {{ detail.unitName }} · {{ detail.topicName }}</dd>
+                        </div>
+                        {% if detail.moderatedAtLocal %}
+                            <div>
+                                <dt>Son moderasyon</dt>
+                                <dd>{{ detail.moderatedAtLocal }} (Europe/Istanbul)</dd>
+                            </div>
+                        {% endif %}
+                    </dl>
+                    {% if detail.moderationReason is not null %}
+                        <div class="admin-qna-moderation-last-reason" data-testid="mod-last-reason">
+                            <h3>Son moderasyon gerekçesi</h3>
+                            <p>{{ detail.moderationReason }}</p>
+                        </div>
+                    {% endif %}
+                </section>
+
+                <section class="admin-section" aria-labelledby="mod-action-heading">
+                    <h2 id="mod-action-heading">{{ detail.hidden ? 'Soruyu geri aç' : 'Soruyu gizle' }}</h2>
+                    {% if detail.hidden %}
+                        <p class="muted">Soruyu geri açtığınızda önceki yanıt durumu korunur. Önceden yanıtlandıysa mevcut yanıt aynen görünür; bekliyorsa yalnızca atanmış uzmanların kuyruğuna döner.</p>
+                    {% else %}
+                        <p class="muted">Soruyu gizlediğinizde uzman kuyruğundan kalkar; atanmış uzmanlar soruyu açamaz ve yanıt yazamaz. Soru, varsa yanıt ve ders atamaları korunur.</p>
+                    {% endif %}
+
+                    <form
+                        method="post"
+                        action="{{ detail.hidden ? path('app_admin_qna_moderation_unhide', {id: detail.id}) : path('app_admin_qna_moderation_hide', {id: detail.id}) }}"
+                        class="admin-qna-moderation-form"
+                        novalidate
+                    >
+                        <input type="hidden" name="_token" value="{{ csrf_token(detail.hidden ? csrf_unhide_id : csrf_hide_id) }}">
+                        <input type="hidden" name="expected_visibility" value="{{ detail.visibilityKey }}">
+                        <input type="hidden" name="expected_version" value="{{ detail.moderationVersion }}">
+
+                        <div class="admin-qna-moderation-form__field">
+                            <label for="qna-mod-reason">Moderasyon gerekçesi</label>
+                            <textarea
+                                id="qna-mod-reason"
+                                name="moderation_reason"
+                                rows="3"
+                                maxlength="{{ reason_max }}"
+                                aria-describedby="qna-mod-reason-help"
+                                {% if error_message is not null %}aria-invalid="true"{% endif %}
+                            >{{ reason_input }}</textarea>
+                            <p id="qna-mod-reason-help" class="muted">Zorunlu: en az {{ reason_min }}, en fazla {{ reason_max }} karakter. Yalnız yetkili yönetim bağlamında görüntülenir; öğrenci veya uzmana iletilmez.</p>
+                        </div>
+
+                        <div class="admin-qna-moderation-form__actions">
+                            <button type="submit" class="btn {{ detail.hidden ? 'btn--primary' : 'btn--danger' }}">
+                                {{ detail.hidden ? 'Soruyu geri aç' : 'Soruyu gizle' }}
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </aside>
+        </div>
+    </div>
+{% endblock %}

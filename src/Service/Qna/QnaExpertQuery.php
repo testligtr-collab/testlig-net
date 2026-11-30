@@ -13,6 +13,7 @@ use App\Entity\Subject;
 use App\Entity\User;
 use App\Enum\QnaQuestionScope;
 use App\Enum\QnaQuestionStatus;
+use App\Enum\QnaQuestionVisibility;
 use App\Repository\QnaAnswerRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
@@ -70,7 +71,9 @@ final class QnaExpertQuery
             ->select('q.status AS status', 'COUNT(q.id) AS total')
             ->from(QnaQuestion::class, 'q')
             ->andWhere('q.scope = :scope')
+            ->andWhere('q.visibility = :visible')
             ->setParameter('scope', QnaQuestionScope::Platform)
+            ->setParameter('visible', QnaQuestionVisibility::Visible)
             ->groupBy('q.status');
         $this->applySubjectScope($countQb, $subjectIds);
 
@@ -96,15 +99,17 @@ final class QnaExpertQuery
             ->innerJoin('q.catalogUnit', 'cu')
             ->innerJoin('q.catalogTopic', 'ct')
             ->andWhere('q.scope = :scope')
+            ->andWhere('q.visibility = :visible')
             ->andWhere('q.status = :status')
             ->setParameter('scope', QnaQuestionScope::Platform)
+            ->setParameter('visible', QnaQuestionVisibility::Visible)
             ->setParameter('status', $targetStatus)
             ->orderBy('q.createdAt', 'DESC')
             ->addOrderBy('q.id', 'DESC');
         $this->applySubjectScope($listQb, $subjectIds);
 
         /** @var list<QnaQuestion> $rows */
-        $rows = $listQb->getQuery()->getResult();
+        $rows = $listQb->getQuery()->setHint(Query::HINT_REFRESH, true)->getResult();
 
         $summaries = [];
         foreach ($rows as $row) {
@@ -152,6 +157,7 @@ final class QnaExpertQuery
             ->setParameter('id', $questionId, 'uuid')
             ->setMaxResults(1)
             ->getQuery()
+            ->setHint(Query::HINT_REFRESH, true)
             ->getOneOrNullResult();
 
         if (!$question instanceof QnaQuestion || !$this->scopeResolver->canAccessQuestion($actor, $question)) {

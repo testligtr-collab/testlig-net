@@ -238,4 +238,6 @@ enum SecurityAuditAction: string
     case QnaAnswerRecorded = 'qna_answer_recorded';
     case QnaExpertSubjectAssigned = 'qna_expert_subject_assigned';
     case QnaExpertSubjectRevoked = 'qna_expert_subject_revoked';
+    case QnaQuestionHidden = 'qna_question_hidden';
+    case QnaQuestionUnhidden = 'qna_question_unhidden';
 }

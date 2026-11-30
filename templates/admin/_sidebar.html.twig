@@ -62,7 +62,7 @@
                     <div>
                         {% for item in section['items'] %}
                             <a
-                                class="panel-nav-link"
+                                class="panel-nav-link{{ item.id == 'qna_moderation' ? ' panel-nav-link--sub' : '' }}"
                                 href="{{ item.href }}"
                                 data-action="click->panel-shell#closeMenu"
                                 {% if item.current %}aria-current="page"{% endif %}

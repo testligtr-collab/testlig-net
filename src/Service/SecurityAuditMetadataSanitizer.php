@@ -242,11 +242,13 @@ final class SecurityAuditMetadataSanitizer
         'supersedes_evaluation_id',
         // X01 optional PDF attach (size only; no filename/path/storage key).
         'byte_size',
-        // M23 Q&A (identifiers / scope / status only; never question/answer text or student identity).
+        // M23 Q&A (identifiers / scope / status / visibility only; never question/answer text, moderation reason, or student identity).
         'qna_question_id',
         'qna_answer_id',
         'qna_scope',
         'qna_expert_assignment_id',
+        'old_visibility',
+        'visibility',
     ];
 
     /**

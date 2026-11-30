@@ -17,6 +17,8 @@ final class QnaText
     public const QUESTION_MAX = QnaQuestion::QUESTION_MAX;
     public const ANSWER_MIN = QnaAnswer::ANSWER_MIN;
     public const ANSWER_MAX = QnaAnswer::ANSWER_MAX;
+    public const MODERATION_REASON_MIN = QnaQuestion::MODERATION_REASON_MIN;
+    public const MODERATION_REASON_MAX = QnaQuestion::MODERATION_REASON_MAX;
 
     /**
      * @throws \InvalidArgumentException with a Turkish user-safe message
@@ -32,6 +34,14 @@ final class QnaText
     public static function answer(string $value): string
     {
         return self::normalize($value, self::ANSWER_MIN, self::ANSWER_MAX, 'Uzman yanıtı');
+    }
+
+    /**
+     * @throws \InvalidArgumentException with a Turkish user-safe message
+     */
+    public static function moderationReason(string $value): string
+    {
+        return self::normalize($value, self::MODERATION_REASON_MIN, self::MODERATION_REASON_MAX, 'Moderasyon gerekçesi');
     }
 
     public static function excerpt(string $value, int $max = 120): string

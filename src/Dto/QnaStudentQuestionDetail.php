@@ -16,10 +16,12 @@ final readonly class QnaStudentQuestionDetail
         public string $statusKey,
         public string $statusLabel,
         public bool $answered,
-        public string $questionText,
+        public ?string $questionText,
         public string $createdAtLocal,
         public ?string $answerText,
         public ?string $answeredAtLocal,
+        public bool $moderated = false,
+        public ?string $moderationNotice = null,
     ) {
     }
 }

@@ -56,6 +56,7 @@ final class AdminQnaController extends AdminBaseController
             'overview' => $overview,
             'active_filter' => $filterParam,
             'can_manage_expert_assignments' => $this->isGranted(AdminPermission::ADMIN_QNA_EXPERT_ASSIGNMENTS_MANAGE),
+            'can_moderate_qna' => $this->isGranted(AdminPermission::ADMIN_QNA_MODERATION_MANAGE),
         ]);
     }
 

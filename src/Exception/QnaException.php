@@ -18,6 +18,8 @@ final class QnaException extends \RuntimeException
     public const REASON_ASSIGNMENT_NOT_ACTIVE = 'assignment_not_active';
     public const REASON_RATE_LIMITED = 'rate_limited';
     public const REASON_CONFLICT = 'conflict';
+    public const REASON_QUESTION_HIDDEN = 'question_hidden';
+    public const REASON_INVALID_MODERATION_REASON = 'invalid_moderation_reason';
 
     private function __construct(
         string $message,
@@ -89,5 +91,20 @@ final class QnaException extends \RuntimeException
     public static function conflict(): self
     {
         return new self('Kayıt eşzamanlı olarak güncellendi. Lütfen tekrar deneyin.', self::REASON_CONFLICT);
+    }
+
+    public static function moderationConflict(): self
+    {
+        return new self('Soru moderasyon durumu siz formu açtıktan sonra güncellendi. Sayfa güncel durumla yenilendi; lütfen kontrol edip tekrar deneyin.', self::REASON_CONFLICT);
+    }
+
+    public static function questionHidden(): self
+    {
+        return new self('Bu soru moderasyon nedeniyle erişime kapalıdır; yanıt kaydedilemez.', self::REASON_QUESTION_HIDDEN);
+    }
+
+    public static function invalidModerationReason(string $message): self
+    {
+        return new self($message, self::REASON_INVALID_MODERATION_REASON);
     }
 }
