@@ -397,3 +397,352 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await assertClean(studentPage);
   await studentCtx.close();
 });
+
+async function watchExpectedStatusOnPage(page: Page): Promise<{ arm: (postPath: string, status: number) => void }> {
+  const notes: string[] = [];
+  let expected: { path: string; status: number } | null = null;
+
+  page.on('pageerror', (error) => notes.push(`pageerror: ${error.message}`));
+  page.on('console', (message) => {
+    if (message.type() !== 'error') {
+      return;
+    }
+    const text = message.text();
+    if (text.includes('net::ERR_') || VIDEO_HOSTS.some((host) => text.includes(host.replace('https://', '')))) {
+      return;
+    }
+    let locationPathname = '';
+    try {
+      locationPathname = new URL(message.location().url).pathname;
+    } catch {
+      locationPathname = '';
+    }
+    if (expected && locationPathname === expected.path && text.includes(`status of ${expected.status}`)) {
+      expected = null;
+      return;
+    }
+    notes.push(`console: ${text}`);
+  });
+  page.on('requestfailed', (request) => {
+    const url = request.url();
+    const failure = request.failure()?.errorText ?? '';
+    if (VIDEO_HOSTS.some((host) => url.startsWith(host)) || failure.includes('ERR_ABORTED')) {
+      return;
+    }
+    notes.push(`failed: ${url} ${failure}`);
+  });
+  page.on('request', (request) => {
+    const url = request.url();
+    if (!url.startsWith('http')) {
+      return;
+    }
+    const origin = new URL(url).origin;
+    const allowed = new URL(process.env.BROWSER_BASE_URL ?? 'http://127.0.0.1:8080').origin;
+    if (origin === allowed || VIDEO_HOSTS.some((host) => url.startsWith(host))) {
+      return;
+    }
+    notes.push(`external: ${url}`);
+  });
+  await page.addInitScript(() => {
+    const issues: string[] = [];
+    document.addEventListener('securitypolicyviolation', (event) => {
+      issues.push(`${event.violatedDirective} ${event.blockedURI}`);
+    });
+    Object.defineProperty(window, '__cspViolations', { value: issues });
+  });
+  (page as Page & { __notes?: string[] }).__notes = notes;
+  return {
+    arm: (postPath: string, status: number) => {
+      expected = { path: postPath, status };
+    },
+  };
+}
+
+test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and answered questions at 390/1280', async ({ browser }, info: TestInfo) => {
+  test.setTimeout(180_000);
+  const data = manifest();
+  const longReasonToken = 'uzunmoderasyongerekcesi'.repeat(5);
+  const chainAQuestionToken = 'ZincirASecretBody91';
+  const chainAQuestionText = `<script>window.__qnaModXssA = true;</script> Bekleyen moderasyon sorusu ${chainAQuestionToken} ${'uzunsorumetni'.repeat(5)}`;
+  const chainAAnswerText = 'Zincir A geri acildiktan sonraki gercek uzman yaniti ZincirAYanit55';
+  const chainAHideReason = `Icerik kontrolu icin gizlendi GizliGerekceA77 ${longReasonToken}`;
+  const chainAUnhideReason = 'Kontrol tamamlandi bekleyen soru geri acildi';
+
+  const chainBQuestionToken = 'ZincirBSecretQuestion82';
+  const chainBAnswerToken = 'ZincirBSecretAnswer64';
+  const chainBQuestionText = `Yanitlanmis moderasyon sorusu ${chainBQuestionToken}`;
+  const chainBAnswerText = `<script>window.__qnaModAnsXssB = true;</script> Mevcut yanit metni ${chainBAnswerToken} ${'uzunyanitmetni'.repeat(5)}`;
+  const chainBHideReason = 'Yanitli kayit moderasyon gerekcesi GizliGerekceB88';
+  const chainBUnhideReason = 'Yanitli kayit inceleme sonrasi geri acildi';
+
+  // Pre-check: Admin, Teacher, Moderator, and ExpertTeacher are denied moderation routes.
+  for (const deniedEmail of [data.users.admin, data.users.teacher, data.users.moderator, data.users.expert]) {
+    const ctx = await browser.newContext();
+    const p = await ctx.newPage();
+    await login(p, deniedEmail);
+    expect((await p.request.get('/yonetim/bolum/soru-cevap/moderasyon')).status()).toBe(403);
+    expect((await p.request.post('/yonetim/bolum/soru-cevap/moderasyon/01900000-0000-7000-8000-000000000001/gizle', {
+      form: { moderation_reason: 'Yetkisiz deneme', expected_visibility: 'visible', expected_version: '0' },
+    })).status()).toBe(403);
+    if (deniedEmail === data.users.admin) {
+      await p.goto('/yonetim');
+      await expect(p.locator('#panel-sidebar a[href="/yonetim/bolum/soru-cevap/moderasyon"]')).toHaveCount(0);
+    }
+    await ctx.close();
+  }
+
+  // Context 1: SuperAdmin ensures Deneme Uzman assignment and opens Etkileşimli Eğitim -> Moderasyon.
+  const saCtx = await browser.newContext();
+  const saPage = await saCtx.newPage();
+  installVideoAbort(saPage);
+  const saWatcher = await watchExpectedStatusOnPage(saPage);
+  await login(saPage, data.users.superadmin);
+  await saPage.setViewportSize({ width: 1280, height: 900 });
+
+  await saPage.goto('/yonetim/bolum/soru-cevap/uzman-atamalari');
+  if (await saPage.locator('[data-qna-assignment-row]', { hasText: data.users.expert }).count() === 0) {
+    await saPage.getByLabel('Uzman öğretmen').selectOption({ label: `Deneme Uzman (${data.users.expert})` });
+    await saPage.getByLabel('Platform dersi').selectOption({ label: 'Tarayici dersi — Matematik (1. sınıf)' });
+    await saPage.getByRole('button', { name: 'Atamayı kaydet' }).click();
+    await expect(saPage.getByText('Uzman ders ataması kaydedildi.')).toBeVisible();
+  }
+
+  await saPage.goto('/yonetim');
+  const interactiveNav = saPage.locator('#nav-group-interactive');
+  if ((await interactiveNav.getAttribute('open')) === null) {
+    await interactiveNav.locator('summary').click();
+  }
+  const moderationNavLink = interactiveNav.getByRole('link', { name: 'Moderasyon' });
+  await moderationNavLink.focus();
+  await expect(moderationNavLink).toBeFocused();
+  await moderationNavLink.click();
+  await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap\/moderasyon$/);
+  await expect(saPage.getByRole('heading', { level: 1, name: 'Soru-cevap moderasyonu' })).toBeVisible();
+  await expect(saPage.locator('#panel-sidebar a[href="/yonetim/bolum/soru-cevap/moderasyon"]')).toHaveAttribute('aria-current', 'page');
+
+  // Context 2: Student submits Chain A (pending) and Chain B (to be answered before moderation) questions.
+  const studentCtx = await browser.newContext();
+  const studentPage = await studentCtx.newPage();
+  installVideoAbort(studentPage);
+  await watch(studentPage);
+  await login(studentPage, data.users.student);
+  await studentPage.setViewportSize({ width: 1280, height: 900 });
+
+  await studentPage.goto(data.paths.topic);
+  await studentPage.getByRole('link', { name: 'Bu konu hakkında soru sor' }).click();
+  await studentPage.getByLabel('Sorun').fill(chainAQuestionText);
+  await studentPage.getByRole('button', { name: 'Soruyu gönder' }).click();
+  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap\/[0-9a-f-]+$/);
+  const chainAId = studentPage.url().split('/').pop() ?? '';
+  expect(chainAId).toMatch(/^[0-9a-f-]+$/);
+
+  await studentPage.goto(data.paths.topic);
+  await studentPage.getByRole('link', { name: 'Bu konu hakkında soru sor' }).click();
+  await studentPage.getByLabel('Sorun').fill(chainBQuestionText);
+  await studentPage.getByRole('button', { name: 'Soruyu gönder' }).click();
+  await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap\/[0-9a-f-]+$/);
+  const chainBId = studentPage.url().split('/').pop() ?? '';
+  expect(chainBId).not.toBe(chainAId);
+
+  // Context 3: Assigned Expert opens queue, sees Chain A, opens stale form tab on Chain A, and answers Chain B first.
+  const expertCtx = await browser.newContext();
+  const expertPage = await expertCtx.newPage();
+  installVideoAbort(expertPage);
+  await watch(expertPage);
+  await login(expertPage, data.users.expert);
+  await expertPage.setViewportSize({ width: 1280, height: 900 });
+
+  await expertPage.goto('/calisma-alani/soru-cevap');
+  await expect(expertPage.getByText(chainAQuestionToken)).toBeVisible();
+  await expect(expertPage.getByText(chainBQuestionToken)).toBeVisible();
+
+  // Expert answers Chain B so Chain B starts as Answered.
+  await expertPage.goto(`/calisma-alani/soru-cevap/${chainBId}`);
+  await expertPage.getByLabel('Yanıt metni').fill(chainBAnswerText);
+  await expertPage.getByRole('button', { name: 'Yanıtı gönder' }).click();
+  await expect(expertPage.getByText('Yanıtlandı').first()).toBeVisible();
+
+  // Expert opens Chain A detail & keeps a stale pre-rendered answer form open before moderation hides Chain A.
+  await expertPage.goto(`/calisma-alani/soru-cevap/${chainAId}`);
+  await expect(expertPage.getByLabel('Yanıt metni')).toBeVisible();
+
+  const staleExpertPostPath = `/calisma-alani/soru-cevap/${chainAId}/yanitla`;
+  const staleExpertPage = await expertCtx.newPage();
+  installVideoAbort(staleExpertPage);
+  const staleWatcher = await watchStalePostPage(staleExpertPage, staleExpertPostPath);
+  await staleExpertPage.goto(`/calisma-alani/soru-cevap/${chainAId}`);
+  await expect(staleExpertPage.getByLabel('Yanıt metni')).toBeVisible();
+
+  // Chain A Step 1: SuperAdmin filters by subject + visible, opens Chain A moderation detail, tests validation & hides with reason.
+  await saPage.goto('/yonetim/bolum/soru-cevap/moderasyon');
+  await saPage.getByLabel('Platform dersi', { exact: true }).selectOption({ label: 'Tarayici dersi' });
+  await saPage.getByLabel('Görünürlük', { exact: true }).selectOption('gorunur');
+  await saPage.getByRole('button', { name: 'Filtrele' }).click();
+  await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap\/moderasyon\?.*gorunurluk=gorunur/);
+
+  const chainADetailPath = `/yonetim/bolum/soru-cevap/moderasyon/${chainAId}`;
+  const chainARow = saPage.locator('[data-qna-moderation-row]', { has: saPage.locator(`a[href="${chainADetailPath}"]`) });
+  await expect(chainARow).toHaveCount(1);
+  await chainARow.getByRole('link', { name: 'İncele' }).click();
+  await expect(saPage).toHaveURL(new RegExp(`${chainADetailPath}$`));
+
+  // XSS check & zero student/expert PII check on moderation detail.
+  await expect(saPage.locator('[data-testid="mod-question-body"]')).toContainText('<script>window.__qnaModXssA = true;</script>');
+  expect(await saPage.evaluate(() => Boolean((window as unknown as { __qnaModXssA?: boolean }).__qnaModXssA))).toBe(false);
+  const modDetailHtmlA = await saPage.content();
+  expect(modDetailHtmlA).not.toContain(data.users.student);
+  expect(modDetailHtmlA).not.toContain(data.users.expert);
+
+  // Label + keyboard focus + empty reason validation (422) via narrow request-correlated 422 watcher.
+  const modReasonInput = saPage.getByLabel('Moderasyon gerekçesi', { exact: true });
+  await expect(modReasonInput).toHaveAttribute('id', 'qna-mod-reason');
+  await modReasonInput.focus();
+  await expect(modReasonInput).toBeFocused();
+  saWatcher.arm(`${chainADetailPath}/gizle`, 422);
+  await saPage.getByRole('button', { name: 'Soruyu gizle' }).click();
+  await expect(saPage.locator('[role="alert"]')).toContainText('Moderasyon gerekçesi boş olamaz.');
+
+  // Valid hide POST -> PRG 303 -> Gizli + Yanıt bekliyor.
+  await modReasonInput.fill(chainAHideReason);
+  await saPage.getByRole('button', { name: 'Soruyu gizle' }).click();
+  await expect(saPage).toHaveURL(new RegExp(`${chainADetailPath}$`));
+  await expect(saPage.locator('[data-testid="mod-visibility-badge"]')).toHaveText('Gizli');
+  await expect(saPage.locator('[data-testid="mod-answer-status-badge"]')).toHaveText('Yanıt bekliyor');
+  await expect(saPage.locator('[data-testid="mod-last-reason"]')).toContainText(chainAHideReason);
+
+  // Check Hidden filter & 390/1280 layout + screenshots for list & detail (synthetic data only).
+  for (const vp of QNA_VIEWPORTS) {
+    await saPage.setViewportSize(vp);
+    await saPage.goto('/yonetim/bolum/soru-cevap/moderasyon?gorunurluk=gizli');
+    await assertLayout(saPage);
+    await assertNoHorizontalOverflow(saPage, '.admin-qna-moderation-page');
+    await shot(saPage, info, 'qna-admin', 'moderasyon-liste', vp.name);
+
+    await saPage.goto(chainADetailPath);
+    await assertLayout(saPage);
+    await assertNoHorizontalOverflow(saPage, '.admin-qna-moderation-detail-page');
+    const vpReason = saPage.getByLabel('Moderasyon gerekçesi', { exact: true });
+    await vpReason.focus();
+    await expect(vpReason).toBeFocused();
+    await shot(saPage, info, 'qna-admin', 'moderasyon-detay', vp.name);
+  }
+  await saPage.setViewportSize({ width: 1280, height: 900 });
+
+  // Overview boundary still leaks zero question/answer/reason/student PII.
+  await saPage.goto('/yonetim/bolum/soru-cevap');
+  const overviewHtml = await saPage.content();
+  expect(overviewHtml).not.toContain(chainAQuestionToken);
+  expect(overviewHtml).not.toContain('GizliGerekceA77');
+  expect(overviewHtml).not.toContain(data.users.student);
+
+  // Chain A Step 2: Expert loses queue visibility, direct detail returns 403, stale form POST returns 403 & writes nothing.
+  await expertPage.goto('/calisma-alani/soru-cevap');
+  await expect(expertPage.locator('body')).not.toContainText(chainAQuestionToken);
+  const directHiddenResp = await expertPage.request.get(`/calisma-alani/soru-cevap/${chainAId}`);
+  expect(directHiddenResp.status()).toBe(403);
+  const directHiddenBody = await directHiddenResp.text();
+  expect(directHiddenBody).not.toContain(chainAQuestionToken);
+  expect(directHiddenBody).not.toContain('GizliGerekceA77');
+
+  await staleExpertPage.getByLabel('Yanıt metni').fill('Gizli soruya eski form yaniti');
+  await assertClean(staleExpertPage);
+  staleWatcher.armExpectedPost403();
+  const [staleRespA] = await Promise.all([
+    staleExpertPage.waitForResponse((res) => {
+      try {
+        return new URL(res.url()).pathname === staleExpertPostPath && res.request().method() === 'POST';
+      } catch {
+        return false;
+      }
+    }),
+    staleExpertPage.getByRole('button', { name: 'Yanıtı gönder' }).click(),
+  ]);
+  expect(staleRespA.status()).toBe(403);
+  await staleExpertPage.waitForLoadState('domcontentloaded');
+  expect(await staleExpertPage.content()).not.toContain('GizliGerekceA77');
+  await assertClean(staleExpertPage);
+  await staleExpertPage.close();
+
+  // Chain A Step 3: Student owner sees Moderasyona alındı without hidden question text or admin moderation reason.
+  await studentPage.goto('/ogrenci/soru-cevap');
+  await expect(studentPage.getByText('Moderasyona alındı').first()).toBeVisible();
+  const stListHtmlA = await studentPage.content();
+  expect(stListHtmlA).not.toContain(chainAQuestionToken);
+  expect(stListHtmlA).not.toContain('GizliGerekceA77');
+
+  await studentPage.goto(`/ogrenci/soru-cevap/${chainAId}`);
+  await expect(studentPage.getByText('Moderasyona alındı').first()).toBeVisible();
+  const stDetHtmlA = await studentPage.content();
+  expect(stDetHtmlA).not.toContain(chainAQuestionToken);
+  expect(stDetHtmlA).not.toContain('GizliGerekceA77');
+
+  // Chain A Step 4: SuperAdmin unhides Chain A -> returns to assigned expert -> expert answers -> student reads answer.
+  await saPage.goto(chainADetailPath);
+  await saPage.getByLabel('Moderasyon gerekçesi').fill(chainAUnhideReason);
+  await saPage.getByRole('button', { name: 'Soruyu geri aç' }).click();
+  await expect(saPage.locator('[data-testid="mod-visibility-badge"]')).toHaveText('Görünür');
+  await expect(saPage.locator('[data-testid="mod-answer-status-badge"]')).toHaveText('Yanıt bekliyor');
+
+  await expertPage.goto('/calisma-alani/soru-cevap');
+  await expect(expertPage.getByText(chainAQuestionToken)).toBeVisible();
+  await expertPage.goto(`/calisma-alani/soru-cevap/${chainAId}`);
+  await expect(expertPage.locator('body')).not.toContainText('Gizli soruya eski form yaniti');
+  await expertPage.getByLabel('Yanıt metni').fill(chainAAnswerText);
+  await expertPage.getByRole('button', { name: 'Yanıtı gönder' }).click();
+  await expect(expertPage.getByText('Yanıtlandı').first()).toBeVisible();
+  await expect(expertPage.getByText('ZincirAYanit55')).toBeVisible();
+
+  await studentPage.goto(`/ogrenci/soru-cevap/${chainAId}`);
+  await expect(studentPage.getByText('Yanıtlandı').first()).toBeVisible();
+  await expect(studentPage.locator('[data-testid="sqna-answer-body"]')).toContainText('ZincirAYanit55');
+
+  // Chain B: Hide answered question -> verify protected student & expert views hide question/answer/reason -> unhide restores exact answer & blocks 2nd answer.
+  const chainBDetailPath = `/yonetim/bolum/soru-cevap/moderasyon/${chainBId}`;
+  await saPage.goto(chainBDetailPath);
+  await expect(saPage.locator('[data-testid="mod-visibility-badge"]')).toHaveText('Görünür');
+  await expect(saPage.locator('[data-testid="mod-answer-status-badge"]')).toHaveText('Yanıtlandı');
+  await saPage.getByLabel('Moderasyon gerekçesi').fill(chainBHideReason);
+  await saPage.getByRole('button', { name: 'Soruyu gizle' }).click();
+  await expect(saPage.locator('[data-testid="mod-visibility-badge"]')).toHaveText('Gizli');
+  await expect(saPage.locator('[data-testid="mod-answer-status-badge"]')).toHaveText('Yanıtlandı');
+
+  await studentPage.goto(`/ogrenci/soru-cevap/${chainBId}`);
+  await expect(studentPage.getByText('Moderasyona alındı').first()).toBeVisible();
+  const stDetHtmlB = await studentPage.content();
+  expect(stDetHtmlB).not.toContain(chainBQuestionToken);
+  expect(stDetHtmlB).not.toContain(chainBAnswerToken);
+  expect(stDetHtmlB).not.toContain('GizliGerekceB88');
+
+  await expertPage.goto('/calisma-alani/soru-cevap?durum=yanitlanan');
+  await expect(expertPage.locator('body')).not.toContainText(chainBQuestionToken);
+  const expertHiddenB = await expertPage.request.get(`/calisma-alani/soru-cevap/${chainBId}`);
+  expect(expertHiddenB.status()).toBe(403);
+  const expertHiddenBText = await expertHiddenB.text();
+  expect(expertHiddenBText).not.toContain(chainBAnswerToken);
+  expect(expertHiddenBText).not.toContain('GizliGerekceB88');
+
+  await saPage.goto(chainBDetailPath);
+  await saPage.getByLabel('Moderasyon gerekçesi').fill(chainBUnhideReason);
+  await saPage.getByRole('button', { name: 'Soruyu geri aç' }).click();
+  await expect(saPage.locator('[data-testid="mod-visibility-badge"]')).toHaveText('Görünür');
+  await expect(saPage.locator('[data-testid="mod-answer-status-badge"]')).toHaveText('Yanıtlandı');
+
+  await studentPage.goto(`/ogrenci/soru-cevap/${chainBId}`);
+  await expect(studentPage.getByText('Yanıtlandı').first()).toBeVisible();
+  await expect(studentPage.locator('[data-testid="sqna-answer-body"]')).toContainText(chainBAnswerToken);
+  await expect(studentPage.locator('[data-testid="sqna-answer-body"]')).toContainText('<script>window.__qnaModAnsXssB = true;</script>');
+  expect(await studentPage.evaluate(() => Boolean((window as unknown as { __qnaModAnsXssB?: boolean }).__qnaModAnsXssB))).toBe(false);
+
+  // Expert sees Chain B back in answered tab with no duplicate answer form.
+  await expertPage.goto(`/calisma-alani/soru-cevap/${chainBId}`);
+  await expect(expertPage.getByText('Yanıtlandı').first()).toBeVisible();
+  await expect(expertPage.getByText(chainBAnswerToken)).toBeVisible();
+  await expect(expertPage.locator('form.ws-qna-form')).toHaveCount(0);
+
+  await assertClean(saPage);
+  await assertClean(expertPage);
+  await assertClean(studentPage);
+  await saCtx.close();
+  await expertCtx.close();
+  await studentCtx.close();
+});

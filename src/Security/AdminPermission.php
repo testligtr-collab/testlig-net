@@ -45,6 +45,7 @@ final class AdminPermission
     public const ADMIN_NEWS_MANAGE = 'ADMIN_NEWS_MANAGE';
     public const ADMIN_SECTION_ENTRY = 'ADMIN_SECTION_ENTRY';
     public const ADMIN_QNA_EXPERT_ASSIGNMENTS_MANAGE = 'ADMIN_QNA_EXPERT_ASSIGNMENTS_MANAGE';
+    public const ADMIN_QNA_MODERATION_MANAGE = 'ADMIN_QNA_MODERATION_MANAGE';
     public const ADMIN_MODULE_PERMISSIONS_MANAGE = 'ADMIN_MODULE_PERMISSIONS_MANAGE';
 
     /**
@@ -89,6 +90,7 @@ final class AdminPermission
             self::ADMIN_NEWS_MANAGE,
             self::ADMIN_SECTION_ENTRY,
             self::ADMIN_QNA_EXPERT_ASSIGNMENTS_MANAGE,
+            self::ADMIN_QNA_MODERATION_MANAGE,
             self::ADMIN_MODULE_PERMISSIONS_MANAGE,
         ];
     }

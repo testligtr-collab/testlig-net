@@ -577,6 +577,7 @@ body.is-student-surface {
 .is-student-surface .sqna-excerpt { margin: 0.45rem 0 0; color: var(--tl-ink); }
 .is-student-surface .sqna-pill--pending { background: var(--shw-warn-bg); color: var(--shw-warn-ink); }
 .is-student-surface .sqna-pill--answered { background: var(--shw-ok-soft); color: var(--shw-ok); }
+.is-student-surface .sqna-pill--moderated { background: #fde8e8; color: #8a1f1f; }
 .is-student-surface .sqna-empty-cta { margin: 0.85rem 0 0; }
 .is-student-surface .student-topic-qna { margin-top: 1.5rem; }
 .is-student-surface .student-topic-qna .empty-state { padding: 1rem 1.1rem; }

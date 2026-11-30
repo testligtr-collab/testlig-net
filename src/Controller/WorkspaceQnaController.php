@@ -111,6 +111,9 @@ final class WorkspaceQnaController extends AdminBaseController
             if (QnaException::REASON_UNAUTHORIZED === $reason) {
                 throw new AccessDeniedHttpException('Bu işlem için yetkiniz yok.');
             }
+            if (QnaException::REASON_QUESTION_HIDDEN === $reason) {
+                throw new AccessDeniedHttpException('Bu soru kaydına şu anda erişilemiyor.');
+            }
             if (QnaException::REASON_NOT_FOUND === $reason) {
                 throw new NotFoundHttpException('Soru kaydı bulunamadı.');
             }
@@ -159,7 +162,7 @@ final class WorkspaceQnaController extends AdminBaseController
             throw new AccessDeniedHttpException('Bu soru için kapsam yetkiniz bulunmuyor.');
         }
 
-        $question = $this->questions->find($questionId);
+        $question = $this->questions->findFreshById($questionId);
         if (null === $question) {
             throw new NotFoundHttpException('Soru kaydı bulunamadı.');
         }

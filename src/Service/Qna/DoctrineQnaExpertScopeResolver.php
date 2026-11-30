@@ -10,6 +10,7 @@ use App\Entity\QnaQuestion;
 use App\Entity\User;
 use App\Enum\QnaExpertSubjectAssignmentStatus;
 use App\Enum\QnaQuestionScope;
+use App\Enum\QnaQuestionVisibility;
 use App\Enum\SubjectStatus;
 use App\Enum\UserRole;
 use App\Service\ActiveVerifiedUserPolicy;
@@ -84,6 +85,9 @@ final class DoctrineQnaExpertScopeResolver implements QnaExpertScopeResolverInte
     public function canAccessQuestion(User $actor, QnaQuestion $question): bool
     {
         if (QnaQuestionScope::Platform !== $question->getScope()) {
+            return false;
+        }
+        if (QnaQuestionVisibility::Visible !== $question->getVisibility()) {
             return false;
         }
         $decision = $this->resolve($actor);

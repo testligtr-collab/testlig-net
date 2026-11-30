@@ -7484,6 +7484,18 @@ body.is-admin-panel {
     flex-shrink: 0;
 }
 
+.is-admin-panel .admin-qna-overview-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.is-admin-panel .panel-nav-link--sub {
+    padding-left: 2.2rem;
+    font-size: 0.92rem;
+}
+
 /* Admin Q&A expert–subject assignments (M23 / X10). Scoped to .admin-qna-assignments-page. */
 .is-admin-panel .admin-qna-assignments-page {
     min-width: 0;
@@ -7596,6 +7608,208 @@ body.is-admin-panel {
     }
     .is-admin-panel .admin-qna-assign-form__actions .btn,
     .is-admin-panel .admin-qna-revoke-btn {
+        width: 100%;
+    }
+}
+
+/* Admin Q&A moderation list & detail (M23 / X10). */
+.is-admin-panel .admin-qna-moderation-page,
+.is-admin-panel .admin-qna-moderation-detail-page {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+.is-admin-panel .admin-qna-moderation-page__head-text,
+.is-admin-panel .admin-qna-moderation-detail-page__head-text {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+.is-admin-panel .admin-qna-moderation-detail-page__head-text h1,
+.is-admin-panel .admin-qna-moderation-detail-page__head-text p {
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-qna-moderation-page__back,
+.is-admin-panel .admin-qna-moderation-detail-page__back,
+.is-admin-panel .admin-qna-moderation-open,
+.is-admin-panel .admin-qna-moderation-filters .btn,
+.is-admin-panel .admin-qna-moderation-form__actions .btn {
+    min-height: 2.75rem;
+}
+.is-admin-panel .admin-qna-moderation-page__summary,
+.is-admin-panel .admin-qna-moderation-page__filters-card {
+    margin-bottom: 1rem;
+}
+.is-admin-panel .admin-qna-moderation-filters__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: 0.9rem;
+    align-items: end;
+}
+.is-admin-panel .admin-qna-moderation-filters__field,
+.is-admin-panel .admin-qna-moderation-form__field {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+}
+.is-admin-panel .admin-qna-moderation-filters__field label,
+.is-admin-panel .admin-qna-moderation-form__field label {
+    font-weight: 650;
+}
+.is-admin-panel .admin-qna-moderation-filters__field select,
+.is-admin-panel .admin-qna-moderation-form__field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border: 1px solid #c9d8e8;
+    border-radius: 0.65rem;
+    padding: 0.6rem 0.75rem;
+    background: #fff;
+    font: inherit;
+    color: inherit;
+}
+.is-admin-panel .admin-qna-moderation-filters__field select {
+    min-height: 2.75rem;
+}
+.is-admin-panel .admin-qna-moderation-filters__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    min-width: 0;
+}
+.is-admin-panel .admin-qna-moderation-page .admin-table-wrap {
+    overflow-x: auto;
+}
+.is-admin-panel .admin-qna-moderation-page td {
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+.is-admin-panel .admin-qna-moderation-page__sub {
+    display: block;
+    font-size: 0.875rem;
+}
+.is-admin-panel .admin-qna-moderation-page .admin-status,
+.is-admin-panel .admin-qna-moderation-detail-page .admin-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 650;
+}
+.is-admin-panel .admin-qna-moderation-detail-page__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    align-items: center;
+}
+.is-admin-panel .admin-qna-moderation-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+.is-admin-panel .admin-qna-moderation-detail-main,
+.is-admin-panel .admin-qna-moderation-detail-side {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+.is-admin-panel .admin-qna-moderation-readonly {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+    margin-bottom: 0.6rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #d7e3ef;
+    border-radius: 0.65rem;
+    background: #f8fbff;
+}
+.is-admin-panel .admin-qna-moderation-dl {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+}
+.is-admin-panel .admin-qna-moderation-dl > div {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+}
+.is-admin-panel .admin-qna-moderation-dl dt {
+    font-size: 0.8125rem;
+    color: #516274;
+    font-weight: 600;
+}
+.is-admin-panel .admin-qna-moderation-dl dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-qna-moderation-last-reason {
+    margin-top: 0.9rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid #d7e3ef;
+}
+.is-admin-panel .admin-qna-moderation-last-reason h3 {
+    margin: 0 0 0.35rem;
+    font-size: 0.95rem;
+}
+.is-admin-panel .admin-qna-moderation-last-reason p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-qna-moderation-page a:focus-visible,
+.is-admin-panel .admin-qna-moderation-page button:focus-visible,
+.is-admin-panel .admin-qna-moderation-page select:focus-visible,
+.is-admin-panel .admin-qna-moderation-page .admin-table-wrap:focus-visible,
+.is-admin-panel .admin-qna-moderation-detail-page a:focus-visible,
+.is-admin-panel .admin-qna-moderation-detail-page button:focus-visible,
+.is-admin-panel .admin-qna-moderation-detail-page textarea:focus-visible {
+    outline: 3px solid #0b7a6e;
+    outline-offset: 2px;
+}
+@media (max-width: 960px) {
+    .is-admin-panel .admin-qna-moderation-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 767px) {
+    .is-admin-panel .admin-qna-moderation-page__table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    .is-admin-panel .admin-qna-moderation-page__table,
+    .is-admin-panel .admin-qna-moderation-page__table tbody,
+    .is-admin-panel .admin-qna-moderation-page__table tr,
+    .is-admin-panel .admin-qna-moderation-page__table td {
+        display: block;
+        width: 100%;
+    }
+    .is-admin-panel .admin-qna-moderation-page__table tr {
+        margin-bottom: 0.85rem;
+        padding: 0.75rem 0.9rem;
+        border: 1px solid #d7e3ef;
+        border-radius: 12px;
+        background: #fff;
+    }
+    .is-admin-panel .admin-qna-moderation-page__table td {
+        padding: 0.35rem 0;
+        border: 0;
+    }
+    .is-admin-panel .admin-qna-moderation-page .admin-result-field__label {
+        display: block;
+    }
+    .is-admin-panel .admin-qna-moderation-filters__actions .btn,
+    .is-admin-panel .admin-qna-moderation-open,
+    .is-admin-panel .admin-qna-moderation-form__actions .btn {
         width: 100%;
     }
 }

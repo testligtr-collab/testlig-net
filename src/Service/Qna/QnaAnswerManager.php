@@ -9,6 +9,7 @@ use App\Entity\QnaAnswer;
 use App\Entity\QnaQuestion;
 use App\Entity\User;
 use App\Enum\QnaQuestionStatus;
+use App\Enum\QnaQuestionVisibility;
 use App\Enum\SecurityAuditAction;
 use App\Enum\SecurityAuditActorType;
 use App\Enum\SecurityAuditOutcome;
@@ -78,6 +79,10 @@ final class QnaAnswerManager
                 $question = $this->lockQuestion($questionId);
                 if (!$question instanceof QnaQuestion) {
                     return QnaException::notFound();
+                }
+
+                if (QnaQuestionVisibility::Visible !== $question->getVisibility()) {
+                    return QnaException::questionHidden();
                 }
 
                 if (!$this->scopeResolver->canAccessQuestion($freshActor, $question)) {

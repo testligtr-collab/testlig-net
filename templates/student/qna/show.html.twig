@@ -24,23 +24,31 @@
 
     <div class="shw-detail">
         <div class="shw-detail__main">
-            <article class="shw-card">
-                <h2>Sorun</h2>
-                <div class="shw-readonly shw-wrap" data-testid="sqna-question-body">{{ detail.questionText|nl2br }}</div>
-                <p class="shw-hint">Gönderim: {{ detail.createdAtLocal }} (Europe/Istanbul)</p>
-            </article>
+            {% if detail.moderated %}
+                <article class="shw-card" aria-labelledby="sqna-moderation-heading">
+                    <h2 id="sqna-moderation-heading">Moderasyon durumu</h2>
+                    <p class="shw-hint" role="status" data-testid="sqna-moderation-notice">{{ detail.moderationNotice }}</p>
+                    <p class="shw-hint">Gönderim: {{ detail.createdAtLocal }} (Europe/Istanbul)</p>
+                </article>
+            {% else %}
+                <article class="shw-card">
+                    <h2>Sorun</h2>
+                    <div class="shw-readonly shw-wrap" data-testid="sqna-question-body">{{ detail.questionText|nl2br }}</div>
+                    <p class="shw-hint">Gönderim: {{ detail.createdAtLocal }} (Europe/Istanbul)</p>
+                </article>
 
-            <article class="shw-card" aria-labelledby="sqna-answer-heading">
-                <h2 id="sqna-answer-heading">Uzman yanıtı</h2>
-                {% if detail.answered and detail.answerText is not null %}
-                    <div class="shw-readonly shw-wrap" data-testid="sqna-answer-body">{{ detail.answerText|nl2br }}</div>
-                    {% if detail.answeredAtLocal %}
-                        <p class="shw-hint">Yanıtlandı: {{ detail.answeredAtLocal }} (Europe/Istanbul)</p>
+                <article class="shw-card" aria-labelledby="sqna-answer-heading">
+                    <h2 id="sqna-answer-heading">Uzman yanıtı</h2>
+                    {% if detail.answered and detail.answerText is not null %}
+                        <div class="shw-readonly shw-wrap" data-testid="sqna-answer-body">{{ detail.answerText|nl2br }}</div>
+                        {% if detail.answeredAtLocal %}
+                            <p class="shw-hint">Yanıtlandı: {{ detail.answeredAtLocal }} (Europe/Istanbul)</p>
+                        {% endif %}
+                    {% else %}
+                        <p class="shw-hint" role="status">Sorun henüz yanıtlanmadı. Yetkili bir uzman yanıtladığında burada görünecektir.</p>
                     {% endif %}
-                {% else %}
-                    <p class="shw-hint" role="status">Sorun henüz yanıtlanmadı. Yetkili bir uzman yanıtladığında burada görünecektir.</p>
-                {% endif %}
-            </article>
+                </article>
+            {% endif %}
         </div>
 
         <aside class="shw-detail__side">

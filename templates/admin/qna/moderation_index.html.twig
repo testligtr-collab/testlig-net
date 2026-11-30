@@ -1,0 +1,174 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Soru-cevap moderasyonu — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-qna-moderation-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_qna') }}">Soru-cevap</a>
+            <span aria-hidden="true">/</span>
+            <span>Moderasyon</span>
+        </nav>
+
+        <header class="admin-user-head">
+            <div class="admin-qna-moderation-page__head-text">
+                <h1 class="panel-greeting">Soru-cevap moderasyonu</h1>
+                <p>Platform sorularını ders ve görünürlük durumuna göre inceleyin, gerekçeyle gizleyin veya geri açın. Kişisel öğrenci/uzman iletişim bilgileri bu ekranda gösterilmez.</p>
+            </div>
+            <a class="btn btn--ghost admin-qna-moderation-page__back" href="{{ path('app_admin_qna') }}">Soru-cevap özetine dön</a>
+        </header>
+
+        <section class="admin-section admin-qna-moderation-page__summary" aria-labelledby="qna-mod-summary-heading">
+            <h2 id="qna-mod-summary-heading">Görünürlük özeti</h2>
+            <div class="admin-metric-grid" data-testid="admin-qna-moderation-metrics">
+                <div class="admin-metric" data-metric="total">
+                    <h3>Toplam kayıt</h3>
+                    <p class="admin-qna-metric-value">{{ page.totalAll }}</p>
+                </div>
+                <div class="admin-metric" data-metric="visible">
+                    <h3>Görünür</h3>
+                    <p class="admin-qna-metric-value">{{ page.visibleCount }}</p>
+                </div>
+                <div class="admin-metric" data-metric="hidden">
+                    <h3>Gizli</h3>
+                    <p class="admin-qna-metric-value">{{ page.hiddenCount }}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-section admin-qna-moderation-page__filters-card" aria-labelledby="qna-mod-filter-heading">
+            <h2 id="qna-mod-filter-heading" class="sr-only">Moderasyon filtreleri</h2>
+            <nav class="admin-qna-filters" aria-label="Görünürlük hızlı filtresi">
+                <a class="btn {{ active_visibility == '' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna_moderation', active_subject != '' ? {ders: active_subject} : {}) }}" {% if active_visibility == '' %}aria-current="page"{% endif %}>Tümü ({{ page.totalAll }})</a>
+                <a class="btn {{ active_visibility == 'gorunur' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna_moderation', active_subject != '' ? {gorunurluk: 'gorunur', ders: active_subject} : {gorunurluk: 'gorunur'}) }}" {% if active_visibility == 'gorunur' %}aria-current="page"{% endif %}>Görünür ({{ page.visibleCount }})</a>
+                <a class="btn {{ active_visibility == 'gizli' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna_moderation', active_subject != '' ? {gorunurluk: 'gizli', ders: active_subject} : {gorunurluk: 'gizli'}) }}" {% if active_visibility == 'gizli' %}aria-current="page"{% endif %}>Gizli ({{ page.hiddenCount }})</a>
+            </nav>
+
+            <form method="get" action="{{ path('app_admin_qna_moderation') }}" class="admin-filters admin-qna-moderation-filters">
+                <div class="admin-qna-moderation-filters__grid">
+                    <div class="admin-qna-moderation-filters__field">
+                        <label for="qna-mod-filter-visibility">Görünürlük</label>
+                        <select id="qna-mod-filter-visibility" name="gorunurluk">
+                            <option value="">Tümü</option>
+                            <option value="gorunur" {% if active_visibility == 'gorunur' %}selected{% endif %}>Görünür</option>
+                            <option value="gizli" {% if active_visibility == 'gizli' %}selected{% endif %}>Gizli</option>
+                        </select>
+                    </div>
+                    <div class="admin-qna-moderation-filters__field">
+                        <label for="qna-mod-filter-subject">Platform dersi</label>
+                        <select id="qna-mod-filter-subject" name="ders">
+                            <option value="">Tüm dersler</option>
+                            {% for subject in page.subjectOptions %}
+                                <option value="{{ subject.id }}" {% if active_subject == subject.id %}selected{% endif %}>{{ subject.label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="admin-qna-moderation-filters__actions">
+                        <button type="submit" class="btn btn--primary">Filtrele</button>
+                        {% if has_active_filters %}
+                            <a class="btn btn--ghost" href="{{ path('app_admin_qna_moderation') }}">Temizle</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        {% if page.rows is empty %}
+            {% include 'components/empty_state.html.twig' with {
+                title: 'Gösterilecek soru-cevap kaydı yok',
+                body: 'Seçilen ders veya görünürlük filtresiyle eşleşen platform sorusu bulunamadı.'
+            } %}
+        {% else %}
+            <section class="admin-section admin-qna-moderation-page__list" aria-labelledby="qna-mod-list-heading">
+                <h2 id="qna-mod-list-heading">Soru listesi ({{ page.filteredTotal }})</h2>
+                <div class="admin-table-wrap" role="region" aria-label="Soru-cevap moderasyon listesi" tabindex="0">
+                    <table class="admin-table admin-qna-moderation-page__table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Görünürlük</th>
+                                <th scope="col">Yanıt durumu</th>
+                                <th scope="col">Ders ve konu</th>
+                                <th scope="col">Soru özeti</th>
+                                <th scope="col">Oluşturuldu</th>
+                                <th scope="col">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in page.rows %}
+                                <tr data-qna-moderation-row data-visibility="{{ row.visibilityKey }}">
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Görünürlük</span>
+                                            <span class="admin-status admin-status--{{ row.visibilityVariant }}">
+                                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                                <span>{{ row.visibilityLabel }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Yanıt durumu</span>
+                                            <span class="admin-status admin-status--{{ row.answerStatusVariant }}">
+                                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                                <span>{{ row.answerStatusLabel }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Ders ve konu</span>
+                                            <span class="admin-result-field__value">
+                                                <strong>{{ row.subjectName }}</strong>
+                                                <span class="muted admin-qna-moderation-page__sub">{{ row.contextLabel }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Soru özeti</span>
+                                            <span class="admin-result-field__value">{{ row.questionExcerpt }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Oluşturuldu</span>
+                                            <span class="admin-result-field__value">{{ row.createdAtLocal }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">İşlem</span>
+                                            <a class="btn btn--ghost admin-qna-moderation-open" href="{{ path('app_admin_qna_moderation_show', {id: row.id}) }}">İncele</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if page.lastPage > 1 %}
+                    <nav class="admin-pagination" aria-label="Moderasyon sayfaları">
+                        {% if page.page > 1 %}
+                            <a href="{{ path('app_admin_qna_moderation', {
+                                page: page.page - 1,
+                                gorunurluk: active_visibility != '' ? active_visibility : null,
+                                ders: active_subject != '' ? active_subject : null
+                            }) }}">Önceki</a>
+                        {% endif %}
+                        <span>Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                        {% if page.page < page.lastPage %}
+                            <a href="{{ path('app_admin_qna_moderation', {
+                                page: page.page + 1,
+                                gorunurluk: active_visibility != '' ? active_visibility : null,
+                                ders: active_subject != '' ? active_subject : null
+                            }) }}">Sonraki</a>
+                        {% endif %}
+                    </nav>
+                {% endif %}
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}
