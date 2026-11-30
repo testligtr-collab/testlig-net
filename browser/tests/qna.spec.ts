@@ -517,7 +517,7 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
   await expect(moderationNavLink).toBeFocused();
   await moderationNavLink.click();
   await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap\/moderasyon$/);
-  await expect(saPage.getByRole('heading', { level: 1, name: 'Soru-Cevap moderasyonu' })).toBeVisible();
+  await expect(saPage.getByRole('heading', { level: 1, name: 'Soru-cevap moderasyonu' })).toBeVisible();
   await expect(saPage.locator('#panel-sidebar a[href="/yonetim/bolum/soru-cevap/moderasyon"]')).toHaveAttribute('aria-current', 'page');
 
   // Context 2: Student submits Chain A (pending) and Chain B (to be answered before moderation) questions.
@@ -575,7 +575,7 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
 
   // Chain A Step 1: SuperAdmin filters by subject + visible, opens Chain A moderation detail, tests validation & hides with reason.
   await saPage.goto('/yonetim/bolum/soru-cevap/moderasyon');
-  await saPage.getByLabel('Ders').selectOption({ label: 'Matematik' });
+  await saPage.getByLabel('Platform dersi').selectOption({ label: 'Tarayici dersi' });
   await saPage.getByLabel('Görünürlük').selectOption('gorunur');
   await saPage.getByRole('button', { name: 'Filtrele' }).click();
   await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap\/moderasyon\?.*gorunurluk=gorunur/);
@@ -587,7 +587,7 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
   await expect(saPage).toHaveURL(new RegExp(`${chainADetailPath}$`));
 
   // XSS check & zero student/expert PII check on moderation detail.
-  await expect(saPage.locator('[data-testid="admin-qna-mod-question-body"]')).toContainText('<script>window.__qnaModXssA = true;</script>');
+  await expect(saPage.locator('[data-testid="mod-question-body"]')).toContainText('<script>window.__qnaModXssA = true;</script>');
   expect(await saPage.evaluate(() => Boolean((window as unknown as { __qnaModXssA?: boolean }).__qnaModXssA))).toBe(false);
   const modDetailHtmlA = await saPage.content();
   expect(modDetailHtmlA).not.toContain(data.users.student);

@@ -142,6 +142,15 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertSelectorTextContains('.admin-qna-moderation-page__table', 'Fen Bilimleri');
         self::assertSelectorTextNotContains('.admin-qna-moderation-page__table', 'Matematik');
 
+        // Open expert client BEFORE hiding to capture a valid same-session pre-hide answer CSRF token.
+        $expertClient = $this->newClient();
+        $this->login($expertClient, $seed['expertEmail']);
+        $preHideExpertCrawler = $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$seed['pendingQuestionId']);
+        self::assertResponseIsSuccessful();
+        $staleExpertToken = (string) $preHideExpertCrawler->filter('form.ws-qna-form input[name="_token"]')->attr('value');
+
+        $this->useClient($saClient);
+
         // Open pending Math question detail: XSS escaped, no student/expert PII, no-store.
         $detailPath = '/yonetim/bolum/soru-cevap/moderasyon/'.$seed['pendingQuestionId'];
         $crawler = $saClient->request('GET', $detailPath);
@@ -229,8 +238,7 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertStringNotContainsString($seed['studentEmail'], $overviewHtml);
 
         // Expert queue excludes hidden question, direct detail & POST fail 403, no secret text or reason leaked.
-        $expertClient = $this->newClient();
-        $this->login($expertClient, $seed['expertEmail']);
+        $this->useClient($expertClient);
         $expertClient->request('GET', '/calisma-alani/soru-cevap');
         self::assertResponseIsSuccessful();
         $expertQueueHtml = (string) $expertClient->getResponse()->getContent();
@@ -244,10 +252,14 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertStringNotContainsString('ModGizli42', $expert403Html);
 
         $expertClient->request('POST', '/calisma-alani/soru-cevap/'.$seed['pendingQuestionId'].'/yanitla', [
-            '_token' => $seed['staleExpertAnswerToken'],
+            '_token' => $staleExpertToken,
             'answer_text' => 'Gizli soruya eski form yaniti',
         ]);
         self::assertResponseStatusCodeSame(403);
+        $expertPost403Html = (string) $expertClient->getResponse()->getContent();
+        self::assertStringNotContainsString('BekleyenSoruToken', $expertPost403Html);
+        self::assertStringNotContainsString('ModGizli42', $expertPost403Html);
+        self::assertSame(1, (int) $this->getConnection()->fetchOne('SELECT COUNT(*) FROM qna_answers'));
 
         // Student owner sees Moderasyona alındı, NEVER hidden question text or admin reason; other student still 404.
         $studentClient = $this->newClient();
@@ -389,8 +401,7 @@ final class AdminQnaModerationControllerTest extends WebTestCase
      *     otherStudentEmail: string,
      *     otherSubjectId: string,
      *     pendingQuestionId: string,
-     *     answeredQuestionId: string,
-     *     staleExpertAnswerToken: string
+     *     answeredQuestionId: string
      * }
      */
     private function seedWorld(): array
@@ -463,14 +474,6 @@ final class AdminQnaModerationControllerTest extends WebTestCase
 
         self::ensureKernelShutdown();
 
-        // Capture a valid pre-hide expert answer CSRF token from detail page before hiding.
-        $expertClient = $this->newClient();
-        $this->login($expertClient, 'qna-mod-expert@example.com');
-        $expCrawler = $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$pendingId);
-        self::assertResponseIsSuccessful();
-        $staleToken = (string) $expCrawler->filter('form.ws-qna-form input[name="_token"]')->attr('value');
-        self::ensureKernelShutdown();
-
         return [
             'saEmail' => 'qna-mod-sa@example.com',
             'adminEmail' => 'qna-mod-admin@example.com',
@@ -482,7 +485,6 @@ final class AdminQnaModerationControllerTest extends WebTestCase
             'otherSubjectId' => $otherSubjectId,
             'pendingQuestionId' => $pendingId,
             'answeredQuestionId' => $answeredId,
-            'staleExpertAnswerToken' => $staleToken,
         ];
     }
 

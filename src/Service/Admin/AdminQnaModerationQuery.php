@@ -12,7 +12,6 @@ use App\Entity\QnaAnswer;
 use App\Entity\QnaQuestion;
 use App\Entity\Subject;
 use App\Enum\GradeLevel;
-use App\Enum\QnaQuestionScope;
 use App\Enum\QnaQuestionStatus;
 use App\Enum\QnaQuestionVisibility;
 use App\Enum\SubjectStatus;

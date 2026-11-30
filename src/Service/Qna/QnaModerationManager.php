@@ -133,15 +133,15 @@ final class QnaModerationManager
                     return QnaException::moderationConflict();
                 }
 
-                $oldVisibility = $question->getVisibility();
-                if ($oldVisibility === $targetVisibility) {
-                    return new QnaModerationResult(false, $question);
-                }
-
                 try {
                     $reason = QnaText::moderationReason($rawReason);
                 } catch (\InvalidArgumentException $exception) {
                     return QnaException::invalidModerationReason($exception->getMessage());
+                }
+
+                $oldVisibility = $question->getVisibility();
+                if ($oldVisibility === $targetVisibility) {
+                    return new QnaModerationResult(false, $question);
                 }
 
                 $now = UtcInstant::ensure($this->clock->now());
