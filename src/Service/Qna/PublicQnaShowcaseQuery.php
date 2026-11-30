@@ -38,6 +38,11 @@ final class PublicQnaShowcaseQuery
     ) {
     }
 
+    /**
+     * Reads current publishable rows directly from database state.
+     *
+     * @phpstan-impure
+     */
     public function listPublished(int $requestedPage = 1, ?string $subjectSlug = null): PublicQnaShowcasePage
     {
         $normalizedSubjectSlug = null !== $subjectSlug && '' !== trim($subjectSlug)
@@ -128,6 +133,11 @@ final class PublicQnaShowcaseQuery
         );
     }
 
+    /**
+     * Reads current publishable detail directly from database state.
+     *
+     * @phpstan-impure
+     */
     public function findPublishedBySlug(string $slug): ?PublicQnaShowcaseDetail
     {
         $normalized = mb_strtolower(trim($slug), 'UTF-8');
