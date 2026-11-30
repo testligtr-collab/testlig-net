@@ -26,7 +26,6 @@ use App\Service\CurriculumLearningOutcomeManager;
 use App\Service\CurriculumProgramManager;
 use App\Service\CurriculumTopicManager;
 use App\Service\CurriculumUnitManager;
-use App\Service\InstitutionManager;
 use App\Service\LearningContentManager;
 use App\Service\Qna\QnaAnswerManager;
 use App\Service\Qna\QnaExpertAssignmentManager;
@@ -395,11 +394,9 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         $assignManager = static::getContainer()->get(QnaExpertAssignmentManager::class);
         $questionManager = static::getContainer()->get(QnaQuestionManager::class);
         $answerManager = static::getContainer()->get(QnaAnswerManager::class);
-        $institutions = static::getContainer()->get(InstitutionManager::class);
         self::assertInstanceOf(QnaExpertAssignmentManager::class, $assignManager);
         self::assertInstanceOf(QnaQuestionManager::class, $questionManager);
         self::assertInstanceOf(QnaAnswerManager::class, $answerManager);
-        self::assertInstanceOf(InstitutionManager::class, $institutions);
 
         $origQ = 'OrigSoruCanary01 Ahmet Yılmaz';
         $origA = 'OrigYanitCanary02 Öğretmen Notu';
@@ -408,8 +405,17 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         $answerManager->recordAnswer($expert, $answered->getId(), $origA);
         $pending = $questionManager->create($student, 'pub-mat', 'pub-say', 'pub-carp', 'Bekleyen soru metni');
 
-        $inst = $institutions->create($sa, 'Vitrin Test Kurumu', 'vitrin_kurum_test', 'seed');
-        $instQ = QnaQuestion::ask($student, $inst, $math, $cMath, $uMath, $tMath, GradeLevel::Grade1, QnaQuestionScope::Institution, 'Kurum sorusu metni', UtcInstant::now());
+        $instQ = QnaQuestion::ask(
+            $student,
+            $tMath,
+            $uMath,
+            $cMath,
+            $math,
+            GradeLevel::Grade1,
+            QnaQuestionScope::Institution,
+            'Kurum sorusu metni',
+            new \DateTimeImmutable('now', UtcInstant::zone()),
+        );
         /** @var EntityManagerInterface $em */
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $em->persist($instQ);

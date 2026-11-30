@@ -13,7 +13,6 @@ use App\Entity\CatalogSubject;
 use App\Entity\CatalogTopic;
 use App\Entity\CatalogUnit;
 use App\Entity\CurriculumLearningOutcome;
-use App\Entity\Institution;
 use App\Entity\QnaPublicPublication;
 use App\Entity\QnaQuestion;
 use App\Entity\Subject;
@@ -39,7 +38,6 @@ use App\Service\CurriculumLearningOutcomeManager;
 use App\Service\CurriculumProgramManager;
 use App\Service\CurriculumTopicManager;
 use App\Service\CurriculumUnitManager;
-use App\Service\InstitutionManager;
 use App\Service\LearningContentManager;
 use App\Service\Qna\PublicQnaShowcaseQuery;
 use App\Service\Qna\QnaAnswerManager;
@@ -103,21 +101,17 @@ final class QnaPublicPublicationManagerTest extends KernelTestCase
         $answeredVisibleQ = $questionManager->create($world['student'], $world['catalogSubject']->getSlug(), $world['catalogUnit']->getSlug(), $world['catalogTopic']->getSlug(), 'Uygun yanitli soru');
         $answerManager->recordAnswer($world['expert'], $answeredVisibleQ->getId(), 'Uygun uzman yaniti');
 
-        // Institution-scoped answered question (must be rejected for public showcase).
-        $institutions = static::getContainer()->get(InstitutionManager::class);
-        self::assertInstanceOf(InstitutionManager::class, $institutions);
-        $institution = $institutions->create($world['sa'], 'Test Okul', 'test_okul_pub', 'seed');
+        // Institution-scoped question (must be rejected for public showcase).
         $instQuestion = QnaQuestion::ask(
             $world['student'],
-            $institution,
-            $world['subject'],
-            $world['catalogSubject'],
-            $world['catalogUnit'],
             $world['catalogTopic'],
+            $world['catalogUnit'],
+            $world['catalogSubject'],
+            $world['subject'],
             GradeLevel::Grade1,
             QnaQuestionScope::Institution,
             'Kurum ici soru metni',
-            UtcInstant::now(),
+            new \DateTimeImmutable('now', UtcInstant::zone()),
         );
         $this->em->persist($instQuestion);
         $this->em->flush();
@@ -255,7 +249,9 @@ final class QnaPublicPublicationManagerTest extends KernelTestCase
         );
         self::assertSame($initialSlug, $updated->publication->getSlug());
         self::assertSame(2, $updated->publication->getVersion());
-        self::assertSame('Guncel Vitrin Basligi', $showcaseQuery->findPublishedBySlug($initialSlug)?->publicTitle);
+        $updatedDetail = $showcaseQuery->findPublishedBySlug($initialSlug);
+        self::assertNotNull($updatedDetail);
+        self::assertSame('Guncel Vitrin Basligi', $updatedDetail->publicTitle);
 
         // Stale form (version 0, Draft) cannot overwrite newer published decision.
         try {
@@ -272,7 +268,9 @@ final class QnaPublicPublicationManagerTest extends KernelTestCase
         } catch (QnaException $e) {
             self::assertSame(QnaException::REASON_PUBLICATION_CONFLICT, $e->getReason());
         }
-        self::assertSame('Guncel Vitrin Basligi', $showcaseQuery->findPublishedBySlug($initialSlug)?->publicTitle);
+        $stillLiveDetail = $showcaseQuery->findPublishedBySlug($initialSlug);
+        self::assertNotNull($stillLiveDetail);
+        self::assertSame('Guncel Vitrin Basligi', $stillLiveDetail->publicTitle);
 
         // Moderation hide MUST withdraw publication inside the same transaction; unhide MUST NOT auto-republish.
         $modReason = 'ModGerekceGizli87';

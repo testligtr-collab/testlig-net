@@ -93,7 +93,7 @@ final class PublicQnaControllerTest extends WebTestCase
         self::assertCount(12, $p1Crawler->filter('[data-testid="public-qna-card"]'));
         self::assertSelectorTextContains('.public-qna-pagination', 'Sayfa 1 / 2');
 
-        $p1Html = (string) $p1Crawler->getResponse()->getContent();
+        $p1Html = (string) $client->getResponse()->getContent();
         self::assertCanaryPrivacy($p1Html, $seed);
         self::assertStringNotContainsString($seed['draftTitle'], $p1Html);
         self::assertStringNotContainsString($seed['unpublishedTitle'], $p1Html);
@@ -104,7 +104,7 @@ final class PublicQnaControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertCount(2, $p2Crawler->filter('[data-testid="public-qna-card"]'));
         self::assertSelectorTextContains('.public-qna-pagination', 'Sayfa 2 / 2');
-        $p2Html = (string) $p2Crawler->getResponse()->getContent();
+        $p2Html = (string) $client->getResponse()->getContent();
         self::assertCanaryPrivacy($p2Html, $seed);
         self::assertStringNotContainsString($seed['draftTitle'], $p2Html);
         self::assertStringNotContainsString($seed['unpublishedTitle'], $p2Html);
@@ -115,21 +115,21 @@ final class PublicQnaControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertCount(1, $fenCrawler->filter('[data-testid="public-qna-card"]'));
         self::assertSelectorTextContains('[data-testid="public-qna-card"]', $seed['fenPubTitle']);
-        self::assertStringNotContainsString($seed['draftTitle'], (string) $fenCrawler->getResponse()->getContent());
+        self::assertStringNotContainsString($seed['draftTitle'], (string) $client->getResponse()->getContent());
 
         $client->request('GET', '/soru-cevap', ['ders' => 'gizli-veya-olmayan-ders']);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('[data-testid="public-qna-empty"]', 'Henüz yayımlanmış soru-cevap yok.');
 
         // Detail page renders editorial copy + safely escaped plain text and zero private markers/UUIDs/metadata.
-        $detailCrawler = $client->request('GET', '/soru-cevap/'.$seed['primarySlug']);
+        $client->request('GET', '/soru-cevap/'.$seed['primarySlug']);
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-cache, no-store, must-revalidate');
         self::assertSelectorTextContains('h1', 'CANARY_PUB_TITLE_11');
         self::assertSelectorTextContains('[data-testid="public-qna-question-text"]', 'CANARY_PUB_QUESTION_12');
         self::assertSelectorTextContains('[data-testid="public-qna-answer-text"]', 'CANARY_PUB_ANSWER_13');
 
-        $detailHtml = (string) $detailCrawler->getResponse()->getContent();
+        $detailHtml = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('&lt;script&gt;alert(&quot;xss_pub&quot;)&lt;/script&gt;', $detailHtml);
         self::assertStringNotContainsString('<script>alert("xss_pub")</script>', $detailHtml);
         self::assertCanaryPrivacy($detailHtml, $seed);
