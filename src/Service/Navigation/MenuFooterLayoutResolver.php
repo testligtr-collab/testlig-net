@@ -1,0 +1,270 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Service\Navigation;
+
+use App\Entity\MenuFooterLayout;
+use App\Homepage\HomepageSectionCatalog;
+use App\Navigation\MenuFooterCatalog;
+use App\Navigation\MenuFooterGroupDefinition;
+use App\Navigation\MenuFooterItemDefinition;
+use App\Navigation\MenuFooterResolvedGroup;
+use App\Navigation\MenuFooterResolvedItem;
+use App\Navigation\ResolvedMenuFooterLayout;
+use App\Repository\MenuFooterLayoutRepository;
+use App\Service\Homepage\HomepageSectionLayoutResolver;
+
+/**
+ * Resolves the active visitor menu and footer layout from persisted config or code defaults.
+ *
+ * Unknown, duplicate, misplaced, or malformed stored entries never raise 500s on public pages;
+ * newly registered catalog items are completed at code defaults, locked links stay enforced, and
+ * footer anchor links targeting any homepage section hidden by #250 are suppressed automatically.
+ */
+final class MenuFooterLayoutResolver
+{
+    public function __construct(
+        private readonly MenuFooterLayoutRepository $layouts,
+        private readonly ?HomepageSectionLayoutResolver $homepageSections = null,
+    ) {
+    }
+
+    public function resolve(): ResolvedMenuFooterLayout
+    {
+        $visibleHomeKeys = $this->resolveVisibleHomepageSectionKeys();
+        $row = $this->layouts->findDefault();
+
+        if (!$row instanceof MenuFooterLayout) {
+            return $this->resolveStored(
+                MenuFooterCatalog::defaultEntries(),
+                0,
+                false,
+                null,
+                $visibleHomeKeys,
+            );
+        }
+
+        return $this->resolveStored(
+            $row->getLayoutConfig(),
+            $row->getVersion(),
+            true,
+            $row->getUpdatedAt(),
+            $visibleHomeKeys,
+        );
+    }
+
+    /**
+     * @param array<array-key, mixed>              $storedConfig
+     * @param list<string>|null                    $visibleHomepageSectionKeys
+     * @param list<MenuFooterGroupDefinition>|null $catalogGroups
+     * @param list<MenuFooterItemDefinition>|null  $catalogItems
+     */
+    public function resolveStored(
+        array $storedConfig,
+        int $version,
+        bool $hasSavedRecord,
+        ?\DateTimeImmutable $updatedAt,
+        ?array $visibleHomepageSectionKeys = null,
+        ?array $catalogGroups = null,
+        ?array $catalogItems = null,
+    ): ResolvedMenuFooterLayout {
+        $groupsCatalog = $catalogGroups ?? MenuFooterCatalog::groups();
+        $itemsCatalog = $catalogItems ?? MenuFooterCatalog::items();
+        $visibleHomeSet = array_flip($visibleHomepageSectionKeys ?? HomepageSectionCatalog::keys());
+
+        /** @var array<string, MenuFooterGroupDefinition> $groupsByKey */
+        $groupsByKey = [];
+        foreach ($groupsCatalog as $g) {
+            $groupsByKey[$g->key] = $g;
+        }
+
+        /** @var array<string, list<MenuFooterItemDefinition>> $itemsByGroup */
+        $itemsByGroup = [];
+        foreach ($itemsCatalog as $itemDef) {
+            $itemsByGroup[$itemDef->groupKey][] = $itemDef;
+        }
+
+        /** @var array<string, list<array{key: string, visible: bool}>> $catalogDefaults */
+        $catalogDefaults = [];
+        foreach ($groupsCatalog as $groupDef) {
+            $defEntries = [];
+            foreach ($itemsByGroup[$groupDef->key] ?? [] as $itemDef) {
+                $defEntries[] = [
+                    'key' => $itemDef->key,
+                    'visible' => $itemDef->defaultVisible,
+                ];
+            }
+            $catalogDefaults[$groupDef->key] = $defEntries;
+        }
+
+        /** @var list<string> $ignoredStoredKeys */
+        $ignoredStoredKeys = [];
+        /** @var list<string> $completedMissingKeys */
+        $completedMissingKeys = [];
+        /** @var list<string> $suppressedAnchorKeys */
+        $suppressedAnchorKeys = [];
+        /** @var array<string, MenuFooterResolvedGroup> $resolvedGroups */
+        $resolvedGroups = [];
+        /** @var array<string, list<array{key: string, visible: bool}>> $canonicalComparable */
+        $canonicalComparable = [];
+
+        foreach ($storedConfig as $groupKey => $groupEntries) {
+            if (!\is_string($groupKey) || !isset($groupsByKey[$groupKey])) {
+                $ignoredStoredKeys[] = (string) $groupKey;
+                continue;
+            }
+            if (!\is_array($groupEntries)) {
+                $ignoredStoredKeys[] = $groupKey;
+            }
+        }
+
+        foreach ($groupsCatalog as $groupDef) {
+            $groupItems = $itemsByGroup[$groupDef->key] ?? [];
+            /** @var array<string, MenuFooterItemDefinition> $groupItemsByKey */
+            $groupItemsByKey = [];
+            foreach ($groupItems as $itemDef) {
+                $groupItemsByKey[$itemDef->key] = $itemDef;
+            }
+
+            $rawEntries = $storedConfig[$groupDef->key] ?? null;
+            if (!\is_array($rawEntries)) {
+                $rawEntries = [];
+            }
+
+            /** @var array<string, bool> $storedVisibilityByKey */
+            $storedVisibilityByKey = [];
+            /** @var list<array{def: MenuFooterItemDefinition, visible: bool}> $reorderableOrdered */
+            $reorderableOrdered = [];
+            /** @var array<string, true> $seenReorderable */
+            $seenReorderable = [];
+
+            foreach ($rawEntries as $entry) {
+                if (!\is_array($entry)) {
+                    continue;
+                }
+                $key = $entry['key'] ?? null;
+                if (!\is_string($key) || '' === $key) {
+                    continue;
+                }
+
+                $def = $groupItemsByKey[$key] ?? null;
+                if (!$def instanceof MenuFooterItemDefinition) {
+                    $ignoredStoredKeys[] = $key;
+                    continue;
+                }
+
+                $rawVisible = $entry['visible'] ?? $def->defaultVisible;
+                $visible = \is_bool($rawVisible) ? $rawVisible : $def->defaultVisible;
+                if (!$def->canHide) {
+                    $visible = true;
+                }
+
+                if (!isset($storedVisibilityByKey[$key])) {
+                    $storedVisibilityByKey[$key] = $visible;
+                } else {
+                    $ignoredStoredKeys[] = $key;
+                    continue;
+                }
+
+                if (!$def->canReorder || isset($seenReorderable[$key])) {
+                    continue;
+                }
+
+                $seenReorderable[$key] = true;
+                $reorderableOrdered[] = [
+                    'def' => $def,
+                    'visible' => $visible,
+                ];
+            }
+
+            foreach ($groupItems as $def) {
+                if (!$def->canReorder) {
+                    if (!isset($storedVisibilityByKey[$def->key])) {
+                        $completedMissingKeys[] = $def->key;
+                    }
+                    continue;
+                }
+                if (isset($seenReorderable[$def->key])) {
+                    continue;
+                }
+                $seenReorderable[$def->key] = true;
+                $completedMissingKeys[] = $def->key;
+                $reorderableOrdered[] = [
+                    'def' => $def,
+                    'visible' => $def->defaultVisible,
+                ];
+            }
+
+            $reorderableIndex = 0;
+            /** @var list<array{def: MenuFooterItemDefinition, visible: bool}> $combined */
+            $combined = [];
+            foreach ($groupItems as $def) {
+                if (!$def->canReorder) {
+                    $combined[] = [
+                        'def' => $def,
+                        'visible' => $def->canHide ? ($storedVisibilityByKey[$def->key] ?? $def->defaultVisible) : true,
+                    ];
+                } else {
+                    $combined[] = $reorderableOrdered[$reorderableIndex];
+                    ++$reorderableIndex;
+                }
+            }
+
+            $resolvedItems = [];
+            $comparableGroup = [];
+            foreach ($combined as $index => $entry) {
+                $def = $entry['def'];
+                $configuredVisible = $entry['visible'];
+                $suppressed = null !== $def->targetHomepageSectionKey && !isset($visibleHomeSet[$def->targetHomepageSectionKey]);
+                $effectiveVisible = $configuredVisible && !$suppressed;
+                if ($suppressed) {
+                    $suppressedAnchorKeys[] = $def->key;
+                }
+
+                $resolvedItems[] = new MenuFooterResolvedItem(
+                    definition: $def,
+                    position: $index + 1,
+                    configuredVisible: $configuredVisible,
+                    effectiveVisible: $effectiveVisible,
+                    suppressedByHiddenHomeSection: $suppressed,
+                );
+                $comparableGroup[] = [
+                    'key' => $def->key,
+                    'visible' => $configuredVisible,
+                ];
+            }
+
+            $resolvedGroups[$groupDef->key] = new MenuFooterResolvedGroup($groupDef, $resolvedItems);
+            $canonicalComparable[$groupDef->key] = $comparableGroup;
+        }
+
+        return new ResolvedMenuFooterLayout(
+            groups: $resolvedGroups,
+            version: $version,
+            hasSavedRecord: $hasSavedRecord,
+            matchesDefaults: $canonicalComparable === $catalogDefaults,
+            updatedAt: $updatedAt,
+            ignoredStoredKeys: array_values(array_unique($ignoredStoredKeys)),
+            completedMissingKeys: array_values(array_unique($completedMissingKeys)),
+            suppressedAnchorKeys: array_values(array_unique($suppressedAnchorKeys)),
+        );
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function resolveVisibleHomepageSectionKeys(): array
+    {
+        if (null === $this->homepageSections) {
+            return HomepageSectionCatalog::keys();
+        }
+
+        $visible = [];
+        foreach ($this->homepageSections->resolve()->visibleSections as $section) {
+            $visible[] = $section->key;
+        }
+
+        return $visible;
+    }
+}

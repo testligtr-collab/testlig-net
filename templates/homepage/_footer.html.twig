@@ -1,3 +1,5 @@
+{% set footer_cols = public_footer_columns('homepage') %}
+{% set in_page_home = public_footer_in_page_homepage() %}
 <footer class="site-footer hp-footer">
     <div class="container hp-footer__trust" role="note">
         <ul class="hp-trust">
@@ -7,32 +9,40 @@
         </ul>
     </div>
     <div class="container hp-footer__grid">
-        <div>
-            <h2>Testlig</h2>
-            <p class="hp-footer__tagline">Her öğrencinin daha iyi bir yarını mümkün.</p>
-            <ul>
-                <li><a href="{{ path('app_home') }}">Ana Sayfa</a></li>
-                <li><a href="{{ path('app_register') }}">Ücretsiz Başla</a></li>
-                <li><a href="{{ path('app_login') }}">Giriş Yap</a></li>
-            </ul>
-        </div>
-        <div>
-            <h2>Keşfet</h2>
-            <ul>
-                <li><a href="{{ path('app_public_catalog') }}">Sınıflar</a></li>
-                <li><a href="#vitrin">İçerik dünyası</a></li>
-                <li><a href="{{ path('app_news_index') }}">Haberler</a></li>
-                <li><a href="{{ path('app_blog_index') }}">Blog</a></li>
-            </ul>
-        </div>
-        <div>
-            <h2>Rehberlik</h2>
-            <ul>
-                <li><a href="#ogretmenler">Öğretmenler</a></li>
-                <li><a href="#kurumlar">Kurumlar</a></li>
-                <li><a href="#her-ekran">Her ekranda</a></li>
-            </ul>
-        </div>
+        {% if footer_cols.testlig is not empty %}
+            <div>
+                <h2>Testlig</h2>
+                <p class="hp-footer__tagline">Her öğrencinin daha iyi bir yarını mümkün.</p>
+                <ul>
+                    {% for item in footer_cols.testlig %}
+                        {% set item_href = item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route) %}
+                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if footer_cols.explore is not empty %}
+            <div>
+                <h2>Keşfet</h2>
+                <ul>
+                    {% for item in footer_cols.explore %}
+                        {% set item_href = item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route) %}
+                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if footer_cols.guidance is not empty %}
+            <div>
+                <h2>Rehberlik</h2>
+                <ul>
+                    {% for item in footer_cols.guidance %}
+                        {% set item_href = item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route) %}
+                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
         <div>
             <h2>Yasal</h2>
             {% include 'legal/_links.html.twig' %}

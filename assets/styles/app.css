@@ -462,6 +462,8 @@ a:hover {
     min-height: 2.75rem;
     display: inline-flex;
     align-items: center;
+    overflow-wrap: anywhere;
+    max-width: 100%;
 }
 
 .site-nav a:hover,
@@ -522,6 +524,10 @@ a:hover {
     color: var(--tl-ink);
     padding: 0.75rem;
     border-radius: var(--tl-radius-sm);
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+    max-width: 100%;
 }
 
 .mobile-drawer a:hover,
@@ -588,6 +594,11 @@ a:hover {
 .site-footer a {
     text-decoration: none;
     color: var(--tl-ink);
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+    max-width: 100%;
 }
 
 .site-footer a:hover {
@@ -2395,6 +2406,8 @@ a:hover {
     min-height: 2.75rem;
     display: inline-flex;
     align-items: center;
+    overflow-wrap: anywhere;
+    max-width: 100%;
 }
 
 .homepage-v2 .hp-footer__grid a:hover,
