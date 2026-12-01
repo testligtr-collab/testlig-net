@@ -114,6 +114,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
 
         // Anonymous cannot access admin management or preview routes.
+        self::getClient($anon);
         $anon->request('GET', '/yonetim/bolum/ana-sayfa');
         self::assertResponseRedirects('/giris');
         $anon->request('GET', '/yonetim/bolum/ana-sayfa/gorunum');
@@ -163,6 +164,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertSame('0', $saOneVersion);
 
         // Missing or invalid CSRF is rejected with 403 and writes nothing.
+        self::getClient($saOneClient);
         $saOneClient->request('POST', '/yonetim/bolum/ana-sayfa', [
             'expected_version' => '0',
             'order' => HomepageSectionCatalog::keys(),
@@ -218,6 +220,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         ];
 
         foreach ($invalidPayloads as $case => $data) {
+            self::getClient($saOneClient);
             $saOneClient->request('POST', '/yonetim/bolum/ana-sayfa', [
                 '_token' => $saOneCsrf,
                 'expected_version' => '0',
@@ -232,6 +235,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         $reordered = ['hero', 'siniflar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'haberler', 'her-ekran', 'seviyeler', 'closing'];
         $updatedVisibility = array_merge($baseVisibility, ['seviyeler' => '0']);
 
+        self::getClient($saOneClient);
         $saOneClient->request('POST', '/yonetim/bolum/ana-sayfa', [
             '_token' => $saOneCsrf,
             'expected_version' => '0',
@@ -266,6 +270,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
 
         // Step 4: SuperAdmin 2 tries to save using their previously loaded stale form (expected_version = 0).
         // Must receive 409 Conflict with clear feedback and NOT overwrite SuperAdmin 1's layout!
+        self::getClient($saTwoClient);
         $saTwoClient->request('POST', '/yonetim/bolum/ana-sayfa', [
             '_token' => $saTwoCsrf,
             'expected_version' => $saTwoVersion,
@@ -277,7 +282,9 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertSelectorTextSame('[data-testid="home-sections-version"]', '1');
 
         // Confirm anonymous homepage still reflects SuperAdmin 1's layout (not overwritten by stale form).
+        self::getClient($anonUpdated);
         $anonStillUpdated = $anonUpdated->request('GET', '/');
+        self::assertResponseIsSuccessful();
         self::assertSame(
             ['siniflar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'haberler', 'her-ekran'],
             $this->sectionIds($anonStillUpdated),
@@ -286,15 +293,17 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         // Forward-compatibility & corrupt DB key defense on public GET /:
         // Inject an obsolete/unknown section key directly into persisted JSON and verify GET / stays 200 without 500 or dynamic template resolution.
         $this->injectUnknownStoredSectionKey();
-        $anonResilient = $this->browser()->request('GET', '/');
+        $anonResilientClient = $this->browser();
+        $anonResilient = $anonResilientClient->request('GET', '/');
         self::assertResponseIsSuccessful();
-        self::assertStringNotContainsString('artik-kaldirilmis-bolum', (string) $anonResilient->html());
+        self::assertStringNotContainsString('artik-kaldirilmis-bolum', (string) $anonResilientClient->getResponse()->getContent());
         self::assertSame(
             ['siniflar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'haberler', 'her-ekran'],
             $this->sectionIds($anonResilient),
         );
 
         // Step 5: SuperAdmin reloads current layout and restores default order & visibility.
+        self::getClient($saOneClient);
         $saReload = $saOneClient->request('GET', '/yonetim/bolum/ana-sayfa');
         self::assertResponseIsSuccessful();
         $restoreCsrf = (string) $saReload->filter('form.admin-home-sections-form input[name="_token"]')->attr('value');
