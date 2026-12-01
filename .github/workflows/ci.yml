@@ -110,7 +110,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Security audit
-        run: composer audit --no-interaction
+        run: bash .github/scripts/composer-audit-with-transient-retry.sh
 
       - name: PHP-CS-Fixer
         run: vendor/bin/php-cs-fixer fix --dry-run --diff --ansi

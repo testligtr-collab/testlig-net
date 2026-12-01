@@ -1,7 +1,11 @@
 <section class="hp-hero" aria-labelledby="hp-hero-title">
     <div class="container hp-hero__grid">
         <div class="hp-hero__copy">
-            <h1 id="hp-hero-title" class="hp-hero__title">{{ view.heroTitleHtml|raw }}</h1>
+            {% if hero_heading_tag|default('h1') == 'h2' %}
+                <h2 id="hp-hero-title" class="hp-hero__title">{{ view.heroTitleHtml|raw }}</h2>
+            {% else %}
+                <h1 id="hp-hero-title" class="hp-hero__title">{{ view.heroTitleHtml|raw }}</h1>
+            {% endif %}
             <p class="hp-hero__lead">{{ view.heroLead }}</p>
             <div class="btn-group hp-hero__actions">
                 {% include 'components/button.html.twig' with { label: 'Ücretsiz Başla', href: path('app_register'), variant: 'cta' } %}
