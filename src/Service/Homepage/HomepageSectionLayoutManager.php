@@ -43,9 +43,6 @@ final class HomepageSectionLayoutManager
     ) {
     }
 
-    /**
-     * @return HomepageSectionSaveResult
-     */
     public function save(
         Uuid $actorId,
         int $expectedVersion,
@@ -260,13 +257,42 @@ final class HomepageSectionLayoutManager
     {
         $attempt = 0;
         while (true) {
+            $connection = $this->entityManager->getConnection();
+            $connection->beginTransaction();
+
             try {
-                return $this->entityManager->wrapInTransaction($callback);
+                $result = $callback();
+                $this->entityManager->flush();
+                $connection->commit();
+
+                return $result;
+            } catch (HomepageSectionLayoutException $e) {
+                if ($connection->isTransactionActive()) {
+                    $connection->rollBack();
+                }
+                if ($this->entityManager->isOpen()) {
+                    $this->entityManager->clear();
+                }
+
+                throw $e;
             } catch (DeadlockException|LockWaitTimeoutException $e) {
+                if ($connection->isTransactionActive()) {
+                    $connection->rollBack();
+                }
+                if ($this->entityManager->isOpen()) {
+                    $this->entityManager->clear();
+                }
                 ++$attempt;
                 if ($attempt >= 3) {
                     throw $e;
                 }
+            } catch (\Throwable $e) {
+                if ($connection->isTransactionActive()) {
+                    $connection->rollBack();
+                }
+                $this->entityManager->close();
+
+                throw $e;
             }
         }
     }

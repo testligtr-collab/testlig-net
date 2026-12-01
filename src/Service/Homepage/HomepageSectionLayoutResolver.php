@@ -46,7 +46,7 @@ final class HomepageSectionLayoutResolver
     }
 
     /**
-     * @param array<array-key, mixed> $storedEntries
+     * @param array<array-key, mixed>            $storedEntries
      * @param list<HomepageSectionDefinition>|null $catalogDefinitions
      */
     public function resolveStored(
