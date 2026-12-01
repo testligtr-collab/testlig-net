@@ -214,7 +214,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/bolum/ana-sayfa');
         self::assertResponseStatusCodeSame(403);
-        $client->request('GET', '/yonetim/bolum/ana-sayfa/onizleme');
+        $client->request('GET', '/yonetim/bolum/ana-sayfa/gorunum');
         self::assertResponseStatusCodeSame(403);
         $client->request('POST', '/yonetim/bolum/ana-sayfa');
         self::assertResponseStatusCodeSame(403);

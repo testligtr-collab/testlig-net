@@ -83,7 +83,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
             }
             $client->request('GET', '/yonetim/bolum/ana-sayfa');
             self::assertResponseStatusCodeSame(403);
-            $client->request('GET', '/yonetim/bolum/ana-sayfa/onizleme');
+            $client->request('GET', '/yonetim/bolum/ana-sayfa/gorunum');
             self::assertResponseStatusCodeSame(403);
             $client->request('POST', '/yonetim/bolum/ana-sayfa', [
                 '_token' => 'invalid',
@@ -97,7 +97,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         // Anonymous cannot access admin management or preview routes.
         $anon->request('GET', '/yonetim/bolum/ana-sayfa');
         self::assertResponseRedirects('/giris');
-        $anon->request('GET', '/yonetim/bolum/ana-sayfa/onizleme');
+        $anon->request('GET', '/yonetim/bolum/ana-sayfa/gorunum');
         self::assertResponseRedirects('/giris');
         $anon->request('POST', '/yonetim/bolum/ana-sayfa');
         self::assertResponseRedirects('/giris');
@@ -123,7 +123,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
 
         // GET stays read-only: still 0 rows in DB, and preview GET stays read-only & no-store.
         $this->assertLayoutRowCount(0);
-        $previewCrawler = $saOneClient->request('GET', '/yonetim/bolum/ana-sayfa/onizleme');
+        $previewCrawler = $saOneClient->request('GET', '/yonetim/bolum/ana-sayfa/gorunum');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
@@ -394,12 +394,13 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
 
         /** @var NewsArticleManager $news */
         $news = $c->get(NewsArticleManager::class);
+        $category = $news->createCategory($publisher, 'Ana Sayfa Kontrol Kategorisi');
         $article = $news->createDraft(
             $author,
             'Ana Sayfa Kontrol Haberi',
             'Ana sayfa haber bandi dogrulama ozeti.',
             'Ana sayfa haber bandi tam govde metni.',
-            null,
+            $category->getId(),
         );
         $news->submitForReview($author, $article);
         $news->publish($publisher, $article);
@@ -469,6 +470,9 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
             if ($schema->tablesExist(['news_articles'])) {
                 $conn->executeStatement("DELETE FROM news_articles WHERE title = 'Ana Sayfa Kontrol Haberi'");
             }
+            if ($schema->tablesExist(['news_categories'])) {
+                $conn->executeStatement("DELETE FROM news_categories WHERE slug = 'ana-sayfa-kontrol-kategorisi'");
+            }
             if ($schema->tablesExist(['catalog_units'])) {
                 $conn->executeStatement("DELETE FROM catalog_units WHERE slug = 'home-sec-sayilar'");
             }
@@ -480,6 +484,9 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
             }
             if ($schema->tablesExist(['users'])) {
                 $conn->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'home_sec_%@example.com'");
+            }
+            if ($conn->isConnected()) {
+                $conn->close();
             }
             self::ensureKernelShutdown();
         } catch (\Throwable) {

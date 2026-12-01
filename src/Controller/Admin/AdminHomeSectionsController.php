@@ -105,7 +105,7 @@ final class AdminHomeSectionsController extends AdminBaseController
         }
     }
 
-    #[Route('/onizleme', name: 'app_admin_home_sections_preview', methods: ['GET'], priority: 10)]
+    #[Route('/gorunum', name: 'app_admin_home_sections_preview', methods: ['GET'], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function preview(): Response
     {

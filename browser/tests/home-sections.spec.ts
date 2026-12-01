@@ -255,7 +255,7 @@ test('M29-cms Ana Sayfa Bölümleri: SuperAdmin reorder/hide, anon visibility, u
     // Open safe GET preview at 390 and 1280 and verify it stays read-only & single h1.
     for (const vp of HOME_SECTION_VIEWPORTS) {
       await saOnePage.setViewportSize({ width: vp.width, height: vp.height });
-      await saOnePage.goto('/yonetim/bolum/ana-sayfa/onizleme');
+      await saOnePage.goto('/yonetim/bolum/ana-sayfa/gorunum');
       await assertLayout(saOnePage);
       await assertNoHorizontalOverflow(saOnePage, '.admin-home-sections-preview-page');
       await shot(saOnePage, info, 'superadmin', 'home-sections-preview', vp.name);
