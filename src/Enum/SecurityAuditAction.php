@@ -250,4 +250,5 @@ enum SecurityAuditAction: string
     case BlogPostPublished = 'blog_post_published';
     case BlogPostUnpublished = 'blog_post_unpublished';
     case HomepageSectionsUpdated = 'homepage_sections_updated';
+    case MenuFooterUpdated = 'menu_footer_updated';
 }

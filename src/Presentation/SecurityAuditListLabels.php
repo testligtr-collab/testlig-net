@@ -259,6 +259,7 @@ final class SecurityAuditListLabels
         'blog_post_published' => 'Blog yazısı yayımlandı',
         'blog_post_unpublished' => 'Blog yazısı yayından kaldırıldı',
         'homepage_sections_updated' => 'Ana sayfa bölüm düzeni güncellendi',
+        'menu_footer_updated' => 'Menü ve footer düzeni güncellendi',
     ];
 
     /**

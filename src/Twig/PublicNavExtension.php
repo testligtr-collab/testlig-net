@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
+use App\Service\Navigation\MenuFooterLayoutResolver;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
 /**
  * Single source of the visitor-facing main navigation shared by every public
- * site shell (homepage, public pages, catalog, legal). Every item points at a
- * working named route; promo-only sections are intentionally not listed.
+ * site shell (homepage, public pages, catalog, legal).
  */
 final class PublicNavExtension extends AbstractExtension
 {
@@ -26,6 +26,7 @@ final class PublicNavExtension extends AbstractExtension
 
     public function __construct(
         private readonly RequestStack $requests,
+        private readonly ?MenuFooterLayoutResolver $layoutResolver = null,
     ) {
     }
 
@@ -42,8 +43,13 @@ final class PublicNavExtension extends AbstractExtension
     public function forCurrentRequest(): array
     {
         $route = $this->requests->getMainRequest()?->attributes->get('_route');
+        $currentRoute = \is_string($route) ? $route : null;
 
-        return self::items(\is_string($route) ? $route : null);
+        if (null !== $this->layoutResolver) {
+            return $this->layoutResolver->resolve()->headerNavItems($currentRoute);
+        }
+
+        return self::items($currentRoute);
     }
 
     /**

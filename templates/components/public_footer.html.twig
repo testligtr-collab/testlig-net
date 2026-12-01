@@ -1,28 +1,39 @@
+{% set footer_cols = public_footer_columns('public') %}
 <footer class="site-footer">
     <div class="container site-footer__grid">
-        <div>
-            <h2>Platform</h2>
-            <ul>
-                <li><a href="{{ path('app_home') }}">Ana Sayfa</a></li>
-                <li><a href="{{ path('app_public_catalog') }}">Sınıflar</a></li>
-                <li><a href="{{ path('app_news_index') }}">Haberler</a></li>
-                <li><a href="{{ path('app_blog_index') }}">Blog</a></li>
-            </ul>
-        </div>
-        <div>
-            <h2>Kurumlar</h2>
-            <ul>
-                <li><a href="{{ path('app_home') }}#kurumlar">Okullar için</a></li>
-                <li><a href="{{ path('app_home') }}#ogretmenler">Öğretmenler ve veliler</a></li>
-            </ul>
-        </div>
-        <div>
-            <h2>Destek</h2>
-            <ul>
-                <li><a href="{{ path('app_login') }}">Giriş Yap</a></li>
-                <li><a href="{{ path('app_register') }}">Kayıt Ol</a></li>
-            </ul>
-        </div>
+        {% if footer_cols.platform is not empty %}
+            <div>
+                <h2>Platform</h2>
+                <ul>
+                    {% for item in footer_cols.platform %}
+                        {% set item_href = item.fragment is not null ? path(item.route) ~ '#' ~ item.fragment : path(item.route) %}
+                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if footer_cols.institutions is not empty %}
+            <div>
+                <h2>Kurumlar</h2>
+                <ul>
+                    {% for item in footer_cols.institutions %}
+                        {% set item_href = item.fragment is not null ? path(item.route) ~ '#' ~ item.fragment : path(item.route) %}
+                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {% if footer_cols.support is not empty %}
+            <div>
+                <h2>Destek</h2>
+                <ul>
+                    {% for item in footer_cols.support %}
+                        {% set item_href = item.fragment is not null ? path(item.route) ~ '#' ~ item.fragment : path(item.route) %}
+                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
         <div>
             <h2>Yasal</h2>
             {% include 'legal/_links.html.twig' %}

@@ -1,0 +1,74 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Önizleme — Menü ve footer — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ path('app_admin_menu_footer') }}">Menü ve footer</a>
+        <span aria-hidden="true">/</span>
+        <span>Önizleme</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-menu-footer-preview-page">
+        <section class="admin-section admin-menu-footer-preview-banner" aria-label="Önizleme durumu">
+            <div class="admin-menu-footer-preview-banner__copy">
+                <h1 class="panel-greeting">Menü ve alt bilgi düzeni önizlemesi</h1>
+                <p>
+                    Bu salt okunur önizleme, kaydedilmiş etkin düzeni (sürüm <code data-testid="menu-footer-preview-version">{{ resolved.version }}</code>
+                    {% if updated_at_local is not null %} · son güncelleme: {{ updated_at_local }}{% endif %}) ziyaretçi bileşenleriyle gösterir.
+                    Önizleme isteği canlı ayarı değiştirmez ve anonim ziyaretçilere kapalıdır.
+                </p>
+                <div class="admin-menu-footer-preview-banner__badges">
+                    <span class="admin-status admin-status--{{ resolved.hasSavedRecord and not resolved.matchesDefaults ? 'success' : 'neutral' }}">
+                        <span class="admin-status__dot" aria-hidden="true"></span>
+                        <span>{{ resolved.hasSavedRecord and not resolved.matchesDefaults ? 'Özel düzen etkin' : 'Kod varsayılanı etkin' }}</span>
+                    </span>
+                    <span class="admin-status admin-status--neutral">
+                        <span class="admin-status__dot" aria-hidden="true"></span>
+                        <span>Görünür öğe: {{ resolved.visibleItemCount() }} / {{ resolved.totalItemCount() }}</span>
+                    </span>
+                </div>
+            </div>
+            <div class="admin-menu-footer-preview-banner__actions">
+                <a class="btn btn--primary" href="{{ path('app_admin_menu_footer') }}">Düzenlemeye dön</a>
+                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
+            </div>
+        </section>
+
+        <section class="admin-section admin-menu-footer-preview-block" aria-labelledby="preview-header-heading">
+            <h2 id="preview-header-heading">Ortak üst menü ve mobil çekmece</h2>
+            <p class="muted">Tüm ziyaretçi kabuklarında masaüstü üst çubuğu ile mobil çekmece aynı sırayı paylaşır.</p>
+            <div class="admin-menu-footer-preview-header" data-testid="preview-shared-header">
+                {% include 'components/brand.html.twig' %}
+                <nav class="admin-menu-footer-preview-nav" aria-label="Önizleme üst menüsü">
+                    {% include 'components/public_nav_links.html.twig' %}
+                </nav>
+            </div>
+        </section>
+
+        <section class="admin-section admin-menu-footer-preview-block" aria-labelledby="preview-home-footer-heading">
+            <h2 id="preview-home-footer-heading">Ana sayfa alt bilgisi önizlemesi</h2>
+            <div class="admin-menu-footer-preview-surface homepage-v2" data-testid="preview-footer-homepage">
+                {% include 'homepage/_footer.html.twig' with { view: homepage_view } only %}
+            </div>
+        </section>
+
+        <section class="admin-section admin-menu-footer-preview-block" aria-labelledby="preview-public-footer-heading">
+            <h2 id="preview-public-footer-heading">Genel sayfalar alt bilgisi önizlemesi (/haberler, /giris, /gizlilik)</h2>
+            <div class="admin-menu-footer-preview-surface" data-testid="preview-footer-public">
+                {% include 'components/public_footer.html.twig' %}
+            </div>
+        </section>
+
+        <section class="admin-section admin-menu-footer-preview-block" aria-labelledby="preview-catalog-footer-heading">
+            <h2 id="preview-catalog-footer-heading">Katalog, Blog ve Soru-Cevap alt bilgisi önizlemesi (/dersler, /blog, /soru-cevap)</h2>
+            <div class="admin-menu-footer-preview-surface" data-testid="preview-footer-catalog">
+                {% include 'public_catalog/_footer.html.twig' %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

@@ -257,6 +257,12 @@ final class SecurityAuditMetadataSanitizer
         'section_order',
         'hidden_section_keys',
         'visible_section_count',
+        // M29-cms Menu & Footer (code-registered group/item keys / counts / version only).
+        'header_order',
+        'footer_explore_order',
+        'footer_guidance_order',
+        'hidden_item_keys',
+        'visible_item_count',
     ];
 
     /**
