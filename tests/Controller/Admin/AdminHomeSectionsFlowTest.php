@@ -66,13 +66,12 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         // Verify zero rows exist in homepage_section_layouts after initial GET.
         $this->assertLayoutRowCount(0);
 
-        // Unauthorized roles receive 403 on GET, preview GET, and POST, and see no menu link.
+        // Unauthorized roles (real login) receive 403 on GET, preview GET, and POST, and see no menu link.
         foreach ([
             [$admin, true],
             [$moderator, false],
             [$teacher, false],
             [$student, false],
-            [$unverifiedSa, false],
         ] as [$account, $hasAdminShell]) {
             $client = $this->browser();
             $this->submitLogin($client, $account->getEmail());
@@ -93,6 +92,26 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
             ]);
             self::assertResponseStatusCodeSame(403);
         }
+
+        // Unverified SuperAdmin cannot log in via form and, even with an authenticated session, receives 403.
+        $unverifiedLoginClient = $this->browser();
+        $this->submitLogin($unverifiedLoginClient, $unverifiedSa->getEmail());
+        $unverifiedLoginClient->request('GET', '/yonetim/bolum/ana-sayfa');
+        self::assertResponseRedirects('/giris');
+
+        $unverifiedSessionClient = $this->browser();
+        $unverifiedSessionClient->loginUser($unverifiedSa);
+        $unverifiedSessionClient->request('GET', '/yonetim/bolum/ana-sayfa');
+        self::assertResponseStatusCodeSame(403);
+        $unverifiedSessionClient->request('GET', '/yonetim/bolum/ana-sayfa/gorunum');
+        self::assertResponseStatusCodeSame(403);
+        $unverifiedSessionClient->request('POST', '/yonetim/bolum/ana-sayfa', [
+            '_token' => 'invalid',
+            'expected_version' => '0',
+            'order' => HomepageSectionCatalog::keys(),
+            'visibility' => $this->defaultVisibilityMap(),
+        ]);
+        self::assertResponseStatusCodeSame(403);
 
         // Anonymous cannot access admin management or preview routes.
         $anon->request('GET', '/yonetim/bolum/ana-sayfa');
