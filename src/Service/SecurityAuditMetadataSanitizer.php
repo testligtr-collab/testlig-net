@@ -253,6 +253,10 @@ final class SecurityAuditMetadataSanitizer
         // M27-news Blog (identifiers / status / version only; never post title/summary/body, author email, or form data).
         'blog_post_id',
         'blog_category_id',
+        // M29-cms Homepage sections (code-registered section keys / counts / version only).
+        'section_order',
+        'hidden_section_keys',
+        'visible_section_count',
     ];
 
     /**

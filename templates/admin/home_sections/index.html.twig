@@ -1,0 +1,194 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Ana sayfa bölümleri — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>Ana sayfa bölümleri</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-home-sections-page">
+        <header class="admin-user-head">
+            <div class="admin-home-sections-page__head-copy">
+                <h1 class="panel-greeting">Ana sayfa bölümleri</h1>
+                <p class="muted">Herkese açık ana sayfadaki kayıtlı bölümlerin sırasını ve güvenli görünürlüğünü tek kayıt işlemiyle yönetin.</p>
+            </div>
+            <div class="admin-home-sections-page__head-actions">
+                <a class="btn btn--ghost" href="{{ path('app_admin_home_sections_preview') }}">Kaydedilmiş düzeni önizle</a>
+                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
+            </div>
+        </header>
+
+        {% if error_message is not null %}
+            <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="home-sections-error">{{ error_message }}</div>
+        {% endif %}
+
+        <section class="admin-section admin-home-sections-meta" aria-labelledby="home-sections-status-heading">
+            <h2 id="home-sections-status-heading">Mevcut yayın düzeni</h2>
+            <dl class="admin-home-sections-meta__list">
+                <div>
+                    <dt>Yapılandırma durumu</dt>
+                    <dd>
+                        <span class="admin-status admin-status--{{ resolved.hasCustomLayout ? 'success' : 'neutral' }}" data-testid="home-sections-layout-state">
+                            <span class="admin-status__dot" aria-hidden="true"></span>
+                            <span>{{ resolved.hasCustomLayout ? 'Kaydedilmiş düzen etkin' : 'Kod varsayılanı etkin' }}</span>
+                        </span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Sürüm</dt>
+                    <dd><code data-testid="home-sections-version">{{ resolved.version }}</code></dd>
+                </div>
+                <div>
+                    <dt>Görünür bölüm sayısı</dt>
+                    <dd>{{ resolved.visibleSections|length }} / {{ resolved.sections|length }}</dd>
+                </div>
+                {% if updated_at_local is not null %}
+                    <div>
+                        <dt>Son güncelleme</dt>
+                        <dd>{{ updated_at_local }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+        </section>
+
+        <section class="admin-section admin-home-sections-fixed" aria-labelledby="home-sections-fixed-heading">
+            <h2 id="home-sections-fixed-heading">Sabit tutulan alanlar ve bağlantı kuralları</h2>
+            <p class="muted">Aşağıdaki sayfa kabuğu alanları sabittir; site içi çapa bağlantıları ve yasal erişim bozulmasın diye kilitli tutulur.</p>
+            <ul class="admin-home-sections-fixed__list">
+                {% for area in fixed_chrome_areas %}
+                    <li class="admin-home-sections-fixed__item">
+                        <div class="admin-home-sections-fixed__head">
+                            <strong>{{ area.label }}</strong>
+                            <span class="admin-status admin-status--limited">
+                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                <span>Sabit alan</span>
+                            </span>
+                        </div>
+                        <p class="muted">{{ area.detail }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="admin-section" aria-labelledby="home-sections-form-heading">
+            <h2 id="home-sections-form-heading">Bölüm sıralama ve görünürlük</h2>
+            <p class="muted">Taşınabilir bölümleri yukarı veya aşağı düğmeleriyle sıralayın, izin verilen bölümlerin görünürlüğünü seçin ve ardından tek kaydetme düğmesiyle uygulayın.</p>
+
+            <form
+                method="post"
+                action="{{ path('app_admin_home_sections_save') }}"
+                class="admin-home-sections-form"
+                data-controller="homepage-sections"
+                data-homepage-sections-defaults-value="{{ default_entries|json_encode|e('html_attr') }}"
+                novalidate
+            >
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
+                <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+
+                <p class="sr-only" role="status" aria-live="polite" data-homepage-sections-target="liveStatus"></p>
+
+                <ol class="admin-home-sections-list" data-homepage-sections-target="list">
+                    {% for section in resolved.sections %}
+                        <li
+                            class="admin-home-section-row{{ not section.canReorder ? ' admin-home-section-row--fixed' : '' }}"
+                            data-homepage-sections-target="row"
+                            data-section-key="{{ section.key }}"
+                            data-section-title="{{ section.title }}"
+                            data-can-reorder="{{ section.canReorder ? '1' : '0' }}"
+                            data-can-hide="{{ section.canHide ? '1' : '0' }}"
+                            data-testid="home-section-row-{{ section.key }}"
+                        >
+                            <input type="hidden" name="order[]" value="{{ section.key }}">
+
+                            <div class="admin-home-section-row__order" aria-hidden="true">
+                                <span class="admin-home-section-row__num" data-homepage-sections-target="position">{{ section.position }}</span>
+                            </div>
+
+                            <div class="admin-home-section-row__body">
+                                <div class="admin-home-section-row__title-line">
+                                    <h3 class="admin-home-section-row__title">{{ section.title }}</h3>
+                                    <span class="admin-home-section-row__badges">
+                                        <span class="admin-status admin-status--{{ section.canReorder ? 'neutral' : 'limited' }}">
+                                            <span class="admin-status__dot" aria-hidden="true"></span>
+                                            <span>{{ section.canReorder ? 'Taşınabilir' : 'Sabit konum' }}</span>
+                                        </span>
+                                        <span class="admin-status admin-status--{{ section.canHide ? (section.visible ? 'success' : 'warning') : 'limited' }}">
+                                            <span class="admin-status__dot" aria-hidden="true"></span>
+                                            <span>{{ section.canHide ? (section.visible ? 'Görünür' : 'Gizli') : 'Zorunlu görünür' }}</span>
+                                        </span>
+                                    </span>
+                                </div>
+
+                                <p class="admin-home-section-row__desc">{{ section.description }}</p>
+                                <p class="admin-home-section-row__tech">
+                                    Kimlik: <code>{{ section.key }}</code>
+                                    {% if section.domId is not null %}
+                                        · Hedef: <code>#{{ section.domId }}</code>
+                                    {% endif %}
+                                </p>
+
+                                {% if section.lockNote is not null %}
+                                    <p class="admin-home-section-row__lock">{{ section.lockNote }}</p>
+                                {% endif %}
+                            </div>
+
+                            <div class="admin-home-section-row__controls">
+                                <div class="admin-home-section-row__visibility">
+                                    {% if section.canHide %}
+                                        <label for="visibility-{{ section.key }}">Görünürlük</label>
+                                        <select
+                                            id="visibility-{{ section.key }}"
+                                            name="visibility[{{ section.key }}]"
+                                            class="admin-home-section-select"
+                                            data-homepage-sections-target="visibilitySelect"
+                                        >
+                                            <option value="1"{% if section.visible %} selected{% endif %}>Görünür</option>
+                                            <option value="0"{% if not section.visible %} selected{% endif %}>Gizli</option>
+                                        </select>
+                                    {% else %}
+                                        <input type="hidden" name="visibility[{{ section.key }}]" value="1">
+                                        <span class="admin-home-section-fixed-label">Görünürlük kilitli (Her zaman görünür)</span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="admin-home-section-row__moves">
+                                    {% if section.canReorder %}
+                                        <button
+                                            type="button"
+                                            class="btn btn--ghost admin-home-section-btn"
+                                            data-homepage-sections-target="moveUp"
+                                            data-action="homepage-sections#moveUp"
+                                            aria-label="{{ section.title }} bölümünü yukarı taşı"
+                                            {% if section.key == first_reorderable_key %}disabled{% endif %}
+                                        >Yukarı taşı</button>
+                                        <button
+                                            type="button"
+                                            class="btn btn--ghost admin-home-section-btn"
+                                            data-homepage-sections-target="moveDown"
+                                            data-action="homepage-sections#moveDown"
+                                            aria-label="{{ section.title }} bölümünü aşağı taşı"
+                                            {% if section.key == last_reorderable_key %}disabled{% endif %}
+                                        >Aşağı taşı</button>
+                                    {% else %}
+                                        <span class="admin-home-section-fixed-label">{{ section.key == 'hero' ? 'Sabit ilk konum' : 'Sabit son konum' }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ol>
+
+                <div class="admin-home-sections-form__actions">
+                    <button type="submit" class="btn btn--primary">Düzeni kaydet</button>
+                    <button type="button" class="btn btn--ghost" data-action="homepage-sections#resetToDefault">Varsayılan sırayı forma yükle</button>
+                    <a class="btn btn--ghost" href="{{ path('app_admin_home_sections_preview') }}">Kaydedilmiş düzeni önizle</a>
+                </div>
+            </form>
+        </section>
+    </div>
+{% endblock %}

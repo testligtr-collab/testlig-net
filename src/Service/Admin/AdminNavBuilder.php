@@ -148,6 +148,7 @@ final class AdminNavBuilder
             if ($this->adminAuthorization->canManageQnaPublications($actor)) {
                 $items[] = $this->item('qna_publications', 'Vitrin yayınları', 'app_admin_qna_publications', $currentPath, '/yonetim/bolum/soru-cevap/vitrin', false, 'questions');
             }
+            $items[] = $this->item('home_sections', 'Ana sayfa bölümleri', 'app_admin_home_sections', $currentPath, '/yonetim/bolum/ana-sayfa', false, 'dashboard');
             foreach (AdminSectionCatalog::all() as $section) {
                 $items[] = $this->plannedItem($section['id'], $section['label'], $section['key'], $currentPath);
             }

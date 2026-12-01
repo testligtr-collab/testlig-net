@@ -1,0 +1,46 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Önizleme — Ana sayfa bölümleri — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ path('app_admin_home_sections') }}">Ana sayfa bölümleri</a>
+        <span aria-hidden="true">/</span>
+        <span>Önizleme</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-home-sections-preview-page">
+        <section class="admin-section admin-home-sections-preview-banner" aria-label="Önizleme durumu">
+            <div class="admin-home-sections-preview-banner__copy">
+                <h1 class="panel-greeting">Ana sayfa düzeni önizlemesi</h1>
+                <p>
+                    Bu salt okunur önizleme, kaydedilmiş etkin düzeni (sürüm <code>{{ resolved.version }}</code>
+                    {% if updated_at_local is not null %} · son güncelleme: {{ updated_at_local }}{% endif %}) gösterir.
+                    Önizleme isteği canlı düzeni değiştirmez ve anonim ziyaretçilere kapalıdır.
+                </p>
+                <div class="admin-home-sections-preview-banner__badges">
+                    <span class="admin-status admin-status--{{ resolved.hasCustomLayout ? 'success' : 'neutral' }}">
+                        <span class="admin-status__dot" aria-hidden="true"></span>
+                        <span>{{ resolved.hasCustomLayout ? 'Kaydedilmiş düzen' : 'Kod varsayılanı' }}</span>
+                    </span>
+                    <span class="admin-status admin-status--neutral">
+                        <span class="admin-status__dot" aria-hidden="true"></span>
+                        <span>Görünür bölüm: {{ resolved.visibleSections|length }} / {{ resolved.sections|length }}</span>
+                    </span>
+                </div>
+            </div>
+            <div class="admin-home-sections-preview-banner__actions">
+                <a class="btn btn--primary" href="{{ path('app_admin_home_sections') }}">Düzenlemeye dön</a>
+                <a class="btn btn--ghost" href="{{ path('app_home') }}">Canlı ana sayfayı aç</a>
+            </div>
+        </section>
+
+        <section class="admin-section admin-home-sections-preview-surface homepage-v2" aria-label="Ana sayfa bölüm önizlemesi">
+            {% include 'homepage/_main.html.twig' with { hero_heading_tag: 'h2' } %}
+        </section>
+    </div>
+{% endblock %}

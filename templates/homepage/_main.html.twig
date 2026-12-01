@@ -1,10 +1,36 @@
-{% include 'homepage/_hero.html.twig' %}
-{% include 'homepage/_grade_levels.html.twig' %}
-{% include 'homepage/_education_levels.html.twig' %}
-{% include 'homepage/_learning_resources.html.twig' %}
-{% include 'homepage/_question_answer_promo.html.twig' %}
-{% include 'homepage/_audiences.html.twig' %}
-{% include 'homepage/_institution_promo.html.twig' %}
-{% include 'homepage/_mobile_promo.html.twig' %}
-{% include 'homepage/_news.html.twig' %}
-{% include 'homepage/_closing.html.twig' %}
+{% if homepage_sections is defined %}
+    {% for section in homepage_sections %}
+        {% if section.key == 'hero' %}
+            {% include 'homepage/_hero.html.twig' %}
+        {% elseif section.key == 'siniflar' %}
+            {% include 'homepage/_grade_levels.html.twig' %}
+        {% elseif section.key == 'seviyeler' %}
+            {% include 'homepage/_education_levels.html.twig' %}
+        {% elseif section.key == 'vitrin' %}
+            {% include 'homepage/_learning_resources.html.twig' %}
+        {% elseif section.key == 'icerikler' %}
+            {% include 'homepage/_question_answer_promo.html.twig' %}
+        {% elseif section.key == 'ogretmenler' %}
+            {% include 'homepage/_audiences.html.twig' %}
+        {% elseif section.key == 'kurumlar' %}
+            {% include 'homepage/_institution_promo.html.twig' %}
+        {% elseif section.key == 'her-ekran' %}
+            {% include 'homepage/_mobile_promo.html.twig' %}
+        {% elseif section.key == 'haberler' %}
+            {% include 'homepage/_news.html.twig' %}
+        {% elseif section.key == 'closing' %}
+            {% include 'homepage/_closing.html.twig' %}
+        {% endif %}
+    {% endfor %}
+{% else %}
+    {% include 'homepage/_hero.html.twig' %}
+    {% include 'homepage/_grade_levels.html.twig' %}
+    {% include 'homepage/_education_levels.html.twig' %}
+    {% include 'homepage/_learning_resources.html.twig' %}
+    {% include 'homepage/_question_answer_promo.html.twig' %}
+    {% include 'homepage/_audiences.html.twig' %}
+    {% include 'homepage/_institution_promo.html.twig' %}
+    {% include 'homepage/_mobile_promo.html.twig' %}
+    {% include 'homepage/_news.html.twig' %}
+    {% include 'homepage/_closing.html.twig' %}
+{% endif %}
