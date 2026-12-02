@@ -145,6 +145,9 @@ test('M29-cms Sayfa bağlantıları: publish -> place in header/footer -> unpubl
 
     for (const vp of VIEWPORTS) {
       await saPage.setViewportSize(vp);
+      // The add/reorder clicks above scrolled the long form; measure layout from the top,
+      // the same starting position the suite's fresh-page assertLayout calls use.
+      await saPage.evaluate(() => window.scrollTo(0, 0));
       await assertLayout(saPage);
       await assertNoHorizontalOverflow(saPage, '.admin-menu-footer-page');
       await shot(saPage, info, 'pages-menu-links', 'admin-menu-footer', vp.name);
