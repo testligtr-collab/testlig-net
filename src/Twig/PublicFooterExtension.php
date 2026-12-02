@@ -29,7 +29,7 @@ final class PublicFooterExtension extends AbstractExtension
     }
 
     /**
-     * @return array<string, list<array{key: string, label: string, route: string, fragment: string|null}>>
+     * @return array<string, list<array{key: string, label: string, route: string|null, fragment: string|null, url: string|null}>>
      */
     public function columnsForShell(string $shell): array
     {

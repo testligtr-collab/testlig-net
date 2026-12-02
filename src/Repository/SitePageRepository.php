@@ -67,6 +67,87 @@ class SitePageRepository extends ServiceEntityRepository
     }
 
     /**
+     * Loads many pages in a single query for menu/footer placement resolution and save-time
+     * publication checks. The returned map is keyed by the RFC 4122 page id.
+     *
+     * @param list<Uuid> $ids
+     *
+     * @return array<string, SitePage>
+     */
+    public function findByIds(array $ids): array
+    {
+        if ([] === $ids) {
+            return [];
+        }
+
+        /** @var list<SitePage> $pages */
+        $pages = $this->createQueryBuilder('p')
+            ->andWhere('p.id IN (:ids)')
+            ->setParameter('ids', $ids, 'uuid[]')
+            ->getQuery()
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getResult();
+
+        $byId = [];
+        foreach ($pages as $page) {
+            $byId[$page->getId()->toRfc4122()] = $page;
+        }
+
+        return $byId;
+    }
+
+    /**
+     * Loads pages with write locks inside the caller's transaction so a page cannot be
+     * unpublished between the menu/footer save-time publication check and the layout write.
+     *
+     * @param list<Uuid> $ids
+     *
+     * @return array<string, SitePage>
+     */
+    public function findByIdsForUpdate(array $ids): array
+    {
+        if ([] === $ids) {
+            return [];
+        }
+
+        /** @var list<SitePage> $pages */
+        $pages = $this->createQueryBuilder('p')
+            ->andWhere('p.id IN (:ids)')
+            ->setParameter('ids', $ids, 'uuid[]')
+            ->setLockMode(\Doctrine\DBAL\LockMode::PESSIMISTIC_WRITE)
+            ->getQuery()
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getResult();
+
+        $byId = [];
+        foreach ($pages as $page) {
+            $byId[$page->getId()->toRfc4122()] = $page;
+        }
+
+        return $byId;
+    }
+
+    /**
+     * Published pages offered by the menu/footer page picker, in a deterministic order.
+     *
+     * @return list<SitePage>
+     */
+    public function findPublishedPickerList(): array
+    {
+        /** @var list<SitePage> $pages */
+        $pages = $this->createQueryBuilder('p')
+            ->andWhere('p.status = :status')
+            ->setParameter('status', SitePageStatus::Published)
+            ->orderBy('p.title', 'ASC')
+            ->addOrderBy('p.id', 'ASC')
+            ->getQuery()
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getResult();
+
+        return $pages;
+    }
+
+    /**
      * @return list<SitePage>
      */
     public function findPublishedSitemapEntries(): array

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Service\Navigation;
 
 use App\Entity\MenuFooterLayout;
+use App\Entity\SitePage;
+use App\Enum\SitePageStatus;
 use App\Homepage\HomepageSectionCatalog;
 use App\Navigation\MenuFooterCatalog;
 use App\Navigation\MenuFooterGroupDefinition;
@@ -13,6 +15,7 @@ use App\Navigation\MenuFooterResolvedGroup;
 use App\Navigation\MenuFooterResolvedItem;
 use App\Navigation\ResolvedMenuFooterLayout;
 use App\Repository\MenuFooterLayoutRepository;
+use App\Repository\SitePageRepository;
 use App\Service\Homepage\HomepageSectionLayoutResolver;
 
 /**
@@ -27,6 +30,7 @@ final class MenuFooterLayoutResolver
     public function __construct(
         private readonly MenuFooterLayoutRepository $layouts,
         private readonly ?HomepageSectionLayoutResolver $homepageSections = null,
+        private readonly ?SitePageRepository $pages = null,
     ) {
     }
 
@@ -119,6 +123,8 @@ final class MenuFooterLayoutResolver
             }
         }
 
+        $pagesById = $this->loadStoredPages($storedConfig);
+
         foreach ($groupsCatalog as $groupDef) {
             $groupItems = $itemsByGroup[$groupDef->key] ?? [];
             /** @var array<string, MenuFooterItemDefinition> $groupItemsByKey */
@@ -145,6 +151,11 @@ final class MenuFooterLayoutResolver
                 }
                 $key = $entry['key'] ?? null;
                 if (!\is_string($key) || '' === $key) {
+                    continue;
+                }
+
+                if (null !== MenuFooterCatalog::pageIdFromKey($key)) {
+                    // Page entries are resolved and positioned separately below.
                     continue;
                 }
 
@@ -211,9 +222,86 @@ final class MenuFooterLayoutResolver
                 }
             }
 
+            /** @var list<array{catalogBefore: int, pageId: \Symfony\Component\Uid\Uuid, visible: bool}> $pageInsertions */
+            $pageInsertions = [];
+            if (MenuFooterCatalog::supportsPageItems($groupDef->key)) {
+                $catalogSeenCount = 0;
+                /** @var array<string, true> $seenPageIds */
+                $seenPageIds = [];
+                foreach ($rawEntries as $entry) {
+                    if (!\is_array($entry)) {
+                        continue;
+                    }
+                    $key = $entry['key'] ?? null;
+                    if (!\is_string($key) || '' === $key) {
+                        continue;
+                    }
+                    $pageId = MenuFooterCatalog::pageIdFromKey($key);
+                    if (null === $pageId) {
+                        if (isset($groupItemsByKey[$key])) {
+                            ++$catalogSeenCount;
+                        }
+                        continue;
+                    }
+                    $idString = $pageId->toRfc4122();
+                    if (isset($seenPageIds[$idString])) {
+                        $ignoredStoredKeys[] = $key;
+                        continue;
+                    }
+                    $seenPageIds[$idString] = true;
+                    $rawPageVisible = $entry['visible'] ?? true;
+                    $pageInsertions[] = [
+                        'catalogBefore' => $catalogSeenCount,
+                        'pageId' => $pageId,
+                        'visible' => \is_bool($rawPageVisible) ? $rawPageVisible : true,
+                    ];
+                }
+            } else {
+                foreach ($rawEntries as $entry) {
+                    if (!\is_array($entry)) {
+                        continue;
+                    }
+                    $key = $entry['key'] ?? null;
+                    if (\is_string($key) && null !== MenuFooterCatalog::pageIdFromKey($key)) {
+                        $ignoredStoredKeys[] = $key;
+                    }
+                }
+            }
+
             $resolvedItems = [];
             $comparableGroup = [];
-            foreach ($combined as $index => $entry) {
+            $position = 0;
+            $catalogPlaced = 0;
+            $nextInsertion = 0;
+            $insertionCount = \count($pageInsertions);
+            $placePageItem = function (array $insertion) use (&$resolvedItems, &$comparableGroup, &$position, $pagesById): void {
+                ++$position;
+                $page = $pagesById[$insertion['pageId']->toRfc4122()] ?? null;
+                $published = $page instanceof SitePage && SitePageStatus::Published === $page->getStatus();
+                $resolvedItems[] = new MenuFooterResolvedItem(
+                    definition: null,
+                    position: $position,
+                    configuredVisible: $insertion['visible'],
+                    effectiveVisible: $insertion['visible'] && $published,
+                    suppressedByHiddenHomeSection: false,
+                    pageId: $insertion['pageId'],
+                    pageTitle: $page?->getTitle(),
+                    pageSlug: $page?->getSlug(),
+                    pagePublished: $published,
+                    pageMissing: !$page instanceof SitePage,
+                );
+                $comparableGroup[] = [
+                    'key' => MenuFooterCatalog::pageKey($insertion['pageId']),
+                    'visible' => $insertion['visible'],
+                ];
+            };
+
+            foreach ($combined as $entry) {
+                while ($nextInsertion < $insertionCount && $pageInsertions[$nextInsertion]['catalogBefore'] <= $catalogPlaced) {
+                    $placePageItem($pageInsertions[$nextInsertion]);
+                    ++$nextInsertion;
+                }
+
                 $def = $entry['def'];
                 $configuredVisible = $entry['visible'];
                 $suppressed = null !== $def->targetHomepageSectionKey && !isset($visibleHomeSet[$def->targetHomepageSectionKey]);
@@ -222,9 +310,10 @@ final class MenuFooterLayoutResolver
                     $suppressedAnchorKeys[] = $def->key;
                 }
 
+                ++$position;
                 $resolvedItems[] = new MenuFooterResolvedItem(
                     definition: $def,
-                    position: $index + 1,
+                    position: $position,
                     configuredVisible: $configuredVisible,
                     effectiveVisible: $effectiveVisible,
                     suppressedByHiddenHomeSection: $suppressed,
@@ -233,6 +322,12 @@ final class MenuFooterLayoutResolver
                     'key' => $def->key,
                     'visible' => $configuredVisible,
                 ];
+                ++$catalogPlaced;
+            }
+
+            while ($nextInsertion < $insertionCount) {
+                $placePageItem($pageInsertions[$nextInsertion]);
+                ++$nextInsertion;
             }
 
             $resolvedGroups[$groupDef->key] = new MenuFooterResolvedGroup($groupDef, $resolvedItems);
@@ -249,6 +344,48 @@ final class MenuFooterLayoutResolver
             completedMissingKeys: array_values(array_unique($completedMissingKeys)),
             suppressedAnchorKeys: array_values(array_unique($suppressedAnchorKeys)),
         );
+    }
+
+    /**
+     * Loads every page referenced by the stored layout in one query so visitor shells never
+     * fan out into per-item lookups. Unknown or deleted ids simply stay absent from the map
+     * and resolve as missing entries.
+     *
+     * @param array<array-key, mixed> $storedConfig
+     *
+     * @return array<string, SitePage>
+     */
+    private function loadStoredPages(array $storedConfig): array
+    {
+        if (null === $this->pages) {
+            return [];
+        }
+
+        $ids = [];
+        foreach ($storedConfig as $groupEntries) {
+            if (!\is_array($groupEntries)) {
+                continue;
+            }
+            foreach ($groupEntries as $entry) {
+                if (!\is_array($entry)) {
+                    continue;
+                }
+                $key = $entry['key'] ?? null;
+                if (!\is_string($key)) {
+                    continue;
+                }
+                $pageId = MenuFooterCatalog::pageIdFromKey($key);
+                if (null !== $pageId) {
+                    $ids[$pageId->toRfc4122()] = $pageId;
+                }
+            }
+        }
+
+        if ([] === $ids) {
+            return [];
+        }
+
+        return $this->pages->findByIds(array_values($ids));
     }
 
     /**

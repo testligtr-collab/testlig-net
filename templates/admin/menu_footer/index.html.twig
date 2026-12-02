@@ -79,6 +79,11 @@
         <section class="admin-section" aria-labelledby="menu-footer-form-heading">
             <h2 id="menu-footer-form-heading">Üst menü ve alt bilgi grupları</h2>
             <p class="muted">İzin verilen bağlantıları kendi grubu içinde yukarı veya aşağı taşıyın, isteğe bağlı öğelerin görünürlüğünü seçin ve tek kaydetme düğmesiyle uygulayın.</p>
+            <p class="admin-menu-footer-note" data-testid="menu-footer-page-note">
+                <strong>Sayfa bağlantıları:</strong> yayımlanmış bir CMS sayfasını üst menüye veya alt bilgi gruplarından birine ekleyebilirsiniz.
+                Sayfa yayından kaldırılırsa bağlantı ziyaretçilerde gizlenir ancak düzen kaydı silinmez;
+                sayfa yeniden yayımlanırsa bağlantı önceki konumunda otomatik geri gelir.
+            </p>
 
             <form
                 method="post"
@@ -104,6 +109,94 @@
 
                         <ol class="admin-menu-footer-list" data-menu-footer-target="list" data-group-key="{{ group_def.key }}">
                             {% for item in group.items %}
+                                {% if item.isPageItem %}
+                                    <li
+                                        class="admin-menu-footer-row admin-menu-footer-row--page"
+                                        data-menu-footer-target="row"
+                                        data-group-key="{{ group_def.key }}"
+                                        data-item-key="{{ item.itemKey }}"
+                                        data-item-label="{{ item.pageTitle|default('Sayfa bağlantısı') }}"
+                                        data-can-reorder="1"
+                                        data-can-hide="0"
+                                        data-testid="menu-footer-row-{{ item.itemKey }}"
+                                    >
+                                        <input type="hidden" name="groups[{{ group_def.key }}][]" value="{{ item.itemKey }}">
+
+                                        <div class="admin-menu-footer-row__order" aria-hidden="true">
+                                            <span class="admin-menu-footer-row__num" data-menu-footer-target="position">{{ item.position }}</span>
+                                        </div>
+
+                                        <div class="admin-menu-footer-row__body">
+                                            <div class="admin-menu-footer-row__title-line">
+                                                <h3 class="admin-menu-footer-row__title">{{ item.pageMissing ? 'Bulunamayan sayfa kaydı' : item.pageTitle }}</h3>
+                                                <span class="admin-menu-footer-row__badges">
+                                                    <span class="admin-status admin-status--neutral">
+                                                        <span class="admin-status__dot" aria-hidden="true"></span>
+                                                        <span>Sayfa bağlantısı</span>
+                                                    </span>
+                                                    {% if item.pageMissing %}
+                                                        <span class="admin-status admin-status--warning" data-testid="menu-footer-page-missing-{{ item.itemKey }}">
+                                                            <span class="admin-status__dot" aria-hidden="true"></span>
+                                                            <span>Kayıt bulunamadı</span>
+                                                        </span>
+                                                    {% elseif not item.pagePublished %}
+                                                        <span class="admin-status admin-status--warning" data-testid="menu-footer-page-unpublished-{{ item.itemKey }}">
+                                                            <span class="admin-status__dot" aria-hidden="true"></span>
+                                                            <span>Yayında değil</span>
+                                                        </span>
+                                                    {% else %}
+                                                        <span class="admin-status admin-status--success">
+                                                            <span class="admin-status__dot" aria-hidden="true"></span>
+                                                            <span>Yayında</span>
+                                                        </span>
+                                                    {% endif %}
+                                                </span>
+                                            </div>
+
+                                            <p class="admin-menu-footer-row__tech">
+                                                Hedef: <code>{{ item.pagePath ?? '—' }}</code>
+                                                · Kimlik: <code>{{ item.itemKey }}</code>
+                                            </p>
+
+                                            <p class="admin-menu-footer-row__lock">
+                                                {% if item.pageMissing %}
+                                                    Sayfa kaydı artık bulunamıyor; bağlantı ziyaretçilerde gösterilmez. Kaydı kaldırmak için Kaldır düğmesini kullanın.
+                                                {% elseif not item.pagePublished %}
+                                                    Sayfa şu anda yayında olmadığı için bağlantı ziyaretçilerde gizlenir; düzen kaydı korunur ve sayfa yeniden yayımlanırsa aynı konumda geri gelir.
+                                                {% else %}
+                                                    Etiket sayfa başlığından, adres ziyaretçi sayfasından otomatik üretilir; serbest bağlantı veya özel etiket girilemez.
+                                                {% endif %}
+                                            </p>
+                                        </div>
+
+                                        <div class="admin-menu-footer-row__controls">
+                                            <div class="admin-menu-footer-row__moves">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn--ghost admin-menu-footer-btn"
+                                                    data-menu-footer-target="moveUp"
+                                                    data-action="menu-footer#moveUp"
+                                                    aria-label="{{ item.pageTitle|default('Sayfa bağlantısı') }} bağlantısını yukarı taşı"
+                                                    {% if item.itemKey == first_reorderable %}disabled{% endif %}
+                                                >Yukarı taşı</button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn--ghost admin-menu-footer-btn"
+                                                    data-menu-footer-target="moveDown"
+                                                    data-action="menu-footer#moveDown"
+                                                    aria-label="{{ item.pageTitle|default('Sayfa bağlantısı') }} bağlantısını aşağı taşı"
+                                                    {% if item.itemKey == last_reorderable %}disabled{% endif %}
+                                                >Aşağı taşı</button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn--ghost admin-menu-footer-btn"
+                                                    data-action="menu-footer#removeRow"
+                                                    aria-label="{{ item.pageTitle|default('Sayfa bağlantısı') }} bağlantısını kaldır"
+                                                >Kaldır</button>
+                                            </div>
+                                        </div>
+                                    </li>
+                                {% else %}
                                 {% set def = item.definition %}
                                 <li
                                     class="admin-menu-footer-row{{ not def.canReorder ? ' admin-menu-footer-row--fixed' : '' }}"
@@ -202,8 +295,39 @@
                                         </div>
                                     </div>
                                 </li>
+                                {% endif %}
                             {% endfor %}
                         </ol>
+
+                        {% if group_def.hasEditableItems %}
+                            <div class="admin-menu-footer-page-add" data-testid="menu-footer-page-add-{{ group_def.key }}">
+                                <div class="admin-menu-footer-page-add__row">
+                                    <label for="page-add-select-{{ group_def.key }}">Sayfa bağlantısı ekle</label>
+                                    <select
+                                        id="page-add-select-{{ group_def.key }}"
+                                        class="admin-menu-footer-select"
+                                        data-menu-footer-target="pagePicker"
+                                        data-group-key="{{ group_def.key }}"
+                                    >
+                                        <option value="">Yayındaki sayfalardan seçin…</option>
+                                        {% for option in page_options %}
+                                            <option value="{{ option.key }}" data-page-title="{{ option.title }}" data-page-path="{{ option.path }}">{{ option.title }} ({{ option.path }})</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button
+                                        type="button"
+                                        class="btn btn--ghost admin-menu-footer-btn"
+                                        data-action="menu-footer#addPageItem"
+                                        data-group-key="{{ group_def.key }}"
+                                    >Sayfayı ekle</button>
+                                </div>
+                                {% if page_options is empty %}
+                                    <p class="muted">Eklenebilecek yayında sayfa yok. Önce Sayfalar ekranından bir sayfa yayımlayın.</p>
+                                {% else %}
+                                    <p class="muted">Eklenen bağlantı listenin sonuna gelir; Yukarı taşı / Aşağı taşı ile sıralayıp tek kaydetme düğmesiyle uygulayın. Aynı sayfa aynı gruba ikinci kez eklenemez; üst menü ve alt bilgi gruplarına ayrı ayrı eklenebilir.</p>
+                                {% endif %}
+                            </div>
+                        {% endif %}
                     </fieldset>
                 {% endfor %}
 
@@ -212,6 +336,63 @@
                     <button type="button" class="btn btn--ghost" data-action="menu-footer#resetToDefault">Varsayılan sırayı forma yükle</button>
                     <a class="btn btn--ghost" href="{{ path('app_admin_menu_footer_preview') }}">Kaydedilmiş düzeni önizle</a>
                 </div>
+
+                <template data-menu-footer-target="pageRowTemplate">
+                    <li
+                        class="admin-menu-footer-row admin-menu-footer-row--page"
+                        data-menu-footer-target="row"
+                        data-can-reorder="1"
+                        data-can-hide="0"
+                    >
+                        <input type="hidden" value="">
+
+                        <div class="admin-menu-footer-row__order" aria-hidden="true">
+                            <span class="admin-menu-footer-row__num" data-menu-footer-target="position"></span>
+                        </div>
+
+                        <div class="admin-menu-footer-row__body">
+                            <div class="admin-menu-footer-row__title-line">
+                                <h3 class="admin-menu-footer-row__title"></h3>
+                                <span class="admin-menu-footer-row__badges">
+                                    <span class="admin-status admin-status--neutral">
+                                        <span class="admin-status__dot" aria-hidden="true"></span>
+                                        <span>Sayfa bağlantısı</span>
+                                    </span>
+                                    <span class="admin-status admin-status--success">
+                                        <span class="admin-status__dot" aria-hidden="true"></span>
+                                        <span>Yayında</span>
+                                    </span>
+                                </span>
+                            </div>
+
+                            <p class="admin-menu-footer-row__tech">Hedef: <code data-page-path></code> · Kimlik: <code data-page-key></code></p>
+
+                            <p class="admin-menu-footer-row__lock">Etiket sayfa başlığından, adres ziyaretçi sayfasından otomatik üretilir; serbest bağlantı veya özel etiket girilemez.</p>
+                        </div>
+
+                        <div class="admin-menu-footer-row__controls">
+                            <div class="admin-menu-footer-row__moves">
+                                <button
+                                    type="button"
+                                    class="btn btn--ghost admin-menu-footer-btn"
+                                    data-menu-footer-target="moveUp"
+                                    data-action="menu-footer#moveUp"
+                                >Yukarı taşı</button>
+                                <button
+                                    type="button"
+                                    class="btn btn--ghost admin-menu-footer-btn"
+                                    data-menu-footer-target="moveDown"
+                                    data-action="menu-footer#moveDown"
+                                >Aşağı taşı</button>
+                                <button
+                                    type="button"
+                                    class="btn btn--ghost admin-menu-footer-btn"
+                                    data-action="menu-footer#removeRow"
+                                >Kaldır</button>
+                            </div>
+                        </div>
+                    </li>
+                </template>
             </form>
         </section>
     </div>

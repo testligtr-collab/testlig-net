@@ -4,12 +4,17 @@ declare(strict_types=1);
 
 namespace App\Tests\Navigation;
 
+use App\Entity\SitePage;
+use App\Enum\SitePageStatus;
 use App\Navigation\MenuFooterCatalog;
 use App\Navigation\MenuFooterItemDefinition;
 use App\Repository\MenuFooterLayoutRepository;
+use App\Repository\SitePageRepository;
 use App\Service\Navigation\MenuFooterLayoutResolver;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Uid\Uuid;
+use Symfony\Component\Uid\UuidV7;
 
 final class MenuFooterLayoutResolverTest extends TestCase
 {
@@ -191,6 +196,111 @@ final class MenuFooterLayoutResolverTest extends TestCase
         $resolvedCustom = $resolver->resolveStored($stored, 3, true, new \DateTimeImmutable('2026-12-01 12:00:00'));
         $publicCustomCols = $resolvedCustom->footerColumnsForShell(MenuFooterCatalog::SHELL_PUBLIC);
         self::assertSame(['Öğretmenler ve veliler', 'Okullar için'], array_column($publicCustomCols['institutions'], 'label'));
+    }
+
+    public function testPageEntriesRenderAtStoredPositionWhilePublished(): void
+    {
+        $pageId = new UuidV7();
+        $pageKey = MenuFooterCatalog::pageKey($pageId);
+        $resolver = $this->createResolverWithPages([
+            $pageId->toRfc4122() => $this->pageStub($pageId, 'Rehber Sayfası', 'rehber-sayfasi', SitePageStatus::Published),
+        ]);
+
+        $stored = MenuFooterCatalog::defaultEntries();
+        array_splice($stored[MenuFooterCatalog::GROUP_HEADER], 1, 0, [['key' => $pageKey, 'visible' => true]]);
+        $stored[MenuFooterCatalog::GROUP_FOOTER_EXPLORE][] = ['key' => $pageKey, 'visible' => true];
+
+        $resolved = $resolver->resolveStored($stored, 4, true, null);
+        self::assertFalse($resolved->matchesDefaults);
+
+        $nav = $resolved->headerNavItems('app_public_page_show', 'rehber-sayfasi');
+        self::assertSame(['Ana Sayfa', 'Rehber Sayfası', 'Sınıflar', 'Haberler'], array_column($nav, 'label'));
+        self::assertSame('/sayfalar/rehber-sayfasi', $nav[1]['url']);
+        self::assertTrue($nav[1]['current']);
+
+        $homeCols = $resolved->footerColumnsForShell(MenuFooterCatalog::SHELL_HOMEPAGE);
+        self::assertSame(
+            ['Sınıflar', 'İçerik dünyası', 'Haberler', 'Blog', 'Rehber Sayfası'],
+            array_column($homeCols['explore'], 'label'),
+        );
+        self::assertSame('/sayfalar/rehber-sayfasi', $homeCols['explore'][4]['url']);
+    }
+
+    public function testUnpublishedPageEntryStaysStoredButLeavesVisitorShells(): void
+    {
+        $pageId = new UuidV7();
+        $pageKey = MenuFooterCatalog::pageKey($pageId);
+        $resolver = $this->createResolverWithPages([
+            $pageId->toRfc4122() => $this->pageStub($pageId, 'Kaldırılmış Sayfa', 'kaldirilmis-sayfa', SitePageStatus::Unpublished),
+        ]);
+
+        $stored = MenuFooterCatalog::defaultEntries();
+        array_splice($stored[MenuFooterCatalog::GROUP_HEADER], 1, 0, [['key' => $pageKey, 'visible' => true]]);
+
+        $resolved = $resolver->resolveStored($stored, 5, true, null);
+        self::assertSame(['Ana Sayfa', 'Sınıflar', 'Haberler'], array_column($resolved->headerNavItems(null), 'label'));
+
+        $headerItems = $resolved->group(MenuFooterCatalog::GROUP_HEADER)->items;
+        self::assertSame($pageKey, $headerItems[1]->itemKey());
+        self::assertTrue($headerItems[1]->configuredVisible);
+        self::assertFalse($headerItems[1]->effectiveVisible);
+        self::assertFalse($headerItems[1]->pagePublished);
+        self::assertFalse($headerItems[1]->pageMissing);
+        self::assertSame('Kaldırılmış Sayfa', $headerItems[1]->pageTitle);
+    }
+
+    public function testMissingPageAndLockedGroupEntriesNeverReachVisitorShells(): void
+    {
+        $missingId = new UuidV7();
+        $missingKey = MenuFooterCatalog::pageKey($missingId);
+        $resolver = $this->createResolverWithPages([]);
+
+        $stored = MenuFooterCatalog::defaultEntries();
+        $stored[MenuFooterCatalog::GROUP_HEADER][] = ['key' => $missingKey, 'visible' => true];
+        $stored[MenuFooterCatalog::GROUP_HEADER][] = ['key' => $missingKey, 'visible' => true];
+        $stored[MenuFooterCatalog::GROUP_FOOTER_LEGAL][] = ['key' => $missingKey, 'visible' => true];
+
+        $resolved = $resolver->resolveStored($stored, 6, true, null);
+        self::assertSame(['Ana Sayfa', 'Sınıflar', 'Haberler'], array_column($resolved->headerNavItems(null), 'label'));
+        self::assertContains($missingKey, $resolved->ignoredStoredKeys);
+
+        $headerItems = $resolved->group(MenuFooterCatalog::GROUP_HEADER)->items;
+        $last = $headerItems[\count($headerItems) - 1];
+        self::assertSame($missingKey, $last->itemKey());
+        self::assertTrue($last->pageMissing);
+        self::assertFalse($last->effectiveVisible);
+
+        $legalItems = $resolved->group(MenuFooterCatalog::GROUP_FOOTER_LEGAL)->items;
+        foreach ($legalItems as $item) {
+            self::assertFalse($item->isPageItem());
+        }
+    }
+
+    /**
+     * @param array<string, SitePage> $pagesById
+     */
+    private function createResolverWithPages(array $pagesById): MenuFooterLayoutResolver
+    {
+        $pages = $this->createMock(SitePageRepository::class);
+        $pages->method('findByIds')->willReturn($pagesById);
+        $registry = $this->createMock(ManagerRegistry::class);
+
+        return new MenuFooterLayoutResolver(new MenuFooterLayoutRepository($registry), null, $pages);
+    }
+
+    private function pageStub(
+        Uuid $id,
+        string $title,
+        string $slug,
+        SitePageStatus $status,
+    ): SitePage {
+        $page = $this->createMock(SitePage::class);
+        $page->method('getId')->willReturn($id);
+        $page->method('getTitle')->willReturn($title);
+        $page->method('getSlug')->willReturn($slug);
+        $page->method('getStatus')->willReturn($status);
+
+        return $page;
     }
 
     private function createResolverWithoutDb(): MenuFooterLayoutResolver

@@ -13,6 +13,8 @@ export default class extends Controller {
         'moveDown',
         'visibilitySelect',
         'liveStatus',
+        'pagePicker',
+        'pageRowTemplate',
     ];
 
     static values = {
@@ -21,6 +23,130 @@ export default class extends Controller {
 
     connect() {
         this.refreshAllGroups();
+        this.refreshPickers();
+    }
+
+    addPageItem(event) {
+        const button = event.currentTarget;
+        if (!(button instanceof HTMLElement) || !this.hasPageRowTemplateTarget) {
+            return;
+        }
+        const groupKey = button.dataset.groupKey;
+        const picker = this.pagePickerTargets.find((select) => select.dataset.groupKey === groupKey);
+        const list = this.listTargets.find((node) => node.dataset.groupKey === groupKey);
+        if (!(picker instanceof HTMLSelectElement) || !(list instanceof HTMLElement) || !groupKey) {
+            return;
+        }
+
+        const option = picker.selectedOptions[0];
+        const pageKey = picker.value;
+        if (!option || !pageKey) {
+            this.announce('Önce eklenecek sayfayı seçin.');
+            picker.focus();
+            return;
+        }
+
+        const existing = Array.from(list.children).some(
+            (child) => child instanceof HTMLElement && child.dataset.itemKey === pageKey,
+        );
+        if (existing) {
+            this.announce('Bu sayfa bu grupta zaten ekli; aynı sayfa aynı gruba ikinci kez eklenemez.');
+            return;
+        }
+
+        const title = option.dataset.pageTitle ?? option.textContent?.trim() ?? 'Sayfa bağlantısı';
+        const path = option.dataset.pagePath ?? '';
+        const fragment = this.pageRowTemplateTarget.content.firstElementChild;
+        if (!(fragment instanceof HTMLElement)) {
+            return;
+        }
+        const row = fragment.cloneNode(true);
+        row.dataset.groupKey = groupKey;
+        row.dataset.itemKey = pageKey;
+        row.dataset.itemLabel = title;
+        row.dataset.testid = `menu-footer-row-${pageKey}`;
+
+        const hidden = row.querySelector('input[type="hidden"]');
+        if (hidden instanceof HTMLInputElement) {
+            hidden.name = `groups[${groupKey}][]`;
+            hidden.value = pageKey;
+        }
+        const titleNode = row.querySelector('.admin-menu-footer-row__title');
+        if (titleNode instanceof HTMLElement) {
+            titleNode.textContent = title;
+        }
+        const pathNode = row.querySelector('[data-page-path]');
+        if (pathNode instanceof HTMLElement) {
+            pathNode.textContent = path;
+        }
+        const keyNode = row.querySelector('[data-page-key]');
+        if (keyNode instanceof HTMLElement) {
+            keyNode.textContent = pageKey;
+        }
+        row.querySelectorAll('button').forEach((actionButton) => {
+            if (actionButton.dataset.action?.includes('moveUp')) {
+                actionButton.setAttribute('aria-label', `${title} bağlantısını yukarı taşı`);
+            } else if (actionButton.dataset.action?.includes('moveDown')) {
+                actionButton.setAttribute('aria-label', `${title} bağlantısını aşağı taşı`);
+            } else if (actionButton.dataset.action?.includes('removeRow')) {
+                actionButton.setAttribute('aria-label', `${title} bağlantısını kaldır`);
+            }
+        });
+
+        list.appendChild(row);
+        this.refreshGroup(list);
+        picker.value = '';
+        this.refreshPickers();
+        this.markDirty();
+        this.announce(`${title} bağlantısı grubun sonuna eklendi. Sıralayıp Düzeni kaydet düğmesiyle uygulayın.`);
+    }
+
+    removeRow(event) {
+        const button = event.currentTarget;
+        if (!(button instanceof HTMLElement)) {
+            return;
+        }
+        const row = button.closest('[data-menu-footer-target="row"]');
+        const list = row?.closest('[data-menu-footer-target="list"]');
+        if (!(row instanceof HTMLElement) || !(list instanceof HTMLElement)) {
+            return;
+        }
+
+        const label = row.dataset.itemLabel ?? 'Sayfa bağlantısı';
+        const groupKey = list.dataset.groupKey;
+        row.remove();
+        this.refreshGroup(list);
+        this.refreshPickers();
+        this.markDirty();
+        this.announce(`${label} bağlantısı kaldırıldı. Uygulamak için Düzeni kaydet düğmesine basın.`);
+
+        const picker = this.pagePickerTargets.find((select) => select.dataset.groupKey === groupKey);
+        if (picker instanceof HTMLSelectElement) {
+            picker.focus();
+        }
+    }
+
+    refreshPickers() {
+        this.pagePickerTargets.forEach((picker) => {
+            if (!(picker instanceof HTMLSelectElement)) {
+                return;
+            }
+            const groupKey = picker.dataset.groupKey;
+            const list = this.listTargets.find((node) => node.dataset.groupKey === groupKey);
+            const placed = new Set();
+            if (list instanceof HTMLElement) {
+                Array.from(list.children).forEach((child) => {
+                    if (child instanceof HTMLElement && child.dataset.itemKey) {
+                        placed.add(child.dataset.itemKey);
+                    }
+                });
+            }
+            Array.from(picker.options).forEach((option) => {
+                if (option.value) {
+                    option.disabled = placed.has(option.value);
+                }
+            });
+        });
     }
 
     moveUp(event) {
@@ -102,6 +228,14 @@ export default class extends Controller {
                 return;
             }
 
+            // Page placements are not part of the code defaults; loading defaults drops them
+            // from the form so a following save restores the default layout completely.
+            Array.from(list.children).forEach((child) => {
+                if (child instanceof HTMLElement && typeof child.dataset.itemKey === 'string' && child.dataset.itemKey.startsWith('page:')) {
+                    child.remove();
+                }
+            });
+
             const rowsByKey = new Map();
             Array.from(list.children).forEach((child) => {
                 if (child instanceof HTMLElement && child.dataset.itemKey) {
@@ -127,7 +261,8 @@ export default class extends Controller {
             this.refreshGroup(list);
         });
 
-        this.announce('Varsayılan üst menü ve alt bilgi değerleri forma yüklendi. Uygulamak için Düzeni kaydet düğmesine basın.');
+        this.refreshPickers();
+        this.announce('Varsayılan üst menü ve alt bilgi değerleri forma yüklendi; sayfa bağlantıları formdan kaldırıldı. Uygulamak için Düzeni kaydet düğmesine basın.');
         this.markDirty();
     }
 
