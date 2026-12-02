@@ -40,7 +40,7 @@ final class AdminSitePagesController extends AdminBaseController
         parent::__construct($adminNavBuilder);
     }
 
-    #[Route('', name: 'app_admin_pages', methods: ['GET'])]
+    #[Route('', name: 'app_admin_pages', methods: ['GET'], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function index(Request $request): Response
     {
@@ -65,7 +65,7 @@ final class AdminSitePagesController extends AdminBaseController
         ]);
     }
 
-    #[Route('/yeni', name: 'app_admin_pages_new', methods: ['GET'])]
+    #[Route('/yeni', name: 'app_admin_pages_new', methods: ['GET'], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function new(): Response
     {
@@ -79,7 +79,7 @@ final class AdminSitePagesController extends AdminBaseController
         );
     }
 
-    #[Route('', name: 'app_admin_pages_create', methods: ['POST'])]
+    #[Route('', name: 'app_admin_pages_create', methods: ['POST'], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function create(Request $request): Response
     {
@@ -133,14 +133,14 @@ final class AdminSitePagesController extends AdminBaseController
         }
     }
 
-    #[Route('/{id}', name: 'app_admin_pages_show', methods: ['GET'], requirements: ['id' => self::ID])]
+    #[Route('/{id}', name: 'app_admin_pages_show', methods: ['GET'], requirements: ['id' => self::ID], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function show(string $id): Response
     {
         return $this->renderShow($this->page($id));
     }
 
-    #[Route('/{id}/duzenle', name: 'app_admin_pages_edit', methods: ['GET'], requirements: ['id' => self::ID])]
+    #[Route('/{id}/duzenle', name: 'app_admin_pages_edit', methods: ['GET'], requirements: ['id' => self::ID], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function edit(string $id): Response
     {
@@ -158,7 +158,7 @@ final class AdminSitePagesController extends AdminBaseController
         );
     }
 
-    #[Route('/{id}', name: 'app_admin_pages_update', methods: ['POST'], requirements: ['id' => self::ID])]
+    #[Route('/{id}', name: 'app_admin_pages_update', methods: ['POST'], requirements: ['id' => self::ID], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function update(Request $request, string $id): Response
     {
@@ -222,7 +222,7 @@ final class AdminSitePagesController extends AdminBaseController
         }
     }
 
-    #[Route('/{id}/gorunum', name: 'app_admin_pages_preview', methods: ['GET'], requirements: ['id' => self::ID])]
+    #[Route('/{id}/gorunum', name: 'app_admin_pages_preview', methods: ['GET'], requirements: ['id' => self::ID], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function preview(string $id): Response
     {
@@ -236,7 +236,7 @@ final class AdminSitePagesController extends AdminBaseController
         ]);
     }
 
-    #[Route('/{id}/yayimla', name: 'app_admin_pages_publish', methods: ['POST'], requirements: ['id' => self::ID])]
+    #[Route('/{id}/yayimla', name: 'app_admin_pages_publish', methods: ['POST'], requirements: ['id' => self::ID], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function publish(Request $request, string $id): Response
     {
@@ -276,7 +276,7 @@ final class AdminSitePagesController extends AdminBaseController
         }
     }
 
-    #[Route('/{id}/kaldir', name: 'app_admin_pages_unpublish', methods: ['POST'], requirements: ['id' => self::ID])]
+    #[Route('/{id}/kaldir', name: 'app_admin_pages_unpublish', methods: ['POST'], requirements: ['id' => self::ID], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function unpublish(Request $request, string $id): Response
     {
