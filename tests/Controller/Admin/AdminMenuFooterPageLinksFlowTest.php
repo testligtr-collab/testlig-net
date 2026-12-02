@@ -53,8 +53,8 @@ final class AdminMenuFooterPageLinksFlowTest extends WebTestCase
         $saClient = $this->browser();
         $this->submitLogin($saClient, 'menu_link_sa@example.com');
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
-        self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('[data-testid="menu-footer-page-note"]', 'yeniden yayımlanırsa bağlantı önceki konumunda');
+        $this->assertClientSuccessful($saClient);
+        $this->assertClientSelectorTextContains($saClient, '[data-testid="menu-footer-page-note"]', 'yeniden yayımlanırsa bağlantı önceki konumunda');
         $pickerOptions = $saClient->getCrawler()
             ->filter('[data-testid="menu-footer-page-add-header"] option')
             ->each(static fn (Crawler $node): string => (string) $node->attr('value'));
@@ -64,7 +64,7 @@ final class AdminMenuFooterPageLinksFlowTest extends WebTestCase
         // Anonymous shells show neither page before any placement is saved.
         $anon = $this->browser();
         $crawler = $anon->request('GET', '/');
-        self::assertResponseIsSuccessful();
+        $this->assertClientSuccessful($anon);
         self::assertSame([], $this->attrs($crawler, 'nav[aria-label="Ana menü"] a[href="'.$publishedPath.'"]'));
         self::assertSame([], $this->attrs($crawler, 'footer a[href="'.$publishedPath.'"]'));
 
@@ -73,61 +73,61 @@ final class AdminMenuFooterPageLinksFlowTest extends WebTestCase
         array_splice($payload['groups'][MenuFooterCatalog::GROUP_HEADER], 1, 0, [$publishedKey]);
         $payload['groups'][MenuFooterCatalog::GROUP_FOOTER_EXPLORE][] = $publishedKey;
         $this->submitMenuFooterForm($saClient, 0, $payload);
-        self::assertResponseStatusCodeSame(303);
+        $this->assertClientStatus($saClient, 303);
 
         $crawler = $anon->request('GET', '/');
-        self::assertResponseIsSuccessful();
+        $this->assertClientSuccessful($anon);
         self::assertSame(
             ['/', $publishedPath, '/dersler', '/haberler'],
             $this->attrs($crawler, 'nav[aria-label="Ana menü"] a'),
         );
         self::assertGreaterThan(0, $crawler->filter('footer a[href="'.$publishedPath.'"]')->count());
         $anon->request('GET', $publishedPath);
-        self::assertResponseIsSuccessful();
+        $this->assertClientSuccessful($anon);
 
         // The public shell footer exposes the same target as well.
         $crawler = $anon->request('GET', '/haberler');
-        self::assertResponseIsSuccessful();
+        $this->assertClientSuccessful($anon);
         self::assertGreaterThan(0, $crawler->filter('footer a[href="'.$publishedPath.'"]')->count());
 
         // Unpublishing hides both links on the next anonymous request and closes the detail,
         // while the admin screen keeps the stored placement marked as not published.
         $this->changePublication($sa, $published->getId(), false);
         $crawler = $anon->request('GET', '/');
-        self::assertResponseIsSuccessful();
+        $this->assertClientSuccessful($anon);
         self::assertSame([], $this->attrs($crawler, 'nav[aria-label="Ana menü"] a[href="'.$publishedPath.'"]'));
         self::assertSame([], $this->attrs($crawler, 'footer a[href="'.$publishedPath.'"]'));
         $anon->request('GET', $publishedPath);
-        self::assertResponseStatusCodeSame(404);
+        $this->assertClientStatus($anon, 404);
 
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
-        self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('[data-testid="menu-footer-page-unpublished-'.$publishedKey.'"]', 'Yayında değil');
+        $this->assertClientSuccessful($saClient);
+        $this->assertClientSelectorTextContains($saClient, '[data-testid="menu-footer-page-unpublished-'.$publishedKey.'"]', 'Yayında değil');
         $versionOffline = $this->currentVersion($saClient);
 
         // While offline, an unrelated edit can be saved and the placement is preserved.
         $keepPayload = $this->storedGroupsPayload($saClient);
         $keepPayload['visibility']['header_news'] = '0';
         $this->submitMenuFooterForm($saClient, $versionOffline, $keepPayload);
-        self::assertResponseStatusCodeSame(303);
+        $this->assertClientStatus($saClient, 303);
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
-        self::assertSelectorExists('[data-testid="menu-footer-page-unpublished-'.$publishedKey.'"]');
+        $this->assertClientSelectorExists($saClient, '[data-testid="menu-footer-page-unpublished-'.$publishedKey.'"]');
         $versionOffline = $this->currentVersion($saClient);
 
         // But the unpublished page cannot be placed into a *new* group while offline.
         $sneakPayload = $this->storedGroupsPayload($saClient);
         $sneakPayload['groups'][MenuFooterCatalog::GROUP_FOOTER_GUIDANCE][] = $publishedKey;
         $this->submitMenuFooterForm($saClient, $versionOffline, $sneakPayload);
-        self::assertResponseStatusCodeSame(422);
-        self::assertSelectorTextContains('[data-testid="menu-footer-error"]', 'yayında olmadığı için yeni bağlantı olarak eklenemez');
+        $this->assertClientStatus($saClient, 422);
+        $this->assertClientSelectorTextContains($saClient, '[data-testid="menu-footer-error"]', 'yayında olmadığı için yeni bağlantı olarak eklenemez');
         // Partial writes must not happen: guidance still has no page entry.
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
-        self::assertSelectorNotExists('[data-testid="menu-footer-group-footer_guidance"] [data-testid="menu-footer-row-'.$publishedKey.'"]');
+        $this->assertClientSelectorNotExists($saClient, '[data-testid="menu-footer-group-footer_guidance"] [data-testid="menu-footer-row-'.$publishedKey.'"]');
 
         // Republishing restores both links at their stored positions.
         $this->changePublication($sa, $published->getId(), true);
         $crawler = $anon->request('GET', '/');
-        self::assertResponseIsSuccessful();
+        $this->assertClientSuccessful($anon);
         self::assertSame(
             ['/', $publishedPath, '/dersler'],
             $this->attrs($crawler, 'nav[aria-label="Ana menü"] a'),
@@ -141,29 +141,29 @@ final class AdminMenuFooterPageLinksFlowTest extends WebTestCase
         $dupPayload = $basePayload;
         $dupPayload['groups'][MenuFooterCatalog::GROUP_HEADER][] = $publishedKey;
         $this->submitMenuFooterForm($saClient, $version, $dupPayload);
-        self::assertResponseStatusCodeSame(422);
-        self::assertSelectorTextContains('[data-testid="menu-footer-error"]', 'birden çok kez eklenemez');
+        $this->assertClientStatus($saClient, 422);
+        $this->assertClientSelectorTextContains($saClient, '[data-testid="menu-footer-error"]', 'birden çok kez eklenemez');
 
         // Unknown page id is rejected without touching the stored layout.
         $unknownPayload = $basePayload;
         $unknownPayload['groups'][MenuFooterCatalog::GROUP_HEADER][] = MenuFooterCatalog::pageKey(new \Symfony\Component\Uid\UuidV7());
         $this->submitMenuFooterForm($saClient, $version, $unknownPayload);
-        self::assertResponseStatusCodeSame(422);
-        self::assertSelectorTextContains('[data-testid="menu-footer-error"]', 'bulunamadı');
+        $this->assertClientStatus($saClient, 422);
+        $this->assertClientSelectorTextContains($saClient, '[data-testid="menu-footer-error"]', 'bulunamadı');
 
         // A known but never-published draft cannot be placed.
         $draftPayload = $basePayload;
         $draftPayload['groups'][MenuFooterCatalog::GROUP_HEADER][] = $draftKey;
         $this->submitMenuFooterForm($saClient, $version, $draftPayload);
-        self::assertResponseStatusCodeSame(422);
-        self::assertSelectorTextContains('[data-testid="menu-footer-error"]', 'yayında olmadığı için yeni bağlantı olarak eklenemez');
+        $this->assertClientStatus($saClient, 422);
+        $this->assertClientSelectorTextContains($saClient, '[data-testid="menu-footer-error"]', 'yayında olmadığı için yeni bağlantı olarak eklenemez');
 
         // Page entries are refused in the locked legal group.
         $legalPayload = $basePayload;
         $legalPayload['groups'][MenuFooterCatalog::GROUP_FOOTER_LEGAL][] = $publishedKey;
         $this->submitMenuFooterForm($saClient, $version, $legalPayload);
-        self::assertResponseStatusCodeSame(422);
-        self::assertSelectorTextContains('[data-testid="menu-footer-error"]', 'grubuna sayfa bağlantısı eklenemez');
+        $this->assertClientStatus($saClient, 422);
+        $this->assertClientSelectorTextContains($saClient, '[data-testid="menu-footer-error"]', 'grubuna sayfa bağlantısı eklenemez');
 
         // Missing CSRF and an unauthorized role are rejected.
         $saClient->request('POST', '/yonetim/bolum/menu-footer', [
@@ -171,32 +171,32 @@ final class AdminMenuFooterPageLinksFlowTest extends WebTestCase
             'groups' => $basePayload['groups'],
             'visibility' => $basePayload['visibility'],
         ]);
-        self::assertResponseStatusCodeSame(403);
+        $this->assertClientStatus($saClient, 403);
         $adminClient = $this->browser();
         $this->submitLogin($adminClient, 'menu_link_admin@example.com');
         $adminClient->request('GET', '/yonetim/bolum/menu-footer');
-        self::assertResponseStatusCodeSame(403);
+        $this->assertClientStatus($adminClient, 403);
         $adminClient->request('POST', '/yonetim/bolum/menu-footer', ['_token' => 'invalid', 'expected_version' => (string) $version]);
-        self::assertResponseStatusCodeSame(403);
+        $this->assertClientStatus($adminClient, 403);
 
         // A stale form conflicts and never overwrites the live layout.
         $changePayload = $basePayload;
         $changePayload['visibility']['header_catalog'] = '0';
         $this->submitMenuFooterForm($saClient, $version, $changePayload);
-        self::assertResponseStatusCodeSame(303);
+        $this->assertClientStatus($saClient, 303);
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
         $afterChange = $this->currentVersion($saClient);
         self::assertSame($version + 1, $afterChange);
         $this->submitMenuFooterForm($saClient, $version, $basePayload);
-        self::assertResponseStatusCodeSame(409);
+        $this->assertClientStatus($saClient, 409);
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
         self::assertSame($afterChange, $this->currentVersion($saClient));
 
         // Restoring defaults removes page placements without touching #250 home sections.
         $this->submitMenuFooterForm($saClient, $afterChange, $this->defaultPayload());
-        self::assertResponseStatusCodeSame(303);
+        $this->assertClientStatus($saClient, 303);
         $crawler = $anon->request('GET', '/');
-        self::assertResponseIsSuccessful();
+        $this->assertClientSuccessful($anon);
         self::assertSame([], $this->attrs($crawler, 'nav[aria-label="Ana menü"] a[href="'.$publishedPath.'"]'));
         self::assertSame(['/', '/dersler', '/haberler'], $this->attrs($crawler, 'nav[aria-label="Ana menü"] a'));
         $this->assertHomeSectionsRowCount(0);
@@ -271,6 +271,52 @@ final class AdminMenuFooterPageLinksFlowTest extends WebTestCase
             'groups' => $payload['groups'],
             'visibility' => $payload['visibility'],
         ]);
+    }
+
+    // The static WebTestCase response/selector assertions follow the most recently created
+    // client, so every assertion below pins the exact browser that made the request.
+    private function assertClientStatus(KernelBrowser $client, int $expected): void
+    {
+        $response = $client->getResponse();
+        self::assertSame(
+            $expected,
+            $response->getStatusCode(),
+            \sprintf('Expected HTTP %d, got %d: %s', $expected, $response->getStatusCode(), substr((string) $response->getContent(), 0, 400)),
+        );
+    }
+
+    private function assertClientSuccessful(KernelBrowser $client): void
+    {
+        $response = $client->getResponse();
+        self::assertTrue(
+            $response->isSuccessful(),
+            \sprintf('Expected a successful response, got HTTP %d.', $response->getStatusCode()),
+        );
+    }
+
+    private function assertClientSelectorTextContains(KernelBrowser $client, string $selector, string $needle): void
+    {
+        $node = $client->getCrawler()->filter($selector);
+        self::assertGreaterThan(0, $node->count(), \sprintf('Selector "%s" not found.', $selector));
+        self::assertStringContainsString($needle, $node->text());
+    }
+
+    private function assertClientSelectorExists(KernelBrowser $client, string $selector): void
+    {
+        self::assertGreaterThan(
+            0,
+            $client->getCrawler()->filter($selector)->count(),
+            \sprintf('Selector "%s" not found.', $selector),
+        );
+    }
+
+    private function assertClientSelectorNotExists(KernelBrowser $client, string $selector): void
+    {
+        self::assertSame(
+            0,
+            $client->getCrawler()->filter($selector)->count(),
+            \sprintf('Selector "%s" should not exist.', $selector),
+        );
     }
 
     private function currentVersion(KernelBrowser $client): int
