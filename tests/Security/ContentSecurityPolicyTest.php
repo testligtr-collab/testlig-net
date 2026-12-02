@@ -46,6 +46,7 @@ final class ContentSecurityPolicyTest extends TestCase
             'app_public_qna_show',
             'app_blog_index',
             'app_blog_show',
+            'app_public_page_show',
         ], ResponseSecurityPolicySubscriber::INDEXABLE_ROUTES);
     }
 }
