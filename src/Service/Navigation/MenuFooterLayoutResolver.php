@@ -274,7 +274,7 @@ final class MenuFooterLayoutResolver
             $catalogPlaced = 0;
             $nextInsertion = 0;
             $insertionCount = \count($pageInsertions);
-            $placePageItem = function (array $insertion) use (&$resolvedItems, &$comparableGroup, &$position, $pagesById): void {
+            $placePageItem = static function (array $insertion) use (&$resolvedItems, &$comparableGroup, &$position, $pagesById): void {
                 ++$position;
                 $page = $pagesById[$insertion['pageId']->toRfc4122()] ?? null;
                 $published = $page instanceof SitePage && SitePageStatus::Published === $page->getStatus();
