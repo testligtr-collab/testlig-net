@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Dto\PublicCatalogGradeCard;
 use App\Enum\GradeLevel;
 use App\Repository\BlogPostRepository;
+use App\Repository\SitePageRepository;
 use App\Service\PublicCatalogQuery;
 use App\Service\PublicSitemapDocument;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -27,6 +28,7 @@ final class PublicCatalogController extends AbstractController
     public function __construct(
         private readonly PublicCatalogQuery $catalog,
         private readonly BlogPostRepository $blogPosts,
+        private readonly SitePageRepository $sitePages,
     ) {
     }
 
@@ -146,6 +148,12 @@ final class PublicCatalogController extends AbstractController
             $urls[] = [
                 'loc' => $this->generateUrl('app_blog_show', ['slug' => $post->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL),
                 'lastmod' => ($post->getPublishedAt() ?? $post->getUpdatedAt())->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'),
+            ];
+        }
+        foreach ($this->sitePages->findPublishedSitemapEntries() as $sitePage) {
+            $urls[] = [
+                'loc' => $this->generateUrl('app_public_page_show', ['slug' => $sitePage->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL),
+                'lastmod' => ($sitePage->getPublishedAt() ?? $sitePage->getUpdatedAt())->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'),
             ];
         }
         $response = new Response(PublicSitemapDocument::render($urls), Response::HTTP_OK, ['Content-Type' => 'application/xml; charset=UTF-8']);

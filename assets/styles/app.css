@@ -4836,3 +4836,94 @@ textarea.revision-text { field-sizing: content; }
     outline-offset: 2px;
 }
 
+/* Public managed site pages (/sayfalar/{slug}) */
+.public-page-wrap {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.public-page-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #516274;
+    min-width: 0;
+}
+
+.public-page-crumb {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+}
+
+.public-page-detail {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.public-page-detail__head {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.35rem;
+    border: 1px solid #d7e3ef;
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.public-page-detail__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.7rem;
+    margin: 0;
+    font-size: 0.85rem;
+    color: #516274;
+}
+
+.public-page-detail__title {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.public-page-detail__summary {
+    margin: 0;
+    color: #3f5266;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.public-page-detail__date {
+    font-size: 0.9rem;
+    color: #516274;
+}
+
+.public-page-detail__body {
+    padding: 1.35rem;
+    border: 1px solid #d7e3ef;
+    border-radius: 1rem;
+    background: #fff;
+    min-width: 0;
+}
+
+.public-page-detail__prose {
+    line-height: 1.7;
+    color: #203142;
+    max-width: 48rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.public-page-wrap a:focus-visible,
+.public-page-wrap button:focus-visible {
+    outline: 3px solid #0b7a6e;
+    outline-offset: 2px;
+}
+

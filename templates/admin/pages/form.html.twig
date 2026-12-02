@@ -1,0 +1,109 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% set is_edit = page is not null %}
+{% set page_title = is_edit ? 'Sayfayı düzenle' : 'Yeni sayfa' %}
+{% set crumb_current = is_edit ? 'Düzenle' : 'Yeni' %}
+{% set form_action = is_edit
+    ? path('app_admin_pages_update', {id: page.id.toRfc4122})
+    : path('app_admin_pages_create') %}
+{% set token_id = is_edit ? 'site_page_update_' ~ page.id.toRfc4122 : 'site_page_create' %}
+{% set submit_label = is_edit ? 'Değişiklikleri kaydet' : 'Taslağı kaydet' %}
+{% set back_href = is_edit
+    ? path('app_admin_pages_show', {id: page.id.toRfc4122})
+    : path('app_admin_pages') %}
+{% set back_label = is_edit ? 'Sayfaya dön' : 'Listeye dön' %}
+
+{% block title %}{{ page_title }} — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-pages-page admin-pages-form-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_pages') }}">Sayfalar</a>
+            {% if is_edit %}
+                <span aria-hidden="true">/</span>
+                <a href="{{ path('app_admin_pages_show', {id: page.id.toRfc4122}) }}">{{ page.title }}</a>
+            {% endif %}
+            <span aria-hidden="true">/</span>
+            <span>{{ crumb_current }}</span>
+        </nav>
+
+        <header class="admin-user-head admin-pages-head">
+            <div>
+                <h1 class="panel-greeting">{{ page_title }}</h1>
+                <p>{% if is_edit %}Sayfa alanlarını güncelleyin.{% if slug_locked %} Bu sayfa daha önce yayımlandığı için adresi sabittir.{% endif %}{% else %}Sayfa taslak olarak kaydedilir; yayımlama ayrı bir işlemdir.{% endif %}</p>
+            </div>
+            <a class="btn btn--ghost admin-pages-back" href="{{ back_href }}"><span aria-hidden="true">← </span>{{ back_label }}</a>
+        </header>
+
+        {% if error_message is defined and error_message is not null %}
+            <div class="admin-flash admin-flash--error" role="alert" tabindex="-1">{{ error_message }}</div>
+        {% endif %}
+
+        <div class="admin-pages-form-layout">
+            <section class="admin-pages-form-card" aria-labelledby="page-form-fields-heading">
+                <h2 id="page-form-fields-heading">Sayfa içeriği</h2>
+                <form class="admin-form admin-pages-form" method="post" action="{{ form_action }}" novalidate>
+                    <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+                    {% if is_edit %}
+                        <input type="hidden" name="expected_version" value="{{ page.version }}">
+                        <input type="hidden" name="expected_status" value="{{ page.status.value }}">
+                    {% else %}
+                        <input type="hidden" name="create_token" value="{{ create_token|default('') }}">
+                    {% endif %}
+
+                    <div class="admin-pages-field">
+                        <label for="page-title">Başlık</label>
+                        <input id="page-title" type="text" name="title" value="{{ title_value }}" required maxlength="{{ title_max }}" autocomplete="off" aria-describedby="page-title-help">
+                        <p id="page-title-help" class="admin-pages-field__help">{{ title_min }}–{{ title_max }} karakter. Düz metin.</p>
+                    </div>
+
+                    <div class="admin-pages-field">
+                        <label for="page-slug">Sayfa adresi</label>
+                        <input id="page-slug" type="text" name="slug" value="{{ slug_value }}" {% if slug_locked %}disabled{% endif %} maxlength="{{ slug_max }}" autocomplete="off" aria-describedby="page-slug-help">
+                        <p id="page-slug-help" class="admin-pages-field__help">
+                            {% if slug_locked %}
+                                Adres ilk yayımdan sonra sabittir: <code>/sayfalar/{{ page.slug }}</code>
+                            {% elseif is_edit %}
+                                Ziyaretçi adresi: <code>/sayfalar/…</code> Yalnızca küçük harf, rakam ve tire. İlk yayımdan önce değiştirilebilir.
+                            {% else %}
+                                Boş bırakılırsa başlıktan üretilir. Yalnızca küçük harf, rakam ve tire (ör. hakkimizda). Ziyaretçi adresi <code>/sayfalar/…</code> olur.
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <div class="admin-pages-field">
+                        <label for="page-summary">Kısa özet</label>
+                        <input id="page-summary" type="text" name="summary" value="{{ summary_value }}" required maxlength="{{ summary_max }}" autocomplete="off" aria-describedby="page-summary-help">
+                        <p id="page-summary-help" class="admin-pages-field__help">{{ summary_min }}–{{ summary_max }} karakter. Sayfa başında özet olarak görünür.</p>
+                    </div>
+
+                    <div class="admin-pages-field">
+                        <label for="page-body">Sayfa metni</label>
+                        <textarea id="page-body" name="body" required maxlength="{{ body_max }}" rows="12" aria-describedby="page-body-help">{{ body_value }}</textarea>
+                        <p id="page-body-help" class="admin-pages-field__help">{{ body_min }}–{{ body_max }} karakter. Düz metin; paragraf ve satır sonları korunur, HTML etiketleri kabul edilmez.</p>
+                    </div>
+
+                    <div class="admin-pages-form-actions">
+                        <button type="submit" class="btn admin-pages-primary">{{ submit_label }}</button>
+                        <a class="btn btn--ghost" href="{{ back_href }}">İptal</a>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="admin-pages-form-aside" aria-labelledby="page-form-help-heading">
+                <h2 id="page-form-help-heading">Yayın kuralları</h2>
+                <ul class="admin-pages-form-aside__list">
+                    <li><strong>Taslak olarak başlar</strong> Kaydetme işlemi sayfayı otomatik yayımlamaz.</li>
+                    <li><strong>Sabit adres</strong> Adres ilk yayıma kadar düzenlenebilir; ilk yayımdan sonra başlık değişse bile aynı kalır.</li>
+                    <li><strong>Yayındaki sayfa kilitli</strong> Yayındaki sayfayı düzenlemek için önce yayından kaldırın; ziyaretçi metni ancak yeniden yayımladığınızda değişir.</li>
+                    <li><strong>Düz metin</strong> Başlık, özet ve sayfa metninde HTML etiketleri kabul edilmez.</li>
+                    {% if is_edit %}
+                        <li><strong>Mevcut durum</strong> {{ page.status.labelTr }}</li>
+                    {% endif %}
+                </ul>
+            </aside>
+        </div>
+    </div>
+{% endblock %}

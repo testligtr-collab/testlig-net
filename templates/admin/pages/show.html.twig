@@ -1,0 +1,152 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% set status = admin_status(page.status.value) %}
+{% set is_published = page.status.value == 'published' %}
+{% set is_unpublished = page.status.value == 'unpublished' %}
+
+{% block title %}{{ page.title }} — Sayfalar — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-pages-page admin-pages-show-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_pages') }}">Sayfalar</a>
+            <span aria-hidden="true">/</span>
+            <span>{{ page.title }}</span>
+        </nav>
+
+        <header class="admin-user-head admin-pages-head admin-pages-show-head">
+            <div class="admin-pages-show-head__title">
+                <h1 class="panel-greeting">{{ page.title }}</h1>
+                <span class="admin-status admin-status--{{ status.variant }}" data-testid="page-status-badge">
+                    <span class="admin-status__dot" aria-hidden="true"></span>{{ status.label }}
+                </span>
+            </div>
+            <div class="admin-pages-show-head__actions">
+                <a class="btn btn--ghost admin-pages-back" href="{{ path('app_admin_pages') }}"><span aria-hidden="true">← </span>Listeye dön</a>
+                <a class="btn btn--ghost" href="{{ path('app_admin_pages_preview', {id: page.id.toRfc4122}) }}">Önizleme</a>
+                {% if page.status.canEdit %}
+                    <a class="btn admin-pages-primary" href="{{ path('app_admin_pages_edit', {id: page.id.toRfc4122}) }}">Sayfayı düzenle</a>
+                {% endif %}
+            </div>
+        </header>
+
+        {% if error_message is defined and error_message is not null %}
+            <div class="admin-flash admin-flash--error" role="alert" tabindex="-1">{{ error_message }}</div>
+        {% endif %}
+
+        <div class="admin-pages-show-layout">
+            <div class="admin-pages-show-main">
+                <section class="admin-pages-show-card admin-pages-show-read" aria-labelledby="page-read-heading">
+                    <h2 id="page-read-heading">Sayfa içeriği</h2>
+                    <div class="admin-pages-show-summary">
+                        <h3>Kısa özet</h3>
+                        <p>{{ page.summary }}</p>
+                    </div>
+                    <div class="admin-pages-show-body">
+                        <h3>Sayfa metni</h3>
+                        <div class="admin-pages-show-body__text">{{ page.body|nl2br }}</div>
+                    </div>
+                    <p class="admin-pages-show-public">
+                        <span>Ziyaretçi adresi: </span>
+                        {% if is_published %}
+                            <a href="{{ path('app_public_page_show', {slug: page.slug}) }}">/sayfalar/{{ page.slug }}</a>
+                        {% else %}
+                            <code>/sayfalar/{{ page.slug }}</code>
+                        {% endif %}
+                    </p>
+                    {% if is_unpublished %}
+                        <p class="admin-pages-show-note">Bu sayfa yayından kaldırıldı. Ziyaretçilere kapalıdır.</p>
+                    {% endif %}
+                </section>
+
+                <section class="admin-pages-show-card admin-pages-show-actions" aria-labelledby="page-actions-heading">
+                    <h2 id="page-actions-heading">Yayın işlemleri</h2>
+                    <div class="admin-pages-show-actions__list">
+                        <a class="btn btn--ghost" href="{{ path('app_admin_pages_preview', {id: page.id.toRfc4122}) }}">Ziyaretçi önizlemesi</a>
+
+                        {% if page.status.canPublish %}
+                            <form method="post" action="{{ path('app_admin_pages_publish', {id: page.id.toRfc4122}) }}" data-testid="page-publish-form">
+                                <input id="page-publish-token" type="hidden" name="_token" value="{{ csrf_token('site_page_publish_' ~ page.id.toRfc4122) }}">
+                                <input type="hidden" name="expected_version" value="{{ page.version }}">
+                                <input type="hidden" name="expected_status" value="{{ page.status.value }}">
+                                <button type="submit" class="btn admin-pages-primary">Yayımla</button>
+                            </form>
+                        {% endif %}
+
+                        {% if page.status.canUnpublish %}
+                            <form method="post" action="{{ path('app_admin_pages_unpublish', {id: page.id.toRfc4122}) }}" data-testid="page-unpublish-form">
+                                <input id="page-unpublish-token" type="hidden" name="_token" value="{{ csrf_token('site_page_unpublish_' ~ page.id.toRfc4122) }}">
+                                <input type="hidden" name="expected_version" value="{{ page.version }}">
+                                <input type="hidden" name="expected_status" value="{{ page.status.value }}">
+                                <button type="submit" class="btn btn--danger">Yayından kaldır</button>
+                            </form>
+                            <p class="admin-pages-show-note" data-testid="page-edit-locked-note">Yayındaki sayfa doğrudan düzenlenemez. İçeriği değiştirmek için önce yayından kaldırın; ziyaretçi metni, yeniden yayımlayana kadar eski hâliyle kalır.</p>
+                        {% endif %}
+                    </div>
+                </section>
+            </div>
+
+            <aside class="admin-pages-show-aside" aria-labelledby="page-meta-heading">
+                <section class="admin-pages-show-card admin-pages-show-meta">
+                    <h2 id="page-meta-heading">Özet bilgiler</h2>
+                    <dl class="admin-pages-show-meta__list">
+                        <div>
+                            <dt>Durum</dt>
+                            <dd>
+                                <span class="admin-status admin-status--{{ status.variant }}">
+                                    <span class="admin-status__dot" aria-hidden="true"></span>{{ status.label }}
+                                </span>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Adres</dt>
+                            <dd><code>/sayfalar/{{ page.slug }}</code></dd>
+                        </div>
+                        <div>
+                            <dt>Oluşturuldu</dt>
+                            <dd>{{ created_at_local }}</dd>
+                        </div>
+                        <div>
+                            <dt>Son güncelleme</dt>
+                            <dd>{{ updated_at_local }}</dd>
+                        </div>
+                        {% if published_at_local %}
+                            <div>
+                                <dt>Yayın tarihi</dt>
+                                <dd>{{ published_at_local }}</dd>
+                            </div>
+                        {% endif %}
+                        {% if unpublished_at_local %}
+                            <div>
+                                <dt>Kaldırılma tarihi</dt>
+                                <dd>{{ unpublished_at_local }}</dd>
+                            </div>
+                        {% endif %}
+                    </dl>
+                </section>
+
+                <details class="admin-pages-show-tech">
+                    <summary role="button">Teknik bilgiler</summary>
+                    <div class="admin-pages-show-tech__panel">
+                        <dl>
+                            <div>
+                                <dt>Kimlik</dt>
+                                <dd><code>{{ page.id.toRfc4122 }}</code></dd>
+                            </div>
+                            <div>
+                                <dt>Ziyaretçi URL’si</dt>
+                                <dd><code>/sayfalar/{{ page.slug }}</code></dd>
+                            </div>
+                            <div>
+                                <dt>Sürüm</dt>
+                                <dd><code>{{ page.version }}</code></dd>
+                            </div>
+                        </dl>
+                    </div>
+                </details>
+            </aside>
+        </div>
+    </div>
+{% endblock %}
