@@ -143,20 +143,21 @@ test('M29-cms Sayfa bağlantıları: publish -> place in header/footer -> unpubl
     await saPage.locator('[data-testid="menu-footer-page-add-footer_explore"]').getByRole('button', { name: 'Sayfayı ekle' }).click();
     await expect(saPage.getByTestId(`menu-footer-row-${pageKey}`)).toHaveCount(2);
 
+    await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
+    await expect(saPage.locator('.admin-flash--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
+    await assertClean(saPage);
+
+    // Measure the saved screen the way the suite measures every admin screen: a fresh
+    // navigation per viewport, so layout assertions start at the top of the page.
     for (const vp of VIEWPORTS) {
       await saPage.setViewportSize(vp);
-      // The add/reorder clicks above scrolled the long form; measure layout from the top,
-      // the same starting position the suite's fresh-page assertLayout calls use.
-      await saPage.evaluate(() => window.scrollTo(0, 0));
+      await saPage.goto('/yonetim/bolum/menu-footer');
+      await expect(saPage.getByTestId(`menu-footer-row-${pageKey}`)).toHaveCount(2);
       await assertLayout(saPage);
       await assertNoHorizontalOverflow(saPage, '.admin-menu-footer-page');
       await shot(saPage, info, 'pages-menu-links', 'admin-menu-footer', vp.name);
     }
     await saPage.setViewportSize({ width: 1280, height: 900 });
-
-    await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
-    await assertClean(saPage);
 
     // Step 3: Anonymous follows the link from the desktop header, the footer, and the mobile drawer.
     await anonPage.setViewportSize({ width: 1280, height: 900 });
