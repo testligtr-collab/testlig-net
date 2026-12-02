@@ -9373,6 +9373,15 @@ body.is-admin-panel {
     color: #1f6499;
     font-weight: 650;
 }
+.is-admin-panel .admin-pages-form-page .admin-breadcrumb span,
+.is-admin-panel .admin-pages-form-page .admin-breadcrumb a,
+.is-admin-panel .admin-pages-show-page .admin-breadcrumb span,
+.is-admin-panel .admin-pages-show-page .admin-breadcrumb a,
+.is-admin-panel .admin-pages-preview-page .admin-breadcrumb span,
+.is-admin-panel .admin-pages-preview-page .admin-breadcrumb a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
 .is-admin-panel .admin-pages-form-page .admin-pages-form-layout,
 .is-admin-panel .admin-pages-show-page .admin-pages-show-layout {
     display: grid;

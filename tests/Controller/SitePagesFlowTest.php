@@ -181,6 +181,7 @@ final class SitePagesFlowTest extends WebTestCase
         self::assertStringNotContainsString('/sayfalar/sentetik-sayfa', (string) $anon->getResponse()->getContent());
 
         // Missing CSRF on publish is rejected with 403 and the draft stays unpublished.
+        self::getClient($sa);
         $sa->request('POST', $adminShowPath.'/yayimla', [
             'expected_version' => '0',
             'expected_status' => 'draft',
@@ -201,6 +202,7 @@ final class SitePagesFlowTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
 
         // Step 3: Publish, then the anonymous visitor opens the exact URL shown in admin.
+        self::getClient($sa);
         $sa->submit($sa->getCrawler()->selectButton('Yayımla')->form());
         self::assertResponseStatusCodeSame(303);
         $sa->followRedirect();
@@ -220,6 +222,7 @@ final class SitePagesFlowTest extends WebTestCase
         ]);
         self::assertResponseStatusCodeSame(422);
 
+        self::getClient($anon);
         $anon->request('GET', '/sayfalar/sentetik-sayfa');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -238,6 +241,7 @@ final class SitePagesFlowTest extends WebTestCase
         self::assertSelectorTextContains('h1', 'Gizlilik ve Kişisel Verilerin Korunması');
 
         // Admin list filters: published filter finds it, draft filter does not, invalid filter 404s.
+        self::getClient($sa);
         $sa->request('GET', '/yonetim/bolum/sayfalar?durum=yayinda');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'CANARY_PAGE_TITLE_31');
@@ -254,11 +258,13 @@ final class SitePagesFlowTest extends WebTestCase
         $sa->followRedirect();
         self::assertSelectorTextContains('[data-testid="page-status-badge"]', 'Yayından kaldırıldı');
 
+        self::getClient($anon);
         $anon->request('GET', '/sayfalar/sentetik-sayfa');
         self::assertResponseStatusCodeSame(404);
         $anon->request('GET', '/sitemap.xml');
         self::assertStringNotContainsString('/sayfalar/sentetik-sayfa', (string) $anon->getResponse()->getContent());
 
+        self::getClient($sa);
         $sa->request('GET', $adminShowPath.'/duzenle');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('input[name="slug"][disabled]');
@@ -290,6 +296,7 @@ final class SitePagesFlowTest extends WebTestCase
         $sa->followRedirect();
         self::assertSelectorTextContains('[data-testid="page-status-badge"]', 'Yayında');
 
+        self::getClient($anon);
         $anon->request('GET', '/sayfalar/sentetik-sayfa');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Güncellenmiş Sentetik Sayfa Başlığı');
