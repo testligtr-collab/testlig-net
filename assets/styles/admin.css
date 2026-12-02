@@ -9079,9 +9079,13 @@ body.is-admin-panel {
     flex-basis: 100%;
     font-weight: 650;
 }
+.is-admin-panel .admin-menu-footer-page-add { min-width: 0; }
+.is-admin-panel .admin-menu-footer-page-add__row { min-width: 0; }
 .is-admin-panel .admin-menu-footer-page-add__row .admin-menu-footer-select {
-    flex: 1 1 16rem;
     min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 16rem;
     min-height: 2.75rem;
 }
 .is-admin-panel .admin-menu-footer-page-add p {

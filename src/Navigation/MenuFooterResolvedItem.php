@@ -42,7 +42,7 @@ final class MenuFooterResolvedItem
             return MenuFooterCatalog::pageKey($this->pageId);
         }
 
-        return $this->definition?->key ?? '';
+        return $this->definition->key ?? '';
     }
 
     /**

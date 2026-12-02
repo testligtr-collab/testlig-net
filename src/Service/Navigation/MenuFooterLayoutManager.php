@@ -325,7 +325,7 @@ final class MenuFooterLayoutManager
      * publication state; only fresh placements require a live page.
      *
      * @param array<string, list<array{key: string, visible: bool}>> $normalized
-     * @param array<string, list<array{key: string, visible: bool}>> $existingConfig
+     * @param array<array-key, mixed>                                $existingConfig
      */
     private function assertNewPagesPublished(array $normalized, array $existingConfig): void
     {

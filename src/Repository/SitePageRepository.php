@@ -114,8 +114,8 @@ class SitePageRepository extends ServiceEntityRepository
         $pages = $this->createQueryBuilder('p')
             ->andWhere('p.id IN (:ids)')
             ->setParameter('ids', $ids, 'uuid[]')
-            ->setLockMode(\Doctrine\DBAL\LockMode::PESSIMISTIC_WRITE)
             ->getQuery()
+            ->setLockMode(\Doctrine\DBAL\LockMode::PESSIMISTIC_WRITE)
             ->setHint(Query::HINT_REFRESH, true)
             ->getResult();
 
