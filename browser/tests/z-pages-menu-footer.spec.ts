@@ -197,7 +197,10 @@ test('M29-cms Sayfa bağlantıları: publish -> place in header/footer -> unpubl
     await expect(saPage.locator('[data-testid="page-status-badge"]')).toHaveText('Yayından kaldırıldı');
 
     await saPage.goto('/yonetim/bolum/menu-footer');
-    await expect(saPage.getByTestId(`menu-footer-page-unpublished-${pageKey}`)).toContainText('Yayında değil');
+    // The badge renders once per placement (header + footer group); both must flag it.
+    const unpublishedBadges = saPage.getByTestId(`menu-footer-page-unpublished-${pageKey}`);
+    await expect(unpublishedBadges).toHaveCount(2);
+    await expect(unpublishedBadges.first()).toContainText('Yayında değil');
 
     await anonPage.setViewportSize({ width: 1280, height: 900 });
     await anonPage.goto('/');
