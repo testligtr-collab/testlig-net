@@ -6,7 +6,7 @@
                 <h2>Keşfet</h2>
                 <ul>
                     {% for item in footer_cols.explore %}
-                        {% set item_href = item.fragment is not null ? path(item.route) ~ '#' ~ item.fragment : path(item.route) %}
+                        {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? path(item.route) ~ '#' ~ item.fragment : path(item.route)) %}
                         <li><a href="{{ item_href }}">{{ item.label }}</a></li>
                     {% endfor %}
                 </ul>

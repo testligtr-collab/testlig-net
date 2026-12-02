@@ -71,16 +71,31 @@ final class ResolvedMenuFooterLayout
     /**
      * Produces visitor main navigation items for both desktop header and mobile drawer.
      *
-     * @return list<array{id: string, label: string, route: string, current: bool}>
+     * @return list<array{id: string, label: string, route: string|null, url: string|null, current: bool}>
      */
-    public function headerNavItems(?string $currentRoute): array
+    public function headerNavItems(?string $currentRoute, ?string $currentPageSlug = null): array
     {
         $nav = [];
         foreach ($this->group(MenuFooterCatalog::GROUP_HEADER)->items as $resolved) {
             if (!$resolved->effectiveVisible) {
                 continue;
             }
+            if ($resolved->isPageItem()) {
+                $nav[] = [
+                    'id' => 'page',
+                    'label' => (string) $resolved->pageTitle,
+                    'route' => null,
+                    'url' => $resolved->pagePath(),
+                    'current' => 'app_public_page_show' === $currentRoute
+                        && null !== $currentPageSlug
+                        && $currentPageSlug === $resolved->pageSlug,
+                ];
+                continue;
+            }
             $def = $resolved->definition;
+            if (!$def instanceof MenuFooterItemDefinition) {
+                continue;
+            }
             $prefix = $def->activePrefix;
             $current = null !== $currentRoute && (
                 null === $prefix
@@ -91,6 +106,7 @@ final class ResolvedMenuFooterLayout
                 'id' => $def->publicNavId ?? $def->key,
                 'label' => $def->label,
                 'route' => $def->route,
+                'url' => null,
                 'current' => $current,
             ];
         }
@@ -102,7 +118,7 @@ final class ResolvedMenuFooterLayout
      * Resolves footer columns and link items for the requested visitor shell while preserving
      * per-shell defaults whenever a group stays at its default order.
      *
-     * @return array<string, list<array{key: string, label: string, route: string, fragment: string|null}>>
+     * @return array<string, list<array{key: string, label: string, route: string|null, fragment: string|null, url: string|null}>>
      */
     public function footerColumnsForShell(string $shell): array
     {
@@ -118,13 +134,13 @@ final class ResolvedMenuFooterLayout
             ]);
             $exploreColumn = [];
             foreach ($exploreItems as $item) {
-                if ('footer_home' !== $item->definition->key && $item->effectiveVisible && $item->definition->appliesToShell($shell)) {
+                if ('footer_home' !== $item->itemKey() && $item->effectiveVisible && $item->appliesToShell($shell)) {
                     $exploreColumn[] = $item;
                 }
             }
             $guidanceColumn = [];
             foreach ($guidanceGroup->items as $item) {
-                if ($item->effectiveVisible && $item->definition->appliesToShell($shell)) {
+                if ($item->effectiveVisible && $item->appliesToShell($shell)) {
                     $guidanceColumn[] = $item;
                 }
             }
@@ -139,7 +155,7 @@ final class ResolvedMenuFooterLayout
         if (MenuFooterCatalog::SHELL_CATALOG === $shell) {
             $exploreFiltered = [];
             foreach ($exploreItems as $item) {
-                if ($item->effectiveVisible && $item->definition->appliesToShell($shell)) {
+                if ($item->effectiveVisible && $item->appliesToShell($shell)) {
                     $exploreFiltered[] = $item;
                 }
             }
@@ -156,7 +172,7 @@ final class ResolvedMenuFooterLayout
         // General public shell (/haberler, /giris, /kayit, /gizlilik, ...)
         $guidanceItems = [];
         foreach ($guidanceGroup->items as $item) {
-            if ($item->effectiveVisible && $item->definition->appliesToShell(MenuFooterCatalog::SHELL_PUBLIC)) {
+            if ($item->effectiveVisible && $item->appliesToShell(MenuFooterCatalog::SHELL_PUBLIC)) {
                 $guidanceItems[] = $item;
             }
         }
@@ -171,7 +187,7 @@ final class ResolvedMenuFooterLayout
 
         $platformItems = [];
         foreach ($exploreItems as $item) {
-            if ($item->effectiveVisible && $item->definition->appliesToShell(MenuFooterCatalog::SHELL_PUBLIC)) {
+            if ($item->effectiveVisible && $item->appliesToShell(MenuFooterCatalog::SHELL_PUBLIC)) {
                 $platformItems[] = $item;
             }
         }
@@ -210,7 +226,7 @@ final class ResolvedMenuFooterLayout
     private function findItemInList(array $items, string $key): ?MenuFooterResolvedItem
     {
         foreach ($items as $item) {
-            if ($item->definition->key === $key && $item->effectiveVisible) {
+            if ($item->itemKey() === $key && $item->effectiveVisible) {
                 return $item;
             }
         }
@@ -221,17 +237,32 @@ final class ResolvedMenuFooterLayout
     /**
      * @param list<MenuFooterResolvedItem> $items
      *
-     * @return list<array{key: string, label: string, route: string, fragment: string|null}>
+     * @return list<array{key: string, label: string, route: string|null, fragment: string|null, url: string|null}>
      */
     private function toShellLinks(string $shell, array $items): array
     {
         $links = [];
         foreach ($items as $item) {
+            if ($item->isPageItem()) {
+                $links[] = [
+                    'key' => $item->itemKey(),
+                    'label' => (string) $item->pageTitle,
+                    'route' => null,
+                    'fragment' => null,
+                    'url' => $item->pagePath(),
+                ];
+                continue;
+            }
+            $def = $item->definition;
+            if (!$def instanceof MenuFooterItemDefinition) {
+                continue;
+            }
             $links[] = [
-                'key' => $item->definition->key,
-                'label' => $item->definition->labelForShell($shell),
-                'route' => $item->definition->route,
-                'fragment' => $item->definition->fragment,
+                'key' => $def->key,
+                'label' => $def->labelForShell($shell),
+                'route' => $def->route,
+                'fragment' => $def->fragment,
+                'url' => null,
             ];
         }
 

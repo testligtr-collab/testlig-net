@@ -16,7 +16,7 @@ use Twig\TwigFunction;
 final class PublicNavExtension extends AbstractExtension
 {
     /**
-     * @var list<array{id: string, label: string, route: string, prefix: string|null}>
+     * @var list<array{id: string, label: string, route: string|null, prefix: string|null}>
      */
     private const ITEMS = [
         ['id' => 'home', 'label' => 'Ana Sayfa', 'route' => 'app_home', 'prefix' => null],
@@ -38,22 +38,28 @@ final class PublicNavExtension extends AbstractExtension
     }
 
     /**
-     * @return list<array{id: string, label: string, route: string, current: bool}>
+     * @return list<array{id: string, label: string, route: string|null, url: string|null, current: bool}>
      */
     public function forCurrentRequest(): array
     {
-        $route = $this->requests->getMainRequest()?->attributes->get('_route');
+        $request = $this->requests->getMainRequest();
+        $route = $request?->attributes->get('_route');
         $currentRoute = \is_string($route) ? $route : null;
 
         if (null !== $this->layoutResolver) {
-            return $this->layoutResolver->resolve()->headerNavItems($currentRoute);
+            $slug = $request?->attributes->get('slug');
+
+            return $this->layoutResolver->resolve()->headerNavItems(
+                $currentRoute,
+                \is_string($slug) ? $slug : null,
+            );
         }
 
         return self::items($currentRoute);
     }
 
     /**
-     * @return list<array{id: string, label: string, route: string, current: bool}>
+     * @return list<array{id: string, label: string, route: string|null, url: string|null, current: bool}>
      */
     public static function items(?string $currentRoute): array
     {
@@ -69,6 +75,7 @@ final class PublicNavExtension extends AbstractExtension
                 'id' => $item['id'],
                 'label' => $item['label'],
                 'route' => $item['route'],
+                'url' => null,
                 'current' => $current,
             ];
         }

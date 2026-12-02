@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Navigation;
 
+use Symfony\Component\Uid\Uuid;
+
 /**
  * Authoritative catalog of visitor top navigation and footer groups/items.
  *
@@ -17,6 +19,13 @@ final class MenuFooterCatalog
     public const GROUP_FOOTER_GUIDANCE = 'footer_guidance';
     public const GROUP_FOOTER_ACCOUNT = 'footer_account';
     public const GROUP_FOOTER_LEGAL = 'footer_legal';
+
+    /**
+     * Stored layout entries for managed CMS pages use this key prefix followed by the page UUID
+     * (for example "page:018f..."). Labels and visitor URLs always resolve server-side from the
+     * SitePage record; no free URL, label, or HTML can be stored through the layout form.
+     */
+    public const PAGE_KEY_PREFIX = 'page:';
 
     public const SHELL_HOMEPAGE = 'homepage';
     public const SHELL_PUBLIC = 'public';
@@ -387,6 +396,42 @@ final class MenuFooterCatalog
         ];
 
         return self::$items;
+    }
+
+    public static function pageKey(Uuid $pageId): string
+    {
+        return self::PAGE_KEY_PREFIX.$pageId->toRfc4122();
+    }
+
+    /**
+     * Returns the page UUID carried by a stored page entry key, or null for catalog keys and
+     * malformed values.
+     */
+    public static function pageIdFromKey(string $key): ?Uuid
+    {
+        if (!str_starts_with($key, self::PAGE_KEY_PREFIX)) {
+            return null;
+        }
+
+        $raw = substr($key, \strlen(self::PAGE_KEY_PREFIX));
+        if ('' === $raw || !Uuid::isValid($raw)) {
+            return null;
+        }
+
+        return Uuid::fromString($raw);
+    }
+
+    /**
+     * Managed CMS pages can be placed only in groups whose items the SuperAdmin may edit;
+     * locked account and legal groups never accept page entries.
+     */
+    public static function supportsPageItems(string $groupKey): bool
+    {
+        return \in_array($groupKey, [
+            self::GROUP_HEADER,
+            self::GROUP_FOOTER_EXPLORE,
+            self::GROUP_FOOTER_GUIDANCE,
+        ], true);
     }
 
     public static function findGroup(string $groupKey): ?MenuFooterGroupDefinition

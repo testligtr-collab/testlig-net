@@ -8,6 +8,7 @@ use App\Entity\SitePage;
 use App\Enum\SitePageStatus;
 use App\Service\Admin\AdminPagination;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Uid\Uuid;
@@ -64,6 +65,98 @@ class SitePageRepository extends ServiceEntityRepository
             ->getOneOrNullResult();
 
         return $page instanceof SitePage ? $page : null;
+    }
+
+    /**
+     * Loads many pages in a single query for menu/footer placement resolution and save-time
+     * publication checks. The returned map is keyed by the RFC 4122 page id.
+     *
+     * @param list<Uuid> $ids
+     *
+     * @return array<string, SitePage>
+     */
+    public function findByIds(array $ids): array
+    {
+        if ([] === $ids) {
+            return [];
+        }
+
+        /** @var list<SitePage> $pages */
+        $pages = $this->createQueryBuilder('p')
+            ->andWhere('p.id IN (:ids)')
+            // Binary UUID lists do not bind through an untyped or "uuid[]" DQL parameter.
+            ->setParameter('ids', self::toBinaries($ids), ArrayParameterType::BINARY)
+            ->getQuery()
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getResult();
+
+        $byId = [];
+        foreach ($pages as $page) {
+            $byId[$page->getId()->toRfc4122()] = $page;
+        }
+
+        return $byId;
+    }
+
+    /**
+     * Loads pages with write locks inside the caller's transaction so a page cannot be
+     * unpublished between the menu/footer save-time publication check and the layout write.
+     *
+     * @param list<Uuid> $ids
+     *
+     * @return array<string, SitePage>
+     */
+    public function findByIdsForUpdate(array $ids): array
+    {
+        if ([] === $ids) {
+            return [];
+        }
+
+        /** @var list<SitePage> $pages */
+        $pages = $this->createQueryBuilder('p')
+            ->andWhere('p.id IN (:ids)')
+            ->setParameter('ids', self::toBinaries($ids), ArrayParameterType::BINARY)
+            ->getQuery()
+            ->setLockMode(\Doctrine\DBAL\LockMode::PESSIMISTIC_WRITE)
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getResult();
+
+        $byId = [];
+        foreach ($pages as $page) {
+            $byId[$page->getId()->toRfc4122()] = $page;
+        }
+
+        return $byId;
+    }
+
+    /**
+     * @param list<Uuid> $ids
+     *
+     * @return list<string>
+     */
+    private static function toBinaries(array $ids): array
+    {
+        return array_map(static fn (Uuid $id): string => $id->toBinary(), $ids);
+    }
+
+    /**
+     * Published pages offered by the menu/footer page picker, in a deterministic order.
+     *
+     * @return list<SitePage>
+     */
+    public function findPublishedPickerList(): array
+    {
+        /** @var list<SitePage> $pages */
+        $pages = $this->createQueryBuilder('p')
+            ->andWhere('p.status = :status')
+            ->setParameter('status', SitePageStatus::Published)
+            ->orderBy('p.title', 'ASC')
+            ->addOrderBy('p.id', 'ASC')
+            ->getQuery()
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getResult();
+
+        return $pages;
     }
 
     /**

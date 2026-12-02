@@ -9055,6 +9055,46 @@ body.is-admin-panel {
 .is-admin-panel .admin-menu-footer-form__actions .btn {
     min-height: 2.75rem;
 }
+.is-admin-panel .admin-menu-footer-note {
+    border: 1px solid #c6d6e6;
+    border-radius: 0.75rem;
+    background: #f4f9fd;
+    padding: 0.75rem 1rem;
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-menu-footer-page-add {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+    border-top: 1px dashed #c6d6e6;
+    padding-top: 0.85rem;
+}
+.is-admin-panel .admin-menu-footer-page-add__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.6rem;
+}
+.is-admin-panel .admin-menu-footer-page-add__row label {
+    flex-basis: 100%;
+    font-weight: 650;
+}
+.is-admin-panel .admin-menu-footer-page-add { min-width: 0; }
+.is-admin-panel .admin-menu-footer-page-add__row { min-width: 0; }
+.is-admin-panel .admin-menu-footer-page-add__row .admin-menu-footer-select {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 16rem;
+    min-height: 2.75rem;
+}
+.is-admin-panel .admin-menu-footer-page-add p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-menu-footer-row--page .admin-menu-footer-row__title {
+    overflow-wrap: anywhere;
+}
 .is-admin-panel .admin-menu-footer-preview-banner {
     display: flex;
     flex-wrap: wrap;

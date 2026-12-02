@@ -18,9 +18,9 @@ final class PublicNavExtensionTest extends TestCase
 
         self::assertSame(
             [
-                ['id' => 'home', 'label' => 'Ana Sayfa', 'route' => 'app_home', 'current' => false],
-                ['id' => 'catalog', 'label' => 'Sınıflar', 'route' => 'app_public_catalog', 'current' => false],
-                ['id' => 'news', 'label' => 'Haberler', 'route' => 'app_news_index', 'current' => false],
+                ['id' => 'home', 'label' => 'Ana Sayfa', 'route' => 'app_home', 'url' => null, 'current' => false],
+                ['id' => 'catalog', 'label' => 'Sınıflar', 'route' => 'app_public_catalog', 'url' => null, 'current' => false],
+                ['id' => 'news', 'label' => 'Haberler', 'route' => 'app_news_index', 'url' => null, 'current' => false],
             ],
             $items,
         );

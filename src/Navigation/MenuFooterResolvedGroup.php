@@ -21,8 +21,8 @@ final class MenuFooterResolvedGroup
     public function firstReorderableKey(): ?string
     {
         foreach ($this->items as $item) {
-            if ($item->definition->canReorder) {
-                return $item->definition->key;
+            if ($item->isPageItem() || true === $item->definition?->canReorder) {
+                return $item->itemKey();
             }
         }
 
@@ -33,8 +33,8 @@ final class MenuFooterResolvedGroup
     {
         $last = null;
         foreach ($this->items as $item) {
-            if ($item->definition->canReorder) {
-                $last = $item->definition->key;
+            if ($item->isPageItem() || true === $item->definition?->canReorder) {
+                $last = $item->itemKey();
             }
         }
 
@@ -48,7 +48,7 @@ final class MenuFooterResolvedGroup
     {
         $keys = [];
         foreach ($this->items as $item) {
-            $keys[] = $item->definition->key;
+            $keys[] = $item->itemKey();
         }
 
         return $keys;

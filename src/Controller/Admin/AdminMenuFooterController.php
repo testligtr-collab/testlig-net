@@ -8,6 +8,7 @@ use App\Exception\MenuFooterLayoutException;
 use App\Homepage\HomepageView;
 use App\Navigation\MenuFooterCatalog;
 use App\Navigation\ResolvedMenuFooterLayout;
+use App\Repository\SitePageRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Navigation\MenuFooterLayoutManager;
@@ -30,6 +31,7 @@ final class AdminMenuFooterController extends AdminBaseController
         AdminNavBuilder $adminNavBuilder,
         private readonly MenuFooterLayoutResolver $resolver,
         private readonly MenuFooterLayoutManager $manager,
+        private readonly ?SitePageRepository $pages = null,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -122,10 +124,24 @@ final class AdminMenuFooterController extends AdminBaseController
         int $status = Response::HTTP_OK,
         string $errorTone = 'error',
     ): Response {
+        $pageOptions = [];
+        if (null !== $this->pages) {
+            foreach ($this->pages->findPublishedPickerList() as $page) {
+                $pageOptions[] = [
+                    'key' => MenuFooterCatalog::pageKey($page->getId()),
+                    'id' => $page->getId()->toRfc4122(),
+                    'title' => $page->getTitle(),
+                    'slug' => $page->getSlug(),
+                    'path' => '/sayfalar/'.$page->getSlug(),
+                ];
+            }
+        }
+
         return $this->renderAdmin('admin/menu_footer/index.html.twig', [
             'resolved' => $resolved,
             'fixed_chrome_areas' => MenuFooterCatalog::fixedChromeAreas(),
             'default_entries' => MenuFooterCatalog::defaultEntries(),
+            'page_options' => $pageOptions,
             'error_message' => $errorMessage,
             'error_tone' => $errorTone,
             'csrf_save_id' => self::CSRF_SAVE_ID,
