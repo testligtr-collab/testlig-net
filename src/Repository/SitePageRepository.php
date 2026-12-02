@@ -8,6 +8,7 @@ use App\Entity\SitePage;
 use App\Enum\SitePageStatus;
 use App\Service\Admin\AdminPagination;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Uid\Uuid;
@@ -83,7 +84,8 @@ class SitePageRepository extends ServiceEntityRepository
         /** @var list<SitePage> $pages */
         $pages = $this->createQueryBuilder('p')
             ->andWhere('p.id IN (:ids)')
-            ->setParameter('ids', $ids, 'uuid[]')
+            // Binary UUID lists do not bind through an untyped or "uuid[]" DQL parameter.
+            ->setParameter('ids', self::toBinaries($ids), ArrayParameterType::BINARY)
             ->getQuery()
             ->setHint(Query::HINT_REFRESH, true)
             ->getResult();
@@ -113,7 +115,7 @@ class SitePageRepository extends ServiceEntityRepository
         /** @var list<SitePage> $pages */
         $pages = $this->createQueryBuilder('p')
             ->andWhere('p.id IN (:ids)')
-            ->setParameter('ids', $ids, 'uuid[]')
+            ->setParameter('ids', self::toBinaries($ids), ArrayParameterType::BINARY)
             ->getQuery()
             ->setLockMode(\Doctrine\DBAL\LockMode::PESSIMISTIC_WRITE)
             ->setHint(Query::HINT_REFRESH, true)
@@ -125,6 +127,16 @@ class SitePageRepository extends ServiceEntityRepository
         }
 
         return $byId;
+    }
+
+    /**
+     * @param list<Uuid> $ids
+     *
+     * @return list<string>
+     */
+    private static function toBinaries(array $ids): array
+    {
+        return array_map(static fn (Uuid $id): string => $id->toBinary(), $ids);
     }
 
     /**
