@@ -260,6 +260,7 @@ final class SecurityAuditListLabels
         'blog_post_unpublished' => 'Blog yazısı yayından kaldırıldı',
         'homepage_sections_updated' => 'Ana sayfa bölüm düzeni güncellendi',
         'menu_footer_updated' => 'Menü ve footer düzeni güncellendi',
+        'hero_slides_updated' => 'Hero vitrin düzeni güncellendi',
         'site_page_created' => 'Site sayfası taslağı oluşturuldu',
         'site_page_updated' => 'Site sayfası güncellendi',
         'site_page_published' => 'Site sayfası yayımlandı',

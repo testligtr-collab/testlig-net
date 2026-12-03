@@ -202,7 +202,7 @@ final class AdminNavBuilder
                 ['id' => 'media', 'label' => 'Medya', 'ids' => ['storage', 'documents', 'videos']],
                 ['id' => 'interactive', 'label' => 'Etkileşimli Eğitim', 'ids' => ['simulations', 'games', 'live_lessons', 'qna', 'qna_moderation', 'qna_publications', 'guidance', 'gamification']],
                 ['id' => 'communication', 'label' => 'İletişim', 'ids' => ['messages', 'notifications', 'support']],
-                ['id' => 'site', 'label' => 'Site Yönetimi', 'ids' => ['news', 'blog', 'pages', 'home_sections', 'menu_footer', 'seo', 'traffic_ads']],
+                ['id' => 'site', 'label' => 'Site Yönetimi', 'ids' => ['news', 'blog', 'pages', 'home_sections', 'menu_footer', 'hero_slider', 'seo', 'traffic_ads']],
                 ['id' => 'commerce', 'label' => 'Ticaret', 'ids' => ['packages', 'orders', 'coupons', 'payments', 'webhooks', 'reconciliations']],
                 ['id' => 'integrations', 'label' => 'Entegrasyonlar', 'ids' => ['sms', 'ai', 'identity_providers', 'mobile_api']],
                 ['id' => 'system', 'label' => 'Sistem', 'ids' => ['system', 'audit', 'operations']],
