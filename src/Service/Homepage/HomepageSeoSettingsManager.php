@@ -217,7 +217,7 @@ final class HomepageSeoSettingsManager
     }
 
     /**
-     * @param array<array-key, mixed> $previous
+     * @param array<array-key, mixed>                                                                                           $previous
      * @param array{title: string, description: string, social_title: string, social_description: string, social_image: string} $next
      *
      * @return list<string>
