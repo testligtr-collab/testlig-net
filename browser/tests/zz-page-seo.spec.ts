@@ -133,17 +133,18 @@ test('M28-seo Sayfa SEO: baseline -> menu label -> custom SEO -> invalid -> clea
     await expect(saPage.locator('[data-testid="page-status-badge"]')).toHaveText('Yayından kaldırıldı');
     saWatcher.assertIdle();
 
+    // Layout checks run before filling so the reload cannot discard the input.
+    await saPage.setViewportSize({ width: 390, height: 844 });
+    await saPage.goto(`${adminDetailPath}/duzenle`);
+    await assertLayout(saPage);
+    await shot(saPage, info, 'superadmin', 'page-seo-form-empty', '390');
+    await saPage.setViewportSize({ width: 1280, height: 900 });
+
     await saPage.goto(`${adminDetailPath}/duzenle`);
     await saPage.getByLabel('Arama başlığı', { exact: true }).fill(CUSTOM_SEO_TITLE);
     await saPage.getByLabel('Meta açıklaması', { exact: true }).fill(CUSTOM_SEO_DESCRIPTION);
     await assertLayout(saPage);
     await shot(saPage, info, 'superadmin', 'page-seo-form-filled', '1280');
-
-    await saPage.setViewportSize({ width: 390, height: 844 });
-    await saPage.goto(`${adminDetailPath}/duzenle`);
-    await assertLayout(saPage);
-    await shot(saPage, info, 'superadmin', 'page-seo-form-filled', '390');
-    await saPage.setViewportSize({ width: 1280, height: 900 });
 
     saWatcher.arm(adminDetailPath, 'POST', 303);
     await saPage.getByRole('button', { name: 'Değişiklikleri kaydet' }).click();

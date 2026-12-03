@@ -222,6 +222,7 @@ final class SitePageSeoFlowTest extends WebTestCase
         self::bootKernel();
         $em = static::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $em);
+        /** @var UserRepository $users */
         $users = static::getContainer()->get(UserRepository::class);
         $author = $users->findOneByNormalizedEmail('page_seo_sa@example.com');
         self::assertNotNull($author);

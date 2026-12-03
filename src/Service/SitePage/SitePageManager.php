@@ -144,9 +144,15 @@ final class SitePageManager
                 $slug = $this->requireFreeExplicitSlug($explicitSlug, $locked->getId());
             }
 
-            $previousSeo = null !== $normalizedSeo
-                ? ['seo_title' => $locked->getSeoTitle(), 'seo_description' => $locked->getSeoDescription()]
-                : null;
+            $changedFields = [];
+            if (null !== $normalizedSeo) {
+                $previousSeo = ['seo_title' => $locked->getSeoTitle(), 'seo_description' => $locked->getSeoDescription()];
+                foreach (['seo_title', 'seo_description'] as $field) {
+                    if ($previousSeo[$field] !== $normalizedSeo[$field]) {
+                        $changedFields[] = $field;
+                    }
+                }
+            }
 
             $now = UtcInstant::ensure($this->clock->now());
             $locked->revise($freshActor, $title, $slug, $summary, $body, $now, $normalizedSeo);
@@ -160,17 +166,9 @@ final class SitePageManager
                 'status' => $locked->getStatus()->value,
                 'version' => $locked->getVersion(),
             ];
-            if (null !== $previousSeo && null !== $normalizedSeo) {
-                $changedFields = [];
-                foreach (['seo_title', 'seo_description'] as $field) {
-                    if ($previousSeo[$field] !== $normalizedSeo[$field]) {
-                        $changedFields[] = $field;
-                    }
-                }
-                if ([] !== $changedFields) {
-                    // Field names only; the SEO text itself never reaches the audit log.
-                    $auditMetadata['changed_fields'] = $changedFields;
-                }
+            if ([] !== $changedFields) {
+                // Field names only; the SEO text itself never reaches the audit log.
+                $auditMetadata['changed_fields'] = $changedFields;
             }
             $this->recordAudit(SecurityAuditAction::SitePageUpdated, $freshActor, $auditMetadata);
             $this->entityManager->flush();
