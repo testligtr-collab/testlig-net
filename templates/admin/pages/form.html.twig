@@ -85,6 +85,22 @@
                         <p id="page-body-help" class="admin-pages-field__help">{{ body_min }}–{{ body_max }} karakter. Düz metin; paragraf ve satır sonları korunur, HTML etiketleri kabul edilmez.</p>
                     </div>
 
+                    <fieldset class="admin-pages-field admin-pages-seo">
+                        <legend>Arama görünümü (isteğe bağlı)</legend>
+
+                        <div class="admin-pages-field">
+                            <label for="page-seo-title">Arama başlığı</label>
+                            <input id="page-seo-title" type="text" name="seo_title" value="{{ seo_title_value }}" maxlength="{{ seo_title_max }}" autocomplete="off" aria-describedby="page-seo-title-help" data-testid="page-seo-title">
+                            <p id="page-seo-title-help" class="admin-pages-field__help">En fazla {{ seo_title_max }} karakter, düz metin. Boş bırakılırsa sayfa başlığı kullanılır (“{{ title_value is not empty ? title_value : 'Sayfa başlığı' }} — Testlig”). Yalnızca tarayıcı sekmesi ve arama sonucu başlığı değişir; sayfadaki H1, adres ve menü etiketi aynı kalır. İki alan da temizlenirse sayfa varsayılan görünümüne döner.</p>
+                        </div>
+
+                        <div class="admin-pages-field">
+                            <label for="page-seo-description">Meta açıklaması</label>
+                            <textarea id="page-seo-description" name="seo_description" maxlength="{{ seo_description_max }}" rows="3" aria-describedby="page-seo-description-help" data-testid="page-seo-description">{{ seo_description_value }}</textarea>
+                            <p id="page-seo-description-help" class="admin-pages-field__help">En fazla {{ seo_description_max }} karakter, düz metin. Boş bırakılırsa kısa özet kullanılır. Bir alan boşken diğeri özel değer taşıyabilir.</p>
+                        </div>
+                    </fieldset>
+
                     <div class="admin-pages-form-actions">
                         <button type="submit" class="btn admin-pages-primary">{{ submit_label }}</button>
                         <a class="btn btn--ghost" href="{{ back_href }}">İptal</a>

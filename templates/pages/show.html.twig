@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ page.title }} — Testlig{% endblock %}
-{% block meta_description %}{{ page.summary }}{% endblock %}
+{% block title %}{{ meta_title }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
 {% block head_extra %}
     <link rel="canonical" href="{{ canonical_url }}">
     <meta property="og:title" content="{{ page.title }} — Testlig">

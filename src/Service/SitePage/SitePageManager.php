@@ -54,13 +54,17 @@ final class SitePageManager
         string $summary,
         string $body,
         ?string $createToken = null,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
     ): SitePage {
         $actorId = $actor->getId();
         [$title, $summary, $body] = $this->fields($title, $summary, $body);
+        $seoTitle = SitePageText::seoPlain($seoTitle, SitePageText::SEO_TITLE_MAX, 'Arama başlığı');
+        $seoDescription = SitePageText::seoPlain($seoDescription, SitePageText::SEO_DESCRIPTION_MAX, 'Meta açıklaması');
         $explicitSlug = '' !== trim($slug) ? SitePageText::explicitSlug($slug) : null;
         $normalizedToken = $this->normalizeCreateToken($createToken);
 
-        return $this->transactional(function () use ($actorId, $title, $explicitSlug, $summary, $body, $normalizedToken): SitePage {
+        return $this->transactional(function () use ($actorId, $title, $explicitSlug, $summary, $body, $normalizedToken, $seoTitle, $seoDescription): SitePage {
             $freshActor = $this->freshActor($actorId);
             if (null !== $normalizedToken && $this->pages->findOneByCreateToken($normalizedToken) instanceof SitePage) {
                 throw SitePageException::duplicateSubmission();
@@ -71,7 +75,7 @@ final class SitePageManager
                 : $this->uniqueGeneratedSlug(SitePageText::slugFromTitle($title));
 
             $now = UtcInstant::ensure($this->clock->now());
-            $page = SitePage::createDraft($freshActor, $title, $slug, $summary, $body, $now, $normalizedToken);
+            $page = SitePage::createDraft($freshActor, $title, $slug, $summary, $body, $now, $normalizedToken, $seoTitle, $seoDescription);
             $this->entityManager->persist($page);
             $this->entityManager->flush();
 
@@ -89,6 +93,9 @@ final class SitePageManager
         });
     }
 
+    /**
+     * @param array{seo_title?: ?string, seo_description?: ?string}|null $seoFields null keeps the stored SEO values untouched (fields absent from the submitted form); provided values are validated as plain text, whitespace-only becomes null
+     */
     public function update(
         User $actor,
         Uuid $pageId,
@@ -98,9 +105,17 @@ final class SitePageManager
         string $body,
         ?int $expectedVersion = null,
         ?SitePageStatus $expectedStatus = null,
+        ?array $seoFields = null,
     ): SitePage {
         $actorId = $actor->getId();
         [$title, $summary, $body] = $this->fields($title, $summary, $body);
+        $normalizedSeo = null;
+        if (null !== $seoFields) {
+            $normalizedSeo = [
+                'seo_title' => SitePageText::seoPlain($seoFields['seo_title'] ?? null, SitePageText::SEO_TITLE_MAX, 'Arama başlığı'),
+                'seo_description' => SitePageText::seoPlain($seoFields['seo_description'] ?? null, SitePageText::SEO_DESCRIPTION_MAX, 'Meta açıklaması'),
+            ];
+        }
         $explicitSlug = '' !== trim($slug) ? SitePageText::explicitSlug($slug) : null;
 
         return $this->transactional(function () use (
@@ -112,6 +127,7 @@ final class SitePageManager
             $body,
             $expectedVersion,
             $expectedStatus,
+            $normalizedSeo,
         ): SitePage {
             $locked = $this->lockPage($pageId);
             $freshActor = $this->freshActor($actorId);
@@ -128,18 +144,35 @@ final class SitePageManager
                 $slug = $this->requireFreeExplicitSlug($explicitSlug, $locked->getId());
             }
 
+            $previousSeo = null !== $normalizedSeo
+                ? ['seo_title' => $locked->getSeoTitle(), 'seo_description' => $locked->getSeoDescription()]
+                : null;
+
             $now = UtcInstant::ensure($this->clock->now());
-            $locked->revise($freshActor, $title, $slug, $summary, $body, $now);
+            $locked->revise($freshActor, $title, $slug, $summary, $body, $now, $normalizedSeo);
             $this->entityManager->flush();
 
             $idStr = $locked->getId()->toRfc4122();
-            $this->recordAudit(SecurityAuditAction::SitePageUpdated, $freshActor, [
+            $auditMetadata = [
                 'resource_type' => 'site_page',
                 'resource_id' => $idStr,
                 'site_page_id' => $idStr,
                 'status' => $locked->getStatus()->value,
                 'version' => $locked->getVersion(),
-            ]);
+            ];
+            if (null !== $previousSeo && null !== $normalizedSeo) {
+                $changedFields = [];
+                foreach (['seo_title', 'seo_description'] as $field) {
+                    if ($previousSeo[$field] !== $normalizedSeo[$field]) {
+                        $changedFields[] = $field;
+                    }
+                }
+                if ([] !== $changedFields) {
+                    // Field names only; the SEO text itself never reaches the audit log.
+                    $auditMetadata['changed_fields'] = $changedFields;
+                }
+            }
+            $this->recordAudit(SecurityAuditAction::SitePageUpdated, $freshActor, $auditMetadata);
             $this->entityManager->flush();
 
             return $locked;
@@ -361,7 +394,7 @@ final class SitePageManager
     }
 
     /**
-     * @param array<string, int|string> $metadata
+     * @param array<string, int|string|list<string>> $metadata
      */
     private function recordAudit(SecurityAuditAction $action, User $actor, array $metadata): void
     {

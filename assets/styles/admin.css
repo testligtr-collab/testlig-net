@@ -9467,6 +9467,22 @@ body.is-admin-panel {
     min-height: 12rem;
     resize: vertical;
 }
+.is-admin-panel .admin-pages-form-page fieldset.admin-pages-seo {
+    border: 1px solid #d4e0ec;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+.is-admin-panel .admin-pages-form-page fieldset.admin-pages-seo legend {
+    font-weight: 700;
+    color: #16324f;
+    padding: 0 0.35rem;
+}
+.is-admin-panel .admin-pages-form-page fieldset.admin-pages-seo textarea {
+    min-height: 5rem;
+}
 .is-admin-panel .admin-pages-form-page .admin-pages-field__help {
     margin: 0;
     color: #52667d;

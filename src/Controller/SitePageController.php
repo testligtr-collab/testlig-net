@@ -41,8 +41,15 @@ final class SitePageController extends AbstractController
 
         $canonical = $this->generateUrl('app_public_page_show', ['slug' => $page->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL);
 
+        // Per-field resolution: a valid stored override wins, an empty one falls
+        // back to the page title/summary exactly as before this feature existed.
+        $seoTitle = $page->getSeoTitle();
+        $seoDescription = $page->getSeoDescription();
+
         $response = $this->render('pages/show.html.twig', [
             'page' => $page,
+            'meta_title' => null !== $seoTitle && '' !== $seoTitle ? $seoTitle : $page->getTitle().' — Testlig',
+            'meta_description' => null !== $seoDescription && '' !== $seoDescription ? $seoDescription : $page->getSummary(),
             'published_at_label' => null !== $page->getPublishedAt()
                 ? SitePageText::formatIstanbul($page->getPublishedAt())
                 : '',
