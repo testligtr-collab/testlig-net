@@ -60,6 +60,16 @@ class SitePage
     #[ORM\Column(type: Types::TEXT)]
     private string $body;
 
+    /**
+     * Optional per-page search overrides. Null means "fall back to the page
+     * title/summary"; existing rows predate the columns and stay null.
+     */
+    #[ORM\Column(name: 'seo_title', length: 70, nullable: true)]
+    private ?string $seoTitle = null;
+
+    #[ORM\Column(name: 'seo_description', length: 300, nullable: true)]
+    private ?string $seoDescription = null;
+
     #[ORM\Column(length: 32, enumType: SitePageStatus::class)]
     private SitePageStatus $status;
 
@@ -86,6 +96,8 @@ class SitePage
         string $body,
         \DateTimeImmutable $now,
         ?string $createToken = null,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
     ) {
         $this->id = new UuidV7();
         $this->author = $author;
@@ -94,6 +106,8 @@ class SitePage
         $this->slug = $slug;
         $this->summary = $summary;
         $this->body = $body;
+        $this->seoTitle = $seoTitle;
+        $this->seoDescription = $seoDescription;
         $this->status = SitePageStatus::Draft;
         $this->createdAt = $now;
         $this->updatedAt = $now;
@@ -108,8 +122,10 @@ class SitePage
         string $body,
         \DateTimeImmutable $now,
         ?string $createToken = null,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
     ): self {
-        return new self($author, $title, $slug, $summary, $body, $now, $createToken);
+        return new self($author, $title, $slug, $summary, $body, $now, $createToken, $seoTitle, $seoDescription);
     }
 
     /**
@@ -121,6 +137,9 @@ class SitePage
         return null !== $this->publishedAt;
     }
 
+    /**
+     * @param array{seo_title: ?string, seo_description: ?string}|null $seoFields null keeps the stored SEO values untouched (field absent from the submitted form)
+     */
     public function revise(
         User $editor,
         string $title,
@@ -128,6 +147,7 @@ class SitePage
         string $summary,
         string $body,
         \DateTimeImmutable $now,
+        ?array $seoFields = null,
     ): void {
         if (!$this->status->canEdit()) {
             throw SitePageException::invalidTransition('Yayındaki sayfa doğrudan düzenlenemez; önce yayından kaldırın.');
@@ -139,6 +159,10 @@ class SitePage
         $this->slug = $slug;
         $this->summary = $summary;
         $this->body = $body;
+        if (null !== $seoFields) {
+            $this->seoTitle = $seoFields['seo_title'];
+            $this->seoDescription = $seoFields['seo_description'];
+        }
         $this->lastEditor = $editor;
         $this->updatedAt = $now;
         ++$this->version;
@@ -216,6 +240,16 @@ class SitePage
     public function getBody(): string
     {
         return $this->body;
+    }
+
+    public function getSeoTitle(): ?string
+    {
+        return $this->seoTitle;
+    }
+
+    public function getSeoDescription(): ?string
+    {
+        return $this->seoDescription;
     }
 
     public function getStatus(): SitePageStatus

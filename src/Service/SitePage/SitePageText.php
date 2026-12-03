@@ -22,6 +22,9 @@ final class SitePageText
     public const BODY_MAX = 20000;
     public const SLUG_MIN = 3;
     public const SLUG_MAX = 80;
+    // Per-page SEO overrides share the homepage SEO length contract (PR #255).
+    public const SEO_TITLE_MAX = 70;
+    public const SEO_DESCRIPTION_MAX = 300;
     public const SLUG_PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
 
     /**
@@ -73,6 +76,36 @@ final class SitePageText
         }
         if ($length < $min || $length > $max) {
             throw SitePageException::invalidInput(\sprintf('%s %d ile %d karakter arasında olmalıdır.', $fieldLabel, $min, $max));
+        }
+
+        return $value;
+    }
+
+    /**
+     * Validates an optional plain-text SEO field. Whitespace is normalised and a
+     * whitespace-only value is stored as "empty" (null) so the caller's fallback
+     * applies; over-length text is rejected, never silently truncated.
+     */
+    public static function seoPlain(?string $value, int $max, string $fieldLabel): ?string
+    {
+        if (null === $value) {
+            return null;
+        }
+        $value = trim($value);
+        if ('' === $value) {
+            return null;
+        }
+        if (1 !== preg_match('//u', $value)) {
+            throw SitePageException::invalidInput($fieldLabel.' geçersiz karakter içeriyor.');
+        }
+        if (str_contains($value, '<') || str_contains($value, '>')) {
+            throw SitePageException::invalidInput($fieldLabel.' HTML etiketi veya < > karakteri içeremez.');
+        }
+        if (1 === preg_match('/[\x00-\x1F\x7F]/', $value)) {
+            throw SitePageException::invalidInput($fieldLabel.' geçersiz kontrol karakteri içeriyor.');
+        }
+        if (mb_strlen($value, 'UTF-8') > $max) {
+            throw SitePageException::invalidInput(\sprintf('%s en fazla %d karakter olabilir.', $fieldLabel, $max));
         }
 
         return $value;

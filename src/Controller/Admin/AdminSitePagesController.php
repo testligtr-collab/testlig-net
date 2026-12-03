@@ -76,6 +76,8 @@ final class AdminSitePagesController extends AdminBaseController
             summary: '',
             body: '',
             createToken: Uuid::v7()->toRfc4122(),
+            seoTitle: '',
+            seoDescription: '',
         );
     }
 
@@ -88,6 +90,8 @@ final class AdminSitePagesController extends AdminBaseController
         $slug = $request->request->getString('slug');
         $summary = $request->request->getString('summary');
         $body = $request->request->getString('body');
+        $seoTitle = $request->request->getString('seo_title');
+        $seoDescription = $request->request->getString('seo_description');
         $createToken = trim($request->request->getString('create_token'));
 
         try {
@@ -98,6 +102,8 @@ final class AdminSitePagesController extends AdminBaseController
                 $summary,
                 $body,
                 '' !== $createToken ? $createToken : null,
+                $seoTitle,
+                $seoDescription,
             );
             $this->addFlash('success', 'Sayfa taslak olarak kaydedildi.');
 
@@ -129,6 +135,8 @@ final class AdminSitePagesController extends AdminBaseController
                 createToken: $preservedToken,
                 errorMessage: $e->getMessage(),
                 status: $status,
+                seoTitle: $seoTitle,
+                seoDescription: $seoDescription,
             );
         }
     }
@@ -155,6 +163,8 @@ final class AdminSitePagesController extends AdminBaseController
             slug: $page->getSlug(),
             summary: $page->getSummary(),
             body: $page->getBody(),
+            seoTitle: $page->getSeoTitle() ?? '',
+            seoDescription: $page->getSeoDescription() ?? '',
         );
     }
 
@@ -168,6 +178,16 @@ final class AdminSitePagesController extends AdminBaseController
         $slug = $request->request->getString('slug');
         $summary = $request->request->getString('summary');
         $body = $request->request->getString('body');
+        // SEO fields that were not submitted at all (older form clients) must not
+        // clear the stored values; a submitted field applies as-is, empty included.
+        $payload = $request->request->all();
+        $seoFields = null;
+        if (\array_key_exists('seo_title', $payload) || \array_key_exists('seo_description', $payload)) {
+            $seoFields = [
+                'seo_title' => $request->request->getString('seo_title'),
+                'seo_description' => $request->request->getString('seo_description'),
+            ];
+        }
 
         [$expectedVersion, $expectedStatus, $metaError] = $this->parseConcurrencyFields($request);
         if (null !== $metaError || null === $expectedVersion || null === $expectedStatus) {
@@ -179,6 +199,8 @@ final class AdminSitePagesController extends AdminBaseController
                 body: $body,
                 errorMessage: $metaError ?? 'Form sürüm bilgisi eksik veya geçersiz; sayfayı yenileyip tekrar deneyin.',
                 status: Response::HTTP_UNPROCESSABLE_ENTITY,
+                seoTitle: $seoFields['seo_title'] ?? $page->getSeoTitle() ?? '',
+                seoDescription: $seoFields['seo_description'] ?? $page->getSeoDescription() ?? '',
             );
         }
 
@@ -192,6 +214,7 @@ final class AdminSitePagesController extends AdminBaseController
                 $body,
                 $expectedVersion,
                 $expectedStatus,
+                $seoFields,
             );
             $this->addFlash('success', 'Sayfa güncellendi.');
 
@@ -215,6 +238,8 @@ final class AdminSitePagesController extends AdminBaseController
                     body: $body,
                     errorMessage: $e->getMessage(),
                     status: Response::HTTP_UNPROCESSABLE_ENTITY,
+                    seoTitle: $seoFields['seo_title'] ?? $page->getSeoTitle() ?? '',
+                    seoDescription: $seoFields['seo_description'] ?? $page->getSeoDescription() ?? '',
                 );
             }
 
@@ -397,6 +422,8 @@ final class AdminSitePagesController extends AdminBaseController
         string $createToken = '',
         ?string $errorMessage = null,
         int $status = Response::HTTP_OK,
+        string $seoTitle = '',
+        string $seoDescription = '',
     ): Response {
         return $this->renderAdmin('admin/pages/form.html.twig', [
             'page' => $page,
@@ -404,6 +431,10 @@ final class AdminSitePagesController extends AdminBaseController
             'slug_value' => $slug,
             'summary_value' => $summary,
             'body_value' => $body,
+            'seo_title_value' => $seoTitle,
+            'seo_description_value' => $seoDescription,
+            'seo_title_max' => SitePageText::SEO_TITLE_MAX,
+            'seo_description_max' => SitePageText::SEO_DESCRIPTION_MAX,
             'create_token' => $createToken,
             'error_message' => $errorMessage,
             'slug_locked' => null !== $page && $page->slugLocked(),
