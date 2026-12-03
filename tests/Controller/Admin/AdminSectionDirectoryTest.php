@@ -178,6 +178,19 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorExists('.admin-pages-page');
         self::assertSelectorExists('a[href="/yonetim/bolum/sayfalar/yeni"]');
 
+        $client->request('GET', '/yonetim');
+        self::assertResponseIsSuccessful();
+        $seoLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/seo"]');
+        self::assertCount(1, $seoLink);
+        self::assertStringContainsString('Çalışıyor', $seoLink->text());
+        self::assertStringNotContainsString('Geliştirme aşamasında', $seoLink->text());
+        $client->request('GET', '/yonetim/bolum/seo');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertSelectorTextContains('h1', 'SEO');
+        self::assertSelectorNotExists('.admin-stage');
+        self::assertSelectorExists('.admin-seo-page');
+
         $client->request('GET', '/yonetim/bolum/ogretmenler');
         self::assertResponseStatusCodeSame(404);
         $client->request('GET', '/yonetim/bolum/subeler');
@@ -223,6 +236,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorNotExists('a[href="/yonetim/bolum/ana-sayfa"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/menu-footer"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/sayfalar"]');
+        self::assertSelectorNotExists('a[href="/yonetim/bolum/seo"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/raporlar"]');
         self::assertSelectorNotExists('article.admin-directory-card--media');
         self::assertSelectorNotExists('a[href="/yonetim/odemeler"]');
@@ -258,6 +272,12 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $client->request('GET', '/yonetim/bolum/sayfalar/yeni');
         self::assertResponseStatusCodeSame(403);
         $client->request('POST', '/yonetim/bolum/sayfalar');
+        self::assertResponseStatusCodeSame(403);
+        $client->request('GET', '/yonetim/bolum/seo');
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', '/yonetim/bolum/seo');
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', '/yonetim/bolum/seo/sifirla');
         self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/ogretmenler');
         self::assertResponseIsSuccessful();
@@ -299,6 +319,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
         $teacher->request('GET', '/yonetim/bolum/sayfalar');
         self::assertResponseStatusCodeSame(403);
+        $teacher->request('GET', '/yonetim/bolum/seo');
+        self::assertResponseStatusCodeSame(403);
         $teacher->request('GET', '/yonetim/ogretmenler');
         self::assertResponseStatusCodeSame(403);
         $teacher->request('GET', '/yonetim/rol-yetkileri');
@@ -317,6 +339,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $anon->request('GET', '/yonetim/bolum/menu-footer');
         self::assertResponseRedirects('/giris');
         $anon->request('GET', '/yonetim/bolum/sayfalar');
+        self::assertResponseRedirects('/giris');
+        $anon->request('GET', '/yonetim/bolum/seo');
         self::assertResponseRedirects('/giris');
         $anon->request('GET', '/yonetim/rol-yetkileri');
         self::assertResponseRedirects('/giris');
