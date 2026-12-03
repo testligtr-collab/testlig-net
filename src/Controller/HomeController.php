@@ -8,6 +8,7 @@ use App\Homepage\HomepageView;
 use App\Repository\NewsArticleRepository;
 use App\Service\Homepage\HeroSlideLayoutResolver;
 use App\Service\Homepage\HomepageSectionLayoutResolver;
+use App\Service\Homepage\HomepageSeoResolver;
 use App\Service\PublicCatalogQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,6 +21,7 @@ final class HomeController extends AbstractController
         private readonly PublicCatalogQuery $catalog,
         private readonly HomepageSectionLayoutResolver $sectionLayoutResolver,
         private readonly HeroSlideLayoutResolver $heroSlideLayoutResolver,
+        private readonly HomepageSeoResolver $seoResolver,
     ) {
     }
 
@@ -34,6 +36,7 @@ final class HomeController extends AbstractController
             'news_items' => $this->articles->findPublished(3),
             'homepage_sections' => $resolved->visibleSections,
             'hero_slides' => $hero->slides,
+            'seo' => $this->seoResolver->resolve(),
         ]);
     }
 }

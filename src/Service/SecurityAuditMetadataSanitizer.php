@@ -270,6 +270,8 @@ final class SecurityAuditMetadataSanitizer
         'image_keys',
         'button_targets',
         'reset_to_default',
+        // M28-seo homepage metadata (changed field names only; never title/description text).
+        'changed_fields',
     ];
 
     /**

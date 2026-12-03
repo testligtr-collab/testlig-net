@@ -252,6 +252,7 @@ enum SecurityAuditAction: string
     case HomepageSectionsUpdated = 'homepage_sections_updated';
     case MenuFooterUpdated = 'menu_footer_updated';
     case HeroSlidesUpdated = 'hero_slides_updated';
+    case HomepageSeoUpdated = 'homepage_seo_updated';
     case SitePageCreated = 'site_page_created';
     case SitePageUpdated = 'site_page_updated';
     case SitePagePublished = 'site_page_published';
