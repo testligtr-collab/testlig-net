@@ -270,7 +270,7 @@ final class AdminSeoFlowTest extends WebTestCase
         self::getClient($anon);
         $anon->request('GET', '/');
         $html = (string) $anon->getResponse()->getContent();
-        self::assertStringContainsString('<title>Testlig "Özel" &amp; Daha</title>', $html);
+        self::assertStringContainsString('<title>Testlig &quot;Özel&quot; &amp; Daha</title>', $html);
         self::assertStringContainsString('property="og:title" content="Testlig &quot;Özel&quot; &amp; Daha"', $html);
         self::assertStringContainsString('name="description" content="Açıklama &amp; &quot;tırnak&quot; denemesi"', $html);
         self::assertSelectorTextContains('section.hp-hero h1', 'Öğrenmek için');
