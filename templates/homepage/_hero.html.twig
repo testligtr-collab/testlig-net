@@ -1,3 +1,6 @@
+{% if hero_slides is defined and hero_slides is not empty %}
+    {% include 'homepage/_hero_slider.html.twig' %}
+{% else %}
 <section class="hp-hero" aria-labelledby="hp-hero-title">
     <div class="container hp-hero__grid">
         <div class="hp-hero__copy">
@@ -29,3 +32,4 @@
         </div>
     </div>
 </section>
+{% endif %}
