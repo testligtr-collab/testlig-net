@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests\Homepage;
 
-use App\Homepage\HomepageSectionItem;
-use App\Homepage\ResolvedHomepageSections;
+use App\Entity\HomepageSectionLayout;
+use App\Entity\User;
+use App\Homepage\HomepageSectionCatalog;
 use App\Repository\HeroSlideLayoutRepository;
+use App\Repository\HomepageSectionLayoutRepository;
 use App\Service\Homepage\HeroSlideLayoutResolver;
 use App\Service\Homepage\HomepageSectionLayoutResolver;
+use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
@@ -16,7 +19,7 @@ final class HeroSlideLayoutResolverTest extends TestCase
 {
     public function testNoRecordResolvesToEmptySlidesSoDefaultHeroApplies(): void
     {
-        $resolver = $this->createResolver(['hero', 'siniflar', 'icerikler']);
+        $resolver = $this->createResolver([]);
 
         $resolved = $resolver->resolveStored([], 0, false, null);
 
@@ -28,7 +31,7 @@ final class HeroSlideLayoutResolverTest extends TestCase
 
     public function testValidSlidesResolveWithServerGeneratedUrlsAndCatalogImages(): void
     {
-        $resolver = $this->createResolver(['hero', 'siniflar', 'icerikler', 'haberler']);
+        $resolver = $this->createResolver([]);
 
         $resolved = $resolver->resolveStored([
             [
@@ -72,7 +75,7 @@ final class HeroSlideLayoutResolverTest extends TestCase
 
     public function testSlideWithoutButtonTargetRendersWithoutCallToAction(): void
     {
-        $resolver = $this->createResolver(['hero']);
+        $resolver = $this->createResolver([]);
 
         $resolved = $resolver->resolveStored([
             [
@@ -94,7 +97,7 @@ final class HeroSlideLayoutResolverTest extends TestCase
     {
         // 'siniflar' is hidden through the homepage section layout: the anchor
         // button must disappear instead of producing a dead link.
-        $resolver = $this->createResolver(['hero', 'icerikler', 'haberler']);
+        $resolver = $this->createResolver(['siniflar']);
 
         $resolved = $resolver->resolveStored([
             [
@@ -126,7 +129,7 @@ final class HeroSlideLayoutResolverTest extends TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('corruptConfigs')]
     public function testCorruptStoredConfigFallsBackToDefaultHero(array $stored): void
     {
-        $resolver = $this->createResolver(['hero', 'siniflar', 'icerikler']);
+        $resolver = $this->createResolver([]);
 
         $resolved = $resolver->resolveStored($stored, 5, true, null);
 
@@ -164,36 +167,42 @@ final class HeroSlideLayoutResolverTest extends TestCase
     }
 
     /**
-     * @param list<string> $visibleSectionKeys
+     * Builds the resolver with the real homepage section resolver behind a stubbed
+     * repository, so section visibility comes from the production resolution rules.
+     *
+     * @param list<string> $hiddenSectionKeys homepage sections hidden through the section layout
      */
-    private function createResolver(array $visibleSectionKeys): HeroSlideLayoutResolver
+    private function createResolver(array $hiddenSectionKeys): HeroSlideLayoutResolver
     {
-        $layouts = $this->createMock(HeroSlideLayoutRepository::class);
+        $registry = $this->createMock(ManagerRegistry::class);
+        $layouts = new HeroSlideLayoutRepository($registry);
 
-        $visible = [];
-        foreach ($visibleSectionKeys as $index => $key) {
-            $visible[] = new HomepageSectionItem(
-                key: $key,
-                domId: 'hero' === $key ? null : $key,
-                title: $key,
-                description: $key,
-                position: $index + 1,
-                visible: true,
-                canReorder: false,
-                canHide: false,
-                defaultVisible: true,
-                lockNote: null,
-            );
+        $entries = [];
+        foreach (HomepageSectionCatalog::defaultEntries() as $entry) {
+            $entries[] = [
+                'key' => $entry['key'],
+                'visible' => !\in_array($entry['key'], $hiddenSectionKeys, true),
+            ];
         }
-        $sections = new ResolvedHomepageSections(
-            sections: $visible,
-            visibleSections: $visible,
-            version: 0,
-            hasCustomLayout: false,
-            updatedAt: null,
+        $sectionLayout = HomepageSectionLayout::createDefault(
+            $entries,
+            $this->createMock(User::class),
+            new \DateTimeImmutable('2026-12-03 08:00:00'),
         );
-        $sectionResolver = $this->createMock(HomepageSectionLayoutResolver::class);
-        $sectionResolver->method('resolve')->willReturn($sections);
+        $sectionLayouts = new class($registry, $sectionLayout) extends HomepageSectionLayoutRepository {
+            public function __construct(
+                ManagerRegistry $registry,
+                private readonly ?HomepageSectionLayout $fixedLayout,
+            ) {
+                parent::__construct($registry);
+            }
+
+            public function findDefault(): ?HomepageSectionLayout
+            {
+                return $this->fixedLayout;
+            }
+        };
+        $sectionResolver = new HomepageSectionLayoutResolver($sectionLayouts);
 
         $urlGenerator = $this->createMock(UrlGeneratorInterface::class);
         $urlGenerator->method('generate')->willReturnCallback(

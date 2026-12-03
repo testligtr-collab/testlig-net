@@ -371,6 +371,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
 
         self::ensureKernelShutdown();
         self::bootKernel();
+        /** @var EntityManagerInterface $em */
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $em->getConnection()->executeStatement(
             'INSERT INTO hero_slide_layouts (id, layout_key, slides_config, version, updated_by_id, created_at, updated_at)
@@ -453,6 +454,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
     {
         self::ensureKernelShutdown();
         self::bootKernel();
+        /** @var EntityManagerInterface $em */
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $count = (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM hero_slide_layouts');
         self::assertSame($expected, $count);
@@ -463,6 +465,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
     {
         self::ensureKernelShutdown();
         self::bootKernel();
+        /** @var EntityManagerInterface $em */
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $count = (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM homepage_section_layouts');
         self::assertSame($expected, $count);
@@ -473,6 +476,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
     {
         self::ensureKernelShutdown();
         self::bootKernel();
+        /** @var EntityManagerInterface $em */
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $count = (int) $em->getConnection()->fetchOne(
             "SELECT COUNT(*) FROM security_audit_events WHERE action = 'hero_slides_updated'",
@@ -485,6 +489,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
     {
         self::ensureKernelShutdown();
         self::bootKernel();
+        /** @var EntityManagerInterface $em */
         $em = static::getContainer()->get(EntityManagerInterface::class);
         $rows = $em->getConnection()->fetchFirstColumn(
             "SELECT metadata FROM security_audit_events WHERE action = 'hero_slides_updated'",

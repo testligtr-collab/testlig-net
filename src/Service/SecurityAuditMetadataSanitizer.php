@@ -265,6 +265,11 @@ final class SecurityAuditMetadataSanitizer
         'visible_item_count',
         // M29-cms Site pages (identifiers / status / version only; never page title/summary/body or actor email).
         'site_page_id',
+        // M29-cms Hero slider (code-registered image/target keys / counts / version only; never slide title/lead text).
+        'slide_count',
+        'image_keys',
+        'button_targets',
+        'reset_to_default',
     ];
 
     /**
