@@ -151,6 +151,7 @@ final class AdminNavBuilder
             $items[] = $this->item('home_sections', 'Ana sayfa bölümleri', 'app_admin_home_sections', $currentPath, '/yonetim/bolum/ana-sayfa', false, 'dashboard');
             $items[] = $this->item('menu_footer', 'Menü ve footer', 'app_admin_menu_footer', $currentPath, '/yonetim/bolum/menu-footer', false, 'catalog');
             $items[] = $this->item('pages', 'Sayfalar', 'app_admin_pages', $currentPath, '/yonetim/bolum/sayfalar', false, 'media_page');
+            $items[] = $this->item('hero_slider', 'Hero / Vitrin', 'app_admin_hero_slider', $currentPath, '/yonetim/bolum/vitrin', false, 'media_page');
             foreach (AdminSectionCatalog::all() as $section) {
                 $items[] = $this->plannedItem($section['id'], $section['label'], $section['key'], $currentPath);
             }

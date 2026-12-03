@@ -1,0 +1,295 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Hero / Vitrin — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>Hero / Vitrin</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-hero-slider-page">
+        <header class="admin-user-head">
+            <div class="admin-hero-slider-page__head-copy">
+                <h1 class="panel-greeting">Hero / Vitrin</h1>
+                <p class="muted">Ana sayfanın en üstündeki kapak alanını 1–{{ max_slides }} slaytlık bir vitrin olarak tek kayıt işlemiyle yönetin. Kayıt yokken kod varsayılanı Hero aynen görünür.</p>
+            </div>
+            <div class="admin-hero-slider-page__head-actions">
+                <a class="btn btn--ghost" href="{{ path('app_admin_hero_slider_preview') }}">Kaydedilmiş vitrini önizle</a>
+                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
+            </div>
+        </header>
+
+        {% if error_message is not null %}
+            <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="hero-slider-error">{{ error_message }}</div>
+        {% endif %}
+
+        <section class="admin-section admin-hero-slider-meta" aria-labelledby="hero-slider-status-heading">
+            <h2 id="hero-slider-status-heading">Mevcut yayın durumu</h2>
+            <dl class="admin-hero-slider-meta__list">
+                <div>
+                    <dt>Yapılandırma durumu</dt>
+                    <dd>
+                        <span class="admin-status admin-status--{{ resolved.isCustomActive() ? 'success' : 'neutral' }}" data-testid="hero-slider-layout-state">
+                            <span class="admin-status__dot" aria-hidden="true"></span>
+                            <span>{{ resolved.isCustomActive() ? 'Özel vitrin etkin' : 'Kod varsayılanı etkin' }}</span>
+                        </span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Sürüm</dt>
+                    <dd><code data-testid="hero-slider-version">{{ resolved.version }}</code></dd>
+                </div>
+                <div>
+                    <dt>Slayt sayısı</dt>
+                    <dd>{{ resolved.slideCount() }} / {{ max_slides }}</dd>
+                </div>
+                {% if updated_at_local is not null %}
+                    <div>
+                        <dt>Son güncelleme</dt>
+                        <dd>{{ updated_at_local }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+            {% if not resolved.hasSavedRecord %}
+                <p class="muted">Henüz kayıt yok; aşağıdaki form mevcut varsayılan Hero metinlerinden başlatıldı. Kaydedene kadar ziyaretçiler kod varsayılanını görmeye devam eder.</p>
+            {% endif %}
+        </section>
+
+        <section class="admin-section admin-hero-slider-rules" aria-labelledby="hero-slider-rules-heading">
+            <h2 id="hero-slider-rules-heading">Kurallar ve korunan alanlar</h2>
+            <ul class="admin-hero-slider-rules__list">
+                <li>Başlık ve açıklama düz metindir; HTML veya betik girilemez. Uzunluk sınırları sunucuda doğrulanır.</li>
+                <li>Görseller yalnız kodda kayıtlı yerel varlıklardan seçilir; yükleme veya uzaktan görsel yoktur. Anlam taşıyan görselin alternatif metni görselle birlikte sabittir.</li>
+                <li>Düğme hedefi yalnız kayıtlı iç hedeflerden seçilir; adres sunucuda üretilir. Serbest URL veya harici hedef girilemez.</li>
+                <li>Ana sayfa bölümlerinden gizlenebilen bir bölüme işaret eden düğme, bölüm gizliyken ziyaretçide gösterilmez; ölü bağlantı oluşmaz.</li>
+                <li>Tek slaytta karusel kontrolleri çıkmaz; birden çok slaytta otomatik döndürme yoktur, geçiş yalnız ziyaretçi denetimindedir.</li>
+                <li>Hero, ana sayfada her zaman ilk bölümdür; bölüm sıralama ve görünürlük ayarları bu ekrandan değişmez.</li>
+            </ul>
+        </section>
+
+        <section class="admin-section" aria-labelledby="hero-slider-form-heading">
+            <h2 id="hero-slider-form-heading">Slaytlar</h2>
+            <p class="muted">Slaytları yukarı veya aşağı taşıyın, kaldırın veya yeni slayt ekleyin; tek kaydetme düğmesiyle atomik olarak uygulayın. İlk slayt sunucuda sunulur ve JavaScript kapalıyken de çalışır.</p>
+
+            <form
+                method="post"
+                action="{{ path('app_admin_hero_slider_save') }}"
+                class="admin-hero-slider-form"
+                data-controller="hero-slider-admin"
+                data-hero-slider-admin-max-slides-value="{{ max_slides }}"
+                novalidate
+            >
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
+                <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+
+                <p class="sr-only" role="status" aria-live="polite" data-hero-slider-admin-target="liveStatus"></p>
+
+                <ol class="admin-hero-slider-list" data-hero-slider-admin-target="list">
+                    {% for slide in form_slides %}
+                        <li class="admin-hero-slider-row" data-hero-slider-admin-target="row" data-testid="hero-slide-row-{{ loop.index0 }}">
+                            <div class="admin-hero-slider-row__order" aria-hidden="true">
+                                <span class="admin-hero-slider-row__num" data-hero-slider-admin-target="position">{{ loop.index }}</span>
+                            </div>
+
+                            <div class="admin-hero-slider-row__fields">
+                                <label class="admin-hero-slider-field">
+                                    <span>Başlık (zorunlu, en fazla 90 karakter)</span>
+                                    <input type="text" data-field="title" name="slides[{{ loop.index0 }}][title]" value="{{ slide.title }}" maxlength="90" autocomplete="off">
+                                </label>
+
+                                <label class="admin-hero-slider-field">
+                                    <span>Açıklama (isteğe bağlı, en fazla 200 karakter)</span>
+                                    <textarea data-field="lead" name="slides[{{ loop.index0 }}][lead]" rows="2" maxlength="200">{{ slide.lead }}</textarea>
+                                </label>
+
+                                <div class="admin-hero-slider-row__pair">
+                                    <label class="admin-hero-slider-field">
+                                        <span>Görsel (kayıtlı yerel varlıklar)</span>
+                                        <select data-field="image" name="slides[{{ loop.index0 }}][image]" data-action="change->hero-slider-admin#imageChanged">
+                                            {% for image in image_options %}
+                                                <option value="{{ image.key }}" data-path="{{ image.path }}"{% if slide.image == image.key %} selected{% endif %}>{{ image.label }} — {{ image.path }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </label>
+                                    {% set current_image = image_options|filter(i => i.key == slide.image)|first %}
+                                    <img
+                                        class="admin-hero-slider-row__thumb"
+                                        data-hero-slider-admin-target="thumb"
+                                        src="{{ current_image ? current_image.path : '' }}"
+                                        alt=""
+                                        width="106"
+                                        height="62"
+                                        loading="lazy"
+                                    >
+                                </div>
+
+                                <div class="admin-hero-slider-row__pair">
+                                    <label class="admin-hero-slider-field">
+                                        <span>Düğme hedefi (adres sunucuda üretilir)</span>
+                                        <select data-field="button_target" name="slides[{{ loop.index0 }}][button_target]">
+                                            <option value=""{% if slide.button_target is empty %} selected{% endif %}>Düğme yok</option>
+                                            {% for target in target_options %}
+                                                <option value="{{ target.key }}"{% if slide.button_target == target.key %} selected{% endif %}>{{ target.label }} ({{ target.route is not null ? 'sayfa' : '#' ~ target.fragment }})</option>
+                                            {% endfor %}
+                                        </select>
+                                    </label>
+
+                                    <label class="admin-hero-slider-field">
+                                        <span>Düğme etiketi (isteğe bağlı, en fazla 40 karakter)</span>
+                                        <input type="text" data-field="button_label" name="slides[{{ loop.index0 }}][button_label]" value="{{ slide.button_label }}" maxlength="40" autocomplete="off" placeholder="Boşsa hedef etiketi kullanılır">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="admin-hero-slider-row__controls">
+                                <button
+                                    type="button"
+                                    class="btn btn--ghost admin-hero-slider-btn"
+                                    data-hero-slider-admin-target="moveUp"
+                                    data-action="hero-slider-admin#moveUp"
+                                    aria-label="Slaytı yukarı taşı"
+                                    {% if loop.first %}disabled{% endif %}
+                                >Yukarı taşı</button>
+                                <button
+                                    type="button"
+                                    class="btn btn--ghost admin-hero-slider-btn"
+                                    data-hero-slider-admin-target="moveDown"
+                                    data-action="hero-slider-admin#moveDown"
+                                    aria-label="Slaytı aşağı taşı"
+                                    {% if loop.last %}disabled{% endif %}
+                                >Aşağı taşı</button>
+                                <button
+                                    type="button"
+                                    class="btn btn--ghost admin-hero-slider-btn"
+                                    data-hero-slider-admin-target="removeRow"
+                                    data-action="hero-slider-admin#removeRow"
+                                    aria-label="Slaytı kaldır"
+                                    {% if form_slides|length <= 1 %}disabled{% endif %}
+                                >Kaldır</button>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ol>
+
+                <div class="admin-hero-slider-add">
+                    <button
+                        type="button"
+                        class="btn btn--ghost"
+                        data-hero-slider-admin-target="addButton"
+                        data-action="hero-slider-admin#addSlide"
+                        {% if form_slides|length >= max_slides %}disabled{% endif %}
+                    >Slayt ekle</button>
+                    <span class="muted">En fazla {{ max_slides }} slayt. Vitrin boş kaydedilemez; varsayılan görünüme dönmek için aşağıdaki işlemi kullanın.</span>
+                </div>
+
+                <div class="admin-hero-slider-form__actions">
+                    <button type="submit" class="btn btn--primary">Düzeni kaydet</button>
+                    <a class="btn btn--ghost" href="{{ path('app_admin_hero_slider_preview') }}">Kaydedilmiş vitrini önizle</a>
+                </div>
+
+                <template data-hero-slider-admin-target="rowTemplate">
+                    <li class="admin-hero-slider-row" data-hero-slider-admin-target="row">
+                        <div class="admin-hero-slider-row__order" aria-hidden="true">
+                            <span class="admin-hero-slider-row__num" data-hero-slider-admin-target="position"></span>
+                        </div>
+
+                        <div class="admin-hero-slider-row__fields">
+                            <label class="admin-hero-slider-field">
+                                <span>Başlık (zorunlu, en fazla 90 karakter)</span>
+                                <input type="text" data-field="title" value="" maxlength="90" autocomplete="off">
+                            </label>
+
+                            <label class="admin-hero-slider-field">
+                                <span>Açıklama (isteğe bağlı, en fazla 200 karakter)</span>
+                                <textarea data-field="lead" rows="2" maxlength="200"></textarea>
+                            </label>
+
+                            <div class="admin-hero-slider-row__pair">
+                                <label class="admin-hero-slider-field">
+                                    <span>Görsel (kayıtlı yerel varlıklar)</span>
+                                    <select data-field="image" data-action="change->hero-slider-admin#imageChanged">
+                                        {% for image in image_options %}
+                                            <option value="{{ image.key }}" data-path="{{ image.path }}">{{ image.label }} — {{ image.path }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                                <img
+                                    class="admin-hero-slider-row__thumb"
+                                    data-hero-slider-admin-target="thumb"
+                                    src="{{ image_options|first ? (image_options|first).path : '' }}"
+                                    alt=""
+                                    width="106"
+                                    height="62"
+                                    loading="lazy"
+                                >
+                            </div>
+
+                            <div class="admin-hero-slider-row__pair">
+                                <label class="admin-hero-slider-field">
+                                    <span>Düğme hedefi (adres sunucuda üretilir)</span>
+                                    <select data-field="button_target">
+                                        <option value="" selected>Düğme yok</option>
+                                        {% for target in target_options %}
+                                            <option value="{{ target.key }}">{{ target.label }} ({{ target.route is not null ? 'sayfa' : '#' ~ target.fragment }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+
+                                <label class="admin-hero-slider-field">
+                                    <span>Düğme etiketi (isteğe bağlı, en fazla 40 karakter)</span>
+                                    <input type="text" data-field="button_label" value="" maxlength="40" autocomplete="off" placeholder="Boşsa hedef etiketi kullanılır">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="admin-hero-slider-row__controls">
+                            <button
+                                type="button"
+                                class="btn btn--ghost admin-hero-slider-btn"
+                                data-hero-slider-admin-target="moveUp"
+                                data-action="hero-slider-admin#moveUp"
+                                aria-label="Slaytı yukarı taşı"
+                            >Yukarı taşı</button>
+                            <button
+                                type="button"
+                                class="btn btn--ghost admin-hero-slider-btn"
+                                data-hero-slider-admin-target="moveDown"
+                                data-action="hero-slider-admin#moveDown"
+                                aria-label="Slaytı aşağı taşı"
+                            >Aşağı taşı</button>
+                            <button
+                                type="button"
+                                class="btn btn--ghost admin-hero-slider-btn"
+                                data-hero-slider-admin-target="removeRow"
+                                data-action="hero-slider-admin#removeRow"
+                                aria-label="Slaytı kaldır"
+                            >Kaldır</button>
+                        </div>
+                    </li>
+                </template>
+            </form>
+        </section>
+
+        {% if resolved.hasSavedRecord %}
+            <section class="admin-section admin-hero-slider-reset" aria-labelledby="hero-slider-reset-heading">
+                <h2 id="hero-slider-reset-heading">Varsayılan Hero'ya dön</h2>
+                <p class="muted">Kaydedilmiş vitrin silinir ve ana sayfa kod varsayılanı Hero'suna (mevcut başlık, açıklama, görsel ve düğmeler) döner. Ana sayfa bölüm sıralaması ile menü/footer ayarları etkilenmez.</p>
+                <form
+                    method="post"
+                    action="{{ path('app_admin_hero_slider_reset') }}"
+                    data-controller="confirm-submit"
+                    data-action="submit->confirm-submit#submit"
+                    data-confirm-submit-message-value="Kaydedilmiş Hero vitrini silinsin ve varsayılan Hero'ya dönülsün mü?"
+                >
+                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
+                    <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+                    <button type="submit" class="btn btn--ghost">Varsayılan Hero'ya dön</button>
+                </form>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

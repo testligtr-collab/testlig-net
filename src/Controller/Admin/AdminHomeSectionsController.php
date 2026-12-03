@@ -11,6 +11,7 @@ use App\Homepage\ResolvedHomepageSections;
 use App\Repository\NewsArticleRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
+use App\Service\Homepage\HeroSlideLayoutResolver;
 use App\Service\Homepage\HomepageSectionLayoutManager;
 use App\Service\Homepage\HomepageSectionLayoutResolver;
 use App\Service\PublicCatalogQuery;
@@ -34,6 +35,7 @@ final class AdminHomeSectionsController extends AdminBaseController
         private readonly HomepageSectionLayoutManager $manager,
         private readonly NewsArticleRepository $articles,
         private readonly PublicCatalogQuery $catalog,
+        private readonly ?HeroSlideLayoutResolver $heroSlides = null,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -116,6 +118,7 @@ final class AdminHomeSectionsController extends AdminBaseController
             'view' => HomepageView::demo($this->catalog->gradesWithContent()),
             'news_items' => $this->articles->findPublished(3),
             'homepage_sections' => $resolved->visibleSections,
+            'hero_slides' => null !== $this->heroSlides ? $this->heroSlides->resolve()->slides : [],
             'updated_at_local' => null !== $resolved->updatedAt
                 ? UtcInstant::formatForUser($resolved->updatedAt, 'Europe/Istanbul', 'd.m.Y H:i').' (Europe/Istanbul)'
                 : null,

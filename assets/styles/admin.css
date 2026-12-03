@@ -9684,3 +9684,179 @@ body.is-admin-panel {
     outline-offset: 2px;
 }
 
+/* Hero / Vitrin (M29-cms hero slider) */
+.is-admin-panel .admin-hero-slider-page,
+.is-admin-panel .admin-hero-slider-preview-page {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
+}
+.is-admin-panel .admin-hero-slider-page__head-copy {
+    min-width: 0;
+    max-width: 44rem;
+}
+.is-admin-panel .admin-hero-slider-page__head-actions,
+.is-admin-panel .admin-hero-slider-preview-banner__actions,
+.is-admin-panel .admin-hero-slider-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+.is-admin-panel .admin-hero-slider-meta__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.85rem 1.25rem;
+    margin: 0.75rem 0 0;
+}
+.is-admin-panel .admin-hero-slider-meta__list dt {
+    color: #516274;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+}
+.is-admin-panel .admin-hero-slider-meta__list dd {
+    margin: 0;
+    font-weight: 600;
+    color: #16324f;
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-hero-slider-rules__list {
+    margin: 0.75rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.4rem;
+    color: #33475e;
+}
+.is-admin-panel .admin-hero-slider-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.85rem;
+}
+.is-admin-panel .admin-hero-slider-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+}
+.is-admin-panel .admin-hero-slider-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.7rem 0.9rem;
+    align-items: start;
+    padding: 0.85rem;
+    border: 1px solid #d4e0ec;
+    border-radius: 0.8rem;
+    background: #ffffff;
+    min-width: 0;
+}
+.is-admin-panel .admin-hero-slider-row__order {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.is-admin-panel .admin-hero-slider-row__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding-inline: 0.4rem;
+    border-radius: 999px;
+    background: #e9f2fb;
+    color: #16324f;
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+.is-admin-panel .admin-hero-slider-row__fields {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+}
+.is-admin-panel .admin-hero-slider-row__pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: end;
+    min-width: 0;
+}
+.is-admin-panel .admin-hero-slider-field {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+    font-weight: 600;
+    color: #16324f;
+}
+.is-admin-panel .admin-hero-slider-field > span {
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-hero-slider-field input,
+.is-admin-panel .admin-hero-slider-field select,
+.is-admin-panel .admin-hero-slider-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #b9cbdd;
+    border-radius: 0.55rem;
+    background: #ffffff;
+    color: #16324f;
+    font: inherit;
+    font-weight: 400;
+}
+.is-admin-panel .admin-hero-slider-row__thumb {
+    width: 106px;
+    height: 62px;
+    object-fit: cover;
+    border: 1px solid #d4e0ec;
+    border-radius: 0.55rem;
+    background: #f5f9fc;
+}
+.is-admin-panel .admin-hero-slider-row__controls {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+.is-admin-panel .admin-hero-slider-add {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+.is-admin-panel .admin-hero-slider-preview-banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+.is-admin-panel .admin-hero-slider-preview-banner__copy {
+    min-width: 0;
+    max-width: 44rem;
+}
+.is-admin-panel .admin-hero-slider-preview-banner__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+}
+.is-admin-panel .admin-hero-slider-preview-surface {
+    border: 1px solid #d4e0ec;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background: #ffffff;
+}
+@media (max-width: 640px) {
+    .is-admin-panel .admin-hero-slider-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .is-admin-panel .admin-hero-slider-row__controls {
+        grid-column: 1;
+    }
+    .is-admin-panel .admin-hero-slider-row__pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
