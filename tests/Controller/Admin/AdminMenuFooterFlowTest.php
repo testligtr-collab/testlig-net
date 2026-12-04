@@ -569,9 +569,15 @@ final class AdminMenuFooterFlowTest extends WebTestCase
         $repo = static::getContainer()->get(MenuFooterLayoutRepository::class);
         $layout = $repo->findDefault();
         self::assertInstanceOf(MenuFooterLayout::class, $layout);
+        /** @var array<string, mixed> $config */
         $config = $layout->getLayoutConfig();
         $config['eski_grup'] = [['key' => 'eski-sahte-oge', 'visible' => true]];
-        $config[MenuFooterCatalog::GROUP_HEADER][] = ['key' => 'eski-sahte-oge', 'visible' => true];
+        $header = $config[MenuFooterCatalog::GROUP_HEADER] ?? [];
+        if (!\is_array($header)) {
+            $header = [];
+        }
+        $header[] = ['key' => 'eski-sahte-oge', 'visible' => true];
+        $config[MenuFooterCatalog::GROUP_HEADER] = $header;
         $em->getConnection()->executeStatement(
             'UPDATE menu_footer_layouts SET layout_config = :cfg WHERE layout_key = :k',
             [

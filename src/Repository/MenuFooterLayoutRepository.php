@@ -53,7 +53,7 @@ class MenuFooterLayoutRepository extends ServiceEntityRepository
     /**
      * Atomically updates the persisted default layout only when expected optimistic version matches.
      *
-     * @param array<string, list<array{key: string, visible: bool}>|string> $layoutConfig
+     * @param array<string, mixed> $layoutConfig
      */
     public function updateWithExpectedVersion(
         MenuFooterLayout $layout,
@@ -91,7 +91,7 @@ class MenuFooterLayoutRepository extends ServiceEntityRepository
      * Inserts the initial default layout row atomically; throws UniqueConstraintViolationException
      * if another concurrent transaction inserted first.
      *
-     * @param array<string, list<array{key: string, visible: bool}>|string> $layoutConfig
+     * @param array<string, mixed> $layoutConfig
      */
     public function insertDefault(
         MenuFooterLayout $layout,

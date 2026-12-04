@@ -174,10 +174,11 @@ final class MenuFooterLayoutManager
     /**
      * @param array<string, list<array{key: string, visible: bool}>> $normalizedGroups
      *
-     * @return array<string, list<array{key: string, visible: bool}>|string>
+     * @return array<string, mixed>
      */
     private function mergeAboutIntoConfig(array $normalizedGroups, string $aboutPageId): array
     {
+        /** @var array<string, mixed> $config */
         $config = $normalizedGroups;
         if ('' !== $aboutPageId) {
             $config[MenuFooterCatalog::ABOUT_PAGE_ID_KEY] = $aboutPageId;
@@ -446,7 +447,7 @@ final class MenuFooterLayoutManager
     }
 
     /**
-     * @param array<string, list<array{key: string, visible: bool}>|string> $normalized
+     * @param array<string, mixed> $normalized
      */
     private function recordAudit(User $actor, Uuid $layoutId, int $version, array $normalized): void
     {
@@ -461,17 +462,19 @@ final class MenuFooterLayoutManager
                 if (!\is_array($entry)) {
                     continue;
                 }
-                if ($entry['visible']) {
+                $visible = $entry['visible'] ?? true;
+                $key = $entry['key'] ?? null;
+                if (true === $visible) {
                     ++$visibleCount;
-                } else {
-                    $hiddenKeys[] = $entry['key'];
+                } elseif (\is_string($key)) {
+                    $hiddenKeys[] = $key;
                 }
             }
         }
 
-        $headerOrder = array_column($normalized[MenuFooterCatalog::GROUP_HEADER] ?? [], 'key');
-        $exploreOrder = array_column($normalized[MenuFooterCatalog::GROUP_FOOTER_EXPLORE] ?? [], 'key');
-        $guidanceOrder = array_column($normalized[MenuFooterCatalog::GROUP_FOOTER_GUIDANCE] ?? [], 'key');
+        $headerOrder = $this->auditOrderKeys($normalized[MenuFooterCatalog::GROUP_HEADER] ?? null);
+        $exploreOrder = $this->auditOrderKeys($normalized[MenuFooterCatalog::GROUP_FOOTER_EXPLORE] ?? null);
+        $guidanceOrder = $this->auditOrderKeys($normalized[MenuFooterCatalog::GROUP_FOOTER_GUIDANCE] ?? null);
         $aboutPageId = $normalized[MenuFooterCatalog::ABOUT_PAGE_ID_KEY] ?? '';
         if (!\is_string($aboutPageId)) {
             $aboutPageId = '';
@@ -494,6 +497,29 @@ final class MenuFooterLayoutManager
                 'about_page_id' => $aboutPageId,
             ],
         ), false);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function auditOrderKeys(mixed $entries): array
+    {
+        if (!\is_array($entries)) {
+            return [];
+        }
+
+        $keys = [];
+        foreach ($entries as $entry) {
+            if (!\is_array($entry)) {
+                continue;
+            }
+            $key = $entry['key'] ?? null;
+            if (\is_string($key)) {
+                $keys[] = $key;
+            }
+        }
+
+        return $keys;
     }
 
     /**
