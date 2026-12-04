@@ -520,7 +520,7 @@ final class MenuFooterCatalog
             ],
             [
                 'label' => 'Ana sayfa “Yakında” durumları ve kabuk uyumu',
-                'detail' => 'Ana sayfa alt bilgisindeki “Hakkımızda · Hazırlanıyor”, “İletişim · Hazırlanıyor” ve “Yardım · Hazırlanıyor” bilgilendirmeleri bağlantı olmadan sabit kalır; özel ayar yokken kabuk varsayılan farkları korunur.',
+                'detail' => 'Ana sayfa alt bilgisindeki “Hakkımızda · Hazırlanıyor” ve “Yardım · Hazırlanıyor” bilgilendirmeleri bağlantı olmadan sabit kalır; “İletişim” herkese açık /iletisim rotasına bağlanır. Özel ayar yokken diğer kabuk varsayılan farkları korunur.',
             ],
         ];
     }
