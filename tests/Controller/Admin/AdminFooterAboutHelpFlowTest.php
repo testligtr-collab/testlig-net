@@ -55,10 +55,12 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
         self::assertStringContainsString('Hakkımızda · Hazırlanıyor', $crawler->filter('[data-testid="footer-about-placeholder"]')->text());
         self::assertStringContainsString('Yardım · Hazırlanıyor', $crawler->filter('[data-testid="footer-help-placeholder"]')->text());
 
-        $catalogBefore = $this->texts($crawler = $anon->request('GET', '/dersler'), 'footer a');
+        $crawler = $anon->request('GET', '/dersler');
         $this->assertClientSuccessful($anon);
-        self::assertNotContains('Hakkımızda', $catalogBefore);
-        self::assertNotContains('Yardım', $catalogBefore);
+        self::assertSame(0, $crawler->filter('[data-testid="footer-about-link"]')->count());
+        self::assertSame(0, $crawler->filter('[data-testid="footer-help-link"]')->count());
+        self::assertNotContains('Hakkımızda', $this->texts($crawler, 'footer a'));
+        self::assertNotContains('Yardım', $this->texts($crawler, 'footer a'));
 
         // Step 2: SuperAdmin publishes two pages, assigns About via Menu/Footer, Help via Contact.
         $about = $this->createPage($sa, 'Sentetik Hakkımızda', 'sentetik-hakkimizda', true);
@@ -135,9 +137,14 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
         $this->assertClientSuccessful($anon);
         $this->assertClientSelectorTextContains($anon, 'h1', 'Sentetik Yardım Sayfası');
 
-        $catalogAfter = $this->texts($anon->request('GET', '/dersler'), 'footer a');
+        // Catalog/blog shells have no Yakında slots; explore #253 placement may still appear there.
+        $crawler = $anon->request('GET', '/dersler');
         $this->assertClientSuccessful($anon);
-        self::assertSame($catalogBefore, $catalogAfter);
+        self::assertSame(0, $crawler->filter('[data-testid="footer-about-link"]')->count());
+        self::assertSame(0, $crawler->filter('[data-testid="footer-help-link"]')->count());
+        self::assertNotContains('Hakkımızda', $this->texts($crawler, 'footer a'));
+        self::assertNotContains('Yardım', $this->texts($crawler, 'footer a'));
+        self::assertGreaterThan(0, $crawler->filter('footer a[href="'.$aboutPath.'"]')->count());
 
         // Title change must not replace the fixed footer labels.
         $this->renamePage($sa, $about->getId(), 'Yeni Hakkımızda Başlığı');
