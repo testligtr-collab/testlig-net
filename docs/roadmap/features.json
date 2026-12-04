@@ -1121,7 +1121,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/253",
         "https://github.com/testligtr-collab/testlig-net/pull/254",
         "https://github.com/testligtr-collab/testlig-net/pull/256",
-        "https://github.com/testligtr-collab/testlig-net/pull/257"
+        "https://github.com/testligtr-collab/testlig-net/pull/257",
+        "https://github.com/testligtr-collab/testlig-net/pull/258"
       ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet. Herkese açık menü dilimi: 390/1280 px Browser kanıtı (public-nav.spec.ts) PR HEAD üzerinde yeşil olmadan kabul sayılmaz; canlı kabul main merge, deploy ve production doğrulaması ister.",
       "scope_decision": null
