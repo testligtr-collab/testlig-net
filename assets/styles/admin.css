@@ -10012,3 +10012,90 @@ body.is-admin-panel {
     border: 1px solid #d4e0ec;
 }
 
+/* İletişim ve Destek (M29-cms) */
+.is-admin-panel .admin-contact-page {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
+}
+.is-admin-panel .admin-contact-page__head-copy {
+    min-width: 0;
+    max-width: 44rem;
+}
+.is-admin-panel .admin-contact-page__head-actions,
+.is-admin-panel .admin-contact-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+.is-admin-panel .admin-contact-meta__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.85rem 1.25rem;
+    margin: 0.75rem 0 0;
+}
+.is-admin-panel .admin-contact-meta__list dt {
+    color: #516274;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+}
+.is-admin-panel .admin-contact-meta__list dd {
+    margin: 0;
+    font-weight: 600;
+    color: #16324f;
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-contact-rules__list {
+    margin: 0.75rem 0 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.4rem;
+    color: #33475e;
+}
+.is-admin-panel .admin-contact-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.85rem;
+    max-width: 46rem;
+}
+.is-admin-panel .admin-contact-field {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: #16324f;
+}
+.is-admin-panel .admin-contact-field small {
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-contact-field input,
+.is-admin-panel .admin-contact-field textarea,
+.is-admin-panel .admin-contact-field select {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid #b9c9d9;
+    border-radius: 0.55rem;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-contact-field input:focus-visible,
+.is-admin-panel .admin-contact-field textarea:focus-visible,
+.is-admin-panel .admin-contact-field select:focus-visible {
+    outline: 3px solid #0b7a6e;
+    outline-offset: 2px;
+}
+.is-admin-panel .admin-contact-preview-card {
+    border: 1px solid #d4e0ec;
+    border-radius: 0.9rem;
+    padding: 1rem;
+    background: #ffffff;
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+

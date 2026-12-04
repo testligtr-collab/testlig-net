@@ -153,6 +153,7 @@ final class AdminNavBuilder
             $items[] = $this->item('pages', 'Sayfalar', 'app_admin_pages', $currentPath, '/yonetim/bolum/sayfalar', false, 'media_page');
             $items[] = $this->item('hero_slider', 'Hero / Vitrin', 'app_admin_hero_slider', $currentPath, '/yonetim/bolum/vitrin', false, 'media_page');
             $items[] = $this->item('seo', 'SEO', 'app_admin_seo', $currentPath, '/yonetim/bolum/seo', false, 'catalog');
+            $items[] = $this->item('contact_support', 'İletişim ve Destek', 'app_admin_contact_support', $currentPath, '/yonetim/bolum/iletisim', false, 'catalog');
             foreach (AdminSectionCatalog::all() as $section) {
                 $items[] = $this->plannedItem($section['id'], $section['label'], $section['key'], $currentPath);
             }
@@ -203,7 +204,7 @@ final class AdminNavBuilder
                 ['id' => 'media', 'label' => 'Medya', 'ids' => ['storage', 'documents', 'videos']],
                 ['id' => 'interactive', 'label' => 'Etkileşimli Eğitim', 'ids' => ['simulations', 'games', 'live_lessons', 'qna', 'qna_moderation', 'qna_publications', 'guidance', 'gamification']],
                 ['id' => 'communication', 'label' => 'İletişim', 'ids' => ['messages', 'notifications', 'support']],
-                ['id' => 'site', 'label' => 'Site Yönetimi', 'ids' => ['news', 'blog', 'pages', 'home_sections', 'menu_footer', 'hero_slider', 'seo', 'traffic_ads']],
+                ['id' => 'site', 'label' => 'Site Yönetimi', 'ids' => ['news', 'blog', 'pages', 'home_sections', 'menu_footer', 'hero_slider', 'seo', 'contact_support', 'traffic_ads']],
                 ['id' => 'commerce', 'label' => 'Ticaret', 'ids' => ['packages', 'orders', 'coupons', 'payments', 'webhooks', 'reconciliations']],
                 ['id' => 'integrations', 'label' => 'Entegrasyonlar', 'ids' => ['sms', 'ai', 'identity_providers', 'mobile_api']],
                 ['id' => 'system', 'label' => 'Sistem', 'ids' => ['system', 'audit', 'operations']],

@@ -76,7 +76,7 @@ final class AdminMenuFooterFlowTest extends WebTestCase
         // Verify shell-specific default labels are preserved untouched when no config row exists.
         $homeCrawler = $anon->request('GET', '/');
         self::assertSame(
-            ['Ana Sayfa', 'Ücretsiz Başla', 'Giriş Yap', 'Sınıflar', 'İçerik dünyası', 'Haberler', 'Blog', 'Öğretmenler', 'Kurumlar', 'Her ekranda', 'Gizlilik', 'Kullanım Koşulları', 'Çerez Politikası', 'Çocuk ve Veli Bilgilendirmesi'],
+            ['Ana Sayfa', 'Ücretsiz Başla', 'Giriş Yap', 'Sınıflar', 'İçerik dünyası', 'Haberler', 'Blog', 'Öğretmenler', 'Kurumlar', 'Her ekranda', 'Gizlilik', 'Kullanım Koşulları', 'Çerez Politikası', 'Çocuk ve Veli Bilgilendirmesi', 'İletişim'],
             $this->texts($homeCrawler, 'footer a'),
         );
         $catalogCrawler = $anon->request('GET', '/dersler');
