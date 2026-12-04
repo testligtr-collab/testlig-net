@@ -186,16 +186,7 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
         $anon->request('GET', $aboutPath);
         $this->assertClientStatus($anon, 404);
 
-        // Saving unpublished About as new target is rejected; clearing succeeds without touching Help/email.
-        $saClient->request('GET', '/yonetim/bolum/menu-footer');
-        $version = $this->currentVersion($saClient);
-        $badPayload = $this->catalogPayload();
-        $badPayload['about_page_id'] = $aboutId;
-        $badPayload['groups'][MenuFooterCatalog::GROUP_FOOTER_EXPLORE][] = $aboutKey;
-        $badPayload['groups'][MenuFooterCatalog::GROUP_HEADER][] = $aboutKey;
-        $this->submitMenuFooterForm($saClient, $version, $badPayload);
-        $this->assertClientStatus($saClient, 422);
-
+        // Clear while unpublished (assignment may linger until cleared); Help/email stay intact.
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
         $version = $this->currentVersion($saClient);
         $clearPayload = $this->catalogPayload();
@@ -204,6 +195,16 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
         $clearPayload['groups'][MenuFooterCatalog::GROUP_HEADER][] = $aboutKey;
         $this->submitMenuFooterForm($saClient, $version, $clearPayload);
         $this->assertClientStatus($saClient, 303);
+
+        // Unpublished page must not be accepted as a new Hakkımızda target.
+        $saClient->request('GET', '/yonetim/bolum/menu-footer');
+        $version = $this->currentVersion($saClient);
+        $badPayload = $this->catalogPayload();
+        $badPayload['about_page_id'] = $aboutId;
+        $badPayload['groups'][MenuFooterCatalog::GROUP_FOOTER_EXPLORE][] = $aboutKey;
+        $badPayload['groups'][MenuFooterCatalog::GROUP_HEADER][] = $aboutKey;
+        $this->submitMenuFooterForm($saClient, $version, $badPayload);
+        $this->assertClientStatus($saClient, 422);
 
         $crawler = $anon->request('GET', '/');
         $this->assertClientSuccessful($anon);
