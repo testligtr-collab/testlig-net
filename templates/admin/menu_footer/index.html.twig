@@ -121,7 +121,7 @@
                             <option value="">Hakkımızda bağlantısı yok (Hazırlanıyor)</option>
                             {% set about_id = resolved.aboutPageId %}
                             {% for option in page_options %}
-                                <option value="{{ option.id }}"{% if option.id == about_id %} selected{% endif %}>{{ option.title }} — {{ option.path }}</option>
+                                <option value="{{ option.id }}"{% if option.id == about_id %} selected{% endif %}>{{ option.title }}</option>
                             {% endfor %}
                             {% if about_id is not empty and not about_in_published_list %}
                                 <option value="{{ about_id }}" selected>

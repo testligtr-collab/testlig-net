@@ -227,7 +227,7 @@ final class MenuFooterLayoutResolver
                 }
             }
 
-            /** @var list<array{catalogBefore: int, pageId: \Symfony\Component\Uid\Uuid, visible: bool}> $pageInsertions */
+            /** @var list<array{catalogBefore: int, pageId: Uuid, visible: bool}> $pageInsertions */
             $pageInsertions = [];
             if (MenuFooterCatalog::supportsPageItems($groupDef->key)) {
                 $catalogSeenCount = 0;

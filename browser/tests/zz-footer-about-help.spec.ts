@@ -1,6 +1,30 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { assertLayout, installVideoAbort, login, manifest, shot } from './support';
 
+async function assertNoHorizontalOverflow(page: Page, rootSelector: string): Promise<void> {
+  const metrics = await page.evaluate((sel) => {
+    const root = document.querySelector(sel);
+    const view = document.documentElement.clientWidth;
+    const wrappedIssues = Array.from(document.querySelectorAll(
+      '.admin-menu-footer-row__title, .admin-menu-footer-group__legend, .admin-menu-footer-group__desc, footer a',
+    ))
+      .filter((node) => node instanceof HTMLElement && node.scrollWidth > node.clientWidth + 1)
+      .map((node) => node.textContent?.slice(0, 40) ?? '');
+
+    return {
+      ok: root instanceof HTMLElement,
+      docOverflow: document.documentElement.scrollWidth - view,
+      rootOverflow: root instanceof HTMLElement ? root.scrollWidth - view : -1,
+      wrappedIssues,
+    };
+  }, rootSelector);
+
+  expect(metrics.ok, `${rootSelector} missing`).toBe(true);
+  expect(metrics.docOverflow, `${rootSelector} document scrollWidth`).toBeLessThanOrEqual(1);
+  expect(metrics.rootOverflow, `${rootSelector} root scrollWidth`).toBeLessThanOrEqual(1);
+  expect(metrics.wrappedIssues, `${rootSelector} wrapped text overflow`).toEqual([]);
+}
+
 const VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
   { name: '1280', width: 1280, height: 900 },
@@ -174,11 +198,13 @@ test('M29-cms footer Hakkımızda/Yardım: empty -> assign -> visitor -> unpubli
     const aboutValue = await aboutOption.first().getAttribute('value');
     expect(aboutValue).toBeTruthy();
     await saPage.getByTestId('menu-footer-about-page').selectOption(String(aboutValue));
-    await assertLayout(saPage);
+    await assertNoHorizontalOverflow(saPage, '.admin-menu-footer-page');
     await shot(saPage, info, 'superadmin', 'menu-footer-about-selected', '1280');
 
     await saPage.setViewportSize({ width: 390, height: 844 });
-    await assertLayout(saPage);
+    await saPage.goto('/yonetim/bolum/menu-footer');
+    await saPage.getByTestId('menu-footer-about-page').selectOption(String(aboutValue));
+    await assertNoHorizontalOverflow(saPage, '.admin-menu-footer-page');
     await shot(saPage, info, 'superadmin', 'menu-footer-about-390', '390');
     await saPage.setViewportSize({ width: 1280, height: 900 });
     await expect(saPage.getByTestId('menu-footer-about-page')).toHaveValue(String(aboutValue));
