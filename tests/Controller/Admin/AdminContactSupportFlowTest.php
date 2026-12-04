@@ -129,7 +129,7 @@ final class AdminContactSupportFlowTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="contact-settings-state"]', 'Kayıt yok');
         self::assertSelectorTextSame('[data-testid="contact-version"]', '0');
         self::assertSame('', (string) $saOneCrawler->filter('[data-testid="contact-support-email"]')->attr('value'));
-        self::assertSelectorExists(sprintf('select[data-testid="contact-help-page"] option[value="%s"]', $helpPageId));
+        self::assertSelectorExists(\sprintf('select[data-testid="contact-help-page"] option[value="%s"]', $helpPageId));
 
         $saOneClient->request('POST', '/yonetim/bolum/iletisim', [
             'expected_version' => '0',

@@ -285,7 +285,7 @@ final class ContactSupportSettingsManager
     }
 
     /**
-     * @param array<array-key, mixed>                                                    $previous
+     * @param array<array-key, mixed>                                                 $previous
      * @param array{support_email: string, description: string, help_page_id: string} $next
      *
      * @return list<string>
