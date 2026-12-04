@@ -69,6 +69,7 @@ final class AdminMenuFooterController extends AdminBaseController
                 (int) $expectedVersionRaw,
                 $payload['groups'] ?? null,
                 $payload['visibility'] ?? null,
+                $payload['about_page_id'] ?? null,
             );
             $this->addFlash(
                 'success',
@@ -125,15 +126,20 @@ final class AdminMenuFooterController extends AdminBaseController
         string $errorTone = 'error',
     ): Response {
         $pageOptions = [];
+        $aboutInPublishedList = false;
         if (null !== $this->pages) {
             foreach ($this->pages->findPublishedPickerList() as $page) {
+                $id = $page->getId()->toRfc4122();
                 $pageOptions[] = [
                     'key' => MenuFooterCatalog::pageKey($page->getId()),
-                    'id' => $page->getId()->toRfc4122(),
+                    'id' => $id,
                     'title' => $page->getTitle(),
                     'slug' => $page->getSlug(),
                     'path' => '/sayfalar/'.$page->getSlug(),
                 ];
+                if ($id === $resolved->aboutPageId) {
+                    $aboutInPublishedList = true;
+                }
             }
         }
 
@@ -142,6 +148,7 @@ final class AdminMenuFooterController extends AdminBaseController
             'fixed_chrome_areas' => MenuFooterCatalog::fixedChromeAreas(),
             'default_entries' => MenuFooterCatalog::defaultEntries(),
             'page_options' => $pageOptions,
+            'about_in_published_list' => $aboutInPublishedList,
             'error_message' => $errorMessage,
             'error_tone' => $errorTone,
             'csrf_save_id' => self::CSRF_SAVE_ID,

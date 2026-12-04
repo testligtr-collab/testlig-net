@@ -33,7 +33,9 @@ class MenuFooterLayout
     private string $layoutKey;
 
     /**
-     * @var array<string, list<array{key: string, visible: bool}>>
+     * Group entries plus optional about_page_id (bare SitePage UUID string).
+     *
+     * @var array<string, list<array{key: string, visible: bool}>|string>
      */
     #[ORM\Column(name: 'layout_config', type: Types::JSON)]
     private array $layoutConfig;
@@ -52,7 +54,7 @@ class MenuFooterLayout
     private \DateTimeImmutable $updatedAt;
 
     /**
-     * @param array<string, list<array{key: string, visible: bool}>> $layoutConfig
+     * @param array<string, list<array{key: string, visible: bool}>|string> $layoutConfig
      */
     private function __construct(
         array $layoutConfig,
@@ -70,7 +72,7 @@ class MenuFooterLayout
     }
 
     /**
-     * @param array<string, list<array{key: string, visible: bool}>> $layoutConfig
+     * @param array<string, list<array{key: string, visible: bool}>|string> $layoutConfig
      */
     public static function createDefault(array $layoutConfig, User $actor, \DateTimeImmutable $now): self
     {
@@ -88,7 +90,7 @@ class MenuFooterLayout
     }
 
     /**
-     * @return array<string, list<array{key: string, visible: bool}>>
+     * @return array<string, list<array{key: string, visible: bool}>|string>
      */
     public function getLayoutConfig(): array
     {

@@ -263,6 +263,7 @@ final class SecurityAuditMetadataSanitizer
         'footer_guidance_order',
         'hidden_item_keys',
         'visible_item_count',
+        'about_page_id',
         // M29-cms Site pages (identifiers / status / version only; never page title/summary/body or actor email).
         'site_page_id',
         // M29-cms Hero slider (code-registered image/target keys / counts / version only; never slide title/lead text).

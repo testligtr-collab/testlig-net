@@ -4,18 +4,21 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
+use App\Service\Contact\ContactSupportResolver;
 use App\Service\Navigation\MenuFooterLayoutResolver;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
 /**
- * Exposes resolved, shell-aware footer column links to the shared public footer templates.
+ * Exposes resolved, shell-aware footer column links and homepage Yakında slots
+ * (Hakkımızda from menu/footer layout, Yardım from contact/support settings).
  */
 final class PublicFooterExtension extends AbstractExtension
 {
     public function __construct(
         private readonly MenuFooterLayoutResolver $layoutResolver,
+        private readonly ContactSupportResolver $contactSupport,
         private readonly RequestStack $requests,
     ) {
     }
@@ -25,6 +28,7 @@ final class PublicFooterExtension extends AbstractExtension
         return [
             new TwigFunction('public_footer_columns', $this->columnsForShell(...)),
             new TwigFunction('public_footer_in_page_homepage', $this->isHomepageRoute(...)),
+            new TwigFunction('public_footer_yakinda', $this->yakindaSlots(...)),
         ];
     }
 
@@ -41,5 +45,21 @@ final class PublicFooterExtension extends AbstractExtension
         $route = $this->requests->getMainRequest()?->attributes->get('_route');
 
         return 'app_home' === $route || 'app_ui_preview_homepage_new' === $route;
+    }
+
+    /**
+     * Homepage Yakında column: About from menu/footer layout, Help from #257 contact settings.
+     *
+     * @return array{about_url: string|null, help_url: string|null}
+     */
+    public function yakindaSlots(): array
+    {
+        $layout = $this->layoutResolver->resolve();
+        $contact = $this->contactSupport->resolve();
+
+        return [
+            'about_url' => $layout->hasAboutLink() ? $layout->aboutPageUrl : null,
+            'help_url' => $contact->hasHelpLink() ? $contact->helpPageUrl : null,
+        ];
     }
 }

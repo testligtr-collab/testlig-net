@@ -27,6 +27,13 @@ final class MenuFooterCatalog
      */
     public const PAGE_KEY_PREFIX = 'page:';
 
+    /**
+     * Optional homepage Yakında "Hakkımızda" target stored beside group lists in layout_config.
+     * Value is a bare SitePage UUID string (not a page: key). Empty/absent means the
+     * Hazırlanıyor placeholder. No Doctrine migration is required for this JSON field.
+     */
+    public const ABOUT_PAGE_ID_KEY = 'about_page_id';
+
     public const SHELL_HOMEPAGE = 'homepage';
     public const SHELL_PUBLIC = 'public';
     public const SHELL_CATALOG = 'catalog';
@@ -520,7 +527,7 @@ final class MenuFooterCatalog
             ],
             [
                 'label' => 'Ana sayfa “Yakında” durumları ve kabuk uyumu',
-                'detail' => 'Ana sayfa alt bilgisindeki “Hakkımızda · Hazırlanıyor” ve “Yardım · Hazırlanıyor” bilgilendirmeleri bağlantı olmadan sabit kalır; “İletişim” herkese açık /iletisim rotasına bağlanır. Özel ayar yokken diğer kabuk varsayılan farkları korunur.',
+                'detail' => 'Ana sayfa “Yakında” sütununda “İletişim” herkese açık /iletisim rotasına gider. “Hakkımızda” bu ekrandan yayımlanmış bir CMS sayfasına bağlanabilir; bağlanmamışken “Hakkımızda · Hazırlanıyor” kalır. “Yardım” hedefi İletişim ve Destek ekranındaki yardım sayfasından okunur; bağlanmamışken “Yardım · Hazırlanıyor” kalır. Diğer kabuklarda Yakında sütunu yoktur.',
             ],
         ];
     }

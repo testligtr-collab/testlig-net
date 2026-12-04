@@ -47,12 +47,21 @@
             <h2>Yasal</h2>
             {% include 'legal/_links.html.twig' %}
         </div>
+        {% set yakinda = public_footer_yakinda() %}
         <div>
             <h2>Yakında</h2>
             <ul>
-                <li><span class="hp-status hp-status--inline" role="status">Hakkımızda · Hazırlanıyor</span></li>
+                {% if yakinda.about_url %}
+                    <li><a href="{{ yakinda.about_url }}" data-testid="footer-about-link">Hakkımızda</a></li>
+                {% else %}
+                    <li><span class="hp-status hp-status--inline" role="status" data-testid="footer-about-placeholder">Hakkımızda · Hazırlanıyor</span></li>
+                {% endif %}
                 <li><a href="{{ path('app_contact') }}" data-testid="footer-contact-link">İletişim</a></li>
-                <li><span class="hp-status hp-status--inline" role="status">Yardım · Hazırlanıyor</span></li>
+                {% if yakinda.help_url %}
+                    <li><a href="{{ yakinda.help_url }}" data-testid="footer-help-link">Yardım</a></li>
+                {% else %}
+                    <li><span class="hp-status hp-status--inline" role="status" data-testid="footer-help-placeholder">Yardım · Hazırlanıyor</span></li>
+                {% endif %}
             </ul>
         </div>
     </div>
