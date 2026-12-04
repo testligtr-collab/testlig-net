@@ -1119,7 +1119,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/252",
         "https://github.com/testligtr-collab/testlig-net/pull/253",
         "https://github.com/testligtr-collab/testlig-net/pull/254",
-        "https://github.com/testligtr-collab/testlig-net/pull/256"
+        "https://github.com/testligtr-collab/testlig-net/pull/256",
+        "https://github.com/testligtr-collab/testlig-net/pull/257"
       ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet. Herkese açık menü dilimi: 390/1280 px Browser kanıtı (public-nav.spec.ts) PR HEAD üzerinde yeşil olmadan kabul sayılmaz; canlı kabul main merge, deploy ve production doğrulaması ister.",
       "scope_decision": null
@@ -1515,7 +1516,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/252",
         "https://github.com/testligtr-collab/testlig-net/pull/253",
         "https://github.com/testligtr-collab/testlig-net/pull/254",
-        "https://github.com/testligtr-collab/testlig-net/pull/255"
+        "https://github.com/testligtr-collab/testlig-net/pull/255",
+        "https://github.com/testligtr-collab/testlig-net/pull/257"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. X10 tamamlanmış sayılmaz.",
       "scope_decision": null
