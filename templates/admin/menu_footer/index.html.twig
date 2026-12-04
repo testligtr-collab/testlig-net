@@ -84,6 +84,10 @@
                 Sayfa yayından kaldırılırsa bağlantı ziyaretçilerde gizlenir ancak düzen kaydı silinmez;
                 sayfa yeniden yayımlanırsa bağlantı önceki konumunda otomatik geri gelir.
             </p>
+            <p class="admin-menu-footer-note" data-testid="menu-footer-help-source-note">
+                <strong>Yardım (Yakında):</strong> ana sayfa footer’daki Yardım hedefi bu ekrandan değil,
+                <a href="{{ path('app_admin_contact_support') }}">İletişim ve Destek</a> ekranındaki yardım sayfası seçiminden okunur.
+            </p>
 
             <form
                 method="post"
@@ -97,6 +101,40 @@
                 <input type="hidden" name="expected_version" value="{{ resolved.version }}">
 
                 <p class="sr-only" role="status" aria-live="polite" data-menu-footer-target="liveStatus"></p>
+
+                <fieldset class="admin-menu-footer-group" data-testid="menu-footer-about-slot">
+                    <legend class="admin-menu-footer-group__legend">Ana sayfa Yakında: Hakkımızda</legend>
+                    <p class="admin-menu-footer-group__desc muted">
+                        Yayımlanmış bir CMS sayfasını seçin. Etiket her zaman “Hakkımızda” kalır; adres /sayfalar/{slug} üzerinden üretilir.
+                        Seçim yokken ziyaretçi “Hakkımızda · Hazırlanıyor” görür. Aynı sayfa Keşfet/Rehberlik grubuna da eklenmişse
+                        o grupta yinelenen hedef gizlenir; üst menüdeki yerleşim etkilenmez.
+                    </p>
+                    <label class="admin-menu-footer-field" for="about-page-id">
+                        <span>Hakkımızda sayfası</span>
+                        <select
+                            id="about-page-id"
+                            name="about_page_id"
+                            class="admin-menu-footer-select"
+                            data-testid="menu-footer-about-page"
+                            data-menu-footer-target="aboutPicker"
+                        >
+                            <option value="">Hakkımızda bağlantısı yok (Hazırlanıyor)</option>
+                            {% set about_id = resolved.aboutPageId %}
+                            {% for option in page_options %}
+                                <option value="{{ option.id }}"{% if option.id == about_id %} selected{% endif %}>{{ option.title }}</option>
+                            {% endfor %}
+                            {% if about_id is not empty and not about_in_published_list %}
+                                <option value="{{ about_id }}" selected>
+                                    {% if resolved.aboutPageMissing %}
+                                        Kayıt bulunamadı — kaydetmeden önce temizleyin
+                                    {% else %}
+                                        Yayında değil — kaydetmeden önce temizleyin veya yeniden yayımlayın
+                                    {% endif %}
+                                </option>
+                            {% endif %}
+                        </select>
+                    </label>
+                </fieldset>
 
                 {% for group in resolved.groupList() %}
                     {% set group_def = group.definition %}

@@ -17,6 +17,7 @@ use App\Navigation\ResolvedMenuFooterLayout;
 use App\Repository\MenuFooterLayoutRepository;
 use App\Repository\SitePageRepository;
 use App\Service\Homepage\HomepageSectionLayoutResolver;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * Resolves the active visitor menu and footer layout from persisted config or code defaults.
@@ -114,6 +115,9 @@ final class MenuFooterLayoutResolver
         $canonicalComparable = [];
 
         foreach ($storedConfig as $groupKey => $groupEntries) {
+            if (MenuFooterCatalog::ABOUT_PAGE_ID_KEY === $groupKey) {
+                continue;
+            }
             if (!\is_string($groupKey) || !isset($groupsByKey[$groupKey])) {
                 $ignoredStoredKeys[] = (string) $groupKey;
                 continue;
@@ -123,7 +127,8 @@ final class MenuFooterLayoutResolver
             }
         }
 
-        $pagesById = $this->loadStoredPages($storedConfig);
+        $aboutPageId = $this->sanitizeAboutPageId($storedConfig[MenuFooterCatalog::ABOUT_PAGE_ID_KEY] ?? null);
+        $pagesById = $this->loadStoredPages($storedConfig, $aboutPageId);
 
         foreach ($groupsCatalog as $groupDef) {
             $groupItems = $itemsByGroup[$groupDef->key] ?? [];
@@ -222,7 +227,7 @@ final class MenuFooterLayoutResolver
                 }
             }
 
-            /** @var list<array{catalogBefore: int, pageId: \Symfony\Component\Uid\Uuid, visible: bool}> $pageInsertions */
+            /** @var list<array{catalogBefore: int, pageId: Uuid, visible: bool}> $pageInsertions */
             $pageInsertions = [];
             if (MenuFooterCatalog::supportsPageItems($groupDef->key)) {
                 $catalogSeenCount = 0;
@@ -334,16 +339,51 @@ final class MenuFooterLayoutResolver
             $canonicalComparable[$groupDef->key] = $comparableGroup;
         }
 
+        $aboutPageUrl = null;
+        $aboutPublished = false;
+        $aboutMissing = false;
+        if ('' !== $aboutPageId) {
+            $aboutPage = $pagesById[$aboutPageId] ?? null;
+            if (!$aboutPage instanceof SitePage) {
+                $aboutMissing = true;
+            } elseif (SitePageStatus::Published === $aboutPage->getStatus()) {
+                $aboutPublished = true;
+                $aboutPageUrl = '/sayfalar/'.$aboutPage->getSlug();
+            }
+        }
+
         return new ResolvedMenuFooterLayout(
             groups: $resolvedGroups,
             version: $version,
             hasSavedRecord: $hasSavedRecord,
-            matchesDefaults: $canonicalComparable === $catalogDefaults,
+            matchesDefaults: $canonicalComparable === $catalogDefaults && '' === $aboutPageId,
             updatedAt: $updatedAt,
             ignoredStoredKeys: array_values(array_unique($ignoredStoredKeys)),
             completedMissingKeys: array_values(array_unique($completedMissingKeys)),
             suppressedAnchorKeys: array_values(array_unique($suppressedAnchorKeys)),
+            aboutPageId: $aboutPageId,
+            aboutPageUrl: $aboutPageUrl,
+            aboutPagePublished: $aboutPublished,
+            aboutPageMissing: $aboutMissing,
         );
+    }
+
+    private function sanitizeAboutPageId(mixed $value): string
+    {
+        if (!\is_string($value)) {
+            return '';
+        }
+
+        $value = trim($value);
+        if ('' === $value) {
+            return '';
+        }
+
+        try {
+            return Uuid::fromString($value)->toRfc4122();
+        } catch (\InvalidArgumentException) {
+            return '';
+        }
     }
 
     /**
@@ -355,14 +395,17 @@ final class MenuFooterLayoutResolver
      *
      * @return array<string, SitePage>
      */
-    private function loadStoredPages(array $storedConfig): array
+    private function loadStoredPages(array $storedConfig, string $aboutPageId = ''): array
     {
         if (null === $this->pages) {
             return [];
         }
 
         $ids = [];
-        foreach ($storedConfig as $groupEntries) {
+        foreach ($storedConfig as $groupKey => $groupEntries) {
+            if (MenuFooterCatalog::ABOUT_PAGE_ID_KEY === $groupKey) {
+                continue;
+            }
             if (!\is_array($groupEntries)) {
                 continue;
             }
@@ -378,6 +421,14 @@ final class MenuFooterLayoutResolver
                 if (null !== $pageId) {
                     $ids[$pageId->toRfc4122()] = $pageId;
                 }
+            }
+        }
+
+        if ('' !== $aboutPageId) {
+            try {
+                $aboutId = Uuid::fromString($aboutPageId);
+                $ids[$aboutId->toRfc4122()] = $aboutId;
+            } catch (\InvalidArgumentException) {
             }
         }
 

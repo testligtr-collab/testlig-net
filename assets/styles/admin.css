@@ -8898,6 +8898,24 @@ body.is-admin-panel {
     display: grid;
     gap: 1.25rem;
     margin-top: 0.85rem;
+    min-width: 0;
+    max-width: 100%;
+}
+.is-admin-panel .admin-menu-footer-field {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+    max-width: 100%;
+}
+.is-admin-panel .admin-menu-footer-field > span {
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-menu-footer-field .admin-menu-footer-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 .is-admin-panel .admin-menu-footer-group {
     margin: 0;
@@ -8909,6 +8927,7 @@ body.is-admin-panel {
     gap: 0.65rem;
     min-width: 0;
     max-width: 100%;
+    overflow-x: clip;
 }
 .is-admin-panel .admin-menu-footer-group__legend {
     padding: 0 0.45rem;

@@ -15,6 +15,7 @@ export default class extends Controller {
         'liveStatus',
         'pagePicker',
         'pageRowTemplate',
+        'aboutPicker',
     ];
 
     static values = {
@@ -220,6 +221,10 @@ export default class extends Controller {
     resetToDefault() {
         if (!this.hasDefaultsValue || typeof this.defaultsValue !== 'object') {
             return;
+        }
+
+        if (this.hasAboutPickerTarget) {
+            this.aboutPickerTarget.value = '';
         }
 
         this.listTargets.forEach((list) => {

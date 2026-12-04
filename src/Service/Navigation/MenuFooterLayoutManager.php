@@ -52,14 +52,17 @@ final class MenuFooterLayoutManager
         int $expectedVersion,
         mixed $groupsInput,
         mixed $visibilityInput,
+        mixed $aboutPageIdInput = null,
     ): MenuFooterSaveResult {
         if ($expectedVersion < 0) {
             throw MenuFooterLayoutException::invalid('Form sürüm bilgisi geçersiz; sayfayı yenileyip tekrar deneyin.');
         }
 
-        $normalized = $this->validateAndNormalize($groupsInput, $visibilityInput);
+        $normalizedGroups = $this->validateAndNormalize($groupsInput, $visibilityInput);
+        $aboutPageId = $this->normalizeAboutPageId($aboutPageIdInput);
+        $configToStore = $this->mergeAboutIntoConfig($normalizedGroups, $aboutPageId);
 
-        return $this->transactional(function () use ($actorId, $expectedVersion, $normalized): MenuFooterSaveResult {
+        return $this->transactional(function () use ($actorId, $expectedVersion, $normalizedGroups, $aboutPageId, $configToStore): MenuFooterSaveResult {
             $freshActor = $this->freshUsers->findFreshLockedUser($actorId, LockMode::PESSIMISTIC_READ);
             if (!$freshActor instanceof User || !$this->adminAuthorization->canViewPlannedAdminSections($freshActor)) {
                 throw MenuFooterLayoutException::unauthorized();
@@ -73,25 +76,26 @@ final class MenuFooterLayoutManager
                     throw MenuFooterLayoutException::conflict();
                 }
 
-                $this->assertNewPagesPublished($normalized, []);
+                $this->assertNewPagesPublished($normalizedGroups, []);
+                $this->assertAboutPagePublishable($aboutPageId);
 
-                if ($normalized === MenuFooterCatalog::defaultEntries()) {
-                    $resolved = $this->resolver->resolveStored($normalized, 0, false, null);
+                if ($normalizedGroups === MenuFooterCatalog::defaultEntries() && '' === $aboutPageId) {
+                    $resolved = $this->resolver->resolveStored($normalizedGroups, 0, false, null);
 
                     return new MenuFooterSaveResult(false, 0, $resolved);
                 }
 
-                $layout = MenuFooterLayout::createDefault($normalized, $freshActor, $now);
+                $layout = MenuFooterLayout::createDefault($configToStore, $freshActor, $now);
                 try {
-                    $this->layouts->insertDefault($layout, $normalized, $freshActor, $now);
+                    $this->layouts->insertDefault($layout, $configToStore, $freshActor, $now);
                 } catch (UniqueConstraintViolationException) {
                     throw MenuFooterLayoutException::conflict();
                 }
 
-                $this->recordAudit($freshActor, $layout->getId(), 1, $normalized);
+                $this->recordAudit($freshActor, $layout->getId(), 1, $configToStore);
                 $this->entityManager->flush();
 
-                $resolved = $this->resolver->resolveStored($normalized, 1, true, $now);
+                $resolved = $this->resolver->resolveStored($configToStore, 1, true, $now);
 
                 return new MenuFooterSaveResult(true, 1, $resolved);
             }
@@ -118,15 +122,16 @@ final class MenuFooterLayoutManager
                 $currentNormalized[$groupKey] = $groupEntries;
             }
 
-            if ($currentNormalized === $normalized) {
+            if ($currentNormalized === $normalizedGroups && $currentResolved->aboutPageId === $aboutPageId) {
                 return new MenuFooterSaveResult(false, $existing->getVersion(), $currentResolved);
             }
 
-            $this->assertNewPagesPublished($normalized, $existing->getLayoutConfig());
+            $this->assertNewPagesPublished($normalizedGroups, $existing->getLayoutConfig());
+            $this->assertAboutPagePublishable($aboutPageId);
 
             $updated = $this->layouts->updateWithExpectedVersion(
                 $existing,
-                $normalized,
+                $configToStore,
                 $freshActor,
                 $now,
                 $expectedVersion,
@@ -136,13 +141,74 @@ final class MenuFooterLayoutManager
             }
 
             $newVersion = $expectedVersion + 1;
-            $this->recordAudit($freshActor, $existing->getId(), $newVersion, $normalized);
+            $this->recordAudit($freshActor, $existing->getId(), $newVersion, $configToStore);
             $this->entityManager->flush();
 
-            $resolved = $this->resolver->resolveStored($normalized, $newVersion, true, $now);
+            $resolved = $this->resolver->resolveStored($configToStore, $newVersion, true, $now);
 
             return new MenuFooterSaveResult(true, $newVersion, $resolved);
         });
+    }
+
+    private function normalizeAboutPageId(mixed $value): string
+    {
+        if (null === $value) {
+            $value = '';
+        }
+        if (!\is_string($value)) {
+            throw MenuFooterLayoutException::invalid('Hakkımızda sayfası seçimi geçersiz.');
+        }
+
+        $value = trim($value);
+        if ('' === $value) {
+            return '';
+        }
+
+        try {
+            return Uuid::fromString($value)->toRfc4122();
+        } catch (\InvalidArgumentException) {
+            throw MenuFooterLayoutException::invalid('Hakkımızda sayfası seçimi geçersiz; yalnız yayındaki bir CMS sayfası seçilebilir.');
+        }
+    }
+
+    /**
+     * @param array<string, list<array{key: string, visible: bool}>> $normalizedGroups
+     *
+     * @return array<string, mixed>
+     */
+    private function mergeAboutIntoConfig(array $normalizedGroups, string $aboutPageId): array
+    {
+        /** @var array<string, mixed> $config */
+        $config = $normalizedGroups;
+        if ('' !== $aboutPageId) {
+            $config[MenuFooterCatalog::ABOUT_PAGE_ID_KEY] = $aboutPageId;
+        }
+
+        return $config;
+    }
+
+    private function assertAboutPagePublishable(string $aboutPageId): void
+    {
+        if ('' === $aboutPageId) {
+            return;
+        }
+
+        if (null === $this->pages) {
+            throw MenuFooterLayoutException::invalid('Sayfa bağlantıları şu anda doğrulanamıyor; sayfayı yenileyip tekrar deneyin.');
+        }
+
+        $pageId = Uuid::fromString($aboutPageId);
+        $loaded = $this->pages->findByIdsForUpdate([$pageId]);
+        $page = $loaded[$aboutPageId] ?? null;
+        if (!$page instanceof SitePage) {
+            throw MenuFooterLayoutException::invalid('Seçilen Hakkımızda sayfası bulunamadı; sayfayı yenileyip tekrar deneyin.');
+        }
+        if (SitePageStatus::Published !== $page->getStatus()) {
+            throw MenuFooterLayoutException::invalid(\sprintf(
+                '“%s” sayfası yayında olmadığı için Hakkımızda hedefi olarak kaydedilemez. Önce sayfayı yayımlayın veya seçimi temizleyin.',
+                $page->getTitle(),
+            ));
+        }
     }
 
     /**
@@ -381,26 +447,38 @@ final class MenuFooterLayoutManager
     }
 
     /**
-     * @param array<string, list<array{key: string, visible: bool}>> $normalized
+     * @param array<string, mixed> $normalized
      */
     private function recordAudit(User $actor, Uuid $layoutId, int $version, array $normalized): void
     {
         $hiddenKeys = [];
         $visibleCount = 0;
 
-        foreach ($normalized as $entries) {
+        foreach ($normalized as $groupKey => $entries) {
+            if (MenuFooterCatalog::ABOUT_PAGE_ID_KEY === $groupKey || !\is_array($entries)) {
+                continue;
+            }
             foreach ($entries as $entry) {
-                if ($entry['visible']) {
+                if (!\is_array($entry)) {
+                    continue;
+                }
+                $visible = $entry['visible'] ?? true;
+                $key = $entry['key'] ?? null;
+                if (true === $visible) {
                     ++$visibleCount;
-                } else {
-                    $hiddenKeys[] = $entry['key'];
+                } elseif (\is_string($key)) {
+                    $hiddenKeys[] = $key;
                 }
             }
         }
 
-        $headerOrder = array_column($normalized[MenuFooterCatalog::GROUP_HEADER] ?? [], 'key');
-        $exploreOrder = array_column($normalized[MenuFooterCatalog::GROUP_FOOTER_EXPLORE] ?? [], 'key');
-        $guidanceOrder = array_column($normalized[MenuFooterCatalog::GROUP_FOOTER_GUIDANCE] ?? [], 'key');
+        $headerOrder = $this->auditOrderKeys($normalized[MenuFooterCatalog::GROUP_HEADER] ?? null);
+        $exploreOrder = $this->auditOrderKeys($normalized[MenuFooterCatalog::GROUP_FOOTER_EXPLORE] ?? null);
+        $guidanceOrder = $this->auditOrderKeys($normalized[MenuFooterCatalog::GROUP_FOOTER_GUIDANCE] ?? null);
+        $aboutPageId = $normalized[MenuFooterCatalog::ABOUT_PAGE_ID_KEY] ?? '';
+        if (!\is_string($aboutPageId)) {
+            $aboutPageId = '';
+        }
 
         $this->auditRecorder->record(new SecurityAuditContext(
             action: SecurityAuditAction::MenuFooterUpdated,
@@ -416,8 +494,32 @@ final class MenuFooterLayoutManager
                 'footer_guidance_order' => $guidanceOrder,
                 'hidden_item_keys' => $hiddenKeys,
                 'visible_item_count' => $visibleCount,
+                'about_page_id' => $aboutPageId,
             ],
         ), false);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function auditOrderKeys(mixed $entries): array
+    {
+        if (!\is_array($entries)) {
+            return [];
+        }
+
+        $keys = [];
+        foreach ($entries as $entry) {
+            if (!\is_array($entry)) {
+                continue;
+            }
+            $key = $entry['key'] ?? null;
+            if (\is_string($key)) {
+                $keys[] = $key;
+            }
+        }
+
+        return $keys;
     }
 
     /**

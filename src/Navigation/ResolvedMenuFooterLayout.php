@@ -24,7 +24,16 @@ final class ResolvedMenuFooterLayout
         public readonly array $ignoredStoredKeys,
         public readonly array $completedMissingKeys,
         public readonly array $suppressedAnchorKeys,
+        public readonly string $aboutPageId = '',
+        public readonly ?string $aboutPageUrl = null,
+        public readonly bool $aboutPagePublished = false,
+        public readonly bool $aboutPageMissing = false,
     ) {
+    }
+
+    public function hasAboutLink(): bool
+    {
+        return null !== $this->aboutPageUrl && '' !== $this->aboutPageUrl;
     }
 
     public function group(string $groupKey): MenuFooterResolvedGroup
@@ -134,13 +143,13 @@ final class ResolvedMenuFooterLayout
             ]);
             $exploreColumn = [];
             foreach ($exploreItems as $item) {
-                if ('footer_home' !== $item->itemKey() && $item->effectiveVisible && $item->appliesToShell($shell)) {
+                if ('footer_home' !== $item->itemKey() && $item->effectiveVisible && $item->appliesToShell($shell) && !$this->isAboutPageDuplicate($item)) {
                     $exploreColumn[] = $item;
                 }
             }
             $guidanceColumn = [];
             foreach ($guidanceGroup->items as $item) {
-                if ($item->effectiveVisible && $item->appliesToShell($shell)) {
+                if ($item->effectiveVisible && $item->appliesToShell($shell) && !$this->isAboutPageDuplicate($item)) {
                     $guidanceColumn[] = $item;
                 }
             }
@@ -201,6 +210,20 @@ final class ResolvedMenuFooterLayout
             'institutions' => $this->toShellLinks(MenuFooterCatalog::SHELL_PUBLIC, $guidanceItems),
             'support' => $this->toShellLinks(MenuFooterCatalog::SHELL_PUBLIC, $supportItems),
         ];
+    }
+
+    /**
+     * When the same CMS page is assigned to Yakında “Hakkımızda” and also placed as a
+     * general #253 page link in a managed footer group, the managed-group copy is hidden
+     * so the visitor sees the fixed “Hakkımızda” label once. Header placements are untouched.
+     */
+    private function isAboutPageDuplicate(MenuFooterResolvedItem $item): bool
+    {
+        if ('' === $this->aboutPageId || !$item->isPageItem() || null === $item->pageId) {
+            return false;
+        }
+
+        return $item->pageId->toRfc4122() === $this->aboutPageId;
     }
 
     /**
