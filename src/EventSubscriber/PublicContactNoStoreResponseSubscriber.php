@@ -26,7 +26,7 @@ final class PublicContactNoStoreResponseSubscriber implements EventSubscriberInt
             return;
         }
 
-        if '/iletisim' !== $event->getRequest()->getPathInfo() {
+        if ('/iletisim' !== $event->getRequest()->getPathInfo()) {
             return;
         }
 
