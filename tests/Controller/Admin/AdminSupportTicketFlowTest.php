@@ -104,11 +104,9 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         self::assertSelectorNotExists('[data-testid="admin-support-reply-form"]');
         self::assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', (string) $sa->getResponse()->getContent());
 
-        // Stale second reply (expected_version still 0 after first reply) must 409 and keep first reply.
-        /** @var \Symfony\Component\Security\Csrf\CsrfTokenManagerInterface $csrf */
-        $csrf = $sa->getContainer()->get('security.csrf.token_manager');
+        // Stale second reply: reuse the same session CSRF id; expected_version=0 must 409 and keep first reply.
         $sa->request('POST', $detailPath.'/yanitla', [
-            '_token' => $csrf->getToken('admin_support_reply')->getValue(),
+            '_token' => $token,
             'expected_version' => '0',
             'expected_status' => 'awaiting',
             'reply_body' => self::STALE_REPLY,
