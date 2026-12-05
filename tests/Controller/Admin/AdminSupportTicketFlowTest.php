@@ -80,13 +80,16 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         self::assertSame('0', $crawler->filter('input[name="expected_version"]')->attr('value'));
         self::assertSame('awaiting', $crawler->filter('input[name="expected_status"]')->attr('value'));
         $sa->request('GET', $detailPath);
-        self::assertSame(['awaiting', 0, null], $this->ticketState($ticketId));
+        self::assertSame(['awaiting', 0, null], $this->ticketState($sa, $ticketId));
 
         $staleTab = $this->browser();
         $this->submitLogin($staleTab, 'support_admin_sa@example.com');
         $staleCrawler = $staleTab->request('GET', $detailPath);
         self::assertResponseIsSuccessful();
 
+        // Re-open the form after any helper that may have rebooted kernels so CSRF/session stay attached.
+        $crawler = $sa->request('GET', $detailPath);
+        self::assertResponseIsSuccessful();
         $sa->submit($crawler->selectButton('Yanıtı kaydet')->form(['reply_body' => self::REPLY]));
         self::assertResponseStatusCodeSame(303);
         self::assertResponseRedirects($detailPath, 303);
@@ -97,13 +100,13 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         self::assertSelectorExists('[data-testid="admin-support-reply"]');
         self::assertSelectorNotExists('[data-testid="admin-support-reply-form"]');
         self::assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', (string) $sa->getResponse()->getContent());
-        self::assertSame(['answered', 1, self::REPLY], $this->ticketState($ticketId));
+        self::assertSame(['answered', 1, self::REPLY], $this->ticketState($sa, $ticketId));
 
         $staleTab->submit($staleCrawler->selectButton('Yanıtı kaydet')->form(['reply_body' => self::STALE_REPLY]));
         self::assertResponseStatusCodeSame(409);
         self::assertSelectorExists('[data-testid="admin-support-error"]');
         self::assertStringNotContainsString(self::STALE_REPLY, (string) $staleTab->getResponse()->getContent());
-        self::assertSame(['answered', 1, self::REPLY], $this->ticketState($ticketId));
+        self::assertSame(['answered', 1, self::REPLY], $this->ticketState($staleTab, $ticketId));
 
         $sa->request('GET', '/yonetim/bolum/destek?status=answered');
         self::assertSame('answered', $this->rowFor($sa->getCrawler(), $ticketId)->attr('data-status'));
@@ -186,7 +189,7 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
         $sa->request('GET', '/yonetim/bolum/destek/'.Uuid::v7()->toRfc4122());
         self::assertResponseStatusCodeSame(404);
-        self::assertSame(['awaiting', 0, null], $this->ticketState($ticketId));
+        self::assertSame(['awaiting', 0, null], $this->ticketState($sa, $ticketId));
         self::assertCount(0, $this->auditMetadata('support_ticket_replied'));
     }
 
@@ -234,7 +237,7 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         $anon->request('POST', $detailPath.'/yanitla', ['reply_body' => 'Anonim yanıt denemesi metni.']);
         self::assertResponseRedirects('/giris');
 
-        self::assertSame(['awaiting', 0, null], $this->ticketState($ticketId));
+        self::assertSame(['awaiting', 0, null], $this->ticketState($ownerClient, $ticketId));
     }
 
     public function testAdminListPaginatesNewestFirst(): void
@@ -284,17 +287,15 @@ final class AdminSupportTicketFlowTest extends WebTestCase
     /**
      * @return array{0: string, 1: int, 2: string|null}
      */
-    private function ticketState(string $ticketId): array
+    private function ticketState(KernelBrowser $client, string $ticketId): array
     {
-        self::ensureKernelShutdown();
-        self::bootKernel();
         /** @var EntityManagerInterface $em */
-        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em = $client->getContainer()->get(EntityManagerInterface::class);
+        $em->clear();
         $row = $em->getConnection()->fetchAssociative(
             'SELECT status, version, reply_body FROM support_tickets WHERE id = ?',
             [Uuid::fromString($ticketId)->toBinary()],
         );
-        self::ensureKernelShutdown();
         self::assertIsArray($row);
         $reply = $row['reply_body'];
 
