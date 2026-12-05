@@ -1028,10 +1028,12 @@
         "2026-12-05 kod: kullanıcı yalnız kendi taleplerini sayfalı görür; başka kullanıcının talep adresi 404 döner. Durumlar Yanıt bekliyor / Yanıtlandı; tek yönetici yanıtı, sohbet, ek dosya, yeniden açma ve e-posta bildirimi yok.",
         "2026-12-05 kod: /yonetim/bolum/destek yalnız SuperAdmin (AdminPermission::ADMIN_SECTION_ENTRY); durum filtresi, veritabanı sayfalaması (created_at DESC, id DESC), sahibin yalnız e-posta + hesap durumu, CSRF + expected_version + expected_status=awaiting ile PESSIMISTIC_WRITE altında tek yanıt; ikinci/eski yanıt 409 ve üzerine yazmaz; başarı 303 PRG, GET yazmaz.",
         "2026-12-05 kod: oluşturma UNIQUE(owner_id, request_token) ile idempotent; oluşturma ve yanıt hız sınırlı; özel liste/detay no-store; denetim kaydı yalnız eylem + talep kimliği + durum içerir, talep veya yanıt metni yazılmaz.",
-        "2026-12-05 test (yerelde çalıştırılmadı; PHP/vendor yok): tests/Service/Support/SupportTicketManagerTest.php, tests/Controller/SupportTicketFlowTest.php, tests/Controller/Admin/AdminSupportTicketFlowTest.php, tests/Controller/Admin/AdminSectionDirectoryTest.php ve browser/tests/zz-support-tickets.spec.ts eklendi/güncellendi. CI sonucu henüz yok; CI veya preview production kabulü değildir.",
-        "Açık: main merge, VDS deploy ve production kabulü yok. Feedback ve spam yönetimi (SpamAttemptLog karşılığı) bu dilimde yapılmadı."
+        "2026-12-05 test/CI HEAD 2795e6f8304bdd9c9db675a037a1cc1bec420a5f: Quality & tests + Browser acceptance + Roadmap coverage yeşil (CI run https://github.com/testligtr-collab/testlig-net/actions/runs/47558957869 , Roadmap https://github.com/testligtr-collab/testlig-net/actions/runs/47558957908 ). Playwright artifact browser-screenshots id 15949382734; zz-support-tickets 390/1280. CI veya preview production kabulü değildir.",
+        "Açık (bu kayıt güncellemesinde): main merge, VDS deploy ve production kabulü henüz yok; merge sonrası ayrı kanıt yazılacak. Feedback ve spam yönetimi (SpamAttemptLog karşılığı) bu dilimde yapılmadı."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/259"
+      ],
       "acceptance": "V2 destek talebi zinciri: aktif/doğrulanmış kullanıcı talep açar ve yalnız kendi talebini görür; başka kullanıcı 404; SuperAdmin kuyruğu filtreli/sayfalı listeler ve tek yanıtı kilit + sürüm kontrolüyle kaydeder; ikinci yanıt 409; denetimde metin yok. PHPUnit + Playwright CI yeşil, ekran görüntüleri 390/1280, ardından ayrı main merge, deploy ve production kabul kanıtı gerekir. Feedback ve spam yönetimi ayrı dilim olarak açık kalır.",
       "scope_decision": null
     },
