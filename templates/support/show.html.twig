@@ -1,0 +1,32 @@
+{% extends 'support/layout.html.twig' %}
+
+{% block title %}Destek talebi — Testlig{% endblock %}
+
+{% block support_content %}
+    <p class="eyebrow"><a href="{{ path('app_support_index') }}">← Destek taleplerim</a></p>
+
+    <header class="support-page__head">
+        <h1 class="support-page__title" data-testid="support-subject">{{ ticket.subject }}</h1>
+        <p class="support-page__meta">
+            <span class="support-status support-status--{{ ticket.status.value }}" data-testid="support-status">{{ ticket.status.label() }}</span>
+            <span class="muted">Gönderim: {{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }} (Europe/Istanbul)</span>
+        </p>
+    </header>
+
+    <section class="support-block" aria-labelledby="support-body-heading">
+        <h2 id="support-body-heading">Mesajın</h2>
+        <div class="support-readonly" data-testid="support-body">{{ ticket.body|nl2br }}</div>
+    </section>
+
+    <section class="support-block" aria-labelledby="support-reply-heading">
+        <h2 id="support-reply-heading">Destek yanıtı</h2>
+        {% if ticket.replyBody is not null %}
+            <div class="support-readonly" data-testid="support-reply">{{ ticket.replyBody|nl2br }}</div>
+            {% if ticket.repliedAt %}
+                <p class="muted">Yanıtlandı: {{ ticket.repliedAt|date('d.m.Y H:i', 'Europe/Istanbul') }} (Europe/Istanbul)</p>
+            {% endif %}
+        {% else %}
+            <p class="muted" role="status" data-testid="support-reply-empty">Talebin henüz yanıtlanmadı. Yanıt geldiğinde burada görünecek.</p>
+        {% endif %}
+    </section>
+{% endblock %}

@@ -10118,3 +10118,81 @@ body.is-admin-panel {
     overflow-wrap: anywhere;
 }
 
+/* Destek talepleri (M26-support) */
+.is-admin-panel .admin-support-page,
+.is-admin-panel .admin-support-detail-page {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
+}
+.is-admin-panel .admin-support-page__head-copy {
+    min-width: 0;
+    max-width: 44rem;
+}
+.is-admin-panel .admin-support-page__head-actions,
+.is-admin-panel .admin-support-reply-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+.is-admin-panel .admin-support-page__subject,
+.is-admin-panel .admin-support-page__wrap {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.is-admin-panel .admin-support-readonly {
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+    margin-bottom: 0.6rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #d7e3ef;
+    border-radius: 0.65rem;
+    background: #f8fbff;
+}
+.is-admin-panel .admin-support-dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.85rem 1.25rem;
+    margin: 0.75rem 0 0;
+}
+.is-admin-panel .admin-support-dl dt {
+    color: #516274;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+}
+.is-admin-panel .admin-support-dl dd {
+    margin: 0;
+    font-weight: 600;
+    color: #16324f;
+    min-width: 0;
+}
+.is-admin-panel .admin-support-reply-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 46rem;
+}
+.is-admin-panel .admin-support-reply-form__field {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: #16324f;
+}
+.is-admin-panel .admin-support-reply-form__field p {
+    font-weight: 400;
+    margin: 0;
+}
+.is-admin-panel .admin-support-reply-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #c2d2e2;
+    border-radius: 0.5rem;
+    font: inherit;
+}
+.is-admin-panel .admin-support-reply-form textarea:focus-visible {
+    outline: 3px solid #0b7a6e;
+    outline-offset: 2px;
+}
+

@@ -34,5 +34,10 @@
             </p>
         {% endif %}
     {% endif %}
+
+    <p class="contact-page__ticket">
+        <span class="muted">Hesabınla giriş yaparak yazılı talep oluşturabilir ve yanıtını takip edebilirsin:</span>
+        <a href="{{ path('app_support_new') }}" data-testid="contact-support-ticket-link">Destek Talebi</a>
+    </p>
 </article>
 {% endblock %}

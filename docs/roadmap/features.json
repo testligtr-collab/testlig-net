@@ -1019,14 +1019,20 @@
       "id": "M26-support",
       "module": "M26",
       "title": "İletişim/destek/feedback ve spam yönetimi",
-      "status": "planned",
-      "source": "V1: SupportMessage / SupportAdmin / SpamAttemptLog",
+      "status": "partial",
+      "source": "V1: SupportMessage / SupportAdmin / SpamAttemptLog; V2 destek talebi zinciri: src/Entity/SupportTicket.php, src/Service/Support/SupportTicketManager.php, src/Controller/SupportTicketController.php, src/Controller/Admin/AdminSupportTicketController.php, migrations/Version20261204210000.php",
       "depends_on": [],
       "evidence": [
-        "V1: SupportMessage / SupportAdmin / SpamAttemptLog"
+        "V1: SupportMessage / SupportAdmin / SpamAttemptLog",
+        "2026-12-05 kod (feature/m26-support-tickets, commit/PR yok): giriş yapmış aktif ve doğrulanmış kullanıcı /destek/yeni üzerinden yalnız konu + mesajla talep açar; form parola/ödeme/özel bilgi uyarısı gösterir; anonim kullanıcı /giris'e gider ve giriş sonrası firewall hedef yoluyla /destek/yeni'ye döner. Askıdaki veya doğrulanmamış hesap 403 alır.",
+        "2026-12-05 kod: kullanıcı yalnız kendi taleplerini sayfalı görür; başka kullanıcının talep adresi 404 döner. Durumlar Yanıt bekliyor / Yanıtlandı; tek yönetici yanıtı, sohbet, ek dosya, yeniden açma ve e-posta bildirimi yok.",
+        "2026-12-05 kod: /yonetim/bolum/destek yalnız SuperAdmin (AdminPermission::ADMIN_SECTION_ENTRY); durum filtresi, veritabanı sayfalaması (created_at DESC, id DESC), sahibin yalnız e-posta + hesap durumu, CSRF + expected_version + expected_status=awaiting ile PESSIMISTIC_WRITE altında tek yanıt; ikinci/eski yanıt 409 ve üzerine yazmaz; başarı 303 PRG, GET yazmaz.",
+        "2026-12-05 kod: oluşturma UNIQUE(owner_id, request_token) ile idempotent; oluşturma ve yanıt hız sınırlı; özel liste/detay no-store; denetim kaydı yalnız eylem + talep kimliği + durum içerir, talep veya yanıt metni yazılmaz.",
+        "2026-12-05 test (yerelde çalıştırılmadı; PHP/vendor yok): tests/Service/Support/SupportTicketManagerTest.php, tests/Controller/SupportTicketFlowTest.php, tests/Controller/Admin/AdminSupportTicketFlowTest.php, tests/Controller/Admin/AdminSectionDirectoryTest.php ve browser/tests/zz-support-tickets.spec.ts eklendi/güncellendi. CI sonucu henüz yok; CI veya preview production kabulü değildir.",
+        "Açık: main merge, VDS deploy ve production kabulü yok. Feedback ve spam yönetimi (SpamAttemptLog karşılığı) bu dilimde yapılmadı."
       ],
       "pr_links": [],
-      "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
+      "acceptance": "V2 destek talebi zinciri: aktif/doğrulanmış kullanıcı talep açar ve yalnız kendi talebini görür; başka kullanıcı 404; SuperAdmin kuyruğu filtreli/sayfalı listeler ve tek yanıtı kilit + sürüm kontrolüyle kaydeder; ikinci yanıt 409; denetimde metin yok. PHPUnit + Playwright CI yeşil, ekran görüntüleri 390/1280, ardından ayrı main merge, deploy ve production kabul kanıtı gerekir. Feedback ve spam yönetimi ayrı dilim olarak açık kalır.",
       "scope_decision": null
     },
     {
@@ -1456,7 +1462,8 @@
         "2026-12-02: Site Yönetimi → Menü ve footer ekranına yayımlanmış CMS sayfalarını üst menüye ve alt bilgi gruplarına bağlama eklendi (Sayfalar ↔ Menü/Footer bağlantısı). Mevcut ADMIN_SECTION_ENTRY kapısı, tek kaydetme POST'u, sürüm çakışması ve varsayılana dönme korundu; normal Admin ekranı açamaz (403), anonim 302 alır. Kanıt: AdminMenuFooterPageLinksFlowTest, browser/tests/z-pages-menu-footer.spec.ts. Diğer planlı Site Yönetimi girişleri (SEO, Trafik ve reklam) ve diğer gruplardaki planlı girişler açık kaldığından X10 partial kalır.",
         "2026-12-03: Site Yönetimi → Hero / Vitrin menü girişi AdminNavBuilder altında çalışan Süper Yönetici ekranına (/yonetim/bolum/vitrin ve salt okunur GET /yonetim/bolum/vitrin/gorunum) alındı; kayıt silme (varsayılana dönme) ayrı CSRF korumalı POST /yonetim/bolum/vitrin/sifirla ile yapılır. Mevcut ADMIN_SECTION_ENTRY kapısı korundu; normal Admin, Moderator, Teacher, Student menüde görmez ve 403, anonim 302 alır. Kanıt: AdminSectionDirectoryTest, AdminHeroSliderFlowTest, browser/tests/zz-hero-slider.spec.ts. Diğer planlı Site Yönetimi girişleri (SEO, Trafik ve reklam) ve diğer gruplardaki planlı girişler açık kaldığından X10 partial kalır.",
         "2026-12-03: Site Yönetimi → SEO menü girişi AdminNavBuilder altında çalışan Süper Yönetici ekranına (/yonetim/bolum/seo; sıfırlama ayrı CSRF korumalı POST /yonetim/bolum/seo/sifirla) alındı; AdminSectionCatalog içindeki seo yer tutucusu kaldırıldı. Mevcut ADMIN_SECTION_ENTRY kapısı korundu; normal Admin, Moderator, Teacher, Student menüde görmez ve 403, anonim 302 alır. Kanıt: AdminSectionDirectoryTest (SEO “Çalışıyor” durumu ve yetki satırları genişletildi), AdminSeoFlowTest, browser/tests/zz-homepage-seo.spec.ts. Diğer planlı Site Yönetimi girişi (Trafik ve reklam) ve diğer gruplardaki planlı girişler açık kaldığından X10 partial kalır.",
-        "2026-12-04 (İletişim ve Destek menü girişi): Site Yönetimi grubuna çalışan İletişim ve Destek (/yonetim/bolum/iletisim) eklendi; planlı Destek talepleri (M26) girişi ayrı kaldı. AdminSectionDirectoryTest ve zz-contact-support.spec.ts kanıtlar. X10 partial kalır."
+        "2026-12-04 (İletişim ve Destek menü girişi): Site Yönetimi grubuna çalışan İletişim ve Destek (/yonetim/bolum/iletisim) eklendi; planlı Destek talepleri (M26) girişi ayrı kaldı. AdminSectionDirectoryTest ve zz-contact-support.spec.ts kanıtlar. X10 partial kalır.",
+        "2026-12-05 kod (feature/m26-support-tickets, commit/PR yok): İletişim → Destek talepleri menü girişi AdminSectionCatalog yer tutucusundan AdminNavBuilder altında çalışan Süper Yönetici ekranına (/yonetim/bolum/destek, detay ve POST /yonetim/bolum/destek/{id}/yanitla) alındı; destek yer tutucusu kaldırıldı. Mevcut ADMIN_SECTION_ENTRY kapısı korundu, yeni izin yok; normal Admin, Moderator, Teacher, Student menüde görmez ve 403, anonim 302 alır. Kanıt: AdminSectionDirectoryTest, AdminSupportTicketFlowTest, browser/tests/zz-support-tickets.spec.ts (yerelde çalıştırılmadı; CI bekleniyor). Diğer gruplardaki planlı girişler açık kaldığından X10 partial kalır; CI kabulü canlı doğrulamadan ayrıdır."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",

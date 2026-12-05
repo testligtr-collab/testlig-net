@@ -258,4 +258,6 @@ enum SecurityAuditAction: string
     case SitePageUpdated = 'site_page_updated';
     case SitePagePublished = 'site_page_published';
     case SitePageUnpublished = 'site_page_unpublished';
+    case SupportTicketCreated = 'support_ticket_created';
+    case SupportTicketReplied = 'support_ticket_replied';
 }

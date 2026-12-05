@@ -1,0 +1,94 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Destek talebi — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ path('app_admin_support') }}">Destek talepleri</a>
+        <span aria-hidden="true">/</span>
+        <span>Talep detayı</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    {% set owner_status = admin_status(ticket.owner.status.value) %}
+    <div class="admin-support-detail-page">
+        <header class="admin-user-head">
+            <div class="admin-support-page__head-copy">
+                <h1 class="panel-greeting admin-support-page__subject" data-testid="admin-support-subject">{{ ticket.subject }}</h1>
+                <p class="muted">Gönderim: {{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }} (Europe/Istanbul)</p>
+            </div>
+            <div class="admin-support-page__head-actions">
+                <span class="admin-status admin-status--{{ ticket.status.badgeVariant() }}" data-testid="admin-support-status">
+                    <span class="admin-status__dot" aria-hidden="true"></span>
+                    <span>{{ ticket.status.label() }}</span>
+                </span>
+                <a class="btn btn--ghost" href="{{ path('app_admin_support') }}">Listeye dön</a>
+            </div>
+        </header>
+
+        {% if error_message is not null %}
+            <div class="admin-flash admin-flash--error" role="alert" tabindex="-1" data-testid="admin-support-error">{{ error_message }}</div>
+        {% endif %}
+
+        <section class="admin-section" aria-labelledby="support-account-heading">
+            <h2 id="support-account-heading">Talep sahibi</h2>
+            <dl class="admin-support-dl">
+                <div>
+                    <dt>E-posta</dt>
+                    <dd class="admin-support-page__wrap" data-testid="admin-support-owner-email">{{ ticket.owner.email }}</dd>
+                </div>
+                <div>
+                    <dt>Hesap durumu</dt>
+                    <dd>
+                        <span class="admin-status admin-status--{{ owner_status.variant }}">
+                            <span class="admin-status__dot" aria-hidden="true"></span>
+                            <span>{{ owner_status.label }}</span>
+                        </span>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="admin-section" aria-labelledby="support-body-heading">
+            <h2 id="support-body-heading">Talep metni</h2>
+            <div class="admin-support-readonly" data-testid="admin-support-body">{{ ticket.body|nl2br }}</div>
+        </section>
+
+        <section class="admin-section" aria-labelledby="support-reply-heading">
+            <h2 id="support-reply-heading">Yanıt</h2>
+            {% if ticket.replyBody is not null %}
+                <div class="admin-support-readonly" data-testid="admin-support-reply">{{ ticket.replyBody|nl2br }}</div>
+                {% if ticket.repliedAt %}
+                    <p class="muted">Yanıtlandı: {{ ticket.repliedAt|date('d.m.Y H:i', 'Europe/Istanbul') }} (Europe/Istanbul)</p>
+                {% endif %}
+                <p class="muted">Bu talebe tek yanıt verilebilir; yanıt değiştirilemez.</p>
+            {% else %}
+                <form method="post" action="{{ path('app_admin_support_reply', {id: ticket.id.toRfc4122()}) }}" class="admin-support-reply-form" novalidate data-testid="admin-support-reply-form">
+                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_reply_id) }}">
+                    <input type="hidden" name="expected_version" value="{{ ticket.version }}">
+                    <input type="hidden" name="expected_status" value="{{ ticket.status.value }}">
+
+                    <div class="admin-support-reply-form__field">
+                        <label for="admin-support-reply">Yanıt metni</label>
+                        <textarea
+                            id="admin-support-reply"
+                            name="reply_body"
+                            rows="6"
+                            maxlength="{{ reply_max }}"
+                            aria-describedby="admin-support-reply-help"
+                            {% if error_message is not null %}aria-invalid="true"{% endif %}
+                        >{{ reply_input }}</textarea>
+                        <p id="admin-support-reply-help" class="muted">En az {{ reply_min }}, en fazla {{ reply_max|number_format(0, ',', '.') }} karakter. Düz metin olarak kaydedilir ve talep sahibine gösterilir. E-posta bildirimi gönderilmez.</p>
+                    </div>
+
+                    <div class="admin-support-reply-form__actions">
+                        <button type="submit" class="btn btn--primary">Yanıtı kaydet</button>
+                    </div>
+                </form>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

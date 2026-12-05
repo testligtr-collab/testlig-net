@@ -194,7 +194,8 @@ a:hover {
 }
 .contact-page__description,
 .contact-page__email,
-.contact-page__help {
+.contact-page__help,
+.contact-page__ticket {
     margin: 0;
     overflow-wrap: anywhere;
 }
@@ -4986,6 +4987,125 @@ textarea.revision-text { field-sizing: content; }
 
 .public-page-wrap a:focus-visible,
 .public-page-wrap button:focus-visible {
+    outline: 3px solid #0b7a6e;
+    outline-offset: 2px;
+}
+
+/* Destek talepleri (M26-support) */
+.support-page {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+.support-page .flash {
+    margin: 0;
+}
+.support-page__head h1,
+.support-page__title {
+    margin-bottom: 0.35rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.support-page__head p {
+    margin: 0.35rem 0 0;
+}
+.support-page__meta,
+.support-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+}
+.support-page__tz {
+    margin: 0;
+    font-size: 0.85rem;
+}
+.support-warning {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: var(--tl-radius-sm);
+    border: 1px solid #f1d38a;
+    background: #fff8e6;
+    color: #6b4a00;
+    font-weight: 600;
+}
+.support-field-error {
+    margin: 0.35rem 0 0;
+    color: var(--tl-danger);
+    font-size: 0.9rem;
+}
+.support-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+}
+.support-list__item {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--tl-border);
+    border-radius: var(--tl-radius-sm);
+    min-width: 0;
+}
+.support-list__subject {
+    font-weight: 600;
+    color: var(--tl-ink);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.support-list__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.9rem;
+}
+.support-status {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.support-status--awaiting {
+    background: #fff3d6;
+    color: #6b4a00;
+}
+.support-status--answered {
+    background: var(--tl-success-soft);
+    color: #1d6b3d;
+}
+.support-block {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+}
+.support-block h2 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+.support-block p {
+    margin: 0;
+}
+.support-readonly {
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--tl-border);
+    border-radius: var(--tl-radius-sm);
+    background: #f8fbff;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.support-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+.support-page a:focus-visible,
+.support-page button:focus-visible {
     outline: 3px solid #0b7a6e;
     outline-offset: 2px;
 }

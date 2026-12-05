@@ -1,0 +1,61 @@
+{% extends 'support/layout.html.twig' %}
+
+{% block title %}Yeni destek talebi — Testlig{% endblock %}
+
+{% block support_content %}
+    <p class="eyebrow"><a href="{{ path('app_support_index') }}">← Destek taleplerim</a></p>
+
+    <header class="support-page__head">
+        <h1>Yeni destek talebi</h1>
+        <p class="muted">Talebin hesabınla ilişkilendirilir; ad, e-posta veya telefon yazmana gerek yoktur.</p>
+    </header>
+
+    <p class="support-warning" role="note" data-testid="support-warning">Parola, ödeme bilgisi veya başka kişilere ait özel bilgileri yazmayın.</p>
+
+    {% if errors.form|default(false) %}
+        <div class="flash flash-error" role="alert" tabindex="-1" data-testid="support-form-error">{{ errors.form }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_support_new') }}" class="support-form" novalidate data-testid="support-form">
+        <input type="hidden" name="_token" value="{{ csrf_token(csrf_token_id) }}">
+        <input type="hidden" name="request_token" value="{{ request_token }}">
+
+        <div class="form-row">
+            <label for="support-subject">Konu</label>
+            <input
+                type="text"
+                id="support-subject"
+                name="subject"
+                value="{{ subject }}"
+                maxlength="{{ subject_max }}"
+                aria-describedby="support-subject-help{% if errors.subject|default(false) %} support-subject-error{% endif %}"
+                {% if errors.subject|default(false) %}aria-invalid="true"{% endif %}
+            >
+            <p id="support-subject-help" class="form-help">En az {{ subject_min }}, en fazla {{ subject_max }} karakter.</p>
+            {% if errors.subject|default(false) %}
+                <p id="support-subject-error" class="support-field-error" role="alert" data-testid="support-subject-error">{{ errors.subject }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-row">
+            <label for="support-body">Mesaj</label>
+            <textarea
+                id="support-body"
+                name="body"
+                rows="8"
+                maxlength="{{ body_max }}"
+                aria-describedby="support-body-help{% if errors.body|default(false) %} support-body-error{% endif %}"
+                {% if errors.body|default(false) %}aria-invalid="true"{% endif %}
+            >{{ body }}</textarea>
+            <p id="support-body-help" class="form-help">En az {{ body_min }}, en fazla {{ body_max|number_format(0, ',', '.') }} karakter. Düz metin olarak kaydedilir.</p>
+            {% if errors.body|default(false) %}
+                <p id="support-body-error" class="support-field-error" role="alert" data-testid="support-body-error">{{ errors.body }}</p>
+            {% endif %}
+        </div>
+
+        <div class="support-page__actions">
+            <button type="submit" class="btn btn--primary">Talebi gönder</button>
+            <a class="btn btn--ghost" href="{{ path('app_support_index') }}">Vazgeç</a>
+        </div>
+    </form>
+{% endblock %}
