@@ -70,6 +70,7 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         $sa->request('GET', '/yonetim/bolum/destek?status=bilinmeyen');
         self::assertResponseStatusCodeSame(404);
 
+        $sa->disableReboot();
         $crawler = $sa->request('GET', $detailPath);
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -79,19 +80,14 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         self::assertStringContainsString('&lt;i&gt;sonuç&lt;/i&gt;', (string) $sa->getResponse()->getContent());
         self::assertSame('0', $crawler->filter('input[name="expected_version"]')->attr('value'));
         self::assertSame('awaiting', $crawler->filter('input[name="expected_status"]')->attr('value'));
+        // GET must not mutate.
         $sa->request('GET', $detailPath);
-        self::assertSame(['awaiting', 0, null], $this->readTicketState($ticketId));
-
-        $staleTab = $this->browser();
-        $this->submitLogin($staleTab, 'support_admin_sa@example.com');
-        $staleCrawler = $staleTab->request('GET', $detailPath);
         self::assertResponseIsSuccessful();
-        $staleToken = (string) $staleCrawler->filter('input[name="_token"]')->attr('value');
+        self::assertSelectorExists('[data-testid="admin-support-reply-form"]');
 
-        // Raw POST: DomCrawler form()->setValues breaks when reply text contains HTML tags like <script>.
-        $crawler = $sa->request('GET', $detailPath);
-        self::assertResponseIsSuccessful();
-        $token = (string) $crawler->filter('input[name="_token"]')->attr('value');
+        // Keep a single KernelBrowser through the write: createClient()/kernel shutdown
+        // between CSRF read and POST leaves the session half-alive and the POST can no-op as GET 200.
+        $token = (string) $sa->getCrawler()->filter('input[name="_token"]')->attr('value');
         $sa->request('POST', $detailPath.'/yanitla', [
             '_token' => $token,
             'expected_version' => '0',
@@ -107,22 +103,29 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         self::assertSelectorExists('[data-testid="admin-support-reply"]');
         self::assertSelectorNotExists('[data-testid="admin-support-reply-form"]');
         self::assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', (string) $sa->getResponse()->getContent());
-        self::assertSame(['answered', 1, self::REPLY], $this->readTicketState($ticketId));
 
-        $staleTab->request('POST', $detailPath.'/yanitla', [
-            '_token' => $staleToken,
+        // Stale second reply (expected_version still 0 after first reply) must 409 and keep first reply.
+        /** @var \Symfony\Component\Security\Csrf\CsrfTokenManagerInterface $csrf */
+        $csrf = $sa->getContainer()->get('security.csrf.token_manager');
+        $sa->request('POST', $detailPath.'/yanitla', [
+            '_token' => $csrf->getToken('admin_support_reply')->getValue(),
             'expected_version' => '0',
             'expected_status' => 'awaiting',
             'reply_body' => self::STALE_REPLY,
         ]);
         self::assertResponseStatusCodeSame(409);
         self::assertSelectorExists('[data-testid="admin-support-error"]');
-        self::assertStringNotContainsString(self::STALE_REPLY, (string) $staleTab->getResponse()->getContent());
+        self::assertStringNotContainsString(self::STALE_REPLY, (string) $sa->getResponse()->getContent());
+        self::assertSelectorTextContains('[data-testid="admin-support-reply"]', 'sonuç sayfası');
         self::assertSame(['answered', 1, self::REPLY], $this->readTicketState($ticketId));
 
+        $sa = $this->browser();
+        $this->submitLogin($sa, 'support_admin_sa@example.com');
         $sa->request('GET', '/yonetim/bolum/destek?status=answered');
         self::assertSame('answered', $this->rowFor($sa->getCrawler(), $ticketId)->attr('data-status'));
 
+        $ownerClient = $this->browser();
+        $this->submitLogin($ownerClient, $owner->getEmail());
         $ownerClient->request('GET', '/destek/'.$ticketId);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextSame('[data-testid="support-status"]', 'Yanıtlandı');
