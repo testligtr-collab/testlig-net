@@ -80,17 +80,24 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         self::assertSame('0', $crawler->filter('input[name="expected_version"]')->attr('value'));
         self::assertSame('awaiting', $crawler->filter('input[name="expected_status"]')->attr('value'));
         $sa->request('GET', $detailPath);
-        self::assertSame(['awaiting', 0, null], $this->ticketState($sa, $ticketId));
+        self::assertSame(['awaiting', 0, null], $this->readTicketState($ticketId));
 
         $staleTab = $this->browser();
         $this->submitLogin($staleTab, 'support_admin_sa@example.com');
         $staleCrawler = $staleTab->request('GET', $detailPath);
         self::assertResponseIsSuccessful();
+        $staleToken = (string) $staleCrawler->filter('input[name="_token"]')->attr('value');
 
-        // Re-open the form after any helper that may have rebooted kernels so CSRF/session stay attached.
+        // Raw POST: DomCrawler form()->setValues breaks when reply text contains HTML tags like <script>.
         $crawler = $sa->request('GET', $detailPath);
         self::assertResponseIsSuccessful();
-        $sa->submit($crawler->selectButton('Yanıtı kaydet')->form(['reply_body' => self::REPLY]));
+        $token = (string) $crawler->filter('input[name="_token"]')->attr('value');
+        $sa->request('POST', $detailPath.'/yanitla', [
+            '_token' => $token,
+            'expected_version' => '0',
+            'expected_status' => 'awaiting',
+            'reply_body' => self::REPLY,
+        ]);
         self::assertResponseStatusCodeSame(303);
         self::assertResponseRedirects($detailPath, 303);
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -100,13 +107,18 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         self::assertSelectorExists('[data-testid="admin-support-reply"]');
         self::assertSelectorNotExists('[data-testid="admin-support-reply-form"]');
         self::assertStringContainsString('&lt;script&gt;alert(1)&lt;/script&gt;', (string) $sa->getResponse()->getContent());
-        self::assertSame(['answered', 1, self::REPLY], $this->ticketState($sa, $ticketId));
+        self::assertSame(['answered', 1, self::REPLY], $this->readTicketState($ticketId));
 
-        $staleTab->submit($staleCrawler->selectButton('Yanıtı kaydet')->form(['reply_body' => self::STALE_REPLY]));
+        $staleTab->request('POST', $detailPath.'/yanitla', [
+            '_token' => $staleToken,
+            'expected_version' => '0',
+            'expected_status' => 'awaiting',
+            'reply_body' => self::STALE_REPLY,
+        ]);
         self::assertResponseStatusCodeSame(409);
         self::assertSelectorExists('[data-testid="admin-support-error"]');
         self::assertStringNotContainsString(self::STALE_REPLY, (string) $staleTab->getResponse()->getContent());
-        self::assertSame(['answered', 1, self::REPLY], $this->ticketState($staleTab, $ticketId));
+        self::assertSame(['answered', 1, self::REPLY], $this->readTicketState($ticketId));
 
         $sa->request('GET', '/yonetim/bolum/destek?status=answered');
         self::assertSame('answered', $this->rowFor($sa->getCrawler(), $ticketId)->attr('data-status'));
@@ -189,7 +201,7 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
         $sa->request('GET', '/yonetim/bolum/destek/'.Uuid::v7()->toRfc4122());
         self::assertResponseStatusCodeSame(404);
-        self::assertSame(['awaiting', 0, null], $this->ticketState($sa, $ticketId));
+        self::assertSame(['awaiting', 0, null], $this->readTicketState($ticketId));
         self::assertCount(0, $this->auditMetadata('support_ticket_replied'));
     }
 
@@ -237,7 +249,7 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         $anon->request('POST', $detailPath.'/yanitla', ['reply_body' => 'Anonim yanıt denemesi metni.']);
         self::assertResponseRedirects('/giris');
 
-        self::assertSame(['awaiting', 0, null], $this->ticketState($ownerClient, $ticketId));
+        self::assertSame(['awaiting', 0, null], $this->readTicketState($ticketId));
     }
 
     public function testAdminListPaginatesNewestFirst(): void
@@ -285,17 +297,21 @@ final class AdminSupportTicketFlowTest extends WebTestCase
     }
 
     /**
+     * Isolated DB read — never touch an active KernelBrowser container (createClient/shutdown races).
+     *
      * @return array{0: string, 1: int, 2: string|null}
      */
-    private function ticketState(KernelBrowser $client, string $ticketId): array
+    private function readTicketState(string $ticketId): array
     {
+        self::ensureKernelShutdown();
+        self::bootKernel();
         /** @var EntityManagerInterface $em */
-        $em = $client->getContainer()->get(EntityManagerInterface::class);
-        $em->clear();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
         $row = $em->getConnection()->fetchAssociative(
             'SELECT status, version, reply_body FROM support_tickets WHERE id = ?',
             [Uuid::fromString($ticketId)->toBinary()],
         );
+        self::ensureKernelShutdown();
         self::assertIsArray($row);
         $reply = $row['reply_body'];
 
