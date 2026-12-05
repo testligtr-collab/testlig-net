@@ -267,6 +267,8 @@ final class SecurityAuditListLabels
         'site_page_updated' => 'Site sayfası güncellendi',
         'site_page_published' => 'Site sayfası yayımlandı',
         'site_page_unpublished' => 'Site sayfası yayından kaldırıldı',
+        'support_ticket_created' => 'Destek talebi oluşturuldu',
+        'support_ticket_replied' => 'Destek talebi yanıtlandı',
     ];
 
     /**
