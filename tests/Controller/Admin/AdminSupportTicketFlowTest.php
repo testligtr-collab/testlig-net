@@ -316,7 +316,7 @@ final class AdminSupportTicketFlowTest extends WebTestCase
         );
         self::ensureKernelShutdown();
 
-        return array_values(array_map(static fn (mixed $value): string => (string) $value, $rows));
+        return array_map(static fn (mixed $value): string => (string) $value, $rows);
     }
 
     private function insertTickets(User $owner, int $count): void
