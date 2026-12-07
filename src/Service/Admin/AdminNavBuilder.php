@@ -136,6 +136,7 @@ final class AdminNavBuilder
             $items[] = $this->item('audit', 'Denetim', 'app_admin_audit', $currentPath);
         }
         if ($this->adminAuthorization->canViewPlannedAdminSections($actor)) {
+            $items[] = $this->item('assignments', 'Ödev ve projeler', 'app_admin_homework_overview', $currentPath, '/yonetim/bolum/odevler', false, 'tests');
             $items[] = $this->item('reports', 'Raporlar', 'app_admin_reports_overview', $currentPath, null, false, 'tests');
             $items[] = $this->item('documents', 'Dokümanlar', 'app_admin_documents_inventory', $currentPath, null, false, 'media_pdf');
             $items[] = $this->item('videos', 'Videolar', 'app_admin_videos_inventory', $currentPath, null, false, 'media_play');

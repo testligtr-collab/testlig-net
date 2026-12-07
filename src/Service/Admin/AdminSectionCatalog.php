@@ -28,7 +28,6 @@ final class AdminSectionCatalog
     public static function all(): array
     {
         return [
-            self::entry('odevler', 'assignments', 'Ödev ve projeler', 'learning', 'Ödev ve proje vermek, teslim almak ve değerlendirmek.', ['Test ve öğrenme içeriği ayrı adreslerde yönetilir.'], ['Ödev, proje, teslim ve değerlendirme yoktur.'], 'Ödev akışı test ve içerik yayınından ayrı kurulacak.'),
             self::entry('oyunlar', 'games', 'Eğitsel oyunlar', 'interactive', 'Eğitsel oyunları kataloglamak ve skoru tutmak.', [], ['Oyun kataloğu, çalıştırma ve skor yoktur.'], 'Oyunlar oyunlaştırmadan ayrı bir katalog olarak eklenecek.'),
             self::entry('canli-dersler', 'live_lessons', 'Canlı dersler', 'interactive', 'Canlı ders planlamak ve katılımı görmek.', [], ['Canlı ders, katılım ve kayıt yoktur.'], 'Canlı ders takvimi ve katılım kuralları sonra eklenecek.'),
             self::entry('rehberlik', 'guidance', 'Rehberlik', 'interactive', 'Rehberlik görüşmelerini ve notlarını yönetmek.', [], ['Rehberlik kaydı, görüşme ve gizlilik akışı yoktur.'], 'Rehberlik, öğrenci verisi kuralları netleşince eklenecek.'),

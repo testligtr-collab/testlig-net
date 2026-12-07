@@ -10196,3 +10196,53 @@ body.is-admin-panel {
     outline-offset: 2px;
 }
 
+
+/* Admin homework overview (X01/X10). Scoped; no global table rewrite. */
+.is-admin-panel .admin-homework-overview__count {
+    margin: 0 0 0.75rem;
+    color: #46607a;
+}
+.is-admin-panel .admin-homework-overview .admin-table-wrap {
+    overflow-x: auto;
+}
+.is-admin-panel .admin-homework-overview__title,
+.is-admin-panel .admin-homework-overview td {
+    overflow-wrap: anywhere;
+}
+.is-admin-panel .admin-homework-overview__status {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background: #e7f3ef;
+    color: #0b5c4f;
+    font-size: 0.875rem;
+}
+@media (max-width: 1023px) {
+    .is-admin-panel .admin-homework-overview__table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+    .is-admin-panel .admin-homework-overview__table tr {
+        display: block;
+        margin-bottom: 0.85rem;
+        border: 1px solid #d5e1ec;
+        border-radius: 0.75rem;
+        padding: 0.65rem 0.85rem;
+    }
+    .is-admin-panel .admin-homework-overview__table td {
+        display: block;
+        border: 0;
+        padding: 0.35rem 0;
+    }
+    .is-admin-panel .admin-homework-overview__table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        color: #5b7390;
+        margin-bottom: 0.15rem;
+    }
+}
+

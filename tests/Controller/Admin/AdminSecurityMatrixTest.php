@@ -140,7 +140,8 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorExists('a[href="/yonetim/uzlastirma"]');
         self::assertSelectorExists('#admin-nav-shortcuts a[href="/yonetim/uzlastirma"]');
         self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Çalışıyor');
-        self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Geliştirme aşamasında');
+        self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Ödev ve projeler');
+        self::assertSelectorExists('article[aria-labelledby="nav-shortcut-learning"] a[href="/yonetim/bolum/odevler"]');
         self::assertStringNotContainsString('Tamamlandı', (string) $client->getResponse()->getContent());
         self::assertSelectorNotExists('nav.bottom-nav');
 

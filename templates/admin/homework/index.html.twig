@@ -1,0 +1,75 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Ödev ve projeler — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-homework-overview" data-testid="admin-homework-overview">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <span>Ödev ve projeler</span>
+        </nav>
+        <header class="admin-user-head">
+            <div>
+                <h1 class="panel-greeting">Ödev ve projeler</h1>
+                <p>Sınıflara atanmış ödevlerin kurum, sınıf, durum ve teslim özetini görüntüleyin. Teslim metni ve öğrenci bilgisi burada açılmaz.</p>
+            </div>
+        </header>
+
+        {% if rows is empty %}
+            {% include 'components/empty_state.html.twig' with {
+                title: 'Henüz atanmış ödev yok.',
+                body: 'Öğretmenler sınıflarına ödev atadığında kayıtlar burada görünür.'
+            } %}
+        {% else %}
+            <section class="admin-section" aria-labelledby="homework-list-heading">
+                <h2 id="homework-list-heading">Atanmış ödevler</h2>
+                <p class="admin-homework-overview__count" role="status" data-testid="admin-homework-count">{{ total }} kayıt</p>
+                <div class="admin-table-wrap" role="region" aria-label="Atanmış ödev listesi" tabindex="0">
+                    <table class="admin-table admin-homework-overview__table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Ödev</th>
+                                <th scope="col">Kurum</th>
+                                <th scope="col">Sınıf</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Son teslim</th>
+                                <th scope="col">Teslim sayısı</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for row in rows %}
+                            <tr data-testid="admin-homework-row" data-status="{{ row.statusValue }}" data-submissions="{{ row.submissionCount }}">
+                                <td data-label="Ödev">
+                                    <span class="admin-homework-overview__title">{{ row.title }}</span>
+                                </td>
+                                <td data-label="Kurum">{{ row.institutionName }}</td>
+                                <td data-label="Sınıf">{{ row.classroomName }}</td>
+                                <td data-label="Durum">
+                                    <span class="admin-homework-overview__status">{{ row.statusLabel }}</span>
+                                </td>
+                                <td data-label="Son teslim">
+                                    <time datetime="{{ row.dueAt|date('c') }}">{{ row.dueAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</time>
+                                </td>
+                                <td data-label="Teslim sayısı" data-testid="admin-homework-submissions">{{ row.submissionCount }}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="muted">Saatler Europe/Istanbul saat dilimindedir. Teslim sayısı yalnız gönderilmiş kayıtları sayar; taslaklar dahil değildir.</p>
+                {% if last_page > 1 %}
+                    <nav class="admin-pagination" aria-label="Ödev listesi sayfaları" data-testid="admin-homework-pagination">
+                        {% if page > 1 %}
+                            <a href="{{ path('app_admin_homework_overview', {page: page - 1}) }}">Önceki</a>
+                        {% endif %}
+                        <span>Sayfa {{ page }} / {{ last_page }}</span>
+                        {% if page < last_page %}
+                            <a href="{{ path('app_admin_homework_overview', {page: page + 1}) }}">Sonraki</a>
+                        {% endif %}
+                    </nav>
+                {% endif %}
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}
