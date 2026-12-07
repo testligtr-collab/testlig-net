@@ -1,0 +1,63 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use App\Repository\SitePageRepository;
+use App\Service\SitePage\SitePageText;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+
+/**
+ * Visitor-facing managed site pages (/sayfalar/{slug}).
+ *
+ * Only published pages are served; drafts, unpublished and unknown slugs return
+ * a controlled 404. Responses are strictly no-store so an unpublished page is
+ * never served stale from a shared/browser cache. There is no public index in V1.
+ */
+final class SitePageController extends AbstractController
+{
+    public function __construct(
+        private readonly SitePageRepository $pages,
+    ) {
+    }
+
+    #[Route(
+        '/sayfalar/{slug}',
+        name: 'app_public_page_show',
+        methods: ['GET'],
+        requirements: ['slug' => '[a-z0-9]+(?:-[a-z0-9]+)*'],
+        priority: 10,
+    )]
+    public function show(string $slug): Response
+    {
+        $page = $this->pages->findPublishedBySlug($slug);
+        if (null === $page) {
+            throw $this->createNotFoundException('Sayfa bulunamadı.');
+        }
+
+        $canonical = $this->generateUrl('app_public_page_show', ['slug' => $page->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL);
+
+        // Per-field resolution: a valid stored override wins, an empty one falls
+        // back to the page title/summary exactly as before this feature existed.
+        $seoTitle = $page->getSeoTitle();
+        $seoDescription = $page->getSeoDescription();
+
+        $response = $this->render('pages/show.html.twig', [
+            'page' => $page,
+            'meta_title' => null !== $seoTitle && '' !== $seoTitle ? $seoTitle : $page->getTitle().' — Testlig',
+            'meta_description' => null !== $seoDescription && '' !== $seoDescription ? $seoDescription : $page->getSummary(),
+            'published_at_label' => null !== $page->getPublishedAt()
+                ? SitePageText::formatIstanbul($page->getPublishedAt())
+                : '',
+            'canonical_url' => $canonical,
+        ]);
+        $response->headers->set('Cache-Control', 'no-store, private');
+        $response->headers->set('Pragma', 'no-cache');
+
+        return $response;
+    }
+}

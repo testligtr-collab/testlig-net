@@ -1,0 +1,437 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Menü ve footer — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>Menü ve footer</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-menu-footer-page">
+        <header class="admin-user-head">
+            <div class="admin-menu-footer-page__head-copy">
+                <h1 class="panel-greeting">Menü ve footer</h1>
+                <p class="muted">Herkese açık kabukların üst menü sırasını, mobil çekmece bağlantılarını ve alt bilgi gruplarını tek kayıt işlemiyle yönetin.</p>
+            </div>
+            <div class="admin-menu-footer-page__head-actions">
+                <a class="btn btn--ghost" href="{{ path('app_admin_menu_footer_preview') }}">Kaydedilmiş düzeni önizle</a>
+                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
+            </div>
+        </header>
+
+        {% if error_message is not null %}
+            <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="menu-footer-error">{{ error_message }}</div>
+        {% endif %}
+
+        {% set is_custom_active = resolved.hasSavedRecord and not resolved.matchesDefaults %}
+        <section class="admin-section admin-menu-footer-meta" aria-labelledby="menu-footer-status-heading">
+            <h2 id="menu-footer-status-heading">Mevcut yayın düzeni</h2>
+            <dl class="admin-menu-footer-meta__list">
+                <div>
+                    <dt>Yapılandırma durumu</dt>
+                    <dd>
+                        <span class="admin-status admin-status--{{ is_custom_active ? 'success' : 'neutral' }}" data-testid="menu-footer-layout-state">
+                            <span class="admin-status__dot" aria-hidden="true"></span>
+                            <span>{{ is_custom_active ? 'Özel düzen etkin' : 'Kod varsayılanı etkin' }}</span>
+                        </span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Sürüm</dt>
+                    <dd><code data-testid="menu-footer-version">{{ resolved.version }}</code></dd>
+                </div>
+                <div>
+                    <dt>Görünür öğe sayısı</dt>
+                    <dd>{{ resolved.visibleItemCount() }} / {{ resolved.totalItemCount() }}</dd>
+                </div>
+                {% if updated_at_local is not null %}
+                    <div>
+                        <dt>Son güncelleme</dt>
+                        <dd>{{ updated_at_local }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+        </section>
+
+        <section class="admin-section admin-menu-footer-fixed" aria-labelledby="menu-footer-fixed-heading">
+            <h2 id="menu-footer-fixed-heading">Sabit tutulan alanlar ve korunan bağlantılar</h2>
+            <p class="muted">Aşağıdaki kabuk bileşenleri, oturumlu hesap eylemleri ve yasal bağlantılar kodda tanımlıdır; gizlenemez veya serbest URL ile değiştirilemez.</p>
+            <ul class="admin-menu-footer-fixed__list">
+                {% for area in fixed_chrome_areas %}
+                    <li class="admin-menu-footer-fixed__item">
+                        <div class="admin-menu-footer-fixed__head">
+                            <strong>{{ area.label }}</strong>
+                            <span class="admin-status admin-status--limited">
+                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                <span>Kilitli</span>
+                            </span>
+                        </div>
+                        <p class="muted">{{ area.detail }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="admin-section" aria-labelledby="menu-footer-form-heading">
+            <h2 id="menu-footer-form-heading">Üst menü ve alt bilgi grupları</h2>
+            <p class="muted">İzin verilen bağlantıları kendi grubu içinde yukarı veya aşağı taşıyın, isteğe bağlı öğelerin görünürlüğünü seçin ve tek kaydetme düğmesiyle uygulayın.</p>
+            <p class="admin-menu-footer-note" data-testid="menu-footer-page-note">
+                <strong>Sayfa bağlantıları:</strong> yayımlanmış bir CMS sayfasını üst menüye veya alt bilgi gruplarından birine ekleyebilirsiniz.
+                Sayfa yayından kaldırılırsa bağlantı ziyaretçilerde gizlenir ancak düzen kaydı silinmez;
+                sayfa yeniden yayımlanırsa bağlantı önceki konumunda otomatik geri gelir.
+            </p>
+            <p class="admin-menu-footer-note" data-testid="menu-footer-help-source-note">
+                <strong>Yardım (Yakında):</strong> ana sayfa footer’daki Yardım hedefi bu ekrandan değil,
+                <a href="{{ path('app_admin_contact_support') }}">İletişim ve Destek</a> ekranındaki yardım sayfası seçiminden okunur.
+            </p>
+
+            <form
+                method="post"
+                action="{{ path('app_admin_menu_footer_save') }}"
+                class="admin-menu-footer-form"
+                data-controller="menu-footer"
+                data-menu-footer-defaults-value="{{ default_entries|json_encode|e('html_attr') }}"
+                novalidate
+            >
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
+                <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+
+                <p class="sr-only" role="status" aria-live="polite" data-menu-footer-target="liveStatus"></p>
+
+                <fieldset class="admin-menu-footer-group" data-testid="menu-footer-about-slot">
+                    <legend class="admin-menu-footer-group__legend">Ana sayfa Yakında: Hakkımızda</legend>
+                    <p class="admin-menu-footer-group__desc muted">
+                        Yayımlanmış bir CMS sayfasını seçin. Etiket her zaman “Hakkımızda” kalır; adres /sayfalar/{slug} üzerinden üretilir.
+                        Seçim yokken ziyaretçi “Hakkımızda · Hazırlanıyor” görür. Aynı sayfa Keşfet/Rehberlik grubuna da eklenmişse
+                        o grupta yinelenen hedef gizlenir; üst menüdeki yerleşim etkilenmez.
+                    </p>
+                    <label class="admin-menu-footer-field" for="about-page-id">
+                        <span>Hakkımızda sayfası</span>
+                        <select
+                            id="about-page-id"
+                            name="about_page_id"
+                            class="admin-menu-footer-select"
+                            data-testid="menu-footer-about-page"
+                            data-menu-footer-target="aboutPicker"
+                        >
+                            <option value="">Hakkımızda bağlantısı yok (Hazırlanıyor)</option>
+                            {% set about_id = resolved.aboutPageId %}
+                            {% for option in page_options %}
+                                <option value="{{ option.id }}"{% if option.id == about_id %} selected{% endif %}>{{ option.title }}</option>
+                            {% endfor %}
+                            {% if about_id is not empty and not about_in_published_list %}
+                                <option value="{{ about_id }}" selected>
+                                    {% if resolved.aboutPageMissing %}
+                                        Kayıt bulunamadı — kaydetmeden önce temizleyin
+                                    {% else %}
+                                        Yayında değil — kaydetmeden önce temizleyin veya yeniden yayımlayın
+                                    {% endif %}
+                                </option>
+                            {% endif %}
+                        </select>
+                    </label>
+                </fieldset>
+
+                {% for group in resolved.groupList() %}
+                    {% set group_def = group.definition %}
+                    {% set first_reorderable = group.firstReorderableKey() %}
+                    {% set last_reorderable = group.lastReorderableKey() %}
+
+                    <fieldset class="admin-menu-footer-group" data-menu-footer-target="group" data-group-key="{{ group_def.key }}" data-testid="menu-footer-group-{{ group_def.key }}">
+                        <legend class="admin-menu-footer-group__legend">{{ group_def.title }}</legend>
+                        <p class="admin-menu-footer-group__desc muted">{{ group_def.description }}</p>
+
+                        <ol class="admin-menu-footer-list" data-menu-footer-target="list" data-group-key="{{ group_def.key }}">
+                            {% for item in group.items %}
+                                {% if item.isPageItem %}
+                                    <li
+                                        class="admin-menu-footer-row admin-menu-footer-row--page"
+                                        data-menu-footer-target="row"
+                                        data-group-key="{{ group_def.key }}"
+                                        data-item-key="{{ item.itemKey }}"
+                                        data-item-label="{{ item.pageTitle|default('Sayfa bağlantısı') }}"
+                                        data-can-reorder="1"
+                                        data-can-hide="0"
+                                        data-testid="menu-footer-row-{{ item.itemKey }}"
+                                    >
+                                        <input type="hidden" name="groups[{{ group_def.key }}][]" value="{{ item.itemKey }}">
+
+                                        <div class="admin-menu-footer-row__order" aria-hidden="true">
+                                            <span class="admin-menu-footer-row__num" data-menu-footer-target="position">{{ item.position }}</span>
+                                        </div>
+
+                                        <div class="admin-menu-footer-row__body">
+                                            <div class="admin-menu-footer-row__title-line">
+                                                <h3 class="admin-menu-footer-row__title">{{ item.pageMissing ? 'Bulunamayan sayfa kaydı' : item.pageTitle }}</h3>
+                                                <span class="admin-menu-footer-row__badges">
+                                                    <span class="admin-status admin-status--neutral">
+                                                        <span class="admin-status__dot" aria-hidden="true"></span>
+                                                        <span>Sayfa bağlantısı</span>
+                                                    </span>
+                                                    {% if item.pageMissing %}
+                                                        <span class="admin-status admin-status--warning" data-testid="menu-footer-page-missing-{{ item.itemKey }}">
+                                                            <span class="admin-status__dot" aria-hidden="true"></span>
+                                                            <span>Kayıt bulunamadı</span>
+                                                        </span>
+                                                    {% elseif not item.pagePublished %}
+                                                        <span class="admin-status admin-status--warning" data-testid="menu-footer-page-unpublished-{{ item.itemKey }}">
+                                                            <span class="admin-status__dot" aria-hidden="true"></span>
+                                                            <span>Yayında değil</span>
+                                                        </span>
+                                                    {% else %}
+                                                        <span class="admin-status admin-status--success">
+                                                            <span class="admin-status__dot" aria-hidden="true"></span>
+                                                            <span>Yayında</span>
+                                                        </span>
+                                                    {% endif %}
+                                                </span>
+                                            </div>
+
+                                            <p class="admin-menu-footer-row__tech">
+                                                Hedef: <code>{{ item.pagePath ?? '—' }}</code>
+                                                · Kimlik: <code>{{ item.itemKey }}</code>
+                                            </p>
+
+                                            <p class="admin-menu-footer-row__lock">
+                                                {% if item.pageMissing %}
+                                                    Sayfa kaydı artık bulunamıyor; bağlantı ziyaretçilerde gösterilmez. Kaydı kaldırmak için Kaldır düğmesini kullanın.
+                                                {% elseif not item.pagePublished %}
+                                                    Sayfa şu anda yayında olmadığı için bağlantı ziyaretçilerde gizlenir; düzen kaydı korunur ve sayfa yeniden yayımlanırsa aynı konumda geri gelir.
+                                                {% else %}
+                                                    Etiket sayfa başlığından, adres ziyaretçi sayfasından otomatik üretilir; serbest bağlantı veya özel etiket girilemez.
+                                                {% endif %}
+                                            </p>
+                                        </div>
+
+                                        <div class="admin-menu-footer-row__controls">
+                                            <div class="admin-menu-footer-row__moves">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn--ghost admin-menu-footer-btn"
+                                                    data-menu-footer-target="moveUp"
+                                                    data-action="menu-footer#moveUp"
+                                                    aria-label="{{ item.pageTitle|default('Sayfa bağlantısı') }} bağlantısını yukarı taşı"
+                                                    {% if item.itemKey == first_reorderable %}disabled{% endif %}
+                                                >Yukarı taşı</button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn--ghost admin-menu-footer-btn"
+                                                    data-menu-footer-target="moveDown"
+                                                    data-action="menu-footer#moveDown"
+                                                    aria-label="{{ item.pageTitle|default('Sayfa bağlantısı') }} bağlantısını aşağı taşı"
+                                                    {% if item.itemKey == last_reorderable %}disabled{% endif %}
+                                                >Aşağı taşı</button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn--ghost admin-menu-footer-btn"
+                                                    data-action="menu-footer#removeRow"
+                                                    aria-label="{{ item.pageTitle|default('Sayfa bağlantısı') }} bağlantısını kaldır"
+                                                >Kaldır</button>
+                                            </div>
+                                        </div>
+                                    </li>
+                                {% else %}
+                                {% set def = item.definition %}
+                                <li
+                                    class="admin-menu-footer-row{{ not def.canReorder ? ' admin-menu-footer-row--fixed' : '' }}"
+                                    data-menu-footer-target="row"
+                                    data-group-key="{{ group_def.key }}"
+                                    data-item-key="{{ def.key }}"
+                                    data-item-label="{{ def.label }}"
+                                    data-can-reorder="{{ def.canReorder ? '1' : '0' }}"
+                                    data-can-hide="{{ def.canHide ? '1' : '0' }}"
+                                    data-testid="menu-footer-row-{{ def.key }}"
+                                >
+                                    <input type="hidden" name="groups[{{ group_def.key }}][]" value="{{ def.key }}">
+
+                                    <div class="admin-menu-footer-row__order" aria-hidden="true">
+                                        <span class="admin-menu-footer-row__num" data-menu-footer-target="position">{{ item.position }}</span>
+                                    </div>
+
+                                    <div class="admin-menu-footer-row__body">
+                                        <div class="admin-menu-footer-row__title-line">
+                                            <h3 class="admin-menu-footer-row__title">{{ def.label }}</h3>
+                                            <span class="admin-menu-footer-row__badges">
+                                                <span class="admin-status admin-status--{{ def.canReorder ? 'neutral' : 'limited' }}">
+                                                    <span class="admin-status__dot" aria-hidden="true"></span>
+                                                    <span>{{ def.canReorder ? 'Taşınabilir' : 'Konum kilitli' }}</span>
+                                                </span>
+                                                <span class="admin-status admin-status--{{ def.canHide ? (item.configuredVisible ? 'success' : 'warning') : 'limited' }}">
+                                                    <span class="admin-status__dot" aria-hidden="true"></span>
+                                                    <span>{{ def.canHide ? (item.configuredVisible ? 'Görünür' : 'Gizli') : 'Zorunlu görünür' }}</span>
+                                                </span>
+                                                {% if item.suppressedByHiddenHomeSection %}
+                                                    <span class="admin-status admin-status--warning">
+                                                        <span class="admin-status__dot" aria-hidden="true"></span>
+                                                        <span>Ana sayfa bölümü gizli — çapa bastırıldı</span>
+                                                    </span>
+                                                {% endif %}
+                                            </span>
+                                        </div>
+
+                                        <p class="admin-menu-footer-row__tech">
+                                            Hedef: <code>{{ def.targetDisplay }}</code>
+                                            · Kimlik: <code>{{ def.key }}</code>
+                                            {% if def.shellLabels is not empty %}
+                                                · Kabuk etiketleri:
+                                                {% for shellName, shellLabel in def.shellLabels %}
+                                                    {% set friendlyShell = shellName == 'homepage' ? 'Ana sayfa' : (shellName == 'catalog' ? 'Katalog' : 'Genel sayfalar') %}
+                                                    {{ friendlyShell }}: “{{ shellLabel }}”{% if not loop.last %}, {% endif %}
+                                                {% endfor %}
+                                            {% endif %}
+                                        </p>
+
+                                        {% if def.lockNote is not null %}
+                                            <p class="admin-menu-footer-row__lock">{{ def.lockNote }}</p>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="admin-menu-footer-row__controls">
+                                        <div class="admin-menu-footer-row__visibility">
+                                            {% if def.canHide %}
+                                                <label for="visibility-{{ def.key }}">Görünürlük</label>
+                                                <select
+                                                    id="visibility-{{ def.key }}"
+                                                    name="visibility[{{ def.key }}]"
+                                                    class="admin-menu-footer-select"
+                                                    data-menu-footer-target="visibilitySelect"
+                                                >
+                                                    <option value="1"{% if item.configuredVisible %} selected{% endif %}>Görünür</option>
+                                                    <option value="0"{% if not item.configuredVisible %} selected{% endif %}>Gizli</option>
+                                                </select>
+                                            {% else %}
+                                                <input type="hidden" name="visibility[{{ def.key }}]" value="1">
+                                                <span class="admin-menu-footer-fixed-label">Görünürlük kilitli (Zorunlu)</span>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="admin-menu-footer-row__moves">
+                                            {% if def.canReorder %}
+                                                <button
+                                                    type="button"
+                                                    class="btn btn--ghost admin-menu-footer-btn"
+                                                    data-menu-footer-target="moveUp"
+                                                    data-action="menu-footer#moveUp"
+                                                    aria-label="{{ def.label }} öğesini yukarı taşı"
+                                                    {% if def.key == first_reorderable %}disabled{% endif %}
+                                                >Yukarı taşı</button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn--ghost admin-menu-footer-btn"
+                                                    data-menu-footer-target="moveDown"
+                                                    data-action="menu-footer#moveDown"
+                                                    aria-label="{{ def.label }} öğesini aşağı taşı"
+                                                    {% if def.key == last_reorderable %}disabled{% endif %}
+                                                >Aşağı taşı</button>
+                                            {% else %}
+                                                <span class="admin-menu-footer-fixed-label">Sabit konum</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ol>
+
+                        {% if group_def.hasEditableItems %}
+                            <div class="admin-menu-footer-page-add" data-testid="menu-footer-page-add-{{ group_def.key }}">
+                                <div class="admin-menu-footer-page-add__row">
+                                    <label for="page-add-select-{{ group_def.key }}">Sayfa bağlantısı ekle</label>
+                                    <select
+                                        id="page-add-select-{{ group_def.key }}"
+                                        class="admin-menu-footer-select"
+                                        data-menu-footer-target="pagePicker"
+                                        data-group-key="{{ group_def.key }}"
+                                    >
+                                        <option value="">Yayındaki sayfalardan seçin…</option>
+                                        {% for option in page_options %}
+                                            <option value="{{ option.key }}" data-page-title="{{ option.title }}" data-page-path="{{ option.path }}">{{ option.title }} ({{ option.path }})</option>
+                                        {% endfor %}
+                                    </select>
+                                    <button
+                                        type="button"
+                                        class="btn btn--ghost admin-menu-footer-btn"
+                                        data-action="menu-footer#addPageItem"
+                                        data-group-key="{{ group_def.key }}"
+                                    >Sayfayı ekle</button>
+                                </div>
+                                {% if page_options is empty %}
+                                    <p class="muted">Eklenebilecek yayında sayfa yok. Önce Sayfalar ekranından bir sayfa yayımlayın.</p>
+                                {% else %}
+                                    <p class="muted">Eklenen bağlantı listenin sonuna gelir; Yukarı taşı / Aşağı taşı ile sıralayıp tek kaydetme düğmesiyle uygulayın. Aynı sayfa aynı gruba ikinci kez eklenemez; üst menü ve alt bilgi gruplarına ayrı ayrı eklenebilir.</p>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </fieldset>
+                {% endfor %}
+
+                <div class="admin-menu-footer-form__actions">
+                    <button type="submit" class="btn btn--primary">Düzeni kaydet</button>
+                    <button type="button" class="btn btn--ghost" data-action="menu-footer#resetToDefault">Varsayılan sırayı forma yükle</button>
+                    <a class="btn btn--ghost" href="{{ path('app_admin_menu_footer_preview') }}">Kaydedilmiş düzeni önizle</a>
+                </div>
+
+                <template data-menu-footer-target="pageRowTemplate">
+                    <li
+                        class="admin-menu-footer-row admin-menu-footer-row--page"
+                        data-menu-footer-target="row"
+                        data-can-reorder="1"
+                        data-can-hide="0"
+                    >
+                        <input type="hidden" value="">
+
+                        <div class="admin-menu-footer-row__order" aria-hidden="true">
+                            <span class="admin-menu-footer-row__num" data-menu-footer-target="position"></span>
+                        </div>
+
+                        <div class="admin-menu-footer-row__body">
+                            <div class="admin-menu-footer-row__title-line">
+                                <h3 class="admin-menu-footer-row__title"></h3>
+                                <span class="admin-menu-footer-row__badges">
+                                    <span class="admin-status admin-status--neutral">
+                                        <span class="admin-status__dot" aria-hidden="true"></span>
+                                        <span>Sayfa bağlantısı</span>
+                                    </span>
+                                    <span class="admin-status admin-status--success">
+                                        <span class="admin-status__dot" aria-hidden="true"></span>
+                                        <span>Yayında</span>
+                                    </span>
+                                </span>
+                            </div>
+
+                            <p class="admin-menu-footer-row__tech">Hedef: <code data-page-path></code> · Kimlik: <code data-page-key></code></p>
+
+                            <p class="admin-menu-footer-row__lock">Etiket sayfa başlığından, adres ziyaretçi sayfasından otomatik üretilir; serbest bağlantı veya özel etiket girilemez.</p>
+                        </div>
+
+                        <div class="admin-menu-footer-row__controls">
+                            <div class="admin-menu-footer-row__moves">
+                                <button
+                                    type="button"
+                                    class="btn btn--ghost admin-menu-footer-btn"
+                                    data-menu-footer-target="moveUp"
+                                    data-action="menu-footer#moveUp"
+                                >Yukarı taşı</button>
+                                <button
+                                    type="button"
+                                    class="btn btn--ghost admin-menu-footer-btn"
+                                    data-menu-footer-target="moveDown"
+                                    data-action="menu-footer#moveDown"
+                                >Aşağı taşı</button>
+                                <button
+                                    type="button"
+                                    class="btn btn--ghost admin-menu-footer-btn"
+                                    data-action="menu-footer#removeRow"
+                                >Kaldır</button>
+                            </div>
+                        </div>
+                    </li>
+                </template>
+            </form>
+        </section>
+    </div>
+{% endblock %}

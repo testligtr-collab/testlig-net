@@ -395,6 +395,7 @@ final class TeacherHomeworkHttpTest extends WebTestCase
         $ctx = $this->homeworkContext('hwh-mixed');
         $this->enrollStudents($ctx, 2);
         $this->frozenUtc = '2026-11-10 09:00:00';
+        $this->freezeClock($this->frozenUtc);
         $this->persistDraft($ctx, 'Hâlâ taslak');
         $assigned = $this->persistDraft($ctx, 'Atanmış ödev');
         $this->assignHomework($ctx['teacher'], $assigned->getId(), 1);

@@ -1,0 +1,15 @@
+<article class="public-page-detail" data-testid="public-page-detail">
+    <header class="public-page-detail__head">
+        <div class="public-page-detail__meta">
+            {% if published_at_label %}
+                <span class="public-page-detail__date">Yayın tarihi: {{ published_at_label }}</span>
+            {% endif %}
+        </div>
+        <h1 class="public-page-detail__title">{{ page.title }}</h1>
+        <p class="public-page-detail__summary">{{ page.summary }}</p>
+    </header>
+
+    <section class="public-page-detail__body" aria-label="Sayfa metni">
+        <div class="public-page-detail__prose" data-testid="public-page-body">{{ page.body|nl2br }}</div>
+    </section>
+</article>

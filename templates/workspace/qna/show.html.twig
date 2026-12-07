@@ -1,0 +1,72 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Soru Detayı — Soru-Cevap — Testlig{% endblock %}
+
+{% block panel_content %}
+<div class="ws-qna-page">
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        <a href="{{ path('app_workspace_dashboard') }}">Çalışma alanı</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ path('app_workspace_qna_index') }}">Soru-Cevap</a>
+        <span aria-hidden="true">/</span>
+        <span>Soru detayı</span>
+    </nav>
+
+    <header class="admin-user-head">
+        <div class="ws-qna-head-text">
+            <h1 class="panel-greeting ws-qna-wrap">{{ detail.topicName }}</h1>
+            <p class="muted ws-qna-wrap">{{ detail.gradeValue }}. sınıf · {{ detail.subjectName }} · {{ detail.unitName }} · {{ detail.scopeLabel }}</p>
+        </div>
+        <span class="ws-qna-pill ws-qna-pill--{{ detail.statusKey }}">{{ detail.statusLabel }}</span>
+    </header>
+
+    {% for message in app.flashes('success') %}
+        <div class="admin-flash admin-flash--success" role="status" tabindex="-1">{{ message }}</div>
+    {% endfor %}
+
+    {% if errors.form|default(false) %}
+        <div class="admin-flash admin-flash--error" role="alert" tabindex="-1">{{ errors.form }}</div>
+    {% endif %}
+
+    <section class="admin-section" aria-labelledby="ws-qna-question-heading">
+        <h2 id="ws-qna-question-heading">Öğrenci sorusu</h2>
+        <div class="ws-qna-readonly ws-qna-wrap">{{ detail.questionText|nl2br }}</div>
+        <p class="muted">Gönderim: {{ detail.createdAtLocal }} (Europe/Istanbul)</p>
+    </section>
+
+    <section class="admin-section" aria-labelledby="ws-qna-answer-heading">
+        <h2 id="ws-qna-answer-heading">Uzman yanıtı</h2>
+        {% if detail.pending %}
+            <form method="post" action="{{ path('app_workspace_qna_answer', {id: detail.id}) }}" class="ws-qna-form" novalidate>
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_token_id) }}">
+                <div class="ws-qna-field">
+                    <label for="ws-qna-answer">Yanıt metni</label>
+                    <textarea
+                        id="ws-qna-answer"
+                        name="answer_text"
+                        rows="8"
+                        maxlength="{{ answer_max }}"
+                        aria-describedby="ws-qna-answer-help{% if errors.answer_text|default(false) %} ws-qna-answer-error{% endif %}"
+                        {% if errors.answer_text|default(false) %}aria-invalid="true"{% endif %}
+                    >{{ answer_text }}</textarea>
+                    <p id="ws-qna-answer-help" class="muted">En az {{ answer_min }}, en fazla {{ answer_max|number_format(0, ',', '.') }} karakter. İlk yanıt sonrası ikinci yanıt yazılamaz.</p>
+                    {% if errors.answer_text|default(false) %}
+                        <p id="ws-qna-answer-error" class="ws-qna-error" role="alert">{{ errors.answer_text }}</p>
+                    {% endif %}
+                </div>
+                <div class="ws-qna-actions">
+                    <button type="submit" class="btn btn--primary">Yanıtı gönder</button>
+                    <a class="btn btn--ghost" href="{{ path('app_workspace_qna_index') }}">Kuyruğa dön</a>
+                </div>
+            </form>
+        {% elseif detail.answerText is not null %}
+            <div class="ws-qna-readonly ws-qna-wrap">{{ detail.answerText|nl2br }}</div>
+            {% if detail.answeredAtLocal %}
+                <p class="muted">Yanıtlandı: {{ detail.answeredAtLocal }} (Europe/Istanbul)</p>
+            {% endif %}
+        {% else %}
+            <p class="muted">Yanıt kaydı bulunamadı.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

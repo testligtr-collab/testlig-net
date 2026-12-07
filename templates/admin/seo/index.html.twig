@@ -1,0 +1,179 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}SEO — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>SEO</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-seo-page">
+        <header class="admin-user-head">
+            <div class="admin-seo-page__head-copy">
+                <h1 class="panel-greeting">SEO</h1>
+                <p class="muted">Ana sayfanın arama sonucu ve sosyal paylaşım bilgilerini tek kayıt işlemiyle yönetin. Kayıt yokken bugünkü kod varsayılanları aynen kullanılır.</p>
+            </div>
+            <div class="admin-seo-page__head-actions">
+                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
+            </div>
+        </header>
+
+        {% if error_message is not null %}
+            <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="seo-error">{{ error_message }}</div>
+        {% endif %}
+
+        <section class="admin-section admin-seo-meta" aria-labelledby="seo-status-heading">
+            <h2 id="seo-status-heading">Mevcut yayın durumu</h2>
+            <dl class="admin-seo-meta__list">
+                <div>
+                    <dt>Yapılandırma durumu</dt>
+                    <dd>
+                        <span class="admin-status admin-status--{{ resolved.isCustomActive() ? 'success' : 'neutral' }}" data-testid="seo-settings-state">
+                            <span class="admin-status__dot" aria-hidden="true"></span>
+                            <span>{{ resolved.isCustomActive() ? 'Özel SEO bilgileri etkin' : 'Kod varsayılanı etkin' }}</span>
+                        </span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Sürüm</dt>
+                    <dd><code data-testid="seo-version">{{ resolved.version }}</code></dd>
+                </div>
+                {% if updated_at_local is not null %}
+                    <div>
+                        <dt>Son güncelleme</dt>
+                        <dd>{{ updated_at_local }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+            {% if not resolved.hasSavedRecord %}
+                <p class="muted">Henüz kayıt yok; ziyaretçiler kod varsayılanlarını görmeye devam eder. Formu olduğu gibi kaydetmek de güvenlidir; boş alanlar varsayılanlarla çözülür.</p>
+            {% endif %}
+        </section>
+
+        <section class="admin-section admin-seo-rules" aria-labelledby="seo-rules-heading">
+            <h2 id="seo-rules-heading">Kurallar ve korunan alanlar</h2>
+            <ul class="admin-seo-rules__list">
+                <li>Başlık ve açıklamalar düz metindir; HTML veya betik girilemez. Uzunluk sınırları sunucuda doğrulanır.</li>
+                <li>Paylaşım görseli yalnız kodda kayıtlı, herkese açık yerel varlıklardan seçilir; yükleme, uzaktan görsel veya serbest adres yoktur.</li>
+                <li>Canonical adresi, robots kuralları, site haritası ve yapılandırılmış veri bu ekrandan değişmez; mevcut sözleşmelerinde kalır.</li>
+                <li>Bu bilgiler yalnız ana sayfaya uygulanır; dersler, haberler, blog, soru-cevap, sayfalar ve yasal sayfaların bilgileri etkilenmez.</li>
+                <li>Arama başlığı ana sayfadaki Hero başlığını (H1) değiştirmez; Hero / Vitrin ayarı bu kayıttan ayrıdır.</li>
+            </ul>
+        </section>
+
+        <section class="admin-section" aria-labelledby="seo-form-heading">
+            <h2 id="seo-form-heading">Ana sayfa bilgileri</h2>
+            <p class="muted">Boş bıraktığınız alan, karşısındaki varsayılan değeri kullanır. Sosyal alanlar boşken arama başlığı ve meta açıklamasından beslenir; formda bu durum açıkça işaretlidir.</p>
+
+            <form
+                method="post"
+                action="{{ path('app_admin_seo_save') }}"
+                class="admin-seo-form"
+                novalidate
+            >
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
+                <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+
+                <label class="admin-seo-field">
+                    <span>Arama başlığı (isteğe bağlı, en fazla {{ limits.title }} karakter)</span>
+                    <input type="text" name="seo_title" value="{{ stored.title }}" maxlength="{{ limits.title }}" autocomplete="off" placeholder="Boşsa: {{ default_title }}" data-testid="seo-title">
+                    <small class="muted">Boş bırakılırsa kod varsayılanı: “{{ default_title }}”</small>
+                </label>
+
+                <label class="admin-seo-field">
+                    <span>Meta açıklaması (isteğe bağlı, en fazla {{ limits.description }} karakter)</span>
+                    <textarea name="seo_description" rows="3" maxlength="{{ limits.description }}" placeholder="Boşsa: {{ default_description }}" data-testid="seo-description">{{ stored.description }}</textarea>
+                    <small class="muted">Boş bırakılırsa kod varsayılanı kullanılır.</small>
+                </label>
+
+                <label class="admin-seo-field">
+                    <span>Sosyal paylaşım başlığı (isteğe bağlı, en fazla {{ limits.social_title }} karakter)</span>
+                    <input type="text" name="seo_social_title" value="{{ stored.social_title }}" maxlength="{{ limits.social_title }}" autocomplete="off" placeholder="Boşsa arama başlığından beslenir" data-testid="seo-social-title">
+                    <small class="muted">Boş bırakılırsa <strong>arama başlığından</strong> beslenir (şu an: “{{ resolved.title }}”).</small>
+                </label>
+
+                <label class="admin-seo-field">
+                    <span>Sosyal paylaşım açıklaması (isteğe bağlı, en fazla {{ limits.social_description }} karakter)</span>
+                    <textarea name="seo_social_description" rows="3" maxlength="{{ limits.social_description }}" placeholder="Boşsa meta açıklamasından beslenir" data-testid="seo-social-description">{{ stored.social_description }}</textarea>
+                    <small class="muted">Boş bırakılırsa <strong>meta açıklamasından</strong> beslenir (şu an: “{{ resolved.description }}”).</small>
+                </label>
+
+                <div class="admin-seo-field">
+                    <span>Paylaşım görseli (kayıtlı yerel varlıklar)</span>
+                    <div class="admin-seo-image-row">
+                        <select name="seo_social_image" data-testid="seo-social-image">
+                            {% for image in image_options %}
+                                <option value="{{ image.key }}"{% if stored.social_image == image.key %} selected{% endif %}>{{ image.label }} — {{ image.path }}{% if image.key == default_image.key %} (varsayılan){% endif %}</option>
+                            {% endfor %}
+                        </select>
+                        <img
+                            class="admin-seo-thumb"
+                            src="{{ resolved.socialImage.path }}"
+                            alt=""
+                            width="106"
+                            height="62"
+                            loading="lazy"
+                        >
+                    </div>
+                    <small class="muted">Mutlak adres uygulamanın adres üreticisinden türetilir: <code>{{ resolved.socialImageUrl }}</code></small>
+                </div>
+
+                <div class="admin-seo-form__actions">
+                    <button type="submit" class="btn btn--primary">SEO bilgilerini kaydet</button>
+                    <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-section admin-seo-preview" aria-labelledby="seo-preview-heading" data-testid="seo-preview">
+            <h2 id="seo-preview-heading">Önizleme (kaydedilmiş değerlerle)</h2>
+            <p class="muted">Bu önizleme gerçek çözüm değerlerini gösterir ve kayıt yapmaz. Harici arama motoru veya sosyal platforma istek gönderilmez.</p>
+
+            <div class="admin-seo-preview__grid">
+                <div class="admin-seo-preview-card">
+                    <h3>Arama sonucu</h3>
+                    <p class="admin-seo-preview-card__url">{{ resolved.pageUrl }}</p>
+                    <p class="admin-seo-preview-card__title" data-testid="preview-search-title">{{ resolved.title }}</p>
+                    <p class="admin-seo-preview-card__desc" data-testid="preview-search-description">{{ resolved.description }}</p>
+                </div>
+
+                <div class="admin-seo-preview-card">
+                    <h3>Sosyal paylaşım kartı</h3>
+                    <img
+                        class="admin-seo-preview-card__image"
+                        src="{{ resolved.socialImage.path }}"
+                        alt="{{ resolved.socialImage.alt }}"
+                        width="{{ resolved.socialImage.width }}"
+                        height="{{ resolved.socialImage.height }}"
+                        loading="lazy"
+                    >
+                    <p class="admin-seo-preview-card__title" data-testid="preview-social-title">{{ resolved.socialTitle }}</p>
+                    <p class="admin-seo-preview-card__desc" data-testid="preview-social-description">{{ resolved.socialDescription }}</p>
+                    <p class="admin-seo-preview-card__url">{{ resolved.pageUrl }}</p>
+                </div>
+            </div>
+        </section>
+
+        {% if resolved.hasSavedRecord %}
+            <section class="admin-section admin-seo-reset" aria-labelledby="seo-reset-heading">
+                <h2 id="seo-reset-heading">Varsayılanlara dön</h2>
+                <p class="muted">Kaydedilmiş SEO bilgileri silinir ve ana sayfa bugünkü kod varsayılanlarına döner. Hero / Vitrin, ana sayfa bölümleri ve menü/footer ayarları etkilenmez.</p>
+                <form
+                    method="post"
+                    action="{{ path('app_admin_seo_reset') }}"
+                    data-controller="confirm-submit"
+                    data-action="submit->confirm-submit#submit"
+                    data-confirm-submit-message-value="Kaydedilmiş SEO bilgileri silinsin ve varsayılanlara dönülsün mü?"
+                >
+                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
+                    <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+                    <button type="submit" class="btn btn--ghost">Varsayılanlara dön</button>
+                </form>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

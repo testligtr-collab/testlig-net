@@ -1,0 +1,36 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Yönetim önizlemesi — {{ detail.publicTitle }} — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-qna-preview-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_qna') }}">Soru-cevap</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_qna_publications') }}">Vitrin yayınları</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_qna_publications_show', {id: detail.id}) }}">Yayın kaydı</a>
+            <span aria-hidden="true">/</span>
+            <span>Önizleme</span>
+        </nav>
+
+        <section class="admin-section admin-qna-preview-banner" aria-label="Önizleme durumu">
+            <div class="admin-qna-preview-banner__copy">
+                <span class="admin-status admin-status--{{ detail.statusVariant }}" data-testid="preview-status-badge">
+                    <span class="admin-status__dot" aria-hidden="true"></span>
+                    <span>{{ detail.statusLabel }}</span>
+                </span>
+                <p>Yönetim önizlemesi: Aşağıdaki alan ziyaretçinin vitrinde göreceği editoryal başlık, soru ve yanıt metnini birebir gösterir.</p>
+            </div>
+            <div class="admin-qna-preview-banner__actions">
+                <a class="btn btn--ghost" href="{{ path('app_admin_qna_publications_show', {id: detail.id}) }}">Düzenlemeye dön</a>
+            </div>
+        </section>
+
+        <section class="admin-section admin-qna-preview-surface" aria-label="Ziyaretçi görünümü önizlemesi">
+            {% include 'public_qna/_detail_article.html.twig' with { item: item, preview_mode: true } only %}
+        </section>
+    </div>
+{% endblock %}

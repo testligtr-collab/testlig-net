@@ -15,7 +15,11 @@
                     <div class="hp-vcard__body">
                         <h3>{{ card.title }}</h3>
                         <p>{{ card.body }}</p>
-                        <span class="hp-chip" role="status">İçerikler hazırlanıyor</span>
+                        {% if card.actionHref|default(null) %}
+                            <a class="hp-vcard__action" href="{{ card.actionHref }}">{{ card.actionLabel|default('İncele') }} <span aria-hidden="true">→</span></a>
+                        {% else %}
+                            <span class="hp-chip" role="status">İçerikler hazırlanıyor</span>
+                        {% endif %}
                     </div>
                 </article>
             {% endfor %}

@@ -56,6 +56,8 @@ security:
         - { path: ^/cikis, roles: PUBLIC_ACCESS }
         - { path: ^/basvuru, roles: ROLE_USER }
         - { path: ^/hesabim, roles: ROLE_USER }
+        - { path: ^/destek, roles: ROLE_USER }
+        - { path: ^/geri-bildirim, roles: ROLE_USER }
         - { path: ^/kurum, roles: ROLE_USER }
         - { path: ^/ogretmen, roles: ROLE_USER }
         - { path: ^/calisma-alani, roles: ROLE_USER }
@@ -65,6 +67,8 @@ security:
         - { path: ^/$, roles: PUBLIC_ACCESS }
         - { path: ^/dersler(?:/|$), roles: PUBLIC_ACCESS }
         - { path: ^/haberler(?:/|$), roles: PUBLIC_ACCESS }
+        - { path: ^/blog(?:/|$), roles: PUBLIC_ACCESS }
+        - { path: ^/soru-cevap(?:/|$), roles: PUBLIC_ACCESS }
         - { path: ^/sitemap\.xml$, roles: PUBLIC_ACCESS }
         - { path: ^/robots\.txt$, roles: PUBLIC_ACCESS }
 

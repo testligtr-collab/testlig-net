@@ -240,6 +240,39 @@ final class SecurityAuditMetadataSanitizer
         'submission_id',
         'label',
         'supersedes_evaluation_id',
+        // X01 optional PDF attach (size only; no filename/path/storage key).
+        'byte_size',
+        // M23 Q&A (identifiers / scope / status / visibility only; never question/answer text, moderation reason, or student identity).
+        'qna_question_id',
+        'qna_answer_id',
+        'qna_scope',
+        'qna_expert_assignment_id',
+        'qna_public_publication_id',
+        'old_visibility',
+        'visibility',
+        // M27-news Blog (identifiers / status / version only; never post title/summary/body, author email, or form data).
+        'blog_post_id',
+        'blog_category_id',
+        // M29-cms Homepage sections (code-registered section keys / counts / version only).
+        'section_order',
+        'hidden_section_keys',
+        'visible_section_count',
+        // M29-cms Menu & Footer (code-registered group/item keys / counts / version only).
+        'header_order',
+        'footer_explore_order',
+        'footer_guidance_order',
+        'hidden_item_keys',
+        'visible_item_count',
+        'about_page_id',
+        // M29-cms Site pages (identifiers / status / version only; never page title/summary/body or actor email).
+        'site_page_id',
+        // M29-cms Hero slider (code-registered image/target keys / counts / version only; never slide title/lead text).
+        'slide_count',
+        'image_keys',
+        'button_targets',
+        'reset_to_default',
+        // M28-seo homepage metadata (changed field names only; never title/description text).
+        'changed_fields',
     ];
 
     /**

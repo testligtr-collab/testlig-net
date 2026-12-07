@@ -1,0 +1,104 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Destek talepleri — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>Destek talepleri</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    {% set total_all = counts.awaiting + counts.answered %}
+    <div class="admin-support-page">
+        <header class="admin-user-head">
+            <div class="admin-support-page__head-copy">
+                <h1 class="panel-greeting">Destek talepleri</h1>
+                <p class="muted">Kullanıcıların hesaplarından gönderdiği talepleri inceleyin ve tek yanıtla kapatın. Talep metni yalnız bu ekranda ve talep sahibine görünür.</p>
+            </div>
+            <div class="admin-support-page__head-actions">
+                <a class="btn btn--ghost" href="{{ path('app_admin_feedback') }}" data-testid="admin-support-feedback-link">Geri bildirimler</a>
+            </div>
+        </header>
+
+        <section class="admin-section" aria-labelledby="support-filter-heading">
+            <h2 id="support-filter-heading" class="sr-only">Durum filtresi</h2>
+            <nav class="admin-qna-filters" aria-label="Destek talebi durum filtresi" data-testid="admin-support-filters">
+                <a class="btn {{ active_filter == 'all' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_support') }}" {% if active_filter == 'all' %}aria-current="page"{% endif %}>Tümü ({{ total_all }})</a>
+                <a class="btn {{ active_filter == 'awaiting' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_support', {status: 'awaiting'}) }}" {% if active_filter == 'awaiting' %}aria-current="page"{% endif %} data-testid="admin-support-filter-awaiting">Yanıt bekliyor ({{ counts.awaiting }})</a>
+                <a class="btn {{ active_filter == 'answered' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_support', {status: 'answered'}) }}" {% if active_filter == 'answered' %}aria-current="page"{% endif %} data-testid="admin-support-filter-answered">Yanıtlandı ({{ counts.answered }})</a>
+            </nav>
+        </section>
+
+        {% if page.rows is empty %}
+            {% include 'components/empty_state.html.twig' with {
+                title: 'Gösterilecek destek talebi yok',
+                body: 'Seçilen durumla eşleşen destek talebi bulunamadı.'
+            } %}
+        {% else %}
+            <section class="admin-section" aria-labelledby="support-list-heading">
+                <h2 id="support-list-heading">Talep listesi ({{ page.total }})</h2>
+                <div class="admin-table-wrap" role="region" aria-label="Destek talebi listesi" tabindex="0">
+                    <table class="admin-table admin-support-page__table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Konu</th>
+                                <th scope="col">Oluşturuldu</th>
+                                <th scope="col">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for ticket in page.rows %}
+                                <tr data-testid="admin-support-row" data-status="{{ ticket.status.value }}">
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Durum</span>
+                                            <span class="admin-status admin-status--{{ ticket.status.badgeVariant() }}">
+                                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                                <span>{{ ticket.status.label() }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Konu</span>
+                                            <span class="admin-result-field__value admin-support-page__subject">{{ ticket.subject }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Oluşturuldu</span>
+                                            <span class="admin-result-field__value">{{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">İşlem</span>
+                                            <a class="btn btn--ghost" href="{{ path('app_admin_support_show', {id: ticket.id.toRfc4122()}) }}">İncele</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if page.lastPage > 1 %}
+                    <nav class="admin-pagination" aria-label="Destek talebi sayfaları">
+                        {% if page.page > 1 %}
+                            <a href="{{ path('app_admin_support', {page: page.page - 1, status: active_filter != 'all' ? active_filter : null}) }}">Önceki</a>
+                        {% endif %}
+                        <span>Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                        {% if page.page < page.lastPage %}
+                            <a href="{{ path('app_admin_support', {page: page.page + 1, status: active_filter != 'all' ? active_filter : null}) }}">Sonraki</a>
+                        {% endif %}
+                    </nav>
+                {% endif %}
+            </section>
+        {% endif %}
+        <p class="muted">Saatler Europe/Istanbul saat dilimindedir.</p>
+    </div>
+{% endblock %}

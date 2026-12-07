@@ -1,0 +1,50 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Önizleme — Hero / Vitrin — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ path('app_admin_hero_slider') }}">Hero / Vitrin</a>
+        <span aria-hidden="true">/</span>
+        <span>Önizleme</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-hero-slider-preview-page">
+        <section class="admin-section admin-hero-slider-preview-banner" aria-label="Önizleme durumu">
+            <div class="admin-hero-slider-preview-banner__copy">
+                <h1 class="panel-greeting">Hero vitrini önizlemesi</h1>
+                <p>
+                    Bu salt okunur önizleme, kaydedilmiş etkin vitrini (sürüm <code data-testid="hero-slider-preview-version">{{ resolved.version }}</code>
+                    {% if updated_at_local is not null %} · son güncelleme: {{ updated_at_local }}{% endif %}) ziyaretçi Hero bileşeniyle gösterir.
+                    Önizleme isteği canlı ayarı değiştirmez ve anonim ziyaretçilere kapalıdır.
+                </p>
+                <div class="admin-hero-slider-preview-banner__badges">
+                    <span class="admin-status admin-status--{{ resolved.isCustomActive() ? 'success' : 'neutral' }}">
+                        <span class="admin-status__dot" aria-hidden="true"></span>
+                        <span>{{ resolved.isCustomActive() ? 'Özel vitrin etkin' : 'Kod varsayılanı etkin' }}</span>
+                    </span>
+                    <span class="admin-status admin-status--neutral">
+                        <span class="admin-status__dot" aria-hidden="true"></span>
+                        <span>Slayt: {{ resolved.slideCount() }} / 3</span>
+                    </span>
+                </div>
+            </div>
+            <div class="admin-hero-slider-preview-banner__actions">
+                <a class="btn btn--primary" href="{{ path('app_admin_hero_slider') }}">Düzenlemeye dön</a>
+                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
+            </div>
+        </section>
+
+        <section class="admin-section admin-hero-slider-preview-block" aria-labelledby="preview-hero-heading">
+            <h2 id="preview-hero-heading">Ziyaretçi Hero bileşeni</h2>
+            <p class="muted">Birden çok slayt varsa Önceki/Sonraki denetimleri ve slayt konumu ziyaretçideki gibi çalışır; tek slaytta denetim çıkmaz.</p>
+            <div class="admin-hero-slider-preview-surface homepage-v2" data-testid="preview-hero">
+                {% include 'homepage/_hero.html.twig' with { hero_heading_tag: 'h2' } %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

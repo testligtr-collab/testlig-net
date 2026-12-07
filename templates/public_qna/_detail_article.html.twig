@@ -1,0 +1,26 @@
+<article class="public-qna-detail" data-testid="public-qna-detail">
+    <header class="public-qna-detail__head">
+        <p class="public-qna-detail__meta">
+            <span class="public-qna-tag">{{ item.subjectName }}</span>
+            <span>{{ item.gradeValue }}. sınıf</span>
+            <span aria-hidden="true">·</span>
+            <span>{{ item.unitName }}</span>
+            <span aria-hidden="true">·</span>
+            <span>{{ item.topicName }}</span>
+        </p>
+        <h1 class="public-qna-detail__title">{{ item.publicTitle }}</h1>
+        {% if item.publishedAtLocal %}
+            <p class="public-qna-detail__date">Yayın tarihi: {{ item.publishedAtLocal }}</p>
+        {% endif %}
+    </header>
+
+    <section class="public-qna-detail__section public-qna-detail__section--question" aria-labelledby="public-qna-question-heading">
+        <h2 id="public-qna-question-heading" class="public-qna-detail__section-title">Soru</h2>
+        <div class="public-qna-detail__prose" data-testid="public-qna-question-text">{{ item.publicQuestionText|nl2br }}</div>
+    </section>
+
+    <section class="public-qna-detail__section public-qna-detail__section--answer" aria-labelledby="public-qna-answer-heading">
+        <h2 id="public-qna-answer-heading" class="public-qna-detail__section-title">Uzman Yanıtı</h2>
+        <div class="public-qna-detail__prose" data-testid="public-qna-answer-text">{{ item.publicAnswerText|nl2br }}</div>
+    </section>
+</article>

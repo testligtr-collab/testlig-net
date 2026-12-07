@@ -51,6 +51,8 @@ final class SensitiveResponseHeaderSubscriber implements EventSubscriberInterfac
     private function isPrivate(string $path): bool
     {
         return '/hesabim' === $path || str_starts_with($path, '/hesabim/')
+            || '/destek' === $path || str_starts_with($path, '/destek/')
+            || '/geri-bildirim' === $path || str_starts_with($path, '/geri-bildirim/')
             || '/basvuru' === $path || str_starts_with($path, '/basvuru/')
             || '/sifre-yenile' === $path || str_starts_with($path, '/sifre-yenile/')
             || '/sifremi-unuttum' === $path || str_starts_with($path, '/sifremi-unuttum/')

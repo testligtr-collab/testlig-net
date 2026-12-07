@@ -8,6 +8,8 @@ use App\Dto\HomeworkDraftInput;
 use App\Dto\StudentProfileRequest;
 use App\Dto\TeacherProfessionalProfileRequest;
 use App\Entity\CurriculumLearningOutcome;
+use App\Entity\HomeworkSubmission;
+use App\Entity\HomeworkSubmissionAttachment;
 use App\Entity\LearningDocumentAsset;
 use App\Entity\Location;
 use App\Entity\Subject;
@@ -30,9 +32,14 @@ use App\Enum\QuestionScope;
 use App\Enum\QuestionType;
 use App\Enum\ResourceAccessClass;
 use App\Enum\ResultReleasePolicy;
+use App\Enum\StoredMediaAssetKind;
+use App\Enum\StoredMediaAssetScope;
+use App\Enum\StoredMediaScanStatus;
+use App\Enum\StoredMediaStorageProvider;
 use App\Enum\TeacherAssignmentRole;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
+use App\Homework\Pdf\HomeworkPdfDurableStore;
 use App\LearningContent\Content\LearningContentDocument;
 use App\Question\Content\QuestionContentDocument;
 use App\Repository\QuestionRevisionRepository;
@@ -64,6 +71,7 @@ use App\Service\LearningContentManager;
 use App\Service\LearningDocumentManager;
 use App\Service\ParentStudentLinkCodeManager;
 use App\Service\QuestionManager;
+use App\Service\StoredMediaAssetManager;
 use App\Service\StudentAssessmentPractice;
 use App\Service\StudentProfileManager;
 use App\Service\SubjectManager;
@@ -143,6 +151,8 @@ final class PrepareBrowserAcceptanceCommand extends Command
         private readonly BrowserReconciliationDetailSeeder $reconciliationDetailSeeder,
         private readonly BrowserAuditListSeeder $auditListSeeder,
         private readonly BrowserAccountSummarySeeder $accountSummarySeeder,
+        private readonly StoredMediaAssetManager $storedMedia,
+        private readonly HomeworkPdfDurableStore $homeworkPdfStore,
     ) {
         parent::__construct();
     }
@@ -157,6 +167,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
 
         $superAdmin = $this->account('browser-sa@example.test', 'Deneme', 'Ust', UserRole::SuperAdmin);
         $admin = $this->account('browser-admin@example.test', 'Deneme', 'Yonetici', UserRole::Admin);
+        $this->account('browser-admin-2@example.test', 'Deneme', 'YoneticiIki', UserRole::Admin);
         $teacher = $this->account('browser-teacher@example.test', 'Deneme', 'Ogretmen', UserRole::Teacher);
         $this->account('browser-moderator@example.test', 'Deneme', 'Moderator', UserRole::Moderator);
         $permissionModerator = $this->account(
@@ -166,6 +177,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
             UserRole::Moderator,
         );
         $this->account('browser-expert@example.test', 'Deneme', 'Uzman', UserRole::ExpertTeacher);
+        $this->account('browser-expert-other@example.test', 'Deneme', 'Digeruzman', UserRole::ExpertTeacher);
         $this->account('browser-teacher-empty@example.test', 'Deneme', 'Bosogretmen', UserRole::Teacher);
         $student = $this->account('browser-student@example.test', 'Deneme', 'Ogrenci', UserRole::Student);
         $otherStudent = $this->account('browser-other@example.test', 'Deneme', 'Diger', UserRole::Student);
@@ -224,6 +236,48 @@ final class PrepareBrowserAcceptanceCommand extends Command
         $this->access->setLearningContentAccessPolicy($published, $admin, ResourceAccessClass::Free, 'browser_free');
         $lesson = $this->placements->create($admin, $topic->getId(), $published->getId(), 'Toplama anlatimi', null, 0, 'browser_place', 'toplama-anlatimi');
         $this->placements->publish($admin, $lesson->getId(), 'browser_publish');
+
+        // Inventory-only Vimeo row: owned by Admin so teacher workspace draft count stays 1.
+        // Kept off the student topic lesson so that page still has a single YouTube player.
+        $this->contents->createDraft(
+            $admin,
+            LearningContentScope::Platform,
+            null,
+            $subject,
+            GradeLevel::Grade1,
+            LearningContentType::TopicExplanation,
+            'browser_videos_inventory_vimeo',
+            'Envanter Vimeo Ornek',
+            null,
+            LearningContentDocument::fromArray([
+                'schemaVersion' => 1,
+                'blocks' => [[
+                    'type' => 'video',
+                    'provider' => 'vimeo',
+                    'providerVideoId' => '246813579',
+                    'title' => 'Envanter vimeo',
+                    'description' => '',
+                ]],
+            ]),
+            [['learningOutcome' => $outcome, 'isPrimary' => true]],
+            'browser_videos_inventory',
+        );
+
+        // Platform simulation draft for Admin Simülasyonlar list (no motor/publish).
+        $this->contents->createDraft(
+            $admin,
+            LearningContentScope::Platform,
+            null,
+            $subject,
+            GradeLevel::Grade1,
+            LearningContentType::Simulation,
+            'browser_simulations_draft',
+            'Tarayici Simülasyon Taslagi Uzun Baslik Durum Etiketiyle Carpismaz Ve Dar Ekranda Kendi Alaninda Sarilir',
+            null,
+            LearningContentDocument::paragraph('Simülasyon taslağı.'),
+            [['learningOutcome' => $outcome, 'isPrimary' => true]],
+            'browser_simulations_draft',
+        );
 
         $draft = $this->contents->createDraft(
             $teacher,
@@ -792,6 +846,9 @@ final class PrepareBrowserAcceptanceCommand extends Command
             $evaluateDraftRow = $this->homeworkSubmissions->saveDraft($evaluateStudent, $evaluateAssignmentId, $body, 0);
             $evaluateSubmissions[$key] = $this->homeworkSubmissions->submit($evaluateStudent, $evaluateAssignmentId, $body, $evaluateDraftRow->getRevisionNumber(), true);
         }
+        // CI-only PDF fixture: upload stays closed; the attachment is registered the way an earlier upload would have left it.
+        $evaluatePdfName = str_repeat('Uzun_Odev_Ek_', 8).'Dosya.pdf';
+        $this->seedHomeworkPdfAttachment($evaluateSubmissions['reviewed'], $evaluatePdfName);
         $draftStudent = $evaluateStudents['draft'] ?? null;
         if (!$draftStudent instanceof User) {
             throw new \LogicException('Missing evaluate draft student fixture.');
@@ -908,15 +965,47 @@ final class PrepareBrowserAcceptanceCommand extends Command
         // Account summary uses a separate institution so shared classroom counts stay stable.
         $accountScreens = $this->accountSummarySeeder->seed($superAdmin);
 
+        // Platform media inventory row for admin Medya screenshots (test env only).
+        $platformMediaSecretName = 'browser-platform-secret-name.png';
+        $platformMedia = $this->storedMedia->registerMetadata(
+            $superAdmin,
+            StoredMediaAssetScope::Platform,
+            null,
+            StoredMediaAssetKind::Image,
+            StoredMediaStorageProvider::Local,
+            $platformMediaSecretName,
+            'image/png',
+            2048,
+            str_repeat('ab', 32),
+            'browser_reg_platform_media',
+        );
+        $this->storedMedia->markScanStatus($platformMedia, $superAdmin, StoredMediaScanStatus::Clean, 'browser_scan_platform_media');
+        $this->storedMedia->markReady($platformMedia, $superAdmin, 'browser_ready_platform_media');
+        // Institution media must stay off the platform inventory screenshots.
+        $this->storedMedia->registerMetadata(
+            $owner,
+            StoredMediaAssetScope::Institution,
+            $institution,
+            StoredMediaAssetKind::Document,
+            StoredMediaStorageProvider::Local,
+            'browser-institution-secret.pdf',
+            'application/pdf',
+            4096,
+            str_repeat('cd', 32),
+            'browser_reg_institution_media',
+        );
+
         $manifest = [
             'password' => self::PASSWORD,
             'users' => [
                 'superadmin' => 'browser-sa@example.test',
                 'admin' => 'browser-admin@example.test',
+                'secondAdmin' => 'browser-admin-2@example.test',
                 'teacher' => 'browser-teacher@example.test',
                 'moderator' => 'browser-moderator@example.test',
                 'curriculumModerator' => 'browser-curriculum-moderator@example.test',
                 'expert' => 'browser-expert@example.test',
+                'otherExpert' => 'browser-expert-other@example.test',
                 'emptyTeacher' => 'browser-teacher-empty@example.test',
                 'student' => 'browser-student@example.test',
                 'otherStudent' => 'browser-other@example.test',
@@ -963,6 +1052,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
                 'evaluateTitle' => $evaluateTitle,
                 'evaluateSubmissionWait' => '/ogretmen/odevler/teslim/'.$evaluateSubmissions['wait']->getId()->toRfc4122(),
                 'evaluateSubmissionReviewed' => '/ogretmen/odevler/teslim/'.$evaluateSubmissions['reviewed']->getId()->toRfc4122(),
+                'evaluatePdfName' => $evaluatePdfName,
                 'evaluateSubmissionRework' => '/ogretmen/odevler/teslim/'.$evaluateSubmissions['rework']->getId()->toRfc4122(),
                 'evaluateStudentDetail' => '/ogrenci/odevler/'.$evaluateAssignmentId->toRfc4122(),
                 'topic' => \sprintf('/ogrenci/dersler/%s/%s/%s', $catalogSubject->getSlug(), $unit->getSlug(), $topic->getSlug()),
@@ -1031,6 +1121,10 @@ final class PrepareBrowserAcceptanceCommand extends Command
                 'newsList' => '/yonetim/haberler',
                 'newsLongTitle' => 'Uzun haber basligi dar ekranda kartta ve masaustunde hucrede sarilir ve yatay tasmadan devam eder',
                 'newsLongCategory' => 'Uzun kategori adi satira sigmaz ve kartta veya tabloda kirilmadan sarilir',
+                'blogList' => '/yonetim/blog',
+                'blogPublic' => '/blog',
+                'blogLongTitle' => 'Uzun blog yazisi basligi dar ekranda kartta ve masaustunde hucrede sarilir ve yatay tasmadan devam eder',
+                'blogLongCategory' => 'Uzun blog kategori adi satira sigmaz ve kartta veya tabloda kirilmadan sarilir',
                 'paymentsList' => $paymentScreens['list'],
                 'paymentLongReference' => $paymentScreens['longReference'],
                 'paymentFailedReference' => $paymentScreens['failedReference'],
@@ -1349,6 +1443,29 @@ final class PrepareBrowserAcceptanceCommand extends Command
         $dto->gradeLevel = $grade;
 
         return $dto;
+    }
+
+    private function seedHomeworkPdfAttachment(HomeworkSubmission $submission, string $displayName): void
+    {
+        $bytes = "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\nbrowser-fixture\n";
+        $key = bin2hex(random_bytes(16));
+        $path = $this->homeworkPdfStore->absolutePath($key);
+        $directory = \dirname($path);
+        if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
+            throw new \RuntimeException('Homework PDF fixture directory could not be created.');
+        }
+        if (false === file_put_contents($path, $bytes) || !chmod($path, 0600)) {
+            throw new \RuntimeException('Homework PDF fixture could not be written.');
+        }
+        $this->entityManager->persist(HomeworkSubmissionAttachment::register(
+            $submission,
+            $key,
+            $displayName,
+            \strlen($bytes),
+            hash('sha256', $bytes),
+            new \DateTimeImmutable('now', new \DateTimeZone('UTC')),
+        ));
+        $this->entityManager->flush();
     }
 
     private function receivePdf(User $actor, string $name): LearningDocumentAsset

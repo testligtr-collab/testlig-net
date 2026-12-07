@@ -1,0 +1,171 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}İletişim ve Destek — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>İletişim ve Destek</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-contact-page">
+        <header class="admin-user-head">
+            <div class="admin-contact-page__head-copy">
+                <h1 class="panel-greeting">İletişim ve Destek</h1>
+                <p class="muted">Ziyaretçilere gösterilecek herkese açık destek kanalını tek kayıt işlemiyle yönetin. Kayıt yokken iletişim sayfası güvenli boş durumu gösterir.</p>
+            </div>
+            <div class="admin-contact-page__head-actions">
+                <a class="btn btn--ghost" href="{{ path('app_contact') }}">İletişim sayfasını aç</a>
+            </div>
+        </header>
+
+        {% if error_message is not null %}
+            <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="contact-error">{{ error_message }}</div>
+        {% endif %}
+
+        <section class="admin-section admin-contact-meta" aria-labelledby="contact-status-heading">
+            <h2 id="contact-status-heading">Mevcut yayın durumu</h2>
+            <dl class="admin-contact-meta__list">
+                <div>
+                    <dt>Yapılandırma durumu</dt>
+                    <dd>
+                        <span class="admin-status admin-status--{{ resolved.isCustomActive() ? 'success' : 'neutral' }}" data-testid="contact-settings-state">
+                            <span class="admin-status__dot" aria-hidden="true"></span>
+                            <span>{{ resolved.isCustomActive() ? 'Özel iletişim bilgileri etkin' : 'Kayıt yok — boş durum' }}</span>
+                        </span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Sürüm</dt>
+                    <dd><code data-testid="contact-version">{{ resolved.version }}</code></dd>
+                </div>
+                {% if updated_at_local is not null %}
+                    <div>
+                        <dt>Son güncelleme</dt>
+                        <dd>{{ updated_at_local }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+            {% if not resolved.hasSavedRecord %}
+                <p class="muted">Henüz kayıt yok. Destek adresi girilmeden kaydetmek güvenlidir; ziyaretçiler boş durumu görmeye devam eder. Gerçek bir adres yazılmadıkça örnek adres üretilmez.</p>
+            {% endif %}
+        </section>
+
+        <section class="admin-section admin-contact-rules" aria-labelledby="contact-rules-heading">
+            <h2 id="contact-rules-heading">Kurallar ve korunan alanlar</h2>
+            <ul class="admin-contact-rules__list">
+                <li><strong>Destek e-posta adresi herkese açık gösterilir.</strong> Bu alan hesap e-postası, sistem gönderici adresi veya SMTP ayarı değildir; otomatik kopyalanmaz.</li>
+                <li>Tek bir e-posta adresi kabul edilir. Satır sonu, birden çok alıcı, mailto parametresi, HTML ve serbest URL reddedilir.</li>
+                <li>Açıklama düz metindir; HTML veya kontrol karakteri girilemez. Yardım bağlantısı yalnız yayındaki bir CMS sayfasından seçilir; adres sunucuda üretilir.</li>
+                <li>Bu ayarlar yalnız ziyaretçi iletişim bilgisini etkiler. E-posta gönderici yapılandırması, SMTP, giriş ve parola sıfırlama akışları değişmez.</li>
+                <li>İletişim formu, destek talebi kuyruğu, otomatik e-posta gönderimi ve canlı sohbet bu ekranın kapsamında değildir.</li>
+            </ul>
+        </section>
+
+        <section class="admin-section" aria-labelledby="contact-form-heading">
+            <h2 id="contact-form-heading">Herkese açık destek bilgileri</h2>
+            <p class="muted">Boş alanlar ziyaretçi sayfasında gösterilmez. Yardım sayfası seçiliyken kaydetme anında hâlâ yayında olması gerekir.</p>
+
+            <form
+                method="post"
+                action="{{ path('app_admin_contact_support_save') }}"
+                class="admin-contact-form"
+                novalidate
+            >
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
+                <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+
+                <label class="admin-contact-field">
+                    <span>Destek e-posta adresi (isteğe bağlı)</span>
+                    <input
+                        type="email"
+                        name="support_email"
+                        value="{{ stored.support_email }}"
+                        maxlength="180"
+                        autocomplete="off"
+                        placeholder="ornek@destek.example"
+                        data-testid="contact-support-email"
+                        inputmode="email"
+                    >
+                    <small class="muted">Bu adres ziyaretçilere açık gösterilir. Hesap veya sistem gönderici adresi buraya kopyalanmaz.</small>
+                </label>
+
+                <label class="admin-contact-field">
+                    <span>Destek açıklaması (isteğe bağlı, en fazla {{ limits.description }} karakter)</span>
+                    <textarea
+                        name="support_description"
+                        rows="3"
+                        maxlength="{{ limits.description }}"
+                        placeholder="Kısa ve düz metin destek notu"
+                        data-testid="contact-support-description"
+                    >{{ stored.description }}</textarea>
+                    <small class="muted">Düz metin; HTML kabul edilmez.</small>
+                </label>
+
+                <label class="admin-contact-field">
+                    <span>Yardım sayfası (isteğe bağlı, yalnız yayındaki CMS sayfaları)</span>
+                    <select name="help_page_id" data-testid="contact-help-page">
+                        <option value="">Yardım bağlantısı yok</option>
+                        {% set selected_id = stored.help_page_id %}
+                        {% for page in published_pages %}
+                            {% set page_id = page.id.toRfc4122 %}
+                            <option value="{{ page_id }}"{% if page_id == selected_id %} selected{% endif %}>{{ page.title }} — /sayfalar/{{ page.slug }}</option>
+                        {% endfor %}
+                        {% if selected_help_page is not null and not selected_help_in_published_list %}
+                            <option value="{{ selected_help_page.id.toRfc4122 }}" selected>
+                                {{ selected_help_page.title }} — yayında değil (kaydetmeden önce temizleyin veya yeniden yayımlayın)
+                            </option>
+                        {% endif %}
+                    </select>
+                    <small class="muted">Sayfa kimliği saklanır; ziyaretçi adresi mevcut /sayfalar/{slug} rotasından üretilir. Form açıldıktan sonra yayından kaldırılan sayfa yeni hedef olarak kabul edilmez. Bu seçim aynı zamanda ana sayfa footer’daki “Yardım” bağlantısını besler.</small>
+                </label>
+
+                <div class="admin-contact-form__actions">
+                    <button type="submit" class="btn btn--primary">İletişim bilgilerini kaydet</button>
+                    <a class="btn btn--ghost" href="{{ path('app_contact') }}">İletişim sayfasını aç</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="admin-section admin-contact-preview" aria-labelledby="contact-preview-heading" data-testid="contact-preview">
+            <h2 id="contact-preview-heading">Ziyaretçi önizlemesi (kaydedilmiş değerlerle)</h2>
+            <p class="muted">Bu önizleme gerçek çözüm değerlerini gösterir ve kayıt yapmaz.</p>
+            {% if resolved.isEmpty() %}
+                <p class="muted" data-testid="contact-preview-empty">Şu anda herkese açık bir destek iletişim bilgisi yayımlanmamış.</p>
+            {% else %}
+                <div class="admin-contact-preview-card">
+                    {% if resolved.description is not empty %}
+                        <p data-testid="contact-preview-description">{{ resolved.description }}</p>
+                    {% endif %}
+                    {% if resolved.hasSupportEmail() %}
+                        <p><a href="mailto:{{ resolved.supportEmail }}" data-testid="contact-preview-email">{{ resolved.supportEmail }}</a></p>
+                    {% endif %}
+                    {% if resolved.hasHelpLink() %}
+                        <p><a href="{{ resolved.helpPageUrl }}" data-testid="contact-preview-help">{{ resolved.helpPageTitle }}</a></p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </section>
+
+        {% if resolved.hasSavedRecord %}
+            <section class="admin-section admin-contact-reset" aria-labelledby="contact-reset-heading">
+                <h2 id="contact-reset-heading">Varsayılana dön</h2>
+                <p class="muted">Kaydedilmiş iletişim bilgileri silinir; ziyaretçi sayfası boş duruma döner. Menü/footer, SEO, yasal bağlantılar ve diğer site ayarları etkilenmez.</p>
+                <form
+                    method="post"
+                    action="{{ path('app_admin_contact_support_reset') }}"
+                    data-controller="confirm-submit"
+                    data-action="submit->confirm-submit#submit"
+                    data-confirm-submit-message-value="Kaydedilmiş iletişim bilgileri silinsin ve varsayılana dönülsün mü?"
+                >
+                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
+                    <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+                    <button type="submit" class="btn btn--ghost">Varsayılana dön</button>
+                </form>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

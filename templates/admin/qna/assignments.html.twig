@@ -1,0 +1,143 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Uzman ders atamaları — Soru-cevap — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-qna-assignments-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_qna') }}">Soru-cevap</a>
+            <span aria-hidden="true">/</span>
+            <span>Uzman ders atamaları</span>
+        </nav>
+
+        <header class="admin-user-head">
+            <div class="admin-qna-assignments-page__head-text">
+                <h1 class="panel-greeting">Uzman ders atamaları</h1>
+                <p>Aktif ve e-postası doğrulanmış uzman öğretmenleri platform derslerine atayın. Kurum sınıf dersleri ve öz düzenlemeli profiller burada kapsam kaynağı olarak kullanılmaz; atama kaldırıldığında mevcut soru ve yanıtlar korunur.</p>
+            </div>
+            <a class="btn btn--ghost admin-qna-assignments-page__back" href="{{ path('app_admin_qna') }}">Soru-cevap özetine dön</a>
+        </header>
+
+        <section class="admin-section admin-qna-assignments-page__form-card" aria-labelledby="qna-assign-heading">
+            <h2 id="qna-assign-heading">Yeni uzman ders ataması</h2>
+
+            {% if error_message is not null %}
+                <div class="admin-flash admin-flash--error" role="alert" tabindex="-1">{{ error_message }}</div>
+            {% endif %}
+
+            {% if page.expertOptions is empty or page.subjectOptions is empty %}
+                <p class="muted">Atama yapılabilmesi için sistemde en az bir aktif ve e-postası doğrulanmış uzman öğretmen ile en az bir aktif platform dersi bulunmalıdır.</p>
+            {% else %}
+                <form method="post" action="{{ path('app_admin_qna_expert_assign') }}" class="admin-qna-assign-form" novalidate>
+                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_assign_id) }}">
+
+                    <div class="admin-qna-assign-form__grid">
+                        <div class="admin-qna-assign-form__field">
+                            <label for="qna-expert-select">Uzman öğretmen</label>
+                            <select
+                                id="qna-expert-select"
+                                name="expert_id"
+                                {% if error_message is not null %}aria-invalid="true"{% endif %}
+                            >
+                                <option value="">Uzman seçin</option>
+                                {% for option in page.expertOptions %}
+                                    <option value="{{ option.id }}" {% if selected_expert_id == option.id %}selected{% endif %}>{{ option.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="admin-qna-assign-form__field">
+                            <label for="qna-subject-select">Platform dersi</label>
+                            <select
+                                id="qna-subject-select"
+                                name="subject_id"
+                                {% if error_message is not null %}aria-invalid="true"{% endif %}
+                            >
+                                <option value="">Ders seçin</option>
+                                {% for option in page.subjectOptions %}
+                                    <option value="{{ option.id }}" {% if selected_subject_id == option.id %}selected{% endif %}>{{ option.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="admin-qna-assign-form__actions">
+                            <button type="submit" class="btn btn--primary">Atamayı kaydet</button>
+                        </div>
+                    </div>
+                </form>
+            {% endif %}
+        </section>
+
+        <section class="admin-section admin-qna-assignments-page__list-card" aria-labelledby="qna-assignments-list-heading">
+            <h2 id="qna-assignments-list-heading">Etkin atamalar ({{ page.assignments|length }})</h2>
+
+            {% if page.assignments is empty %}
+                {% include 'components/empty_state.html.twig' with {
+                    title: 'Henüz etkin uzman ders ataması yok',
+                    body: 'Yukarıdaki formdan aktif ve doğrulanmış bir uzmana platform dersi atadığınızda uzman kuyruğu yalnız o derse ait platform sorularını açar.'
+                } %}
+            {% else %}
+                <div class="admin-table-wrap" role="region" aria-label="Etkin uzman ders atamaları listesi" tabindex="0">
+                    <table class="admin-table admin-qna-assignments-page__table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Uzman öğretmen</th>
+                                <th scope="col">Platform dersi</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Atanma</th>
+                                <th scope="col">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in page.assignments %}
+                                <tr data-qna-assignment-row>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Uzman öğretmen</span>
+                                            <span class="admin-result-field__value">
+                                                <strong>{{ row.expertFullName }}</strong>
+                                                <span class="muted admin-qna-assignments-page__email">{{ row.expertEmail }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Platform dersi</span>
+                                            <span class="admin-result-field__value">{{ row.subjectLabel }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Durum</span>
+                                            <span class="admin-status admin-status--success">
+                                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                                <span>{{ row.statusLabel }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Atanma</span>
+                                            <span class="admin-result-field__value">{{ row.assignedAtLocal }} · {{ row.assignedByName }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">İşlem</span>
+                                            <form method="post" action="{{ path('app_admin_qna_expert_revoke', {id: row.id}) }}" class="admin-qna-revoke-form">
+                                                <input type="hidden" name="_token" value="{{ csrf_token(csrf_revoke_prefix ~ row.id) }}">
+                                                <button type="submit" class="btn btn--ghost admin-qna-revoke-btn">Atamayı kaldır</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

@@ -1,0 +1,210 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Vitrin yayınları — Soru-cevap — Testlig{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-qna-publications-page">
+        <nav class="admin-breadcrumb" aria-label="Konum">
+            {% include 'admin/_crumb_root.html.twig' %}
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_admin_qna') }}">Soru-cevap</a>
+            <span aria-hidden="true">/</span>
+            <span>Vitrin yayınları</span>
+        </nav>
+
+        <header class="admin-user-head">
+            <div class="admin-qna-publications-page__head-text">
+                <h1 class="panel-greeting">Soru-Cevap vitrin yayınları</h1>
+                <p>Yanıtlanmış platform sorularından ziyaretçilere açık, anonimleştirilmiş editoryal Soru-Cevap yayınları hazırlayın, önizleyin ve yönetin.</p>
+            </div>
+            <div class="admin-qna-overview-page__actions">
+                <a class="btn btn--ghost" href="{{ path('app_admin_qna') }}">Özet</a>
+                <a class="btn btn--ghost" href="{{ path('app_public_qna_index') }}">Herkese açık vitrin</a>
+                <a class="btn btn--primary" href="{{ path('app_admin_qna_publications_new') }}">Yeni vitrin taslağı</a>
+            </div>
+        </header>
+
+        <section class="admin-section" aria-labelledby="qna-pub-summary-heading">
+            <h2 id="qna-pub-summary-heading">Yayın özeti</h2>
+            <div class="admin-metric-grid" data-testid="admin-qna-pub-metrics">
+                <div class="admin-metric" data-metric="total">
+                    <h3>Toplam kayıt</h3>
+                    <p class="admin-qna-metric-value">{{ page.totalAll }}</p>
+                </div>
+                <div class="admin-metric" data-metric="draft">
+                    <h3>Taslak</h3>
+                    <p class="admin-qna-metric-value">{{ page.draftCount }}</p>
+                </div>
+                <div class="admin-metric" data-metric="published">
+                    <h3>Yayında</h3>
+                    <p class="admin-qna-metric-value">{{ page.publishedCount }}</p>
+                </div>
+                <div class="admin-metric" data-metric="unpublished">
+                    <h3>Yayından kaldırıldı</h3>
+                    <p class="admin-qna-metric-value">{{ page.unpublishedCount }}</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-section admin-qna-moderation-page__filters-card" aria-labelledby="qna-pub-filter-heading">
+            <h2 id="qna-pub-filter-heading" class="sr-only">Yayın filtreleri</h2>
+            <nav class="admin-qna-filters" aria-label="Yayın durumu hızlı filtresi">
+                <a class="btn {{ active_status == '' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna_publications', active_subject != '' ? {ders: active_subject} : {}) }}" {% if active_status == '' %}aria-current="page"{% endif %}>Tümü ({{ page.totalAll }})</a>
+                <a class="btn {{ active_status == 'taslak' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna_publications', active_subject != '' ? {durum: 'taslak', ders: active_subject} : {durum: 'taslak'}) }}" {% if active_status == 'taslak' %}aria-current="page"{% endif %}>Taslak ({{ page.draftCount }})</a>
+                <a class="btn {{ active_status == 'yayinda' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna_publications', active_subject != '' ? {durum: 'yayinda', ders: active_subject} : {durum: 'yayinda'}) }}" {% if active_status == 'yayinda' %}aria-current="page"{% endif %}>Yayında ({{ page.publishedCount }})</a>
+                <a class="btn {{ active_status == 'yayindan-kaldirildi' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_admin_qna_publications', active_subject != '' ? {durum: 'yayindan-kaldirildi', ders: active_subject} : {durum: 'yayindan-kaldirildi'}) }}" {% if active_status == 'yayindan-kaldirildi' %}aria-current="page"{% endif %}>Yayından kaldırıldı ({{ page.unpublishedCount }})</a>
+            </nav>
+
+            <form method="get" action="{{ path('app_admin_qna_publications') }}" class="admin-filters admin-qna-moderation-filters">
+                <div class="admin-qna-moderation-filters__grid">
+                    <div class="admin-qna-moderation-filters__field">
+                        <label for="qna-pub-filter-status">Yayın durumu</label>
+                        <select id="qna-pub-filter-status" name="durum">
+                            <option value="">Tümü</option>
+                            <option value="taslak" {% if active_status == 'taslak' %}selected{% endif %}>Taslak</option>
+                            <option value="yayinda" {% if active_status == 'yayinda' %}selected{% endif %}>Yayında</option>
+                            <option value="yayindan-kaldirildi" {% if active_status == 'yayindan-kaldirildi' %}selected{% endif %}>Yayından kaldırıldı</option>
+                        </select>
+                    </div>
+                    <div class="admin-qna-moderation-filters__field">
+                        <label for="qna-pub-filter-subject">Platform dersi</label>
+                        <select id="qna-pub-filter-subject" name="ders">
+                            <option value="">Tüm dersler</option>
+                            {% for subject in page.subjectOptions %}
+                                <option value="{{ subject.id }}" {% if active_subject == subject.id %}selected{% endif %}>{{ subject.label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="admin-qna-moderation-filters__actions">
+                        <button type="submit" class="btn btn--primary">Filtrele</button>
+                        {% if has_active_filters %}
+                            <a class="btn btn--ghost" href="{{ path('app_admin_qna_publications') }}">Temizle</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        {% if page.rows is empty %}
+            {% include 'components/empty_state.html.twig' with {
+                title: 'Henüz vitrin yayın kaydı yok',
+                body: 'Uygun bir yanıtlanmış platform sorusundan yeni vitrin taslağı oluşturabilirsiniz.'
+            } %}
+        {% else %}
+            <section class="admin-section" aria-labelledby="qna-pub-list-heading">
+                <h2 id="qna-pub-list-heading">Vitrin yayınları ({{ page.filteredTotal }})</h2>
+                <div class="admin-table-wrap" role="region" aria-label="Vitrin yayın listesi" tabindex="0">
+                    <table class="admin-table admin-qna-publications-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Vitrin başlığı</th>
+                                <th scope="col">Ders ve konu</th>
+                                <th scope="col">Kaynak görünürlüğü</th>
+                                <th scope="col">Güncellendi</th>
+                                <th scope="col">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in page.rows %}
+                                <tr data-qna-publication-row data-status="{{ row.statusKey }}">
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Durum</span>
+                                            <span class="admin-status admin-status--{{ row.statusVariant }}">
+                                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                                <span>{{ row.statusLabel }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Vitrin başlığı</span>
+                                            <span class="admin-result-field__value admin-qna-wrap">
+                                                <strong>{{ row.publicTitle }}</strong>
+                                                <span class="muted admin-qna-moderation-page__sub">/soru-cevap/{{ row.slug }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Ders ve konu</span>
+                                            <span class="admin-result-field__value">
+                                                <strong>{{ row.subjectName }}</strong>
+                                                <span class="muted admin-qna-moderation-page__sub">{{ row.contextLabel }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Kaynak görünürlüğü</span>
+                                            <span class="admin-status admin-status--{{ row.sourceVisibilityVariant }}">
+                                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                                <span>{{ row.sourceVisibilityLabel }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Güncellendi</span>
+                                            <span class="admin-result-field__value">{{ row.updatedAtLocal }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">İşlemler</span>
+                                            <div class="admin-qna-pub-row-actions">
+                                                <a class="btn btn--ghost" href="{{ path('app_admin_qna_publications_show', {id: row.id}) }}">Düzenle</a>
+                                                <a class="btn btn--ghost" href="{{ path('app_admin_qna_publications_preview', {id: row.id}) }}">Önizle</a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if page.lastPage > 1 %}
+                    <nav class="admin-pagination" aria-label="Vitrin yayın sayfaları">
+                        {% if page.page > 1 %}
+                            <a href="{{ path('app_admin_qna_publications', {
+                                page: page.page - 1,
+                                durum: active_status != '' ? active_status : null,
+                                ders: active_subject != '' ? active_subject : null
+                            }) }}">Önceki</a>
+                        {% endif %}
+                        <span>Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                        {% if page.page < page.lastPage %}
+                            <a href="{{ path('app_admin_qna_publications', {
+                                page: page.page + 1,
+                                durum: active_status != '' ? active_status : null,
+                                ders: active_subject != '' ? active_subject : null
+                            }) }}">Sonraki</a>
+                        {% endif %}
+                    </nav>
+                {% endif %}
+            </section>
+        {% endif %}
+
+        <section class="admin-section" aria-labelledby="qna-pub-eligible-heading">
+            <h2 id="qna-pub-eligible-heading">Vitrinde henüz yer almayan uygun kaynaklar ({{ page.eligibleSources|length }})</h2>
+            {% if page.eligibleSources is empty %}
+                <p class="muted" role="status">Şu anda vitrine alınabilecek yanıtlanmış, görünür ve platform kapsamındaki yeni bir kaynak soru bulunmuyor.</p>
+            {% else %}
+                <ul class="admin-qna-source-list">
+                    {% for source in page.eligibleSources %}
+                        <li class="admin-qna-source-list__item">
+                            <div class="admin-qna-source-list__copy">
+                                <strong>{{ source.subjectName }}</strong> · {{ source.contextLabel }}
+                                <p class="muted admin-qna-wrap">{{ source.questionExcerpt }}</p>
+                                <span class="muted">Yanıtlandı: {{ source.answeredAtLocal }}</span>
+                            </div>
+                            <a class="btn btn--primary" href="{{ path('app_admin_qna_publications_new', {soru: source.questionId}) }}">Taslak oluştur</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}
