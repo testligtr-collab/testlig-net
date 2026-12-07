@@ -144,7 +144,7 @@ test.describe('Admin homework overview', () => {
     await studentPage.getByRole('button', { name: 'Taslak kaydet' }).click();
     await studentPage.locator('input[name="confirm_submit"]').check();
     await studentPage.getByRole('button', { name: 'Ödevi gönder' }).click();
-    await expect(studentPage.locator('.shw-pill--submitted', { hasText: 'Gönderildi' })).toBeVisible();
+    await expect(studentPage.locator('#main-content header .shw-pill--submitted', { hasText: 'Gönderildi' })).toBeVisible();
     await studentCtx.close();
 
     const saCtx = await browser.newContext();
