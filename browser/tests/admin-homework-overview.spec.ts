@@ -107,27 +107,28 @@ test.describe('Admin homework overview', () => {
   test('teacher assigns, student submits, evaluation does not inflate admin totals', async ({ page }, info) => {
     const data = manifest();
     const uniqueTitle = `Yonetim ozeti ${Date.now()}`;
+    // Use the evaluate-slice teacher/student so browser-teacher list counters stay stable.
     await watch(page);
 
-    await login(page, data.users.teacher);
+    await login(page, data.users.evaluateTeacher);
     await gotoOk(page, data.paths.homeworkNew);
     await page.getByLabel('Ödev başlığı').fill(uniqueTitle);
     await page.getByLabel('Ödev açıklaması').fill('Yonetim paneli kabul zinciri icin sentetik odev.');
     const classroom = page.locator('#hw-classroom');
-    const classroomValue = await classroom.locator('option', { hasText: 'Sinif A' }).getAttribute('value');
+    const classroomValue = await classroom.locator('option', { hasText: 'Odev Degerlendirme Sinifi' }).getAttribute('value');
     expect(classroomValue).toBeTruthy();
     await classroom.selectOption(classroomValue!);
     await page.getByLabel('Son teslim tarihi').fill('2099-09-01');
     await page.getByLabel('Son teslim saati').fill('12:00');
     await page.getByRole('button', { name: 'Taslak kaydet' }).click();
-    await expect(page).toHaveURL(/\/ogretmen\/odevler\/\d+$/);
+    await expect(page).toHaveURL(/\/ogretmen\/odevler\/[0-9a-f-]{36}$/i);
     await expect(page.getByRole('heading', { level: 1, name: uniqueTitle })).toBeVisible();
     await page.getByRole('link', { name: 'Sınıfa ata' }).click();
     await page.getByLabel(/Bu ödevi sınıfa atamayı onaylıyorum/).check();
     await page.getByRole('button', { name: 'Atamayı onayla' }).click();
     await expect(page.locator('.hw-badge--assigned', { hasText: 'Atandı' })).toBeVisible();
 
-    await login(page, data.users.student);
+    await login(page, data.users.evaluateStudentDraft);
     await gotoOk(page, data.paths.studentHomeworkList);
     await page.getByRole('link', { name: uniqueTitle }).click();
     await page.locator('#shw-body').fill('Sentetik teslim SECRET_BODY_PLAY');
@@ -144,7 +145,7 @@ test.describe('Admin homework overview', () => {
     await expect(page.getByText('SECRET_BODY_PLAY')).toHaveCount(0);
     await capture(page, info, 'zincir', '1280');
 
-    await login(page, data.users.teacher);
+    await login(page, data.users.evaluateTeacher);
     await gotoOk(page, data.paths.homeworkList);
     await page.getByRole('link', { name: uniqueTitle }).click();
     await page.getByRole('link', { name: /^İncele:/ }).first().click();
