@@ -193,9 +193,6 @@ final class AdminHomeworkOverviewTest extends WebTestCase
         self::assertResponseRedirects('/giris');
     }
 
-    /**
-     * @return Crawler
-     */
     private function rowByTitle(Crawler $crawler, string $title): Crawler
     {
         $row = $crawler->filter('[data-testid="admin-homework-row"]')->reduce(
