@@ -213,6 +213,14 @@ framework:
             policy: 'sliding_window'
             limit: 60
             interval: '15 minutes'
+        feedback_create:
+            policy: 'sliding_window'
+            limit: 5
+            interval: '1 hour'
+        feedback_moderate:
+            policy: 'sliding_window'
+            limit: 60
+            interval: '15 minutes'
 
 when@test:
     framework:
@@ -384,6 +392,14 @@ when@test:
                 limit: 30
                 interval: '15 minutes'
             support_ticket_reply:
+                policy: 'fixed_window'
+                limit: 60
+                interval: '15 minutes'
+            feedback_create:
+                policy: 'fixed_window'
+                limit: 30
+                interval: '15 minutes'
+            feedback_moderate:
                 policy: 'fixed_window'
                 limit: 60
                 interval: '15 minutes'

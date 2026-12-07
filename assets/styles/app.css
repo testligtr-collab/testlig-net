@@ -5110,3 +5110,27 @@ textarea.revision-text { field-sizing: content; }
     outline-offset: 2px;
 }
 
+/* Geri bildirim (M26-support) */
+.feedback-note {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.feedback-kind {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--tl-ink);
+}
+.feedback-status--received {
+    background: #e8f0fe;
+    color: #1d3f8a;
+}
+.feedback-status--reviewed {
+    background: var(--tl-success-soft);
+    color: #1d6b3d;
+}
+.feedback-page select:focus-visible {
+    outline: 3px solid #0b7a6e;
+    outline-offset: 2px;
+}
+

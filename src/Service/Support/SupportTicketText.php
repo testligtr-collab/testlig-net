@@ -64,7 +64,10 @@ final class SupportTicketText
         return $utc->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('d.m.Y H:i');
     }
 
-    private static function normalize(string $value, int $min, int $max, string $label, bool $multiline = true): string
+    /**
+     * @throws \InvalidArgumentException with a Turkish user-safe message
+     */
+    public static function normalize(string $value, int $min, int $max, string $label, bool $multiline = true): string
     {
         if (1 !== preg_match('//u', $value)) {
             throw new \InvalidArgumentException($label.' geçersiz karakter içeriyor.');

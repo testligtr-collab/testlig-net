@@ -11,6 +11,7 @@
     </header>
 
     <p class="support-warning" role="note" data-testid="support-warning">Parola, ödeme bilgisi veya başka kişilere ait özel bilgileri yazmayın.</p>
+    <p class="feedback-note muted" data-testid="support-feedback-note">Yanıt beklemediğin bir öneri veya sorun bildirimi için <a href="{{ path('app_feedback_new') }}">Geri bildirim gönder</a>.</p>
 
     {% if errors.form|default(false) %}
         <div class="flash flash-error" role="alert" tabindex="-1" data-testid="support-form-error">{{ errors.form }}</div>

@@ -1,0 +1,113 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Geri bildirimler — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ path('app_admin_support') }}">Destek talepleri</a>
+        <span aria-hidden="true">/</span>
+        <span>Geri bildirimler</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-support-page admin-feedback-page">
+        <header class="admin-user-head">
+            <div class="admin-support-page__head-copy">
+                <h1 class="panel-greeting">Geri bildirimler</h1>
+                <p class="muted">Kullanıcıların gönderdiği öneri ve sorun bildirimlerini inceleyin; istenmeyen kayıtları spam olarak ayırın. Geri bildirimlere yanıt verilmez, kayıt silinmez ve gönderen spam işaretini görmez. Destek talepleri bu listede yer almaz.</p>
+            </div>
+            <div class="admin-support-page__head-actions">
+                <a class="btn btn--ghost" href="{{ path('app_admin_support') }}" data-testid="admin-feedback-tickets-link">Destek taleplerine dön</a>
+            </div>
+        </header>
+
+        <section class="admin-section" aria-labelledby="feedback-filter-heading">
+            <h2 id="feedback-filter-heading" class="sr-only">Durum filtresi</h2>
+            <nav class="admin-qna-filters" aria-label="Geri bildirim durum filtresi" data-testid="admin-feedback-filters">
+                {% for key, label in {new: 'Yeni', reviewed: 'İncelendi', spam: 'Spam', all: 'Tümü (spam hariç)'} %}
+                    {% set count = key == 'all' ? counts.new + counts.reviewed : attribute(counts, key) %}
+                    <a class="btn {{ active_filter == key ? 'btn--primary' : 'btn--ghost' }}" href="{{ key == default_filter ? path('app_admin_feedback') : path('app_admin_feedback', {status: key}) }}" {% if active_filter == key %}aria-current="page"{% endif %} data-testid="admin-feedback-filter-{{ key }}">{{ label }} ({{ count }})</a>
+                {% endfor %}
+            </nav>
+        </section>
+
+        {% if page.rows is empty %}
+            {% include 'components/empty_state.html.twig' with {
+                title: 'Gösterilecek geri bildirim yok',
+                body: 'Seçilen durumla eşleşen geri bildirim bulunamadı.'
+            } %}
+        {% else %}
+            <section class="admin-section" aria-labelledby="feedback-list-heading">
+                <h2 id="feedback-list-heading">Geri bildirim listesi ({{ page.total }})</h2>
+                <div class="admin-table-wrap" role="region" aria-label="Geri bildirim listesi" tabindex="0">
+                    <table class="admin-table admin-support-page__table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Tür</th>
+                                <th scope="col">Konu</th>
+                                <th scope="col">Gönderim</th>
+                                <th scope="col">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for feedback in page.rows %}
+                                <tr data-testid="admin-feedback-row" data-status="{{ feedback.status.value }}">
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Durum</span>
+                                            <span class="admin-status admin-status--{{ feedback.status.adminBadgeVariant() }}">
+                                                <span class="admin-status__dot" aria-hidden="true"></span>
+                                                <span>{{ feedback.status.adminLabel() }}</span>
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Tür</span>
+                                            <span class="admin-result-field__value">{{ feedback.type.label() }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Konu</span>
+                                            <span class="admin-result-field__value admin-support-page__subject">{{ feedback.subject }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">Gönderim</span>
+                                            <span class="admin-result-field__value">{{ feedback.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-result-field">
+                                            <span class="admin-result-field__label">İşlem</span>
+                                            <a class="btn btn--ghost" href="{{ path('app_admin_feedback_show', {id: feedback.id.toRfc4122()}) }}">İncele</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if page.lastPage > 1 %}
+                    <nav class="admin-pagination" aria-label="Geri bildirim sayfaları">
+                        {% if page.page > 1 %}
+                            <a href="{{ path('app_admin_feedback', {page: page.page - 1, status: active_filter != default_filter ? active_filter : null}) }}">Önceki</a>
+                        {% endif %}
+                        <span>Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                        {% if page.page < page.lastPage %}
+                            <a href="{{ path('app_admin_feedback', {page: page.page + 1, status: active_filter != default_filter ? active_filter : null}) }}">Sonraki</a>
+                        {% endif %}
+                    </nav>
+                {% endif %}
+            </section>
+        {% endif %}
+        <p class="muted">Saatler Europe/Istanbul saat dilimindedir.</p>
+    </div>
+{% endblock %}
