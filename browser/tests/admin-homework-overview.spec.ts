@@ -136,7 +136,10 @@ test.describe('Admin homework overview', () => {
     await watch(studentPage);
     await login(studentPage, data.users.evaluateStudentDraft);
     await gotoOk(studentPage, data.paths.studentHomeworkList);
-    await studentPage.getByRole('link', { name: uniqueTitle }).click();
+    const studentItem = studentPage.locator('.shw-item', { hasText: uniqueTitle });
+    await expect(studentItem).toBeVisible();
+    await studentItem.getByRole('link').click();
+    await expect(studentPage.getByRole('heading', { level: 1, name: uniqueTitle })).toBeVisible();
     await studentPage.locator('#shw-body').fill('Sentetik teslim SECRET_BODY_PLAY');
     await studentPage.getByRole('button', { name: 'Taslak kaydet' }).click();
     await studentPage.locator('input[name="confirm_submit"]').check();
@@ -161,7 +164,7 @@ test.describe('Admin homework overview', () => {
     await watch(reviewPage);
     await login(reviewPage, data.users.evaluateTeacher);
     await gotoOk(reviewPage, data.paths.homeworkList);
-    await reviewPage.getByRole('link', { name: uniqueTitle }).click();
+    await reviewPage.getByRole('link', { name: `İncele: ${uniqueTitle}` }).click();
     await reviewPage.getByRole('link', { name: /^İncele:/ }).first().click();
     await reviewPage.getByRole('radio', { name: 'İncelendi' }).check();
     await reviewPage.getByLabel('Geri bildirim').fill('Sentetik feedback SECRET_FEEDBACK_PLAY');
