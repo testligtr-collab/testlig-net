@@ -104,61 +104,80 @@ test.describe('Admin homework overview', () => {
     }
   });
 
-  test('teacher assigns, student submits, evaluation does not inflate admin totals', async ({ page }, info) => {
+  test('teacher assigns, student submits, evaluation does not inflate admin totals', async ({ browser }, info) => {
     const data = manifest();
     const uniqueTitle = `Yonetim ozeti ${Date.now()}`;
-    // Use the evaluate-slice teacher/student so browser-teacher list counters stay stable.
-    await watch(page);
+    // Evaluate-slice accounts keep browser-teacher list counters stable; fresh contexts avoid CSRF clashes on /giris.
 
-    await login(page, data.users.evaluateTeacher);
-    await gotoOk(page, data.paths.homeworkNew);
-    await page.getByLabel('Ödev başlığı').fill(uniqueTitle);
-    await page.getByLabel('Ödev açıklaması').fill('Yonetim paneli kabul zinciri icin sentetik odev.');
-    const classroom = page.locator('#hw-classroom');
+    const teacherCtx = await browser.newContext();
+    const teacherPage = await teacherCtx.newPage();
+    await watch(teacherPage);
+    await login(teacherPage, data.users.evaluateTeacher);
+    await gotoOk(teacherPage, data.paths.homeworkNew);
+    await teacherPage.getByLabel('Ödev başlığı').fill(uniqueTitle);
+    await teacherPage.getByLabel('Ödev açıklaması').fill('Yonetim paneli kabul zinciri icin sentetik odev.');
+    const classroom = teacherPage.locator('#hw-classroom');
     const classroomValue = await classroom.locator('option', { hasText: 'Odev Degerlendirme Sinifi' }).getAttribute('value');
     expect(classroomValue).toBeTruthy();
     await classroom.selectOption(classroomValue!);
-    await page.getByLabel('Son teslim tarihi').fill('2099-09-01');
-    await page.getByLabel('Son teslim saati').fill('12:00');
-    await page.getByRole('button', { name: 'Taslak kaydet' }).click();
-    await expect(page).toHaveURL(/\/ogretmen\/odevler\/[0-9a-f-]{36}$/i);
-    await expect(page.getByRole('heading', { level: 1, name: uniqueTitle })).toBeVisible();
-    await page.getByRole('link', { name: 'Sınıfa ata' }).click();
-    await page.getByLabel(/Bu ödevi sınıfa atamayı onaylıyorum/).check();
-    await page.getByRole('button', { name: 'Atamayı onayla' }).click();
-    await expect(page.locator('.hw-badge--assigned', { hasText: 'Atandı' })).toBeVisible();
+    await teacherPage.getByLabel('Son teslim tarihi').fill('2099-09-01');
+    await teacherPage.getByLabel('Son teslim saati').fill('12:00');
+    await teacherPage.getByRole('button', { name: 'Taslak kaydet' }).click();
+    await expect(teacherPage).toHaveURL(/\/ogretmen\/odevler\/[0-9a-f-]{36}$/i);
+    await expect(teacherPage.getByRole('heading', { level: 1, name: uniqueTitle })).toBeVisible();
+    await teacherPage.getByRole('link', { name: 'Sınıfa ata' }).click();
+    await teacherPage.getByLabel(/Bu ödevi sınıfa atamayı onaylıyorum/).check();
+    await teacherPage.getByRole('button', { name: 'Atamayı onayla' }).click();
+    await expect(teacherPage.locator('.hw-badge--assigned', { hasText: 'Atandı' })).toBeVisible();
+    await teacherCtx.close();
 
-    await login(page, data.users.evaluateStudentDraft);
-    await gotoOk(page, data.paths.studentHomeworkList);
-    await page.getByRole('link', { name: uniqueTitle }).click();
-    await page.locator('#shw-body').fill('Sentetik teslim SECRET_BODY_PLAY');
-    await page.getByRole('button', { name: 'Taslak kaydet' }).click();
-    await page.locator('input[name="confirm_submit"]').check();
-    await page.getByRole('button', { name: 'Ödevi gönder' }).click();
-    await expect(page.locator('.shw-pill--submitted', { hasText: 'Gönderildi' })).toBeVisible();
+    const studentCtx = await browser.newContext();
+    const studentPage = await studentCtx.newPage();
+    await watch(studentPage);
+    await login(studentPage, data.users.evaluateStudentDraft);
+    await gotoOk(studentPage, data.paths.studentHomeworkList);
+    await studentPage.getByRole('link', { name: uniqueTitle }).click();
+    await studentPage.locator('#shw-body').fill('Sentetik teslim SECRET_BODY_PLAY');
+    await studentPage.getByRole('button', { name: 'Taslak kaydet' }).click();
+    await studentPage.locator('input[name="confirm_submit"]').check();
+    await studentPage.getByRole('button', { name: 'Ödevi gönder' }).click();
+    await expect(studentPage.locator('.shw-pill--submitted', { hasText: 'Gönderildi' })).toBeVisible();
+    await studentCtx.close();
 
-    await login(page, data.users.superadmin);
-    await gotoOk(page, '/yonetim/bolum/odevler');
-    const row = page.locator('[data-testid="admin-homework-row"]', { hasText: uniqueTitle });
+    const saCtx = await browser.newContext();
+    const saPage = await saCtx.newPage();
+    await watch(saPage);
+    await login(saPage, data.users.superadmin);
+    await gotoOk(saPage, '/yonetim/bolum/odevler');
+    const row = saPage.locator('[data-testid="admin-homework-row"]', { hasText: uniqueTitle });
     await expect(row).toBeVisible();
     await expect(row.locator('[data-testid="admin-homework-submissions"]')).toHaveText('1');
-    await expect(page.getByText('SECRET_BODY_PLAY')).toHaveCount(0);
-    await capture(page, info, 'zincir', '1280');
+    await expect(saPage.getByText('SECRET_BODY_PLAY')).toHaveCount(0);
+    await capture(saPage, info, 'zincir', '1280');
+    await saCtx.close();
 
-    await login(page, data.users.evaluateTeacher);
-    await gotoOk(page, data.paths.homeworkList);
-    await page.getByRole('link', { name: uniqueTitle }).click();
-    await page.getByRole('link', { name: /^İncele:/ }).first().click();
-    await page.getByRole('radio', { name: 'İncelendi' }).check();
-    await page.getByLabel('Geri bildirim').fill('Sentetik feedback SECRET_FEEDBACK_PLAY');
-    await page.getByRole('button', { name: 'Kaydet', exact: true }).click();
-    await expect(page.getByText('İncelendi').first()).toBeVisible();
+    const reviewCtx = await browser.newContext();
+    const reviewPage = await reviewCtx.newPage();
+    await watch(reviewPage);
+    await login(reviewPage, data.users.evaluateTeacher);
+    await gotoOk(reviewPage, data.paths.homeworkList);
+    await reviewPage.getByRole('link', { name: uniqueTitle }).click();
+    await reviewPage.getByRole('link', { name: /^İncele:/ }).first().click();
+    await reviewPage.getByRole('radio', { name: 'İncelendi' }).check();
+    await reviewPage.getByLabel('Geri bildirim').fill('Sentetik feedback SECRET_FEEDBACK_PLAY');
+    await reviewPage.getByRole('button', { name: 'Kaydet', exact: true }).click();
+    await expect(reviewPage.getByText('İncelendi').first()).toBeVisible();
+    await reviewCtx.close();
 
-    await login(page, data.users.superadmin);
-    await gotoOk(page, '/yonetim/bolum/odevler');
-    const after = page.locator('[data-testid="admin-homework-row"]', { hasText: uniqueTitle });
+    const saAfterCtx = await browser.newContext();
+    const saAfter = await saAfterCtx.newPage();
+    await watch(saAfter);
+    await login(saAfter, data.users.superadmin);
+    await gotoOk(saAfter, '/yonetim/bolum/odevler');
+    const after = saAfter.locator('[data-testid="admin-homework-row"]', { hasText: uniqueTitle });
     await expect(after.locator('[data-testid="admin-homework-submissions"]')).toHaveText('1');
-    await expect(page.getByText('SECRET_FEEDBACK_PLAY')).toHaveCount(0);
+    await expect(saAfter.getByText('SECRET_FEEDBACK_PLAY')).toHaveCount(0);
+    await saAfterCtx.close();
   });
 
   test('admin and teacher are denied while teacher and student keep their own routes', async ({ browser }) => {
