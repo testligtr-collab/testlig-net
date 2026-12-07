@@ -190,8 +190,8 @@ final class AdminHomeworkOverviewTest extends WebTestCase
         $client->request('GET', '/ogretmen/odevler');
         self::assertResponseIsSuccessful();
 
-        $anon = static::createClient();
-        $anon->request('GET', '/yonetim/bolum/odevler');
+        $client->restart();
+        $client->request('GET', '/yonetim/bolum/odevler');
         self::assertResponseRedirects('/giris');
     }
 

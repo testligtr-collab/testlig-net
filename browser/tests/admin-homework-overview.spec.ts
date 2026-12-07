@@ -113,7 +113,10 @@ test.describe('Admin homework overview', () => {
     await gotoOk(page, data.paths.homeworkNew);
     await page.getByLabel('Ödev başlığı').fill(uniqueTitle);
     await page.getByLabel('Ödev açıklaması').fill('Yonetim paneli kabul zinciri icin sentetik odev.');
-    await page.locator('#hw-classroom').selectOption({ label: /Sinif A/ });
+    const classroom = page.locator('#hw-classroom');
+    const classroomValue = await classroom.locator('option', { hasText: 'Sinif A' }).getAttribute('value');
+    expect(classroomValue).toBeTruthy();
+    await classroom.selectOption(classroomValue!);
     await page.getByLabel('Son teslim tarihi').fill('2099-09-01');
     await page.getByLabel('Son teslim saati').fill('12:00');
     await page.getByRole('button', { name: 'Taslak kaydet' }).click();
