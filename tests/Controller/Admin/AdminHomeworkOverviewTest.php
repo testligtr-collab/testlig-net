@@ -177,7 +177,9 @@ final class AdminHomeworkOverviewTest extends WebTestCase
         $this->assignClassroomHomework($ctx, 'Gizli yönetim özeti');
         $this->resetClock();
 
-        $admin = $this->activeUser('hw-admin-plain@example.com', UserRole::Admin);
+        $admin = $this->activeUser('hw-admin-plain@example.com');
+        $admin->addGlobalRole(UserRole::Admin);
+        $this->users->save($admin);
         $client->loginUser($admin);
         $client->request('GET', '/yonetim/bolum/odevler');
         self::assertResponseStatusCodeSame(403);

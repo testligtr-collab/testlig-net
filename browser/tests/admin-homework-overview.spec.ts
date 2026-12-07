@@ -11,6 +11,26 @@ async function gotoOk(page: Page, path: string): Promise<void> {
   expect(response?.status(), path).toBe(200);
 }
 
+async function openAdminSidebar(page: Page): Promise<void> {
+  const sidebar = page.locator('#panel-sidebar');
+  if (await sidebar.isVisible()) {
+    return;
+  }
+  await page.getByRole('button', { name: 'Menü' }).click();
+  await expect(sidebar).toBeVisible();
+}
+
+async function openHomeworkOverviewViaNav(page: Page): Promise<void> {
+  await gotoOk(page, '/yonetim');
+  await openAdminSidebar(page);
+  const learning = page.locator('#panel-sidebar #nav-group-learning');
+  if ((await learning.getAttribute('open')) === null) {
+    await learning.locator('summary').click();
+  }
+  await page.locator('#panel-sidebar a[href="/yonetim/bolum/odevler"]').click();
+  await expect(page).toHaveURL(/\/yonetim\/bolum\/odevler$/);
+}
+
 async function assertNoPrivateLeak(page: Page): Promise<void> {
   await expect(page.getByText('SECRET_BODY')).toHaveCount(0);
   await expect(page.getByText('SECRET_FEEDBACK')).toHaveCount(0);
@@ -36,14 +56,7 @@ test.describe('Admin homework overview', () => {
 
     for (const viewport of VIEWPORTS) {
       await page.setViewportSize(viewport);
-      await gotoOk(page, '/yonetim');
-      const learningGroup = page.locator('#nav-group-learning');
-      const learningOpen = await learningGroup.evaluate((node) => node instanceof HTMLDetailsElement && node.open);
-      if (!learningOpen) {
-        await learningGroup.locator('summary').click();
-      }
-      await learningGroup.locator('a[href="/yonetim/bolum/odevler"]').click();
-      await expect(page).toHaveURL(/\/yonetim\/bolum\/odevler$/);
+      await openHomeworkOverviewViaNav(page);
       await expect(page.getByRole('heading', { level: 1, name: 'Ödev ve projeler' })).toBeVisible();
       await expect(page.locator('[data-testid="admin-homework-overview"]')).toBeVisible();
       await expect(page.getByText('Henüz atanmış ödev yok.')).toHaveCount(0);
@@ -77,9 +90,10 @@ test.describe('Admin homework overview', () => {
         if (!(root instanceof HTMLElement)) {
           return { ok: false as const };
         }
+
         return {
           ok: true as const,
-          pageOverflow: root.scrollWidth - document.documentElement.clientWidth,
+          pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         };
       });
       expect(overflow.ok).toBe(true);
@@ -99,9 +113,11 @@ test.describe('Admin homework overview', () => {
     await gotoOk(page, data.paths.homeworkNew);
     await page.getByLabel('Ödev başlığı').fill(uniqueTitle);
     await page.getByLabel('Ödev açıklaması').fill('Yonetim paneli kabul zinciri icin sentetik odev.');
+    await page.locator('#hw-classroom').selectOption({ label: /Sinif A/ });
     await page.getByLabel('Son teslim tarihi').fill('2099-09-01');
     await page.getByLabel('Son teslim saati').fill('12:00');
     await page.getByRole('button', { name: 'Taslak kaydet' }).click();
+    await expect(page).toHaveURL(/\/ogretmen\/odevler\/\d+$/);
     await expect(page.getByRole('heading', { level: 1, name: uniqueTitle })).toBeVisible();
     await page.getByRole('link', { name: 'Sınıfa ata' }).click();
     await page.getByLabel(/Bu ödevi sınıfa atamayı onaylıyorum/).check();
@@ -141,23 +157,34 @@ test.describe('Admin homework overview', () => {
     await expect(page.getByText('SECRET_FEEDBACK_PLAY')).toHaveCount(0);
   });
 
-  test('admin and teacher are denied while teacher and student keep their own routes', async ({ page }) => {
+  test('admin and teacher are denied while teacher and student keep their own routes', async ({ browser }) => {
     const data = manifest();
-    await watch(page);
 
-    await login(page, data.users.admin);
-    const adminResponse = await page.goto('/yonetim/bolum/odevler');
+    const adminCtx = await browser.newContext();
+    const adminPage = await adminCtx.newPage();
+    await watch(adminPage);
+    await login(adminPage, data.users.admin);
+    const adminResponse = await adminPage.goto('/yonetim/bolum/odevler');
     expect(adminResponse?.status()).toBe(403);
+    await adminCtx.close();
 
-    await login(page, data.users.teacher);
-    const teacherAdmin = await page.goto('/yonetim/bolum/odevler');
+    const teacherCtx = await browser.newContext();
+    const teacherPage = await teacherCtx.newPage();
+    await watch(teacherPage);
+    await login(teacherPage, data.users.teacher);
+    const teacherAdmin = await teacherPage.goto('/yonetim/bolum/odevler');
     expect(teacherAdmin?.status()).toBe(403);
-    await gotoOk(page, data.paths.homeworkList);
-    await expect(page.getByRole('heading', { name: 'Ödevlerim' })).toBeVisible();
+    await gotoOk(teacherPage, data.paths.homeworkList);
+    await expect(teacherPage.getByRole('heading', { name: 'Ödevlerim' })).toBeVisible();
+    await teacherCtx.close();
 
-    await login(page, data.users.student);
-    await gotoOk(page, data.paths.studentHomeworkList);
-    await expect(page.getByRole('heading', { name: 'Ödevlerim' })).toBeVisible();
+    const studentCtx = await browser.newContext();
+    const studentPage = await studentCtx.newPage();
+    await watch(studentPage);
+    await login(studentPage, data.users.student);
+    await gotoOk(studentPage, data.paths.studentHomeworkList);
+    await expect(studentPage.getByRole('heading', { name: 'Ödevlerim' })).toBeVisible();
+    await studentCtx.close();
   });
 
   test('anonymous request follows the login gate', async ({ page }) => {

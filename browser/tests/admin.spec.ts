@@ -527,8 +527,9 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   const learningCard = saPage.locator('article[aria-labelledby="nav-shortcut-learning"]');
   await learningCard.locator('summary').click();
   await expect(learningCard.getByRole('link', { name: 'Soru havuzu' })).toBeVisible();
+  await expect(learningCard.getByRole('link', { name: 'Ödev ve projeler' })).toBeVisible();
   await expect(learningCard).toContainText('Çalışıyor');
-  await expect(learningCard).toContainText('Geliştirme aşamasında');
+  await expect(learningCard).not.toContainText('Geliştirme aşamasında');
   await expect(learningCard.locator('a.admin-media-link')).toHaveCount(0);
   const mediaCard = saPage.locator('article[aria-labelledby="nav-shortcut-media"]');
   const mediaDetails = mediaCard.locator('details');
