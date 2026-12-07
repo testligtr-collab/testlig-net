@@ -3,6 +3,7 @@
 {% set tests = ['app_student_tests', 'app_student_test_show', 'app_student_test_solve', 'app_student_test_result'] %}
 {% set homeworks = ['app_student_homeworks', 'app_student_homework_show', 'app_student_homework_draft', 'app_student_homework_submit'] %}
 {% set qnas = ['app_student_qna_index', 'app_student_qna_new', 'app_student_qna_show'] %}
+{% set notification_count = app.user ? notification_unread_count(app.user) : 0 %}
 <header class="site-header student-header" data-controller="mobile-nav">
     <div class="site-header__inner">
         {% include 'components/brand.html.twig' with {href: path('app_student_dashboard')} %}
@@ -19,6 +20,10 @@
         </nav>
 
         <div class="site-header__actions">
+            <a class="notification-bell" href="{{ path('app_notifications') }}" aria-label="Bildirimler{% if notification_count > 0 %}: {{ notification_count }} okunmamış{% endif %}">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.35-1.65h-4.7A2.5 2.5 0 0 0 12 22Zm7-5.5-1.5-1.7V10a5.5 5.5 0 0 0-4.25-5.35V4a1.25 1.25 0 0 0-2.5 0v.65A5.5 5.5 0 0 0 6.5 10v4.8L5 16.5V18h14v-1.5Z"/></svg>
+                {% if notification_count > 0 %}<span class="notification-badge">{{ notification_count > 99 ? '99+' : notification_count }}</span>{% endif %}
+            </a>
             <form method="post" action="{{ path('app_logout') }}" class="logout-form">
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
                 <button type="submit" class="btn btn--ghost">Çıkış</button>
@@ -56,6 +61,7 @@
             <a href="{{ path('app_student_test_history') }}" {% if route == 'app_student_test_history' %}aria-current="page"{% endif %}>Geçmişim</a>
             <a href="{{ path('app_student_profile') }}" {% if route == 'app_student_profile' or route == 'app_student_onboarding' %}aria-current="page"{% endif %}>Profil</a>
             <a href="{{ path('app_account') }}" {% if route == 'app_account' or route == 'app_account_change_password' %}aria-current="page"{% endif %}>Hesabım</a>
+            <a href="{{ path('app_notifications') }}" {% if route starts with 'app_notifications' %}aria-current="page"{% endif %}>Bildirimler{% if notification_count > 0 %} ({{ notification_count }}){% endif %}</a>
         </nav>
         <div class="mobile-drawer__actions">
             <form method="post" action="{{ path('app_logout') }}" class="logout-form">

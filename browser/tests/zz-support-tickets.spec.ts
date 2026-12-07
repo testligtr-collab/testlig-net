@@ -147,7 +147,12 @@ test('M26-support destek talebi: anon login -> create -> isolation -> SA reply o
     await assertLayout(staleTab);
     await shot(staleTab, info, 'superadmin', 'support-stale-reply', '390');
 
-    await studentPage.goto(ticketPath);
+    await studentPage.goto('/bildirimler?durum=okunmamis');
+    const supportNotification = studentPage.locator('[data-testid="notification-row"][data-type="support_replied"]').first();
+    await expect(supportNotification).toContainText('Destek talebin yanıtlandı');
+    await expect(supportNotification.getByRole('link', { name: 'Destek talebin yanıtlandı' })).toHaveAttribute('href', ticketPath);
+    await supportNotification.getByRole('link', { name: 'Destek talebin yanıtlandı' }).click();
+    await expect(studentPage).toHaveURL(new RegExp(`${ticketPath}$`));
     await expect(studentPage.getByTestId('support-status')).toHaveText('Yanıtlandı');
     await expect(studentPage.getByTestId('support-reply')).toContainText(REPLY);
     await expect(studentPage.getByText(STALE_REPLY)).toHaveCount(0);

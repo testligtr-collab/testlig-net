@@ -5134,3 +5134,99 @@ textarea.revision-text { field-sizing: content; }
     outline-offset: 2px;
 }
 
+/* Central notifications (M25). */
+.notification-bell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    color: var(--tl-ink);
+}
+.notification-bell:hover {
+    background: var(--tl-brand-soft);
+}
+.notification-badge {
+    position: absolute;
+    top: 0;
+    right: -0.15rem;
+    display: inline-flex;
+    min-width: 1.25rem;
+    min-height: 1.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.3rem;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #b42318;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.notification-page {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 58rem;
+    margin-inline: auto;
+    padding-block: 1.5rem 2.5rem;
+}
+.notification-page__head,
+.notification-filters,
+.notification-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.notification-page__head h1,
+.notification-item__title,
+.notification-item p {
+    margin: 0;
+}
+.notification-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.notification-item {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--tl-border);
+    border-radius: var(--tl-radius-md);
+    background: #fff;
+}
+.notification-item.is-unread {
+    border-left: 0.3rem solid var(--tl-brand);
+    background: #f7fbff;
+}
+.notification-item.is-unread .notification-item__title {
+    font-weight: 750;
+}
+.notification-item__content {
+    display: grid;
+    flex: 1 1 28rem;
+    min-width: 0;
+    gap: 0.35rem;
+}
+.notification-item__content,
+.notification-item__content a {
+    overflow-wrap: anywhere;
+}
+.notification-item__type,
+.notification-item time {
+    color: var(--tl-muted);
+    font-size: 0.85rem;
+}
+.notification-page a:focus-visible,
+.notification-page button:focus-visible,
+.notification-bell:focus-visible {
+    outline: 3px solid #0b7a6e;
+    outline-offset: 2px;
+}
+

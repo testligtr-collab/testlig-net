@@ -17,6 +17,7 @@ use App\Exception\QnaException;
 use App\Repository\QnaAnswerRepository;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\FreshUserLoader;
+use App\Service\Notification\QnaNotificationFanout;
 use App\Service\SecurityAuditRecorder;
 use App\Time\UtcInstant;
 use Doctrine\DBAL\Exception\DeadlockException;
@@ -26,6 +27,7 @@ use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
 use Psr\Clock\ClockInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Uid\Uuid;
@@ -48,6 +50,8 @@ final class QnaAnswerManager
         private readonly ClockInterface $clock,
         #[Autowire(service: 'limiter.qna_answer_record')]
         private readonly RateLimiterFactory $answerLimiter,
+        private readonly QnaNotificationFanout $notificationFanout,
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -138,6 +142,15 @@ final class QnaAnswerManager
 
         if ($result instanceof QnaException) {
             throw $result;
+        }
+
+        try {
+            $this->notificationFanout->afterAnswer($result);
+        } catch (\Throwable $exception) {
+            $this->logger->error('Q&A answer notification fan-out failed.', [
+                'answer_id' => $result->getId()->toRfc4122(),
+                'exception' => $exception,
+            ]);
         }
 
         return $result;

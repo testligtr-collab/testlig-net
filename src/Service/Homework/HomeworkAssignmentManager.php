@@ -22,6 +22,7 @@ use App\Exception\HomeworkDefinitionException;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\FreshUserLoader;
 use App\Service\InstitutionalFreshEntityLoader;
+use App\Service\Notification\HomeworkNotificationFanout;
 use App\Service\SecurityAuditRecorder;
 use App\Time\UtcInstant;
 use Doctrine\DBAL\Exception\DeadlockException;
@@ -31,6 +32,7 @@ use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
 use Psr\Clock\ClockInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -58,6 +60,8 @@ final class HomeworkAssignmentManager
         private readonly HomeworkTeacherScope $scope,
         private readonly SecurityAuditRecorder $auditRecorder,
         private readonly ClockInterface $clock,
+        private readonly HomeworkNotificationFanout $notificationFanout,
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -189,6 +193,15 @@ final class HomeworkAssignmentManager
 
         if ($result instanceof HomeworkDefinitionException) {
             throw $result;
+        }
+
+        try {
+            $this->notificationFanout->afterAssign($result);
+        } catch (\Throwable $exception) {
+            $this->logger->error('Homework assignment notification fan-out failed.', [
+                'assignment_id' => $result->getId()->toRfc4122(),
+                'exception' => $exception,
+            ]);
         }
 
         return $result;

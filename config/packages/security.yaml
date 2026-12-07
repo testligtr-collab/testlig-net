@@ -56,6 +56,7 @@ security:
         - { path: ^/cikis, roles: PUBLIC_ACCESS }
         - { path: ^/basvuru, roles: ROLE_USER }
         - { path: ^/hesabim, roles: ROLE_USER }
+        - { path: ^/bildirimler, roles: IS_AUTHENTICATED_FULLY }
         - { path: ^/destek, roles: ROLE_USER }
         - { path: ^/geri-bildirim, roles: ROLE_USER }
         - { path: ^/kurum, roles: ROLE_USER }

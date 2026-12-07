@@ -17,6 +17,7 @@ use App\Repository\SupportTicketRepository;
 use App\Security\AdminAuthorization;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\FreshUserLoader;
+use App\Service\Notification\SupportNotificationFanout;
 use App\Service\SecurityAuditRecorder;
 use App\Time\UtcInstant;
 use Doctrine\DBAL\Exception\DeadlockException;
@@ -25,6 +26,7 @@ use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Uid\Uuid;
@@ -53,6 +55,8 @@ final class SupportTicketManager
         private readonly RateLimiterFactory $createLimiter,
         #[Autowire(service: 'limiter.support_ticket_reply')]
         private readonly RateLimiterFactory $replyLimiter,
+        private readonly SupportNotificationFanout $notificationFanout,
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -192,6 +196,15 @@ final class SupportTicketManager
 
         if ($result instanceof SupportTicketException) {
             throw $result;
+        }
+
+        try {
+            $this->notificationFanout->afterReply($result);
+        } catch (\Throwable $exception) {
+            $this->logger->error('Support reply notification fan-out failed.', [
+                'ticket_id' => $result->getId()->toRfc4122(),
+                'exception' => $exception,
+            ]);
         }
 
         return $result;

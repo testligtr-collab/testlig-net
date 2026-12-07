@@ -10246,3 +10246,51 @@ body.is-admin-panel {
     }
 }
 
+/* Central notification overview (M25/X10). */
+.is-admin-panel .admin-notification-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+.is-admin-panel .admin-notification-stats > div {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.9rem;
+    border: 1px solid #d5e1ec;
+    border-radius: 0.75rem;
+    background: #fff;
+}
+.is-admin-panel .admin-notification-stats span {
+    color: #5b7390;
+    font-size: 0.85rem;
+}
+.is-admin-panel .admin-notification-stats strong {
+    color: #16324f;
+    font-size: 1.4rem;
+}
+.is-admin-panel .admin-notification-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+}
+.is-admin-panel .admin-notification-filters label {
+    display: grid;
+    gap: 0.3rem;
+    color: #16324f;
+    font-weight: 600;
+}
+.is-admin-panel .admin-notification-filters select,
+.is-admin-panel .admin-notification-filters input {
+    min-height: 2.75rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #c2d2e2;
+    border-radius: 0.5rem;
+    background: #fff;
+    font: inherit;
+}
+.is-admin-panel .admin-notifications-page td {
+    overflow-wrap: anywhere;
+}
+
