@@ -23,7 +23,9 @@ final class NotificationControllerTest extends WebTestCase
     {
         $owner = $this->user('notification_flow_owner@example.com', UserRole::Student);
         $other = $this->user('notification_flow_other@example.com', UserRole::Student);
-        $owner = static::getContainer()->get(UserRepository::class)->find($owner->getId());
+        $users = static::getContainer()->get(UserRepository::class);
+        self::assertInstanceOf(UserRepository::class, $users);
+        $owner = $users->find($owner->getId());
         self::assertInstanceOf(User::class, $owner);
         $notification = $this->publish($owner, 'notification-flow-owner');
 
@@ -32,7 +34,9 @@ final class NotificationControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('[data-testid="notification-row"]', 'Yeni ödev');
-        $token = static::getContainer()->get(CsrfTokenManagerInterface::class)->getToken('notifications_mark_read')->getValue();
+        $csrf = static::getContainer()->get(CsrfTokenManagerInterface::class);
+        self::assertInstanceOf(CsrfTokenManagerInterface::class, $csrf);
+        $token = $csrf->getToken('notifications_mark_read')->getValue();
         $ownerClient->request('POST', '/bildirimler/'.$notification->getId()->toRfc4122().'/okundu', [
             '_token' => $token,
         ]);
@@ -41,7 +45,9 @@ final class NotificationControllerTest extends WebTestCase
         self::ensureKernelShutdown();
         $otherClient = $this->clientFor($other);
         $otherClient->request('GET', '/bildirimler');
-        $otherToken = static::getContainer()->get(CsrfTokenManagerInterface::class)->getToken('notifications_mark_read')->getValue();
+        $otherCsrf = static::getContainer()->get(CsrfTokenManagerInterface::class);
+        self::assertInstanceOf(CsrfTokenManagerInterface::class, $otherCsrf);
+        $otherToken = $otherCsrf->getToken('notifications_mark_read')->getValue();
         $otherClient->request('POST', '/bildirimler/'.$notification->getId()->toRfc4122().'/okundu', [
             '_token' => $otherToken,
         ]);

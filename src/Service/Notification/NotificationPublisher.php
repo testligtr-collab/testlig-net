@@ -121,21 +121,23 @@ final class NotificationPublisher
     }
 
     /**
-     * @param array<string, scalar>|null $params
+     * @param array<mixed>|null $params
      *
-     * @return array<string, scalar>|null
+     * @return array<string, bool|float|int|string>|null
      */
     private function routeParams(?array $params): ?array
     {
         if (null === $params) {
             return null;
         }
+        $clean = [];
         foreach ($params as $key => $value) {
             if (!\is_string($key) || '' === $key || !\is_scalar($value)) {
                 throw new \InvalidArgumentException('Notification target params must contain scalar named route parameters.');
             }
+            $clean[$key] = $value;
         }
 
-        return $params;
+        return $clean;
     }
 }
