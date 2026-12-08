@@ -77,7 +77,7 @@ final class NotificationController extends AbstractController
         $actor = $this->actor();
         $this->assertCsrf($request);
         $count = $this->inbox->markAllRead($actor);
-        $this->addFlash('success', $count > 0 ? sprintf('%d bildirim okundu olarak işaretlendi.', $count) : 'Okunmamış bildirim yok.');
+        $this->addFlash('success', $count > 0 ? \sprintf('%d bildirim okundu olarak işaretlendi.', $count) : 'Okunmamış bildirim yok.');
 
         return $this->redirectBack($request);
     }

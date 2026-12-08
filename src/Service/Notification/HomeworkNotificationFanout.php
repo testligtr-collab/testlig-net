@@ -33,7 +33,7 @@ final class HomeworkNotificationFanout
                 $assignment->getId(),
                 'app_student_homework_show',
                 ['id' => $assignment->getId()->toRfc4122()],
-                sprintf('homework_assigned:%s:%s', $assignment->getId()->toRfc4122(), $user->getId()->toRfc4122()),
+                \sprintf('homework_assigned:%s:%s', $assignment->getId()->toRfc4122(), $user->getId()->toRfc4122()),
             );
         }
     }

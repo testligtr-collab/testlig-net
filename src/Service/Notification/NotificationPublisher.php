@@ -101,7 +101,7 @@ final class NotificationPublisher
         $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $value) ?? $value;
         $value = preg_replace('/\s+/u', ' ', trim($value)) ?? trim($value);
         if ('' === $value) {
-            throw new \InvalidArgumentException(sprintf('Notification %s cannot be empty.', $field));
+            throw new \InvalidArgumentException(\sprintf('Notification %s cannot be empty.', $field));
         }
 
         return mb_substr($value, 0, $maxLength, 'UTF-8');
@@ -114,7 +114,7 @@ final class NotificationPublisher
             || mb_strlen($value, 'UTF-8') > $maxLength
             || 1 !== preg_match('/^[a-z][a-z0-9_.-]*$/', $value)
         ) {
-            throw new \InvalidArgumentException(sprintf('Invalid notification %s.', $field));
+            throw new \InvalidArgumentException(\sprintf('Invalid notification %s.', $field));
         }
 
         return $value;
