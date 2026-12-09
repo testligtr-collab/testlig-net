@@ -4,23 +4,25 @@ Bu kabuk yalnız `/yonetim` ve onun altında açılan sayfalar içindir. Öğren
 
 ## Renk
 
-Mevcut Testlig tokenları kullanılır: mavi ana renk, turuncu yalnız ana eylem, açık mavi-gri zemin, beyaz kart. Yeni renk `assets/styles/admin.css` içinde bu tokenlara bağlanır. Sayfa içine `style=""` yazılmaz. Renk, metinsiz durum anlatmaz.
+Admin kabuğu `--adm-*` tokenlarını kullanır (`assets/styles/admin.css` başı): zemin `#F3F5FA`, yüzey `#FFFFFF`, çizgi `#E3E8F2`, metin `#0E1630`, ikincil `#5B6584`, ana `#3550E6` (hover `#2238B8`, soft `#E8ECFF`), oluşturma eylemi `#F26B3A`, başarı/uyarı/tehlike/nötr soft çiftleri. Grup renk aileleri: panel, people, campus, learn, media, qna, support, site, pay, safe, dev. Mevcut `--tl-*` referansları admin kökünde bu tokenlara bağlanır. Sayfa içine `style=""` yazılmaz. Renk, metinsiz durum anlatmaz; WCAG AA (4.5:1) korunur.
 
 ## Menü
 
-`AdminNavBuilder` tek yetki kaynağıdır. Şablon `is_granted` veya `ROLE_*` ile yeni menü kararı vermez. Operasyon grubu yalnız builder öğeyi ürettiyse görünür. İkon adı istekten okunmaz; `AdminIconCatalog` bilinmeyen adı `default` yapar.
+`AdminNavBuilder` tek yetki ve sıra kaynağıdır. Şablon `is_granted` veya `ROLE_*` ile yeni menü kararı vermez. Sol menü açık renkli (beyaz zemin); gruplar `details/summary`, ton noktası ve öğe sayısı gösterir. “Menüde ara” istemci filtresidir (Stimulus `admin-nav`, Ctrl+K); JS yoksa menü aynen çalışır. Açık/kapalı gruplar `localStorage` ile hatırlanır; aktif sayfanın grubu her zaman açıktır. Geliştiriliyor grubu planlı öğeleri taşır ve soluk metin kullanır. İkon adı istekten okunmaz; `AdminIconCatalog` bilinmeyen adı `default` yapar.
 
 Admin ödeme, webhook, uzlaştırma ve denetim bağlantısını görmez. SuperAdmin bu bağlantıları görür. İki rol de üyelik olmadan `/kurum` açamaz.
 
 ## Bileşenler
 
-- `admin-sidebar` / `panel-sidebar`: marka, ad, rol, gruplar, ana sayfa, hesabım, CSRF’li çıkış
-- `admin-topbar`: 1024 px altında menü, “Yönetim” ve baş harf
-- `admin-metric`: gerçek sayım; bağlantısı olmayan kart tıklanabilir görünmez
+- `admin-sidebar` / `panel-sidebar`: marka, arama, ad, rol, tonlu gruplar, ana sayfa, hesabım, CSRF’li çıkış
+- `admin-topbar`: beyaz, alt çizgi; 1024 px altında menü; breadcrumb ve baş harf
+- `admin-metric`: gerçek sayım; renk ailesi ikon kutusu; bağlantısı olmayan kart tıklanabilir görünmez
 - `admin-filters`: etiketli GET araç çubuğu ve aktif filtrede “Temizle”
 - `admin-table` / `admin-table-wrap`: yatay kaydırma yalnız bu kapsayıcıda
-- `admin-status`: Türkçe etiket ve varyant noktası
+- `admin-status`: Türkçe etiket ve varyant noktası (token soft zeminler)
+- Butonlar min 44px; turuncu yalnız oluştur; birincil mavi; tehlike çerçeveli
 - `empty-state` ve `admin-flash`
+- Fontlar self-host: gövde Inter, başlık/metrik Space Grotesk (`assets/fonts/`, OFL)
 
 ## Eşikler
 

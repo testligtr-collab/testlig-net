@@ -49,7 +49,7 @@
 Under `templates/components/`: brand, button, card, public header/footer, section heading, progress, stat card, status chip, avatar, empty state, notification indicator, panel sidebar, panel topbar, mobile bottom navigation.
 
 Panel chrome: `templates/layouts/panel_preview.html.twig` (composes the panel partials above).
-Admin operations chrome: `templates/admin/layout.html.twig` (same panel partials, real logout CSRF, no preview banner). Admin tables/filters/breadcrumbs use `--tl-*` tokens in `assets/styles/app.css`.
+Admin operations chrome: `templates/admin/layout.html.twig` (same panel partials, real logout CSRF, no preview banner). Admin tables/filters/breadcrumbs use `--adm-*` tokens in `assets/styles/admin.css` (mapped to `--tl-*` inside the admin root). Admin body uses self-hosted Inter; headings and metric values use Space Grotesk (latin + latin-ext, OFL under `assets/fonts/`). Workspace shell keeps `workspace.css` and is unchanged by the admin visual refresh.
 
 Money presentation: Twig filter `money_try` (integer minor units). Time presentation: `utc_present` (`UtcInstant` + user timezone).
 
