@@ -142,7 +142,7 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await login(saPage, data.users.superadmin);
   await saPage.setViewportSize({ width: 1280, height: 900 });
   await saPage.goto('/yonetim');
-  const interactiveNav = saPage.locator('#nav-group-interactive');
+  const interactiveNav = saPage.locator('#nav-group-qna');
   if ((await interactiveNav.getAttribute('open')) === null) {
     await interactiveNav.locator('summary').click();
   }
@@ -508,7 +508,7 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
   }
 
   await saPage.goto('/yonetim');
-  const interactiveNav = saPage.locator('#nav-group-interactive');
+  const interactiveNav = saPage.locator('#nav-group-qna');
   if ((await interactiveNav.getAttribute('open')) === null) {
     await interactiveNav.locator('summary').click();
   }
@@ -839,7 +839,7 @@ test('M23-qna public showcase & editorial workflow: 5-step end-to-end chain acro
 
   // Step 2: SuperAdmin opens Etkileşimli Eğitim -> Soru-cevap -> Vitrin yayınları, prepares separate draft (blank inputs + warning).
   await saPage.goto('/yonetim');
-  const interactiveNav = saPage.locator('#nav-group-interactive');
+  const interactiveNav = saPage.locator('#nav-group-qna');
   if ((await interactiveNav.getAttribute('open')) === null) {
     await interactiveNav.locator('summary').click();
   }

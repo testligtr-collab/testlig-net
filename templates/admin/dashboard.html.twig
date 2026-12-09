@@ -23,25 +23,23 @@
         people: 'Kullanıcılar, başvurular ve roller.',
         campus: 'Kurumlar, kampüsler, yıllar ve sınıflar.',
         learning: 'Müfredat, içerik, soru ve testler.',
-        media: 'Doküman, video ve dosya yönetimi.',
-        interactive: 'Simülasyon, oyun ve canlı ders.',
-        communication: 'Mesaj, bildirim ve destek.',
+        media: 'Doküman, video ve depolama.',
+        qna: 'Gelen sorular, moderasyon ve vitrin.',
+        support: 'Destek talepleri ve iletişim ayarları.',
         site: 'Haber, sayfa ve site ayarları.',
-        commerce: 'Paket, sipariş ve ödeme işlemleri.',
-        integrations: 'SMS, yapay zeka ve dış bağlantılar.',
-        system: 'Sistem durumu, denetim ve operasyon.'
+        commerce: 'Ödeme, webhook ve uzlaştırma.',
+        insights: 'Raporlar ve denetim kayıtları.'
     } %}
     {% set section_icons = {
         people: 'users',
         campus: 'institutions',
         learning: 'catalog',
         media: 'media_page',
-        interactive: 'questions',
-        communication: 'account',
+        qna: 'questions',
+        support: 'account',
         site: 'default',
         commerce: 'payments',
-        integrations: 'webhooks',
-        system: 'system'
+        insights: 'system'
     } %}
 
     <header class="admin-hello-row">
@@ -84,11 +82,12 @@
         </section>
     {% endif %}
 
-    {% set sections = nav_sections|default([])|filter(section => section.id != 'overview') %}
-    {% set featured_ids = ['learning', 'people', 'campus', 'site', 'media', 'communication'] %}
+    {% set sections = nav_sections|default([])|filter(section => section.id != 'overview' and section.id != 'in_progress') %}
+    {% set in_progress = nav_sections|default([])|filter(section => section.id == 'in_progress')|first %}
+    {% set featured_ids = ['learning', 'people', 'campus', 'site', 'media', 'qna'] %}
     {% if sections is not empty %}
         <section class="admin-section admin-section-hub" id="admin-nav-shortcuts" aria-labelledby="nav-shortcuts-heading">
-            <div class="admin-hub-heading"><h2 id="nav-shortcuts-heading">Yönetim bölümleri</h2><span class="admin-section-count">{{ nav_sections|length }} bölüm</span></div>
+            <div class="admin-hub-heading"><h2 id="nav-shortcuts-heading">Yönetim bölümleri</h2><span class="admin-section-count">{{ sections|length }} bölüm</span></div>
             <div class="admin-directory admin-directory--featured">
                 {% for id in featured_ids %}
                     {% for section in sections|filter(section => section.id == id) %}
@@ -104,6 +103,18 @@
                     {% endfor %}
                 </div>
             </details>
+        </section>
+    {% endif %}
+
+    {% if in_progress and in_progress.items|default([]) is not empty %}
+        <section class="admin-section admin-in-progress" aria-labelledby="in-progress-heading">
+            <h2 id="in-progress-heading">Geliştiriliyor</h2>
+            <p class="muted">Bu bölümlerde henüz çalışan bir yönetim ekranı yok.</p>
+            <ul class="admin-in-progress__list">
+                {% for item in in_progress.items %}
+                    <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+                {% endfor %}
+            </ul>
         </section>
     {% endif %}
 

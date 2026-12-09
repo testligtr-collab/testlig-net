@@ -299,7 +299,7 @@ final class AdminSimulationsDraftTest extends WebTestCase
         $crawler = $client->request('GET', '/yonetim/bolum/simulasyonlar');
         self::assertResponseIsSuccessful();
         self::assertCount(1, $crawler->filter('#panel-sidebar a[href="/yonetim/bolum/simulasyonlar"][aria-current="page"]'));
-        self::assertNotNull($crawler->filter('#nav-group-interactive')->attr('open'));
+        self::assertNotNull($crawler->filter('#nav-group-learning')->attr('open'));
     }
 
     /**

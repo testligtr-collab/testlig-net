@@ -45,24 +45,27 @@
                     campus: 'institutions',
                     learning: 'catalog',
                     media: 'learning_contents',
-                    interactive: 'questions',
-                    communication: 'account',
+                    qna: 'questions',
+                    support: 'account',
                     site: 'default',
                     commerce: 'payments',
-                    integrations: 'webhooks',
-                    system: 'system'
+                    insights: 'system',
+                    in_progress: 'default'
                 } %}
-                <details class="panel-nav-group panel-nav-group--{{ section.id }}" id="nav-group-{{ section.id }}" {% if section.open|default(false) %}open{% endif %}>
+                {% set tone = section.tone|default('panel') %}
+                <details class="panel-nav-group panel-nav-group--{{ section.id }} panel-nav-group--tone-{{ tone }}" id="nav-group-{{ section.id }}" {% if section.open|default(false) %}open{% endif %}>
                     <summary class="panel-nav-group__label">
+                        <span class="panel-nav-group__dot" aria-hidden="true"></span>
                         <span class="panel-nav-group__mark">
                             {% include 'components/admin_icon.html.twig' with { icon: group_icons[section.id]|default('default') } only %}
                         </span>
                         <span class="panel-nav-group__title">{{ section.label }}</span>
+                        <span class="panel-nav-group__count">{{ section['items']|length }}</span>
                     </summary>
                     <div>
                         {% for item in section['items'] %}
                             <a
-                                class="panel-nav-link{{ item.id in ['qna_moderation', 'qna_publications'] ? ' panel-nav-link--sub' : '' }}"
+                                class="panel-nav-link{{ item.id in ['qna_moderation', 'qna_publications', 'qna_expert_assignments'] ? ' panel-nav-link--sub' : '' }}{{ item.stage|default('ready') == 'planned' ? ' panel-nav-link--planned' : '' }}"
                                 href="{{ item.href }}"
                                 data-action="click->panel-shell#closeMenu"
                                 {% if item.current %}aria-current="page"{% endif %}

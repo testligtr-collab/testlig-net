@@ -113,11 +113,11 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         $saClient = $this->newClient();
         $this->login($saClient, $seed['saEmail']);
 
-        // Navigation menu entry under Etkileşimli Eğitim -> Soru-cevap -> Moderasyon.
+        // Navigation menu entry under Soru-Cevap -> Moderasyon.
         $saClient->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('#nav-group-interactive a[href="/yonetim/bolum/soru-cevap"]');
-        self::assertSelectorExists('#nav-group-interactive a[href="/yonetim/bolum/soru-cevap/moderasyon"]');
+        self::assertSelectorExists('#nav-group-qna a[href="/yonetim/bolum/soru-cevap"]');
+        self::assertSelectorExists('#nav-group-qna a[href="/yonetim/bolum/soru-cevap/moderasyon"]');
 
         // Invalid filters & unknown ID -> 404.
         $saClient->request('GET', '/yonetim/bolum/soru-cevap/moderasyon', ['gorunurluk' => 'gecersiz']);
@@ -132,7 +132,7 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('Pragma', 'no-cache');
-        self::assertNotNull($saClient->getCrawler()->filter('#nav-group-interactive')->attr('open'));
+        self::assertNotNull($saClient->getCrawler()->filter('#nav-group-qna')->attr('open'));
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/soru-cevap/moderasyon"][aria-current="page"]');
         self::assertSelectorNotExists('#panel-sidebar a[href="/yonetim/bolum/soru-cevap"][aria-current="page"]');
 
@@ -412,6 +412,7 @@ final class AdminQnaModerationControllerTest extends WebTestCase
      */
     private function seedWorld(): array
     {
+        $this->cleanupDatabase();
         self::ensureKernelShutdown();
         self::bootKernel();
 
@@ -632,6 +633,11 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         $conn = $em->getConnection();
         $sm = $conn->createSchemaManager();
         QnaDbCleanup::deleteAll($conn);
+        if ($sm->tablesExist(['security_audit_events'])) {
+            $conn->executeStatement(
+                "DELETE FROM security_audit_events WHERE action IN ('qna_question_hidden', 'qna_question_unhidden')",
+            );
+        }
         if ($sm->tablesExist(['catalog_topic_lessons'])) {
             $conn->executeStatement('DELETE FROM catalog_topic_lessons');
         }

@@ -517,7 +517,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await saPage.setViewportSize({ width: 1280, height: 900 });
   await saPage.goto('/yonetim');
   await expandAdminGroups(saPage);
-  for (const label of ['Genel Bakış', 'Kullanıcılar ve Yetkiler', 'Kurum ve Sınıf', 'Eğitim', 'Medya', 'Etkileşimli Eğitim', 'İletişim', 'Site Yönetimi', 'Ticaret', 'Entegrasyonlar', 'Sistem', 'Ödemeler', 'Webhook', 'Uzlaştırma', 'Denetim', 'Şube ve kampüsler']) {
+  for (const label of ['Panel', 'Kullanıcılar', 'Kurumlar', 'Eğitim içeriği', 'Medya kütüphanesi', 'Soru-Cevap', 'Destek ve iletişim', 'Site ve yayın', 'Ödemeler', 'Analiz ve güvenlik', 'Geliştiriliyor', 'Webhook', 'Uzlaştırma', 'Denetim kayıtları', 'Şube ve kampüsler']) {
     const node = saPage.getByText(label, { exact: true }).first();
     await node.scrollIntoViewIfNeeded();
     await expect(node).toBeVisible();
@@ -553,7 +553,9 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await expect(storageCard).toContainText('Dosyalar ve depolama alanı.');
   await expect(storageCard).toContainText('Çalışıyor');
   await expect(storageCard).not.toContainText('Geliştirme aşamasında');
-  await expect(learningCard.getByRole('link', { name: /Raporlar/ })).toContainText('Çalışıyor');
+  const insightsCard = saPage.locator('article[aria-labelledby="nav-shortcut-insights"]');
+  await insightsCard.locator('summary').click();
+  await expect(insightsCard.getByRole('link', { name: /Raporlar/ })).toContainText('Çalışıyor');
   await mediaCard.locator('summary').focus();
   await saPage.keyboard.press('Enter');
   await expect(mediaDetails).toHaveJSProperty('open', false);
@@ -882,9 +884,9 @@ test('superadmin simulations drafts page', async ({ browser }, info) => {
   await watch(page);
   await login(page, data.users.superadmin);
 
-  const interactive = page.locator('#nav-group-interactive');
-  if ((await interactive.getAttribute('open')) === null) {
-    await interactive.locator('summary').click();
+  const learningNav = page.locator('#nav-group-learning');
+  if ((await learningNav.getAttribute('open')) === null) {
+    await learningNav.locator('summary').click();
   }
   await page.locator('#panel-sidebar a[href="/yonetim/bolum/simulasyonlar"]').click();
   await expect(page).toHaveURL(/\/yonetim\/bolum\/simulasyonlar/);
@@ -1159,11 +1161,7 @@ async function closeDrawer(page: import('@playwright/test').Page): Promise<void>
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await menu.click();
-  const systemGroup = page.locator('#nav-group-system');
-  if ((await systemGroup.getAttribute('open')) === null) {
-    await systemGroup.locator('summary').click();
-  }
-  await page.locator('#nav-group-system a.panel-nav-link', { hasText: 'Sistem durumu' }).click();
+  await page.locator('#nav-group-overview a.panel-nav-link', { hasText: 'Sistem durumu' }).click();
   await expect(page).toHaveURL(/\/yonetim\/sistem/);
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await page.goto('/yonetim');
