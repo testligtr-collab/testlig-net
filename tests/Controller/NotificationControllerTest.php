@@ -33,6 +33,7 @@ final class NotificationControllerTest extends WebTestCase
         $ownerClient->request('GET', '/bildirimler');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
         self::assertSelectorTextContains('[data-testid="notification-row"]', 'Yeni ödev');
         $csrf = static::getContainer()->get(CsrfTokenManagerInterface::class);
         self::assertInstanceOf(CsrfTokenManagerInterface::class, $csrf);
