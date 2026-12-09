@@ -4,17 +4,11 @@
 
 {% block panel_content %}
     <div class="admin-videos-inventory-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <span>Videolar</span>
-        </nav>
-        <header class="admin-user-head">
-            <div>
-                <h1 class="panel-greeting">Videolar</h1>
-                <p>Yalnız platform ders içeriğine bağlı YouTube ve Vimeo kayıtları listelenir. Kurum içeriği ve serbest metindeki bağlantılar burada yer almaz.</p>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Videolar',
+            crumb_label: 'Videolar',
+            description: 'Yalnız platform ders içeriğine bağlı YouTube ve Vimeo kayıtları listelenir. Kurum içeriği ve serbest metindeki bağlantılar burada yer almaz.'
+        } only %}
 
         <section class="admin-section admin-videos-inventory-page__summary" aria-labelledby="videos-summary-heading">
             <h2 id="videos-summary-heading">Video envanteri</h2>

@@ -4,17 +4,11 @@
 
 {% block panel_content %}
     <div class="admin-media-inventory-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <span>Medya ve depolama</span>
-        </nav>
-        <header class="admin-user-head">
-            <div>
-                <h1 class="panel-greeting">Medya ve depolama</h1>
-                <p>Platform kapsamındaki kayıtlı medya varlıklarının salt okunur envanteri. Bu sayfa depoya bağlanmaz; Hazır yalnız kayıt durumudur.</p>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Medya ve depolama',
+            crumb_label: 'Medya ve depolama',
+            description: 'Platform kapsamındaki kayıtlı medya varlıklarının salt okunur envanteri. Bu sayfa depoya bağlanmaz; Hazır yalnız kayıt durumudur.'
+        } only %}
 
         <section class="admin-section admin-media-inventory-page__summary" aria-labelledby="media-summary-heading">
             <h2 id="media-summary-heading">Medya envanteri</h2>

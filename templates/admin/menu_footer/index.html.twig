@@ -12,16 +12,16 @@
 
 {% block panel_content %}
     <div class="admin-menu-footer-page">
-        <header class="admin-user-head">
-            <div class="admin-menu-footer-page__head-copy">
-                <h1 class="panel-greeting">Menü ve footer</h1>
-                <p class="muted">Herkese açık kabukların üst menü sırasını, mobil çekmece bağlantılarını ve alt bilgi gruplarını tek kayıt işlemiyle yönetin.</p>
-            </div>
-            <div class="admin-menu-footer-page__head-actions">
-                <a class="btn btn--ghost" href="{{ path('app_admin_menu_footer_preview') }}">Kaydedilmiş düzeni önizle</a>
-                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Menü ve footer',
+            crumb_label: 'Menü ve footer',
+            show_breadcrumb: false,
+            description: 'Herkese açık kabukların üst menü sırasını, mobil çekmece bağlantılarını ve alt bilgi gruplarını tek kayıt işlemiyle yönetin.',
+            secondary_actions: [
+                { href: path('app_admin_menu_footer_preview'), label: 'Kaydedilmiş düzeni önizle', class: 'btn btn--ghost' },
+                { href: path('app_home'), label: 'Ana sayfayı aç', class: 'btn btn--ghost' }
+            ]
+        } only %}
 
         {% if error_message is not null %}
             <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="menu-footer-error">{{ error_message }}</div>

@@ -12,15 +12,13 @@
 
 {% block panel_content %}
     <div class="admin-seo-page">
-        <header class="admin-user-head">
-            <div class="admin-seo-page__head-copy">
-                <h1 class="panel-greeting">SEO</h1>
-                <p class="muted">Ana sayfanın arama sonucu ve sosyal paylaşım bilgilerini tek kayıt işlemiyle yönetin. Kayıt yokken bugünkü kod varsayılanları aynen kullanılır.</p>
-            </div>
-            <div class="admin-seo-page__head-actions">
-                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'SEO',
+            crumb_label: 'SEO',
+            show_breadcrumb: false,
+            description: 'Ana sayfanın arama sonucu ve sosyal paylaşım bilgilerini tek kayıt işlemiyle yönetin. Kayıt yokken bugünkü kod varsayılanları aynen kullanılır.',
+            secondary_actions: [{ href: path('app_home'), label: 'Ana sayfayı aç', class: 'btn btn--ghost' }]
+        } only %}
 
         {% if error_message is not null %}
             <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="seo-error">{{ error_message }}</div>

@@ -4,17 +4,11 @@
 
 {% block panel_content %}
     <div class="admin-homework-overview" data-testid="admin-homework-overview">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <span>Ödev ve projeler</span>
-        </nav>
-        <header class="admin-user-head">
-            <div>
-                <h1 class="panel-greeting">Ödev ve projeler</h1>
-                <p>Sınıflara atanmış ödevlerin kurum, sınıf, durum ve teslim özetini görüntüleyin. Teslim metni ve öğrenci bilgisi burada açılmaz.</p>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Ödev ve projeler',
+            crumb_label: 'Ödev ve projeler',
+            description: 'Sınıflara atanmış ödevlerin kurum, sınıf, durum ve teslim özetini görüntüleyin. Teslim metni ve öğrenci bilgisi burada açılmaz.'
+        } only %}
 
         {% if rows is empty %}
             {% include 'components/empty_state.html.twig' with {

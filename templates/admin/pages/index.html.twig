@@ -4,21 +4,15 @@
 
 {% block panel_content %}
     <div class="admin-pages-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <span>Sayfalar</span>
-        </nav>
-
-        <header class="admin-user-head admin-pages-head">
-            <div>
-                <h1 class="panel-greeting">Sayfalar</h1>
-                <p>Site sayfalarını taslak olarak oluşturun, önizleyin ve yayımlayın. Yasal sayfalar kodda sabittir; bu ekran onların yerine geçmez.</p>
-            </div>
-            <div class="admin-pages-head__actions">
-                <a class="btn admin-pages-primary" href="{{ path('app_admin_pages_new') }}"><span aria-hidden="true">+ </span>Yeni sayfa</a>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Sayfalar',
+            crumb_label: 'Sayfalar',
+            description: 'Site sayfalarını taslak olarak oluşturun, önizleyin ve yayımlayın. Yasal sayfalar kodda sabittir; bu ekran onların yerine geçmez.',
+            primary_href: path('app_admin_pages_new'),
+            primary_label: '+ Yeni sayfa',
+            primary_class: 'btn admin-pages-primary',
+            heading_class: 'admin-pages-head'
+        } only %}
 
         <section class="admin-section admin-pages-filters-card" aria-labelledby="pages-filters-heading">
             <h2 id="pages-filters-heading" class="sr-only">Sayfa filtreleri</h2>

@@ -10628,3 +10628,10 @@ body.is-admin-panel,
 }
 
 /* === /AŞAMA 3 görsel override === */
+
+.is-admin-panel .admin-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}

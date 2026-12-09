@@ -12,16 +12,16 @@
 
 {% block panel_content %}
     <div class="admin-hero-slider-page">
-        <header class="admin-user-head">
-            <div class="admin-hero-slider-page__head-copy">
-                <h1 class="panel-greeting">Hero / Vitrin</h1>
-                <p class="muted">Ana sayfanın en üstündeki kapak alanını 1–{{ max_slides }} slaytlık bir vitrin olarak tek kayıt işlemiyle yönetin. Kayıt yokken kod varsayılanı Hero aynen görünür.</p>
-            </div>
-            <div class="admin-hero-slider-page__head-actions">
-                <a class="btn btn--ghost" href="{{ path('app_admin_hero_slider_preview') }}">Kaydedilmiş vitrini önizle</a>
-                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Hero / Vitrin',
+            crumb_label: 'Hero / Vitrin',
+            show_breadcrumb: false,
+            description: 'Ana sayfanın en üstündeki kapak alanını 1–' ~ max_slides ~ ' slaytlık bir vitrin olarak tek kayıt işlemiyle yönetin. Kayıt yokken kod varsayılanı Hero aynen görünür.',
+            secondary_actions: [
+                { href: path('app_admin_hero_slider_preview'), label: 'Kaydedilmiş vitrini önizle', class: 'btn btn--ghost' },
+                { href: path('app_home'), label: 'Ana sayfayı aç', class: 'btn btn--ghost' }
+            ]
+        } only %}
 
         {% if error_message is not null %}
             <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="hero-slider-error">{{ error_message }}</div>

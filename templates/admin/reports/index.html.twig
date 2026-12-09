@@ -4,17 +4,11 @@
 
 {% block panel_content %}
     <div class="admin-reports-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <span>Raporlar</span>
-        </nav>
-        <header class="admin-user-head">
-            <div>
-                <h1 class="panel-greeting">Raporlar</h1>
-                <p>Platform testlerinin sonuç ekranına buradan geçebilirsiniz. Kurum testleri bu listede yer almaz.</p>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Raporlar',
+            crumb_label: 'Raporlar',
+            description: 'Platform testlerinin sonuç ekranına buradan geçebilirsiniz. Kurum testleri bu listede yer almaz.'
+        } only %}
 
         {% if rows is empty %}
             {% include 'components/empty_state.html.twig' with {

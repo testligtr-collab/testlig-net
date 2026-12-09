@@ -4,18 +4,14 @@
 
 {% block panel_content %}
     <div class="admin-simulations-drafts-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <span>Simülasyonlar</span>
-        </nav>
-        <header class="admin-user-head">
-            <div>
-                <h1 class="panel-greeting">Simülasyonlar</h1>
-                <p>Yalnız platform simülasyon taslakları listelenir. Çalışan motor, yayın ve öğrenci etkinliği bu ekranda yoktur.</p>
-            </div>
-            <a class="btn btn--primary" href="{{ path('app_admin_simulations_new') }}">Yeni taslak</a>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Simülasyonlar',
+            crumb_label: 'Simülasyonlar',
+            description: 'Yalnız platform simülasyon taslakları listelenir. Çalışan motor, yayın ve öğrenci etkinliği bu ekranda yoktur.',
+            primary_href: path('app_admin_simulations_new'),
+            primary_label: 'Yeni taslak',
+            primary_class: 'btn btn--primary'
+        } only %}
 
         <section class="admin-section admin-simulations-drafts-page__summary" aria-labelledby="simulations-summary-heading">
             <h2 id="simulations-summary-heading">Simülasyon taslakları</h2>

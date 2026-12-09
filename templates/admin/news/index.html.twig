@@ -3,19 +3,16 @@
 {% block title %}Haberler — Testlig{% endblock %}
 
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <span>Haberler</span>
-    </nav>
     <div class="admin-news-page">
-        <header class="admin-user-head admin-news-head">
-            <div>
-                <h1 class="panel-greeting">Haberler</h1>
-                <p>Haber taslaklarını ve yayın durumlarını yönetin.</p>
-            </div>
-            <a class="btn admin-news-primary" href="{{ path('app_admin_news_new') }}"><span aria-hidden="true">+ </span>Yeni haber</a>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Haberler',
+            crumb_label: 'Haberler',
+            description: 'Haber taslaklarını ve yayın durumlarını yönetin.',
+            primary_href: path('app_admin_news_new'),
+            primary_label: '+ Yeni haber',
+            primary_class: 'btn admin-news-primary',
+            heading_class: 'admin-news-head'
+        } only %}
 
         <div class="admin-news-layout">
             <section class="admin-news-list" aria-labelledby="news-list-heading">

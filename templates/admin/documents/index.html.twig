@@ -4,17 +4,11 @@
 
 {% block panel_content %}
     <div class="admin-documents-inventory-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <span>Dokümanlar</span>
-        </nav>
-        <header class="admin-user-head">
-            <div>
-                <h1 class="panel-greeting">Dokümanlar</h1>
-                <p>Yalnız platform ders içeriğine bağlı doküman kayıtları listelenir. Kurum içeriği ve bağımsız dosya kayıtları burada yer almaz.</p>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Dokümanlar',
+            crumb_label: 'Dokümanlar',
+            description: 'Yalnız platform ders içeriğine bağlı doküman kayıtları listelenir. Kurum içeriği ve bağımsız dosya kayıtları burada yer almaz.'
+        } only %}
 
         <section class="admin-section admin-documents-inventory-page__summary" aria-labelledby="documents-summary-heading">
             <h2 id="documents-summary-heading">Doküman envanteri</h2>

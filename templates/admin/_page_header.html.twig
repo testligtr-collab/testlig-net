@@ -1,0 +1,39 @@
+{#
+  Shared admin list/overview page header.
+  Required: title (h1 text), crumb_label (breadcrumb current label)
+  Optional: description, primary_href, primary_label, primary_class, primary_testid,
+            secondary_actions (list of {href, label, class, testid}), heading_testid, heading_class
+#}
+{% if show_breadcrumb|default(true) %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>{{ crumb_label }}</span>
+    </nav>
+{% endif %}
+<header class="admin-user-head admin-page-header{{ heading_class|default('') != '' ? ' ' ~ heading_class : '' }}">
+    <div>
+        <h1 class="panel-greeting"{% if heading_testid|default('') != '' %} data-testid="{{ heading_testid }}"{% endif %}>{{ title }}</h1>
+        {% if description|default('') != '' %}
+            <p>{{ description }}</p>
+        {% endif %}
+    </div>
+    {% if primary_href|default('') != '' or secondary_actions|default([]) is not empty %}
+        <div class="admin-page-header__actions">
+            {% for action in secondary_actions|default([]) %}
+                <a
+                    class="{{ action.class|default('btn btn--ghost') }}"
+                    href="{{ action.href }}"
+                    {% if action.testid|default('') != '' %}data-testid="{{ action.testid }}"{% endif %}
+                >{{ action.label }}</a>
+            {% endfor %}
+            {% if primary_href|default('') != '' %}
+                <a
+                    class="{{ primary_class|default('btn btn--create') }}"
+                    href="{{ primary_href }}"
+                    {% if primary_testid|default('') != '' %}data-testid="{{ primary_testid }}"{% endif %}
+                >{{ primary_label }}</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</header>
