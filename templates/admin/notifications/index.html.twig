@@ -1,0 +1,101 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Bildirimler — Testlig{% endblock %}
+
+{% block panel_content %}
+<div class="admin-notifications-page" data-testid="admin-notifications-overview">
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>Bildirimler</span>
+    </nav>
+
+    <header class="admin-user-head">
+        <div>
+            <h1 class="panel-greeting">Bildirimler</h1>
+            <p class="muted">Uygulama içi bildirimlerin tür ve okundu durumunu izleyin. Alıcı e-postası ve özel içerikler bu ekranda gösterilmez.</p>
+        </div>
+    </header>
+
+    <section class="admin-notification-stats" aria-label="Bildirim özeti">
+        <div><span>Toplam</span><strong data-testid="admin-notification-total">{{ counts.total }}</strong></div>
+        <div><span>Okunmamış</span><strong data-testid="admin-notification-unread">{{ counts.unread }}</strong></div>
+        <div><span>Okundu</span><strong data-testid="admin-notification-read">{{ counts.read }}</strong></div>
+        {% for type in types %}
+            <div><span>{{ type.label() }}</span><strong>{{ attribute(counts.by_type, type.value).total }}</strong></div>
+        {% endfor %}
+    </section>
+
+    <section class="admin-section" aria-labelledby="notification-filter-heading">
+        <h2 id="notification-filter-heading">Filtreler</h2>
+        <form method="get" class="admin-notification-filters">
+            <label>Tür
+                <select name="type">
+                    <option value="">Tümü</option>
+                    {% for type in types %}
+                        <option value="{{ type.value }}" {{ filters.type == type.value ? 'selected' : '' }}>{{ type.label() }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Durum
+                <select name="durum">
+                    <option value="">Tümü</option>
+                    <option value="okunmamis" {{ filters.durum == 'okunmamis' ? 'selected' : '' }}>Okunmamış</option>
+                    <option value="okundu" {{ filters.durum == 'okundu' ? 'selected' : '' }}>Okundu</option>
+                </select>
+            </label>
+            <label>Başlangıç <input type="date" name="from" value="{{ filters.from }}"></label>
+            <label>Bitiş <input type="date" name="to" value="{{ filters.to }}"></label>
+            <button class="btn btn--primary" type="submit">Filtrele</button>
+            <a class="btn btn--ghost" href="{{ path('app_admin_notifications_overview') }}">Temizle</a>
+        </form>
+    </section>
+
+    {% if rows is empty %}
+        {% include 'components/empty_state.html.twig' with {
+            title: 'Gösterilecek bildirim yok.',
+            body: 'Seçilen filtrelerle eşleşen bildirim bulunamadı.'
+        } %}
+    {% else %}
+        <section class="admin-section" aria-labelledby="notification-list-heading">
+            <h2 id="notification-list-heading">Son bildirimler ({{ total }})</h2>
+            <div class="admin-table-wrap" role="region" aria-label="Bildirim listesi" tabindex="0">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Tür</th>
+                            <th scope="col">Oluşturulma</th>
+                            <th scope="col">Okundu</th>
+                            <th scope="col">Kaynak</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for notification in rows %}
+                        <tr data-testid="admin-notification-row">
+                            <td data-label="Tür">{{ notification.type.label() }}</td>
+                            <td data-label="Oluşturulma"><time datetime="{{ notification.createdAt|date('c') }}">{{ notification.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</time></td>
+                            <td data-label="Okundu">{{ notification.read ? 'Evet' : 'Hayır' }}</td>
+                            <td data-label="Kaynak">{{ notification.sourceType }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    {% endif %}
+
+    {% if last_page > 1 %}
+        {% set query = {
+            type: filters.type ?: null,
+            durum: filters.durum ?: null,
+            from: filters.from ?: null,
+            to: filters.to ?: null
+        } %}
+        <nav class="admin-pagination" aria-label="Bildirim listesi sayfaları">
+            {% if page > 1 %}<a href="{{ path('app_admin_notifications_overview', query|merge({page: page - 1})) }}">Önceki</a>{% endif %}
+            <span>Sayfa {{ page }} / {{ last_page }}</span>
+            {% if page < last_page %}<a href="{{ path('app_admin_notifications_overview', query|merge({page: page + 1})) }}">Sonraki</a>{% endif %}
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}

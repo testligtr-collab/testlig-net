@@ -15,6 +15,9 @@ final class QnaDbCleanup
     public static function deleteAll(Connection $connection): void
     {
         $schema = $connection->createSchemaManager();
+        if ($schema->tablesExist(['user_notifications'])) {
+            $connection->executeStatement("DELETE FROM user_notifications WHERE type = 'qna_answered'");
+        }
         foreach ([
             'qna_public_publications',
             'qna_answers',

@@ -93,6 +93,13 @@ final class HomeworkAssignmentManagerTest extends KernelTestCase
         sort($expectedUsers, \SORT_STRING);
         sort($recipientUsers, \SORT_STRING);
         self::assertSame($expectedUsers, $recipientUsers);
+        $notificationUsers = $this->em->getConnection()->fetchFirstColumn(
+            "SELECT recipient_id FROM user_notifications WHERE type = 'homework_assigned' AND source_id = :id",
+            ['id' => $assignment->getId()->toBinary()],
+        );
+        sort($notificationUsers, \SORT_STRING);
+        self::assertSame($expectedUsers, $notificationUsers);
+        self::assertNotContains($ctx['teacher']->getId()->toBinary(), $notificationUsers);
         $enrollments = [];
         foreach ($students as $membership) {
             $enrollments[] = $this->activeEnrollment($ctx['classroom'], $membership)->getId()->toBinary();

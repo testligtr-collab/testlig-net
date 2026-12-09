@@ -18,6 +18,7 @@ use App\Exception\HomeworkEvaluationException;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\FreshUserLoader;
 use App\Service\InstitutionalFreshEntityLoader;
+use App\Service\Notification\HomeworkNotificationFanout;
 use App\Service\SecurityAuditRecorder;
 use App\Time\UtcInstant;
 use Doctrine\DBAL\Exception\DeadlockException;
@@ -26,6 +27,7 @@ use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query;
 use Psr\Clock\ClockInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -44,6 +46,8 @@ final class HomeworkEvaluationManager
         private readonly HomeworkTeacherEvaluationScope $scope,
         private readonly SecurityAuditRecorder $auditRecorder,
         private readonly ClockInterface $clock,
+        private readonly HomeworkNotificationFanout $notificationFanout,
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -206,6 +210,15 @@ final class HomeworkEvaluationManager
 
         if ($result instanceof HomeworkEvaluationException) {
             throw $result;
+        }
+
+        try {
+            $this->notificationFanout->afterEvaluate($result);
+        } catch (\Throwable $exception) {
+            $this->logger->error('Homework evaluation notification fan-out failed.', [
+                'evaluation_id' => $result->getId()->toRfc4122(),
+                'exception' => $exception,
+            ]);
         }
 
         return $result;
