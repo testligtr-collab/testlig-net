@@ -14,7 +14,6 @@ use App\Service\UserFactory;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
-use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Uid\Uuid;
 
 final class NotificationControllerTest extends WebTestCase
@@ -30,25 +29,33 @@ final class NotificationControllerTest extends WebTestCase
         $notification = $this->publish($owner, 'notification-flow-owner');
 
         $ownerClient = $this->clientFor($owner);
-        $ownerClient->request('GET', '/bildirimler');
+        $crawler = $ownerClient->request('GET', '/bildirimler');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
         self::assertSelectorTextContains('[data-testid="notification-row"]', 'Yeni ödev');
-        $csrf = static::getContainer()->get(CsrfTokenManagerInterface::class);
-        self::assertInstanceOf(CsrfTokenManagerInterface::class, $csrf);
-        $token = $csrf->getToken('notifications_mark_read')->getValue();
+        $tokenNodes = $crawler->filter('[data-testid="notification-row"] form input[name="_token"]');
+        self::assertGreaterThan(0, $tokenNodes->count());
+        $token = $tokenNodes->attr('value');
+        self::assertNotNull($token);
         $ownerClient->request('POST', '/bildirimler/'.$notification->getId()->toRfc4122().'/okundu', [
             '_token' => $token,
         ]);
         self::assertResponseRedirects('/bildirimler', 303);
 
+        $users = static::getContainer()->get(UserRepository::class);
+        self::assertInstanceOf(UserRepository::class, $users);
+        $other = $users->find($other->getId());
+        self::assertInstanceOf(User::class, $other);
+        $this->publish($other, 'notification-flow-other');
+
         self::ensureKernelShutdown();
         $otherClient = $this->clientFor($other);
-        $otherClient->request('GET', '/bildirimler');
-        $otherCsrf = static::getContainer()->get(CsrfTokenManagerInterface::class);
-        self::assertInstanceOf(CsrfTokenManagerInterface::class, $otherCsrf);
-        $otherToken = $otherCsrf->getToken('notifications_mark_read')->getValue();
+        $crawler = $otherClient->request('GET', '/bildirimler');
+        $tokenNodes = $crawler->filter('[data-testid="notification-row"] form input[name="_token"]');
+        self::assertGreaterThan(0, $tokenNodes->count());
+        $otherToken = $tokenNodes->attr('value');
+        self::assertNotNull($otherToken);
         $otherClient->request('POST', '/bildirimler/'.$notification->getId()->toRfc4122().'/okundu', [
             '_token' => $otherToken,
         ]);
