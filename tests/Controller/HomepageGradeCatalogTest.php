@@ -54,6 +54,7 @@ final class HomepageGradeCatalogTest extends WebTestCase
         self::assertSame([1], array_keys($summaries));
         self::assertSame(1, $summaries[1]->subjectCount);
         self::assertSame(1, $summaries[1]->unitCount);
+        self::assertSame(0, $summaries[1]->topicCount);
 
         $crawler = $client->request('GET', '/');
         self::assertResponseIsSuccessful();
@@ -76,9 +77,14 @@ final class HomepageGradeCatalogTest extends WebTestCase
         self::assertSame('true', $ready->attr('data-grade-ready'));
         self::assertSame('/dersler/1', $ready->filter('a.btn--cta')->attr('href'));
         self::assertSame('1. sınıf derslerini gör', trim($ready->filter('a.btn--cta')->text()));
-        self::assertStringContainsString('1 ders · 1 ünite', $ready->text());
+        self::assertCount(1, $ready->filter('[data-testid="grade-detail"]'));
+        self::assertCount(2, $ready->filter('.hp-grade-type'));
+        self::assertStringContainsString('1 ders', $ready->text());
+        self::assertStringContainsString('1 ünite', $ready->text());
+        self::assertStringNotContainsString('konu', mb_strtolower($ready->text()));
         self::assertStringContainsString('öğrenci hesabıyla açılır', $ready->text());
         self::assertStringNotContainsStringIgnoringCase('ücretsiz', $ready->text());
+        self::assertGreaterThan(0, $ready->filter('.hp-grade-type__icon .admin-icon')->count());
 
         foreach (range(2, 8) as $grade) {
             $panel = $crawler->filter('#grade-panel-'.$grade);
@@ -201,7 +207,7 @@ final class HomepageGradeCatalogTest extends WebTestCase
         self::assertInstanceOf(EntityManagerInterface::class, $em);
         $conn = $em->getConnection();
         $schema = $conn->createSchemaManager();
-        foreach (['catalog_topic_lessons', 'catalog_topics', 'catalog_units', 'catalog_subjects'] as $table) {
+        foreach (['catalog_topic_assessments', 'catalog_topic_lessons', 'catalog_topics', 'catalog_units', 'catalog_subjects'] as $table) {
             if ($schema->tablesExist([$table])) {
                 $conn->executeStatement('DELETE FROM '.$table);
             }

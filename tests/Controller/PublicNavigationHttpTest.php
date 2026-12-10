@@ -112,19 +112,23 @@ final class PublicNavigationHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         $cards = $crawler->filter('#vitrin article.hp-vcard');
-        self::assertCount(6, $cards);
-        $cards->each(static function (Crawler $card): void {
-            if ('soru-cevap' === $card->attr('id')) {
-                self::assertCount(1, $card->filter('a.hp-vcard__action[href="/soru-cevap"]'));
-                self::assertStringContainsString('Soruları incele', $card->text());
-                self::assertStringNotContainsString('İçerikler hazırlanıyor', $card->text());
+        self::assertCount(1, $cards);
+        self::assertSame('soru-cevap', $cards->attr('id'));
+        self::assertCount(1, $cards->filter('a.hp-vcard__action[href="/soru-cevap"]'));
+        self::assertStringContainsString('Soruları incele', $cards->text());
+        self::assertStringNotContainsString('İçerikler hazırlanıyor', $cards->text());
 
-                return;
-            }
-            self::assertStringContainsString('İçerikler hazırlanıyor', $card->text());
-            self::assertCount(0, $card->filter('a, button, [role="button"]'));
-            self::assertStringNotContainsString('KEŞFET', $card->text());
-        });
+        $soon = $crawler->filter('[data-testid="showcase-soon"]');
+        self::assertCount(1, $soon);
+        self::assertStringContainsString('Yakında:', $soon->text());
+        foreach (['Dokümanlar', 'Videolar', 'Simülasyonlar', 'Testler', 'Eğitici Oyunlar'] as $title) {
+            self::assertStringContainsString($title, $soon->text());
+        }
+        foreach (['dokumanlar', 'videolar', 'simulasyonlar', 'testler', 'oyunlar'] as $id) {
+            self::assertCount(1, $crawler->filter('#'.$id));
+            self::assertCount(0, $crawler->filter('article#'.$id));
+            self::assertCount(0, $crawler->filter('#'.$id.' a, #'.$id.' button, #'.$id.' [role="button"]'));
+        }
     }
 
     public function testSignedInVisitorKeepsAccountAndCsrfLogoutInEveryShell(): void

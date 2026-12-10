@@ -45,11 +45,18 @@
                         {% endif %}
                     </div>
                     {% if book.ready %}
-                        <div class="hp-grade-status hp-grade-status--ready">
-                            <p class="hp-grade-status__text">
-                                <strong>{{ book.subjectCount }} ders · {{ book.unitCount }} ünite</strong>
-                                <span>yayımlanmış</span>
-                            </p>
+                        <div class="hp-grade-detail" data-testid="grade-detail">
+                            <ul class="hp-grade-stats" aria-label="{{ book.grade }}. sınıf yayımlanmış içerik özeti">
+                                {% for stat in book.stats %}
+                                    <li class="hp-grade-type">
+                                        <span class="hp-grade-type__icon" aria-hidden="true">
+                                            {% include 'components/admin_icon.html.twig' with { icon: stat.icon } only %}
+                                        </span>
+                                        <h3>{{ stat.count }} {{ stat.label }}</h3>
+                                        <p>yayımlanmış</p>
+                                    </li>
+                                {% endfor %}
+                            </ul>
                             <a class="btn btn--cta" href="{{ path('app_public_catalog_grade', {grade: book.grade}) }}">{{ book.grade }}. sınıf derslerini gör</a>
                         </div>
                     {% else %}

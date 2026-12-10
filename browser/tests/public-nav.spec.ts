@@ -218,22 +218,25 @@ test('homepage news preview links to /haberler and showcase cards are marked as 
     await expect(page.locator('footer').getByRole('link', { name: 'Blog', exact: true })).toHaveAttribute('href', '/blog');
 
     const cards = page.locator('#vitrin article.hp-vcard');
-    await expect(cards).toHaveCount(6);
-    for (let index = 0; index < 6; index += 1) {
-      const card = cards.nth(index);
-      const cardId = await card.getAttribute('id');
-      if (cardId === 'soru-cevap') {
-        const link = card.locator('a.hp-vcard__action');
-        await expect(link).toHaveCount(1);
-        await expect(link).toHaveAttribute('href', '/soru-cevap');
-        await expect(link).toContainText('Soruları incele');
-      } else {
-        await expect(card).toContainText('İçerikler hazırlanıyor');
-        await expect(card.locator('a, button, [role="button"]')).toHaveCount(0);
-      }
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toHaveAttribute('id', 'soru-cevap');
+    const link = cards.first().locator('a.hp-vcard__action');
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAttribute('href', '/soru-cevap');
+    await expect(link).toContainText('Soruları incele');
+
+    const soon = page.getByTestId('showcase-soon');
+    await expect(soon).toContainText('Yakında:');
+    for (const title of ['Dokümanlar', 'Videolar', 'Simülasyonlar', 'Testler', 'Eğitici Oyunlar']) {
+      await expect(soon).toContainText(title);
+    }
+    for (const id of ['dokumanlar', 'videolar', 'simulasyonlar', 'testler', 'oyunlar']) {
+      await expect(page.locator(`article#${id}`)).toHaveCount(0);
+      await expect(page.locator(`#${id}`)).toHaveCount(1);
+      await expect(page.locator(`#${id} a, #${id} button, #${id} [role="button"]`)).toHaveCount(0);
     }
 
-    await cards.first().scrollIntoViewIfNeeded();
+    await soon.scrollIntoViewIfNeeded();
     await shot(page, info, 'public-nav', 'home-showcase', viewport.name);
   }
 

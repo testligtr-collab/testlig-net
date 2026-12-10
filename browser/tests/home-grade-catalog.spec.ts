@@ -91,6 +91,10 @@ test('anonymous visitor selects 1. sınıf, follows the catalog CTA and reaches 
     await expect(cta).toBeVisible();
     await expect(cta).toHaveAttribute('href', paths.publicGrade);
     await expect(panel).toContainText('öğrenci hesabıyla açılır');
+    await expect(panel.locator('[data-testid="grade-detail"]')).toBeVisible();
+    await expect(panel.locator('[data-testid="grade-detail"] .admin-icon').first()).toBeVisible();
+    await expect(panel).toContainText('ders');
+    await expect(panel).toContainText('ünite');
     await overflow(page, `${label} home sinif-1 hazir`);
     await shot(page, info, 'home-grade', 'sinif-1', viewport.name);
 

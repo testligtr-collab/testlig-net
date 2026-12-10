@@ -10,25 +10,27 @@
     --tl-bg: #f4f7fb;
     --tl-bg-elevated: #eef3f8;
     --tl-surface: #ffffff;
-    --tl-brand: #2b7bb9;
-    --tl-brand-strong: #1f6499;
-    --tl-brand-soft: #d9ebf7;
+    --tl-brand: #3550e6;
+    --tl-brand-strong: #2238b8;
+    --tl-brand-soft: #e8ecff;
     --tl-accent: #6f63a8;
     --tl-accent-soft: #ebe7f6;
     --tl-success: #2f9e7a;
     --tl-success-soft: #e4f6ef;
-    --tl-cta: #d96a3a;
-    --tl-cta-strong: #c05528;
+    /* Primary CTA shares the brand blue; --pnl-create (orange) stays reserved for create-only actions. */
+    --tl-cta: #3550e6;
+    --tl-cta-strong: #2238b8;
     --tl-border: #d4dde8;
     --tl-border-strong: #b8c6d6;
     --tl-danger-soft: #fde8e8;
     --tl-danger: #8a1f1f;
-    --tl-focus: #2b7bb9;
+    --tl-focus: #3550e6;
     --tl-overlay: rgba(26, 43, 60, 0.4);
 
     /* Typography */
-    --tl-font-sans: "Segoe UI", Candara, Calibri, "Trebuchet MS", sans-serif;
-    --tl-font-display: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+    /* Concrete stacks only (faces come from tokens.css); a nested var() in font-family can fall back to Times. */
+    --tl-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --tl-font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --tl-fs-xs: 0.8125rem;
     --tl-fs-sm: 0.9375rem;
     --tl-fs-md: 1rem;
@@ -110,7 +112,7 @@ body {
     color: var(--tl-ink);
     background-color: var(--tl-bg);
     background-image:
-        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(43, 123, 185, 0.12), transparent 55%),
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(53, 80, 230, 0.1), transparent 55%),
         radial-gradient(ellipse 60% 40% at 100% 0%, rgba(111, 99, 168, 0.08), transparent 50%);
     min-height: 100vh;
 }
@@ -652,7 +654,7 @@ a:hover {
     position: relative;
     padding: var(--tl-space-7) 0 var(--tl-space-6);
     background:
-        linear-gradient(165deg, rgba(43, 123, 185, 0.14) 0%, transparent 42%),
+        linear-gradient(165deg, rgba(53, 80, 230, 0.12) 0%, transparent 42%),
         linear-gradient(180deg, #f7fafd 0%, var(--tl-bg) 100%);
 }
 
@@ -1700,7 +1702,7 @@ a:hover {
 
 .homepage-v2 {
     --hp-ink: #101b5a;
-    --hp-blue: #0878ff;
+    --hp-blue: #3550e6;
     --hp-muted: #576b91;
     --hp-line: #e1eafd;
     --hp-section-y: clamp(2.4rem, 4vw, 3.6rem);
@@ -2049,29 +2051,76 @@ a:hover {
     font-size: 0.875rem;
 }
 
+.homepage-v2 .hp-grade-detail {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.homepage-v2 .hp-grade-stats {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 0.75rem;
+}
+
 .homepage-v2 .hp-grade-type {
     background: #fff;
     border-radius: 0.85rem;
-    padding: 1.2rem 0.9rem;
+    padding: 1.1rem 0.85rem;
     text-align: center;
 }
 
 .homepage-v2 .hp-grade-type h3 {
-    margin: 0 0 0.45rem;
+    margin: 0 0 0.35rem;
     font-size: 1.05rem;
 }
 
-.homepage-v2 .hp-grade-type__symbol {
-    display: block;
-    margin-bottom: 0.55rem;
-    font-size: 2rem;
-    color: #1686ff;
+.homepage-v2 .hp-grade-type__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.45rem;
+    border-radius: 0.65rem;
+    background: #e8ecff;
+    color: var(--hp-blue);
+}
+
+.homepage-v2 .hp-grade-type__icon .admin-icon {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.homepage-v2 .hp-grade-detail .btn--cta {
+    align-self: flex-start;
+}
+
+.homepage-v2 .hp-soon-strip {
+    margin: 1.25rem 0 0;
+    padding: 0.85rem 1.1rem;
+    border-radius: 0.85rem;
+    border: 1px dashed var(--hp-line);
+    background: #f7f9ff;
+    color: var(--hp-muted);
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.45;
+    text-align: center;
 }
 
 @media (min-width: 768px) {
     .homepage-v2 .hp-grade-panel {
-        grid-template-columns: 1fr repeat(4, 1fr);
+        grid-template-columns: minmax(12rem, 1fr) 2fr;
         align-items: stretch;
+    }
+
+    .homepage-v2 .hp-grade-detail {
+        grid-column: 2 / -1;
     }
 }
 
@@ -3432,7 +3481,7 @@ ul.admin-metric-grid {
 .student-page a:focus-visible,
 .student-page button:focus-visible,
 .nav-toggle:focus-visible {
-    outline: 3px solid var(--tl-brand, #2b7bb9);
+    outline: 3px solid var(--tl-brand, #3550e6);
     outline-offset: 2px;
 }
 
@@ -3715,13 +3764,14 @@ textarea.revision-text { field-sizing: content; }
         padding: 1.2rem 1.5rem;
     }
 }
-.hp-tone-ilkokul, .hp-tone-dokumanlar { --hp-accent: #b8770a; --hp-tint: #fff0ce; }
-.hp-tone-ortaokul, .hp-tone-testler { --hp-accent: #0878e1; --hp-tint: #e4f2ff; }
+/* Accents keep >= 4.5:1 on their tint and on white (card labels and action text are small). */
+.hp-tone-ilkokul, .hp-tone-dokumanlar { --hp-accent: #8a5a00; --hp-tint: #fff0ce; }
+.hp-tone-ortaokul, .hp-tone-testler { --hp-accent: #3550e6; --hp-tint: #e8ecff; }
 .hp-tone-lise, .hp-tone-simulasyonlar { --hp-accent: #7850c9; --hp-tint: #efe8ff; }
 .hp-tone-universite-hazirlik { --hp-accent: #3f3d9e; --hp-tint: #e8e7ff; }
-.hp-tone-videolar { --hp-accent: #d3526c; --hp-tint: #ffe9ee; }
-.hp-tone-soru-cevap { --hp-accent: #138e80; --hp-tint: #def6ed; }
-.hp-tone-oyunlar { --hp-accent: #c36d19; --hp-tint: #ffeddc; }
+.hp-tone-videolar { --hp-accent: #b0334f; --hp-tint: #ffe9ee; }
+.hp-tone-soru-cevap { --hp-accent: #0b6e63; --hp-tint: #def6ed; }
+.hp-tone-oyunlar { --hp-accent: #9a5210; --hp-tint: #ffeddc; }
 
 .progress__bar--0 { width: 0%; }
 .progress__bar--1 { width: 1%; }
