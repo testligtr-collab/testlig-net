@@ -222,7 +222,8 @@
         "Süper yönetici /yonetim/kurumlar, /yonetim/kurumlar/yeni ve /yonetim/kurumlar/{id} ekranlarında mevcut kurum listesini, InstitutionCreator ile beklemede kurum ve ilk sahip üyeliğini, InstitutionStatusManager ile izinli durum geçişini kullanır. Hesap seçimi AdminUserQuery::searchInstitutionOwnerCandidates sonucunu UUID ile yeniden çözer. Şube, sınıf ve kurum çalışma alanı bu ekranlarda tamamlanmaz. Canlı görsel kabul yapılmadı.",
         "Yeni kurum ve kurum detayının kart ikonları, form alanları ve profil özeti yönetim kabuğunun içinde referansa yaklaştırıldı. Arama adı veya slug olarak kalır. Yeni kurum beklemede oluşur. Bu düzen yeni ürün kabiliyeti veya canlı kabul değildir.",
         "2026-12-10 kod (Görev 19): /kurum sayfaları ortak panel kabuğuna alındı; kurum adı ve rol etiketi üst çubukta, Genel bakış mevcut beş sayacı panel stat kartlarıyla gösterir. Menü etiketleri ve institution-mobile-nav korundu; kurum izolasyonu değişmedi. CI ve production kabulü ayrı kanıt ister.",
-        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
+        "2026-12-10 kod (Görev 25): /kurum Genel bakış sayfasına Yapılacaklar kartı eklendi. InstitutionWorkspaceQuery::todo seçili kurumda aktif öğretmen ataması olmayan aktif sınıfları ve kullanılmamış, iptal edilmemiş, süresi dolmamış öğretmen davetlerini iki COUNT sorgusuyla sayar. Başka kurumun kayıtları sayılmaz (tests/Service/InstitutionWorkspaceTodoTest.php, tests/Controller/PanelHomeHttpTest.php). Migration yok. CI, merge ve production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/169",
@@ -323,7 +324,8 @@
       "evidence": [
         "src/Controller/WorkspaceDashboardController.php",
         "2026-12-10 kod (Görev 19): /ogretmen sayfaları ortak panel kabuğuna alındı; menü etiketleri (Çalışma alanı, İçerikler, Sorular, Testler, Sınıflarım, Ödevlerim, Mesleki profil, Hesabım, Ana sayfa) ve teacher-mobile-nav çekmecesi korundu. Çalışma alanı kabuğu yalnız tokens.css font/renk düzeltmesi aldı; metrik verisi ve data-metric seçicileri değişmedi. CI ve production kabulü ayrı kanıt ister.",
-        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
+        "2026-12-10 kod (Görev 25): /calisma-alani içerik bloğunun üstüne öğretmen bloğu eklendi. HomeworkTeacherHome dört sorguyla öğrenci sayısı, değerlendirme bekleyen teslim, aktif ödev, sınıf kartları ve en fazla 8 bekleyen teslim satırı verir. Kapsam aktif ve doğrulanmış öğretmenin kendi aktif sınıf ataması, kendi oluşturduğu ve kendi atadığı ödevlerle sınırlıdır. Yabancı öğretmen, ortak öğretmen, kurum sahibi, öğrenci ve bitmiş atama görünmez (tests/Service/HomeworkTeacherHomeTest.php, tests/Controller/PanelHomeHttpTest.php). İçerik rolleri için Bugün kartları (incelemede, yanıt bekleyen soru, bu hafta yayımlanan), en fazla beşer kayıtlı üç sütunlu içerik akışı, 48 saati aşan inceleme rozeti ve sunucu tarafı ?gorunum=hepsi|inceleme|soru-cevap|uretim sekmeleri eklendi. Yetkisiz sekme gösterilmez ve 404 döner; data-metric seçicileri korunur. Migration yok. CI, merge ve production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/265"
@@ -392,7 +394,8 @@
       "evidence": [
         "src/Controller/StudentCourseCatalogController.php",
         "2026-12-10 kod (Görev 19): Öğrenci layoutu ortak panel kabuğuna alındı (Panel, Dersler, Testler, Ödevlerim, Soru-Cevap alt sekmeleri; Geçmişim, Profil, Hesabım, Bildirimler çekmecede). Panel sayfası mevcut devam kartı, hızlı erişim ve kurum üyeliği verisini yeni kart düzeninde gösterir; sahte veri eklenmedi. CI ve production kabulü ayrı kanıt ister.",
-        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
+        "2026-12-10 kod (Görev 25): /ogrenci devam kartı başlığı Kaldığın yerden devam et oldu. Bekleyen ödevlerin kartı HomeworkStudentQuery satırlarından yalnız kapsam içindeki, süresi geçmemiş, teslim edilmemiş (yok/taslak) ödevleri en fazla 5 satır gösterir. Son test sonucun kartı StudentTestHistoryQuery::latestCompletedFor ile öğrencinin kendi bitmiş denemesini okur. Ders ilerlemesi ve son açılan konu kaynağı olmadığı için eklenmedi (M08-lesson-progress planned). Yabancı ödev görünmez (tests/Controller/PanelHomeHttpTest.php, tests/Service/InstitutionClassroomAssignmentTest.php). CI, merge ve production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/265"
@@ -438,7 +441,8 @@
       "evidence": [
         "src/Controller/ParentDashboardController.php",
         "2026-12-10 kod (Görev 19): Veli layoutu ortak panel kabuğuna alındı (Panel, Test sonuçları, Çocuklarım, Hesabım). Veli paneli kartları yalnız bağlı çocuk özetini gösterir; çocuk erişim kontrolleri değişmedi. CI ve production kabulü ayrı kanıt ister.",
-        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
+        "2026-12-10 kod (Görev 25): /veli iki ve daha fazla doğrulanmış çocukta Çocuk seçimi düğmeleri gösterir; seçim mevcut opak 20 hex reference değeriyle ?cocuk= üzerinden yapılır, kullanıcı UUID kullanılmaz. Değer yalnız zaten yüklenmiş kendi doğrulanmış çocuklarıyla hash_equals ile eşleşir; yabancı veya geçersiz reference 404 döner (tests/Controller/ParentPanelControllerTest.php). Son testler kartı korunur. Veli ödev/Dikkat kartı X01 kapsamında veli dışarıda olduğu için, haftalık bant ve ders ilerlemesi veri kaynağı olmadığı için eklenmedi (M09-parent-activity partial). CI, merge ve production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/265"
