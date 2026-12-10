@@ -12,15 +12,13 @@
 
 {% block panel_content %}
     <div class="admin-contact-page">
-        <header class="admin-user-head">
-            <div class="admin-contact-page__head-copy">
-                <h1 class="panel-greeting">İletişim ve Destek</h1>
-                <p class="muted">Ziyaretçilere gösterilecek herkese açık destek kanalını tek kayıt işlemiyle yönetin. Kayıt yokken iletişim sayfası güvenli boş durumu gösterir.</p>
-            </div>
-            <div class="admin-contact-page__head-actions">
-                <a class="btn btn--ghost" href="{{ path('app_contact') }}">İletişim sayfasını aç</a>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'İletişim ve Destek',
+            crumb_label: 'İletişim ve Destek',
+            show_breadcrumb: false,
+            description: 'Ziyaretçilere gösterilecek herkese açık destek kanalını tek kayıt işlemiyle yönetin. Kayıt yokken iletişim sayfası güvenli boş durumu gösterir.',
+            secondary_actions: [{ href: path('app_contact'), label: 'İletişim sayfasını aç', class: 'btn btn--ghost' }]
+        } only %}
 
         {% if error_message is not null %}
             <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="contact-error">{{ error_message }}</div>

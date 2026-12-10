@@ -34,7 +34,7 @@ test('admin audit list layout, outcomes, long metadata, pagination', async ({ pa
     await expect(page.getByText('Sistem güvenlik olaylarının salt okunur kaydı')).toBeVisible();
     await expect(page.getByText('Bu ekrandan olay oluşturulmaz veya değiştirilmez')).toBeVisible();
     if (viewport.width >= 1024) {
-      await expect(page.getByRole('link', { name: 'Denetim', exact: true })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Denetim kayıtları', exact: true })).toBeVisible();
     }
     await expect(page.getByRole('heading', { level: 2, name: 'Denetim olayları' })).toBeVisible();
     await expect(page.locator('.admin-status:visible').filter({ hasText: /^Başarılı$/ }).first()).toBeVisible();

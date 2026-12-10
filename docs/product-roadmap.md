@@ -56,7 +56,7 @@ PR #112 kurum test ekranını main’e aldı. PR #114 merge SHA ff4cd745b4e479ed
 | M03 | Kullanıcı yönetimi: toplu importer, grup/geçiş, moderator permissions | Rol/durum/üyelik yönetimi mevcut | Toplu kullanıcı aktarımı, grup geçiş yönetimi, ayrıntılı moderatör modül izinleri |
 | M04 | Kurum: başvuru, onay, kurum yönetimi ve panel | Kurum/üyelik/panel mevcut; başvuru kısmi | Başvuru karar ekranı ve onay sonrası provisioning; kurum alanlarını ihtiyaç bazlı tamamla |
 | M05 | Şube: InstitutionBranch, banka hesabı, hierarchy | Şube/kampüs ürün modeli bulunamadı | Kurum → şube/kampüs ilişkisi, izolasyon ve operasyon ekranları; banka verisi ayrı mahremiyet kapsamı |
-| M06 | Sınıf: TeacherClass + Classroom; öğretmene ait bağımsız sınıf | Kurum sınıfı ve süper yönetici sınıf listesi mevcut | Bireysel öğretmenin kurumsuz sınıfı ve katılım kodu V2'de karşılanmıyor; çift eski modeli kopyalamadan karar ver |
+| M06 | Sınıf: TeacherClass + Classroom; öğretmene ait bağımsız sınıf | Kurum sınıfı ve süper yönetici sınıf listesi mevcut | Bireysel öğretmenin kurumsuz sınıfı ve katılım kodu V2'de karşılanmıyor; çift eski modeli kopyalamadan karar ver. Kurum takvimi/etkinlik/yoklama (M06-calendar-attendance) planned kaydı 2026-12-09 eklendi |
 | M07 | Öğretmen: profil, panel, not, mesaj, rapor, canlı ders talebi | İçerik çalışma alanı ve kurum sınıf raporu mevcut | Mesleki profil/onay zinciri, öğrenciye özel öğretmen notu, takvim, mesaj, canlı ders talepleri |
 | M08 | Öğrenci: öğrenme, sınav, oyun, simülasyon, Q&A, ödeme, canlı ders | Katalog/öğrenme/test/sonuç/continue mevcut | İçerik etkinlik/ilerleme takibi ve diğer ürün modülleri |
 | M09 | Veli: çocuk link, rapor, aktivite, mesaj, bildirim | Bağlantı/çocuk/test özeti mevcut | Çalışma etkinliği raporu, mesaj ve bildirim; ödeme/paket görünümü ayrıca |
@@ -75,13 +75,16 @@ PR #112 kurum test ekranını main’e aldı. PR #114 merge SHA ff4cd745b4e479ed
 | M22 | Oyun: GameCatalog, GameScore | Ürün karşılığı bulunamadı | Eğitsel oyun kataloğu, çalıştırma güvenliği, skor/ilerleme; oyunlaştırmadan ayrı |
 | M23 | Q&A: öğrenci sorusu, uzman cevabı, public hub, API | Ürün karşılığı bulunamadı | Soru sorma/cevap, moderasyon, görünürlük, abuse koruması, public arama |
 | M24 | Mesajlaşma: öğretmen/veli/admin, SupportMessage paylaşımlı | Ürün karşılığı bulunamadı | İzinli konuşma modeli ve rol/sınıf/kurum sınırları; destek kaydıyla aynı entity'ye sıkıştırma |
-| M25 | Bildirim: StudentNotification ve olay servisleri | Ürün bildirim modeli/merkezi bulunamadı | Olay → kuyruk → kanal; kullanıcı tercihleri, okundu durumu, e-posta/web/mobile push |
+| M25 | Bildirim: StudentNotification ve olay servisleri | Ürün bildirim modeli/merkezi bulunamadı | Olay → kuyruk → kanal; kullanıcı tercihleri, okundu durumu, e-posta/web/mobile push. Duyurular ve hedefli iletişim (M25-announcements) planned kaydı 2026-12-09 eklendi |
 | M26 | Destek: Contact/Feedback/SupportAdmin, spam kayıtları | Ürün karşılığı bulunamadı | İletişim formu, talep yönetimi, cevap/durum ve spam koruması |
 | M27 | Haber: Content/NewsCategory, hub, editor access | Metin haber yönetimi başladı; görsel ve canlı kabul açık | Haber görseli M18’e bağlı kalır; kategori ve yayın akışının production kabulü ayrıdır |
 | M28 | SEO: metadata, SchemaOrg, sitemap, robots | sitemap/robots+yanıt güvenliği mevcut | İçerik başına SEO/structured data yönetimi; public route allowlist'ini bilinçli koru |
 | M29 | Sayfa yönetimi: Page/Nav/Footer/Home/Showcase/Slider/SiteModuleSetting | Ana sayfa haber bandı yayındaki haberi gösterebilir; DB-backed CMS yok | Sayfa/menü/footer/slider/bölüm/SSS ve site ayarlarının yönetimi |
-| M30 | Mobil API: /api/v1, JWT ve ApiRefreshToken | API/Flutter ürünü yok | Ortak DTO sözleşmesi, auth/refresh/device ve endpoint'ler; sonra Flutter/offline/push |
+| M30 | Mobil API: /api/v1, JWT ve ApiRefreshToken | API/Flutter ürünü yok | Ortak DTO sözleşmesi, auth/refresh/device ve endpoint'ler; sonra Flutter/offline/push. API istemcileri/anahtar yönetimi (M30-api-clients) planned kaydı 2026-12-09 eklendi |
 | M31 | Analitik/Ads: SiteVisitLog, AdSlot, AdImpression, AdsConfig | Eğitim analytics temeli var; site ziyaret/reklam ürünü yok | Site trafik analitiği ve reklam/slot yönetimi ayrı; çocuk mahremiyeti ve consent kararı gerekir |
+| M32 | Platform ayarları / özellik bayrakları / bakım modu | Ürün ekranı yok | Planned kayıt 2026-12-09: bayrak ve bakım modu yönetimi; kod/ekran/kabul ayrı |
+| M33 | KVKK veri talepleri | Ürün ekranı yok | Planned kayıt 2026-12-09: dışa aktarma, anonimleştirme, silme kuyruğu; M03-user-admin'e bağlı |
+| M34 | Kötüye kullanım / fraud / rate-limit yönetimi | Ürün ekranı yok | Planned kayıt 2026-12-09: operatör listesi ve işaretleme; otomatik ban zorunlu değil |
 
 M18'deki V1 kanıtı ADMIN'in platform medya depolama yönetimidir. “Her kullanıcı için Drive gibi Dosyalarım, klasör paylaşımı ve çöp kutusu vardı” şeklinde genişletilmez. Kişisel/kurumsal bulut dosya alanı isteniyorsa ayrı ürün kapsamıdır; bu raporda ek tasarım kalemi olarak korunur.
 
@@ -128,6 +131,7 @@ Bu satırlar “V1'de çalışıyordu” diye raporlanmaz. 5 Ekim devir özetind
 | Yedek/geri dönüş, gözlemleme ve kapasite | Deploy/rollback temeli var | Backup politikası+restore tatbikatı, metric/alert/yük testi |
 | Erişilebilirlik WCAG hedefi | Tam kabul kanıtı yok | Klavye/ekran okuyucu ve responsive kabul |
 | Hukuk/retention/izinler | Belgeler+yasal sayfa yüzeyi mevcut | İçerik/saklama/çocuk izinlerinin doğrulanması; teknik envanter hukuk onayı değildir |
+| SuperAdmin kurtarma/rotasyon ve kritik işlemde çift onay | Ürün ekranı yok | X12-superadmin-recovery planned kaydı 2026-12-09; kod/ekran/kabul ayrı |
 
 ## 6. Bağımlılık sırasıyla güncellenmiş yol haritası
 

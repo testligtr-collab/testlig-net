@@ -84,7 +84,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         foreach ($metrics->forActor($admin) as $card) {
             self::assertSelectorTextSame('.admin-metric--'.$card['tone'].' .admin-metric__value', (string) $card['value']);
         }
-        self::assertSelectorTextContains('body', 'Kullanıcılar ve Yetkiler');
+        self::assertSelectorTextContains('body', 'Kullanıcılar');
         self::assertSelectorTextContains('body', 'Aktif kullanıcı');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim"][aria-current="page"]');
         self::assertSelectorNotExists('#panel-sidebar a[href="/yonetim/sistem"][aria-current="page"]');
@@ -134,7 +134,8 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Genel Bakış');
         self::assertSelectorExists('a[href="/yonetim/kurumlar/yeni"]');
         self::assertSelectorExists('#nav-group-commerce');
-        self::assertSelectorExists('#nav-group-system');
+        self::assertSelectorExists('#nav-group-insights');
+        self::assertSelectorExists('#nav-group-overview a[href="/yonetim/sistem"]');
         self::assertSelectorExists('a[href="/yonetim/odemeler"]');
         self::assertSelectorExists('a[href="/yonetim/denetim"]');
         self::assertSelectorExists('a[href="/yonetim/uzlastirma"]');
@@ -142,6 +143,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Çalışıyor');
         self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Ödev ve projeler');
         self::assertSelectorExists('article[aria-labelledby="nav-shortcut-learning"] a[href="/yonetim/bolum/odevler"]');
+        self::assertSelectorExists('.admin-in-progress a[href="/yonetim/bolum/operasyon"]');
         self::assertStringNotContainsString('Tamamlandı', (string) $client->getResponse()->getContent());
         self::assertSelectorNotExists('nav.bottom-nav');
 

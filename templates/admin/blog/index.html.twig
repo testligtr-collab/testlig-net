@@ -4,22 +4,16 @@
 
 {% block panel_content %}
     <div class="admin-blog-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <span>Blog</span>
-        </nav>
-
-        <header class="admin-user-head admin-blog-head">
-            <div>
-                <h1 class="panel-greeting">Blog</h1>
-                <p>Blog yazılarını, kategorilerini ve çift yetkili yayın akışını yönetin.</p>
-            </div>
-            <div class="admin-blog-head__actions">
-                <a class="btn btn--ghost" href="{{ path('app_blog_index') }}">Herkese açık blog</a>
-                <a class="btn admin-blog-primary" href="{{ path('app_admin_blog_new') }}"><span aria-hidden="true">+ </span>Yeni yazı</a>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Blog',
+            crumb_label: 'Blog',
+            description: 'Blog yazılarını, kategorilerini ve çift yetkili yayın akışını yönetin.',
+            primary_href: path('app_admin_blog_new'),
+            primary_label: '+ Yeni yazı',
+            primary_class: 'btn admin-blog-primary',
+            heading_class: 'admin-blog-head',
+            secondary_actions: [{ href: path('app_blog_index'), label: 'Herkese açık blog', class: 'btn btn--ghost' }]
+        } only %}
 
         <section class="admin-section admin-blog-filters-card" aria-labelledby="blog-filters-heading">
             <h2 id="blog-filters-heading" class="sr-only">Blog yazısı filtreleri</h2>

@@ -12,16 +12,16 @@
 
 {% block panel_content %}
     <div class="admin-home-sections-page">
-        <header class="admin-user-head">
-            <div class="admin-home-sections-page__head-copy">
-                <h1 class="panel-greeting">Ana sayfa bölümleri</h1>
-                <p class="muted">Herkese açık ana sayfadaki kayıtlı bölümlerin sırasını ve güvenli görünürlüğünü tek kayıt işlemiyle yönetin.</p>
-            </div>
-            <div class="admin-home-sections-page__head-actions">
-                <a class="btn btn--ghost" href="{{ path('app_admin_home_sections_preview') }}">Kaydedilmiş düzeni önizle</a>
-                <a class="btn btn--ghost" href="{{ path('app_home') }}">Ana sayfayı aç</a>
-            </div>
-        </header>
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Ana sayfa bölümleri',
+            crumb_label: 'Ana sayfa bölümleri',
+            show_breadcrumb: false,
+            description: 'Herkese açık ana sayfadaki kayıtlı bölümlerin sırasını ve güvenli görünürlüğünü tek kayıt işlemiyle yönetin.',
+            secondary_actions: [
+                { href: path('app_admin_home_sections_preview'), label: 'Kaydedilmiş düzeni önizle', class: 'btn btn--ghost' },
+                { href: path('app_home'), label: 'Ana sayfayı aç', class: 'btn btn--ghost' }
+            ]
+        } only %}
 
         {% if error_message is not null %}
             <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="home-sections-error">{{ error_message }}</div>

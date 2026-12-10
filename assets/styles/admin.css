@@ -1,3 +1,182 @@
+﻿/* === AŞAMA 3 token katmanı (2026-12-09) — mevcut kurallar bu tokenlara bağlanır; 10k satır yeniden yazılmaz === */
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/inter/inter-latin-ext-400.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/inter/inter-latin-400.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/inter/inter-latin-ext-500.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/inter/inter-latin-500.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/inter/inter-latin-ext-600.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/inter/inter-latin-600.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/inter/inter-latin-ext-700.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/inter/inter-latin-700.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/space-grotesk/space-grotesk-latin-ext-500.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/space-grotesk/space-grotesk-latin-500.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/space-grotesk/space-grotesk-latin-ext-600.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/space-grotesk/space-grotesk-latin-600.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/space-grotesk/space-grotesk-latin-ext-700.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/space-grotesk/space-grotesk-latin-700.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+body.is-admin-panel {
+    --adm-bg: #F3F5FA;
+    --adm-surface: #FFFFFF;
+    --adm-line: #E3E8F2;
+    --adm-ink: #0E1630;
+    --adm-ink-muted: #5B6584;
+    --adm-primary: #3550E6;
+    --adm-primary-hover: #2238B8;
+    --adm-primary-soft: #E8ECFF;
+    --adm-create: #F26B3A;
+    --adm-success: #2F9E44;
+    --adm-success-soft: #E6F6EA;
+    --adm-warning: #7A4B00;
+    --adm-warning-soft: #FFF4DC;
+    --adm-danger: #9B1C1C;
+    --adm-danger-soft: #FDECEC;
+    --adm-neutral: #3A4466;
+    --adm-neutral-soft: #ECEEF1;
+    --adm-radius-card: 16px;
+    --adm-radius-control: 10px;
+    --adm-shadow: 0 1px 2px rgba(14, 22, 48, 0.06);
+    /* Concrete stacks only — nested var(--tl-font-*) here circularly invalidates font-family (Times fallback). */
+    --adm-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --adm-font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --adm-tone-panel: #3550E6;
+    --adm-tone-panel-soft: #E8ECFF;
+    --adm-tone-people: #7C4DFF;
+    --adm-tone-people-soft: #F0EAFF;
+    --adm-tone-campus: #0EA5A4;
+    --adm-tone-campus-soft: #E2F7F6;
+    --adm-tone-learn: #2F9E44;
+    --adm-tone-learn-soft: #E6F6EA;
+    --adm-tone-media: #E64980;
+    --adm-tone-media-soft: #FDE8F0;
+    --adm-tone-qna: #F59F00;
+    --adm-tone-qna-soft: #FFF4DC;
+    --adm-tone-support: #1C7ED6;
+    --adm-tone-support-soft: #E3F1FC;
+    --adm-tone-site: #AE3EC9;
+    --adm-tone-site-soft: #F7E6FB;
+    --adm-tone-pay: #E8590C;
+    --adm-tone-pay-soft: #FFEBDD;
+    --adm-tone-safe: #495057;
+    --adm-tone-safe-soft: #ECEEF1;
+    --adm-tone-dev: #868E96;
+    --adm-tone-dev-soft: #F1F3F5;
+    /* Mevcut --tl-* referanslarını admin kabuğunda yeni dile bağla */
+    --tl-font-sans: var(--adm-font-sans);
+    --tl-font-display: var(--adm-font-display);
+    --tl-ink: var(--adm-ink);
+    --tl-ink-muted: var(--adm-ink-muted);
+    --tl-border: var(--adm-line);
+    --tl-brand: var(--adm-primary);
+    --tl-brand-strong: var(--adm-primary-hover);
+    --tl-brand-soft: var(--adm-primary-soft);
+    --tl-focus: var(--adm-primary);
+    --tl-radius-md: var(--adm-radius-control);
+    --tl-shadow-sm: var(--adm-shadow);
+    background: var(--adm-bg);
+    color: var(--adm-ink);
+    font-family: var(--adm-font-sans);
+}
+
+/* === /AŞAMA 3 token katmanı === */
 /* Admin shell. Loaded only from the admin layout. Scoped so other panels keep their own chrome. */
 
 body.is-admin-panel {
@@ -10244,6 +10423,217 @@ body.is-admin-panel {
         color: #5b7390;
         margin-bottom: 0.15rem;
     }
+}
+
+/* === AŞAMA 3 görsel override (token bağları; açık renkli sol menü) === */
+
+body.is-admin-panel,
+.is-admin-panel .panel-main {
+    background: var(--adm-bg, #F3F5FA);
+}
+
+.is-admin-panel .panel-content {
+    color: var(--adm-ink, #0E1630);
+}
+
+.is-admin-panel .panel-greeting,
+.is-admin-panel .admin-hello,
+.is-admin-panel .admin-metric__value {
+    font-family: var(--adm-font-display, "Space Grotesk", system-ui, sans-serif);
+}
+
+.is-admin-panel .panel-topbar {
+    background: var(--adm-surface, #fff);
+    border-bottom: 1px solid var(--adm-line, #E3E8F2);
+}
+
+.is-admin-panel .panel-sidebar {
+    background: var(--adm-surface, #fff);
+    border-right: 1px solid var(--adm-line, #E3E8F2);
+}
+
+.is-admin-panel .admin-sidebar__search {
+    order: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.15rem 0.15rem 0.35rem;
+}
+
+.is-admin-panel .admin-sidebar__search-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--adm-line, #E3E8F2);
+    border-radius: var(--adm-radius-control, 10px);
+    background: var(--adm-bg, #F3F5FA);
+    color: var(--adm-ink, #0E1630);
+    font: inherit;
+}
+
+.is-admin-panel .admin-sidebar__search-hint {
+    color: var(--adm-ink-muted, #5B6584);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.is-admin-panel .panel-nav-group.is-nav-group-empty {
+    display: none;
+}
+
+.is-admin-panel .panel-nav-link.is-nav-filtered-out {
+    display: none;
+}
+
+.is-admin-panel .panel-nav-group__dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: currentColor;
+    flex: 0 0 auto;
+}
+
+.is-admin-panel .panel-nav-group--tone-panel { color: var(--adm-tone-panel); background: var(--adm-tone-panel-soft); }
+.is-admin-panel .panel-nav-group--tone-people { color: var(--adm-tone-people); background: var(--adm-tone-people-soft); }
+.is-admin-panel .panel-nav-group--tone-campus { color: var(--adm-tone-campus); background: var(--adm-tone-campus-soft); }
+.is-admin-panel .panel-nav-group--tone-learn { color: var(--adm-tone-learn); background: var(--adm-tone-learn-soft); }
+.is-admin-panel .panel-nav-group--tone-media { color: var(--adm-tone-media); background: var(--adm-tone-media-soft); }
+.is-admin-panel .panel-nav-group--tone-qna { color: var(--adm-tone-qna); background: var(--adm-tone-qna-soft); }
+.is-admin-panel .panel-nav-group--tone-support { color: var(--adm-tone-support); background: var(--adm-tone-support-soft); }
+.is-admin-panel .panel-nav-group--tone-site { color: var(--adm-tone-site); background: var(--adm-tone-site-soft); }
+.is-admin-panel .panel-nav-group--tone-pay { color: var(--adm-tone-pay); background: var(--adm-tone-pay-soft); }
+.is-admin-panel .panel-nav-group--tone-safe { color: var(--adm-tone-safe); background: var(--adm-tone-safe-soft); }
+.is-admin-panel .panel-nav-group--tone-dev,
+.is-admin-panel .panel-nav-group--in_progress {
+    color: var(--adm-tone-dev);
+    background: var(--adm-tone-dev-soft);
+}
+
+.is-admin-panel .panel-nav-group--tone-dev .panel-nav-link,
+.is-admin-panel .panel-nav-link--planned {
+    color: var(--adm-ink-muted, #5B6584);
+}
+
+.is-admin-panel .panel-nav-group__label {
+    color: inherit;
+}
+
+.is-admin-panel .panel-nav-group__mark {
+    background: var(--adm-surface, #fff);
+    color: inherit;
+}
+
+.is-admin-panel .panel-nav-link {
+    color: var(--adm-ink, #0E1630);
+    border-radius: var(--adm-radius-control, 10px);
+    min-height: 2.75rem;
+}
+
+.is-admin-panel .panel-nav-link[aria-current="page"],
+.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"] {
+    background: var(--adm-primary-soft, #E8ECFF);
+    color: var(--adm-primary, #3550E6);
+}
+
+.is-admin-panel .admin-metric {
+    background: var(--adm-surface, #fff);
+    border: 1px solid var(--adm-line, #E3E8F2);
+    border-radius: var(--adm-radius-card, 16px);
+    box-shadow: var(--adm-shadow);
+}
+
+.is-admin-panel .admin-metric__value {
+    color: var(--adm-ink, #0E1630);
+}
+
+.is-admin-panel .admin-directory-card,
+.is-admin-panel .admin-panel-card,
+.is-admin-panel .admin-table-wrap,
+.is-admin-panel .admin-filters {
+    border-color: var(--adm-line, #E3E8F2);
+    border-radius: var(--adm-radius-card, 16px);
+    background: var(--adm-surface, #fff);
+}
+
+.is-admin-panel .admin-status--success { color: var(--adm-success); background: var(--adm-success-soft); }
+.is-admin-panel .admin-status--warning { color: var(--adm-warning); background: var(--adm-warning-soft); }
+.is-admin-panel .admin-status--danger { color: var(--adm-danger); background: var(--adm-danger-soft); }
+.is-admin-panel .admin-status--neutral,
+.is-admin-panel .admin-status--limited { color: var(--adm-neutral); background: var(--adm-neutral-soft); }
+
+.is-admin-panel .btn,
+.is-admin-panel button.btn,
+.is-admin-panel a.btn {
+    min-height: 2.75rem;
+    border-radius: var(--adm-radius-control, 10px);
+}
+
+.is-admin-panel .btn--primary,
+.is-admin-panel .admin-btn--primary {
+    background: var(--adm-primary, #3550E6);
+    border-color: var(--adm-primary, #3550E6);
+    color: #fff;
+}
+
+.is-admin-panel .btn--primary:hover,
+.is-admin-panel .btn--primary:focus-visible {
+    background: var(--adm-primary-hover, #2238B8);
+    border-color: var(--adm-primary-hover, #2238B8);
+}
+
+.is-admin-panel .btn--create,
+.is-admin-panel .admin-btn--create,
+.is-admin-panel a.btn--create {
+    background: var(--adm-create, #F26B3A);
+    border-color: var(--adm-create, #F26B3A);
+    color: #fff;
+}
+
+.is-admin-panel .btn--danger,
+.is-admin-panel .admin-btn--danger {
+    color: var(--adm-danger);
+    border-color: var(--adm-danger);
+    background: transparent;
+}
+
+.is-admin-panel .admin-in-progress {
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--adm-line, #E3E8F2);
+    border-radius: var(--adm-radius-card, 16px);
+    background: var(--adm-tone-dev-soft, #F1F3F5);
+}
+
+.is-admin-panel .admin-in-progress__list {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--adm-ink-muted, #5B6584);
+}
+
+.is-admin-panel .admin-directory {
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .is-admin-panel .admin-directory--featured {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1280px) {
+    .is-admin-panel .admin-directory--featured {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* === /AŞAMA 3 görsel override === */
+
+.is-admin-panel .admin-page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
 }
 
 /* Central notification overview (M25/X10). */

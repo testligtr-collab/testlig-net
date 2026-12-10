@@ -1495,7 +1495,9 @@
         "2026-12-05 kod (feature/m26-support-tickets, commit/PR yok): İletişim → Destek talepleri menü girişi AdminSectionCatalog yer tutucusundan AdminNavBuilder altında çalışan Süper Yönetici ekranına (/yonetim/bolum/destek, detay ve POST /yonetim/bolum/destek/{id}/yanitla) alındı; destek yer tutucusu kaldırıldı. Mevcut ADMIN_SECTION_ENTRY kapısı korundu, yeni izin yok; normal Admin, Moderator, Teacher, Student menüde görmez ve 403, anonim 302 alır. Kanıt: AdminSectionDirectoryTest, AdminSupportTicketFlowTest, browser/tests/zz-support-tickets.spec.ts (yerelde çalıştırılmadı; CI bekleniyor). Diğer gruplardaki planlı girişler açık kaldığından X10 partial kalır; CI kabulü canlı doğrulamadan ayrıdır.",
         "2026-12-07: Eğitim → Ödev ve projeler menü girişi AdminSectionCatalog yer tutucusundan AdminNavBuilder altında çalışan Süper Yönetici salt okunur özetine (/yonetim/bolum/odevler) alındı; odevler yer tutucusu kaldırıldı. Mevcut ADMIN_SECTION_ENTRY korundu; normal Admin ve diğer roller menüde görmez ve 403, anonim 302 alır. Kanıt: AdminSectionDirectoryTest, AdminHomeworkOverviewTest, browser/tests/admin-homework-overview.spec.ts. Diğer planlı girişler açık kaldığından X10 partial kalır.",
         "2026-12-07: İletişim → Bildirimler menü girişi AdminSectionCatalog yer tutucusundan AdminNavBuilder altında çalışan Süper Yönetici salt okunur özetine (/yonetim/bolum/bildirimler) alındı. Mevcut ADMIN_SECTION_ENTRY korundu; normal Admin ve öğretmen 403, anonim giriş kapısı alır. Ekran alıcı e-postası/PII ve bildirim gövdesi göstermez. Kanıt kodu: AdminSectionDirectoryTest, NotificationControllerTest, browser/tests/notifications.spec.ts; testler henüz çalıştırılmadı. Diğer planlı girişler açık kaldığından X10 partial kalır.",
-        "2026-12-07 PR #261: https://github.com/testligtr-collab/testlig-net/pull/261 — CI/merge/deploy/production kabulü ayrı kanıt ister."
+        "2026-12-07 PR #261: https://github.com/testligtr-collab/testlig-net/pull/261 — CI/merge/deploy/production kabulü ayrı kanıt ister.",
+        "2026-12-09 kod: Yönetim menüsü 10 çalışan grup + kapalı Geliştiriliyor grubu; sıra tek tabloda; açık renkli yeni admin görsel dili ve ortak sayfa başlığı; yetki kararları değişmedi.",
+        "2026-12-10: PR #262 Browser acceptance düzeltmeleri: admin font yığını somut (Inter/Space Grotesk, circular var kaldırıldı); Yeni haber erişilebilir adı; testler Denetim kayıtları / Gelen sorular / nav-group-insights / Blog hp-text-link. Production kabulü değildir."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
@@ -1560,7 +1562,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/255",
         "https://github.com/testligtr-collab/testlig-net/pull/257",
         "https://github.com/testligtr-collab/testlig-net/pull/220",
-        "https://github.com/testligtr-collab/testlig-net/pull/261"
+        "https://github.com/testligtr-collab/testlig-net/pull/261",
+        "https://github.com/testligtr-collab/testlig-net/pull/262"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null
@@ -1594,6 +1597,110 @@
         "https://github.com/testligtr-collab/testlig-net/pull/201"
       ],
       "acceptance": "Tek manuel SSH oturumu lsphp paketlerini, etkin handler kaydını, CLI upload_progress değerini ve depo önbelleğindeki lsphp83 güvenlik güncellemesini allowlisted anahtarlarla raporlar. Web upload_progress unknown kalır. İşçi exe ve Composer sürümü ancak o anahtarlar çalışan bir envanterde görünürse ölçülmüş sayılır. Ayar, paket ve servis değişmez. Çalıştırılmamış araç production kabulü değildir.",
+      "scope_decision": null
+    },
+    {
+      "id": "M32-platform-settings",
+      "module": "M32",
+      "title": "Platform ayarları, özellik bayrakları ve bakım modu",
+      "status": "planned",
+      "source": "5 Ekim 2026 proje devir belgesi §8.14; 2026-12-09 kullanıcı kararıyla eklendi",
+      "depends_on": [],
+      "evidence": [
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Süper yönetici platform özellik bayraklarını ve bakım modunu güvenli bir ekrandan açıp kapatabilir; değişiklik denetim kaydına düşer. Kod, ekran ve production kabulü ayrı kanıt ister.",
+      "scope_decision": null
+    },
+    {
+      "id": "M33-privacy-requests",
+      "module": "M33",
+      "title": "KVKK veri talepleri: dışa aktarma, anonimleştirme, silme",
+      "status": "planned",
+      "source": "5 Ekim 2026 proje devir belgesi §8.14; 2026-12-09 kullanıcı kararıyla eklendi",
+      "depends_on": [
+        "M03-user-admin"
+      ],
+      "evidence": [
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Yetkili operatör kullanıcı veri dışa aktarma, anonimleştirme ve silme taleplerini kuyruklayıp sonuçlandırabilir; işlem denetim kaydıyla izlenir. Canlı kabul ayrı kanıt ister.",
+      "scope_decision": null
+    },
+    {
+      "id": "M30-api-clients",
+      "module": "M30",
+      "title": "API istemcileri ve anahtar yönetimi",
+      "status": "planned",
+      "source": "5 Ekim 2026 proje devir belgesi §8.14; 2026-12-09 kullanıcı kararıyla eklendi",
+      "depends_on": [],
+      "evidence": [
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Süper yönetici API istemcisi oluşturup anahtarını bir kez görüntüleyebilir, iptal edebilir ve kapsamı sınırlayabilir. Anahtarlar düz metin saklanmaz; production kabulü ayrıdır.",
+      "scope_decision": null
+    },
+    {
+      "id": "M25-announcements",
+      "module": "M25",
+      "title": "Duyurular ve hedefli iletişim",
+      "status": "planned",
+      "source": "5 Ekim 2026 proje devir belgesi §8.12; 2026-12-09 kullanıcı kararıyla eklendi",
+      "depends_on": [
+        "M25-notifications"
+      ],
+      "evidence": [
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Yetkili yönetici rol veya kurum hedefine duyuru yayımlayabilir; alıcılar bildirim merkezinde görür. E-posta/push kanalı bu dilimde zorunlu değildir; canlı kabul ayrıdır.",
+      "scope_decision": null
+    },
+    {
+      "id": "M34-abuse-protection",
+      "module": "M34",
+      "title": "Kötüye kullanım, fraud ve rate-limit yönetimi",
+      "status": "planned",
+      "source": "5 Ekim 2026 proje devir belgesi §8.14; 2026-12-09 kullanıcı kararıyla eklendi",
+      "depends_on": [],
+      "evidence": [
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Operatör şüpheli hız sınırı ihlallerini ve kötüye kullanım kayıtlarını salt okunur listeler; gerekirse tek kaydı işaretler. Otomatik ban politikası bu dilimde zorunlu değildir.",
+      "scope_decision": null
+    },
+    {
+      "id": "X12-superadmin-recovery",
+      "module": "X12",
+      "title": "SuperAdmin kurtarma/rotasyon ve kritik işlemde çift onay",
+      "status": "planned",
+      "source": "5 Ekim 2026 proje devir belgesi §8.14; 2026-12-09 kullanıcı kararıyla eklendi",
+      "depends_on": [],
+      "evidence": [
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Kritik SuperAdmin işlemleri ikinci onay ister; kurtarma/rotasyon adımları denetim kaydı bırakır. Tek kişilik bypass yolu yoktur; production kabulü ayrıdır.",
+      "scope_decision": null
+    },
+    {
+      "id": "M06-calendar-attendance",
+      "module": "M06",
+      "title": "Kurum takvimi, etkinlik ve yoklama",
+      "status": "planned",
+      "source": "5 Ekim 2026 proje devir belgesi §8.5; 2026-12-09 kullanıcı kararıyla eklendi",
+      "depends_on": [
+        "M06-institution-classrooms"
+      ],
+      "evidence": [
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Kurum yöneticisi veya yetkili öğretmen sınıf etkinliği ekleyip yoklama kaydı tutabilir; öğrenci paneli yalnız kendi sınıfına ait kayıtları görür. Canlı kabul ayrı kanıt ister.",
       "scope_decision": null
     }
   ]

@@ -128,7 +128,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         // Menu entry and overview CTA exist; overview retains strict privacy boundary.
         $sa->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('#nav-group-interactive a[href="/yonetim/bolum/soru-cevap/vitrin"]');
+        self::assertSelectorExists('#nav-group-qna a[href="/yonetim/bolum/soru-cevap/vitrin"]');
 
         $sa->request('GET', '/yonetim/bolum/soru-cevap');
         self::assertResponseIsSuccessful();
