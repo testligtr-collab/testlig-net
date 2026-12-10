@@ -1,34 +1,47 @@
-{% extends 'base.html.twig' %}
-
-{% block body_class %}{% if is_granted('ROLE_STUDENT') or is_granted('ROLE_PARENT') %}is-student-surface{% endif %}{% endblock %}
-
-{% block site_chrome %}
-    {% if is_granted('ROLE_STUDENT') %}
-        {% include 'student/_header.html.twig' %}
-    {% elseif is_granted('ROLE_PARENT') %}
-        {% include 'parent/_header.html.twig' %}
-    {% else %}
-        {{ parent() }}
-    {% endif %}
-{% endblock %}
-
-{% block site_footer %}
-    {% if is_granted('ROLE_STUDENT') %}
-        {% include 'student/_footer.html.twig' %}
-    {% elseif is_granted('ROLE_PARENT') %}
-        {% include 'parent/_footer.html.twig' %}
-    {% else %}
-        {{ parent() }}
-    {% endif %}
-{% endblock %}
+{% extends is_granted('ROLE_STUDENT')
+    ? 'student/layout.html.twig'
+    : (is_granted('ROLE_PARENT')
+        ? 'parent/layout.html.twig'
+        : (is_granted('ROLE_TEACHER')
+            ? 'teacher/layout.html.twig'
+            : 'support/_public_layout.html.twig')) %}
 
 {% block flashes %}{% endblock %}
 
-{% block body %}
-<section class="page page--wide support-page" data-testid="support-page">
-    {% for message in app.flashes('success') %}
-        <div class="flash flash-success" role="status" tabindex="-1" data-testid="support-flash">{{ message }}</div>
-    {% endfor %}
-    {% block support_content %}{% endblock %}
-</section>
+{% block student_content %}
+    <section class="page page--wide support-page" data-testid="support-page">
+        {% for message in app.flashes('success') %}
+            <div class="flash flash-success" role="status" tabindex="-1" data-testid="support-flash">{{ message }}</div>
+        {% endfor %}
+        {{ block('support_content') }}
+    </section>
 {% endblock %}
+
+{% block parent_content %}
+    <section class="page page--wide support-page" data-testid="support-page">
+        {% for message in app.flashes('success') %}
+            <div class="flash flash-success" role="status" tabindex="-1" data-testid="support-flash">{{ message }}</div>
+        {% endfor %}
+        {{ block('support_content') }}
+    </section>
+{% endblock %}
+
+{% block teacher_content %}
+    <section class="page page--wide support-page" data-testid="support-page">
+        {% for message in app.flashes('success') %}
+            <div class="flash flash-success" role="status" tabindex="-1" data-testid="support-flash">{{ message }}</div>
+        {% endfor %}
+        {{ block('support_content') }}
+    </section>
+{% endblock %}
+
+{% block support_frame %}
+    <section class="page page--wide support-page" data-testid="support-page">
+        {% for message in app.flashes('success') %}
+            <div class="flash flash-success" role="status" tabindex="-1" data-testid="support-flash">{{ message }}</div>
+        {% endfor %}
+        {{ block('support_content') }}
+    </section>
+{% endblock %}
+
+{% block support_content %}{% endblock %}
