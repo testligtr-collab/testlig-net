@@ -50,16 +50,28 @@ final class SensitiveResponseHeaderSubscriber implements EventSubscriberInterfac
 
     private function isPrivate(string $path): bool
     {
-        return '/hesabim' === $path || str_starts_with($path, '/hesabim/')
-            || '/destek' === $path || str_starts_with($path, '/destek/')
-            || '/bildirimler' === $path || str_starts_with($path, '/bildirimler/')
-            || '/geri-bildirim' === $path || str_starts_with($path, '/geri-bildirim/')
-            || '/basvuru' === $path || str_starts_with($path, '/basvuru/')
-            || '/sifre-yenile' === $path || str_starts_with($path, '/sifre-yenile/')
-            || '/sifremi-unuttum' === $path || str_starts_with($path, '/sifremi-unuttum/')
-            || '/dogrula/eposta' === $path || str_starts_with($path, '/dogrula/eposta/')
+        // Exact match or "/prefix/" — never bare str_starts_with('/ogretmen') (would hit /ogretmenler).
+        return $this->matchesPrefix($path, '/hesabim')
+            || $this->matchesPrefix($path, '/destek')
+            || $this->matchesPrefix($path, '/bildirimler')
+            || $this->matchesPrefix($path, '/geri-bildirim')
+            || $this->matchesPrefix($path, '/basvuru')
+            || $this->matchesPrefix($path, '/sifre-yenile')
+            || $this->matchesPrefix($path, '/sifremi-unuttum')
+            || $this->matchesPrefix($path, '/dogrula/eposta')
+            || $this->matchesPrefix($path, '/yonetim')
+            || $this->matchesPrefix($path, '/kurum')
+            || $this->matchesPrefix($path, '/calisma-alani')
+            || $this->matchesPrefix($path, '/ogretmen')
+            || $this->matchesPrefix($path, '/veli')
+            || $this->matchesPrefix($path, '/ogrenci')
             || '/kayit/eposta-kontrol' === $path
             || '/kayit/dogrulama-yeniden' === $path;
+    }
+
+    private function matchesPrefix(string $path, string $prefix): bool
+    {
+        return $prefix === $path || str_starts_with($path, $prefix.'/');
     }
 
     private function isPublicRegistrationForm(string $path): bool

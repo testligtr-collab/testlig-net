@@ -164,7 +164,7 @@ final class QnaControllerTest extends WebTestCase
             self::assertResponseStatusCodeSame(403);
         }
 
-        // 4. ExpertTeacher BEFORE assignment (even with self-edited profile) sees fail-closed empty queue and 403 on detail/POST.
+        // 4. ExpertTeacher BEFORE assignment (even with self-edited profile) sees fail-closed empty queue and opaque 404 on detail/POST.
         $expertClient = $this->newClient();
         $this->login($expertClient, $seed['expertEmail']);
         $expertClient->request('GET', '/calisma-alani/soru-cevap');
@@ -175,9 +175,9 @@ final class QnaControllerTest extends WebTestCase
         self::assertStringNotContainsString('uzunkelimesarmalama', (string) $expertClient->getResponse()->getContent());
 
         $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$questionId);
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseStatusCodeSame(404);
         $expertClient->request('POST', '/calisma-alani/soru-cevap/'.$questionId.'/yanitla', ['answer_text' => 'Yetkisiz yanit']);
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseStatusCodeSame(404);
 
         // 5. Admin (ROLE_ADMIN), Expert, Teacher are denied /yonetim/bolum/soru-cevap & assignment routes (403).
         $fakeAssignmentId = (new UuidV7())->toRfc4122();
@@ -274,9 +274,9 @@ final class QnaControllerTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Bekleyen soru yok');
         self::assertStringNotContainsString('uzunkelimesarmalama', (string) $otherExpertClient->getResponse()->getContent());
         $otherExpertClient->request('GET', '/calisma-alani/soru-cevap/'.$questionId);
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseStatusCodeSame(404);
         $otherExpertClient->request('POST', '/calisma-alani/soru-cevap/'.$questionId.'/yanitla', ['answer_text' => 'Farkli ders']);
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseStatusCodeSame(404);
 
         // SuperAdmin assigns Expert A to Matematik via real form -> 303 PRG -> duplicate submit keeps 1 active row for Expert A.
         $this->useClient($saClient);
@@ -374,20 +374,20 @@ final class QnaControllerTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Uzman ders ataması kaldırıldı.');
         self::assertSame(1, $this->countActiveAssignments()); // Only Expert B remains
 
-        // 10. Revoked Expert A's subsequent requests fail closed: queue empty, detail 403, pre-rendered form POST 403.
+        // 10. Revoked Expert A's subsequent requests fail closed: queue empty, detail/POST opaque 404.
         $this->useClient($expertClient);
         $expertClient->request('GET', '/calisma-alani/soru-cevap');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Kapsamınızda görüntülenecek soru yok');
         $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$questionId);
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseStatusCodeSame(404);
         $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$secondQuestionId);
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseStatusCodeSame(404);
         $expertClient->request('POST', '/calisma-alani/soru-cevap/'.$secondQuestionId.'/yanitla', [
             '_token' => $staleAnswerToken2,
             'answer_text' => 'Eski form ile iptal sonrasi yanit',
         ]);
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseStatusCodeSame(404);
 
         // 11. Student still reads q1 recorded answer even after expert assignment was revoked.
         $this->useClient($studentClient);

@@ -43,8 +43,13 @@ final class RegistrationController extends AbstractController
         requirements: ['flow' => 'ogrenci|veli|ogretmen|kurum'],
         methods: ['GET', 'POST'],
     )]
-    public function register(Request $request, string $flow, RegistrationService $registrationService): Response
-    {
+    public function register(
+        Request $request,
+        string $flow,
+        RegistrationService $registrationService,
+        #[Autowire(service: 'limiter.registration_ip')]
+        RateLimiterFactory $registrationIpLimiter,
+    ): Response {
         $registrationFlow = RegistrationFlow::from($flow);
 
         if ($this->getUser()) {
@@ -75,6 +80,18 @@ final class RegistrationController extends AbstractController
         }
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $limiter = $registrationIpLimiter->create($request->getClientIp() ?? 'unknown');
+            $limit = $limiter->consume(1);
+            if (!$limit->isAccepted()) {
+                $seconds = max(0, $limit->getRetryAfter()->getTimestamp() - time());
+
+                return $this->render('security/register.html.twig', [
+                    'registrationForm' => $form,
+                    'flow' => $registrationFlow,
+                    'rateLimitMessage' => 'Çok fazla istek. Lütfen daha sonra tekrar deneyin.',
+                ], new Response(status: 429, headers: ['Retry-After' => (string) $seconds]));
+            }
+
             try {
                 $result = $registrationService->register($dto);
                 $request->getSession()->set('registration_email_hint', $dto->email);

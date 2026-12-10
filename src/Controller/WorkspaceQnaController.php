@@ -159,7 +159,8 @@ final class WorkspaceQnaController extends AdminBaseController
     {
         $scope = $this->scopeResolver->resolve($actor);
         if (!$scope->hasAuthorizedSubjects()) {
-            throw new AccessDeniedHttpException('Bu soru için kapsam yetkiniz bulunmuyor.');
+            // Opaque 404: same response as a missing id (no existence oracle).
+            throw new NotFoundHttpException('Soru kaydı bulunamadı.');
         }
 
         $question = $this->questions->findFreshById($questionId);
@@ -167,7 +168,7 @@ final class WorkspaceQnaController extends AdminBaseController
             throw new NotFoundHttpException('Soru kaydı bulunamadı.');
         }
         if (!$this->scopeResolver->canAccessQuestion($actor, $question)) {
-            throw new AccessDeniedHttpException('Bu soru için kapsam yetkiniz bulunmuyor.');
+            throw new NotFoundHttpException('Soru kaydı bulunamadı.');
         }
     }
 }

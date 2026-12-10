@@ -30,10 +30,10 @@ function clearExpectedStatusNotes(page: Page, status: number): void {
   notes.length = 0;
 }
 
-async function watchStalePostPage(page: Page, expectedPostPath: string): Promise<{ armExpectedPost403: () => void }> {
+async function watchStalePostPage(page: Page, expectedPostPath: string): Promise<{ armExpectedPost403: () => void; armExpectedPost404: () => void }> {
   const notes: string[] = [];
-  let armedExpectedPost403 = false;
-  let consumedExpectedPost403Console = false;
+  let armedExpectedPostStatus: 403 | 404 | null = null;
+  let consumedExpectedPostConsole = false;
 
   page.on('pageerror', (error) => notes.push(`pageerror: ${error.message}`));
   page.on('console', (message) => {
@@ -51,12 +51,12 @@ async function watchStalePostPage(page: Page, expectedPostPath: string): Promise
       locationPathname = '';
     }
     if (
-      armedExpectedPost403
-      && !consumedExpectedPost403Console
+      armedExpectedPostStatus !== null
+      && !consumedExpectedPostConsole
       && locationPathname === expectedPostPath
-      && text.includes('status of 403')
+      && text.includes(`status of ${armedExpectedPostStatus}`)
     ) {
-      consumedExpectedPost403Console = true;
+      consumedExpectedPostConsole = true;
       return;
     }
     notes.push(`console: ${text}`);
@@ -91,7 +91,10 @@ async function watchStalePostPage(page: Page, expectedPostPath: string): Promise
   (page as Page & { __notes?: string[] }).__notes = notes;
   return {
     armExpectedPost403: () => {
-      armedExpectedPost403 = true;
+      armedExpectedPostStatus = 403;
+    },
+    armExpectedPost404: () => {
+      armedExpectedPostStatus = 404;
     },
   };
 }
@@ -251,8 +254,8 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await otherExpertPage.goto('/calisma-alani/soru-cevap');
   await expect(otherExpertPage.getByText('Kapsamınızda görüntülenecek soru yok')).toBeVisible();
   await expect(otherExpertPage.getByText('Toplama islemi sorusu')).toHaveCount(0);
-  expect((await otherExpertPage.request.get(`/calisma-alani/soru-cevap/${questionId}`)).status()).toBe(403);
-  expect((await otherExpertPage.request.post(`/calisma-alani/soru-cevap/${questionId}/yanitla`, { form: { answer_text: 'Yetkisiz ders' } })).status()).toBe(403);
+  expect((await otherExpertPage.request.get(`/calisma-alani/soru-cevap/${questionId}`)).status()).toBe(404);
+  expect((await otherExpertPage.request.post(`/calisma-alani/soru-cevap/${questionId}/yanitla`, { form: { answer_text: 'Yetkisiz ders' } })).status()).toBe(404);
   await assertClean(otherExpertPage);
   await otherExpertCtx.close();
 
@@ -367,14 +370,14 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await expertPage.goto('/calisma-alani/soru-cevap');
   await expect(expertPage.getByText('Kapsamınızda görüntülenecek soru yok')).toBeVisible();
   await expect(expertPage.getByText('Toplama islemi sorusu')).toHaveCount(0);
-  expect((await expertPage.request.get(`/calisma-alani/soru-cevap/${questionId}`)).status()).toBe(403);
-  expect((await expertPage.request.get(`/calisma-alani/soru-cevap/${secondQuestionId}`)).status()).toBe(403);
+  expect((await expertPage.request.get(`/calisma-alani/soru-cevap/${questionId}`)).status()).toBe(404);
+  expect((await expertPage.request.get(`/calisma-alani/soru-cevap/${secondQuestionId}`)).status()).toBe(404);
   await assertClean(expertPage);
 
-  // Submit the pre-rendered HTML form on staleExpertPage -> server rejects POST with 403.
+  // Submit the pre-rendered HTML form on staleExpertPage -> server rejects POST with opaque 404.
   await staleExpertPage.getByLabel('Yanıt metni').fill('Iptal sonrasi eski form yanit denemesi');
   await assertClean(staleExpertPage);
-  staleWatcher.armExpectedPost403();
+  staleWatcher.armExpectedPost404();
   const [staleResp] = await Promise.all([
     staleExpertPage.waitForResponse((res) => {
       try {
@@ -387,13 +390,13 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   ]);
   expect(staleResp.request().method()).toBe('POST');
   expect(new URL(staleResp.url()).pathname).toBe(stalePostPath);
-  expect(staleResp.status()).toBe(403);
+  expect(staleResp.status()).toBe(404);
   await staleExpertPage.waitForLoadState('domcontentloaded');
   expect(new URL(staleExpertPage.url()).pathname).toBe(stalePostPath);
   await assertClean(staleExpertPage);
   await expertCtx.close();
 
-  // Second question remains unanswered (stale 403 POST wrote nothing), and Question 1 keeps its recorded answer.
+  // Second question remains unanswered (stale 404 POST wrote nothing), and Question 1 keeps its recorded answer.
   await studentPage.goto(`/ogrenci/soru-cevap/${secondQuestionId}`);
   await expect(studentPage.getByText('Yanıt bekliyor').first()).toBeVisible();
   await expect(studentPage.locator('body')).not.toContainText('Iptal sonrasi eski form yanit denemesi');
@@ -642,18 +645,18 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
   expect(overviewHtml).not.toContain('GizliGerekceA77');
   expect(overviewHtml).not.toContain(data.users.student);
 
-  // Chain A Step 2: Expert loses queue visibility, direct detail returns 403, stale form POST returns 403 & writes nothing.
+  // Chain A Step 2: Expert loses queue visibility; detail/POST are opaque 404 and write nothing.
   await expertPage.goto('/calisma-alani/soru-cevap');
   await expect(expertPage.locator('body')).not.toContainText(chainAQuestionToken);
   const directHiddenResp = await expertPage.request.get(`/calisma-alani/soru-cevap/${chainAId}`);
-  expect(directHiddenResp.status()).toBe(403);
+  expect(directHiddenResp.status()).toBe(404);
   const directHiddenBody = await directHiddenResp.text();
   expect(directHiddenBody).not.toContain(chainAQuestionToken);
   expect(directHiddenBody).not.toContain('GizliGerekceA77');
 
   await staleExpertPage.getByLabel('Yanıt metni').fill('Gizli soruya eski form yaniti');
   await assertClean(staleExpertPage);
-  staleWatcher.armExpectedPost403();
+  staleWatcher.armExpectedPost404();
   const [staleRespA] = await Promise.all([
     staleExpertPage.waitForResponse((res) => {
       try {
@@ -664,7 +667,7 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
     }),
     staleExpertPage.getByRole('button', { name: 'Yanıtı gönder' }).click(),
   ]);
-  expect(staleRespA.status()).toBe(403);
+  expect(staleRespA.status()).toBe(404);
   await staleExpertPage.waitForLoadState('domcontentloaded');
   expect(await staleExpertPage.content()).not.toContain('GizliGerekceA77');
   await assertClean(staleExpertPage);
@@ -723,7 +726,7 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
   await expertPage.goto('/calisma-alani/soru-cevap?durum=yanitlanan');
   await expect(expertPage.locator('body')).not.toContainText(chainBQuestionToken);
   const expertHiddenB = await expertPage.request.get(`/calisma-alani/soru-cevap/${chainBId}`);
-  expect(expertHiddenB.status()).toBe(403);
+  expect(expertHiddenB.status()).toBe(404);
   const expertHiddenBText = await expertHiddenB.text();
   expect(expertHiddenBText).not.toContain(chainBAnswerToken);
   expect(expertHiddenBText).not.toContain('GizliGerekceB88');
