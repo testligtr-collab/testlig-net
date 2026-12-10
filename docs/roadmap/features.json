@@ -1355,7 +1355,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/235",
         "https://github.com/testligtr-collab/testlig-net/pull/239",
         "https://github.com/testligtr-collab/testlig-net/pull/241",
-        "https://github.com/testligtr-collab/testlig-net/pull/263"
+        "https://github.com/testligtr-collab/testlig-net/pull/263",
+        "https://github.com/testligtr-collab/testlig-net/pull/264"
       ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet. symfony/http-foundation, Symfony 7.4.24 hattı ve twig/twig güvenlik kilitleri ile Deploy VDS runner çıkış IP tanı adımı backup, restore, gözlemleme veya erişilebilirlik kabulü değildir. Partial durum sürer.",
       "scope_decision": null
