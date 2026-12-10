@@ -1,13 +1,21 @@
 import { expect, test, type Browser, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, installVideoAbort, login, manifest, shot, watch } from './support';
+import { assertClean, assertLayout, installVideoAbort, login, manifest, matchesHomePlaceholder, shot, watch } from './support';
 
 const HOME_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
   { name: '1280', width: 1280, height: 900 },
 ] as const;
 
-// Placeholder copy that must never stand in for a real number on a home page.
-const PLACEHOLDER = /\b(lorem ipsum|NaN|undefined|null)\b|örnek veri|%--/i;
+test('home placeholder matcher ignores Turkish taken words but catches real tokens', () => {
+  expect(matchesHomePlaceholder('Toplam: NaN')).toBe(true);
+  expect(matchesHomePlaceholder('Son değer: null')).toBe(true);
+  expect(matchesHomePlaceholder('state is undefined here')).toBe(true);
+  expect(matchesHomePlaceholder('lorem ipsum dolor')).toBe(true);
+  expect(matchesHomePlaceholder('örnek veri kartı')).toBe(true);
+  expect(matchesHomePlaceholder('alınan içerik')).toBe(false);
+  expect(matchesHomePlaceholder('Son 7 günde yayına alınan içerikleriniz.')).toBe(false);
+  expect(matchesHomePlaceholder('nanotech lab')).toBe(false);
+});
 
 async function openAs(browser: Browser, email: string): Promise<{ page: Page; close: () => Promise<void> }> {
   const context = await browser.newContext();
@@ -25,7 +33,7 @@ async function checkHome(page: Page, info: TestInfo, role: string, path: string)
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
     await assertLayout(page);
-    expect(await page.getByRole('main').innerText()).not.toMatch(PLACEHOLDER);
+    expect(matchesHomePlaceholder(await page.getByRole('main').innerText())).toBe(false);
     await shot(page, info, role, 'ana-sayfa', viewport.name);
   }
 }
