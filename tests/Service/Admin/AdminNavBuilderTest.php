@@ -90,6 +90,20 @@ final class AdminNavBuilderTest extends WebTestCase
             'id',
         ));
         self::assertNotContains('feedback', array_column($nav['nav_items'], 'id'));
+        self::assertSame('support', $seen['notifications'] ?? null);
+        $supportSection = null;
+        foreach ($nav['nav_sections'] as $section) {
+            if ('support' === $section['id']) {
+                $supportSection = $section;
+                break;
+            }
+        }
+        self::assertNotNull($supportSection);
+        self::assertSame(
+            ['notifications', 'support', 'contact_support'],
+            array_column($supportSection['items'], 'id'),
+        );
+        self::assertSame('Bildirimler', $supportSection['items'][0]['label']);
     }
 
     public function testAdminModeratorTeacherItemSetsUnchangedExceptNewExpertForSa(): void

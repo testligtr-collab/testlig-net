@@ -408,6 +408,9 @@ final class AdminSupportTicketFlowTest extends WebTestCase
             self::assertInstanceOf(EntityManagerInterface::class, $em);
             $conn = $em->getConnection();
             $schema = $conn->createSchemaManager();
+            if ($schema->tablesExist(['user_notifications'])) {
+                $conn->executeStatement("DELETE FROM user_notifications WHERE recipient_id IN (SELECT id FROM users WHERE normalized_email LIKE 'support_admin_%@example.com')");
+            }
             if ($schema->tablesExist(['support_tickets'])) {
                 $conn->executeStatement("DELETE FROM support_tickets WHERE owner_id IN (SELECT id FROM users WHERE normalized_email LIKE 'support_admin_%@example.com')");
             }

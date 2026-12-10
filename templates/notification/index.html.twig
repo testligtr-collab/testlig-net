@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Bildirimler — Testlig{% endblock %}
+
+{% block body_class %}{% if is_granted('ROLE_STUDENT') or is_granted('ROLE_PARENT') %}is-student-surface{% elseif is_granted('ROLE_TEACHER') %}is-workspace{% endif %}{% endblock %}
+
+{% block stylesheets %}
+    <meta name="robots" content="noindex, nofollow">
+    {{ parent() }}
+    {% if is_granted('ROLE_STUDENT') or is_granted('ROLE_PARENT') %}
+        <link rel="stylesheet" href="{{ mapped_asset('styles/portal.css') }}">
+    {% elseif is_granted('ROLE_TEACHER') %}
+        <link rel="stylesheet" href="{{ mapped_asset('styles/workspace.css') }}">
+    {% endif %}
+{% endblock %}
+
+{% block site_chrome %}
+    {% if is_granted('ROLE_STUDENT') %}
+        {% include 'student/_header.html.twig' %}
+    {% elseif is_granted('ROLE_PARENT') %}
+        {% include 'parent/_header.html.twig' %}
+    {% elseif is_granted('ROLE_TEACHER') %}
+        {% include 'teacher/_header.html.twig' %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block body %}
+<div class="notification-page page" data-testid="notification-inbox">
+    <header class="notification-page__head">
+        <div>
+            <h1>Bildirimler</h1>
+            <p class="muted">Ödev, soru-cevap ve destek hareketlerinin kısa bildirimleri.</p>
+        </div>
+        {% if unread_count > 0 %}
+            <form method="post" action="{{ path('app_notifications_mark_all_read') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_intent) }}">
+                <input type="hidden" name="durum" value="{{ active_status }}">
+                <input type="hidden" name="page" value="{{ page }}">
+                <button class="btn btn--ghost" type="submit">Tümünü okundu işaretle</button>
+            </form>
+        {% endif %}
+    </header>
+
+    <nav class="notification-filters" aria-label="Bildirim filtresi">
+        <a class="btn {{ active_status == '' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_notifications') }}" {% if active_status == '' %}aria-current="page"{% endif %}>Tümü ({{ all_count }})</a>
+        <a class="btn {{ active_status == 'okunmamis' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_notifications', {durum: 'okunmamis'}) }}" {% if active_status == 'okunmamis' %}aria-current="page"{% endif %}>Okunmamış ({{ unread_count }})</a>
+    </nav>
+
+    {% if rows is empty %}
+        {% include 'components/empty_state.html.twig' with {
+            title: active_status == 'okunmamis' ? 'Okunmamış bildirimin yok.' : 'Henüz bildirimin yok.',
+            body: 'Yeni bir hareket olduğunda burada kısa bir bildirim göreceksin.'
+        } %}
+    {% else %}
+        <ol class="notification-list">
+            {% for row in rows %}
+                {% set notification = row.notification %}
+                <li class="notification-item {{ notification.read ? 'is-read' : 'is-unread' }}" data-testid="notification-row" data-type="{{ notification.type.value }}">
+                    <div class="notification-item__content">
+                        <span class="notification-item__type">{{ notification.type.label() }}</span>
+                        <h2 class="notification-item__title">
+                            {% if row.target %}
+                                <a href="{{ row.target }}">{{ notification.title }}</a>
+                            {% else %}
+                                {{ notification.title }}
+                            {% endif %}
+                        </h2>
+                        <p>{{ notification.body }}</p>
+                        <time datetime="{{ notification.createdAt|date('c') }}">{{ notification.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</time>
+                    </div>
+                    {% if not notification.read %}
+                        <form method="post" action="{{ path('app_notifications_mark_read', {id: notification.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token(csrf_intent) }}">
+                            <input type="hidden" name="durum" value="{{ active_status }}">
+                            <input type="hidden" name="page" value="{{ page }}">
+                            <button class="btn btn--ghost" type="submit">Okundu işaretle</button>
+                        </form>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+
+    {% if last_page > 1 %}
+        <nav class="support-pagination" aria-label="Bildirim sayfaları">
+            {% set query = active_status == 'okunmamis' ? {durum: active_status} : {} %}
+            {% if page > 1 %}
+                <a href="{{ path('app_notifications', query|merge({page: page - 1})) }}">Önceki</a>
+            {% endif %}
+            <span>Sayfa {{ page }} / {{ last_page }}</span>
+            {% if page < last_page %}
+                <a href="{{ path('app_notifications', query|merge({page: page + 1})) }}">Sonraki</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}

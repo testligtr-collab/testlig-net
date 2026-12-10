@@ -396,6 +396,9 @@ final class SupportTicketManagerTest extends KernelTestCase
             $conn->rollBack();
         }
         $sm = $conn->createSchemaManager();
+        if ($sm->tablesExist(['user_notifications'])) {
+            $conn->executeStatement("DELETE FROM user_notifications WHERE recipient_id IN (SELECT id FROM users WHERE normalized_email LIKE 'support_mgr_%@example.com')");
+        }
         if ($sm->tablesExist(['support_tickets'])) {
             $conn->executeStatement("DELETE FROM support_tickets WHERE owner_id IN (SELECT id FROM users WHERE normalized_email LIKE 'support_mgr_%@example.com')");
         }

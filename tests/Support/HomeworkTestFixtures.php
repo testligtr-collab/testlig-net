@@ -503,6 +503,9 @@ trait HomeworkTestFixtures
     private function cleanupHomework(): void
     {
         $connection = $this->em->getConnection();
+        if ($connection->createSchemaManager()->tablesExist(['user_notifications'])) {
+            $connection->executeStatement("DELETE FROM user_notifications WHERE type IN ('homework_assigned', 'homework_evaluated')");
+        }
         // Evaluations and the submission pointer reference each other (RESTRICT): break the cycle first.
         if ($connection->createSchemaManager()->tablesExist(['homework_evaluations'])) {
             $connection->executeStatement('UPDATE homework_submissions SET current_evaluation_id = NULL');

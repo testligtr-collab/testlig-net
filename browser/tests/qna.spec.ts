@@ -310,6 +310,13 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await expect(expertPage.getByText('Toplama islemi sorusu')).toBeVisible();
 
   // Step 4: Student reloads same question detail -> sees Yanıtlandı + expert answer, 390/1280 screenshots clean.
+  await studentPage.goto('/bildirimler?durum=okunmamis');
+  const qnaNotification = studentPage.locator('[data-testid="notification-row"][data-type="qna_answered"]').first();
+  await expect(qnaNotification).toContainText('Sorun yanıtlandı');
+  await expect(qnaNotification.getByRole('link', { name: 'Sorun yanıtlandı' })).toHaveAttribute('href', `/ogrenci/soru-cevap/${questionId}`);
+  await qnaNotification.getByRole('link', { name: 'Sorun yanıtlandı' }).click();
+  await expect(studentPage).toHaveURL(new RegExp(`/ogrenci/soru-cevap/${questionId}$`));
+
   for (const vp of QNA_VIEWPORTS) {
     await studentPage.setViewportSize(vp);
     await studentPage.goto(questionDetailUrl);

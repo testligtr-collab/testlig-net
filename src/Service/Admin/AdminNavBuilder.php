@@ -35,7 +35,7 @@ final class AdminNavBuilder
         ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'simulations', 'teacher_profile']],
         ['id' => 'media', 'label' => 'Medya kütüphanesi', 'tone' => 'media', 'ids' => ['documents', 'videos', 'storage']],
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
-        ['id' => 'support', 'label' => 'Destek ve iletişim', 'tone' => 'support', 'ids' => ['support', 'feedback', 'contact_support']],
+        ['id' => 'support', 'label' => 'Destek ve iletişim', 'tone' => 'support', 'ids' => ['notifications', 'support', 'contact_support']],
         ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo']],
         ['id' => 'commerce', 'label' => 'Ödemeler', 'tone' => 'pay', 'ids' => ['payments', 'webhooks', 'reconciliations']],
         ['id' => 'insights', 'label' => 'Analiz ve güvenlik', 'tone' => 'safe', 'ids' => ['reports', 'audit']],
@@ -50,6 +50,7 @@ final class AdminNavBuilder
         'qna_publications' => 'Vitrin yayınları',
         'qna_expert_assignments' => 'Uzman atamaları',
         'contact_support' => 'İletişim ayarları',
+        'notifications' => 'Bildirimler',
         'storage' => 'Depolama',
         'audit' => 'Denetim kayıtları',
         'learning_contents' => 'Öğrenme içerikleri',
@@ -196,6 +197,7 @@ final class AdminNavBuilder
             $items[] = $this->item('pages', 'Sayfalar', 'app_admin_pages', $currentPath, '/yonetim/bolum/sayfalar', false, 'media_page');
             $items[] = $this->item('hero_slider', 'Hero / Vitrin', 'app_admin_hero_slider', $currentPath, '/yonetim/bolum/vitrin', false, 'media_page');
             $items[] = $this->item('seo', 'SEO', 'app_admin_seo', $currentPath, '/yonetim/bolum/seo', false, 'catalog');
+            $items[] = $this->item('notifications', 'Bildirimler', 'app_admin_notifications_overview', $currentPath, '/yonetim/bolum/bildirimler', false, 'account');
             $items[] = $this->item('contact_support', 'İletişim ayarları', 'app_admin_contact_support', $currentPath, '/yonetim/bolum/iletisim', false, 'catalog');
             $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'account');
             foreach (AdminSectionCatalog::all() as $section) {

@@ -501,6 +501,9 @@ final class AdminFeedbackFlowTest extends WebTestCase
             self::assertInstanceOf(EntityManagerInterface::class, $em);
             $conn = $em->getConnection();
             $schema = $conn->createSchemaManager();
+            if ($schema->tablesExist(['user_notifications'])) {
+                $conn->executeStatement("DELETE FROM user_notifications WHERE recipient_id IN (SELECT id FROM users WHERE normalized_email LIKE 'feedback_admin_%@example.com')");
+            }
             if ($schema->tablesExist(['feedback_submissions'])) {
                 $conn->executeStatement("DELETE FROM feedback_submissions WHERE owner_id IN (SELECT id FROM users WHERE normalized_email LIKE 'feedback_admin_%@example.com')");
             }
