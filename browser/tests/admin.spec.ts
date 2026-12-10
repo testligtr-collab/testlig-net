@@ -654,6 +654,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
       const focusStyle = await peopleLink.evaluate((node) => getComputedStyle(node).outlineStyle);
       expect(focusStyle).toBe('solid');
       const hrefs = await saPage.locator('article.admin-directory-card a.admin-mini-link, article.admin-directory-card a.admin-media-link').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
+      // Operasyon is planned (Geliştiriliyor list), not a directory-card link.
       expect(hrefs).toEqual(expect.arrayContaining([
         '/yonetim/sorular',
         '/yonetim/kullanicilar',
@@ -661,9 +662,9 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
         '/yonetim/bolum/dokumanlar',
         '/yonetim/bolum/videolar',
         '/yonetim/bolum/medya',
-        '/yonetim/bolum/operasyon',
         '/yonetim/denetim',
         '/yonetim/odemeler',
+        '/yonetim/bolum/raporlar',
       ]));
       await saPage.mouse.move(0, 0);
       if (viewport.width === 1440) {
