@@ -161,7 +161,8 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
       expect(alignment.cells.every((cell) => cell.display === 'block'), viewport.name).toBe(true);
       await expect(adminPage.locator('a.admin-user-detail').first()).toBeVisible();
     }
-    await adminPage.getByLabel('Ara').fill('user-list-browser-missing');
+    // Sidebar also has "Menüde ara"; pin the user-list filter field.
+    await adminPage.locator('#user-filter-q').fill('user-list-browser-missing');
     await adminPage.getByRole('button', { name: 'Filtrele' }).click();
     await expect(adminPage.getByText('Filtrelere uygun kullanıcı bulunamadı.')).toBeVisible();
     await adminPage.getByRole('link', { name: 'Filtreleri temizle' }).click();
