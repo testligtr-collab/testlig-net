@@ -689,9 +689,9 @@ test('superadmin reports directory page', async ({ browser }, info) => {
   await watch(page);
   await login(page, data.users.superadmin);
 
-  const learning = page.locator('#nav-group-learning');
-  if ((await learning.getAttribute('open')) === null) {
-    await learning.locator('summary').click();
+  const insights = page.locator('#nav-group-insights');
+  if ((await insights.getAttribute('open')) === null) {
+    await insights.locator('summary').click();
   }
   await page.locator('#panel-sidebar a[href="/yonetim/bolum/raporlar"]').click();
   await expect(page).toHaveURL(/\/yonetim\/bolum\/raporlar/);

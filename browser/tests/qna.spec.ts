@@ -146,7 +146,7 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   if ((await interactiveNav.getAttribute('open')) === null) {
     await interactiveNav.locator('summary').click();
   }
-  await interactiveNav.getByRole('link', { name: 'Soru-cevap' }).click();
+  await interactiveNav.getByRole('link', { name: 'Gelen sorular', exact: true }).click();
   await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap$/);
   await saPage.getByRole('link', { name: 'Uzman ders atamaları' }).click();
   await expect(saPage).toHaveURL(/\/yonetim\/bolum\/soru-cevap\/uzman-atamalari$/);

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "baseline_main_sha": "2a615f1113126ad5b023b4a2893f35e021c5ec7d",
   "active_feature_ids": [
     "X01-homework"
@@ -1485,7 +1485,8 @@
         "2026-12-07: Eğitim → Ödev ve projeler menü girişi AdminSectionCatalog yer tutucusundan AdminNavBuilder altında çalışan Süper Yönetici salt okunur özetine (/yonetim/bolum/odevler) alındı; odevler yer tutucusu kaldırıldı. Mevcut ADMIN_SECTION_ENTRY korundu; normal Admin ve diğer roller menüde görmez ve 403, anonim 302 alır. Kanıt: AdminSectionDirectoryTest, AdminHomeworkOverviewTest, browser/tests/admin-homework-overview.spec.ts. Diğer planlı girişler açık kaldığından X10 partial kalır.",
         "2026-12-07: İletişim → Bildirimler menü girişi AdminSectionCatalog yer tutucusundan AdminNavBuilder altında çalışan Süper Yönetici salt okunur özetine (/yonetim/bolum/bildirimler) alındı. Mevcut ADMIN_SECTION_ENTRY korundu; normal Admin ve öğretmen 403, anonim giriş kapısı alır. Ekran alıcı e-postası/PII ve bildirim gövdesi göstermez. Kanıt kodu: AdminSectionDirectoryTest, NotificationControllerTest, browser/tests/notifications.spec.ts; testler henüz çalıştırılmadı. Diğer planlı girişler açık kaldığından X10 partial kalır.",
         "2026-12-07 PR #261: https://github.com/testligtr-collab/testlig-net/pull/261 — CI/merge/deploy/production kabulü ayrı kanıt ister.",
-        "2026-12-09 kod: Yönetim menüsü 10 çalışan grup + kapalı Geliştiriliyor grubu; sıra tek tabloda; açık renkli yeni admin görsel dili ve ortak sayfa başlığı; yetki kararları değişmedi."
+        "2026-12-09 kod: Yönetim menüsü 10 çalışan grup + kapalı Geliştiriliyor grubu; sıra tek tabloda; açık renkli yeni admin görsel dili ve ortak sayfa başlığı; yetki kararları değişmedi.",
+        "2026-12-10: PR #262 Browser acceptance düzeltmeleri: admin font yığını somut (Inter/Space Grotesk, circular var kaldırıldı); Yeni haber erişilebilir adı; testler Denetim kayıtları / Gelen sorular / nav-group-insights / Blog hp-text-link. Production kabulü değildir."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
@@ -1550,7 +1551,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/255",
         "https://github.com/testligtr-collab/testlig-net/pull/257",
         "https://github.com/testligtr-collab/testlig-net/pull/220",
-        "https://github.com/testligtr-collab/testlig-net/pull/261"
+        "https://github.com/testligtr-collab/testlig-net/pull/261",
+        "https://github.com/testligtr-collab/testlig-net/pull/262"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null

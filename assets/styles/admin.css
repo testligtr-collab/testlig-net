@@ -134,8 +134,9 @@ body.is-admin-panel {
     --adm-radius-card: 16px;
     --adm-radius-control: 10px;
     --adm-shadow: 0 1px 2px rgba(14, 22, 48, 0.06);
-    --adm-font-sans: "Inter", var(--tl-font-sans, system-ui, sans-serif);
-    --adm-font-display: "Space Grotesk", var(--tl-font-display, system-ui, sans-serif);
+    /* Concrete stacks only — nested var(--tl-font-*) here circularly invalidates font-family (Times fallback). */
+    --adm-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --adm-font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --adm-tone-panel: #3550E6;
     --adm-tone-panel-soft: #E8ECFF;
     --adm-tone-people: #7C4DFF;
