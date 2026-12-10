@@ -26,7 +26,7 @@ final class ParentDashboardController extends AbstractController
     }
 
     #[Route('', name: 'app_parent_dashboard', methods: ['GET'])]
-    public function dashboard(): Response
+    public function dashboard(Request $request): Response
     {
         $parent = $this->parent();
         $children = $this->query->childrenForParent($parent);
@@ -34,9 +34,25 @@ final class ParentDashboardController extends AbstractController
             return $this->redirectToRoute('app_parent_link');
         }
 
+        $selected = $children[0];
+        if ($request->query->has('cocuk')) {
+            $reference = $request->query->getString('cocuk');
+            $selected = null;
+            foreach ($children as $child) {
+                if (hash_equals($child->reference, $reference)) {
+                    $selected = $child;
+                    break;
+                }
+            }
+            if (null === $selected) {
+                throw $this->createNotFoundException();
+            }
+        }
+
         return $this->render('parent/dashboard.html.twig', [
             'parent_name' => $parent->getFirstName(),
             'children' => $children,
+            'selected' => $selected,
         ]);
     }
 

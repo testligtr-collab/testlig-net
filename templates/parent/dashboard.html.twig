@@ -13,28 +13,38 @@
         <a class="btn btn--cta" href="{{ path('app_parent_link') }}">Bağlantı kodunu gir</a>
     </div>
 </section>
-<div class="student-card-grid">
-    {% for child in children %}
-        <article class="student-form-card parent-child-card">
-            <h2>{{ child.displayName }}</h2>
-            <p class="pnl-page-header__eyebrow">{{ child.gradeLabel }}</p>
-            {% if child.subjectNames is not empty %}
-                <ul>
-                    {% for name in child.subjectNames %}
-                        <li>{{ name }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-            {% for summary in child.recentTests %}
-                {% include 'parent/_summary.html.twig' with {summary: summary} %}
-            {% else %}
-                <p class="muted">Henüz test yok.</p>
+{% if children|length > 1 %}
+    <nav class="pnl-pills" aria-label="Çocuk seçimi" data-child-selector>
+        <ul>
+            {% for child in children %}
+                <li>
+                    <a href="{{ path('app_parent_dashboard', {cocuk: child.reference}) }}"{% if child.reference == selected.reference %} aria-current="page"{% endif %}>{{ child.displayName }}</a>
+                </li>
             {% endfor %}
-            <p class="parent-child-card__actions">
-                <a class="btn btn--ghost" href="{{ path('app_parent_child', {reference: child.reference}) }}">Ayrıntı</a>
-                <a class="btn btn--ghost" href="{{ path('app_parent_tests', {cocuk: child.reference}) }}">Test sonuçları</a>
-            </p>
-        </article>
-    {% endfor %}
+        </ul>
+    </nav>
+{% endif %}
+<div class="student-card-grid">
+    {% set child = selected %}
+    <article class="student-form-card parent-child-card" data-child-card>
+        <h2>{{ child.displayName }}</h2>
+        <p class="pnl-page-header__eyebrow">{{ child.gradeLabel }}</p>
+        {% if child.subjectNames is not empty %}
+            <ul>
+                {% for name in child.subjectNames %}
+                    <li>{{ name }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% for summary in child.recentTests %}
+            {% include 'parent/_summary.html.twig' with {summary: summary} %}
+        {% else %}
+            <p class="muted">Henüz test yok.</p>
+        {% endfor %}
+        <p class="parent-child-card__actions">
+            <a class="btn btn--ghost" href="{{ path('app_parent_child', {reference: child.reference}) }}">Ayrıntı</a>
+            <a class="btn btn--ghost" href="{{ path('app_parent_tests', {cocuk: child.reference}) }}">Test sonuçları</a>
+        </p>
+    </article>
 </div>
 {% endblock %}

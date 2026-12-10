@@ -5,16 +5,26 @@ declare(strict_types=1);
 namespace App\Service\Homework;
 
 use App\Dto\HomeworkTeacherAssignmentStats;
+use App\Dto\HomeworkTeacherPendingEvaluation;
+use App\Dto\HomeworkTeacherPendingEvaluations;
 use App\Dto\HomeworkTeacherSubmissionDetail;
 use App\Dto\HomeworkTeacherSubmissionRow;
+use App\Entity\ClassroomTeacherAssignment;
 use App\Entity\HomeworkAssignment;
 use App\Entity\HomeworkRecipient;
 use App\Entity\HomeworkSubmission;
 use App\Entity\User;
+use App\Enum\AcademicYearStatus;
+use App\Enum\ClassroomStatus;
 use App\Enum\HomeworkSubmissionStatus;
+use App\Enum\InstitutionMembershipRole;
+use App\Enum\InstitutionMembershipStatus;
+use App\Enum\InstitutionStatus;
+use App\Enum\TeacherAssignmentStatus;
 use App\Repository\HomeworkSubmissionAttachmentRepository;
 use App\Time\UtcInstant;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -156,6 +166,56 @@ final class HomeworkTeacherSubmissionQuery
         return $out;
     }
 
+    /**
+     * Submitted, not yet evaluated answers across every assignment the actor may evaluate right now:
+     * the actor assigned it and created its definition, and still teaches the classroom in open
+     * scope (active institution, classroom and academic year). Same gate as
+     * {@see HomeworkTeacherEvaluationScope::canManageSubmitted()} with open scope, in SQL.
+     * Two queries (count + capped rows); never selects the answer body.
+     */
+    public function pendingEvaluations(User $actor, int $limit): HomeworkTeacherPendingEvaluations
+    {
+        $total = (int) $this->pendingBase($actor)
+            ->select('COUNT(s.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+        if (0 === $total || $limit < 1) {
+            return new HomeworkTeacherPendingEvaluations($total, []);
+        }
+
+        /** @var list<array{submissionId: Uuid|string, submittedAt: mixed, title: string, classroomName: string, firstName: string, lastName: string}> $rows */
+        $rows = $this->pendingBase($actor)
+            ->select(
+                's.id AS submissionId',
+                's.submittedAt AS submittedAt',
+                'a.title AS title',
+                'c.name AS classroomName',
+                'u.firstName AS firstName',
+                'u.lastName AS lastName',
+            )
+            ->orderBy('s.submittedAt', 'DESC')
+            ->addOrderBy('s.id', 'DESC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getArrayResult();
+
+        $out = [];
+        foreach ($rows as $row) {
+            $submittedAt = $row['submittedAt'] instanceof \DateTimeInterface
+                ? $row['submittedAt']
+                : new \DateTimeImmutable((string) $row['submittedAt'], new \DateTimeZone('UTC'));
+            $out[] = new HomeworkTeacherPendingEvaluation(
+                submissionId: self::uuidString($row['submissionId']),
+                studentDisplayName: trim($row['firstName'].' '.$row['lastName']),
+                classroomName: $row['classroomName'],
+                title: $row['title'],
+                submittedAtLocal: UtcInstant::formatForUser($submittedAt, 'Europe/Istanbul', 'd.m.Y H:i'),
+            );
+        }
+
+        return new HomeworkTeacherPendingEvaluations($total, $out);
+    }
+
     public function submittedDetail(User $actor, Uuid $submissionId): ?HomeworkTeacherSubmissionDetail
     {
         /** @var HomeworkSubmission|null $submission */
@@ -211,6 +271,47 @@ final class HomeworkTeacherSubmissionQuery
             hasPdfAttachment: null !== $attachment,
             pdfDisplayName: $attachment?->getDisplayName(),
         );
+    }
+
+    private function pendingBase(User $actor): QueryBuilder
+    {
+        $teaches = $this->entityManager->createQueryBuilder()
+            ->select('ta.id')
+            ->from(ClassroomTeacherAssignment::class, 'ta')
+            ->innerJoin('ta.teacherMembership', 'tm')
+            ->andWhere('ta.classroom = c')
+            ->andWhere('ta.status = :teacherAssignmentStatus')
+            ->andWhere('tm.user = :actor')
+            ->andWhere('tm.institution = i')
+            ->andWhere('tm.status = :membershipStatus')
+            ->andWhere('tm.role = :teacherRole')
+            ->getDQL();
+        $qb = $this->entityManager->createQueryBuilder()
+            ->from(HomeworkSubmission::class, 's')
+            ->innerJoin('s.assignment', 'a')
+            ->innerJoin('a.definition', 'd')
+            ->innerJoin('a.classroom', 'c')
+            ->innerJoin('c.institution', 'i')
+            ->innerJoin('c.academicYear', 'y')
+            ->innerJoin('s.studentUser', 'u');
+
+        return $qb
+            ->andWhere('s.status = :submitted')
+            ->andWhere('s.currentEvaluation IS NULL')
+            ->andWhere('a.assignedByUser = :actor')
+            ->andWhere('d.createdByUser = :actor')
+            ->andWhere('i.status = :institutionStatus')
+            ->andWhere('c.status = :classroomStatus')
+            ->andWhere('y.status = :yearStatus')
+            ->andWhere($qb->expr()->exists($teaches))
+            ->setParameter('submitted', HomeworkSubmissionStatus::Submitted)
+            ->setParameter('actor', $actor->getId(), 'uuid')
+            ->setParameter('institutionStatus', InstitutionStatus::Active)
+            ->setParameter('classroomStatus', ClassroomStatus::Active)
+            ->setParameter('yearStatus', AcademicYearStatus::Active)
+            ->setParameter('teacherAssignmentStatus', TeacherAssignmentStatus::Active)
+            ->setParameter('membershipStatus', InstitutionMembershipStatus::Active)
+            ->setParameter('teacherRole', InstitutionMembershipRole::Teacher);
     }
 
     private function actorSeesAssignment(User $actor, HomeworkAssignment $assignment): bool

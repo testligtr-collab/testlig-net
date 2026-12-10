@@ -22,6 +22,29 @@
         {% endfor %}
     </section>
 {% endif %}
+<section aria-labelledby="institution-todo-title" data-section="todo">
+    <h2 id="institution-todo-title">Yapılacaklar</h2>
+    {% if todo.isEmpty %}
+        <p class="muted">Bekleyen kurulum işi yok.</p>
+    {% else %}
+        <ul class="pnl-list">
+            {% if todo.classroomsWithoutTeacher > 0 %}
+                {% include 'panel/_list_row.html.twig' with {
+                    title: todo.classroomsWithoutTeacher ~ ' sınıfta öğretmen yok',
+                    href: path('app_institution_classrooms'),
+                    meta: 'Aktif öğretmen ataması olmayan aktif sınıflar.',
+                } only %}
+            {% endif %}
+            {% if todo.pendingTeacherInvites > 0 %}
+                {% include 'panel/_list_row.html.twig' with {
+                    title: todo.pendingTeacherInvites ~ ' öğretmen daveti bekliyor',
+                    href: path('app_institution_teachers'),
+                    meta: 'Kabul edilmemiş, süresi dolmamış davetler.',
+                } only %}
+            {% endif %}
+        </ul>
+    {% endif %}
+</section>
 <section aria-labelledby="institution-summary-title">
     <h2 id="institution-summary-title">Özet</h2>
     <div class="pnl-stat-grid">
