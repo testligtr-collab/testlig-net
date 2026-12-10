@@ -5,15 +5,8 @@
             <h2 id="levels-title" class="hp-section__title">Her seviyede yeni bir keşif.</h2>
             <p class="hp-section__lead hp-section__lead--center">İlk adımlardan büyük hedeflere, öğrenme yolculuğunu seç.</p>
         </header>
-        {% set soonLevels = [] %}
-        {% set readyLevels = [] %}
-        {% for card in view.levelCards %}
-            {% if card.actionHref %}
-                {% set readyLevels = readyLevels|merge([card]) %}
-            {% else %}
-                {% set soonLevels = soonLevels|merge([card]) %}
-            {% endif %}
-        {% endfor %}
+        {% set readyLevels = view.levelCards|filter(card => card.actionHref) %}
+        {% set soonLevels = view.levelCards|filter(card => not card.actionHref) %}
         {% if readyLevels is not empty %}
             <div class="hp-level-grid">
                 {% for card in readyLevels %}

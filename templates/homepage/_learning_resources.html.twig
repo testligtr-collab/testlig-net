@@ -5,15 +5,8 @@
             <h2 id="showcase-title" class="hp-section__title">Öğrenmenin pek çok yolu var.</h2>
             <p class="hp-section__lead hp-section__lead--center">İzle, uygula, sor ve oyna. Sana uygun öğrenme yolunu keşfet.</p>
         </header>
-        {% set soonShowcase = [] %}
-        {% set readyShowcase = [] %}
-        {% for card in view.showcaseCards %}
-            {% if card.actionHref|default(null) %}
-                {% set readyShowcase = readyShowcase|merge([card]) %}
-            {% else %}
-                {% set soonShowcase = soonShowcase|merge([card]) %}
-            {% endif %}
-        {% endfor %}
+        {% set readyShowcase = view.showcaseCards|filter(card => card.actionHref|default(null)) %}
+        {% set soonShowcase = view.showcaseCards|filter(card => not (card.actionHref|default(null))) %}
         {% if readyShowcase is not empty %}
             <div class="hp-resource-grid">
                 {% for card in readyShowcase %}
