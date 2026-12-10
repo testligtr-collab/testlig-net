@@ -1,8 +1,9 @@
 import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
-    static targets = ['toggle'];
+    static targets = ['toggle', 'menuButton', 'sidebar'];
     static classes = ['collapsed'];
+    static values = { railQuery: String };
 
     connect() {
         this.onKeydown = (event) => {
@@ -10,12 +11,20 @@ export default class extends Controller {
                 this.closeMenu();
             }
         };
+        this.onResize = () => {
+            if (this.hasRailQueryValue && this.railQueryValue !== '' && !window.matchMedia(this.railQueryValue).matches) {
+                this.element.classList.remove('is-nav-open');
+                this.setMenuExpanded(false);
+            }
+        };
         document.addEventListener('keydown', this.onKeydown);
+        window.addEventListener('resize', this.onResize);
         this.placeNav();
     }
 
     disconnect() {
         document.removeEventListener('keydown', this.onKeydown);
+        window.removeEventListener('resize', this.onResize);
     }
 
     toggle() {
@@ -30,7 +39,7 @@ export default class extends Controller {
         const open = this.element.classList.toggle('is-nav-open');
         this.setMenuExpanded(open);
         if (open) {
-            const first = this.element.querySelector('.panel-sidebar a');
+            const first = this.sidebar()?.querySelector('a');
             if (first instanceof HTMLElement) {
                 first.focus({ preventScroll: true });
             }
@@ -43,15 +52,15 @@ export default class extends Controller {
             return;
         }
         this.element.classList.remove('is-nav-open');
-        const trigger = this.element.querySelector('.admin-menu-btn');
         this.setMenuExpanded(false);
+        const trigger = this.menuTrigger();
         if (trigger instanceof HTMLElement) {
             trigger.focus();
         }
     }
 
     placeNav() {
-        const nav = this.element.querySelector('.panel-sidebar__nav');
+        const nav = this.element.querySelector('.panel-sidebar__nav, .pnl-sidebar__nav');
         if (!(nav instanceof HTMLElement)) {
             return;
         }
@@ -70,9 +79,17 @@ export default class extends Controller {
     }
 
     setMenuExpanded(open) {
-        const trigger = this.element.querySelector('.admin-menu-btn');
+        const trigger = this.menuTrigger();
         if (trigger instanceof HTMLElement) {
             trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
+    }
+
+    menuTrigger() {
+        return this.hasMenuButtonTarget ? this.menuButtonTarget : this.element.querySelector('.admin-menu-btn');
+    }
+
+    sidebar() {
+        return this.hasSidebarTarget ? this.sidebarTarget : this.element.querySelector('.panel-sidebar');
     }
 }

@@ -1,0 +1,10 @@
+{#
+  Status badge. state: done|due_soon|late|draft|neutral (unknown → neutral).
+  Default labels: Tamamlandı, Süresi yaklaşıyor, Gecikti, Taslak.
+#}
+{% set labels = {done: 'Tamamlandı', due_soon: 'Süresi yaklaşıyor', late: 'Gecikti', draft: 'Taslak', neutral: ''} %}
+{% set badge_state = state|default('neutral') %}
+{% if badge_state not in labels|keys %}
+    {% set badge_state = 'neutral' %}
+{% endif %}
+<span class="pnl-badge pnl-badge--{{ badge_state|replace({'_': '-'}) }}">{{ label|default(labels[badge_state]) }}</span>

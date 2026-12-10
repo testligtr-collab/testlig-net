@@ -1,9 +1,8 @@
 import { Controller } from '@hotwired/stimulus';
 
-const DESKTOP_MQ = '(min-width: 1024px)';
-
 export default class extends Controller {
     static targets = ['button', 'drawer'];
+    static values = { desktopQuery: { type: String, default: '(min-width: 1024px)' } };
 
     connect() {
         this.onKeydown = this.onKeydown.bind(this);
@@ -54,7 +53,7 @@ export default class extends Controller {
     }
 
     onResize() {
-        if (window.matchMedia(DESKTOP_MQ).matches && this.isOpen()) {
+        if (window.matchMedia(this.desktopQueryValue).matches && this.isOpen()) {
             this.close({ restoreFocus: false });
         }
     }

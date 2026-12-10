@@ -1,0 +1,27 @@
+{#
+  Panel page header.
+  Required: title (h1 text)
+  Optional: eyebrow, description, heading_class, primary_href, primary_label,
+            primary_create (true → orange create button), secondary_actions (list of {href, label})
+#}
+<header class="pnl-page-header">
+    <div class="pnl-page-header__text">
+        {% if eyebrow|default('') != '' %}
+            <p class="pnl-page-header__eyebrow">{{ eyebrow }}</p>
+        {% endif %}
+        <h1 class="pnl-page-header__title{{ heading_class|default('') != '' ? ' ' ~ heading_class : '' }}">{{ title }}</h1>
+        {% if description|default('') != '' %}
+            <p class="pnl-page-header__lead">{{ description }}</p>
+        {% endif %}
+    </div>
+    {% if primary_href|default('') != '' or secondary_actions|default([]) is not empty %}
+        <div class="pnl-page-header__actions">
+            {% for action in secondary_actions|default([]) %}
+                <a class="btn btn--ghost" href="{{ action.href }}">{{ action.label }}</a>
+            {% endfor %}
+            {% if primary_href|default('') != '' %}
+                <a class="btn {{ primary_create|default(false) ? 'btn--create' : 'btn--primary' }}" href="{{ primary_href }}">{{ primary_label }}</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</header>
