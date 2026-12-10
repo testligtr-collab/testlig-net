@@ -41,7 +41,7 @@ use Symfony\Component\Uid\Uuid;
  * Evaluation never grants a resubmit.
  */
 #[Route('/ogretmen/odevler')]
-#[IsGranted('ROLE_USER')]
+#[IsGranted(HomeworkDefinitionPermission::PANEL)]
 final class TeacherHomeworkController extends AbstractController
 {
     private const CSRF_DRAFT = 'teacher_homework_draft';

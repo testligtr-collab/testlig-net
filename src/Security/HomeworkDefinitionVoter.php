@@ -10,30 +10,37 @@ use App\Entity\User;
 use App\Enum\AcademicYearStatus;
 use App\Enum\HomeworkDefinitionStatus;
 use App\Enum\InstitutionMembershipRole;
+use App\Enum\InstitutionMembershipStatus;
+use App\Enum\InstitutionStatus;
+use App\Enum\UserRole;
 use App\Security\Authorization\MembershipAuthorizationSnapshot;
 use App\Security\Authorization\TeacherAssignmentAuthorizationSnapshot;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
+use Symfony\Component\Security\Core\Role\RoleHierarchyInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**
  * Teacher draft homework authorization. Fails closed.
  *
- * - No SuperAdmin / Admin override: global roles never grant homework access.
- * - Requires an active, verified user, an active institution, an active teacher membership
- *   and a CURRENT active ClassroomTeacherAssignment on the homework classroom.
+ * - No SuperAdmin / Admin override: global roles never grant homework object access.
+ * - PANEL (subject-less): active teacher membership or reachable ROLE_TEACHER (expert/head).
+ *   Institution-only teachers do not hold ROLE_TEACHER; membership is the real gate.
+ * - Object actions require an active institution, teacher membership and a CURRENT active
+ *   ClassroomTeacherAssignment on the homework classroom.
  * - Ended assignment denies, including viewing history.
  * - Another teacher (including a co-teacher on the same classroom) is denied: ownership is
  *   created_by_user_id.
  *
- * @extends Voter<string, HomeworkDefinition|Classroom>
+ * @extends Voter<string, HomeworkDefinition|Classroom|null>
  */
 final class HomeworkDefinitionVoter extends Voter
 {
     public function __construct(
         private readonly RequestScopedInstitutionAuthLookup $authLookup,
         private readonly Connection $connection,
+        private readonly RoleHierarchyInterface $roleHierarchy,
     ) {
     }
 
@@ -41,6 +48,10 @@ final class HomeworkDefinitionVoter extends Voter
     {
         if (!\in_array($attribute, HomeworkDefinitionPermission::all(), true)) {
             return false;
+        }
+
+        if (HomeworkDefinitionPermission::PANEL === $attribute) {
+            return null === $subject;
         }
 
         return HomeworkDefinitionPermission::CREATE === $attribute
@@ -57,6 +68,10 @@ final class HomeworkDefinitionVoter extends Voter
         $user = $this->authLookup->getUserSnapshot($tokenUser->getId());
         if (null === $user || !$user->isActiveAndVerified()) {
             return false;
+        }
+
+        if (HomeworkDefinitionPermission::PANEL === $attribute) {
+            return $this->hasTeacherPanelAccess($tokenUser);
         }
 
         if ($subject instanceof HomeworkDefinition && HomeworkDefinitionPermission::CREATE !== $attribute) {
@@ -82,6 +97,33 @@ final class HomeworkDefinitionVoter extends Voter
         }
 
         return false;
+    }
+
+    private function hasTeacherPanelAccess(User $user): bool
+    {
+        $reachable = $this->roleHierarchy->getReachableRoleNames($user->getRoles());
+        if (\in_array(UserRole::Teacher->value, $reachable, true)) {
+            return true;
+        }
+
+        $found = $this->connection->fetchOne(
+            'SELECT 1
+             FROM institution_memberships m
+             INNER JOIN institutions i ON i.id = m.institution_id
+             WHERE m.user_id = :userId
+               AND m.role = :role
+               AND m.status = :membershipStatus
+               AND i.status = :institutionStatus
+             LIMIT 1',
+            [
+                'userId' => $user->getId()->toBinary(),
+                'role' => InstitutionMembershipRole::Teacher->value,
+                'membershipStatus' => InstitutionMembershipStatus::Active->value,
+                'institutionStatus' => InstitutionStatus::Active->value,
+            ],
+        );
+
+        return false !== $found && null !== $found;
     }
 
     private function teachesClassroom(Uuid $userId, Uuid $classroomId, bool $openScope, ?Uuid $membershipId): bool

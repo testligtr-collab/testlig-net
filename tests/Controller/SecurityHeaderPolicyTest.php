@@ -45,6 +45,22 @@ final class SecurityHeaderPolicyTest extends WebTestCase
         }
     }
 
+    public function testPanelPrefixesAreNoStoreAndPublicCatalogIsNot(): void
+    {
+        $client = static::createClient();
+        foreach (['/yonetim', '/kurum', '/calisma-alani', '/ogretmen', '/veli', '/ogrenci'] as $path) {
+            $client->request('GET', $path);
+            self::assertStringContainsString('no-store', (string) $client->getResponse()->headers->get('Cache-Control'), $path);
+            self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
+        }
+
+        // Public homepage keeps SEO cache policy (same contract as testHomepageIsIndexableAndUsesEnforcingCsp).
+        $client->request('GET', '/');
+        self::assertResponseIsSuccessful();
+        self::assertStringNotContainsString('no-store', (string) $client->getResponse()->headers->get('Cache-Control'));
+        self::assertNull($client->getResponse()->headers->get('X-Robots-Tag'));
+    }
+
     public function testHealthAndMissingPageStayInTheirLane(): void
     {
         $client = static::createClient();
