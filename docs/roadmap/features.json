@@ -17,7 +17,9 @@
         "src/Controller/RegistrationController.php",
         "2026-12-10: Kayıt POST IP rate-limit (registration_ip 5/15dk; test ortamı fixed 5/15dk). Aşımda 429 + form yeniden; hesap oluşmaz. Test: RegistrationControllerTest::testIpRateLimitBlocksFurtherRegistrationWithoutCreatingAccount. Production kabulü değildir."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/263"
+      ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
     },
@@ -982,7 +984,8 @@
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/245",
         "https://github.com/testligtr-collab/testlig-net/pull/247",
-        "https://github.com/testligtr-collab/testlig-net/pull/248"
+        "https://github.com/testligtr-collab/testlig-net/pull/248",
+        "https://github.com/testligtr-collab/testlig-net/pull/263"
       ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
@@ -1256,7 +1259,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/242",
         "https://github.com/testligtr-collab/testlig-net/pull/243",
         "https://github.com/testligtr-collab/testlig-net/pull/244",
-        "https://github.com/testligtr-collab/testlig-net/pull/220"
+        "https://github.com/testligtr-collab/testlig-net/pull/220",
+        "https://github.com/testligtr-collab/testlig-net/pull/263"
       ],
       "acceptance": "Durum partial: öğretmen taslak + atama + öğrenci metin teslimi + öğretmen değerlendirme + kapalı-kapılı öğrenci PDF ek + öğretmen private PDF indirme kodda. Süper Yönetici salt okunur ödev özeti (PR #220) atanmış ödevleri kurum/sınıf/teslim sayısıyla listeler; yazma, öğrenci kimliği ve teslim gövdesi açılmaz. 2026-11-22 canlı metin zinciri Gate1–4 doğrulandı. Production upload kapalı (HOMEWORK_PDF_UPLOAD_ENABLED=0, HOMEWORK_PDF_SCAN_READY=0; RuntimeHomeworkPdfScanReadiness varsayılan kapalı); kalıcı PDF deposu release dışı paylaşımlı dizine çözülür (kod; canlı taşıma ve canlı readiness kanıtı yok); public URL yok; mevcut ek sessizce değişmez. Açmadan önce: canlıda clamd@scan.service + nPING/nVERSION, lsphp83 virusgroup/SELinux, scan.conf/php.ini/OLS boyut sınırları, .env.local paylaşımlı depo ve ClamAV değerleri, kota/saklama/orphan politikası ve canlı kalıcılık kanıtı (PR #242 yalnız salt okunur envanter komutu ve politika önerisi; kota sayısı, saklama süresi ve yetim silme kararı bekliyor, canlı envanter ayrı onay). Bildirim, veli, yeniden/geç teslim, canlı PDF upload/indirme kabulü açık. CI/preview production kabulü değildir. M18-local-pdf depends_on korunur. active_feature_ids=[X01-homework] korunur. PR #243 yalnız elle başlatılan salt okunur canlı envanter + hazırlık ölçüm kanalını hazırlar (taslak; CI kanıtı production kabulü değildir); canlı envanter henüz çalıştırılmadı, ilk dispatch expected_sha = canlı REVISION ile ayrı onaylı kapsamda yapılır. İlk canlı envanter denemesi (run 46178800822) görünürlük hatasıyla sonuçsuz kaldı; PR #244 yalnız raporlama/temizlik görünürlüğünü düzeltir (taslak; CI kanıtı production kabulü değildir) ve canlı envanter sonucu henüz yoktur.",
       "scope_decision": null
@@ -1349,7 +1353,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/234",
         "https://github.com/testligtr-collab/testlig-net/pull/235",
         "https://github.com/testligtr-collab/testlig-net/pull/239",
-        "https://github.com/testligtr-collab/testlig-net/pull/241"
+        "https://github.com/testligtr-collab/testlig-net/pull/241",
+        "https://github.com/testligtr-collab/testlig-net/pull/263"
       ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet. symfony/http-foundation, Symfony 7.4.24 hattı ve twig/twig güvenlik kilitleri ile Deploy VDS runner çıkış IP tanı adımı backup, restore, gözlemleme veya erişilebilirlik kabulü değildir. Partial durum sürer.",
       "scope_decision": null
