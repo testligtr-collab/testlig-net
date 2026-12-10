@@ -42,6 +42,9 @@ final class NotificationControllerTest extends WebTestCase
             '_token' => $token,
         ]);
         self::assertResponseRedirects('/bildirimler', 303);
+        $ownerClient->followRedirect();
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-testid="notification-flash"]');
 
         $users = static::getContainer()->get(UserRepository::class);
         self::assertInstanceOf(UserRepository::class, $users);

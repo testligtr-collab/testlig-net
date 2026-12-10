@@ -1,3 +1,4 @@
+{% set flash_testids = { success: 'notification-flash' } %}
 {% extends is_granted('ROLE_STUDENT')
     ? 'student/layout.html.twig'
     : (is_granted('ROLE_PARENT')

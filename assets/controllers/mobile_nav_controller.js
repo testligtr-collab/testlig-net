@@ -1,8 +1,12 @@
 import { Controller } from '@hotwired/stimulus';
 
+/* Public header closes the drawer at ≥1024px. Panel shells override via
+   data-mobile-nav-desktop-query-value to match panels.css (<768 bottom tabs). */
+const DESKTOP_MQ = '(min-width: 1024px)';
+
 export default class extends Controller {
     static targets = ['button', 'drawer'];
-    static values = { desktopQuery: { type: String, default: '(min-width: 1024px)' } };
+    static values = { desktopQuery: { type: String, default: DESKTOP_MQ } };
 
     connect() {
         this.onKeydown = this.onKeydown.bind(this);

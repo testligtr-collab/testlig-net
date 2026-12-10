@@ -1,3 +1,4 @@
+{% set flash_testids = { success: 'support-flash' } %}
 {% extends is_granted('ROLE_STUDENT')
     ? 'student/layout.html.twig'
     : (is_granted('ROLE_PARENT')
@@ -10,36 +11,25 @@
 
 {% block student_content %}
     <section class="page page--wide support-page" data-testid="support-page">
-        {% for message in app.flashes('success') %}
-            <div class="flash flash-success" role="status" tabindex="-1" data-testid="support-flash">{{ message }}</div>
-        {% endfor %}
         {{ block('support_content') }}
     </section>
 {% endblock %}
 
 {% block parent_content %}
     <section class="page page--wide support-page" data-testid="support-page">
-        {% for message in app.flashes('success') %}
-            <div class="flash flash-success" role="status" tabindex="-1" data-testid="support-flash">{{ message }}</div>
-        {% endfor %}
         {{ block('support_content') }}
     </section>
 {% endblock %}
 
 {% block teacher_content %}
     <section class="page page--wide support-page" data-testid="support-page">
-        {% for message in app.flashes('success') %}
-            <div class="flash flash-success" role="status" tabindex="-1" data-testid="support-flash">{{ message }}</div>
-        {% endfor %}
         {{ block('support_content') }}
     </section>
 {% endblock %}
 
 {% block support_frame %}
     <section class="page page--wide support-page" data-testid="support-page">
-        {% for message in app.flashes('success') %}
-            <div class="flash flash-success" role="status" tabindex="-1" data-testid="support-flash">{{ message }}</div>
-        {% endfor %}
+        {% include 'panel/_flashes.html.twig' with { flash_testids: flash_testids } only %}
         {{ block('support_content') }}
     </section>
 {% endblock %}

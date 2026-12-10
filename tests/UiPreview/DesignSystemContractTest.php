@@ -61,7 +61,8 @@ final class DesignSystemContractTest extends TestCase
         self::assertStringContainsString('restoreFocus', $js);
         self::assertStringContainsString('closeOnNavigate', $js);
         self::assertStringContainsString("const DESKTOP_MQ = '(min-width: 1024px)'", $js);
-        self::assertStringContainsString('matchMedia(DESKTOP_MQ)', $js);
+        self::assertStringContainsString('desktopQueryValue', $js);
+        self::assertStringContainsString('matchMedia(this.desktopQueryValue)', $js);
         self::assertStringContainsString('buttonTarget.focus()', $js);
     }
 

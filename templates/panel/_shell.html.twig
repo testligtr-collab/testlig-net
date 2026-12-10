@@ -38,11 +38,7 @@
         <button type="button" class="pnl-backdrop" data-action="panel-shell#closeMenu" tabindex="-1"><span class="sr-only">Menüyü kapat</span></button>
 
         <div class="pnl-content">
-            {% for label, messages in app.flashes %}
-                {% for message in messages %}
-                    <div class="pnl-flash flash flash-{{ label }}" role="status">{{ message }}</div>
-                {% endfor %}
-            {% endfor %}
+            {% include 'panel/_flashes.html.twig' with { flash_testids: flash_testids|default({}) } only %}
             {% block panel_content %}{% endblock %}
         </div>
 
