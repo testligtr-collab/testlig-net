@@ -222,12 +222,16 @@ final class TeacherHomeworkHttpTest extends WebTestCase
             self::assertContains($client->getResponse()->getStatusCode(), [403, 404]);
         }
 
-        // Super admin, admin and institution owner lack teacher membership / ROLE_TEACHER → 403 at the panel gate.
+        // List/create: panel gate → 403. Object routes: opaque 404 (no existence oracle).
         foreach (['hwh-foreign-sa@example.com', 'hwh-foreign-admin@example.com', 'hwh-foreign-owner@example.com'] as $email) {
             $client = $this->clientFor($email);
-            foreach (['/ogretmen/odevler', '/ogretmen/odevler/'.$id, '/ogretmen/odevler/'.$id.'/duzenle', '/ogretmen/odevler/yeni'] as $path) {
+            foreach (['/ogretmen/odevler', '/ogretmen/odevler/yeni'] as $path) {
                 $client->request('GET', $path);
                 self::assertResponseStatusCodeSame(403, $email.' '.$path);
+            }
+            foreach (['/ogretmen/odevler/'.$id, '/ogretmen/odevler/'.$id.'/duzenle'] as $path) {
+                $client->request('GET', $path);
+                self::assertResponseStatusCodeSame(404, $email.' '.$path);
             }
         }
 
@@ -517,9 +521,9 @@ final class TeacherHomeworkHttpTest extends WebTestCase
         foreach ([
             'hwh-asgdeny2-teacher@example.com' => 404,
             'hwh-asgdeny-co@example.com' => 404,
-            'hwh-asgdeny-sa@example.com' => 403,
-            'hwh-asgdeny-admin@example.com' => 403,
-            'hwh-asgdeny-owner@example.com' => 403,
+            'hwh-asgdeny-sa@example.com' => 404,
+            'hwh-asgdeny-admin@example.com' => 404,
+            'hwh-asgdeny-owner@example.com' => 404,
         ] as $email => $expectedGet) {
             $client = $this->clientFor($email);
             $client->request('GET', $detail, ['ata' => '1']);

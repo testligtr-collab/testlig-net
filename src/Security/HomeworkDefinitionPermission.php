@@ -7,7 +7,7 @@ namespace App\Security;
 /**
  * Draft homework authorization attributes for HomeworkDefinitionVoter.
  * VIEW/EDIT/ASSIGN target a HomeworkDefinition; CREATE targets the Classroom.
- * PANEL is subject-less class-gate access for /ogretmen/odevler (membership or ROLE_TEACHER).
+ * PANEL is subject-less access for list/create only (membership or ROLE_TEACHER); object routes stay opaque 404.
  */
 final class HomeworkDefinitionPermission
 {
