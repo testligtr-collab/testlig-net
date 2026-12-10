@@ -8,7 +8,10 @@ use App\Dto\WorkspaceDashboardAction;
 use App\Dto\WorkspaceDashboardCard;
 use App\Dto\WorkspaceDashboardItem;
 use App\Dto\WorkspaceDashboardView;
+use App\Dto\WorkspaceFlowColumn;
+use App\Dto\WorkspaceTab;
 use App\Entity\CurriculumLearningOutcome;
+use App\Entity\LearningContent;
 use App\Entity\Subject;
 use App\Entity\User;
 use App\Enum\GradeLevel;
@@ -30,6 +33,9 @@ use App\Tests\Support\LearningContentDbCleanup;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Clock\Clock;
+use Symfony\Component\Clock\MockClock;
+use Symfony\Component\Clock\NativeClock;
 
 final class WorkspaceDashboardControllerTest extends WebTestCase
 {
@@ -161,9 +167,118 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertStringNotContainsString('Yayımla', (string) $client->getResponse()->getContent());
     }
 
+    public function testFlowColumnsFlagLongReviewAndCountOnlyThisWeeksPublications(): void
+    {
+        [$subjectId, $outcomeId] = $this->seedCurriculum('wsflow'.bin2hex(random_bytes(3)));
+        $teacher = $this->createPrivileged('ws-flow-teacher@example.com', UserRole::Teacher);
+        $other = $this->createPrivileged('ws-flow-other@example.com', UserRole::Teacher);
+        $this->createPrivileged('ws-flow-mod@example.com', UserRole::Moderator);
+        $admin = $this->createPrivileged('ws-flow-admin@example.com', UserRole::Admin);
+        $this->draft($teacher, $subjectId, $outcomeId, 'ws_flow_review', 'Bekleyen inceleme');
+        $this->draft($teacher, $subjectId, $outcomeId, 'ws_flow_fresh', 'Taze inceleme');
+        $this->draft($teacher, $subjectId, $outcomeId, 'ws_flow_pub', 'Yeni yayin');
+        $this->draft($teacher, $subjectId, $outcomeId, 'ws_flow_old', 'Eski yayin');
+        $this->draft($other, $subjectId, $outcomeId, 'ws_flow_foreign', 'Baskasinin yayini');
+        $this->advance('ws_flow_review', $teacher, null);
+        $this->advance('ws_flow_fresh', $teacher, null);
+        $this->advance('ws_flow_pub', $teacher, $admin);
+        $this->advance('ws_flow_foreign', $other, $admin);
+        Clock::set(new MockClock(new \DateTimeImmutable('2026-01-01 00:00:00', new \DateTimeZone('UTC'))));
+        try {
+            $this->advance('ws_flow_old', $teacher, $admin);
+        } finally {
+            Clock::set(new NativeClock());
+        }
+        self::bootKernel();
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->getConnection()->executeStatement("UPDATE learning_contents SET updated_at = '2026-01-01 00:00:00' WHERE code = 'ws_flow_review'");
+        self::ensureKernelShutdown();
+
+        $client = $this->newClient();
+        $this->login($client, 'ws-flow-teacher@example.com');
+        $crawler = $client->request('GET', '/calisma-alani');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextSame('[data-metric="published_week"] .workspace-metric__value', '1');
+        self::assertSelectorTextSame('[data-flow="draft"] [data-flow-count]', '0');
+        self::assertSelectorTextSame('[data-flow="in_review"] [data-flow-count]', '2');
+        self::assertSelectorTextSame('[data-flow="published"] [data-flow-count]', '2');
+        $review = $crawler->filter('[data-flow="in_review"] li');
+        self::assertCount(2, $review);
+        self::assertStringContainsString('Bekleyen inceleme', $review->eq(0)->text());
+        self::assertCount(1, $review->eq(0)->filter('[data-waiting-long]'));
+        self::assertStringContainsString('Taze inceleme', $review->eq(1)->text());
+        self::assertCount(0, $review->eq(1)->filter('[data-waiting-long]'));
+        self::assertStringNotContainsString('Baskasinin yayini', (string) $client->getResponse()->getContent());
+
+        $client = $this->newClient();
+        $this->login($client, 'ws-flow-mod@example.com');
+        $crawler = $client->request('GET', '/calisma-alani?gorunum=inceleme');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('#review-queue[data-flow="in_review"]');
+        self::assertSelectorNotExists('[data-flow="draft"]');
+        self::assertSelectorNotExists('[data-flow="published"]');
+        self::assertSelectorNotExists('[data-metric="drafts"]');
+        self::assertSelectorExists('[data-metric="review"]');
+        self::assertCount(1, $crawler->filter('#review-queue [data-waiting-long]'));
+        self::assertStringContainsString('Bekleyen inceleme', $crawler->filter('#review-queue')->text());
+    }
+
+    public function testViewTabsAreServerSideAndOnlyAuthorizedOnesExist(): void
+    {
+        $this->createPrivileged('ws-tab-mod@example.com', UserRole::Moderator);
+        $client = $this->newClient();
+        $this->login($client, 'ws-tab-mod@example.com');
+        $client->request('GET', '/calisma-alani');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('.ws-tabs a[data-view="hepsi"][aria-current="page"][href="/calisma-alani"]');
+        self::assertSelectorExists('.ws-tabs a[data-view="inceleme"][href="/calisma-alani?gorunum=inceleme"]');
+        self::assertSelectorNotExists('.ws-tabs a[data-view="soru-cevap"]');
+        self::assertSelectorNotExists('.ws-tabs a[data-view="uretim"]');
+        $client->request('GET', '/calisma-alani?gorunum=inceleme');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('.ws-tabs a[data-view="inceleme"][aria-current="page"]');
+        foreach (['soru-cevap', 'uretim', 'Hepsi', 'x'] as $view) {
+            $client->request('GET', '/calisma-alani?gorunum='.$view);
+            self::assertResponseStatusCodeSame(404, 'moderator view '.$view);
+        }
+
+        $this->createPrivileged('ws-tab-expert@example.com', UserRole::ExpertTeacher);
+        $client = $this->newClient();
+        $this->login($client, 'ws-tab-expert@example.com');
+        $client->request('GET', '/calisma-alani');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('.ws-tabs a[data-view="soru-cevap"]');
+        self::assertSelectorExists('.ws-tabs a[data-view="uretim"]');
+        self::assertSelectorExists('[data-section="qna"]');
+        self::assertSelectorTextSame('[data-metric="qna_pending"] .workspace-metric__value', '0');
+        $client->request('GET', '/calisma-alani?gorunum=soru-cevap');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-section="qna"]');
+        self::assertSelectorExists('[data-metric="qna_pending"]');
+        self::assertSelectorNotExists('[data-metric="drafts"]');
+        self::assertSelectorNotExists('[data-flow]');
+        $client->request('GET', '/calisma-alani?gorunum=uretim');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-metric="drafts"]');
+        self::assertSelectorNotExists('[data-metric="qna_pending"]');
+        self::assertSelectorNotExists('[data-section="qna"]');
+
+        $this->createPrivileged('ws-tab-teacher@example.com', UserRole::Teacher);
+        $client = $this->newClient();
+        $this->login($client, 'ws-tab-teacher@example.com');
+        foreach (['inceleme', 'soru-cevap'] as $view) {
+            $client->request('GET', '/calisma-alani?gorunum='.$view);
+            self::assertResponseStatusCodeSame(404, 'teacher view '.$view);
+        }
+        $client->request('GET', '/calisma-alani');
+        self::assertSelectorNotExists('.ws-tabs a[data-view="inceleme"]');
+        self::assertSelectorNotExists('[data-section="qna"]');
+    }
+
     public function testDashboardDtoExposesNoSensitiveFields(): void
     {
-        foreach ([WorkspaceDashboardView::class, WorkspaceDashboardCard::class, WorkspaceDashboardItem::class, WorkspaceDashboardAction::class] as $class) {
+        foreach ([WorkspaceDashboardView::class, WorkspaceDashboardCard::class, WorkspaceDashboardItem::class, WorkspaceDashboardAction::class, WorkspaceFlowColumn::class, WorkspaceTab::class] as $class) {
             $reflection = new \ReflectionClass($class);
             foreach ($reflection->getProperties() as $property) {
                 self::assertDoesNotMatchRegularExpression('/email|uuid|storage|token|json|digest|password/i', $property->getName());
@@ -199,6 +314,30 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
             [['learningOutcome' => $outcome, 'isPrimary' => true]],
             'seed',
         );
+        self::ensureKernelShutdown();
+    }
+
+    /**
+     * Author submits for review; a different account publishes when given.
+     */
+    private function advance(string $code, User $author, ?User $publisher): void
+    {
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        /** @var LearningContentManager $manager */
+        $manager = static::getContainer()->get(LearningContentManager::class);
+        $content = $em->getRepository(LearningContent::class)->findOneBy(['code' => $code]);
+        $authorUser = $em->find(User::class, $author->getId());
+        self::assertInstanceOf(LearningContent::class, $content);
+        self::assertInstanceOf(User::class, $authorUser);
+        $manager->submitForReview($content, $authorUser, 'seed');
+        if (null !== $publisher) {
+            $publisherUser = $em->find(User::class, $publisher->getId());
+            self::assertInstanceOf(User::class, $publisherUser);
+            $manager->publish($content, $publisherUser, 'seed');
+        }
         self::ensureKernelShutdown();
     }
 

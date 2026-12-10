@@ -41,7 +41,7 @@ final class QnaExpertQuery
      *     answered_count: int
      * }
      */
-    public function listForExpert(User $actor, string $statusFilter = 'pending'): array
+    public function listForExpert(User $actor, string $statusFilter = 'pending', ?int $limit = null): array
     {
         $scope = $this->scopeResolver->resolve($actor);
         if (!$scope->hasAuthorizedSubjects()) {
@@ -107,6 +107,9 @@ final class QnaExpertQuery
             ->orderBy('q.createdAt', 'DESC')
             ->addOrderBy('q.id', 'DESC');
         $this->applySubjectScope($listQb, $subjectIds);
+        if (null !== $limit) {
+            $listQb->setMaxResults(max(1, $limit));
+        }
 
         /** @var list<QnaQuestion> $rows */
         $rows = $listQb->getQuery()->setHint(Query::HINT_REFRESH, true)->getResult();

@@ -427,6 +427,12 @@ final class QnaManagerTest extends KernelTestCase
         $aPending = $expertQuery->listForExpert($expertSubjectA, 'pending');
         self::assertSame(2, $aPending['pending_count']);
         self::assertCount(2, $aPending['rows']);
+        // Workspace home asks for a capped list: rows shrink, the scoped total does not.
+        $aCapped = $expertQuery->listForExpert($expertSubjectA, 'pending', 1);
+        self::assertSame(2, $aCapped['pending_count']);
+        self::assertCount(1, $aCapped['rows']);
+        self::assertSame($aPending['rows'][0]->id, $aCapped['rows'][0]->id);
+        self::assertCount(0, $expertQuery->listForExpert($expertSubjectB, 'pending', 5)['rows']);
 
         $firstAnswerText = 'Birlikleri birler basamaginda, onluklari onlar basamaginda toplayabilirsin.';
         $recorded = $answerManager->recordAnswer($expertSubjectA, $q1->getId(), $firstAnswerText);
