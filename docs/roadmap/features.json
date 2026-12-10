@@ -228,7 +228,8 @@
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/169",
         "https://github.com/testligtr-collab/testlig-net/pull/170",
-        "https://github.com/testligtr-collab/testlig-net/pull/265"
+        "https://github.com/testligtr-collab/testlig-net/pull/265",
+        "https://github.com/testligtr-collab/testlig-net/pull/266"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
@@ -328,7 +329,8 @@
         "2026-12-10 kod (Görev 25): /calisma-alani içerik bloğunun üstüne öğretmen bloğu eklendi. HomeworkTeacherHome dört sorguyla öğrenci sayısı, değerlendirme bekleyen teslim, aktif ödev, sınıf kartları ve en fazla 8 bekleyen teslim satırı verir. Kapsam aktif ve doğrulanmış öğretmenin kendi aktif sınıf ataması, kendi oluşturduğu ve kendi atadığı ödevlerle sınırlıdır. Yabancı öğretmen, ortak öğretmen, kurum sahibi, öğrenci ve bitmiş atama görünmez (tests/Service/HomeworkTeacherHomeTest.php, tests/Controller/PanelHomeHttpTest.php). İçerik rolleri için Bugün kartları (incelemede, yanıt bekleyen soru, bu hafta yayımlanan), en fazla beşer kayıtlı üç sütunlu içerik akışı, 48 saati aşan inceleme rozeti ve sunucu tarafı ?gorunum=hepsi|inceleme|soru-cevap|uretim sekmeleri eklendi. Yetkisiz sekme gösterilmez ve 404 döner; data-metric seçicileri korunur. Migration yok. CI, merge ve production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/265"
+        "https://github.com/testligtr-collab/testlig-net/pull/265",
+        "https://github.com/testligtr-collab/testlig-net/pull/266"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
@@ -398,7 +400,8 @@
         "2026-12-10 kod (Görev 25): /ogrenci devam kartı başlığı Kaldığın yerden devam et oldu. Bekleyen ödevlerin kartı HomeworkStudentQuery satırlarından yalnız kapsam içindeki, süresi geçmemiş, teslim edilmemiş (yok/taslak) ödevleri en fazla 5 satır gösterir. Son test sonucun kartı StudentTestHistoryQuery::latestCompletedFor ile öğrencinin kendi bitmiş denemesini okur. Ders ilerlemesi ve son açılan konu kaynağı olmadığı için eklenmedi (M08-lesson-progress planned). Yabancı ödev görünmez (tests/Controller/PanelHomeHttpTest.php, tests/Service/InstitutionClassroomAssignmentTest.php). CI, merge ve production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/265"
+        "https://github.com/testligtr-collab/testlig-net/pull/265",
+        "https://github.com/testligtr-collab/testlig-net/pull/266"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
@@ -445,7 +448,8 @@
         "2026-12-10 kod (Görev 25): /veli iki ve daha fazla doğrulanmış çocukta Çocuk seçimi düğmeleri gösterir; seçim mevcut opak 20 hex reference değeriyle ?cocuk= üzerinden yapılır, kullanıcı UUID kullanılmaz. Değer yalnız zaten yüklenmiş kendi doğrulanmış çocuklarıyla hash_equals ile eşleşir; yabancı veya geçersiz reference 404 döner (tests/Controller/ParentPanelControllerTest.php). Son testler kartı korunur. Veli ödev/Dikkat kartı X01 kapsamında veli dışarıda olduğu için, haftalık bant ve ders ilerlemesi veri kaynağı olmadığı için eklenmedi (M09-parent-activity partial). CI, merge ve production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/265"
+        "https://github.com/testligtr-collab/testlig-net/pull/265",
+        "https://github.com/testligtr-collab/testlig-net/pull/266"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
