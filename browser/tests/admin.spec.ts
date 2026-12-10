@@ -624,7 +624,22 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
       await saPage.mouse.move(0, 0);
       await shot(saPage, info, 'superadmin', 'medya', viewport.name);
       await openOverviewCards(saPage);
-      await expect(saPage.locator('article.admin-directory-card')).toHaveCount(10);
+      // Overview + Geliştiriliyor are not cards; featured strip then remaining groups (ADMIN_GROUPS minus those two).
+      const expectedCardLabels = [
+        'nav-shortcut-learning',
+        'nav-shortcut-people',
+        'nav-shortcut-campus',
+        'nav-shortcut-site',
+        'nav-shortcut-media',
+        'nav-shortcut-qna',
+        'nav-shortcut-support',
+        'nav-shortcut-commerce',
+        'nav-shortcut-insights',
+      ] as const;
+      const cardLabels = await saPage.locator('article.admin-directory-card').evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('aria-labelledby')),
+      );
+      expect(cardLabels).toEqual([...expectedCardLabels]);
       const pageOverflow = await saPage.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
       expect(pageOverflow).toBe(false);
       const peopleCard = saPage.locator('article[aria-labelledby="nav-shortcut-people"]');
@@ -657,9 +672,9 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
       if (viewport.width === 768 || viewport.width === 390) {
         await peopleCard.scrollIntoViewIfNeeded();
         await shot(saPage, info, 'superadmin', 'kisiler', String(viewport.width));
-        const systemCard = saPage.locator('article[aria-labelledby="nav-shortcut-system"]');
-        await systemCard.scrollIntoViewIfNeeded();
-        await shot(saPage, info, 'superadmin', 'sistem', String(viewport.width));
+        const campusCard = saPage.locator('article[aria-labelledby="nav-shortcut-campus"]');
+        await campusCard.scrollIntoViewIfNeeded();
+        await shot(saPage, info, 'superadmin', 'kampus', String(viewport.width));
         const siteCard = saPage.locator('article[aria-labelledby="nav-shortcut-site"]');
         await siteCard.scrollIntoViewIfNeeded();
         await shot(saPage, info, 'superadmin', 'site', String(viewport.width));
