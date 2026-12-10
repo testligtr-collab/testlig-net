@@ -2,27 +2,27 @@
     <header class="notification-page__head">
         <div>
             <h1>Bildirimler</h1>
-            <p class="muted">Ödev, soru-cevap ve destek hareketlerinin kýsa bildirimleri.</p>
+            <p class="muted">Ödev, soru-cevap ve destek hareketlerinin k?sa bildirimleri.</p>
         </div>
         {% if unread_count > 0 %}
             <form method="post" action="{{ path('app_notifications_mark_all_read') }}">
                 <input type="hidden" name="_token" value="{{ csrf_token(csrf_intent) }}">
                 <input type="hidden" name="durum" value="{{ active_status }}">
                 <input type="hidden" name="page" value="{{ page }}">
-                <button class="btn btn--ghost" type="submit">Tümünü okundu iþaretle</button>
+                <button class="btn btn--ghost" type="submit">Tümünü okundu i?aretle</button>
             </form>
         {% endif %}
     </header>
 
     <nav class="notification-filters" aria-label="Bildirim filtresi">
         <a class="btn {{ active_status == '' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_notifications') }}" {% if active_status == '' %}aria-current="page"{% endif %}>Tümü ({{ all_count }})</a>
-        <a class="btn {{ active_status == 'okunmamis' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_notifications', {durum: 'okunmamis'}) }}" {% if active_status == 'okunmamis' %}aria-current="page"{% endif %}>Okunmamýþ ({{ unread_count }})</a>
+        <a class="btn {{ active_status == 'okunmamis' ? 'btn--primary' : 'btn--ghost' }}" href="{{ path('app_notifications', {durum: 'okunmamis'}) }}" {% if active_status == 'okunmamis' %}aria-current="page"{% endif %}>Okunmam?? ({{ unread_count }})</a>
     </nav>
 
     {% if rows is empty %}
         {% include 'components/empty_state.html.twig' with {
-            title: active_status == 'okunmamis' ? 'Okunmamýþ bildirimin yok.' : 'Henüz bildirimin yok.',
-            body: 'Yeni bir hareket olduðunda burada kýsa bir bildirim göreceksin.'
+            title: active_status == 'okunmamis' ? 'Okunmam?? bildirimin yok.' : 'Henüz bildirimin yok.',
+            body: 'Yeni bir hareket oldu?unda burada k?sa bir bildirim göreceksin.'
         } %}
     {% else %}
         <ol class="notification-list">
@@ -46,7 +46,7 @@
                             <input type="hidden" name="_token" value="{{ csrf_token(csrf_intent) }}">
                             <input type="hidden" name="durum" value="{{ active_status }}">
                             <input type="hidden" name="page" value="{{ page }}">
-                            <button class="btn btn--ghost" type="submit">Okundu iþaretle</button>
+                            <button class="btn btn--ghost" type="submit">Okundu i?aretle</button>
                         </form>
                     {% endif %}
                 </li>
@@ -55,7 +55,7 @@
     {% endif %}
 
     {% if last_page > 1 %}
-        <nav class="support-pagination" aria-label="Bildirim sayfalarý">
+        <nav class="support-pagination" aria-label="Bildirim sayfalar?">
             {% set query = active_status == 'okunmamis' ? {durum: active_status} : {} %}
             {% if page > 1 %}
                 <a href="{{ path('app_notifications', query|merge({page: page - 1})) }}">Önceki</a>
