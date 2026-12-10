@@ -20,6 +20,7 @@ use App\Dto\InstitutionTeacherInviteRow;
 use App\Dto\InstitutionTestRow;
 use App\Dto\InstitutionTransferTarget;
 use App\Dto\InstitutionWorkspaceOverview;
+use App\Dto\InstitutionWorkspaceTodo;
 use App\Entity\AcademicYear;
 use App\Entity\Assessment;
 use App\Entity\AssessmentDelivery;
@@ -93,6 +94,43 @@ final class InstitutionWorkspaceQuery
             $this->countPublishedTests($institution),
             $this->countActiveDeliveries($institution),
         );
+    }
+
+    /**
+     * Two COUNT queries; same definitions as the classroom list teacher count (active assignment)
+     * and the pending tab of the teacher invitation list.
+     */
+    public function todo(Institution $institution): InstitutionWorkspaceTodo
+    {
+        $assigned = $this->entityManager->createQueryBuilder()
+            ->select('ta.id')
+            ->from(ClassroomTeacherAssignment::class, 'ta')
+            ->andWhere('ta.classroom = c')
+            ->andWhere('ta.institution = :institution')
+            ->andWhere('ta.status = :assignmentStatus')
+            ->getDQL();
+        $classrooms = $this->entityManager->createQueryBuilder()
+            ->select('COUNT(c.id)')
+            ->from(Classroom::class, 'c')
+            ->andWhere('c.institution = :institution')
+            ->andWhere('c.status = :classroomStatus');
+        $classrooms
+            ->andWhere($classrooms->expr()->not($classrooms->expr()->exists($assigned)))
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('classroomStatus', ClassroomStatus::Active)
+            ->setParameter('assignmentStatus', TeacherAssignmentStatus::Active);
+
+        $invites = (int) $this->entityManager->createQueryBuilder()
+            ->select('COUNT(i.id)')
+            ->from(InstitutionTeacherInvitation::class, 'i')
+            ->andWhere('i.institution = :institution')
+            ->andWhere('i.consumedAt IS NULL AND i.revokedAt IS NULL AND i.expiresAt > :now')
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('now', new \DateTimeImmutable(), Types::DATETIME_IMMUTABLE)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return new InstitutionWorkspaceTodo((int) $classrooms->getQuery()->getSingleScalarResult(), $invites);
     }
 
     /**
