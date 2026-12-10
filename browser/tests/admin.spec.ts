@@ -518,7 +518,8 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await saPage.setViewportSize({ width: 1280, height: 900 });
   await saPage.goto('/yonetim');
   await expandAdminGroups(saPage);
-  for (const label of ['Panel', 'Kullanıcılar', 'Kurumlar', 'Eğitim içeriği', 'Medya kütüphanesi', 'Soru-Cevap', 'Destek ve iletişim', 'Site ve yayın', 'Ödemeler', 'Analiz ve güvenlik', 'Geliştiriliyor', 'Webhook', 'Uzlaştırma', 'Denetim kayıtları', 'Şube ve kampüsler']) {
+  // Overview is flat (no "Panel" group title); other groups keep summary labels.
+  for (const label of ['Genel Bakış', 'Sistem durumu', 'Kullanıcılar', 'Kurumlar', 'Eğitim içeriği', 'Medya kütüphanesi', 'Soru-Cevap', 'Destek ve iletişim', 'Site ve yayın', 'Ödemeler', 'Analiz ve güvenlik', 'Geliştiriliyor', 'Webhook', 'Uzlaştırma', 'Denetim kayıtları', 'Şube ve kampüsler']) {
     const node = saPage.getByText(label, { exact: true }).first();
     await node.scrollIntoViewIfNeeded();
     await expect(node).toBeVisible();
