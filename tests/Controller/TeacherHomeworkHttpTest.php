@@ -222,10 +222,14 @@ final class TeacherHomeworkHttpTest extends WebTestCase
             self::assertContains($client->getResponse()->getStatusCode(), [403, 404]);
         }
 
-        // Super admin, admin, institution owner and a student never reach teacher drafts.
+        // List/create: panel gate → 403. Object routes: opaque 404 (no existence oracle).
         foreach (['hwh-foreign-sa@example.com', 'hwh-foreign-admin@example.com', 'hwh-foreign-owner@example.com'] as $email) {
             $client = $this->clientFor($email);
-            foreach (['/ogretmen/odevler', '/ogretmen/odevler/'.$id, '/ogretmen/odevler/'.$id.'/duzenle', '/ogretmen/odevler/yeni'] as $path) {
+            foreach (['/ogretmen/odevler', '/ogretmen/odevler/yeni'] as $path) {
+                $client->request('GET', $path);
+                self::assertResponseStatusCodeSame(403, $email.' '.$path);
+            }
+            foreach (['/ogretmen/odevler/'.$id, '/ogretmen/odevler/'.$id.'/duzenle'] as $path) {
                 $client->request('GET', $path);
                 self::assertResponseStatusCodeSame(404, $email.' '.$path);
             }
@@ -515,17 +519,17 @@ final class TeacherHomeworkHttpTest extends WebTestCase
         $this->frozenUtc = '2026-11-10 09:00:00';
 
         foreach ([
-            'hwh-asgdeny2-teacher@example.com',
-            'hwh-asgdeny-co@example.com',
-            'hwh-asgdeny-sa@example.com',
-            'hwh-asgdeny-admin@example.com',
-            'hwh-asgdeny-owner@example.com',
-        ] as $email) {
+            'hwh-asgdeny2-teacher@example.com' => 404,
+            'hwh-asgdeny-co@example.com' => 404,
+            'hwh-asgdeny-sa@example.com' => 404,
+            'hwh-asgdeny-admin@example.com' => 404,
+            'hwh-asgdeny-owner@example.com' => 404,
+        ] as $email => $expectedGet) {
             $client = $this->clientFor($email);
             $client->request('GET', $detail, ['ata' => '1']);
-            self::assertResponseStatusCodeSame(404, $email.' GET');
+            self::assertResponseStatusCodeSame($expectedGet, $email.' GET');
             $body = (string) $client->getResponse()->getContent();
-            if (!str_contains($body, 'NotFoundHttpException') && !str_contains($body, 'sf-dump')) {
+            if (!str_contains($body, 'NotFoundHttpException') && !str_contains($body, 'sf-dump') && !str_contains($body, 'AccessDenied')) {
                 self::assertStringNotContainsString('Gizli atama ödevi', $body);
             }
             $client->request('POST', $detail, ['_token' => 'x', 'revision' => '1', 'confirm_assign' => '1']);

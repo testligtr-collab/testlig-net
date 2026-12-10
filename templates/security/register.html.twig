@@ -15,6 +15,10 @@
         <p class="muted">Öğrenci hesabı e-posta ile oluşur. Kayıt sonrası e-posta doğrulaması gerekir.</p>
     {% endif %}
 
+    {% if rateLimitMessage is defined and rateLimitMessage %}
+        <p class="flash-error" role="alert">{{ rateLimitMessage }}</p>
+    {% endif %}
+
     {{ form_start(registrationForm, {attr: {novalidate: 'novalidate'}}) }}
         {{ form_errors(registrationForm) }}
         <div class="form-row">

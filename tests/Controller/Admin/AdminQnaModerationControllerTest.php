@@ -243,7 +243,7 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertStringNotContainsString($answeredAToken, $overviewHtml);
         self::assertStringNotContainsString($seed['studentEmail'], $overviewHtml);
 
-        // Expert queue excludes hidden question, direct detail & POST fail 403, no secret text or reason leaked.
+        // Expert queue excludes hidden question; detail/POST are opaque 404 (same as missing id).
         $this->useClient($expertClient);
         $expertClient->request('GET', '/calisma-alani/soru-cevap');
         self::assertResponseIsSuccessful();
@@ -252,19 +252,19 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertStringNotContainsString($reasonTokenA, $expertQueueHtml);
 
         $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$seed['pendingQuestionId']);
-        self::assertResponseStatusCodeSame(403);
-        $expert403Html = (string) $expertClient->getResponse()->getContent();
-        self::assertStringNotContainsString($pendingToken, $expert403Html);
-        self::assertStringNotContainsString($reasonTokenA, $expert403Html);
+        self::assertResponseStatusCodeSame(404);
+        $expert404Html = (string) $expertClient->getResponse()->getContent();
+        self::assertStringNotContainsString($pendingToken, $expert404Html);
+        self::assertStringNotContainsString($reasonTokenA, $expert404Html);
 
         $expertClient->request('POST', '/calisma-alani/soru-cevap/'.$seed['pendingQuestionId'].'/yanitla', [
             '_token' => $staleExpertToken,
             'answer_text' => 'Gizli soruya eski form yaniti',
         ]);
-        self::assertResponseStatusCodeSame(403);
-        $expertPost403Html = (string) $expertClient->getResponse()->getContent();
-        self::assertStringNotContainsString($pendingToken, $expertPost403Html);
-        self::assertStringNotContainsString($reasonTokenA, $expertPost403Html);
+        self::assertResponseStatusCodeSame(404);
+        $expertPost404Html = (string) $expertClient->getResponse()->getContent();
+        self::assertStringNotContainsString($pendingToken, $expertPost404Html);
+        self::assertStringNotContainsString($reasonTokenA, $expertPost404Html);
         self::assertSame(1, (int) $this->getConnection()->fetchOne('SELECT COUNT(*) FROM qna_answers'));
 
         // Student owner sees Moderasyona alındı, NEVER hidden question text or admin reason; other student still 404.
@@ -335,10 +335,10 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertStringNotContainsString($answeredAToken, $hiddenAnsStudentHtml);
         self::assertStringNotContainsString($reasonTokenB, $hiddenAnsStudentHtml);
 
-        // Expert detail on hidden answered question -> 403 and zero answer/reason leaked.
+        // Expert detail on hidden answered question -> opaque 404 and zero answer/reason leaked.
         $this->useClient($expertClient);
         $expertClient->request('GET', '/calisma-alani/soru-cevap/'.$seed['answeredQuestionId']);
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseStatusCodeSame(404);
         $hiddenAnsExpertHtml = (string) $expertClient->getResponse()->getContent();
         self::assertStringNotContainsString($answeredAToken, $hiddenAnsExpertHtml);
         self::assertStringNotContainsString($reasonTokenB, $hiddenAnsExpertHtml);

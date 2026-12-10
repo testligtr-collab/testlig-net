@@ -200,6 +200,13 @@ final class AdminLearningContentQuery
         return $counts;
     }
 
+    /**
+     * Loads content for the learning-content workspace after the role gate.
+     *
+     * Intentional (product): Moderator / Expert / Head / Admin may open any existing
+     * content UUID for support and review. Teacher-only actors stay author-scoped.
+     * Do not tighten this to institution/author for privileged roles without a new product decision.
+     */
     public function requireVisibleContent(Uuid $actorId, Uuid $contentId): LearningContent
     {
         $actor = $this->actorGuard->withFreshActor(
