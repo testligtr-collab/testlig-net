@@ -1,0 +1,15 @@
+{#
+  Empty state.
+  Required: title
+  Optional: description, action_href, action_label, heading_level (default 2)
+#}
+{% set level = heading_level|default(2) %}
+<div class="pnl-empty" role="status">
+    <h{{ level }} class="pnl-empty__title">{{ title }}</h{{ level }}>
+    {% if description|default('') != '' %}
+        <p class="pnl-empty__text">{{ description }}</p>
+    {% endif %}
+    {% if action_href|default('') != '' %}
+        <p><a class="btn btn--primary" href="{{ action_href }}">{{ action_label }}</a></p>
+    {% endif %}
+</div>

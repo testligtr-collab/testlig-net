@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+{#
+  Shared shell for the student, parent, teacher and institution layouts.
+  Role layouts extend this file and set before rendering:
+    panel_role     student|parent|teacher|institution (fixed per layout)
+    panel_current  optional nav item id chosen by the controller (institution `nav`)
+    panel_context  optional topbar title (institution name)
+    panel_context_role optional topbar subtitle (institution role label)
+#}
+{% set pnl = panel_nav(panel_role, panel_current|default(null)) %}
+{% set notification_count = pnl.notifications and app.user ? notification_unread_count(app.user) : 0 %}
+
+{% block body_attributes %} data-panel-role="{{ panel_role }}"{% endblock %}
+
+{% block site_chrome %}{% endblock %}
+{% block site_footer %}{% endblock %}
+{% block flashes %}{% endblock %}
+
+{% block stylesheets %}
+    {% block panel_head %}{% endblock %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/tokens.css') }}">
+    {% block panel_stylesheets %}{% endblock %}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/panels.css') }}">
+{% endblock %}
+
+{% block body %}
+<div
+    class="pnl-shell"
+    data-controller="panel-shell mobile-nav"
+    data-panel-shell-rail-query-value="(min-width: 768px) and (max-width: 1199.98px)"
+    data-mobile-nav-desktop-query-value="(min-width: 768px)"
+>
+    {% include 'panel/_sidebar.html.twig' %}
+
+    <div class="pnl-main">
+        {% include 'panel/_topbar.html.twig' %}
+        <button type="button" class="pnl-backdrop" data-action="panel-shell#closeMenu" tabindex="-1"><span class="sr-only">Menüyü kapat</span></button>
+
+        <div class="pnl-content">
+            {% include 'panel/_flashes.html.twig' with { flash_testids: flash_testids|default({}) } only %}
+            {% block panel_content %}{% endblock %}
+        </div>
+
+        <footer class="pnl-footer">
+            <p>Testlig</p>
+            <nav aria-label="Yasal">
+                {% include 'legal/_links.html.twig' %}
+            </nav>
+        </footer>
+    </div>
+
+    {% include 'panel/_bottom_nav.html.twig' %}
+</div>
+{% endblock %}

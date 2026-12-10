@@ -62,6 +62,31 @@ final class NotificationControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testMarkAllReadShowsSuccessFlash(): void
+    {
+        $owner = $this->user('notification_flow_markall@example.com', UserRole::Student);
+        $users = static::getContainer()->get(UserRepository::class);
+        self::assertInstanceOf(UserRepository::class, $users);
+        $owner = $users->find($owner->getId());
+        self::assertInstanceOf(User::class, $owner);
+        $this->publish($owner, 'notification-flow-markall');
+
+        $client = $this->clientFor($owner);
+        $crawler = $client->request('GET', '/bildirimler');
+        self::assertResponseIsSuccessful();
+        $token = $crawler->filter('form[action="/bildirimler/tumunu-okundu"] input[name="_token"]')->attr('value');
+        self::assertNotNull($token);
+
+        $client->request('POST', '/bildirimler/tumunu-okundu', [
+            '_token' => $token,
+        ]);
+        self::assertResponseRedirects('/bildirimler', 303);
+        $client->followRedirect();
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-testid="notification-flash"]');
+        self::assertSelectorTextContains('[data-testid="notification-flash"]', 'okundu olarak işaretlendi');
+    }
+
     public function testAnonymousRedirectsAndAdminOverviewIsSuperAdminOnly(): void
     {
         $anon = static::createClient();

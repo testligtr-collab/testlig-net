@@ -13,7 +13,7 @@
             {% block importmap %}{{ importmap('app', { nonce: csp_nonce() }) }}{% endblock %}
         {% endblock %}
     </head>
-    <body class="{% block body_class %}{% endblock %}">
+    <body class="{% block body_class %}{% endblock %}"{% block body_attributes %}{% endblock %}>
         <a class="skip-link" href="#main-content">İçeriğe geç</a>
 
         {% block site_chrome %}

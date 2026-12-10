@@ -4,6 +4,28 @@ body.is-workspace {
     background: #eef3f8;
 }
 
+/* Content workspace shell (admin layout + workspace_shell): shared tokens from tokens.css. */
+body.is-workspace[data-panel-role="workspace"] {
+    --tl-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --tl-font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --tl-border: var(--pnl-line, #d4dde8);
+    background: var(--pnl-bg, #eef3f8);
+    color: var(--pnl-ink, #1a2b3c);
+    font-family: var(--tl-font-sans);
+}
+
+.is-workspace[data-panel-role="workspace"] .workspace-metric,
+.is-workspace[data-panel-role="workspace"] .workspace-card {
+    border-color: var(--pnl-line, #d4dde8);
+    border-radius: var(--pnl-radius-card, 16px);
+    box-shadow: var(--pnl-shadow, none);
+}
+
+.is-workspace[data-panel-role="workspace"] .panel-nav-link[aria-current="page"] {
+    background: var(--pnl-accent-soft, #fff4dc);
+    color: var(--pnl-accent-ink, #7a4b00);
+}
+
 .is-workspace .workspace-page,
 .is-workspace .panel-content {
     box-sizing: border-box;

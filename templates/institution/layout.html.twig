@@ -1,22 +1,21 @@
-{% extends 'base.html.twig' %}
+{% extends 'panel/_shell.html.twig' %}
+
+{% set panel_role = 'institution' %}
+{% set panel_current = nav|default(null) %}
+{% set panel_context = institution_name|default('') %}
+{% set panel_context_role = role_label|default('') %}
 
 {% block body_class %}is-workspace{% endblock %}
 
-{% block stylesheets %}
+{% block panel_head %}
     <meta name="robots" content="noindex, nofollow">
-    {{ parent() }}
+{% endblock %}
+
+{% block panel_stylesheets %}
     <link rel="stylesheet" href="{{ mapped_asset('styles/workspace.css') }}">
 {% endblock %}
 
-{% block site_chrome %}
-    {% include 'institution/_header.html.twig' %}
-{% endblock %}
-
-{% block site_footer %}
-    {% include 'parent/_footer.html.twig' %}
-{% endblock %}
-
-{% block body %}
+{% block panel_content %}
     <div class="workspace-page">
         {% block institution_content %}{% endblock %}
     </div>

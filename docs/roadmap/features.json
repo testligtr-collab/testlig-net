@@ -220,11 +220,14 @@
       "evidence": [
         "src/Controller/InstitutionWorkspaceController.php",
         "Süper yönetici /yonetim/kurumlar, /yonetim/kurumlar/yeni ve /yonetim/kurumlar/{id} ekranlarında mevcut kurum listesini, InstitutionCreator ile beklemede kurum ve ilk sahip üyeliğini, InstitutionStatusManager ile izinli durum geçişini kullanır. Hesap seçimi AdminUserQuery::searchInstitutionOwnerCandidates sonucunu UUID ile yeniden çözer. Şube, sınıf ve kurum çalışma alanı bu ekranlarda tamamlanmaz. Canlı görsel kabul yapılmadı.",
-        "Yeni kurum ve kurum detayının kart ikonları, form alanları ve profil özeti yönetim kabuğunun içinde referansa yaklaştırıldı. Arama adı veya slug olarak kalır. Yeni kurum beklemede oluşur. Bu düzen yeni ürün kabiliyeti veya canlı kabul değildir."
+        "Yeni kurum ve kurum detayının kart ikonları, form alanları ve profil özeti yönetim kabuğunun içinde referansa yaklaştırıldı. Arama adı veya slug olarak kalır. Yeni kurum beklemede oluşur. Bu düzen yeni ürün kabiliyeti veya canlı kabul değildir.",
+        "2026-12-10 kod (Görev 19): /kurum sayfaları ortak panel kabuğuna alındı; kurum adı ve rol etiketi üst çubukta, Genel bakış mevcut beş sayacı panel stat kartlarıyla gösterir. Menü etiketleri ve institution-mobile-nav korundu; kurum izolasyonu değişmedi. CI ve production kabulü ayrı kanıt ister.",
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/169",
-        "https://github.com/testligtr-collab/testlig-net/pull/170"
+        "https://github.com/testligtr-collab/testlig-net/pull/170",
+        "https://github.com/testligtr-collab/testlig-net/pull/265"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
@@ -318,9 +321,13 @@
       "source": "src/Controller/WorkspaceDashboardController.php",
       "depends_on": [],
       "evidence": [
-        "src/Controller/WorkspaceDashboardController.php"
+        "src/Controller/WorkspaceDashboardController.php",
+        "2026-12-10 kod (Görev 19): /ogretmen sayfaları ortak panel kabuğuna alındı; menü etiketleri (Çalışma alanı, İçerikler, Sorular, Testler, Sınıflarım, Ödevlerim, Mesleki profil, Hesabım, Ana sayfa) ve teacher-mobile-nav çekmecesi korundu. Çalışma alanı kabuğu yalnız tokens.css font/renk düzeltmesi aldı; metrik verisi ve data-metric seçicileri değişmedi. CI ve production kabulü ayrı kanıt ister.",
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/265"
+      ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
     },
@@ -383,9 +390,13 @@
       "source": "src/Controller/StudentCourseCatalogController.php",
       "depends_on": [],
       "evidence": [
-        "src/Controller/StudentCourseCatalogController.php"
+        "src/Controller/StudentCourseCatalogController.php",
+        "2026-12-10 kod (Görev 19): Öğrenci layoutu ortak panel kabuğuna alındı (Panel, Dersler, Testler, Ödevlerim, Soru-Cevap alt sekmeleri; Geçmişim, Profil, Hesabım, Bildirimler çekmecede). Panel sayfası mevcut devam kartı, hızlı erişim ve kurum üyeliği verisini yeni kart düzeninde gösterir; sahte veri eklenmedi. CI ve production kabulü ayrı kanıt ister.",
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/265"
+      ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
     },
@@ -425,9 +436,13 @@
       "source": "src/Controller/ParentDashboardController.php",
       "depends_on": [],
       "evidence": [
-        "src/Controller/ParentDashboardController.php"
+        "src/Controller/ParentDashboardController.php",
+        "2026-12-10 kod (Görev 19): Veli layoutu ortak panel kabuğuna alındı (Panel, Test sonuçları, Çocuklarım, Hesabım). Veli paneli kartları yalnız bağlı çocuk özetini gösterir; çocuk erişim kontrolleri değişmedi. CI ve production kabulü ayrı kanıt ister.",
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/265"
+      ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
     },
@@ -1497,7 +1512,9 @@
         "2026-12-07: İletişim → Bildirimler menü girişi AdminSectionCatalog yer tutucusundan AdminNavBuilder altında çalışan Süper Yönetici salt okunur özetine (/yonetim/bolum/bildirimler) alındı. Mevcut ADMIN_SECTION_ENTRY korundu; normal Admin ve öğretmen 403, anonim giriş kapısı alır. Ekran alıcı e-postası/PII ve bildirim gövdesi göstermez. Kanıt kodu: AdminSectionDirectoryTest, NotificationControllerTest, browser/tests/notifications.spec.ts; testler henüz çalıştırılmadı. Diğer planlı girişler açık kaldığından X10 partial kalır.",
         "2026-12-07 PR #261: https://github.com/testligtr-collab/testlig-net/pull/261 — CI/merge/deploy/production kabulü ayrı kanıt ister.",
         "2026-12-09 kod: Yönetim menüsü 10 çalışan grup + kapalı Geliştiriliyor grubu; sıra tek tabloda; açık renkli yeni admin görsel dili ve ortak sayfa başlığı; yetki kararları değişmedi.",
-        "2026-12-10: PR #262 Browser acceptance düzeltmeleri: admin font yığını somut (Inter/Space Grotesk, circular var kaldırıldı); Yeni haber erişilebilir adı; testler Denetim kayıtları / Gelen sorular / nav-group-insights / Blog hp-text-link. Production kabulü değildir."
+        "2026-12-10: PR #262 Browser acceptance düzeltmeleri: admin font yığını somut (Inter/Space Grotesk, circular var kaldırıldı); Yeni haber erişilebilir adı; testler Denetim kayıtları / Gelen sorular / nav-group-insights / Blog hp-text-link. Production kabulü değildir.",
+        "2026-12-10 kod (Görev 19, feature/x10-panels-refresh): Inter/Space Grotesk font-face ve ortak renk/radius/gölge değerleri assets/styles/tokens.css dosyasına taşındı; admin.css --adm-* değerlerini --pnl-* üzerinden eşler, admin görünümü ve AdminNavBuilder etiketleri değişmedi. Öğrenci, veli, öğretmen ve kurum layoutları templates/panel/_shell.html.twig kabuğuna alındı (PanelNavBuilder + panel_nav(); <768 alt sekme + Daha fazla çekmecesi, 768–1199 80px ikon rayı, ≥1200 248px kenar menüsü). Rota, yetki, CSRF ve veri değişmedi. Kanıt kodu: PanelNavBuilderTest, browser/tests/panels-responsive.spec.ts; CI, ekran görüntüsü ve production kabulü ayrı kanıt ister. X10 partial kalır.",
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
@@ -1563,7 +1580,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/257",
         "https://github.com/testligtr-collab/testlig-net/pull/220",
         "https://github.com/testligtr-collab/testlig-net/pull/261",
-        "https://github.com/testligtr-collab/testlig-net/pull/262"
+        "https://github.com/testligtr-collab/testlig-net/pull/262",
+        "https://github.com/testligtr-collab/testlig-net/pull/265"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null

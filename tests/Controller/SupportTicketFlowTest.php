@@ -94,6 +94,7 @@ final class SupportTicketFlowTest extends WebTestCase
         $client->followRedirect();
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertSelectorExists('[data-testid="support-flash"]');
         self::assertSelectorTextContains('[data-testid="support-subject"]', self::SUBJECT);
         self::assertSelectorTextSame('[data-testid="support-status"]', 'Yanıt bekliyor');
         self::assertSelectorExists('[data-testid="support-reply-empty"]');

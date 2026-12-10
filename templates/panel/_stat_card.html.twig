@@ -1,0 +1,16 @@
+{#
+  Metric card. Only pass values the controller already computed; never placeholder numbers.
+  Required: label, value
+  Optional: hint, progress (0-100), testid, heading_level (default 3)
+#}
+{% set level = heading_level|default(3) %}
+<article class="pnl-stat-card"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
+    <h{{ level }} class="pnl-stat-card__label">{{ label }}</h{{ level }}>
+    <p class="pnl-stat-card__value">{{ value }}</p>
+    {% if progress is defined and progress is not null %}
+        <progress class="pnl-progress" max="100" value="{{ progress }}" aria-label="{{ label }}">%{{ progress }}</progress>
+    {% endif %}
+    {% if hint|default('') != '' %}
+        <p class="pnl-stat-card__hint">{{ hint }}</p>
+    {% endif %}
+</article>

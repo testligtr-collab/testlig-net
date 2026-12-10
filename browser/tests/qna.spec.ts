@@ -200,7 +200,7 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await login(studentPage, data.users.student);
   await studentPage.setViewportSize({ width: 1280, height: 900 });
 
-  await studentPage.locator('.student-header .site-nav').getByRole('link', { name: 'Soru-Cevap' }).click();
+  await studentPage.getByRole('navigation', { name: 'Öğrenci menüsü', exact: true }).getByRole('link', { name: 'Soru-Cevap' }).click();
   await expect(studentPage).toHaveURL(/\/ogrenci\/soru-cevap$/);
   await studentPage.goto(data.paths.topic);
   await studentPage.getByRole('link', { name: 'Bu konu hakkında soru sor' }).click();
