@@ -40,6 +40,8 @@ type Manifest = {
     testResultStudent: string;
     foreignTitle: string;
     endedClassroom: string;
+    parentChildOne: string;
+    parentChildTwo: string;
     userDetail: string;
     teachers: string;
     teacher: string;
