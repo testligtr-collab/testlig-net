@@ -3,19 +3,21 @@
 {% block title %}Panel — Veli — Testlig{% endblock %}
 
 {% block parent_content %}
-<section class="portal-hello">
-    <div>
+<section class="portal-hello pnl-hero">
+    <div class="pnl-hero__text">
         <p class="portal-role">Veli</p>
         <h1>Merhaba, {{ parent_name }}</h1>
         <p class="muted">Bağlı çocuklarının özeti. Başka bir öğrencinin bilgisi burada görünmez.</p>
-        <p><a class="btn btn--cta" href="{{ path('app_parent_link') }}">Bağlantı kodunu gir</a></p>
+    </div>
+    <div class="pnl-hero__actions">
+        <a class="btn btn--cta" href="{{ path('app_parent_link') }}">Bağlantı kodunu gir</a>
     </div>
 </section>
 <div class="student-card-grid">
     {% for child in children %}
-        <article class="student-form-card">
+        <article class="student-form-card parent-child-card">
             <h2>{{ child.displayName }}</h2>
-            <p>{{ child.gradeLabel }}</p>
+            <p class="pnl-page-header__eyebrow">{{ child.gradeLabel }}</p>
             {% if child.subjectNames is not empty %}
                 <ul>
                     {% for name in child.subjectNames %}
@@ -28,8 +30,10 @@
             {% else %}
                 <p class="muted">Henüz test yok.</p>
             {% endfor %}
-            <p><a href="{{ path('app_parent_child', {reference: child.reference}) }}">Ayrıntı</a></p>
-            <p><a href="{{ path('app_parent_tests', {cocuk: child.reference}) }}">Test sonuçları</a></p>
+            <p class="parent-child-card__actions">
+                <a class="btn btn--ghost" href="{{ path('app_parent_child', {reference: child.reference}) }}">Ayrıntı</a>
+                <a class="btn btn--ghost" href="{{ path('app_parent_tests', {cocuk: child.reference}) }}">Test sonuçları</a>
+            </p>
         </article>
     {% endfor %}
 </div>

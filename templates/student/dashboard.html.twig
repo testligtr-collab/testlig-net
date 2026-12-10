@@ -4,9 +4,9 @@
 
 {% block student_content %}
 <section class="student-dashboard">
-    <header class="student-dashboard__header portal-hello">
+    <header class="student-dashboard__header portal-hello pnl-hero">
         <span class="portal-initials" aria-hidden="true">{{ user.firstName|slice(0, 1)|upper }}</span>
-        <div>
+        <div class="pnl-hero__text">
             <p class="portal-role">Öğrenci</p>
             <h1 class="panel-greeting">Merhaba, {{ user.firstName }}</h1>
             <p class="student-grade">{{ profile.gradeLevel.value }}. sınıf</p>
@@ -63,9 +63,12 @@
     {% if institution_memberships is not empty %}
         <section class="student-section" aria-labelledby="institution-heading">
             <h2 id="institution-heading">Kurum ve sınıf</h2>
-            <ul>
+            <ul class="pnl-list">
                 {% for membership in institution_memberships %}
-                    <li>{{ membership.institutionName }} · {{ membership.roleLabel }} · {{ membership.statusLabel }}{% if membership.classroomNames is not empty %} · {{ membership.classroomNames|join(', ') }}{% endif %}</li>
+                    {% include 'panel/_list_row.html.twig' with {
+                        title: membership.institutionName,
+                        meta: membership.roleLabel ~ ' · ' ~ membership.statusLabel ~ (membership.classroomNames is not empty ? ' · ' ~ membership.classroomNames|join(', ') : ''),
+                    } only %}
                 {% endfor %}
             </ul>
         </section>

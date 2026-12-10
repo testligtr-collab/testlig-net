@@ -3,12 +3,16 @@
 {% block title %}Kurum — Testlig{% endblock %}
 
 {% block institution_content %}
-<section class="student-form-card">
-    <h1>{{ overview.institutionName }}</h1>
-    <p>{{ role_label }} · {{ overview.statusLabel }}</p>
-    <p class="muted">{{ overview.typeLabel }} · Oluşturulma {{ overview.createdAtLabel }}</p>
-    {% if overview.canSwitch %}
-        <h2>Kurum değiştir</h2>
+<section class="pnl-hero">
+    <div class="pnl-hero__text">
+        <p class="pnl-page-header__eyebrow">{{ role_label }} · {{ overview.statusLabel }}</p>
+        <h1 class="pnl-page-header__title">{{ overview.institutionName }}</h1>
+        <p class="muted">{{ overview.typeLabel }} · Oluşturulma {{ overview.createdAtLabel }}</p>
+    </div>
+</section>
+{% if overview.canSwitch %}
+    <section class="student-form-card" aria-labelledby="institution-switch-title">
+        <h2 id="institution-switch-title">Kurum değiştir</h2>
         {% for option in options %}
             <form method="post" action="{{ path('app_institution_context') }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('institution_context') }}">
@@ -16,16 +20,16 @@
                 <button type="submit" class="btn">{{ option.institutionName }} · {{ option.roleLabel }}</button>
             </form>
         {% endfor %}
-    {% endif %}
-</section>
+    </section>
+{% endif %}
 <section aria-labelledby="institution-summary-title">
     <h2 id="institution-summary-title">Özet</h2>
-    <div class="student-card-grid workspace-metrics">
-        <article class="workspace-metric"><h3>Aktif öğretmen</h3><p>{{ overview.activeTeacherCount }}</p></article>
-        <article class="workspace-metric"><h3>Aktif öğrenci</h3><p>{{ overview.activeStudentCount }}</p></article>
-        <article class="workspace-metric"><h3>Sınıf</h3><p>{{ overview.classroomCount }}</p></article>
-        <article class="workspace-metric"><h3>Yayımlanmış kurum testi</h3><p>{{ overview.publishedTestCount }}</p></article>
-        <article class="workspace-metric"><h3>Devam eden teslimat</h3><p>{{ overview.activeDeliveryCount }}</p></article>
+    <div class="pnl-stat-grid">
+        {% include 'panel/_stat_card.html.twig' with {label: 'Aktif öğretmen', value: overview.activeTeacherCount} only %}
+        {% include 'panel/_stat_card.html.twig' with {label: 'Aktif öğrenci', value: overview.activeStudentCount} only %}
+        {% include 'panel/_stat_card.html.twig' with {label: 'Sınıf', value: overview.classroomCount} only %}
+        {% include 'panel/_stat_card.html.twig' with {label: 'Yayımlanmış kurum testi', value: overview.publishedTestCount} only %}
+        {% include 'panel/_stat_card.html.twig' with {label: 'Devam eden teslimat', value: overview.activeDeliveryCount} only %}
     </div>
 </section>
 {% endblock %}
