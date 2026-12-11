@@ -11001,6 +11001,9 @@ body.is-admin-panel:not(.is-workspace) {
     font-weight: 700;
     cursor: pointer;
 }
+.is-admin-panel .admin-topbar-menu[hidden] {
+    display: none !important;
+}
 .is-admin-panel .admin-topbar-menu {
     position: absolute;
     top: calc(100% + 0.35rem);

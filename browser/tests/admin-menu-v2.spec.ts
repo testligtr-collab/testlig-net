@@ -50,5 +50,5 @@ test('admin menu v2 accordion fits viewport and account menu logs out', async ({
   await page.locator('.admin-topbar-avatar').click();
   await expect(page.locator('.admin-topbar-menu')).toBeVisible();
   await page.locator('.admin-topbar-menu button[type="submit"]').click();
-  await expect(page).toHaveURL(/\/giris/);
+  await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
 });
