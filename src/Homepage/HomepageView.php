@@ -15,13 +15,13 @@ final class HomepageView
 {
     /**
      * @param list<array{id: string, panelId: string, grade: int, label: string, color: string, selected: bool, subjectCount: int, unitCount: int, topicCount: int, stats: list<array{icon: string, count: int, label: string}>, ready: bool}> $gradeBooks
-     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, actionLabel: string, actionHref: string|null, status?: string, note?: string}>                                                $levelCards
-     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, label: string, actionLabel?: string, actionHref?: string|null}>                                                               $showcaseCards
-     * @param list<array{title: string, body: string, image: string, imageWidth: int, imageHeight: int, imageAlt: string, linkLabel: string, linkHref: string, imageCaption?: string}>                                                       $learningPath
-     * @param list<array{title: string, items: list<string>, image: string, imageWidth: int, imageHeight: int, imageAlt: string, variant: string, registerFlow: string, actionLabel: string}>                                               $audiences
-     * @param list<string>                                                                                                                                                                    $heroBenefits
-     * @param list<string>                                                                                                                                                                    $deviceTags
-     * @param list<string>                                                                                                                                                                    $trustItems
+     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, actionLabel: string, actionHref: string|null, status?: string, note?: string}>                                                  $levelCards
+     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, label: string, actionLabel?: string, actionHref?: string|null}>                                                                 $showcaseCards
+     * @param list<array{title: string, body: string, image: string, imageWidth: int, imageHeight: int, imageAlt: string, linkLabel: string, linkHref: string, imageCaption?: string}>                                                         $learningPath
+     * @param list<array{title: string, items: list<string>, image: string, imageWidth: int, imageHeight: int, imageAlt: string, variant: string, registerFlow: string, actionLabel: string}>                                                  $audiences
+     * @param list<string>                                                                                                                                                                                                                     $heroBenefits
+     * @param list<string>                                                                                                                                                                                                                     $deviceTags
+     * @param list<string>                                                                                                                                                                                                                     $trustItems
      */
     public function __construct(
         public readonly string $heroTitleHtml,
