@@ -1,0 +1,19 @@
+{% set slug = flow.value %}
+{% set has_image = role_images[slug]|default(false) %}
+<div class="rg-role-visual">
+    <div class="rg-role-visual__frame">
+        {% if has_image %}
+            <img
+                class="rg-role-visual__img"
+                src="{{ asset('images/register/' ~ slug ~ '.webp') }}"
+                alt="{{ flow.characterAlt() }}"
+                width="280"
+                height="280"
+                decoding="async"
+                {% if eager|default(false) %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            >
+        {% else %}
+            {% include 'security/_register_role_icon.html.twig' with {slug: slug} only %}
+        {% endif %}
+    </div>
+</div>

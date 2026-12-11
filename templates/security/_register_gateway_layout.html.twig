@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block body_class %}rg-gateway-page{% endblock %}
+
+{% block body %}
+<div class="rg-gateway rg-gateway--split rg-gateway--{{ gateway_tone|default('login') }}" data-testid="register-gateway-shell">
+    <div class="rg-gateway__blobs" aria-hidden="true"></div>
+    <div class="rg-gateway__split">
+        <aside class="rg-gateway__panel rg-gateway__panel--{{ gateway_tone|default('login') }}" aria-labelledby="rg-gateway-panel-heading">
+            <div class="rg-gateway__panel-inner">
+                {% if flow is defined and flow %}
+                    {% include 'security/_register_role_visual.html.twig' with {
+                        flow: flow,
+                        role_images: role_images|default({}),
+                        eager: true
+                    } only %}
+                {% else %}
+                    <div class="rg-gateway__panel-mark" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="120" height="120"><circle cx="32" cy="32" r="28" fill="currentColor" opacity="0.12"/><path d="M22 32h20M32 22v20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+                    </div>
+                {% endif %}
+                <h2 id="rg-gateway-panel-heading" class="rg-gateway__panel-title">
+                    {{ gateway_panel_title|default('Testlig hesabın') }}
+                </h2>
+                {% if gateway_bullets is defined %}
+                    <ul class="rg-gateway__bullets">
+                        {% for bullet in gateway_bullets %}
+                            <li>{{ bullet }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </aside>
+        <div class="rg-gateway__main">
+            <div class="rg-gateway__card">
+                {% block gateway_heading %}
+                    <header class="rg-gateway__form-head">
+                        <p class="rg-gateway__eyebrow">
+                            {% block gateway_eyebrow %}{% endblock %}
+                        </p>
+                        <h1>{% block gateway_title %}{% endblock %}</h1>
+                        {% block gateway_lead %}{% endblock %}
+                    </header>
+                {% endblock %}
+                {% block gateway_body %}{% endblock %}
+                {% block gateway_footer %}{% endblock %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
