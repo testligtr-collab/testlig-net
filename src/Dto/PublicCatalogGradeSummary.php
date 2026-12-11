@@ -6,7 +6,8 @@ namespace App\Dto;
 
 /**
  * Per-grade totals for the public catalog entry points: published subjects that
- * have at least one published unit, and the published units under them.
+ * have at least one published unit, the published units under them, and the
+ * published topics inside those units.
  */
 final readonly class PublicCatalogGradeSummary
 {
@@ -14,6 +15,7 @@ final readonly class PublicCatalogGradeSummary
         public int $grade,
         public int $subjectCount,
         public int $unitCount,
+        public int $topicCount = 0,
     ) {
     }
 }

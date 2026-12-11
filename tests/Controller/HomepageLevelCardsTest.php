@@ -36,11 +36,16 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         self::assertSame([], $crawler->filter('#seviyeler a')->each(static fn (Crawler $node): string => (string) $node->attr('href')));
-        self::assertCount(4, $crawler->filter('#seviyeler article.hp-vcard'));
-        self::assertCount(4, $crawler->filter('#seviyeler .hp-chip[role="status"]'));
-        foreach ($crawler->filter('#seviyeler .hp-chip') as $chip) {
-            self::assertSame('İçerikler hazırlanıyor', trim($chip->textContent));
+        self::assertCount(0, $crawler->filter('#seviyeler article.hp-vcard'));
+        self::assertCount(0, $crawler->filter('#seviyeler .hp-chip'));
+        $soon = $crawler->filter('[data-testid="levels-soon"]');
+        self::assertCount(1, $soon);
+        self::assertStringContainsString('Yakında:', $soon->text());
+        foreach (['İlkokul', 'Ortaokul', 'Lise', 'Üniversite Hazırlık'] as $title) {
+            self::assertStringContainsString($title, $soon->text());
         }
+        self::assertCount(1, $crawler->filter('#universite-hazirlik'));
+        self::assertSame(0, $crawler->filter('#universite-hazirlik a, #universite-hazirlik button')->count());
 
         // Unfiltered catalog is unchanged.
         $client->request('GET', '/dersler');
@@ -70,10 +75,17 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertStringContainsString('Şu an yayımlanmış sınıf: 1.', $ilkokul->text());
         self::assertCount(0, $ilkokul->filter('.hp-chip'));
 
+        $soon = $crawler->filter('[data-testid="levels-soon"]');
+        self::assertCount(1, $soon);
+        self::assertStringContainsString('Yakında:', $soon->text());
+        foreach (['Ortaokul', 'Lise', 'Üniversite Hazırlık'] as $title) {
+            self::assertStringContainsString($title, $soon->text());
+        }
         foreach (['ortaokul', 'lise', 'universite-hazirlik'] as $id) {
-            $card = $crawler->filter('#'.$id);
-            self::assertCount(0, $card->filter('a, button'), $id);
-            self::assertStringContainsString('İçerikler hazırlanıyor', $card->filter('.hp-chip[role="status"]')->text(), $id);
+            $marker = $crawler->filter('#'.$id);
+            self::assertCount(1, $marker, $id);
+            self::assertCount(0, $marker->filter('a, button'), $id);
+            self::assertCount(0, $crawler->filter('article#'.$id));
         }
         self::assertSame(['/dersler/1'], $crawler->filter('#seviyeler a')->each(static fn (Crawler $node): string => (string) $node->attr('href')));
         self::assertStringNotContainsString('Hlc Ortaokul Taslak', (string) $client->getResponse()->getContent());
@@ -162,7 +174,7 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertInstanceOf(EntityManagerInterface::class, $em);
         $conn = $em->getConnection();
         $schema = $conn->createSchemaManager();
-        foreach (['catalog_topic_lessons', 'catalog_topics', 'catalog_units', 'catalog_subjects'] as $table) {
+        foreach (['catalog_topic_assessments', 'catalog_topic_lessons', 'catalog_topics', 'catalog_units', 'catalog_subjects'] as $table) {
             if ($schema->tablesExist([$table])) {
                 $conn->executeStatement('DELETE FROM '.$table);
             }

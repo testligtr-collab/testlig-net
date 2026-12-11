@@ -19,7 +19,6 @@
 {% block stylesheets %}
     {% block panel_head %}{% endblock %}
     {{ parent() }}
-    <link rel="stylesheet" href="{{ mapped_asset('styles/tokens.css') }}">
     {% block panel_stylesheets %}{% endblock %}
     <link rel="stylesheet" href="{{ mapped_asset('styles/panels.css') }}">
 {% endblock %}

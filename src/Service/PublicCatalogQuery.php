@@ -70,7 +70,7 @@ final class PublicCatalogQuery
      * Grades that already have a published subject with at least one published unit,
      * in one grouped scalar statement. Used by the homepage grade selector so it only
      * links to grade pages that show real content. Draft, archived, and unit-less
-     * subjects never count.
+     * subjects never count; only published topics of those units are counted.
      *
      * @return array<int, PublicCatalogGradeSummary> keyed by grade number
      */
@@ -78,9 +78,11 @@ final class PublicCatalogQuery
     {
         $this->statements = 0;
         $rows = $this->rows(
-            'SELECT s.gradeLevel AS grade, COUNT(DISTINCT s.id) AS subjectCount, COUNT(u.id) AS unitCount
+            'SELECT s.gradeLevel AS grade, COUNT(DISTINCT s.id) AS subjectCount, COUNT(DISTINCT u.id) AS unitCount,
+                    COUNT(DISTINCT t.id) AS topicCount
              FROM '.CatalogUnit::class.' u
              JOIN u.subject s
+             LEFT JOIN '.CatalogTopic::class.' t WITH t.unit = u AND t.status = :published
              WHERE s.status = :published AND u.status = :published
              GROUP BY s.gradeLevel
              ORDER BY s.gradeLevel ASC',
@@ -95,6 +97,7 @@ final class PublicCatalogQuery
                 $grade->value,
                 $this->int($row['subjectCount'] ?? 0),
                 $this->int($row['unitCount'] ?? 0),
+                $this->int($row['topicCount'] ?? 0),
             );
         }
 

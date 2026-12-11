@@ -10,7 +10,6 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="{{ mapped_asset('styles/tokens.css') }}">
     {% if workspace_shell|default(false) %}
         <link rel="stylesheet" href="{{ mapped_asset('styles/workspace.css') }}">
     {% else %}

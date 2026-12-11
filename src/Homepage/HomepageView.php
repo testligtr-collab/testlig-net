@@ -14,14 +14,14 @@ use App\Enum\GradeLevel;
 final class HomepageView
 {
     /**
-     * @param list<array{id: string, panelId: string, grade: int, label: string, color: string, selected: bool, subjectCount: int, unitCount: int, ready: bool}>                              $gradeBooks
-     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, actionLabel: string, actionHref: string|null, status?: string, note?: string}> $levelCards
-     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, label: string, actionLabel?: string, actionHref?: string|null}>                $showcaseCards
-     * @param list<array{title: string, body: string, image: string, imageAlt: string, linkLabel: string, linkHref: string, imageCaption?: string}>                                           $learningPath
-     * @param list<array{title: string, items: list<string>, image: string, imageAlt: string, variant: string}>                                                                               $audiences
-     * @param list<string>                                                                                                                                                                    $heroBenefits
-     * @param list<string>                                                                                                                                                                    $deviceTags
-     * @param list<string>                                                                                                                                                                    $trustItems
+     * @param list<array{id: string, panelId: string, grade: int, label: string, color: string, selected: bool, subjectCount: int, unitCount: int, topicCount: int, stats: list<array{icon: string, count: int, label: string}>, ready: bool}> $gradeBooks
+     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, actionLabel: string, actionHref: string|null, status?: string, note?: string}>                                                  $levelCards
+     * @param list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, label: string, actionLabel?: string, actionHref?: string|null}>                                                                 $showcaseCards
+     * @param list<array{title: string, body: string, image: string, imageWidth: int, imageHeight: int, imageAlt: string, linkLabel: string, linkHref: string, imageCaption?: string}>                                                         $learningPath
+     * @param list<array{title: string, items: list<string>, image: string, imageWidth: int, imageHeight: int, imageAlt: string, variant: string, registerFlow: string, actionLabel: string}>                                                  $audiences
+     * @param list<string>                                                                                                                                                                                                                     $heroBenefits
+     * @param list<string>                                                                                                                                                                                                                     $deviceTags
+     * @param list<string>                                                                                                                                                                                                                     $trustItems
      */
     public function __construct(
         public readonly string $heroTitleHtml,
@@ -67,7 +67,7 @@ final class HomepageView
         return new self(
             heroTitleHtml: 'Öğrenmek için<br>ihtiyacın olan<br>her şey burada.',
             heroLead: 'Dersler, etkinlikler, testler ve sana özel öneriler tek bir öğrenme alanında.',
-            heroImage: '/images/homepage-preview/hero-world-clean.png',
+            heroImage: '/images/homepage/hero-world.png',
             heroImageAlt: 'Fen, matematik, Türkçe ve atölye alanlarından oluşan renkli öğrenme dünyası',
             heroBenefits: [
                 'Zengin içerik',
@@ -139,7 +139,9 @@ final class HomepageView
                 [
                     'title' => 'Keşfet',
                     'body' => 'Merak uyandıran, etkileşimli içeriklerle konuları keşfet.',
-                    'image' => '/images/homepage-preview/path-discover.png',
+                    'image' => '/images/homepage/path-discover.png',
+                    'imageWidth' => 258,
+                    'imageHeight' => 158,
                     'imageAlt' => 'Deney yaparak öğrenen öğrenci illüstrasyonu',
                     'linkLabel' => 'Sınıfları incele',
                     'linkHref' => '/dersler',
@@ -147,7 +149,9 @@ final class HomepageView
                 [
                     'title' => 'Uygula',
                     'body' => 'Sorularla öğrendiklerini pekiştir. Geri bildirimlerle hatalarından öğren.',
-                    'image' => '/images/homepage-preview/path-practice.png',
+                    'image' => '/images/homepage/path-practice.png',
+                    'imageWidth' => 250,
+                    'imageHeight' => 158,
                     'imageAlt' => 'Etkileşimli soru çözme ekranı tasarım örneği',
                     'linkLabel' => 'Öğrenme alanlarını gör',
                     'linkHref' => '#vitrin',
@@ -155,7 +159,9 @@ final class HomepageView
                 [
                     'title' => 'Güçlen',
                     'body' => 'Gelişimini takip et, ihtiyaç duyduğun konulara odaklan.',
-                    'image' => '/images/homepage-preview/path-progress.png',
+                    'image' => '/images/homepage/path-progress.png',
+                    'imageWidth' => 256,
+                    'imageHeight' => 158,
                     'imageAlt' => 'Örnek öğrenci ilerleme raporu illüstrasyonu; yüzde ve ders değerleri temsilidir',
                     'imageCaption' => 'Örnek arayüz — veriler temsilidir.',
                     'linkLabel' => 'Rehberliği keşfet',
@@ -170,9 +176,13 @@ final class HomepageView
                         'Öğrenci ilerlemesini takip etme',
                         'Anlaşılır gelişim raporları',
                     ],
-                    'image' => '/images/homepage-preview/audience-teacher.png',
+                    'image' => '/images/homepage/audience-teacher.png',
+                    'imageWidth' => 265,
+                    'imageHeight' => 185,
                     'imageAlt' => 'Öğretmen sınıf raporu tasarım örneği',
                     'variant' => 'teacher',
+                    'registerFlow' => 'ogretmen',
+                    'actionLabel' => 'Öğretmen başvurusu yap',
                 ],
                 [
                     'title' => 'Veliler için',
@@ -181,18 +191,22 @@ final class HomepageView
                         'Net öneriler ve yönlendirmeler',
                         'Çocuğun gelişimine destek',
                     ],
-                    'image' => '/images/homepage-preview/audience-parent.png',
+                    'image' => '/images/homepage/audience-parent.png',
+                    'imageWidth' => 230,
+                    'imageHeight' => 188,
                     'imageAlt' => 'Örnek veli haftalık özet ekranı',
                     'variant' => 'parent',
+                    'registerFlow' => 'veli',
+                    'actionLabel' => 'Veli hesabı oluştur',
                 ],
             ],
             institutionTitle: 'Okullar için güçlü ve kolay yönetim.',
             institutionBody: 'Sınıflar, öğrenciler ve raporlar tek bir ekranda. Eğitim sürecini birlikte yönetin.',
-            institutionImage: '/images/homepage-preview/institution-panel.png',
+            institutionImage: '/images/homepage/institution-panel.png',
             institutionImageAlt: 'Temsili kurum yönetim paneli; paneldeki sayılar gerçek veri değildir',
             devicesTitle: 'Evde, okulda, her ekranda.',
             devicesBody: 'Testlig deneyimini bilgisayar, tablet ve telefon ekranlarında keşfet.',
-            devicesImage: '/images/homepage-preview/devices-trio.png',
+            devicesImage: '/images/homepage/devices-trio.png',
             devicesImageAlt: 'Telefon, tablet ve bilgisayar için Testlig tasarım örnekleri',
             deviceTags: ['Telefon', 'Tablet', 'Bilgisayar'],
             trustItems: [
@@ -207,7 +221,7 @@ final class HomepageView
             gradeSelectionNote: $anyReady
                 ? 'Yayımlanmış dersi olan sınıflar ders kataloğuna bağlanır; diğer sınıflar hazırlanıyor olarak görünür. Ders içeriği öğrenci hesabıyla açılır.'
                 : 'Henüz yayımlanmış ders yok. İçerikler hazır oldukça sınıflar ders kataloğuna bağlanacak.',
-            showcaseStatus: 'Soru-Cevap vitrini yayında; diğer alanlar vitrin gösterimidir ve içerik servisleri henüz bağlı değildir.',
+            showcaseStatus: 'Yakında listesindeki alanlar içerik servisleri bağlandığında açılır.',
             newsStatus: 'Hazırlanıyor',
             devicesRoadmapNote: 'iOS ve Android uygulamaları yol haritamızda.',
         );
@@ -273,7 +287,7 @@ final class HomepageView
      *
      * @param array<int, PublicCatalogGradeSummary> $gradeSummaries
      *
-     * @return list<array{id: string, panelId: string, grade: int, label: string, color: string, selected: bool, subjectCount: int, unitCount: int, ready: bool}>
+     * @return list<array{id: string, panelId: string, grade: int, label: string, color: string, selected: bool, subjectCount: int, unitCount: int, topicCount: int, stats: list<array{icon: string, count: int, label: string}>, ready: bool}>
      */
     private static function gradeBooks(array $gradeSummaries): array
     {
@@ -290,6 +304,8 @@ final class HomepageView
         foreach ($colors as $grade => $color) {
             $summary = $gradeSummaries[$grade] ?? null;
             $subjects = $summary->subjectCount ?? 0;
+            $units = $summary->unitCount ?? 0;
+            $topics = $summary->topicCount ?? 0;
             $books[] = [
                 'id' => 'tab-'.$grade,
                 'panelId' => 'grade-panel-'.$grade,
@@ -298,11 +314,30 @@ final class HomepageView
                 'color' => $color,
                 'selected' => $grade === $selectedGrade,
                 'subjectCount' => $subjects,
-                'unitCount' => $summary->unitCount ?? 0,
+                'unitCount' => $units,
+                'topicCount' => $topics,
+                'stats' => self::gradeStats($subjects, $units, $topics),
                 'ready' => $subjects > 0,
             ];
         }
 
         return $books;
+    }
+
+    /**
+     * Published content types of one grade for the selector detail card; a type with no published rows is left out.
+     *
+     * @return list<array{icon: string, count: int, label: string}>
+     */
+    private static function gradeStats(int $subjects, int $units, int $topics): array
+    {
+        $stats = [];
+        foreach ([['catalog', $subjects, 'ders'], ['learning_contents', $units, 'ünite'], ['nodes', $topics, 'konu']] as [$icon, $count, $label]) {
+            if ($count > 0) {
+                $stats[] = ['icon' => $icon, 'count' => $count, 'label' => $label];
+            }
+        }
+
+        return $stats;
     }
 }

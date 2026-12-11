@@ -5,25 +5,33 @@
             <h2 id="showcase-title" class="hp-section__title">Öğrenmenin pek çok yolu var.</h2>
             <p class="hp-section__lead hp-section__lead--center">İzle, uygula, sor ve oyna. Sana uygun öğrenme yolunu keşfet.</p>
         </header>
-        <div class="hp-resource-grid">
-            {% for card in view.showcaseCards %}
-                <article id="{{ card.id }}" class="hp-vcard hp-tone-{{ card.id }}">
-                    <div class="hp-vcard__art">
-                        <img src="{{ card.image }}" alt="" width="418" height="418" loading="lazy" decoding="async">
-                        <span class="hp-vcard__label">{{ card.label }}</span>
-                    </div>
-                    <div class="hp-vcard__body">
-                        <h3>{{ card.title }}</h3>
-                        <p>{{ card.body }}</p>
-                        {% if card.actionHref|default(null) %}
+        {% set readyShowcase = view.showcaseCards|filter(card => card.actionHref|default(null)) %}
+        {% set soonShowcase = view.showcaseCards|filter(card => not (card.actionHref|default(null))) %}
+        {% if readyShowcase is not empty %}
+            <div class="hp-resource-grid">
+                {% for card in readyShowcase %}
+                    <article id="{{ card.id }}" class="hp-vcard hp-tone-{{ card.id }}">
+                        <div class="hp-vcard__art">
+                            <img src="{{ card.image }}" alt="" width="418" height="418" loading="lazy" decoding="async">
+                            <span class="hp-vcard__label">{{ card.label }}</span>
+                        </div>
+                        <div class="hp-vcard__body">
+                            <h3>{{ card.title }}</h3>
+                            <p>{{ card.body }}</p>
                             <a class="hp-vcard__action" href="{{ card.actionHref }}">{{ card.actionLabel|default('İncele') }} <span aria-hidden="true">→</span></a>
-                        {% else %}
-                            <span class="hp-chip" role="status">İçerikler hazırlanıyor</span>
-                        {% endif %}
-                    </div>
-                </article>
-            {% endfor %}
-        </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% if soonShowcase is not empty %}
+            <p class="hp-soon-strip" role="status" data-testid="showcase-soon">
+                Yakında:
+                {% for card in soonShowcase %}
+                    <span id="{{ card.id }}">{{ card.title }}</span>{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+        {% endif %}
         <p class="hp-note hp-note--center" role="note">{{ view.showcaseStatus }}</p>
     </div>
 </section>

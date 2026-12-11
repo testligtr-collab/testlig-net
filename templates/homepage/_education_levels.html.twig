@@ -5,27 +5,35 @@
             <h2 id="levels-title" class="hp-section__title">Her seviyede yeni bir keşif.</h2>
             <p class="hp-section__lead hp-section__lead--center">İlk adımlardan büyük hedeflere, öğrenme yolculuğunu seç.</p>
         </header>
-        <div class="hp-level-grid">
-            {% for card in view.levelCards %}
-                <article id="{{ card.id }}" class="hp-vcard hp-tone-{{ card.id }}">
-                    <div class="hp-vcard__art">
-                        <img src="{{ card.image }}" alt="" width="418" height="418" loading="lazy" decoding="async">
-                        <span class="hp-vcard__label">EĞİTİM SEVİYESİ</span>
-                    </div>
-                    <div class="hp-vcard__body">
-                        <h3>{{ card.title }}</h3>
-                        <p>{{ card.body }}</p>
-                        {% if card.note|default(null) %}
-                            <p class="hp-vcard__note" data-testid="level-note">{{ card.note }}</p>
-                        {% endif %}
-                        {% if card.actionHref %}
+        {% set readyLevels = view.levelCards|filter(card => card.actionHref) %}
+        {% set soonLevels = view.levelCards|filter(card => not card.actionHref) %}
+        {% if readyLevels is not empty %}
+            <div class="hp-level-grid">
+                {% for card in readyLevels %}
+                    <article id="{{ card.id }}" class="hp-vcard hp-tone-{{ card.id }}">
+                        <div class="hp-vcard__art">
+                            <img src="{{ card.image }}" alt="" width="418" height="418" loading="lazy" decoding="async">
+                            <span class="hp-vcard__label">EĞİTİM SEVİYESİ</span>
+                        </div>
+                        <div class="hp-vcard__body">
+                            <h3>{{ card.title }}</h3>
+                            <p>{{ card.body }}</p>
+                            {% if card.note|default(null) %}
+                                <p class="hp-vcard__note" data-testid="level-note">{{ card.note }}</p>
+                            {% endif %}
                             <a class="hp-vcard__action" href="{{ card.actionHref }}">{{ card.actionLabel }} <span aria-hidden="true">→</span></a>
-                        {% else %}
-                            <span class="hp-chip" role="status">{{ card.status|default('İçerikler hazırlanıyor') }}</span>
-                        {% endif %}
-                    </div>
-                </article>
-            {% endfor %}
-        </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% if soonLevels is not empty %}
+            <p class="hp-soon-strip" role="status" data-testid="levels-soon">
+                Yakında:
+                {% for card in soonLevels %}
+                    <span id="{{ card.id }}">{{ card.title }}</span>{% if not loop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+        {% endif %}
     </div>
 </section>

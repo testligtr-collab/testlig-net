@@ -5,7 +5,7 @@
             {% for item in view.learningPath %}
                 <article class="hp-path-card">
                     <figure class="hp-path-card__figure">
-                        <img src="{{ item.image }}" alt="{{ item.imageAlt }}" width="360" height="220" loading="lazy" decoding="async">
+                        <img src="{{ item.image }}" alt="{{ item.imageAlt }}" width="{{ item.imageWidth|default(256) }}" height="{{ item.imageHeight|default(158) }}" loading="lazy" decoding="async">
                         {% if item.imageCaption is defined and item.imageCaption %}
                             <figcaption class="hp-sample-caption">{{ item.imageCaption }}</figcaption>
                         {% endif %}

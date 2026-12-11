@@ -33,11 +33,38 @@ final class HomepageViewGradeBooksTest extends TestCase
         self::assertSame([6], array_keys(array_filter($byGrade, static fn (array $book): bool => $book['ready'])));
         self::assertSame(2, $byGrade[6]['subjectCount']);
         self::assertSame(9, $byGrade[6]['unitCount']);
+        self::assertSame(0, $byGrade[6]['topicCount']);
+        self::assertSame(
+            [
+                ['icon' => 'catalog', 'count' => 2, 'label' => 'ders'],
+                ['icon' => 'learning_contents', 'count' => 9, 'label' => 'ünite'],
+            ],
+            $byGrade[6]['stats'],
+        );
         self::assertSame([6], array_keys(array_filter($byGrade, static fn (array $book): bool => $book['selected'])));
         self::assertArrayNotHasKey(9, $byGrade);
         self::assertSame('grade-panel-6', $byGrade[6]['panelId']);
         self::assertSame('tab-6', $byGrade[6]['id']);
+        self::assertSame([], $byGrade[1]['stats']);
         self::assertStringContainsString('Yayımlanmış dersi olan sınıflar', $view->gradeSelectionNote);
         self::assertStringNotContainsString('örnek gösterim', $view->gradeSelectionNote);
+    }
+
+    public function testGradeStatsOmitZeroTopicCountAndIncludePublishedTopics(): void
+    {
+        $view = HomepageView::demo([
+            1 => new PublicCatalogGradeSummary(1, 1, 2, 5),
+        ]);
+        $book = array_column($view->gradeBooks, null, 'grade')[1];
+
+        self::assertSame(5, $book['topicCount']);
+        self::assertSame(
+            [
+                ['icon' => 'catalog', 'count' => 1, 'label' => 'ders'],
+                ['icon' => 'learning_contents', 'count' => 2, 'label' => 'ünite'],
+                ['icon' => 'nodes', 'count' => 5, 'label' => 'konu'],
+            ],
+            $book['stats'],
+        );
     }
 }
