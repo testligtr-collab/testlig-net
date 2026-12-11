@@ -1,0 +1,44 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Lisans — Testlig{% endblock %}
+{% block panel_content %}
+<nav class="admin-breadcrumb" aria-label="Konum">
+    {% include 'admin/_crumb_root.html.twig' %}
+    <span aria-hidden="true">/</span>
+    <a href="{{ path('app_admin_licenses') }}">Lisanslar</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ license.package_code }}</span>
+</nav>
+<div class="admin-payment-page">
+    <header class="admin-user-head">
+        <div>
+            <h1 class="panel-greeting">{{ license.package_name }}</h1>
+            <p>{{ license.licensee_type }} · {{ license.licensee_label }} · {{ license.status }}</p>
+        </div>
+    </header>
+    <dl class="admin-result-fields">
+        <div><dt>Kaynak</dt><dd>{{ license.source_type }}</dd></div>
+        <div><dt>Geçerlilik</dt><dd>{{ license.valid_from|utc_present }} → {{ license.valid_until|utc_present }}</dd></div>
+        <div><dt>Koltuk</dt><dd>{% if license.seat_limit is null %}—{% else %}{{ license.active_seats ?? 0 }}/{{ license.seat_limit }}{% endif %}</dd></div>
+    </dl>
+    <section class="admin-section" aria-labelledby="lic-seats-heading">
+        <h2 id="lic-seats-heading">Koltuk listesi</h2>
+        {% if license.seats is empty %}
+            <p class="muted">Koltuk kaydı yok.</p>
+        {% else %}
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th>Öğrenci</th><th>Durum</th></tr></thead>
+                    <tbody>
+                        {% for seat in license.seats %}
+                            <tr>
+                                <td>{{ seat.student_name }}</td>
+                                <td>{{ seat.status }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

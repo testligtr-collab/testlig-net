@@ -1,0 +1,35 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Abonelik — Testlig{% endblock %}
+{% block panel_content %}
+<nav class="admin-breadcrumb" aria-label="Konum">
+    {% include 'admin/_crumb_root.html.twig' %}
+    <span aria-hidden="true">/</span>
+    <a href="{{ path('app_admin_subscriptions') }}">Abonelikler</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ subscription.offer_code }}</span>
+</nav>
+<div class="admin-payment-page">
+    <header class="admin-user-head">
+        <div>
+            <h1 class="panel-greeting">{{ subscription.offer_name }}</h1>
+            <p>{{ subscription.subscriber_type }} · {{ subscription.subscriber_label }} · {{ subscription.status }}</p>
+        </div>
+    </header>
+    <dl class="admin-result-fields">
+        <div><dt>Dönem</dt><dd>{{ subscription.current_period_start|utc_present }} → {{ subscription.current_period_end|utc_present }}</dd></div>
+        <div><dt>İptal nedeni</dt><dd>{{ subscription.cancellation_reason_code ?? '—' }}</dd></div>
+    </dl>
+    <section class="admin-section" aria-labelledby="sub-orders-heading">
+        <h2 id="sub-orders-heading">İlgili siparişler</h2>
+        {% if subscription.orders is empty %}
+            <p class="muted">Sipariş yok.</p>
+        {% else %}
+            <ul>
+                {% for row in subscription.orders %}
+                    <li><a href="{{ path('app_admin_order_detail', {id: row.id}) }}">{{ row.public_reference }}</a> — {{ row.status }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
