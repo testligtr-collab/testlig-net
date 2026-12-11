@@ -35,7 +35,6 @@ export default class extends Controller {
         if (!(group instanceof HTMLElement)) {
             return;
         }
-        const panel = group.querySelector('.panel-nav-group__panel');
         const willOpen = button.getAttribute('aria-expanded') !== 'true';
 
         this.groupTargets.forEach((other) => {

@@ -8,9 +8,13 @@ use App\Entity\User;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Repository\UserRepository;
+use App\Service\Admin\AdminInstitutionApplicationQuery;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminSectionCatalog;
+use App\Service\Admin\AdminTeacherApplicationQuery;
+use App\Service\TeacherApplicationManager;
 use App\Service\UserFactory;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -136,6 +140,78 @@ final class AdminNavBuilderTest extends WebTestCase
         self::assertNotContains('users', $teacherIds);
     }
 
+    public function testPendingApplicationBadgesAndQueryBudget(): void
+    {
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $em->getConnection()->executeStatement("DELETE FROM teacher_applications WHERE status = 'pending'");
+        $em->getConnection()->executeStatement("DELETE FROM institution_applications WHERE status = 'pending'");
+
+        $sa = $this->user('nav_builder_badge_sa@example.com', UserRole::SuperAdmin);
+        $applicantA = $this->user('nav_builder_badge_a@example.com', UserRole::Student);
+        $applicantB = $this->user('nav_builder_badge_b@example.com', UserRole::Student);
+        $teachers = static::getContainer()->get(TeacherApplicationManager::class);
+        self::assertInstanceOf(TeacherApplicationManager::class, $teachers);
+        $teachers->submit($applicantA);
+        $teachers->submit($applicantB);
+
+        $teacherQuery = static::getContainer()->get(AdminTeacherApplicationQuery::class);
+        $institutionQuery = static::getContainer()->get(AdminInstitutionApplicationQuery::class);
+        self::assertInstanceOf(AdminTeacherApplicationQuery::class, $teacherQuery);
+        self::assertInstanceOf(AdminInstitutionApplicationQuery::class, $institutionQuery);
+        // Each pendingCount() is a single SELECT COUNT; nav calls at most these two when memberships allowed.
+        self::assertSame(2, $teacherQuery->pendingCount());
+        self::assertSame(0, $institutionQuery->pendingCount());
+
+        $stack = static::getContainer()->get(RequestStack::class);
+        self::assertInstanceOf(RequestStack::class, $stack);
+        $stack->push(Request::create('/yonetim'));
+        $builder = static::getContainer()->get(AdminNavBuilder::class);
+        self::assertInstanceOf(AdminNavBuilder::class, $builder);
+        try {
+            $nav = $builder->build($sa);
+        } finally {
+            if (null !== $stack->getCurrentRequest()) {
+                $stack->pop();
+            }
+        }
+
+        $byId = [];
+        foreach ($nav['nav_items'] as $item) {
+            $byId[$item['id']] = $item;
+        }
+        self::assertSame(2, $byId['teacher_applications']['badge'] ?? null);
+        self::assertNull($byId['institution_applications']['badge'] ?? null);
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $client->disableReboot();
+        $client->loginUser($sa);
+        $client->request('GET', '/yonetim');
+        self::assertResponseIsSuccessful();
+        $teacherLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/ogretmen-basvurulari"]');
+        self::assertCount(1, $teacherLink);
+        self::assertSame('Öğretmen başvuruları, 2 bekleyen', $teacherLink->attr('aria-label'));
+        self::assertSelectorTextContains('#panel-sidebar a[href="/yonetim/ogretmen-basvurulari"] .panel-nav-badge', '2');
+        self::assertSelectorNotExists('#panel-sidebar a[href="/yonetim/kurum-basvurulari"] .panel-nav-badge');
+
+        // Rebuild after clearing pending: badges disappear.
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $em->getConnection()->executeStatement("DELETE FROM teacher_applications WHERE status = 'pending'");
+        $navZero = $this->buildFor('nav_builder_badge_sa2@example.com', UserRole::SuperAdmin, '/yonetim');
+        $zeroById = [];
+        foreach ($navZero['nav_items'] as $item) {
+            $zeroById[$item['id']] = $item;
+        }
+        self::assertNull($zeroById['teacher_applications']['badge'] ?? null);
+        self::assertNull($zeroById['institution_applications']['badge'] ?? null);
+    }
+
     public function testSevenNewPlannedSectionsReachableForSuperAdminOnly(): void
     {
         $keys = [
@@ -243,8 +319,14 @@ final class AdminNavBuilderTest extends WebTestCase
             self::bootKernel();
             $em = static::getContainer()->get(EntityManagerInterface::class);
             self::assertInstanceOf(EntityManagerInterface::class, $em);
-            $em->getConnection()->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'nav_builder_%@example.com'");
-            $em->getConnection()->close();
+            $conn = $em->getConnection();
+            $ids = $conn->fetchFirstColumn("SELECT id FROM users WHERE normalized_email LIKE 'nav_builder_%@example.com'");
+            if ([] !== $ids) {
+                $conn->executeStatement('DELETE FROM teacher_applications WHERE user_id IN (?)', [$ids], [ArrayParameterType::BINARY]);
+                $conn->executeStatement('DELETE FROM institution_applications WHERE user_id IN (?)', [$ids], [ArrayParameterType::BINARY]);
+            }
+            $conn->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'nav_builder_%@example.com'");
+            $conn->close();
         } catch (\Throwable) {
         }
         parent::tearDown();

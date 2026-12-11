@@ -25,6 +25,13 @@ final class AdminTeacherApplicationQuery
     ) {
     }
 
+    public function pendingCount(): int
+    {
+        return $this->intFrom($this->em->getConnection()->fetchOne(
+            "SELECT COUNT(*) FROM teacher_applications WHERE status = 'pending'",
+        ));
+    }
+
     public function summary(): AdminTeacherApplicationSummary
     {
         $row = $this->em->getConnection()->fetchAssociative(<<<'SQL'

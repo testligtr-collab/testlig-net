@@ -71,14 +71,16 @@ final class AdminNavBuilder
         private readonly ContentWorkspaceSummary $workspaceSummary,
         private readonly AdminGreetingName $greetingName,
         private readonly RoleHierarchyInterface $roleHierarchy,
+        private readonly AdminTeacherApplicationQuery $teacherApplications,
+        private readonly AdminInstitutionApplicationQuery $institutionApplications,
     ) {
     }
 
     /**
      * @return array{
-     *     nav_items: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string}>,
-     *     nav_sections: list<array{id: string, label: string, tone: string, open: bool, items: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string}>}>,
-     *     mobile_nav: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string}>,
+     *     nav_items: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}>,
+     *     nav_sections: list<array{id: string, label: string, tone: string, open: bool, items: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}>}>,
+     *     mobile_nav: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}>,
      *     panel_role_label: string,
      *     display_name: string,
      *     greeting_name: string,
@@ -116,8 +118,28 @@ final class AdminNavBuilder
             $items[] = $this->item('role_permissions', 'Rol ve izinler', 'app_admin_module_permissions', $currentPath, '/yonetim/rol-yetkileri', false, 'users');
         }
         if ($this->adminAuthorization->canManageMemberships($actor)) {
-            $items[] = $this->item('teacher_applications', 'Öğretmen başvuruları', 'app_admin_teacher_applications', $currentPath, '/yonetim/ogretmen-basvurulari');
-            $items[] = $this->item('institution_applications', 'Kurum başvuruları', 'app_admin_institution_applications', $currentPath, '/yonetim/kurum-basvurulari');
+            $teacherPending = $this->teacherApplications->pendingCount();
+            $institutionPending = $this->institutionApplications->pendingCount();
+            $items[] = $this->item(
+                'teacher_applications',
+                'Öğretmen başvuruları',
+                'app_admin_teacher_applications',
+                $currentPath,
+                '/yonetim/ogretmen-basvurulari',
+                false,
+                null,
+                $teacherPending > 0 ? $teacherPending : null,
+            );
+            $items[] = $this->item(
+                'institution_applications',
+                'Kurum başvuruları',
+                'app_admin_institution_applications',
+                $currentPath,
+                '/yonetim/kurum-basvurulari',
+                false,
+                null,
+                $institutionPending > 0 ? $institutionPending : null,
+            );
         }
         if ($canInstitutions) {
             $items[] = $this->item('institutions', 'Kurumlar', 'app_admin_institutions', $currentPath, '/yonetim/kurumlar');
@@ -231,9 +253,9 @@ final class AdminNavBuilder
     }
 
     /**
-     * @param list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string}> $items
+     * @param list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}> $items
      *
-     * @return list<array{id: string, label: string, tone: string, open: bool, items: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string}>}>
+     * @return list<array{id: string, label: string, tone: string, open: bool, has_pending: bool, items: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}>}>
      */
     private function sections(array $items, bool $workspaceShell): array
     {
@@ -260,10 +282,10 @@ final class AdminNavBuilder
     }
 
     /**
-     * @param list<array{id: string, label: string, tone: string, ids: list<string>}>                                   $groups
-     * @param array<string, array{id: string, label: string, href: string, current: bool, icon: string, stage: string}> $byId
+     * @param list<array{id: string, label: string, tone: string, ids: list<string>}>                                                    $groups
+     * @param array<string, array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}> $byId
      *
-     * @return list<array{id: string, label: string, tone: string, open: bool, items: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string}>}>
+     * @return list<array{id: string, label: string, tone: string, open: bool, has_pending: bool, items: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}>}>
      */
     private function buildSectionsFromGroups(array $groups, array $byId, bool $applyAdminLabels): array
     {
@@ -292,10 +314,13 @@ final class AdminNavBuilder
             }
 
             $open = false;
+            $hasPending = false;
             foreach ($grouped as $item) {
                 if ($item['current']) {
                     $open = true;
-                    break;
+                }
+                if (null !== $item['badge'] && $item['badge'] > 0) {
+                    $hasPending = true;
                 }
             }
 
@@ -304,6 +329,7 @@ final class AdminNavBuilder
                 'label' => $group['label'],
                 'tone' => $group['tone'],
                 'open' => $open,
+                'has_pending' => $hasPending,
                 'items' => $grouped,
             ];
         }
@@ -312,9 +338,9 @@ final class AdminNavBuilder
     }
 
     /**
-     * @return array{id: string, label: string, href: string, current: bool, icon: string, stage: string}
+     * @return array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}
      */
-    private function item(string $id, string $label, string $route, string $currentPath, ?string $pathPrefix = null, bool $exact = false, ?string $icon = null): array
+    private function item(string $id, string $label, string $route, string $currentPath, ?string $pathPrefix = null, bool $exact = false, ?string $icon = null, ?int $badge = null): array
     {
         $href = $this->urlGenerator->generate($route);
         $prefix = rtrim($pathPrefix ?? $href, '/');
@@ -329,13 +355,14 @@ final class AdminNavBuilder
             'current' => $current,
             'icon' => $this->icons->resolve($icon ?? $id),
             'stage' => 'ready',
+            'badge' => $badge,
         ];
     }
 
     /**
-     * @param list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string}> $items
+     * @param list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}> $items
      *
-     * @return list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string}>
+     * @return list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string, badge: int|null}>
      */
     private function singleCurrent(array $items): array
     {

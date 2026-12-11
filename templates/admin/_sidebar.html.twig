@@ -68,7 +68,12 @@
                     >
                         <span class="panel-nav-group__dot" aria-hidden="true"></span>
                         <span class="panel-nav-group__title">{{ section.label }}</span>
-                        <span class="panel-nav-group__count">{{ section['items']|length }}</span>
+                        <span class="panel-nav-group__count">
+                            {{ section['items']|length }}
+                            {% if section.has_pending|default(false) and not section.open|default(false) %}
+                                <span class="panel-nav-group__pending-dot" aria-hidden="true"></span>
+                            {% endif %}
+                        </span>
                         <span class="panel-nav-group__chevron" aria-hidden="true"></span>
                     </button>
                     <div
@@ -85,9 +90,13 @@
                                 data-admin-nav-target="link"
                                 data-action="click->panel-shell#closeMenu"
                                 {% if item.current %}aria-current="page"{% endif %}
+                                {% if item.badge|default(null) %}aria-label="{{ item.label }}, {{ item.badge }} bekleyen"{% endif %}
                             >
                                 <span class="panel-nav-link__dot" aria-hidden="true"></span>
                                 <span>{{ item.label }}</span>
+                                {% if item.badge|default(null) %}
+                                    <span class="panel-nav-badge" aria-hidden="true">{{ item.badge }}</span>
+                                {% endif %}
                             </a>
                         {% endfor %}
                     </div>

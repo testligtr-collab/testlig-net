@@ -10836,15 +10836,11 @@ body.is-admin-panel:not(.is-workspace) {
 .is-admin-panel:not(.is-workspace) .panel-sidebar__nav {
     flex: 1 1 auto;
     min-height: 0;
-    overflow: hidden;
-    gap: 2px;
-}
-@media (max-height: 700px) {
-    .is-admin-panel:not(.is-workspace) .panel-sidebar__nav {
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: #2A3660 #0E1630;
-    }
+    overflow-x: hidden;
+    overflow-y: auto;
+    gap: 1px;
+    scrollbar-width: thin;
+    scrollbar-color: #2A3660 #0E1630;
 }
 .is-admin-panel:not(.is-workspace) .admin-sidebar__brand {
     min-height: 0;
@@ -10893,6 +10889,9 @@ body.is-admin-panel:not(.is-workspace) {
     margin-top: 0.2rem;
 }
 .is-admin-panel:not(.is-workspace) .panel-nav-group__count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     color: #8A96B8;
     font-size: 0.6875rem;
     font-weight: 600;
@@ -10909,9 +10908,29 @@ body.is-admin-panel:not(.is-workspace) {
     gap: 0.5rem;
     min-height: 32px;
     padding: 0 0.65rem;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 500;
     color: #D5DBEC;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-badge {
+    margin-left: auto;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #E8590C;
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-group__pending-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #E8590C;
+    flex: 0 0 auto;
 }
 .is-admin-panel:not(.is-workspace) .panel-nav-link__dot {
     width: 6px;

@@ -34,6 +34,22 @@ test('admin menu v2 accordion fits viewport and account menu logs out', async ({
     await expect(page.locator('#nav-group-site')).not.toHaveClass(/is-open/);
   }
 
+  await page.setViewportSize({ width: 1440, height: 768 });
+  await page.goto('/yonetim/bolum/sayfalar');
+  const search = page.locator('#admin-nav-search');
+  await search.fill('a');
+  const lastVisible = page.locator('#panel-sidebar [data-admin-nav-target="link"]:visible').last();
+  await lastVisible.scrollIntoViewIfNeeded();
+  await expect(lastVisible).toBeInViewport();
+  await search.fill('');
+  await expect(page.locator('#panel-sidebar .panel-nav-group.is-open')).toHaveCount(1);
+  const navAfterClear = page.locator('#panel-sidebar .panel-sidebar__nav');
+  const cleared = await navAfterClear.evaluate((node) => ({
+    scrollHeight: node.scrollHeight,
+    clientHeight: node.clientHeight,
+  }));
+  expect(cleared.scrollHeight).toBeLessThanOrEqual(cleared.clientHeight + 1);
+
   await page.goto('/yonetim');
   await page.keyboard.press('Control+k');
   await expect(page.locator('#admin-nav-search')).toBeFocused();
