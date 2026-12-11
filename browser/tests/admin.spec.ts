@@ -67,7 +67,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   expect(zoomBox).not.toBeNull();
   expect(zoomBox!.width).toBeGreaterThanOrEqual(44);
   expect(zoomBox!.height).toBeGreaterThanOrEqual(44);
-  await expect(adminPage.getByRole('heading', { level: 1, name: 'Genel Bakış' })).toBeVisible();
+  await expect(adminPage.getByRole('heading', { level: 1, name: /Günaydın/ })).toBeVisible();
   await expect(adminPage.getByRole('heading', { level: 1 })).toHaveCount(1);
   await adminPage.setViewportSize({ width: 1280, height: 900 });
   for (const [path, name] of [
@@ -1070,7 +1070,11 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
   expect(chrome!.navOverflow).toBe('auto');
   expect(chrome!.sideOverflow).toBe('hidden');
   await expect(page.locator('.admin-search, .admin-icon-btn')).toHaveCount(0);
-  await expect(page.getByRole('heading', { level: 1, name: 'Genel Bakış' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Günaydın/ })).toBeVisible();
+  await expect(page.locator('[data-testid="admin-pending-work"]')).toBeVisible();
+  await expect(page.locator('[data-testid="admin-integrations"]')).toBeVisible();
+  const sidebarBg = await page.locator('#panel-sidebar').evaluate((node) => getComputedStyle(node).backgroundColor);
+  expect(sidebarBg).toBe('rgb(14, 22, 48)');
 
   if (width >= 1024) {
     await expect(page.locator('#nav-group-overview')).toBeVisible();

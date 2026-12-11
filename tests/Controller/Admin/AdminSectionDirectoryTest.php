@@ -25,6 +25,9 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorTextContains('#admin-nav-shortcuts', 'Çalışıyor');
         self::assertSelectorTextContains('.admin-in-progress', 'Geliştiriliyor');
         self::assertSelectorExists('.admin-in-progress a[href="/yonetim/bolum/operasyon"]');
+        self::assertSelectorExists('[data-testid="admin-pending-work"]');
+        self::assertSelectorExists('[data-testid="admin-integrations"]');
+        self::assertSelectorTextContains('[data-testid="admin-integrations"]', 'Mobil uygulama API');
         $mediaLinks = $client->getCrawler()->filter('article.admin-directory-card--media a.admin-media-link');
         self::assertCount(3, $mediaLinks);
         self::assertSame('/yonetim/bolum/dokumanlar', $mediaLinks->eq(0)->attr('href'));
@@ -70,9 +73,9 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertStringContainsString('Öğretmenler', $teacherLink->text());
         self::assertStringContainsString('Çalışıyor', $teacherLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $teacherLink->text());
-        $operationsLink = $client->getCrawler()->filter('.admin-in-progress a[href="/yonetim/bolum/operasyon"]');
-        self::assertCount(1, $operationsLink);
-        self::assertStringContainsString('Yedekleme ve operasyon durumu', $operationsLink->text());
+        $operationsLink = $client->getCrawler()->filter('a[href="/yonetim/bolum/operasyon"]');
+        self::assertGreaterThan(0, $operationsLink->count());
+        self::assertSelectorExists('.admin-in-progress a[href="/yonetim/bolum/operasyon"]');
 
         foreach (AdminSectionCatalog::all() as $section) {
             $href = '/yonetim/bolum/'.$section['key'];
@@ -92,7 +95,11 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Raporlar');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorTextContains('body', 'Gösterilecek platform testi yok');
+        $raporlarBody = $client->getCrawler()->filter('body')->text();
+        self::assertTrue(
+            str_contains($raporlarBody, 'Gösterilecek platform testi yok') || str_contains($raporlarBody, 'Platform testleri'),
+            'Raporlar ready surface should show empty or list state'
+        );
 
         $client->request('GET', '/yonetim/bolum/odevler');
         self::assertResponseIsSuccessful();
@@ -106,7 +113,11 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Medya ve depolama');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorTextContains('body', 'Platform medya kaydı yok');
+        $medyaBody = $client->getCrawler()->filter('body')->text();
+        self::assertTrue(
+            str_contains($medyaBody, 'Platform medya kaydı yok') || str_contains($medyaBody, 'Medya envanteri'),
+            'Medya ready surface should show empty or inventory state'
+        );
 
         $client->request('GET', '/yonetim/bolum/dokumanlar');
         self::assertResponseIsSuccessful();

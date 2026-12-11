@@ -8,12 +8,17 @@ use App\Dto\ContentWorkspaceSummaryView;
 use App\Entity\Assessment;
 use App\Entity\CatalogSubject;
 use App\Entity\Institution;
+use App\Entity\InstitutionApplication;
 use App\Entity\LearningContent;
+use App\Entity\QnaQuestion;
 use App\Entity\Question;
+use App\Entity\TeacherApplication;
 use App\Entity\User;
 use App\Enum\CatalogPublicationStatus;
 use App\Enum\InstitutionStatus;
 use App\Enum\LearningContentStatus;
+use App\Enum\OnboardingApplicationStatus;
+use App\Enum\QnaQuestionStatus;
 use App\Enum\UserStatus;
 use App\Presentation\AdminIconCatalog;
 use App\Security\AdminAuthorization;
@@ -76,7 +81,15 @@ final class AdminShellMetrics
     /**
      * @param list<array{key: string, label: string, value: int, href: string|null, icon: string, tone: string}> $cards
      *
-     * @return array{can_create_institution: bool, can_create_news: bool, published_contents: int, tasks: list<array{label: string, hint: string, href: string, icon: string}>}
+     * @return array{
+     *     can_create_institution: bool,
+     *     can_create_news: bool,
+     *     published_contents: int,
+     *     tasks: list<array{label: string, hint: string, href: string, icon: string}>,
+     *     pending_todos: list<array{title: string, subtitle: string, href: string, soft: string}>,
+     *     integrations: list<array{label: string, state: string, tone: string}>
+     * }
+     * soft is a CSS suffix (violet|teal|green|amber), not a raw color.
      */
     public function overview(User $actor, ?ContentWorkspaceSummaryView $workspace, array $cards, int $publishedContents): array
     {
@@ -118,6 +131,77 @@ final class AdminShellMetrics
             'can_create_news' => $this->adminAuthorization->canManageNews($actor),
             'published_contents' => max(0, $publishedContents),
             'tasks' => $tasks,
+            'pending_todos' => $this->pendingTodos($actor, $values),
+            'integrations' => $this->integrationRows(),
+        ];
+    }
+
+    /**
+     * @param array<string, int> $metricValues
+     *
+     * @return list<array{title: string, subtitle: string, href: string, soft: string}>
+     */
+    private function pendingTodos(User $actor, array $metricValues): array
+    {
+        $todos = [];
+
+        if ($this->adminAuthorization->canManageMemberships($actor)) {
+            $teacherPending = $this->countEntityStatus(TeacherApplication::class, OnboardingApplicationStatus::Pending);
+            if ($teacherPending > 0) {
+                $todos[] = [
+                    'title' => 'Öğretmen başvuruları',
+                    'subtitle' => $teacherPending.' başvuru inceleme bekliyor',
+                    'href' => $this->urlGenerator->generate('app_admin_teacher_applications'),
+                    'soft' => 'violet',
+                ];
+            }
+            $institutionPending = $this->countEntityStatus(InstitutionApplication::class, OnboardingApplicationStatus::Pending);
+            if ($institutionPending > 0) {
+                $todos[] = [
+                    'title' => 'Kurum başvuruları',
+                    'subtitle' => $institutionPending.' başvuru inceleme bekliyor',
+                    'href' => $this->urlGenerator->generate('app_admin_institution_applications'),
+                    'soft' => 'teal',
+                ];
+            }
+        }
+
+        $review = $metricValues['review'] ?? 0;
+        if ($review > 0 && $this->adminAuthorization->canViewLearningContentWorkspace($actor)) {
+            $todos[] = [
+                'title' => 'İçerik incelemesi',
+                'subtitle' => $review.' içerik onay bekliyor',
+                'href' => $this->urlGenerator->generate('app_admin_learning_contents'),
+                'soft' => 'green',
+            ];
+        }
+
+        if ($this->adminAuthorization->canManageQnaModeration($actor)) {
+            $qnaPending = $this->countQnaPending();
+            if ($qnaPending > 0) {
+                $todos[] = [
+                    'title' => 'Soru-Cevap moderasyonu',
+                    'subtitle' => $qnaPending.' soru yanıt bekliyor',
+                    'href' => $this->urlGenerator->generate('app_admin_qna'),
+                    'soft' => 'amber',
+                ];
+            }
+        }
+
+        return $todos;
+    }
+
+    /**
+     * Roadmap-honest integration strip (no invented “live” statuses).
+     *
+     * @return list<array{label: string, state: string, tone: string}>
+     */
+    private function integrationRows(): array
+    {
+        return [
+            ['label' => 'Admin içi JSON uçları', 'state' => 'Kısmen var', 'tone' => 'partial'],
+            ['label' => 'Dış entegrasyonlar (SMS, AI, SSO)', 'state' => 'Planlı', 'tone' => 'planned'],
+            ['label' => 'Mobil uygulama API’si', 'state' => 'Planlı', 'tone' => 'planned'],
         ];
     }
 
@@ -134,6 +218,25 @@ final class AdminShellMetrics
         }
 
         return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    /**
+     * @param class-string $class
+     */
+    private function countEntityStatus(string $class, \BackedEnum $status): int
+    {
+        return $this->countStatus($class, $status);
+    }
+
+    private function countQnaPending(): int
+    {
+        return (int) $this->entityManager->createQueryBuilder()
+            ->select('COUNT(q.id)')
+            ->from(QnaQuestion::class, 'q')
+            ->andWhere('q.status = :status')
+            ->setParameter('status', QnaQuestionStatus::Pending)
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 
     /**

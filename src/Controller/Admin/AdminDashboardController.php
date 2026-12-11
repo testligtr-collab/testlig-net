@@ -41,7 +41,7 @@ final class AdminDashboardController extends AdminBaseController
         $metrics = $user instanceof User ? $this->shellMetrics->forActor($user) : [];
         $overview = $user instanceof User
             ? $this->shellMetrics->overview($user, $workspace, $metrics, $this->workspaceSummary->publishedContentCount($user))
-            : ['can_create_institution' => false, 'published_contents' => 0, 'tasks' => []];
+            : ['can_create_institution' => false, 'can_create_news' => false, 'published_contents' => 0, 'tasks' => [], 'pending_todos' => [], 'integrations' => []];
 
         return $this->renderAdmin('admin/dashboard.html.twig', [
             'dashboard' => $view,
