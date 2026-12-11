@@ -19,7 +19,8 @@
         "2026-12-11 (Görev 35, sunum): /kayit rol kartları (publicChoices sırası), /kayit/{flow} ve /giris split gateway; form alanları/CSRF/rate-limit değişmedi. RegisterRoleImageResolver + register/*.webp yoksa SVG yedek. Stimulus password-visibility. Kanıt: browser/tests/register-gateway.spec.ts, RegistrationControllerTest. Production kabulü değildir."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/263"
+        "https://github.com/testligtr-collab/testlig-net/pull/263",
+        "https://github.com/testligtr-collab/testlig-net/pull/272"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
@@ -78,7 +79,8 @@
         "2026-11-26 kullanıcı kararı: active_feature_ids X01-homework iken bu dilim açıkça yetkilendirilmiş dar giriş dönüşü işidir. Eski davranış: herkese açık ders kataloğu (/dersler/{sınıf}/{ders}/{ünite}) üzerindeki 'Giriş yap' bağlantıları düz /giris idi; Symfony hedef yolu yalnız korumalı bir adres anonim istendiğinde saklandığından ziyaretçi girişten sonra rol varsayılanına (öğrenci için /ogrenci) düşüyor, üniteyi kaybediyordu. Yeni davranış: ünite ve konu CTA'ları /giris?sinif&ders&unite[&konu] taşır; App\\Security\\CatalogLoginReturn bu koordinatları yalnız yayımlanmış kayıtlarla doğrulayıp oturuma yazar (30 dk, tek kullanımlık). Başarılı girişte yalnız tamamlanmış profilli ve aynı sınıftaki öğrenci için yayımlı öğrenci rotası (app_student_course_unit/app_student_course_topic) route adından yeniden üretilir; her rota mevcut erişim denetimini korur. Geçersiz, harici, süresi dolmuş, yayından kalkmış, başka sınıf veya başka rol hedefi mevcut rol varsayılanına düşer. Yanlış parolada hedef korunur; parametresiz GET /giris hedefi siler; /giris doğrudan girişi, rol yönlendirmeleri, çıkış ve CSRF değişmedi. Kayıt/e-posta doğrulama akışı kapsam dışıdır. Testler: tests/Controller/CatalogLoginReturnTest.php, tests/Security/CatalogLoginReturnTest.php, browser/tests/catalog-login-return.spec.ts. Ekran görüntüsü ve CI canlı kabul değildir; main birleşmesi, dağıtım ve canlı kabul ayrı kanıt gerektirir. Durum değişmez."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/238"
+        "https://github.com/testligtr-collab/testlig-net/pull/238",
+        "https://github.com/testligtr-collab/testlig-net/pull/272"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
