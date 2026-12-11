@@ -11,15 +11,16 @@ use PHPUnit\Framework\TestCase;
 
 final class HomepageViewLevelCardsTest extends TestCase
 {
-    public function testStaticPreviewHasNoCatalogLinkAndEveryLevelIsPreparing(): void
+    public function testStaticPreviewHasThreeLevelsAndNoCatalogLinks(): void
     {
         $cards = $this->cards(HomepageView::demo());
 
-        self::assertSame(['ilkokul', 'ortaokul', 'lise', 'universite-hazirlik'], array_keys($cards));
+        self::assertSame(['ilkokul', 'ortaokul', 'lise'], array_keys($cards));
         foreach ($cards as $id => $card) {
             self::assertNull($card['actionHref'], $id);
             self::assertSame('İçerikler hazırlanıyor', $card['status'] ?? null, $id);
             self::assertArrayNotHasKey('note', $card, $id);
+            self::assertStringStartsWith('/images/homepage/category-', $card['image'], $id);
         }
     }
 
@@ -32,7 +33,7 @@ final class HomepageViewLevelCardsTest extends TestCase
         self::assertSame('Şu an yayımlanmış sınıf: 1.', $cards['ilkokul']['note']);
         self::assertArrayNotHasKey('status', $cards['ilkokul']);
 
-        foreach (['ortaokul', 'lise', 'universite-hazirlik'] as $id) {
+        foreach (['ortaokul', 'lise'] as $id) {
             self::assertNull($cards[$id]['actionHref'], $id);
             self::assertSame('İçerikler hazırlanıyor', $cards[$id]['status'] ?? null, $id);
         }
@@ -56,10 +57,6 @@ final class HomepageViewLevelCardsTest extends TestCase
 
         self::assertSame('/dersler/10', $cards['lise']['actionHref']);
         self::assertSame('10. sınıf derslerini gör', $cards['lise']['actionLabel']);
-
-        // No catalog model mapping exists for TYT/AYT/YDT: never a link, whatever is published.
-        self::assertNull($cards['universite-hazirlik']['actionHref']);
-        self::assertSame('İçerikler hazırlanıyor', $cards['universite-hazirlik']['status'] ?? null);
     }
 
     public function testGradesWithoutPublishedSubjectsDoNotMakeALevelUsable(): void

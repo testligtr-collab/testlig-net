@@ -3,11 +3,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { assertClean, assertLayout, installVideoAbort, shot, watch } from './support';
 
-// M29-cms: public homepage shares panel brand tokens; unpublished vitrin/levels collapse into Yakında.
+// M29-cms: full draft grids; unpublished cards keep Yakında badge/CTA (no section strip).
 
 const VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
-  { name: '1280', width: 1280, height: 900 },
+  { name: '1440', width: 1440, height: 900 },
 ] as const;
 
 const measurements: string[] = [];
@@ -39,7 +39,7 @@ async function metrics(page: Page, label: string): Promise<void> {
   expect(overflow, `${label} horizontal overflow`).toBeLessThanOrEqual(1);
 }
 
-test('homepage brand tokens, Yakında strips and grade detail stay honest', async ({ page }, info: TestInfo) => {
+test('homepage brand tokens, full grids and Yakında card badges stay honest', async ({ page }, info: TestInfo) => {
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     const response = await page.goto('/');
@@ -56,16 +56,18 @@ test('homepage brand tokens, Yakında strips and grade detail stay honest', asyn
     const ctaBg = await cta.evaluate((node) => getComputedStyle(node).backgroundColor);
     expect(ctaBg.replace(/\s+/g, '')).toBe('rgb(53,80,230)');
 
-    await expect(page.locator('#vitrin article.hp-vcard')).toHaveCount(1);
-    await expect(page.locator('#soru-cevap')).toHaveCount(1);
-    const showcaseSoon = page.getByTestId('showcase-soon');
-    await expect(showcaseSoon).toContainText('Yakında:');
-    for (const title of ['Dokümanlar', 'Videolar', 'Simülasyonlar', 'Testler', 'Eğitici Oyunlar']) {
-      await expect(showcaseSoon).toContainText(title);
-    }
+    await expect(page.locator('#seviyeler article.hp-vcard')).toHaveCount(3);
+    await expect(page.locator('#vitrin article.hp-vcard')).toHaveCount(6);
+    await expect(page.getByTestId('levels-soon')).toHaveCount(0);
+    await expect(page.getByTestId('showcase-soon')).toHaveCount(0);
+
+    await expect(page.locator('#soru-cevap a.hp-vcard__action')).toHaveAttribute('href', '/soru-cevap');
     for (const id of ['dokumanlar', 'videolar', 'simulasyonlar', 'testler', 'oyunlar']) {
-      await expect(page.locator(`article#${id}`)).toHaveCount(0);
-      await expect(page.locator(`#${id}`)).toHaveCount(1);
+      const card = page.locator(`article#${id}`);
+      await expect(card).toHaveCount(1);
+      await expect(card.locator('.hp-vcard__soon-badge')).toHaveCount(1);
+      await expect(card.locator('a[href]')).toHaveCount(0);
+      await expect(card.locator('.hp-vcard__soon-cta')).toHaveText('Yakında');
     }
 
     await page.locator('#siniflar').evaluate((node) => node.scrollIntoView({ block: 'start' }));
@@ -78,7 +80,7 @@ test('homepage brand tokens, Yakında strips and grade detail stay honest', asyn
     await expect(page.getByRole('link', { name: 'Veli hesabı oluştur' })).toHaveAttribute('href', '/kayit/veli');
     await expect(page.getByRole('link', { name: 'Kurum başvurusu yap' })).toHaveAttribute('href', '/kayit/kurum');
 
-    await metrics(page, `${viewport.name} home`);
-    await shot(page, info, 'home-brand', 'ana', viewport.name);
+    await metrics(page, `home-brand-${viewport.name}`);
+    await shot(page, info, `home-brand-harmony-${viewport.name}.png`);
   }
 });

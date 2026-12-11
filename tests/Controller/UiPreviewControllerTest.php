@@ -60,12 +60,17 @@ final class UiPreviewControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Öğrenmek için');
-        self::assertSelectorTextContains('body', 'Üniversite Hazırlık');
-        self::assertSelectorTextContains('body', 'İçerikler hazırlanıyor');
+        self::assertSelectorTextContains('body', 'İlkokul');
+        self::assertSelectorTextContains('body', 'Yakında');
         self::assertSelectorExists('section.hp-hero');
-        self::assertSelectorExists('#universite-hazirlik');
+        self::assertCount(3, $client->getCrawler()->filter('#seviyeler article.hp-vcard'));
+        self::assertCount(6, $client->getCrawler()->filter('#vitrin article.hp-vcard'));
+        self::assertSelectorExists('#ilkokul');
+        self::assertSelectorExists('#ortaokul');
+        self::assertSelectorExists('#lise');
         self::assertSelectorExists('#soru-cevap');
         self::assertSelectorExists('#oyunlar');
+        self::assertSelectorNotExists('#universite-hazirlik');
     }
 
     public function testPreviewRoutesRejectMutatingMethods(): void

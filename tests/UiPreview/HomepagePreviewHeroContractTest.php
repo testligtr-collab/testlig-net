@@ -96,20 +96,18 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         self::assertStringNotContainsString('app-store-badge', $html);
         self::assertStringNotContainsString('google-play-badge', $html);
 
-        self::assertSelectorTextContains('#seviyeler', 'Üniversite Hazırlık');
-        self::assertSelectorExists('#universite-hazirlik');
+        self::assertSelectorTextContains('#seviyeler', 'İlkokul');
+        self::assertSelectorTextContains('#seviyeler', 'Ortaokul');
+        self::assertSelectorTextContains('#seviyeler', 'Lise');
+        self::assertSelectorNotExists('#universite-hazirlik');
+        self::assertCount(3, $crawler->filter('#seviyeler article.hp-vcard'));
+        self::assertCount(6, $crawler->filter('#vitrin article.hp-vcard'));
+        self::assertGreaterThanOrEqual(5, $crawler->filter('.hp-vcard__soon-badge')->count());
         self::assertSelectorTextContains('#haberler', 'Platform duyuruları ve eğitim rehberleri burada yer alacak.');
-        self::assertGreaterThanOrEqual(8, substr_count($html, 'İçerikler hazırlanıyor'));
-        self::assertLessThan(6, substr_count($html, '>Hazırlanıyor<'));
-        self::assertGreaterThanOrEqual(1, $crawler->filter('[data-testid="levels-soon"]')->count());
-        self::assertGreaterThanOrEqual(1, $crawler->filter('[data-testid="showcase-soon"]')->count());
-        self::assertStringContainsString('Yakında:', $crawler->filter('[data-testid="levels-soon"]')->text());
-        self::assertStringContainsString('Yakında:', $crawler->filter('[data-testid="showcase-soon"]')->text());
+        self::assertCount(0, $crawler->filter('[data-testid="levels-soon"]'));
+        self::assertCount(0, $crawler->filter('[data-testid="showcase-soon"]'));
         self::assertGreaterThanOrEqual(2, substr_count($html, 'Örnek arayüz — veriler temsilidir.'));
         self::assertStringContainsString('© 2026 Testlig', $html);
-        self::assertStringContainsString('role="status"', $html);
-        self::assertSelectorExists('.hp-chip');
-        self::assertSelectorExists('.hp-soon-strip');
         self::assertSelectorExists('.hp-news-band');
         self::assertSelectorExists('.hp-section--devices');
         self::assertSelectorExists('a.skip-link');
@@ -180,6 +178,15 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
             'audience-parent.png',
             'institution-panel.png',
             'devices-trio.png',
+            'category-0.png',
+            'category-1.png',
+            'category-2.png',
+            'category-3.png',
+            'category-4.png',
+            'category-5.png',
+            'category-6.png',
+            'category-7.png',
+            'category-8.png',
         ] as $file) {
             self::assertFileExists($root.'/public/images/homepage/'.$file);
         }
