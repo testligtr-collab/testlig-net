@@ -89,7 +89,7 @@ final class AdminShellMetrics
      *     pending_todos: list<array{title: string, subtitle: string, href: string, soft: string}>,
      *     integrations: list<array{label: string, state: string, tone: string}>
      * }
-     * soft is a CSS suffix (violet|teal|green|amber), not a raw color.
+     * soft is a CSS suffix (violet|teal|green|amber), not a raw color
      */
     public function overview(User $actor, ?ContentWorkspaceSummaryView $workspace, array $cards, int $publishedContents): array
     {

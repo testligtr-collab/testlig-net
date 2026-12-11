@@ -44,7 +44,7 @@
 
     <header class="admin-hello-row">
         <div>
-            <h1 class="panel-greeting admin-hello">Günaydın{% if display_name|default('') %}, {{ display_name }}{% endif %}</h1>
+            <h1 class="panel-greeting admin-hello">{{ panel_day_greeting }}{% if display_name|default('') %}, {{ display_name }}{% endif %}</h1>
             <p class="admin-hello__lead">Bugün bekleyen işler ve platformun genel durumu.</p>
         </div>
         {% if (workspace and (workspace.canCreateContent or workspace.canCreateQuestion or workspace.canCreateTest)) or overview.can_create_news or overview.can_create_institution %}

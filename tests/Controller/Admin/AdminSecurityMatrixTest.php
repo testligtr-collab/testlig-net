@@ -70,7 +70,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
-        self::assertSelectorTextContains('h1', 'Günaydın');
+        self::assertSelectorExists('h1.panel-greeting');
         self::assertSelectorTextContains('#nav-shortcuts-heading', 'Bölümler');
         self::assertSelectorTextContains('body', 'Genel Bakış');
         self::assertStringNotContainsString('Sistem çalışıyor', (string) $client->getResponse()->getContent());

@@ -13,6 +13,8 @@ namespace App\Presentation;
  */
 final class AdminGreetingName
 {
+    public const TIMEZONE = 'Europe/Istanbul';
+
     /**
      * @var list<string>
      */
@@ -26,6 +28,25 @@ final class AdminGreetingName
         'yonetici',
         'yönetici',
     ];
+
+    /**
+     * Daypart greeting in Europe/Istanbul wall clock.
+     *
+     * 05:00–11:59 Günaydın, 12:00–17:59 İyi günler, 18:00–04:59 İyi akşamlar.
+     */
+    public function daypartPhrase(\DateTimeInterface $at): string
+    {
+        $local = \DateTimeImmutable::createFromInterface($at)->setTimezone(new \DateTimeZone(self::TIMEZONE));
+        $hour = (int) $local->format('G');
+        if ($hour >= 5 && $hour < 12) {
+            return 'Günaydın';
+        }
+        if ($hour >= 12 && $hour < 18) {
+            return 'İyi günler';
+        }
+
+        return 'İyi akşamlar';
+    }
 
     public function friendlyFirstName(string $firstName): ?string
     {

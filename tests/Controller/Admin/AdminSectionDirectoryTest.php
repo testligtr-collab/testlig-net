@@ -73,9 +73,9 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertStringContainsString('Öğretmenler', $teacherLink->text());
         self::assertStringContainsString('Çalışıyor', $teacherLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $teacherLink->text());
-        $operationsLink = $client->getCrawler()->filter('a[href="/yonetim/bolum/operasyon"]');
-        self::assertGreaterThan(0, $operationsLink->count());
-        self::assertSelectorExists('.admin-in-progress a[href="/yonetim/bolum/operasyon"]');
+        // Sidebar Geliştiriliyor group keeps the planned Operasyon entry; overview shrinks to one Yol haritası link.
+        self::assertCount(1, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/operasyon"]'));
+        self::assertCount(1, $client->getCrawler()->filter('.admin-in-progress a[href="/yonetim/bolum/operasyon"]'));
 
         foreach (AdminSectionCatalog::all() as $section) {
             $href = '/yonetim/bolum/'.$section['key'];
@@ -95,11 +95,9 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Raporlar');
         self::assertSelectorNotExists('.admin-stage');
-        $raporlarBody = $client->getCrawler()->filter('body')->text();
-        self::assertTrue(
-            str_contains($raporlarBody, 'Gösterilecek platform testi yok') || str_contains($raporlarBody, 'Platform testleri'),
-            'Raporlar ready surface should show empty or list state'
-        );
+        // Ready surface chrome (empty vs list body copy depends on shared fixture seed).
+        self::assertSelectorExists('.admin-reports-page');
+        self::assertSelectorTextContains('.admin-reports-page', 'Kurum testleri bu listede yer almaz');
 
         $client->request('GET', '/yonetim/bolum/odevler');
         self::assertResponseIsSuccessful();
@@ -113,11 +111,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Medya ve depolama');
         self::assertSelectorNotExists('.admin-stage');
-        $medyaBody = $client->getCrawler()->filter('body')->text();
-        self::assertTrue(
-            str_contains($medyaBody, 'Platform medya kaydı yok') || str_contains($medyaBody, 'Medya envanteri'),
-            'Medya ready surface should show empty or inventory state'
-        );
+        self::assertSelectorExists('.admin-media-inventory-page');
+        self::assertSelectorTextContains('#media-summary-heading', 'Medya envanteri');
 
         $client->request('GET', '/yonetim/bolum/dokumanlar');
         self::assertResponseIsSuccessful();
