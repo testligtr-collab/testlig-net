@@ -153,20 +153,22 @@ final class AdminNavBuilderTest extends WebTestCase
 
         self::ensureKernelShutdown();
         $client = static::createClient();
+        $client->disableReboot();
         $sa = $this->user('nav_builder_sa_sec@example.com', UserRole::SuperAdmin);
         $client->loginUser($sa);
         foreach ($keys as $key) {
             $client->request('GET', '/yonetim/bolum/'.$key);
-            self::assertResponseIsSuccessful();
+            self::assertResponseIsSuccessful('SA should open /yonetim/bolum/'.$key);
         }
 
         self::ensureKernelShutdown();
         $adminClient = static::createClient();
+        $adminClient->disableReboot();
         $admin = $this->user('nav_builder_admin_sec@example.com', UserRole::Admin);
         $adminClient->loginUser($admin);
         foreach ($keys as $key) {
             $adminClient->request('GET', '/yonetim/bolum/'.$key);
-            self::assertResponseStatusCodeSame(403);
+            self::assertResponseStatusCodeSame(403, 'Admin denied /yonetim/bolum/'.$key);
         }
     }
 
