@@ -44,13 +44,13 @@
 
     <header class="admin-hello-row">
         <div>
-            <h1 class="panel-greeting admin-hello">Genel Bakış</h1>
-            <p class="admin-hello__lead">Platformunu tek yerden yönet.</p>
+            <h1 class="panel-greeting admin-hello">{{ panel_day_greeting }}{% if display_name|default('') %}, {{ display_name }}{% endif %}</h1>
+            <p class="admin-hello__lead">Bugün bekleyen işler ve platformun genel durumu.</p>
         </div>
         {% if (workspace and (workspace.canCreateContent or workspace.canCreateQuestion or workspace.canCreateTest)) or overview.can_create_news or overview.can_create_institution %}
             <div class="admin-quick">
                 {% if workspace and workspace.canCreateContent %}
-                    <a class="btn admin-btn-accent" href="{{ path('app_admin_learning_content_new') }}">Yeni içerik</a>
+                    <a class="btn btn--create" href="{{ path('app_admin_learning_content_new') }}">+ Yeni içerik</a>
                 {% endif %}
                 {% if overview.can_create_news %}
                     <a class="btn admin-btn-outline" href="{{ path('app_admin_news_new') }}">Haber oluştur</a>
@@ -82,12 +82,45 @@
         </section>
     {% endif %}
 
+    <div class="admin-overview-split">
+        <section class="admin-pending-work" aria-labelledby="pending-work-heading" data-testid="admin-pending-work">
+            <h2 id="pending-work-heading">Bekleyen işler</h2>
+            {% set pending = overview.pending_todos|default([]) %}
+            {% if pending is empty %}
+                <p class="admin-pending-work__empty" role="status">Şu an inceleme bekleyen kayıt yok.</p>
+            {% else %}
+                <ul class="admin-pending-work__list">
+                    {% for todo in pending %}
+                        <li class="admin-pending-work__item">
+                            <span class="admin-pending-work__mark admin-pending-work__mark--{{ todo.soft }}" aria-hidden="true"></span>
+                            <div class="admin-pending-work__copy">
+                                <strong>{{ todo.title }}</strong>
+                                <span>{{ todo.subtitle }}</span>
+                            </div>
+                            <a class="btn btn--ghost" href="{{ todo.href }}">İncele</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+        <section class="admin-integrations" aria-labelledby="integrations-heading" data-testid="admin-integrations">
+            <h2 id="integrations-heading">Entegrasyonlar ve API</h2>
+            <p>Üç ayrı iş hattı; her biri kendi yol haritası kaydıyla ilerler.</p>
+            {% for row in overview.integrations|default([]) %}
+                <div class="admin-integrations__row">
+                    <span>{{ row.label }}</span>
+                    <span class="admin-integrations__badge admin-integrations__badge--{{ row.tone }}">{{ row.state }}</span>
+                </div>
+            {% endfor %}
+        </section>
+    </div>
+
     {% set sections = nav_sections|default([])|filter(section => section.id != 'overview' and section.id != 'in_progress') %}
     {% set in_progress = nav_sections|default([])|filter(section => section.id == 'in_progress')|first %}
     {% set featured_ids = ['learning', 'people', 'campus', 'site', 'media', 'qna'] %}
     {% if sections is not empty %}
         <section class="admin-section admin-section-hub" id="admin-nav-shortcuts" aria-labelledby="nav-shortcuts-heading">
-            <div class="admin-hub-heading"><h2 id="nav-shortcuts-heading">Yönetim bölümleri</h2><span class="admin-section-count">{{ sections|length }} bölüm</span></div>
+            <div class="admin-hub-heading"><h2 id="nav-shortcuts-heading">Bölümler</h2><span class="admin-section-count">{{ sections|length }} bölüm</span></div>
             <div class="admin-directory admin-directory--featured">
                 {% for id in featured_ids %}
                     {% for section in sections|filter(section => section.id == id) %}
@@ -107,15 +140,11 @@
     {% endif %}
 
     {% if in_progress and in_progress.items|default([]) is not empty %}
-        <section class="admin-section admin-in-progress" aria-labelledby="in-progress-heading">
-            <h2 id="in-progress-heading">Geliştiriliyor</h2>
-            <p class="muted">Bu bölümlerde henüz çalışan bir yönetim ekranı yok.</p>
-            <ul class="admin-in-progress__list">
-                {% for item in in_progress.items %}
-                    <li><a href="{{ item.href }}">{{ item.label }}</a></li>
-                {% endfor %}
-            </ul>
-        </section>
+        {% set roadmap_item = in_progress.items|filter(item => item.href == '/yonetim/bolum/operasyon')|first %}
+        <p class="admin-in-progress admin-in-progress--compact muted">
+            Geliştirilen bölümler sol menüdeki <strong>Geliştiriliyor</strong> grubunda.
+            <a href="{{ roadmap_item ? roadmap_item.href : in_progress.items[0].href }}">Yol haritası</a>
+        </p>
     {% endif %}
 
     <div class="admin-overview-bottom">

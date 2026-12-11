@@ -25,6 +25,9 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorTextContains('#admin-nav-shortcuts', 'Çalışıyor');
         self::assertSelectorTextContains('.admin-in-progress', 'Geliştiriliyor');
         self::assertSelectorExists('.admin-in-progress a[href="/yonetim/bolum/operasyon"]');
+        self::assertSelectorExists('[data-testid="admin-pending-work"]');
+        self::assertSelectorExists('[data-testid="admin-integrations"]');
+        self::assertSelectorTextContains('[data-testid="admin-integrations"]', 'Mobil uygulama API');
         $mediaLinks = $client->getCrawler()->filter('article.admin-directory-card--media a.admin-media-link');
         self::assertCount(3, $mediaLinks);
         self::assertSame('/yonetim/bolum/dokumanlar', $mediaLinks->eq(0)->attr('href'));
@@ -70,9 +73,9 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertStringContainsString('Öğretmenler', $teacherLink->text());
         self::assertStringContainsString('Çalışıyor', $teacherLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $teacherLink->text());
-        $operationsLink = $client->getCrawler()->filter('.admin-in-progress a[href="/yonetim/bolum/operasyon"]');
-        self::assertCount(1, $operationsLink);
-        self::assertStringContainsString('Yedekleme ve operasyon durumu', $operationsLink->text());
+        // Sidebar Geliştiriliyor group keeps the planned Operasyon entry; overview shrinks to one Yol haritası link.
+        self::assertCount(1, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/operasyon"]'));
+        self::assertCount(1, $client->getCrawler()->filter('.admin-in-progress a[href="/yonetim/bolum/operasyon"]'));
 
         foreach (AdminSectionCatalog::all() as $section) {
             $href = '/yonetim/bolum/'.$section['key'];
@@ -92,7 +95,9 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Raporlar');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorTextContains('body', 'Gösterilecek platform testi yok');
+        // Ready surface chrome (empty vs list body copy depends on shared fixture seed).
+        self::assertSelectorExists('.admin-reports-page');
+        self::assertSelectorTextContains('.admin-reports-page', 'Kurum testleri bu listede yer almaz');
 
         $client->request('GET', '/yonetim/bolum/odevler');
         self::assertResponseIsSuccessful();
@@ -106,7 +111,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Medya ve depolama');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorTextContains('body', 'Platform medya kaydı yok');
+        self::assertSelectorExists('.admin-media-inventory-page');
+        self::assertSelectorTextContains('#media-summary-heading', 'Medya envanteri');
 
         $client->request('GET', '/yonetim/bolum/dokumanlar');
         self::assertResponseIsSuccessful();

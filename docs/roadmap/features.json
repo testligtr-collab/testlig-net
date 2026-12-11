@@ -1525,7 +1525,8 @@
         "2026-12-09 kod: Yönetim menüsü 10 çalışan grup + kapalı Geliştiriliyor grubu; sıra tek tabloda; açık renkli yeni admin görsel dili ve ortak sayfa başlığı; yetki kararları değişmedi.",
         "2026-12-10: PR #262 Browser acceptance düzeltmeleri: admin font yığını somut (Inter/Space Grotesk, circular var kaldırıldı); Yeni haber erişilebilir adı; testler Denetim kayıtları / Gelen sorular / nav-group-insights / Blog hp-text-link. Production kabulü değildir.",
         "2026-12-10 kod (Görev 19, feature/x10-panels-refresh): Inter/Space Grotesk font-face ve ortak renk/radius/gölge değerleri assets/styles/tokens.css dosyasına taşındı; admin.css --adm-* değerlerini --pnl-* üzerinden eşler, admin görünümü ve AdminNavBuilder etiketleri değişmedi. Öğrenci, veli, öğretmen ve kurum layoutları templates/panel/_shell.html.twig kabuğuna alındı (PanelNavBuilder + panel_nav(); <768 alt sekme + Daha fazla çekmecesi, 768–1199 80px ikon rayı, ≥1200 248px kenar menüsü). Rota, yetki, CSRF ve veri değişmedi. Kanıt kodu: PanelNavBuilderTest, browser/tests/panels-responsive.spec.ts; CI, ekran görüntüsü ve production kabulü ayrı kanıt ister. X10 partial kalır.",
-        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister."
+        "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
+        "2026-12-11 kod (Görev 30, feature/x10-admin-visual-v2): Yönetim sol menüsü koyu #0E1630; grup ton noktaları; aktif öğe dolu #3550E6; birincil butonlar teal yerine mavi; Genel Bakış'ta Bekleyen işler (gerçek sayımlar) + Entegrasyonlar şeridi (roadmap-dürüst); Geliştiriliyor içerik listesi kompakt Yol haritası linkine indi; kullanıcı kartında Hesabım·Çıkış CSRF. Öğretmen çalışma alanı açık menüde kaldı. Rota/yetki/CSRF değişmedi. X10 partial kalır. CI/ekran/production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
@@ -1592,7 +1593,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/220",
         "https://github.com/testligtr-collab/testlig-net/pull/261",
         "https://github.com/testligtr-collab/testlig-net/pull/262",
-        "https://github.com/testligtr-collab/testlig-net/pull/265"
+        "https://github.com/testligtr-collab/testlig-net/pull/265",
+        "https://github.com/testligtr-collab/testlig-net/pull/268"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null
