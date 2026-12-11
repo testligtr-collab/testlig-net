@@ -36,16 +36,17 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         self::assertSame([], $crawler->filter('#seviyeler a')->each(static fn (Crawler $node): string => (string) $node->attr('href')));
-        self::assertCount(0, $crawler->filter('#seviyeler article.hp-vcard'));
-        self::assertCount(0, $crawler->filter('#seviyeler .hp-chip'));
-        $soon = $crawler->filter('[data-testid="levels-soon"]');
-        self::assertCount(1, $soon);
-        self::assertStringContainsString('Yakında:', $soon->text());
-        foreach (['İlkokul', 'Ortaokul', 'Lise', 'Üniversite Hazırlık'] as $title) {
-            self::assertStringContainsString($title, $soon->text());
+        self::assertCount(3, $crawler->filter('#seviyeler article.hp-vcard'));
+        self::assertCount(3, $crawler->filter('#seviyeler article.hp-vcard--soon'));
+        self::assertCount(3, $crawler->filter('#seviyeler .hp-vcard__soon-badge'));
+        self::assertCount(0, $crawler->filter('[data-testid="levels-soon"]'));
+        self::assertCount(0, $crawler->filter('#universite-hazirlik'));
+        foreach (['ilkokul', 'ortaokul', 'lise'] as $id) {
+            $card = $crawler->filter('article#'.$id);
+            self::assertCount(1, $card, $id);
+            self::assertCount(0, $card->filter('a'), $id);
+            self::assertStringContainsString('Yakında', $card->filter('.hp-vcard__soon-cta')->text(), $id);
         }
-        self::assertCount(1, $crawler->filter('#universite-hazirlik'));
-        self::assertSame(0, $crawler->filter('#universite-hazirlik a, #universite-hazirlik button')->count());
 
         // Unfiltered catalog is unchanged.
         $client->request('GET', '/dersler');
@@ -75,17 +76,15 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertStringContainsString('Şu an yayımlanmış sınıf: 1.', $ilkokul->text());
         self::assertCount(0, $ilkokul->filter('.hp-chip'));
 
-        $soon = $crawler->filter('[data-testid="levels-soon"]');
-        self::assertCount(1, $soon);
-        self::assertStringContainsString('Yakında:', $soon->text());
-        foreach (['Ortaokul', 'Lise', 'Üniversite Hazırlık'] as $title) {
-            self::assertStringContainsString($title, $soon->text());
-        }
-        foreach (['ortaokul', 'lise', 'universite-hazirlik'] as $id) {
-            $marker = $crawler->filter('#'.$id);
-            self::assertCount(1, $marker, $id);
-            self::assertCount(0, $marker->filter('a, button'), $id);
-            self::assertCount(0, $crawler->filter('article#'.$id));
+        self::assertCount(0, $crawler->filter('[data-testid="levels-soon"]'));
+        self::assertCount(3, $crawler->filter('#seviyeler article.hp-vcard'));
+        self::assertCount(0, $crawler->filter('#ilkokul.hp-vcard--soon'));
+        foreach (['ortaokul', 'lise'] as $id) {
+            $card = $crawler->filter('article#'.$id);
+            self::assertCount(1, $card, $id);
+            self::assertTrue($card->attr('class') && str_contains((string) $card->attr('class'), 'hp-vcard--soon'), $id);
+            self::assertCount(0, $card->filter('a, button'), $id);
+            self::assertCount(1, $card->filter('.hp-vcard__soon-badge'), $id);
         }
         self::assertSame(['/dersler/1'], $crawler->filter('#seviyeler a')->each(static fn (Crawler $node): string => (string) $node->attr('href')));
         self::assertStringNotContainsString('Hlc Ortaokul Taslak', (string) $client->getResponse()->getContent());
@@ -117,7 +116,8 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertStringContainsString('Şu an yayımlanmış sınıflar: 1, 3.', $crawler->filter('#ilkokul')->text());
         self::assertSame('/dersler/6', $crawler->filter('#ortaokul a.hp-vcard__action')->attr('href'));
         self::assertCount(0, $crawler->filter('#lise a'));
-        self::assertCount(0, $crawler->filter('#universite-hazirlik a'));
+        self::assertCount(1, $crawler->filter('article#lise.hp-vcard--soon'));
+        self::assertCount(0, $crawler->filter('#universite-hazirlik'));
 
         $crawler = $client->request('GET', '/dersler?kademe=ilkokul');
         self::assertResponseIsSuccessful();

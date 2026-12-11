@@ -82,46 +82,46 @@ final class HomepageView
                     'id' => 'dokumanlar',
                     'title' => 'Dokümanlar',
                     'body' => 'Konu özetleri, çalışma kâğıtları ve tekrar kaynakları.',
-                    'image' => '/images/homepage-preview/content-dokumanlar.png',
+                    'image' => '/images/homepage/category-3.png',
                     'accent' => '#b8770a',
                     'tint' => '#fff0ce',
-                    'label' => 'VİTRİN',
+                    'label' => 'KEŞFET',
                 ],
                 [
                     'id' => 'videolar',
                     'title' => 'Videolar',
                     'body' => 'Anlaşılır anlatımlarla konuları izle, kendi hızında öğren.',
-                    'image' => '/images/homepage-preview/content-videolar.png',
+                    'image' => '/images/homepage/category-4.png',
                     'accent' => '#d3526c',
                     'tint' => '#ffe9ee',
-                    'label' => 'VİTRİN',
+                    'label' => 'KEŞFET',
                 ],
                 [
                     'id' => 'simulasyonlar',
                     'title' => 'Simülasyonlar',
                     'body' => 'Deneyerek keşfet, soyut kavramları görünür hâle getir.',
-                    'image' => '/images/homepage-preview/content-simulasyonlar.png',
+                    'image' => '/images/homepage/category-5.png',
                     'accent' => '#7850c9',
                     'tint' => '#efe8ff',
-                    'label' => 'VİTRİN',
+                    'label' => 'KEŞFET',
                 ],
                 [
                     'id' => 'testler',
                     'title' => 'Testler',
                     'body' => 'Öğrendiklerini pekiştir, güçlü ve eksik konularını fark et.',
-                    'image' => '/images/homepage-preview/content-testler.png',
+                    'image' => '/images/homepage/category-6.png',
                     'accent' => '#0878e1',
                     'tint' => '#e4f2ff',
-                    'label' => 'VİTRİN',
+                    'label' => 'KEŞFET',
                 ],
                 [
                     'id' => 'soru-cevap',
                     'title' => 'Soru-Cevap',
                     'body' => 'Merak ettiğini sor, farklı çözüm yollarını birlikte keşfet.',
-                    'image' => '/images/homepage-preview/content-soru-cevap.png',
+                    'image' => '/images/homepage/category-7.png',
                     'accent' => '#138e80',
                     'tint' => '#def6ed',
-                    'label' => 'VİTRİN',
+                    'label' => 'KEŞFET',
                     'actionLabel' => 'Soruları incele',
                     'actionHref' => '/soru-cevap',
                 ],
@@ -129,10 +129,10 @@ final class HomepageView
                     'id' => 'oyunlar',
                     'title' => 'Eğitici Oyunlar',
                     'body' => 'Düşün, çöz ve keşfet. Öğrenmeye eğlenceli bir mola ver.',
-                    'image' => '/images/homepage-preview/content-oyunlar.png',
+                    'image' => '/images/homepage/category-8.png',
                     'accent' => '#c36d19',
                     'tint' => '#ffeddc',
-                    'label' => 'VİTRİN',
+                    'label' => 'KEŞFET',
                 ],
             ],
             learningPath: [
@@ -221,16 +221,15 @@ final class HomepageView
             gradeSelectionNote: $anyReady
                 ? 'Yayımlanmış dersi olan sınıflar ders kataloğuna bağlanır; diğer sınıflar hazırlanıyor olarak görünür. Ders içeriği öğrenci hesabıyla açılır.'
                 : 'Henüz yayımlanmış ders yok. İçerikler hazır oldukça sınıflar ders kataloğuna bağlanacak.',
-            showcaseStatus: 'Yakında listesindeki alanlar içerik servisleri bağlandığında açılır.',
+            showcaseStatus: 'Yakında rozetli kartlar içerik servisleri bağlandığında açılır.',
             newsStatus: 'Hazırlanıyor',
             devicesRoadmapNote: 'iOS ve Android uygulamaları yol haritamızda.',
         );
     }
 
     /**
-     * Education-level cards. A level links to the public catalog only for grades that already have published
-     * content (same summaries as the grade selector). The stage-to-grade mapping is {@see GradeLevel::stageKey()}.
-     * "Üniversite Hazırlık" has no catalog mapping, so it stays in preparation.
+     * Education-level cards (İlkokul / Ortaokul / Lise). Unpublished levels stay visible with a Yakında
+     * badge and no link. Stage mapping is {@see GradeLevel::stageKey()}.
      *
      * @param array<int, PublicCatalogGradeSummary> $gradeSummaries
      *
@@ -239,20 +238,17 @@ final class HomepageView
     private static function levelCards(array $gradeSummaries): array
     {
         $definitions = [
-            ['id' => 'ilkokul', 'stage' => 'ilkokul', 'title' => 'İlkokul', 'body' => '1–4. sınıflar · Merak ederek öğren, temel becerilerini geliştir.', 'image' => '/images/homepage-preview/level-ilkokul.png', 'accent' => '#b8770a', 'tint' => '#fff0ce', 'label' => 'Sınıfları keşfet'],
-            ['id' => 'ortaokul', 'stage' => 'ortaokul', 'title' => 'Ortaokul', 'body' => '5–8. sınıflar · Konuları pekiştir, sınavlara adım adım hazırlan.', 'image' => '/images/homepage-preview/level-ortaokul.png', 'accent' => '#0878e1', 'tint' => '#e4f2ff', 'label' => 'Sınıfları keşfet'],
-            ['id' => 'lise', 'stage' => 'lise', 'title' => 'Lise', 'body' => '9–12. sınıflar · Bilgini derinleştir, hedeflerine güvenle ilerle.', 'image' => '/images/homepage-preview/level-lise.png', 'accent' => '#7850c9', 'tint' => '#efe8ff', 'label' => 'Alanı incele'],
-            ['id' => 'universite-hazirlik', 'stage' => null, 'title' => 'Üniversite Hazırlık', 'body' => 'TYT · AYT · YDT · Hedefine güvenle ilerlemek için hazırlık alanı.', 'image' => '/images/homepage-preview/level-universite.png', 'accent' => '#3f3d9e', 'tint' => '#e8e7ff', 'label' => 'Alanı incele'],
+            ['id' => 'ilkokul', 'stage' => 'ilkokul', 'title' => 'İlkokul', 'body' => '1–4. sınıflar · Merak ederek öğren, temel becerilerini geliştir.', 'image' => '/images/homepage/category-0.png', 'accent' => '#b8770a', 'tint' => '#fff0ce', 'label' => 'Sınıfları keşfet'],
+            ['id' => 'ortaokul', 'stage' => 'ortaokul', 'title' => 'Ortaokul', 'body' => '5–8. sınıflar · Konuları pekiştir, sınavlara adım adım hazırlan.', 'image' => '/images/homepage/category-1.png', 'accent' => '#0878e1', 'tint' => '#e4f2ff', 'label' => 'Sınıfları keşfet'],
+            ['id' => 'lise', 'stage' => 'lise', 'title' => 'Lise', 'body' => '9–12. sınıflar · Bilgini derinleştir, hedeflerine güvenle ilerle.', 'image' => '/images/homepage/category-2.png', 'accent' => '#7850c9', 'tint' => '#efe8ff', 'label' => 'Alanı incele'],
         ];
 
         $cards = [];
         foreach ($definitions as $definition) {
             $ready = [];
-            if (null !== $definition['stage']) {
-                foreach (GradeLevel::forStage($definition['stage']) as $grade) {
-                    if (($gradeSummaries[$grade->value]->subjectCount ?? 0) > 0) {
-                        $ready[] = $grade->value;
-                    }
+            foreach (GradeLevel::forStage($definition['stage']) as $grade) {
+                if (($gradeSummaries[$grade->value]->subjectCount ?? 0) > 0) {
+                    $ready[] = $grade->value;
                 }
             }
             $card = [
@@ -265,7 +261,7 @@ final class HomepageView
                 'actionLabel' => $definition['label'],
                 'actionHref' => null,
             ];
-            if ([] === $ready || null === $definition['stage']) {
+            if ([] === $ready) {
                 $card['status'] = 'İçerikler hazırlanıyor';
             } elseif (1 === \count($ready)) {
                 $card['actionLabel'] = $ready[0].'. sınıf derslerini gör';

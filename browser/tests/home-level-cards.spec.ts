@@ -62,10 +62,11 @@ test('anonymous visitor follows the Ilkokul card to real 1. sınıf Matematik; o
     await assertClean(page);
     await showLevels(page);
 
-    await expect(page.locator('#seviyeler article.hp-vcard')).toHaveCount(1);
+    await expect(page.locator('#seviyeler article.hp-vcard')).toHaveCount(3);
     // The only link inside the level section is the Ilkokul target; nothing points at the unfiltered catalog.
     await expect(page.locator('#seviyeler a')).toHaveCount(1);
     await expect(page.locator('#seviyeler a[href="/dersler"]')).toHaveCount(0);
+    await expect(page.getByTestId('levels-soon')).toHaveCount(0);
 
     const ilkokul = page.locator('#ilkokul');
     const cta = ilkokul.getByRole('link', { name: '1. sınıf derslerini gör' });
@@ -73,16 +74,14 @@ test('anonymous visitor follows the Ilkokul card to real 1. sınıf Matematik; o
     await expect(cta).toHaveAttribute('href', paths.publicGrade);
     await expect(ilkokul.getByTestId('level-note')).toHaveText('Şu an yayımlanmış sınıf: 1.');
 
-    const soon = page.getByTestId('levels-soon');
-    await expect(soon).toContainText('Yakında:');
-    await expect(soon).toContainText('Ortaokul');
-    await expect(soon).toContainText('Lise');
-    await expect(soon).toContainText('Üniversite Hazırlık');
-    for (const id of ['ortaokul', 'lise', 'universite-hazirlik']) {
-      await expect(page.locator(`article#${id}`)).toHaveCount(0);
-      await expect(page.locator(`#${id}`)).toHaveCount(1);
-      await expect(page.locator(`#${id} a, #${id} button`)).toHaveCount(0);
+    for (const id of ['ortaokul', 'lise']) {
+      const card = page.locator(`article#${id}`);
+      await expect(card).toHaveCount(1);
+      await expect(card).toHaveClass(/hp-vcard--soon/);
+      await expect(card.locator('a, button')).toHaveCount(0);
+      await expect(card.locator('.hp-vcard__soon-badge')).toHaveText('Yakında');
     }
+    await expect(page.locator('#universite-hazirlik')).toHaveCount(0);
     await overflow(page, `${label} home seviyeler`);
     await shot(page, info, 'home-level', 'kartlar', viewport.name);
 
@@ -157,11 +156,11 @@ test('Ilkokul card is keyboard reachable with a visible focus indicator and Ente
     expect(hasOutline || style.background !== 'rgba(0, 0, 0, 0)', 'focused card link must show a focus indicator').toBe(true);
     await shot(page, info, 'home-level', 'klavye-odak', viewport.name);
 
-    // Preparing levels live only in the Yakında strip (no focusable control).
+    // Preparing level cards stay visible but have no focusable control.
     await page.keyboard.press('Tab');
     const focusedInsideOtherLevel = await page.evaluate(() => {
       const active = document.activeElement;
-      return Boolean(active && active.closest('#ortaokul, #lise, #universite-hazirlik'));
+      return Boolean(active && active.closest('#ortaokul a, #lise a, #ortaokul button, #lise button'));
     });
     expect(focusedInsideOtherLevel).toBe(false);
 

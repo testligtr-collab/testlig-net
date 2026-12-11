@@ -2113,6 +2113,39 @@ a:hover {
     text-align: center;
 }
 
+.homepage-v2 .hp-vcard__soon-badge {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    z-index: 2;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.4rem;
+    background: #e8ecf2;
+    color: #3a465c;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 8px rgba(16, 33, 82, 0.08);
+}
+
+.homepage-v2 .hp-vcard--soon .hp-vcard__art img {
+    opacity: 0.78;
+}
+
+.homepage-v2 .hp-vcard__soon-cta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0.65rem 1rem;
+    border-radius: 0.65rem;
+    border: 1px solid #d5dbe6;
+    background: #f3f5f8;
+    color: #4a5568;
+    font-size: 0.85rem;
+    font-weight: 750;
+}
+
 @media (min-width: 768px) {
     .homepage-v2 .hp-grade-panel {
         grid-template-columns: minmax(12rem, 1fr) 2fr;
@@ -2259,8 +2292,8 @@ a:hover {
 
 @media (min-width: 1024px) {
     .homepage-v2 .hp-level-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.15rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
     }
 
     .homepage-v2 .hp-level-grid .hp-vcard__art {
