@@ -49,47 +49,54 @@ final class AdminNavBuilderTest extends WebTestCase
         $nav = $this->buildFor('nav_builder_sa@example.com', UserRole::SuperAdmin, '/yonetim');
         $sectionIds = array_column($nav['nav_sections'], 'id');
         self::assertSame(
-            ['overview', 'people', 'campus', 'learning', 'media', 'qna', 'support', 'site', 'commerce', 'insights', 'in_progress'],
+            ['overview', 'people', 'campus', 'learning', 'media', 'qna', 'site', 'sales', 'finance', 'support', 'system'],
             $sectionIds,
         );
+
+        $expectedGroupItems = [
+            'overview' => ['dashboard'],
+            'people' => ['users', 'teachers', 'teacher_applications', 'institution_applications', 'role_permissions', 'teacher_profile'],
+            'campus' => ['institutions', 'branches', 'academic_years', 'classes'],
+            'learning' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'simulations'],
+            'media' => ['documents', 'videos', 'storage'],
+            'qna' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments'],
+            'site' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo'],
+            'sales' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses'],
+            'finance' => ['payments', 'webhooks', 'reconciliations'],
+            'support' => ['support', 'notifications', 'contact_support'],
+            'system' => ['system', 'reports', 'audit'],
+        ];
 
         $seen = [];
         $groupedIds = [];
         foreach ($nav['nav_sections'] as $section) {
             self::assertArrayHasKey('tone', $section);
+            self::assertSame(
+                $expectedGroupItems[$section['id']],
+                array_column($section['items'], 'id'),
+                'group '.$section['id'],
+            );
             foreach ($section['items'] as $item) {
                 self::assertArrayNotHasKey($item['id'], $seen, 'duplicate nav id '.$item['id']);
                 $seen[$item['id']] = $section['id'];
                 $groupedIds[] = $item['id'];
-                if ('in_progress' === $section['id']) {
-                    self::assertSame('planned', $item['stage']);
-                } else {
-                    self::assertNotSame('planned', $item['stage']);
-                }
+                self::assertSame('ready', $item['stage']);
             }
         }
 
         foreach ($nav['nav_items'] as $item) {
-            if ('account' === $item['id']) {
+            if (\in_array($item['id'], ['account', 'roadmap'], true)) {
                 continue;
             }
             self::assertContains($item['id'], $groupedIds);
         }
 
-        $inProgress = null;
-        foreach ($nav['nav_sections'] as $section) {
-            if ('in_progress' === $section['id']) {
-                $inProgress = $section;
-                break;
-            }
-        }
-        self::assertNotNull($inProgress);
-        self::assertFalse($inProgress['open']);
-        self::assertContains('qna_expert_assignments', array_column(
-            array_merge(...array_map(static fn (array $s): array => $s['items'], $nav['nav_sections'])),
-            'id',
-        ));
+        self::assertContains('roadmap', array_column($nav['nav_items'], 'id'));
+        self::assertContains('account', array_column($nav['nav_items'], 'id'));
         self::assertNotContains('feedback', array_column($nav['nav_items'], 'id'));
+        self::assertNotContains('commerce', $sectionIds);
+        self::assertNotContains('insights', $sectionIds);
+        self::assertNotContains('planned', $sectionIds);
         self::assertSame('support', $seen['notifications'] ?? null);
         $supportSection = null;
         foreach ($nav['nav_sections'] as $section) {
@@ -99,11 +106,8 @@ final class AdminNavBuilderTest extends WebTestCase
             }
         }
         self::assertNotNull($supportSection);
-        self::assertSame(
-            ['notifications', 'support', 'contact_support'],
-            array_column($supportSection['items'], 'id'),
-        );
-        self::assertSame('Bildirimler', $supportSection['items'][0]['label']);
+        self::assertSame('Destek talepleri', $supportSection['items'][0]['label']);
+        self::assertSame('Bildirimler', $supportSection['items'][1]['label']);
     }
 
     public function testAdminModeratorTeacherItemSetsUnchangedExceptNewExpertForSa(): void

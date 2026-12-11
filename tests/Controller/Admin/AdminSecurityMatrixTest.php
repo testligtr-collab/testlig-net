@@ -91,7 +91,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorExists('#admin-nav-shortcuts a[href="/yonetim/kullanicilar"]');
         self::assertSelectorNotExists('#admin-nav-shortcuts a[href="/yonetim/odemeler"]');
         self::assertSelectorExists('a[href="/yonetim/kullanicilar"]');
-        self::assertSelectorExists('#nav-group-commerce');
+        self::assertSelectorExists('#nav-group-sales');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/paketler"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/teklifler"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/siparisler"]');
@@ -101,8 +101,8 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorNotExists('a[href="/yonetim/webhook"]');
         self::assertSelectorNotExists('a[href="/yonetim/uzlastirma"]');
         self::assertSelectorNotExists('a[href="/yonetim/denetim"]');
-        self::assertSelectorExists('.panel-nav-group--learning a[href="/ogretmen/profil"]');
-        self::assertSelectorNotExists('.panel-nav-group--learning a[href="/ogretmen/profil"][aria-current="page"]');
+        self::assertSelectorExists('.panel-nav-group--people a[href="/ogretmen/profil"]');
+        self::assertSelectorNotExists('.panel-nav-group--people a[href="/ogretmen/profil"][aria-current="page"]');
         self::assertSelectorNotExists('a[href="/ogretmen/siniflarim"]');
         self::assertSelectorNotExists('nav.bottom-nav');
         self::assertSelectorNotExists('a[href="/yonetim/kurumlar/yeni"]');
@@ -138,17 +138,18 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
         self::assertSelectorTextContains('body', 'Genel Bakış');
         self::assertSelectorExists('a[href="/yonetim/kurumlar/yeni"]');
-        self::assertSelectorExists('#nav-group-commerce');
-        self::assertSelectorExists('#nav-group-insights');
-        self::assertSelectorExists('#nav-group-overview a[href="/yonetim/sistem"]');
+        self::assertSelectorExists('#nav-group-sales');
+        self::assertSelectorExists('#nav-group-finance');
+        self::assertSelectorExists('#nav-group-system');
+        self::assertSelectorExists('#nav-group-system a[href="/yonetim/sistem"]');
         self::assertSelectorExists('a[href="/yonetim/odemeler"]');
         self::assertSelectorExists('a[href="/yonetim/denetim"]');
         self::assertSelectorExists('a[href="/yonetim/uzlastirma"]');
         self::assertSelectorExists('#admin-nav-shortcuts a[href="/yonetim/uzlastirma"]');
         self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Çalışıyor');
-        self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Ödev ve projeler');
+        self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Ödevler');
         self::assertSelectorExists('article[aria-labelledby="nav-shortcut-learning"] a[href="/yonetim/bolum/odevler"]');
-        self::assertSelectorExists('.admin-in-progress a[href="/yonetim/bolum/operasyon"]');
+        self::assertSelectorExists('.admin-in-progress a[href="/yonetim/yol-haritasi"]');
         self::assertStringNotContainsString('Tamamlandı', (string) $client->getResponse()->getContent());
         self::assertSelectorNotExists('nav.bottom-nav');
 
@@ -188,14 +189,14 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorNotExists('a[href="/ogretmen/siniflarim"]');
     }
 
-    public function testAdminTeacherProfileStaysInTheLearningGroup(): void
+    public function testAdminTeacherProfileStaysInThePeopleGroup(): void
     {
         $client = static::createClient();
         $this->loginAs($client, 'admin_matrix_teacher@example.com', UserRole::Admin);
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('.panel-nav-group--learning a[href="/ogretmen/profil"]');
-        self::assertSelectorNotExists('.panel-nav-group--learning a[href="/ogretmen/profil"][aria-current="page"]');
+        self::assertSelectorExists('.panel-nav-group--people a[href="/ogretmen/profil"]');
+        self::assertSelectorNotExists('.panel-nav-group--people a[href="/ogretmen/profil"][aria-current="page"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim"][aria-current="page"]');
         self::assertSelectorNotExists('a[href="/ogretmen/siniflarim"]');
 
@@ -220,7 +221,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('.panel-nav-group--campus a[href="/ogretmen/siniflarim"]');
-        self::assertSelectorExists('.panel-nav-group--learning a[href="/ogretmen/profil"]');
+        self::assertSelectorExists('.panel-nav-group--people a[href="/ogretmen/profil"]');
         self::assertSelectorNotExists('.panel-nav-group--campus a[href="/ogretmen/siniflarim"][aria-current="page"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim"][aria-current="page"]');
 

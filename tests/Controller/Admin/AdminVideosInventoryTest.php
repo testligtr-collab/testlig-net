@@ -296,7 +296,7 @@ final class AdminVideosInventoryTest extends WebTestCase
         $crawler = $client->request('GET', '/yonetim/bolum/videolar');
         self::assertResponseIsSuccessful();
         self::assertCount(1, $crawler->filter('#panel-sidebar a[href="/yonetim/bolum/videolar"][aria-current="page"]'));
-        self::assertNotNull($crawler->filter('#nav-group-media')->attr('open'));
+        self::assertSame('true', $crawler->filter('#nav-group-media .panel-nav-group__toggle')->attr('aria-expanded'));
     }
 
     /**

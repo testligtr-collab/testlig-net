@@ -23,8 +23,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('#admin-nav-shortcuts', 'Çalışıyor');
-        self::assertSelectorTextContains('.admin-in-progress', 'Geliştiriliyor');
-        self::assertSelectorExists('.admin-in-progress a[href="/yonetim/bolum/operasyon"]');
+        self::assertSelectorTextContains('.admin-in-progress', 'Yol haritası');
+        self::assertSelectorExists('.admin-in-progress a[href="/yonetim/yol-haritasi"]');
         self::assertSelectorExists('[data-testid="admin-pending-work"]');
         self::assertSelectorExists('[data-testid="admin-integrations"]');
         self::assertSelectorTextContains('[data-testid="admin-integrations"]', 'Mobil uygulama API');
@@ -54,7 +54,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertCount(1, $homeworkLink);
         self::assertStringContainsString('Çalışıyor', $homeworkLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $homeworkLink->text());
-        $reportsLink = $client->getCrawler()->filter('article[aria-labelledby="nav-shortcut-insights"] a.admin-mini-link[href="/yonetim/bolum/raporlar"]');
+        $reportsLink = $client->getCrawler()->filter('article[aria-labelledby="nav-shortcut-system"] a.admin-mini-link[href="/yonetim/bolum/raporlar"]');
         self::assertCount(1, $reportsLink);
         self::assertStringContainsString('Çalışıyor', $reportsLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $reportsLink->text());
@@ -73,13 +73,14 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertStringContainsString('Öğretmenler', $teacherLink->text());
         self::assertStringContainsString('Çalışıyor', $teacherLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $teacherLink->text());
-        // Sidebar Geliştiriliyor group keeps the planned Operasyon entry; overview shrinks to one Yol haritası link.
-        self::assertCount(1, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/operasyon"]'));
-        self::assertCount(1, $client->getCrawler()->filter('.admin-in-progress a[href="/yonetim/bolum/operasyon"]'));
+        self::assertCount(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/operasyon"]'));
+
+        $client->request('GET', '/yonetim/yol-haritasi');
+        self::assertResponseIsSuccessful();
+        self::assertCount(\count(AdminSectionCatalog::all()), $client->getCrawler()->filter('.admin-roadmap-card'));
 
         foreach (AdminSectionCatalog::all() as $section) {
             $href = '/yonetim/bolum/'.$section['key'];
-            self::assertSelectorExists('a[href="'.$href.'"]');
             $client->request('GET', $href);
             self::assertResponseIsSuccessful();
             self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -382,10 +383,10 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $this->login($client, 'section_dir_current@example.com', UserRole::Admin);
         $client->request('GET', '/yonetim/sorular');
         self::assertResponseIsSuccessful();
-        self::assertNotNull($client->getCrawler()->filter('#nav-group-learning')->attr('open'));
-        self::assertNull($client->getCrawler()->filter('#nav-group-campus')->attr('open'));
+        self::assertSame('true', $client->getCrawler()->filter('#nav-group-learning .panel-nav-group__toggle')->attr('aria-expanded'));
+        self::assertSame('false', $client->getCrawler()->filter('#nav-group-campus .panel-nav-group__toggle')->attr('aria-expanded'));
         self::assertSelectorExists('#nav-group-learning a[href="/yonetim/sorular"][aria-current="page"]');
-        self::assertSelectorNotExists('#nav-group-overview[open]');
+        self::assertSelectorNotExists('#nav-group-overview.is-open');
     }
 
     public function testTeacherWorkspaceAndAnonymousStayOutsidePlannedSections(): void

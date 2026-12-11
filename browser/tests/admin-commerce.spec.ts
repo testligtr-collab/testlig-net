@@ -17,17 +17,24 @@ test('admin commerce packages and orders lists render without horizontal overflo
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/yonetim');
-  await expect(page.locator('#nav-group-commerce')).toBeVisible();
-  const commerceLinks = page.locator('#nav-group-commerce a.panel-nav-link');
-  await expect(commerceLinks).toHaveCount(8);
-  await expect(commerceLinks.nth(0)).toHaveAttribute('href', '/yonetim/paketler');
-  await expect(commerceLinks.nth(1)).toHaveAttribute('href', '/yonetim/teklifler');
-  await expect(commerceLinks.nth(2)).toHaveAttribute('href', '/yonetim/siparisler');
-  await expect(commerceLinks.nth(3)).toHaveAttribute('href', '/yonetim/abonelikler');
-  await expect(commerceLinks.nth(4)).toHaveAttribute('href', '/yonetim/lisanslar');
-  await expect(commerceLinks.nth(5)).toHaveAttribute('href', '/yonetim/odemeler');
-  await expect(commerceLinks.nth(6)).toHaveAttribute('href', '/yonetim/webhook');
-  await expect(commerceLinks.nth(7)).toHaveAttribute('href', '/yonetim/uzlastirma');
+  const sales = page.locator('#nav-group-sales');
+  await sales.locator('[data-admin-nav-target="toggle"]').click();
+  await expect(sales).toBeVisible();
+  const salesLinks = page.locator('#nav-group-sales a.panel-nav-link');
+  await expect(salesLinks).toHaveCount(5);
+  await expect(salesLinks.nth(0)).toHaveAttribute('href', '/yonetim/paketler');
+  await expect(salesLinks.nth(1)).toHaveAttribute('href', '/yonetim/teklifler');
+  await expect(salesLinks.nth(2)).toHaveAttribute('href', '/yonetim/siparisler');
+  await expect(salesLinks.nth(3)).toHaveAttribute('href', '/yonetim/abonelikler');
+  await expect(salesLinks.nth(4)).toHaveAttribute('href', '/yonetim/lisanslar');
+
+  const finance = page.locator('#nav-group-finance');
+  await finance.locator('[data-admin-nav-target="toggle"]').click();
+  const financeLinks = page.locator('#nav-group-finance a.panel-nav-link');
+  await expect(financeLinks).toHaveCount(3);
+  await expect(financeLinks.nth(0)).toHaveAttribute('href', '/yonetim/odemeler');
+  await expect(financeLinks.nth(1)).toHaveAttribute('href', '/yonetim/webhook');
+  await expect(financeLinks.nth(2)).toHaveAttribute('href', '/yonetim/uzlastirma');
 
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);

@@ -10,7 +10,7 @@
                 id="admin-nav-search"
                 type="search"
                 class="admin-sidebar__search-input"
-                placeholder="Menüde ara"
+                placeholder="Menüde ara..."
                 autocomplete="off"
                 data-admin-nav-target="search"
                 data-action="input->admin-nav#filter"
@@ -41,90 +41,71 @@
                 <div class="panel-nav-group panel-nav-group--overview panel-nav-group--tone-panel" id="nav-group-overview">
                     {% for item in section['items'] %}
                         <a
-                            class="panel-nav-link"
+                            class="panel-nav-link panel-nav-link--flat"
                             href="{{ item.href }}"
                             data-admin-nav-target="link"
                             data-action="click->panel-shell#closeMenu"
                             {% if item.current %}aria-current="page"{% endif %}
                         >
-                            {% include 'components/admin_icon.html.twig' with {icon: item.icon|default('default')} only %}
                             <span>{{ item.label }}</span>
                         </a>
                     {% endfor %}
                 </div>
             {% else %}
-                {% set group_icons = {
-                    overview: 'dashboard',
-                    people: 'users',
-                    campus: 'institutions',
-                    learning: 'catalog',
-                    media: 'learning_contents',
-                    qna: 'questions',
-                    support: 'account',
-                    site: 'default',
-                    commerce: 'payments',
-                    insights: 'system',
-                    in_progress: 'default'
-                } %}
                 {% set tone = section.tone|default('panel') %}
-                <details
-                    class="panel-nav-group panel-nav-group--{{ section.id }} panel-nav-group--tone-{{ tone }}"
+                <div
+                    class="panel-nav-group panel-nav-group--{{ section.id }} panel-nav-group--tone-{{ tone }}{{ section.open|default(false) ? ' is-open' : '' }}"
                     id="nav-group-{{ section.id }}"
                     data-admin-nav-target="group"
-                    {% if section.open|default(false) %}open{% endif %}
                 >
-                    <summary class="panel-nav-group__label">
+                    <button
+                        type="button"
+                        class="panel-nav-group__toggle"
+                        aria-expanded="{{ section.open|default(false) ? 'true' : 'false' }}"
+                        aria-controls="nav-panel-{{ section.id }}"
+                        data-admin-nav-target="toggle"
+                        data-action="click->admin-nav#toggleGroup"
+                    >
                         <span class="panel-nav-group__dot" aria-hidden="true"></span>
-                        <span class="panel-nav-group__mark">
-                            {% include 'components/admin_icon.html.twig' with { icon: group_icons[section.id]|default('default') } only %}
-                        </span>
                         <span class="panel-nav-group__title">{{ section.label }}</span>
                         <span class="panel-nav-group__count">{{ section['items']|length }}</span>
-                    </summary>
-                    <div>
+                        <span class="panel-nav-group__chevron" aria-hidden="true"></span>
+                    </button>
+                    <div
+                        id="nav-panel-{{ section.id }}"
+                        class="panel-nav-group__panel"
+                        role="group"
+                        aria-labelledby="nav-group-{{ section.id }}"
+                        {% if not section.open|default(false) %}hidden{% endif %}
+                    >
                         {% for item in section['items'] %}
                             <a
-                                class="panel-nav-link{{ item.id in ['qna_moderation', 'qna_publications', 'qna_expert_assignments'] ? ' panel-nav-link--sub' : '' }}{{ item.stage|default('ready') == 'planned' ? ' panel-nav-link--planned' : '' }}"
+                                class="panel-nav-link{{ item.id in ['qna_moderation', 'qna_publications', 'qna_expert_assignments'] ? ' panel-nav-link--sub' : '' }}"
                                 href="{{ item.href }}"
                                 data-admin-nav-target="link"
                                 data-action="click->panel-shell#closeMenu"
                                 {% if item.current %}aria-current="page"{% endif %}
                             >
-                                {% include 'components/admin_icon.html.twig' with { icon: item.icon|default('default') } only %}
+                                <span class="panel-nav-link__dot" aria-hidden="true"></span>
                                 <span>{{ item.label }}</span>
                             </a>
                         {% endfor %}
                     </div>
-                </details>
+                </div>
             {% endif %}
         {% endfor %}
     </nav>
-    <div class="admin-sidebar__user">
-        {% include 'components/avatar.html.twig' with { initials: avatar_initials } only %}
-        <div>
-            <p class="admin-sidebar__name">{{ display_name }}</p>
-            <p class="panel-role">{{ panel_role_label }}</p>
-            <div class="admin-sidebar__user-actions">
-                <a href="{{ path('app_account') }}" data-action="click->panel-shell#closeMenu">Hesabım</a>
-                <span aria-hidden="true">·</span>
-                <form method="post" action="{{ path('app_logout') }}" class="admin-logout-form admin-logout-form--inline">
-                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
-                    <button type="submit" class="admin-sidebar__logout-link">Çıkış</button>
-                </form>
-            </div>
-        </div>
-    </div>
     <div class="admin-sidebar__foot">
-        <a class="panel-nav-link" href="{{ path('app_home') }}" data-action="click->panel-shell#closeMenu">
-            {% include 'components/admin_icon.html.twig' with { icon: 'default' } only %}
-            <span>Ana sayfa</span>
-        </a>
+        {% for item in nav_items|default([])|filter(item => item.id == 'roadmap') %}
+            <a class="admin-sidebar__roadmap" href="{{ item.href }}" data-action="click->panel-shell#closeMenu">Yol haritası</a>
+        {% endfor %}
         <button
             type="button"
             class="btn btn--ghost admin-sidebar__collapse"
             data-action="panel-shell#toggle"
             data-panel-shell-target="toggle"
             aria-pressed="false"
-        >Kenar çubuğunu daralt</button>
+            title="Kenar çubuğunu daralt"
+        ><span class="sr-only">Kenar çubuğunu daralt</span></button>
     </div>
 </aside>

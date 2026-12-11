@@ -21,17 +21,28 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   expect(dashboard?.headers()['cache-control'] ?? '').toContain('no-store');
   expect(dashboard?.headers()['x-robots-tag'] ?? '').toContain('noindex');
   await expect(adminPage.locator('.panel-role')).toHaveText('Yönetici');
-  await expandAdminGroups(adminPage);
-  for (const label of ['Genel Bakış', 'Sistem durumu', 'Kullanıcılar', 'Kurumlar', 'Müfredat Yönetimi', 'Öğrenme içerikleri', 'Soru havuzu', 'Test ve sınavlar', 'Haberler', 'Blog']) {
-    await expect(adminPage.getByRole('link', { name: label, exact: true }).first()).toBeVisible();
+  await expect(adminPage.locator('#panel-sidebar').getByRole('link', { name: 'Genel bakış', exact: true })).toBeVisible();
+  await openAdminGroup(adminPage, 'system');
+  await expect(adminPage.locator('#nav-group-system').getByRole('link', { name: 'Sistem durumu', exact: true })).toBeVisible();
+  await openAdminGroup(adminPage, 'people');
+  await expect(adminPage.locator('#nav-group-people').getByRole('link', { name: 'Kullanıcılar', exact: true })).toBeVisible();
+  await openAdminGroup(adminPage, 'campus');
+  await expect(adminPage.locator('#nav-group-campus').getByRole('link', { name: 'Kurumlar', exact: true })).toBeVisible();
+  await openAdminGroup(adminPage, 'learning');
+  for (const label of ['Müfredat Yönetimi', 'Öğrenme içerikleri', 'Soru havuzu', 'Test ve sınavlar']) {
+    await expect(adminPage.locator('#nav-group-learning').getByRole('link', { name: label, exact: true })).toBeVisible();
   }
-  for (const label of ['Şube ve kampüsler', 'Simülasyonlar', 'Paketler ve teklifler', 'SMS']) {
+  await openAdminGroup(adminPage, 'site');
+  for (const label of ['Haberler', 'Blog']) {
+    await expect(adminPage.locator('#nav-group-site').getByRole('link', { name: label, exact: true })).toBeVisible();
+  }
+  for (const label of ['Şubeler', 'Simülasyonlar', 'Paketler ve teklifler', 'SMS']) {
     await expect(adminPage.getByRole('link', { name: label, exact: true })).toHaveCount(0);
   }
   for (const label of ['Ödemeler', 'Webhook', 'Uzlaştırma', 'Denetim']) {
     await expect(adminPage.getByRole('link', { name: label })).toHaveCount(0);
   }
-  await expect(adminPage.locator('a.panel-nav-link[aria-current="page"]')).toHaveText('Genel Bakış');
+  await expect(adminPage.locator('a.panel-nav-link[aria-current="page"]')).toHaveText('Genel bakış');
   for (const viewport of [...VIEWPORTS, { name: '390', width: 390, height: 844 }, { name: '1440', width: 1440, height: 900 }, { name: '1920', width: 1920, height: 1080 }]) {
     await adminPage.setViewportSize(viewport);
     await adminPage.goto('/yonetim');
@@ -262,7 +273,6 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await login(saPage, data.users.superadmin);
   await saPage.goto('/yonetim');
   await expect(saPage.locator('.panel-role')).toHaveText('Süper Yönetici');
-  await expandAdminGroups(saPage);
   await saPage.setViewportSize({ width: 1440, height: 900 });
   await saPage.goto(data.paths.teacherApplications);
   await saPage.locator('#teacher-app-filter-q').fill('teacher-app-missing-zzzz');
@@ -518,12 +528,24 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });
   await saPage.goto('/yonetim');
-  await expandAdminGroups(saPage);
-  // Overview is flat (no "Panel" group title); other groups keep summary labels.
-  for (const label of ['Genel Bakış', 'Sistem durumu', 'Kullanıcılar', 'Kurumlar', 'Eğitim içeriği', 'Medya kütüphanesi', 'Soru-Cevap', 'Destek ve iletişim', 'Site ve yayın', 'Ödemeler', 'Analiz ve güvenlik', 'Geliştiriliyor', 'Webhook', 'Uzlaştırma', 'Denetim kayıtları', 'Şube ve kampüsler']) {
-    const node = saPage.getByText(label, { exact: true }).first();
+  // Flat Genel bakış + accordion group titles stay visible; item labels checked after opening the group.
+  for (const label of ['Genel bakış', 'Kişiler', 'Kurumlar', 'Eğitim içeriği', 'Medya', 'Soru-Cevap', 'Destek', 'Site ve yayın', 'Satış', 'Finans', 'Sistem']) {
+    const node = saPage.locator('#panel-sidebar').getByText(label, { exact: true }).first();
     await node.scrollIntoViewIfNeeded();
     await expect(node).toBeVisible();
+  }
+  await expect(saPage.locator('#panel-sidebar')).not.toContainText('Geliştiriliyor');
+  await openAdminGroup(saPage, 'system');
+  for (const label of ['Sistem durumu', 'Denetim kayıtları']) {
+    await expect(saPage.locator('#nav-group-system').getByText(label, { exact: true })).toBeVisible();
+  }
+  await openAdminGroup(saPage, 'people');
+  await expect(saPage.locator('#nav-group-people').getByText('Kullanıcılar', { exact: true })).toBeVisible();
+  await openAdminGroup(saPage, 'campus');
+  await expect(saPage.locator('#nav-group-campus').getByText('Şubeler', { exact: true })).toBeVisible();
+  await openAdminGroup(saPage, 'finance');
+  for (const label of ['Webhook kuyruğu', 'Uzlaştırma']) {
+    await expect(saPage.locator('#nav-group-finance').getByText(label, { exact: true })).toBeVisible();
   }
   await saPage.locator('.admin-all-sections > summary').click();
   await expect(saPage.locator('.admin-all-sections')).toHaveJSProperty('open', true);
@@ -556,7 +578,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await expect(storageCard).toContainText('Dosyalar ve depolama alanı.');
   await expect(storageCard).toContainText('Çalışıyor');
   await expect(storageCard).not.toContainText('Geliştirme aşamasında');
-  const insightsCard = saPage.locator('article[aria-labelledby="nav-shortcut-insights"]');
+  const insightsCard = saPage.locator('article[aria-labelledby="nav-shortcut-system"]');
   await insightsCard.locator('summary').click();
   await expect(insightsCard.getByRole('link', { name: /Raporlar/ })).toContainText('Çalışıyor');
   await mediaCard.locator('summary').focus();
@@ -567,11 +589,14 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await mediaCard.locator('summary').click();
   await expect(mediaDetails).toHaveJSProperty('open', false);
   const media = saPage.locator('#nav-group-media');
-  await media.locator('summary').focus();
+  const mediaToggle = media.locator('[data-admin-nav-target="toggle"]');
+  await mediaToggle.focus();
   await saPage.keyboard.press('Enter');
-  await expect(media).toHaveJSProperty('open', false);
+  await expect(mediaToggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(media).toHaveClass(/is-open/);
   await saPage.keyboard.press('Enter');
-  await expect(media).toHaveJSProperty('open', true);
+  await expect(mediaToggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(media).not.toHaveClass(/is-open/);
   for (const viewport of NEWS_VIEWPORTS) {
     await saPage.setViewportSize(viewport);
     await saPage.goto('/yonetim/bolum/simulasyonlar');
@@ -625,7 +650,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
       await saPage.mouse.move(0, 0);
       await shot(saPage, info, 'superadmin', 'medya', viewport.name);
       await openOverviewCards(saPage);
-      // Overview + Geliştiriliyor are not cards; featured strip then remaining groups (ADMIN_GROUPS minus those two).
+      // Overview is not a card; featured strip then remaining ADMIN_GROUPS (sales/finance/support/system).
       const expectedCardLabels = [
         'nav-shortcut-learning',
         'nav-shortcut-people',
@@ -633,9 +658,10 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
         'nav-shortcut-site',
         'nav-shortcut-media',
         'nav-shortcut-qna',
+        'nav-shortcut-sales',
+        'nav-shortcut-finance',
         'nav-shortcut-support',
-        'nav-shortcut-commerce',
-        'nav-shortcut-insights',
+        'nav-shortcut-system',
       ] as const;
       const cardLabels = await saPage.locator('article.admin-directory-card').evaluateAll((nodes) =>
         nodes.map((node) => node.getAttribute('aria-labelledby')),
@@ -655,7 +681,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
       const focusStyle = await peopleLink.evaluate((node) => getComputedStyle(node).outlineStyle);
       expect(focusStyle).toBe('solid');
       const hrefs = await saPage.locator('article.admin-directory-card a.admin-mini-link, article.admin-directory-card a.admin-media-link').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
-      // Operasyon is planned (Geliştiriliyor list), not a directory-card link.
+      // Planlı Operasyon yalnız Yol haritası sayfasında; directory kartında yok.
       expect(hrefs).toEqual(expect.arrayContaining([
         '/yonetim/sorular',
         '/yonetim/kullanicilar',
@@ -667,6 +693,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
         '/yonetim/odemeler',
         '/yonetim/bolum/raporlar',
       ]));
+      expect(hrefs).not.toEqual(expect.arrayContaining(['/yonetim/bolum/operasyon']));
       await saPage.mouse.move(0, 0);
       if (viewport.width === 1440) {
         await shotFull(saPage, info, 'superadmin-gruplar-1440.png');
@@ -684,7 +711,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     }
     if (viewport.width >= 1024) {
       await expect(saPage.locator('#panel-sidebar')).toBeVisible();
-      const commerce = saPage.locator('#nav-group-commerce');
+      const commerce = saPage.locator('#nav-group-sales');
       await commerce.scrollIntoViewIfNeeded();
       await expect(commerce).toBeVisible();
       if (viewport.width !== 1920) {
@@ -708,9 +735,9 @@ test('superadmin reports directory page', async ({ browser }, info) => {
   await watch(page);
   await login(page, data.users.superadmin);
 
-  const insights = page.locator('#nav-group-insights');
-  if ((await insights.getAttribute('open')) === null) {
-    await insights.locator('summary').click();
+  const insights = page.locator('#nav-group-system');
+  if ((await insights.locator('[data-admin-nav-target="toggle"]').getAttribute('aria-expanded')) !== 'true') {
+    await insights.locator('[data-admin-nav-target="toggle"]').click();
   }
   await page.locator('#panel-sidebar a[href="/yonetim/bolum/raporlar"]').click();
   await expect(page).toHaveURL(/\/yonetim\/bolum\/raporlar/);
@@ -1068,7 +1095,7 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
   });
   expect(chrome).not.toBeNull();
   expect(chrome!.scroll).toBe(0);
-  expect(chrome!.navOverflow).toBe('auto');
+  expect(chrome!.navOverflow).toBe('hidden');
   expect(chrome!.sideOverflow).toBe('hidden');
   await expect(page.locator('.admin-search, .admin-icon-btn')).toHaveCount(0);
   await expect(page.locator('h1.panel-greeting')).toBeVisible();
@@ -1086,7 +1113,7 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
     expect(navBox).not.toBeNull();
     expect(genel!.y).toBeGreaterThanOrEqual(navBox!.y - 1);
     expect(genel!.y).toBeLessThan(navBox!.y + navBox!.height);
-    const avatar = await page.locator('.admin-topbar-initials').boundingBox();
+    const avatar = await page.locator('.admin-topbar-avatar').boundingBox();
     const bar = await page.locator('.panel-topbar').boundingBox();
     const side = await page.locator('#panel-sidebar').boundingBox();
     const foot = await page.locator('.admin-sidebar__foot').boundingBox();
@@ -1114,15 +1141,13 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
   }
 }
 
-async function expandAdminGroups(page: import('@playwright/test').Page): Promise<void> {
-  const groups = page.locator('#panel-sidebar details.panel-nav-group');
-  const count = await groups.count();
-  for (let index = 0; index < count; index += 1) {
-    const group = groups.nth(index);
-    if ((await group.getAttribute('open')) === null) {
-      await group.locator('summary').click();
-    }
+async function openAdminGroup(page: import('@playwright/test').Page, groupId: string): Promise<void> {
+  const group = page.locator(`#nav-group-${groupId}`);
+  const toggle = group.locator('[data-admin-nav-target="toggle"]');
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') {
+    await toggle.click();
   }
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 }
 
 async function openOverviewCards(page: Page): Promise<void> {
@@ -1185,7 +1210,8 @@ async function closeDrawer(page: import('@playwright/test').Page): Promise<void>
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await menu.click();
-  await page.locator('#nav-group-overview a.panel-nav-link', { hasText: 'Sistem durumu' }).click();
+  await openAdminGroup(page, 'system');
+  await page.locator('#nav-group-system a.panel-nav-link', { hasText: 'Sistem durumu' }).click();
   await expect(page).toHaveURL(/\/yonetim\/sistem/);
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await page.goto('/yonetim');

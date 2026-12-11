@@ -132,7 +132,7 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('Pragma', 'no-cache');
-        self::assertNotNull($saClient->getCrawler()->filter('#nav-group-qna')->attr('open'));
+        self::assertSame('true', $saClient->getCrawler()->filter('#nav-group-qna .panel-nav-group__toggle')->attr('aria-expanded'));
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/soru-cevap/moderasyon"][aria-current="page"]');
         self::assertSelectorNotExists('#panel-sidebar a[href="/yonetim/bolum/soru-cevap"][aria-current="page"]');
 

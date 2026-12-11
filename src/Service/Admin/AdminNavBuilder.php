@@ -29,17 +29,17 @@ final class AdminNavBuilder
      * @var list<array{id: string, label: string, tone: string, ids: list<string>}>
      */
     private const ADMIN_GROUPS = [
-        ['id' => 'overview', 'label' => 'Panel', 'tone' => 'panel', 'ids' => ['dashboard', 'system']],
-        ['id' => 'people', 'label' => 'Kullanıcılar', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'institution_applications', 'role_permissions']],
+        ['id' => 'overview', 'label' => 'Panel', 'tone' => 'panel', 'ids' => ['dashboard']],
+        ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'institution_applications', 'role_permissions', 'teacher_profile']],
         ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'branches', 'academic_years', 'classes', 'classrooms']],
-        ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'simulations', 'teacher_profile']],
-        ['id' => 'media', 'label' => 'Medya kütüphanesi', 'tone' => 'media', 'ids' => ['documents', 'videos', 'storage']],
+        ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'simulations']],
+        ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'videos', 'storage']],
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
-        ['id' => 'support', 'label' => 'Destek ve iletişim', 'tone' => 'support', 'ids' => ['notifications', 'support', 'contact_support']],
         ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo']],
-        ['id' => 'commerce', 'label' => 'Ödemeler', 'tone' => 'pay', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'payments', 'webhooks', 'reconciliations']],
-        ['id' => 'insights', 'label' => 'Analiz ve güvenlik', 'tone' => 'safe', 'ids' => ['reports', 'audit']],
-        ['id' => 'in_progress', 'label' => 'Geliştiriliyor', 'tone' => 'dev', 'ids' => []],
+        ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses']],
+        ['id' => 'finance', 'label' => 'Finans', 'tone' => 'finance', 'ids' => ['payments', 'webhooks', 'reconciliations']],
+        ['id' => 'support', 'label' => 'Destek', 'tone' => 'support', 'ids' => ['support', 'notifications', 'contact_support']],
+        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'reports', 'audit']],
     ];
 
     /** @var array<string, string> */
@@ -57,6 +57,9 @@ final class AdminNavBuilder
         'questions' => 'Soru havuzu',
         'tests' => 'Test ve sınavlar',
         'system' => 'Sistem durumu',
+        'teacher_profile' => 'Öğretmen profilleri',
+        'webhooks' => 'Webhook kuyruğu',
+        'assignments' => 'Ödevler',
         'feedback' => 'Geri bildirimler',
     ];
 
@@ -99,8 +102,8 @@ final class AdminNavBuilder
 
         $items = [];
         if ($canShell) {
-            $items[] = $this->item('dashboard', 'Genel Bakış', 'app_admin_dashboard', $currentPath, null, true);
-            $items[] = $this->item('system', 'Sistem', 'app_admin_system', $currentPath);
+            $items[] = $this->item('dashboard', 'Genel bakış', 'app_admin_dashboard', $currentPath, null, true);
+            $items[] = $this->item('roadmap', 'Yol haritası', 'app_admin_roadmap', $currentPath, '/yonetim/yol-haritasi');
         } elseif ($workspaceShell) {
             $items[] = $this->item('dashboard', 'Çalışma alanı', 'app_workspace_dashboard', $currentPath);
         }
@@ -120,7 +123,7 @@ final class AdminNavBuilder
             $items[] = $this->item('institutions', 'Kurumlar', 'app_admin_institutions', $currentPath, '/yonetim/kurumlar');
         }
         if ($this->adminAuthorization->canViewBranches($actor)) {
-            $items[] = $this->item('branches', 'Şube ve kampüsler', 'app_admin_branches', $currentPath, '/yonetim/subeler', false, 'institutions');
+            $items[] = $this->item('branches', 'Şubeler', 'app_admin_branches', $currentPath, '/yonetim/subeler', false, 'institutions');
         }
         if ($this->adminAuthorization->canViewAcademicYears($actor)) {
             $items[] = $this->item('academic_years', 'Akademik yıllar', 'app_admin_academic_years', $currentPath, '/yonetim/akademik-yillar', false, 'calendar');
@@ -129,12 +132,12 @@ final class AdminNavBuilder
             $items[] = $this->item('classes', 'Sınıflar', 'app_admin_classrooms', $currentPath, '/yonetim/siniflar', false, 'classrooms');
         }
 
-        if ($canCurriculum || $this->adminAuthorization->canViewCatalog($actor)) {
-            $route = $canCurriculum ? 'app_admin_curriculum' : 'app_admin_catalog';
-            $prefix = $canCurriculum ? '/yonetim/programlar' : '/yonetim/mufredat';
-            $item = $this->item('curriculum', 'Müfredat Yönetimi', $route, $currentPath, $prefix, false, 'catalog');
-            $related = $canCurriculum ? '/yonetim/mufredat' : '/yonetim/programlar';
-            if (!$item['current'] && ($currentPath === $related || str_starts_with($currentPath, $related.'/'))) {
+        if ($this->adminAuthorization->canViewCatalog($actor)) {
+            $items[] = $this->item('catalog', 'Öğrenci kataloğu', 'app_admin_catalog', $currentPath, '/yonetim/mufredat', false, 'catalog');
+        }
+        if ($canCurriculum) {
+            $item = $this->item('curriculum', 'Müfredat Yönetimi', 'app_admin_curriculum', $currentPath, '/yonetim/programlar', false, 'catalog');
+            if (!$item['current'] && ('/yonetim/mufredat' === $currentPath || str_starts_with($currentPath, '/yonetim/mufredat/'))) {
                 $item['current'] = true;
             }
             $items[] = $item;
@@ -180,6 +183,9 @@ final class AdminNavBuilder
         if ($canAudit) {
             $items[] = $this->item('audit', 'Denetim kayıtları', 'app_admin_audit', $currentPath);
         }
+        if ($this->adminAuthorization->canViewSystemSummary($actor)) {
+            $items[] = $this->item('system', 'Sistem', 'app_admin_system', $currentPath);
+        }
         if ($this->adminAuthorization->canViewPlannedAdminSections($actor)) {
             $items[] = $this->item('assignments', 'Ödev ve projeler', 'app_admin_homework_overview', $currentPath, '/yonetim/bolum/odevler', false, 'tests');
             $items[] = $this->item('reports', 'Raporlar', 'app_admin_reports_overview', $currentPath, null, false, 'tests');
@@ -204,12 +210,9 @@ final class AdminNavBuilder
             $items[] = $this->item('pages', 'Sayfalar', 'app_admin_pages', $currentPath, '/yonetim/bolum/sayfalar', false, 'media_page');
             $items[] = $this->item('hero_slider', 'Hero / Vitrin', 'app_admin_hero_slider', $currentPath, '/yonetim/bolum/vitrin', false, 'media_page');
             $items[] = $this->item('seo', 'SEO', 'app_admin_seo', $currentPath, '/yonetim/bolum/seo', false, 'catalog');
+            $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'account');
             $items[] = $this->item('notifications', 'Bildirimler', 'app_admin_notifications_overview', $currentPath, '/yonetim/bolum/bildirimler', false, 'account');
             $items[] = $this->item('contact_support', 'İletişim ayarları', 'app_admin_contact_support', $currentPath, '/yonetim/bolum/iletisim', false, 'catalog');
-            $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'account');
-            foreach (AdminSectionCatalog::all() as $section) {
-                $items[] = $this->plannedItem($section['id'], $section['label'], $section['key'], $currentPath);
-            }
         }
 
         $items[] = $this->item('account', 'Hesabım', 'app_account', $currentPath);
@@ -236,7 +239,7 @@ final class AdminNavBuilder
     {
         $byId = [];
         foreach ($items as $item) {
-            if ('account' === $item['id']) {
+            if (\in_array($item['id'], ['account', 'roadmap'], true)) {
                 continue;
             }
             $byId[$item['id']] = $item;
@@ -250,10 +253,10 @@ final class AdminNavBuilder
                 ['id' => 'operations', 'label' => 'Operasyon', 'tone' => 'pay', 'ids' => ['payments', 'webhooks', 'reconciliations', 'audit']],
             ];
 
-            return $this->buildSectionsFromGroups($groups, $byId, applyAdminLabels: false, plannedOnlyInProgress: false);
+            return $this->buildSectionsFromGroups($groups, $byId, applyAdminLabels: false);
         }
 
-        return $this->buildSectionsFromGroups(self::ADMIN_GROUPS, $byId, applyAdminLabels: true, plannedOnlyInProgress: true);
+        return $this->buildSectionsFromGroups(self::ADMIN_GROUPS, $byId, applyAdminLabels: true);
     }
 
     /**
@@ -262,42 +265,26 @@ final class AdminNavBuilder
      *
      * @return list<array{id: string, label: string, tone: string, open: bool, items: list<array{id: string, label: string, href: string, current: bool, icon: string, stage: string}>}>
      */
-    private function buildSectionsFromGroups(array $groups, array $byId, bool $applyAdminLabels, bool $plannedOnlyInProgress): array
+    private function buildSectionsFromGroups(array $groups, array $byId, bool $applyAdminLabels): array
     {
         $assigned = [];
         $sections = [];
 
         foreach ($groups as $group) {
             $grouped = [];
-            if ('in_progress' === $group['id'] && $plannedOnlyInProgress) {
-                foreach ($byId as $id => $item) {
-                    if ('planned' !== $item['stage']) {
-                        continue;
-                    }
-                    if (isset($assigned[$id])) {
-                        continue;
-                    }
-                    $grouped[] = $item;
-                    $assigned[$id] = true;
+            foreach ($group['ids'] as $id) {
+                if (!isset($byId[$id])) {
+                    continue;
                 }
-            } else {
-                foreach ($group['ids'] as $id) {
-                    if (!isset($byId[$id])) {
-                        continue;
-                    }
-                    $item = $byId[$id];
-                    if ($plannedOnlyInProgress && 'planned' === $item['stage']) {
-                        continue;
-                    }
-                    if (isset($assigned[$id])) {
-                        continue;
-                    }
-                    if ($applyAdminLabels && isset(self::ADMIN_LABELS[$id])) {
-                        $item['label'] = self::ADMIN_LABELS[$id];
-                    }
-                    $grouped[] = $item;
-                    $assigned[$id] = true;
+                $item = $byId[$id];
+                if (isset($assigned[$id])) {
+                    continue;
                 }
+                if ($applyAdminLabels && isset(self::ADMIN_LABELS[$id])) {
+                    $item['label'] = self::ADMIN_LABELS[$id];
+                }
+                $grouped[] = $item;
+                $assigned[$id] = true;
             }
 
             if ([] === $grouped) {
@@ -310,10 +297,6 @@ final class AdminNavBuilder
                     $open = true;
                     break;
                 }
-            }
-            // Geliştiriliyor stays closed unless a planned page inside is current.
-            if ('in_progress' === $group['id'] && !$open) {
-                $open = false;
             }
 
             $sections[] = [
@@ -346,23 +329,6 @@ final class AdminNavBuilder
             'current' => $current,
             'icon' => $this->icons->resolve($icon ?? $id),
             'stage' => 'ready',
-        ];
-    }
-
-    /**
-     * @return array{id: string, label: string, href: string, current: bool, icon: string, stage: string}
-     */
-    private function plannedItem(string $id, string $label, string $key, string $currentPath): array
-    {
-        $href = $this->urlGenerator->generate('app_admin_section', ['key' => $key]);
-
-        return [
-            'id' => $id,
-            'label' => $label,
-            'href' => $href,
-            'current' => $currentPath === $href,
-            'icon' => $this->icons->resolve('default'),
-            'stage' => 'planned',
         ];
     }
 
