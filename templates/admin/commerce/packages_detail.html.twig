@@ -1,0 +1,63 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Paket — {{ package.code }} — Testlig{% endblock %}
+{% block panel_content %}
+<nav class="admin-breadcrumb" aria-label="Konum">
+    {% include 'admin/_crumb_root.html.twig' %}
+    <span aria-hidden="true">/</span>
+    <a href="{{ path('app_admin_packages') }}">Paketler</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ package.code }}</span>
+</nav>
+<div class="admin-payment-page">
+    <header class="admin-user-head">
+        <div>
+            <h1 class="panel-greeting">{{ package.name }}</h1>
+            <p>{{ package.code }} · {{ package.target_type }} · {{ package.status }}</p>
+        </div>
+    </header>
+    <section class="admin-section" aria-labelledby="pkg-versions-heading">
+        <h2 id="pkg-versions-heading">Sürüm geçmişi</h2>
+        {% if package.versions is empty %}
+            <p class="muted">Sürüm yok.</p>
+        {% else %}
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th>No</th><th>Durum</th><th>Grant (kat/test/içerik)</th></tr></thead>
+                    <tbody>
+                        {% for version in package.versions %}
+                            <tr>
+                                <td>{{ version.version_number }}</td>
+                                <td>{{ version.status }}</td>
+                                <td>{{ version.catalog_grant_count }}/{{ version.assessment_grant_count }}/{{ version.content_grant_count }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </section>
+    <section class="admin-section" aria-labelledby="pkg-offers-heading">
+        <h2 id="pkg-offers-heading">Bu paketi kullanan teklifler</h2>
+        {% if package.offers is empty %}
+            <p class="muted">Teklif yok.</p>
+        {% else %}
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th>Kod</th><th>Ad</th><th>Sürüm</th><th>Fiyat</th><th>Durum</th></tr></thead>
+                    <tbody>
+                        {% for offer in package.offers %}
+                            <tr>
+                                <td><a href="{{ path('app_admin_offer_detail', {id: offer.id}) }}">{{ offer.code }}</a></td>
+                                <td>{{ offer.name }}</td>
+                                <td>{{ offer.version_number }}</td>
+                                <td>{{ offer.price_amount_minor|money_try(offer.currency) }}</td>
+                                <td>{{ offer.status }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

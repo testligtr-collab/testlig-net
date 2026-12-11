@@ -51,6 +51,7 @@ final class AdminVoter extends Voter
                     AdminPermission::ADMIN_SHELL_ACCESS => $this->adminAuthorization->canAccessAdminShell($actor),
                     AdminPermission::ADMIN_SYSTEM_VIEW => $this->adminAuthorization->canViewSystemSummary($actor),
                     AdminPermission::ADMIN_PAYMENT_OPS => $this->adminAuthorization->canOperatePayments($actor),
+                    AdminPermission::ADMIN_COMMERCE_VIEW => $this->adminAuthorization->canViewCommerce($actor),
                     AdminPermission::ADMIN_AUDIT_VIEW => $this->adminAuthorization->canViewSecurityAudit($actor),
                     AdminPermission::ADMIN_DEAD_LETTER_REQUEUE => $this->adminAuthorization->canRequeueDeadLetter($actor),
                     AdminPermission::ADMIN_USERS_VIEW => $this->adminAuthorization->canViewUsers($actor),

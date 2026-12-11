@@ -1,0 +1,26 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Teklif — {{ offer.code }} — Testlig{% endblock %}
+{% block panel_content %}
+<nav class="admin-breadcrumb" aria-label="Konum">
+    {% include 'admin/_crumb_root.html.twig' %}
+    <span aria-hidden="true">/</span>
+    <a href="{{ path('app_admin_offers') }}">Teklifler</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ offer.code }}</span>
+</nav>
+<div class="admin-payment-page">
+    <header class="admin-user-head">
+        <div>
+            <h1 class="panel-greeting">{{ offer.name }}</h1>
+            <p>{{ offer.code }} · {{ offer.status }}</p>
+        </div>
+    </header>
+    <dl class="admin-result-fields">
+        <div><dt>Paket</dt><dd><a href="{{ path('app_admin_package_detail', {id: offer.package_id}) }}">{{ offer.package_name }} ({{ offer.package_code }})</a> v{{ offer.version_number }}</dd></div>
+        <div><dt>Fiyat</dt><dd>{{ offer.price_amount_minor|money_try(offer.currency) }}</dd></div>
+        <div><dt>Faturalama</dt><dd>{{ offer.billing_type }}{% if offer.billing_interval %} / {{ offer.billing_interval }}{% endif %}</dd></div>
+        <div><dt>Hedef</dt><dd>{{ offer.target_type }}</dd></div>
+        <div><dt>Sipariş sayısı</dt><dd>{{ offer.order_count }}</dd></div>
+    </dl>
+</div>
+{% endblock %}

@@ -55,6 +55,11 @@ final class AdminActorGuard
         return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanOperatePayments(...));
     }
 
+    public function requireCommerceView(Uuid $actorId): User
+    {
+        return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanViewCommerce(...));
+    }
+
     public function requireAuditView(Uuid $actorId): User
     {
         return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanViewSecurityAudit(...));

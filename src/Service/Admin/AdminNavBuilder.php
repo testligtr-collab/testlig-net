@@ -37,7 +37,7 @@ final class AdminNavBuilder
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
         ['id' => 'support', 'label' => 'Destek ve iletişim', 'tone' => 'support', 'ids' => ['notifications', 'support', 'contact_support']],
         ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo']],
-        ['id' => 'commerce', 'label' => 'Ödemeler', 'tone' => 'pay', 'ids' => ['payments', 'webhooks', 'reconciliations']],
+        ['id' => 'commerce', 'label' => 'Ödemeler', 'tone' => 'pay', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'payments', 'webhooks', 'reconciliations']],
         ['id' => 'insights', 'label' => 'Analiz ve güvenlik', 'tone' => 'safe', 'ids' => ['reports', 'audit']],
         ['id' => 'in_progress', 'label' => 'Geliştiriliyor', 'tone' => 'dev', 'ids' => []],
     ];
@@ -165,6 +165,13 @@ final class AdminNavBuilder
             $items[] = $this->item('teacher_profile', 'Mesleki profil', 'app_teacher_profile', $currentPath, '/ogretmen/profil');
         }
 
+        if ($this->adminAuthorization->canViewCommerce($actor)) {
+            $items[] = $this->item('packages', 'Paketler', 'app_admin_packages', $currentPath, '/yonetim/paketler', false, 'payments');
+            $items[] = $this->item('offers', 'Teklifler', 'app_admin_offers', $currentPath, '/yonetim/teklifler', false, 'payments');
+            $items[] = $this->item('orders', 'Siparişler', 'app_admin_orders', $currentPath, '/yonetim/siparisler', false, 'payments');
+            $items[] = $this->item('subscriptions', 'Abonelikler', 'app_admin_subscriptions', $currentPath, '/yonetim/abonelikler', false, 'payments');
+            $items[] = $this->item('licenses', 'Lisanslar', 'app_admin_licenses', $currentPath, '/yonetim/lisanslar', false, 'payments');
+        }
         if ($isSa) {
             $items[] = $this->item('payments', 'Ödemeler', 'app_admin_payments', $currentPath, '/yonetim/odemeler');
             $items[] = $this->item('webhooks', 'Webhook', 'app_admin_webhooks', $currentPath, '/yonetim/webhook');

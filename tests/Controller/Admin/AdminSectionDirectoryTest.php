@@ -90,6 +90,15 @@ final class AdminSectionDirectoryTest extends WebTestCase
             self::assertSelectorNotExists('button:contains("Oluştur")');
         }
 
+        // Promoted commerce screens left the planned catalog; old section keys must 404.
+        $client->request('GET', '/yonetim/bolum/paketler');
+        self::assertResponseStatusCodeSame(404);
+        $client->request('GET', '/yonetim/bolum/siparisler');
+        self::assertResponseStatusCodeSame(404);
+        self::assertNull(AdminSectionCatalog::find('paketler'));
+        self::assertNull(AdminSectionCatalog::find('siparisler'));
+        self::assertNotNull(AdminSectionCatalog::find('kuponlar'));
+
         $client->request('GET', '/yonetim/bolum/raporlar');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');

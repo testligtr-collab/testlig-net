@@ -52,6 +52,14 @@ final class AdminAuthorization
     }
 
     /**
+     * Commerce catalog read (packages, offers, orders, subscriptions, licenses): ADMIN or SUPER_ADMIN.
+     */
+    public function assertCanViewCommerce(User $actor): void
+    {
+        $this->assertCanAccessAdminShell($actor);
+    }
+
+    /**
      * Security audit listing: SUPER_ADMIN only.
      *
      * ADMIN is denied because audit metadata may include operational identifiers
@@ -233,6 +241,11 @@ final class AdminAuthorization
     public function canOperatePayments(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    public function canViewCommerce(User $actor): bool
+    {
+        return $this->canAccessAdminShell($actor);
     }
 
     public function canViewPlannedAdminSections(User $actor): bool

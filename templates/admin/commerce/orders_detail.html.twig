@@ -1,0 +1,69 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Sipariş — {{ order.public_reference }} — Testlig{% endblock %}
+{% block panel_content %}
+<nav class="admin-breadcrumb" aria-label="Konum">
+    {% include 'admin/_crumb_root.html.twig' %}
+    <span aria-hidden="true">/</span>
+    <a href="{{ path('app_admin_orders') }}">Siparişler</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ order.public_reference }}</span>
+</nav>
+<div class="admin-payment-page">
+    <header class="admin-user-head">
+        <div>
+            <h1 class="panel-greeting">{{ order.public_reference }}</h1>
+            <p>{{ order.purchaser_type }} · {{ order.purchaser_label }} · {{ order.status }}</p>
+        </div>
+    </header>
+    <p><strong>Toplam:</strong> {{ order.grand_total_amount_minor|money_try(order.currency) }} · {{ order.created_at|utc_present }}</p>
+    <section class="admin-section" aria-labelledby="order-items-heading">
+        <h2 id="order-items-heading">Kalemler</h2>
+        {% if order.items is empty %}
+            <p class="muted">Kalem yok.</p>
+        {% else %}
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th>Teklif</th><th>Paket</th><th>Adet</th><th>Satır tutarı</th></tr></thead>
+                    <tbody>
+                        {% for item in order.items %}
+                            <tr>
+                                <td>{{ item.offer_code }} — {{ item.offer_name }}</td>
+                                <td>{{ item.package_name }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>{{ item.line_total_minor|money_try(item.currency) }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </section>
+    <section class="admin-section" aria-labelledby="order-fulfill-heading">
+        <h2 id="order-fulfill-heading">Fulfillment</h2>
+        {% if order.fulfillments is empty %}
+            <p class="muted">Fulfillment kaydı yok.</p>
+        {% else %}
+            <ul>
+                {% for row in order.fulfillments %}
+                    <li>{{ row.id }} — {{ row.status }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+    <section class="admin-section" aria-labelledby="order-pay-heading">
+        <h2 id="order-pay-heading">Ödeme denemeleri</h2>
+        {% if order.payment_attempts is empty %}
+            <p class="muted">Ödeme denemesi yok.</p>
+        {% else %}
+            <ul>
+                {% for attempt in order.payment_attempts %}
+                    <li>
+                        <a href="{{ path('app_admin_payment_detail', {attemptId: attempt.id}) }}">{{ attempt.id }}</a>
+                        — {{ attempt.status }} — {{ attempt.amount_minor|money_try(attempt.currency) }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
