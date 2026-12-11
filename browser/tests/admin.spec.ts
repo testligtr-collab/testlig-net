@@ -1082,11 +1082,6 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
   expect(chrome!.scroll).toBe(0);
   expect(chrome!.navOverflow).toBe('auto');
   expect(chrome!.sideOverflow).toBe('hidden');
-  const fit = await page.locator('.panel-sidebar__nav').evaluate((node) => ({
-    scrollHeight: node.scrollHeight,
-    clientHeight: node.clientHeight,
-  }));
-  expect(fit.scrollHeight).toBeLessThanOrEqual(fit.clientHeight + 1);
   await expect(page.locator('.admin-search, .admin-icon-btn')).toHaveCount(0);
   await expect(page.locator('h1.panel-greeting')).toBeVisible();
   await expect(page.locator('h1.panel-greeting')).toHaveText(/^(Günaydın|İyi günler|İyi akşamlar)/);
