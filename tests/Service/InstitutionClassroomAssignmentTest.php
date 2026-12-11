@@ -112,6 +112,7 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
 
         $practice = $this->practice();
         $practice->start($student, GradeLevel::Grade9, $code);
+        self::assertNull($this->history()->latestCompletedFor($student), 'an in-progress attempt is not a result');
         $continue = $practice->continueCard($student, GradeLevel::Grade9);
         self::assertNotNull($continue);
         self::assertSame($code, $continue->code);
@@ -138,6 +139,11 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
         $history = $this->history()->listFor($student);
         self::assertNotSame([], $history);
         self::assertSame($ctx['institution']->getName(), $history[0]->institutionName);
+        $latest = $this->history()->latestCompletedFor($student);
+        self::assertNotNull($latest);
+        self::assertSame([$code, 'done'], [$latest->code, $latest->state]);
+        self::assertSame($history[0]->title, $latest->title);
+        self::assertNull($this->history()->latestCompletedFor($this->fresh($ctx['owner'])), 'another account never sees this result');
 
         $scored = $this->report()->result($ctx['owner'], $this->requireDelivery($ctx['institution'], $deliveryReference), 1);
         self::assertNotNull($scored);

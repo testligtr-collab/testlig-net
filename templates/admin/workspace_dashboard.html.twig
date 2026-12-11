@@ -16,28 +16,99 @@
         </div>
     </header>
 
-    <section class="admin-section" aria-labelledby="workspace-summary-heading">
-        <h2 id="workspace-summary-heading">Özet</h2>
-        <div class="workspace-metrics workspace-metrics--home admin-metric-grid">
-            {% for card in home.cards %}
-                {% if card.href %}
-                    <a class="workspace-metric admin-metric admin-metric--link" href="{{ card.href }}" data-metric="{{ card.key }}">
-                        <h3>{{ card.label }}</h3>
-                        <p class="workspace-metric__value">{{ card.value }}</p>
-                        <p class="workspace-metric__hint">{{ card.hint }}</p>
-                    </a>
-                {% else %}
-                    <div class="workspace-metric admin-metric" data-metric="{{ card.key }}">
-                        <h3>{{ card.label }}</h3>
-                        <p class="workspace-metric__value">{{ card.value }}</p>
-                        <p class="workspace-metric__hint">{{ card.hint }}</p>
-                    </div>
-                {% endif %}
-            {% endfor %}
-        </div>
-    </section>
+    {% if tabs is not empty %}
+        <nav class="ws-tabs" aria-label="Çalışma alanı görünümü">
+            <ul>
+                {% for tab in tabs %}
+                    <li>
+                        <a class="ws-tab" href="{{ tab.href }}" data-view="{{ tab.key }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    {% endif %}
 
-    {% if home.actions is not empty %}
+    {% if teacher %}
+        <section class="admin-section ws-teacher" aria-labelledby="ws-teacher-heading" data-section="teacher">
+            <div class="ws-section-head">
+                <h2 id="ws-teacher-heading">Sınıflarım</h2>
+                {% if can_assign_homework %}
+                    <a class="btn btn--create" href="{{ path('app_teacher_homework_new') }}">+ Ödev ver</a>
+                {% endif %}
+            </div>
+            <div class="workspace-metrics workspace-metrics--home">
+                <div class="workspace-metric" data-teacher-metric="students">
+                    <h3>Öğrenci</h3>
+                    <p class="workspace-metric__value">{{ teacher.studentCount }}</p>
+                    <p class="workspace-metric__hint">Açık sınıflarınızdaki aktif öğrenciler.</p>
+                </div>
+                <div class="workspace-metric" data-teacher-metric="pending">
+                    <h3>Değerlendirme bekleyen</h3>
+                    <p class="workspace-metric__value">{{ teacher.pendingCount }}</p>
+                    <p class="workspace-metric__hint">Teslim edilmiş, henüz değerlendirilmemiş ödevler.</p>
+                </div>
+                <div class="workspace-metric" data-teacher-metric="homework">
+                    <h3>Aktif ödev</h3>
+                    <p class="workspace-metric__value">{{ teacher.activeHomeworkCount }}</p>
+                    <p class="workspace-metric__hint">Teslim tarihi geçmemiş, verdiğiniz ödevler.</p>
+                </div>
+            </div>
+
+            <ul class="ws-classrooms">
+                {% for classroom in teacher.classrooms %}
+                    <li class="ws-classroom" data-classroom-card>
+                        <h3>{{ classroom.label(teacher.withInstitution) }}</h3>
+                        <p>
+                            <span data-classroom-students>{{ classroom.studentCount }} öğrenci</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-classroom-homework>{{ classroom.activeHomeworkCount }} aktif ödev</span>
+                        </p>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <h3 id="ws-pending-heading">Değerlendirme bekleyenler</h3>
+            {% if teacher.pending is empty %}
+                <p class="muted">Değerlendirme bekleyen teslim yok.</p>
+            {% else %}
+                <ul class="workspace-list ws-pending" aria-labelledby="ws-pending-heading">
+                    {% for row in teacher.pending %}
+                        <li>
+                            <a href="{{ path('app_teacher_homework_submission_show', {id: row.submissionId}) }}">{{ row.studentDisplayName }} — {{ row.title }}</a>
+                            <span>{{ row.classroomName }}</span>
+                            <time>{{ row.submittedAtLocal }}</time>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <p class="ws-more"><a href="{{ path('app_teacher_homeworks') }}">Hepsini gör</a></p>
+        </section>
+    {% endif %}
+
+    {% if cards is not empty %}
+        <section class="admin-section" aria-labelledby="workspace-summary-heading">
+            <h2 id="workspace-summary-heading">Bugün</h2>
+            <div class="workspace-metrics workspace-metrics--home admin-metric-grid">
+                {% for card in cards %}
+                    {% if card.href %}
+                        <a class="workspace-metric admin-metric admin-metric--link" href="{{ card.href }}" data-metric="{{ card.key }}">
+                            <h3>{{ card.label }}</h3>
+                            <p class="workspace-metric__value">{{ card.value }}</p>
+                            <p class="workspace-metric__hint">{{ card.hint }}</p>
+                        </a>
+                    {% else %}
+                        <div class="workspace-metric admin-metric" data-metric="{{ card.key }}">
+                            <h3>{{ card.label }}</h3>
+                            <p class="workspace-metric__value">{{ card.value }}</p>
+                            <p class="workspace-metric__hint">{{ card.hint }}</p>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if home.actions is not empty and view in ['hepsi', 'uretim'] %}
         <section class="admin-section" aria-labelledby="workspace-actions-heading">
             <h2 id="workspace-actions-heading">Hızlı işlemler</h2>
             <div class="workspace-actions">
@@ -48,7 +119,55 @@
         </section>
     {% endif %}
 
-    {% if home.showContent %}
+    {% if home.showContent and home.flow is not empty and view in ['hepsi', 'uretim', 'inceleme'] %}
+        <section class="admin-section" aria-labelledby="workspace-flow-heading">
+            <h2 id="workspace-flow-heading">İçerik akışı</h2>
+            <div class="ws-flow{% if view == 'inceleme' %} ws-flow--single{% endif %}">
+                {% for column in home.flow %}
+                    {% if view != 'inceleme' or column.key == 'in_review' %}
+                        <section class="ws-flow__column" data-flow="{{ column.key }}"{% if column.key == 'in_review' and home.canReview %} id="review-queue"{% endif %} aria-labelledby="ws-flow-{{ column.key }}">
+                            <h3 id="ws-flow-{{ column.key }}">
+                                <a href="{{ column.href }}">{{ column.label }}</a>
+                                <span class="ws-count" data-flow-count>{{ column.count }}</span>
+                            </h3>
+                            <p class="workspace-metric__hint">{{ column.scopeHint }}</p>
+                            {% if column.items is empty %}
+                                <p class="muted">Kayıt yok.</p>
+                            {% else %}
+                                <ul class="workspace-list">
+                                    {% for item in column.items %}
+                                        {% include 'admin/_workspace_item.html.twig' with { item: item } only %}
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </section>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    {% if qna_rows is not null %}
+        <section class="admin-section" aria-labelledby="workspace-qna-heading" data-section="qna">
+            <h2 id="workspace-qna-heading">Yanıt bekleyen sorular</h2>
+            {% if qna_rows is empty %}
+                <p class="muted">Kapsamınızda yanıt bekleyen soru yok.</p>
+            {% else %}
+                <ul class="workspace-list">
+                    {% for row in qna_rows %}
+                        <li>
+                            <a href="{{ path('app_workspace_qna_show', {id: row.id}) }}">{{ row.excerpt }}</a>
+                            <span>{{ row.contextLabel }}</span>
+                            <time>{{ row.createdAtLocal }}</time>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+            <p class="ws-more"><a href="{{ path('app_workspace_qna_index') }}">Tüm soruları gör</a></p>
+        </section>
+    {% endif %}
+
+    {% if home.showContent and view in ['hepsi', 'uretim'] %}
         <section class="admin-section" aria-labelledby="workspace-recent-heading">
             <h2 id="workspace-recent-heading">Son güncellediğim içerikler</h2>
             {% if home.recent is empty %}
@@ -56,32 +175,7 @@
             {% else %}
                 <ul class="workspace-list">
                     {% for item in home.recent %}
-                        <li>
-                            <a href="{{ item.href }}">{{ item.title }}</a>
-                            <span>{{ item.kind }}</span>
-                            <span class="ws-badge">{{ item.status }}</span>
-                            <time>{{ item.updatedAt }}</time>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-        </section>
-    {% endif %}
-
-    {% if home.showContent %}
-        <section class="admin-section" {% if home.canReview %}id="review-queue"{% endif %} aria-labelledby="workspace-pending-heading">
-            <h2 id="workspace-pending-heading">İşlem bekleyenler</h2>
-            {% if home.pending is empty %}
-                {% include 'components/empty_state.html.twig' with { title: 'Bekleyen işlem yok', body: 'Şu anda işlem alabileceğiniz bir kayıt yok.' } %}
-            {% else %}
-                <ul class="workspace-list">
-                    {% for item in home.pending %}
-                        <li>
-                            <a href="{{ item.href }}">{{ item.title }}</a>
-                            <span>{{ item.kind }}</span>
-                            <span class="ws-badge">{{ item.status }}</span>
-                            <time>{{ item.updatedAt }}</time>
-                        </li>
+                        {% include 'admin/_workspace_item.html.twig' with { item: item } only %}
                     {% endfor %}
                 </ul>
             {% endif %}

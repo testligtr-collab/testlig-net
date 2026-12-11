@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Dto\HomeworkStudentListRow;
 use App\Entity\User;
+use App\Service\Homework\HomeworkStudentQuery;
 use App\Service\InstitutionWorkspaceQuery;
 use App\Service\StudentAssessmentPractice;
 use App\Service\StudentProfileManager;
+use App\Service\StudentTestHistoryQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -17,10 +20,14 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 #[IsGranted('ROLE_STUDENT')]
 final class StudentDashboardController extends AbstractController
 {
+    private const HOMEWORK_LIMIT = 5;
+
     public function __construct(
         private readonly StudentProfileManager $profiles,
         private readonly InstitutionWorkspaceQuery $institutions,
         private readonly StudentAssessmentPractice $practice,
+        private readonly HomeworkStudentQuery $homework,
+        private readonly StudentTestHistoryQuery $history,
     ) {
     }
 
@@ -37,10 +44,20 @@ final class StudentDashboardController extends AbstractController
             return $this->redirectToRoute('app_student_onboarding');
         }
 
+        $pendingHomework = array_values(array_filter(
+            $this->homework->listFor($user),
+            static fn (HomeworkStudentListRow $row): bool => !$row->outsideCurrentScope
+                && !$row->duePassed
+                && \in_array($row->statusKey, ['none', 'draft'], true),
+        ));
+
         return $this->render('student/dashboard.html.twig', [
             'user' => $user,
             'profile' => $profile,
             'continue_test' => $this->practice->continueCard($user, $profile->getGradeLevel()),
+            'pending_homework' => \array_slice($pendingHomework, 0, self::HOMEWORK_LIMIT),
+            'pending_homework_total' => \count($pendingHomework),
+            'last_result' => $this->history->latestCompletedFor($user),
             'quickLinks' => [
                 [
                     'label' => 'Dersler',

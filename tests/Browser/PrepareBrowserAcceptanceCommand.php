@@ -892,6 +892,14 @@ final class PrepareBrowserAcceptanceCommand extends Command
 
         $issued = $this->parentLinks->issue($student);
         $this->parentLinks->redeem($parent, $issued->displayCode, '127.0.0.1');
+        // Two verified children for the parent child selector; separate IP keeps the redeem limiter apart.
+        $parentMulti = $this->account('browser-parent-multi@example.test', 'Deneme', 'Ikiveli', UserRole::Parent);
+        foreach ([['browser-child-one@example.test', 'Birinci'], ['browser-child-two@example.test', 'Ikinci']] as [$childEmail, $childFirstName]) {
+            $child = $this->account($childEmail, $childFirstName, 'Cocuk', UserRole::Student);
+            $this->profiles->completeOnboarding($child, $this->profile(GradeLevel::Grade2));
+            $childCode = $this->parentLinks->issue($child);
+            $this->parentLinks->redeem($parentMulti, $childCode->displayCode, '127.0.0.2');
+        }
 
         $detailUser = $this->account(
             'browser-detail-'.str_repeat('a', 40).'@example.test',
@@ -1011,6 +1019,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
                 'otherStudent' => 'browser-other@example.test',
                 'parent' => 'browser-parent@example.test',
                 'parentUnlinked' => 'browser-parent-empty@example.test',
+                'parentMulti' => 'browser-parent-multi@example.test',
                 'owner' => 'browser-owner@example.test',
                 'homeworkEmptyTeacher' => 'browser-teacher-homework@example.test',
                 'evaluateTeacher' => 'browser-teacher-evaluate@example.test',
@@ -1087,6 +1096,8 @@ final class PrepareBrowserAcceptanceCommand extends Command
                 'testResultExpiredClosed' => $resultScreens['expiredClosed'],
                 'testResultStudent' => $resultScreens['student'],
                 'testReview' => '/yonetim/testler/'.$reviewAssessment->getId()->toRfc4122(),
+                'parentChildOne' => 'Birinci Cocuk',
+                'parentChildTwo' => 'Ikinci Cocuk',
                 'foreignTitle' => 'Gizli admin taslagi',
                 'endedClassroom' => 'Eski Sinif',
                 'userDetail' => '/yonetim/kullanicilar/'.$detailUser->getId()->toRfc4122(),

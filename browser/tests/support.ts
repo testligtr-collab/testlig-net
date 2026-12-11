@@ -9,6 +9,21 @@ export const VIEWPORTS = [
   { name: '1280', width: 1280, height: 900 },
 ] as const;
 
+/**
+ * Fake / broken home-page copy. Unicode-aware so Turkish words like "alınan"
+ * are not treated as the token "NaN" (JS \\b is ASCII-only).
+ * NaN / undefined / null are case-sensitive; phrase matches use /iu separately.
+ */
+const HOME_PLACEHOLDER_TOKEN = /(?<![\p{L}\p{N}_])(NaN|undefined|null)(?![\p{L}\p{N}_])/u;
+const HOME_PLACEHOLDER_PHRASE = /lorem ipsum|örnek veri|%--/iu;
+
+export function matchesHomePlaceholder(text: string): boolean {
+  HOME_PLACEHOLDER_TOKEN.lastIndex = 0;
+  HOME_PLACEHOLDER_PHRASE.lastIndex = 0;
+
+  return HOME_PLACEHOLDER_TOKEN.test(text) || HOME_PLACEHOLDER_PHRASE.test(text);
+}
+
 type Manifest = {
   password: string;
   users: Record<string, string>;
@@ -40,6 +55,8 @@ type Manifest = {
     testResultStudent: string;
     foreignTitle: string;
     endedClassroom: string;
+    parentChildOne: string;
+    parentChildTwo: string;
     userDetail: string;
     teachers: string;
     teacher: string;

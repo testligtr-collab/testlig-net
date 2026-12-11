@@ -304,6 +304,166 @@ body.is-workspace[data-panel-role="workspace"] {
     }
 }
 
+/* Workspace home: view tabs, teacher block, content flow. */
+.is-workspace .btn--create,
+.is-workspace a.btn--create {
+    background: var(--pnl-create, #F26B3A);
+    border-color: var(--pnl-create, #F26B3A);
+    color: #fff;
+}
+
+.is-workspace .btn--create:hover,
+.is-workspace .btn--create:focus-visible {
+    background: var(--pnl-create-hover, #D9541F);
+    border-color: var(--pnl-create-hover, #D9541F);
+    color: #fff;
+}
+
+.is-workspace .ws-tabs ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.is-workspace .ws-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--pnl-line, #d4dde8);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--pnl-ink, #1a2b3c);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.is-workspace .ws-tab[aria-current="page"] {
+    background: var(--pnl-accent-soft, #fff4dc);
+    border-color: var(--pnl-accent-ink, #7a4b00);
+    color: var(--pnl-accent-ink, #7a4b00);
+}
+
+.is-workspace .ws-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.is-workspace .ws-section-head h2 {
+    margin: 0;
+}
+
+.is-workspace .ws-classrooms {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.is-workspace .ws-classroom,
+.is-workspace .ws-flow__column {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--pnl-line, #d4dde8);
+    border-radius: var(--pnl-radius-card, 16px);
+    background: #fff;
+}
+
+.is-workspace .ws-classroom h3,
+.is-workspace .ws-flow__column h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.is-workspace .ws-classroom p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.35rem 0 0;
+    color: var(--tl-ink-muted);
+}
+
+.is-workspace .ws-flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.is-workspace .ws-flow__column h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.is-workspace .ws-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.75rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--pnl-bg, #eef3f8);
+    font-weight: 700;
+}
+
+.is-workspace .ws-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--pnl-bg, #eef3f8);
+    font-size: 0.8125rem;
+}
+
+.is-workspace .ws-badge--late {
+    background: var(--pnl-danger-soft, #FDECEC);
+    color: var(--pnl-danger, #9B1C1C);
+    font-weight: 700;
+}
+
+.is-workspace .workspace-list li > a {
+    overflow-wrap: anywhere;
+}
+
+.is-workspace .ws-more {
+    margin: 0.75rem 0 0;
+}
+
+.is-workspace .ws-more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+@media (min-width: 768px) {
+    .is-workspace .ws-classrooms {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .is-workspace .ws-flow:not(.ws-flow--single) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .is-workspace .ws-classrooms {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 /* ---------------------------------------------------------------------------
    Teacher draft homework (X01 first slice). Light ground, white cards, thin
    borders, turquoise primary action. Testlig brand header/menu stay untouched.

@@ -15,7 +15,7 @@
     </header>
 
     <section class="student-section" aria-labelledby="continue-heading">
-        <h2 id="continue-heading">Öğrenmeye devam et</h2>
+        <h2 id="continue-heading">Kaldığın yerden devam et</h2>
         {% if continue_test %}
             <a class="student-catalog-card" href="{{ path('app_student_test_solve', {code: continue_test.code}) }}">
                 <span class="student-catalog-card__title">{{ continue_test.title }}</span>
@@ -34,6 +34,42 @@
             </div>
         {% endif %}
     </section>
+
+    {% if pending_homework is not empty %}
+        <section class="student-section" aria-labelledby="homework-heading" data-section="pending-homework">
+            <h2 id="homework-heading">Bekleyen ödevlerin</h2>
+            <ul class="pnl-list">
+                {% for row in pending_homework %}
+                    {% include 'panel/_list_row.html.twig' with {
+                        title: row.title,
+                        href: path('app_student_homework_show', {id: row.assignmentId}),
+                        meta: row.classroomName ~ ' · Son teslim ' ~ row.dueAtLocal,
+                        badge: {state: row.statusKey == 'draft' ? 'draft' : 'neutral', label: row.statusLabel},
+                    } only %}
+                {% endfor %}
+            </ul>
+            <p class="pnl-section-more">
+                <a href="{{ path('app_student_homeworks') }}">Tüm ödevlerim{% if pending_homework_total > pending_homework|length %} ({{ pending_homework_total }}){% endif %}</a>
+            </p>
+        </section>
+    {% endif %}
+
+    {% if last_result %}
+        <section class="student-section" aria-labelledby="last-result-heading" data-section="last-result">
+            <h2 id="last-result-heading">Son test sonucun</h2>
+            <article class="student-catalog-card">
+                <span class="student-catalog-card__title">{{ last_result.title }}</span>
+                <span class="student-catalog-card__meta muted">{{ last_result.subject }}{% if last_result.institutionName %} · {{ last_result.institutionName }}{% endif %}{% if last_result.completedAt %} · {{ last_result.completedAt }}{% endif %}</span>
+                {% if last_result.correct is not null %}
+                    <span class="student-catalog-card__meta">Doğru {{ last_result.correct }} · Yanlış {{ last_result.incorrect }} · Boş {{ last_result.unanswered }}</span>
+                    <span class="student-catalog-card__meta">{{ last_result.earned }} / {{ last_result.total }} · {{ last_result.percentage }}</span>
+                    <a href="{{ path('app_student_test_result', {code: last_result.code}) }}">Sonucu görüntüle</a>
+                {% else %}
+                    <span class="student-test-state">{{ last_result.stateLabel }}</span>
+                {% endif %}
+            </article>
+        </section>
+    {% endif %}
 
     <section class="student-section" aria-labelledby="quick-heading">
         <h2 id="quick-heading">Hızlı erişim</h2>

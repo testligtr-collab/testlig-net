@@ -150,6 +150,62 @@ final class ParentPanelControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testChildSelectorSwitchesBetweenOwnVerifiedChildrenOnly(): void
+    {
+        foreach ([
+            ['pick-ada@example.com', 'Ada', 'Yılmaz', GradeLevel::Grade5],
+            ['pick-bora@example.com', 'Bora', 'Kaya', GradeLevel::Grade6],
+            ['pick-cem@example.com', 'Cem', 'Usta', GradeLevel::Grade4],
+        ] as [$email, $first, $last, $grade]) {
+            $student = $this->createActive($email, UserRole::Student, $first, $last);
+            $this->completeOnboarding($student, $grade);
+        }
+        $this->createActive('pick-parent@example.com', UserRole::Parent, 'Murat', 'Demir');
+        $this->createActive('pick-other@example.com', UserRole::Parent, 'Selin', 'Ak');
+        $this->link('pick-ada@example.com', 'pick-parent@example.com', '203.0.113.81');
+        $this->link('pick-bora@example.com', 'pick-parent@example.com', '203.0.113.81');
+        $this->link('pick-cem@example.com', 'pick-other@example.com', '203.0.113.81');
+        $own = $this->childReferences('pick-parent@example.com');
+        $foreign = $this->childReferences('pick-other@example.com');
+        $names = array_keys($own);
+        sort($names);
+        self::assertSame(['Ada Yılmaz', 'Bora Kaya'], $names);
+        self::assertSame(['Cem Usta'], array_keys($foreign));
+
+        $client = static::createClient();
+        $this->login($client, 'pick-parent@example.com');
+        $crawler = $client->request('GET', '/veli');
+        self::assertResponseIsSuccessful();
+        $pills = $crawler->filter('nav[aria-label="Çocuk seçimi"] a');
+        self::assertCount(2, $pills);
+        self::assertCount(1, $crawler->filter('nav[aria-label="Çocuk seçimi"] a[aria-current="page"]'));
+        $current = trim($crawler->filter('nav[aria-label="Çocuk seçimi"] a[aria-current="page"]')->text());
+        self::assertSame($current, trim($crawler->filter('[data-child-card] h2')->text()));
+        self::assertCount(1, $crawler->filter('[data-child-card]'), 'only the selected child is expanded');
+
+        $crawler = $client->request('GET', '/veli?cocuk='.$own['Bora Kaya']);
+        self::assertResponseIsSuccessful();
+        self::assertSame('Bora Kaya', trim($crawler->filter('nav[aria-label="Çocuk seçimi"] a[aria-current="page"]')->text()));
+        self::assertSame('Bora Kaya', trim($crawler->filter('[data-child-card] h2')->text()));
+        self::assertSame('/veli?cocuk='.$own['Ada Yılmaz'], $crawler->filter('nav[aria-label="Çocuk seçimi"] a:not([aria-current])')->attr('href'));
+        self::assertStringNotContainsString('Cem Usta', (string) $client->getResponse()->getContent());
+
+        foreach ([$foreign['Cem Usta'], strtoupper($own['Ada Yılmaz']), 'abc', ''] as $reference) {
+            $client->request('GET', '/veli?cocuk='.$reference);
+            self::assertResponseStatusCodeSame(404, 'foreign or malformed child reference');
+        }
+
+        $this->endLink('pick-bora@example.com', 'pick-parent@example.com');
+        $client = static::createClient();
+        $this->login($client, 'pick-parent@example.com');
+        $client->request('GET', '/veli?cocuk='.$own['Bora Kaya']);
+        self::assertResponseStatusCodeSame(404, 'an ended link is no longer selectable');
+        $crawler = $client->request('GET', '/veli');
+        self::assertResponseIsSuccessful();
+        self::assertCount(0, $crawler->filter('nav[aria-label="Çocuk seçimi"]'), 'one child needs no selector');
+        self::assertSame('Ada Yılmaz', trim($crawler->filter('[data-child-card] h2')->text()));
+    }
+
     public function testStudentCodeIsShownOnceAndOnlyOwnLinkCanBeRemoved(): void
     {
         $owner = $this->createActive('owner-student@example.com', UserRole::Student, 'Ada', 'Yılmaz');
@@ -243,7 +299,7 @@ final class ParentPanelControllerTest extends WebTestCase
         self::assertStringNotContainsString('%80', $progress);
     }
 
-    private function link(string $studentEmail, string $parentEmail): void
+    private function link(string $studentEmail, string $parentEmail, string $ip = '203.0.113.80'): void
     {
         self::ensureKernelShutdown();
         self::bootKernel();
@@ -256,7 +312,7 @@ final class ParentPanelControllerTest extends WebTestCase
         self::assertInstanceOf(User::class, $student);
         self::assertInstanceOf(User::class, $parent);
         $issued = $manager->issue($student);
-        $manager->redeem($parent, $issued->displayCode, '203.0.113.80');
+        $manager->redeem($parent, $issued->displayCode, $ip);
         self::ensureKernelShutdown();
     }
 
@@ -314,6 +370,28 @@ final class ParentPanelControllerTest extends WebTestCase
             }
         }
         self::fail('Missing child reference.');
+    }
+
+    /**
+     * @return array<string, string> child display name => opaque parent panel reference
+     */
+    private function childReferences(string $parentEmail): array
+    {
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $users = static::getContainer()->get(UserRepository::class);
+        $query = static::getContainer()->get(ParentLinkQuery::class);
+        self::assertInstanceOf(UserRepository::class, $users);
+        self::assertInstanceOf(ParentLinkQuery::class, $query);
+        $parent = $users->findOneBy(['email' => $parentEmail]);
+        self::assertInstanceOf(User::class, $parent);
+        $references = [];
+        foreach ($query->childrenForParent($parent) as $child) {
+            $references[$child->displayName] = $child->reference;
+        }
+        self::ensureKernelShutdown();
+
+        return $references;
     }
 
     private function login(KernelBrowser $client, string $email): void
