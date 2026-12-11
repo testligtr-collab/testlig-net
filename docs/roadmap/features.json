@@ -1593,7 +1593,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/220",
         "https://github.com/testligtr-collab/testlig-net/pull/261",
         "https://github.com/testligtr-collab/testlig-net/pull/262",
-        "https://github.com/testligtr-collab/testlig-net/pull/265"
+        "https://github.com/testligtr-collab/testlig-net/pull/265",
+        "https://github.com/testligtr-collab/testlig-net/pull/268"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null
