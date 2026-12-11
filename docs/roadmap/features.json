@@ -764,7 +764,8 @@
         "M15-commerce-core"
       ],
       "evidence": [
-        "PaymentProviderAdapterInterface sağlayıcı sözleşmesidir; gerçek checkout ve paket satış ekranı doğrulanmadı."
+        "PaymentProviderAdapterInterface sağlayıcı sözleşmesidir; gerçek checkout ve paket satış ekranı doğrulanmadı.",
+        "2026-12-11 kod (Görev 32, feature/m15-admin-commerce): Admin+SA salt okunur ticaret ekranları eklendi — Paketler, Teklifler, Siparişler, Abonelikler, Lisanslar (liste+detay+filtre). ADMIN_COMMERCE_VIEW; yazma yok; migration/entity yok. Ödeme ops SA-only kaldı. Checkout/provider adapter bu dilimde yok. Status partial kalır. CI/production kabulü ayrı kanıt ister."
       ],
       "pr_links": [],
       "acceptance": "Paket seçimi, gerçek checkout, webhook ve hak tanımlama zinciri doğrulanmalı. Partial mevcut ödeme altyapısını ifade eder.",
@@ -1526,7 +1527,8 @@
         "2026-12-10: PR #262 Browser acceptance düzeltmeleri: admin font yığını somut (Inter/Space Grotesk, circular var kaldırıldı); Yeni haber erişilebilir adı; testler Denetim kayıtları / Gelen sorular / nav-group-insights / Blog hp-text-link. Production kabulü değildir.",
         "2026-12-10 kod (Görev 19, feature/x10-panels-refresh): Inter/Space Grotesk font-face ve ortak renk/radius/gölge değerleri assets/styles/tokens.css dosyasına taşındı; admin.css --adm-* değerlerini --pnl-* üzerinden eşler, admin görünümü ve AdminNavBuilder etiketleri değişmedi. Öğrenci, veli, öğretmen ve kurum layoutları templates/panel/_shell.html.twig kabuğuna alındı (PanelNavBuilder + panel_nav(); <768 alt sekme + Daha fazla çekmecesi, 768–1199 80px ikon rayı, ≥1200 248px kenar menüsü). Rota, yetki, CSRF ve veri değişmedi. Kanıt kodu: PanelNavBuilderTest, browser/tests/panels-responsive.spec.ts; CI, ekran görüntüsü ve production kabulü ayrı kanıt ister. X10 partial kalır.",
         "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
-        "2026-12-11 kod (Görev 30, feature/x10-admin-visual-v2): Yönetim sol menüsü koyu #0E1630; grup ton noktaları; aktif öğe dolu #3550E6; birincil butonlar teal yerine mavi; Genel Bakış'ta Bekleyen işler (gerçek sayımlar) + Entegrasyonlar şeridi (roadmap-dürüst); Geliştiriliyor içerik listesi kompakt Yol haritası linkine indi; kullanıcı kartında Hesabım·Çıkış CSRF. Öğretmen çalışma alanı açık menüde kaldı. Rota/yetki/CSRF değişmedi. X10 partial kalır. CI/ekran/production kabulü ayrı kanıt ister."
+        "2026-12-11 kod (Görev 30, feature/x10-admin-visual-v2): Yönetim sol menüsü koyu #0E1630; grup ton noktaları; aktif öğe dolu #3550E6; birincil butonlar teal yerine mavi; Genel Bakış'ta Bekleyen işler (gerçek sayımlar) + Entegrasyonlar şeridi (roadmap-dürüst); Geliştiriliyor içerik listesi kompakt Yol haritası linkine indi; kullanıcı kartında Hesabım·Çıkış CSRF. Öğretmen çalışma alanı açık menüde kaldı. Rota/yetki/CSRF değişmedi. X10 partial kalır. CI/ekran/production kabulü ayrı kanıt ister.",
+        "2026-12-11 kod (Görev 32, feature/m15-admin-commerce): Ödemeler menü grubuna Paketler, Teklifler, Siparişler, Abonelikler, Lisanslar eklendi (Admin+SA); planlı paketler/siparisler katalog girdileri kaldırıldı; kuponlar planlı kaldı. Ödemeler/Webhook/Uzlaştırma SA-only sırası korundu. X10 partial kalır. CI/production kabulü ayrı kanıt ister."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
