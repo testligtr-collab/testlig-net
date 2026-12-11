@@ -71,21 +71,32 @@ final class AdminCommerceCatalogQuery
             ->setFirstResult(AdminPagination::offset($page, $pageSize))->setMaxResults($pageSize)
             ->getQuery()->getResult();
 
+        $packageIds = array_map(static fn (AccessPackage $p): Uuid => $p->getId(), $rows);
+        $activeByPackage = $this->activeVersionsByPackageIds($packageIds);
+        $versionIds = [];
+        foreach ($activeByPackage as $version) {
+            $versionIds[] = $version->getId();
+        }
+        $catalogCounts = $this->grantCountsByVersionIds(AccessPackageCatalogGrant::class, $versionIds);
+        $assessmentCounts = $this->grantCountsByVersionIds(AccessPackageAssessmentGrant::class, $versionIds);
+        $contentCounts = $this->grantCountsByVersionIds(AccessPackageLearningContentGrant::class, $versionIds);
+
         /** @var list<array<string, mixed>> $items */
         $items = [];
         foreach ($rows as $package) {
-            $activeVersion = $this->activeVersionFor($package);
-            $versionId = $activeVersion?->getId();
+            $packageKey = $package->getId()->toRfc4122();
+            $activeVersion = $activeByPackage[$packageKey] ?? null;
+            $versionKey = $activeVersion?->getId()->toRfc4122();
             $items[] = [
-                'id' => $package->getId()->toRfc4122(),
+                'id' => $packageKey,
                 'code' => $package->getCode(),
                 'name' => $package->getName(),
                 'target_type' => $package->getTargetType()->value,
                 'status' => $package->getStatus()->value,
                 'active_version_number' => $activeVersion?->getVersionNumber(),
-                'catalog_grant_count' => null === $versionId ? 0 : $this->countGrants(AccessPackageCatalogGrant::class, $versionId),
-                'assessment_grant_count' => null === $versionId ? 0 : $this->countGrants(AccessPackageAssessmentGrant::class, $versionId),
-                'content_grant_count' => null === $versionId ? 0 : $this->countGrants(AccessPackageLearningContentGrant::class, $versionId),
+                'catalog_grant_count' => null === $versionKey ? 0 : ($catalogCounts[$versionKey] ?? 0),
+                'assessment_grant_count' => null === $versionKey ? 0 : ($assessmentCounts[$versionKey] ?? 0),
+                'content_grant_count' => null === $versionKey ? 0 : ($contentCounts[$versionKey] ?? 0),
             ];
         }
 
@@ -109,15 +120,21 @@ final class AdminCommerceCatalogQuery
             ->andWhere('v.package = :package')->setParameter('package', $package)
             ->orderBy('v.versionNumber', 'DESC')->getQuery()->getResult();
 
+        $versionIds = array_map(static fn (AccessPackageVersion $v): Uuid => $v->getId(), $versions);
+        $catalogCounts = $this->grantCountsByVersionIds(AccessPackageCatalogGrant::class, $versionIds);
+        $assessmentCounts = $this->grantCountsByVersionIds(AccessPackageAssessmentGrant::class, $versionIds);
+        $contentCounts = $this->grantCountsByVersionIds(AccessPackageLearningContentGrant::class, $versionIds);
+
         $versionRows = [];
         foreach ($versions as $version) {
+            $versionKey = $version->getId()->toRfc4122();
             $versionRows[] = [
-                'id' => $version->getId()->toRfc4122(),
+                'id' => $versionKey,
                 'version_number' => $version->getVersionNumber(),
                 'status' => $version->getStatus()->value,
-                'catalog_grant_count' => $this->countGrants(AccessPackageCatalogGrant::class, $version->getId()),
-                'assessment_grant_count' => $this->countGrants(AccessPackageAssessmentGrant::class, $version->getId()),
-                'content_grant_count' => $this->countGrants(AccessPackageLearningContentGrant::class, $version->getId()),
+                'catalog_grant_count' => $catalogCounts[$versionKey] ?? 0,
+                'assessment_grant_count' => $assessmentCounts[$versionKey] ?? 0,
+                'content_grant_count' => $contentCounts[$versionKey] ?? 0,
             ];
         }
 
@@ -510,9 +527,14 @@ final class AdminCommerceCatalogQuery
             ->setFirstResult(AdminPagination::offset($page, $pageSize))->setMaxResults($pageSize)
             ->getQuery()->getResult();
 
+        $seatCounts = $this->activeSeatCountsByLicenseIds(array_map(
+            static fn (AccessLicense $license): Uuid => $license->getId(),
+            $rows,
+        ));
+
         $items = [];
         foreach ($rows as $license) {
-            $items[] = $this->licenseRow($license);
+            $items[] = $this->licenseRow($license, $seatCounts[$license->getId()->toRfc4122()] ?? null);
         }
 
         return new AdminPagedResult($items, $page, $pageSize, $total);
@@ -534,7 +556,8 @@ final class AdminCommerceCatalogQuery
         if (!$license instanceof AccessLicense) {
             throw CommerceException::notFound();
         }
-        $row = $this->licenseRow($license);
+        $seatCounts = $this->activeSeatCountsByLicenseIds([$license->getId()]);
+        $row = $this->licenseRow($license, $seatCounts[$license->getId()->toRfc4122()] ?? null);
         /** @var list<InstitutionLicenseSeat> $seats */
         $seats = $this->em->createQueryBuilder()
             ->select('seat', 'su')
@@ -555,27 +578,118 @@ final class AdminCommerceCatalogQuery
         return $row;
     }
 
-    private function activeVersionFor(AccessPackage $package): ?AccessPackageVersion
+    /**
+     * @param list<Uuid> $packageIds
+     *
+     * @return array<string, AccessPackageVersion> keyed by package RFC4122 id
+     */
+    private function activeVersionsByPackageIds(array $packageIds): array
     {
-        /** @var AccessPackageVersion|null $version */
-        $version = $this->em->createQueryBuilder()
-            ->select('v')->from(AccessPackageVersion::class, 'v')
-            ->andWhere('v.package = :package')->setParameter('package', $package)
-            ->andWhere('v.status = :active')->setParameter('active', AccessPackageVersionStatus::Active)
-            ->setMaxResults(1)->getQuery()->getOneOrNullResult();
+        if ([] === $packageIds) {
+            return [];
+        }
 
-        return $version;
+        $qb = $this->em->createQueryBuilder()
+            ->select('v', 'p')
+            ->from(AccessPackageVersion::class, 'v')
+            ->innerJoin('v.package', 'p')
+            ->andWhere('v.status = :active')
+            ->setParameter('active', AccessPackageVersionStatus::Active);
+        $match = $qb->expr()->orX();
+        foreach ($packageIds as $index => $id) {
+            $parameter = 'package'.$index;
+            $match->add('p.id = :'.$parameter);
+            $qb->setParameter($parameter, $id, 'uuid');
+        }
+        /** @var list<AccessPackageVersion> $versions */
+        $versions = $qb->andWhere($match)->getQuery()->getResult();
+
+        $map = [];
+        foreach ($versions as $version) {
+            $map[$version->getPackage()->getId()->toRfc4122()] = $version;
+        }
+
+        return $map;
     }
 
     /**
      * @param class-string $class
+     * @param list<Uuid>   $versionIds
+     *
+     * @return array<string, int> keyed by version RFC4122 id
      */
-    private function countGrants(string $class, Uuid $versionId): int
+    private function grantCountsByVersionIds(string $class, array $versionIds): array
     {
-        return (int) $this->em->createQueryBuilder()
-            ->select('COUNT(g.id)')->from($class, 'g')
-            ->andWhere('IDENTITY(g.version) = :versionId')->setParameter('versionId', $versionId, 'uuid')
-            ->getQuery()->getSingleScalarResult();
+        if ([] === $versionIds) {
+            return [];
+        }
+
+        $qb = $this->em->createQueryBuilder()
+            ->select('IDENTITY(g.version) AS versionId, COUNT(g.id) AS cnt')
+            ->from($class, 'g')
+            ->groupBy('g.version');
+        $match = $qb->expr()->orX();
+        foreach ($versionIds as $index => $id) {
+            $parameter = 'version'.$index;
+            $match->add('IDENTITY(g.version) = :'.$parameter);
+            $qb->setParameter($parameter, $id, 'uuid');
+        }
+        /** @var list<array{versionId: Uuid|string, cnt: string|int}> $rows */
+        $rows = $qb->andWhere($match)->getQuery()->getArrayResult();
+
+        return $this->countMapFromRows($rows, 'versionId');
+    }
+
+    /**
+     * @param list<Uuid> $licenseIds
+     *
+     * @return array<string, int> keyed by license RFC4122 id
+     */
+    private function activeSeatCountsByLicenseIds(array $licenseIds): array
+    {
+        if ([] === $licenseIds) {
+            return [];
+        }
+
+        $qb = $this->em->createQueryBuilder()
+            ->select('IDENTITY(seat.license) AS licenseId, COUNT(seat.id) AS cnt')
+            ->from(InstitutionLicenseSeat::class, 'seat')
+            ->andWhere('seat.status = :active')
+            ->setParameter('active', InstitutionLicenseSeatStatus::Active)
+            ->groupBy('seat.license');
+        $match = $qb->expr()->orX();
+        foreach ($licenseIds as $index => $id) {
+            $parameter = 'license'.$index;
+            $match->add('IDENTITY(seat.license) = :'.$parameter);
+            $qb->setParameter($parameter, $id, 'uuid');
+        }
+        /** @var list<array{licenseId: Uuid|string, cnt: string|int}> $rows */
+        $rows = $qb->andWhere($match)->getQuery()->getArrayResult();
+
+        return $this->countMapFromRows($rows, 'licenseId');
+    }
+
+    /**
+     * @param list<array<string, mixed>> $rows
+     *
+     * @return array<string, int>
+     */
+    private function countMapFromRows(array $rows, string $idKey): array
+    {
+        $map = [];
+        foreach ($rows as $row) {
+            $id = $row[$idKey] ?? null;
+            if ($id instanceof Uuid) {
+                $key = $id->toRfc4122();
+            } elseif (\is_string($id) && Uuid::isValid($id)) {
+                $key = $id;
+            } else {
+                continue;
+            }
+            $map[$key] = (int) ($row['cnt'] ?? 0);
+        }
+
+        return $map;
     }
 
     /**
@@ -636,7 +750,7 @@ final class AdminCommerceCatalogQuery
     /**
      * @return array<string, mixed>
      */
-    private function licenseRow(AccessLicense $license): array
+    private function licenseRow(AccessLicense $license, ?int $activeSeats = null): array
     {
         $user = $license->getUser();
         $institution = $license->getInstitution();
@@ -649,13 +763,10 @@ final class AdminCommerceCatalogQuery
         }
 
         $seatLimit = $license->getSeatLimit();
-        $activeSeats = null;
-        if (null !== $institution && null !== $seatLimit) {
-            $activeSeats = (int) $this->em->createQueryBuilder()
-                ->select('COUNT(seat.id)')->from(InstitutionLicenseSeat::class, 'seat')
-                ->andWhere('seat.license = :license')->setParameter('license', $license)
-                ->andWhere('seat.status = :active')->setParameter('active', InstitutionLicenseSeatStatus::Active)
-                ->getQuery()->getSingleScalarResult();
+        if (null === $institution || null === $seatLimit) {
+            $activeSeats = null;
+        } elseif (null === $activeSeats) {
+            $activeSeats = 0;
         }
 
         return [

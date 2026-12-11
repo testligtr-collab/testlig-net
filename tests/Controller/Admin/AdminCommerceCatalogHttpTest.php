@@ -10,12 +10,15 @@ use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Repository\UserRepository;
 use App\Service\AccessPackageManager;
+use App\Service\Admin\AdminCommerceCatalogQuery;
 use App\Service\CommerceOrderManager;
 use App\Service\UserFactory;
 use App\Tests\Support\AccessEntitlementDbCleanup;
 use App\Tests\Support\CommerceDbCleanup;
 use App\Tests\Support\CommerceScenario;
+use Doctrine\DBAL\Logging\Middleware as LoggingMiddleware;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\AbstractLogger;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\Clock;
@@ -219,6 +222,80 @@ final class AdminCommerceCatalogHttpTest extends WebTestCase
         $client->request('GET', '/yonetim/paketler/'.$package->getId()->toRfc4122());
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Commerce Draft Paket');
+    }
+
+    public function testPackageAndOfferListQueriesStayBoundedWithThirtyRows(): void
+    {
+        Clock::set(new MockClock('2026-09-13 12:00:00'));
+        self::bootKernel();
+        $this->purgeCommerceRows();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $scenario = new CommerceScenario(static::getContainer(), $em);
+        $sa = $scenario->superAdmin('cmr_bound_sa_'.bin2hex(random_bytes(3)).'@example.com');
+        $packages = $scenario->service(AccessPackageManager::class);
+        $shared = $scenario->activeVersion($sa, 'bndshare'.bin2hex(random_bytes(2)));
+        for ($i = 0; $i < 30; ++$i) {
+            $scenario->activeOffer($sa, $shared, \sprintf('bnd_offer_%02d_%s', $i, bin2hex(random_bytes(1))), 1000 + $i, 0);
+            $packages->create(
+                $sa,
+                \sprintf('bnd_pkg_%02d_%s', $i, bin2hex(random_bytes(1))),
+                \sprintf('Bound Paket %02d', $i),
+                null,
+                AccessPackageTargetType::Individual,
+                30,
+                null,
+                'create_bound_draft',
+            );
+        }
+
+        $counter = new class extends AbstractLogger {
+            public int $count = 0;
+
+            public function log($level, \Stringable|string $message, array $context = []): void
+            {
+                ++$this->count;
+            }
+        };
+        $connection = $em->getConnection();
+        $configuration = $connection->getConfiguration();
+        $configuration->setMiddlewares(array_merge(
+            [new LoggingMiddleware($counter)],
+            $configuration->getMiddlewares(),
+        ));
+        $connection->close();
+
+        /** @var AdminCommerceCatalogQuery $query */
+        $query = static::getContainer()->get(AdminCommerceCatalogQuery::class);
+        $actorId = $sa->getId();
+
+        $before = $counter->count;
+        $packagePage = $query->listPackages($actorId, ['page' => 1, 'page_size' => 100]);
+        $packageQueries = $counter->count - $before;
+        self::assertGreaterThanOrEqual(30, $packagePage->totalCount);
+        self::assertLessThanOrEqual(10, $packageQueries, \sprintf('listPackages used %d queries', $packageQueries));
+
+        $before = $counter->count;
+        $offerPage = $query->listOffers($actorId, ['page' => 1, 'page_size' => 100]);
+        $offerQueries = $counter->count - $before;
+        self::assertGreaterThanOrEqual(30, $offerPage->totalCount);
+        self::assertLessThanOrEqual(10, $offerQueries, \sprintf('listOffers used %d queries', $offerQueries));
+
+        // Growth check: one more package must not raise listPackages query count.
+        $packages->create(
+            $sa,
+            'bnd_extra_'.bin2hex(random_bytes(2)),
+            'Extra Bound',
+            null,
+            AccessPackageTargetType::Individual,
+            30,
+            null,
+            'create_bound_extra',
+        );
+        $before = $counter->count;
+        $query->listPackages($actorId, ['page' => 1, 'page_size' => 100]);
+        $afterExtra = $counter->count - $before;
+        self::assertSame($packageQueries, $afterExtra);
     }
 
     private function purgeCommerceRows(): void
