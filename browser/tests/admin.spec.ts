@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, installVideoAbort, login, manifest, shot, VIEWPORTS, watch } from './support';
+import { assertClean, assertLayout, expectAdminPanelRole, installVideoAbort, login, manifest, openAdminNavGroup, shot, VIEWPORTS, watch } from './support';
 
 const NEWS_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -20,19 +20,19 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   const dashboard = await adminPage.goto('/yonetim');
   expect(dashboard?.headers()['cache-control'] ?? '').toContain('no-store');
   expect(dashboard?.headers()['x-robots-tag'] ?? '').toContain('noindex');
-  await expect(adminPage.locator('.panel-role')).toHaveText('Yönetici');
+  await expectAdminPanelRole(adminPage, 'Yönetici');
   await expect(adminPage.locator('#panel-sidebar').getByRole('link', { name: 'Genel bakış', exact: true })).toBeVisible();
-  await openAdminGroup(adminPage, 'system');
+  await openAdminNavGroup(adminPage, 'system');
   await expect(adminPage.locator('#nav-group-system').getByRole('link', { name: 'Sistem durumu', exact: true })).toBeVisible();
-  await openAdminGroup(adminPage, 'people');
+  await openAdminNavGroup(adminPage, 'people');
   await expect(adminPage.locator('#nav-group-people').getByRole('link', { name: 'Kullanıcılar', exact: true })).toBeVisible();
-  await openAdminGroup(adminPage, 'campus');
+  await openAdminNavGroup(adminPage, 'campus');
   await expect(adminPage.locator('#nav-group-campus').getByRole('link', { name: 'Kurumlar', exact: true })).toBeVisible();
-  await openAdminGroup(adminPage, 'learning');
+  await openAdminNavGroup(adminPage, 'learning');
   for (const label of ['Müfredat Yönetimi', 'Öğrenme içerikleri', 'Soru havuzu', 'Test ve sınavlar']) {
     await expect(adminPage.locator('#nav-group-learning').getByRole('link', { name: label, exact: true })).toBeVisible();
   }
-  await openAdminGroup(adminPage, 'site');
+  await openAdminNavGroup(adminPage, 'site');
   for (const label of ['Haberler', 'Blog']) {
     await expect(adminPage.locator('#nav-group-site').getByRole('link', { name: label, exact: true })).toBeVisible();
   }
@@ -272,7 +272,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await watch(saPage);
   await login(saPage, data.users.superadmin);
   await saPage.goto('/yonetim');
-  await expect(saPage.locator('.panel-role')).toHaveText('Süper Yönetici');
+  await expectAdminPanelRole(saPage, 'Süper Yönetici');
   await saPage.setViewportSize({ width: 1440, height: 900 });
   await saPage.goto(data.paths.teacherApplications);
   await saPage.locator('#teacher-app-filter-q').fill('teacher-app-missing-zzzz');
@@ -535,15 +535,15 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     await expect(node).toBeVisible();
   }
   await expect(saPage.locator('#panel-sidebar')).not.toContainText('Geliştiriliyor');
-  await openAdminGroup(saPage, 'system');
+  await openAdminNavGroup(saPage, 'system');
   for (const label of ['Sistem durumu', 'Denetim kayıtları']) {
     await expect(saPage.locator('#nav-group-system').getByText(label, { exact: true })).toBeVisible();
   }
-  await openAdminGroup(saPage, 'people');
+  await openAdminNavGroup(saPage, 'people');
   await expect(saPage.locator('#nav-group-people').getByText('Kullanıcılar', { exact: true })).toBeVisible();
-  await openAdminGroup(saPage, 'campus');
+  await openAdminNavGroup(saPage, 'campus');
   await expect(saPage.locator('#nav-group-campus').getByText('Şubeler', { exact: true })).toBeVisible();
-  await openAdminGroup(saPage, 'finance');
+  await openAdminNavGroup(saPage, 'finance');
   for (const label of ['Webhook kuyruğu', 'Uzlaştırma']) {
     await expect(saPage.locator('#nav-group-finance').getByText(label, { exact: true })).toBeVisible();
   }
@@ -780,10 +780,7 @@ test('superadmin media inventory page', async ({ browser }, info) => {
   await watch(page);
   await login(page, data.users.superadmin);
 
-  const mediaNav = page.locator('#nav-group-media');
-  if ((await mediaNav.getAttribute('open')) === null) {
-    await mediaNav.locator('summary').click();
-  }
+  await openAdminNavGroup(page, 'media');
   await page.locator('#panel-sidebar a[href="/yonetim/bolum/medya"]').click();
   await expect(page).toHaveURL(/\/yonetim\/bolum\/medya/);
   await expect(page.getByRole('heading', { level: 1, name: 'Medya ve depolama' })).toBeVisible();
@@ -824,10 +821,7 @@ test('superadmin documents inventory page', async ({ browser }, info) => {
   await watch(page);
   await login(page, data.users.superadmin);
 
-  const mediaNav = page.locator('#nav-group-media');
-  if ((await mediaNav.getAttribute('open')) === null) {
-    await mediaNav.locator('summary').click();
-  }
+  await openAdminNavGroup(page, 'media');
   await page.locator('#panel-sidebar a[href="/yonetim/bolum/dokumanlar"]').click();
   await expect(page).toHaveURL(/\/yonetim\/bolum\/dokumanlar/);
   await expect(page.getByRole('heading', { level: 1, name: 'Dokümanlar' })).toBeVisible();
@@ -874,10 +868,7 @@ test('superadmin videos inventory page', async ({ browser }, info) => {
   await watch(page);
   await login(page, data.users.superadmin);
 
-  const mediaNav = page.locator('#nav-group-media');
-  if ((await mediaNav.getAttribute('open')) === null) {
-    await mediaNav.locator('summary').click();
-  }
+  await openAdminNavGroup(page, 'media');
   await page.locator('#panel-sidebar a[href="/yonetim/bolum/videolar"]').click();
   await expect(page).toHaveURL(/\/yonetim\/bolum\/videolar/);
   await expect(page.getByRole('heading', { level: 1, name: 'Videolar' })).toBeVisible();
@@ -930,10 +921,7 @@ test('superadmin simulations drafts page', async ({ browser }, info) => {
   await watch(page);
   await login(page, data.users.superadmin);
 
-  const learningNav = page.locator('#nav-group-learning');
-  if ((await learningNav.getAttribute('open')) === null) {
-    await learningNav.locator('summary').click();
-  }
+  await openAdminNavGroup(page, 'learning');
   await page.locator('#panel-sidebar a[href="/yonetim/bolum/simulasyonlar"]').click();
   await expect(page).toHaveURL(/\/yonetim\/bolum\/simulasyonlar/);
   await expect(page.getByRole('heading', { level: 1, name: 'Simülasyonlar' })).toBeVisible();
@@ -1027,10 +1015,7 @@ test('news drafts stay on the admin screen', async ({ browser }, info) => {
   installVideoAbort(adminPage);
   await watch(adminPage);
   await login(adminPage, data.users.admin);
-  const siteGroup = adminPage.locator('#nav-group-site');
-  if ((await siteGroup.getAttribute('open')) === null) {
-    await siteGroup.locator('summary').click();
-  }
+  await openAdminNavGroup(adminPage, 'site');
   const link = adminPage.locator('#panel-sidebar a[href="/yonetim/haberler"]');
   await link.scrollIntoViewIfNeeded();
   await expect(link).toBeVisible();
@@ -1095,7 +1080,7 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
   });
   expect(chrome).not.toBeNull();
   expect(chrome!.scroll).toBe(0);
-  expect(chrome!.navOverflow).toBe('hidden');
+  expect(chrome!.navOverflow).toBe('auto');
   expect(chrome!.sideOverflow).toBe('hidden');
   await expect(page.locator('.admin-search, .admin-icon-btn')).toHaveCount(0);
   await expect(page.locator('h1.panel-greeting')).toBeVisible();
@@ -1139,15 +1124,6 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
     expect(font.toLowerCase()).not.toContain('georgia');
     expect(font.toLowerCase()).not.toContain('times');
   }
-}
-
-async function openAdminGroup(page: import('@playwright/test').Page, groupId: string): Promise<void> {
-  const group = page.locator(`#nav-group-${groupId}`);
-  const toggle = group.locator('[data-admin-nav-target="toggle"]');
-  if ((await toggle.getAttribute('aria-expanded')) !== 'true') {
-    await toggle.click();
-  }
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 }
 
 async function openOverviewCards(page: Page): Promise<void> {
@@ -1210,7 +1186,7 @@ async function closeDrawer(page: import('@playwright/test').Page): Promise<void>
   await page.keyboard.press('Escape');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await menu.click();
-  await openAdminGroup(page, 'system');
+  await openAdminNavGroup(page, 'system');
   await page.locator('#nav-group-system a.panel-nav-link', { hasText: 'Sistem durumu' }).click();
   await expect(page).toHaveURL(/\/yonetim\/sistem/);
   await expect(menu).toHaveAttribute('aria-expanded', 'false');

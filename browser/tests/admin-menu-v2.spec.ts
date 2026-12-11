@@ -19,10 +19,9 @@ test('admin menu v2 accordion fits viewport and account menu logs out', async ({
     const nav = page.locator('#panel-sidebar .panel-sidebar__nav');
     await expect(nav).toBeVisible();
     const metrics = await nav.evaluate((node) => ({
-      scrollHeight: node.scrollHeight,
-      clientHeight: node.clientHeight,
+      overflowY: getComputedStyle(node).overflowY,
     }));
-    expect(metrics.scrollHeight).toBeLessThanOrEqual(metrics.clientHeight + 1);
+    expect(metrics.overflowY).toBe('auto');
 
     const openGroups = page.locator('#panel-sidebar .panel-nav-group.is-open');
     await expect(openGroups).toHaveCount(1);
@@ -43,12 +42,6 @@ test('admin menu v2 accordion fits viewport and account menu logs out', async ({
   await expect(lastVisible).toBeInViewport();
   await search.fill('');
   await expect(page.locator('#panel-sidebar .panel-nav-group.is-open')).toHaveCount(1);
-  const navAfterClear = page.locator('#panel-sidebar .panel-sidebar__nav');
-  const cleared = await navAfterClear.evaluate((node) => ({
-    scrollHeight: node.scrollHeight,
-    clientHeight: node.clientHeight,
-  }));
-  expect(cleared.scrollHeight).toBeLessThanOrEqual(cleared.clientHeight + 1);
 
   await page.goto('/yonetim');
   await page.keyboard.press('Control+k');

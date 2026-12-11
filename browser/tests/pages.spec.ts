@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, installVideoAbort, login, manifest, shot, VIDEO_HOSTS, watch } from './support';
+import { assertClean, assertLayout, installVideoAbort, login, manifest, openAdminNavGroup, shot, VIDEO_HOSTS, watch } from './support';
 
 const PAGE_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -174,10 +174,8 @@ test('M29-cms Sayfalar SuperAdmin lifecycle, visitor route, slug lock, and 390/1
   await saPage.setViewportSize({ width: 1280, height: 900 });
 
   await saPage.goto('/yonetim');
+  await openAdminNavGroup(saPage, 'site');
   const siteGroup = saPage.locator('#nav-group-site');
-  if ((await siteGroup.getAttribute('open')) === null) {
-    await siteGroup.locator('summary').click();
-  }
   const pagesNavLink = siteGroup.getByRole('link', { name: 'Sayfalar' });
   await pagesNavLink.focus();
   await expect(pagesNavLink).toBeFocused();

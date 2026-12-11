@@ -25,7 +25,7 @@ test('teacher workspace editors run without a publish button', async ({ page }, 
     expect(workspace?.headers()['x-content-type-options'] ?? '').toBe('nosniff');
     expect(workspace?.headers()['content-security-policy'] ?? '').toContain("default-src 'self'");
     expect(workspace?.headers()['referrer-policy'] ?? '').toBe('no-referrer');
-    await expect(page.locator('.panel-role')).toHaveText('Öğretmen');
+    await expect(page.locator('.workspace-header .panel-role')).toHaveText('Öğretmen');
     await expect(page.getByRole('heading', { level: 1, name: 'Çalışma alanı' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Ödemeler' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);

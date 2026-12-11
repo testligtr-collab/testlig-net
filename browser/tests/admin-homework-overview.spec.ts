@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, login, manifest, shot, watch } from './support';
+import { assertClean, assertLayout, login, manifest, openAdminNavGroup, shot, watch } from './support';
 
 const VIEWPORTS = [
   { name: '1280', width: 1280, height: 900 },
@@ -23,10 +23,7 @@ async function openAdminSidebar(page: Page): Promise<void> {
 async function openHomeworkOverviewViaNav(page: Page): Promise<void> {
   await gotoOk(page, '/yonetim');
   await openAdminSidebar(page);
-  const learning = page.locator('#panel-sidebar #nav-group-learning');
-  if ((await learning.getAttribute('open')) === null) {
-    await learning.locator('summary').click();
-  }
+  await openAdminNavGroup(page, 'learning');
   await page.locator('#panel-sidebar a[href="/yonetim/bolum/odevler"]').click();
   await expect(page).toHaveURL(/\/yonetim\/bolum\/odevler$/);
 }

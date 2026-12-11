@@ -38,7 +38,25 @@
                     >Menü</button>
                     <p class="panel-topbar__title">Çalışma alanı</p>
                 </div>
-                <p class="admin-topbar-initials" aria-hidden="true">{{ avatar_initials }}</p>
+                <div class="admin-topbar-account" data-controller="admin-account-menu">
+                    <button
+                        type="button"
+                        class="admin-topbar-avatar"
+                        aria-expanded="false"
+                        aria-haspopup="menu"
+                        data-admin-account-menu-target="button"
+                        data-action="admin-account-menu#toggle"
+                    >{{ avatar_initials }}</button>
+                    <div class="admin-topbar-menu" hidden role="menu" data-admin-account-menu-target="menu">
+                        <p class="admin-topbar-menu__role panel-role">{{ panel_role_label }}</p>
+                        <a role="menuitem" href="{{ path('app_home') }}">Ana sayfa</a>
+                        <a role="menuitem" href="{{ path('app_account') }}">Hesabım</a>
+                        <form method="post" action="{{ path('app_logout') }}" class="admin-logout-form">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                            <button type="submit" role="menuitem">Çıkış</button>
+                        </form>
+                    </div>
+                </div>
             {% else %}
                 <div class="panel-topbar__meta">
                     <button
