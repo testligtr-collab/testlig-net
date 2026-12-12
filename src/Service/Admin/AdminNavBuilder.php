@@ -39,7 +39,7 @@ final class AdminNavBuilder
         ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses']],
         ['id' => 'finance', 'label' => 'Finans', 'tone' => 'finance', 'ids' => ['payments', 'webhooks', 'reconciliations']],
         ['id' => 'support', 'label' => 'Destek', 'tone' => 'support', 'ids' => ['support', 'notifications', 'contact_support']],
-        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'reports', 'audit']],
+        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'platform_settings', 'reports', 'audit']],
     ];
 
     /** @var array<string, string> */
@@ -207,6 +207,9 @@ final class AdminNavBuilder
         }
         if ($this->adminAuthorization->canViewSystemSummary($actor)) {
             $items[] = $this->item('system', 'Sistem', 'app_admin_system', $currentPath);
+        }
+        if ($this->adminAuthorization->canManagePlatformSettings($actor)) {
+            $items[] = $this->item('platform_settings', 'Platform ayarları', 'app_admin_platform_settings', $currentPath, '/yonetim/bolum/ayarlar', false, 'system');
         }
         if ($this->adminAuthorization->canViewPlannedAdminSections($actor)) {
             $items[] = $this->item('assignments', 'Ödev ve projeler', 'app_admin_homework_overview', $currentPath, '/yonetim/bolum/odevler', false, 'tests');

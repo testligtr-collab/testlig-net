@@ -1535,7 +1535,8 @@
         "2026-12-11 kod (Görev 32, feature/m15-admin-commerce): Ödemeler menü grubuna Paketler, Teklifler, Siparişler, Abonelikler, Lisanslar eklendi (Admin+SA); planlı paketler/siparisler katalog girdileri kaldırıldı; kuponlar planlı kaldı. Ödemeler/Webhook/Uzlaştırma SA-only sırası korundu. X10 partial kalır. CI/production kabulü ayrı kanıt ister. PR https://github.com/testligtr-collab/testlig-net/pull/269",
         "2026-12-11 kod (Görev 37, feature/x10-admin-menu-v2): Sol menü v2 — yeni gruplama (Kişiler, Satış, Finans, Sistem), tek açık akordiyon, Geliştiriliyor grubu kaldırıldı; planlı bölümler GET /yonetim/yol-haritasi (ADMIN_ROADMAP_VIEW) kart listesinde; kenar çubuğu kullanıcı kartı kalktı, üst çubuk avatar menüsü; Main.dc koyu menü ölçüleri. Rota/yetki/CSRF değişmedi (yol haritası izni eklendi). X10 partial kalır; CI/production kabulü ayrı kanıt ister. PR https://github.com/testligtr-collab/testlig-net/pull/271",
         "2026-12-11 kod (Görev 38, PR #271): Arama taşmasında menü overflow-y auto; açık öğe 15px; bekleyen öğretmen/kurum başvuru rozeti (pendingCount ≤2 sorgu). X10 partial kalır. CI/production kabulü ayrı kanıt ister.",
-        "2026-12-11 GitHub Actions (PR #271, commit d1f9d79): Quality & tests, Browser acceptance (Chromium 110/110) ve Roadmap coverage yeşil. Topbar menü hidden CSS, Playwright nav v2 yardımcıları ve Ödevler Genel Bakış etiketi dahil. Merge/deploy/production kabulü değildir; X10 partial kalır."
+        "2026-12-11 GitHub Actions (PR #271, commit d1f9d79): Quality & tests, Browser acceptance (Chromium 110/110) ve Roadmap coverage yeşil. Topbar menü hidden CSS, Playwright nav v2 yardımcıları ve Ödevler Genel Bakış etiketi dahil. Merge/deploy/production kabulü değildir; X10 partial kalır.",
+        "2026-12-12 Platform ayarları menü girişi: Sistem grubuna yalnız aktif doğrulanmış süper yöneticiye görünen platform_settings (/yonetim/bolum/ayarlar) eklendi; AdminSectionCatalog'daki yer tutucu ayarlar girişi kaldırıldı. AdminNavBuilderTest ve matris testleri güncellendi. Ekran görüntüsü, merge ve production kabulü değildir; X10 partial kalır."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
@@ -1605,7 +1606,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/265",
         "https://github.com/testligtr-collab/testlig-net/pull/268",
         "https://github.com/testligtr-collab/testlig-net/pull/269",
-        "https://github.com/testligtr-collab/testlig-net/pull/271"
+        "https://github.com/testligtr-collab/testlig-net/pull/271",
+        "https://github.com/testligtr-collab/testlig-net/pull/273"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null
@@ -1645,14 +1647,18 @@
       "id": "M32-platform-settings",
       "module": "M32",
       "title": "Platform ayarları, özellik bayrakları ve bakım modu",
-      "status": "planned",
+      "status": "partial",
       "source": "5 Ekim 2026 proje devir belgesi §8.14; 2026-12-09 kullanıcı kararıyla eklendi",
       "depends_on": [],
       "evidence": [
-        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
+        "2026-12-12 kod dilimi (branch feature/m29-platform-settings, PR açık, main'e merge edilmedi): tek satırlık PlatformSettings kaydı (Version20261212120000, sürüm + expected_version 409, varsayılan satır yok), /yonetim/bolum/ayarlar ekranı (yalnız aktif doğrulanmış SuperAdmin, ADMIN_PLATFORM_SETTINGS_MANAGE), bakım modu (kernel.request, 503 + Retry-After 600, noindex, SuperAdmin tüm siteyi görür, 30 sn cache, hata olursa kapalı sayılır) ve duyuru şeridi (zaman penceresi Europe/Istanbul, yalnız yayındaki CMS sayfasına bağlantı, localStorage kapatma). Denetim kaydı PlatformSettingsUpdated yalnız değişen alan adlarını ve bakım açık/kapalı durumunu yazar. Yerel PHPUnit (AdminPlatformSettingsFlowTest, MaintenanceModeTest, PlatformBannerTest, PlatformSettingsProviderTest, matris testleri), PHPStan ve PHP-CS-Fixer yeşil; yeni Playwright spec'i (zz-platform-settings) yerelde 1 passed. Tam Playwright süiti yerelde koşulmadı; CI nihai kapıdır.",
+        "Kapsam dışı bırakılanlar: özellik bayrakları (feature flags) bu dilimde yok; ödeme webhook'u bakım muafiyeti listesine eklenmedi (görev muafiyet listesi dışında). Ekran, merge, deploy ve production kabulü ayrı kanıt ister."
       ],
-      "pr_links": [],
-      "acceptance": "Süper yönetici platform özellik bayraklarını ve bakım modunu güvenli bir ekrandan açıp kapatabilir; değişiklik denetim kaydına düşer. Kod, ekran ve production kabulü ayrı kanıt ister.",
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/273"
+      ],
+      "acceptance": "Süper yönetici platform özellik bayraklarını ve bakım modunu güvenli bir ekrandan açıp kapatabilir; değişiklik denetim kaydına düşer. Bakım modu ve duyuru şeridi kodu hazır; özellik bayrakları kalan iş. Kod, ekran ve production kabulü ayrı kanıt ister.",
       "scope_decision": null
     },
     {

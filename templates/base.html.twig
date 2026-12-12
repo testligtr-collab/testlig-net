@@ -17,6 +17,10 @@
     <body class="{% block body_class %}{% endblock %}"{% block body_attributes %}{% endblock %}>
         <a class="skip-link" href="#main-content">İçeriğe geç</a>
 
+        {% block platform_notices %}
+            {% include 'components/platform_notices.html.twig' %}
+        {% endblock %}
+
         {% block site_chrome %}
             {% include 'components/public_header.html.twig' %}
         {% endblock %}

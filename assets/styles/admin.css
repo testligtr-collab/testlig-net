@@ -11095,3 +11095,43 @@ body.is-admin-panel:not(.is-workspace) {
 }
 /* === /Görev 37 === */
 /* === /Görev 30 === */
+
+/* === M32: platform ayarları === */
+.is-admin-panel .admin-platform-settings {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
+}
+.is-admin-panel .admin-platform-settings__form {
+    max-width: none;
+}
+.is-admin-panel .admin-platform-card {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 46rem;
+}
+.is-admin-panel .admin-platform-check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    color: #16324f;
+}
+.is-admin-panel .admin-platform-check input {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+.is-admin-panel .admin-platform-dates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.85rem;
+}
+.is-admin-panel .admin-platform-preview-title {
+    margin: 0.4rem 0 0;
+    font-size: 0.9375rem;
+}
+.is-admin-panel .admin-platform-card .platform-banner {
+    border-radius: 0.6rem;
+    border: 1px solid transparent;
+}

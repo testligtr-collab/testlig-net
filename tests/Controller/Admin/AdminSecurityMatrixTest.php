@@ -101,6 +101,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorNotExists('a[href="/yonetim/webhook"]');
         self::assertSelectorNotExists('a[href="/yonetim/uzlastirma"]');
         self::assertSelectorNotExists('a[href="/yonetim/denetim"]');
+        self::assertSelectorNotExists('a[href="/yonetim/bolum/ayarlar"]');
         self::assertSelectorExists('.panel-nav-group--people a[href="/ogretmen/profil"]');
         self::assertSelectorNotExists('.panel-nav-group--people a[href="/ogretmen/profil"][aria-current="page"]');
         self::assertSelectorNotExists('a[href="/ogretmen/siniflarim"]');
@@ -126,6 +127,10 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/denetim');
         self::assertResponseStatusCodeSame(403);
+        $client->request('GET', '/yonetim/bolum/ayarlar');
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', '/yonetim/bolum/ayarlar/sifirla');
+        self::assertResponseStatusCodeSame(403);
     }
 
     public function testSuperAdminCanOpenPaymentAndAuditSurfaces(): void
@@ -142,6 +147,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorExists('#nav-group-finance');
         self::assertSelectorExists('#nav-group-system');
         self::assertSelectorExists('#nav-group-system a[href="/yonetim/sistem"]');
+        self::assertSelectorExists('#nav-group-system a[href="/yonetim/bolum/ayarlar"]');
         self::assertSelectorExists('a[href="/yonetim/odemeler"]');
         self::assertSelectorExists('a[href="/yonetim/denetim"]');
         self::assertSelectorExists('a[href="/yonetim/uzlastirma"]');
