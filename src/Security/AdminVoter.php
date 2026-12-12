@@ -89,6 +89,7 @@ final class AdminVoter extends Voter
                     AdminPermission::ADMIN_QNA_PUBLICATIONS_MANAGE => $this->adminAuthorization->canManageQnaPublications($actor),
                     AdminPermission::ADMIN_MODULE_PERMISSIONS_MANAGE => $this->adminAuthorization->canManageModulePermissions($actor),
                     AdminPermission::ADMIN_ROADMAP_VIEW => $this->adminAuthorization->canAccessAdminShell($actor),
+                    AdminPermission::ADMIN_PLATFORM_SETTINGS_MANAGE => $this->adminAuthorization->canManagePlatformSettings($actor),
                     default => false,
                 };
             });

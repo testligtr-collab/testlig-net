@@ -263,6 +263,7 @@ final class SecurityAuditListLabels
         'hero_slides_updated' => 'Hero vitrin düzeni güncellendi',
         'homepage_seo_updated' => 'Ana sayfa SEO bilgileri güncellendi',
         'contact_support_updated' => 'İletişim ve destek ayarları güncellendi',
+        'platform_settings_updated' => 'Platform ayarları güncellendi',
         'site_page_created' => 'Site sayfası taslağı oluşturuldu',
         'site_page_updated' => 'Site sayfası güncellendi',
         'site_page_published' => 'Site sayfası yayımlandı',

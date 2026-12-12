@@ -1,0 +1,170 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Platform ayarları — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>Platform ayarları</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <div class="admin-platform-settings" data-controller="platform-settings" data-action="input->platform-settings#update change->platform-settings#update">
+        {% include 'admin/_page_header.html.twig' with {
+            title: 'Platform ayarları',
+            crumb_label: 'Platform ayarları',
+            show_breadcrumb: false,
+            description: 'Bakım modunu ve site genelindeki duyuru şeridini yönetin. Özellik bayrakları bu ekranda yoktur. Yalnız Süper Yönetici kullanabilir.'
+        } only %}
+
+        {% if error_message is not null %}
+            <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="platform-settings-error">{{ error_message }}</div>
+        {% endif %}
+
+        <section class="admin-section" aria-labelledby="platform-status-heading">
+            <h2 id="platform-status-heading">Mevcut durum</h2>
+            <dl class="admin-contact-meta__list">
+                <div>
+                    <dt>Bakım modu</dt>
+                    <dd>
+                        <span class="admin-status admin-status--{{ snapshot.maintenanceEnabled ? 'danger' : 'success' }}" data-testid="platform-maintenance-state">
+                            <span class="admin-status__dot" aria-hidden="true"></span>
+                            <span>{{ snapshot.maintenanceEnabled ? 'Açık — site ziyaretçilere kapalı' : 'Kapalı' }}</span>
+                        </span>
+                    </dd>
+                </div>
+                <div>
+                    <dt>Sürüm</dt>
+                    <dd><code data-testid="platform-settings-version">{{ snapshot.version }}</code></dd>
+                </div>
+                {% if updated_at_local is not null %}
+                    <div>
+                        <dt>Son güncelleme</dt>
+                        <dd>{{ updated_at_local }}</dd>
+                    </div>
+                {% endif %}
+            </dl>
+            {% if not snapshot.hasRecord %}
+                <p class="muted">Henüz kayıt yok: bakım modu kapalı, duyuru şeridi gösterilmiyor.</p>
+            {% endif %}
+        </section>
+
+        <form method="post" action="{{ path('app_admin_platform_settings') }}" class="admin-contact-form admin-platform-settings__form" novalidate>
+            <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
+            <input type="hidden" name="expected_version" value="{{ snapshot.version }}">
+
+            <section class="admin-section admin-platform-card" aria-labelledby="maintenance-heading" data-testid="platform-maintenance-card">
+                <h2 id="maintenance-heading">Bakım modu</h2>
+                <p class="muted">Açıkken ziyaretçiler ve öğrenciler 503 bakım sayfasını görür. Yönetim paneli, giriş, çıkış ve sağlık adresi her zaman açık kalır; Süper Yönetici siteyi normal görür.</p>
+
+                <label class="admin-platform-check">
+                    <input type="checkbox" name="maintenance_enabled" value="1"{% if form.maintenance_enabled %} checked{% endif %} data-testid="platform-maintenance-enabled">
+                    <span>Bakım modu açık</span>
+                </label>
+
+                <label class="admin-contact-field">
+                    <span>Bakım mesajı (isteğe bağlı, en fazla {{ limits.maintenance_message }} karakter)</span>
+                    <textarea
+                        name="maintenance_message"
+                        rows="2"
+                        maxlength="{{ limits.maintenance_message }}"
+                        placeholder="{{ default_maintenance_message }}"
+                        data-testid="platform-maintenance-message"
+                    >{{ form.maintenance_message }}</textarea>
+                    <small class="muted">Boş bırakılırsa varsayılan mesaj gösterilir. Düz metin; HTML kabul edilmez.</small>
+                </label>
+
+                <label class="admin-platform-check admin-platform-check--confirm">
+                    <input type="checkbox" name="maintenance_confirm" value="1" data-testid="platform-maintenance-confirm">
+                    <span>Ziyaretçiler ve öğrenciler siteyi kullanamayacak, anladım</span>
+                </label>
+                <small class="muted">Bakım modunu kapalıyken açarken bu onay zorunludur.</small>
+            </section>
+
+            <section class="admin-section admin-platform-card" aria-labelledby="banner-heading" data-testid="platform-banner-card">
+                <h2 id="banner-heading">Duyuru şeridi</h2>
+                <p class="muted">Herkese açık sayfalarda ve öğrenci, veli, öğretmen panellerinde üstte görünür. Yönetim panelinde gösterilmez.</p>
+
+                <label class="admin-platform-check">
+                    <input type="checkbox" name="banner_enabled" value="1"{% if form.banner_enabled %} checked{% endif %} data-testid="platform-banner-enabled">
+                    <span>Duyuru şeridi açık</span>
+                </label>
+
+                <label class="admin-contact-field">
+                    <span>Duyuru metni (en fazla {{ limits.banner_text }} karakter)</span>
+                    <input
+                        type="text"
+                        name="banner_text"
+                        value="{{ form.banner_text }}"
+                        maxlength="{{ limits.banner_text }}"
+                        autocomplete="off"
+                        data-platform-settings-target="text"
+                        data-testid="platform-banner-text"
+                    >
+                </label>
+
+                <label class="admin-contact-field">
+                    <span>Ton</span>
+                    <select name="banner_tone" data-platform-settings-target="tone" data-testid="platform-banner-tone">
+                        {% for tone in tones %}
+                            <option value="{{ tone.value }}"{% if tone.value == form.banner_tone %} selected{% endif %}>{{ tone.label }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label class="admin-contact-field">
+                    <span>Bağlantı sayfası (isteğe bağlı, yalnız yayındaki CMS sayfaları)</span>
+                    <select name="banner_link_page_id" data-testid="platform-banner-link">
+                        <option value="">Bağlantı yok</option>
+                        {% for page in published_pages %}
+                            {% set page_id = page.id.toRfc4122 %}
+                            <option value="{{ page_id }}"{% if page_id == form.banner_link_page_id %} selected{% endif %}>{{ page.title }} — /sayfalar/{{ page.slug }}</option>
+                        {% endfor %}
+                    </select>
+                    <small class="muted">Harici adres kabul edilmez. Sayfa yayından kalkarsa bağlantı gizlenir, metin kalır.</small>
+                </label>
+
+                <div class="admin-platform-dates">
+                    <label class="admin-contact-field">
+                        <span>Başlangıç (isteğe bağlı, Europe/Istanbul)</span>
+                        <input type="datetime-local" name="banner_starts_at" value="{{ form.banner_starts_at }}" data-testid="platform-banner-starts">
+                    </label>
+                    <label class="admin-contact-field">
+                        <span>Bitiş (isteğe bağlı, Europe/Istanbul)</span>
+                        <input type="datetime-local" name="banner_ends_at" value="{{ form.banner_ends_at }}" data-testid="platform-banner-ends">
+                    </label>
+                </div>
+
+                <h3 class="admin-platform-preview-title">Önizleme</h3>
+                {% include 'components/_platform_banner.html.twig' with {
+                    banner: { text: form.banner_text|default('Duyuru metni burada görünür.'), tone: preview_tone, href: null, link_label: null, hash: '' },
+                    preview: true
+                } only %}
+            </section>
+
+            <div class="admin-contact-form__actions">
+                <button type="submit" class="btn btn--primary" data-testid="platform-settings-save">Ayarları kaydet</button>
+            </div>
+        </form>
+
+        {% if snapshot.hasRecord %}
+            <section class="admin-section admin-contact-reset" aria-labelledby="platform-reset-heading">
+                <h2 id="platform-reset-heading">Varsayılana dön</h2>
+                <p class="muted">Kayıt silinir: bakım modu kapanır ve duyuru şeridi kaldırılır.</p>
+                <form
+                    method="post"
+                    action="{{ path('app_admin_platform_settings_reset') }}"
+                    data-controller="confirm-submit"
+                    data-action="submit->confirm-submit#submit"
+                    data-confirm-submit-message-value="Platform ayarları silinsin ve varsayılana dönülsün mü?"
+                >
+                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
+                    <input type="hidden" name="expected_version" value="{{ snapshot.version }}">
+                    <button type="submit" class="btn btn--ghost" data-testid="platform-settings-reset">Varsayılana dön</button>
+                </form>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

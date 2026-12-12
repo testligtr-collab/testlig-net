@@ -82,7 +82,7 @@ PR #112 kurum test ekranını main’e aldı. PR #114 merge SHA ff4cd745b4e479ed
 | M29 | Sayfa yönetimi: Page/Nav/Footer/Home/Showcase/Slider/SiteModuleSetting | Ana sayfa haber bandı yayındaki haberi gösterebilir; DB-backed CMS yok | Sayfa/menü/footer/slider/bölüm/SSS ve site ayarlarının yönetimi |
 | M30 | Mobil API: /api/v1, JWT ve ApiRefreshToken | API/Flutter ürünü yok | Ortak DTO sözleşmesi, auth/refresh/device ve endpoint'ler; sonra Flutter/offline/push. API istemcileri/anahtar yönetimi (M30-api-clients) planned kaydı 2026-12-09 eklendi |
 | M31 | Analitik/Ads: SiteVisitLog, AdSlot, AdImpression, AdsConfig | Eğitim analytics temeli var; site ziyaret/reklam ürünü yok | Site trafik analitiği ve reklam/slot yönetimi ayrı; çocuk mahremiyeti ve consent kararı gerekir |
-| M32 | Platform ayarları / özellik bayrakları / bakım modu | Ürün ekranı yok | Planned kayıt 2026-12-09: bayrak ve bakım modu yönetimi; kod/ekran/kabul ayrı |
+| M32 | Platform ayarları / özellik bayrakları / bakım modu | Bakım modu + duyuru şeridi ekranı kodda (PR açık, merge/production kabulü yok); özellik bayrakları yok | Partial 2026-12-12: /yonetim/bolum/ayarlar bakım modu ve duyuru şeridi; bayraklar kalan iş; kod/ekran/kabul ayrı |
 | M33 | KVKK veri talepleri | Ürün ekranı yok | Planned kayıt 2026-12-09: dışa aktarma, anonimleştirme, silme kuyruğu; M03-user-admin'e bağlı |
 | M34 | Kötüye kullanım / fraud / rate-limit yönetimi | Ürün ekranı yok | Planned kayıt 2026-12-09: operatör listesi ve işaretleme; otomatik ban zorunlu değil |
 

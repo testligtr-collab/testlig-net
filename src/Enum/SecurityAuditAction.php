@@ -254,6 +254,7 @@ enum SecurityAuditAction: string
     case HeroSlidesUpdated = 'hero_slides_updated';
     case HomepageSeoUpdated = 'homepage_seo_updated';
     case ContactSupportUpdated = 'contact_support_updated';
+    case PlatformSettingsUpdated = 'platform_settings_updated';
     case SitePageCreated = 'site_page_created';
     case SitePageUpdated = 'site_page_updated';
     case SitePagePublished = 'site_page_published';

@@ -68,7 +68,7 @@ final class AdminNavBuilderTest extends WebTestCase
             'sales' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses'],
             'finance' => ['payments', 'webhooks', 'reconciliations'],
             'support' => ['support', 'notifications', 'contact_support'],
-            'system' => ['system', 'reports', 'audit'],
+            'system' => ['system', 'platform_settings', 'reports', 'audit'],
         ];
 
         $seen = [];
@@ -112,6 +112,10 @@ final class AdminNavBuilderTest extends WebTestCase
         self::assertNotNull($supportSection);
         self::assertSame('Destek talepleri', $supportSection['items'][0]['label']);
         self::assertSame('Bildirimler', $supportSection['items'][1]['label']);
+
+        // Platform settings left the planned catalog and became a working System item (SuperAdmin only).
+        self::assertNull(AdminSectionCatalog::find('ayarlar'));
+        self::assertSame('system', $seen['platform_settings'] ?? null);
     }
 
     public function testAdminModeratorTeacherItemSetsUnchangedExceptNewExpertForSa(): void
@@ -212,10 +216,9 @@ final class AdminNavBuilderTest extends WebTestCase
         self::assertNull($zeroById['institution_applications']['badge'] ?? null);
     }
 
-    public function testSevenNewPlannedSectionsReachableForSuperAdminOnly(): void
+    public function testRemainingNewPlannedSectionsReachableForSuperAdminOnly(): void
     {
         $keys = [
-            'ayarlar',
             'kvkk-talepleri',
             'api-istemcileri',
             'duyurular',

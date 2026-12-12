@@ -36,6 +36,7 @@ final class AdminSuperAdminMatrixTest extends WebTestCase
             ['/yonetim/webhook', 403, 200],
             ['/yonetim/uzlastirma', 403, 200],
             ['/yonetim/denetim', 403, 200],
+            ['/yonetim/bolum/ayarlar', 403, 200],
             ['/yonetim/kurumlar/yeni', 403, 200],
         ];
     }
