@@ -1606,7 +1606,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/265",
         "https://github.com/testligtr-collab/testlig-net/pull/268",
         "https://github.com/testligtr-collab/testlig-net/pull/269",
-        "https://github.com/testligtr-collab/testlig-net/pull/271"
+        "https://github.com/testligtr-collab/testlig-net/pull/271",
+        "https://github.com/testligtr-collab/testlig-net/pull/273"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null
@@ -1654,7 +1655,9 @@
         "2026-12-12 kod dilimi (branch feature/m29-platform-settings, PR açık, main'e merge edilmedi): tek satırlık PlatformSettings kaydı (Version20261212120000, sürüm + expected_version 409, varsayılan satır yok), /yonetim/bolum/ayarlar ekranı (yalnız aktif doğrulanmış SuperAdmin, ADMIN_PLATFORM_SETTINGS_MANAGE), bakım modu (kernel.request, 503 + Retry-After 600, noindex, SuperAdmin tüm siteyi görür, 30 sn cache, hata olursa kapalı sayılır) ve duyuru şeridi (zaman penceresi Europe/Istanbul, yalnız yayındaki CMS sayfasına bağlantı, localStorage kapatma). Denetim kaydı PlatformSettingsUpdated yalnız değişen alan adlarını ve bakım açık/kapalı durumunu yazar. Yerel PHPUnit (AdminPlatformSettingsFlowTest, MaintenanceModeTest, PlatformBannerTest, PlatformSettingsProviderTest, matris testleri), PHPStan ve PHP-CS-Fixer yeşil; yeni Playwright spec'i (zz-platform-settings) yerelde 1 passed. Tam Playwright süiti yerelde koşulmadı; CI nihai kapıdır.",
         "Kapsam dışı bırakılanlar: özellik bayrakları (feature flags) bu dilimde yok; ödeme webhook'u bakım muafiyeti listesine eklenmedi (görev muafiyet listesi dışında). Ekran, merge, deploy ve production kabulü ayrı kanıt ister."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/273"
+      ],
       "acceptance": "Süper yönetici platform özellik bayraklarını ve bakım modunu güvenli bir ekrandan açıp kapatabilir; değişiklik denetim kaydına düşer. Bakım modu ve duyuru şeridi kodu hazır; özellik bayrakları kalan iş. Kod, ekran ve production kabulü ayrı kanıt ister.",
       "scope_decision": null
     },
