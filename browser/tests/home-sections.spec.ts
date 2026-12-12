@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, installVideoAbort, login, manifest, shot, VIDEO_HOSTS } from './support';
+import { assertClean, assertLayout, installVideoAbort, login, manifest, openAdminNavGroup, shot, VIDEO_HOSTS } from './support';
 
 const HOME_SECTION_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -147,11 +147,7 @@ async function openSiteManagementMenu(page: Page): Promise<void> {
   if (await toggle.isVisible()) {
     await toggle.click();
   }
-  const siteGroup = page.locator('#nav-group-site');
-  const openAttr = await siteGroup.getAttribute('open');
-  if (openAttr === null) {
-    await siteGroup.locator('summary').click();
-  }
+  await openAdminNavGroup(page, 'site');
 }
 
 test('M29-cms Ana Sayfa Bölümleri: SuperAdmin reorder/hide, anon visibility, unauthorized/CSRF/stale rejections, and restore at 390/1280', async ({ browser }, info: TestInfo) => {

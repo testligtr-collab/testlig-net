@@ -49,6 +49,7 @@ final class AdminPermission
     public const ADMIN_QNA_MODERATION_MANAGE = 'ADMIN_QNA_MODERATION_MANAGE';
     public const ADMIN_QNA_PUBLICATIONS_MANAGE = 'ADMIN_QNA_PUBLICATIONS_MANAGE';
     public const ADMIN_MODULE_PERMISSIONS_MANAGE = 'ADMIN_MODULE_PERMISSIONS_MANAGE';
+    public const ADMIN_ROADMAP_VIEW = 'ADMIN_ROADMAP_VIEW';
 
     /**
      * @return list<string>
@@ -96,6 +97,7 @@ final class AdminPermission
             self::ADMIN_QNA_MODERATION_MANAGE,
             self::ADMIN_QNA_PUBLICATIONS_MANAGE,
             self::ADMIN_MODULE_PERMISSIONS_MANAGE,
+            self::ADMIN_ROADMAP_VIEW,
         ];
     }
 }

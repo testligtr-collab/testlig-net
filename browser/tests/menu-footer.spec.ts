@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, installVideoAbort, login, manifest, shot, VIDEO_HOSTS } from './support';
+import { assertClean, assertLayout, installVideoAbort, login, manifest, openAdminNavGroup, shot, VIDEO_HOSTS } from './support';
 
 const MENU_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -150,10 +150,7 @@ async function openSiteManagementMenu(page: Page): Promise<void> {
   if (await toggle.isVisible()) {
     await toggle.click();
   }
-  const siteGroup = page.locator('#nav-group-site');
-  if ((await siteGroup.getAttribute('open')) === null) {
-    await siteGroup.locator('summary').click();
-  }
+  await openAdminNavGroup(page, 'site');
 }
 
 async function openMobileDrawer(page: Page) {

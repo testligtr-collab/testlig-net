@@ -1,0 +1,33 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Yol haritası — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        {% include 'admin/_crumb_root.html.twig' %}
+        <span aria-hidden="true">/</span>
+        <span>Yol haritası</span>
+    </nav>
+{% endblock %}
+
+{% block panel_content %}
+    <h1 class="panel-greeting">Yol haritası</h1>
+    <p class="muted">Planlı yönetim bölümleri. Kartlar bölüm girişine gider; tamamlanmış akış değildir.</p>
+
+    {% for group in roadmap_groups|default([]) %}
+        <section class="admin-section" aria-labelledby="roadmap-group-{{ group.key }}">
+            <h2 id="roadmap-group-{{ group.key }}">{{ group.label }}</h2>
+            <div class="admin-roadmap-grid">
+                {% for section in group.sections %}
+                    <article class="admin-panel-card admin-roadmap-card">
+                        <h3 class="admin-roadmap-card__title">
+                            <a href="{{ path('app_admin_section', { key: section.key }) }}">{{ section.label }}</a>
+                        </h3>
+                        <p class="admin-roadmap-card__purpose">{{ section.purpose }}</p>
+                        <p class="admin-roadmap-card__next"><span class="muted">Sonraki:</span> {{ section.next }}</p>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+    {% endfor %}
+{% endblock %}

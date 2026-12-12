@@ -25,6 +25,13 @@ final class AdminInstitutionApplicationQuery
     ) {
     }
 
+    public function pendingCount(): int
+    {
+        return $this->intFrom($this->em->getConnection()->fetchOne(
+            "SELECT COUNT(*) FROM institution_applications WHERE status = 'pending'",
+        ));
+    }
+
     public function summary(): AdminInstitutionApplicationSummary
     {
         $row = $this->em->getConnection()->fetchAssociative(<<<'SQL'

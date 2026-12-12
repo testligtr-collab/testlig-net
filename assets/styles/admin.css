@@ -37,8 +37,14 @@ body.is-admin-panel {
     --adm-tone-media-soft: #FDE8F0;
     --adm-tone-qna: #F59F00;
     --adm-tone-qna-soft: #FFF4DC;
-    --adm-tone-support: #1C7ED6;
-    --adm-tone-support-soft: #E3F1FC;
+    --adm-tone-support: #15AABF;
+    --adm-tone-support-soft: #E3F7FA;
+    --adm-tone-sales: #E8590C;
+    --adm-tone-sales-soft: #FFEBDD;
+    --adm-tone-finance: #1C7ED6;
+    --adm-tone-finance-soft: #E3F1FC;
+    --adm-tone-system: #868E96;
+    --adm-tone-system-soft: #F1F3F5;
     --adm-tone-site: #AE3EC9;
     --adm-tone-site-soft: #F7E6FB;
     --adm-tone-pay: #E8590C;
@@ -414,7 +420,11 @@ body.is-admin-panel {
 .is-admin-panel .admin-directory-card__icon--interactive { background: #fdeef2; color: #8a3050; }
 .is-admin-panel .admin-directory-card__icon--communication { background: #e7f4fb; color: #1f6499; }
 .is-admin-panel .admin-directory-card__icon--site { background: #e7f6ee; color: #1d6b4a; }
-.is-admin-panel .admin-directory-card__icon--commerce { background: #fff1e6; color: #8a4b12; }
+.is-admin-panel .admin-directory-card__icon--commerce,
+.is-admin-panel .admin-directory-card__icon--sales { background: #fff1e6; color: #8a4b12; }
+.is-admin-panel .admin-directory-card__icon--finance { background: #e7f1fb; color: #1c5f9e; }
+.is-admin-panel .admin-directory-card__icon--support,
+.is-admin-panel .admin-directory-card__icon--qna { background: #e7f4fb; color: #0f7a8a; }
 .is-admin-panel .admin-directory-card__icon--integrations { background: #eef3f8; color: #24506e; }
 .is-admin-panel .admin-directory-card__icon--system { background: #e7f4fb; color: #15456e; }
 
@@ -1608,7 +1618,8 @@ body.is-admin-panel {
     --section-icon-bg: #eeebff;
     --section-icon: #4d46c8;
 }
-.is-admin-panel .admin-overview .admin-directory-card--commerce {
+.is-admin-panel .admin-overview .admin-directory-card--commerce,
+.is-admin-panel .admin-overview .admin-directory-card--sales {
     --section-shell: #fffaf0;
     --section-line: #f0ddb0;
     --section-notch: #f0ddb0;
@@ -1619,6 +1630,31 @@ body.is-admin-panel {
     --section-mini-hover-line: #e6cc8a;
     --section-icon-bg: #fff3d6;
     --section-icon: #9a6b10;
+}
+.is-admin-panel .admin-overview .admin-directory-card--finance {
+    --section-shell: #f3f8fd;
+    --section-line: #c5d8f6;
+    --section-notch: #c5d8f6;
+    --section-shadow: 0 8px 22px #1c7ed60f;
+    --section-mini: #f6f9fe;
+    --section-mini-line: #d0e0f6;
+    --section-mini-hover: #eaf2fc;
+    --section-mini-hover-line: #a8c4f2;
+    --section-icon-bg: #e7f1fb;
+    --section-icon: #1c5f9e;
+}
+.is-admin-panel .admin-overview .admin-directory-card--support,
+.is-admin-panel .admin-overview .admin-directory-card--qna {
+    --section-shell: #f2fbfd;
+    --section-line: #b9e3df;
+    --section-notch: #b9e3df;
+    --section-shadow: 0 8px 22px #15aabf0f;
+    --section-mini: #f6fcfd;
+    --section-mini-line: #c9ebe8;
+    --section-mini-hover: #e6f7f5;
+    --section-mini-hover-line: #8fd4ce;
+    --section-icon-bg: #e7f8f7;
+    --section-icon: #0f7a8a;
 }
 .is-admin-panel .admin-overview .admin-directory-card--integrations {
     --section-shell: #f6f8fb;
@@ -10397,6 +10433,9 @@ body.is-admin-panel,
 .is-admin-panel:not(.is-workspace) .panel-nav-group--tone-support { color: var(--adm-tone-support); background: transparent; }
 .is-admin-panel:not(.is-workspace) .panel-nav-group--tone-site { color: var(--adm-tone-site); background: transparent; }
 .is-admin-panel:not(.is-workspace) .panel-nav-group--tone-pay { color: var(--adm-tone-pay); background: transparent; }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-sales { color: var(--adm-tone-sales); background: transparent; }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-finance { color: var(--adm-tone-finance); background: transparent; }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-system { color: var(--adm-tone-system); background: transparent; }
 .is-admin-panel:not(.is-workspace) .panel-nav-group--tone-safe { color: var(--adm-tone-safe); background: transparent; }
 .is-admin-panel:not(.is-workspace) .panel-nav-group--tone-dev,
 .is-admin-panel:not(.is-workspace) .panel-nav-group--in_progress {
@@ -10793,4 +10832,266 @@ body.is-admin-panel:not(.is-workspace) {
     border-color: #d95a2d;
     color: #fff;
 }
+/* === Görev 37: akordiyon menü + topbar hesap === */
+.is-admin-panel:not(.is-workspace) .panel-sidebar {
+    padding: 0.45rem 0.6rem 0.35rem;
+    gap: 0.25rem;
+}
+.is-admin-panel:not(.is-workspace) .panel-sidebar__nav {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    gap: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #2A3660 #0E1630;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    min-height: 0;
+    max-height: 44px;
+    gap: 0.35rem 0.5rem;
+    padding: 0 0.2rem;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__brand .brand {
+    margin: 0;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__context {
+    margin: 0;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__search {
+    margin: 0;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__search-input {
+    min-height: 34px;
+    height: 34px;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-group.is-open {
+    background: #16203F;
+    border-radius: 10px;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    gap: 0.3rem;
+    width: 100%;
+    min-height: 30px;
+    height: 30px;
+    padding: 0 0.4rem;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: #E6EAF5;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-group__chevron {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 2px solid #8A96B8;
+    border-bottom: 2px solid #8A96B8;
+    transform: rotate(45deg);
+    margin-left: 0.15rem;
+    transition: transform 0.15s ease;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-group.is-open .panel-nav-group__chevron {
+    transform: rotate(-135deg);
+    margin-top: 0.2rem;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-group__count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #8A96B8;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-group__panel {
+    padding: 0 0.25rem 4px;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-link--flat,
+.is-admin-panel:not(.is-workspace) .panel-nav-group__panel .panel-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 30px;
+    height: 30px;
+    padding: 0 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: #D5DBEC;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-badge {
+    margin-left: auto;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #E8590C;
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-group__pending-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #E8590C;
+    flex: 0 0 auto;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-link__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+    flex: 0 0 auto;
+    opacity: 0.85;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-learn .panel-nav-link__dot { color: var(--adm-tone-learn); }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-people .panel-nav-link__dot { color: var(--adm-tone-people); }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-campus .panel-nav-link__dot { color: var(--adm-tone-campus); }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-media .panel-nav-link__dot { color: var(--adm-tone-media); }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-qna .panel-nav-link__dot { color: var(--adm-tone-qna); }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-site .panel-nav-link__dot { color: var(--adm-tone-site); }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-sales .panel-nav-link__dot { color: var(--adm-tone-sales); }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-finance .panel-nav-link__dot { color: var(--adm-tone-finance); }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-support .panel-nav-link__dot { color: var(--adm-tone-support); }
+.is-admin-panel:not(.is-workspace) .panel-nav-group--tone-system .panel-nav-link__dot { color: var(--adm-tone-system); }
+.is-admin-panel:not(.is-workspace) .panel-nav-link:hover,
+.is-admin-panel:not(.is-workspace) .panel-nav-link:focus-visible {
+    background: #1B2650;
+}
+.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"] {
+    background: #3550E6;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__user {
+    display: none;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    min-height: 32px;
+    max-height: 32px;
+    padding-top: 0.15rem;
+    margin: 0;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__roadmap {
+    color: #8A96B8;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.2;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__roadmap:hover,
+.is-admin-panel:not(.is-workspace) .admin-sidebar__roadmap:focus-visible {
+    color: #D5DBEC;
+}
+.is-admin-panel:not(.is-workspace) .admin-sidebar__collapse {
+    min-height: 28px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0.2rem;
+    margin: 0 0 0 auto;
+}
+.is-admin-panel .admin-topbar-account {
+    position: relative;
+}
+.is-admin-panel .admin-topbar-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: #3550E6;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.is-admin-panel .admin-topbar-menu[hidden] {
+    display: none !important;
+    pointer-events: none !important;
+}
+.is-admin-panel .admin-topbar-menu {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    right: 0;
+    z-index: 30;
+    min-width: 11rem;
+    padding: 0.35rem;
+    border: 1px solid #E3E8F2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(14, 22, 48, 0.12);
+    display: grid;
+    gap: 0.15rem;
+}
+.is-admin-panel .admin-topbar-menu__role {
+    margin: 0;
+    padding: 0.35rem 0.65rem 0.45rem;
+    color: #5b6b8c;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.is-admin-panel .admin-topbar-menu a,
+.is-admin-panel .admin-topbar-menu button {
+    display: block;
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #0E1630;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+.is-admin-panel .admin-topbar-menu a:hover,
+.is-admin-panel .admin-topbar-menu button:hover,
+.is-admin-panel .admin-topbar-menu a:focus-visible,
+.is-admin-panel .admin-topbar-menu button:focus-visible {
+    background: #F3F5FA;
+}
+.is-admin-panel .admin-roadmap-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+}
+.is-admin-panel .admin-roadmap-card__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+}
+.is-admin-panel .admin-roadmap-card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+.is-admin-panel .admin-roadmap-card__purpose,
+.is-admin-panel .admin-roadmap-card__next {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: #5B6584;
+}
+/* === /Görev 37 === */
 /* === /Görev 30 === */

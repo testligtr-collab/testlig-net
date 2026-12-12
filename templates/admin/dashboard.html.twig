@@ -27,8 +27,9 @@
         qna: 'Gelen sorular, moderasyon ve vitrin.',
         support: 'Destek talepleri ve iletişim ayarları.',
         site: 'Haber, sayfa ve site ayarları.',
-        commerce: 'Ödeme, webhook ve uzlaştırma.',
-        insights: 'Raporlar ve denetim kayıtları.'
+        sales: 'Paketler, teklifler ve lisanslar.',
+        finance: 'Ödemeler, webhook ve uzlaştırma.',
+        system: 'Sistem durumu, raporlar ve denetim.'
     } %}
     {% set section_icons = {
         people: 'users',
@@ -38,8 +39,9 @@
         qna: 'questions',
         support: 'account',
         site: 'default',
-        commerce: 'payments',
-        insights: 'system'
+        sales: 'payments',
+        finance: 'payments',
+        system: 'system'
     } %}
 
     <header class="admin-hello-row">
@@ -115,8 +117,7 @@
         </section>
     </div>
 
-    {% set sections = nav_sections|default([])|filter(section => section.id != 'overview' and section.id != 'in_progress') %}
-    {% set in_progress = nav_sections|default([])|filter(section => section.id == 'in_progress')|first %}
+    {% set sections = nav_sections|default([])|filter(section => section.id != 'overview') %}
     {% set featured_ids = ['learning', 'people', 'campus', 'site', 'media', 'qna'] %}
     {% if sections is not empty %}
         <section class="admin-section admin-section-hub" id="admin-nav-shortcuts" aria-labelledby="nav-shortcuts-heading">
@@ -139,13 +140,9 @@
         </section>
     {% endif %}
 
-    {% if in_progress and in_progress.items|default([]) is not empty %}
-        {% set roadmap_item = in_progress.items|filter(item => item.href == '/yonetim/bolum/operasyon')|first %}
-        <p class="admin-in-progress admin-in-progress--compact muted">
-            Geliştirilen bölümler sol menüdeki <strong>Geliştiriliyor</strong> grubunda.
-            <a href="{{ roadmap_item ? roadmap_item.href : in_progress.items[0].href }}">Yol haritası</a>
-        </p>
-    {% endif %}
+    <p class="admin-in-progress admin-in-progress--compact muted">
+        Planlı bölümler <a href="{{ path('app_admin_roadmap') }}">Yol haritası</a> sayfasında.
+    </p>
 
     <div class="admin-overview-bottom">
         <section class="admin-panel-card admin-content-summary" aria-labelledby="content-status-heading">

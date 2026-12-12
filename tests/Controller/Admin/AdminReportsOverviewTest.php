@@ -123,7 +123,7 @@ final class AdminReportsOverviewTest extends WebTestCase
         $crawler = $client->request('GET', '/yonetim/bolum/raporlar');
         self::assertResponseIsSuccessful();
         self::assertCount(1, $crawler->filter('#panel-sidebar a[href="/yonetim/bolum/raporlar"][aria-current="page"]'));
-        self::assertNotNull($crawler->filter('#nav-group-insights')->attr('open'));
+        self::assertSame('true', $crawler->filter('#nav-group-system .panel-nav-group__toggle')->attr('aria-expanded'));
     }
 
     /**

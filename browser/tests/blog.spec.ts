@@ -1,5 +1,5 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, installVideoAbort, login, manifest, shot, VIDEO_HOSTS, watch } from './support';
+import { assertClean, assertLayout, installVideoAbort, login, manifest, openAdminNavGroup, shot, VIDEO_HOSTS, watch } from './support';
 
 const BLOG_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -204,10 +204,8 @@ test('M27-news Blog real 5-step editorial workflow, dual-admin SoD, News isolati
 
   // Step 1: Author navigates via Site Yönetimi -> Blog, creates category and draft (checking labels, focus & 422 HTML guard).
   await authorPage.goto('/yonetim');
+  await openAdminNavGroup(authorPage, 'site');
   const siteGroup = authorPage.locator('#nav-group-site');
-  if ((await siteGroup.getAttribute('open')) === null) {
-    await siteGroup.locator('summary').click();
-  }
   const blogNavLink = siteGroup.getByRole('link', { name: 'Blog' });
   await blogNavLink.focus();
   await expect(blogNavLink).toBeFocused();

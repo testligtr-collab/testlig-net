@@ -1,16 +1,17 @@
 import { Controller } from '@hotwired/stimulus';
 
-const STORAGE_KEY = 'testlig.admin.nav.openGroups';
+const STORAGE_KEY = 'testlig.admin.nav.openGroup';
 
 export default class extends Controller {
-    static targets = ['search', 'group', 'link'];
+    static targets = ['search', 'group', 'link', 'toggle'];
 
     connect() {
-        this.restoreGroups();
+        this.filtering = false;
+        this.restoreOpenGroup();
         this.ensureCurrentGroupOpen();
         this.onKeydown = (event) => {
             if ((event.ctrlKey || event.metaKey) && (event.key === 'k' || event.key === 'K')) {
-                if (!(this.hasSearchTarget)) {
+                if (!this.hasSearchTarget) {
                     return;
                 }
                 event.preventDefault();
@@ -18,17 +19,34 @@ export default class extends Controller {
             }
         };
         document.addEventListener('keydown', this.onKeydown);
-        this.groupTargets.forEach((group) => {
-            group.addEventListener('toggle', this.persistGroups);
-        });
         this.filter();
     }
 
     disconnect() {
         document.removeEventListener('keydown', this.onKeydown);
-        this.groupTargets.forEach((group) => {
-            group.removeEventListener('toggle', this.persistGroups);
+    }
+
+    toggleGroup(event) {
+        const button = event.currentTarget;
+        if (!(button instanceof HTMLButtonElement)) {
+            return;
+        }
+        const group = button.closest('[data-admin-nav-target="group"]');
+        if (!(group instanceof HTMLElement)) {
+            return;
+        }
+        const willOpen = button.getAttribute('aria-expanded') !== 'true';
+
+        this.groupTargets.forEach((other) => {
+            if (other === group) {
+                return;
+            }
+            this.setGroupOpen(other, false);
         });
+        this.setGroupOpen(group, willOpen);
+        if (willOpen && group.id) {
+            this.persistOpenGroup(group.id);
+        }
     }
 
     filter() {
@@ -42,45 +60,66 @@ export default class extends Controller {
             link.hidden = !match;
             link.classList.toggle('is-nav-filtered-out', !match);
         });
-        this.groupTargets.forEach((group) => {
-            const visible = Array.from(group.querySelectorAll('[data-admin-nav-target="link"]'))
-                .some((link) => !link.hidden);
-            group.classList.toggle('is-nav-group-empty', q !== '' && !visible);
-            if (q !== '' && visible) {
-                group.open = true;
-            }
-        });
+
+        if (q !== '') {
+            this.filtering = true;
+            this.groupTargets.forEach((group) => {
+                const visible = Array.from(group.querySelectorAll('[data-admin-nav-target="link"]'))
+                    .some((link) => !link.hidden);
+                group.classList.toggle('is-nav-group-empty', !visible);
+                if (visible) {
+                    this.setGroupOpen(group, true);
+                }
+            });
+            return;
+        }
+
+        if (this.filtering) {
+            this.filtering = false;
+            this.groupTargets.forEach((group) => {
+                group.classList.remove('is-nav-group-empty');
+                this.setGroupOpen(group, false);
+            });
+            this.restoreOpenGroup();
+            this.ensureCurrentGroupOpen();
+        }
     }
 
-    persistGroups = () => {
+    setGroupOpen(group, open) {
+        const button = group.querySelector('[data-admin-nav-target="toggle"]');
+        const panel = group.querySelector('.panel-nav-group__panel');
+        if (button instanceof HTMLButtonElement) {
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        if (panel instanceof HTMLElement) {
+            panel.hidden = !open;
+        }
+        group.classList.toggle('is-open', open);
+    }
+
+    persistOpenGroup(groupId) {
         try {
-            const openIds = this.groupTargets
-                .filter((group) => group.open)
-                .map((group) => group.id)
-                .filter(Boolean);
-            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(openIds));
+            window.localStorage.setItem(STORAGE_KEY, groupId);
         } catch {
             // localStorage may be unavailable; menu still works.
         }
-    };
+    }
 
-    restoreGroups() {
-        let openIds = [];
+    restoreOpenGroup() {
+        let openId = '';
         try {
             const raw = window.localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed)) {
-                    openIds = parsed.filter((id) => typeof id === 'string');
-                }
+            if (typeof raw === 'string' && raw !== '') {
+                openId = raw;
             }
         } catch {
-            openIds = [];
+            openId = '';
+        }
+        if (openId === '') {
+            return;
         }
         this.groupTargets.forEach((group) => {
-            if (openIds.includes(group.id)) {
-                group.open = true;
-            }
+            this.setGroupOpen(group, group.id === openId);
         });
     }
 
@@ -89,9 +128,15 @@ export default class extends Controller {
         if (!(current instanceof HTMLElement)) {
             return;
         }
-        const group = current.closest('details.panel-nav-group');
-        if (group instanceof HTMLDetailsElement) {
-            group.open = true;
+        const group = current.closest('[data-admin-nav-target="group"]');
+        if (!(group instanceof HTMLElement)) {
+            return;
+        }
+        this.groupTargets.forEach((other) => {
+            this.setGroupOpen(other, other === group);
+        });
+        if (group.id) {
+            this.persistOpenGroup(group.id);
         }
     }
 }

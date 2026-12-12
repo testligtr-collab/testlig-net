@@ -161,7 +161,7 @@ final class AdminCommerceCatalogHttpTest extends WebTestCase
         $this->loginAs($client, 'cmr_nav_admin_'.bin2hex(random_bytes(3)).'@example.com', UserRole::Admin);
         $client->request('GET', '/yonetim/paketler');
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('#nav-group-commerce');
+        self::assertSelectorExists('#nav-group-sales');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/paketler"][aria-current="page"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/teklifler"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/siparisler"]');
@@ -172,23 +172,26 @@ final class AdminCommerceCatalogHttpTest extends WebTestCase
         self::assertSelectorNotExists('#panel-sidebar a[href="/yonetim/uzlastirma"]');
     }
 
-    public function testSuperAdminCommerceGroupHasEightItemsInOrder(): void
+    public function testSuperAdminSalesAndFinanceGroupsSplitInOrder(): void
     {
         $client = static::createClient();
         $this->loginAs($client, 'cmr_nav_sa_'.bin2hex(random_bytes(3)).'@example.com', UserRole::SuperAdmin);
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $hrefs = $client->getCrawler()->filter('#nav-group-commerce a.panel-nav-link')->extract(['href']);
+        $salesHrefs = $client->getCrawler()->filter('#nav-group-sales a.panel-nav-link')->extract(['href']);
         self::assertSame([
             '/yonetim/paketler',
             '/yonetim/teklifler',
             '/yonetim/siparisler',
             '/yonetim/abonelikler',
             '/yonetim/lisanslar',
+        ], $salesHrefs);
+        $financeHrefs = $client->getCrawler()->filter('#nav-group-finance a.panel-nav-link')->extract(['href']);
+        self::assertSame([
             '/yonetim/odemeler',
             '/yonetim/webhook',
             '/yonetim/uzlastirma',
-        ], $hrefs);
+        ], $financeHrefs);
     }
 
     public function testDraftPackageAppearsForSuperAdminList(): void

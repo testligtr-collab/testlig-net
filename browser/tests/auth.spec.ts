@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { assertClean, installVideoAbort, login, manifest, watch } from './support';
+import { assertClean, installVideoAbort, login, logoutFromShell, manifest, watch } from './support';
 
 test('separate contexts log in, reject a token without its cookie, and log out with POST', async ({ browser, request }) => {
   const data = manifest();
@@ -24,8 +24,7 @@ test('separate contexts log in, reject a token without its cookie, and log out w
     const denied = await page.request.get('/cikis');
     expect(denied.status()).toBe(405);
     await expect(page).toHaveURL(entry.path);
-    await page.getByRole('button', { name: 'Çıkış' }).first().click();
-    await page.waitForURL('/');
+    await logoutFromShell(page);
     const privatePage = await page.goto('/hesabim');
     expect(privatePage?.url() ?? page.url()).toContain('/giris');
     await context.close();

@@ -232,3 +232,42 @@ export async function openMobile(page: Page): Promise<void> {
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 }
+
+/** Admin yonetim sol menüsünde akordiyon grubu açar (accordion v2). */
+export async function openAdminNavGroup(page: Page, groupId: string): Promise<void> {
+  const toggle = page.locator(`#nav-group-${groupId} [data-admin-nav-target="toggle"]`);
+  if (await toggle.count() === 0) {
+    return;
+  }
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') {
+    await toggle.click();
+  }
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+}
+
+export async function expectAdminPanelRole(page: Page, label: string): Promise<void> {
+  const avatar = page.locator('.admin-topbar-avatar');
+  await expect(avatar).toBeVisible();
+  await avatar.click();
+  await expect(page.locator('.admin-topbar-menu .panel-role')).toHaveText(label);
+  await avatar.click();
+}
+
+export async function logoutFromShell(page: Page): Promise<void> {
+  const avatar = page.locator('.admin-topbar-avatar');
+  if (await avatar.count() > 0 && await avatar.isVisible()) {
+    await avatar.click();
+    await expect(page.locator('.admin-topbar-menu')).toBeVisible();
+    await page.locator('.admin-topbar-menu button[type="submit"]').click();
+    await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
+    return;
+  }
+  const sidebarLogout = page.locator('#panel-sidebar .admin-logout-form button[type="submit"]');
+  if (await sidebarLogout.count() > 0 && await sidebarLogout.isVisible()) {
+    await sidebarLogout.click();
+    await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
+    return;
+  }
+  await page.getByRole('button', { name: 'Çıkış' }).first().click();
+  await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
+}

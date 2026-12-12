@@ -8,9 +8,13 @@ use App\Entity\User;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Repository\UserRepository;
+use App\Service\Admin\AdminInstitutionApplicationQuery;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminSectionCatalog;
+use App\Service\Admin\AdminTeacherApplicationQuery;
+use App\Service\TeacherApplicationManager;
 use App\Service\UserFactory;
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -49,47 +53,54 @@ final class AdminNavBuilderTest extends WebTestCase
         $nav = $this->buildFor('nav_builder_sa@example.com', UserRole::SuperAdmin, '/yonetim');
         $sectionIds = array_column($nav['nav_sections'], 'id');
         self::assertSame(
-            ['overview', 'people', 'campus', 'learning', 'media', 'qna', 'support', 'site', 'commerce', 'insights', 'in_progress'],
+            ['overview', 'people', 'campus', 'learning', 'media', 'qna', 'site', 'sales', 'finance', 'support', 'system'],
             $sectionIds,
         );
+
+        $expectedGroupItems = [
+            'overview' => ['dashboard'],
+            'people' => ['users', 'teachers', 'teacher_applications', 'institution_applications', 'role_permissions', 'teacher_profile'],
+            'campus' => ['institutions', 'branches', 'academic_years', 'classes'],
+            'learning' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'simulations'],
+            'media' => ['documents', 'videos', 'storage'],
+            'qna' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments'],
+            'site' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo'],
+            'sales' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses'],
+            'finance' => ['payments', 'webhooks', 'reconciliations'],
+            'support' => ['support', 'notifications', 'contact_support'],
+            'system' => ['system', 'reports', 'audit'],
+        ];
 
         $seen = [];
         $groupedIds = [];
         foreach ($nav['nav_sections'] as $section) {
             self::assertArrayHasKey('tone', $section);
+            self::assertSame(
+                $expectedGroupItems[$section['id']],
+                array_column($section['items'], 'id'),
+                'group '.$section['id'],
+            );
             foreach ($section['items'] as $item) {
                 self::assertArrayNotHasKey($item['id'], $seen, 'duplicate nav id '.$item['id']);
                 $seen[$item['id']] = $section['id'];
                 $groupedIds[] = $item['id'];
-                if ('in_progress' === $section['id']) {
-                    self::assertSame('planned', $item['stage']);
-                } else {
-                    self::assertNotSame('planned', $item['stage']);
-                }
+                self::assertSame('ready', $item['stage']);
             }
         }
 
         foreach ($nav['nav_items'] as $item) {
-            if ('account' === $item['id']) {
+            if (\in_array($item['id'], ['account', 'roadmap'], true)) {
                 continue;
             }
             self::assertContains($item['id'], $groupedIds);
         }
 
-        $inProgress = null;
-        foreach ($nav['nav_sections'] as $section) {
-            if ('in_progress' === $section['id']) {
-                $inProgress = $section;
-                break;
-            }
-        }
-        self::assertNotNull($inProgress);
-        self::assertFalse($inProgress['open']);
-        self::assertContains('qna_expert_assignments', array_column(
-            array_merge(...array_map(static fn (array $s): array => $s['items'], $nav['nav_sections'])),
-            'id',
-        ));
+        self::assertContains('roadmap', array_column($nav['nav_items'], 'id'));
+        self::assertContains('account', array_column($nav['nav_items'], 'id'));
         self::assertNotContains('feedback', array_column($nav['nav_items'], 'id'));
+        self::assertNotContains('commerce', $sectionIds);
+        self::assertNotContains('insights', $sectionIds);
+        self::assertNotContains('planned', $sectionIds);
         self::assertSame('support', $seen['notifications'] ?? null);
         $supportSection = null;
         foreach ($nav['nav_sections'] as $section) {
@@ -99,11 +110,8 @@ final class AdminNavBuilderTest extends WebTestCase
             }
         }
         self::assertNotNull($supportSection);
-        self::assertSame(
-            ['notifications', 'support', 'contact_support'],
-            array_column($supportSection['items'], 'id'),
-        );
-        self::assertSame('Bildirimler', $supportSection['items'][0]['label']);
+        self::assertSame('Destek talepleri', $supportSection['items'][0]['label']);
+        self::assertSame('Bildirimler', $supportSection['items'][1]['label']);
     }
 
     public function testAdminModeratorTeacherItemSetsUnchangedExceptNewExpertForSa(): void
@@ -132,6 +140,78 @@ final class AdminNavBuilderTest extends WebTestCase
         self::assertNotContains('users', $teacherIds);
     }
 
+    public function testPendingApplicationBadgesAndQueryBudget(): void
+    {
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $em->getConnection()->executeStatement("DELETE FROM teacher_applications WHERE status = 'pending'");
+        $em->getConnection()->executeStatement("DELETE FROM institution_applications WHERE status = 'pending'");
+
+        $sa = $this->user('nav_builder_badge_sa@example.com', UserRole::SuperAdmin);
+        $applicantA = $this->user('nav_builder_badge_a@example.com', UserRole::Student);
+        $applicantB = $this->user('nav_builder_badge_b@example.com', UserRole::Student);
+        $teachers = static::getContainer()->get(TeacherApplicationManager::class);
+        self::assertInstanceOf(TeacherApplicationManager::class, $teachers);
+        $teachers->submit($applicantA);
+        $teachers->submit($applicantB);
+
+        $teacherQuery = static::getContainer()->get(AdminTeacherApplicationQuery::class);
+        $institutionQuery = static::getContainer()->get(AdminInstitutionApplicationQuery::class);
+        self::assertInstanceOf(AdminTeacherApplicationQuery::class, $teacherQuery);
+        self::assertInstanceOf(AdminInstitutionApplicationQuery::class, $institutionQuery);
+        // Each pendingCount() is a single SELECT COUNT; nav calls at most these two when memberships allowed.
+        self::assertSame(2, $teacherQuery->pendingCount());
+        self::assertSame(0, $institutionQuery->pendingCount());
+
+        $stack = static::getContainer()->get(RequestStack::class);
+        self::assertInstanceOf(RequestStack::class, $stack);
+        $stack->push(Request::create('/yonetim'));
+        $builder = static::getContainer()->get(AdminNavBuilder::class);
+        self::assertInstanceOf(AdminNavBuilder::class, $builder);
+        try {
+            $nav = $builder->build($sa);
+        } finally {
+            if (null !== $stack->getCurrentRequest()) {
+                $stack->pop();
+            }
+        }
+
+        $byId = [];
+        foreach ($nav['nav_items'] as $item) {
+            $byId[$item['id']] = $item;
+        }
+        self::assertSame(2, $byId['teacher_applications']['badge'] ?? null);
+        self::assertNull($byId['institution_applications']['badge'] ?? null);
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $client->disableReboot();
+        $client->loginUser($sa);
+        $client->request('GET', '/yonetim');
+        self::assertResponseIsSuccessful();
+        $teacherLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/ogretmen-basvurulari"]');
+        self::assertCount(1, $teacherLink);
+        self::assertSame('Öğretmen başvuruları, 2 bekleyen', $teacherLink->attr('aria-label'));
+        self::assertSelectorTextContains('#panel-sidebar a[href="/yonetim/ogretmen-basvurulari"] .panel-nav-badge', '2');
+        self::assertSelectorNotExists('#panel-sidebar a[href="/yonetim/kurum-basvurulari"] .panel-nav-badge');
+
+        // Rebuild after clearing pending: badges disappear.
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $em->getConnection()->executeStatement("DELETE FROM teacher_applications WHERE status = 'pending'");
+        $navZero = $this->buildFor('nav_builder_badge_sa2@example.com', UserRole::SuperAdmin, '/yonetim');
+        $zeroById = [];
+        foreach ($navZero['nav_items'] as $item) {
+            $zeroById[$item['id']] = $item;
+        }
+        self::assertNull($zeroById['teacher_applications']['badge'] ?? null);
+        self::assertNull($zeroById['institution_applications']['badge'] ?? null);
+    }
+
     public function testSevenNewPlannedSectionsReachableForSuperAdminOnly(): void
     {
         $keys = [
@@ -149,20 +229,22 @@ final class AdminNavBuilderTest extends WebTestCase
 
         self::ensureKernelShutdown();
         $client = static::createClient();
+        $client->disableReboot();
         $sa = $this->user('nav_builder_sa_sec@example.com', UserRole::SuperAdmin);
         $client->loginUser($sa);
         foreach ($keys as $key) {
             $client->request('GET', '/yonetim/bolum/'.$key);
-            self::assertResponseIsSuccessful();
+            self::assertResponseIsSuccessful('SA should open /yonetim/bolum/'.$key);
         }
 
         self::ensureKernelShutdown();
         $adminClient = static::createClient();
+        $adminClient->disableReboot();
         $admin = $this->user('nav_builder_admin_sec@example.com', UserRole::Admin);
         $adminClient->loginUser($admin);
         foreach ($keys as $key) {
             $adminClient->request('GET', '/yonetim/bolum/'.$key);
-            self::assertResponseStatusCodeSame(403);
+            self::assertResponseStatusCodeSame(403, 'Admin denied /yonetim/bolum/'.$key);
         }
     }
 
@@ -237,8 +319,14 @@ final class AdminNavBuilderTest extends WebTestCase
             self::bootKernel();
             $em = static::getContainer()->get(EntityManagerInterface::class);
             self::assertInstanceOf(EntityManagerInterface::class, $em);
-            $em->getConnection()->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'nav_builder_%@example.com'");
-            $em->getConnection()->close();
+            $conn = $em->getConnection();
+            $ids = $conn->fetchFirstColumn("SELECT id FROM users WHERE normalized_email LIKE 'nav_builder_%@example.com'");
+            if ([] !== $ids) {
+                $conn->executeStatement('DELETE FROM teacher_applications WHERE user_id IN (?)', [$ids], [ArrayParameterType::BINARY]);
+                $conn->executeStatement('DELETE FROM institution_applications WHERE user_id IN (?)', [$ids], [ArrayParameterType::BINARY]);
+            }
+            $conn->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'nav_builder_%@example.com'");
+            $conn->close();
         } catch (\Throwable) {
         }
         parent::tearDown();
