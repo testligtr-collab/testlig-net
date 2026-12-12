@@ -19,13 +19,16 @@ use Twig\Environment;
  * Runs after the security firewall (priority 8) so a SuperAdmin session is known and
  * bypasses the lock. Settings are read through the fail-open provider, so a database
  * or cache failure can never lock the site.
+ *
+ * Payment provider webhooks (`/webhook/`) stay exempt: a payment completed during maintenance must still
+ * be recorded, and the webhook ingress does its own signature verification.
  */
 final class MaintenanceModeSubscriber implements EventSubscriberInterface
 {
     private const RETRY_AFTER_SECONDS = 600;
 
     /** @var list<string> path prefixes that are always served */
-    private const EXEMPT_PREFIXES = ['/yonetim', '/build/', '/assets/', '/images/', '/favicon', '/_wdt', '/_profiler'];
+    private const EXEMPT_PREFIXES = ['/yonetim', '/webhook/', '/build/', '/assets/', '/images/', '/favicon', '/_wdt', '/_profiler'];
 
     /** @var list<string> routes that are exempt as an exact path or with a sub-path */
     private const EXEMPT_EXACT_OR_SUBPATH = ['/giris', '/cikis', '/health', '/robots.txt'];

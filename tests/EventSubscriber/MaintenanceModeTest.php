@@ -72,6 +72,21 @@ final class MaintenanceModeTest extends WebTestCase
         self::assertNotSame(503, $client->getResponse()->getStatusCode());
     }
 
+    public function testPaymentWebhookIsNotBlockedByMaintenance(): void
+    {
+        $this->seedSettingsRow(['maintenance_enabled' => 1, 'maintenance_message' => 'Webhook muafiyet testi.']);
+
+        $client = $this->browser();
+        $client->request('POST', '/webhook/odeme/iyzico', [], [], ['CONTENT_TYPE' => 'application/json'], '{}');
+
+        // Whatever the webhook ingress answers (signature rejection, unknown provider, ...), it must not be
+        // the maintenance page.
+        self::assertNotSame(503, $client->getResponse()->getStatusCode());
+        self::assertSelectorNotExists('[data-testid="maintenance-message"]');
+        self::assertFalse($client->getResponse()->headers->has('Retry-After'));
+        self::assertStringNotContainsString('Webhook muafiyet testi.', (string) $client->getResponse()->getContent());
+    }
+
     public function testBlankMessageFallsBackToTheDefault(): void
     {
         $this->seedSettingsRow(['maintenance_enabled' => 1, 'maintenance_message' => '   ']);
