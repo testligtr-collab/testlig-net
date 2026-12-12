@@ -2,20 +2,52 @@
 
 {% block title %}Kayıt ol — Testlig{% endblock %}
 
+{% block body_class %}rg-gateway-page{% endblock %}
+
 {% block body %}
-<section class="page page--wide">
-    <h1>Nasıl devam etmek istersiniz?</h1>
-    <p class="muted">Testlig hesabı e-posta ile oluşturulur. Öğretmen ve kurum yollarında erişim, başvurunuz incelenmeden açılmaz.</p>
+<div class="rg-gateway rg-gateway--choose" data-testid="register-gateway-choose">
+    <div class="rg-gateway__blobs" aria-hidden="true"></div>
+    <div class="rg-gateway__inner page page--wide">
+        <header class="rg-gateway__header">
+            <h1>Nasıl devam etmek istersiniz?</h1>
+            <p class="rg-gateway__lead">Testlig hesabı e-posta ile oluşturulur. Öğretmen ve kurum yollarında erişim, başvurunuz incelenmeden açılmaz.</p>
+        </header>
 
-    <div class="register-choices" role="list">
-        {% for choice in flows %}
-            <a class="register-choice" role="listitem" href="{{ path('app_register_flow', {flow: choice.value}) }}">
-                <span class="register-choice__title">{{ choice.title }}</span>
-                <span class="register-choice__summary">{{ choice.summary }}</span>
-            </a>
-        {% endfor %}
+        <div class="rg-gateway__cards" role="list">
+            {% for choice in flows %}
+                <article
+                    class="rg-card rg-card--{{ choice.gatewayRoleKey() }}"
+                    role="listitem"
+                    data-testid="register-card-{{ choice.value }}"
+                >
+                    <div class="rg-card__visual">
+                        {% include 'security/_register_role_visual.html.twig' with {
+                            flow: choice,
+                            role_images: role_images|default({}),
+                            eager: loop.first
+                        } only %}
+                    </div>
+                    <div class="rg-card__body">
+                        <h2 class="rg-card__title">{{ choice.title }}</h2>
+                        <p class="rg-card__summary">{{ choice.summary }}</p>
+                        <a
+                            class="rg-card__cta btn btn--primary"
+                            href="{{ path('app_register_flow', {flow: choice.value}) }}"
+                            data-testid="register-card-cta-{{ choice.value }}"
+                        >{{ choice.continueLabel() }}</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+        <p class="rg-gateway__meta">
+            Hesabın var mı? <a href="{{ path('app_login') }}">Giriş yap</a>
+        </p>
+        <p class="rg-gateway__meta rg-gateway__meta--note">
+            Okulundan davet bağlantısı aldıysan bağlantıyı aç; davet akışı e-postandaki adrese göre ilerler.
+        </p>
+
+        {% include 'security/_register_gateway_trust.html.twig' %}
     </div>
-
-    <p class="muted">Zaten hesabınız var mı? <a href="{{ path('app_login') }}">Giriş yapın</a></p>
-</section>
+</div>
 {% endblock %}

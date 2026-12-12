@@ -1,65 +1,69 @@
-{% extends 'base.html.twig' %}
+{% extends 'security/_register_gateway_layout.html.twig' %}
 
 {% block title %}{{ flow.title }} — Kayıt — Testlig{% endblock %}
 
-{% block body %}
-<section class="page">
-    <p class="eyebrow"><a href="{{ path('app_register') }}">← Kayıt seçenekleri</a></p>
-    <h1>{{ flow.title }}</h1>
+{% set gateway_tone = flow.gatewayRoleKey() %}
+{% set gateway_panel_title = flow.title %}
+{% set gateway_bullets = flow.gatewayBullets() %}
 
+{% block gateway_eyebrow %}
+    <a href="{{ path('app_register') }}">← Kayıt seçenekleri</a>
+{% endblock %}
+
+{% block gateway_title %}{{ flow.title }}{% endblock %}
+
+{% block gateway_lead %}
     {% if flow.requiresApplicationFollowUp %}
-        <p class="muted">Önce e-posta doğrulamalı bir hesap oluşturursunuz. Doğrulayıp giriş yaptıktan sonra başvurunuzu gönderirsiniz. Başvuru inceleme tamamlanana kadar özel erişim açılmaz.</p>
+        <p class="rg-gateway__form-lede">Önce e-posta doğrulamalı bir hesap oluşturursunuz. Doğrulayıp giriş yaptıktan sonra başvurunuzu gönderirsiniz. Başvuru inceleme tamamlanana kadar özel erişim açılmaz.</p>
     {% elseif flow.value == 'veli' %}
-        <p class="muted">Veli hesabı e-posta ile oluşur. Çocuk bağlantısı bu adımda kurulmaz; veli telefonu öğrenci hesabına yazılmaz.</p>
+        <p class="rg-gateway__form-lede">Veli hesabı e-posta ile oluşur. Çocuk bağlantısı bu adımda kurulmaz; veli telefonu öğrenci hesabına yazılmaz.</p>
     {% else %}
-        <p class="muted">Öğrenci hesabı e-posta ile oluşur. Kayıt sonrası e-posta doğrulaması gerekir.</p>
+        <p class="rg-gateway__form-lede">Öğrenci hesabı e-posta ile oluşur. Kayıt sonrası e-posta doğrulaması gerekir.</p>
     {% endif %}
+{% endblock %}
 
+{% block gateway_body %}
     {% if rateLimitMessage is defined and rateLimitMessage %}
         <p class="flash-error" role="alert">{{ rateLimitMessage }}</p>
     {% endif %}
 
-    {{ form_start(registrationForm, {attr: {novalidate: 'novalidate'}}) }}
+    {{ form_start(registrationForm, {attr: {novalidate: 'novalidate', class: 'rg-form'}}) }}
         {{ form_errors(registrationForm) }}
-        <div class="form-row">
-            {{ form_label(registrationForm.firstName) }}
-            {{ form_widget(registrationForm.firstName) }}
-            {{ form_errors(registrationForm.firstName) }}
-        </div>
-        <div class="form-row">
-            {{ form_label(registrationForm.lastName) }}
-            {{ form_widget(registrationForm.lastName) }}
-            {{ form_errors(registrationForm.lastName) }}
-        </div>
-        <div class="form-row">
-            {{ form_label(registrationForm.email) }}
-            {{ form_widget(registrationForm.email) }}
-            {{ form_errors(registrationForm.email) }}
-        </div>
-        <div class="form-row">
-            {{ form_label(registrationForm.plainPassword.first) }}
-            {{ form_widget(registrationForm.plainPassword.first) }}
-            <p class="form-help">{{ registrationForm.plainPassword.first.vars.help }}</p>
-            {{ form_errors(registrationForm.plainPassword.first) }}
-        </div>
-        <div class="form-row">
-            {{ form_label(registrationForm.plainPassword.second) }}
-            {{ form_widget(registrationForm.plainPassword.second) }}
-            {{ form_errors(registrationForm.plainPassword.second) }}
-            {{ form_errors(registrationForm.plainPassword) }}
-        </div>
-        <div class="form-row checkbox-row">
+        {% for row in [
+            registrationForm.firstName,
+            registrationForm.lastName,
+            registrationForm.email
+        ] %}
+            {% set field_id = row.vars.id %}
+            {% set error_id = field_id ~ '_error' %}
+            <div class="form-row rg-form-row">
+                {{ form_label(row) }}
+                {{ form_widget(row, {attr: {
+                    'aria-describedby': row.vars.errors|length > 0 ? error_id : null
+                }}) }}
+                <div id="{{ error_id }}">{{ form_errors(row) }}</div>
+            </div>
+        {% endfor %}
+
+        {% include 'security/_register_password_row.html.twig' with {field: registrationForm.plainPassword.first} only %}
+        {% include 'security/_register_password_row.html.twig' with {field: registrationForm.plainPassword.second} only %}
+        {{ form_errors(registrationForm.plainPassword) }}
+
+        <div class="form-row checkbox-row rg-form-row">
             {{ form_widget(registrationForm.agreeTerms) }}
             {{ form_label(registrationForm.agreeTerms) }}
         </div>
         {{ form_errors(registrationForm.agreeTerms) }}
         {{ form_rest(registrationForm) }}
-        <button class="btn btn--primary" type="submit">
+        <button class="btn btn--primary rg-form__submit" type="submit">
             {% if flow.requiresApplicationFollowUp %}Hesap oluştur{% else %}Kayıt ol{% endif %}
         </button>
     {{ form_end(registrationForm) }}
+{% endblock %}
 
-    <p class="muted">Zaten hesabınız var mı? <a href="{{ path('app_login') }}">Giriş yapın</a>
+{% block gateway_footer %}
+    <p class="rg-gateway__form-footer muted">
+        Zaten hesabınız var mı? <a href="{{ path('app_login') }}">Giriş yapın</a>
         {% if flow.requiresApplicationFollowUp %}
             · Doğrulanmış hesabınızla
             {% if flow.value == 'ogretmen' %}
@@ -70,5 +74,4 @@
             gidin
         {% endif %}
     </p>
-</section>
 {% endblock %}

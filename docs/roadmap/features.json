@@ -15,10 +15,12 @@
       "depends_on": [],
       "evidence": [
         "src/Controller/RegistrationController.php",
-        "2026-12-10: Kayıt POST IP rate-limit (registration_ip 5/15dk; test ortamı fixed 5/15dk). Aşımda 429 + form yeniden; hesap oluşmaz. Test: RegistrationControllerTest::testIpRateLimitBlocksFurtherRegistrationWithoutCreatingAccount. Production kabulü değildir."
+        "2026-12-10: Kayıt POST IP rate-limit (registration_ip 5/15dk; test ortamı fixed 5/15dk). Aşımda 429 + form yeniden; hesap oluşmaz. Test: RegistrationControllerTest::testIpRateLimitBlocksFurtherRegistrationWithoutCreatingAccount. Production kabulü değildir.",
+        "2026-12-11 (Görev 35, sunum): /kayit rol kartları (publicChoices sırası), /kayit/{flow} ve /giris split gateway; form alanları/CSRF/rate-limit değişmedi. RegisterRoleImageResolver + register/*.webp yoksa SVG yedek. Stimulus password-visibility. Kanıt: browser/tests/register-gateway.spec.ts, RegistrationControllerTest. Production kabulü değildir."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/263"
+        "https://github.com/testligtr-collab/testlig-net/pull/263",
+        "https://github.com/testligtr-collab/testlig-net/pull/272"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
@@ -36,7 +38,8 @@
         "src/Controller/Admin/AdminInstitutionApplicationController.php: yalnız aktif ve doğrulanmış SuperAdmin bekleyen kurum başvurusunu mevcut markApproved ve markRejected ile onaylar veya reddeder. Onay kurum, üyelik veya rol vermez. Onaylı başvurudan ayrı POST, InstitutionCreator ile pending kurum ve owner üyeliği oluşturup başvuruya bağlar. Aktivasyon ve manager üyeliği bu dilimde yok.",
         "src/Controller/Admin/AdminTeacherApplicationController.php: /yonetim/ogretmen-basvurulari mevcut SuperAdmin kuyruğunu gerçek sayaç, arama, durum filtresi ve sayfalama ile gösterir. Onay markApproved ile başvuruyu approved yapar ve rol vermez. Ret markRejected ile decision_reason_code kaydeder. Öğretmen rolü yalnız ayrı POST ile bir kez verilir. Kurum üyeliği ve sınıf ataması verilmez. CI ekran görüntüsü canlı kabul değildir.",
         "src/Presentation/TeacherApplicationRejectReason.php: ret formu doğrulanmış kodları Türkçe etiketle seçtirir. incomplete_documents etiketi Eksik belgelerdir. Boş veya katalog dışı değer markRejected çağrılmaz ve audit yazılmaz. Eski tanınmayan kod Diğer / eski kayıt olarak okunur. Onay ve ayrı öğretmen rolü verme aynı kalır.",
-        "src/Controller/Admin/AdminInstitutionApplicationController.php: /yonetim/kurum-basvurulari mevcut SuperAdmin kuyruğunu gerçek sayaç, kurum adı veya başvuran araması, durum filtresi ve sayfalama ile gösterir. Onay markApproved ile başvuruyu approved yapar; kurum, üyelik veya rol vermez. Ret seçimi InstitutionApplicationRejectReason ile doğrulanır; incomplete_documents etiketi Eksik belgelerdir. Boş veya katalog dışı değer markRejected çağırmaz. Kurum oluşturma ayrı POST ile InstitutionCreator üzerinden pending kurum ve owner üyeliği kurar. Aktivasyon ve manager üyeliği bu dilimde yok. CI ekran görüntüsü canlı kabul değildir."
+        "src/Controller/Admin/AdminInstitutionApplicationController.php: /yonetim/kurum-basvurulari mevcut SuperAdmin kuyruğunu gerçek sayaç, kurum adı veya başvuran araması, durum filtresi ve sayfalama ile gösterir. Onay markApproved ile başvuruyu approved yapar; kurum, üyelik veya rol vermez. Ret seçimi InstitutionApplicationRejectReason ile doğrulanır; incomplete_documents etiketi Eksik belgelerdir. Boş veya katalog dışı değer markRejected çağırmaz. Kurum oluşturma ayrı POST ile InstitutionCreator üzerinden pending kurum ve owner üyeliği kurar. Aktivasyon ve manager üyeliği bu dilimde yok. CI ekran görüntüsü canlı kabul değildir.",
+        "2026-12-11 (Görev 35, sunum): /kayit öğretmen ve kurum kartları başvuru + inceleme mesajını doğru özetler; form akışı değişmedi. Kanıt: register-gateway.spec.ts. Production kabulü değildir."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/116",
@@ -72,10 +75,12 @@
       "depends_on": [],
       "evidence": [
         "src/Controller/SecurityController.php",
+        "2026-12-11 (Görev 35, sunum): /giris, /sifremi-unuttum ve /sifre-yenile register-gateway görsel dili; parola göster/gizle Stimulus; giriş CSRF ve catalog return değişmedi. Kanıt: browser/tests/register-gateway.spec.ts, AuthenticationFlowTest. Production kabulü değildir.",
         "2026-11-26 kullanıcı kararı: active_feature_ids X01-homework iken bu dilim açıkça yetkilendirilmiş dar giriş dönüşü işidir. Eski davranış: herkese açık ders kataloğu (/dersler/{sınıf}/{ders}/{ünite}) üzerindeki 'Giriş yap' bağlantıları düz /giris idi; Symfony hedef yolu yalnız korumalı bir adres anonim istendiğinde saklandığından ziyaretçi girişten sonra rol varsayılanına (öğrenci için /ogrenci) düşüyor, üniteyi kaybediyordu. Yeni davranış: ünite ve konu CTA'ları /giris?sinif&ders&unite[&konu] taşır; App\\Security\\CatalogLoginReturn bu koordinatları yalnız yayımlanmış kayıtlarla doğrulayıp oturuma yazar (30 dk, tek kullanımlık). Başarılı girişte yalnız tamamlanmış profilli ve aynı sınıftaki öğrenci için yayımlı öğrenci rotası (app_student_course_unit/app_student_course_topic) route adından yeniden üretilir; her rota mevcut erişim denetimini korur. Geçersiz, harici, süresi dolmuş, yayından kalkmış, başka sınıf veya başka rol hedefi mevcut rol varsayılanına düşer. Yanlış parolada hedef korunur; parametresiz GET /giris hedefi siler; /giris doğrudan girişi, rol yönlendirmeleri, çıkış ve CSRF değişmedi. Kayıt/e-posta doğrulama akışı kapsam dışıdır. Testler: tests/Controller/CatalogLoginReturnTest.php, tests/Security/CatalogLoginReturnTest.php, browser/tests/catalog-login-return.spec.ts. Ekran görüntüsü ve CI canlı kabul değildir; main birleşmesi, dağıtım ve canlı kabul ayrı kanıt gerektirir. Durum değişmez."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/238"
+        "https://github.com/testligtr-collab/testlig-net/pull/238",
+        "https://github.com/testligtr-collab/testlig-net/pull/272"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null

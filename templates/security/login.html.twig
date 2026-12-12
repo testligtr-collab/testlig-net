@@ -1,34 +1,63 @@
-{% extends 'base.html.twig' %}
+{% extends 'security/_register_gateway_layout.html.twig' %}
 
 {% block title %}Giriş — Testlig{% endblock %}
 
-{% block body %}
-<section class="page">
-    <h1>Giriş yap</h1>
+{% set gateway_tone = 'login' %}
+{% set gateway_panel_title = 'Hesabına giriş yap' %}
+{% set gateway_bullets = [
+    'E-posta adresin ve parolanla hesabına güvenli şekilde giriş yaparsın.',
+    'Hesabın aktif ve e-postası doğrulanmış olmalıdır.',
+    'Şifreni unuttuysan e-posta ile sıfırlama bağlantısı isteyebilirsin.',
+] %}
 
+{% block gateway_title %}Giriş yap{% endblock %}
+
+{% block gateway_lead %}
     {% if resume_catalog|default(false) %}
-        <p class="muted" data-login-resume>Derse devam etmek için giriş yap.</p>
+        <p class="rg-gateway__form-lede" data-login-resume>Derse devam etmek için giriş yap.</p>
     {% endif %}
-
     {% if error %}
         <div class="flash flash-error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
     {% endif %}
+{% endblock %}
 
-    <form method="post" action="{{ path('app_login') }}" novalidate>
-        <div class="form-row">
+{% block gateway_body %}
+    <form class="rg-form" method="post" action="{{ path('app_login') }}" novalidate>
+        <div class="form-row rg-form-row">
             <label for="username">E-posta</label>
             <input id="username" type="email" name="_username" value="{{ last_username }}" required autocomplete="username">
         </div>
-        <div class="form-row">
+        <div class="form-row rg-form-row" data-controller="password-visibility">
             <label for="password">Parola</label>
-            <input id="password" type="password" name="_password" required autocomplete="current-password">
+            <div class="rg-password-field">
+                <input
+                    id="password"
+                    class="rg-password-field__input"
+                    type="password"
+                    name="_password"
+                    required
+                    autocomplete="current-password"
+                    data-password-visibility-target="input"
+                >
+                <button
+                    class="rg-password-field__toggle"
+                    type="button"
+                    data-password-visibility-target="toggle"
+                    data-action="password-visibility#toggle"
+                    aria-pressed="false"
+                    aria-label="Şifreyi göster"
+                    aria-controls="password"
+                    data-testid="login-password-toggle"
+                >Göster</button>
+            </div>
         </div>
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-        <button class="btn" type="submit">Giriş yap</button>
+        <button class="btn btn--primary rg-form__submit" type="submit">Giriş yap</button>
     </form>
+{% endblock %}
 
-    <p class="muted">Hesabınız yok mu? <a href="{{ path('app_register') }}">Kayıt olun</a></p>
-    <p class="muted"><a href="{{ path('app_forgot_password_request') }}">Şifremi unuttum</a></p>
-    <p class="muted">Doğrulama e-postası gelmedi mi? <a href="{{ path('app_resend_verification') }}">Yeniden gönder</a></p>
-</section>
+{% block gateway_footer %}
+    <p class="rg-gateway__form-footer muted">Hesabınız yok mu? <a href="{{ path('app_register') }}">Kayıt olun</a></p>
+    <p class="rg-gateway__form-footer muted"><a href="{{ path('app_forgot_password_request') }}">Şifremi unuttum</a></p>
+    <p class="rg-gateway__form-footer muted">Doğrulama e-postası gelmedi mi? <a href="{{ path('app_resend_verification') }}">Yeniden gönder</a></p>
 {% endblock %}

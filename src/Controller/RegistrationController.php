@@ -9,6 +9,7 @@ use App\Enum\RegistrationFlow;
 use App\Exception\RegistrationFailedException;
 use App\Form\RegistrationFormType;
 use App\Form\ResendVerificationFormType;
+use App\Presentation\RegisterRoleImageResolver;
 use App\Service\EmailVerificationSenderInterface;
 use App\Service\OutboundMailCapability;
 use App\Service\RegistrationService;
@@ -26,7 +27,7 @@ final class RegistrationController extends AbstractController
     private const SESSION_EMAIL_DISPATCHED_KEY = 'registration_email_dispatched';
 
     #[Route('/kayit', name: 'app_register', methods: ['GET'])]
-    public function choose(): Response
+    public function choose(RegisterRoleImageResolver $roleImages): Response
     {
         if ($this->getUser()) {
             return $this->redirectToRoute('app_account');
@@ -34,6 +35,7 @@ final class RegistrationController extends AbstractController
 
         return $this->render('security/register_choose.html.twig', [
             'flows' => RegistrationFlow::publicChoices(),
+            'role_images' => $roleImages->availabilityMap(),
         ]);
     }
 
@@ -49,8 +51,10 @@ final class RegistrationController extends AbstractController
         RegistrationService $registrationService,
         #[Autowire(service: 'limiter.registration_ip')]
         RateLimiterFactory $registrationIpLimiter,
+        RegisterRoleImageResolver $roleImages,
     ): Response {
         $registrationFlow = RegistrationFlow::from($flow);
+        $roleImageMap = $roleImages->availabilityMap();
 
         if ($this->getUser()) {
             if (RegistrationFlow::TeacherApplication === $registrationFlow) {
@@ -88,6 +92,7 @@ final class RegistrationController extends AbstractController
                 return $this->render('security/register.html.twig', [
                     'registrationForm' => $form,
                     'flow' => $registrationFlow,
+                    'role_images' => $roleImageMap,
                     'rateLimitMessage' => 'Çok fazla istek. Lütfen daha sonra tekrar deneyin.',
                 ], new Response(status: 429, headers: ['Retry-After' => (string) $seconds]));
             }
@@ -110,6 +115,7 @@ final class RegistrationController extends AbstractController
         return $this->render('security/register.html.twig', [
             'registrationForm' => $form,
             'flow' => $registrationFlow,
+            'role_images' => $roleImageMap,
         ]);
     }
 

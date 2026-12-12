@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Presentation\RegisterRoleImageResolver;
 use App\Security\CatalogLoginReturn;
 use App\Security\LoginFormAuthenticator;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -23,7 +24,7 @@ final class SecurityController extends AbstractController
     }
 
     #[Route('/giris', name: LoginFormAuthenticator::LOGIN_ROUTE, methods: ['GET', 'POST'])]
-    public function login(Request $request, AuthenticationUtils $authenticationUtils): Response
+    public function login(Request $request, AuthenticationUtils $authenticationUtils, RegisterRoleImageResolver $roleImages): Response
     {
         $session = $request->getSession();
         $query = $request->query->all();
@@ -57,6 +58,7 @@ final class SecurityController extends AbstractController
             'last_username' => $authenticationUtils->getLastUsername(),
             'error' => $error,
             'resume_catalog' => $this->catalogReturn->hasPending($session),
+            'role_images' => $roleImages->availabilityMap(),
         ]);
     }
 

@@ -10,6 +10,7 @@ use App\Enum\PasswordResetFailureReason;
 use App\Exception\PasswordResetFailedException;
 use App\Form\ForgotPasswordFormType;
 use App\Form\ResetPasswordFormType;
+use App\Presentation\RegisterRoleImageResolver;
 use App\Service\EmailNormalizer;
 use App\Service\OutboundMailCapability;
 use App\Service\PasswordManager;
@@ -48,7 +49,7 @@ final class ResetPasswordController extends AbstractController
     }
 
     #[Route('/sifremi-unuttum', name: 'app_forgot_password_request', methods: ['GET', 'POST'])]
-    public function request(Request $request): Response
+    public function request(Request $request, RegisterRoleImageResolver $roleImages): Response
     {
         if ($this->getUser()) {
             $this->cleanSessionAfterReset();
@@ -76,6 +77,7 @@ final class ResetPasswordController extends AbstractController
         $response = $this->render('security/forgot_password.html.twig', [
             'requestForm' => $form,
             'mailAvailable' => $this->outboundMail->canDeliver(),
+            'role_images' => $roleImages->availabilityMap(),
         ]);
         $this->applyNoReferrer($response);
 
@@ -129,7 +131,7 @@ final class ResetPasswordController extends AbstractController
     }
 
     #[Route('/sifre-yenile', name: 'app_reset_password', methods: ['GET', 'POST'])]
-    public function reset(Request $request): Response
+    public function reset(Request $request, RegisterRoleImageResolver $roleImages): Response
     {
         if ($this->getUser()) {
             $this->cleanSessionAfterReset();
@@ -180,6 +182,7 @@ final class ResetPasswordController extends AbstractController
 
         $response = $this->render('security/reset_password.html.twig', [
             'resetForm' => $form,
+            'role_images' => $roleImages->availabilityMap(),
         ]);
         $this->applyNoReferrer($response);
 
