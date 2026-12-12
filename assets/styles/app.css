@@ -5313,3 +5313,71 @@ textarea.revision-text { field-sizing: content; }
     outline-offset: 2px;
 }
 
+
+/* === M32: platform duyuru şeridi + bakım modu uyarısı === */
+.platform-banner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid transparent;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+.platform-banner[hidden] {
+    display: none;
+}
+.platform-banner--info {
+    background: #e8f0fe;
+    color: #0b2a6b;
+    border-bottom-color: #b6ccfa;
+}
+.platform-banner--success {
+    background: #e3f6ea;
+    color: #0b3d1f;
+    border-bottom-color: #a8dbb9;
+}
+.platform-banner--warning {
+    background: #fff1d6;
+    color: #5a3300;
+    border-bottom-color: #f2cf8a;
+}
+.platform-banner__text {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+.platform-banner__link {
+    margin-left: 0.4rem;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+}
+.platform-banner__close {
+    flex: 0 0 auto;
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.platform-banner__close:hover,
+.platform-banner__close:focus-visible {
+    background: rgba(0, 0, 0, 0.1);
+}
+.platform-maintenance-strip {
+    padding: 0.3rem 1rem;
+    background: #b42318;
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: center;
+}

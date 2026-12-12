@@ -1,0 +1,7 @@
+{% set notices = platform_notices() %}
+{% if notices.maintenance %}
+    <div class="platform-maintenance-strip" role="status" data-testid="platform-maintenance-strip">Bakım modu açık — ziyaretçiler ve öğrenciler siteyi göremiyor. Siz Süper Yönetici olarak siteyi normal görüyorsunuz.</div>
+{% endif %}
+{% if (show_banner is not defined or show_banner) and notices.banner %}
+    {% include 'components/_platform_banner.html.twig' with { banner: notices.banner } only %}
+{% endif %}

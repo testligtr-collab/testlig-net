@@ -273,6 +273,8 @@ final class SecurityAuditMetadataSanitizer
         'reset_to_default',
         // M28-seo homepage metadata (changed field names only; never title/description text).
         'changed_fields',
+        // M32 platform settings (maintenance on/off flag only; never message or banner text).
+        'maintenance_enabled',
     ];
 
     /**
