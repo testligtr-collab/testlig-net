@@ -1,9 +1,22 @@
 import { expect, test } from '@playwright/test';
-import { installVideoAbort, login, manifest, watch } from './support';
+import { installVideoAbort, login, logoutFromShell, manifest, openAdminNavGroup, watch } from './support';
 
 const MENU_VIEWPORTS = [
   { width: 1440, height: 768 },
   { width: 1280, height: 720 },
+] as const;
+
+const ACCORDION_GROUPS = [
+  'people',
+  'campus',
+  'learning',
+  'media',
+  'qna',
+  'site',
+  'sales',
+  'finance',
+  'support',
+  'system',
 ] as const;
 
 test('admin menu v2 accordion fits viewport and account menu logs out', async ({ page }) => {
@@ -18,17 +31,26 @@ test('admin menu v2 accordion fits viewport and account menu logs out', async ({
     await page.goto('/yonetim/bolum/sayfalar');
     const nav = page.locator('#panel-sidebar .panel-sidebar__nav');
     await expect(nav).toBeVisible();
-    const metrics = await nav.evaluate((node) => ({
-      overflowY: getComputedStyle(node).overflowY,
-    }));
-    expect(metrics.overflowY).toBe('auto');
 
-    const openGroups = page.locator('#panel-sidebar .panel-nav-group.is-open');
-    await expect(openGroups).toHaveCount(1);
-    await expect(openGroups).toHaveAttribute('id', 'nav-group-site');
+    for (const groupId of ACCORDION_GROUPS) {
+      const group = page.locator(`#nav-group-${groupId}`);
+      if ((await group.count()) === 0) {
+        continue;
+      }
+      await openAdminNavGroup(page, groupId);
+      await expect(page.locator('#panel-sidebar .panel-nav-group.is-open')).toHaveCount(1);
+      await expect(group).toHaveClass(/is-open/);
+      const metrics = await nav.evaluate((node) => ({
+        scrollHeight: node.scrollHeight,
+        clientHeight: node.clientHeight,
+      }));
+      expect(
+        metrics.scrollHeight,
+        `${viewport.width}x${viewport.height} ${groupId} scrollHeight`,
+      ).toBeLessThanOrEqual(metrics.clientHeight + 1);
+    }
 
-    const learningToggle = page.locator('#nav-group-learning [data-admin-nav-target="toggle"]');
-    await learningToggle.click();
+    await openAdminNavGroup(page, 'learning');
     await expect(page.locator('#nav-group-learning')).toHaveClass(/is-open/);
     await expect(page.locator('#nav-group-site')).not.toHaveClass(/is-open/);
   }
@@ -42,13 +64,16 @@ test('admin menu v2 accordion fits viewport and account menu logs out', async ({
   await expect(lastVisible).toBeInViewport();
   await search.fill('');
   await expect(page.locator('#panel-sidebar .panel-nav-group.is-open')).toHaveCount(1);
+  const cleared = await page.locator('#panel-sidebar .panel-sidebar__nav').evaluate((node) => ({
+    scrollHeight: node.scrollHeight,
+    clientHeight: node.clientHeight,
+  }));
+  expect(cleared.scrollHeight).toBeLessThanOrEqual(cleared.clientHeight + 1);
 
   await page.goto('/yonetim');
   await page.keyboard.press('Control+k');
   await expect(page.locator('#admin-nav-search')).toBeFocused();
 
-  await page.locator('.admin-topbar-avatar').click();
-  await expect(page.locator('.admin-topbar-menu')).toBeVisible();
-  await page.locator('.admin-topbar-menu button[type="submit"]').click();
-  await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
+  await logoutFromShell(page);
+  await expect(page).toHaveURL(/\/(giris)?$/);
 });

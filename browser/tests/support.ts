@@ -255,9 +255,16 @@ export async function expectAdminPanelRole(page: Page, label: string): Promise<v
 
 export async function logoutFromShell(page: Page): Promise<void> {
   const avatar = page.locator('.admin-topbar-avatar');
-  if (await avatar.isVisible()) {
+  if (await avatar.count() > 0 && await avatar.isVisible()) {
     await avatar.click();
+    await expect(page.locator('.admin-topbar-menu')).toBeVisible();
     await page.locator('.admin-topbar-menu button[type="submit"]').click();
+    await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
+    return;
+  }
+  const sidebarLogout = page.locator('#panel-sidebar .admin-logout-form button[type="submit"]');
+  if (await sidebarLogout.count() > 0 && await sidebarLogout.isVisible()) {
+    await sidebarLogout.click();
     await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
     return;
   }

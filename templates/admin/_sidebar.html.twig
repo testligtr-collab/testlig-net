@@ -104,10 +104,34 @@
             {% endif %}
         {% endfor %}
     </nav>
+    {% if workspace_shell|default(false) %}
+        <div class="admin-sidebar__user">
+            {% include 'components/avatar.html.twig' with { initials: avatar_initials } only %}
+            <div>
+                <p class="admin-sidebar__name">{{ display_name }}</p>
+                <p class="panel-role">{{ panel_role_label }}</p>
+                <div class="admin-sidebar__user-actions">
+                    <a href="{{ path('app_account') }}" data-action="click->panel-shell#closeMenu">Hesabım</a>
+                    <span aria-hidden="true">·</span>
+                    <form method="post" action="{{ path('app_logout') }}" class="admin-logout-form admin-logout-form--inline">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                        <button type="submit" class="admin-sidebar__logout-link">Çıkış</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endif %}
     <div class="admin-sidebar__foot">
-        {% for item in nav_items|default([])|filter(item => item.id == 'roadmap') %}
-            <a class="admin-sidebar__roadmap" href="{{ item.href }}" data-action="click->panel-shell#closeMenu">Yol haritası</a>
-        {% endfor %}
+        {% if not workspace_shell|default(false) %}
+            {% for item in nav_items|default([])|filter(item => item.id == 'roadmap') %}
+                <a class="admin-sidebar__roadmap" href="{{ item.href }}" data-action="click->panel-shell#closeMenu">Yol haritası</a>
+            {% endfor %}
+        {% else %}
+            <a class="panel-nav-link" href="{{ path('app_home') }}" data-action="click->panel-shell#closeMenu">
+                {% include 'components/admin_icon.html.twig' with { icon: 'default' } only %}
+                <span>Ana sayfa</span>
+            </a>
+        {% endif %}
         <button
             type="button"
             class="btn btn--ghost admin-sidebar__collapse"
