@@ -52,7 +52,10 @@ test('login password toggle and reduced motion', async ({ page }) => {
   await toggle.click();
   await expect(password).toHaveAttribute('type', 'text');
   await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(toggle).toHaveAttribute('aria-label', 'Şifreyi gizle');
+  await expect(toggle).toHaveAttribute('aria-controls', 'password');
   await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-label', 'Şifreyi göster');
   await expect(password).toHaveAttribute('type', 'password');
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -68,6 +71,9 @@ test('register flow shows password toggles', async ({ page }) => {
   const toggles = page.locator('.rg-password-field__toggle');
   await expect(toggles).toHaveCount(2);
   const firstPassword = page.locator('input[data-password-visibility-target="input"]').first();
+  await expect(toggles.first()).toHaveAttribute('aria-label', 'Şifreyi göster');
   await toggles.first().click();
   await expect(firstPassword).toHaveAttribute('type', 'text');
+  await expect(toggles.first()).toHaveAttribute('aria-label', 'Şifreyi gizle');
+  await expect(page.getByLabel('Parola', { exact: true })).toHaveCount(1);
 });
