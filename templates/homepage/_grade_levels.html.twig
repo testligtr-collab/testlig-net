@@ -1,3 +1,10 @@
+{# Fixed descriptions of the four content types a grade will offer. Presentation only: no links, no live data. #}
+{% set grade_preview_cards = [
+    { symbol: '▣', tone: 'blue', title: 'Konu Anlatımları', text: 'Anlaşılır, eğlenceli ve sade içerikler' },
+    { symbol: '✦', tone: 'mint', title: 'Etkileşimli Çalışmalar', text: 'Uygulayarak öğren, kalıcı hâle getir' },
+    { symbol: '▤', tone: 'blue', title: 'Testler', text: 'Bilgini ölç, öğrenmeye devam et' },
+    { symbol: '★', tone: 'gold', title: 'Deneme Sınavları', text: 'Kendini sınavlara hazırla' },
+] %}
 <section id="siniflar" class="hp-section" aria-labelledby="siniflar-title">
     <div class="container">
         <h2 id="siniflar-title" class="hp-section__title hp-section__title--center">Sınıfını seç, içerikleri keşfet.</h2>
@@ -38,10 +45,12 @@
                 >
                     <div class="hp-grade-panel__intro">
                         <h3>{{ book.grade }}. Sınıf{{ book.grade == 8 ? ' · LGS' : '' }}</h3>
+                        <p class="hp-grade-panel__tagline">Merak et, öğren, kendini geliştir!</p>
                         {% if book.ready %}
-                            <p>Yayımlanmış dersleri ders kataloğunda inceleyebilirsin. Ders içeriği öğrenci hesabıyla açılır.</p>
+                            <p class="hp-grade-panel__note">Yayımlanmış dersleri ders kataloğunda inceleyebilirsin. Ders içeriği öğrenci hesabıyla açılır.</p>
                         {% else %}
-                            <p>Bu sınıfın dersleri henüz yayımlanmadı.</p>
+                            <span class="hp-chip hp-chip--soon" role="status">Yakında</span>
+                            <p class="hp-grade-panel__note">İçerikler hazırlanıyor; bu sınıfın dersleri henüz yayımlanmadı.</p>
                         {% endif %}
                     </div>
                     {% if book.ready %}
@@ -60,8 +69,16 @@
                             <a class="btn btn--cta" href="{{ path('app_public_catalog_grade', {grade: book.grade}) }}">{{ book.grade }}. sınıf derslerini gör</a>
                         </div>
                     {% else %}
-                        <div class="hp-grade-status hp-grade-status--soon">
-                            <span class="hp-chip" role="status">İçerikler hazırlanıyor</span>
+                        <div class="hp-grade-detail hp-grade-detail--soon">
+                            <ul class="hp-grade-stats hp-grade-stats--preview" aria-label="{{ book.grade }}. sınıf için hazırlanan içerik türleri">
+                                {% for preview in grade_preview_cards %}
+                                    <li class="hp-grade-type hp-grade-type--preview">
+                                        <span class="hp-grade-type__symbol hp-grade-type__symbol--{{ preview.tone }}" aria-hidden="true">{{ preview.symbol }}</span>
+                                        <h3>{{ preview.title }}</h3>
+                                        <p>{{ preview.text }}</p>
+                                    </li>
+                                {% endfor %}
+                            </ul>
                         </div>
                     {% endif %}
                 </div>
