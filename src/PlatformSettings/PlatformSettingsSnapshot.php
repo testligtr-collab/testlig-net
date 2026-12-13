@@ -6,6 +6,7 @@ namespace App\PlatformSettings;
 
 use App\Entity\PlatformSettings;
 use App\Enum\PlatformBannerTone;
+use App\FeatureFlag\FeatureFlag;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -13,6 +14,9 @@ use Symfony\Component\Uid\Uuid;
  */
 final class PlatformSettingsSnapshot
 {
+    /**
+     * @param array<string, bool> $featureFlags explicit on/off states by flag key; absent key means ON
+     */
     public function __construct(
         public readonly bool $maintenanceEnabled,
         public readonly string $maintenanceMessage,
@@ -25,6 +29,7 @@ final class PlatformSettingsSnapshot
         public readonly int $version,
         public readonly ?\DateTimeImmutable $updatedAt,
         public readonly bool $hasRecord,
+        public readonly array $featureFlags = [],
     ) {
     }
 
@@ -53,6 +58,7 @@ final class PlatformSettingsSnapshot
             (int) $row['version'],
             self::utc($row['updated_at'] ?? null),
             true,
+            self::parseFeatureFlags($row['feature_flags'] ?? null),
         );
     }
 
@@ -73,6 +79,7 @@ final class PlatformSettingsSnapshot
             'version' => $this->version,
             'updated_at' => $this->updatedAt?->getTimestamp(),
             'has_record' => $this->hasRecord,
+            'feature_flags' => $this->featureFlags,
         ];
     }
 
@@ -98,7 +105,45 @@ final class PlatformSettingsSnapshot
             (int) ($data['version'] ?? 0),
             $ts($data['updated_at'] ?? null),
             (bool) ($data['has_record'] ?? false),
+            self::parseFeatureFlags($data['feature_flags'] ?? null),
         );
+    }
+
+    /**
+     * Missing, unknown or corrupt state means the module stays available (fail-open).
+     */
+    public function isFeatureEnabled(FeatureFlag $flag): bool
+    {
+        return $this->featureFlags[$flag->value] ?? true;
+    }
+
+    /**
+     * Reads the stored JSON column (or a cached array): keeps only known flag keys with boolean values,
+     * anything corrupt degrades to an empty map, which means every flag is ON.
+     *
+     * @return array<string, bool>
+     */
+    public static function parseFeatureFlags(mixed $raw): array
+    {
+        if (\is_string($raw)) {
+            try {
+                $raw = json_decode($raw, true, 8, \JSON_THROW_ON_ERROR);
+            } catch (\JsonException) {
+                return [];
+            }
+        }
+        if (!\is_array($raw)) {
+            return [];
+        }
+
+        $flags = [];
+        foreach (FeatureFlag::cases() as $flag) {
+            if (isset($raw[$flag->value]) && \is_bool($raw[$flag->value])) {
+                $flags[$flag->value] = $raw[$flag->value];
+            }
+        }
+
+        return $flags;
     }
 
     public function effectiveMaintenanceMessage(): string

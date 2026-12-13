@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
+use App\FeatureFlag\FeatureFlags;
 use App\Service\Navigation\MenuFooterLayoutResolver;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Extension\AbstractExtension;
@@ -27,6 +28,7 @@ final class PublicNavExtension extends AbstractExtension
     public function __construct(
         private readonly RequestStack $requests,
         private readonly ?MenuFooterLayoutResolver $layoutResolver = null,
+        private readonly ?FeatureFlags $featureFlags = null,
     ) {
     }
 
@@ -49,13 +51,25 @@ final class PublicNavExtension extends AbstractExtension
         if (null !== $this->layoutResolver) {
             $slug = $request?->attributes->get('slug');
 
-            return $this->layoutResolver->resolve()->headerNavItems(
+            return $this->visible($this->layoutResolver->resolve()->headerNavItems(
                 $currentRoute,
                 \is_string($slug) ? $slug : null,
-            );
+            ));
         }
 
-        return self::items($currentRoute);
+        return $this->visible(self::items($currentRoute));
+    }
+
+    /**
+     * Hides entries that point at a module the SuperAdmin switched off (M32 feature flags).
+     *
+     * @param list<array{id: string, label: string, route: string|null, url: string|null, current: bool}> $items
+     *
+     * @return list<array{id: string, label: string, route: string|null, url: string|null, current: bool}>
+     */
+    private function visible(array $items): array
+    {
+        return null === $this->featureFlags ? $items : $this->featureFlags->filterLinks($items);
     }
 
     /**

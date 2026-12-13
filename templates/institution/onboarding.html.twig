@@ -18,7 +18,9 @@
         {% else %}
             <p>Aktif bir kurum üyeliği açıldığında burası kendi kurumunuzun çalışma alanı olur.</p>
         {% endif %}
-        <p><a class="btn btn--cta" href="{{ path('app_institution_application') }}">Kurum başvurusu</a></p>
+        {% if feature_enabled('institution_application') %}
+            <p><a class="btn btn--cta" href="{{ path('app_institution_application') }}">Kurum başvurusu</a></p>
+        {% endif %}
         <p><a href="{{ path('app_home') }}">Ana sayfa</a></p>
     </section>
 </div>

@@ -8,6 +8,8 @@ use App\Dto\InstitutionApplicationRequest;
 use App\Dto\TeacherApplicationRequest;
 use App\Entity\User;
 use App\Exception\OnboardingApplicationException;
+use App\FeatureFlag\FeatureFlag;
+use App\FeatureFlag\RequiresFeature;
 use App\Form\InstitutionApplicationFormType;
 use App\Form\TeacherApplicationFormType;
 use App\Repository\InstitutionApplicationRepository;
@@ -38,6 +40,7 @@ final class OnboardingApplicationController extends AbstractController
     }
 
     #[Route('/basvuru/ogretmen', name: 'app_teacher_application', methods: ['GET', 'POST'])]
+    #[RequiresFeature(FeatureFlag::TeacherApplication)]
     #[IsGranted('ROLE_USER')]
     public function teacher(
         Request $request,
@@ -74,6 +77,7 @@ final class OnboardingApplicationController extends AbstractController
     }
 
     #[Route('/basvuru/kurum', name: 'app_institution_application', methods: ['GET', 'POST'])]
+    #[RequiresFeature(FeatureFlag::InstitutionApplication)]
     #[IsGranted('ROLE_USER')]
     public function institution(
         Request $request,

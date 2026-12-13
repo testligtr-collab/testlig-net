@@ -3,7 +3,9 @@
         <div>
             <h2 id="kurumlar-title" class="hp-section__title">{{ view.institutionTitle }}</h2>
             <p class="hp-section__lead">{{ view.institutionBody }}</p>
-            <a class="btn btn--cta" href="{{ path('app_register_flow', {flow: 'kurum'}) }}">Kurum başvurusu yap</a>
+            {% if feature_enabled('registration') %}
+                <a class="btn btn--cta" href="{{ path('app_register_flow', {flow: 'kurum'}) }}">Kurum başvurusu yap</a>
+            {% endif %}
         </div>
         <figure class="hp-sample-figure">
             <img

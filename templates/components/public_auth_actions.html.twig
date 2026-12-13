@@ -14,5 +14,7 @@
     </form>
 {% else %}
     <a class="btn btn--ghost{{ stack }}" href="{{ path('app_login') }}">Giriş Yap</a>
-    <a class="btn btn--cta{{ stack }}" href="{{ path('app_register') }}">Kayıt Ol</a>
+    {% if feature_enabled('registration') %}
+        <a class="btn btn--cta{{ stack }}" href="{{ path('app_register') }}">Kayıt Ol</a>
+    {% endif %}
 {% endif %}

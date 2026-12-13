@@ -63,6 +63,14 @@ class PlatformSettings
     #[ORM\Column(name: 'banner_ends_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $bannerEndsAt = null;
 
+    /**
+     * M32 feature flag states keyed by {@see \App\FeatureFlag\FeatureFlag} value; NULL means every flag is ON.
+     *
+     * @var array<string, bool>|null
+     */
+    #[ORM\Column(name: 'feature_flags', type: Types::JSON, nullable: true)]
+    private ?array $featureFlags = null;
+
     #[ORM\Column(type: Types::INTEGER, options: ['unsigned' => true, 'default' => 0])]
     private int $version = 0;
 
@@ -136,6 +144,14 @@ class PlatformSettings
     public function getBannerEndsAt(): ?\DateTimeImmutable
     {
         return $this->bannerEndsAt;
+    }
+
+    /**
+     * @return array<string, bool>|null
+     */
+    public function getFeatureFlags(): ?array
+    {
+        return $this->featureFlags;
     }
 
     public function getVersion(): int

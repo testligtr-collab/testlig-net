@@ -61,6 +61,8 @@ trait PlatformSettingsTestSupport
     }
 
     /**
+     * $overrides['feature_flags'] may be an array (encoded as JSON), a raw string (e.g. corrupt JSON) or null.
+     *
      * @param array<string, mixed> $overrides
      */
     private function seedSettingsRow(array $overrides = []): void
@@ -74,6 +76,7 @@ trait PlatformSettingsTestSupport
             'banner_link_page_id' => null,
             'banner_starts_at' => null,
             'banner_ends_at' => null,
+            'feature_flags' => null,
             'version' => 1,
         ];
         $conn = $this->platformConnection();
@@ -81,8 +84,8 @@ trait PlatformSettingsTestSupport
         $conn->executeStatement(
             'INSERT INTO platform_settings
                 (id, settings_key, maintenance_enabled, maintenance_message, banner_enabled, banner_text, banner_tone,
-                 banner_link_page_id, banner_starts_at, banner_ends_at, version, updated_by_id, created_at, updated_at)
-             VALUES (UNHEX(REPLACE(UUID(), \'-\', \'\')), \'platform\', :me, :mm, :be, :bt, :tone, :link, :starts, :ends, :version, NULL, UTC_TIMESTAMP(), UTC_TIMESTAMP())',
+                 banner_link_page_id, banner_starts_at, banner_ends_at, feature_flags, version, updated_by_id, created_at, updated_at)
+             VALUES (UNHEX(REPLACE(UUID(), \'-\', \'\')), \'platform\', :me, :mm, :be, :bt, :tone, :link, :starts, :ends, :flags, :version, NULL, UTC_TIMESTAMP(), UTC_TIMESTAMP())',
             [
                 'me' => $row['maintenance_enabled'],
                 'mm' => $row['maintenance_message'],
@@ -92,6 +95,7 @@ trait PlatformSettingsTestSupport
                 'link' => null !== $row['banner_link_page_id'] ? Uuid::fromString((string) $row['banner_link_page_id'])->toBinary() : null,
                 'starts' => $row['banner_starts_at'],
                 'ends' => $row['banner_ends_at'],
+                'flags' => \is_array($row['feature_flags']) ? json_encode($row['feature_flags'], \JSON_THROW_ON_ERROR) : $row['feature_flags'],
                 'version' => $row['version'],
             ],
             ['link' => \Doctrine\DBAL\ParameterType::BINARY],

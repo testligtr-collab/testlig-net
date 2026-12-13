@@ -11,7 +11,9 @@
                                 <li>{{ item }}</li>
                             {% endfor %}
                         </ul>
-                        <a class="btn btn--cta" href="{{ path('app_register_flow', {flow: audience.registerFlow}) }}">{{ audience.actionLabel }}</a>
+                        {% if feature_enabled('registration') %}
+                            <a class="btn btn--cta" href="{{ path('app_register_flow', {flow: audience.registerFlow}) }}">{{ audience.actionLabel }}</a>
+                        {% endif %}
                     </div>
                     <img
                         src="{{ audience.image }}"

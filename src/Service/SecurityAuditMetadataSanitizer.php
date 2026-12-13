@@ -275,6 +275,9 @@ final class SecurityAuditMetadataSanitizer
         'changed_fields',
         // M32 platform settings (maintenance on/off flag only; never message or banner text).
         'maintenance_enabled',
+        // M32 feature flags (code-defined flag keys that switched on/off; never any content).
+        'feature_flags_enabled',
+        'feature_flags_disabled',
     ];
 
     /**

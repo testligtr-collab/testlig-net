@@ -14,6 +14,7 @@ use App\Enum\SecurityAuditActorType;
 use App\Enum\SecurityAuditOutcome;
 use App\Enum\SitePageStatus;
 use App\Exception\PlatformSettingsException;
+use App\FeatureFlag\FeatureFlag;
 use App\Repository\PlatformSettingsRepository;
 use App\Repository\SitePageRepository;
 use App\Security\AdminAuthorization;
@@ -33,7 +34,11 @@ use Symfony\Component\Uid\Uuid;
  * SuperAdmin-only fresh DB authorization and optimistic version checking.
  *
  * Message and banner texts are never written to the audit log: only changed field
- * names, the version and the resulting maintenance on/off state.
+ * names, the version and the resulting maintenance on/off state. Feature flag changes add only the
+ * flag keys that switched on or off.
+ *
+ * @phpstan-type Values array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>}
+ * @phpstan-type Submitted array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>|null}
  */
 final class PlatformSettingsManager
 {
@@ -49,6 +54,7 @@ final class PlatformSettingsManager
         'banner_link_page_id',
         'banner_starts_at',
         'banner_ends_at',
+        'feature_flags',
     ];
 
     public const DISPLAY_ZONE = 'Europe/Istanbul';
@@ -68,7 +74,8 @@ final class PlatformSettingsManager
     /**
      * @param array<array-key, mixed> $input maintenance_enabled, maintenance_confirm, maintenance_message,
      *                                       banner_enabled, banner_text, banner_tone, banner_link_page_id,
-     *                                       banner_starts_at, banner_ends_at (local Europe/Istanbul, Y-m-d\TH:i)
+     *                                       banner_starts_at, banner_ends_at (local Europe/Istanbul, Y-m-d\TH:i),
+     *                                       feature_flags (list of ENABLED flag keys; null keeps the stored states)
      */
     public function save(Uuid $actorId, int $expectedVersion, array $input): PlatformSettingsSaveResult
     {
@@ -108,28 +115,31 @@ final class PlatformSettingsManager
                     $this->assertLinkPublishable($normalized['banner_link_page_id']);
                 }
 
+                // A submission without the feature switches keeps the stored states untouched.
+                $values = array_merge($normalized, ['feature_flags' => $normalized['feature_flags'] ?? $stored['feature_flags']]);
+
                 if (null === $existing) {
                     try {
-                        $id = $this->settings->insert($normalized, $freshActor, $now);
+                        $id = $this->settings->insert($values, $freshActor, $now);
                     } catch (UniqueConstraintViolationException) {
                         throw PlatformSettingsException::conflict();
                     }
-                    $this->recordAudit($freshActor, $id, 1, $this->changedFields($stored, $normalized), $normalized['maintenance_enabled'], false);
+                    $this->recordAudit($freshActor, $id, 1, $stored, $values, false);
 
                     return new PlatformSettingsSaveResult(true, 1, $this->provider->getFresh());
                 }
 
-                if ($this->sameValues($stored, $normalized)) {
+                if ($this->sameValues($stored, $values)) {
                     return new PlatformSettingsSaveResult(false, $existing->version, $existing);
                 }
 
                 $id = $this->rowId($row);
-                if (!$this->settings->updateWithExpectedVersion($id, $normalized, $freshActor, $now, $expectedVersion)) {
+                if (!$this->settings->updateWithExpectedVersion($id, $values, $freshActor, $now, $expectedVersion)) {
                     throw PlatformSettingsException::conflict();
                 }
 
                 $version = $expectedVersion + 1;
-                $this->recordAudit($freshActor, $id, $version, $this->changedFields($stored, $normalized), $normalized['maintenance_enabled'], false);
+                $this->recordAudit($freshActor, $id, $version, $stored, $values, false);
 
                 return new PlatformSettingsSaveResult(true, $version, $this->provider->getFresh());
             });
@@ -174,8 +184,8 @@ final class PlatformSettingsManager
                     $freshActor,
                     $id,
                     $expectedVersion + 1,
-                    $this->changedFields($this->valuesOf($existing), $this->valuesOf(PlatformSettingsSnapshot::defaults())),
-                    false,
+                    $this->valuesOf($existing),
+                    $this->valuesOf(PlatformSettingsSnapshot::defaults()),
                     true,
                 );
 
@@ -189,7 +199,7 @@ final class PlatformSettingsManager
     /**
      * @param array<array-key, mixed> $input
      *
-     * @return array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable}
+     * @return Submitted
      */
     private function validateAndNormalize(array $input): array
     {
@@ -232,7 +242,37 @@ final class PlatformSettingsManager
             'banner_link_page_id' => $link,
             'banner_starts_at' => $starts,
             'banner_ends_at' => $ends,
+            'feature_flags' => $this->featureFlagsInput($input['feature_flags'] ?? null),
         ];
+    }
+
+    /**
+     * @return array<string, bool>|null null when the submission carried no feature switches (keep stored states)
+     */
+    private function featureFlagsInput(mixed $value): ?array
+    {
+        if (null === $value) {
+            return null;
+        }
+        if (!\is_array($value)) {
+            throw PlatformSettingsException::invalid('Özellik anahtarları geçersiz.');
+        }
+
+        $enabled = [];
+        foreach ($value as $key) {
+            if (!\is_string($key)) {
+                throw PlatformSettingsException::invalid('Özellik anahtarları geçersiz.');
+            }
+            $enabled[$key] = true;
+        }
+
+        // Unknown keys are dropped; every known flag gets an explicit state.
+        $flags = [];
+        foreach (FeatureFlag::cases() as $flag) {
+            $flags[$flag->value] = isset($enabled[$flag->value]);
+        }
+
+        return $flags;
     }
 
     private function flag(mixed $value): bool
@@ -305,7 +345,7 @@ final class PlatformSettingsManager
     }
 
     /**
-     * @return array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable}
+     * @return Values
      */
     private function valuesOf(PlatformSettingsSnapshot $snapshot): array
     {
@@ -318,7 +358,21 @@ final class PlatformSettingsManager
             'banner_link_page_id' => $snapshot->bannerLinkPageId ?? '',
             'banner_starts_at' => $snapshot->bannerStartsAt,
             'banner_ends_at' => $snapshot->bannerEndsAt,
+            'feature_flags' => $this->flagStatesOf($snapshot),
         ];
+    }
+
+    /**
+     * @return array<string, bool> an explicit state for every known flag, in enum order
+     */
+    private function flagStatesOf(PlatformSettingsSnapshot $snapshot): array
+    {
+        $states = [];
+        foreach (FeatureFlag::cases() as $flag) {
+            $states[$flag->value] = $snapshot->isFeatureEnabled($flag);
+        }
+
+        return $states;
     }
 
     /**
@@ -366,10 +420,25 @@ final class PlatformSettingsManager
     }
 
     /**
-     * @param list<string> $changedFields
+     * @param Values $before
+     * @param Values $after
      */
-    private function recordAudit(User $actor, Uuid $settingsId, int $version, array $changedFields, bool $maintenanceEnabled, bool $reset): void
+    private function recordAudit(User $actor, Uuid $settingsId, int $version, array $before, array $after, bool $reset): void
     {
+        $enabled = [];
+        $disabled = [];
+        foreach (FeatureFlag::cases() as $flag) {
+            $was = $before['feature_flags'][$flag->value] ?? true;
+            $is = $after['feature_flags'][$flag->value] ?? true;
+            if ($was !== $is) {
+                if ($is) {
+                    $enabled[] = $flag->value;
+                } else {
+                    $disabled[] = $flag->value;
+                }
+            }
+        }
+
         $this->auditRecorder->record(new SecurityAuditContext(
             action: SecurityAuditAction::PlatformSettingsUpdated,
             actorType: SecurityAuditActorType::User,
@@ -380,8 +449,10 @@ final class PlatformSettingsManager
                 'resource_id' => $settingsId->toRfc4122(),
                 'version' => $version,
                 'reset_to_default' => $reset,
-                'changed_fields' => $changedFields,
-                'maintenance_enabled' => $maintenanceEnabled,
+                'changed_fields' => $this->changedFields($before, $after),
+                'maintenance_enabled' => $after['maintenance_enabled'],
+                'feature_flags_enabled' => $enabled,
+                'feature_flags_disabled' => $disabled,
             ],
         ), false);
     }

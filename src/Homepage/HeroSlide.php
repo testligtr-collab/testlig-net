@@ -28,4 +28,24 @@ final readonly class HeroSlide
         public ?string $buttonLabelCustom = null,
     ) {
     }
+
+    /**
+     * Same slide without its call-to-action, used when the button points at a module that is switched off.
+     */
+    public function withoutButton(): self
+    {
+        return new self(
+            title: $this->title,
+            lead: $this->lead,
+            imageKey: $this->imageKey,
+            imagePath: $this->imagePath,
+            imageAlt: $this->imageAlt,
+            imageWidth: $this->imageWidth,
+            imageHeight: $this->imageHeight,
+            buttonTargetKey: null,
+            buttonLabel: null,
+            buttonHref: null,
+            buttonLabelCustom: $this->buttonLabelCustom,
+        );
+    }
 }

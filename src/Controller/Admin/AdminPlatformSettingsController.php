@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Entity\PlatformSettings;
 use App\Enum\PlatformBannerTone;
 use App\Exception\PlatformSettingsException;
+use App\FeatureFlag\FeatureFlag;
 use App\PlatformSettings\PlatformSettingsManager;
 use App\PlatformSettings\PlatformSettingsProvider;
 use App\PlatformSettings\PlatformSettingsSnapshot;
@@ -20,7 +21,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * SuperAdmin-only platform settings: maintenance mode and the site-wide announcement banner.
+ * SuperAdmin-only platform settings: maintenance mode, the site-wide announcement banner and feature flags.
  */
 #[Route('/yonetim/bolum/ayarlar')]
 #[IsGranted(AdminPermission::ADMIN_PLATFORM_SETTINGS_MANAGE)]
@@ -72,6 +73,8 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'banner_link_page_id' => $payload['banner_link_page_id'] ?? null,
             'banner_starts_at' => $payload['banner_starts_at'] ?? null,
             'banner_ends_at' => $payload['banner_ends_at'] ?? null,
+            // Only a submission that carries the feature section changes the flags.
+            'feature_flags' => isset($payload['features_submitted']) ? (\is_array($payload['features'] ?? null) ? $payload['features'] : []) : null,
         ];
 
         try {
@@ -128,7 +131,7 @@ final class AdminPlatformSettingsController extends AdminBaseController
     }
 
     /**
-     * @param array<string, string|bool>|null $form
+     * @param array<string, string|bool|list<string>|null>|null $form
      */
     private function renderManagerError(PlatformSettingsException $e, ?array $form): Response
     {
@@ -145,7 +148,7 @@ final class AdminPlatformSettingsController extends AdminBaseController
     /**
      * @param array<array-key, mixed> $payload
      *
-     * @return array<string, string|bool>
+     * @return array<string, string|bool|list<string>|null>
      */
     private function formValues(array $payload): array
     {
@@ -161,11 +164,14 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'banner_link_page_id' => $str('banner_link_page_id'),
             'banner_starts_at' => $str('banner_starts_at'),
             'banner_ends_at' => $str('banner_ends_at'),
+            'features' => isset($payload['features_submitted'])
+                ? array_values(array_filter(\is_array($payload['features'] ?? null) ? $payload['features'] : [], 'is_string'))
+                : null,
         ];
     }
 
     /**
-     * @return array<string, string|bool>
+     * @return array<string, string|bool|list<string>|null>
      */
     private function formFromSnapshot(PlatformSettingsSnapshot $snapshot): array
     {
@@ -180,11 +186,27 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'banner_link_page_id' => $snapshot->bannerLinkPageId ?? '',
             'banner_starts_at' => $local($snapshot->bannerStartsAt),
             'banner_ends_at' => $local($snapshot->bannerEndsAt),
+            'features' => $this->enabledFeatureKeys($snapshot),
         ];
     }
 
     /**
-     * @param array<string, string|bool>|null $form submitted values to echo back after a validation error
+     * @return list<string>
+     */
+    private function enabledFeatureKeys(PlatformSettingsSnapshot $snapshot): array
+    {
+        $keys = [];
+        foreach (FeatureFlag::cases() as $flag) {
+            if ($snapshot->isFeatureEnabled($flag)) {
+                $keys[] = $flag->value;
+            }
+        }
+
+        return $keys;
+    }
+
+    /**
+     * @param array<string, string|bool|list<string>|null>|null $form submitted values to echo back after a validation error
      */
     private function renderIndex(
         PlatformSettingsSnapshot $snapshot,
@@ -194,12 +216,15 @@ final class AdminPlatformSettingsController extends AdminBaseController
         ?array $form = null,
     ): Response {
         $values = $form ?? $this->formFromSnapshot($snapshot);
-        $tone = PlatformBannerTone::tryFrom((string) $values['banner_tone']) ?? PlatformBannerTone::Info;
+        // A rejected submission without the feature section falls back to the stored states.
+        $values['features'] ??= $this->enabledFeatureKeys($snapshot);
+        $tone = PlatformBannerTone::tryFrom(\is_string($values['banner_tone'] ?? null) ? $values['banner_tone'] : '') ?? PlatformBannerTone::Info;
 
         return $this->renderAdmin('admin/platform_settings/index.html.twig', [
             'snapshot' => $snapshot,
             'form' => $values,
             'tones' => PlatformBannerTone::cases(),
+            'feature_flags' => FeatureFlag::cases(),
             'preview_tone' => $tone->value,
             'published_pages' => $this->pages->findPublishedPickerList(),
             'limits' => [

@@ -16,7 +16,7 @@
             title: 'Platform ayarları',
             crumb_label: 'Platform ayarları',
             show_breadcrumb: false,
-            description: 'Bakım modunu ve site genelindeki duyuru şeridini yönetin. Özellik bayrakları bu ekranda yoktur. Yalnız Süper Yönetici kullanabilir.'
+            description: 'Bakım modunu, site genelindeki duyuru şeridini ve herkese açık modülleri (özellikler) yönetin. Yalnız Süper Yönetici kullanabilir.'
         } only %}
 
         {% if error_message is not null %}
@@ -144,6 +144,19 @@
                 } only %}
             </section>
 
+            <section class="admin-section admin-platform-card" aria-labelledby="features-heading" data-testid="platform-features-card">
+                <h2 id="features-heading">Özellikler</h2>
+                <p class="muted">Kapalı bir özelliğin sayfaları ziyaretçilere kapanır ve bağlantıları menülerden kalkar. Yönetim ekranları etkilenmez. Hepsi varsayılan olarak açıktır.</p>
+                <input type="hidden" name="features_submitted" value="1">
+
+                {% for flag in feature_flags %}
+                    <label class="admin-platform-check">
+                        <input type="checkbox" name="features[]" value="{{ flag.value }}"{% if flag.value in form.features %} checked{% endif %} data-testid="platform-feature-{{ flag.value }}">
+                        <span><strong>{{ flag.label }}</strong> — {{ flag.description }}</span>
+                    </label>
+                {% endfor %}
+            </section>
+
             <div class="admin-contact-form__actions">
                 <button type="submit" class="btn btn--primary" data-testid="platform-settings-save">Ayarları kaydet</button>
             </div>
@@ -152,7 +165,7 @@
         {% if snapshot.hasRecord %}
             <section class="admin-section admin-contact-reset" aria-labelledby="platform-reset-heading">
                 <h2 id="platform-reset-heading">Varsayılana dön</h2>
-                <p class="muted">Kayıt silinir: bakım modu kapanır ve duyuru şeridi kaldırılır.</p>
+                <p class="muted">Kayıt silinir: bakım modu kapanır, duyuru şeridi kaldırılır ve tüm özellikler açılır.</p>
                 <form
                     method="post"
                     action="{{ path('app_admin_platform_settings_reset') }}"
