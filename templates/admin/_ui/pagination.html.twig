@@ -5,7 +5,7 @@
 {% set aui_last = min(aui_total, result.page * result.pageSize) %}
 {% set aui_params = route_params|default({})|merge(query|default({})) %}
 <nav class="aui-pagination" aria-label="Sayfalama">
-    <p class="aui-pagination__meta">{{ aui_total }} {{ noun|default('kayıt') }} içinden {{ aui_first }}–{{ aui_last }} gösteriliyor</p>
+    <p class="aui-pagination__meta">{{ aui_total }} {{ noun|default('kayıt') }} içinden {{ aui_first }}–{{ aui_last }} gösteriliyor · {{ result.pageSize }}/sayfa</p>
     <div class="aui-pagination__links">
         {% if result.page > 1 %}
             <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path(route, aui_params|merge({ page: result.page - 1, page_size: result.pageSize })) }}">Önceki</a>

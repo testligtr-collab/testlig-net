@@ -44,23 +44,23 @@ final class AdminUserDetailPresentationTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Kullanıcı detayı');
         self::assertSelectorTextContains('body', 'Hesap bilgilerini, rollerini ve durumunu yönet.');
-        self::assertSelectorTextContains('.admin-user-detail-name', $first);
-        self::assertSelectorTextContains('.admin-user-detail-email', $email);
-        self::assertSelectorTextContains('.admin-user-avatar', 'US');
-        self::assertSelectorTextContains('.admin-user-detail-pills', 'Aktif');
-        self::assertSelectorTextContains('.admin-user-detail-pills', 'Öğretmen');
-        self::assertSelectorTextContains('.admin-user-detail-pills', 'Veli');
-        self::assertSelectorTextContains('.admin-user-detail-pills', 'Zümre başkanı');
-        self::assertSelectorTextContains('.admin-user-detail-pills', 'Kullanıcı');
-        self::assertSelectorTextContains('.admin-user-detail-meta', 'Doğrulanmış');
+        self::assertSelectorTextContains('[data-testid="user-detail-name"]', $first);
+        self::assertSelectorTextContains('[data-testid="user-detail-email"]', $email);
+        self::assertSelectorTextContains('[data-testid="user-detail-avatar"]', 'US');
+        self::assertSelectorTextContains('[data-testid="user-detail-pills"]', 'Aktif');
+        self::assertSelectorTextContains('[data-testid="user-detail-pills"]', 'Öğretmen');
+        self::assertSelectorTextContains('[data-testid="user-detail-pills"]', 'Veli');
+        self::assertSelectorTextContains('[data-testid="user-detail-pills"]', 'Zümre başkanı');
+        self::assertSelectorTextContains('[data-testid="user-detail-pills"]', 'Kullanıcı');
+        self::assertSelectorTextContains('[data-testid="user-detail-meta"]', 'Doğrulanmış');
         self::assertMatchesRegularExpression(
             '/\d{1,2} (Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara) \d{4} · \d{2}:\d{2}/',
-            $crawler->filter('.admin-user-detail-date')->text(),
+            $crawler->filter('[data-testid="user-detail-date"]')->text(),
         );
         self::assertSelectorExists('a[href="/yonetim/kullanicilar"]');
-        self::assertStringNotContainsString('ROLE_', $crawler->filter('.admin-user-detail-page')->text());
-        self::assertStringNotContainsString('ayse@example.com', $crawler->filter('.admin-user-detail-page')->text());
-        self::assertStringNotContainsString('Tasarım örneği', $crawler->filter('.admin-user-detail-page')->text());
+        self::assertStringNotContainsString('ROLE_', $crawler->filter('[data-testid="user-detail-page"]')->text());
+        self::assertStringNotContainsString('ayse@example.com', $crawler->filter('[data-testid="user-detail-page"]')->text());
+        self::assertStringNotContainsString('Tasarım örneği', $crawler->filter('[data-testid="user-detail-page"]')->text());
 
         $roles = $crawler->filter('form[name="admin_user_roles"]');
         $status = $crawler->filter('form[name="admin_user_status"]');
@@ -174,15 +174,15 @@ final class AdminUserDetailPresentationTest extends WebTestCase
 
         $client->request('GET', '/yonetim/kullanicilar/'.$selfId);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-user-detail-name', 'Kendi Hesap');
+        self::assertSelectorTextContains('[data-testid="user-detail-name"]', 'Kendi Hesap');
         self::assertSelectorTextContains('body', 'Kendi hesabınız üzerinde rol/durum değişikliği yapılamaz.');
         self::assertSelectorNotExists('form[name="admin_user_roles"]');
         self::assertSelectorNotExists('form[name="admin_user_status"]');
 
         $client->request('GET', '/yonetim/kullanicilar/'.$protectedId);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-user-detail-name', 'Korunan Yonetici');
-        self::assertSelectorTextContains('.admin-user-detail-pills', 'Süper Yönetici');
+        self::assertSelectorTextContains('[data-testid="user-detail-name"]', 'Korunan Yonetici');
+        self::assertSelectorTextContains('[data-testid="user-detail-pills"]', 'Süper Yönetici');
         self::assertSelectorTextContains('body', 'Süper yönetici hesabı uygulama üzerinden yönetilemez.');
         self::assertSelectorNotExists('form[name="admin_user_roles"]');
         self::assertSelectorNotExists('form[name="admin_user_status"]');

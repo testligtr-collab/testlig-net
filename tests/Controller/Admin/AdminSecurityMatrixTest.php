@@ -70,7 +70,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
-        self::assertSelectorExists('h1.panel-greeting');
+        self::assertSelectorExists('h1.aui-page-title');
         self::assertSelectorTextContains('#nav-shortcuts-heading', 'Bölümler');
         self::assertSelectorTextContains('body', 'Genel Bakış');
         self::assertStringNotContainsString('Sistem çalışıyor', (string) $client->getResponse()->getContent());
@@ -82,7 +82,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         /** @var AdminShellMetrics $metrics */
         $metrics = static::getContainer()->get(AdminShellMetrics::class);
         foreach ($metrics->forActor($admin) as $card) {
-            self::assertSelectorTextSame('.admin-metric--'.$card['tone'].' .admin-metric__value', (string) $card['value']);
+            self::assertSelectorTextSame('[data-overview-metric="'.$card['key'].'"]', (string) $card['value']);
         }
         self::assertSelectorTextContains('body', 'Kullanıcılar');
         self::assertSelectorTextContains('body', 'Aktif kullanıcı');
@@ -155,7 +155,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Çalışıyor');
         self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Ödevler');
         self::assertSelectorExists('article[aria-labelledby="nav-shortcut-learning"] a[href="/yonetim/bolum/odevler"]');
-        self::assertSelectorExists('.admin-in-progress a[href="/yonetim/yol-haritasi"]');
+        self::assertSelectorExists('.aui-roadmap-note a[href="/yonetim/yol-haritasi"]');
         self::assertStringNotContainsString('Tamamlandı', (string) $client->getResponse()->getContent());
         self::assertSelectorNotExists('nav.bottom-nav');
 

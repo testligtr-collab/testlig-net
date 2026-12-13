@@ -91,7 +91,7 @@ final class AdminTeacherApplicationPresentationTest extends WebTestCase
         self::assertStringContainsString('TapvBora', $html);
         self::assertStringNotContainsString('TapvAda', $html);
         self::assertStringContainsString('Reddedildi', $html);
-        self::assertCount(1, $client->getCrawler()->filter('table.admin-user-table tbody tr'));
+        self::assertCount(1, $client->getCrawler()->filter('table.aui-table tbody tr'));
 
         $client->request('GET', '/yonetim/ogretmen-basvurulari/'.$this->pendingB);
         self::assertResponseIsSuccessful();
@@ -111,9 +111,9 @@ final class AdminTeacherApplicationPresentationTest extends WebTestCase
         $this->login($client, 'tapv-sa@example.com');
         $client->request('GET', '/yonetim/ogretmen-basvurulari?q=Tapvsoyad&page_size=1');
         self::assertResponseIsSuccessful();
-        self::assertCount(1, $client->getCrawler()->filter('table.admin-user-table tbody tr'));
+        self::assertCount(1, $client->getCrawler()->filter('table.aui-table tbody tr'));
         self::assertStringContainsString('Sonraki', (string) $client->getResponse()->getContent());
-        self::assertSame('2 başvuru', trim($client->getCrawler()->filter('.admin-user-list__count')->text()));
+        self::assertSame('2 başvuru', trim($client->getCrawler()->filter('[data-testid="teacher-app-list-count"]')->text()));
     }
 
     public function testInvalidRejectReasonKeepsTheTypedCodeAndWritesNothing(): void

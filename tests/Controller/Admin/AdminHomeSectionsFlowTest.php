@@ -128,7 +128,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         $saOneClient->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/ana-sayfa"]');
-        self::assertSelectorTextContains('a.admin-mini-link[href="/yonetim/bolum/ana-sayfa"]', 'Çalışıyor');
+        self::assertSelectorTextContains('a.aui-nav-link[href="/yonetim/bolum/ana-sayfa"]', 'Çalışıyor');
 
         $saOneCrawler = $saOneClient->request('GET', '/yonetim/bolum/ana-sayfa');
         self::assertResponseIsSuccessful();

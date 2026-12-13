@@ -202,7 +202,7 @@ final class QnaControllerTest extends WebTestCase
         $this->login($saClient, $seed['saEmail']);
         $saClient->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $qnaLink = $saClient->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/soru-cevap"]');
+        $qnaLink = $saClient->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/soru-cevap"]');
         self::assertCount(1, $qnaLink);
         self::assertStringContainsString('Çalışıyor', $qnaLink->text());
 

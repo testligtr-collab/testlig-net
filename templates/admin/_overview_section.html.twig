@@ -1,17 +1,18 @@
 {% set ready_items = section['items']|filter(item => item.stage != 'planned') %}
 {% set planned_items = section['items']|filter(item => item.stage == 'planned') %}
-<article class="admin-directory-card admin-directory-card--{{ section.id }}" aria-labelledby="nav-shortcut-{{ section.id }}">
-    <details class="admin-section-links">
-        <summary class="admin-directory-card__head">
-            <span class="admin-directory-card__icon admin-directory-card__icon--{{ section.id }}">{% include 'components/admin_icon.html.twig' with {icon: section_icons[section.id]|default('default')} only %}</span>
-            <span class="admin-directory-card__copy">
-                <span class="admin-directory-card__title" id="nav-shortcut-{{ section.id }}">{{ section.label }}</span>
-                <span class="admin-directory-card__blurb">{{ section_blurbs[section.id]|default('İzinli yönetim bağlantıları.') }}</span>
+{% set stage_code = ready_items is empty ? 'planned' : (planned_items is empty ? 'ready' : 'partial') %}
+<article class="aui-section-card aui-section-card--{{ section.id }}" aria-labelledby="nav-shortcut-{{ section.id }}">
+    <details class="aui-section-links">
+        <summary class="aui-section-card__head">
+            <span class="aui-section-card__icon aui-section-card__icon--{{ section.id }}">{% include 'components/admin_icon.html.twig' with { icon: section_icons[section.id]|default('default') } only %}</span>
+            <span class="aui-section-card__copy">
+                <span class="aui-section-card__title" id="nav-shortcut-{{ section.id }}">{{ section.label }}</span>
+                <span class="aui-section-card__blurb">{{ section_blurbs[section.id]|default('İzinli yönetim bağlantıları.') }}</span>
             </span>
-            <span class="admin-section-stage admin-section-stage--{{ ready_items is empty ? 'planned' : (planned_items is empty ? 'ready' : 'partial') }}">{{ ready_items is empty ? 'Geliştiriliyor' : (planned_items is empty ? 'Kullanılabilir' : 'Kısmen hazır') }}</span>
-            <span class="admin-section-chevron" aria-hidden="true">›</span>
+            <span class="aui-chip aui-chip--{{ stage_code == 'ready' ? 'success' : (stage_code == 'partial' ? 'warning' : 'neutral') }}">{{ stage_code == 'planned' ? 'Geliştiriliyor' : (stage_code == 'ready' ? 'Kullanılabilir' : 'Kısmen hazır') }}</span>
+            <span class="aui-section-card__chevron" aria-hidden="true">›</span>
         </summary>
-        <div class="admin-section-links__body">
+        <div class="aui-section-links__body">
             {% if section.id == 'media' %}
                 {% include 'admin/_overview_media_links.html.twig' with { items: section['items'] } only %}
             {% else %}

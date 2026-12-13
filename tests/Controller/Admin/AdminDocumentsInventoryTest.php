@@ -235,7 +235,7 @@ final class AdminDocumentsInventoryTest extends WebTestCase
         $client->loginUser($sa);
         $crawler = $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $card = $crawler->filter('a.admin-media-link[href="/yonetim/bolum/dokumanlar"]');
+        $card = $crawler->filter('a.aui-media-link[href="/yonetim/bolum/dokumanlar"]');
         self::assertCount(1, $card);
         self::assertStringContainsString('Çalışıyor', $card->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $card->text());

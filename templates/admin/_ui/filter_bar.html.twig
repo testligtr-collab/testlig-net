@@ -22,7 +22,7 @@
     <div class="aui-filter__actions">
         <button type="submit" class="aui-btn aui-btn--soft">{{ submit_label|default('Filtrele') }}</button>
         {% if active|default(false) and clear_href|default('') != '' %}
-            <a class="aui-link-strong" href="{{ clear_href }}">Temizle</a>
+            <a class="aui-link-strong" href="{{ clear_href }}">{{ clear_label|default('Temizle') }}</a>
         {% endif %}
     </div>
 </form>
