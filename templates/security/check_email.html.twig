@@ -15,10 +15,12 @@
     {% if flow and flow.requiresApplicationFollowUp %}
         <p class="callout">E-postanı doğrulayıp giriş yaptıktan sonra başvurunu tamamlayabilirsin. Başvuru incelenmeden {{ flow.value == 'ogretmen' ? 'öğretmen' : 'kurum' }} erişimin açılmaz.</p>
         <p>
-            {% if flow.value == 'ogretmen' %}
+            {% if flow.value == 'ogretmen' and feature_enabled('teacher_application') %}
                 <a class="btn btn--primary" href="{{ path('app_teacher_application') }}">Giriş yapıp öğretmen başvurusunu tamamla</a>
-            {% else %}
+            {% elseif flow.value != 'ogretmen' and feature_enabled('institution_application') %}
                 <a class="btn btn--primary" href="{{ path('app_institution_application') }}">Giriş yapıp kurum başvurusunu tamamla</a>
+            {% else %}
+                <a class="btn btn--primary" href="{{ path('app_login') }}">Giriş sayfasına git</a>
             {% endif %}
         </p>
     {% else %}

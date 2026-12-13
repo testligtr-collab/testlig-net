@@ -4,7 +4,8 @@
             <span class="hp-news__symbol" aria-hidden="true">▤</span>
             <div class="hp-news__copy">
                 <h2 id="news-title" class="hp-news__title">{{ view.newsTitle }}</h2>
-                {% if news_items is defined and news_items is not empty %}
+                {% set news_open = feature_enabled('news') %}
+                {% if news_open and news_items is defined and news_items is not empty %}
                     <ul class="hp-news__list">
                         {% for article in news_items %}
                             <li><a href="{{ path('app_news_show', {slug: article.slug}) }}">{{ article.title }}</a></li>
@@ -13,12 +14,14 @@
                 {% else %}
                     <p class="hp-news__lead">{{ view.newsBody }}</p>
                 {% endif %}
-                <div class="hp-news__links">
-                    <a class="hp-text-link" href="{{ path('app_news_index') }}">Tüm haberler <span aria-hidden="true">→</span></a>
-                    <a class="hp-text-link" href="{{ path('app_blog_index') }}">Blog <span aria-hidden="true">→</span></a>
-                </div>
+                {% if news_open %}
+                    <div class="hp-news__links">
+                        <a class="hp-text-link" href="{{ path('app_news_index') }}">Tüm haberler <span aria-hidden="true">→</span></a>
+                        <a class="hp-text-link" href="{{ path('app_blog_index') }}">Blog <span aria-hidden="true">→</span></a>
+                    </div>
+                {% endif %}
             </div>
-            <span class="hp-chip" role="status">{{ news_items is defined and news_items is not empty ? 'Yayında' : view.newsStatus }}</span>
+            <span class="hp-chip" role="status">{{ not news_open ? 'Yakında' : (news_items is defined and news_items is not empty ? 'Yayında' : view.newsStatus) }}</span>
         </div>
     </div>
 </section>

@@ -11,7 +11,9 @@
             {% endif %}
             <p class="hp-hero__lead">{{ view.heroLead }}</p>
             <div class="btn-group hp-hero__actions">
-                {% include 'components/button.html.twig' with { label: 'Ücretsiz Başla', href: path('app_register'), variant: 'cta' } %}
+                {% if feature_enabled('registration') %}
+                    {% include 'components/button.html.twig' with { label: 'Ücretsiz Başla', href: path('app_register'), variant: 'cta' } %}
+                {% endif %}
                 {% include 'components/button.html.twig' with { label: 'İçerikleri Keşfet', href: '#icerikler', variant: 'ghost' } %}
             </div>
             <ul class="hp-hero__benefits">

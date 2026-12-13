@@ -7,6 +7,8 @@ namespace App\Controller;
 use App\Dto\RegistrationRequest;
 use App\Enum\RegistrationFlow;
 use App\Exception\RegistrationFailedException;
+use App\FeatureFlag\FeatureFlag;
+use App\FeatureFlag\RequiresFeature;
 use App\Form\RegistrationFormType;
 use App\Form\ResendVerificationFormType;
 use App\Service\EmailVerificationSenderInterface;
@@ -26,6 +28,7 @@ final class RegistrationController extends AbstractController
     private const SESSION_EMAIL_DISPATCHED_KEY = 'registration_email_dispatched';
 
     #[Route('/kayit', name: 'app_register', methods: ['GET'])]
+    #[RequiresFeature(FeatureFlag::Registration)]
     public function choose(): Response
     {
         if ($this->getUser()) {
@@ -43,6 +46,7 @@ final class RegistrationController extends AbstractController
         requirements: ['flow' => 'ogrenci|veli|ogretmen|kurum'],
         methods: ['GET', 'POST'],
     )]
+    #[RequiresFeature(FeatureFlag::Registration)]
     public function register(
         Request $request,
         string $flow,

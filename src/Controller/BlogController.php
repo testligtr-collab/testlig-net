@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\BlogCategory;
+use App\FeatureFlag\FeatureFlag;
+use App\FeatureFlag\RequiresFeature;
 use App\Repository\BlogCategoryRepository;
 use App\Repository\BlogPostRepository;
 use App\Service\Admin\AdminPagination;
@@ -19,6 +21,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  * Visitor-facing Blog routes (/blog and /blog/{slug}).
  * Completely isolated from News (/haberler) and strictly no-store so unpublished entries never persist in cache.
  */
+#[RequiresFeature(FeatureFlag::News)]
 final class BlogController extends AbstractController
 {
     private const PAGE_SIZE = 12;

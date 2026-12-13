@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\FeatureFlag\FeatureFlag;
+use App\FeatureFlag\RequiresFeature;
 use App\Service\Admin\AdminPagination;
 use App\Service\Qna\PublicQnaShowcaseQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,6 +20,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
  * No authentication required, no private source/user metadata exposed, and strict no-store caching
  * so hidden/unpublished content never persists in caches.
  */
+#[RequiresFeature(FeatureFlag::PublicQna)]
 final class PublicQnaController extends AbstractController
 {
     public function __construct(

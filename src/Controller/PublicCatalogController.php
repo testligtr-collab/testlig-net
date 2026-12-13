@@ -6,6 +6,8 @@ namespace App\Controller;
 
 use App\Dto\PublicCatalogGradeCard;
 use App\Enum\GradeLevel;
+use App\FeatureFlag\FeatureFlag;
+use App\FeatureFlag\FeatureFlags;
 use App\Repository\BlogPostRepository;
 use App\Repository\SitePageRepository;
 use App\Service\PublicCatalogQuery;
@@ -29,6 +31,7 @@ final class PublicCatalogController extends AbstractController
         private readonly PublicCatalogQuery $catalog,
         private readonly BlogPostRepository $blogPosts,
         private readonly SitePageRepository $sitePages,
+        private readonly FeatureFlags $featureFlags,
     ) {
     }
 
@@ -136,15 +139,18 @@ final class PublicCatalogController extends AbstractController
             ['loc' => $this->generateUrl('app_legal_cookies', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
             ['loc' => $this->generateUrl('app_legal_children', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
             ['loc' => $this->generateUrl('app_public_catalog', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
-            ['loc' => $this->generateUrl('app_blog_index', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
         ];
+        $blogOpen = $this->featureFlags->isEnabled(FeatureFlag::News);
+        if ($blogOpen) {
+            $urls[] = ['loc' => $this->generateUrl('app_blog_index', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null];
+        }
         foreach ($this->catalog->sitemapEntries() as $entry) {
             $urls[] = [
                 'loc' => $this->absolute($entry->path),
                 'lastmod' => $entry->lastModified?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'),
             ];
         }
-        foreach ($this->blogPosts->findPublishedSitemapEntries() as $post) {
+        foreach ($blogOpen ? $this->blogPosts->findPublishedSitemapEntries() : [] as $post) {
             $urls[] = [
                 'loc' => $this->generateUrl('app_blog_show', ['slug' => $post->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL),
                 'lastmod' => ($post->getPublishedAt() ?? $post->getUpdatedAt())->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'),

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
+use App\FeatureFlag\FeatureFlags;
 use App\Service\Contact\ContactSupportResolver;
 use App\Service\Navigation\MenuFooterLayoutResolver;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -20,6 +21,7 @@ final class PublicFooterExtension extends AbstractExtension
         private readonly MenuFooterLayoutResolver $layoutResolver,
         private readonly ContactSupportResolver $contactSupport,
         private readonly RequestStack $requests,
+        private readonly ?FeatureFlags $featureFlags = null,
     ) {
     }
 
@@ -37,7 +39,17 @@ final class PublicFooterExtension extends AbstractExtension
      */
     public function columnsForShell(string $shell): array
     {
-        return $this->layoutResolver->resolve()->footerColumnsForShell($shell);
+        $columns = $this->layoutResolver->resolve()->footerColumnsForShell($shell);
+        if (null === $this->featureFlags) {
+            return $columns;
+        }
+
+        // Links to switched-off modules (M32 feature flags) are never printed.
+        foreach ($columns as $name => $links) {
+            $columns[$name] = $this->featureFlags->filterLinks($links);
+        }
+
+        return $columns;
     }
 
     public function isHomepageRoute(): bool
