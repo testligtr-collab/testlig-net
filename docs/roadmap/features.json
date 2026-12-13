@@ -1659,7 +1659,8 @@
         "2026-12-13 kod dilimi (branch feature/m32-feature-flags, PR açık, main'e merge edilmedi): 5 özellik bayrağı (registration, teacher_application, institution_application, public_qna, news) enum App\\FeatureFlag\\FeatureFlag ile tanımlı; durum platform_settings.feature_flags JSON sütununda (Version20261213120000), kayıt/anahtar/bozuk JSON/DB hatasında varsayılan AÇIK. Okuma mevcut PlatformSettingsProvider (30 sn cache) üzerinden FeatureFlags::isEnabled; zorlama #[RequiresFeature] + tek kernel.controller dinleyicisi (kayıt ve başvurular kapalıyken GET 200 bilgi sayfası / POST 403, soru-cevap ve haberler/blog 404). Menü, alt bilgi, ana sayfa CTA'ları, giriş sayfası ve sitemap kapalı modülü basmaz; Twig feature_enabled(). Yönetim ekranına (/yonetim/bolum/ayarlar) 'Özellikler' kartı eklendi, yeni POST rotası yok; yalnız aktif doğrulanmış SuperAdmin; PlatformSettingsUpdated denetim kaydı değişen bayrak anahtarlarını ve yeni durumlarını yazar. Bakım modu ve duyuru şeridi davranışı değişmedi. Yerel PHPUnit, PHPStan ve PHP-CS-Fixer sonuçları raporda; yeni Playwright spec'i zz-feature-flags CI'da koşar. Merge, deploy ve production kabulü yoktur; M32 partial kalır."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/273"
+        "https://github.com/testligtr-collab/testlig-net/pull/273",
+        "https://github.com/testligtr-collab/testlig-net/pull/274"
       ],
       "acceptance": "Süper yönetici platform özellik bayraklarını ve bakım modunu güvenli bir ekrandan açıp kapatabilir; değişiklik denetim kaydına düşer. Bakım modu ve duyuru şeridi kodu hazır; özellik bayrakları kalan iş. Kod, ekran ve production kabulü ayrı kanıt ister.",
       "scope_decision": null
