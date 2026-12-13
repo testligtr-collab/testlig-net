@@ -92,6 +92,18 @@ final class HomepageGradeCatalogTest extends WebTestCase
             self::assertCount(0, $panel->filter('a, button'), 'grade '.$grade.' must not offer a catalog CTA');
             self::assertStringContainsString('İçerikler hazırlanıyor', $panel->text());
             self::assertStringContainsString('hazırlanıyor', (string) $crawler->filter('#tab-'.$grade)->attr('aria-label'));
+
+            // Design layout: intro column with a small "Yakında" chip and four white preview cards, none clickable.
+            self::assertSame($grade.'. Sınıf'.(8 === $grade ? ' · LGS' : ''), trim($panel->filter('.hp-grade-panel__intro h3')->text()), 'grade '.$grade);
+            self::assertSame('Merak et, öğren, kendini geliştir!', trim($panel->filter('.hp-grade-panel__tagline')->text()));
+            self::assertSame('Yakında', trim($panel->filter('.hp-grade-panel__intro .hp-chip--soon')->text()));
+            self::assertCount(4, $panel->filter('.hp-grade-stats .hp-grade-type'), 'grade '.$grade);
+            self::assertSame(
+                ['Konu Anlatımları', 'Etkileşimli Çalışmalar', 'Testler', 'Deneme Sınavları'],
+                $panel->filter('.hp-grade-type h3')->each(static fn (Crawler $node): string => trim($node->text())),
+            );
+            self::assertCount(0, $panel->filter('a, button, [href], [role="link"], [role="button"], .hp-grade-stats [tabindex]'), 'grade '.$grade);
+            self::assertCount(0, $panel->filter('[data-testid="grade-detail"]'), 'preview panel is not the real grade detail');
         }
 
         self::assertSame(['/dersler/1'], $this->panelHrefs($crawler));

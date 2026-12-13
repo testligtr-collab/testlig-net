@@ -2005,13 +2005,13 @@ a:hover {
     border: 0;
     border-radius: 5px 9px 2px 2px;
     background:
-        linear-gradient(100deg, rgba(255, 255, 255, 0.35), transparent 18%),
+        linear-gradient(100deg, #ffffff55, transparent 18%),
         var(--hp-book-color);
     color: #fff;
     font-size: 1.85rem;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: inset 5px 0 rgba(255, 255, 255, 0.25), 3px 1px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: inset 5px 0 #ffffff40, 3px 1px 0 #00000018;
     transition: transform var(--tl-ease);
 }
 
@@ -2030,32 +2030,58 @@ a:hover {
     outline-offset: 5px;
 }
 
+/* Grade panel: light-blue shell, intro column on the left, up to four white cards on the right. */
 .homepage-v2 .hp-grade-panel {
     display: grid;
-    gap: 0.9rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+    align-items: stretch;
+    gap: 15px;
     margin-top: 1.5rem;
-    padding: 1.1rem;
+    padding: 20px;
     background: #eaf7ff;
-    border-radius: 1.1rem;
+    border-radius: 18px;
+}
+
+.homepage-v2 .hp-grade-panel__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 18px 10px;
 }
 
 .homepage-v2 .hp-grade-panel__intro h3 {
-    margin: 0 0 0.4rem;
-    font-size: 1.15rem;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.25;
 }
 
 .homepage-v2 .hp-grade-panel__intro p,
 .homepage-v2 .hp-grade-type p {
     margin: 0;
     color: var(--hp-muted);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
+}
+
+.homepage-v2 .hp-grade-panel__intro .hp-grade-panel__tagline {
+    font-size: 0.8125rem;
+}
+
+.homepage-v2 .hp-grade-panel__intro .hp-chip {
+    margin-top: 0;
+}
+
+.homepage-v2 .hp-chip--soon {
+    background: #fff;
+    color: #3550e6;
+    border: 1px solid #cddcf5;
 }
 
 .homepage-v2 .hp-grade-detail {
-    grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    min-width: 0;
 }
 
 .homepage-v2 .hp-grade-stats {
@@ -2063,39 +2089,73 @@ a:hover {
     padding: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
 }
 
 .homepage-v2 .hp-grade-type {
     background: #fff;
-    border-radius: 0.85rem;
-    padding: 1.1rem 0.85rem;
+    border-radius: 13px;
+    padding: 22px 14px;
     text-align: center;
 }
 
 .homepage-v2 .hp-grade-type h3 {
     margin: 0 0 0.35rem;
-    font-size: 1.05rem;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+}
+
+.homepage-v2 .hp-grade-type__icon,
+.homepage-v2 .hp-grade-type__symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    color: #1686ff;
+}
+
+.homepage-v2 .hp-grade-type__symbol {
+    font-size: 2.4rem;
+    line-height: 1;
 }
 
 .homepage-v2 .hp-grade-type__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin-bottom: 0.45rem;
-    border-radius: 0.65rem;
-    background: #e8ecff;
-    color: var(--hp-blue);
+    width: 2.4rem;
+    height: 2.4rem;
 }
 
 .homepage-v2 .hp-grade-type__icon .admin-icon {
-    width: 1.35rem;
-    height: 1.35rem;
+    width: 2.1rem;
+    height: 2.1rem;
 }
 
+.homepage-v2 .hp-grade-type__symbol--blue { color: #1686ff; }
+.homepage-v2 .hp-grade-type__symbol--mint { color: #21b49a; }
+.homepage-v2 .hp-grade-type__symbol--gold { color: #f5ac17; }
+
+/* Panel breakpoints follow the reference design: > 1050 px five columns, <= 1050 px intro on top, <= 540 px two columns. */
+@media (max-width: 1050px) {
+    .homepage-v2 .hp-grade-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .homepage-v2 .hp-grade-panel__intro {
+        padding: 8px;
+    }
+}
+
+@media (max-width: 540px) {
+    .homepage-v2 .hp-grade-panel {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .homepage-v2 .hp-grade-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
 .homepage-v2 .hp-grade-detail .btn--cta {
     align-self: flex-start;
 }
@@ -2118,20 +2178,17 @@ a:hover {
     right: 1rem;
     top: 1rem;
     z-index: 2;
-    padding: 0.35rem 0.65rem;
-    border-radius: 0.4rem;
-    background: #e8ecf2;
-    color: #3a465c;
-    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--hp-accent) 14%, #fff);
+    color: var(--hp-accent);
+    font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     box-shadow: 0 2px 8px rgba(16, 33, 82, 0.08);
 }
 
-.homepage-v2 .hp-vcard--soon .hp-vcard__art img {
-    opacity: 0.78;
-}
-
+/* "Yakında" cards keep their full-colour artwork; only the small badge and the inactive action mark the state. */
 .homepage-v2 .hp-vcard__soon-cta {
     display: inline-flex;
     align-items: center;
@@ -2139,23 +2196,14 @@ a:hover {
     margin-top: auto;
     padding: 0.65rem 1rem;
     border-radius: 0.65rem;
-    border: 1px solid #d5dbe6;
-    background: #f3f5f8;
-    color: #4a5568;
+    border: 1px dashed color-mix(in srgb, var(--hp-accent) 45%, #fff);
+    background: color-mix(in srgb, var(--hp-accent) 8%, #fff);
+    color: var(--hp-accent);
     font-size: 0.85rem;
     font-weight: 750;
+    cursor: default;
 }
 
-@media (min-width: 768px) {
-    .homepage-v2 .hp-grade-panel {
-        grid-template-columns: minmax(12rem, 1fr) 2fr;
-        align-items: stretch;
-    }
-
-    .homepage-v2 .hp-grade-detail {
-        grid-column: 2 / -1;
-    }
-}
 
 .homepage-v2 .hp-showcase {
     padding: clamp(2.5rem, 4vw, 3.6rem) 0;
@@ -2597,15 +2645,8 @@ a:hover {
     .homepage-v2 .hp-book:last-child {
         font-size: 1.05rem;
     }
-
-    .homepage-v2 .hp-grade-panel {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .homepage-v2 .hp-grade-panel__intro {
-        grid-column: 1 / -1;
-    }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
     .homepage-v2 .hp-vcard,
@@ -3745,40 +3786,10 @@ textarea.revision-text { field-sizing: content; }
     outline-offset: 5px;
 }
 
-/* No-content grades carry a hatch pattern so the state is not colour-only. */
-.homepage-v2 .hp-book.hp-book--soon {
-    background:
-        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0 7px, transparent 7px 14px),
-        linear-gradient(100deg, rgba(255, 255, 255, 0.35), transparent 18%),
-        var(--hp-book-color);
-}
-
-.homepage-v2 .hp-grade-status {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 0.75rem;
-    padding: 1.2rem 0.9rem;
-    background: #fff;
-    border-radius: 0.85rem;
-}
-
-.homepage-v2 .hp-grade-status__text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    margin: 0;
-    color: var(--hp-muted);
-    font-size: 0.875rem;
-}
-
-.homepage-v2 .hp-grade-status__text strong {
-    color: #12263f;
-    font-size: 1.05rem;
-}
-
+/*
+ * Every grade book is a solid colour. Whether a grade has published content is carried by the
+ * tab's aria-label and the panel text ("Yakında" / "İçerikler hazırlanıyor"), never by colour alone.
+ */
 .homepage-v2 .hp-grade-fallback {
     margin: 1rem 0 0;
     padding: 0;
@@ -3788,15 +3799,6 @@ textarea.revision-text { field-sizing: content; }
     text-align: center;
 }
 
-@media (min-width: 768px) {
-    .homepage-v2 .hp-grade-status {
-        grid-column: 2 / -1;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 1.2rem 1.5rem;
-    }
-}
 /* Accents keep >= 4.5:1 on their tint and on white (card labels and action text are small). */
 .hp-tone-ilkokul, .hp-tone-dokumanlar { --hp-accent: #8a5a00; --hp-tint: #fff0ce; }
 .hp-tone-ortaokul, .hp-tone-testler { --hp-accent: #3550e6; --hp-tint: #e8ecff; }
