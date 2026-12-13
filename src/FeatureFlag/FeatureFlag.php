@@ -33,11 +33,11 @@ enum FeatureFlag: string
     public function description(): string
     {
         return match ($this) {
-            self::Registration => 'Kapalıyken yeni hesap oluşturma sayfaları (/kayit) bilgi sayfası gösterir. E-posta doğrulama ve giriş çalışmaya devam eder.',
-            self::TeacherApplication => 'Kapalıyken öğretmen başvuru sayfası (/basvuru/ogretmen) bilgi sayfası gösterir; yeni başvuru alınmaz.',
-            self::InstitutionApplication => 'Kapalıyken kurum başvuru sayfası (/basvuru/kurum) bilgi sayfası gösterir; yeni başvuru alınmaz.',
-            self::PublicQna => 'Kapalıyken herkese açık Soru-Cevap sayfaları (/soru-cevap) bulunamadı yanıtı verir ve bağlantıları gizlenir.',
-            self::News => 'Kapalıyken haberler (/haberler) ve blog (/blog) sayfaları bulunamadı yanıtı verir; menü, alt bilgi ve site haritasından kalkar.',
+            self::Registration => 'Kapalıyken kayıt sayfaları yerine bilgi sayfası gösterilir. E-posta doğrulama ve giriş çalışmaya devam eder.',
+            self::TeacherApplication => 'Kapalıyken öğretmen başvuru sayfası yerine bilgi sayfası gösterilir; yeni başvuru alınmaz.',
+            self::InstitutionApplication => 'Kapalıyken kurum başvuru sayfası yerine bilgi sayfası gösterilir; yeni başvuru alınmaz.',
+            self::PublicQna => 'Kapalıyken herkese açık Soru-Cevap sayfaları açılmaz ve bağlantıları gizlenir.',
+            self::News => 'Kapalıyken haber ve blog sayfaları açılmaz; menüden, sayfa altından ve site haritasından kalkar.',
         };
     }
 

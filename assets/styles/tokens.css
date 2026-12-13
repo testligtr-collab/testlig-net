@@ -142,6 +142,62 @@
     --pnl-accent-strong: var(--pnl-primary-hover);
     --pnl-accent-soft: var(--pnl-primary-soft);
     --pnl-accent-ink: var(--pnl-primary);
+
+    /* Yönetim paneli ortak arayüz kiti (assets/styles/admin-ui.css yalnız bu değişkenleri kullanır). */
+    --aui-bg: #F3F5FA;
+    --aui-card: #FFFFFF;
+    --aui-line: #E3E8F2;
+    --aui-line-soft: #EDF1F7;
+    --aui-line-strong: #D5DCEB;
+    --aui-radius-card: 16px;
+    --aui-radius-control: 10px;
+    --aui-radius-small: 9px;
+    --aui-surface-subtle: #F7F9FC;
+    --aui-text: #0E1630;
+    --aui-text-muted: #5B6584;
+    --aui-text-faint: #7A84A3;
+    --aui-menu: #0E1630;
+    --aui-menu-raised: #16203F;
+    --aui-menu-line: #222C4D;
+    --aui-menu-text: #C3CBE0;
+    --aui-menu-text-strong: #E4E8F3;
+    --aui-menu-text-muted: #8C97B5;
+    --aui-primary: #3550E6;
+    --aui-primary-hover: #2238B8;
+    --aui-create: #C2410C;
+    --aui-create-hover: #9A3412;
+    --aui-create-soft: #FFF0E6;
+    --aui-danger: #A61B1B;
+    --aui-danger-border: #F3C4C4;
+    --aui-soft: #EEF1FB;
+    --aui-soft-text: #2238B8;
+    --aui-success-bg: #E6F6EE;
+    --aui-success-text: #0F7A4A;
+    --aui-warning-bg: #FFF4E0;
+    --aui-warning-text: #8A5300;
+    --aui-danger-bg: #FDECEC;
+    --aui-danger-text: #A61B1B;
+    --aui-neutral-bg: #EEF1F6;
+    --aui-neutral-text: #3A465C;
+    --aui-info-bg: #E8ECFF;
+    --aui-info-text: #2238B8;
+    --aui-focus: #3550E6;
+    --aui-content-max: 1160px;
+    --aui-control-height: 44px;
+    --aui-control-height-small: 36px;
+    --aui-font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --aui-font-heading: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Menü grup renkleri (taslaktaki sıra). */
+    --aui-group-people: #3550E6;
+    --aui-group-campus: #12B886;
+    --aui-group-learn: #7048E8;
+    --aui-group-media: #E64980;
+    --aui-group-qna: #15AABF;
+    --aui-group-site: #FAB005;
+    --aui-group-sales: #E8590C;
+    --aui-group-finance: #1C7ED6;
+    --aui-group-support: #0CA678;
+    --aui-group-system: #868E96;
 }
 
 body[data-panel-role="student"] {

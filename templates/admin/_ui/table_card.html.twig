@@ -1,0 +1,23 @@
+{#
+  Başlık + sayı etiketi + tablo + sayfalama kartı. embed ile kullanılır:
+    {% embed 'admin/_ui/table_card.html.twig' with { title, heading_id, count_label, min_width? } %}
+        {% block table %}<thead>…</thead><tbody>…</tbody>{% endblock %}
+        {% block footer %}…{% endblock %}
+    {% endembed %}
+  Dar ekranda tablo kutunun içinde yatay kayar; sayfa taşmaz.
+#}
+<section class="aui-card aui-table-card" aria-labelledby="{{ heading_id }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
+    <div class="aui-card__head">
+        <h2 class="aui-card__title" id="{{ heading_id }}">{{ title }}</h2>
+        {% if count_label|default('') != '' %}
+            <span class="aui-chip aui-chip--neutral aui-chip--count">{{ count_label }}</span>
+        {% endif %}
+        {% block head_extra %}{% endblock %}
+    </div>
+    <div class="aui-table-scroll" tabindex="0" role="region" aria-labelledby="{{ heading_id }}">
+        <table class="aui-table">
+            {% block table %}{% endblock %}
+        </table>
+    </div>
+    {% block footer %}{% endblock %}
+</section>

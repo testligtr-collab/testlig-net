@@ -1,0 +1,35 @@
+{#
+  Sayfa başlığı: başlık + TEK düz cümle.
+  title, description zorunlu. back_href/back_label: "← … dön" bağlantısı.
+  status: {code, label?, variant?} sağ yanda durum etiketi.
+  actions: düğme listesi (button.html.twig parametreleri); en fazla bir kind=create çizilir, sona konur.
+#}
+{% set aui_actions = actions|default([]) %}
+{% set aui_creates = aui_actions|filter(a => (a.kind|default('')) == 'create') %}
+{% set aui_others = aui_actions|filter(a => (a.kind|default('')) != 'create') %}
+<header class="aui-page-header">
+    {% if back_href|default('') != '' %}
+        <a class="aui-back" href="{{ back_href }}"><span aria-hidden="true">←</span> {{ back_label }}</a>
+    {% endif %}
+    <div class="aui-page-header__row">
+        <div class="aui-page-header__text">
+            <div class="aui-page-header__title">
+                <h1 class="aui-page-title"{% if heading_testid|default('') != '' %} data-testid="{{ heading_testid }}"{% endif %}>{{ title }}</h1>
+                {% if status|default(null) is not null %}
+                    {% include 'admin/_ui/status_chip.html.twig' with status only %}
+                {% endif %}
+            </div>
+            <p class="aui-page-lead">{{ description }}</p>
+        </div>
+        {% if aui_others is not empty or aui_creates is not empty %}
+            <div class="aui-page-header__actions">
+                {% for action in aui_others %}
+                    {% include 'admin/_ui/button.html.twig' with action only %}
+                {% endfor %}
+                {% if aui_creates is not empty %}
+                    {% include 'admin/_ui/button.html.twig' with (aui_creates|first) only %}
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</header>

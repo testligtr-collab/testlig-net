@@ -31,6 +31,7 @@ final class AdminUiExtension extends AbstractExtension
     {
         return [
             new TwigFunction('admin_status', $this->statusLabels->present(...)),
+            new TwigFunction('admin_commerce_status', $this->statusLabels->presentCommerce(...)),
             new TwigFunction('admin_filters_active', $this->filterActivity->isActive(...)),
             new TwigFunction('admin_payment_status', $this->paymentAttemptListLabels->status(...)),
             new TwigFunction('admin_payment_environment', $this->paymentAttemptListLabels->environment(...)),

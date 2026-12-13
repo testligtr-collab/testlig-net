@@ -1,0 +1,13 @@
+{# Zaman çizgisi (denetim kaydından). events: [{title, detail?, at}] #}
+<ol class="aui-timeline"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
+    {% for event in events %}
+        <li class="aui-timeline__item">
+            <span class="aui-timeline__dot" aria-hidden="true"></span>
+            <div class="aui-timeline__text">
+                <span class="aui-timeline__title">{{ event.title }}</span>
+                {% if event.detail|default('') != '' %}<span class="aui-timeline__detail">{{ event.detail }}</span>{% endif %}
+                <span class="aui-timeline__at">{{ event.at }}</span>
+            </div>
+        </li>
+    {% endfor %}
+</ol>

@@ -1,0 +1,5 @@
+{# Yan kart. embed ile kullanılır; title, heading_id zorunlu. #}
+<section class="aui-card aui-side-card" aria-labelledby="{{ heading_id }}">
+    <h2 class="aui-card__title aui-side-card__title" id="{{ heading_id }}">{{ title }}</h2>
+    {% block content %}{% endblock %}
+</section>

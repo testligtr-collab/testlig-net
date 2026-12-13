@@ -1,0 +1,12 @@
+{# Teknik bilgiler: varsayılan kapalı açılır kutu. items: [{label, value, testid?}] #}
+<details class="aui-tech">
+    <summary>Teknik bilgiler</summary>
+    <dl class="aui-kv aui-kv--tight">
+        {% for item in items %}
+            <div class="aui-kv__item">
+                <dt>{{ item.label }}</dt>
+                <dd><code{% if item.testid|default('') != '' %} data-testid="{{ item.testid }}"{% endif %}>{{ item.value }}</code></dd>
+            </div>
+        {% endfor %}
+    </dl>
+</details>

@@ -3,181 +3,261 @@
 {% block title %}Platform ayarları — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <span>Platform ayarları</span>
-    </nav>
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Platform ayarları' } only %}
 {% endblock %}
 
 {% block panel_content %}
-    <div class="admin-platform-settings" data-controller="platform-settings" data-action="input->platform-settings#update change->platform-settings#update">
-        {% include 'admin/_page_header.html.twig' with {
-            title: 'Platform ayarları',
-            crumb_label: 'Platform ayarları',
-            show_breadcrumb: false,
-            description: 'Bakım modunu, site genelindeki duyuru şeridini ve herkese açık modülleri (özellikler) yönetin. Yalnız Süper Yönetici kullanabilir.'
+{% set settings_path = path('app_admin_platform_settings') %}
+{% set closed_features = feature_flags|filter(flag => not snapshot.isFeatureEnabled(flag))|length %}
+<div
+    class="aui-page"
+    data-controller="admin-tabs platform-settings"
+    data-action="input->platform-settings#update change->platform-settings#update"
+>
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: 'Platform ayarları',
+        description: 'Sitenin genelini etkileyen ayarlar; yalnızca Süper Yönetici değiştirebilir ve her değişiklik denetim kaydına yazılır.'
+    } only %}
+
+    {% if error_message is not null %}
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: error_tone == 'warning' ? 'warning' : 'error',
+            title: error_tone == 'warning' ? 'Bilmen gereken' : 'Ayarlar kaydedilemedi',
+            body: error_message,
+            testid: 'platform-settings-error'
         } only %}
+    {% endif %}
 
-        {% if error_message is not null %}
-            <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="platform-settings-error">{{ error_message }}</div>
-        {% endif %}
+    {% include 'admin/_ui/tabs.html.twig' with {
+        aria_label: 'Ayar bölümleri',
+        items: [
+            { id: 'bakim', label: 'Bakım modu', href: settings_path ~ '?sekme=bakim', current: active_tab == 'bakim', panel: 'ayar-bakim' },
+            { id: 'duyuru', label: 'Duyuru şeridi', href: settings_path ~ '?sekme=duyuru', current: active_tab == 'duyuru', panel: 'ayar-duyuru' },
+            { id: 'ozellikler', label: 'Özellikler', href: settings_path ~ '?sekme=ozellikler', current: active_tab == 'ozellikler', panel: 'ayar-ozellikler' }
+        ]
+    } only %}
 
-        <section class="admin-section" aria-labelledby="platform-status-heading">
-            <h2 id="platform-status-heading">Mevcut durum</h2>
-            <dl class="admin-contact-meta__list">
-                <div>
-                    <dt>Bakım modu</dt>
-                    <dd>
-                        <span class="admin-status admin-status--{{ snapshot.maintenanceEnabled ? 'danger' : 'success' }}" data-testid="platform-maintenance-state">
-                            <span class="admin-status__dot" aria-hidden="true"></span>
-                            <span>{{ snapshot.maintenanceEnabled ? 'Açık — site ziyaretçilere kapalı' : 'Kapalı' }}</span>
-                        </span>
-                    </dd>
-                </div>
-                <div>
-                    <dt>Sürüm</dt>
-                    <dd><code data-testid="platform-settings-version">{{ snapshot.version }}</code></dd>
-                </div>
-                {% if updated_at_local is not null %}
-                    <div>
-                        <dt>Son güncelleme</dt>
-                        <dd>{{ updated_at_local }}</dd>
-                    </div>
-                {% endif %}
-            </dl>
-            {% if not snapshot.hasRecord %}
-                <p class="muted">Henüz kayıt yok: bakım modu kapalı, duyuru şeridi gösterilmiyor.</p>
-            {% endif %}
-        </section>
-
-        <form method="post" action="{{ path('app_admin_platform_settings') }}" class="admin-contact-form admin-platform-settings__form" novalidate>
+    <div class="aui-split">
+        <form method="post" action="{{ settings_path }}" class="aui-split__main aui-form" novalidate>
             <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
             <input type="hidden" name="expected_version" value="{{ snapshot.version }}">
+            <input type="hidden" name="active_tab" value="{{ active_tab }}" data-admin-tabs-target="field">
 
-            <section class="admin-section admin-platform-card" aria-labelledby="maintenance-heading" data-testid="platform-maintenance-card">
-                <h2 id="maintenance-heading">Bakım modu</h2>
-                <p class="muted">Açıkken ziyaretçiler ve öğrenciler 503 bakım sayfasını görür. Yönetim paneli, giriş, çıkış ve sağlık adresi her zaman açık kalır; Süper Yönetici siteyi normal görür.</p>
-
-                <label class="admin-platform-check">
-                    <input type="checkbox" name="maintenance_enabled" value="1"{% if form.maintenance_enabled %} checked{% endif %} data-testid="platform-maintenance-enabled">
-                    <span>Bakım modu açık</span>
-                </label>
-
-                <label class="admin-contact-field">
-                    <span>Bakım mesajı (isteğe bağlı, en fazla {{ limits.maintenance_message }} karakter)</span>
-                    <textarea
-                        name="maintenance_message"
-                        rows="2"
-                        maxlength="{{ limits.maintenance_message }}"
-                        placeholder="{{ default_maintenance_message }}"
-                        data-testid="platform-maintenance-message"
-                    >{{ form.maintenance_message }}</textarea>
-                    <small class="muted">Boş bırakılırsa varsayılan mesaj gösterilir. Düz metin; HTML kabul edilmez.</small>
-                </label>
-
-                <label class="admin-platform-check admin-platform-check--confirm">
-                    <input type="checkbox" name="maintenance_confirm" value="1" data-testid="platform-maintenance-confirm">
-                    <span>Ziyaretçiler ve öğrenciler siteyi kullanamayacak, anladım</span>
-                </label>
-                <small class="muted">Bakım modunu kapalıyken açarken bu onay zorunludur.</small>
-            </section>
-
-            <section class="admin-section admin-platform-card" aria-labelledby="banner-heading" data-testid="platform-banner-card">
-                <h2 id="banner-heading">Duyuru şeridi</h2>
-                <p class="muted">Herkese açık sayfalarda ve öğrenci, veli, öğretmen panellerinde üstte görünür. Yönetim panelinde gösterilmez.</p>
-
-                <label class="admin-platform-check">
-                    <input type="checkbox" name="banner_enabled" value="1"{% if form.banner_enabled %} checked{% endif %} data-testid="platform-banner-enabled">
-                    <span>Duyuru şeridi açık</span>
-                </label>
-
-                <label class="admin-contact-field">
-                    <span>Duyuru metni (en fazla {{ limits.banner_text }} karakter)</span>
-                    <input
-                        type="text"
-                        name="banner_text"
-                        value="{{ form.banner_text }}"
-                        maxlength="{{ limits.banner_text }}"
-                        autocomplete="off"
-                        data-platform-settings-target="text"
-                        data-testid="platform-banner-text"
-                    >
-                </label>
-
-                <label class="admin-contact-field">
-                    <span>Ton</span>
-                    <select name="banner_tone" data-platform-settings-target="tone" data-testid="platform-banner-tone">
-                        {% for tone in tones %}
-                            <option value="{{ tone.value }}"{% if tone.value == form.banner_tone %} selected{% endif %}>{{ tone.label }}</option>
-                        {% endfor %}
-                    </select>
-                </label>
-
-                <label class="admin-contact-field">
-                    <span>Bağlantı sayfası (isteğe bağlı, yalnız yayındaki CMS sayfaları)</span>
-                    <select name="banner_link_page_id" data-testid="platform-banner-link">
-                        <option value="">Bağlantı yok</option>
-                        {% for page in published_pages %}
-                            {% set page_id = page.id.toRfc4122 %}
-                            <option value="{{ page_id }}"{% if page_id == form.banner_link_page_id %} selected{% endif %}>{{ page.title }} — /sayfalar/{{ page.slug }}</option>
-                        {% endfor %}
-                    </select>
-                    <small class="muted">Harici adres kabul edilmez. Sayfa yayından kalkarsa bağlantı gizlenir, metin kalır.</small>
-                </label>
-
-                <div class="admin-platform-dates">
-                    <label class="admin-contact-field">
-                        <span>Başlangıç (isteğe bağlı, Europe/Istanbul)</span>
-                        <input type="datetime-local" name="banner_starts_at" value="{{ form.banner_starts_at }}" data-testid="platform-banner-starts">
-                    </label>
-                    <label class="admin-contact-field">
-                        <span>Bitiş (isteğe bağlı, Europe/Istanbul)</span>
-                        <input type="datetime-local" name="banner_ends_at" value="{{ form.banner_ends_at }}" data-testid="platform-banner-ends">
-                    </label>
-                </div>
-
-                <h3 class="admin-platform-preview-title">Önizleme</h3>
-                {% include 'components/_platform_banner.html.twig' with {
-                    banner: { text: form.banner_text|default('Duyuru metni burada görünür.'), tone: preview_tone, href: null, link_label: null, hash: '' },
-                    preview: true
-                } only %}
-            </section>
-
-            <section class="admin-section admin-platform-card" aria-labelledby="features-heading" data-testid="platform-features-card">
-                <h2 id="features-heading">Özellikler</h2>
-                <p class="muted">Kapalı bir özelliğin sayfaları ziyaretçilere kapanır ve bağlantıları menülerden kalkar. Yönetim ekranları etkilenmez. Hepsi varsayılan olarak açıktır.</p>
-                <input type="hidden" name="features_submitted" value="1">
-
-                {% for flag in feature_flags %}
-                    <label class="admin-platform-check">
-                        <input type="checkbox" name="features[]" value="{{ flag.value }}"{% if flag.value in form.features %} checked{% endif %} data-testid="platform-feature-{{ flag.value }}">
-                        <span><strong>{{ flag.label }}</strong> — {{ flag.description }}</span>
-                    </label>
-                {% endfor %}
-            </section>
-
-            <div class="admin-contact-form__actions">
-                <button type="submit" class="btn btn--primary" data-testid="platform-settings-save">Ayarları kaydet</button>
+            <div id="ayar-bakim" data-admin-tabs-target="panel"{% if active_tab != 'bakim' %} hidden{% endif %}>
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Bakım modu',
+                    heading_id: 'maintenance-heading',
+                    description: 'Açıkken ziyaretçiler ve öğrenciler bakım sayfasını görür. Yönetim paneli ve giriş sayfası açık kalır; Süper Yönetici siteyi normal görür.',
+                    testid: 'platform-maintenance-card'
+                } %}
+                    {% block content %}
+                        {% include 'admin/_ui/choice_card.html.twig' with {
+                            kind: 'checkbox',
+                            name: 'maintenance_enabled',
+                            value: '1',
+                            checked: form.maintenance_enabled,
+                            title: 'Bakım modu açık',
+                            description: 'Siteyi bakıma al: yönetim dışındaki herkes bakım sayfasını görür.',
+                            attrs: { 'data-testid': 'platform-maintenance-enabled' }
+                        } only %}
+                        {% include 'admin/_ui/field.html.twig' with {
+                            kind: 'textarea',
+                            id: 'maintenance-message',
+                            name: 'maintenance_message',
+                            label: 'Bakım mesajı (isteğe bağlı, en fazla ' ~ limits.maintenance_message ~ ' karakter)',
+                            value: form.maintenance_message,
+                            placeholder: default_maintenance_message,
+                            help: 'Boş bırakırsan hazır mesaj gösterilir. Yalnızca düz yazı yazılır.',
+                            rows: 3,
+                            attrs: { maxlength: limits.maintenance_message, 'data-testid': 'platform-maintenance-message' }
+                        } only %}
+                        {% include 'admin/_ui/choice_card.html.twig' with {
+                            kind: 'checkbox',
+                            name: 'maintenance_confirm',
+                            value: '1',
+                            checked: false,
+                            title: 'Ziyaretçiler ve öğrenciler siteyi kullanamayacak, anladım',
+                            description: 'Bakım modunu kapalıyken açarken bu onay gerekir.',
+                            attrs: { 'data-testid': 'platform-maintenance-confirm' }
+                        } only %}
+                    {% endblock %}
+                {% endembed %}
             </div>
+
+            <div id="ayar-duyuru" data-admin-tabs-target="panel"{% if active_tab != 'duyuru' %} hidden{% endif %}>
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Duyuru şeridi',
+                    heading_id: 'banner-heading',
+                    description: 'Herkese açık sayfalarda ve öğrenci, veli, öğretmen panellerinde üstte görünür; yönetim panelinde gösterilmez.',
+                    testid: 'platform-banner-card'
+                } %}
+                    {% block content %}
+                        {% include 'admin/_ui/choice_card.html.twig' with {
+                            kind: 'checkbox',
+                            name: 'banner_enabled',
+                            value: '1',
+                            checked: form.banner_enabled,
+                            title: 'Duyuru şeridi açık',
+                            description: 'Açıkken aşağıdaki metin sitenin üstünde gösterilir.',
+                            attrs: { 'data-testid': 'platform-banner-enabled' }
+                        } only %}
+                        {% include 'admin/_ui/field.html.twig' with {
+                            kind: 'text',
+                            id: 'banner-text',
+                            name: 'banner_text',
+                            label: 'Duyuru metni (en fazla ' ~ limits.banner_text ~ ' karakter)',
+                            value: form.banner_text,
+                            attrs: { maxlength: limits.banner_text, autocomplete: 'off', 'data-platform-settings-target': 'text', 'data-testid': 'platform-banner-text' }
+                        } only %}
+                        {% set tone_options = [] %}
+                        {% for tone in tones %}
+                            {% set tone_options = tone_options|merge([{ value: tone.value, label: tone.label }]) %}
+                        {% endfor %}
+                        {% include 'admin/_ui/field.html.twig' with {
+                            kind: 'select',
+                            id: 'banner-tone',
+                            name: 'banner_tone',
+                            label: 'Renk',
+                            value: form.banner_tone,
+                            options: tone_options,
+                            attrs: { 'data-platform-settings-target': 'tone', 'data-testid': 'platform-banner-tone' }
+                        } only %}
+                        {% set page_options = [{ value: '', label: 'Bağlantı yok' }] %}
+                        {% for page in published_pages %}
+                            {% set page_options = page_options|merge([{ value: page.id.toRfc4122, label: page.title ~ ' — /sayfalar/' ~ page.slug }]) %}
+                        {% endfor %}
+                        {% include 'admin/_ui/field.html.twig' with {
+                            kind: 'select',
+                            id: 'banner-link',
+                            name: 'banner_link_page_id',
+                            label: 'Bağlantı verilecek sayfa (isteğe bağlı)',
+                            value: form.banner_link_page_id,
+                            options: page_options,
+                            help: 'Yalnızca yayındaki sayfalar seçilebilir. Sayfa yayından kalkarsa bağlantı gizlenir, duyuru metni kalır.',
+                            attrs: { 'data-testid': 'platform-banner-link' }
+                        } only %}
+                        <div class="aui-form-row">
+                            {% include 'admin/_ui/field.html.twig' with {
+                                kind: 'datetime-local',
+                                id: 'banner-starts',
+                                name: 'banner_starts_at',
+                                label: 'Başlangıç (isteğe bağlı, Türkiye saati)',
+                                value: form.banner_starts_at,
+                                attrs: { 'data-testid': 'platform-banner-starts' }
+                            } only %}
+                            {% include 'admin/_ui/field.html.twig' with {
+                                kind: 'datetime-local',
+                                id: 'banner-ends',
+                                name: 'banner_ends_at',
+                                label: 'Bitiş (isteğe bağlı, Türkiye saati)',
+                                value: form.banner_ends_at,
+                                attrs: { 'data-testid': 'platform-banner-ends' }
+                            } only %}
+                        </div>
+                        <div class="aui-preview">
+                            <h3 class="aui-preview__title">Önizleme</h3>
+                            {% include 'components/_platform_banner.html.twig' with {
+                                banner: { text: form.banner_text|default('Duyuru metni burada görünür.'), tone: preview_tone, href: null, link_label: null, hash: '' },
+                                preview: true
+                            } only %}
+                        </div>
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
+            <div id="ayar-ozellikler" data-admin-tabs-target="panel"{% if active_tab != 'ozellikler' %} hidden{% endif %}>
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Özellikler',
+                    heading_id: 'features-heading',
+                    description: 'Kapalı bir özelliğin sayfaları ziyaretçilere kapanır ve bağlantıları menülerden kalkar; yönetim ekranları etkilenmez.',
+                    testid: 'platform-features-card'
+                } %}
+                    {% block content %}
+                        <input type="hidden" name="features_submitted" value="1">
+                        {% for flag in feature_flags %}
+                            {% include 'admin/_ui/choice_card.html.twig' with {
+                                kind: 'checkbox',
+                                name: 'features[]',
+                                value: flag.value,
+                                checked: flag.value in form.features,
+                                title: flag.label,
+                                description: flag.description,
+                                attrs: { 'data-testid': 'platform-feature-' ~ flag.value }
+                            } only %}
+                        {% endfor %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
+            {% include 'admin/_ui/form_actions.html.twig' with {
+                actions: [
+                    { kind: 'secondary', label: 'Vazgeç', href: settings_path },
+                    { kind: 'primary', label: 'Ayarları kaydet', type: 'submit', testid: 'platform-settings-save' }
+                ]
+            } only %}
         </form>
 
-        {% if snapshot.hasRecord %}
-            <section class="admin-section admin-contact-reset" aria-labelledby="platform-reset-heading">
-                <h2 id="platform-reset-heading">Varsayılana dön</h2>
-                <p class="muted">Kayıt silinir: bakım modu kapanır, duyuru şeridi kaldırılır ve tüm özellikler açılır.</p>
-                <form
-                    method="post"
-                    action="{{ path('app_admin_platform_settings_reset') }}"
-                    data-controller="confirm-submit"
-                    data-action="submit->confirm-submit#submit"
-                    data-confirm-submit-message-value="Platform ayarları silinsin ve varsayılana dönülsün mü?"
-                >
-                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
-                    <input type="hidden" name="expected_version" value="{{ snapshot.version }}">
-                    <button type="submit" class="btn btn--ghost" data-testid="platform-settings-reset">Varsayılana dön</button>
-                </form>
-            </section>
-        {% endif %}
+        <aside class="aui-split__side" aria-label="Yan bilgiler">
+            {% embed 'admin/_ui/side_card.html.twig' with { title: 'Şu anki durum', heading_id: 'platform-status-heading' } %}
+                {% block content %}
+                    <dl class="aui-kv aui-kv--stack">
+                        <div class="aui-kv__item">
+                            <dt>Bakım modu</dt>
+                            <dd>{% include 'admin/_ui/status_chip.html.twig' with {
+                                code: '',
+                                label: snapshot.maintenanceEnabled ? 'Açık — site ziyaretçilere kapalı' : 'Kapalı',
+                                variant: snapshot.maintenanceEnabled ? 'danger' : 'success',
+                                testid: 'platform-maintenance-state'
+                            } only %}</dd>
+                        </div>
+                        <div class="aui-kv__item">
+                            <dt>Duyuru şeridi</dt>
+                            <dd>{% include 'admin/_ui/status_chip.html.twig' with {
+                                code: '',
+                                label: snapshot.bannerEnabled ? 'Açık' : 'Kapalı',
+                                variant: snapshot.bannerEnabled ? 'info' : 'neutral'
+                            } only %}</dd>
+                        </div>
+                        <div class="aui-kv__item">
+                            <dt>Özellikler</dt>
+                            <dd>{{ closed_features > 0 ? closed_features ~ ' özellik kapalı' : 'Hepsi açık' }}</dd>
+                        </div>
+                        {% if updated_at_local is not null %}
+                            <div class="aui-kv__item">
+                                <dt>Son güncelleme</dt>
+                                <dd>{{ updated_at_local }}</dd>
+                            </div>
+                        {% endif %}
+                    </dl>
+                    {% if not snapshot.hasRecord %}
+                        <p class="aui-help">Henüz kaydedilmiş ayar yok: site normal çalışıyor, duyuru şeridi gösterilmiyor ve tüm özellikler açık.</p>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+
+            {% if snapshot.hasRecord %}
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Varsayılana dön', heading_id: 'platform-reset-heading' } %}
+                    {% block content %}
+                        <p class="aui-help">Kayıtlı ayarlar silinir: bakım modu kapanır, duyuru şeridi kalkar ve tüm özellikler açılır.</p>
+                        <form
+                            method="post"
+                            action="{{ path('app_admin_platform_settings_reset') }}"
+                            data-controller="confirm-submit"
+                            data-action="submit->confirm-submit#submit"
+                            data-confirm-submit-message-value="Platform ayarları silinsin ve varsayılana dönülsün mü?"
+                        >
+                            <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
+                            <input type="hidden" name="expected_version" value="{{ snapshot.version }}">
+                            <button type="submit" class="aui-btn aui-btn--danger" data-testid="platform-settings-reset">Varsayılana dön</button>
+                        </form>
+                    {% endblock %}
+                {% endembed %}
+            {% endif %}
+
+            {% include 'admin/_ui/tech_details.html.twig' with {
+                items: [{ label: 'Ayar sürümü', value: snapshot.version, testid: 'platform-settings-version' }]
+            } only %}
+        </aside>
     </div>
+</div>
 {% endblock %}

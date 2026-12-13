@@ -124,7 +124,7 @@ export default class extends Controller {
     }
 
     ensureCurrentGroupOpen() {
-        const current = this.element.querySelector('[aria-current="page"]');
+        const current = this.element.querySelector('.panel-sidebar [aria-current="page"]');
         if (!(current instanceof HTMLElement)) {
             return;
         }
