@@ -1,0 +1,11 @@
+{# Ad-değer ızgarası. items: [{label, value, href?, testid?}] #}
+<dl class="aui-kv"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
+    {% for item in items %}
+        <div class="aui-kv__item">
+            <dt>{{ item.label }}</dt>
+            <dd{% if item.testid|default('') != '' %} data-testid="{{ item.testid }}"{% endif %}>
+                {% if item.href|default('') != '' %}<a href="{{ item.href }}">{{ item.value }}</a>{% else %}{{ item.value }}{% endif %}
+            </dd>
+        </div>
+    {% endfor %}
+</dl>

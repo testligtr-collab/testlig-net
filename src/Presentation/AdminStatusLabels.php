@@ -32,11 +32,37 @@ final class AdminStatusLabels
     ];
 
     /**
+     * Plain-language labels for package, offer and package-version statuses (sales vocabulary).
+     */
+    private const COMMERCE_LABELS = [
+        'draft' => ['Taslak', 'neutral'],
+        'active' => ['Satışta', 'success'],
+        'retired' => ['Satış durdu', 'warning'],
+        'superseded' => ['Yenisi geçti', 'neutral'],
+    ];
+
+    /**
      * @return array{label: string, variant: 'neutral'|'success'|'warning'|'danger'|'limited'}
      */
     public function present(string $code): array
     {
         $row = self::LABELS[$code] ?? self::LABELS[''];
+
+        return [
+            'label' => $row[0],
+            'variant' => $row[1],
+        ];
+    }
+
+    /**
+     * @return array{label: string, variant: 'neutral'|'success'|'warning'|'danger'|'limited'}
+     */
+    public function presentCommerce(string $code): array
+    {
+        if (!isset(self::COMMERCE_LABELS[$code])) {
+            return $this->present($code);
+        }
+        $row = self::COMMERCE_LABELS[$code];
 
         return [
             'label' => $row[0],

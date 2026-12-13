@@ -104,6 +104,35 @@ final class AdminCommerceCatalogQuery
     }
 
     /**
+     * Package counts per status in a single grouped query (independent from list filters and paging).
+     *
+     * @return array{total: int, draft: int, active: int, retired: int}
+     */
+    public function packageStatusCounts(Uuid $actorId): array
+    {
+        $this->actorGuard->requireCommerceView($actorId);
+
+        /** @var list<array{status: AccessPackageStatus|string, total: int|string}> $rows */
+        $rows = $this->em->createQueryBuilder()
+            ->select('p.status AS status', 'COUNT(p.id) AS total')
+            ->from(AccessPackage::class, 'p')
+            ->groupBy('p.status')
+            ->getQuery()->getArrayResult();
+
+        $counts = ['total' => 0, 'draft' => 0, 'active' => 0, 'retired' => 0];
+        foreach ($rows as $row) {
+            $status = $row['status'] instanceof AccessPackageStatus ? $row['status'] : AccessPackageStatus::tryFrom((string) $row['status']);
+            if (!$status instanceof AccessPackageStatus) {
+                continue;
+            }
+            $counts[$status->value] = (int) $row['total'];
+            $counts['total'] += (int) $row['total'];
+        }
+
+        return $counts;
+    }
+
+    /**
      * @return array<string, mixed>
      */
     public function getPackageDetail(Uuid $actorId, Uuid $packageId): array
@@ -162,8 +191,13 @@ final class AdminCommerceCatalogQuery
             'id' => $package->getId()->toRfc4122(),
             'code' => $package->getCode(),
             'name' => $package->getName(),
+            'description' => $package->getDescription(),
             'target_type' => $package->getTargetType()->value,
             'status' => $package->getStatus()->value,
+            'default_validity_days' => $package->getDefaultValidityDays(),
+            'default_seat_limit' => $package->getDefaultSeatLimit(),
+            'created_at' => $package->getCreatedAt(),
+            'updated_at' => $package->getUpdatedAt(),
             'versions' => $versionRows,
             'offers' => $offerRows,
         ];

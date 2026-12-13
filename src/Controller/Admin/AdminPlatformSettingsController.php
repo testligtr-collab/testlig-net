@@ -29,6 +29,8 @@ final class AdminPlatformSettingsController extends AdminBaseController
 {
     private const CSRF_SAVE_ID = 'admin_platform_settings_save';
     private const CSRF_RESET_ID = 'admin_platform_settings_reset';
+    private const TABS = ['bakim', 'duyuru', 'ozellikler'];
+    private const TAB_SESSION_KEY = 'admin_platform_settings_tab';
 
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
@@ -43,10 +45,15 @@ final class AdminPlatformSettingsController extends AdminBaseController
     public function index(Request $request): Response
     {
         if (!$request->isMethod('POST')) {
-            return $this->renderIndex($this->provider->getFresh());
+            $session = $request->hasSession() ? $request->getSession() : null;
+            $remembered = null !== $session ? $session->remove(self::TAB_SESSION_KEY) : null;
+            $tab = $this->normalizeTab($request->query->getString('sekme') ?: (\is_string($remembered) ? $remembered : ''));
+
+            return $this->renderIndex($this->provider->getFresh(), activeTab: $tab);
         }
 
         $payload = $request->request->all();
+        $postedTab = $this->normalizeTab(\is_string($payload['active_tab'] ?? null) ? $payload['active_tab'] : '');
         $this->requireCsrfTokenPresent($payload);
         if (!$this->isCsrfTokenValid(self::CSRF_SAVE_ID, $request->request->getString('_token'))) {
             throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
@@ -60,6 +67,7 @@ final class AdminPlatformSettingsController extends AdminBaseController
                 Response::HTTP_UNPROCESSABLE_ENTITY,
                 'error',
                 $this->formValues($payload),
+                $postedTab,
             );
         }
 
@@ -84,9 +92,13 @@ final class AdminPlatformSettingsController extends AdminBaseController
                 $result->changed ? 'Platform ayarları kaydedildi.' : 'Platform ayarlarında değişiklik yok.',
             );
 
+            if ($request->hasSession()) {
+                $request->getSession()->set(self::TAB_SESSION_KEY, $postedTab);
+            }
+
             return $this->redirectNoStore();
         } catch (PlatformSettingsException $e) {
-            return $this->renderManagerError($e, $this->formValues($payload));
+            return $this->renderManagerError($e, $this->formValues($payload), $postedTab);
         }
     }
 
@@ -118,7 +130,7 @@ final class AdminPlatformSettingsController extends AdminBaseController
 
             return $this->redirectNoStore();
         } catch (PlatformSettingsException $e) {
-            return $this->renderManagerError($e, null);
+            return $this->renderManagerError($e, null, 'bakim');
         }
     }
 
@@ -133,16 +145,21 @@ final class AdminPlatformSettingsController extends AdminBaseController
     /**
      * @param array<string, string|bool|list<string>|null>|null $form
      */
-    private function renderManagerError(PlatformSettingsException $e, ?array $form): Response
+    private function renderManagerError(PlatformSettingsException $e, ?array $form, string $activeTab): Response
     {
         if (PlatformSettingsException::REASON_UNAUTHORIZED === $e->reason()) {
             throw $this->createAccessDeniedException($e->getMessage());
         }
         if (PlatformSettingsException::REASON_CONFLICT === $e->reason()) {
-            return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_CONFLICT, 'warning');
+            return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_CONFLICT, 'warning', null, $activeTab);
         }
 
-        return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY, 'error', $form);
+        return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY, 'error', $form, $activeTab);
+    }
+
+    private function normalizeTab(string $tab): string
+    {
+        return \in_array($tab, self::TABS, true) ? $tab : self::TABS[0];
     }
 
     /**
@@ -214,6 +231,7 @@ final class AdminPlatformSettingsController extends AdminBaseController
         int $status = Response::HTTP_OK,
         string $errorTone = 'error',
         ?array $form = null,
+        string $activeTab = 'bakim',
     ): Response {
         $values = $form ?? $this->formFromSnapshot($snapshot);
         // A rejected submission without the feature section falls back to the stored states.
@@ -234,10 +252,11 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'default_maintenance_message' => PlatformSettings::DEFAULT_MAINTENANCE_MESSAGE,
             'error_message' => $errorMessage,
             'error_tone' => $errorTone,
+            'active_tab' => $this->normalizeTab($activeTab),
             'csrf_save_id' => self::CSRF_SAVE_ID,
             'csrf_reset_id' => self::CSRF_RESET_ID,
             'updated_at_local' => null !== $snapshot->updatedAt
-                ? UtcInstant::formatForUser($snapshot->updatedAt, PlatformSettingsManager::DISPLAY_ZONE, 'd.m.Y H:i').' (Europe/Istanbul)'
+                ? UtcInstant::formatForUser($snapshot->updatedAt, PlatformSettingsManager::DISPLAY_ZONE, 'd.m.Y H:i')
                 : null,
         ], new Response(status: $status));
     }

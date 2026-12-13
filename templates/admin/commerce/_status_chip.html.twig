@@ -1,0 +1,3 @@
+{# Paket, teklif ve sürüm durumlarının sade Türkçe etiketleri. code: draft | active | retired | superseded #}
+{% set aui_commerce = admin_commerce_status(code) %}
+{% include 'admin/_ui/status_chip.html.twig' with { code: code, label: aui_commerce.label, variant: aui_commerce.variant } only %}

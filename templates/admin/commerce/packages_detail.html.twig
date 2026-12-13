@@ -1,63 +1,133 @@
 {% extends 'admin/layout.html.twig' %}
-{% block title %}Paket — {{ package.code }} — Testlig{% endblock %}
+{% block title %}Paket — {{ package.name }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Paketler', href: path('app_admin_packages') }],
+        current_label: package.name
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-<nav class="admin-breadcrumb" aria-label="Konum">
-    {% include 'admin/_crumb_root.html.twig' %}
-    <span aria-hidden="true">/</span>
-    <a href="{{ path('app_admin_packages') }}">Paketler</a>
-    <span aria-hidden="true">/</span>
-    <span>{{ package.code }}</span>
-</nav>
-<div class="admin-payment-page">
-    <header class="admin-user-head">
-        <div>
-            <h1 class="panel-greeting">{{ package.name }}</h1>
-            <p>{{ package.code }} · {{ package.target_type }} · {{ package.status }}</p>
+{% set target_labels = { individual: 'Bireysel kullanıcılar', institution: 'Kurumlar' } %}
+{% set general_items = [
+    { label: 'Paket adı', value: package.name },
+    { label: 'Kimler için', value: target_labels[package.target_type]|default(package.target_type) },
+    { label: 'Paket kodu', value: package.code },
+    { label: 'Erişim süresi', value: package.default_validity_days is not null ? package.default_validity_days ~ ' gün' : 'Süre sınırı yok' }
+] %}
+{% if package.target_type == 'institution' %}
+    {% set general_items = general_items|merge([{ label: 'Kurum başına kullanıcı sayısı', value: package.default_seat_limit is not null ? package.default_seat_limit : 'Sınır yok' }]) %}
+{% endif %}
+{% if package.description|default('') != '' %}
+    {% set general_items = general_items|merge([{ label: 'Açıklama', value: package.description }]) %}
+{% endif %}
+{% set general_items = general_items|merge([
+    { label: 'Oluşturulma', value: package.created_at|utc_present },
+    { label: 'Son değişiklik', value: package.updated_at|utc_present }
+]) %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: package.name,
+        description: 'Paketin bilgilerini, tekliflerini ve sürümlerini buradan görürsün.',
+        back_href: path('app_admin_packages'),
+        back_label: 'Paketlere dön',
+        status: { code: package.status, label: admin_commerce_status(package.status).label, variant: admin_commerce_status(package.status).variant }
+    } only %}
+
+    <div class="aui-split">
+        <div class="aui-split__main">
+            {% embed 'admin/_ui/form_section.html.twig' with { title: 'Genel bilgiler', heading_id: 'pkg-general-heading' } %}
+                {% block content %}
+                    {% include 'admin/_ui/kv_grid.html.twig' with { items: general_items } only %}
+                {% endblock %}
+            {% endembed %}
+
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Teklifler',
+                heading_id: 'pkg-offers-heading',
+                count_label: package.offers|length ~ ' teklif'
+            } %}
+                {% block table %}
+                    {% if package.offers is empty %}
+                        <tbody><tr><td class="aui-table__empty">Bu paket için henüz teklif yok.</td></tr></tbody>
+                    {% else %}
+                        <thead>
+                            <tr>
+                                <th scope="col">Teklif</th>
+                                <th scope="col">Sürüm</th>
+                                <th scope="col">Fiyat</th>
+                                <th scope="col">Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for offer in package.offers %}
+                                <tr>
+                                    <th scope="row" class="aui-table__primary">
+                                        <a class="aui-table__title" href="{{ path('app_admin_offer_detail', {id: offer.id}) }}">{{ offer.name }}</a>
+                                        <span class="aui-table__sub">{{ offer.code }}</span>
+                                    </th>
+                                    <td>Sürüm {{ offer.version_number }}</td>
+                                    <td class="aui-table__strong">{{ offer.price_amount_minor|money_try(offer.currency) }}</td>
+                                    <td>{% include 'admin/commerce/_status_chip.html.twig' with { code: offer.status } only %}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Sürüm geçmişi',
+                heading_id: 'pkg-versions-heading',
+                count_label: package.versions|length ~ ' sürüm'
+            } %}
+                {% block table %}
+                    {% if package.versions is empty %}
+                        <tbody><tr><td class="aui-table__empty">Bu paket için henüz sürüm hazırlanmamış.</td></tr></tbody>
+                    {% else %}
+                        <thead>
+                            <tr>
+                                <th scope="col">Sürüm</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col">İçerik</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for version in package.versions %}
+                                {% set version_total = version.catalog_grant_count + version.assessment_grant_count + version.content_grant_count %}
+                                <tr>
+                                    <th scope="row" class="aui-table__primary"><span class="aui-table__title">Sürüm {{ version.version_number }}</span></th>
+                                    <td>{% include 'admin/commerce/_status_chip.html.twig' with { code: version.status } only %}</td>
+                                    <td>{{ version_total > 0 ? version_total ~ ' öğe' : 'Henüz yok' }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
         </div>
-    </header>
-    <section class="admin-section" aria-labelledby="pkg-versions-heading">
-        <h2 id="pkg-versions-heading">Sürüm geçmişi</h2>
-        {% if package.versions is empty %}
-            <p class="muted">Sürüm yok.</p>
-        {% else %}
-            <div class="admin-table-wrap">
-                <table class="admin-table">
-                    <thead><tr><th>No</th><th>Durum</th><th>Grant (kat/test/içerik)</th></tr></thead>
-                    <tbody>
-                        {% for version in package.versions %}
-                            <tr>
-                                <td>{{ version.version_number }}</td>
-                                <td>{{ version.status }}</td>
-                                <td>{{ version.catalog_grant_count }}/{{ version.assessment_grant_count }}/{{ version.content_grant_count }}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        {% endif %}
-    </section>
-    <section class="admin-section" aria-labelledby="pkg-offers-heading">
-        <h2 id="pkg-offers-heading">Bu paketi kullanan teklifler</h2>
-        {% if package.offers is empty %}
-            <p class="muted">Teklif yok.</p>
-        {% else %}
-            <div class="admin-table-wrap">
-                <table class="admin-table">
-                    <thead><tr><th>Kod</th><th>Ad</th><th>Sürüm</th><th>Fiyat</th><th>Durum</th></tr></thead>
-                    <tbody>
-                        {% for offer in package.offers %}
-                            <tr>
-                                <td><a href="{{ path('app_admin_offer_detail', {id: offer.id}) }}">{{ offer.code }}</a></td>
-                                <td>{{ offer.name }}</td>
-                                <td>{{ offer.version_number }}</td>
-                                <td>{{ offer.price_amount_minor|money_try(offer.currency) }}</td>
-                                <td>{{ offer.status }}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        {% endif %}
-    </section>
+
+        <aside class="aui-split__side" aria-label="Yan bilgiler">
+            {% if timeline|default([]) is not empty %}
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Son değişiklikler', heading_id: 'pkg-timeline-heading' } %}
+                    {% block content %}
+                        {% include 'admin/_ui/timeline.html.twig' with {
+                            testid: 'package-timeline',
+                            events: timeline|map(event => { title: event.title, detail: event.detail, at: event.at|utc_present })
+                        } only %}
+                    {% endblock %}
+                {% endembed %}
+            {% endif %}
+            {% include 'admin/_ui/tech_details.html.twig' with {
+                items: [
+                    { label: 'Paket kodu', value: package.code },
+                    { label: 'Paket durumu', value: package.status },
+                    { label: 'Hedef türü', value: package.target_type }
+                ]
+            } only %}
+        </aside>
+    </div>
 </div>
 {% endblock %}

@@ -1,0 +1,9 @@
+{# Boş durum: ne olduğunu ve ne yapılacağını söyler. title, body; action: button.html.twig parametreleri (isteğe bağlı). #}
+<section class="aui-card aui-empty" aria-label="{{ title }}">
+    <span class="aui-empty__icon" aria-hidden="true"><span class="aui-empty__mark"></span></span>
+    <h2 class="aui-empty__title">{{ title }}</h2>
+    <p class="aui-empty__body">{{ body }}</p>
+    {% if action|default(null) is not null %}
+        {% include 'admin/_ui/button.html.twig' with action only %}
+    {% endif %}
+</section>

@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { installVideoAbort, login, manifest } from './support';
 
-const SETTINGS_PATH = '/yonetim/bolum/ayarlar';
+const SETTINGS_PATH = '/yonetim/bolum/ayarlar?sekme=ozellikler';
 
 /** Leaves every feature flag open: whatever the test body did, later specs must see the normal site. */
 async function openEveryFlag(page: Page): Promise<void> {

@@ -1,0 +1,9 @@
+{#
+  Durum etiketi: metin her zaman yazılır, renk tek başına anlam taşımaz.
+  code: AdminStatusLabels kodu; label/variant verilirse bu sayfa için ezilir.
+  variant: success | warning | danger | neutral | info
+#}
+{% set aui_status = admin_status(code|default('')) %}
+{% set aui_variant = variant|default(aui_status.variant) %}
+{% if aui_variant == 'limited' %}{% set aui_variant = 'info' %}{% endif %}
+<span class="aui-chip aui-chip--{{ aui_variant }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}><span class="aui-chip__dot" aria-hidden="true"></span>{{ label|default(aui_status.label) }}</span>

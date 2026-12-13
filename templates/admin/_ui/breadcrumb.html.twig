@@ -1,0 +1,18 @@
+{#
+  Sayfa yolu YALNIZ üst çubukta gösterilir (sayfa içinde ikinci bir yol yazılmaz).
+  sections: nav_sections; current_label: bu sayfanın adı; trail: ara bağlantılar [{label, href}].
+#}
+{% set aui_sections = sections|default([])|filter(s => (s['items']|filter(i => i.current)|length) > 0) %}
+<nav class="aui-crumb" aria-label="Konum">
+    <a href="{{ path('app_admin_dashboard') }}">Yönetim</a>
+    {% if aui_sections is not empty and (aui_sections|first).id != 'overview' %}
+        <span class="aui-crumb__sep" aria-hidden="true">/</span>
+        <span class="aui-crumb__section">{{ (aui_sections|first).label }}</span>
+    {% endif %}
+    {% for step in trail|default([]) %}
+        <span class="aui-crumb__sep" aria-hidden="true">/</span>
+        <a href="{{ step.href }}">{{ step.label }}</a>
+    {% endfor %}
+    <span class="aui-crumb__sep" aria-hidden="true">/</span>
+    <span class="aui-crumb__current" aria-current="page">{{ current_label }}</span>
+</nav>

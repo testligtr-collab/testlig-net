@@ -9,6 +9,7 @@ use App\Exception\CommerceException;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminCommerceCatalogQuery;
 use App\Service\Admin\AdminNavBuilder;
+use App\Service\Admin\AdminPackageChangeLog;
 use App\Service\Admin\AdminPagination;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,6 +23,7 @@ final class AdminCommerceCatalogController extends AdminBaseController
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly AdminCommerceCatalogQuery $commerceQuery,
+        private readonly AdminPackageChangeLog $packageChangeLog,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -29,13 +31,24 @@ final class AdminCommerceCatalogController extends AdminBaseController
     #[Route('/yonetim/paketler', name: 'app_admin_packages', methods: ['GET'])]
     public function packages(Request $request): Response
     {
-        return $this->renderList($request, 'packages', 'admin/commerce/packages_list.html.twig', $this->commerceQuery->listPackages(...));
+        return $this->renderList(
+            $request,
+            'packages',
+            'admin/commerce/packages_list.html.twig',
+            $this->commerceQuery->listPackages(...),
+            fn (): array => ['stats' => $this->commerceQuery->packageStatusCounts($this->requireActorId())],
+        );
     }
 
     #[Route('/yonetim/paketler/{id}', name: 'app_admin_package_detail', methods: ['GET'], requirements: ['id' => '[0-9a-fA-F-]{36}'])]
     public function packageDetail(Uuid $id): Response
     {
-        return $this->renderDetail('admin/commerce/packages_detail.html.twig', 'package', fn () => $this->commerceQuery->getPackageDetail($this->requireActorId(), $id));
+        return $this->renderDetail(
+            'admin/commerce/packages_detail.html.twig',
+            'package',
+            fn () => $this->commerceQuery->getPackageDetail($this->requireActorId(), $id),
+            fn (): array => ['timeline' => $this->packageChangeLog->recent($this->requireActorId(), $id)],
+        );
     }
 
     #[Route('/yonetim/teklifler', name: 'app_admin_offers', methods: ['GET'])]
@@ -88,8 +101,9 @@ final class AdminCommerceCatalogController extends AdminBaseController
 
     /**
      * @param callable(Uuid, array<string, mixed>): mixed $list
+     * @param (callable(): array<string, mixed>)|null     $extra additional view variables (loaded after the list succeeded)
      */
-    private function renderList(Request $request, string $key, string $template, callable $list): Response
+    private function renderList(Request $request, string $key, string $template, callable $list, ?callable $extra = null): Response
     {
         $filters = [
             'status' => $request->query->getString('status') ?: null,
@@ -110,13 +124,14 @@ final class AdminCommerceCatalogController extends AdminBaseController
             'result' => $result,
             'filters' => $filters,
             'commerce_key' => $key,
-        ]);
+        ] + (null === $extra ? [] : $this->loadExtra($extra)));
     }
 
     /**
-     * @param callable(): array<string, mixed> $loader
+     * @param callable(): array<string, mixed>        $loader
+     * @param (callable(): array<string, mixed>)|null $extra  additional view variables (loaded after the detail succeeded)
      */
-    private function renderDetail(string $template, string $var, callable $loader): Response
+    private function renderDetail(string $template, string $var, callable $loader, ?callable $extra = null): Response
     {
         try {
             $view = $loader();
@@ -124,6 +139,20 @@ final class AdminCommerceCatalogController extends AdminBaseController
             $this->mapCommerceException($e);
         }
 
-        return $this->renderAdmin($template, [$var => $view]);
+        return $this->renderAdmin($template, [$var => $view] + (null === $extra ? [] : $this->loadExtra($extra)));
+    }
+
+    /**
+     * @param callable(): array<string, mixed> $extra
+     *
+     * @return array<string, mixed>
+     */
+    private function loadExtra(callable $extra): array
+    {
+        try {
+            return $extra();
+        } catch (CommerceException $e) {
+            $this->mapCommerceException($e);
+        }
     }
 }

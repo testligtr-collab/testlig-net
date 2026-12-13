@@ -1,0 +1,6 @@
+{# Form alt çubuğu. actions: düğme listesi (button.html.twig parametreleri); en çok bir kind=create/primary vurgulu. #}
+<div class="aui-form-actions">
+    {% for action in actions %}
+        {% include 'admin/_ui/button.html.twig' with action only %}
+    {% endfor %}
+</div>

@@ -4,6 +4,9 @@ import { assertLayout, installVideoAbort, login, manifest, shot } from './suppor
 const BANNER_TEXT = 'Sentetik duyuru: cumartesi gecesi kisa bir bakim yapilacak.';
 const MAINTENANCE_MESSAGE = 'Sentetik bakim mesaji: kisa sure sonra donuyoruz.';
 const SETTINGS_PATH = '/yonetim/bolum/ayarlar';
+// The settings page is tabbed; each interaction opens the tab that holds its fields.
+const MAINTENANCE_TAB = `${SETTINGS_PATH}?sekme=bakim`;
+const BANNER_TAB = `${SETTINGS_PATH}?sekme=duyuru`;
 
 const VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -99,7 +102,7 @@ test('M32 Platform ayarları: banner -> dismiss -> bakım onayı -> bakım sayfa
     await expect(anonPage.getByTestId('platform-banner')).toHaveCount(0);
 
     // 1) Open the banner.
-    await saPage.goto(SETTINGS_PATH);
+    await saPage.goto(BANNER_TAB);
     await expect(saPage.getByTestId('platform-settings-version')).toHaveText('0');
     await assertLayout(saPage);
     await saPage.getByTestId('platform-banner-enabled').check();
@@ -140,7 +143,7 @@ test('M32 Platform ayarları: banner -> dismiss -> bakım onayı -> bakım sayfa
     await expect(anonPage.getByTestId('platform-banner')).toBeHidden();
 
     // 3) Opening maintenance without the confirmation is refused.
-    await saPage.goto(SETTINGS_PATH);
+    await saPage.goto(MAINTENANCE_TAB);
     await saPage.getByTestId('platform-maintenance-enabled').check();
     await saPage.getByTestId('platform-maintenance-message').fill(MAINTENANCE_MESSAGE);
     saWatcher.arm(SETTINGS_PATH, 'POST', 422);
@@ -192,7 +195,7 @@ test('M32 Platform ayarları: banner -> dismiss -> bakım onayı -> bakım sayfa
     await expect(saPage.getByTestId('platform-maintenance-strip')).toBeVisible();
 
     // 5) Turn maintenance off again (closing never needs the confirmation).
-    await saPage.goto(SETTINGS_PATH);
+    await saPage.goto(MAINTENANCE_TAB);
     await saPage.getByTestId('platform-maintenance-enabled').uncheck();
     saWatcher.arm(SETTINGS_PATH, 'POST', 303);
     await saPage.getByTestId('platform-settings-save').click();
