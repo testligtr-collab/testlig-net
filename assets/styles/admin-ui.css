@@ -1845,3 +1845,28 @@ a.aui-table__title:hover {
 .is-admin-panel:not(.is-workspace) .admin-sidebar__collapse[aria-pressed="true"] .admin-sidebar__collapse-icon {
     transform: rotate(180deg);
 }
+.aui-media-link {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.aui-media-link:hover,
+.aui-media-link:focus-visible {
+    color: var(--aui-text);
+}
+
+.aui-media-link--documents { background: #f6f9fe; border-color: #c5d8f6; }
+.aui-media-link--videos { background: #f8f7fd; border-color: #d9cef6; }
+.aui-media-link--storage { background: #f3fcfb; border-color: #b9e3df; }
+
+.aui-media-link--documents:hover,
+.aui-media-link--documents:focus-visible { background: #eaf2ff; border-color: #a8c4f2; }
+.aui-media-link--videos:hover,
+.aui-media-link--videos:focus-visible { background: #f1ebfd; border-color: #c4b0ef; }
+.aui-media-link--storage:hover,
+.aui-media-link--storage:focus-visible { background: #e6f7f5; border-color: #8fd4ce; }
+
+.aui-media-link--documents .aui-media-link__icon { background: #e7f1ff; color: #2f6fe4; }
+.aui-media-link--videos .aui-media-link__icon { background: #f3eaff; color: #7a45d6; }
+.aui-media-link--storage .aui-media-link__icon { background: #e5f8f6; color: #12998f; }
