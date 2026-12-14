@@ -1,6 +1,6 @@
 {#
   Başlık + sayı etiketi + tablo + sayfalama kartı. embed ile kullanılır:
-    {% embed 'admin/_ui/table_card.html.twig' with { title, heading_id, count_label, min_width? } %}
+    {% embed 'admin/_ui/table_card.html.twig' with { title, heading_id, count_label, table_class? (örn. ' aui-table--wide') } %}
         {% block table %}<thead>…</thead><tbody>…</tbody>{% endblock %}
         {% block footer %}…{% endblock %}
     {% endembed %}
@@ -15,7 +15,7 @@
         {% block head_extra %}{% endblock %}
     </div>
     <div class="aui-table-scroll" tabindex="0" role="region" aria-label="{{ title }} tablosu">
-        <table class="aui-table">
+        <table class="aui-table{{ table_class|default('') }}">
             {% block table %}{% endblock %}
         </table>
     </div>

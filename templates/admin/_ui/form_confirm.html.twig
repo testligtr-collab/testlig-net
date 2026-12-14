@@ -1,0 +1,15 @@
+{#
+  Onay kutusu (Symfony checkbox) seçim kartı olarak. row: FormView.
+  Kutunun adı, değeri ve CSRF alanı Symfony'den gelir; hata iletisi kartın altında bir kez çizilir.
+#}
+{% set aui_errors = row.vars.errors %}
+{% set aui_has_error = aui_errors|length > 0 %}
+<div class="aui-field{{ aui_has_error ? ' aui-field--error' : '' }}">
+    <label class="aui-choice" for="{{ row.vars.id }}">
+        {{ form_widget(row, { attr: { class: 'aui-choice__input' }|merge(aui_has_error ? { 'aria-invalid': 'true', 'aria-describedby': row.vars.id ~ '-error' } : {}) }) }}
+        <span class="aui-choice__body"><span class="aui-choice__title">{{ row.vars.label }}</span></span>
+    </label>
+    {% for error in aui_errors %}
+        <p class="aui-error"{% if loop.first %} id="{{ row.vars.id }}-error"{% endif %}>{{ error.message }}</p>
+    {% endfor %}
+</div>

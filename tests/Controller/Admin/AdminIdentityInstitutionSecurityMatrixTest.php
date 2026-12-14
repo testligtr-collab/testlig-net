@@ -147,7 +147,7 @@ final class AdminIdentityInstitutionSecurityMatrixTest extends WebTestCase
         $institutionList = (string) $client->getResponse()->getContent();
         self::assertStringNotContainsString('page_size=1000', $institutionList);
         self::assertTrue(
-            str_contains($institutionList, 'admin-institution-pager') || str_contains($institutionList, 'Henüz kurum yok'),
+            str_contains($institutionList, 'aui-pagination') || str_contains($institutionList, 'Henüz kurum yok'),
         );
     }
 

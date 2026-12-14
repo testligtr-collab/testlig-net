@@ -1870,3 +1870,184 @@ a.aui-table__title:hover {
 .aui-media-link--documents .aui-media-link__icon { background: #e7f1ff; color: #2f6fe4; }
 .aui-media-link--videos .aui-media-link__icon { background: #f3eaff; color: #7a45d6; }
 .aui-media-link--storage .aui-media-link__icon { background: #e5f8f6; color: #12998f; }
+/* ---------- Kurumlar, şubeler, akademik yıllar, sınıflar (Faz 2, PR C) ---------- */
+
+.aui-split--form {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+@media (max-width: 1023px) {
+    .aui-split--form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.aui-table__num {
+    white-space: nowrap;
+}
+
+.aui-stat__value[data-compact] {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.aui-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: aui-step;
+}
+
+.aui-steps li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 36px;
+    counter-increment: aui-step;
+}
+
+.aui-steps li::before {
+    content: counter(aui-step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--aui-info-bg);
+    color: var(--aui-primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.aui-steps strong {
+    font-size: 14px;
+}
+
+.aui-steps span {
+    font-size: 13px;
+    color: var(--aui-text-muted);
+}
+
+.aui-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.aui-action > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.aui-action > summary::-webkit-details-marker {
+    display: none;
+}
+
+.aui-action__form {
+    box-sizing: border-box;
+    min-width: 240px;
+    max-width: 300px;
+    margin-top: 8px;
+    padding: 14px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-surface-subtle);
+}
+
+.aui-owner {
+    position: relative;
+}
+
+.aui-owner__value {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.aui-owner__results {
+    margin: 0;
+    padding: 6px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-card);
+    list-style: none;
+}
+
+.aui-owner__results [role="option"] {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--aui-text);
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.aui-owner__results [role="option"].is-active,
+.aui-owner__results [role="option"]:hover {
+    background: var(--aui-info-bg);
+}
+
+.aui-owner__empty {
+    margin: 0;
+    font-size: 13px;
+    color: var(--aui-text-muted);
+}
+
+.aui-owner__selected {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-surface-subtle);
+}
+
+.aui-owner__selected span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.aui-owner__selected[hidden],
+.aui-owner__results[hidden],
+.aui-owner__empty[hidden] {
+    display: none;
+}
+.aui-table--wide {
+    min-width: 880px;
+}
+
+.aui-table--wide .aui-person {
+    min-width: 210px;
+}
+
+.aui-stat-row--roomy {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.aui-relations li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.aui-relations li strong {
+    min-width: 0;
+}

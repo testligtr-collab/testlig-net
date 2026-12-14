@@ -1,5 +1,5 @@
-{# Sayı kartı satırı. items: [{label, value, tone, testid?}] (en çok 4). #}
-<div class="aui-stat-row" role="group" aria-label="{{ aria_label|default('Özet') }}">
+{# Sayı kartı satırı. items: [{label, value, tone, testid?}] (en çok 4). row_class: ek sınıf (örn. ' aui-stat-row--roomy'). #}
+<div class="aui-stat-row{{ row_class|default('') }}" role="group" aria-label="{{ aria_label|default('Özet') }}">
     {% for item in items %}
         {% include 'admin/_ui/stat_card.html.twig' with item only %}
     {% endfor %}

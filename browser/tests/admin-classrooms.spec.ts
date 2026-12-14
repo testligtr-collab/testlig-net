@@ -28,25 +28,25 @@ test('superadmin classroom list, create, detail and error follow the reference',
     await expect(page.getByRole('link', { name: 'Yeni sınıf', exact: true })).toBeVisible();
     await expect(page.locator('[data-classroom-summary]')).toHaveCount(4);
     await expect(page.getByText('Öğretmen atanmamış', { exact: true }).first()).toBeVisible();
-    await expect(page.locator('.admin-institution-note').filter({ hasText: 'Öğretmen atanmamış sayacı' })).toHaveText('Öğretmen atanmamış sayacı yalnız aktif sınıfları kapsar. Sonlanmış öğretmen ataması atanmış sayılmaz. Öğrenci sayısı aktif kayıtlardır. Sayaçlar seçili filtreden bağımsızdır.');
+    await expect(page.locator('.aui-notice__body').filter({ hasText: 'Öğretmen atanmamış sayacı' })).toHaveText('Öğretmen atanmamış sayacı yalnız aktif sınıfları kapsar. Sonlanmış öğretmen ataması atanmış sayılmaz. Öğrenci sayısı aktif kayıtlardır. Sayaçlar seçili filtreden bağımsızdır.');
     await expect(page.getByPlaceholder('Sınıf adı veya kod')).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Kurum' })).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Akademik yıl' })).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Durum' })).toBeVisible();
-    await expect(page.locator('.admin-user-person__name', { hasText: 'Sinif A' })).toBeVisible();
+    await expect(page.locator('.aui-person__name', { hasText: 'Sinif A' })).toBeVisible();
     await expect(page.locator('tr', { hasText: 'Sinif A' })).toContainText('ve 1 öğretmen daha');
     await expect(page.locator('tr', { hasText: 'Eski Sinif' })).toContainText('Öğretmen atanmamış');
-    await expect(page.locator('.admin-user-person__name', { hasText: 'Cok Uzun Adli Besinci Sinif Subesi' })).toBeVisible();
+    await expect(page.locator('.aui-person__name', { hasText: 'Cok Uzun Adli Besinci Sinif Subesi' })).toBeVisible();
     await expect(page.locator('tr', { hasText: 'Cok Uzun Adli Besinci Sinif Subesi' })).toContainText('Uzun Adli Tarayici Egitim Kurumu');
     await expect(page.getByText('Örnek Eğitim Kurumu')).toHaveCount(0);
     await expect(page.getByText('Ayşe Yılmaz')).toHaveCount(0);
     await expect(page.getByText('Taslak')).toHaveCount(0);
     await expect(page.getByText('Görsel tasarım örneği')).toHaveCount(0);
     await expect(page.getByText('browser-student@example.test')).toHaveCount(0);
-    const cellDisplay = await page.locator('.admin-user-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
-    expect(cellDisplay).toBe(viewport.width >= 1024 ? 'table-cell' : 'block');
+    const cellDisplay = await page.locator('.aui-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
+    expect(cellDisplay).toBe('table-cell');
     if (viewport.width >= 1024) {
-      const studentHeader = page.locator('th.admin-classroom-students');
+      const studentHeader = page.locator('th.aui-table__num');
       await expect(studentHeader).toHaveText('Öğrenci');
       const studentLines = await studentHeader.evaluate((node) => {
         const range = document.createRange();
@@ -55,14 +55,14 @@ test('superadmin classroom list, create, detail and error follow the reference',
       });
       expect(studentLines).toBe(1);
       const headerAlign = await studentHeader.evaluate((node) => getComputedStyle(node).textAlign);
-      const valueAlign = await page.locator('tbody td.admin-classroom-students').first().evaluate((node) => getComputedStyle(node).textAlign);
+      const valueAlign = await page.locator('tbody td.aui-table__num').first().evaluate((node) => getComputedStyle(node).textAlign);
       expect(valueAlign).toBe(headerAlign);
       const teacherWrap = await page.locator('tr', { hasText: 'Sinif A' }).locator('td[data-label="Öğretmen"]').evaluate((node) => getComputedStyle(node).whiteSpace);
       expect(teacherWrap).not.toBe('nowrap');
     }
     await expect(page.getByRole('link', { name: 'İncele', exact: true }).first()).toBeVisible();
-    await expect(page.locator('a.admin-institution-detail').first()).toContainText('→');
-    await expect(page.locator('.admin-institution-pager__current')).toHaveText('1');
+    await expect(page.getByRole('link', { name: 'İncele', exact: true }).first()).toHaveAttribute('aria-describedby', /^classroom-row-/);
+    await expect(page.locator('.aui-pagination__meta')).toContainText(/içinden 1–/);
     const filterButton = page.locator('form[aria-label="Sınıfları filtrele"]').getByRole('button', { name: 'Filtrele', exact: true });
     const filterBox = await filterButton.boundingBox();
     expect(filterBox).not.toBeNull();
@@ -94,12 +94,10 @@ test('superadmin classroom list, create, detail and error follow the reference',
     await expect(page.locator('#admin_classroom_create_academicYearId')).toHaveValue(yearId);
     await expect(page.getByRole('link', { name: 'Listeye dön' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'İptal', exact: true })).toBeVisible();
-    const columns = await page.locator('.admin-institution-create').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const columns = await page.locator('form[name="admin_classroom_create"]').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
     expect(columns, viewport.name).toBe(viewport.width >= 1024 ? 2 : 1);
-    const headingIcon = await page.locator('#classroom-create-identity .admin-institution-heading-icon').boundingBox();
-    expect(headingIcon).not.toBeNull();
-    expect(headingIcon!.width).toBeGreaterThanOrEqual(40);
-    expect(headingIcon!.height).toBeGreaterThanOrEqual(40);
+    await expect(page.locator('#classroom-create-identity')).toBeVisible();
+    await expect(page.locator('form[name="admin_classroom_create"] .aui-form-section')).toHaveCount(2);
     const fieldSkin = await page.locator('#admin_classroom_create_name').evaluate((node) => {
       const style = getComputedStyle(node);
       return { radius: style.borderRadius, border: style.borderTopWidth };
@@ -145,7 +143,7 @@ test('superadmin classroom list, create, detail and error follow the reference',
     await expect(page.locator('section[aria-labelledby="classroom-teachers"]')).toContainText('Yardımcı öğretmen');
     await expect(page.locator('[data-classroom-students="active"]')).toHaveText('1');
     await expect(page.getByText('browser-student@example.test')).toHaveCount(0);
-    const columns = await page.locator('.admin-institution-create').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const columns = await page.locator('[data-testid="classroom-detail-grid"]').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
     expect(columns, viewport.name).toBe(viewport.width >= 1024 ? 2 : 1);
     await assertLayout(page);
     await capture(page, info, `admin-sinif-detay-${viewport.name}.png`);
