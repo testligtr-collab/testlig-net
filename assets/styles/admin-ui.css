@@ -1767,3 +1767,81 @@ a.aui-table__title:hover {
 .aui-quick-link:hover {
     background: var(--aui-surface-subtle);
 }
+/* ---------- Sol menü: sabit sütun, marka bloğu, daralt düğmesi (Faz 1 incelemesi) ---------- */
+
+@media (min-width: 1024px) {
+    .is-admin-panel:not(.is-workspace) .panel-shell::before {
+        content: "";
+        grid-column: 1;
+        grid-row: 1;
+        background: #0E1630;
+        border-right: 1px solid #18213F;
+    }
+
+    .is-admin-panel:not(.is-workspace) .panel-shell > .panel-sidebar {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        z-index: 1;
+    }
+
+    .is-admin-panel:not(.is-workspace) .panel-shell > .panel-main {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+.is-admin-panel:not(.is-workspace) .admin-sidebar__brand {
+    max-height: none;
+    padding: 6px 4px 8px;
+}
+
+.is-admin-panel:not(.is-workspace) .admin-sidebar__brand .brand {
+    gap: 10px;
+    color: #fff;
+}
+
+.is-admin-panel:not(.is-workspace) .brand__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    line-height: 1.15;
+    text-align: left;
+}
+
+.is-admin-panel:not(.is-workspace) .admin-sidebar__brand .brand__name {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.is-admin-panel:not(.is-workspace) .brand__sub {
+    color: #8C97B5;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.is-admin-panel:not(.is-workspace) .admin-sidebar__collapse {
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid #2A3660;
+    border-radius: 8px;
+    color: #AEB8D4;
+}
+
+.is-admin-panel:not(.is-workspace) .admin-sidebar__collapse:hover {
+    background: #16203F;
+    color: #fff;
+}
+
+.is-admin-panel:not(.is-workspace) .admin-sidebar__collapse-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.is-admin-panel:not(.is-workspace) .admin-sidebar__collapse[aria-pressed="true"] .admin-sidebar__collapse-icon {
+    transform: rotate(180deg);
+}
