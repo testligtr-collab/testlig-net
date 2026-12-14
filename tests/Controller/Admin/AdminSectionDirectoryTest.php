@@ -149,7 +149,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Simülasyonlar');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-simulations-drafts-page');
+        self::assertSelectorExists('.aui-sim');
         self::assertSelectorExists('a[href="/yonetim/bolum/simulasyonlar/yeni"]');
 
         $client->request('GET', '/yonetim');

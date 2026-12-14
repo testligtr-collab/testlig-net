@@ -2,26 +2,48 @@
 
 {% block title %}CSV ile içe aktar — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'CSV ile içe aktar',
+        trail: [{ label: 'Soru Havuzu', href: path('app_admin_questions') }]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_questions') }}">Sorular</a>
-        <span aria-hidden="true">/</span>
-        <span>CSV ile içe aktar</span>
-    </nav>
-    <h1 class="panel-greeting">CSV ile içe aktar</h1>
-    <p>UTF-8 CSV ile tek doğru seçenekli taslak soru eklenir. Dosya önce önizlenir; onaydan sonra sorular taslak olarak oluşturulur. Yayımlama bu adıma dahil değildir.</p>
-    <p>Kolonlar: <code>code</code>, <code>grade_level</code>, <code>subject_code</code>, <code>learning_outcome_code</code>, <code>stem</code>, <code>option_a</code>, <code>option_b</code>, <code>option_c</code>, <code>option_d</code>, <code>correct_option</code>, <code>explanation</code>.</p>
-    <p><a class="btn" href="{{ path('app_admin_question_import_template') }}">Şablon indir</a></p>
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'CSV ile içe aktar',
+            description: 'Tek doğru seçenekli taslak soruları CSV dosyasıyla ekle; dosya önce önizlenir.',
+            back_href: path('app_admin_questions'),
+            back_label: 'Soru Havuzuna dön',
+            actions: [{ kind: 'secondary', label: 'Şablon indir', href: path('app_admin_question_import_template') }]
+        } only %}
 
-    {% if file_error %}
-        <p class="form-error" role="alert">{{ file_error }}</p>
-    {% endif %}
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: 'info',
+            body: 'UTF-8 CSV ile tek doğru seçenekli taslak soru eklenir. Onaydan sonra sorular taslak olarak oluşturulur; yayımlama bu adıma dahil değildir.'
+        } only %}
 
-    <form method="post" enctype="multipart/form-data" class="stack-sm" action="{{ path('app_admin_question_import') }}">
-        <input type="hidden" name="_token" value="{{ csrf_token('question_csv_import') }}">
-        <label for="question-csv">CSV dosyası
-            <input id="question-csv" name="csv" type="file" accept=".csv,text/csv" required>
-        </label>
-        <button class="btn btn--cta" type="submit">Önizle</button>
-    </form>
+        {% if file_error %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: file_error } only %}
+        {% endif %}
+
+        {% embed 'admin/_ui/form_section.html.twig' with {
+            title: 'Dosyayı yükle',
+            heading_id: 'question-import-heading',
+            description: 'Dosyada şu sütunlar bulunmalı: code, grade_level, subject_code, learning_outcome_code, stem, option_a, option_b, option_c, option_d, correct_option, explanation.'
+        } %}
+            {% block content %}
+                <form method="post" enctype="multipart/form-data" class="aui-stack" action="{{ path('app_admin_question_import') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('question_csv_import') }}">
+                    <div class="aui-field">
+                        <label class="aui-label" for="question-csv">CSV dosyası</label>
+                        <input class="aui-control aui-control--file" id="question-csv" name="csv" type="file" accept=".csv,text/csv" required>
+                    </div>
+                    {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Önizle' }] } only %}
+                </form>
+            {% endblock %}
+        {% endembed %}
+    </div>
 {% endblock %}

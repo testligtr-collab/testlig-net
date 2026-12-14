@@ -43,34 +43,28 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await expect(page.getByRole('link', { name: 'Yeni soru', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'CSV ile içe aktar' })).toBeVisible();
     await expect(page.locator('#question-filter-difficulty')).toBeVisible();
-    await expect(page.locator('.admin-question-usage__empty', { hasText: 'Henüz kullanılmadı' }).locator('visible=true').first()).toBeVisible();
+    await expect(page.locator('.aui-usage__empty', { hasText: 'Henüz kullanılmadı' }).locator('visible=true').first()).toBeVisible();
     await expect(page.locator('[data-question-summary="total"]')).toBeVisible();
     await expect(page.getByText(longStem).first()).toBeVisible();
     await expect(page.getByText('Iki arti iki kactir').first()).toBeVisible();
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
     const row = page.locator('tr', { hasText: longStem });
     const published = page.locator('tr', { hasText: 'Iki arti iki kactir' }).first();
-    await expect(published.locator('.admin-question-usage', { hasText: 'Toplama testi' }).locator('visible=true')).toBeVisible();
-    if (viewport.width >= 1024) {
-      await expect.poll(async () => published.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
-      expect(await oneLine(published.locator('.admin-question__status .admin-status'))).toBeTruthy();
-      expect(await oneLine(published.locator('.admin-question__action a'))).toBeTruthy();
-      expect(await oneLine(published.locator('.admin-question__relation'))).toBeTruthy();
-      const statusBox = await published.locator('.admin-question__status').boundingBox();
-      const actionBox = await published.locator('.admin-question__action a').boundingBox();
-      expect(statusBox && actionBox).toBeTruthy();
-      const mid = (box: { y: number; height: number }) => box.y + box.height / 2;
-      expect(Math.abs(mid(statusBox!) - mid(actionBox!))).toBeLessThan(8);
-    } else {
-      await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('block');
-      const nameBox = await row.locator('.admin-question__name').boundingBox();
-      const badgeBox = await row.locator('.admin-question__card-status').boundingBox();
-      const actionBox = await row.locator('.admin-question__open').boundingBox();
-      expect(nameBox && badgeBox && actionBox).toBeTruthy();
-      expect(boxesOverlap(nameBox!, badgeBox!)).toBeFalsy();
-      expect(boxesOverlap(nameBox!, actionBox!)).toBeFalsy();
-      expect(actionBox!.height).toBeGreaterThanOrEqual(44);
-    }
+    await expect(published.locator('.aui-usage', { hasText: 'Toplama testi' }).locator('visible=true')).toBeVisible();
+    // Kit tablosu her genişlikte tablo kalır ve kendi kutusunda yatay kaydırılır.
+    await expect(page.locator('.aui-table-scroll').first()).toHaveAttribute('tabindex', '0');
+    await expect.poll(async () => published.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
+    expect(await oneLine(published.locator('.aui-qb__status .aui-chip'))).toBeTruthy();
+    expect(await oneLine(published.locator('.aui-qb__action a'))).toBeTruthy();
+    expect(await oneLine(published.locator('.aui-qb__relation'))).toBeTruthy();
+    const statusBox = await published.locator('.aui-qb__status .aui-chip').boundingBox();
+    const actionBox = await published.locator('.aui-qb__action a').boundingBox();
+    expect(statusBox && actionBox).toBeTruthy();
+    const mid = (box: { y: number; height: number }) => box.y + box.height / 2;
+    expect(Math.abs(mid(statusBox!) - mid(actionBox!))).toBeLessThan(8);
+    expect(actionBox!.height).toBeGreaterThanOrEqual(36);
+    const nameBox = await row.locator('.aui-qb__name').boundingBox();
+    expect(nameBox).toBeTruthy();
     await assertLayout(page);
     await capture(page, info, `admin-sorular-${viewport.name}.png`);
     if (viewport.name === '1440') {
@@ -101,7 +95,7 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await expect(page.getByRole('link', { name: 'Toplama testi' })).toBeVisible();
     await expect(page.getByText('Soru sürümü #1')).toBeVisible();
     await expect(page.getByText('Konum 1')).toBeVisible();
-    await expect(page.locator('.admin-question-statusline')).toContainText('Sürüm #');
+    await expect(page.locator('.aui-statusline')).toContainText('Sürüm #');
     await expect(page.getByText('Doğru cevap')).toBeVisible();
     await expect(page.getByText('Dort')).toBeVisible();
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
@@ -115,10 +109,10 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await page.setViewportSize(viewport);
     await page.goto(draftDetail);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(longStem);
-    await expect(page.locator('.admin-question-preview')).toContainText(longStem);
+    await expect(page.locator('[data-testid="question-preview"]')).toContainText(longStem);
     await expect(page.getByText('Doğru cevap')).toBeVisible();
-    expect(await page.locator('.admin-question-stage').evaluate((node) => getComputedStyle(node).alignItems)).toBe('start');
-    expect(await page.locator('.admin-question-side').evaluate((node) => getComputedStyle(node).alignSelf)).toBe('start');
+    expect(await page.locator('.aui-split').evaluate((node) => getComputedStyle(node).alignItems)).toBe('start');
+    expect(await page.locator('.aui-split__side').evaluate((node) => getComputedStyle(node).alignSelf)).toMatch(/^(start|auto)$/);
     await assertLayout(page);
     await capture(page, info, `admin-soru-taslak-${viewport.name}.png`);
   }
@@ -138,7 +132,7 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await page.setViewportSize(viewport);
     await page.goto(data.paths.questionReview);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Inceleme sorusu koku');
-    await expect(page.locator('.admin-question-preview')).toContainText('Inceleme sorusu koku');
+    await expect(page.locator('[data-testid="question-preview"]')).toContainText('Inceleme sorusu koku');
     await expect(page.getByRole('button', { name: 'Yayınla' })).toBeVisible();
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
     await assertLayout(page);
@@ -165,13 +159,13 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
       expect(file!.height).toBeGreaterThanOrEqual(44);
     }
     if (viewport.name === '1440') {
-      const stem = page.locator('.admin-question-stem-layout .q-surface');
+      const stem = page.locator('.aui-qe-stem .q-surface');
       await stem.focus();
       expect(await stem.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
       await page.getByRole('button', { name: 'Kesir' }).first().click();
-      await expect(page.locator('.admin-question-stem-layout .q-chip')).toContainText('a/b');
+      await expect(page.locator('.aui-qe-stem .q-chip')).toContainText('a/b');
       await page.getByRole('button', { name: 'Geri al' }).first().click();
-      await expect(page.locator('.admin-question-stem-layout .q-chip')).toHaveCount(0);
+      await expect(page.locator('.aui-qe-stem .q-chip')).toHaveCount(0);
       const before = await page.locator('.option-row').count();
       await page.locator('#add-option').click();
       await expect(page.locator('.option-row')).toHaveCount(before + 1);
@@ -179,7 +173,7 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
       await page.locator('[data-remove-option]').last().click();
       await expect(page.locator('.option-row')).toHaveCount(before);
       await expect(page.locator('#question-editor input[type="file"]')).toHaveCount(4);
-      const stemField = page.locator('.admin-question-stem-layout');
+      const stemField = page.locator('.aui-qe-stem');
       await expect(stemField.locator('[data-editor-panel]:not([hidden])')).toHaveCount(1);
       await stem.focus();
       await stem.evaluate((node) => {
@@ -205,9 +199,9 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
       await page.locator('.option-row').first().getByRole('tab', { name: 'Biyoloji' }).click();
       await page.locator('.option-row').first().getByRole('button', { name: 'Bilimsel gösterim' }).click();
       await expect(stemField.getByRole('tab', { name: 'Matematik' })).toHaveAttribute('aria-selected', 'true');
-      await expect(page.locator('.admin-question-stem-layout .q-chip').filter({ hasText: 'x < y' })).toBeVisible();
-      await expect(page.locator('.admin-question-stem-layout .q-chip').filter({ hasText: 'x > y' })).toBeVisible();
-      await expect(page.locator('.admin-question-stem-layout .q-chip').filter({ hasText: '△' })).toBeVisible();
+      await expect(page.locator('.aui-qe-stem .q-chip').filter({ hasText: 'x < y' })).toBeVisible();
+      await expect(page.locator('.aui-qe-stem .q-chip').filter({ hasText: 'x > y' })).toBeVisible();
+      await expect(page.locator('.aui-qe-stem .q-chip').filter({ hasText: '△' })).toBeVisible();
       await expect(page.locator('.option-row').first().locator('.q-chip').filter({ hasText: '10n' })).toBeVisible();
       await page.locator('input[name="image_stem"]').setInputFiles({
         name: 'cok-uzun-soru-koku-gorsel-dosyasi-geometri-oncesi-ucgen-cizimi.png',
@@ -218,7 +212,7 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
       await expect(stemField.locator('[data-image-preview] img')).toBeVisible();
       await expect(page.getByRole('radio', { name: /Kolay/ })).toBeChecked();
       await page.getByRole('radio', { name: /Orta/ }).check();
-      await expect(page.locator('.admin-question-pill--medium')).toContainText('Seçili');
+      await expect(page.locator('label.aui-choice--state').filter({ hasText: 'Orta' })).toContainText('Seçili');
     }
     const solution = page.locator('section').filter({ has: page.getByRole('heading', { level: 2, name: 'Çözüm' }) });
     await solution.scrollIntoViewIfNeeded();

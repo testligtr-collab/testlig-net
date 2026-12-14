@@ -2,115 +2,109 @@
 
 {% block title %}Sonuçlar — Testlig{% endblock %}
 
-{% block panel_content %}
-    <div class="admin-test-results">
-        <a class="admin-test-results__back" href="{{ path('app_admin_test_show', {id: assessment_id}) }}">Test detayına dön</a>
-        <header class="admin-test-results__head">
-            <p class="admin-test-results__kicker">Sonuçlar</p>
-            <h1>{{ title }}</h1>
-            <p>
-                Bu liste, öğrencilerin çözdüğü sabit test sürümündeki denemeleri gösterir.
-                {% if search %}
-                    Özet, “{{ search }}” aramasındaki tüm sayfaları kapsar.
-                {% else %}
-                    Özet, bu testteki tüm denemeleri kapsar; yalnız bu sayfayı değil.
-                {% endif %}
-                Katılımcı, tamamlanan ve ortalama; gönderilmiş veya süresi dolmuş denemelerdendir. İptal edilen denemeler listede görünür, bu sayaçlara girmez.
-            </p>
-        </header>
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Sonuçlar',
+        trail: [
+            { label: 'Testler', href: path('app_admin_tests') },
+            { label: 'Test detayı', href: path('app_admin_test_show', {id: assessment_id}) }
+        ]
+    } only %}
+{% endblock %}
 
-        <form method="get" action="{{ path('app_admin_test_results', {id: assessment_id}) }}" class="admin-test-results__search">
-            <label>Ad, soyad veya test başlığı
-                <input type="search" name="q" value="{{ search }}" maxlength="100">
-            </label>
-            <button class="btn btn--primary" type="submit">Ara</button>
-        </form>
+{% block panel_content %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: title,
+            description: 'Öğrencilerin çözdüğü sabit test sürümündeki denemeler listelenir.',
+            back_href: path('app_admin_test_show', {id: assessment_id}),
+            back_label: 'Test detayına dön'
+        } only %}
+
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: 'info',
+            body: (search ? 'Özet, “' ~ search ~ '” aramasındaki tüm sayfaları kapsar.' : 'Özet, bu testteki tüm denemeleri kapsar; yalnız bu sayfayı değil.') ~ ' Katılımcı, tamamlanan ve ortalama; gönderilmiş veya süresi dolmuş denemelerdendir. İptal edilen denemeler listede görünür, bu sayaçlara girmez.'
+        } only %}
+
+        {% include 'admin/_ui/filter_bar.html.twig' with {
+            action: path('app_admin_test_results', {id: assessment_id}),
+            aria_label: 'Sonuçlarda ara',
+            submit_label: 'Ara',
+            active: search != '',
+            clear_href: path('app_admin_test_results', {id: assessment_id}),
+            clear_label: 'Aramayı temizle',
+            fields: [
+                { kind: 'search', id: 'result-filter-q', name: 'q', label: 'Ad, soyad veya test başlığı', value: search, maxlength: 100 }
+            ]
+        } only %}
 
         {% if result.totalCount == 0 %}
-            <div class="empty-state" role="status">
-                <p>{% if search %}Aramanla eşleşen sonuç yok.{% else %}Bu test için henüz sonuç yok.{% endif %}</p>
-            </div>
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Sonuç yok',
+                body: search ? 'Aramanla eşleşen sonuç yok.' : 'Bu test için henüz sonuç yok.',
+                count_label: '0 kayıt'
+            } only %}
         {% else %}
-            <ul class="admin-test-results__metrics" aria-label="Sonuç özeti">
-                <li class="admin-test-results__metric"><span>Katılımcı</span><strong>{{ summary.participants }}</strong></li>
-                <li class="admin-test-results__metric"><span>Tamamlanan</span><strong>{{ summary.completed }}</strong></li>
-                <li class="admin-test-results__metric"><span>Devam eden</span><strong>{{ summary.inProgress }}</strong></li>
-                {% if summary.averagePercentage %}
-                    <li class="admin-test-results__metric"><span>Ortalama yüzde</span><strong>{{ summary.averagePercentage }}</strong></li>
-                {% endif %}
-            </ul>
+            {% set summary_items = [
+                { label: 'Katılımcı', value: summary.participants, tone: 'info' },
+                { label: 'Tamamlanan', value: summary.completed, tone: 'success' },
+                { label: 'Devam eden', value: summary.inProgress, tone: 'warning' }
+            ] %}
+            {% if summary.averagePercentage %}
+                {% set summary_items = summary_items|merge([{ label: 'Ortalama yüzde', value: summary.averagePercentage, tone: 'create' }]) %}
+            {% endif %}
+            {% include 'admin/_ui/stat_row.html.twig' with { aria_label: 'Sonuç özeti', items: summary_items } only %}
+
             {% if result.items is empty %}
-                <p role="status">Bu sayfada sonuç yok.</p>
+                {% include 'admin/_ui/notice.html.twig' with { tone: 'info', role: 'status', body: 'Bu sayfada sonuç yok.' } only %}
             {% else %}
-                <div class="admin-table-wrap admin-test-results__table-wrap">
-                    <table class="admin-table admin-test-results__table">
+                {% embed 'admin/_ui/table_card.html.twig' with {
+                    title: 'Denemeler',
+                    heading_id: 'test-results-heading',
+                    count_label: result.totalCount ~ ' kayıt',
+                    table_class: ' aui-table--wide aui-result-table'
+                } %}
+                    {% block table %}
                         <thead>
                             <tr>
-                                <th>Öğrenci</th>
-                                <th>Durum</th>
-                                <th>Başlangıç</th>
-                                <th>Bitiş</th>
-                                <th>Puan</th>
-                                <th>Yüzde</th>
-                                <th>İşlem</th>
+                                <th scope="col">Öğrenci</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Başlangıç</th>
+                                <th scope="col">Bitiş</th>
+                                <th scope="col">Puan</th>
+                                <th scope="col">Yüzde</th>
+                                <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
                             </tr>
                         </thead>
                         <tbody>
                             {% for row in result.items %}
                                 <tr>
+                                    <td id="test-result-{{ loop.index }}"><span class="aui-table__title aui-result__name">{{ row.studentName }}</span></td>
+                                    <td class="aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.statusLabel, variant: 'neutral' } only %}</td>
+                                    <td class="aui-nowrap">{{ row.startedAt }}</td>
+                                    <td class="aui-nowrap">{{ row.completedAt|default('—') }}</td>
                                     <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Öğrenci</span>
-                                            <span class="admin-result-field__value admin-test-results__name">{{ row.studentName }}</span>
-                                        </div>
+                                        <span class="aui-table__strong aui-nowrap">{% if row.scored %}{{ row.earned }} / {{ row.total }}{% else %}—{% endif %}</span>
+                                        <span class="aui-table__sub">Doğru {% if row.scored %}{{ row.correct }}{% else %}—{% endif %} · Yanlış {% if row.scored %}{{ row.incorrect }}{% else %}—{% endif %} · Boş {% if row.scored %}{{ row.unanswered }}{% else %}—{% endif %}</span>
                                     </td>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Durum</span>
-                                            <span class="admin-result-field__value">{{ row.statusLabel }}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Başlangıç</span>
-                                            <span class="admin-result-field__value">{{ row.startedAt }}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Bitiş</span>
-                                            <span class="admin-result-field__value">{{ row.completedAt|default('—') }}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Puan</span>
-                                            <span class="admin-result-field__value">{% if row.scored %}{{ row.earned }} / {{ row.total }}{% else %}—{% endif %}</span>
-                                            <span class="admin-result-field__counts">Doğru {% if row.scored %}{{ row.correct }}{% else %}—{% endif %} · Yanlış {% if row.scored %}{{ row.incorrect }}{% else %}—{% endif %} · Boş {% if row.scored %}{{ row.unanswered }}{% else %}—{% endif %}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Yüzde</span>
-                                            <span class="admin-result-field__value">{% if row.scored %}{{ row.percentage }}{% else %}—{% endif %}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <a class="admin-test-results__open" href="{{ path('app_admin_test_result', {id: assessment_id, rank: row.rank, q: search, page: result.page}) }}">İncele</a>
-                                    </td>
+                                    <td class="aui-nowrap">{% if row.scored %}{{ row.percentage }}{% else %}—{% endif %}</td>
+                                    <td class="aui-table__end"><a class="aui-btn aui-btn--secondary aui-nowrap" href="{{ path('app_admin_test_result', {id: assessment_id, rank: row.rank, q: search, page: result.page}) }}" aria-describedby="test-result-{{ loop.index }}">İncele</a></td>
                                 </tr>
                             {% endfor %}
                         </tbody>
-                    </table>
-                </div>
+                    {% endblock %}
+                    {% block footer %}
+                        {% include 'admin/_ui/pagination.html.twig' with {
+                            result: result,
+                            route: 'app_admin_test_results',
+                            route_params: { id: assessment_id },
+                            query: { q: search },
+                            noun: 'sonuç'
+                        } only %}
+                    {% endblock %}
+                {% endembed %}
             {% endif %}
         {% endif %}
-
-        {% include 'components/admin_pagination.html.twig' with {
-            result: result,
-            route: 'app_admin_test_results',
-            route_params: { id: assessment_id },
-            query: { q: search }
-        } %}
     </div>
 {% endblock %}

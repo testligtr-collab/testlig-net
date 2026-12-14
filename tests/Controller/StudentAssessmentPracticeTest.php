@@ -417,7 +417,7 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertStringContainsString('Öğrencinin cevabı', $detail);
         self::assertStringContainsString('Bir nedir? B', $detail);
         self::assertStringContainsString('Cozum metni', $detail);
-        self::assertStringContainsString('admin-test-results__question', $detail);
+        self::assertStringContainsString('aui-result__question', $detail);
         self::assertStringContainsString('Sonuç listesine dön', $detail);
         self::assertStringContainsString('page=1', $detail);
         $admin->request('GET', '/yonetim/testler/'.$seed['hidden'].'/sonuclar/1?q=Ay&page=1');

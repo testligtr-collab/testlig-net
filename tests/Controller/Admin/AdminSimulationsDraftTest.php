@@ -138,7 +138,7 @@ final class AdminSimulationsDraftTest extends WebTestCase
         self::assertStringNotContainsString('Konu Anlatim Taslak Gizli', $html);
         self::assertStringNotContainsString($institution->getName(), $html);
         self::assertStringNotContainsString($teacher->getEmail(), $html);
-        self::assertSelectorExists('a.admin-simulations-drafts-page__open[href="/yonetim/icerikler/'.$platformDraft->getId()->toRfc4122().'"]');
+        self::assertSelectorExists('a.aui-sim__open[href="/yonetim/icerikler/'.$platformDraft->getId()->toRfc4122().'"]');
     }
 
     public function testCreateDraftIsPlatformSimulationAndBlocksReviewPublish(): void

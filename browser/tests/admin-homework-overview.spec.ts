@@ -79,11 +79,11 @@ test.describe('Admin homework overview', () => {
       await expect(evaluateRow.locator('[data-testid="admin-homework-submissions"]')).toHaveText('3');
       await expect(evaluateRow.getByText('Odev Degerlendirme Sinifi')).toBeVisible();
 
-      const wrap = page.locator('.admin-homework-overview .admin-table-wrap');
+      const wrap = page.locator('.aui-table-scroll');
       await expect(wrap).toBeVisible();
       await expect(wrap).toHaveAttribute('tabindex', '0');
       const overflow = await page.evaluate(() => {
-        const root = document.querySelector('.admin-homework-overview');
+        const root = document.querySelector('[data-testid="admin-homework-overview"]');
         if (!(root instanceof HTMLElement)) {
           return { ok: false as const };
         }
