@@ -32,14 +32,14 @@
     {% elseif type == 'callout' %}
         {% set variant = block.variant|default('info') %}
         {% set callout_icon = variant == 'warning' ? 'ban' : (variant == 'tip' ? 'catalog' : (variant == 'note' ? 'media_page' : (variant == 'info' ? 'learning_contents' : ''))) %}
-        <aside class="admin-learning-content-callout{% if variant in ['info', 'warning', 'tip', 'note'] %} admin-learning-content-callout--{{ variant }}{% endif %}" role="note">
-            <p class="admin-learning-content-callout__label">
+        <aside class="aui-callout{% if variant in ['info', 'warning', 'tip', 'note'] %} aui-callout--{{ variant }}{% endif %}" role="note">
+            <p class="aui-callout__label">
                 {% if callout_icon != '' %}
-                    <span class="admin-learning-content-callout__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with { icon: callout_icon } only %}</span>
+                    <span class="aui-callout__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with { icon: callout_icon } only %}</span>
                 {% endif %}
                 <span>{{ variant|workflow_label('callout') }}</span>
             </p>
-            <div class="admin-learning-content-callout__body">
+            <div class="aui-callout__body">
                 {% for child in block.blocks|default([]) %}
                     {% if child.type|default('') == 'paragraph' %}
                         <p>{{ child.text|default('') }}</p>
@@ -56,14 +56,14 @@
                     {% elseif child.type|default('') == 'math' %}
                         <code>{{ child.latex|default('') }}</code>
                     {% else %}
-                        <p class="muted">Desteklenmeyen iç blok</p>
+                        <p class="aui-text-muted">Desteklenmeyen iç blok</p>
                     {% endif %}
                 {% endfor %}
             </div>
         </aside>
     {% else %}
-        <p class="muted">Bu önizlemede gösterilmeyen blok türü.</p>
+        <p class="aui-text-muted">Bu önizlemede gösterilmeyen blok türü.</p>
     {% endif %}
 {% else %}
-    <p class="muted">Bu sürümde gösterilecek blok yok.</p>
+    <p class="aui-text-muted">Bu sürümde gösterilecek blok yok.</p>
 {% endfor %}

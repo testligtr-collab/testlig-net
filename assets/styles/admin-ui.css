@@ -2051,3 +2051,539 @@ a.aui-table__title:hover {
 .aui-relations li strong {
     min-width: 0;
 }
+/* ---------- Eğitim içeriği sayfaları (Görev 49 Faz 2 PR D): müfredat, katalog, öğrenme içerikleri ---------- */
+
+.aui-action__form-inline {
+    display: inline-flex;
+    margin: 0;
+}
+
+.aui-section-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.aui-section-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--aui-text);
+}
+
+.aui-bullets {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+    color: var(--aui-text);
+}
+
+.aui-card-hint--strong {
+    font-weight: 600;
+    color: var(--aui-text);
+}
+
+/* Kademe kartları ve sınıf düzeyi gezintisi */
+
+.aui-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.aui-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 20px;
+}
+
+.aui-stage.is-selected {
+    border-color: var(--aui-primary);
+    background: #F5F7FF;
+}
+
+.aui-stage__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.aui-stage__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.aui-stage__title a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--aui-text);
+    text-decoration: none;
+}
+
+.aui-stage__title a:hover {
+    color: var(--aui-primary-hover);
+    text-decoration: underline;
+}
+
+.aui-grade-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.aui-grade {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: var(--aui-control-height);
+    padding: 0 16px;
+    border: 1px solid var(--aui-line-strong);
+    border-radius: 12px;
+    background: var(--aui-card);
+    color: var(--aui-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: var(--aui-control-height);
+    text-decoration: none;
+}
+
+.aui-grade small {
+    color: var(--aui-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.aui-grade:hover {
+    border-color: var(--aui-primary);
+}
+
+.aui-grade.is-selected {
+    border-color: var(--aui-primary);
+    background: #F5F7FF;
+    color: var(--aui-primary);
+}
+
+/* Açılır işlem alanları */
+
+.aui-fold {
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-card);
+    min-width: 0;
+}
+
+.aui-fold > summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--aui-control-height);
+    padding: 0 16px;
+    color: var(--aui-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.aui-fold[open] > summary {
+    border-bottom: 1px solid var(--aui-line);
+}
+
+.aui-fold > form,
+.aui-fold > p,
+.aui-fold > ul,
+.aui-fold > details,
+.aui-fold > .aui-fold__body {
+    margin: 14px 16px;
+}
+
+.aui-fold__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.aui-fold__form {
+    padding: 14px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-surface-subtle);
+}
+
+.aui-fold__section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--aui-line);
+}
+
+.aui-fold__section:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.aui-fold__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.aui-fold--card {
+    border-radius: var(--aui-radius-card);
+}
+
+/* Tablo içi teknik bilgiler */
+
+.aui-tech--inline {
+    margin-top: 8px;
+    padding: 0 12px;
+    max-width: 420px;
+}
+
+.aui-tech--inline summary {
+    min-height: 36px;
+}
+
+.aui-tech--inline code {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+.aui-curriculum-program__name,
+.aui-lc__name {
+    overflow-wrap: anywhere;
+}
+
+/* Müfredat ağacı */
+
+.aui-tree {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.aui-node {
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-card);
+    min-width: 0;
+}
+
+.aui-node > summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--aui-control-height);
+    padding: 6px 14px;
+    cursor: pointer;
+}
+
+.aui-node[open] > summary {
+    border-bottom: 1px solid var(--aui-line-soft);
+}
+
+.aui-node__line {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+}
+
+.aui-node__name {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.aui-node > :not(summary) {
+    margin: 10px 14px;
+}
+
+.aui-node > :last-child {
+    margin-bottom: 14px;
+}
+
+.aui-node .aui-node {
+    background: var(--aui-surface-subtle);
+}
+
+/* İçerik ayrıntısı */
+
+.aui-statusline {
+    padding: 14px 20px;
+}
+
+.aui-statusline__list {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.aui-split--content {
+    grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.aui-prose-card {
+    padding: 0;
+}
+
+.aui-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 20px 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.aui-prose > * {
+    margin: 0;
+}
+
+.aui-prose h2,
+.aui-prose h3,
+.aui-prose h4 {
+    font-family: var(--aui-font-heading);
+    line-height: 1.3;
+}
+
+.aui-prose blockquote {
+    padding: 6px 14px;
+    border-left: 4px solid var(--aui-line-strong);
+    color: var(--aui-text-muted);
+}
+
+.aui-prose blockquote p {
+    margin: 0;
+}
+
+.aui-callout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--aui-info-bg);
+    border-color: #C9D3FF;
+    color: var(--aui-info-text);
+}
+
+.aui-callout--warning { background: var(--aui-warning-bg); border-color: #F2D9A6; color: var(--aui-warning-text); }
+.aui-callout--tip { background: var(--aui-success-bg); border-color: #BFE6D2; color: var(--aui-success-text); }
+.aui-callout--note { background: var(--aui-neutral-bg); border-color: var(--aui-line); color: var(--aui-neutral-text); }
+
+.aui-callout__label {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.aui-callout__icon {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+}
+
+.aui-callout__icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.aui-callout__body {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.aui-callout__body > * {
+    margin: 0 0 6px;
+}
+
+.aui-callout__body > :last-child {
+    margin-bottom: 0;
+}
+
+.aui-facts {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aui-facts li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--aui-line-soft);
+}
+
+.aui-facts li:first-child {
+    padding-top: 0;
+}
+
+.aui-facts li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.aui-facts__text {
+    display: flex;
+    flex: 1 1 160px;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--aui-text-muted);
+}
+
+.aui-facts__text strong {
+    font-size: 14px;
+    color: var(--aui-text);
+}
+
+.aui-relations--block li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+/* Sürüm düzenleyici */
+
+.aui-block {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-surface-subtle);
+    min-width: 0;
+}
+
+.aui-block legend {
+    padding: 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.aui-block-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--aui-line);
+}
+
+.aui-block-tools__row {
+    align-items: center;
+}
+
+.aui-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding-left: 20px;
+}
+
+.aui-blocks__item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.aui-blocks__item p,
+.aui-blocks__item pre {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.aui-control--file {
+    padding: 8px 12px;
+}
+
+.aui-doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aui-doc-list__item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+}
+
+.aui-doc-list__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+    .aui-split--content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aui-stage-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.aui-curriculum-program__grade,
+.aui-curriculum-program__status,
+.aui-curriculum-program__version,
+.aui-curriculum-program__action,
+.aui-lc__status,
+.aui-lc__updated,
+.aui-lc__action,
+.aui-lc__revision {
+    white-space: nowrap;
+}
+
+.aui-lc__relation,
+.aui-lc-table thead th,
+.aui-curriculum-program-table thead th {
+    white-space: nowrap;
+}
+
+.aui-lc__identity {
+    min-width: 260px;
+}
+
+.aui-tech--inline .aui-kv {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 640px) {
+    .aui-callout {
+        flex-direction: column;
+    }
+}

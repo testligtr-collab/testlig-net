@@ -2,29 +2,34 @@
 
 {% block title %}Önizleme — {{ content.title }} — Testlig{% endblock %}
 
-{% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_learning_contents') }}">Öğrenme İçerikleri</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_learning_content', {id: content.id.toRfc4122}) }}">{{ content.title }}</a>
-        <span aria-hidden="true">/</span>
-        <span>Önizleme</span>
-    </nav>
-    <div class="admin-user-page admin-learning-content-page">
-    <header class="admin-user-head">
-        <div>
-            <h1 class="panel-greeting">{{ content.title }}</h1>
-            <p>Yönetici önizleme. Öğrenci yüzü değildir. Metin otomatik kaçış ile gösterilir; ham HTML ve JSON yoktur.</p>
-        </div>
-        {% if can_manage %}
-            <a class="btn btn--ghost" href="{{ path('app_admin_learning_content_revision', {id: content.id.toRfc4122}) }}">Düzenle</a>
-        {% endif %}
-    </header>
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Önizleme',
+        trail: [
+            { label: 'Öğrenme İçerikleri', href: path('app_admin_learning_contents') },
+            { label: content.title, href: path('app_admin_learning_content', {id: content.id.toRfc4122}) }
+        ]
+    } only %}
+{% endblock %}
 
-    <article class="admin-section admin-learning-content-preview" aria-label="Sürüm gövdesi">
-        {% include 'admin/learning_contents/_preview_blocks.html.twig' with { preview_blocks: preview_blocks, content: content } only %}
-    </article>
+{% block panel_content %}
+    {% set header_actions = can_manage ? [{ kind: 'secondary', label: 'Düzenle', href: path('app_admin_learning_content_revision', {id: content.id.toRfc4122}) }] : [] %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: content.title,
+            description: 'Yönetici önizlemesi; öğrencinin göreceği yüz değildir.',
+            back_href: path('app_admin_learning_content', {id: content.id.toRfc4122}),
+            back_label: 'İçeriğe dön',
+            actions: header_actions
+        } only %}
+
+        {% include 'admin/_ui/notice.html.twig' with { tone: 'info', body: 'Metin olduğu gibi gösterilir; ham HTML ve JSON çalıştırılmaz.' } only %}
+
+        <article class="aui-card aui-prose-card" aria-label="Sürüm gövdesi" data-testid="learning-content-preview">
+            <div class="aui-prose">
+                {% include 'admin/learning_contents/_preview_blocks.html.twig' with { preview_blocks: preview_blocks, content: content } only %}
+            </div>
+        </article>
     </div>
 {% endblock %}

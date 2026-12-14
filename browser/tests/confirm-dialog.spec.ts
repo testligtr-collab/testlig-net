@@ -35,6 +35,7 @@ test('in-app confirm dialog gates publish without a native window.confirm', asyn
     expect(confirmBox!.height).toBeGreaterThanOrEqual(44);
     expect(cancelBox!.height).toBeGreaterThanOrEqual(44);
     expect(contentPosts).toHaveLength(0);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await assertLayout(page);
     await shot(page, info, 'admin', 'onay-dialog', viewport.name);
     await page.keyboard.press('Escape');

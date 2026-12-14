@@ -15,6 +15,7 @@
     {{ parent() }}
     {% if workspace_shell|default(false) %}
         <link rel="stylesheet" href="{{ mapped_asset('styles/workspace.css') }}">
+        <link rel="stylesheet" href="{{ mapped_asset('styles/admin-ui.css') }}">
     {% else %}
         <link rel="stylesheet" href="{{ mapped_asset('styles/admin.css') }}">
         <link rel="stylesheet" href="{{ mapped_asset('styles/admin-ui.css') }}">
@@ -40,7 +41,8 @@
                         aria-expanded="false"
                         aria-controls="panel-sidebar"
                     >Menü</button>
-                    <p class="panel-topbar__title">Çalışma alanı</p>
+                    {% set workspace_crumb %}{{ block('panel_breadcrumb') }}{% endset %}
+                    {% if workspace_crumb|trim is not empty %}{{ workspace_crumb }}{% else %}<p class="panel-topbar__title">Çalışma alanı</p>{% endif %}
                 </div>
                 <p class="admin-topbar-initials" aria-hidden="true">{{ avatar_initials }}</p>
             {% else %}

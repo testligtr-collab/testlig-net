@@ -62,39 +62,20 @@ test('curriculum program tree, create error, delete block, and moderator view', 
     await expect(page.getByText(programName)).toBeVisible();
     await expect(page.getByText('Tarayici taslak')).toBeVisible();
     await expect(page.getByText('Örnek program')).toHaveCount(0);
-    const cellDisplay = await page.locator('.admin-curriculum-program-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
-    expect(cellDisplay).toBe(viewport.width >= 1024 ? 'table-cell' : 'block');
-    const row = page.locator('.admin-curriculum-program-table tbody tr').filter({ hasText: programName });
-    const details = row.locator('details.admin-curriculum-tech');
+    const row = page.locator('.aui-curriculum-program-table tbody tr').filter({ hasText: programName });
+    const details = row.locator('details.aui-tech');
     const summary = details.locator('summary');
-    const meta = row.locator('.admin-curriculum-program__meta');
-    const cardStatus = row.locator('.admin-curriculum-program__card-status');
-    if (viewport.width >= 1024) {
-      await expect(meta).toBeHidden();
-      await expect(cardStatus).toBeHidden();
-      await expect(row.locator('.admin-curriculum-program__open')).toBeHidden();
-      await expect(row.locator('.admin-curriculum-program__subject')).toBeVisible();
-      await expect(row.locator('.admin-curriculum-program__status')).toHaveText('Yayında');
-      await expect(row.locator('.admin-curriculum-program__action a')).toBeVisible();
-      expect(await oneLine(row.locator('.admin-curriculum-program__status .admin-status'))).toBe(true);
-      expect(await oneLine(row.locator('.admin-curriculum-program__action a'))).toBe(true);
-      expect(await oneLine(row.locator('.admin-curriculum-program__grade'))).toBe(true);
-    } else {
-      await expect(meta).toHaveText('Tarayici dersi · 1. sınıf · 1.0');
-      await expect(cardStatus).toHaveText('Yayında');
-      await expect(row.locator('.admin-curriculum-program__status')).toBeHidden();
-      await expect(row.locator('.admin-curriculum-program__action a')).toBeHidden();
-      await expect(row.locator('.admin-curriculum-program__open')).toBeVisible();
-      const nameBox = await row.locator('.admin-user-person__name').boundingBox();
-      const statusBox = await cardStatus.boundingBox();
-      expect(nameBox && statusBox && boxesOverlap(nameBox, statusBox)).toBe(false);
-    }
-    const closedBox = await details.evaluate((node) => {
-      const style = getComputedStyle(node);
-      return { height: node.getBoundingClientRect().height, border: style.borderTopWidth, background: style.backgroundColor };
-    });
-    expect(closedBox.border).toBe('0px');
-    expect(['rgba(0, 0, 0, 0)', 'transparent']).toContain(closedBox.background);
+    await expect(row.locator('.aui-curriculum-program__subject')).toBeVisible();
+    await expect(row.locator('.aui-curriculum-program__status')).toHaveText('Yayında');
+    await expect(row.locator('.aui-curriculum-program__action a')).toBeVisible();
+    await expect(row.locator('.aui-curriculum-program__version')).toHaveText('1.0');
+    expect(await oneLine(row.locator('.aui-curriculum-program__status .aui-chip'))).toBe(true);
+    expect(await oneLine(row.locator('.aui-curriculum-program__action a'))).toBe(true);
+    expect(await oneLine(row.locator('.aui-curriculum-program__grade'))).toBe(true);
+    const nameBox = await row.locator('.aui-curriculum-program__name').boundingBox();
+    const statusBox = await row.locator('.aui-curriculum-program__status .aui-chip').boundingBox();
+    expect(nameBox && statusBox && boxesOverlap(nameBox, statusBox)).toBe(false);
+    const closedBox = await details.evaluate((node) => ({ height: node.getBoundingClientRect().height }));
     expect(closedBox.height).toBeLessThanOrEqual(64);
     await assertLayout(page);
     await capture(page, info, `admin-programlar-${viewport.name}.png`);
@@ -107,15 +88,6 @@ test('curriculum program tree, create error, delete block, and moderator view', 
     await page.keyboard.press('Shift+Tab');
     await expect(summary).toBeFocused();
     await expect.poll(async () => summary.evaluate((node) => getComputedStyle(node).outlineWidth)).not.toBe('0px');
-    if (viewport.width < 1024) {
-      const textRight = await summary.evaluate((node) => {
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        return range.getBoundingClientRect().right;
-      });
-      const linkBox = await row.locator('.admin-curriculum-program__open').boundingBox();
-      expect(linkBox && textRight <= linkBox.x + 1).toBe(true);
-    }
     await page.keyboard.press('Enter');
     await expect(details).toHaveJSProperty('open', true);
     await expect(row.locator('code')).toHaveText(programCode);
@@ -125,17 +97,13 @@ test('curriculum program tree, create error, delete block, and moderator view', 
     }));
     expect(codeFit.fits).toBe(true);
     expect(codeFit.font).toMatch(/mono|menlo|consolas/);
-    const panel = row.locator('.admin-curriculum-tech__panel');
+    const panel = row.locator('details.aui-tech[open] .aui-kv');
     await expect(panel).toBeVisible();
-    const panelStyle = await panel.evaluate((node) => {
-      const style = getComputedStyle(node);
-      return { background: style.backgroundColor, border: style.borderTopWidth };
-    });
-    expect(panelStyle.background).toBe('rgb(247, 250, 252)');
-    expect(panelStyle.border).toBe('1px');
+    const detailsStyle = await details.evaluate((node) => ({ border: getComputedStyle(node).borderTopWidth }));
+    expect(detailsStyle.border).toBe('1px');
     const openHeight = await details.evaluate((node) => node.getBoundingClientRect().height);
     expect(openHeight).toBeGreaterThan(closedBox.height + 24);
-    const nameFit = await row.locator('.admin-user-person__name').evaluate((node) => node.scrollWidth <= node.clientWidth + 1);
+    const nameFit = await row.locator('.aui-curriculum-program__name').evaluate((node) => node.scrollWidth <= node.clientWidth + 1);
     expect(nameFit).toBe(true);
     await assertLayout(page);
     await captureElement(row, info, `admin-program-kart-acik-${viewport.name}.png`);
@@ -149,7 +117,7 @@ test('curriculum program tree, create error, delete block, and moderator view', 
     await expect(page.getByRole('heading', { level: 1, name: 'Yeni program' })).toBeVisible();
     await expect(page.getByText('Program taslak oluşur. Bu form programı yayınlamaz.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Dersi pasif yap' })).toBeHidden();
-    const columns = await page.locator('.admin-institution-create').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const columns = await page.locator('.aui-grid-2[data-testid="curriculum-new-grid"]').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
     expect(columns).toBe(viewport.width >= 1024 ? 2 : 1);
     await assertLayout(page);
     await capture(page, info, `admin-program-yeni-${viewport.name}.png`);
@@ -216,7 +184,7 @@ test('curriculum program tree, create error, delete block, and moderator view', 
     await capture(page, info, `admin-program-agac-${viewport.name}.png`);
     await page.goto('/yonetim/mufredat');
     await expect(page.getByRole('heading', { level: 1, name: 'Müfredat kataloğu' })).toBeVisible();
-    await expect(page.locator('.admin-curriculum-page').getByRole('link', { name: 'Müfredat Yönetimi' })).toBeVisible();
+    await expect(page.locator('.aui-page').getByRole('link', { name: 'Müfredat Yönetimi' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Detay' }).first()).toBeVisible();
     await assertLayout(page);
     await capture(page, info, `admin-mufredat-${viewport.name}.png`);
@@ -225,7 +193,7 @@ test('curriculum program tree, create error, delete block, and moderator view', 
   await page.goto(data.paths.curriculum);
   await page.getByRole('link', { name: 'İlkokul', exact: true }).click();
   await expect(page.getByRole('link', { name: '5. sınıf Aktif', exact: true })).toHaveCount(0);
-  const stageHeights = async () => page.locator('.admin-curriculum-stage').evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().height)));
+  const stageHeights = async () => page.locator('.aui-stage').evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().height)));
   for (const viewport of [
     { name: '1440', width: 1440, height: 900 },
     { name: '768', width: 768, height: 1024 },
@@ -233,7 +201,7 @@ test('curriculum program tree, create error, delete block, and moderator view', 
   ] as const) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto(`${data.paths.curriculum}?sinif=1`);
-    await expect(page.locator('a.admin-curriculum-grade.is-selected')).toHaveText(/1\. sınıf/);
+    await expect(page.locator('a.aui-grade.is-selected')).toHaveText(/1\. sınıf/);
     await expect(page.getByRole('heading', { level: 2, name: 'Öğrenci kataloğu' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Matematik' })).toBeVisible();
     await expect(page.getByText('Taslak Ders')).toBeVisible();
@@ -251,7 +219,7 @@ test('curriculum program tree, create error, delete block, and moderator view', 
   }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.getByRole('link', { name: '2. sınıf Aktif', exact: true }).click();
-  await expect(page.locator('a.admin-curriculum-grade.is-selected')).toHaveText(/2\. sınıf/);
+  await expect(page.locator('a.aui-grade.is-selected')).toHaveText(/2\. sınıf/);
   await expect(page.getByText('Tarayici taslak')).toBeVisible();
   await expect(page.getByText('Tarayici programi')).toHaveCount(0);
   await expect(page.getByText('Matematik')).toHaveCount(0);
@@ -259,7 +227,7 @@ test('curriculum program tree, create error, delete block, and moderator view', 
   await assertLayout(page);
   await capture(page, info, 'admin-sinif-2-1440.png');
   await page.getByRole('link', { name: '3. sınıf Aktif', exact: true }).click();
-  await expect(page.locator('a.admin-curriculum-grade.is-selected')).toHaveText(/3\. sınıf/);
+  await expect(page.locator('a.aui-grade.is-selected')).toHaveText(/3\. sınıf/);
   await expect(page.getByRole('heading', { name: 'Kayıt yok' })).toBeVisible();
   await expect(page.getByText('Bu sınıf düzeyinde program yok.')).toBeVisible();
   await expect(page.getByText('Bu sınıf düzeyinde öğrenci kataloğu kaydı yok.')).toBeVisible();
@@ -272,7 +240,7 @@ test('curriculum program tree, create error, delete block, and moderator view', 
   await expect(page.getByRole('heading', { level: 1, name: 'Tarayici programi' })).toBeVisible();
   await page.getByRole('link', { name: 'Listeye dön' }).click();
   await expect(page).toHaveURL(/sinif=1/);
-  await expect(page.locator('a.admin-curriculum-grade.is-selected')).toHaveText(/1\. sınıf/);
+  await expect(page.locator('a.aui-grade.is-selected')).toHaveText(/1\. sınıf/);
   await expect(page.getByText('Tarayici taslak')).toHaveCount(0);
   await page.getByRole('link', { name: 'Matematik' }).click();
   await page.getByRole('link', { name: 'Müfredat Yönetimine dön' }).click();

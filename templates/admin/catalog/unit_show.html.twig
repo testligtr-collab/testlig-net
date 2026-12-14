@@ -2,86 +2,144 @@
 
 {% block title %}{{ unit.name }} — Müfredat — Testlig{% endblock %}
 
-{% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_catalog') }}">Müfredat</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) }}">{{ subject.name }}</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ unit.name }}</span>
-    </nav>
-    <div class="admin-page-header">
-        <h1 class="panel-greeting">{{ unit.name }}</h1>
-        {% if can_manage %}
-            <a class="btn btn--ghost" href="{{ path('app_admin_catalog_unit_edit', {id: unit.id.toRfc4122}) }}">Düzenle</a>
-            <a class="btn btn--primary" href="{{ path('app_admin_catalog_topic_new', {id: unit.id.toRfc4122}) }}">Konu ekle</a>
-        {% endif %}
-    </div>
-    <dl class="account-dl">
-        <dt>Durum</dt><dd>{{ unit.status.labelTr }}</dd>
-        <dt>Slug</dt><dd><code>{{ unit.slug }}</code></dd>
-        <dt>Sıra</dt><dd>{{ unit.position }}</dd>
-        {% if unit.sourceCode %}
-            <dt>Kaynak kod</dt><dd><code>{{ unit.sourceCode }}</code> · occ {{ unit.sourceOccurrence }}</dd>
-            <dt>Kaynak sürüm</dt><dd><code>{{ unit.sourceVersion }}</code></dd>
-            {% if unit.sourceUrl %}
-                <dt>Kaynak</dt><dd><a href="{{ unit.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a></dd>
-            {% endif %}
-        {% endif %}
-    </dl>
-    {% if can_manage %}
-        <div class="admin-actions stack-sm">
-            {% if unit.status.value == 'draft' %}
-                <form method="post" action="{{ path('app_admin_catalog_unit_publish', {id: unit.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu üniteyi yayımlamak istediğinize emin misiniz?">
-                    <input type="hidden" name="_token" value="{{ csrf_token('catalog_publish_' ~ unit.id.toRfc4122) }}">
-                    <button type="submit" class="btn btn--primary">Yayımla</button>
-                </form>
-            {% endif %}
-            {% if unit.status.value != 'archived' %}
-                <form method="post" action="{{ path('app_admin_catalog_unit_archive', {id: unit.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu üniteyi arşivlemek istediğinize emin misiniz?">
-                    <input type="hidden" name="_token" value="{{ csrf_token('catalog_archive_' ~ unit.id.toRfc4122) }}">
-                    <button type="submit" class="btn btn--ghost">Arşivle</button>
-                </form>
-            {% endif %}
-        </div>
-    {% endif %}
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: unit.name,
+        trail: [
+            { label: 'Müfredat kataloğu', href: path('app_admin_catalog') },
+            { label: subject.name, href: path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) }
+        ]
+    } only %}
+{% endblock %}
 
-    <h2>Konular</h2>
-    {% if topics is empty %}
-        <p class="muted">Henüz konu yok.</p>
-    {% else %}
-        <div class="admin-table-wrap">
-            <table class="admin-table">
-                <thead><tr><th>Ad</th><th>Kaynak</th><th>Durum</th><th>Sıra</th><th>Süre</th><th></th></tr></thead>
-                <tbody>
-                    {% for t in topics %}
-                        <tr>
-                            <td><a href="{{ path('app_admin_catalog_topic', {id: t.id.toRfc4122}) }}">{{ t.name }}</a></td>
-                            <td>{% if t.sourceCode %}<code>{{ t.sourceCode }}</code>{% else %}—{% endif %}</td>
-                            <td>{{ t.status.labelTr }}</td>
-                            <td>{{ t.position }}</td>
-                            <td>{{ t.estimatedMinutes ?? '—' }}</td>
-                            <td>
-                                {% if can_manage %}
-                                    <a href="{{ path('app_admin_catalog_topic_edit', {id: t.id.toRfc4122}) }}">Düzenle</a>
-                                    {% if t.status.value == 'draft' %}
-                                        <form method="post" action="{{ path('app_admin_catalog_topic_publish', {id: t.id.toRfc4122}) }}" class="u-inline" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Konuyu yayımlamak istediğinize emin misiniz?">
-                                            <input type="hidden" name="_token" value="{{ csrf_token('catalog_publish_' ~ t.id.toRfc4122) }}">
-                                            <button type="submit" class="btn btn--ghost">Yayımla</button>
-                                        </form>
-                                    {% endif %}
-                                    {% if t.status.value != 'archived' %}
-                                        <form method="post" action="{{ path('app_admin_catalog_topic_archive', {id: t.id.toRfc4122}) }}" class="u-inline" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Konuyu arşivlemek istediğinize emin misiniz?">
-                                            <input type="hidden" name="_token" value="{{ csrf_token('catalog_archive_' ~ t.id.toRfc4122) }}">
-                                            <button type="submit" class="btn btn--ghost">Arşivle</button>
-                                        </form>
-                                    {% endif %}
-                                {% endif %}
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+{% block panel_content %}
+    {% set header_actions = [] %}
+    {% if can_manage %}
+        {% set header_actions = [
+            { kind: 'secondary', label: 'Düzenle', href: path('app_admin_catalog_unit_edit', {id: unit.id.toRfc4122}) },
+            { kind: 'create', label: 'Konu ekle', href: path('app_admin_catalog_topic_new', {id: unit.id.toRfc4122}) }
+        ] %}
     {% endif %}
+    {% set tech_items = [{ label: 'Kısa adres', value: unit.slug }] %}
+    {% if unit.sourceCode %}
+        {% set tech_items = tech_items|merge([
+            { label: 'Kaynak kod', value: unit.sourceCode ~ ' · ' ~ unit.sourceOccurrence ~ '. kayıt' },
+            { label: 'Kaynak sürüm', value: unit.sourceVersion }
+        ]) %}
+    {% endif %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: unit.name,
+            description: 'Ünitenin bilgilerini ve konularını yönet.',
+            back_href: path('app_admin_catalog_subject', {id: subject.id.toRfc4122}),
+            back_label: 'Derse dön',
+            status: { code: unit.status.value, label: unit.status.labelTr },
+            actions: header_actions
+        } only %}
+
+        <div class="aui-split">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Ünite bilgileri', heading_id: 'catalog-unit-facts' } %}
+                    {% block content %}
+                        <dl class="aui-kv">
+                            <div class="aui-kv__item"><dt>Ders</dt><dd><a href="{{ path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) }}">{{ subject.name }}</a></dd></div>
+                            <div class="aui-kv__item"><dt>Durum</dt><dd>{{ unit.status.labelTr }}</dd></div>
+                            <div class="aui-kv__item"><dt>Sıra</dt><dd>{{ unit.position }}</dd></div>
+                            {% if unit.sourceCode and unit.sourceUrl %}
+                                <div class="aui-kv__item"><dt>Kaynak</dt><dd><a href="{{ unit.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a></dd></div>
+                            {% endif %}
+                        </dl>
+                        {% include 'admin/_ui/tech_details.html.twig' with { items: tech_items } only %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% if topics is empty %}
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: 'Henüz konu yok',
+                        body: can_manage ? 'Bu üniteye ilk konuyu eklemek için sağ üstteki düğmeyi kullan.' : 'Bu üniteye henüz konu eklenmemiş.',
+                        count_label: '0 kayıt'
+                    } only %}
+                {% else %}
+                    {% embed 'admin/_ui/table_card.html.twig' with {
+                        title: 'Konular',
+                        heading_id: 'catalog-topics-heading',
+                        count_label: topics|length ~ ' kayıt',
+                        table_class: ' aui-table--wide'
+                    } %}
+                        {% block table %}
+                            <thead>
+                                <tr>
+                                    <th scope="col">Konu</th>
+                                    <th scope="col">Durum</th>
+                                    <th scope="col">Sıra</th>
+                                    <th scope="col">Süre</th>
+                                    <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for t in topics %}
+                                    <tr>
+                                        <td id="catalog-topic-{{ t.id.toRfc4122 }}">
+                                            <a class="aui-table__title" href="{{ path('app_admin_catalog_topic', {id: t.id.toRfc4122}) }}">{{ t.name }}</a>
+                                            {% if t.sourceCode %}<span class="aui-table__sub">Kaynak kodlu konu</span>{% endif %}
+                                        </td>
+                                        <td>{% include 'admin/_ui/status_chip.html.twig' with { code: t.status.value, label: t.status.labelTr } only %}</td>
+                                        <td class="aui-table__num">{{ t.position }}</td>
+                                        <td class="aui-table__num">{{ t.estimatedMinutes is not null ? t.estimatedMinutes ~ ' dk' : '—' }}</td>
+                                        <td class="aui-table__end">
+                                            {% if can_manage %}
+                                                <div class="aui-actions">
+                                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_catalog_topic_edit', {id: t.id.toRfc4122}) }}" aria-describedby="catalog-topic-{{ t.id.toRfc4122 }}">Düzenle</a>
+                                                    {% if t.status.value == 'draft' %}
+                                                        <form method="post" action="{{ path('app_admin_catalog_topic_publish', {id: t.id.toRfc4122}) }}" class="aui-action__form-inline" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Konuyu yayımlamak istediğinize emin misiniz?">
+                                                            <input type="hidden" name="_token" value="{{ csrf_token('catalog_publish_' ~ t.id.toRfc4122) }}">
+                                                            {% include 'admin/_ui/button.html.twig' with { kind: 'soft', type: 'submit', small: true, label: 'Yayımla' } only %}
+                                                        </form>
+                                                    {% endif %}
+                                                    {% if t.status.value != 'archived' %}
+                                                        <form method="post" action="{{ path('app_admin_catalog_topic_archive', {id: t.id.toRfc4122}) }}" class="aui-action__form-inline" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Konuyu arşivlemek istediğinize emin misiniz?">
+                                                            <input type="hidden" name="_token" value="{{ csrf_token('catalog_archive_' ~ t.id.toRfc4122) }}">
+                                                            {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', small: true, label: 'Arşivle' } only %}
+                                                        </form>
+                                                    {% endif %}
+                                                </div>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
+            </div>
+
+            <div class="aui-split__side">
+                {% if can_manage and unit.status.value != 'archived' %}
+                    {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın durumu', heading_id: 'catalog-unit-publish-heading' } %}
+                        {% block content %}
+                            <div class="aui-stack">
+                                {% if unit.status.value == 'draft' %}
+                                    <form method="post" action="{{ path('app_admin_catalog_unit_publish', {id: unit.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu üniteyi yayımlamak istediğinize emin misiniz?">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('catalog_publish_' ~ unit.id.toRfc4122) }}">
+                                        {% include 'admin/_ui/button.html.twig' with { kind: 'primary', type: 'submit', label: 'Yayımla' } only %}
+                                    </form>
+                                {% endif %}
+                                <form method="post" action="{{ path('app_admin_catalog_unit_archive', {id: unit.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu üniteyi arşivlemek istediğinize emin misiniz?">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('catalog_archive_' ~ unit.id.toRfc4122) }}">
+                                    {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', label: 'Arşivle' } only %}
+                                </form>
+                            </div>
+                        {% endblock %}
+                    {% endembed %}
+                {% else %}
+                    {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın durumu', heading_id: 'catalog-unit-publish-heading' } %}
+                        {% block content %}
+                            <p class="aui-help">Bu ünite için yapılabilecek yayın işlemi yok.</p>
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
 {% endblock %}

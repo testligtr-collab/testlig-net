@@ -54,49 +54,40 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
     await expect(page.getByText('Sayaçlar seçili filtreden bağımsızdır ve yalnız sizin görebileceğiniz kayıtları sayar. Yayında olmak tek başına ücretsiz erişim değildir.')).toBeVisible();
     const row = page.locator('tr', { hasText: draftTitle });
     const published = page.locator('tr', { hasText: 'Toplama anlatimi' }).first();
+    expect(await oneLine(published.locator('.aui-lc__status .aui-chip'))).toBeTruthy();
+    expect(await oneLine(published.locator('.aui-lc__action a'))).toBeTruthy();
+    const actionHeight = (await published.locator('.aui-lc__action a').boundingBox())?.height ?? 0;
+    expect(actionHeight).toBeGreaterThanOrEqual(36);
     if (viewport.width >= 1024) {
-      await expect.poll(async () => published.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
-      expect(await oneLine(published.locator('.admin-learning-content__status .admin-status'))).toBeTruthy();
-      expect(await oneLine(published.locator('.admin-learning-content__action a'))).toBeTruthy();
-      expect(await oneLine(published.locator('.admin-learning-content__relation'))).toBeTruthy();
-      const subjectHeader = page.locator('.admin-learning-content-table thead th').nth(2);
+      expect(await oneLine(published.locator('.aui-lc__relation'))).toBeTruthy();
+      const subjectHeader = page.locator('.aui-lc-table thead th').nth(2);
       await expect(subjectHeader).toBeVisible();
       await expect(subjectHeader).toHaveText('Ders ve sınıf');
       expect(await oneLine(subjectHeader)).toBeTruthy();
-      const publishedStat = page.locator('article', { has: page.locator('[data-content-summary="published"]') });
-      const archivedStat = page.locator('article', { has: page.locator('[data-content-summary="archived"]') });
-      const publishedSvg = await publishedStat.locator('svg').innerHTML();
-      const archivedSvg = await archivedStat.locator('svg').innerHTML();
-      expect(publishedSvg).toContain('M8.5 12l2 2 4.5-5');
-      expect(publishedSvg).not.toContain('M4.5 18');
-      expect(archivedSvg).toContain('M4 8h16');
-      expect(archivedSvg).not.toContain('r="7"');
-      const statusBox = await published.locator('.admin-learning-content__status').boundingBox();
-      const updatedBox = await published.locator('.admin-learning-content__updated').boundingBox();
-      const actionBox = await published.locator('.admin-learning-content__action a').boundingBox();
+      const publishedStat = page.locator('.aui-stat', { has: page.locator('[data-content-summary="published"]') });
+      const archivedStat = page.locator('.aui-stat', { has: page.locator('[data-content-summary="archived"]') });
+      await expect(publishedStat.locator('.aui-stat__icon--success')).toHaveCount(1);
+      await expect(archivedStat.locator('.aui-stat__icon--neutral')).toHaveCount(1);
+      const statusBox = await published.locator('.aui-lc__status').boundingBox();
+      const updatedBox = await published.locator('.aui-lc__updated').boundingBox();
+      const actionBox = await published.locator('.aui-lc__action a').boundingBox();
       expect(statusBox && updatedBox && actionBox).toBeTruthy();
       const mid = (box: { y: number; height: number }) => box.y + box.height / 2;
       expect(Math.abs(mid(statusBox!) - mid(updatedBox!))).toBeLessThan(8);
       expect(Math.abs(mid(updatedBox!) - mid(actionBox!))).toBeLessThan(8);
     } else {
-      await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('block');
-      const nameBox = await row.locator('.admin-learning-content__name').boundingBox();
-      const badgeBox = await row.locator('.admin-learning-content__card-status').boundingBox();
+      const nameBox = await row.locator('.aui-lc__name').boundingBox();
+      const badgeBox = await row.locator('.aui-lc__status .aui-chip').boundingBox();
       expect(nameBox).not.toBeNull();
       expect(badgeBox).not.toBeNull();
       expect(boxesOverlap(nameBox!, badgeBox!)).toBeFalsy();
-      const action = row.locator('.admin-learning-content__open');
-      const actionBox = await action.boundingBox();
-      expect(actionBox).not.toBeNull();
-      expect(actionBox!.height).toBeGreaterThanOrEqual(44);
-      expect(actionBox!.width).toBeGreaterThanOrEqual(44);
     }
     const closedHeight = viewport.width >= 1024 ? (await row.boundingBox())?.height ?? 0 : 0;
     const summary = row.locator('summary');
     await summary.focus();
     if (viewport.name === '1440') {
       expect(await summary.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
-      const viewLink = row.locator('.admin-learning-content__action a');
+      const viewLink = row.locator('.aui-lc__action a');
       await viewLink.focus();
       expect(await viewLink.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
       await summary.focus();
@@ -119,13 +110,10 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
       expect(codeBox!.width).toBeGreaterThan(120);
       expect(codeBox!.height).toBeLessThan(codeBox!.width);
     }
-    const panel = await row.locator('.admin-learning-content-tech__panel').evaluate((node) => {
-      const style = getComputedStyle(node);
-      return { background: style.backgroundColor, border: style.borderTopWidth };
-    });
-    expect(panel.background).toBe('rgb(247, 250, 252)');
+    const panel = await row.locator('details.aui-tech').evaluate((node) => ({ border: getComputedStyle(node).borderTopWidth }));
     expect(panel.border).toBe('1px');
     await page.keyboard.press('Enter');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await assertLayout(page);
     await capture(page, info, `admin-icerikler-${viewport.name}.png`);
   }
@@ -212,15 +200,15 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
     await expect(page.getByText('Ücretsiz').first()).toBeVisible();
     await expect(page.getByText('öğrencilerin erişimine açıktır')).toHaveCount(0);
     await expect(page.locator('ol.workflow-steps')).toHaveCount(0);
-    const infoLabel = page.locator('.admin-learning-content-callout--info .admin-learning-content-callout__label');
-    const tipLabel = page.locator('.admin-learning-content-callout--tip .admin-learning-content-callout__label');
+    const infoLabel = page.locator('.aui-callout--info .aui-callout__label');
+    const tipLabel = page.locator('.aui-callout--tip .aui-callout__label');
     await expect(infoLabel).toContainText('Bilgi');
     await expect(tipLabel).toContainText('İpucu');
     await expect(infoLabel).not.toContainText('info');
     await expect(tipLabel).not.toContainText('tip');
     expect(await oneLine(infoLabel.locator('span').last())).toBeTruthy();
     expect(await oneLine(tipLabel.locator('span').last())).toBeTruthy();
-    const infoBody = page.locator('.admin-learning-content-callout--info .admin-learning-content-callout__body');
+    const infoBody = page.locator('.aui-callout--info .aui-callout__body');
     const infoLabelBox = await infoLabel.boundingBox();
     const infoBodyBox = await infoBody.boundingBox();
     expect(infoLabelBox && infoBodyBox).toBeTruthy();
@@ -229,8 +217,8 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
       expect(infoLabelBox!.y + infoLabelBox!.height).toBeLessThanOrEqual(infoBodyBox!.y + 2);
     }
     const cards = await page.evaluate(() => {
-      const preview = document.querySelector('.admin-learning-content-preview');
-      const sections = [...document.querySelectorAll('.admin-learning-content-side .admin-section')];
+      const preview = document.querySelector('[data-testid="learning-content-preview"]');
+      const sections = [...document.querySelectorAll('.aui-split__side .aui-card')];
       const access = sections.find((node) => node.querySelector('h2')?.textContent?.includes('Yayın ve erişim'));
       const outcome = sections.find((node) => node.querySelector('h2')?.textContent?.includes('Ders ve kazanım'));
       if (!preview || !access || !outcome) {

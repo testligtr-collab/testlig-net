@@ -2,268 +2,305 @@
 
 {% block title %}Sürüm düzenle — {{ content.title }} — Testlig{% endblock %}
 
-{% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_learning_contents') }}">Öğrenme İçerikleri</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_learning_content', {id: content.id.toRfc4122}) }}">{{ content.title }}</a>
-        <span aria-hidden="true">/</span>
-        <span>Sürüm</span>
-    </nav>
-    {% set status_variant = {
-        draft: 'neutral',
-        in_review: 'warning',
-        published: 'success',
-        archived: 'neutral'
-    } %}
-    {% set variant = status_variant[content.status.value]|default('') %}
-    <div class="admin-user-page admin-learning-content-page">
-        <header class="admin-user-head">
-            <div>
-                <h1 class="panel-greeting">{{ content.title }}</h1>
-                <p class="admin-learning-content-statusline">
-                    <span class="admin-status{{ variant ? ' admin-status--' ~ variant : '' }}"><span class="admin-status__dot" aria-hidden="true"></span>{{ content.status.value|workflow_label('status') }}</span>
-                    <span>Sürüm #{{ revision.revisionNumber }}{% if revision.sealed %} · mühürlü{% else %} · taslak{% endif %}</span>
-                </p>
-            </div>
-            <a class="btn btn--ghost" href="{{ path('app_admin_learning_content_revision_preview', {id: content.id.toRfc4122}) }}">Önizleme</a>
-        </header>
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Sürüm',
+        trail: [
+            { label: 'Öğrenme İçerikleri', href: path('app_admin_learning_contents') },
+            { label: content.title, href: path('app_admin_learning_content', {id: content.id.toRfc4122}) }
+        ]
+    } only %}
+{% endblock %}
 
-        <details class="admin-learning-content-tech">
-            <summary role="button">Teknik bilgiler</summary>
-            <div class="admin-learning-content-tech__panel">
-                <dl>
-                    <div><dt>Teknik kod</dt><dd><code>{{ content.code }}</code></dd></div>
-                    <div><dt>Kısa ref</dt><dd><code>{{ content.id.toRfc4122|slice(0, 8) }}</code></dd></div>
-                </dl>
-            </div>
-        </details>
+{% block panel_content %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: content.title,
+            description: 'Sürümün bloklarını düzenle, kaydet ve önizle.',
+            back_href: path('app_admin_learning_content', {id: content.id.toRfc4122}),
+            back_label: 'İçeriğe dön',
+            status: { code: content.status.value, label: content.status.value|workflow_label('status') },
+            actions: [{ kind: 'secondary', label: 'Önizleme', href: path('app_admin_learning_content_revision_preview', {id: content.id.toRfc4122}) }]
+        } only %}
+
+        <div class="aui-tags">
+            <span class="aui-tag">Sürüm #{{ revision.revisionNumber }}{% if revision.sealed %} · mühürlü{% else %} · taslak{% endif %}</span>
+        </div>
+
+        {% include 'admin/_ui/tech_details.html.twig' with {
+            items: [
+                { label: 'Teknik kod', value: content.code },
+                { label: 'Kısa ref', value: content.id.toRfc4122|slice(0, 8) }
+            ]
+        } only %}
 
         {% if revision.sealed %}
-            <section class="admin-section" aria-labelledby="clone-heading">
-                <h2 id="clone-heading">Mühürlü sürüm</h2>
-                <p class="muted">Bu sürüm değiştirilemez. Düzenlemek için yeni bir taslak sürüm klonlayın. Yayınlanmış gövde yerinde değişmez.</p>
-                <form method="post" action="{{ path('app_admin_learning_content_revision_clone', {id: content.id.toRfc4122}) }}" class="stack-sm">
-                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
-                    <button type="submit" class="btn btn--primary">Yeni sürüm klonla</button>
-                </form>
-            </section>
+            {% embed 'admin/_ui/form_section.html.twig' with {
+                title: 'Mühürlü sürüm',
+                heading_id: 'clone-heading',
+                description: 'Bu sürüm değiştirilemez. Düzenlemek için yeni bir taslak sürüm klonlayın. Yayınlanmış gövde yerinde değişmez.'
+            } %}
+                {% block content %}
+                    <form method="post" action="{{ path('app_admin_learning_content_revision_clone', {id: content.id.toRfc4122}) }}" class="aui-stack">
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                        {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Yeni sürüm klonla' }] } only %}
+                    </form>
+                {% endblock %}
+            {% endembed %}
 
-            <section class="admin-section" aria-labelledby="readonly-heading">
-                <h2 id="readonly-heading">Bloklar (salt okunur)</h2>
-                <ol class="stack-sm admin-learning-content-readonly">
-                    {% for block in editor_blocks %}
-                        <li>
-                            <strong>{{ block.type_label }}</strong>
-                            {% if block.type == 'heading' %}
-                                <p>H{{ block.level }}: {{ block.text }}</p>
-                            {% elseif block.type == 'list' %}
-                                <pre>{{ block.items_text }}</pre>
-                            {% elseif block.type == 'math' %}
-                                <code>{{ block.latex }}</code>
-                            {% elseif block.type == 'callout' %}
-                                <p>[{{ block.variant|workflow_label('callout') }}] {{ block.callout_text }}</p>
-                            {% elseif block.type == 'video' %}
-                                <p>{{ block.video_title }}</p>
-                                {% if block.video_description %}<p>{{ block.video_description }}</p>{% endif %}
-                            {% elseif block.type == 'document' %}
-                                <p>{{ block.document_label }}</p>
-                            {% else %}
-                                <p>{{ block.text }}</p>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
-                </ol>
-            </section>
+            {% embed 'admin/_ui/form_section.html.twig' with {
+                title: 'Bloklar (yalnız görüntüleme)',
+                heading_id: 'readonly-heading',
+                description: 'Mühürlü sürümün blokları burada değiştirilemez.'
+            } %}
+                {% block content %}
+                    <ol class="aui-blocks">
+                        {% for block in editor_blocks %}
+                            <li class="aui-blocks__item">
+                                <strong>{{ block.type_label }}</strong>
+                                {% if block.type == 'heading' %}
+                                    <p>H{{ block.level }}: {{ block.text }}</p>
+                                {% elseif block.type == 'list' %}
+                                    <pre>{{ block.items_text }}</pre>
+                                {% elseif block.type == 'math' %}
+                                    <code>{{ block.latex }}</code>
+                                {% elseif block.type == 'callout' %}
+                                    <p>[{{ block.variant|workflow_label('callout') }}] {{ block.callout_text }}</p>
+                                {% elseif block.type == 'video' %}
+                                    <p>{{ block.video_title }}</p>
+                                    {% if block.video_description %}<p>{{ block.video_description }}</p>{% endif %}
+                                {% elseif block.type == 'document' %}
+                                    <p>{{ block.document_label }}</p>
+                                {% else %}
+                                    <p>{{ block.text }}</p>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ol>
+                {% endblock %}
+            {% endembed %}
         {% else %}
-            <section class="admin-section" aria-labelledby="blocks-heading">
-                <h2 id="blocks-heading">Bloklar</h2>
-                <p class="muted">Kaydetmeden çıkarsanız yazdıklarınız kaybolur. Sıralama ve kaldırma, kaydedilmemiş metni sormadan uygulanmaz.</p>
+            {% embed 'admin/_ui/form_section.html.twig' with {
+                title: 'Bloklar',
+                heading_id: 'blocks-heading',
+                description: 'Kaydetmeden çıkarsanız yazdıklarınız kaybolur. Sıralama ve kaldırma, kaydedilmemiş metni sormadan uygulanmaz.'
+            } %}
+                {% block content %}
+                    <form method="post" action="{{ path('app_admin_learning_content_revision_save', {id: content.id.toRfc4122}) }}" class="aui-stack" id="revision-save-form" data-controller="dirty-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                        <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
+                        <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
 
-                <form method="post" action="{{ path('app_admin_learning_content_revision_save', {id: content.id.toRfc4122}) }}" class="stack-sm" id="revision-save-form" data-controller="dirty-form">
-                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
-                    <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
-                    <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
+                        {% for block in editor_blocks %}
+                            {% set bi = loop.index0 %}
+                            <fieldset class="aui-block">
+                                <legend>Blok {{ loop.index }} — {{ block.type_label }}</legend>
+                                <input type="hidden" name="blocks[{{ bi }}][type]" value="{{ block.type }}">
 
-                    {% for block in editor_blocks %}
-                        <fieldset class="admin-section admin-learning-content-block">
-                            <legend>Blok {{ loop.index }} — {{ block.type_label }}</legend>
-                            <input type="hidden" name="blocks[{{ loop.index0 }}][type]" value="{{ block.type }}">
+                                {% if block.type == 'heading' %}
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-level">Seviye</label>
+                                        <select class="aui-control" id="block-{{ bi }}-level" name="blocks[{{ bi }}][level]">
+                                            {% for level in 1..3 %}
+                                                <option value="{{ level }}" {% if block.level == level %}selected{% endif %}>H{{ level }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-text">Metin</label>
+                                        <input class="aui-control" type="text" id="block-{{ bi }}-text" name="blocks[{{ bi }}][text]" value="{{ block.text }}" required>
+                                    </div>
+                                {% elseif block.type == 'paragraph' or block.type == 'quote' %}
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-text">Metin</label>
+                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-text" name="blocks[{{ bi }}][text]" rows="8" required>{{ block.text }}</textarea>
+                                    </div>
+                                {% elseif block.type == 'list' %}
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-items">Maddeler (satır başına bir)</label>
+                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-items" name="blocks[{{ bi }}][items]" rows="8" required>{{ block.items_text }}</textarea>
+                                    </div>
+                                {% elseif block.type == 'math' %}
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-latex">LaTeX</label>
+                                        <input class="aui-control" type="text" id="block-{{ bi }}-latex" name="blocks[{{ bi }}][latex]" value="{{ block.latex }}" required>
+                                    </div>
+                                {% elseif block.type == 'callout' %}
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-variant">Tür</label>
+                                        <select class="aui-control" id="block-{{ bi }}-variant" name="blocks[{{ bi }}][variant]">
+                                            {% for variant in ['info', 'warning', 'tip', 'note'] %}
+                                                <option value="{{ variant }}" {% if block.variant == variant %}selected{% endif %}>{{ variant|workflow_label('callout') }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-callout">Metin</label>
+                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-callout" name="blocks[{{ bi }}][callout_text]" rows="6" required>{{ block.callout_text }}</textarea>
+                                    </div>
+                                {% elseif block.type == 'video' %}
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-video-title">Başlık</label>
+                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-video-title" name="blocks[{{ bi }}][video_title]" rows="2">{{ block.video_title }}</textarea>
+                                    </div>
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-video-description">Açıklama</label>
+                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-video-description" name="blocks[{{ bi }}][video_description]" rows="4">{{ block.video_description }}</textarea>
+                                    </div>
+                                {% elseif block.type == 'document' %}
+                                    <div class="aui-field">
+                                        <label class="aui-label" for="block-{{ bi }}-document">Görünen bağlantı metni</label>
+                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-document" name="blocks[{{ bi }}][document_label]" rows="2" required>{{ block.document_label }}</textarea>
+                                    </div>
+                                {% endif %}
+                            </fieldset>
+                        {% endfor %}
 
-                            {% if block.type == 'heading' %}
-                                <label>Seviye
-                                    <select name="blocks[{{ loop.index0 }}][level]">
-                                        {% for level in 1..3 %}
-                                            <option value="{{ level }}" {% if block.level == level %}selected{% endif %}>H{{ level }}</option>
-                                        {% endfor %}
-                                    </select>
-                                </label>
-                                <label>Metin
-                                    <input type="text" name="blocks[{{ loop.index0 }}][text]" value="{{ block.text }}" required>
-                                </label>
-                            {% elseif block.type == 'paragraph' or block.type == 'quote' %}
-                                <label>Metin
-                                    <textarea name="blocks[{{ loop.index0 }}][text]" rows="8" required class="revision-text">{{ block.text }}</textarea>
-                                </label>
-                            {% elseif block.type == 'list' %}
-                                <label>Maddeler (satır başına bir)
-                                    <textarea name="blocks[{{ loop.index0 }}][items]" rows="8" required class="revision-text">{{ block.items_text }}</textarea>
-                                </label>
-                            {% elseif block.type == 'math' %}
-                                <label>LaTeX
-                                    <input type="text" name="blocks[{{ loop.index0 }}][latex]" value="{{ block.latex }}" required>
-                                </label>
-                            {% elseif block.type == 'callout' %}
-                                <label>Tür
-                                    <select name="blocks[{{ loop.index0 }}][variant]">
-                                        {% for variant in ['info', 'warning', 'tip', 'note'] %}
-                                            <option value="{{ variant }}" {% if block.variant == variant %}selected{% endif %}>{{ variant|workflow_label('callout') }}</option>
-                                        {% endfor %}
-                                    </select>
-                                </label>
-                                <label>Metin
-                                    <textarea name="blocks[{{ loop.index0 }}][callout_text]" rows="6" required class="revision-text">{{ block.callout_text }}</textarea>
-                                </label>
-                            {% elseif block.type == 'video' %}
-                                <label>Başlık
-                                    <textarea name="blocks[{{ loop.index0 }}][video_title]" rows="2" class="revision-text">{{ block.video_title }}</textarea>
-                                </label>
-                                <label>Açıklama
-                                    <textarea name="blocks[{{ loop.index0 }}][video_description]" rows="4" class="revision-text">{{ block.video_description }}</textarea>
-                                </label>
-                            {% elseif block.type == 'document' %}
-                                <label>Görünen bağlantı metni
-                                    <textarea name="blocks[{{ loop.index0 }}][document_label]" rows="2" required class="revision-text">{{ block.document_label }}</textarea>
-                                </label>
-                            {% endif %}
-                        </fieldset>
-                    {% endfor %}
+                        {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Kaydet' }] } only %}
+                    </form>
 
-                    <button type="submit" class="btn btn--primary">Kaydet</button>
-                </form>
+                    <div class="aui-block-tools" aria-label="Blok sırası ve kaldırma">
+                        {% for block in editor_blocks %}
+                            <div class="aui-actions aui-block-tools__row">
+                                <span class="aui-text-muted">Blok {{ loop.index }}:</span>
+                                {% if not loop.first %}
+                                    <form method="post" action="{{ path('app_admin_learning_content_revision_move_block', {id: content.id.toRfc4122}) }}" class="aui-action__form-inline" data-warn-unsaved="1">
+                                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                                        <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
+                                        <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
+                                        <input type="hidden" name="index" value="{{ loop.index0 }}">
+                                        <input type="hidden" name="direction" value="up">
+                                        {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', small: true, label: 'Yukarı' } only %}
+                                    </form>
+                                {% endif %}
+                                {% if not loop.last %}
+                                    <form method="post" action="{{ path('app_admin_learning_content_revision_move_block', {id: content.id.toRfc4122}) }}" class="aui-action__form-inline" data-warn-unsaved="1">
+                                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                                        <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
+                                        <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
+                                        <input type="hidden" name="index" value="{{ loop.index0 }}">
+                                        <input type="hidden" name="direction" value="down">
+                                        {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', small: true, label: 'Aşağı' } only %}
+                                    </form>
+                                {% endif %}
+                                {% if editor_blocks|length > 1 %}
+                                    <form method="post" action="{{ path('app_admin_learning_content_revision_remove_block', {id: content.id.toRfc4122}) }}" class="aui-action__form-inline" data-controller="confirm-submit" data-confirm-submit-message-value="Bu blok kaldırılsın mı?" data-warn-unsaved="1">
+                                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                                        <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
+                                        <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
+                                        <input type="hidden" name="index" value="{{ loop.index0 }}">
+                                        {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', small: true, label: 'Kaldır', attrs: { 'data-action': 'confirm-submit#submit' } } only %}
+                                    </form>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endblock %}
+            {% endembed %}
 
-                <div class="stack-sm u-mt1">
-                    {% for block in editor_blocks %}
-                        <div class="admin-actions">
-                            <span class="muted">Blok {{ loop.index }}:</span>
-                            {% if not loop.first %}
-                                <form method="post" action="{{ path('app_admin_learning_content_revision_move_block', {id: content.id.toRfc4122}) }}" class="u-inline" data-warn-unsaved="1">
-                                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
-                                    <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
-                                    <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
-                                    <input type="hidden" name="index" value="{{ loop.index0 }}">
-                                    <input type="hidden" name="direction" value="up">
-                                    <button type="submit" class="btn btn--ghost">Yukarı</button>
-                                </form>
-                            {% endif %}
-                            {% if not loop.last %}
-                                <form method="post" action="{{ path('app_admin_learning_content_revision_move_block', {id: content.id.toRfc4122}) }}" class="u-inline" data-warn-unsaved="1">
-                                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
-                                    <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
-                                    <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
-                                    <input type="hidden" name="index" value="{{ loop.index0 }}">
-                                    <input type="hidden" name="direction" value="down">
-                                    <button type="submit" class="btn btn--ghost">Aşağı</button>
-                                </form>
-                            {% endif %}
-                            {% if editor_blocks|length > 1 %}
-                                <form method="post" action="{{ path('app_admin_learning_content_revision_remove_block', {id: content.id.toRfc4122}) }}" class="u-inline" data-controller="confirm-submit" data-confirm-submit-message-value="Bu blok kaldırılsın mı?" data-warn-unsaved="1">
-                                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
-                                    <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
-                                    <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
-                                    <input type="hidden" name="index" value="{{ loop.index0 }}">
-                                    <button type="submit" class="btn btn--ghost" data-action="confirm-submit#submit">Kaldır</button>
-                                </form>
-                            {% endif %}
+            <div class="aui-grid-2 aui-block-add">
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Yeni blok ekle',
+                    heading_id: 'add-heading',
+                    description: 'Seçtiğiniz tür listenin sonuna boş bir blok olarak eklenir. Metni kaydettikten sonra bu blokta doldurun.'
+                } %}
+                    {% block content %}
+                        <form method="post" action="{{ path('app_admin_learning_content_revision_add_block', {id: content.id.toRfc4122}) }}" class="aui-stack" data-warn-unsaved="1">
+                            <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                            <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
+                            <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
+                            <div class="aui-field">
+                                <label class="aui-label" for="block-add-type">Tür</label>
+                                <select class="aui-control" id="block-add-type" name="block_type" required>
+                                    {% for label, value in type_choices %}
+                                        <option value="{{ value }}">{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Yeni blok ekle' }] } only %}
+                        </form>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Video ekle',
+                    heading_id: 'video-heading',
+                    description: 'YouTube veya Vimeo sayfa adresini yapıştırın. Gömme kodu, iframe ve ham HTML kabul edilmez.'
+                } %}
+                    {% block content %}
+                        <form method="post" action="{{ path('app_admin_learning_content_revision_video', {id: content.id.toRfc4122}) }}" class="aui-stack" data-warn-unsaved="1">
+                            <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                            <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
+                            <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
+                            <div class="aui-field">
+                                <label class="aui-label" for="video-url">Video adresi</label>
+                                <input class="aui-control" type="url" id="video-url" name="video_url" required placeholder="https://">
+                            </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="video-title">Başlık</label>
+                                <textarea class="aui-control aui-control--area" id="video-title" name="title" rows="2"></textarea>
+                            </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="video-description">Açıklama</label>
+                                <textarea class="aui-control aui-control--area" id="video-description" name="description" rows="4"></textarea>
+                            </div>
+                            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Video ekle' }] } only %}
+                        </form>
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
+            {% embed 'admin/_ui/form_section.html.twig' with {
+                title: 'PDF doküman ekle',
+                heading_id: 'pdf-heading',
+                description: 'Yalnız PDF, en fazla 25 MB. Dosya onay bekler; yönetici kullanıma hazır demeden sürüme bağlanamaz. Antivirüs taraması yoktur.'
+            } %}
+                {% block content %}
+                    <form method="post" action="{{ path('app_admin_learning_content_revision_pdf', {id: content.id.toRfc4122}) }}" enctype="multipart/form-data" class="aui-stack" data-controller="pdf-meta" data-warn-unsaved="1">
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                        <div class="aui-field">
+                            <label class="aui-label" for="pdf-file">PDF dosyası</label>
+                            <input class="aui-control aui-control--file" type="file" name="pdf" accept="application/pdf,.pdf" required id="pdf-file">
                         </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <div class="admin-learning-content-tools">
-                <section class="admin-section" aria-labelledby="add-heading">
-                    <h2 id="add-heading">Yeni blok ekle</h2>
-                    <p class="muted">Seçtiğiniz tür listenin sonuna boş bir blok olarak eklenir. Metni kaydettikten sonra bu blokta doldurun.</p>
-                    <form method="post" action="{{ path('app_admin_learning_content_revision_add_block', {id: content.id.toRfc4122}) }}" class="stack-sm" data-warn-unsaved="1">
-                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
-                        <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
-                        <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
-                        <label>Tür
-                            <select name="block_type" required>
-                                {% for label, value in type_choices %}
-                                    <option value="{{ value }}">{{ label }}</option>
-                                {% endfor %}
-                            </select>
-                        </label>
-                        <button type="submit" class="btn btn--primary">Yeni blok ekle</button>
-                    </form>
-                </section>
-
-                <section class="admin-section" aria-labelledby="video-heading">
-                    <h2 id="video-heading">Video ekle</h2>
-                    <p class="muted">YouTube veya Vimeo sayfa adresini yapıştırın. Gömme kodu, iframe ve ham HTML kabul edilmez.</p>
-                    <form method="post" action="{{ path('app_admin_learning_content_revision_video', {id: content.id.toRfc4122}) }}" class="stack-sm" data-warn-unsaved="1">
-                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
-                        <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
-                        <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
-                        <label>Video adresi
-                            <input type="url" name="video_url" required placeholder="https://">
-                        </label>
-                        <label>Başlık
-                            <textarea name="title" rows="2" class="revision-text"></textarea>
-                        </label>
-                        <label>Açıklama
-                            <textarea name="description" rows="4" class="revision-text"></textarea>
-                        </label>
-                        <button type="submit" class="btn btn--primary">Video ekle</button>
-                    </form>
-                </section>
-
-                <section class="admin-section" aria-labelledby="pdf-heading">
-                    <h2 id="pdf-heading">PDF doküman ekle</h2>
-                    <p class="muted">Yalnız PDF, en fazla 25 MB. Dosya onay bekler; yönetici kullanıma hazır demeden sürüme bağlanamaz. Antivirüs taraması yoktur.</p>
-                    <form method="post" action="{{ path('app_admin_learning_content_revision_pdf', {id: content.id.toRfc4122}) }}" enctype="multipart/form-data" class="stack-sm" data-controller="pdf-meta" data-warn-unsaved="1">
-                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
-                        <label>PDF dosyası
-                            <input type="file" name="pdf" accept="application/pdf,.pdf" required id="pdf-file">
-                        </label>
-                        <p id="pdf-file-meta" class="muted" role="status"></p>
-                        <button type="submit" class="btn btn--primary">PDF yükle</button>
+                        <p id="pdf-file-meta" class="aui-help" role="status"></p>
+                        {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'PDF yükle' }] } only %}
                     </form>
                     {% if documents is not empty %}
-                        <ul class="stack-sm">
+                        <ul class="aui-doc-list">
                             {% for card in documents %}
-                                <li>
-                                    <strong>{{ card.name }}</strong>
-                                    <span class="muted">{{ card.sizeLabel }} · {{ card.statusLabel }}</span>
-                                    <a href="{{ path('app_admin_learning_document_preview', {id: content.id.toRfc4122, handle: card.handle}) }}" target="_blank" rel="noopener noreferrer">PDF’yi aç</a>
+                                <li class="aui-doc-list__item">
+                                    <div class="aui-doc-list__head">
+                                        <strong>{{ card.name }}</strong>
+                                        <span class="aui-text-muted">{{ card.sizeLabel }} · {{ card.statusLabel }}</span>
+                                        <a href="{{ path('app_admin_learning_document_preview', {id: content.id.toRfc4122, handle: card.handle}) }}" target="_blank" rel="noopener noreferrer">PDF’yi aç</a>
+                                    </div>
                                     {% if card.canApprove %}
-                                        <form method="post" action="{{ path('app_admin_learning_content_revision_pdf_ready', {id: content.id.toRfc4122}) }}" class="stack-sm" data-warn-unsaved="1">
+                                        <form method="post" action="{{ path('app_admin_learning_content_revision_pdf_ready', {id: content.id.toRfc4122}) }}" class="aui-action__form-inline" data-warn-unsaved="1">
                                             <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
                                             <input type="hidden" name="handle" value="{{ card.handle }}">
-                                            <button type="submit" class="btn btn--ghost">Kullanıma hazır</button>
+                                            {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', label: 'Kullanıma hazır' } only %}
                                         </form>
                                     {% endif %}
                                     {% if card.canAttach %}
-                                        <form method="post" action="{{ path('app_admin_learning_content_revision_pdf_attach', {id: content.id.toRfc4122}) }}" class="stack-sm" data-warn-unsaved="1">
+                                        <form method="post" action="{{ path('app_admin_learning_content_revision_pdf_attach', {id: content.id.toRfc4122}) }}" class="aui-stack" data-warn-unsaved="1">
                                             <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
                                             <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
                                             <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
                                             <input type="hidden" name="handle" value="{{ card.handle }}">
-                                            <label>Görünen bağlantı metni
-                                                <textarea name="label" rows="2" required class="revision-text"></textarea>
-                                            </label>
-                                            <button type="submit" class="btn btn--ghost">Sürüme ekle</button>
+                                            <div class="aui-field">
+                                                <label class="aui-label" for="pdf-label-{{ loop.index }}">Görünen bağlantı metni</label>
+                                                <textarea class="aui-control aui-control--area" id="pdf-label-{{ loop.index }}" name="label" rows="2" required></textarea>
+                                            </div>
+                                            <div>{% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', label: 'Sürüme ekle' } only %}</div>
                                         </form>
                                     {% endif %}
                                 </li>
                             {% endfor %}
                         </ul>
                     {% endif %}
-                </section>
-            </div>
+                {% endblock %}
+            {% endembed %}
         {% endif %}
     </div>
 {% endblock %}

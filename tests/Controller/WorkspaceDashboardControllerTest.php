@@ -91,7 +91,7 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
 
         $client->request('GET', '/yonetim/icerikler');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-breadcrumb', 'Çalışma alanı');
+        self::assertSelectorTextContains('.aui-crumb', 'Çalışma alanı');
         self::assertSelectorExists('.panel-nav-group--education a[href="/ogretmen/profil"]');
         self::assertSelectorNotExists('#nav-group-learning');
         self::assertSelectorNotExists('a[href="/ogretmen/siniflarim"]');
