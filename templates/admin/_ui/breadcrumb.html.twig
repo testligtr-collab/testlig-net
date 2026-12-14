@@ -5,7 +5,8 @@
 {% set aui_sections = sections|default([])|filter(s => (s['items']|filter(i => i.current)|length) > 0) %}
 <nav class="aui-crumb" aria-label="Konum">
     <a href="{{ path('app_admin_dashboard') }}">Yönetim</a>
-    {% if aui_sections is not empty and (aui_sections|first).id != 'overview' %}
+    {% set aui_first_label = trail|default([]) is not empty ? (trail|default([])|first).label : current_label %}
+{% if aui_sections is not empty and (aui_sections|first).id != 'overview' and (aui_sections|first).label != aui_first_label %}
         <span class="aui-crumb__sep" aria-hidden="true">/</span>
         <span class="aui-crumb__section">{{ (aui_sections|first).label }}</span>
     {% endif %}

@@ -15,7 +15,7 @@
                     {% endfor %}
                 </select>
             {% else %}
-                <input class="aui-control" id="{{ field.id }}" type="search" name="{{ field.name }}" value="{{ field.value|default('') }}" placeholder="{{ field.placeholder|default('') }}" autocomplete="off">
+                <input class="aui-control" id="{{ field.id }}" type="search" name="{{ field.name }}" value="{{ field.value|default('') }}" placeholder="{{ field.placeholder|default('') }}"{% if field.maxlength|default('') != '' %} maxlength="{{ field.maxlength }}"{% endif %} autocomplete="off">
             {% endif %}
         </div>
     {% endfor %}

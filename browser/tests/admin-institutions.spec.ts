@@ -21,7 +21,7 @@ test('superadmin institution list, create and detail follow the reference', asyn
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto(data.paths.institutions);
     await expect(page.getByRole('heading', { level: 1, name: 'Kurumlar' })).toBeVisible();
-    await expect(page.locator('a.admin-institution-primary')).toHaveText('+ Yeni kurum');
+    await expect(page.locator('a.aui-btn--create')).toHaveText('+ Yeni kurum');
     await expect(page.locator('[data-institution-summary]')).toHaveCount(4);
     await expect(page.getByPlaceholder('Kurum adı veya slug')).toBeVisible();
     await expect(page.getByText('Uzun Adli Bekleyen Kurs Merkezi')).toBeVisible();
@@ -32,10 +32,10 @@ test('superadmin institution list, create and detail follow the reference', asyn
       listMembers = schoolMembers;
     }
     expect(schoolMembers).toBe(listMembers);
-    const cellDisplay = await page.locator('.admin-user-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
-    expect(cellDisplay).toBe(viewport.width >= 1024 ? 'table-cell' : 'block');
+    const cellDisplay = await page.locator('.aui-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
+    expect(cellDisplay).toBe('table-cell');
     await expect(page.getByRole('link', { name: 'Detay', exact: true }).first()).toBeVisible();
-    await expect(page.locator('a.admin-institution-detail').first()).toContainText('→');
+    await expect(page.getByRole('link', { name: 'Detay', exact: true }).first()).toHaveAttribute('aria-describedby', /^institution-row-/);
     const filterButton = page.locator('form[aria-label="Kurumları filtrele"]').getByRole('button', { name: 'Filtrele', exact: true });
     const filterBox = await filterButton.boundingBox();
     expect(filterBox).not.toBeNull();
@@ -64,18 +64,17 @@ test('superadmin institution list, create and detail follow the reference', asyn
     await expect(page.getByText('Yeni kurum beklemede oluşur. Bu form kurumu aktif yapmaz.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Listeye dön' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'İptal', exact: true })).toBeVisible();
-    const columns = await page.locator('.admin-institution-create').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const columns = await page.locator('#institution-create-form').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
     expect(columns, viewport.name).toBe(viewport.width >= 1024 ? 2 : 1);
     if (viewport.width >= 1024) {
-      const widths = await page.locator('.admin-institution-create').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').map((value) => Number.parseFloat(value)));
+      const widths = await page.locator('#institution-create-form').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').map((value) => Number.parseFloat(value)));
       const share = widths[0] / (widths[0] + widths[1]);
       expect(share, viewport.name).toBeGreaterThan(0.6);
       expect(share, viewport.name).toBeLessThan(0.7);
     }
-    const headingIcon = await page.locator('#institution-create-identity .admin-institution-heading-icon').boundingBox();
-    expect(headingIcon).not.toBeNull();
-    expect(headingIcon!.width).toBeGreaterThanOrEqual(40);
-    expect(headingIcon!.height).toBeGreaterThanOrEqual(40);
+    await expect(page.locator('#institution-create-identity')).toBeVisible();
+    await expect(page.locator('#institution-create-form .aui-form-section')).toHaveCount(3);
+    await expect(page.locator('#institution-create-summary')).toBeVisible();
     const fieldSkin = await page.locator('#admin_institution_create_name').evaluate((node) => {
       const style = getComputedStyle(node);
       return { radius: style.borderRadius, border: style.borderTopWidth };
@@ -102,7 +101,7 @@ test('superadmin institution list, create and detail follow the reference', asyn
   await search.press('Enter');
   await expect(page.locator('[data-owner-label]')).toContainText('Deneme Sahip');
   await expect(page.locator('[data-owner-value]')).not.toHaveValue('');
-  await expect(page.locator('.admin-owner-picker__selected')).toBeVisible();
+  await expect(page.locator('.aui-owner__selected')).toBeVisible();
   await assertLayout(page);
   await capture(page, info, 'admin-kurum-yeni-sahip-1440.png');
   await page.getByRole('button', { name: 'Seçimi temizle' }).click();
@@ -144,21 +143,28 @@ test('superadmin institution list, create and detail follow the reference', asyn
     expect(actions).toContain('suspend');
     expect(actions).toContain('archive');
     expect(actions).not.toContain('activate');
-    const columns = await page.locator('.admin-institution-detail-grid').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const columns = await page.locator('[data-testid="institution-detail-grid"]').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
     expect(columns, viewport.name).toBe(viewport.width >= 1024 ? 2 : 1);
-    await expect(page.locator('.admin-institution-metrics .admin-institution-heading-icon')).toHaveCount(4);
-    const metricColumns = await page.locator('.admin-institution-metrics').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
-    expect(metricColumns, viewport.name).toBe(viewport.width >= 1024 ? 4 : viewport.width >= 768 ? 2 : 1);
+    await expect(page.locator('.aui-stat-row .aui-stat__icon')).toHaveCount(4);
+    const metricColumns = await page.locator('.aui-stat-row').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
     if (viewport.width >= 1024) {
-      const profile = await page.locator('.admin-institution-profile').boundingBox();
-      const actions = await page.locator('.admin-institution-profile__actions').boundingBox();
-      expect(profile).not.toBeNull();
+      expect(metricColumns, viewport.name).toBe(4);
+    } else {
+      expect(metricColumns, viewport.name).toBeGreaterThanOrEqual(1);
+      expect(metricColumns, viewport.name).toBeLessThanOrEqual(4);
+    }
+    const statEdges = await page.locator('.aui-stat-row .aui-stat').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().right));
+    expect(Math.max(...statEdges), viewport.name).toBeLessThanOrEqual(viewport.width);
+    if (viewport.width >= 1024) {
+      const header = await page.locator('.aui-page-header__text').boundingBox();
+      const actions = await page.locator('.aui-page-header__actions').boundingBox();
+      expect(header).not.toBeNull();
       expect(actions).not.toBeNull();
-      expect(actions!.x).toBeGreaterThan(profile!.x + profile!.width - 8);
-      const divider = await page.locator('.admin-institution-metrics > div').nth(1).evaluate((node) => getComputedStyle(node).borderLeftWidth);
+      expect(actions!.x).toBeGreaterThan(header!.x + header!.width - 8);
+      const divider = await page.locator('.aui-stat-row .aui-stat').nth(1).evaluate((node) => getComputedStyle(node).borderLeftWidth);
       expect(Number.parseFloat(divider)).toBeGreaterThan(0);
     }
-    const wrap = await page.locator('.admin-institution-name').evaluate((node) => getComputedStyle(node).overflowWrap);
+    const wrap = await page.locator('.aui-lead-card__name').evaluate((node) => getComputedStyle(node).overflowWrap);
     expect(['anywhere', 'break-word']).toContain(wrap);
     const saveBox = await page.getByRole('button', { name: 'Durumu kaydet' }).boundingBox();
     expect(saveBox).not.toBeNull();

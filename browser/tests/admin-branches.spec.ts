@@ -23,7 +23,7 @@ test('superadmin branch list, create, detail and error follow the reference', as
     await page.goto(data.paths.branches);
     await expect(page.getByRole('heading', { level: 1, name: 'Şube ve kampüsler' })).toBeVisible();
     await expect(page.getByText('Kurumlara bağlı şube ve kampüs kayıtlarını yönetin.')).toBeVisible();
-    await expect(page.locator('a.admin-institution-primary')).toHaveText('+ Yeni şube / kampüs');
+    await expect(page.locator('a.aui-btn--create')).toHaveText('+ Yeni şube / kampüs');
     await expect(page.locator('[data-branch-summary]')).toHaveCount(4);
     await expect(page.getByPlaceholder('Ad veya kod ile ara')).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Kurum' })).toBeVisible();
@@ -36,11 +36,11 @@ test('superadmin branch list, create, detail and error follow the reference', as
     await expect(page.locator('tr', { hasText: 'Merkez Sube' })).toContainText('Tarayici Okulu');
     await expect(page.getByText('Örnek Eğitim Kurumu')).toHaveCount(0);
     await expect(page.getByText('Görsel tasarım örneği')).toHaveCount(0);
-    const cellDisplay = await page.locator('.admin-user-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
-    expect(cellDisplay).toBe(viewport.width >= 1024 ? 'table-cell' : 'block');
+    const cellDisplay = await page.locator('.aui-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
+    expect(cellDisplay).toBe('table-cell');
     await expect(page.getByRole('link', { name: 'İncele', exact: true }).first()).toBeVisible();
-    await expect(page.locator('a.admin-institution-detail').first()).toContainText('→');
-    await expect(page.locator('.admin-institution-pager__current')).toHaveText('1');
+    await expect(page.getByRole('link', { name: 'İncele', exact: true }).first()).toHaveAttribute('aria-describedby', /^branch-row-/);
+    await expect(page.locator('.aui-pagination__meta')).toContainText(/içinden 1–/);
     const filterButton = page.locator('form[aria-label="Şube ve kampüsleri filtrele"]').getByRole('button', { name: 'Filtrele', exact: true });
     const filterBox = await filterButton.boundingBox();
     expect(filterBox).not.toBeNull();
@@ -71,12 +71,10 @@ test('superadmin branch list, create, detail and error follow the reference', as
     await expect(page.locator('#admin_branch_create_institutionId')).toHaveValue(institutionId);
     await expect(page.getByRole('link', { name: 'Listeye dön' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'İptal', exact: true })).toBeVisible();
-    const columns = await page.locator('.admin-institution-create').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const columns = await page.locator('form[name="admin_branch_create"]').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
     expect(columns, viewport.name).toBe(viewport.width >= 1024 ? 2 : 1);
-    const headingIcon = await page.locator('#branch-create-identity .admin-institution-heading-icon').boundingBox();
-    expect(headingIcon).not.toBeNull();
-    expect(headingIcon!.width).toBeGreaterThanOrEqual(40);
-    expect(headingIcon!.height).toBeGreaterThanOrEqual(40);
+    await expect(page.locator('#branch-create-identity')).toBeVisible();
+    await expect(page.locator('form[name="admin_branch_create"] .aui-form-section')).toHaveCount(2);
     const fieldSkin = await page.locator('#admin_branch_create_name').evaluate((node) => {
       const style = getComputedStyle(node);
       return { radius: style.borderRadius, border: style.borderTopWidth };
@@ -124,7 +122,7 @@ test('superadmin branch list, create, detail and error follow the reference', as
     expect(actions).toContain('suspend');
     expect(actions).toContain('archive');
     expect(actions).not.toContain('activate');
-    const columns = await page.locator('.admin-institution-create').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
+    const columns = await page.locator('[data-testid="branch-detail-grid"]').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
     expect(columns, viewport.name).toBe(viewport.width >= 1024 ? 2 : 1);
     const saveBox = await page.getByRole('button', { name: 'Bilgileri kaydet' }).boundingBox();
     expect(saveBox).not.toBeNull();

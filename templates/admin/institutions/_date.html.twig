@@ -1,0 +1,12 @@
+{# Türkçe tarih. at: DateTimeInterface; stack=true ise tarih ve saat alt alta. #}
+{% set aui_months = {
+    '1': 'Oca', '2': 'Şub', '3': 'Mar', '4': 'Nis', '5': 'May', '6': 'Haz',
+    '7': 'Tem', '8': 'Ağu', '9': 'Eyl', '10': 'Eki', '11': 'Kas', '12': 'Ara'
+} %}
+{% set aui_month = at|utc_present('n') %}
+{% set aui_day = at|utc_present('j') ~ ' ' ~ aui_months[aui_month]|default(aui_month) ~ ' ' ~ at|utc_present('Y') %}
+{% if stack|default(false) %}
+    <span class="aui-date-stack"><span>{{ aui_day }}</span><span>{{ at|utc_present('H:i') }}</span></span>
+{% else %}
+    {{ aui_day }} · {{ at|utc_present('H:i') }}
+{% endif %}

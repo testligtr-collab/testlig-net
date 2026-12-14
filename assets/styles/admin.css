@@ -1015,8 +1015,7 @@ body.is-admin-panel {
 .is-admin-panel .admin-user-filters input:focus-visible,
 .is-admin-panel .admin-user-filters select:focus-visible,
 .is-admin-panel .admin-user-filters__submit:focus-visible,
-.is-admin-panel .admin-user-clear:focus-visible,
-.is-admin-panel .admin-user-detail:focus-visible {
+.is-admin-panel .admin-user-clear:focus-visible {
     outline: 2px solid #0b6e99;
     outline-offset: 2px;
 }
@@ -1042,70 +1041,15 @@ body.is-admin-panel {
 }
 .is-admin-panel .admin-user-filters select:has(option[value=""]:checked) { color: #66758c; }
 .is-admin-panel .admin-user-filters select option { color: #16324f; }
-.is-admin-panel .admin-user-list {
-    min-width: 0;
-    padding: 1rem 1.05rem 0.4rem;
-    border: 1px solid #e2eaf4;
-    border-radius: 0.9rem;
-    background: #fff;
-    box-shadow: 0 2px 8px #284c7a0c;
-}
-.is-admin-panel .admin-user-list__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.65rem;
-    margin-bottom: 0.75rem;
-}
-.is-admin-panel .admin-user-list__head h2 {
-    margin: 0;
-    color: #16324f;
-    font-size: 1rem;
-}
-.is-admin-panel .admin-user-list__count {
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    background: #eef2f8;
-    color: #53647d;
-    font-size: 0.78rem;
-    font-weight: 700;
-}
-.is-admin-panel .admin-user-list .admin-table-wrap {
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
+
 .is-admin-panel .admin-user-table { width: 100%; min-width: 0; }
 .is-admin-panel .admin-user-table th {
     background: #f7f9fc;
     color: #53647d;
     font-size: 0.78rem;
 }
-.is-admin-panel .admin-user-person__layout {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    min-width: 14rem;
-}
-.is-admin-panel .admin-user-avatar {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 750;
-    flex: 0 0 auto;
-}
-.is-admin-panel .admin-user-avatar--blue { background: #e7f1ff; color: #2f6fe4; }
 
-.is-admin-panel .admin-user-avatar--violet { background: #f3eaff; color: #7136db; }
-
-.is-admin-panel .admin-user-person__copy { min-width: 0; }
-.is-admin-panel .admin-user-person__name,
-.is-admin-panel .admin-user-person__ref {
+.is-admin-panel .admin-user-person__name {
     display: block;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -1114,31 +1058,7 @@ body.is-admin-panel {
     color: #16324f;
     font-weight: 750;
 }
-.is-admin-panel .admin-user-person__ref {
-    color: #66758c;
-    font-size: 0.78rem;
-}
 
-.is-admin-panel .admin-user-detail {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    min-height: 2.25rem;
-    padding: 0.3rem 0.75rem;
-    border: 1px solid #d5e0ec;
-    border-radius: 0.65rem;
-    background: #fff;
-    color: #3e5168;
-    font-weight: 650;
-    text-decoration: none;
-    white-space: nowrap;
-}
-.is-admin-panel .admin-user-detail:hover { background: #f7f9fc; color: #16324f; }
-.is-admin-panel .admin-user-list .admin-pagination {
-    margin-top: 0.35rem;
-    padding: 0.75rem 0 0.85rem;
-    border-top: 1px solid #e2eaf4;
-}
 @media (min-width: 1024px) {
     .is-admin-panel .admin-user-table { min-width: 52rem; }
     .is-admin-panel .admin-user-table > tbody > tr > td {
@@ -1192,7 +1112,7 @@ body.is-admin-panel {
         font-weight: 750;
     }
     .is-admin-panel .admin-user-person::before { content: none; }
-    .is-admin-panel .admin-user-person__layout { min-width: 0; }
+    
     
     
 }
@@ -1203,203 +1123,14 @@ body.is-admin-panel {
     .is-admin-panel .admin-user-filters__submit { width: 100%; }
 }
 
-.is-admin-panel .panel-content:has(.admin-user-detail-page) {
-    overflow-x: clip;
-}
-.is-admin-panel .admin-user-detail-page {
-    display: grid;
-    gap: 1rem;
-    min-width: 0;
-    max-width: 100%;
-    contain: inline-size;
-}
-.is-admin-panel .admin-user-detail-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem 1rem;
-}
-.is-admin-panel .admin-user-detail-head p {
-    margin: 0.25rem 0 0;
-    color: #66758c;
-}
-
-.is-admin-panel .admin-user-detail-profile {
-    min-width: 0;
-    background: #fff;
-    border: 1px solid #e2eaf4;
-    border-radius: 1rem;
-    box-shadow: 0 1px 2px rgba(22, 50, 79, 0.04);
-}
-.is-admin-panel .admin-user-detail-profile {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem 1.5rem;
-    padding: 1.2rem 1.3rem;
-}
-
-.is-admin-panel .admin-user-detail-page .admin-user-avatar {
-    width: 4.4rem;
-    height: 4.4rem;
-    font-size: 1.25rem;
-}
-
-.is-admin-panel .admin-user-detail-page select {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    padding: 0.65rem 0.75rem;
-    border: 1px solid #d7e1ec;
-    border-radius: 0.7rem;
-    background: #fff;
-    color: #16324f;
-}
-
-.is-admin-panel .admin-user-detail-page :is(a, button, input, select):focus-visible {
-    outline: 2px solid #0b6e99;
-    outline-offset: 2px;
-}
-
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-user-stat--members .admin-user-stat__icon {
-    background: #f3eaff;
-    color: #7136db;
-}
-@media (min-width: 1024px) {
-    .is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-user-filters__fields {
-        grid-template-columns: minmax(14rem, 1.7fr) minmax(9rem, 1fr) minmax(9rem, 1fr) auto;
-    }
-    .is-admin-panel .admin-branch-page .admin-user-filters__fields {
-        grid-template-columns: minmax(12rem, 1.5fr) minmax(8rem, 1fr) minmax(7rem, 0.85fr) minmax(7rem, 0.85fr) auto;
-    }
-    .is-admin-panel .admin-classroom-page .admin-user-filters__fields {
-        grid-template-columns: minmax(12rem, 1.4fr) minmax(8rem, 1fr) minmax(8rem, 1fr) minmax(7rem, 0.8fr) auto;
-    }
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page, .admin-learning-content-page) .admin-institution-primary {
-    border: 0;
-    background: #3550E6;
-    color: #fff;
-    min-height: 2.75rem;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page, .admin-learning-content-page) .admin-institution-primary:hover,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page, .admin-learning-content-page) .admin-institution-primary:focus-visible {
-    background: #2238B8;
-    color: #fff;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-back,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-detail,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-user-filters__actions .btn {
-    min-height: 2.75rem;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    min-height: 1.6rem;
-    padding: 0.1rem 0.55rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status--active { background: #e5f6ec; color: #0f8a4b; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status--active::before {
-    content: "";
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 999px;
-    background: #16a34a;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status--pending { background: #fff0dc; color: #d2610d; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status--suspended { background: #fde8ea; color: #d12b3a; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status--archived { background: #eef2f6; color: #53647d; }
-.is-admin-panel .admin-academic-year-page .admin-institution-status--planned,
-.is-admin-panel .admin-academic-year-page .admin-institution-status--closed { background: #eef2f6; color: #53647d; }
-.is-admin-panel .admin-academic-year-page .admin-institution-status--planned::before,
-.is-admin-panel .admin-academic-year-page .admin-institution-status--closed::before,
-.is-admin-panel .admin-classroom-page .admin-institution-status--archived::before {
-    content: "";
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 999px;
-    background: #94a3b8;
-}
-.is-admin-panel .admin-classroom-page .admin-user-person__meta {
-    display: block;
-    color: #66758c;
-    font-size: 0.82rem;
-    font-weight: 550;
-}
-@media (min-width: 1024px) {
-    .is-admin-panel .admin-classroom-page .admin-classroom-students {
-        width: 1%;
-        white-space: nowrap;
-        overflow-wrap: normal;
-        word-break: normal;
-        text-align: left;
-    }
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-type {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.6rem;
-    padding: 0.1rem 0.55rem;
-    border-radius: 999px;
-    background: #e7f1ff;
-    color: #2f6fe4;
-    font-size: 0.78rem;
-    font-weight: 700;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-type--campus {
-    background: #f3eaff;
-    color: #7136db;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-date__stack {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    color: #3e5168;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-date__stack span:last-child { color: #66758c; font-size: 0.78rem; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-user-person__name,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-user-person__ref,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-name,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-facts dd {
-    overflow-wrap: anywhere;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-pager {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-top: 0.85rem;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-pager p { margin: 0; color: #66758c; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-pager div { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-pager [aria-disabled="true"] { opacity: 0.55; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-pager__current {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    border-radius: 0.7rem;
-    background: #3550E6;
-    color: #fff;
-    font-weight: 700;
-}
 .is-admin-panel .admin-institution-create {
     display: grid;
     grid-template-columns: minmax(0, 13fr) minmax(16rem, 7fr);
     gap: 1.25rem;
     align-items: start;
 }
-.is-admin-panel .admin-institution-create__main,
-.is-admin-panel .admin-institution-detail-grid { display: grid; gap: 1rem; }
-.is-admin-panel .admin-institution-detail-grid { grid-template-columns: minmax(0, 13fr) minmax(18rem, 7fr); gap: 1.25rem; }
+.is-admin-panel .admin-institution-create__main { display: grid; gap: 1rem; }
+
 .is-admin-panel .admin-institution-card {
     min-width: 0;
     padding: 1.1rem 1.15rem 1.15rem;
@@ -1431,265 +1162,45 @@ body.is-admin-panel {
 .is-admin-panel .admin-institution-heading-icon--violet { background: #f3eaff; color: #7136db; }
 .is-admin-panel .admin-institution-heading-icon--teal { background: #e5f7fb; color: #079dbf; }
 .is-admin-panel .admin-institution-heading-icon--green { background: #e5f6ec; color: #0f8a4b; }
-.is-admin-panel .admin-institution-heading-icon--amber { background: #fff0dc; color: #d2610d; }
-.is-admin-panel .admin-institution-field,
-.is-admin-panel .admin-owner-picker { display: grid; gap: 0.4rem; }
+
+.is-admin-panel .admin-institution-field { display: grid; gap: 0.4rem; }
 .is-admin-panel .admin-institution-field { margin-bottom: 0.95rem; }
-.is-admin-panel .admin-institution-field label,
-.is-admin-panel .admin-owner-picker > label {
+.is-admin-panel .admin-institution-field label {
     color: #3e5168;
     font-size: 0.92rem;
     font-weight: 650;
 }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-field input:not([type="checkbox"]),
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-field select,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status-form select,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) #institution-owner-search {
-    appearance: none;
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.65rem 0.85rem;
-    border: 1px solid #d5e2ee;
-    border-radius: 10px;
-    background-color: #fff;
-    color: #16324f;
-    box-shadow: none;
-    font: inherit;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) #institution-owner-search { padding-left: 2.35rem; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-field select,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status-form select {
-    padding-right: 2.4rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%2353647d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.85rem center;
-    background-size: 1rem;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-field input::placeholder,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) #institution-owner-search::placeholder { color: #8aa0b5; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-field select:has(option[value=""]:checked),
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status-form select:has(option[value=""]:checked) { color: #7b8da3; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-field :is(input:not([type="checkbox"]), select):hover,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status-form select:hover,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) #institution-owner-search:hover { border-color: #b7c9dc; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-field :is(input:not([type="checkbox"]), select):is(:focus, :focus-visible),
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-status-form select:is(:focus, :focus-visible),
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) #institution-owner-search:is(:focus, :focus-visible) {
-    outline: 2px solid #0b6e99;
-    outline-offset: 2px;
-    border-color: #079dbf;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-field:has(li) :is(input:not([type="checkbox"]), select),
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-owner-picker:has(> ul:not([role="listbox"]) li) #institution-owner-search {
-    border-color: #c43b3b;
-    background-color: #fff8f8;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) input:not([type="checkbox"]),
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) select,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .btn {
-    width: 100%;
-    min-height: 2.75rem;
-    box-sizing: border-box;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-actions .btn,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-user-filters__actions .btn,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-pager .btn,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-profile__actions .btn,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-detail,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-user-head .btn,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-user-detail-head .btn {
-    width: auto;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .form-error,
+
 .is-admin-panel .admin-institution-field li,
-.is-admin-panel .admin-owner-picker > ul:not([role="listbox"]) li,
 .is-admin-panel .admin-institution-card > ul li { color: #8a1f1f; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-card ul,
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-field ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
-.is-admin-panel .admin-institution-confirm {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.85rem;
-}
-.is-admin-panel .admin-institution-confirm input {
-    width: 1.15rem;
-    height: 1.15rem;
-    min-height: 1.15rem;
-    accent-color: #079dbf;
-}
-.is-admin-panel .admin-institution-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-.is-admin-panel .admin-institution-actions .btn,
-.is-admin-panel .admin-institution-detail,
-.is-admin-panel .admin-institution-tool,
-.is-admin-panel .admin-institution-status-form .admin-institution-primary {
+
+.is-admin-panel .admin-institution-detail {
     border-radius: 10px;
     font-weight: 700;
 }
-.is-admin-panel .admin-institution-actions .admin-institution-primary { min-width: 10.5rem; padding-inline: 1.25rem; }
-.is-admin-panel .admin-institution-actions .btn--ghost,
-.is-admin-panel .admin-institution-detail,
-.is-admin-panel .admin-institution-tool {
+
+.is-admin-panel .admin-institution-detail {
     border: 1px solid #d5e2ee;
     background: #fff;
     color: #16324f;
 }
-.is-admin-panel .admin-institution-actions .btn--ghost:hover,
-.is-admin-panel .admin-institution-detail:hover,
-.is-admin-panel .admin-institution-tool:hover { background: #f4f8fc; color: #16324f; }
-.is-admin-panel .admin-institution-aside ol { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.is-admin-panel .admin-institution-aside li { display: flex; align-items: flex-start; gap: 0.8rem; color: #3e5168; }
-.is-admin-panel .admin-institution-aside li strong { display: block; margin-bottom: 0.15rem; color: #16324f; }
-.is-admin-panel .admin-institution-aside .admin-institution-heading-icon { width: 2.5rem; height: 2.5rem; }
-.is-admin-panel .admin-institution-note,
-.is-admin-panel .admin-institution-footnote {
+.is-admin-panel .admin-institution-detail:hover { background: #f4f8fc; color: #16324f; }
+
+.is-admin-panel .admin-institution-note {
     margin: 0.9rem 0 0;
     padding: 0.75rem 0.8rem;
     border-radius: 0.75rem;
     background: #e8f6fb;
     color: #0b6e99;
 }
-.is-admin-panel .admin-institution-profile-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.9rem 1rem;
-}
-.is-admin-panel .admin-institution-profile { display: flex; gap: 0.95rem; min-width: 0; flex: 1 1 auto; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-profile__icon {
-    width: 4.5rem;
-    height: 4.5rem;
-    background: #e7f1ff;
-    color: #2f6fe4;
-}
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-institution-profile__icon .admin-icon { width: 1.8rem; height: 1.8rem; }
-.is-admin-panel .admin-institution-profile__copy,
-.is-admin-panel .admin-institution-profile__copy p,
-.is-admin-panel .admin-institution-facts dd,
-.is-admin-panel .admin-institution-metrics dd { min-width: 0; overflow-wrap: anywhere; }
-.is-admin-panel .admin-institution-profile__copy p { margin: 0.15rem 0 0; color: #66758c; }
-.is-admin-panel .admin-institution-profile__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.is-admin-panel .admin-institution-name { margin: 0; color: #16324f; font-size: 1.45rem; font-weight: 750; line-height: 1.25; overflow-wrap: anywhere; }
-.is-admin-panel .admin-institution-profile__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.55rem;
-    margin-left: auto;
-}
-.is-admin-panel .admin-institution-tool {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    max-width: 100%;
-    padding: 0.45rem 0.9rem;
-}
-.is-admin-panel .admin-institution-tool .admin-icon { width: 1.05rem; height: 1.05rem; color: #2f6fe4; }
+
 .is-admin-panel .admin-institution-detail { display: inline-flex; align-items: center; gap: 0.35rem; padding-inline: 0.9rem; }
-.is-admin-panel .admin-user-detail-profile:has(.admin-institution-metrics) { display: grid; gap: 1.1rem; }
-.is-admin-panel .admin-institution-metrics {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    margin: 0;
-    padding-top: 0.35rem;
-    border-top: 1px solid #e8eef5;
-}
-.is-admin-panel .admin-institution-metrics > div {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.75rem;
-    align-items: center;
-    min-width: 0;
-    padding: 0.85rem 1rem;
-    border-left: 1px solid #e8eef5;
-}
-.is-admin-panel .admin-institution-metrics > div:first-child { border-left: 0; padding-left: 0; }
-.is-admin-panel .admin-institution-metrics .admin-institution-heading-icon { grid-column: 1; grid-row: 1 / span 2; width: 2.5rem; height: 2.5rem; }
-.is-admin-panel .admin-institution-metrics dt { grid-column: 2; grid-row: 1; color: #66758c; font-size: 0.82rem; font-weight: 550; }
-.is-admin-panel .admin-institution-metrics dd { grid-column: 2; grid-row: 2; margin: 0.1rem 0 0; color: #16324f; font-size: 1.05rem; font-weight: 750; overflow-wrap: anywhere; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) :is(a, button):focus-visible {
-    outline: 2px solid #0b6e99;
-    outline-offset: 2px;
-}
-.is-admin-panel .admin-institution-facts { display: grid; gap: 0.65rem; margin: 0; }
-.is-admin-panel .admin-institution-facts div {
-    display: grid;
-    grid-template-columns: minmax(7rem, 0.4fr) minmax(0, 1fr);
-    gap: 0.75rem;
-    padding-bottom: 0.55rem;
-    border-bottom: 1px solid #e8eef5;
-}
-.is-admin-panel .admin-institution-facts dt { color: #66758c; font-weight: 550; }
-.is-admin-panel .admin-institution-facts dd { margin: 0; color: #16324f; font-weight: 700; }
-.is-admin-panel .admin-owner-picker { position: relative; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-owner-picker__value {
-    position: absolute;
-    width: 1px;
-    min-height: 0;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-}
-.is-admin-panel .admin-owner-picker__hint { margin: 0; color: #66758c; font-size: 0.82rem; }
-.is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) ul.admin-owner-picker__results {
-    margin: 0;
-    padding: 0.3rem;
-    border: 1px solid #d5e0ec;
-    border-radius: 0.75rem;
-    background: #fff;
-    list-style: none;
-}
-.is-admin-panel .admin-owner-picker__results [role="option"] {
-    min-height: 2.75rem;
-    padding: 0.55rem 0.7rem;
-    border-radius: 0.55rem;
-    color: #16324f;
-    cursor: pointer;
-    overflow-wrap: anywhere;
-}
-.is-admin-panel .admin-owner-picker__results [role="option"].is-active,
-.is-admin-panel .admin-owner-picker__results [role="option"]:hover { background: #e8f6fb; }
-.is-admin-panel .admin-owner-picker__selected[hidden],
-.is-admin-panel .admin-owner-picker__results[hidden],
-.is-admin-panel .admin-owner-picker__empty[hidden] {
-    display: none;
-}
-.is-admin-panel .admin-owner-picker__selected {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.55rem 0.7rem;
-    border: 1px solid #d5e2ee;
-    border-radius: 10px;
-    background: #f4f8fc;
-}
-.is-admin-panel .admin-owner-picker__selected span { overflow-wrap: anywhere; }
-.is-admin-panel .admin-owner-picker__selected button {
-    min-height: 2.75rem;
-    border: 0;
-    background: transparent;
-    color: #0b6e99;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
+
 @media (max-width: 1023px) {
-    .is-admin-panel .admin-institution-create,
-    .is-admin-panel .admin-institution-detail-grid,
-    .is-admin-panel :is(.admin-institution-page, .admin-branch-page, .admin-academic-year-page, .admin-classroom-page, .admin-curriculum-page) .admin-user-filters__fields { grid-template-columns: minmax(0, 1fr); }
-    .is-admin-panel .admin-institution-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-    .is-admin-panel .admin-institution-metrics > div { border-left: 0; padding: 0.35rem 0; }
-    .is-admin-panel .admin-institution-profile__actions { margin-left: 0; justify-content: flex-start; }
-}
-@media (max-width: 767px) {
-    .is-admin-panel .admin-institution-metrics,
-    .is-admin-panel .admin-institution-facts div,
-    .is-admin-panel .admin-institution-profile-row { grid-template-columns: minmax(0, 1fr); }
-    .is-admin-panel .admin-institution-profile-row { display: grid; }
+    .is-admin-panel .admin-institution-create { grid-template-columns: minmax(0, 1fr); }
+    
+    
+    
 }
 
 .is-admin-panel .admin-curriculum-page .admin-curriculum-stages {

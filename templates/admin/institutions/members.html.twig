@@ -2,142 +2,188 @@
 
 {% block title %}Üyeler — {{ institution_name }} — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'Üyeler',
+        trail: [
+            { label: 'Kurumlar', href: path('app_admin_institutions') },
+            { label: institution_short_ref, href: path('app_admin_institution_detail', { id: institution_id }) }
+        ]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_institutions') }}">Kurumlar</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_institution_detail', { id: institution_id }) }}">{{ institution_short_ref }}</a>
-        <span aria-hidden="true">/</span>
-        <span>Üyeler</span>
-    </nav>
-    <h1 class="panel-greeting">Üyeler — {{ institution_name }}</h1>
-
-    <form method="get" class="admin-filters" action="{{ path('app_admin_institution_members', { id: institution_id }) }}">
-        <label>Ara
-            <input type="search" name="q" value="{{ filters.q|default('') }}" maxlength="100" autocomplete="off">
-        </label>
-        <label>Rol
-            <select name="role">
-                <option value="">—</option>
-                {% for role in role_choices %}
-                    <option value="{{ role.value }}" {% if filters.role|default('') == role.value %}selected{% endif %}>{{ role.value }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        <label>Durum
-            <select name="status">
-                <option value="">—</option>
-                {% for s in ['pending','active','suspended','ended'] %}
-                    <option value="{{ s }}" {% if filters.status|default('') == s %}selected{% endif %}>{{ s }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        {% include 'admin/_filter_actions.html.twig' with { clear_href: path('app_admin_institution_members', { id: institution_id }), filters: filters } only %}
-    </form>
-
-    {% if result.items is empty %}
-        {% include 'components/empty_state.html.twig' with {
-            title: 'Üye yok',
-            body: 'Filtrelere uygun üyelik bulunamadı.'
-        } %}
-    {% else %}
-        <div class="admin-table-wrap">
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Ad</th>
-                        <th>E-posta</th>
-                        <th>Rol</th>
-                        <th>Durum</th>
-                        <th>Katılım</th>
-                        <th>Askı</th>
-                        <th>Bitiş</th>
-                        {% if can_manage %}<th>İşlemler</th>{% endif %}
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for row in result.items %}
-                        <tr>
-                            <td>{{ row.displayName() }}</td>
-                            <td>{{ row.email }}</td>
-                            <td>{% include 'components/status_chip.html.twig' with { label: row.role.value, variant: 'neutral' } %}</td>
-                            <td>{% include 'components/status_chip.html.twig' with { label: row.status.value, variant: 'accent' } %}</td>
-                            <td>{{ row.joinedAt ? row.joinedAt|utc_present : '—' }}</td>
-                            <td>{{ row.suspendedAt ? row.suspendedAt|utc_present : '—' }}</td>
-                            <td>{{ row.endedAt ? row.endedAt|utc_present : '—' }}</td>
-                            {% if can_manage %}
-                                <td class="admin-member-actions">
-                                    {% if row.canChangeRole %}
-                                        <details class="admin-inline-form">
-                                            <summary class="btn btn--ghost">Rol</summary>
-                                            <form method="post" action="{{ path('app_admin_membership_role', { institutionId: institution_id, membershipId: row.membershipId }) }}" class="admin-mutation-form">
-                                                <input type="hidden" name="admin_membership_role[_token]" value="{{ csrf_token('admin_membership_role_' ~ row.membershipId) }}">
-                                                <label>Rol
-                                                    <select name="admin_membership_role[role]" required>
-                                                        <option value="">—</option>
-                                                        {% for role in role_choices %}
-                                                            {% if role.value != 'owner' %}
-                                                                <option value="{{ role.value }}" {% if row.role.value == role.value %}selected{% endif %}>{{ role.value }}</option>
-                                                            {% endif %}
-                                                        {% endfor %}
-                                                    </select>
-                                                </label>
-                                                <label>Gerekçe
-                                                    <select name="admin_membership_role[reasonCode]" required>
-                                                        <option value="role_adjustment">Rol ayarı</option>
-                                                        <option value="policy_enforcement">Politika</option>
-                                                        <option value="operator_correction">Operatör</option>
-                                                    </select>
-                                                </label>
-                                                <label><input type="checkbox" name="admin_membership_role[confirm]" value="1" required> Onaylıyorum</label>
-                                                <button type="submit" class="btn btn--primary">Kaydet</button>
-                                            </form>
-                                        </details>
-                                    {% endif %}
-                                    {% if row.canSuspend or row.canReactivate or row.canEnd %}
-                                        <details class="admin-inline-form">
-                                            <summary class="btn btn--ghost">Durum</summary>
-                                            <form method="post" action="{{ path('app_admin_membership_status', { institutionId: institution_id, membershipId: row.membershipId }) }}" class="admin-mutation-form">
-                                                <input type="hidden" name="admin_membership_status[_token]" value="{{ csrf_token('admin_membership_status_' ~ row.membershipId) }}">
-                                                <label>İşlem
-                                                    <select name="admin_membership_status[action]" required>
-                                                        <option value="">—</option>
-                                                        {% if row.canSuspend %}<option value="suspend">Askıya al</option>{% endif %}
-                                                        {% if row.canReactivate %}<option value="reactivate">Yeniden etkinleştir</option>{% endif %}
-                                                        {% if row.canEnd %}<option value="end">Sonlandır</option>{% endif %}
-                                                    </select>
-                                                </label>
-                                                <label>Gerekçe
-                                                    <select name="admin_membership_status[reasonCode]" required>
-                                                        <option value="membership_lifecycle">Yaşam döngüsü</option>
-                                                        <option value="policy_enforcement">Politika</option>
-                                                        <option value="operator_correction">Operatör</option>
-                                                    </select>
-                                                </label>
-                                                <label><input type="checkbox" name="admin_membership_status[confirm]" value="1" required> Onaylıyorum</label>
-                                                <button type="submit" class="btn btn--primary">Kaydet</button>
-                                            </form>
-                                        </details>
-                                    {% endif %}
-                                </td>
-                            {% endif %}
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    {% endif %}
-
-    {% include 'components/admin_pagination.html.twig' with {
-        result: result,
-        route: 'app_admin_institution_members',
-        route_params: { id: institution_id },
-        query: {
-            q: filters.q|default(''),
-            role: filters.role|default(''),
-            status: filters.status|default('')
-        }
+    {% set role_labels = {
+        'owner': 'Kurum sahibi',
+        'manager': 'Yönetici',
+        'teacher': 'Öğretmen',
+        'staff': 'Personel',
+        'student': 'Öğrenci'
     } %}
+    {% set status_labels = {
+        'pending': 'Beklemede',
+        'active': 'Aktif',
+        'suspended': 'Askıda',
+        'ended': 'Sona erdi'
+    } %}
+    {% set role_options = [] %}
+    {% for role in role_choices %}
+        {% set role_options = role_options|merge([{ value: role.value, label: role_labels[role.value]|default(role.value) }]) %}
+    {% endfor %}
+    {% set status_options = [] %}
+    {% for code, label in status_labels %}
+        {% set status_options = status_options|merge([{ value: code, label: label }]) %}
+    {% endfor %}
+    {% set filter_query = { q: filters.q|default(''), role: filters.role|default(''), status: filters.status|default('') } %}
+    {% set filters_active = admin_filters_active(filter_query) %}
+    <div class="aui-page" data-testid="institution-members-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Üyeler',
+            description: institution_name ~ ' kurumunun üyelerini, rollerini ve durumlarını yönet.',
+            back_href: path('app_admin_institution_detail', { id: institution_id }),
+            back_label: 'Kuruma dön'
+        } only %}
+
+        {% include 'admin/_ui/filter_bar.html.twig' with {
+            action: path('app_admin_institution_members', { id: institution_id }),
+            aria_label: 'Üyeleri filtrele',
+            active: filters_active,
+            clear_href: path('app_admin_institution_members', { id: institution_id }),
+            fields: [
+                { kind: 'search', id: 'member-filter-q', name: 'q', label: 'Ara', value: filters.q|default(''), placeholder: 'Ad veya e-posta ile ara', maxlength: 100 },
+                { kind: 'select', id: 'member-filter-role', name: 'role', label: 'Rol', value: filters.role|default(''), blank_label: 'Hepsi', options: role_options },
+                { kind: 'select', id: 'member-filter-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Hepsi', options: status_options }
+            ]
+        } only %}
+
+        {% if result.items is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Üye yok',
+                body: filters_active ? 'Filtrelere uygun üyelik bulunamadı. Filtreleri temizleyip yeniden dene.' : 'Bu kurumda henüz üyelik bulunmuyor.',
+                count_label: '0 üye'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Üye listesi',
+                heading_id: 'member-list-heading',
+                count_label: result.totalCount ~ ' üye',
+                table_class: ' aui-table--wide'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Üye</th>
+                            <th scope="col">Rol</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Katılım</th>
+                            <th scope="col">Askı</th>
+                            <th scope="col">Bitiş</th>
+                            {% if can_manage %}<th scope="col">İşlemler</th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in result.items %}
+                            <tr>
+                                <td data-label="Üye">
+                                    {% include 'admin/_ui/person.html.twig' with {
+                                        initials: row.displayName()|slice(0, 2)|upper,
+                                        tone: 'teal',
+                                        name: row.displayName(),
+                                        lines: [row.email]
+                                    } only %}
+                                </td>
+                                <td data-label="Rol"><span class="aui-tag aui-tag--{{ row.role.value == 'student' ? 'student' : (row.role.value == 'teacher' ? 'teacher' : 'admin') }}">{{ role_labels[row.role.value]|default(row.role.value) }}</span></td>
+                                <td data-label="Durum">{% include 'admin/institutions/_status.html.twig' with { code: row.status.value } only %}</td>
+                                <td data-label="Katılım">{% if row.joinedAt %}{% include 'admin/institutions/_date.html.twig' with { at: row.joinedAt, stack: true } only %}{% else %}—{% endif %}</td>
+                                <td data-label="Askı">{% if row.suspendedAt %}{% include 'admin/institutions/_date.html.twig' with { at: row.suspendedAt, stack: true } only %}{% else %}—{% endif %}</td>
+                                <td data-label="Bitiş">{% if row.endedAt %}{% include 'admin/institutions/_date.html.twig' with { at: row.endedAt, stack: true } only %}{% else %}—{% endif %}</td>
+                                {% if can_manage %}
+                                    <td data-label="İşlemler">
+                                        <div class="aui-actions">
+                                            {% if row.canChangeRole %}
+                                                <details class="aui-action">
+                                                    <summary class="aui-btn aui-btn--secondary aui-btn--small">Rol<span class="sr-only"> — {{ row.displayName() }}</span></summary>
+                                                    <form method="post" action="{{ path('app_admin_membership_role', { institutionId: institution_id, membershipId: row.membershipId }) }}" class="aui-stack aui-action__form">
+                                                        <input type="hidden" name="admin_membership_role[_token]" value="{{ csrf_token('admin_membership_role_' ~ row.membershipId) }}">
+                                                        <div class="aui-field">
+                                                            <label class="aui-label" for="membership-role-{{ row.membershipId }}">Rol</label>
+                                                            <select class="aui-control" id="membership-role-{{ row.membershipId }}" name="admin_membership_role[role]" required>
+                                                                <option value="">Seçin</option>
+                                                                {% for role in role_choices %}
+                                                                    {% if role.value != 'owner' %}
+                                                                        <option value="{{ role.value }}" {% if row.role.value == role.value %}selected{% endif %}>{{ role_labels[role.value]|default(role.value) }}</option>
+                                                                    {% endif %}
+                                                                {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                        <div class="aui-field">
+                                                            <label class="aui-label" for="membership-role-reason-{{ row.membershipId }}">Gerekçe</label>
+                                                            <select class="aui-control" id="membership-role-reason-{{ row.membershipId }}" name="admin_membership_role[reasonCode]" required>
+                                                                <option value="role_adjustment">Rol ayarı</option>
+                                                                <option value="policy_enforcement">Politika</option>
+                                                                <option value="operator_correction">Operatör</option>
+                                                            </select>
+                                                        </div>
+                                                        <label class="aui-choice">
+                                                            <input class="aui-choice__input" type="checkbox" name="admin_membership_role[confirm]" value="1" required>
+                                                            <span class="aui-choice__body"><span class="aui-choice__title">Onaylıyorum</span></span>
+                                                        </label>
+                                                        <div class="aui-form-actions aui-form-actions--inline">
+                                                            <button type="submit" class="aui-btn aui-btn--primary">Kaydet</button>
+                                                        </div>
+                                                    </form>
+                                                </details>
+                                            {% endif %}
+                                            {% if row.canSuspend or row.canReactivate or row.canEnd %}
+                                                <details class="aui-action">
+                                                    <summary class="aui-btn aui-btn--secondary aui-btn--small">Durum<span class="sr-only"> — {{ row.displayName() }}</span></summary>
+                                                    <form method="post" action="{{ path('app_admin_membership_status', { institutionId: institution_id, membershipId: row.membershipId }) }}" class="aui-stack aui-action__form">
+                                                        <input type="hidden" name="admin_membership_status[_token]" value="{{ csrf_token('admin_membership_status_' ~ row.membershipId) }}">
+                                                        <div class="aui-field">
+                                                            <label class="aui-label" for="membership-status-{{ row.membershipId }}">İşlem</label>
+                                                            <select class="aui-control" id="membership-status-{{ row.membershipId }}" name="admin_membership_status[action]" required>
+                                                                <option value="">Seçin</option>
+                                                                {% if row.canSuspend %}<option value="suspend">Askıya al</option>{% endif %}
+                                                                {% if row.canReactivate %}<option value="reactivate">Yeniden etkinleştir</option>{% endif %}
+                                                                {% if row.canEnd %}<option value="end">Sonlandır</option>{% endif %}
+                                                            </select>
+                                                        </div>
+                                                        <div class="aui-field">
+                                                            <label class="aui-label" for="membership-status-reason-{{ row.membershipId }}">Gerekçe</label>
+                                                            <select class="aui-control" id="membership-status-reason-{{ row.membershipId }}" name="admin_membership_status[reasonCode]" required>
+                                                                <option value="membership_lifecycle">Yaşam döngüsü</option>
+                                                                <option value="policy_enforcement">Politika</option>
+                                                                <option value="operator_correction">Operatör</option>
+                                                            </select>
+                                                        </div>
+                                                        <label class="aui-choice">
+                                                            <input class="aui-choice__input" type="checkbox" name="admin_membership_status[confirm]" value="1" required>
+                                                            <span class="aui-choice__body"><span class="aui-choice__title">Onaylıyorum</span></span>
+                                                        </label>
+                                                        <div class="aui-form-actions aui-form-actions--inline">
+                                                            <button type="submit" class="aui-btn aui-btn--primary">Kaydet</button>
+                                                        </div>
+                                                    </form>
+                                                </details>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% include 'admin/_ui/pagination.html.twig' with {
+                        result: result,
+                        route: 'app_admin_institution_members',
+                        route_params: { id: institution_id },
+                        query: filter_query,
+                        noun: 'üye'
+                    } only %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
 {% endblock %}
