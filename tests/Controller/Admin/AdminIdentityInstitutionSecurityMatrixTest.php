@@ -139,7 +139,7 @@ final class AdminIdentityInstitutionSecurityMatrixTest extends WebTestCase
 
         $client->request('GET', '/yonetim/kullanicilar', ['page_size' => 1000]);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', '100/sayfa');
+        self::assertSelectorTextContains('.aui-pagination', '100/sayfa');
         self::assertSelectorNotExists('a[href*="page_size=1000"]');
 
         $client->request('GET', '/yonetim/kurumlar', ['page_size' => 1000]);

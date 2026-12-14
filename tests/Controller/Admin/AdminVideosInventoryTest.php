@@ -288,7 +288,7 @@ final class AdminVideosInventoryTest extends WebTestCase
         $client->loginUser($sa);
         $crawler = $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $card = $crawler->filter('a.admin-media-link[href="/yonetim/bolum/videolar"]');
+        $card = $crawler->filter('a.aui-media-link[href="/yonetim/bolum/videolar"]');
         self::assertCount(1, $card);
         self::assertStringContainsString('Çalışıyor', $card->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $card->text());

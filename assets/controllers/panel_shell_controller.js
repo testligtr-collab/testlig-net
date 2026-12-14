@@ -31,7 +31,13 @@ export default class extends Controller {
         const collapsed = this.element.classList.toggle(this.collapsedClass);
         if (this.hasToggleTarget) {
             this.toggleTarget.setAttribute('aria-pressed', collapsed ? 'true' : 'false');
-            this.toggleTarget.textContent = collapsed ? 'Kenar çubuğunu genişlet' : 'Kenar çubuğunu daralt';
+            const label = collapsed ? this.toggleTarget.dataset.labelExpand : this.toggleTarget.dataset.labelCollapse;
+            if (label) {
+                this.toggleTarget.setAttribute('aria-label', label);
+                this.toggleTarget.setAttribute('title', label);
+            } else {
+                this.toggleTarget.textContent = collapsed ? 'Kenar çubuğunu genişlet' : 'Kenar çubuğunu daralt';
+            }
         }
     }
 

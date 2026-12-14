@@ -23,12 +23,12 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('#admin-nav-shortcuts', 'Çalışıyor');
-        self::assertSelectorTextContains('.admin-in-progress', 'Yol haritası');
-        self::assertSelectorExists('.admin-in-progress a[href="/yonetim/yol-haritasi"]');
+        self::assertSelectorTextContains('.aui-roadmap-note', 'Yol haritası');
+        self::assertSelectorExists('.aui-roadmap-note a[href="/yonetim/yol-haritasi"]');
         self::assertSelectorExists('[data-testid="admin-pending-work"]');
         self::assertSelectorExists('[data-testid="admin-integrations"]');
         self::assertSelectorTextContains('[data-testid="admin-integrations"]', 'Mobil uygulama API');
-        $mediaLinks = $client->getCrawler()->filter('article.admin-directory-card--media a.admin-media-link');
+        $mediaLinks = $client->getCrawler()->filter('article.aui-section-card--media a.aui-media-link');
         self::assertCount(3, $mediaLinks);
         self::assertSame('/yonetim/bolum/dokumanlar', $mediaLinks->eq(0)->attr('href'));
         self::assertStringContainsString('PDF ve eğitim materyalleri.', $mediaLinks->eq(0)->text());
@@ -42,33 +42,33 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertStringContainsString('Dosyalar ve depolama alanı.', $mediaLinks->eq(2)->text());
         self::assertStringContainsString('Çalışıyor', $mediaLinks->eq(2)->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $mediaLinks->eq(2)->text());
-        self::assertSame(0, $client->getCrawler()->filter('article[aria-labelledby="nav-shortcut-learning"] a.admin-media-link')->count());
-        self::assertSame(0, $client->getCrawler()->filter('article.admin-directory-card--media a.admin-mini-link')->count());
-        $learningLinks = $client->getCrawler()->filter('article[aria-labelledby="nav-shortcut-learning"] a.admin-mini-link');
+        self::assertSame(0, $client->getCrawler()->filter('article[aria-labelledby="nav-shortcut-learning"] a.aui-media-link')->count());
+        self::assertSame(0, $client->getCrawler()->filter('article.aui-section-card--media a.aui-nav-link')->count());
+        $learningLinks = $client->getCrawler()->filter('article[aria-labelledby="nav-shortcut-learning"] a.aui-nav-link');
         self::assertGreaterThan(0, $learningLinks->count());
         self::assertSame($learningLinks->count(), $learningLinks->filter('svg')->count());
         self::assertContains('/yonetim/sorular', $learningLinks->extract(['href']));
         self::assertContains('/yonetim/bolum/odevler', $learningLinks->extract(['href']));
         self::assertNotContains('/yonetim/bolum/raporlar', $learningLinks->extract(['href']));
-        $homeworkLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/odevler"]');
+        $homeworkLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/odevler"]');
         self::assertCount(1, $homeworkLink);
         self::assertStringContainsString('Çalışıyor', $homeworkLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $homeworkLink->text());
-        $reportsLink = $client->getCrawler()->filter('article[aria-labelledby="nav-shortcut-system"] a.admin-mini-link[href="/yonetim/bolum/raporlar"]');
+        $reportsLink = $client->getCrawler()->filter('article[aria-labelledby="nav-shortcut-system"] a.aui-nav-link[href="/yonetim/bolum/raporlar"]');
         self::assertCount(1, $reportsLink);
         self::assertStringContainsString('Çalışıyor', $reportsLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $reportsLink->text());
-        $roleLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/rol-yetkileri"]');
+        $roleLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/rol-yetkileri"]');
         self::assertCount(1, $roleLink);
         self::assertStringContainsString('Rol ve izinler', $roleLink->text());
         self::assertStringContainsString('Moderatör hesabına platform yazma izni vermek.', $roleLink->text());
         self::assertStringContainsString('Çalışıyor', $roleLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $roleLink->text());
-        $usersLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/kullanicilar"]');
+        $usersLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/kullanicilar"]');
         self::assertCount(1, $usersLink);
         self::assertStringContainsString('Çalışıyor', $usersLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $usersLink->text());
-        $teacherLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/ogretmenler"]');
+        $teacherLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/ogretmenler"]');
         self::assertCount(1, $teacherLink);
         self::assertStringContainsString('Öğretmenler', $teacherLink->text());
         self::assertStringContainsString('Çalışıyor', $teacherLink->text());
@@ -140,7 +140,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $simLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/simulasyonlar"]');
+        $simLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/simulasyonlar"]');
         self::assertCount(1, $simLink);
         self::assertStringContainsString('Çalışıyor', $simLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $simLink->text());
@@ -154,7 +154,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $qnaLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/soru-cevap"]');
+        $qnaLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/soru-cevap"]');
         self::assertCount(1, $qnaLink);
         self::assertStringContainsString('Çalışıyor', $qnaLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $qnaLink->text());
@@ -167,7 +167,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $homeSectionsLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/ana-sayfa"]');
+        $homeSectionsLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/ana-sayfa"]');
         self::assertCount(1, $homeSectionsLink);
         self::assertStringContainsString('Çalışıyor', $homeSectionsLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $homeSectionsLink->text());
@@ -180,7 +180,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $menuFooterLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/menu-footer"]');
+        $menuFooterLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/menu-footer"]');
         self::assertCount(1, $menuFooterLink);
         self::assertStringContainsString('Çalışıyor', $menuFooterLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $menuFooterLink->text());
@@ -193,7 +193,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $pagesLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/sayfalar"]');
+        $pagesLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/sayfalar"]');
         self::assertCount(1, $pagesLink);
         self::assertStringContainsString('Çalışıyor', $pagesLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $pagesLink->text());
@@ -207,7 +207,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $seoLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/seo"]');
+        $seoLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/seo"]');
         self::assertCount(1, $seoLink);
         self::assertStringContainsString('Çalışıyor', $seoLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $seoLink->text());
@@ -220,7 +220,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $contactLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/iletisim"]');
+        $contactLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/iletisim"]');
         self::assertCount(1, $contactLink);
         self::assertStringContainsString('Çalışıyor', $contactLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $contactLink->text());
@@ -233,7 +233,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $supportLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/destek"]');
+        $supportLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/destek"]');
         self::assertCount(1, $supportLink);
         self::assertStringContainsString('Destek talepleri', $supportLink->text());
         self::assertStringContainsString('Çalışıyor', $supportLink->text());
@@ -247,7 +247,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $notificationsLink = $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/bolum/bildirimler"]');
+        $notificationsLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/bildirimler"]');
         self::assertCount(1, $notificationsLink);
         self::assertStringContainsString('Çalışıyor', $notificationsLink->text());
         self::assertStringNotContainsString('Geliştirme aşamasında', $notificationsLink->text());
@@ -286,12 +286,12 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorExists('a[href="/yonetim/haberler"]');
         self::assertSelectorExists('a[href="/yonetim/blog"]');
         self::assertSelectorExists('a[href="/yonetim/kullanicilar"]');
-        self::assertGreaterThan(0, $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/haberler"]')->count());
-        self::assertGreaterThan(0, $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/blog"]')->count());
-        self::assertSame(0, $client->getCrawler()->filter('a.admin-mini-link[href^="/yonetim/bolum/"]')->count());
-        self::assertSame(0, $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/odemeler"]')->count());
-        self::assertStringContainsString('Çalışıyor', $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/kullanicilar"]')->text());
-        self::assertStringContainsString('Çalışıyor', $client->getCrawler()->filter('a.admin-mini-link[href="/yonetim/ogretmenler"]')->text());
+        self::assertGreaterThan(0, $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/haberler"]')->count());
+        self::assertGreaterThan(0, $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/blog"]')->count());
+        self::assertSame(0, $client->getCrawler()->filter('a.aui-nav-link[href^="/yonetim/bolum/"]')->count());
+        self::assertSame(0, $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/odemeler"]')->count());
+        self::assertStringContainsString('Çalışıyor', $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/kullanicilar"]')->text());
+        self::assertStringContainsString('Çalışıyor', $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/ogretmenler"]')->text());
         self::assertSelectorNotExists('a[href="/yonetim/bolum/subeler"]');
         self::assertSelectorNotExists('a[href="/yonetim/subeler"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/dokumanlar"]');
@@ -308,7 +308,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorNotExists('a[href="/yonetim/bolum/bildirimler"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/raporlar"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/odevler"]');
-        self::assertSelectorNotExists('article.admin-directory-card--media');
+        self::assertSelectorNotExists('article.aui-section-card--media');
         self::assertSelectorNotExists('a[href="/yonetim/odemeler"]');
         self::assertSelectorNotExists('a[href="/yonetim/rol-yetkileri"]');
         $client->request('GET', '/yonetim/bolum/odevler');

@@ -3,13 +3,11 @@
 {% block title %}Öğretmen detayı — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_teachers') }}">Öğretmenler</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ teacher.shortRef }}</span>
-    </nav>
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: teacher.shortRef,
+        trail: [{ label: 'Öğretmenler', href: path('app_admin_teachers') }]
+    } only %}
 {% endblock %}
 
 {% block panel_content %}
@@ -41,115 +39,91 @@
         '7': 'Tem', '8': 'Ağu', '9': 'Eyl', '10': 'Eki', '11': 'Kas', '12': 'Ara'
     } %}
     {% set created_month = teacher.createdAt|utc_present('n') %}
-    <div class="admin-user-detail-page admin-teacher-dir-page">
-        <header class="admin-user-detail-head">
-            <div>
-                <h1 class="panel-greeting">Öğretmen detayı</h1>
-                <p>Hesap, kayıtlı mesleki profil ve mevcut kurum bağlantıları. Profil onayı, üyelik ve sınıf ataması bu adreste yapılmaz.</p>
-            </div>
-            <div class="admin-user-detail-head__actions">
-                <a class="admin-user-detail-link" href="{{ path('app_admin_teachers') }}">
-                    <span aria-hidden="true">←</span>
-                    Listeye dön
-                </a>
-                {% if user_href %}
-                    <a class="admin-user-detail-link" href="{{ user_href }}">Kullanıcı detayı</a>
-                {% endif %}
-                {% if audit_href %}
-                    <a class="admin-user-detail-link" href="{{ audit_href }}">
-                        {% include 'components/admin_icon.html.twig' with { icon: 'clock' } only %}
-                        İşlem geçmişi
-                    </a>
-                {% endif %}
-            </div>
-        </header>
+    {% set header_actions = [] %}
+    {% if user_href %}{% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Kullanıcı detayı', href: user_href }]) %}{% endif %}
+    {% if audit_href %}{% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }]) %}{% endif %}
+    <div class="aui-page" data-testid="teacher-dir-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Öğretmen detayı',
+            description: 'Öğretmenin hesabını, kayıtlı mesleki profilini ve kurum bağlantılarını görürsün.',
+            back_href: path('app_admin_teachers'),
+            back_label: 'Listeye dön',
+            actions: header_actions
+        } only %}
 
-        <section class="admin-user-detail-profile" aria-label="Hesap özeti">
-            <div class="admin-user-detail-identity">
-                <span class="admin-user-avatar admin-user-avatar--{{ teacher.avatarTone() }}" aria-hidden="true">{{ teacher.initials() }}</span>
-                <div class="admin-user-detail-identity__copy">
-                    <h2 class="admin-user-detail-name">{{ teacher.displayName() }}</h2>
-                    <p class="admin-user-detail-email">{{ teacher.email }}</p>
-                    <p class="admin-user-detail-ref">Ref {{ teacher.shortRef }}</p>
-                    <div class="admin-user-detail-pills">
-                        {% if teacher.status.value == 'suspended' %}
-                            {% include 'admin/_status.html.twig' with { code: teacher.status.value, variant: 'danger' } only %}
-                        {% else %}
-                            {% include 'admin/_status.html.twig' with { code: teacher.status.value } only %}
-                        {% endif %}
-                        <span class="admin-user-verify admin-user-verify--{{ teacher.emailVerified ? 'yes' : 'no' }}">
-                            {{ teacher.emailVerified ? 'Doğrulandı' : 'Doğrulanmadı' }}
-                        </span>
-                        {% for role in teacher.globalRoles %}
-                            <span class="admin-user-role admin-user-role--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
-                        {% endfor %}
-                    </div>
+        <section class="aui-card aui-lead-card" aria-label="Hesap özeti">
+            <span class="aui-avatar aui-avatar--lg aui-avatar--{{ teacher.avatarTone() }}" aria-hidden="true">{{ teacher.initials() }}</span>
+            <div class="aui-lead-card__text">
+                <h2 class="aui-lead-card__name" data-testid="user-detail-name">{{ teacher.displayName() }}</h2>
+                <p class="aui-lead-card__meta" data-testid="user-detail-email">{{ teacher.email }}</p>
+                <p class="aui-lead-card__meta">Ref {{ teacher.shortRef }}</p>
+                <div class="aui-tags">
+                    {% include 'admin/_ui/status_chip.html.twig' with { code: teacher.status.value, variant: teacher.status.value == 'suspended' ? 'danger' : null } only %}
+                    <span class="aui-tag">{{ teacher.emailVerified ? 'Doğrulandı' : 'Doğrulanmadı' }}</span>
+                    {% for role in teacher.globalRoles %}
+                        <span class="aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
+                    {% endfor %}
                 </div>
             </div>
-            <dl class="admin-user-detail-meta">
-                <div>
-                    <dt>Kayıt</dt>
-                    <dd>{{ teacher.createdAt|utc_present('j') }} {{ month_labels[created_month]|default(created_month) }} {{ teacher.createdAt|utc_present('Y') }}</dd>
-                </div>
-                <div>
-                    <dt>E-posta doğrulama</dt>
-                    <dd>{{ teacher.emailVerified ? 'Doğrulandı' : 'Doğrulanmadı' }}</dd>
-                </div>
-            </dl>
+            {% include 'admin/_ui/kv_grid.html.twig' with {
+                items: [
+                    { label: 'Kayıt', value: teacher.createdAt|utc_present('j') ~ ' ' ~ month_labels[created_month]|default(created_month) ~ ' ' ~ teacher.createdAt|utc_present('Y') },
+                    { label: 'E-posta doğrulama', value: teacher.emailVerified ? 'Doğrulandı' : 'Doğrulanmadı' }
+                ]
+            } only %}
         </section>
 
-        <section class="admin-user-detail-card" aria-labelledby="teacher-profile-heading">
-            <h2 id="teacher-profile-heading">Mesleki profil</h2>
-            <p class="admin-teacher-dir-note">Kayıtlı branş, sınıf ve okul öğretmenin kendi profilinden gelir. Kayıt yokluğu onay durumu değildir.</p>
-            <dl class="admin-user-detail-meta">
-                <div>
-                    <dt>Branş</dt>
-                    <dd>{{ teacher.subjectLabel }}</dd>
-                </div>
-                <div>
-                    <dt>Sınıf seviyeleri</dt>
-                    <dd>{{ teacher.gradeLabel }}</dd>
-                </div>
-                <div>
-                    <dt>Okul</dt>
-                    <dd>{{ teacher.schoolLabel }}</dd>
-                </div>
-            </dl>
-        </section>
+        {% embed 'admin/_ui/form_section.html.twig' with {
+            title: 'Mesleki profil',
+            heading_id: 'teacher-profile-heading',
+            description: 'Branş, sınıf ve okul öğretmenin kendi profilinden gelir; kayıt yoksa "Belirtilmemiş" yazar.'
+        } %}
+            {% block content %}
+                {% include 'admin/_ui/kv_grid.html.twig' with {
+                    items: [
+                        { label: 'Branş', value: teacher.subjectLabel },
+                        { label: 'Sınıf seviyeleri', value: teacher.gradeLabel },
+                        { label: 'Okul', value: teacher.schoolLabel }
+                    ]
+                } only %}
+            {% endblock %}
+        {% endembed %}
 
         {% if teacher.membershipsVisible %}
-            <section class="admin-user-detail-card" aria-labelledby="teacher-membership-heading">
-                <h2 id="teacher-membership-heading">Kurum üyelikleri</h2>
-                {% if teacher.memberships is empty %}
-                    <p>Kurum üyeliği yok.</p>
-                {% else %}
-                    <ul class="admin-teacher-dir-relations">
-                        {% for membership in teacher.memberships %}
-                            <li>
-                                <strong>{{ membership.institution }}</strong>
-                                <span>{{ membership.role }}</span>
-                                <span>{{ membership.status }}</span>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
-            </section>
-            <section class="admin-user-detail-card" aria-labelledby="teacher-assignment-heading">
-                <h2 id="teacher-assignment-heading">Aktif sınıf atamaları</h2>
-                {% if teacher.assignments is empty %}
-                    <p>Aktif sınıf ataması yok.</p>
-                {% else %}
-                    <ul class="admin-teacher-dir-relations">
-                        {% for assignment in teacher.assignments %}
-                            <li>
-                                <strong>{{ assignment.classroom }}</strong>
-                                <span>{{ assignment.institution }}</span>
-                                <span>{{ assignment.role }}</span>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
-            </section>
+            {% embed 'admin/_ui/form_section.html.twig' with { title: 'Kurum üyelikleri', heading_id: 'teacher-membership-heading' } %}
+                {% block content %}
+                    {% if teacher.memberships is empty %}
+                        <p class="aui-text-muted">Kurum üyeliği yok.</p>
+                    {% else %}
+                        <ul class="aui-relations">
+                            {% for membership in teacher.memberships %}
+                                <li>
+                                    <strong>{{ membership.institution }}</strong>
+                                    <span>{{ membership.role }}</span>
+                                    <span>{{ membership.status }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+            {% embed 'admin/_ui/form_section.html.twig' with { title: 'Aktif sınıf atamaları', heading_id: 'teacher-assignment-heading' } %}
+                {% block content %}
+                    {% if teacher.assignments is empty %}
+                        <p class="aui-text-muted">Aktif sınıf ataması yok.</p>
+                    {% else %}
+                        <ul class="aui-relations">
+                            {% for assignment in teacher.assignments %}
+                                <li>
+                                    <strong>{{ assignment.classroom }}</strong>
+                                    <span>{{ assignment.institution }}</span>
+                                    <span>{{ assignment.role }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
         {% endif %}
     </div>
 {% endblock %}

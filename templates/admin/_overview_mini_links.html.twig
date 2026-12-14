@@ -96,18 +96,18 @@
     audit: 'Denetim kayıtlarını görmek.',
     operations: 'Yedekleme ve operasyon durumunu görmek.'
 } %}
-<div class="admin-link-panel">
+<div class="aui-link-panel">
     {% for item in items %}
-        <a class="admin-mini-link" href="{{ item.href }}">
-            <span class="admin-mini-link__icon">{% include 'components/admin_icon.html.twig' with { icon: icons[item.id]|default('default') } only %}</span>
-            <span class="admin-mini-link__copy">
-                <span class="admin-mini-link__line">
-                    <span class="admin-mini-link__title">{{ item.label }}</span>
-                    <span class="admin-mini-link__stage">{{ item.stage == 'planned' ? 'Geliştirme aşamasında' : 'Çalışıyor' }}</span>
+        <a class="aui-nav-link" href="{{ item.href }}">
+            <span class="aui-nav-link__icon">{% include 'components/admin_icon.html.twig' with { icon: icons[item.id]|default('default') } only %}</span>
+            <span class="aui-nav-link__copy">
+                <span class="aui-nav-link__line">
+                    <span class="aui-nav-link__title">{{ item.label }}</span>
+                    <span class="aui-nav-link__stage">{{ item.stage == 'planned' ? 'Geliştirme aşamasında' : 'Çalışıyor' }}</span>
                 </span>
-                <span class="admin-mini-link__blurb">{{ blurbs[item.id]|default('') }}</span>
+                <span class="aui-nav-link__blurb">{{ blurbs[item.id]|default('') }}</span>
             </span>
-            <span class="admin-mini-link__arrow" aria-hidden="true">›</span>
+            <span class="aui-nav-link__arrow" aria-hidden="true">›</span>
         </a>
     {% endfor %}
 </div>
