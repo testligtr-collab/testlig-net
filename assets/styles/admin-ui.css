@@ -2596,7 +2596,939 @@ a.aui-table__title:hover {
     }
 }
 
-/* 
+/* ============================================================
+   Eğitim içeriği 2/2: soru bankası, testler, ödev, simülasyon
+   ============================================================ */
+
+.aui-nowrap {
+    white-space: nowrap;
+}
+
+.aui-page.aui-narrow {
+    max-width: 780px;
+}
+
+.aui-subtitle {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--aui-text);
+}
+
+.aui-prose-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--aui-text);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.aui-form-section__head--split {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.aui-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.aui-fieldset > legend {
+    padding: 0;
+    margin-bottom: 8px;
+}
+
+.aui-choice-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.aui-choice__state {
+    display: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--aui-primary-hover);
+}
+
+.aui-choice--state:has(.aui-choice__input:checked) .aui-choice__state {
+    display: inline;
+}
+
+/* ---------- Soru bankası listesi ---------- */
+
+.aui-qb__identity,
+.aui-test__identity {
+    min-width: 260px;
+}
+
+.aui-qb__name,
+.aui-test__name {
+    overflow-wrap: anywhere;
+}
+
+.aui-qb__usage {
+    min-width: 190px;
+    overflow-wrap: anywhere;
+}
+
+.aui-qb__action,
+.aui-test__action {
+    white-space: nowrap;
+}
+
+.aui-usage__empty {
+    margin: 0;
+    font-size: 13px;
+    color: var(--aui-text-muted);
+}
+
+.aui-usage > summary {
+    display: list-item;
+    min-height: var(--aui-control-height-small);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--aui-soft-text);
+}
+
+.aui-usage__list {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.aui-usage__list li + li {
+    margin-top: 4px;
+}
+
+.aui-test-table .aui-test__subject {
+    min-width: 120px;
+}
+
+/* ---------- Soru belgesi (detay ve önizleme) ---------- */
+
+.aui-qprev__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+}
+
+.aui-qdoc {
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--aui-text);
+    overflow-wrap: anywhere;
+}
+
+.aui-qdoc p {
+    margin: 0 0 8px;
+}
+
+.aui-qdoc img {
+    max-width: 100%;
+    height: auto;
+}
+
+.aui-qprev__sub {
+    margin: 6px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--aui-text);
+}
+
+.aui-qchoices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aui-qchoices > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-surface-subtle);
+}
+
+.aui-qchoices__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.aui-qchoices__answer {
+    flex: 0 0 auto;
+}
+
+.aui-qletter {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--aui-soft);
+    color: var(--aui-soft-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ---------- Görsel alanı ---------- */
+
+.aui-qimg {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-qimg__frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: min(250px, 100%);
+    aspect-ratio: 1;
+    padding: 8px;
+    border: 1px dashed var(--aui-line-strong);
+    border-radius: 12px;
+    background: var(--aui-surface-subtle);
+    overflow: hidden;
+}
+
+.aui-qimg__frame img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.aui-qimg__frame p {
+    margin: 0;
+    font-size: 13px;
+    text-align: center;
+    color: var(--aui-text-muted);
+}
+
+.aui-qimg__file {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-width: 0;
+}
+
+.aui-qimg__pick {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 120px;
+    min-height: var(--aui-control-height);
+    padding: 0 16px;
+    border: 1px solid var(--aui-primary);
+    border-radius: var(--aui-radius-control);
+    background: var(--aui-card);
+    color: var(--aui-primary-hover);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.aui-qimg__pick input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    min-height: var(--aui-control-height);
+    opacity: 0;
+    cursor: pointer;
+}
+
+.aui-qimg__pick:focus-within {
+    outline: 2px solid var(--aui-focus);
+    outline-offset: 2px;
+}
+
+.aui-qimg__name {
+    flex: 1 1 120px;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--aui-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.aui-qimg[data-image-state="error"] .aui-qimg__pick {
+    border-color: var(--aui-danger);
+    color: var(--aui-danger-text);
+}
+
+.aui-qimg[data-image-state="selected"] .aui-qimg__name,
+.aui-qimg[data-image-state="kept"] .aui-qimg__name {
+    color: var(--aui-text);
+    font-weight: 600;
+}
+
+.aui-qimg__caption {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--aui-text-muted);
+}
+
+.aui-qimg__keep {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--aui-control-height);
+    font-size: 13px;
+}
+
+/* ---------- Soru düzenleyici ---------- */
+
+.aui-qe-stem,
+.aui-qe-solution,
+.aui-qe-options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.aui-qe-field,
+.aui-qe-option {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 250px);
+    gap: 12px 16px;
+    align-items: start;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-qe-option {
+    padding: 14px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-surface-subtle);
+}
+
+.aui-qe-field > .q-toolbar,
+.aui-qe-field > .q-science,
+.aui-qe-option > .q-toolbar,
+.aui-qe-option > .q-science,
+.aui-qe-option > .aui-qe-option__head {
+    grid-column: 1 / -1;
+}
+
+.aui-qe-option__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.aui-qe-option__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.aui-qe-correct {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--aui-control-height);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.aui-qe-correct input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.aui-qe-field > .q-surface {
+    min-height: 15.625rem;
+}
+
+.aui-qe-field :is(select, input[type="file"]),
+.aui-qe-option :is(select, input[type="file"]) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-page .q-field {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-page .q-toolbar,
+.aui-page .q-science-tabs,
+.aui-page .q-science-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-page .q-science {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-page .q-science-panel[hidden] {
+    display: none;
+}
+
+.aui-page .q-science-tabs {
+    align-items: stretch;
+}
+
+.aui-page .q-science-panel {
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--aui-surface-subtle);
+}
+
+.aui-page .q-toolbar button,
+.aui-page .q-science button {
+    min-height: var(--aui-control-height);
+    padding: 2px 10px;
+    border: 1px solid var(--aui-line-strong);
+    border-radius: 8px;
+    background: var(--aui-card);
+    color: var(--aui-text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.aui-page .q-science-tabs button {
+    border-color: transparent;
+    background: transparent;
+    color: var(--aui-text-muted);
+    font-weight: 700;
+}
+
+.aui-page .q-science-tabs button[aria-selected="true"] {
+    border-color: var(--aui-primary-hover);
+    background: var(--aui-primary);
+    color: #fff;
+}
+
+.aui-page .q-science button:focus-visible,
+.aui-page .q-toolbar button:focus-visible {
+    outline: 3px solid var(--aui-focus);
+    outline-offset: 2px;
+}
+
+.aui-page .q-surface {
+    box-sizing: border-box;
+    min-height: 76px;
+    padding: 12px;
+    border: 1px solid var(--aui-line-strong);
+    border-radius: 10px;
+    background: var(--aui-card);
+    overflow-wrap: break-word;
+}
+
+.aui-page .q-surface:focus {
+    outline: 3px solid var(--aui-focus);
+    outline-offset: 2px;
+}
+
+.aui-page .q-fallback,
+.aui-page .q-fallback-label {
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    max-width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.aui-page .q-chip,
+.aui-page .q-math,
+.aui-page .q-frac,
+.aui-page .q-sqrt,
+.aui-page .q-script,
+.aui-page .q-over {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.aui-page .q-chip {
+    display: inline-block;
+    margin: 0 2px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--aui-soft);
+    white-space: nowrap;
+}
+
+.aui-page .q-frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.aui-page .q-num {
+    border-bottom: 1px solid currentColor;
+}
+
+.aui-page .q-sqrt,
+.aui-page .q-over {
+    white-space: nowrap;
+}
+
+.aui-page .q-over {
+    border-top: 1px solid currentColor;
+}
+
+.aui-page .q-math {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.aui-page .q-math:focus-visible {
+    outline: 2px solid var(--aui-focus);
+    outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+    .aui-page .q-toolbar button,
+    .aui-page .q-science-panel button {
+        min-height: 32px;
+    }
+}
+
+@media (max-width: 1023px) {
+    .aui-qe-field,
+    .aui-qe-option {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aui-qe-field > .q-surface {
+        min-height: 160px;
+    }
+}
+
+/* ---------- Test düzenleyici ---------- */
+
+.aui-te-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    min-width: 0;
+}
+
+.aui-te-main,
+.aui-te-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.aui-te-items,
+.aui-te-picks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aui-te-item,
+.aui-te-pick {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-surface-subtle);
+}
+
+.aui-te-item__stem {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.aui-te-item__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.aui-te-item__controls .aui-field {
+    flex: 0 1 120px;
+}
+
+.aui-te-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+}
+
+.aui-te-filters__actions {
+    display: flex;
+    align-items: flex-end;
+}
+
+@media (min-width: 1024px) {
+    .aui-te-layout {
+        grid-template-columns: minmax(0, 1fr) 320px;
+    }
+
+    .aui-te-main {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .aui-te-side {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .aui-te-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Test detayı ---------- */
+
+.aui-test-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aui-test-questions__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+.aui-test-questions__index {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--aui-soft);
+    color: var(--aui-soft-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.aui-test-questions__stem {
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.aui-placements {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aui-placements__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+    background: var(--aui-surface-subtle);
+}
+
+.aui-placements__text {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.aui-placements__text p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.aui-placements__path {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ---------- Test önizleme ve sonuç detayı ---------- */
+
+.aui-tp__metrics {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    background: var(--aui-line);
+}
+
+.aui-tp__metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 16px;
+    background: var(--aui-card);
+}
+
+.aui-tp__metric span {
+    font-size: 12px;
+    color: var(--aui-text-muted);
+}
+
+.aui-tp__metric strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.aui-tp__questions,
+.aui-result__questions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aui-tp__question,
+.aui-result__question {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px;
+}
+
+.aui-tp__question-head,
+.aui-result__question-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.aui-tp__question-head h3,
+.aui-result__question-head h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.aui-tp__question-head p,
+.aui-result__question-head p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--aui-text-muted);
+}
+
+.aui-tp__choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aui-tp__option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--aui-line);
+    border-radius: 12px;
+}
+
+.aui-tp__letter {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: var(--aui-soft);
+    color: var(--aui-soft-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.aui-tp__option-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.aui-tp .q-math,
+.aui-tp .q-frac,
+.aui-tp .q-sqrt,
+.aui-tp .q-script,
+.aui-tp .q-over,
+.aui-result .q-frac,
+.aui-result .q-sqrt,
+.aui-result .q-script,
+.aui-result .q-over {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.aui-result .q-math {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.aui-result .q-math:focus-visible {
+    outline: 2px solid var(--aui-focus);
+    outline-offset: 2px;
+}
+
+.aui-result__answers {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--aui-surface-subtle);
+    font-size: 14px;
+}
+
+.aui-result__answers p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.aui-result__tag {
+    font-weight: 700;
+}
+
+.aui-result__outcome {
+    font-weight: 600;
+    color: var(--aui-text-muted);
+}
+
+.aui-result__solution {
+    padding-top: 10px;
+    border-top: 1px solid var(--aui-line);
+}
+
+.aui-result__solution h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.aui-result__name {
+    overflow-wrap: anywhere;
+}
+
+.aui-result-table td:first-child {
+    min-width: 180px;
+}
+
+/* ---------- Ödev ve simülasyon tabloları ---------- */
+
+.aui-hw__title {
+    overflow-wrap: anywhere;
+}
+
+.aui-hw-table td:first-child,
+.aui-sim-table td:first-child {
+    min-width: 220px;
+}
+
+.aui-sim__open {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--aui-control-height);
+    color: var(--aui-primary-hover);
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.aui-sim__form .aui-control,
+.aui-sim__form select {
+    max-width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .aui-tp__metrics {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
 /* E+F Medya listeleri (Görev 49 Faz 2) */
 .aui-docs__open,
 .aui-videos__open {
