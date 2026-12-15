@@ -3611,3 +3611,215 @@ a.aui-table__title:hover {
     display: inline;
 }
 
+/* ---------- G+H ops/commerce: taşma ve liste sıkıştırma (Faz 2 CI) ---------- */
+
+.aui-page.admin-audit-list .admin-audit__action,
+.aui-page.admin-audit-list .admin-audit__actor,
+.aui-page.admin-audit-list .admin-audit__meta {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-page.admin-audit-list .admin-audit__meta {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+}
+
+.aui-page.admin-audit-list .admin-meta-list code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.aui-page .admin-payment__reference {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.aui-page .admin-payment__provider,
+.aui-page .admin-webhook-detail__provider,
+.aui-page .admin-webhook-detail__event-type,
+.aui-page .admin-reconciliation-detail__provider {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-page.admin-payment-detail,
+.aui-page.admin-webhook-detail,
+.aui-page.admin-reconciliation-detail {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.aui-page.admin-payment-detail .aui-split__main,
+.aui-page.admin-webhook-detail .aui-split__main,
+.aui-page.admin-reconciliation-detail .aui-split__main,
+.aui-page.admin-payment-detail .aui-form-section,
+.aui-page.admin-webhook-detail .aui-form-section,
+.aui-page.admin-reconciliation-detail .aui-form-section {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-page.admin-payment-detail .aui-form-section__body,
+.aui-page.admin-webhook-detail .aui-form-section__body,
+.aui-page.admin-reconciliation-detail .aui-form-section__body {
+    min-width: 0;
+    overflow-x: clip;
+}
+
+.aui-page.admin-webhook-page .admin-webhook-tabs {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.aui-page.admin-webhook-page .admin-webhook-tabs .aui-tabs {
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.aui-page.admin-webhook-page .admin-webhook-tabs .aui-tabs__link {
+    flex: 0 1 auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.aui-page.admin-webhook-page .admin-webhook__event-type {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+}
+
+.aui-page .admin-reconciliation__environment--sandbox {
+    color: #9a4d00;
+}
+
+.aui-page .admin-reconciliation__environment--production {
+    color: #146c43;
+}
+
+@media (min-width: 1024px) {
+    .aui-page.admin-audit-list .admin-audit-table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .aui-page.admin-audit-list .admin-audit-table th:nth-child(1) {
+        width: 16%;
+    }
+
+    .aui-page.admin-audit-list .admin-audit-table th:nth-child(2) {
+        width: 28%;
+    }
+
+    .aui-page.admin-audit-list .admin-audit-table th:nth-child(3) {
+        width: 12%;
+    }
+
+    .aui-page.admin-audit-list .admin-audit-table th:nth-child(4) {
+        width: 14%;
+    }
+
+    .aui-page.admin-audit-list .admin-audit-table th:nth-child(5),
+    .aui-page.admin-audit-list .admin-audit-table .admin-audit__meta-cell {
+        width: 30%;
+        min-width: 0;
+    }
+
+    .aui-page.admin-payment-page .admin-payment-table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .aui-page.admin-payment-page .admin-payment-table th:nth-child(1) {
+        width: 18%;
+        min-width: 0;
+    }
+
+    .aui-page.admin-payment-page .admin-payment-table th:nth-child(2) {
+        width: 16%;
+    }
+
+    .aui-page.admin-payment-page .admin-payment-table th:nth-child(3) {
+        width: 18%;
+    }
+
+    .aui-page.admin-payment-page .admin-payment-table th:nth-child(4) {
+        width: 12%;
+    }
+
+    .aui-page.admin-payment-page .admin-payment-table th:nth-child(5),
+    .aui-page.admin-payment-page .admin-payment-table .admin-payment__reference-cell {
+        width: 24%;
+        min-width: 0;
+    }
+
+    .aui-page.admin-payment-page .admin-payment-table th:nth-child(6) {
+        width: 12%;
+    }
+
+    .aui-page.admin-webhook-page .admin-webhook-table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .aui-page.admin-webhook-page .admin-webhook-table th:nth-child(1) {
+        width: 18%;
+        min-width: 0;
+    }
+
+    .aui-page.admin-webhook-page .admin-webhook-table th:nth-child(2) {
+        width: 20%;
+    }
+
+    .aui-page.admin-webhook-page .admin-webhook-table th:nth-child(3) {
+        width: 18%;
+    }
+
+    .aui-page.admin-webhook-page .admin-webhook-table th:nth-child(4),
+    .aui-page.admin-webhook-page .admin-webhook-table .admin-webhook__event-type {
+        width: 18%;
+        min-width: 0;
+    }
+
+    .aui-page.admin-webhook-page .admin-webhook-table th:nth-child(5) {
+        width: 10%;
+    }
+
+    .aui-page.admin-webhook-page .admin-webhook-table th:nth-child(6) {
+        width: 12%;
+    }
+}
+
+@media (max-width: 1023px) {
+    .aui-page.admin-audit-list .admin-audit-table.aui-table--wide,
+    .aui-page.admin-payment-page .admin-payment-table.aui-table--wide,
+    .aui-page.admin-webhook-page .admin-webhook-table.aui-table--wide {
+        width: 100%;
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    .aui-page.admin-audit-list .admin-audit-table td,
+    .aui-page.admin-payment-page .admin-payment-table td,
+    .aui-page.admin-webhook-page .admin-webhook-table td {
+        min-width: 0;
+    }
+
+    .aui-page.admin-payment-page .admin-payment-filters {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+

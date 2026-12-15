@@ -45,7 +45,7 @@
                                 <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, label: status.label, variant: status.variant } only %}</td>
                                 <td>
                                     <span class="aui-table__title">{{ row.providerCode }}</span>
-                                    <span class="aui-table__sub">{{ environment_label }}</span>
+                                    <span class="aui-table__sub admin-reconciliation__environment admin-reconciliation__environment--{{ row.environment.value }}">{{ environment_label }}</span>
                                 </td>
                                 <td>{{ row.checkedCount }}</td>
                                 <td>{{ row.discrepancyCount }}</td>

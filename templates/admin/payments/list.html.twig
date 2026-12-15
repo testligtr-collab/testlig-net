@@ -18,7 +18,7 @@
     } %}
     {% set filtering = admin_filters_active(content_filters) %}
     {% set recon_value = filters.needs_reconciliation is same as(true) ? '1' : (filters.needs_reconciliation is same as(false) ? '0' : '') %}
-    <div class="aui-page">
+    <div class="aui-page admin-payment-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             title: 'Ödemeler',
             description: 'Ödeme denemelerini durum ve tutarlarıyla buradan görürsün.'
@@ -54,7 +54,7 @@
                 title: 'Ödeme listesi',
                 heading_id: 'payment-list-heading',
                 count_label: result.totalCount ~ ' ödeme',
-                table_class: ' aui-table--wide'
+                table_class: ' aui-table--wide admin-payment-table'
             } %}
                 {% block table %}
                     <thead>
@@ -81,7 +81,7 @@
                                     <span class="aui-table__sub admin-payment__environment admin-payment__environment--{{ row.environment.value }}">{{ environment_label }}</span>
                                 </td>
                                 <td class="aui-table__strong admin-payment__amount">{{ row.amountMinor|money_try(row.currency) }}</td>
-                                <td><code class="admin-payment__reference">{{ row.orderPublicReference }}</code></td>
+                                <td class="admin-payment__reference-cell"><code class="admin-payment__reference">{{ row.orderPublicReference }}</code></td>
                                 <td class="aui-table__end">
                                     <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_payment_detail', { attemptId: row.attemptId }) }}">Ayrıntı</a>
                                 </td>
