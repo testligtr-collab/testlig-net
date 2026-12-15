@@ -3,138 +3,146 @@
 {% block title %}İletişim ve Destek — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <span>İletişim ve Destek</span>
-    </nav>
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'İletişim ve Destek' } only %}
 {% endblock %}
 
 {% block panel_content %}
-    <div class="admin-contact-page">
-        {% include 'admin/_page_header.html.twig' with {
-            title: 'İletişim ve Destek',
-            crumb_label: 'İletişim ve Destek',
-            show_breadcrumb: false,
-            description: 'Ziyaretçilere gösterilecek herkese açık destek kanalını tek kayıt işlemiyle yönetin. Kayıt yokken iletişim sayfası güvenli boş durumu gösterir.',
-            secondary_actions: [{ href: path('app_contact'), label: 'İletişim sayfasını aç', class: 'btn btn--ghost' }]
+{% set help_options = [{ value: '', label: 'Yardım bağlantısı yok' }] %}
+{% for page in published_pages %}
+    {% set page_id = page.id.toRfc4122 %}
+    {% set help_options = help_options|merge([{ value: page_id, label: page.title ~ ' — /sayfalar/' ~ page.slug }]) %}
+{% endfor %}
+{% if selected_help_page is not null and not selected_help_in_published_list %}
+    {% set help_options = help_options|merge([{
+        value: selected_help_page.id.toRfc4122,
+        label: selected_help_page.title ~ ' — yayında değil (kaydetmeden önce temizleyin veya yeniden yayımlayın)'
+    }]) %}
+{% endif %}
+<div class="aui-page admin-contact-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: 'İletişim ve Destek',
+        description: 'Ziyaretçilere gösterilecek herkese açık destek kanalını tek kayıt işlemiyle yönetirsin.',
+        actions: [
+            { kind: 'secondary', label: 'İletişim sayfasını aç', href: path('app_contact') }
+        ]
+    } only %}
+
+    {% if error_message is not null %}
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: error_tone == 'warning' ? 'warning' : 'error',
+            body: error_message,
+            testid: 'contact-error'
         } only %}
+    {% endif %}
 
-        {% if error_message is not null %}
-            <div class="admin-flash admin-flash--{{ error_tone }}" role="alert" tabindex="-1" data-testid="contact-error">{{ error_message }}</div>
-        {% endif %}
-
-        <section class="admin-section admin-contact-meta" aria-labelledby="contact-status-heading">
-            <h2 id="contact-status-heading">Mevcut yayın durumu</h2>
-            <dl class="admin-contact-meta__list">
-                <div>
+    {% embed 'admin/_ui/form_section.html.twig' with { title: 'Mevcut yayın durumu', heading_id: 'contact-status-heading' } %}
+        {% block content %}
+            <dl class="aui-kv">
+                <div class="aui-kv__item">
                     <dt>Yapılandırma durumu</dt>
                     <dd>
-                        <span class="admin-status admin-status--{{ resolved.isCustomActive() ? 'success' : 'neutral' }}" data-testid="contact-settings-state">
-                            <span class="admin-status__dot" aria-hidden="true"></span>
-                            <span>{{ resolved.isCustomActive() ? 'Özel iletişim bilgileri etkin' : 'Kayıt yok — boş durum' }}</span>
-                        </span>
+                        {% include 'admin/_ui/status_chip.html.twig' with {
+                            code: resolved.isCustomActive() ? 'active' : 'draft',
+                            label: resolved.isCustomActive() ? 'Özel iletişim bilgileri etkin' : 'Kayıt yok — boş durum',
+                            variant: resolved.isCustomActive() ? 'success' : 'neutral',
+                            testid: 'contact-settings-state'
+                        } only %}
                     </dd>
                 </div>
-                <div>
-                    <dt>Sürüm</dt>
-                    <dd><code data-testid="contact-version">{{ resolved.version }}</code></dd>
-                </div>
                 {% if updated_at_local is not null %}
-                    <div>
+                    <div class="aui-kv__item">
                         <dt>Son güncelleme</dt>
                         <dd>{{ updated_at_local }}</dd>
                     </div>
                 {% endif %}
             </dl>
             {% if not resolved.hasSavedRecord %}
-                <p class="muted">Henüz kayıt yok. Destek adresi girilmeden kaydetmek güvenlidir; ziyaretçiler boş durumu görmeye devam eder. Gerçek bir adres yazılmadıkça örnek adres üretilmez.</p>
+                <p class="aui-help">Henüz kayıt yok. Destek adresi girilmeden kaydetmek güvenlidir; ziyaretçiler boş durumu görmeye devam eder. Gerçek bir adres yazılmadıkça örnek adres üretilmez.</p>
             {% endif %}
-        </section>
+        {% endblock %}
+    {% endembed %}
 
-        <section class="admin-section admin-contact-rules" aria-labelledby="contact-rules-heading">
-            <h2 id="contact-rules-heading">Kurallar ve korunan alanlar</h2>
-            <ul class="admin-contact-rules__list">
+    {% embed 'admin/_ui/form_section.html.twig' with {
+        title: 'Kurallar ve korunan alanlar',
+        heading_id: 'contact-rules-heading',
+        description: 'Bu ayarlar yalnız ziyaretçi iletişim bilgisini etkiler.'
+    } %}
+        {% block content %}
+            <ul class="aui-list">
                 <li><strong>Destek e-posta adresi herkese açık gösterilir.</strong> Bu alan hesap e-postası, sistem gönderici adresi veya SMTP ayarı değildir; otomatik kopyalanmaz.</li>
                 <li>Tek bir e-posta adresi kabul edilir. Satır sonu, birden çok alıcı, mailto parametresi, HTML ve serbest URL reddedilir.</li>
                 <li>Açıklama düz metindir; HTML veya kontrol karakteri girilemez. Yardım bağlantısı yalnız yayındaki bir CMS sayfasından seçilir; adres sunucuda üretilir.</li>
-                <li>Bu ayarlar yalnız ziyaretçi iletişim bilgisini etkiler. E-posta gönderici yapılandırması, SMTP, giriş ve parola sıfırlama akışları değişmez.</li>
+                <li>E-posta gönderici yapılandırması, SMTP, giriş ve parola sıfırlama akışları değişmez.</li>
                 <li>İletişim formu, destek talebi kuyruğu, otomatik e-posta gönderimi ve canlı sohbet bu ekranın kapsamında değildir.</li>
             </ul>
-        </section>
+        {% endblock %}
+    {% endembed %}
 
-        <section class="admin-section" aria-labelledby="contact-form-heading">
-            <h2 id="contact-form-heading">Herkese açık destek bilgileri</h2>
-            <p class="muted">Boş alanlar ziyaretçi sayfasında gösterilmez. Yardım sayfası seçiliyken kaydetme anında hâlâ yayında olması gerekir.</p>
-
-            <form
-                method="post"
-                action="{{ path('app_admin_contact_support_save') }}"
-                class="admin-contact-form"
-                novalidate
-            >
+    {% embed 'admin/_ui/form_section.html.twig' with {
+        title: 'Herkese açık destek bilgileri',
+        heading_id: 'contact-form-heading',
+        description: 'Boş alanlar ziyaretçi sayfasında gösterilmez. Yardım sayfası seçiliyken kaydetme anında hâlâ yayında olması gerekir.'
+    } %}
+        {% block content %}
+            <form method="post" action="{{ path('app_admin_contact_support_save') }}" class="aui-form admin-contact-form" novalidate>
                 <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
                 <input type="hidden" name="expected_version" value="{{ resolved.version }}">
 
-                <label class="admin-contact-field">
-                    <span>Destek e-posta adresi (isteğe bağlı)</span>
-                    <input
-                        type="email"
-                        name="support_email"
-                        value="{{ stored.support_email }}"
-                        maxlength="180"
-                        autocomplete="off"
-                        placeholder="ornek@destek.example"
-                        data-testid="contact-support-email"
-                        inputmode="email"
-                    >
-                    <small class="muted">Bu adres ziyaretçilere açık gösterilir. Hesap veya sistem gönderici adresi buraya kopyalanmaz.</small>
-                </label>
+                {% include 'admin/_ui/field.html.twig' with {
+                    kind: 'email',
+                    id: 'contact-support-email',
+                    name: 'support_email',
+                    label: 'Destek e-posta adresi (isteğe bağlı)',
+                    value: stored.support_email,
+                    placeholder: 'ornek@destek.example',
+                    help: 'Bu adres ziyaretçilere açık gösterilir. Hesap veya sistem gönderici adresi buraya kopyalanmaz.',
+                    attrs: { maxlength: 180, autocomplete: 'off', inputmode: 'email', 'data-testid': 'contact-support-email' }
+                } only %}
 
-                <label class="admin-contact-field">
-                    <span>Destek açıklaması (isteğe bağlı, en fazla {{ limits.description }} karakter)</span>
-                    <textarea
-                        name="support_description"
-                        rows="3"
-                        maxlength="{{ limits.description }}"
-                        placeholder="Kısa ve düz metin destek notu"
-                        data-testid="contact-support-description"
-                    >{{ stored.description }}</textarea>
-                    <small class="muted">Düz metin; HTML kabul edilmez.</small>
-                </label>
+                {% include 'admin/_ui/field.html.twig' with {
+                    kind: 'textarea',
+                    id: 'contact-support-description',
+                    name: 'support_description',
+                    label: 'Destek açıklaması (isteğe bağlı, en fazla ' ~ limits.description ~ ' karakter)',
+                    value: stored.description,
+                    placeholder: 'Kısa ve düz metin destek notu',
+                    help: 'Düz metin; HTML kabul edilmez.',
+                    rows: 3,
+                    attrs: { maxlength: limits.description, 'data-testid': 'contact-support-description' }
+                } only %}
 
-                <label class="admin-contact-field">
-                    <span>Yardım sayfası (isteğe bağlı, yalnız yayındaki CMS sayfaları)</span>
-                    <select name="help_page_id" data-testid="contact-help-page">
-                        <option value="">Yardım bağlantısı yok</option>
-                        {% set selected_id = stored.help_page_id %}
-                        {% for page in published_pages %}
-                            {% set page_id = page.id.toRfc4122 %}
-                            <option value="{{ page_id }}"{% if page_id == selected_id %} selected{% endif %}>{{ page.title }} — /sayfalar/{{ page.slug }}</option>
-                        {% endfor %}
-                        {% if selected_help_page is not null and not selected_help_in_published_list %}
-                            <option value="{{ selected_help_page.id.toRfc4122 }}" selected>
-                                {{ selected_help_page.title }} — yayında değil (kaydetmeden önce temizleyin veya yeniden yayımlayın)
-                            </option>
-                        {% endif %}
-                    </select>
-                    <small class="muted">Sayfa kimliği saklanır; ziyaretçi adresi mevcut /sayfalar/{slug} rotasından üretilir. Form açıldıktan sonra yayından kaldırılan sayfa yeni hedef olarak kabul edilmez. Bu seçim aynı zamanda ana sayfa footer’daki “Yardım” bağlantısını besler.</small>
-                </label>
+                {% include 'admin/_ui/field.html.twig' with {
+                    kind: 'select',
+                    id: 'contact-help-page',
+                    name: 'help_page_id',
+                    label: 'Yardım sayfası (isteğe bağlı, yalnız yayındaki CMS sayfaları)',
+                    value: stored.help_page_id|default(''),
+                    options: help_options,
+                    help: 'Sayfa kimliği saklanır; ziyaretçi adresi mevcut /sayfalar/{slug} rotasından üretilir. Form açıldıktan sonra yayından kaldırılan sayfa yeni hedef olarak kabul edilmez. Bu seçim aynı zamanda ana sayfa footer’daki “Yardım” bağlantısını besler.',
+                    attrs: { 'data-testid': 'contact-help-page' }
+                } only %}
 
-                <div class="admin-contact-form__actions">
-                    <button type="submit" class="btn btn--primary">İletişim bilgilerini kaydet</button>
-                    <a class="btn btn--ghost" href="{{ path('app_contact') }}">İletişim sayfasını aç</a>
-                </div>
+                {% include 'admin/_ui/form_actions.html.twig' with {
+                    actions: [
+                        { kind: 'primary', label: 'İletişim bilgilerini kaydet', type: 'submit' },
+                        { kind: 'secondary', label: 'İletişim sayfasını aç', href: path('app_contact') }
+                    ]
+                } only %}
             </form>
-        </section>
+        {% endblock %}
+    {% endembed %}
 
-        <section class="admin-section admin-contact-preview" aria-labelledby="contact-preview-heading" data-testid="contact-preview">
-            <h2 id="contact-preview-heading">Ziyaretçi önizlemesi (kaydedilmiş değerlerle)</h2>
-            <p class="muted">Bu önizleme gerçek çözüm değerlerini gösterir ve kayıt yapmaz.</p>
+    {% embed 'admin/_ui/form_section.html.twig' with {
+        title: 'Ziyaretçi önizlemesi (kaydedilmiş değerlerle)',
+        heading_id: 'contact-preview-heading',
+        description: 'Bu önizleme gerçek çözüm değerlerini gösterir ve kayıt yapmaz.',
+        testid: 'contact-preview'
+    } %}
+        {% block content %}
             {% if resolved.isEmpty() %}
-                <p class="muted" data-testid="contact-preview-empty">Şu anda herkese açık bir destek iletişim bilgisi yayımlanmamış.</p>
+                <p class="aui-help" data-testid="contact-preview-empty">Şu anda herkese açık bir destek iletişim bilgisi yayımlanmamış.</p>
             {% else %}
-                <div class="admin-contact-preview-card">
+                <div class="aui-preview">
                     {% if resolved.description is not empty %}
                         <p data-testid="contact-preview-description">{{ resolved.description }}</p>
                     {% endif %}
@@ -146,12 +154,16 @@
                     {% endif %}
                 </div>
             {% endif %}
-        </section>
+        {% endblock %}
+    {% endembed %}
 
-        {% if resolved.hasSavedRecord %}
-            <section class="admin-section admin-contact-reset" aria-labelledby="contact-reset-heading">
-                <h2 id="contact-reset-heading">Varsayılana dön</h2>
-                <p class="muted">Kaydedilmiş iletişim bilgileri silinir; ziyaretçi sayfası boş duruma döner. Menü/footer, SEO, yasal bağlantılar ve diğer site ayarları etkilenmez.</p>
+    {% if resolved.hasSavedRecord %}
+        {% embed 'admin/_ui/form_section.html.twig' with {
+            title: 'Varsayılana dön',
+            heading_id: 'contact-reset-heading',
+            description: 'Kaydedilmiş iletişim bilgileri silinir; ziyaretçi sayfası boş duruma döner. Menü/footer, SEO, yasal bağlantılar ve diğer site ayarları etkilenmez.'
+        } %}
+            {% block content %}
                 <form
                     method="post"
                     action="{{ path('app_admin_contact_support_reset') }}"
@@ -161,9 +173,16 @@
                 >
                     <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
                     <input type="hidden" name="expected_version" value="{{ resolved.version }}">
-                    <button type="submit" class="btn btn--ghost">Varsayılana dön</button>
+                    {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', label: 'Varsayılana dön', type: 'submit' } only %}
                 </form>
-            </section>
-        {% endif %}
-    </div>
+            {% endblock %}
+        {% endembed %}
+    {% endif %}
+
+    {% include 'admin/_ui/tech_details.html.twig' with {
+        items: [
+            { label: 'Yapılandırma sürümü', value: resolved.version, testid: 'contact-version' }
+        ]
+    } only %}
+</div>
 {% endblock %}

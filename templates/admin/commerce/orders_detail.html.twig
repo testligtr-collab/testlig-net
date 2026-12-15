@@ -1,69 +1,134 @@
 {% extends 'admin/layout.html.twig' %}
 {% block title %}Sipariş — {{ order.public_reference }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Siparişler', href: path('app_admin_orders') }],
+        current_label: order.public_reference
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-<nav class="admin-breadcrumb" aria-label="Konum">
-    {% include 'admin/_crumb_root.html.twig' %}
-    <span aria-hidden="true">/</span>
-    <a href="{{ path('app_admin_orders') }}">Siparişler</a>
-    <span aria-hidden="true">/</span>
-    <span>{{ order.public_reference }}</span>
-</nav>
-<div class="admin-payment-page">
-    <header class="admin-user-head">
-        <div>
-            <h1 class="panel-greeting">{{ order.public_reference }}</h1>
-            <p>{{ order.purchaser_type }} · {{ order.purchaser_label }} · {{ order.status }}</p>
-        </div>
-    </header>
-    <p><strong>Toplam:</strong> {{ order.grand_total_amount_minor|money_try(order.currency) }} · {{ order.created_at|utc_present }}</p>
-    <section class="admin-section" aria-labelledby="order-items-heading">
-        <h2 id="order-items-heading">Kalemler</h2>
-        {% if order.items is empty %}
-            <p class="muted">Kalem yok.</p>
-        {% else %}
-            <div class="admin-table-wrap">
-                <table class="admin-table">
-                    <thead><tr><th>Teklif</th><th>Paket</th><th>Adet</th><th>Satır tutarı</th></tr></thead>
-                    <tbody>
-                        {% for item in order.items %}
-                            <tr>
-                                <td>{{ item.offer_code }} — {{ item.offer_name }}</td>
-                                <td>{{ item.package_name }}</td>
-                                <td>{{ item.quantity }}</td>
-                                <td>{{ item.line_total_minor|money_try(item.currency) }}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        {% endif %}
-    </section>
-    <section class="admin-section" aria-labelledby="order-fulfill-heading">
-        <h2 id="order-fulfill-heading">Fulfillment</h2>
-        {% if order.fulfillments is empty %}
-            <p class="muted">Fulfillment kaydı yok.</p>
-        {% else %}
-            <ul>
-                {% for row in order.fulfillments %}
-                    <li>{{ row.id }} — {{ row.status }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-    </section>
-    <section class="admin-section" aria-labelledby="order-pay-heading">
-        <h2 id="order-pay-heading">Ödeme denemeleri</h2>
-        {% if order.payment_attempts is empty %}
-            <p class="muted">Ödeme denemesi yok.</p>
-        {% else %}
-            <ul>
-                {% for attempt in order.payment_attempts %}
-                    <li>
-                        <a href="{{ path('app_admin_payment_detail', {attemptId: attempt.id}) }}">{{ attempt.id }}</a>
-                        — {{ attempt.status }} — {{ attempt.amount_minor|money_try(attempt.currency) }}
-                    </li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-    </section>
+{% set status_labels = {
+    draft: 'Taslak',
+    awaiting_payment: 'Ödeme bekliyor',
+    paid: 'Ödendi',
+    cancelled: 'İptal',
+    expired: 'Süresi doldu',
+    failed: 'Başarısız'
+} %}
+{% set purchaser_labels = { user: 'Kullanıcı', institution: 'Kurum' } %}
+{% set summary_items = [
+    { label: 'Alıcı', value: (purchaser_labels[order.purchaser_type]|default(order.purchaser_type)) ~ ' · ' ~ order.purchaser_label },
+    { label: 'Toplam', value: order.grand_total_amount_minor|money_try(order.currency) },
+    { label: 'Oluşturulma', value: order.created_at|utc_present }
+] %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: order.public_reference,
+        description: 'Sipariş kalemlerini, ödemelerini ve teslim durumunu buradan görürsün.',
+        back_href: path('app_admin_orders'),
+        back_label: 'Siparişlere dön',
+        status: { code: order.status, label: status_labels[order.status]|default(order.status) }
+    } only %}
+
+    {% embed 'admin/_ui/form_section.html.twig' with { title: 'Özet', heading_id: 'order-summary-heading' } %}
+        {% block content %}
+            {% include 'admin/_ui/kv_grid.html.twig' with { items: summary_items } only %}
+        {% endblock %}
+    {% endembed %}
+
+    {% embed 'admin/_ui/table_card.html.twig' with {
+        title: 'Kalemler',
+        heading_id: 'order-items-heading',
+        count_label: order.items|length ~ ' kalem'
+    } %}
+        {% block table %}
+            {% if order.items is empty %}
+                <tbody><tr><td class="aui-table__empty">Bu siparişte henüz kalem yok.</td></tr></tbody>
+            {% else %}
+                <thead>
+                    <tr>
+                        <th scope="col">Teklif</th>
+                        <th scope="col">Paket</th>
+                        <th scope="col">Adet</th>
+                        <th scope="col">Satır tutarı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items %}
+                        <tr>
+                            <th scope="row" class="aui-table__primary">
+                                <span class="aui-table__title">{{ item.offer_name }}</span>
+                                <span class="aui-table__sub">{{ item.offer_code }}</span>
+                            </th>
+                            <td>{{ item.package_name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td class="aui-table__strong">{{ item.line_total_minor|money_try(item.currency) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% endif %}
+        {% endblock %}
+    {% endembed %}
+
+    {% embed 'admin/_ui/table_card.html.twig' with {
+        title: 'Teslimat',
+        heading_id: 'order-fulfill-heading',
+        count_label: order.fulfillments|length ~ ' kayıt'
+    } %}
+        {% block table %}
+            {% if order.fulfillments is empty %}
+                <tbody><tr><td class="aui-table__empty">Henüz teslimat kaydı yok.</td></tr></tbody>
+            {% else %}
+                <thead>
+                    <tr>
+                        <th scope="col">Kayıt</th>
+                        <th scope="col">Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in order.fulfillments %}
+                        <tr>
+                            <th scope="row" class="aui-table__primary"><span class="aui-table__title">{{ row.id }}</span></th>
+                            <td>{{ row.status }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% endif %}
+        {% endblock %}
+    {% endembed %}
+
+    {% embed 'admin/_ui/table_card.html.twig' with {
+        title: 'Ödeme denemeleri',
+        heading_id: 'order-pay-heading',
+        count_label: order.payment_attempts|length ~ ' deneme'
+    } %}
+        {% block table %}
+            {% if order.payment_attempts is empty %}
+                <tbody><tr><td class="aui-table__empty">Henüz ödeme denemesi yok.</td></tr></tbody>
+            {% else %}
+                <thead>
+                    <tr>
+                        <th scope="col">Deneme</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col">Tutar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in order.payment_attempts %}
+                        <tr>
+                            <th scope="row" class="aui-table__primary">
+                                <a class="aui-table__title" href="{{ path('app_admin_payment_detail', {attemptId: attempt.id}) }}">{{ attempt.id }}</a>
+                            </th>
+                            <td>{{ attempt.status }}</td>
+                            <td class="aui-table__strong">{{ attempt.amount_minor|money_try(attempt.currency) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% endif %}
+        {% endblock %}
+    {% endembed %}
 </div>
 {% endblock %}

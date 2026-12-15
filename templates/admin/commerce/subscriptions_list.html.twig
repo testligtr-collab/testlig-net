@@ -1,76 +1,95 @@
 {% extends 'admin/layout.html.twig' %}
 {% block title %}Abonelikler — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Abonelikler' } only %}
+{% endblock %}
+
 {% block panel_content %}
 {% set content_filters = { status: filters.status|default(''), q: filters.q|default('') } %}
 {% set filtering = admin_filters_active(content_filters) %}
-<nav class="admin-breadcrumb" aria-label="Konum">
-    {% include 'admin/_crumb_root.html.twig' %}
-    <span aria-hidden="true">/</span>
-    <span>Abonelikler</span>
-</nav>
-<div class="admin-payment-page">
-    <header class="admin-user-head">
-        <div>
-            <h1 class="panel-greeting">Abonelikler</h1>
-            <p>Abonelikleri salt okunur izleyin.</p>
-        </div>
-    </header>
-    <form method="get" class="admin-filters" action="{{ path('app_admin_subscriptions') }}" aria-label="Abonelikleri filtrele">
-        <label for="sub-status">Durum
-            <select id="sub-status" name="status">
-                <option value="">—</option>
-                {% for value in ['pending', 'active', 'past_due', 'cancelled', 'expired'] %}
-                    <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ value }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        <label for="sub-q">Ara
-            <input id="sub-q" type="search" name="q" value="{{ filters.q|default('') }}" autocomplete="off">
-        </label>
-        <div class="admin-payment-filters__actions">
-            {% include 'admin/_filter_actions.html.twig' with { clear_href: path('app_admin_subscriptions'), filters: content_filters } only %}
-        </div>
-    </form>
+{% set status_labels = {
+    pending: 'Beklemede',
+    active: 'Aktif',
+    past_due: 'Gecikmiş',
+    cancelled: 'İptal',
+    expired: 'Süresi doldu'
+} %}
+{% set subscriber_labels = { user: 'Kullanıcı', institution: 'Kurum' } %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: 'Abonelikler',
+        description: 'Abonelikleri ve dönem durumlarını buradan görürsün.'
+    } only %}
+
+    {% include 'admin/_ui/filter_bar.html.twig' with {
+        action: path('app_admin_subscriptions'),
+        aria_label: 'Abonelikleri filtrele',
+        active: filtering,
+        clear_href: path('app_admin_subscriptions'),
+        fields: [
+            { kind: 'search', id: 'sub-q', name: 'q', label: 'Ara', value: filters.q|default(''), placeholder: 'Abone veya teklif' },
+            { kind: 'select', id: 'sub-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Hepsi', options: [
+                { value: 'pending', label: status_labels.pending },
+                { value: 'active', label: status_labels.active },
+                { value: 'past_due', label: status_labels.past_due },
+                { value: 'cancelled', label: status_labels.cancelled },
+                { value: 'expired', label: status_labels.expired }
+            ] }
+        ]
+    } only %}
+
     {% if result.items is empty %}
-        {% include 'components/empty_state.html.twig' with {
+        {% include 'admin/_ui/empty_state.html.twig' with {
             title: filtering ? 'Sonuç yok' : 'Abonelik yok',
-            body: filtering ? 'Bu filtrelere uyan abonelik yok.' : 'Henüz listelenecek bir abonelik yok.'
-        } %}
+            body: filtering ? 'Bu filtrelere uyan abonelik bulunamadı. Filtreleri temizleyip tekrar bakabilirsin.' : 'Henüz listelenecek bir abonelik yok.'
+        } only %}
     {% else %}
-        <section class="admin-payment-list" aria-labelledby="sub-list-heading">
-            <h2 id="sub-list-heading">Abonelik listesi</h2>
-            <div class="admin-table-wrap">
-                <table class="admin-table">
-                    <thead>
+        {% embed 'admin/_ui/table_card.html.twig' with {
+            title: 'Abonelik listesi',
+            heading_id: 'sub-list-heading',
+            count_label: result.totalCount ~ ' abonelik'
+        } %}
+            {% block table %}
+                <thead>
+                    <tr>
+                        <th scope="col">Abone</th>
+                        <th scope="col">Teklif</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col">Dönem</th>
+                        <th scope="col">İptal nedeni</th>
+                        <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in result.items %}
                         <tr>
-                            <th>Abone</th>
-                            <th>Teklif</th>
-                            <th>Durum</th>
-                            <th>Dönem</th>
-                            <th>İptal nedeni</th>
-                            <th>İşlem</th>
+                            <th scope="row" class="aui-table__primary">
+                                <span class="aui-table__title">{{ subscriber_labels[row.subscriber_type]|default(row.subscriber_type) }} · {{ row.subscriber_label }}</span>
+                            </th>
+                            <td>
+                                <span class="aui-table__title">{{ row.offer_name }}</span>
+                                <span class="aui-table__sub">{{ row.offer_code }}</span>
+                            </td>
+                            <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status, label: status_labels[row.status]|default(row.status) } only %}</td>
+                            <td>{{ row.current_period_start|utc_present }} → {{ row.current_period_end|utc_present }}</td>
+                            <td>{{ row.cancellation_reason_code ?? '—' }}</td>
+                            <td class="aui-table__end">
+                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_subscription_detail', {id: row.id}) }}">Ayrıntı</a>
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in result.items %}
-                            <tr>
-                                <td>{{ row.subscriber_type }} · {{ row.subscriber_label }}</td>
-                                <td>{{ row.offer_code }} — {{ row.offer_name }}</td>
-                                <td>{{ row.status }}</td>
-                                <td>{{ row.current_period_start|utc_present }} → {{ row.current_period_end|utc_present }}</td>
-                                <td>{{ row.cancellation_reason_code ?? '—' }}</td>
-                                <td><a href="{{ path('app_admin_subscription_detail', {id: row.id}) }}">Detay</a></td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            {% include 'components/admin_pagination.html.twig' with {
-                result: result,
-                route: 'app_admin_subscriptions',
-                query: content_filters
-            } only %}
-        </section>
+                    {% endfor %}
+                </tbody>
+            {% endblock %}
+            {% block footer %}
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: result,
+                    route: 'app_admin_subscriptions',
+                    query: content_filters,
+                    noun: 'abonelik'
+                } only %}
+            {% endblock %}
+        {% endembed %}
     {% endif %}
 </div>
 {% endblock %}

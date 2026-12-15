@@ -2,63 +2,69 @@
 
 {% block title %}Raporlar — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Raporlar' } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <div class="admin-reports-page">
-        {% include 'admin/_page_header.html.twig' with {
+    <div class="aui-page admin-reports-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
             title: 'Raporlar',
-            crumb_label: 'Raporlar',
-            description: 'Platform testlerinin sonuç ekranına buradan geçebilirsiniz. Kurum testleri bu listede yer almaz.'
+            description: 'Platform testlerinin sonuç ekranına buradan geçebilirsin. Kurum testleri bu listede yer almaz.'
         } only %}
 
         {% if rows is empty %}
-            {% include 'components/empty_state.html.twig' with {
+            {% include 'admin/_ui/empty_state.html.twig' with {
                 title: 'Gösterilecek platform testi yok',
                 body: 'Sonuç ekranı açılabilen bir platform testi yayınlandığında burada listelenir.'
-            } %}
+            } only %}
         {% else %}
-            <section class="admin-section admin-reports-page__list" aria-labelledby="reports-list-heading">
-                <h2 id="reports-list-heading">Platform testleri</h2>
-                <p class="admin-reports-page__count" role="status">{{ total }} kayıt</p>
-                <div class="admin-table-wrap" role="region" aria-label="Platform testleri" tabindex="0">
-                    <table class="admin-table admin-reports-page__table">
-                        <thead>
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Platform testleri',
+                heading_id: 'reports-list-heading',
+                count_label: total ~ ' kayıt',
+                table_class: ' admin-reports-page__table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Test</th>
+                            <th scope="col" class="aui-table__end">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
                             <tr>
-                                <th scope="col">Test</th>
-                                <th scope="col">İşlem</th>
+                                <th scope="row" class="aui-table__primary">
+                                    <span class="aui-table__title">{{ row.title }}</span>
+                                </th>
+                                <td class="aui-table__end">
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small admin-reports-page__open" href="{{ path('app_admin_test_results', {id: row.id}) }}">{{ row.title }} sonuçlarını aç</a>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            {% for row in rows %}
-                                <tr>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Test</span>
-                                            <span class="admin-result-field__value">{{ row.title }}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">İşlem</span>
-                                            <a class="admin-reports-page__open" href="{{ path('app_admin_test_results', {id: row.id}) }}">{{ row.title }} sonuçlarını aç</a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-                {% if last_page > 1 %}
-                    <nav class="admin-pagination" aria-label="Rapor listesi sayfaları">
-                        {% if page > 1 %}
-                            <a href="{{ path('app_admin_reports_overview', {page: page - 1}) }}">Önceki</a>
-                        {% endif %}
-                        <span>Sayfa {{ page }} / {{ last_page }}</span>
-                        {% if page < last_page %}
-                            <a href="{{ path('app_admin_reports_overview', {page: page + 1}) }}">Sonraki</a>
-                        {% endif %}
-                    </nav>
-                {% endif %}
-            </section>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if last_page > 1 %}
+                        <nav class="aui-pagination" aria-label="Rapor listesi sayfaları">
+                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                            <div class="aui-pagination__links">
+                                {% if page > 1 %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_reports_overview', {page: page - 1}) }}">Önceki</a>
+                                {% else %}
+                                    <span class="aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Önceki</span>
+                                {% endif %}
+                                {% if page < last_page %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_reports_overview', {page: page + 1}) }}">Sonraki</a>
+                                {% else %}
+                                    <span class="aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Sonraki</span>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
         {% endif %}
     </div>
 {% endblock %}

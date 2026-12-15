@@ -2,6 +2,10 @@
 
 {% block title %}Sistem durumu — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Sistem' } only %}
+{% endblock %}
+
 {% block panel_content %}
     {% set status_variant = {
         'Çalışıyor': 'success',
@@ -10,88 +14,100 @@
         'Güncel': 'success',
         'Güncel değil': 'warning'
     } %}
-    <div class="admin-system-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <span>Sistem</span>
-        </nav>
-
-        <header class="admin-system-page__head">
-            <div>
-                <h1 class="panel-greeting" id="admin-system-heading">Sistem durumu</h1>
-                <p class="admin-system-page__lede">Uygulama, veri deposu ve migrasyon durumunun salt okunur özeti. Bu ekrandan servis başlatılmaz veya yapılandırma değiştirilmez.</p>
+    <div class="aui-page admin-system-page">
+        <header class="aui-page-header">
+            <div class="aui-page-header__row">
+                <div class="aui-page-header__text">
+                    <div class="aui-page-header__title">
+                        <h1 class="aui-page-title" id="admin-system-heading">Sistem durumu</h1>
+                    </div>
+                    <p class="aui-page-lead">Uygulama, veri deposu ve şema durumunun özeti; buradan servis başlatılmaz.</p>
+                </div>
             </div>
         </header>
 
-        <div class="admin-system-page__layout">
-            <section class="admin-system-page__card" aria-labelledby="admin-system-health-heading">
-                <h2 id="admin-system-health-heading">Sağlık özeti</h2>
-                <dl class="admin-system-page__facts">
-                    <div>
-                        <dt>Uygulama</dt>
-                        <dd>
-                            <span class="admin-status admin-status--{{ status_variant[system.applicationStatus]|default('danger') }}">
-                                <span class="admin-status__dot" aria-hidden="true"></span>{{ system.applicationStatus }}
-                            </span>
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>Veritabanı</dt>
-                        <dd>
-                            <span class="admin-status admin-status--{{ status_variant[system.databaseStatus]|default('danger') }}">
-                                <span class="admin-status__dot" aria-hidden="true"></span>{{ system.databaseStatus }}
-                            </span>
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>Redis</dt>
-                        <dd>
-                            <span class="admin-status admin-status--{{ status_variant[system.redisStatus]|default('danger') }}">
-                                <span class="admin-status__dot" aria-hidden="true"></span>{{ system.redisStatus }}
-                            </span>
-                        </dd>
-                    </div>
-                    <div>
-                        <dt>Migrasyon</dt>
-                        <dd>
-                            <span class="admin-status admin-status--{{ status_variant[system.migrationStatus]|default('danger') }}">
-                                <span class="admin-status__dot" aria-hidden="true"></span>{{ system.migrationStatus }}
-                            </span>
-                        </dd>
-                    </div>
-                </dl>
-                <p class="admin-system-page__note">{{ system.utcNote }}</p>
-            </section>
+        <div class="aui-split">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Sağlık özeti', heading_id: 'admin-system-health-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv admin-system-page__facts">
+                            <div class="aui-kv__item">
+                                <dt>Uygulama</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: system.applicationStatus,
+                                        label: system.applicationStatus,
+                                        variant: status_variant[system.applicationStatus]|default('danger')
+                                    } only %}
+                                </dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Veritabanı</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: system.databaseStatus,
+                                        label: system.databaseStatus,
+                                        variant: status_variant[system.databaseStatus]|default('danger')
+                                    } only %}
+                                </dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Redis</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: system.redisStatus,
+                                        label: system.redisStatus,
+                                        variant: status_variant[system.redisStatus]|default('danger')
+                                    } only %}
+                                </dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Şema</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: system.migrationStatus,
+                                        label: system.migrationStatus,
+                                        variant: status_variant[system.migrationStatus]|default('danger')
+                                    } only %}
+                                </dd>
+                            </div>
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
 
-            {% if system.webhookQueueSummary %}
-                <section class="admin-system-page__card" aria-labelledby="admin-system-webhook-heading">
-                    <h2 id="admin-system-webhook-heading">Webhook kuyruğu</h2>
-                    <p class="admin-system-page__card-lede">Yalnız ödeme işlemi yetkisi olan hesapta görünen salt okunur kuyruk sayıları.</p>
-                    <dl class="admin-system-page__facts admin-system-page__facts--queue">
-                        <div>
-                            <dt>Zamanı gelen</dt>
-                            <dd>{{ system.webhookQueueSummary.due }}</dd>
-                        </div>
-                        <div>
-                            <dt>Yeniden denenecek</dt>
-                            <dd>{{ system.webhookQueueSummary.retry_pending }}</dd>
-                        </div>
-                        <div>
-                            <dt>İşleniyor</dt>
-                            <dd>{{ system.webhookQueueSummary.processing }}</dd>
-                        </div>
-                        <div>
-                            <dt>Süresi geçmiş işlem</dt>
-                            <dd>{{ system.webhookQueueSummary.stale_lease }}</dd>
-                        </div>
-                        <div>
-                            <dt>Teslim edilemeyen</dt>
-                            <dd>{{ system.webhookQueueSummary.dead_letter }}</dd>
-                        </div>
-                    </dl>
-                </section>
-            {% endif %}
+                {% if system.webhookQueueSummary %}
+                    {% embed 'admin/_ui/form_section.html.twig' with {
+                        title: 'Webhook kuyruğu',
+                        heading_id: 'admin-system-webhook-heading',
+                        description: 'Ödeme işlemi yetkisi olan hesapta görünen kuyruk sayıları.'
+                    } %}
+                        {% block content %}
+                            <dl class="aui-kv admin-system-page__facts admin-system-page__facts--queue">
+                                <div class="aui-kv__item">
+                                    <dt>Zamanı gelen</dt>
+                                    <dd>{{ system.webhookQueueSummary.due }}</dd>
+                                </div>
+                                <div class="aui-kv__item">
+                                    <dt>Yeniden denenecek</dt>
+                                    <dd>{{ system.webhookQueueSummary.retry_pending }}</dd>
+                                </div>
+                                <div class="aui-kv__item">
+                                    <dt>İşleniyor</dt>
+                                    <dd>{{ system.webhookQueueSummary.processing }}</dd>
+                                </div>
+                                <div class="aui-kv__item">
+                                    <dt>Süresi geçmiş işlem</dt>
+                                    <dd>{{ system.webhookQueueSummary.stale_lease }}</dd>
+                                </div>
+                                <div class="aui-kv__item">
+                                    <dt>Teslim edilemeyen</dt>
+                                    <dd>{{ system.webhookQueueSummary.dead_letter }}</dd>
+                                </div>
+                            </dl>
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
+            </div>
         </div>
     </div>
 {% endblock %}
