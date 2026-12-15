@@ -40,7 +40,7 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
     await expect(page.getByRole('heading', { level: 1, name: 'Webhook' })).toBeVisible();
     await expect(page.getByText('Ödeme webhook kuyruğunu sekmeler halinde buradan görürsün.')).toBeVisible();
     if (viewport.width >= 1024) {
-      await expect(page.locator('.admin-breadcrumb a[href="/yonetim/webhook"]')).toHaveText('Webhook');
+      await expect(page.locator('.panel-topbar nav.aui-crumb a[href="/yonetim/webhook"]')).toHaveText('Webhook');
       await expect(page.locator('#panel-sidebar a[href="/yonetim/webhook"]')).toContainText('Webhook kuyruğu');
     }
     await expect(page.getByRole('heading', { level: 2, name: 'Webhook listesi' })).toBeVisible();

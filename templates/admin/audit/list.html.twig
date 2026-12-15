@@ -49,10 +49,10 @@
                             {% set actor_label = admin_audit_actor_type(row.actorType.value) %}
                             {% set outcome = admin_audit_outcome(row.outcome.value) %}
                             <tr>
-                                <td>{{ row.occurredAt|utc_present }}</td>
-                                <td class="admin-audit__action">{{ action_label }}</td>
-                                <td class="admin-audit__actor">{{ actor_label }}</td>
-                                <td>
+                                <td class="admin-audit__when-cell">{{ row.occurredAt|utc_present }}</td>
+                                <td class="admin-audit__action-cell"><span class="admin-audit__action">{{ action_label }}</span></td>
+                                <td class="admin-audit__actor-cell"><span class="admin-audit__actor">{{ actor_label }}</span></td>
+                                <td class="admin-audit__outcome">
                                     {% include 'admin/_ui/status_chip.html.twig' with {
                                         code: row.outcome.value,
                                         label: outcome.label,
