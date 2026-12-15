@@ -4306,6 +4306,30 @@ a.aui-table__title:hover {
 }
 .aui-menu-footer-row--page .aui-menu-footer-row__title {
     overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.aui-menu-footer-row--page .aui-menu-footer-row__title-line {
+    flex-direction: column;
+    align-items: flex-start;
+}
+.aui-menu-footer-row--page .aui-menu-footer-row__badges {
+    flex-basis: 100%;
+}
+.aui-menu-footer-row--page .aui-menu-footer-row__controls {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+.aui-menu-footer-row--page .aui-menu-footer-row__moves {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+}
+.aui-menu-footer-row--page .aui-menu-footer-btn {
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
 }
 .aui-menu-footer-preview-banner {
     display: flex;
