@@ -27,7 +27,7 @@ async function assertNoHorizontalOverflow(page: Page, rootSelector: string): Pro
     const root = document.querySelector(sel);
     const view = document.documentElement.clientWidth;
     const wrappedIssues = Array.from(document.querySelectorAll(
-      '.admin-menu-footer-row__title, .admin-menu-footer-row__tech, .admin-menu-footer-row__lock, footer a, .site-nav a, .mobile-drawer a',
+      '.aui-menu-footer-row__title, .aui-menu-footer-row__tech, .aui-menu-footer-row__lock, footer a, .site-nav a, .mobile-drawer a',
     ))
       .filter((node) => node instanceof HTMLElement && node.scrollWidth > node.clientWidth + 1)
       .map((node) => node.textContent?.slice(0, 40) ?? '');
@@ -232,11 +232,11 @@ test('M29-cms Menü ve Footer: SuperAdmin reorder/hide, anon desktop & mobile dr
     await saOnePage.locator('#nav-group-site a[href="/yonetim/bolum/menu-footer"]').click();
     await saOnePage.waitForURL(/\/yonetim\/bolum\/menu-footer$/);
     await expect(saOnePage.getByRole('heading', { level: 1, name: 'Menü ve footer' })).toBeVisible();
-    await expect(saOnePage.getByTestId('menu-footer-layout-state')).toContainText('Kod varsayılanı etkin');
+    await expect(saOnePage.getByTestId('menu-footer-layout-state')).toContainText('Varsayılan düzen etkin');
 
     // Locked areas and mandatory items clearly indicated.
-    await expect(saOnePage.locator('.admin-menu-footer-fixed')).toContainText('Marka logosu ve ana sayfaya dönüş');
-    await expect(saOnePage.locator('.admin-menu-footer-fixed')).toContainText('Üst çubuk ve çekmece hesap eylemleri');
+    await expect(saOnePage.locator('.aui-menu-footer-fixed')).toContainText('Marka logosu ve ana sayfaya dönüş');
+    await expect(saOnePage.locator('.aui-menu-footer-fixed')).toContainText('Üst çubuk ve çekmece hesap eylemleri');
     await expect(saOnePage.getByTestId('menu-footer-row-header_home')).toContainText('Konum kilitli');
     await expect(saOnePage.getByTestId('menu-footer-row-footer_legal_privacy')).toContainText('Zorunlu görünür');
 
@@ -244,11 +244,11 @@ test('M29-cms Menü ve Footer: SuperAdmin reorder/hide, anon desktop & mobile dr
       await saOnePage.setViewportSize({ width: vp.width, height: vp.height });
       await saOnePage.goto('/yonetim/bolum/menu-footer');
       await assertLayout(saOnePage);
-      await assertNoHorizontalOverflow(saOnePage, '.admin-menu-footer-page');
+      await assertNoHorizontalOverflow(saOnePage, '.aui-menu-footer');
 
       // Long unbroken label must wrap cleanly inside row without widening viewport.
       const wrapOverflow = await saOnePage.evaluate(() => {
-        const title = document.querySelector('.admin-menu-footer-row__title');
+        const title = document.querySelector('.aui-menu-footer-row__title');
         if (!(title instanceof HTMLElement)) {
           return -1;
         }
@@ -266,7 +266,7 @@ test('M29-cms Menü ve Footer: SuperAdmin reorder/hide, anon desktop & mobile dr
 
       await saOnePage.goto('/yonetim/bolum/menu-footer/gorunum');
       await assertLayout(saOnePage);
-      await assertNoHorizontalOverflow(saOnePage, '.admin-menu-footer-preview-page');
+      await assertNoHorizontalOverflow(saOnePage, '.aui-menu-footer-preview');
       await shot(saOnePage, info, 'superadmin', 'menu-footer-preview', vp.name);
     }
 
@@ -302,7 +302,7 @@ test('M29-cms Menü ve Footer: SuperAdmin reorder/hide, anon desktop & mobile dr
     layoutRestored = false;
     await saOnePage.getByRole('button', { name: 'Düzeni kaydet' }).click();
     await saOnePage.waitForURL(/\/yonetim\/bolum\/menu-footer$/);
-    await expect(saOnePage.locator('.admin-flash--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
+    await expect(saOnePage.locator('.aui-notice--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
     await expect(saOnePage.getByTestId('menu-footer-version')).toHaveText('1');
     await expect(saOnePage.getByTestId('menu-footer-layout-state')).toContainText('Özel düzen etkin');
 
@@ -419,10 +419,10 @@ test('M29-cms Menü ve Footer: SuperAdmin reorder/hide, anon desktop & mobile dr
     await saOnePage.getByRole('button', { name: 'Varsayılan sırayı forma yükle' }).click();
     await saOnePage.getByRole('button', { name: 'Düzeni kaydet' }).click();
     await saOnePage.waitForURL(/\/yonetim\/bolum\/menu-footer$/);
-    await expect(saOnePage.locator('.admin-flash--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
+    await expect(saOnePage.locator('.aui-notice--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
     layoutRestored = true;
     await expect(saOnePage.getByTestId('menu-footer-version')).toHaveText('2');
-    await expect(saOnePage.getByTestId('menu-footer-layout-state')).toContainText('Kod varsayılanı etkin');
+    await expect(saOnePage.getByTestId('menu-footer-layout-state')).toContainText('Varsayılan düzen etkin');
     await assertClean(saOnePage);
 
     for (const vp of MENU_VIEWPORTS) {

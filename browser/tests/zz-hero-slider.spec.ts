@@ -38,9 +38,9 @@ async function resetHeroIfNeeded(page: Page, watcher: ReturnType<typeof watchExp
   watcher.arm('/yonetim/bolum/vitrin/sifirla', 'POST', 303);
   await resetButton.click();
   await page.getByRole('dialog', { name: 'İşlemi onayla' }).getByRole('button', { name: 'Onayla' }).click();
-  await expect(page.locator('.admin-flash--success')).toBeVisible();
+  await expect(page.locator('.aui-notice--success')).toBeVisible();
   watcher.assertIdle();
-  await expect(page.getByTestId('hero-slider-layout-state')).toContainText('Kod varsayılanı etkin');
+  await expect(page.getByTestId('hero-slider-layout-state')).toContainText('Varsayılan düzen etkin');
   await expect(page.getByTestId('hero-slider-version')).toHaveText('0');
 }
 
@@ -92,12 +92,12 @@ test('M29-cms Hero vitrini: default -> two slides reorder/save -> visitor slider
 
     // Step 2: SuperAdmin prepares two slides, reorders them, and saves once.
     await saPage.goto('/yonetim/bolum/vitrin');
-    await expect(saPage.getByTestId('hero-slider-layout-state')).toContainText('Kod varsayılanı etkin');
+    await expect(saPage.getByTestId('hero-slider-layout-state')).toContainText('Varsayılan düzen etkin');
     await expect(saPage.getByTestId('hero-slider-version')).toHaveText('0');
     await assertLayout(saPage);
     await shot(saPage, info, 'superadmin', 'hero-slider-form-empty', '1280');
 
-    const rows = saPage.locator('[data-testid^="hero-slide-row-"], .admin-hero-slider-list > li');
+    const rows = saPage.locator('[data-testid^="hero-slide-row-"], .aui-hero-slider-list > li');
     await expect(rows).toHaveCount(1);
 
     const firstRow = rows.nth(0);
@@ -121,7 +121,7 @@ test('M29-cms Hero vitrini: default -> two slides reorder/save -> visitor slider
 
     saWatcher.arm('/yonetim/bolum/vitrin', 'POST', 303);
     await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toBeVisible();
+    await expect(saPage.locator('.aui-notice--success')).toBeVisible();
     saWatcher.assertIdle();
     await expect(saPage.getByTestId('hero-slider-layout-state')).toContainText('Özel vitrin etkin');
     await expect(saPage.getByTestId('hero-slider-version')).toHaveText('1');
@@ -130,7 +130,7 @@ test('M29-cms Hero vitrini: default -> two slides reorder/save -> visitor slider
 
     await saPage.setViewportSize({ width: 390, height: 844 });
     await saPage.goto('/yonetim/bolum/vitrin');
-    await expect(saPage.locator('.admin-hero-slider-list > li')).toHaveCount(2);
+    await expect(saPage.locator('.aui-hero-slider-list > li')).toHaveCount(2);
     await assertLayout(saPage);
     await shot(saPage, info, 'superadmin', 'hero-slider-form-saved', '390');
     await saPage.setViewportSize({ width: 1280, height: 900 });
@@ -194,7 +194,7 @@ test('M29-cms Hero vitrini: default -> two slides reorder/save -> visitor slider
 
     // Step 5: a single slide renders without controls, and a long title wraps at 390px.
     await saPage.goto('/yonetim/bolum/vitrin');
-    const editRows = saPage.locator('.admin-hero-slider-list > li');
+    const editRows = saPage.locator('.aui-hero-slider-list > li');
     await expect(editRows).toHaveCount(2);
     await editRows.nth(0).locator('[data-field="title"]').fill(LONG_TITLE);
     await editRows.nth(1).getByRole('button', { name: 'Kaldır' }).click();
@@ -202,7 +202,7 @@ test('M29-cms Hero vitrini: default -> two slides reorder/save -> visitor slider
 
     saWatcher.arm('/yonetim/bolum/vitrin', 'POST', 303);
     await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toBeVisible();
+    await expect(saPage.locator('.aui-notice--success')).toBeVisible();
     saWatcher.assertIdle();
     await expect(saPage.getByTestId('hero-slider-version')).toHaveText('2');
 

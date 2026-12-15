@@ -90,8 +90,8 @@ test('M29-cms Sayfa bağlantıları: publish -> place in header/footer -> unpubl
     await saPage.goto('/yonetim/bolum/menu-footer');
     await saPage.getByRole('button', { name: 'Varsayılan sırayı forma yükle' }).click();
     await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toBeVisible();
-    await expect(saPage.getByTestId('menu-footer-layout-state')).toContainText('Kod varsayılanı etkin');
+    await expect(saPage.locator('.aui-notice--success')).toBeVisible();
+    await expect(saPage.getByTestId('menu-footer-layout-state')).toContainText('Varsayılan düzen etkin');
 
     // Step 1: Create the CMS page as a draft through the real Sayfalar form.
     await saPage.goto('/yonetim/bolum/sayfalar/yeni');
@@ -144,7 +144,7 @@ test('M29-cms Sayfa bağlantıları: publish -> place in header/footer -> unpubl
     await expect(saPage.getByTestId(`menu-footer-row-${pageKey}`)).toHaveCount(2);
 
     await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
+    await expect(saPage.locator('.aui-notice--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
     await assertClean(saPage);
 
     // Measure the saved screen the way the suite measures every admin screen: a fresh
@@ -154,7 +154,7 @@ test('M29-cms Sayfa bağlantıları: publish -> place in header/footer -> unpubl
       await saPage.goto('/yonetim/bolum/menu-footer');
       await expect(saPage.getByTestId(`menu-footer-row-${pageKey}`)).toHaveCount(2);
       await assertLayout(saPage);
-      await assertNoHorizontalOverflow(saPage, '.admin-menu-footer-page');
+      await assertNoHorizontalOverflow(saPage, '.aui-menu-footer');
       await shot(saPage, info, 'pages-menu-links', 'admin-menu-footer', vp.name);
     }
     await saPage.setViewportSize({ width: 1280, height: 900 });
@@ -227,7 +227,7 @@ test('M29-cms Sayfa bağlantıları: publish -> place in header/footer -> unpubl
     await exploreRow.getByRole('button', { name: /kaldır/i }).click();
     await expect(saPage.locator('[data-testid="menu-footer-group-footer_explore"]').getByTestId(`menu-footer-row-${pageKey}`)).toHaveCount(0);
     await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
+    await expect(saPage.locator('.aui-notice--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
 
     await anonPage.goto('/');
     await expect(anonPage.locator(`footer a[href="${visitorPath}"]`)).toHaveCount(0);
@@ -237,9 +237,9 @@ test('M29-cms Sayfa bağlantıları: publish -> place in header/footer -> unpubl
     await saPage.getByRole('button', { name: 'Varsayılan sırayı forma yükle' }).click();
     await expect(saPage.getByTestId(`menu-footer-row-${pageKey}`)).toHaveCount(0);
     await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
+    await expect(saPage.locator('.aui-notice--success')).toContainText('Menü ve alt bilgi düzeni kaydedildi.');
     restored = true;
-    await expect(saPage.getByTestId('menu-footer-layout-state')).toContainText('Kod varsayılanı etkin');
+    await expect(saPage.getByTestId('menu-footer-layout-state')).toContainText('Varsayılan düzen etkin');
     await shot(saPage, info, 'pages-menu-links', 'admin-restored', '1280');
 
     for (const vp of VIEWPORTS) {

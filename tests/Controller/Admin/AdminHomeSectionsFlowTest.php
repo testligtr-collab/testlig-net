@@ -134,7 +134,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
-        self::assertSelectorTextContains('[data-testid="home-sections-layout-state"]', 'Kod varsayılanı etkin');
+        self::assertSelectorTextContains('[data-testid="home-sections-layout-state"]', 'Varsayılan düzen etkin');
         self::assertSelectorTextSame('[data-testid="home-sections-version"]', '0');
         self::assertSelectorTextContains('body', 'Üst menü ve hesap çubuğu');
         self::assertSelectorTextContains('body', 'Alt bilgi (Footer) ve yasal bağlantılar');
@@ -155,12 +155,12 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         $this->submitLogin($saTwoClient, $saTwo->getEmail());
         $saTwoCrawler = $saTwoClient->request('GET', '/yonetim/bolum/ana-sayfa');
         self::assertResponseIsSuccessful();
-        $saTwoCsrf = (string) $saTwoCrawler->filter('form.admin-home-sections-form input[name="_token"]')->attr('value');
-        $saTwoVersion = (string) $saTwoCrawler->filter('form.admin-home-sections-form input[name="expected_version"]')->attr('value');
+        $saTwoCsrf = (string) $saTwoCrawler->filter('form.aui-home-sections-form input[name="_token"]')->attr('value');
+        $saTwoVersion = (string) $saTwoCrawler->filter('form.aui-home-sections-form input[name="expected_version"]')->attr('value');
         self::assertSame('0', $saTwoVersion);
 
-        $saOneCsrf = (string) $saOneCrawler->filter('form.admin-home-sections-form input[name="_token"]')->attr('value');
-        $saOneVersion = (string) $saOneCrawler->filter('form.admin-home-sections-form input[name="expected_version"]')->attr('value');
+        $saOneCsrf = (string) $saOneCrawler->filter('form.aui-home-sections-form input[name="_token"]')->attr('value');
+        $saOneVersion = (string) $saOneCrawler->filter('form.aui-home-sections-form input[name="expected_version"]')->attr('value');
         self::assertSame('0', $saOneVersion);
 
         // Missing or invalid CSRF is rejected with 403 and writes nothing.
@@ -245,7 +245,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertResponseRedirects('/yonetim/bolum/ana-sayfa', 303);
         $saOneAfter = $saOneClient->followRedirect();
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-flash--success', 'Ana sayfa bölüm düzeni kaydedildi.');
+        self::assertSelectorTextContains('.aui-notice--success', 'Ana sayfa bölüm düzeni kaydedildi.');
         self::assertSelectorTextContains('[data-testid="home-sections-layout-state"]', 'Kaydedilmiş düzen etkin');
         self::assertSelectorTextSame('[data-testid="home-sections-version"]', '1');
 
@@ -306,8 +306,8 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::getClient($saOneClient);
         $saReload = $saOneClient->request('GET', '/yonetim/bolum/ana-sayfa');
         self::assertResponseIsSuccessful();
-        $restoreCsrf = (string) $saReload->filter('form.admin-home-sections-form input[name="_token"]')->attr('value');
-        $restoreVersion = (string) $saReload->filter('form.admin-home-sections-form input[name="expected_version"]')->attr('value');
+        $restoreCsrf = (string) $saReload->filter('form.aui-home-sections-form input[name="_token"]')->attr('value');
+        $restoreVersion = (string) $saReload->filter('form.aui-home-sections-form input[name="expected_version"]')->attr('value');
         self::assertSame('1', $restoreVersion);
 
         $saOneClient->request('POST', '/yonetim/bolum/ana-sayfa', [
@@ -318,7 +318,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         ]);
         self::assertResponseRedirects('/yonetim/bolum/ana-sayfa', 303);
         $saOneClient->followRedirect();
-        self::assertSelectorTextContains('.admin-flash--success', 'Ana sayfa bölüm düzeni kaydedildi.');
+        self::assertSelectorTextContains('.aui-notice--success', 'Ana sayfa bölüm düzeni kaydedildi.');
         self::assertSelectorTextSame('[data-testid="home-sections-version"]', '2');
 
         // Anonymous homepage returns cleanly to defaults with all CTAs & queries working.

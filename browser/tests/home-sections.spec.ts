@@ -21,7 +21,7 @@ async function assertNoHorizontalOverflow(page: Page, rootSelector: string): Pro
   const metrics = await page.evaluate((sel) => {
     const root = document.querySelector(sel);
     const view = document.documentElement.clientWidth;
-    const rowTitleOverflow = Array.from(document.querySelectorAll('.admin-home-section-row__title, .admin-home-section-row__desc, .admin-home-section-row__lock'))
+    const rowTitleOverflow = Array.from(document.querySelectorAll('.aui-home-section-row__title, .aui-home-section-row__desc, .aui-home-section-row__lock'))
       .filter((node) => node instanceof HTMLElement && node.scrollWidth > node.clientWidth + 1)
       .map((node) => node.textContent?.slice(0, 40) ?? '');
 
@@ -215,11 +215,11 @@ test('M29-cms Ana Sayfa Bölümleri: SuperAdmin reorder/hide, anon visibility, u
     await saOnePage.locator('#nav-group-site a[href="/yonetim/bolum/ana-sayfa"]').click();
     await saOnePage.waitForURL(/\/yonetim\/bolum\/ana-sayfa$/);
     await expect(saOnePage.getByRole('heading', { level: 1, name: 'Ana sayfa bölümleri' })).toBeVisible();
-    await expect(saOnePage.getByTestId('home-sections-layout-state')).toContainText('Kod varsayılanı etkin');
+    await expect(saOnePage.getByTestId('home-sections-layout-state')).toContainText('Varsayılan düzen etkin');
 
     // Verify fixed areas & lock messages are clearly displayed on the panel.
-    await expect(saOnePage.locator('.admin-home-sections-fixed')).toContainText('Üst menü ve hesap çubuğu');
-    await expect(saOnePage.locator('.admin-home-sections-fixed')).toContainText('Alt bilgi (Footer) ve yasal bağlantılar');
+    await expect(saOnePage.locator('.aui-home-sections-fixed')).toContainText('Üst menü ve hesap çubuğu');
+    await expect(saOnePage.locator('.aui-home-sections-fixed')).toContainText('Alt bilgi (Footer) ve yasal bağlantılar');
     await expect(saOnePage.getByTestId('home-section-row-hero')).toContainText('Sabit ilk konum');
     await expect(saOnePage.getByTestId('home-section-row-closing')).toContainText('Sabit son konum');
 
@@ -228,10 +228,10 @@ test('M29-cms Ana Sayfa Bölümleri: SuperAdmin reorder/hide, anon visibility, u
       await saOnePage.setViewportSize({ width: vp.width, height: vp.height });
       await saOnePage.goto('/yonetim/bolum/ana-sayfa');
       await assertLayout(saOnePage);
-      await assertNoHorizontalOverflow(saOnePage, '.admin-home-sections-page');
+      await assertNoHorizontalOverflow(saOnePage, '.aui-home-sections');
       // Verify long unbroken section title wraps cleanly inside its container without widening viewport.
       const unbrokenWrapOverflow = await saOnePage.evaluate(() => {
-        const title = document.querySelector('.admin-home-section-row__title');
+        const title = document.querySelector('.aui-home-section-row__title');
         if (!(title instanceof HTMLElement)) {
           return -1;
         }
@@ -253,7 +253,7 @@ test('M29-cms Ana Sayfa Bölümleri: SuperAdmin reorder/hide, anon visibility, u
       await saOnePage.setViewportSize({ width: vp.width, height: vp.height });
       await saOnePage.goto('/yonetim/bolum/ana-sayfa/gorunum');
       await assertLayout(saOnePage);
-      await assertNoHorizontalOverflow(saOnePage, '.admin-home-sections-preview-page');
+      await assertNoHorizontalOverflow(saOnePage, '.aui-home-sections-preview');
       await shot(saOnePage, info, 'superadmin', 'home-sections-preview', vp.name);
     }
 
@@ -291,7 +291,7 @@ test('M29-cms Ana Sayfa Bölümleri: SuperAdmin reorder/hide, anon visibility, u
     layoutRestored = false;
     await saOnePage.getByRole('button', { name: 'Düzeni kaydet' }).click();
     await saOnePage.waitForURL(/\/yonetim\/bolum\/ana-sayfa$/);
-    await expect(saOnePage.locator('.admin-flash--success')).toContainText('Ana sayfa bölüm düzeni kaydedildi.');
+    await expect(saOnePage.locator('.aui-notice--success')).toContainText('Ana sayfa bölüm düzeni kaydedildi.');
     await expect(saOnePage.getByTestId('home-sections-version')).toHaveText('1');
 
     // 3. Separate anonymous context visits / at 390 and 1280: sees new order, hidden section absent, working CTAs.
@@ -331,7 +331,7 @@ test('M29-cms Ana Sayfa Bölümleri: SuperAdmin reorder/hide, anon visibility, u
     await saOnePage.getByRole('button', { name: 'Varsayılan sırayı forma yükle' }).click();
     await saOnePage.getByRole('button', { name: 'Düzeni kaydet' }).click();
     await saOnePage.waitForURL(/\/yonetim\/bolum\/ana-sayfa$/);
-    await expect(saOnePage.locator('.admin-flash--success')).toContainText('Ana sayfa bölüm düzeni kaydedildi.');
+    await expect(saOnePage.locator('.aui-notice--success')).toContainText('Ana sayfa bölüm düzeni kaydedildi.');
     layoutRestored = true;
     await expect(saOnePage.getByTestId('home-sections-version')).toHaveText('2');
     await assertClean(saOnePage);

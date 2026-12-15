@@ -161,7 +161,7 @@ final class AdminMenuFooterFlowTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
-        self::assertSelectorTextContains('[data-testid="menu-footer-layout-state"]', 'Kod varsayılanı etkin');
+        self::assertSelectorTextContains('[data-testid="menu-footer-layout-state"]', 'Varsayılan düzen etkin');
         self::assertSelectorTextSame('[data-testid="menu-footer-version"]', '0');
         self::assertSelectorTextContains('[data-testid="menu-footer-row-header_home"]', 'Sabit ilk konum');
         self::assertSelectorTextContains('[data-testid="menu-footer-row-footer_legal_privacy"]', 'Zorunlu ve kilitli');
@@ -180,12 +180,12 @@ final class AdminMenuFooterFlowTest extends WebTestCase
         $this->submitLogin($saTwoClient, $saTwo->getEmail());
         $saTwoCrawler = $saTwoClient->request('GET', '/yonetim/bolum/menu-footer');
         self::assertResponseIsSuccessful();
-        $saTwoCsrf = (string) $saTwoCrawler->filter('form.admin-menu-footer-form input[name="_token"]')->attr('value');
-        $saTwoVersion = (string) $saTwoCrawler->filter('form.admin-menu-footer-form input[name="expected_version"]')->attr('value');
+        $saTwoCsrf = (string) $saTwoCrawler->filter('form.aui-menu-footer-form input[name="_token"]')->attr('value');
+        $saTwoVersion = (string) $saTwoCrawler->filter('form.aui-menu-footer-form input[name="expected_version"]')->attr('value');
         self::assertSame('0', $saTwoVersion);
 
-        $saOneCsrf = (string) $saOneCrawler->filter('form.admin-menu-footer-form input[name="_token"]')->attr('value');
-        $saOneVersion = (string) $saOneCrawler->filter('form.admin-menu-footer-form input[name="expected_version"]')->attr('value');
+        $saOneCsrf = (string) $saOneCrawler->filter('form.aui-menu-footer-form input[name="_token"]')->attr('value');
+        $saOneVersion = (string) $saOneCrawler->filter('form.aui-menu-footer-form input[name="expected_version"]')->attr('value');
         self::assertSame('0', $saOneVersion);
 
         // Missing CSRF rejected with 403 and writes nothing.
@@ -312,7 +312,7 @@ final class AdminMenuFooterFlowTest extends WebTestCase
         self::assertResponseRedirects('/yonetim/bolum/menu-footer', 303);
         $saOneClient->followRedirect();
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-flash--success', 'Menü ve alt bilgi düzeni kaydedildi.');
+        self::assertSelectorTextContains('.aui-notice--success', 'Menü ve alt bilgi düzeni kaydedildi.');
         self::assertSelectorTextContains('[data-testid="menu-footer-layout-state"]', 'Özel düzen etkin');
         self::assertSelectorTextSame('[data-testid="menu-footer-version"]', '1');
 
@@ -390,8 +390,8 @@ final class AdminMenuFooterFlowTest extends WebTestCase
         self::getClient($saOneClient);
         $saReload = $saOneClient->request('GET', '/yonetim/bolum/menu-footer');
         self::assertResponseIsSuccessful();
-        $restoreCsrf = (string) $saReload->filter('form.admin-menu-footer-form input[name="_token"]')->attr('value');
-        $restoreVersion = (string) $saReload->filter('form.admin-menu-footer-form input[name="expected_version"]')->attr('value');
+        $restoreCsrf = (string) $saReload->filter('form.aui-menu-footer-form input[name="_token"]')->attr('value');
+        $restoreVersion = (string) $saReload->filter('form.aui-menu-footer-form input[name="expected_version"]')->attr('value');
         self::assertSame('1', $restoreVersion);
 
         $saOneClient->request('POST', '/yonetim/bolum/menu-footer', [
@@ -402,8 +402,8 @@ final class AdminMenuFooterFlowTest extends WebTestCase
         ]);
         self::assertResponseRedirects('/yonetim/bolum/menu-footer', 303);
         $saOneClient->followRedirect();
-        self::assertSelectorTextContains('.admin-flash--success', 'Menü ve alt bilgi düzeni kaydedildi.');
-        self::assertSelectorTextContains('[data-testid="menu-footer-layout-state"]', 'Kod varsayılanı etkin');
+        self::assertSelectorTextContains('.aui-notice--success', 'Menü ve alt bilgi düzeni kaydedildi.');
+        self::assertSelectorTextContains('[data-testid="menu-footer-layout-state"]', 'Varsayılan düzen etkin');
         self::assertSelectorTextSame('[data-testid="menu-footer-version"]', '2');
 
         $anonRestored = $this->browser();

@@ -125,7 +125,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         $saOneCrawler = $saOneClient->request('GET', '/yonetim/bolum/vitrin');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
-        self::assertSelectorTextContains('[data-testid="hero-slider-layout-state"]', 'Kod varsayılanı etkin');
+        self::assertSelectorTextContains('[data-testid="hero-slider-layout-state"]', 'Varsayılan düzen etkin');
         self::assertSelectorTextSame('[data-testid="hero-slider-version"]', '0');
         $this->assertHeroRowCount(0);
 
@@ -135,7 +135,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="preview-hero"]', 'Öğrenmek için');
         $this->assertHeroRowCount(0);
 
-        $saOneCsrf = (string) $saOneCrawler->filter('form.admin-hero-slider-form input[name="_token"]')->attr('value');
+        $saOneCsrf = (string) $saOneCrawler->filter('form.aui-hero-slider-form input[name="_token"]')->attr('value');
         self::assertNotSame('', $saOneCsrf);
 
         // Missing or invalid CSRF is rejected with 403 and writes nothing.
@@ -193,7 +193,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         $this->submitLogin($saTwoClient, $saTwo->getEmail());
         $saTwoCrawler = $saTwoClient->request('GET', '/yonetim/bolum/vitrin');
         self::assertResponseIsSuccessful();
-        $saTwoCsrf = (string) $saTwoCrawler->filter('form.admin-hero-slider-form input[name="_token"]')->attr('value');
+        $saTwoCsrf = (string) $saTwoCrawler->filter('form.aui-hero-slider-form input[name="_token"]')->attr('value');
 
         $slidesV1 = [
             $this->slide('Birinci vitrin başlığı', 'Birinci açıklama metni.', 'hero-students', 'register', null),
@@ -243,7 +243,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         // Step 4: Reordering applies to the next anonymous request.
         self::getClient($saOneClient);
         $saOneCrawler = $saOneClient->request('GET', '/yonetim/bolum/vitrin');
-        $saOneCsrf = (string) $saOneCrawler->filter('form.admin-hero-slider-form input[name="_token"]')->attr('value');
+        $saOneCsrf = (string) $saOneCrawler->filter('form.aui-hero-slider-form input[name="_token"]')->attr('value');
         self::assertSelectorTextSame('[data-testid="hero-slider-version"]', '1');
         self::assertSelectorTextContains('[data-testid="hero-slider-layout-state"]', 'Özel vitrin etkin');
 
@@ -270,7 +270,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         self::assertResponseStatusCodeSame(303);
         $saOneCrawler = $saOneClient->request('GET', '/yonetim/bolum/vitrin');
         self::assertSelectorTextSame('[data-testid="hero-slider-version"]', '2');
-        $saOneCsrf = (string) $saOneCrawler->filter('form.admin-hero-slider-form input[name="_token"]')->attr('value');
+        $saOneCsrf = (string) $saOneCrawler->filter('form.aui-hero-slider-form input[name="_token"]')->attr('value');
 
         // Step 5: A single slide renders without carousel controls.
         self::getClient($saOneClient);
@@ -361,7 +361,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         // The management screen is back to the code-default state.
         self::getClient($saOneClient);
         $saOneCrawler = $saOneClient->request('GET', '/yonetim/bolum/vitrin');
-        self::assertSelectorTextContains('[data-testid="hero-slider-layout-state"]', 'Kod varsayılanı etkin');
+        self::assertSelectorTextContains('[data-testid="hero-slider-layout-state"]', 'Varsayılan düzen etkin');
         self::assertSelectorTextSame('[data-testid="hero-slider-version"]', '0');
     }
 
@@ -401,7 +401,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         $this->submitLogin($client, $sa->getEmail());
         $client->request('GET', '/yonetim/bolum/vitrin');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('[data-testid="hero-slider-layout-state"]', 'Kod varsayılanı etkin');
+        self::assertSelectorTextContains('[data-testid="hero-slider-layout-state"]', 'Varsayılan düzen etkin');
         self::assertSelectorTextSame('[data-testid="hero-slider-version"]', '7');
     }
 
@@ -432,8 +432,8 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         self::getClient($client);
         $crawler = $client->request('GET', '/yonetim/bolum/ana-sayfa');
         self::assertResponseIsSuccessful();
-        $csrf = (string) $crawler->filter('form.admin-home-sections-form input[name="_token"]')->attr('value');
-        $version = (string) $crawler->filter('form.admin-home-sections-form input[name="expected_version"]')->attr('value');
+        $csrf = (string) $crawler->filter('form.aui-home-sections-form input[name="_token"]')->attr('value');
+        $version = (string) $crawler->filter('form.aui-home-sections-form input[name="expected_version"]')->attr('value');
 
         $keys = ['hero', 'siniflar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'her-ekran', 'haberler', 'closing'];
         $visibility = [];

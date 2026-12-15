@@ -6,7 +6,7 @@ async function assertNoHorizontalOverflow(page: Page, rootSelector: string): Pro
     const root = document.querySelector(sel);
     const view = document.documentElement.clientWidth;
     const wrappedIssues = Array.from(document.querySelectorAll(
-      '.admin-menu-footer-row__title, .admin-menu-footer-group__legend, .admin-menu-footer-group__desc, footer a',
+      '.aui-menu-footer-row__title, .aui-menu-footer-group__legend, .aui-menu-footer-group__desc, footer a',
     ))
       .filter((node) => node instanceof HTMLElement && node.scrollWidth > node.clientWidth + 1)
       .map((node) => node.textContent?.slice(0, 40) ?? '');
@@ -65,7 +65,7 @@ async function resetContactIfNeeded(page: Page, watcher: ReturnType<typeof watch
   watcher.arm('/yonetim/bolum/iletisim/sifirla', 'POST', 303);
   await resetButton.click();
   await page.getByRole('dialog', { name: 'İşlemi onayla' }).getByRole('button', { name: 'Onayla' }).click();
-  await expect(page.locator('.admin-flash--success')).toBeVisible();
+  await expect(page.locator('.aui-notice--success')).toBeVisible();
   watcher.assertIdle();
 }
 
@@ -73,16 +73,16 @@ async function resetMenuFooterIfNeeded(page: Page, watcher: ReturnType<typeof wa
   await page.goto('/yonetim/bolum/menu-footer');
   const state = (await page.getByTestId('menu-footer-layout-state').textContent()) ?? '';
   const aboutValue = await page.getByTestId('menu-footer-about-page').inputValue();
-  if (state.includes('Kod varsayılanı etkin') && aboutValue === '') {
+  if (state.includes('Varsayılan düzen etkin') && aboutValue === '') {
     return;
   }
   await page.getByRole('button', { name: 'Varsayılan sırayı forma yükle' }).click();
   await expect(page.getByTestId('menu-footer-about-page')).toHaveValue('');
   watcher.arm('/yonetim/bolum/menu-footer', 'POST', 303);
   await page.getByRole('button', { name: 'Düzeni kaydet' }).click();
-  await expect(page.locator('.admin-flash--success')).toBeVisible();
+  await expect(page.locator('.aui-notice--success')).toBeVisible();
   watcher.assertIdle();
-  await expect(page.getByTestId('menu-footer-layout-state')).toContainText('Kod varsayılanı etkin');
+  await expect(page.getByTestId('menu-footer-layout-state')).toContainText('Varsayılan düzen etkin');
   await expect(page.getByTestId('menu-footer-about-page')).toHaveValue('');
 }
 
@@ -198,20 +198,20 @@ test('M29-cms footer Hakkımızda/Yardım: empty -> assign -> visitor -> unpubli
     const aboutValue = await aboutOption.first().getAttribute('value');
     expect(aboutValue).toBeTruthy();
     await saPage.getByTestId('menu-footer-about-page').selectOption(String(aboutValue));
-    await assertNoHorizontalOverflow(saPage, '.admin-menu-footer-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-menu-footer');
     await shot(saPage, info, 'superadmin', 'menu-footer-about-selected', '1280');
 
     await saPage.setViewportSize({ width: 390, height: 844 });
     await saPage.goto('/yonetim/bolum/menu-footer');
     await saPage.getByTestId('menu-footer-about-page').selectOption(String(aboutValue));
-    await assertNoHorizontalOverflow(saPage, '.admin-menu-footer-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-menu-footer');
     await shot(saPage, info, 'superadmin', 'menu-footer-about-390', '390');
     await saPage.setViewportSize({ width: 1280, height: 900 });
     await expect(saPage.getByTestId('menu-footer-about-page')).toHaveValue(String(aboutValue));
 
     saWatcher.arm('/yonetim/bolum/menu-footer', 'POST', 303);
     await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toBeVisible();
+    await expect(saPage.locator('.aui-notice--success')).toBeVisible();
     saWatcher.assertIdle();
 
     await saPage.goto('/yonetim/bolum/iletisim');
@@ -224,7 +224,7 @@ test('M29-cms footer Hakkımızda/Yardım: empty -> assign -> visitor -> unpubli
     await saPage.getByTestId('contact-help-page').selectOption(String(helpValue));
     saWatcher.arm('/yonetim/bolum/iletisim', 'POST', 303);
     await saPage.getByRole('button', { name: 'İletişim bilgilerini kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toBeVisible();
+    await expect(saPage.locator('.aui-notice--success')).toBeVisible();
     saWatcher.assertIdle();
 
     for (const viewport of VIEWPORTS) {
@@ -284,7 +284,7 @@ test('M29-cms footer Hakkımızda/Yardım: empty -> assign -> visitor -> unpubli
     await saPage.getByTestId('menu-footer-about-page').selectOption('');
     saWatcher.arm('/yonetim/bolum/menu-footer', 'POST', 303);
     await saPage.getByRole('button', { name: 'Düzeni kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toBeVisible();
+    await expect(saPage.locator('.aui-notice--success')).toBeVisible();
     saWatcher.assertIdle();
 
     await anonPage.goto('/');
