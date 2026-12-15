@@ -107,7 +107,7 @@
             {% for label, messages in app.flashes %}
                 {% for message in messages %}
                     {% set flash_tone = label == 'success' ? 'success' : (label == 'error' ? 'error' : (label == 'warning' ? 'warning' : 'info')) %}
-                    <div class="aui-notice aui-notice--{{ flash_tone }}" role="{{ label == 'error' ? 'alert' : 'status' }}"{% if label == 'error' %} tabindex="-1"{% endif %}>{{ message }}</div>
+                    <div class="admin-flash admin-flash--{{ flash_tone }} aui-notice aui-notice--{{ flash_tone }}" role="{{ label == 'error' ? 'alert' : 'status' }}"{% if label == 'error' %} tabindex="-1"{% endif %}>{{ message }}</div>
                 {% endfor %}
             {% endfor %}
             {% block panel_content %}{% endblock %}

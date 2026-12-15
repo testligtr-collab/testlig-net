@@ -805,6 +805,8 @@ a.aui-table__title:hover {
     flex-direction: column;
     gap: 16px;
     padding: 16px 20px 20px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .aui-form-row {
@@ -1018,9 +1020,11 @@ a.aui-table__title:hover {
 
 .aui-split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     align-items: start;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .aui-split__main,
@@ -1108,7 +1112,10 @@ a.aui-table__title:hover {
 }
 
 .aui-tech code {
+    display: block;
     font-size: 13px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 /* ---------- Bilgi kutusu ---------- */
@@ -1169,8 +1176,14 @@ a.aui-table__title:hover {
 
 /* ---------- Dar ekran ---------- */
 
-@media (max-width: 1023px) {
+@media (min-width: 1024px) {
     .aui-split {
+        grid-template-columns: minmax(0, 1fr) 340px;
+    }
+}
+
+@media (max-width: 960px) {
+    .aui-split.aui-qna-mod-detail__grid {
         grid-template-columns: minmax(0, 1fr);
     }
 }
@@ -4557,9 +4570,28 @@ a.aui-table__title:hover {
 .aui-page.aui-qna-mod,
 .aui-page.aui-qna-mod-detail,
 .aui-page.aui-pages,
-.aui-page.aui-pages-show {
+.aui-page.aui-pages-show,
+.aui-page.aui-menu-footer {
     min-width: 0;
     max-width: 100%;
+    overflow-x: clip;
+}
+.aui-blog-show-summary p,
+.aui-blog-show-body__text,
+.aui-pages-show-summary p,
+.aui-pages-show-body__text {
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.aui-blog-show-summary + .aui-blog-show-body,
+.aui-pages-show-summary + .aui-pages-show-body {
+    margin-top: 1rem;
+}
+.aui-tech {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
 }
 .is-admin-panel:not(.is-workspace) .panel-content:has(.aui-page) {
     overflow-x: clip;
