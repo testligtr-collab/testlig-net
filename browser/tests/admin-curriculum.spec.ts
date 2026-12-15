@@ -84,7 +84,7 @@ test('curriculum program tree, create error, delete block, and moderator view', 
     await summary.focus();
     await page.keyboard.press('Tab');
     await expect(page.locator(':focus')).toHaveText(/İncele/);
-    expect(await page.locator(':focus').evaluate((node) => getComputedStyle(node).outlineWidth)).not.toBe('0px');
+    await expect.poll(async () => page.locator(':focus').evaluate((node) => getComputedStyle(node).outlineWidth)).not.toBe('0px');
     await page.keyboard.press('Shift+Tab');
     await expect(summary).toBeFocused();
     await expect.poll(async () => summary.evaluate((node) => getComputedStyle(node).outlineWidth)).not.toBe('0px');
