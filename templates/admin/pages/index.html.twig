@@ -2,126 +2,118 @@
 
 {% block title %}Sayfalar — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Sayfalar'
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <div class="admin-pages-page">
-        {% include 'admin/_page_header.html.twig' with {
+    <div class="aui-page aui-pages">
+        {% include 'admin/_ui/page_header.html.twig' with {
             title: 'Sayfalar',
-            crumb_label: 'Sayfalar',
-            description: 'Site sayfalarını taslak olarak oluşturun, önizleyin ve yayımlayın. Yasal sayfalar kodda sabittir; bu ekran onların yerine geçmez.',
-            primary_href: path('app_admin_pages_new'),
-            primary_label: '+ Yeni sayfa',
-            primary_class: 'btn admin-pages-primary',
-            heading_class: 'admin-pages-head'
+            description: 'Site sayfalarını taslak olarak oluştur, önizle ve yayımla; yasal sayfalar kodda sabittir.',
+            actions: [{ kind: 'create', label: '+ Yeni sayfa', href: path('app_admin_pages_new') }]
         } only %}
 
-        <section class="admin-section admin-pages-filters-card" aria-labelledby="pages-filters-heading">
-            <h2 id="pages-filters-heading" class="sr-only">Sayfa filtreleri</h2>
-            <nav class="admin-pages-status-tabs" aria-label="Yayın durumu hızlı filtresi">
-                <a class="btn {{ active_status == '' ? 'admin-pages-primary' : 'btn--ghost' }}" href="{{ path('app_admin_pages') }}" {% if active_status == '' %}aria-current="page"{% endif %}>Tümü ({{ page.totalAll }})</a>
-                <a class="btn {{ active_status == 'taslak' ? 'admin-pages-primary' : 'btn--ghost' }}" href="{{ path('app_admin_pages', {durum: 'taslak'}) }}" {% if active_status == 'taslak' %}aria-current="page"{% endif %}>Taslak ({{ page.draftCount }})</a>
-                <a class="btn {{ active_status == 'yayinda' ? 'admin-pages-primary' : 'btn--ghost' }}" href="{{ path('app_admin_pages', {durum: 'yayinda'}) }}" {% if active_status == 'yayinda' %}aria-current="page"{% endif %}>Yayında ({{ page.publishedCount }})</a>
-                <a class="btn {{ active_status == 'yayindan-kaldirildi' ? 'admin-pages-primary' : 'btn--ghost' }}" href="{{ path('app_admin_pages', {durum: 'yayindan-kaldirildi'}) }}" {% if active_status == 'yayindan-kaldirildi' %}aria-current="page"{% endif %}>Yayından kaldırıldı ({{ page.unpublishedCount }})</a>
-            </nav>
+        {% include 'admin/_ui/tabs.html.twig' with {
+            aria_label: 'Yayın durumu hızlı filtresi',
+            items: [
+                { id: 'all', label: 'Tümü (' ~ page.totalAll ~ ')', href: path('app_admin_pages'), current: active_status == '' },
+                { id: 'draft', label: 'Taslak (' ~ page.draftCount ~ ')', href: path('app_admin_pages', {durum: 'taslak'}), current: active_status == 'taslak' },
+                { id: 'published', label: 'Yayında (' ~ page.publishedCount ~ ')', href: path('app_admin_pages', {durum: 'yayinda'}), current: active_status == 'yayinda' },
+                { id: 'unpublished', label: 'Yayından kaldırıldı (' ~ page.unpublishedCount ~ ')', href: path('app_admin_pages', {durum: 'yayindan-kaldirildi'}), current: active_status == 'yayindan-kaldirildi' }
+            ]
+        } only %}
 
-            <form method="get" action="{{ path('app_admin_pages') }}" class="admin-filters admin-pages-filters-form">
-                <div class="admin-pages-filters__grid">
-                    <div class="admin-pages-filters__field">
-                        <label for="pages-filter-status">Durum</label>
-                        <select id="pages-filter-status" name="durum">
-                            <option value="">Tümü</option>
-                            <option value="taslak" {% if active_status == 'taslak' %}selected{% endif %}>Taslak</option>
-                            <option value="yayinda" {% if active_status == 'yayinda' %}selected{% endif %}>Yayında</option>
-                            <option value="yayindan-kaldirildi" {% if active_status == 'yayindan-kaldirildi' %}selected{% endif %}>Yayından kaldırıldı</option>
-                        </select>
-                    </div>
-                    <div class="admin-pages-filters__actions">
-                        <button type="submit" class="btn admin-pages-primary">Filtrele</button>
-                        {% if has_active_filters %}
-                            <a class="btn btn--ghost" href="{{ path('app_admin_pages') }}">Temizle</a>
-                        {% endif %}
-                    </div>
-                </div>
-            </form>
-        </section>
+        {% include 'admin/_ui/filter_bar.html.twig' with {
+            action: path('app_admin_pages'),
+            aria_label: 'Sayfa filtreleri',
+            active: has_active_filters,
+            clear_href: path('app_admin_pages'),
+            fields: [
+                {
+                    kind: 'select',
+                    id: 'pages-filter-status',
+                    name: 'durum',
+                    label: 'Durum',
+                    value: active_status,
+                    blank_label: 'Tümü',
+                    options: [
+                        { value: 'taslak', label: 'Taslak' },
+                        { value: 'yayinda', label: 'Yayında' },
+                        { value: 'yayindan-kaldirildi', label: 'Yayından kaldırıldı' }
+                    ]
+                }
+            ]
+        } only %}
 
-        <section class="admin-pages-list" aria-labelledby="pages-list-heading">
-            <h2 id="pages-list-heading">Sayfa listesi ({{ page.filteredTotal }})</h2>
-            {% if page.pages is empty %}
-                {% include 'components/empty_state.html.twig' with {
-                    title: has_active_filters ? 'Filtreye uygun sayfa yok' : 'Henüz sayfa yok',
-                    body: has_active_filters ? 'Farklı bir durum filtresi seçebilirsiniz.' : 'İlk sayfayı taslak olarak oluşturabilirsiniz.'
-                } %}
-            {% else %}
-                <div class="admin-table-wrap">
-                    <table class="admin-table admin-pages-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Başlık</th>
-                                <th scope="col">Durum</th>
-                                <th scope="col">İşlem</th>
+        {% if page.pages is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: has_active_filters ? 'Filtreye uygun sayfa yok' : 'Henüz sayfa yok',
+                body: has_active_filters ? 'Farklı bir durum filtresi seçebilirsiniz.' : 'İlk sayfayı taslak olarak oluşturabilirsiniz.',
+                count_label: '0 kayıt'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Sayfa listesi',
+                heading_id: 'pages-list-heading',
+                count_label: page.filteredTotal ~ ' kayıt',
+                table_class: ' aui-pages-table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Başlık</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in page.pages %}
+                            {% set status = admin_status(item.status.value) %}
+                            <tr data-page-row data-status="{{ item.status.value }}">
+                                <td data-label="Başlık">
+                                    <span class="aui-table__title">{{ item.title }}</span>
+                                    <span class="aui-text-muted">/sayfalar/{{ item.slug }}</span>
+                                </td>
+                                <td data-label="Durum" class="aui-nowrap">
+                                    {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status.label, variant: status.variant } only %}
+                                </td>
+                                <td data-label="İşlem">
+                                    <div class="aui-pages__action-links">
+                                        <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_pages_show', {id: item.id.toRfc4122}) }}">İncele</a>
+                                        <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_pages_preview', {id: item.id.toRfc4122}) }}">Önizle</a>
+                                    </div>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            {% for item in page.pages %}
-                                {% set status = admin_status(item.status.value) %}
-                                <tr data-page-row data-status="{{ item.status.value }}">
-                                    <td class="admin-pages__title-cell">
-                                        <div class="admin-pages__title-wrap">
-                                            <span class="admin-pages__title">{{ item.title }}</span>
-                                            <span class="admin-pages__slug muted">/sayfalar/{{ item.slug }}</span>
-                                        </div>
-                                        <div class="admin-pages__mobile">
-                                            <div class="admin-pages__mobile-row">
-                                                <span class="admin-pages__label">Başlık</span>
-                                                <span class="admin-pages__title">{{ item.title }}</span>
-                                            </div>
-                                            <div class="admin-pages__mobile-row">
-                                                <span class="admin-pages__label">Adres</span>
-                                                <span>/sayfalar/{{ item.slug }}</span>
-                                            </div>
-                                            <div class="admin-pages__mobile-row">
-                                                <span class="admin-pages__label">Durum</span>
-                                                <span class="admin-status admin-status--{{ status.variant }}"><span class="admin-status__dot" aria-hidden="true"></span>{{ status.label }}</span>
-                                            </div>
-                                            <div class="admin-pages__mobile-actions">
-                                                <a class="admin-pages__open" href="{{ path('app_admin_pages_show', {id: item.id.toRfc4122}) }}">İncele <span aria-hidden="true">→</span></a>
-                                                <a class="admin-pages__preview-link" href="{{ path('app_admin_pages_preview', {id: item.id.toRfc4122}) }}">Önizle</a>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="admin-pages__status">
-                                        <span class="admin-status admin-status--{{ status.variant }}"><span class="admin-status__dot" aria-hidden="true"></span>{{ status.label }}</span>
-                                    </td>
-                                    <td class="admin-pages__action">
-                                        <div class="admin-pages__action-links">
-                                            <a href="{{ path('app_admin_pages_show', {id: item.id.toRfc4122}) }}">İncele <span aria-hidden="true">→</span></a>
-                                            <a href="{{ path('app_admin_pages_preview', {id: item.id.toRfc4122}) }}">Önizle</a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-
-                {% if page.lastPage > 1 %}
-                    <nav class="admin-pagination" aria-label="Sayfa yönetim sayfaları">
-                        {% if page.page > 1 %}
-                            <a href="{{ path('app_admin_pages', {
-                                sayfa: page.page - 1,
-                                durum: active_status != '' ? active_status : null
-                            }) }}">Önceki</a>
-                        {% endif %}
-                        <span>Sayfa {{ page.page }} / {{ page.lastPage }}</span>
-                        {% if page.page < page.lastPage %}
-                            <a href="{{ path('app_admin_pages', {
-                                sayfa: page.page + 1,
-                                durum: active_status != '' ? active_status : null
-                            }) }}">Sonraki</a>
-                        {% endif %}
-                    </nav>
-                {% endif %}
-            {% endif %}
-        </section>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if page.lastPage > 1 %}
+                        <nav class="aui-pagination" aria-label="Sayfa yönetim sayfaları">
+                            <p class="aui-pagination__meta">Sayfa {{ page.page }} / {{ page.lastPage }}</p>
+                            <div class="aui-pagination__links">
+                                {% if page.page > 1 %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_pages', {
+                                        sayfa: page.page - 1,
+                                        durum: active_status != '' ? active_status : null
+                                    }) }}">Önceki</a>
+                                {% endif %}
+                                {% if page.page < page.lastPage %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_pages', {
+                                        sayfa: page.page + 1,
+                                        durum: active_status != '' ? active_status : null
+                                    }) }}">Sonraki</a>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
     </div>
 {% endblock %}

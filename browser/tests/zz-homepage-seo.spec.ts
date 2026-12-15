@@ -40,9 +40,9 @@ async function resetSeoIfNeeded(page: Page, watcher: ReturnType<typeof watchExpe
   watcher.arm('/yonetim/bolum/seo/sifirla', 'POST', 303);
   await resetButton.click();
   await page.getByRole('dialog', { name: 'İşlemi onayla' }).getByRole('button', { name: 'Onayla' }).click();
-  await expect(page.locator('.admin-flash--success')).toBeVisible();
+  await expect(page.locator('.aui-notice--success')).toBeVisible();
   watcher.assertIdle();
-  await expect(page.getByTestId('seo-settings-state')).toContainText('Kod varsayılanı etkin');
+  await expect(page.getByTestId('seo-settings-state')).toContainText('Varsayılan düzen etkin');
   await expect(page.getByTestId('seo-version')).toHaveText('0');
 }
 
@@ -129,7 +129,7 @@ test('M28-seo Ana sayfa SEO: default -> save -> visitor metadata -> invalid -> r
     await saPage.goto('/yonetim');
     await expect(saPage.locator('#panel-sidebar a[href="/yonetim/bolum/seo"]')).toHaveCount(1);
     await saPage.goto('/yonetim/bolum/seo');
-    await expect(saPage.getByTestId('seo-settings-state')).toContainText('Kod varsayılanı etkin');
+    await expect(saPage.getByTestId('seo-settings-state')).toContainText('Varsayılan düzen etkin');
     await expect(saPage.getByTestId('seo-version')).toHaveText('0');
     await expect(saPage.getByTestId('preview-search-title')).toHaveText(DEFAULT_TITLE);
     await assertLayout(saPage);
@@ -141,7 +141,7 @@ test('M28-seo Ana sayfa SEO: default -> save -> visitor metadata -> invalid -> r
 
     saWatcher.arm('/yonetim/bolum/seo', 'POST', 303);
     await saPage.getByRole('button', { name: 'SEO bilgilerini kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toBeVisible();
+    await expect(saPage.locator('.aui-notice--success')).toBeVisible();
     saWatcher.assertIdle();
     await expect(saPage.getByTestId('seo-settings-state')).toContainText('Özel SEO bilgileri etkin');
     await expect(saPage.getByTestId('seo-version')).toHaveText('1');
@@ -192,7 +192,7 @@ test('M28-seo Ana sayfa SEO: default -> save -> visitor metadata -> invalid -> r
 
     saWatcher.arm('/yonetim/bolum/seo', 'POST', 303);
     await saPage.getByRole('button', { name: 'SEO bilgilerini kaydet' }).click();
-    await expect(saPage.locator('.admin-flash--success')).toBeVisible();
+    await expect(saPage.locator('.aui-notice--success')).toBeVisible();
     saWatcher.assertIdle();
     await expect(saPage.getByTestId('seo-version')).toHaveText('2');
 

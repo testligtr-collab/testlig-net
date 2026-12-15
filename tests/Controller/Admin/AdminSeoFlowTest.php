@@ -115,7 +115,7 @@ final class AdminSeoFlowTest extends WebTestCase
         $saOneCrawler = $saOneClient->request('GET', '/yonetim/bolum/seo');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
-        self::assertSelectorTextContains('[data-testid="seo-settings-state"]', 'Kod varsayılanı etkin');
+        self::assertSelectorTextContains('[data-testid="seo-settings-state"]', 'Varsayılan düzen etkin');
         self::assertSelectorTextSame('[data-testid="seo-version"]', '0');
         self::assertSame('', (string) $saOneCrawler->filter('[data-testid="seo-title"]')->attr('value'));
         self::assertSelectorTextSame('[data-testid="preview-search-title"]', HomepageSeoResolver::DEFAULT_TITLE);
@@ -400,8 +400,8 @@ final class AdminSeoFlowTest extends WebTestCase
         }
 
         return [
-            (string) $crawler->filter('form.admin-seo-form input[name="_token"]')->attr('value'),
-            (string) $crawler->filter('form.admin-seo-form input[name="expected_version"]')->attr('value'),
+            (string) $crawler->filter('form.aui-seo-form input[name="_token"]')->attr('value'),
+            (string) $crawler->filter('form.aui-seo-form input[name="expected_version"]')->attr('value'),
         ];
     }
 

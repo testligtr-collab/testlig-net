@@ -117,9 +117,9 @@ final class SitePageSeoFlowTest extends WebTestCase
         $this->unpublishViaShowPage($sa, $showPathA);
         self::getClient($sa);
         $crawler = $sa->request('GET', $showPathA.'/duzenle');
-        $token = (string) $crawler->filter('form.admin-pages-form input[name="_token"]')->attr('value');
-        $version = (string) $crawler->filter('form.admin-pages-form input[name="expected_version"]')->attr('value');
-        $status = (string) $crawler->filter('form.admin-pages-form input[name="expected_status"]')->attr('value');
+        $token = (string) $crawler->filter('form.aui-pages-form input[name="_token"]')->attr('value');
+        $version = (string) $crawler->filter('form.aui-pages-form input[name="expected_version"]')->attr('value');
+        $status = (string) $crawler->filter('form.aui-pages-form input[name="expected_status"]')->attr('value');
         $sa->request('POST', $showPathA, [
             '_token' => $token,
             'expected_version' => $version,
