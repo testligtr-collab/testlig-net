@@ -3620,3 +3620,77 @@ a.aui-table__title:hover {
 .aui-qna-preview-surface {
     margin-top: 8px;
 }
+
+/* E+F Site ve yayın (Görev 49 Faz 2) */
+.aui-list {
+    margin: 0;
+    padding-left: 1.2em;
+}
+.aui-list li + li {
+    margin-top: 6px;
+}
+.aui-pages__action-links,
+.aui-news-show-actions,
+.aui-blog-show-actions,
+.aui-pages-show-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.aui-news-categories__list,
+.aui-blog-categories__list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+}
+.aui-news-categories__list li,
+.aui-blog-categories__list li {
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--aui-line);
+}
+.aui-seo-image-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+.aui-seo-thumb,
+.aui-seo-preview-card__image {
+    border-radius: var(--aui-radius-control);
+    border: 1px solid var(--aui-line);
+    object-fit: cover;
+}
+.aui-seo-preview__grid {
+    display: grid;
+    gap: 16px;
+}
+@media (min-width: 900px) {
+    .aui-seo-preview__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.aui-seo-preview-card {
+    padding: 14px;
+    border: 1px solid var(--aui-line);
+    border-radius: var(--aui-radius-card);
+    background: var(--aui-surface-subtle);
+}
+.aui-seo-preview-card__title {
+    margin: 6px 0;
+    font-weight: 700;
+    color: var(--aui-primary);
+}
+.aui-seo-preview-card__url,
+.aui-seo-preview-card__desc {
+    margin: 0;
+    color: var(--aui-text-muted);
+    font-size: 13px;
+}
+.aui-home-section-row,
+.aui-hero-slider-row,
+.aui-menu-footer-row {
+    list-style: none;
+}
