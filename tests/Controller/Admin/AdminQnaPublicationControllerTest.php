@@ -275,7 +275,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
         ]);
         self::assertResponseStatusCodeSame(303);
         $sa->followRedirect();
-        self::assertSelectorTextContains('.admin-qna-moderation-dl a[href="/soru-cevap/carpma-isleminde-sira-onemi"]', '/soru-cevap/carpma-isleminde-sira-onemi');
+        self::assertSelectorTextContains('.aui-qna-mod-dl a[href="/soru-cevap/carpma-isleminde-sira-onemi"]', '/soru-cevap/carpma-isleminde-sira-onemi');
 
         $this->useClient($anon);
         $anon->request('GET', '/soru-cevap/carpma-isleminde-sira-onemi');
@@ -285,7 +285,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
 
         // Moderation hide on source withdraws showcase automatically; unhide does NOT auto-republish.
         $modCrawler = $sa->request('GET', '/yonetim/bolum/soru-cevap/moderasyon/'.$seed['answeredId']);
-        $modHideToken = (string) $modCrawler->filter('form.admin-qna-moderation-form input[name="_token"]')->attr('value');
+        $modHideToken = (string) $modCrawler->filter('form.aui-qna-moderation-form input[name="_token"]')->attr('value');
         $sa->request('POST', '/yonetim/bolum/soru-cevap/moderasyon/'.$seed['answeredId'].'/gizle', [
             '_token' => $modHideToken,
             'expected_visibility' => 'visible',
@@ -301,7 +301,7 @@ final class AdminQnaPublicationControllerTest extends WebTestCase
 
         // Unhide source -> publication remains Yayından kaldırıldı until SuperAdmin explicitly republishes.
         $modAfterHide = $sa->request('GET', '/yonetim/bolum/soru-cevap/moderasyon/'.$seed['answeredId']);
-        $modUnhideToken = (string) $modAfterHide->filter('form.admin-qna-moderation-form input[name="_token"]')->attr('value');
+        $modUnhideToken = (string) $modAfterHide->filter('form.aui-qna-moderation-form input[name="_token"]')->attr('value');
         $sa->request('POST', '/yonetim/bolum/soru-cevap/moderasyon/'.$seed['answeredId'].'/geri-ac', [
             '_token' => $modUnhideToken,
             'expected_visibility' => 'hidden',

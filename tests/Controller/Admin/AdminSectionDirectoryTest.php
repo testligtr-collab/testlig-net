@@ -163,7 +163,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Soru-cevap');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-qna-overview-page');
+        self::assertSelectorExists('.aui-qna');
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();

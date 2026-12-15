@@ -3543,3 +3543,80 @@ a.aui-table__title:hover {
 .aui-videos__open:hover {
     text-decoration: underline;
 }
+
+/* E+F Soru-cevap (Görev 49 Faz 2) */
+.aui-qna-wrap {
+    overflow-wrap: anywhere;
+}
+.aui-readonly {
+    padding: 12px 14px;
+    border: 1px solid var(--aui-line);
+    border-radius: var(--aui-radius-control);
+    background: var(--aui-surface-subtle);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.aui-qna-mod-detail__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -8px 0 16px;
+}
+.aui-qna-mod__sub,
+.aui-qna-assign__email {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+}
+.aui-qna-mod-reason {
+    margin-top: 12px;
+}
+.aui-qna-mod-reason__title {
+    margin: 12px 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.aui-qna-source-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.aui-qna-source-list__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-top: 1px solid var(--aui-line);
+}
+.aui-qna-source-list__item:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+.aui-qna-source-list__copy {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+.aui-qna-pub-row-actions,
+.aui-qna-pub-workflow-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.aui-qna-source-picker__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.aui-qna-source-picker__row .aui-control {
+    flex: 1 1 220px;
+}
+.aui-qna-preview-surface {
+    margin-top: 8px;
+}
