@@ -217,7 +217,7 @@ test('M27-news Blog real 5-step editorial workflow, dual-admin SoD, News isolati
   await expect(categoryInput).toHaveAttribute('id', 'blog-category-name');
   await categoryInput.fill(data.paths.blogLongCategory);
   await authorPage.getByRole('button', { name: 'Kategori ekle' }).click();
-  await expect(authorPage.locator('.admin-blog-categories__list')).toContainText(data.paths.blogLongCategory);
+  await expect(authorPage.locator('.aui-blog-categories__list')).toContainText(data.paths.blogLongCategory);
 
   await authorPage.getByRole('link', { name: /Yeni yazı/ }).click();
   await expect(authorPage).toHaveURL(/\/yonetim\/blog\/yeni$/);
@@ -241,7 +241,7 @@ test('M27-news Blog real 5-step editorial workflow, dual-admin SoD, News isolati
   for (const vp of BLOG_VIEWPORTS) {
     await authorPage.setViewportSize(vp);
     await assertLayout(authorPage);
-    await assertNoHorizontalOverflow(authorPage, '.admin-blog-form-page');
+    await assertNoHorizontalOverflow(authorPage, '.aui-blog-form');
     await shot(authorPage, info, 'blog-admin', 'form', vp.name);
   }
   await authorPage.setViewportSize({ width: 1280, height: 900 });
@@ -302,12 +302,12 @@ test('M27-news Blog real 5-step editorial workflow, dual-admin SoD, News isolati
     await publisherPage.setViewportSize(vp);
     await publisherPage.goto('/yonetim/blog?durum=yayinda');
     await assertLayout(publisherPage);
-    await assertNoHorizontalOverflow(publisherPage, '.admin-blog-page');
+    await assertNoHorizontalOverflow(publisherPage, '.aui-blog');
     await shot(publisherPage, info, 'blog-admin', 'liste', vp.name);
 
     await publisherPage.goto(adminDetailPath);
     await assertLayout(publisherPage);
-    await assertNoHorizontalOverflow(publisherPage, '.admin-blog-show-page');
+    await assertNoHorizontalOverflow(publisherPage, '.aui-blog-show');
     await shot(publisherPage, info, 'blog-admin', 'detay', vp.name);
   }
   await publisherPage.setViewportSize({ width: 1280, height: 900 });

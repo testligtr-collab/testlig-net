@@ -87,7 +87,7 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
     await page.setViewportSize(viewport);
     await page.goto(draftPath);
     await expect(page.getByRole('heading', { level: 1, name: 'Detay taslak basligi' })).toBeVisible();
-    await expect(page.locator('.admin-news-show-head .admin-status', { hasText: 'Taslak' })).toBeVisible();
+    await expect(page.locator('.aui-news-show-head .aui-chip', { hasText: 'Taslak' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Listeye dön/ })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Haberi düzenle' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Haber içeriği' })).toBeVisible();
@@ -105,7 +105,7 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(reviewPath);
-    await expect(page.locator('.admin-news-show-head .admin-status', { hasText: 'İncelemede' })).toBeVisible();
+    await expect(page.locator('.aui-news-show-head .aui-chip', { hasText: 'İncelemede' })).toBeVisible();
     const publish = page.getByRole('button', { name: 'Yayımla' });
     await expect(publish).toBeDisabled();
     await expect(page.getByText('Haberi yazan, son düzenleyen veya incelemeye gönderen kişi yayımlayamaz.')).toBeVisible();
@@ -116,7 +116,7 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
     expect(publishStyle.cursor).toBe('not-allowed');
     expect(publishStyle.background).not.toBe('rgb(15, 143, 134)');
     expect(publishStyle.color).not.toBe('rgb(255, 255, 255)');
-    const techSummary = page.locator('details.admin-news-show-tech summary');
+    const techSummary = page.locator('.aui-news-show-tech details.aui-tech summary');
     await expect(techSummary).toBeVisible();
     const techListStyle = await techSummary.evaluate((node) => getComputedStyle(node).listStyleType);
     expect(techListStyle).not.toBe('none');
@@ -128,7 +128,7 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(publishPath);
-    await expect(page.locator('.admin-news-show-head .admin-status', { hasText: 'Yayında' })).toBeVisible();
+    await expect(page.locator('.aui-news-show-head .aui-chip', { hasText: 'Yayında' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Sitedeki sayfayı aç' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Arşivle' })).toBeVisible();
     await assertAsideHeight(page, viewport.width);
@@ -139,7 +139,7 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(archivePath);
-    await expect(page.locator('.admin-news-show-head .admin-status', { hasText: 'Arşivlenmiş' })).toBeVisible();
+    await expect(page.locator('.aui-news-show-head .aui-chip', { hasText: 'Arşivlenmiş' })).toBeVisible();
     await expect(page.getByText('Bu haber arşivde. Sitede görünmez.')).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'İşlemler' })).toHaveCount(0);
     await assertAsideHeight(page, viewport.width);
@@ -152,7 +152,7 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
     await page.goto(longPath);
     await expect(page.getByRole('heading', { level: 1, name: longTitle })).toBeVisible();
     await expect(page.getByText(longSummary)).toBeVisible();
-    await expect(page.locator('.admin-news-show-body__text')).toContainText('Uzun detay govde satiri');
+    await expect(page.locator('.aui-news-show-body__text')).toContainText('Uzun detay govde satiri');
     await assertAsideHeight(page, viewport.width);
     await assertLayout(page);
     await capture(page, info, `admin-haber-detay-uzun-${viewport.name}.png`);
@@ -161,7 +161,7 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(draftPath);
-    const tech = page.locator('details.admin-news-show-tech');
+    const tech = page.locator('.aui-news-show-tech details.aui-tech');
     await expect(tech.locator('summary')).toBeVisible();
     await tech.locator('summary').click();
     await expect(tech).toHaveAttribute('open', '');
@@ -188,7 +188,7 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
     await page.setViewportSize(viewport);
     await page.goto(reviewPath);
     await expect(page.getByText('Haberi yazan, son düzenleyen veya incelemeye gönderen kişi yayımlayamaz.').first()).toBeVisible();
-    await expect(page.locator('.admin-news-show-head .admin-status', { hasText: 'İncelemede' })).toBeVisible();
+    await expect(page.locator('.aui-news-show-head .aui-chip', { hasText: 'İncelemede' })).toBeVisible();
     const publish = page.getByRole('button', { name: 'Yayımla' });
     await expect(publish).toBeDisabled();
     const publishStyle = await publish.evaluate((node) => getComputedStyle(node).backgroundColor);
@@ -199,7 +199,7 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(draftPath);
-  const techSummary = page.locator('details.admin-news-show-tech summary');
+  const techSummary = page.locator('.aui-news-show-tech details.aui-tech summary');
   await techSummary.focus();
   expect(await techSummary.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
   await expect(page.getByRole('heading', { level: 2, name: 'Haber içeriği' })).toBeVisible();
@@ -209,8 +209,8 @@ test('admin news detail layout, statuses, tech panel, error, and long text', asy
 
 async function assertAsideHeight(page: Page, width: number): Promise<void> {
   await page.evaluate(() => window.scrollTo(0, 0));
-  const mainBox = await page.locator('.admin-news-show-read').boundingBox();
-  const asideBox = await page.locator('.admin-news-show-meta').boundingBox();
+  const mainBox = await page.locator('.aui-news-show-read').boundingBox();
+  const asideBox = await page.locator('.aui-news-show-meta').boundingBox();
   expect(mainBox && asideBox).toBeTruthy();
   if (width >= 1024) {
     expect(asideBox!.height).toBeLessThan(mainBox!.height + 160);

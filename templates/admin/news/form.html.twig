@@ -12,57 +12,62 @@
     ? path('app_admin_news_show', {id: article.id.toRfc4122})
     : path('app_admin_news') %}
 {% set back_label = is_edit ? 'Habere dön' : 'Listeye dön' %}
+{% set trail = [{ label: 'Haberler', href: path('app_admin_news') }] %}
+{% if is_edit %}
+    {% set trail = trail|merge([{ label: article.title, href: path('app_admin_news_show', {id: article.id.toRfc4122}) }]) %}
+{% endif %}
 
 {% block title %}{{ page_title }} — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: crumb_current,
+        trail: trail
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <div class="admin-news-page admin-news-form-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <a href="{{ path('app_admin_news') }}">Haberler</a>
-            {% if is_edit %}
-                <span aria-hidden="true">/</span>
-                <a href="{{ path('app_admin_news_show', {id: article.id.toRfc4122}) }}">{{ article.title }}</a>
-            {% endif %}
-            <span aria-hidden="true">/</span>
-            <span>{{ crumb_current }}</span>
-        </nav>
+    <div class="aui-page aui-news-form">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: page_title,
+            description: is_edit ? 'Taslak alanlarını güncelleyin. HTML etiketleri kabul edilmez.' : 'Kayıt taslak olarak kalır. HTML etiketleri kabul edilmez.',
+            back_href: back_href,
+            back_label: back_label
+        } only %}
 
-        <header class="admin-user-head admin-news-head">
-            <div>
-                <h1 class="panel-greeting">{{ page_title }}</h1>
-                <p>{% if is_edit %}Taslak alanlarını güncelleyin. HTML etiketleri kabul edilmez.{% else %}Kayıt taslak olarak kalır. HTML etiketleri kabul edilmez.{% endif %}</p>
+        <div class="aui-split aui-split--form">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Haber içeriği', heading_id: 'news-form-fields-heading' } %}
+                    {% block content %}
+                        {% include 'admin/news/_fields.html.twig' with {
+                            action: form_action,
+                            token_id: token_id,
+                            title_value: title_value,
+                            summary_value: summary_value,
+                            body_value: body_value,
+                            category_id: category_id,
+                            submit_label: submit_label,
+                            cancel_href: back_href,
+                            cancel_label: 'İptal'
+                        } %}
+                    {% endblock %}
+                {% endembed %}
             </div>
-            <a class="btn btn--ghost admin-news-back" href="{{ back_href }}"><span aria-hidden="true">← </span>{{ back_label }}</a>
-        </header>
-
-        <div class="admin-news-form-layout">
-            <section class="admin-news-form-card" aria-labelledby="news-form-fields-heading">
-                <h2 id="news-form-fields-heading">Haber içeriği</h2>
-                {% include 'admin/news/_fields.html.twig' with {
-                    action: form_action,
-                    token_id: token_id,
-                    title_value: title_value,
-                    summary_value: summary_value,
-                    body_value: body_value,
-                    category_id: category_id,
-                    submit_label: submit_label,
-                    cancel_href: back_href,
-                    cancel_label: 'İptal'
-                } %}
-            </section>
-
-            <aside class="admin-news-form-aside" aria-labelledby="news-form-help-heading">
-                <h2 id="news-form-help-heading">Kısa yardım</h2>
-                <ul class="admin-news-form-aside__list">
-                    <li><strong>Taslak kalır</strong> Bu form yayına almaz. Yayın ve inceleme ayrı adımlardır.</li>
-                    <li><strong>Düz metin</strong> Başlık, özet ve gövde HTML etiketleri kabul etmez.</li>
-                    <li><strong>Kategori</strong> İsteğe bağlıdır. Yeni kategori bu formdan eklenmez; listeden seçilir.</li>
-                    {% if is_edit %}
-                        <li><strong>Durum</strong> {{ article.status.labelTr }}</li>
-                    {% endif %}
-                </ul>
+            <aside class="aui-split__side aui-news-form-aside">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kısa yardım', heading_id: 'news-form-help-heading' } %}
+                    {% block content %}
+                        <ul class="aui-list">
+                            <li><strong>Taslak kalır</strong> Bu form yayına almaz. Yayın ve inceleme ayrı adımlardır.</li>
+                            <li><strong>Düz metin</strong> Başlık, özet ve gövde HTML etiketleri kabul etmez.</li>
+                            <li><strong>Kategori</strong> İsteğe bağlıdır. Yeni kategori bu formdan eklenmez; listeden seçilir.</li>
+                            {% if is_edit %}
+                                <li><strong>Durum</strong> {{ article.status.labelTr }}</li>
+                            {% endif %}
+                        </ul>
+                    {% endblock %}
+                {% endembed %}
             </aside>
         </div>
     </div>

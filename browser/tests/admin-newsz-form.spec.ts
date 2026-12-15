@@ -57,8 +57,8 @@ test('admin news create and edit form layout, errors, and long text', async ({ p
     await expect(page.locator('#news-body')).toHaveValue('Duzenleme formu govdesi burada durur ve yeterlidir.');
     await expect(page.getByRole('button', { name: 'Taslağı güncelle' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Habere dön|İptal/ }).first()).toBeVisible();
-    const mainBox = await page.locator('.admin-news-form-card').boundingBox();
-    const asideBox = await page.locator('.admin-news-form-aside').boundingBox();
+    const mainBox = await page.locator('.aui-news-form .aui-split__main').boundingBox();
+    const asideBox = await page.locator('.aui-news-form-aside').boundingBox();
     expect(mainBox && asideBox).toBeTruthy();
     if (viewport.width >= 1024) {
       expect(asideBox!.height).toBeLessThan(mainBox!.height + 120);

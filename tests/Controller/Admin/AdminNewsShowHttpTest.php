@@ -91,20 +91,20 @@ final class AdminNewsShowHttpTest extends WebTestCase
         $client->request('GET', '/yonetim/haberler/'.$draft->getId()->toRfc4122());
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Taslak detay basligi');
-        self::assertSelectorTextContains('.admin-news-show-head .admin-status', 'Taslak');
+        self::assertSelectorTextContains('.aui-news-show-head .aui-chip', 'Taslak');
         self::assertSelectorExists('a[href="/yonetim/haberler"]');
         self::assertSelectorTextContains('a[href="/yonetim/haberler/'.$draft->getId()->toRfc4122().'/duzenle"]', 'Haberi düzenle');
         self::assertSelectorTextContains('#news-read-heading', 'Haber içeriği');
-        self::assertSelectorTextContains('.admin-news-show-summary', 'Taslak detay ozeti burada durur.');
-        self::assertSelectorTextContains('.admin-news-show-body__text', 'Taslak detay govdesi.');
+        self::assertSelectorTextContains('.aui-news-show-summary', 'Taslak detay ozeti burada durur.');
+        self::assertSelectorTextContains('.aui-news-show-body__text', 'Taslak detay govdesi.');
         self::assertSelectorTextContains('#news-actions-heading', 'İşlemler');
-        self::assertSelectorTextContains('.admin-news-show-actions', 'İncelemeye gönder');
-        self::assertSelectorTextContains('.admin-news-show-actions', 'Arşivle');
+        self::assertSelectorTextContains('.aui-news-show-actions', 'İncelemeye gönder');
+        self::assertSelectorTextContains('.aui-news-show-actions', 'Arşivle');
         self::assertSelectorTextContains('#news-meta-heading', 'Özet');
-        self::assertSelectorTextContains('.admin-news-show-meta', 'Detay Kategori');
-        self::assertSelectorExists('details.admin-news-show-tech summary');
-        self::assertSelectorTextContains('.admin-news-show-tech', $draft->getId()->toRfc4122());
-        self::assertSelectorTextContains('.admin-news-show-tech', $draft->getSlug());
+        self::assertSelectorTextContains('.aui-news-show-meta', 'Detay Kategori');
+        self::assertSelectorExists('.aui-news-show-tech details.aui-tech summary');
+        self::assertSelectorTextContains('.aui-news-show-tech', $draft->getId()->toRfc4122());
+        self::assertSelectorTextContains('.aui-news-show-tech', $draft->getSlug());
         self::assertStringNotContainsString('news_show_admin@example.com', (string) $client->getResponse()->getContent());
         self::assertSame($auditsBefore, $this->auditCount());
         self::assertSame($articlesBefore, $this->tableCount('news_articles'));
@@ -112,36 +112,36 @@ final class AdminNewsShowHttpTest extends WebTestCase
 
         $client->request('GET', '/yonetim/haberler/'.$uncategorized->getId()->toRfc4122());
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-news-show-meta', '—');
+        self::assertSelectorTextContains('.aui-news-show-meta', '—');
 
         $client->request('GET', '/yonetim/haberler/'.$review->getId()->toRfc4122());
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-news-show-head .admin-status', 'İncelemede');
+        self::assertSelectorTextContains('.aui-news-show-head .aui-chip', 'İncelemede');
         self::assertSelectorNotExists('a[href$="/duzenle"]');
         self::assertSelectorExists('button[disabled]');
         self::assertSelectorTextContains('body', 'Haberi yazan, son düzenleyen veya incelemeye gönderen kişi yayımlayamaz.');
         self::assertSelectorExists('#news-publish-token');
-        self::assertSelectorTextContains('.admin-news-show-actions', 'Taslağa al');
+        self::assertSelectorTextContains('.aui-news-show-actions', 'Taslağa al');
 
         $client->request('GET', '/yonetim/haberler/'.$published->getId()->toRfc4122());
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-news-show-head .admin-status', 'Yayında');
+        self::assertSelectorTextContains('.aui-news-show-head .aui-chip', 'Yayında');
         self::assertSelectorExists('a[href="/haberler/'.$published->getSlug().'"]');
-        self::assertSelectorTextContains('.admin-news-show-actions', 'Taslağa al');
-        self::assertSelectorTextContains('.admin-news-show-actions', 'Arşivle');
-        self::assertSelectorTextContains('.admin-news-show-meta', 'Yayın tarihi');
+        self::assertSelectorTextContains('.aui-news-show-actions', 'Taslağa al');
+        self::assertSelectorTextContains('.aui-news-show-actions', 'Arşivle');
+        self::assertSelectorTextContains('.aui-news-show-meta', 'Yayın tarihi');
 
         $client->request('GET', '/yonetim/haberler/'.$archived->getId()->toRfc4122());
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-news-show-head .admin-status', 'Arşivlenmiş');
+        self::assertSelectorTextContains('.aui-news-show-head .aui-chip', 'Arşivlenmiş');
         self::assertSelectorTextContains('body', 'Bu haber arşivde. Sitede görünmez.');
         self::assertSelectorNotExists('#news-actions-heading');
 
         $client->request('GET', '/yonetim/haberler/'.$long->getId()->toRfc4122());
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Uzun detay basligi');
-        self::assertSelectorTextContains('.admin-news-show-meta', 'Uzun kategori adi');
-        self::assertSelectorTextContains('.admin-news-show-body__text', 'Uzun detay govde satiri');
+        self::assertSelectorTextContains('.aui-news-show-meta', 'Uzun kategori adi');
+        self::assertSelectorTextContains('.aui-news-show-body__text', 'Uzun detay govde satiri');
         self::assertSame($auditsBefore, $this->auditCount());
         self::assertSame($articlesBefore, $this->tableCount('news_articles'));
     }
@@ -202,7 +202,7 @@ final class AdminNewsShowHttpTest extends WebTestCase
         self::assertResponseRedirects($path);
         $authorClient->followRedirect();
         self::assertSelectorTextContains('body', 'Haberi yazan, son düzenleyen veya incelemeye gönderen kişi yayımlayamaz.');
-        self::assertSelectorTextContains('.admin-news-show-head .admin-status', 'İncelemede');
+        self::assertSelectorTextContains('.aui-news-show-head .aui-chip', 'İncelemede');
         $fresh = $this->entityManager()->find(NewsArticle::class, $article->getId());
         self::assertInstanceOf(NewsArticle::class, $fresh);
         self::assertSame($statusBefore, $fresh->getStatus());
@@ -211,8 +211,8 @@ final class AdminNewsShowHttpTest extends WebTestCase
         $this->submitLogin($publisherClient, 'news_show_sep_b@example.com');
         $publisherClient->request('GET', $path);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-news-show-actions', 'Yayımla');
-        self::assertSelectorNotExists('.admin-news-show-actions button[disabled]');
+        self::assertSelectorTextContains('.aui-news-show-actions', 'Yayımla');
+        self::assertSelectorNotExists('.aui-news-show-actions button[disabled]');
     }
 
     public function testCsrfAndInvalidTransitionDoNotWrite(): void
