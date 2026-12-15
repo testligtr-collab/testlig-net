@@ -20,6 +20,7 @@
     <div class="aui-page aui-pages-preview">
         {% include 'admin/_ui/page_header.html.twig' with {
             title: 'Yönetim önizlemesi',
+            title_tag: 'h2',
             description: 'Aşağıdaki alan ziyaretçinin /sayfalar/' ~ page.slug ~ ' adresinde göreceği çıktıyı birebir gösterir.',
             back_href: path('app_admin_pages_show', {id: page.id.toRfc4122}),
             back_label: 'Sayfaya dön',
