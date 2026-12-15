@@ -234,7 +234,7 @@ final class AdminAuditListHttpTest extends WebTestCase
 
         $rows = $client->getCrawler()->filter('.admin-audit-table tbody tr');
         self::assertGreaterThanOrEqual(6, $rows->count());
-        $firstAction = trim($rows->first()->filter('.admin-audit__action-cell .admin-audit__action')->text());
+        $firstAction = trim($rows->first()->filter('.admin-audit__action')->text());
         self::assertSame('Ödev değerlendirmesi kaydedildi', $firstAction);
 
         $client->request('GET', '/yonetim/denetim', [

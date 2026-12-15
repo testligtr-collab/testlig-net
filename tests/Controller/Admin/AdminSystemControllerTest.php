@@ -145,7 +145,7 @@ final class AdminSystemControllerTest extends WebTestCase
         self::assertStringContainsString("'Kullanılamıyor': 'danger'", $template);
         self::assertStringContainsString("'Güncel': 'success'", $template);
         self::assertStringContainsString("'Güncel değil': 'warning'", $template);
-        self::assertStringContainsString('admin-status--{{ status_variant[system.migrationStatus]', $template);
+        self::assertStringContainsString('variant: status_variant[system.migrationStatus]', $template);
         self::assertStringNotContainsString('|raw', $template);
     }
 

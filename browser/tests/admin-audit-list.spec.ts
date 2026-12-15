@@ -31,14 +31,13 @@ test('admin audit list layout, outcomes, long metadata, pagination', async ({ pa
     await page.setViewportSize(viewport);
     await page.goto(listPath);
     await expect(page.getByRole('heading', { level: 1, name: 'Güvenlik denetim olayları' })).toBeVisible();
-    await expect(page.getByText('Sistem güvenlik olaylarının salt okunur kaydı')).toBeVisible();
-    await expect(page.getByText('Bu ekrandan olay oluşturulmaz veya değiştirilmez')).toBeVisible();
+    await expect(page.getByText('Sistem güvenlik olaylarını buradan görürsün.')).toBeVisible();
     if (viewport.width >= 1024) {
       await expect(page.getByRole('link', { name: 'Denetim kayıtları', exact: true })).toBeVisible();
     }
     await expect(page.getByRole('heading', { level: 2, name: 'Denetim olayları' })).toBeVisible();
-    await expect(page.locator('.admin-status:visible').filter({ hasText: /^Başarılı$/ }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible').filter({ hasText: /^Başarısız$/ }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible').filter({ hasText: /^Başarılı$/ }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible').filter({ hasText: /^Başarısız$/ }).first()).toBeVisible();
     await expect(page.locator('.admin-audit__action:visible', { hasText: 'Ödeme başarısız' }).first()).toBeVisible();
     await expect(page.locator('.admin-audit__actor:visible', { hasText: /^CLI$/ }).first()).toBeVisible();
     await expect(page.locator('.admin-audit__action:visible', { hasText: longActionLabel }).first()).toBeVisible();
@@ -53,13 +52,12 @@ test('admin audit list layout, outcomes, long metadata, pagination', async ({ pa
     await expect(row).toBeVisible();
     if (viewport.width >= 1024) {
       await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
-      const actionBox = await row.locator('.admin-audit__action-cell').boundingBox();
-      const outcomeBox = await row.locator('.admin-audit__outcome').boundingBox();
+      const actionBox = await row.locator('.admin-audit__action').boundingBox();
+      const outcomeBox = await row.locator('.aui-chip').first().boundingBox();
       expect(actionBox && outcomeBox).toBeTruthy();
       expect(boxesOverlap(actionBox!, outcomeBox!)).toBeFalsy();
     } else {
-      await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('block');
-      await expect(row.locator('.admin-audit__mobile')).toBeVisible();
+      await expect(page.locator('.aui-table-scroll').first()).toBeVisible();
     }
 
     await assertLayout(page);
@@ -75,7 +73,7 @@ test('admin audit list layout, outcomes, long metadata, pagination', async ({ pa
     await expect(meta).toContainText(longReason);
     const metrics = await meta.evaluate((el) => {
       const box = el.getBoundingClientRect();
-      const wrap = el.closest('.admin-table-wrap, .admin-audit-list__card, main') as HTMLElement | null;
+      const wrap = el.closest('.aui-table-scroll, .aui-table-card, main') as HTMLElement | null;
       return {
         overflow: wrap ? el.scrollWidth - wrap.clientWidth : 0,
         right: box.right - document.documentElement.clientWidth,
@@ -96,9 +94,9 @@ test('admin audit list layout, outcomes, long metadata, pagination', async ({ pa
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(paginationPath);
-    await expect(page.locator('.admin-pagination')).toContainText('2/sayfa');
-    await expect(page.locator('.admin-pagination a', { hasText: 'Sonraki' })).toBeVisible();
-    const next = page.locator('.admin-pagination a', { hasText: 'Sonraki' });
+    await expect(page.locator('.aui-pagination')).toContainText('2/sayfa');
+    await expect(page.locator('.aui-pagination a', { hasText: 'Sonraki' })).toBeVisible();
+    const next = page.locator('.aui-pagination a', { hasText: 'Sonraki' });
     await expect(next).toHaveAttribute('href', /page_size=2/);
     if (viewport.width < 1024) {
       const box = await next.boundingBox();

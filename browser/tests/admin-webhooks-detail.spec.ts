@@ -161,7 +161,7 @@ test('admin webhook detail layouts for domain statuses without requeue submit', 
       await expect(page.getByText('br-whd-')).toHaveCount(0);
 
       if (viewport.width >= 1024) {
-        const cards = page.locator('.admin-webhook-detail__card');
+        const cards = page.locator('.admin-webhook-detail .aui-form-section');
         await expect(cards).toHaveCount(4);
         const a = await cards.nth(0).boundingBox();
         const b = await cards.nth(1).boundingBox();
@@ -208,7 +208,7 @@ async function assertFailureFits(page: Page, failure: string): Promise<void> {
     if (!el || !(el.textContent ?? '').includes(code)) {
       return null;
     }
-    const card = el.closest('.admin-webhook-detail__card') as HTMLElement | null;
+    const card = el.closest('.aui-form-section') as HTMLElement | null;
     const box = el.getBoundingClientRect();
     const cardBox = card?.getBoundingClientRect();
     return {

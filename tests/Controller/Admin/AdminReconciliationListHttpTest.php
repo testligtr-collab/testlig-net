@@ -192,7 +192,7 @@ final class AdminReconciliationListHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('.aui-pagination', '2/sayfa');
         self::assertSelectorTextContains('.aui-pagination', 'içinden');
-        self::assertSelectorTextContains('.aui-pagination', '6 kayıt');
+        self::assertSelectorTextContains('.aui-pagination', '6 koşu');
         $next = $client->getCrawler()->filter('.aui-pagination a:contains("Sonraki")');
         self::assertCount(1, $next);
         $nextHref = (string) $next->attr('href');

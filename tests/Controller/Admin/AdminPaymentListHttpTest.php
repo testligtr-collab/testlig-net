@@ -158,7 +158,7 @@ final class AdminPaymentListHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('.aui-pagination', '1/sayfa');
         self::assertSelectorTextContains('.aui-pagination', 'içinden');
-        self::assertSelectorTextContains('.aui-pagination', '2 kayıt');
+        self::assertSelectorTextContains('.aui-pagination', '2 ödeme');
         $next = $client->getCrawler()->filter('.aui-pagination a:contains("Sonraki")');
         self::assertCount(1, $next);
         $nextHref = (string) $next->attr('href');

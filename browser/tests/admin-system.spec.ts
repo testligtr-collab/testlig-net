@@ -30,8 +30,8 @@ test('admin system summary layout, role visibility, and status chips', async ({ 
     await expect(healthFacts).toContainText('Uygulama');
     await expect(healthFacts).toContainText('Veritabanı');
     await expect(healthFacts).toContainText('Redis');
-    await expect(healthFacts).toContainText('Migrasyon');
-    await expect(healthFacts.locator('.admin-status').filter({ hasText: /Çalışıyor|Uyarı|Kullanılamıyor|Güncel/ }).first()).toBeVisible();
+    await expect(healthFacts).toContainText('Şema');
+    await expect(healthFacts.locator('.aui-chip').filter({ hasText: /Çalışıyor|Uyarı|Kullanılamıyor|Güncel/ }).first()).toBeVisible();
     await expect(sa.locator('#admin-system-webhook-heading').locator('xpath=ancestor::section')).toContainText('Zamanı gelen');
     await expect(sa.locator('#admin-system-webhook-heading').locator('xpath=ancestor::section')).toContainText('Teslim edilemeyen');
     await expect(sa.getByText('DATABASE_URL')).toHaveCount(0);
@@ -41,7 +41,7 @@ test('admin system summary layout, role visibility, and status chips', async ({ 
     await expect(sa.locator('.admin-system-page form')).toHaveCount(0);
     await expect(sa.locator('.admin-system-page button[type="submit"]')).toHaveCount(0);
 
-    const layout = sa.locator('.admin-system-page__layout');
+    const layout = sa.locator('.admin-system-page .aui-split');
     const columns = await layout.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     if (viewport.width >= 900) {
       expect(columns).toBeGreaterThanOrEqual(2);
@@ -49,8 +49,8 @@ test('admin system summary layout, role visibility, and status chips', async ({ 
       expect(columns).toBe(1);
     }
 
-    const healthCard = sa.locator('.admin-system-page__card').first();
-    const webhookCard = sa.locator('#admin-system-webhook-heading').locator('xpath=ancestor::section[contains(@class,"admin-system-page__card")]');
+    const healthCard = sa.locator('#admin-system-health-heading').locator('xpath=ancestor::section[contains(@class,"aui-form-section")]');
+    const webhookCard = sa.locator('#admin-system-webhook-heading').locator('xpath=ancestor::section[contains(@class,"aui-form-section")]');
     const healthBox = await healthCard.boundingBox();
     const webhookBox = await webhookCard.boundingBox();
     expect(healthBox && webhookBox).toBeTruthy();
@@ -87,11 +87,11 @@ test('admin system summary layout, role visibility, and status chips', async ({ 
     await expect(admin.getByRole('heading', { level: 2, name: 'Sağlık özeti' })).toBeVisible();
     await expect(admin.getByRole('heading', { level: 2, name: 'Webhook kuyruğu' })).toHaveCount(0);
     await expect(admin.getByText('Webhook kuyruğu')).toHaveCount(0);
-    await expect(admin.locator('.admin-status').first()).toBeVisible();
+    await expect(admin.locator('.aui-chip').first()).toBeVisible();
     await expect(admin.getByText('DATABASE_URL')).toHaveCount(0);
     await expect(admin.getByText('system_health_canary_secret')).toHaveCount(0);
 
-    const cards = admin.locator('.admin-system-page__card');
+    const cards = admin.locator('.admin-system-page .aui-form-section');
     await expect(cards).toHaveCount(1);
 
     await assertLayout(admin);
