@@ -287,7 +287,7 @@ final class AdminSecurityMatrixTest extends WebTestCase
         $this->loginAs($client, 'admin_matrix_page_sa@example.com', UserRole::SuperAdmin);
         $client->request('GET', '/yonetim/odemeler', ['page_size' => 1000]);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', '100/sayfa');
+        self::assertSelectorTextContains('.aui-pagination', '100/sayfa');
         self::assertSelectorNotExists('a[href*="page_size=1000"]');
     }
 

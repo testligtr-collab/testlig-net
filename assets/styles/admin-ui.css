@@ -3529,3 +3529,85 @@ a.aui-table__title:hover {
         grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 }
+/* ---------- G+H ops/commerce leftovers (payment env chips, readonly body, roadmap) ---------- */
+
+.aui-readonly {
+    padding: 12px 14px;
+    border: 1px solid var(--aui-line);
+    border-radius: 10px;
+    background: var(--aui-surface-soft, #f7f9fc);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.aui-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+}
+
+.aui-preview {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.aui-roadmap-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.aui-roadmap-grid .admin-roadmap-card__purpose,
+.aui-roadmap-grid .admin-roadmap-card__next {
+    margin: 0.35rem 0 0;
+    color: var(--aui-text-muted);
+}
+
+.aui-page .admin-payment__environment--sandbox,
+.aui-page .admin-webhook-detail__environment--sandbox,
+.aui-page .admin-reconciliation-detail__environment--sandbox {
+    color: #9a4d00;
+}
+
+.aui-page .admin-payment__environment--production,
+.aui-page .admin-webhook-detail__environment--production,
+.aui-page .admin-reconciliation-detail__environment--production {
+    color: #146c43;
+}
+
+.aui-page .admin-payment__reference,
+.aui-page .admin-payment-detail__failure,
+.aui-page .admin-webhook-detail__failure,
+.aui-page .admin-reconciliation-detail__reason {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.aui-page .admin-payment__amount {
+    font-variant-numeric: tabular-nums;
+}
+
+.aui-page .admin-stage {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 0 12px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #fff4df;
+    color: #9a4d00;
+    font-weight: 600;
+}
+
+.aui-page .admin-webhook-detail__requeue-note,
+.aui-page .admin-reconciliation-detail__discrepancy-note,
+.aui-page .admin-reconciliation-detail__empty {
+    margin: 0 0 12px;
+    color: var(--aui-text-muted);
+}
+
+.aui-form-actions form {
+    display: inline;
+}
+

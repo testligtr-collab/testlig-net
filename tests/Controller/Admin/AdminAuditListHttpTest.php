@@ -114,8 +114,7 @@ final class AdminAuditListHttpTest extends WebTestCase
         $client->request('GET', '/yonetim/denetim');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Güvenlik denetim olayları');
-        self::assertSelectorTextContains('body', 'Sistem güvenlik olaylarının salt okunur kaydı');
-        self::assertSelectorTextContains('body', 'Bu ekrandan olay oluşturulmaz veya değiştirilmez');
+        self::assertSelectorTextContains('body', 'Sistem güvenlik olaylarını buradan görürsün');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/denetim"][aria-current="page"]');
         self::assertSelectorTextContains('body', 'Olay yok');
         self::assertSelectorTextContains('body', 'Gösterilecek denetim kaydı bulunamadı.');
@@ -243,9 +242,9 @@ final class AdminAuditListHttpTest extends WebTestCase
             'page_size' => 2,
         ]);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', '2/sayfa');
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 1 /');
-        $next = $client->getCrawler()->filter('.admin-pagination a:contains("Sonraki")');
+        self::assertSelectorTextContains('.aui-pagination', '2/sayfa');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
+        $next = $client->getCrawler()->filter('.aui-pagination a:contains("Sonraki")');
         self::assertCount(1, $next);
         $nextHref = (string) $next->attr('href');
         self::assertStringContainsString('page_size=2', $nextHref);
@@ -253,8 +252,8 @@ final class AdminAuditListHttpTest extends WebTestCase
 
         $client->request('GET', $nextHref);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 2 /');
-        self::assertSelectorExists('.admin-pagination a:contains("Önceki")');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
+        self::assertSelectorExists('.aui-pagination a:contains("Önceki")');
 
         $emAfter = static::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $emAfter);

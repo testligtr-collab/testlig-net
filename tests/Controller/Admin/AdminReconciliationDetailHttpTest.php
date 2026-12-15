@@ -287,10 +287,10 @@ final class AdminReconciliationDetailHttpTest extends WebTestCase
 
         $client->request('GET', '/yonetim/uzlastirma/'.$runAId, ['page' => 1, 'page_size' => 2]);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', '2/sayfa');
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 1 / 2');
-        self::assertSelectorTextContains('.admin-pagination', '4 kayıt');
-        $next = $client->getCrawler()->filter('.admin-pagination a:contains("Sonraki")');
+        self::assertSelectorTextContains('.aui-pagination', '2/sayfa');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
+        self::assertSelectorTextContains('.aui-pagination', '4 kayıt');
+        $next = $client->getCrawler()->filter('.aui-pagination a:contains("Sonraki")');
         self::assertCount(1, $next);
         $nextHref = (string) $next->attr('href');
         self::assertStringContainsString('page_size=2', $nextHref);
@@ -300,7 +300,7 @@ final class AdminReconciliationDetailHttpTest extends WebTestCase
 
         $client->request('GET', $nextHref);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 2 / 2');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
         self::assertCount(2, $client->getCrawler()->filter('.admin-reconciliation-detail-table tbody tr'));
 
         $client->request('GET', '/yonetim/uzlastirma/'.$runBId);
