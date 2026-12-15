@@ -91,16 +91,16 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
 
         $client->request('GET', '/yonetim/icerikler');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-breadcrumb', 'Çalışma alanı');
+        self::assertSelectorTextContains('.aui-crumb', 'Çalışma alanı');
         self::assertSelectorExists('.panel-nav-group--education a[href="/ogretmen/profil"]');
         self::assertSelectorNotExists('#nav-group-learning');
         self::assertSelectorNotExists('a[href="/ogretmen/siniflarim"]');
         self::assertSelectorExists('nav.bottom-nav');
         $client->request('GET', '/yonetim/sorular');
-        self::assertSelectorTextContains('.admin-breadcrumb', 'Çalışma alanı');
-        self::assertSelectorTextContains('.admin-breadcrumb', 'Soru Havuzu');
+        self::assertSelectorTextContains('.aui-crumb', 'Çalışma alanı');
+        self::assertSelectorTextContains('.aui-crumb', 'Soru Havuzu');
         $client->request('GET', '/yonetim/testler');
-        self::assertSelectorTextContains('.admin-breadcrumb', 'Testler');
+        self::assertSelectorTextContains('.aui-crumb', 'Testler');
     }
 
     public function testAdminRootRemainsYonetim(): void

@@ -1542,7 +1542,8 @@
         "2026-12-12 GitHub Actions (PR #273, commit a272af4): Quality & tests, Browser acceptance ve Roadmap coverage yeşil. Platform ayarları menü girişi dahil. Merge/deploy/production kabulü değildir; X10 partial kalır.",
         "2026-12-13 Yönetim arayüz kiti (Görev 49 Faz 1): ortak aui bileşenleri ve admin-ui.css eklendi. Üst çubukta yalnız konum yolu, menü araması, bildirim bağlantısı (yalnız bildirim sayfası menüde varsa) ve hesap menüsü vardır. Paketler listesi, paket ayrıntısı ve Platform ayarları (Bakım modu, Duyuru şeridi, Özellikler sekmeleri) bu kitle yenilendi. Adresler, yetkiler, CSRF ve expected_version aynı kaldı; paket ekranlarında Yeni paket, Düzenle ve Satışı durdur yoktur. Sol menü sırası ve yapısı değişmedi. Yerel hedefli PHPUnit, PHPStan, CS-Fixer ve Playwright geçti. Ekran görüntüsü, CI ve preview canlı görsel kabulü değildir; X10 partial kalır.",
         "2026-12-13 Yönetim arayüz kiti (Görev 49 Faz 2, PR B): Genel bakış, Kullanıcılar, Öğretmenler, Öğretmen başvuruları, Kurum başvuruları ile Rol ve modül izinleri liste ve ayrıntı sayfaları ortak kitle yenilendi; bu sayfalara ait eski admin.css kuralları silindi. Adresler, yetkiler, CSRF, form alanları, sorgular ve iş kuralları aynı kaldı; veri tabanı değişikliği yoktur. Yerel hedefli PHPUnit, PHPStan, CS-Fixer ve Playwright (1440 ve 390 ekran) çalıştırıldı. Ekran görüntüsü, CI ve preview canlı görsel kabulü değildir; X10 partial kalır.",
-        "2026-12-14 kod (Görev 49 Faz 2, PR C): Kurumlar, Şubeler, Akademik yıllar, Sınıflar sayfaları ortak kitle taşındı; rota/yetki/CSRF/form/sorgu değişmedi. X10 partial kalır; CI/production kabulü ayrı kanıt."
+        "2026-12-14 kod (Görev 49 Faz 2, PR C): Kurumlar, Şubeler, Akademik yıllar, Sınıflar sayfaları ortak kitle taşındı; rota/yetki/CSRF/form/sorgu değişmedi. X10 partial kalır; CI/production kabulü ayrı kanıt.",
+        "2026-12-14 kod (Görev 49 Faz 2, PR D): Katalog, Müfredat, Öğrenme içerikleri, Sorular, Testler, Ödevler, Simülasyonlar sayfaları ortak kitle taşındı; rota/yetki/CSRF/form/sorgu/yayınlama semantiği değişmedi. X10 partial kalır; CI/production kabulü ayrı kanıt."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
@@ -1616,7 +1617,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/273",
         "https://github.com/testligtr-collab/testlig-net/pull/276",
         "https://github.com/testligtr-collab/testlig-net/pull/277",
-        "https://github.com/testligtr-collab/testlig-net/pull/279"
+        "https://github.com/testligtr-collab/testlig-net/pull/279",
+        "https://github.com/testligtr-collab/testlig-net/pull/280"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null

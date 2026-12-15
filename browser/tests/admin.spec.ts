@@ -570,7 +570,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     await saPage.goto('/yonetim/bolum/simulasyonlar');
     await expect(saPage.getByRole('heading', { level: 1, name: 'Simülasyonlar' })).toBeVisible();
     await expect(saPage.locator('.admin-stage')).toHaveCount(0);
-    await expect(saPage.locator('.admin-simulations-drafts-page')).toBeVisible();
+    await expect(saPage.locator('.aui-sim')).toBeVisible();
     await assertLayout(saPage);
     await shot(saPage, info, 'superadmin', 'bolum', viewport.name);
   }
@@ -897,7 +897,7 @@ test('superadmin simulations drafts page', async ({ browser }, info) => {
   // Seeded suite has one platform simulation draft; empty copy is covered by HTTP when none exist.
   await expect(page.getByText('Gösterilecek simülasyon taslağı yok')).toHaveCount(0);
   const longTitle = 'Tarayici Simülasyon Taslagi Uzun Baslik Durum Etiketiyle Carpismaz Ve Dar Ekranda Kendi Alaninda Sarilir';
-  await expect(page.locator('.admin-simulations-drafts-page__table')).toContainText(longTitle);
+  await expect(page.locator('.aui-sim-table')).toContainText(longTitle);
   const openDraft = page.getByRole('link', { name: longTitle });
   await expect(openDraft).toHaveCount(1);
   await expect(openDraft).toBeVisible();
@@ -905,13 +905,13 @@ test('superadmin simulations drafts page', async ({ browser }, info) => {
   expect(openBox && openBox.height >= 44).toBeTruthy();
   await expect(page.getByRole('link', { name: 'Yeni taslak' })).toBeVisible();
   await expect(page.getByRole('button', { name: /Yükle|Yayınla|Skor/ })).toHaveCount(0);
-  await expect(page.locator('.admin-simulations-drafts-page iframe')).toHaveCount(0);
+  await expect(page.locator('.aui-sim iframe')).toHaveCount(0);
 
   for (const viewport of [{ name: '390', width: 390, height: 844 }, { name: '1280', width: 1280, height: 900 }]) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/bolum/simulasyonlar');
     await expect(page.getByRole('heading', { level: 1, name: 'Simülasyonlar' })).toBeVisible();
-    await expect(page.locator('.admin-simulations-drafts-page__table')).toContainText(longTitle);
+    await expect(page.locator('.aui-sim-table')).toContainText(longTitle);
     await assertLayout(page);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     expect(overflow).toBe(false);

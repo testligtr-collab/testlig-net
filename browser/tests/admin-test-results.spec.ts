@@ -40,18 +40,15 @@ test('admin test results keep the open layout and the completed-run gate', async
     await expect(links).toHaveCount(5);
     const open = await links.first().boundingBox();
     expect(open?.height).toBeGreaterThanOrEqual(44);
-    if (viewport.width >= 1024) {
-      await expect(page.locator('.admin-test-results__table th', { hasText: 'Öğrenci' })).toBeVisible();
-      await expect(page.locator('.admin-result-field__label').first()).toBeHidden();
-      const action = await links.first().evaluate((node) => getComputedStyle(node).whiteSpace);
-      expect(action).toBe('nowrap');
-    } else {
-      await expect(page.locator('.admin-test-results__table thead')).toBeHidden();
-      await expect(page.locator('.admin-result-field__label').first()).toBeVisible();
-      const row = await page.locator('.admin-test-results__table tbody tr').first().boundingBox();
-      expect(row).toBeTruthy();
-      expect(row!.width).toBeLessThanOrEqual(viewport.width);
-    }
+    // Kit tablosu her genişlikte tablo kalır; dar ekranda kendi kutusunda yatay kaydırılır.
+    await expect(page.locator('.aui-result-table th', { hasText: 'Öğrenci' })).toBeVisible();
+    const action = await links.first().evaluate((node) => getComputedStyle(node).whiteSpace);
+    expect(action).toBe('nowrap');
+    const scroller = page.locator('.aui-table-scroll');
+    await expect(scroller).toHaveAttribute('tabindex', '0');
+    const scrollBox = await scroller.boundingBox();
+    expect(scrollBox).toBeTruthy();
+    expect(scrollBox!.width).toBeLessThanOrEqual(viewport.width);
     await assertLayout(page);
     await capture(page, info, `admin-test-sonuc-liste-${viewport.name}.png`);
     await capture(page, info, `admin-test-sonuc-karisik-${viewport.name}.png`);
@@ -85,13 +82,13 @@ test('admin test results keep the open layout and the completed-run gate', async
     await expect(page.getByRole('heading', { level: 3, name: 'Çözüm' })).toBeVisible();
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
     await expect(page.getByText('opt_')).toHaveCount(0);
-    const column = await page.locator('.admin-test-results--detail').boundingBox();
+    const column = await page.locator('.aui-result.admin-test-results--detail').boundingBox();
     expect(column).toBeTruthy();
     if (viewport.width >= 1024) {
       expect(column!.width).toBeLessThanOrEqual(780);
     }
     const math = await page.locator('.q-math').first().boundingBox();
-    const card = await page.locator('.admin-test-results__question').first().boundingBox();
+    const card = await page.locator('.aui-result__question').first().boundingBox();
     expect(math && card).toBeTruthy();
     expect(math!.x).toBeGreaterThanOrEqual(card!.x - 1);
     expect(math!.x + math!.width).toBeLessThanOrEqual(card!.x + card!.width + 1);
@@ -160,8 +157,8 @@ test('admin test results keep the open layout and the completed-run gate', async
 
 async function measureFormula(page: Page, info: TestInfo, viewportName: string): Promise<void> {
   await page.evaluate(() => window.dispatchEvent(new Event('resize')));
-  const math = page.locator('.admin-test-results__stem .q-math').first();
-  const shortMath = page.locator('.admin-test-results__solution .q-math').first();
+  const math = page.locator('.aui-result__stem .q-math').first();
+  const shortMath = page.locator('.aui-result__solution .q-math').first();
   const before = await readMath(math);
   const short = await readMath(shortMath);
   const pageBox = await page.evaluate(() => ({
@@ -177,7 +174,7 @@ async function measureFormula(page: Page, info: TestInfo, viewportName: string):
     expect(before.label).toBe('Formül');
     expect(before.role).toBe('group');
     if (viewportName === '390') {
-      await shot(info, page.locator('.admin-test-results__question').first(), 'admin-test-sonuc-formul-390.png');
+      await shot(info, page.locator('.aui-result__question').first(), 'admin-test-sonuc-formul-390.png');
     }
     await math.focus();
     expect(await math.evaluate((node) => document.activeElement === node)).toBe(true);
@@ -224,13 +221,13 @@ async function measureFormula(page: Page, info: TestInfo, viewportName: string):
     expect(after.scrollLeft + after.clientWidth).toBeGreaterThanOrEqual(after.scrollWidth - 2);
     expect(after.endVisible).toBe(true);
     if (viewportName === '390') {
-      await shot(info, page.locator('.admin-test-results__question').first(), 'admin-test-sonuc-formul-390-son.png');
+      await shot(info, page.locator('.aui-result__question').first(), 'admin-test-sonuc-formul-390-son.png');
     }
   } else {
     expect(before.endVisible).toBe(true);
     expect(before.tab).toBeNull();
     if (viewportName === '390') {
-      await shot(info, page.locator('.admin-test-results__question').first(), 'admin-test-sonuc-formul-390.png');
+      await shot(info, page.locator('.aui-result__question').first(), 'admin-test-sonuc-formul-390.png');
     }
   }
   await info.attach(`formul-${viewportName}.json`, {

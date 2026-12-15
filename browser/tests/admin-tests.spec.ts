@@ -44,24 +44,18 @@ test('admin test list, filters, counters, and technical details', async ({ page,
     await expect(page.getByText(longTitle).first()).toBeVisible();
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
     const row = page.locator('tr', { hasText: longTitle });
-    if (viewport.width >= 1024) {
-      await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
-      expect(await oneLine(row.locator('.admin-test__status .admin-status'))).toBeTruthy();
-      expect(await oneLine(row.locator('.admin-test__action a'))).toBeTruthy();
-      const statusBox = await row.locator('.admin-test__status').boundingBox();
-      const actionBox = await row.locator('.admin-test__action a').boundingBox();
-      expect(statusBox && actionBox).toBeTruthy();
-      expect(boxesOverlap(statusBox!, actionBox!)).toBeFalsy();
-    } else {
-      await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('block');
-      const nameBox = await row.locator('.admin-test__name').boundingBox();
-      const badgeBox = await row.locator('.admin-test__card-status').boundingBox();
-      const actionBox = await row.locator('.admin-test__open').boundingBox();
-      expect(nameBox && badgeBox && actionBox).toBeTruthy();
-      expect(boxesOverlap(nameBox!, badgeBox!)).toBeFalsy();
-      expect(boxesOverlap(nameBox!, actionBox!)).toBeFalsy();
-      expect(actionBox!.height).toBeGreaterThanOrEqual(44);
-    }
+    // Kit tablosu her genişlikte tablo kalır ve kendi kutusunda yatay kaydırılır.
+    await expect(page.locator('.aui-table-scroll').first()).toHaveAttribute('tabindex', '0');
+    await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
+    expect(await oneLine(row.locator('.aui-test__status .aui-chip'))).toBeTruthy();
+    expect(await oneLine(row.locator('.aui-test__action a'))).toBeTruthy();
+    const statusBox = await row.locator('.aui-test__status').boundingBox();
+    const actionBox = await row.locator('.aui-test__action a').boundingBox();
+    const nameBox = await row.locator('.aui-test__name').boundingBox();
+    expect(statusBox && actionBox && nameBox).toBeTruthy();
+    expect(boxesOverlap(statusBox!, actionBox!)).toBeFalsy();
+    expect(boxesOverlap(nameBox!, actionBox!)).toBeFalsy();
+    expect(actionBox!.height).toBeGreaterThanOrEqual(36);
     await assertLayout(page);
     await capture(page, info, `admin-testler-${viewport.name}.png`);
   }
@@ -83,7 +77,7 @@ test('admin test list, filters, counters, and technical details', async ({ page,
     expect(box).toBeTruthy();
     expect(box!.width).toBeGreaterThan(box!.height);
     expect(box!.width).toBeGreaterThan(40);
-    const panel = row.locator('.admin-test-tech__panel');
+    const panel = row.locator('details.aui-tech');
     const panelBox = await panel.boundingBox();
     const codeRight = box!.x + box!.width;
     const panelRight = panelBox!.x + panelBox!.width;

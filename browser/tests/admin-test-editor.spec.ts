@@ -34,8 +34,8 @@ test('admin test create and edit screens stay in the list layout', async ({ page
     await expect(page.getByRole('button', { name: 'Taslak kaydet' })).toBeVisible();
     await expect(page.locator('#test-grade')).toHaveValue('1');
     await expect(page.locator('#test-subject')).toHaveValue('');
-    await expect(page.locator('.admin-test-editor__facts')).toContainText('1. sınıf');
-    await expect(page.locator('.admin-test-editor__facts')).toContainText('Seçilmedi');
+    await expect(page.getByTestId('test-editor-facts')).toContainText('1. sınıf');
+    await expect(page.getByTestId('test-editor-facts')).toContainText('Seçilmedi');
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
     if (viewport.width >= 1024) {
       await expectColumns(page, false);
@@ -76,7 +76,7 @@ test('admin test create and edit screens stay in the list layout', async ({ page
       const code = page.locator('code').first();
       await expect(code).toBeVisible();
       const box = await code.boundingBox();
-      const panel = page.locator('.admin-test-tech__panel').first();
+      const panel = page.locator('details.aui-tech').first();
       const panelBox = await panel.boundingBox();
       expect(box && panelBox).toBeTruthy();
       expect(box!.x + box!.width).toBeLessThanOrEqual(panelBox!.x + panelBox!.width + 1);
@@ -119,7 +119,7 @@ test('admin test create and edit screens stay in the list layout', async ({ page
     await expect(page.locator('#test-instructions')).toHaveValue('Korunan yonerge');
     await expect(page.locator('#test-duration')).toHaveValue('25');
     await expect(page.locator('#test-grade')).toHaveValue('1');
-    await expect(page.locator('.admin-test-editor__facts')).toContainText('1. sınıf');
+    await expect(page.getByTestId('test-editor-facts')).toContainText('1. sınıf');
     await expect(page).toHaveURL(/\/yonetim\/testler\/yeni$/);
     await assertLayout(page);
     await capture(page, info, `admin-test-hata-${viewport.name}.png`);
@@ -129,8 +129,8 @@ test('admin test create and edit screens stay in the list layout', async ({ page
 });
 
 async function expectColumns(page: Page, sideShorter: boolean): Promise<void> {
-  const main = await page.locator('.admin-test-editor__main').boundingBox();
-  const side = await page.locator('.admin-test-editor__side').boundingBox();
+  const main = await page.locator('.aui-te-main').boundingBox();
+  const side = await page.locator('.aui-te-side').boundingBox();
   expect(main && side).toBeTruthy();
   expect(main!.x).toBeLessThan(side!.x);
   if (sideShorter) {
@@ -139,8 +139,8 @@ async function expectColumns(page: Page, sideShorter: boolean): Promise<void> {
 }
 
 async function expectStacked(page: Page): Promise<void> {
-  const main = await page.locator('.admin-test-editor__main').boundingBox();
-  const side = await page.locator('.admin-test-editor__side').boundingBox();
+  const main = await page.locator('.aui-te-main').boundingBox();
+  const side = await page.locator('.aui-te-side').boundingBox();
   expect(main && side).toBeTruthy();
   expect(side!.y).toBeLessThan(main!.y);
 }

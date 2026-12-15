@@ -53,11 +53,11 @@ test('admin test preview shows the current revision without an answer key', asyn
     await expect(page.locator('.q-frac')).toBeVisible();
     await expect(page.getByText('Ikinci paragraf tamami')).toBeVisible();
     await expect(page.getByText('Uzunsecenek', { exact: false })).toBeVisible();
-    await expect(page.locator('.admin-test-preview__letter').nth(0)).toHaveText('A');
-    await expect(page.locator('.admin-test-preview__letter').nth(1)).toHaveText('B');
+    await expect(page.locator('.aui-tp__letter').nth(0)).toHaveText('A');
+    await expect(page.locator('.aui-tp__letter').nth(1)).toHaveText('B');
     await expect(page.getByRole('radio')).toHaveCount(0);
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
-    const column = await page.locator('.admin-test-preview').boundingBox();
+    const column = await page.locator('.aui-tp').boundingBox();
     expect(column).toBeTruthy();
     if (viewport.width >= 1024) {
       expect(column!.width).toBeLessThanOrEqual(780);
@@ -66,7 +66,7 @@ test('admin test preview shows the current revision without an answer key', asyn
       await expectMetricStack(page);
     }
     const math = await page.locator('.q-math').first().boundingBox();
-    const card = await page.locator('.admin-test-preview__question').nth(1).boundingBox();
+    const card = await page.locator('.aui-tp__question').nth(1).boundingBox();
     expect(math && card).toBeTruthy();
     expect(math!.x).toBeGreaterThanOrEqual(card!.x - 1);
     expect(math!.x + math!.width).toBeLessThanOrEqual(card!.x + card!.width + 1);
@@ -88,7 +88,7 @@ test('admin test preview shows the current revision without an answer key', asyn
     await page.setViewportSize(viewport);
     await page.goto(data.paths.testPreview);
     await page.getByRole('button', { name: 'Teknik bilgiler' }).click();
-    await expect(page.locator('.admin-test-preview .admin-test-tech__panel code').first()).toBeVisible();
+    await expect(page.locator('details.aui-tech code').first()).toBeVisible();
     const summary = await page.getByRole('button', { name: 'Teknik bilgiler' }).boundingBox();
     expect(summary?.height).toBeGreaterThanOrEqual(44);
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -100,16 +100,16 @@ test('admin test preview shows the current revision without an answer key', asyn
 });
 
 async function expectMetricRow(page: Page): Promise<void> {
-  const first = await page.locator('.admin-test-preview__metric').nth(0).boundingBox();
-  const second = await page.locator('.admin-test-preview__metric').nth(1).boundingBox();
+  const first = await page.locator('.aui-tp__metric').nth(0).boundingBox();
+  const second = await page.locator('.aui-tp__metric').nth(1).boundingBox();
   expect(first && second).toBeTruthy();
   expect(first!.x).toBeLessThan(second!.x);
   expect(Math.abs(first!.y - second!.y)).toBeLessThan(8);
 }
 
 async function expectMetricStack(page: Page): Promise<void> {
-  const first = await page.locator('.admin-test-preview__metric').nth(0).boundingBox();
-  const second = await page.locator('.admin-test-preview__metric').nth(1).boundingBox();
+  const first = await page.locator('.aui-tp__metric').nth(0).boundingBox();
+  const second = await page.locator('.aui-tp__metric').nth(1).boundingBox();
   expect(first && second).toBeTruthy();
   expect(first!.y).toBeLessThan(second!.y);
   expect(Math.abs(first!.x - second!.x)).toBeLessThan(8);

@@ -1,6 +1,6 @@
-{# Teknik bilgiler: varsayılan kapalı açılır kutu. items: [{label, value, testid?}] #}
+{# Teknik bilgiler: varsayılan kapalı açılır kutu. items: [{label, value, testid?}]. button_role=true: özet düğme rolüyle okunur (eski ekran testleri için). #}
 <details class="aui-tech">
-    <summary>Teknik bilgiler</summary>
+    <summary{% if button_role|default(false) %} role="button"{% endif %}>Teknik bilgiler</summary>
     <dl class="aui-kv aui-kv--tight">
         {% for item in items %}
             <div class="aui-kv__item">

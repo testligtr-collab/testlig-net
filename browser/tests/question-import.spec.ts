@@ -45,7 +45,7 @@ test('teacher previews and imports draft questions from csv', async ({ page }, i
   await page.getByRole('button', { name: 'Önizle' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'İçe aktarma önizlemesi' })).toBeVisible();
   await expect(page.getByText('Oluşturulacak', { exact: true })).toBeVisible();
-  const blocked = await page.locator('form.stack-sm').evaluate((form) => form instanceof HTMLFormElement && !form.checkValidity());
+  const blocked = await page.locator('[data-testid="question-import-apply"]').evaluate((form) => form instanceof HTMLFormElement && !form.checkValidity());
   expect(blocked).toBeTruthy();
 
   await page.getByRole('checkbox', { name: 'Önizlemeyi kontrol ettim; sorular taslak olarak oluşturulsun.' }).check();
@@ -74,6 +74,8 @@ test('teacher previews and imports draft questions from csv', async ({ page }, i
   await expect(page.getByText('Sınıf 1 ile 12 arasında bir tam sayı olmalıdır.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Taslak olarak oluştur' })).toHaveCount(0);
 
+  // Önizleme sayfası yeni yüklendi; stil dosyaları bitmeden ölçüm yapılmasın.
+  await page.waitForLoadState('load');
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await assertLayout(page);

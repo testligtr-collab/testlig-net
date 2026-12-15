@@ -28,12 +28,12 @@ test('admin test detail keeps publication, access, and catalog apart', async ({ 
     await expect(page.getByRole('link', { name: 'Sonuçlar', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Düzenle', exact: true })).toHaveCount(0);
     await expect(page.getByText('Yeni sürüm')).toHaveCount(0);
-    await expect(page.locator('.admin-test-detail__count')).toHaveText('10');
-    await expect(page.locator('.admin-test-detail__points')).toHaveText('10');
-    await expect(page.locator('.admin-test-detail__duration')).toHaveText('15 dk');
-    await expect(page.locator('.admin-test-detail__status')).toHaveText('Yayında');
-    await expect(page.locator('.admin-test-detail__policy')).toHaveText('Politika tanımlanmamış');
-    await expect(page.locator('.admin-test-detail__placement-status')).toHaveText('Taslak');
+    await expect(page.getByTestId('test-detail-count')).toHaveText('10');
+    await expect(page.getByTestId('test-detail-points')).toHaveText('10');
+    await expect(page.getByTestId('test-detail-duration')).toHaveText('15 dk');
+    await expect(page.getByTestId('test-detail-status')).toHaveText('Yayında');
+    await expect(page.getByTestId('test-detail-policy')).toHaveText('Politika tanımlanmamış');
+    await expect(page.getByTestId('test-detail-placement-status')).toHaveText('Taslak');
     await expect(page.getByText('Görsel tasarım örneği')).toHaveCount(0);
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
     if (viewport.width >= 1024) {
@@ -62,7 +62,7 @@ test('admin test detail keeps publication, access, and catalog apart', async ({ 
     await page.setViewportSize(viewport);
     await page.goto(data.paths.testDraft);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Uzun platform testi basligi');
-    await expect(page.locator('.admin-test-detail__status')).toHaveText('Taslak');
+    await expect(page.getByTestId('test-detail-status')).toHaveText('Taslak');
     await expect(page.getByRole('link', { name: 'Düzenle', exact: true })).toBeVisible();
     await expect(page.getByText('Yönerge yok.')).toBeVisible();
     await expect(page.getByText('Uzun test sorusu')).toBeVisible();
@@ -98,10 +98,10 @@ test('admin test detail keeps publication, access, and catalog apart', async ({ 
     await page.goto(data.paths.testPublishedDetail);
     await page.getByRole('button', { name: 'Teknik bilgiler' }).click();
     await page.evaluate(() => window.scrollTo(0, 0));
-    const code = page.locator('.admin-test-detail .admin-test-tech__panel code').first();
+    const code = page.locator('details.aui-tech code').first();
     await expect(code).toBeVisible();
     const box = await code.boundingBox();
-    const panel = page.locator('.admin-test-detail .admin-test-tech__panel');
+    const panel = page.locator('details.aui-tech');
     const panelBox = await panel.boundingBox();
     expect(box && panelBox).toBeTruthy();
     expect(box!.x + box!.width).toBeLessThanOrEqual(panelBox!.x + panelBox!.width + 1);
@@ -117,8 +117,8 @@ test('admin test detail keeps publication, access, and catalog apart', async ({ 
     await expect(page.getByRole('checkbox', { name: 'Bu test ücretsiz erişime açılacak' })).toBeVisible();
     await expect(page.locator('#placement-create-form')).toBeVisible();
     await expect(page.getByRole('checkbox', { name: 'Onaylıyorum' })).toBeVisible();
-    await expect(page.locator('.admin-test-detail__policy')).toHaveText('Politika tanımlanmamış');
-    await expect(page.locator('.admin-test-detail__placement-status')).toHaveText('Taslak');
+    await expect(page.getByTestId('test-detail-policy')).toHaveText('Politika tanımlanmamış');
+    await expect(page.getByTestId('test-detail-placement-status')).toHaveText('Taslak');
     if (viewport.name === '390') {
       const save = await page.getByRole('button', { name: 'Politikayı kaydet' }).boundingBox();
       expect(save?.height).toBeGreaterThanOrEqual(44);
@@ -132,11 +132,11 @@ test('admin test detail keeps publication, access, and catalog apart', async ({ 
 });
 
 async function expectColumns(page: Page): Promise<void> {
-  const main = await page.locator('.admin-test-detail__main').boundingBox();
-  const side = await page.locator('.admin-test-detail__side').boundingBox();
+  const main = await page.locator('.aui-split__main').boundingBox();
+  const side = await page.locator('.aui-split__side').boundingBox();
   expect(main && side).toBeTruthy();
   expect(main!.x).toBeLessThan(side!.x);
-  const cards = page.locator('.admin-test-detail__side > .admin-test-detail__card');
+  const cards = page.locator('.aui-split__side > .aui-card');
   expect(await cards.count()).toBe(3);
   let sum = 0;
   for (let index = 0; index < 3; index += 1) {
@@ -149,15 +149,15 @@ async function expectColumns(page: Page): Promise<void> {
 }
 
 async function expectBeside(page: Page): Promise<void> {
-  const main = await page.locator('.admin-test-detail__main').boundingBox();
-  const side = await page.locator('.admin-test-detail__side').boundingBox();
+  const main = await page.locator('.aui-split__main').boundingBox();
+  const side = await page.locator('.aui-split__side').boundingBox();
   expect(main && side).toBeTruthy();
   expect(main!.x).toBeLessThan(side!.x);
 }
 
 async function expectStacked(page: Page): Promise<void> {
-  const main = await page.locator('.admin-test-detail__main').boundingBox();
-  const side = await page.locator('.admin-test-detail__side').boundingBox();
+  const main = await page.locator('.aui-split__main').boundingBox();
+  const side = await page.locator('.aui-split__side').boundingBox();
   expect(main && side).toBeTruthy();
   expect(main!.y).toBeLessThan(side!.y);
   expect(Math.abs(main!.x - side!.x)).toBeLessThan(8);

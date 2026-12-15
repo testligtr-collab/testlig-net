@@ -2,63 +2,102 @@
 
 {% block title %}CSV önizleme — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Önizleme',
+        trail: [
+            { label: 'Soru Havuzu', href: path('app_admin_questions') },
+            { label: 'CSV ile içe aktar', href: path('app_admin_question_import') }
+        ]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_questions') }}">Sorular</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_question_import') }}">CSV ile içe aktar</a>
-        <span aria-hidden="true">/</span>
-        <span>Önizleme</span>
-    </nav>
-    <h1 class="panel-greeting">İçe aktarma önizlemesi</h1>
-    <p>
-        Toplam {{ rows|length }}.
-        Oluşturulacak {{ created_count }}.
-        Atlanacak {{ skipped_count }}.
-        Hatalı {{ error_count }}.
-        Çakışma {{ conflict_count }}.
-    </p>
-    {% if stale %}
-        <p role="alert">Önizleme güncelliğini yitirdi. Dosyayı yeniden yükleyin.</p>
-    {% endif %}
+    {% set row_variants = { create: 'success', skip: 'neutral', conflict: 'warning', error: 'danger' } %}
+    {% set row_labels = { create: 'Oluşturulacak', skip: 'Atlanacak', conflict: 'Çakışma', error: 'Hatalı' } %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'İçe aktarma önizlemesi',
+            description: 'Dosyadaki satırlar aşağıda listelenir; onaylarsan sorular taslak olarak oluşturulur.',
+            back_href: path('app_admin_question_import'),
+            back_label: 'Dosya seçmeye dön'
+        } only %}
 
-    <div class="admin-table-wrap">
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>Satır</th>
-                    <th>Kod</th>
-                    <th>Durum</th>
-                    <th>Açıklama</th>
-                    <th>Soru kökü</th>
-                    <th>Doğru seçenek</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for row in rows %}
-                    <tr>
-                        <td>{{ row.line }}</td>
-                        <td>{{ row.code }}</td>
-                        <td><span class="ws-badge">{{ row.status == 'create' ? 'Oluşturulacak' : (row.status == 'skip' ? 'Atlanacak' : (row.status == 'conflict' ? 'Çakışma' : 'Hatalı')) }}</span></td>
-                        <td>{{ row.message }}</td>
-                        <td>{{ row.stem }}</td>
-                        <td>{{ row.correct }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        {% if stale %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'warning', role: 'alert', body: 'Önizleme güncelliğini yitirdi. Dosyayı yeniden yükleyin.' } only %}
+        {% endif %}
+
+        {% include 'admin/_ui/stat_row.html.twig' with {
+            aria_label: 'Önizleme özeti',
+            items: [
+                { label: 'Toplam satır', value: rows|length, tone: 'info' },
+                { label: 'Oluşturulacak soru', value: created_count, tone: 'success' },
+                { label: 'Atlanacak satır', value: skipped_count, tone: 'neutral' },
+                { label: 'Hatalı satır', value: error_count, tone: 'danger' },
+                { label: 'Çakışan satır', value: conflict_count, tone: 'warning' }
+            ]
+        } only %}
+
+        {% if rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Satır bulunamadı',
+                body: 'Dosyada okunabilir satır yok. Şablonu indirip yeniden dene.',
+                count_label: '0 satır'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Satırlar',
+                heading_id: 'question-import-rows-heading',
+                count_label: rows|length ~ ' satır',
+                table_class: ' aui-table--wide'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Satır</th>
+                            <th scope="col">Kod</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Açıklama</th>
+                            <th scope="col">Soru kökü</th>
+                            <th scope="col">Doğru seçenek</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                <td class="aui-table__num">{{ row.line }}</td>
+                                <td><code>{{ row.code }}</code></td>
+                                <td class="aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row_labels[row.status]|default('Hatalı'), variant: row_variants[row.status]|default('danger') } only %}</td>
+                                <td>{{ row.message }}</td>
+                                <td>{{ row.stem }}</td>
+                                <td>{{ row.correct }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+
+        {% if can_apply %}
+            {% embed 'admin/_ui/form_section.html.twig' with {
+                title: 'Onay',
+                heading_id: 'question-import-apply-heading',
+                description: 'Sorular taslak olarak oluşturulur; yayımlama ayrı bir adımdır.'
+            } %}
+                {% block content %}
+                    <form method="post" class="aui-stack" data-testid="question-import-apply" action="{{ path('app_admin_question_import_apply', {planId: plan_id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('question_csv_import_apply') }}">
+                        <label class="aui-choice">
+                            <input class="aui-choice__input" type="checkbox" name="confirm" value="1" required>
+                            <span class="aui-choice__body"><span class="aui-choice__title">Önizlemeyi kontrol ettim; sorular taslak olarak oluşturulsun.</span></span>
+                        </label>
+                        {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'create', type: 'submit', label: 'Taslak olarak oluştur' }] } only %}
+                    </form>
+                {% endblock %}
+            {% endembed %}
+        {% else %}
+            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'secondary', label: 'Yeni dosya yükle', href: path('app_admin_question_import') }] } only %}
+        {% endif %}
     </div>
-
-    {% if can_apply %}
-        <form method="post" class="stack-sm" action="{{ path('app_admin_question_import_apply', {planId: plan_id}) }}">
-            <input type="hidden" name="_token" value="{{ csrf_token('question_csv_import_apply') }}">
-            <label>
-                <input type="checkbox" name="confirm" value="1" required>
-                Önizlemeyi kontrol ettim; sorular taslak olarak oluşturulsun.
-            </label>
-            <button class="btn btn--cta" type="submit">Taslak olarak oluştur</button>
-        </form>
-    {% else %}
-        <p><a class="btn" href="{{ path('app_admin_question_import') }}">Yeni dosya yükle</a></p>
-    {% endif %}
 {% endblock %}

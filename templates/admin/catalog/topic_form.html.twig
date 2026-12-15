@@ -2,29 +2,63 @@
 
 {% block title %}{{ title }} — Müfredat — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: title,
+        trail: [
+            { label: 'Müfredat kataloğu', href: path('app_admin_catalog') },
+            { label: unit.name, href: path('app_admin_catalog_unit', {id: unit.id.toRfc4122}) }
+        ]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_catalog_unit', {id: unit.id.toRfc4122}) }}">{{ unit.name }}</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ title }}</span>
-    </nav>
-    <h1 class="panel-greeting">{{ title }}</h1>
-    {% if topic is defined and topic and topic.sourceCode %}
-        <dl class="account-dl">
-            <dt>Kaynak kod</dt><dd><code>{{ topic.sourceCode }}</code></dd>
-            <dt>Kaynak sürüm</dt><dd><code>{{ topic.sourceVersion }}</code></dd>
-            {% if topic.sourceUrl %}
-                <dt>Kaynak</dt><dd><a href="{{ topic.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a></dd>
+    {% set has_source = topic is defined and topic and topic.sourceCode %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: title,
+            description: 'Konunun adını, özetini, sırasını ve tahmini süresini belirle.',
+            back_href: path('app_admin_catalog_unit', {id: unit.id.toRfc4122}),
+            back_label: 'Üniteye dön'
+        } only %}
+
+        {% if has_source %}
+            <div class="aui-notice aui-notice--info">
+                <p class="aui-notice__body">Kaynak bilgileri içe aktarma ile gelir; bu formdan değiştirilmez.{% if topic.sourceUrl %} <a href="{{ topic.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a>{% endif %}</p>
+            </div>
+            {% include 'admin/_ui/tech_details.html.twig' with {
+                items: [
+                    { label: 'Kaynak kod', value: topic.sourceCode },
+                    { label: 'Kaynak sürüm', value: topic.sourceVersion }
+                ]
+            } only %}
+        {% endif %}
+
+        {{ form_start(form, { attr: { class: 'aui-form', novalidate: 'novalidate' } }) }}
+            {% if form.vars.errors|length > 0 %}
+                <div class="aui-notice aui-notice--error" role="alert" tabindex="-1">
+                    {% for error in form.vars.errors %}
+                        <p class="aui-notice__body">{{ error.message }}</p>
+                    {% endfor %}
+                </div>
             {% endif %}
-        </dl>
-        <p class="muted">Kaynak alanları içe aktarma ile gelir; formdan değiştirilmez.</p>
-    {% endif %}
-    {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'admin-form'}}) }}
-        {{ form_errors(form) }}
-        <div class="form-row">{{ form_label(form.name) }}{{ form_widget(form.name) }}{{ form_errors(form.name) }}</div>
-        <div class="form-row">{{ form_label(form.summary) }}{{ form_widget(form.summary) }}{{ form_errors(form.summary) }}</div>
-        <div class="form-row">{{ form_label(form.position) }}{{ form_widget(form.position) }}{{ form_errors(form.position) }}</div>
-        <div class="form-row">{{ form_label(form.estimatedMinutes) }}{{ form_widget(form.estimatedMinutes) }}{{ form_errors(form.estimatedMinutes) }}</div>
-        <button type="submit" class="btn btn--primary">Kaydet</button>
-    {{ form_end(form) }}
+            {% embed 'admin/_ui/form_section.html.twig' with { title: 'Konu bilgileri', heading_id: 'catalog-topic-form-heading' } %}
+                {% block content %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.name } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.summary } only %}
+                    <div class="aui-form-row">
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.position } only %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.estimatedMinutes } only %}
+                    </div>
+                {% endblock %}
+            {% endembed %}
+            {% include 'admin/_ui/form_actions.html.twig' with {
+                actions: [
+                    { kind: 'secondary', label: 'İptal', href: path('app_admin_catalog_unit', {id: unit.id.toRfc4122}) },
+                    { kind: 'primary', type: 'submit', label: 'Kaydet' }
+                ]
+            } only %}
+        {{ form_end(form) }}
+    </div>
 {% endblock %}

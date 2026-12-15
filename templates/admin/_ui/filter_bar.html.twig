@@ -4,6 +4,9 @@
   clear_href: "Temizle" bağlantısı (yalnız filtre etkinse çizilir, active=true).
 #}
 <form method="get" class="aui-filter" action="{{ action }}" aria-label="{{ aria_label|default('Filtrele') }}">
+    {% for hidden_name, hidden_value in hidden|default({}) %}
+        <input type="hidden" name="{{ hidden_name }}" value="{{ hidden_value }}">
+    {% endfor %}
     {% for field in fields %}
         <div class="aui-field aui-filter__field{{ field.kind == 'search' ? ' aui-filter__field--grow' : '' }}">
             <label class="aui-label" for="{{ field.id }}">{{ field.label }}</label>

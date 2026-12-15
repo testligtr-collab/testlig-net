@@ -305,8 +305,8 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertStringContainsString('Güncel test sürümünün önizlemesidir. Doğru cevaplar ve çözümler gösterilmez.', $html);
         self::assertStringContainsString('Yönerge belirtilmemiş.', $html);
         self::assertStringContainsString('Süre sınırı yok', $html);
-        self::assertSelectorTextContains('.admin-test-preview__count', '2');
-        self::assertSelectorTextContains('.admin-test-preview__points', '3,5');
+        self::assertSelectorTextContains('[data-testid="test-preview-count"]', '2');
+        self::assertSelectorTextContains('[data-testid="test-preview-points"]', '3,5');
         self::assertMatchesRegularExpression('/<strong>\s*Kalın kök/', $html);
         self::assertMatchesRegularExpression('/<em>\s*eğik devam\s*<\/em>/', $html);
         self::assertStringContainsString('<li>Liste maddesi bir</li>', $html);
@@ -324,7 +324,7 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertStringNotContainsString('correctStableKey', $html);
         self::assertStringNotContainsString('type="radio"', $html);
         self::assertStringNotContainsString($richId, $html);
-        self::assertSelectorExists('a.admin-test-preview__back[href="'.$path.'"]');
+        self::assertSelectorExists('a.aui-back[href="'.$path.'"]');
     }
 
     public function testPreviewUsesCurrentRevisionAndPinnedQuestionRevision(): void
@@ -428,7 +428,7 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertNotFalse($first);
         self::assertNotFalse($secondPos);
         self::assertLessThan($secondPos, $first);
-        self::assertSame(2, substr_count($html, 'admin-test-preview__question">'));
+        self::assertSame(2, substr_count($html, 'aui-tp__question">'));
         self::assertStringNotContainsString('Degisen kok metni', $html);
         self::assertStringNotContainsString('Gizli cozum cumlesi', $html);
         self::assertStringNotContainsString('Yeni A', $html);
@@ -598,7 +598,7 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertStringContainsString('Toplama alfa &amp;', $html);
         self::assertStringNotContainsString('Toplama alfa & uzunbaslik', $html);
         $row = $client->getCrawler()->filterXPath('//tr[contains(., "Toplama alfa")]');
-        self::assertSame('1', trim($row->filter('.admin-test__count')->text()));
+        self::assertSame('1', trim($row->filter('.aui-test__count')->text()));
         self::assertGreaterThan(20, \strlen(trim($row->filter('code')->text())));
         self::assertSelectorExists('summary[role="button"]');
 
@@ -606,7 +606,7 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Toplama alfa');
         self::assertSelectorTextNotContains('body', 'Cikarma beta');
         self::assertSame('2', trim($client->getCrawler()->filter('[data-test-summary="draft"]')->text()));
-        self::assertSame('/yonetim/testler', $client->getCrawler()->filter('.admin-user-clear')->attr('href'));
+        self::assertSame('/yonetim/testler', $client->getCrawler()->filter('.aui-filter a.aui-link-strong')->attr('href'));
         self::assertSelectorExists('option[value="draft"][selected]');
 
         $client->request('GET', '/yonetim/testler?grade=2');
@@ -669,7 +669,7 @@ final class AdminTestControllerTest extends WebTestCase
             $client->request('GET', '/yonetim/testler');
             self::assertResponseIsSuccessful();
             self::assertSelectorTextContains('body', 'Platform gorunen');
-            self::assertSame(1, $client->getCrawler()->filter('.admin-test-table tbody tr')->count());
+            self::assertSame(1, $client->getCrawler()->filter('.aui-test-table tbody tr')->count());
             self::assertStringNotContainsString('Kurum Liste', (string) $client->getResponse()->getContent());
             self::assertStringNotContainsString('correctStableKey', (string) $client->getResponse()->getContent());
             $client->request('GET', $hiddenPreview);
@@ -712,7 +712,7 @@ final class AdminTestControllerTest extends WebTestCase
         $client->request('GET', '/yonetim/testler');
         self::assertResponseIsSuccessful();
         self::assertSame('101', trim($client->getCrawler()->filter('[data-test-summary="draft"]')->text()));
-        self::assertSame(100, $client->getCrawler()->filter('.admin-test-table tbody tr')->count());
+        self::assertSame(100, $client->getCrawler()->filter('.aui-test-table tbody tr')->count());
         self::assertSelectorTextContains('body', 'Listede en yeni 100 kayıt görünüyor.');
         self::assertSelectorTextContains('body', 'Filtreye uyan kayıt sayısı 101.');
     }
@@ -906,9 +906,9 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertSame($revisions, $this->revisionCount());
         self::assertSame($audits, $this->successAuditCount());
         self::assertSelectorTextContains('h1', 'Detay ilk');
-        self::assertSelectorTextContains('.admin-test-detail__count', '2');
-        self::assertSelectorTextContains('.admin-test-detail__points', '5');
-        self::assertSelectorTextContains('.admin-test-detail__duration', '20 dk');
+        self::assertSelectorTextContains('[data-testid="test-detail-count"]', '2');
+        self::assertSelectorTextContains('[data-testid="test-detail-points"]', '5');
+        self::assertSelectorTextContains('[data-testid="test-detail-duration"]', '20 dk');
         self::assertStringContainsString('Yonerge metni', $html);
         self::assertStringContainsString('Uc nedir?', $html);
         self::assertStringContainsString('Dort nedir?', $html);
@@ -926,7 +926,7 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertStringNotContainsString('Taslak soru', $html);
         self::assertStringNotContainsString('Baska ders', $html);
         self::assertStringNotContainsString($seed['question_revision'], $html);
-        self::assertSelectorTextContains('.admin-test-detail__policy', 'Politika tanımlanmamış');
+        self::assertSelectorTextContains('[data-testid="test-detail-policy"]', 'Politika tanımlanmamış');
 
         $token = (string) $page->filter('form[action$="/incelemeye-gonder"] input[name="_token"]')->attr('value');
         $edit = $client->request('GET', $path.'/duzenle');
@@ -956,8 +956,8 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertStringNotContainsString('Detay ilk', $current);
         self::assertStringContainsString('Uc nedir?', $current);
         self::assertStringNotContainsString('Dort nedir?', $current);
-        self::assertSelectorTextContains('.admin-test-detail__count', '1');
-        self::assertSelectorTextContains('.admin-test-detail__points', '2');
+        self::assertSelectorTextContains('[data-testid="test-detail-count"]', '1');
+        self::assertSelectorTextContains('[data-testid="test-detail-points"]', '2');
         self::assertStringContainsString('Yönerge yok.', $current);
 
         $client->request('POST', $path.'/incelemeye-gonder', [
@@ -993,14 +993,14 @@ final class AdminTestControllerTest extends WebTestCase
         $this->submitVisible($client, '/yayinla');
         self::assertStringContainsString('Test yayınlandı', (string) $client->getResponse()->getContent());
         $client->request('GET', $path);
-        self::assertSelectorTextContains('.admin-test-detail__status', 'Yayında');
+        self::assertSelectorTextContains('[data-testid="test-detail-status"]', 'Yayında');
         self::assertSelectorExists('form[action$="/arsivle"] input[name="expected_revision"]');
         self::assertSelectorExists('form[action$="/arsivle"] input[name="_token"]');
         self::assertSelectorExists('form[action$="/arsivle"] textarea[name="operator_note"]');
         $published = (string) $client->getResponse()->getContent();
         self::assertStringNotContainsString('/duzenle', $published);
         self::assertStringNotContainsString('Yeni sürüm', $published);
-        self::assertSelectorTextContains('.admin-test-detail__policy', 'Politika tanımlanmamış');
+        self::assertSelectorTextContains('[data-testid="test-detail-policy"]', 'Politika tanımlanmamış');
         $this->submitVisible($client, '/arsivle');
         $archived = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('Arşivlenmiş', $archived);

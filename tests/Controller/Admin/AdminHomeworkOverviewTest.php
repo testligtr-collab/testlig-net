@@ -142,7 +142,7 @@ final class AdminHomeworkOverviewTest extends WebTestCase
 
         $client->loginUser($ctx['sa']);
         $crawler = $client->request('GET', '/yonetim/bolum/odevler');
-        $titles = $crawler->filter('[data-testid="admin-homework-row"] .admin-homework-overview__title')
+        $titles = $crawler->filter('[data-testid="admin-homework-row"] .aui-hw__title')
             ->each(static fn (Crawler $node): string => trim($node->text()));
         self::assertSame(['Eşit zaman B', 'Eşit zaman A'], $titles);
 
