@@ -146,7 +146,7 @@ final class AdminDocumentsInventoryTest extends WebTestCase
         self::assertSelectorTextContains('body', '1 kayıt');
         self::assertSame($before, $this->assetCount(), 'GET must not write document assets');
 
-        $rows = $crawler->filter('.admin-documents-inventory-page__table tbody tr');
+        $rows = $crawler->filter('.aui-docs-table tbody tr');
         self::assertCount(1, $rows);
         self::assertSame(
             ['İçerik', 'Tür', 'Boyut', 'Durum'],
@@ -162,7 +162,7 @@ final class AdminDocumentsInventoryTest extends WebTestCase
         );
         self::assertSame('Kullanıma hazır', trim($rows->filter('.admin-status')->text()));
 
-        $open = $rows->filter('a.admin-documents-inventory-page__open');
+        $open = $rows->filter('a.aui-docs__open');
         self::assertCount(1, $open);
         self::assertSame($platformTitle, trim($open->text()));
         $router = static::getContainer()->get(UrlGeneratorInterface::class);
@@ -189,14 +189,14 @@ final class AdminDocumentsInventoryTest extends WebTestCase
         ] as $privateValue) {
             self::assertStringNotContainsString($privateValue, $html);
         }
-        $page = $crawler->filter('.admin-documents-inventory-page');
+        $page = $crawler->filter('.aui-docs');
         self::assertGreaterThanOrEqual(1, $page->count());
         $pageHtml = $page->html();
         self::assertStringNotContainsString('Yükle', $pageHtml);
         self::assertStringNotContainsString('Sil', $pageHtml);
         self::assertStringNotContainsString('İndir', $pageHtml);
-        self::assertSelectorNotExists('.admin-documents-inventory-page form');
-        self::assertSelectorNotExists('.admin-documents-inventory-page button');
+        self::assertSelectorNotExists('.aui-docs form');
+        self::assertSelectorNotExists('.aui-docs button');
     }
 
     public function testEmptyStateAndAccessGates(): void
@@ -209,7 +209,7 @@ final class AdminDocumentsInventoryTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Gösterilecek platform dokümanı yok');
         self::assertSelectorTextContains('body', '0 kayıt');
-        self::assertSelectorNotExists('.admin-documents-inventory-page__table');
+        self::assertSelectorNotExists('.aui-docs-table');
 
         foreach ([
             ['docs-deny-admin@example.com', UserRole::Admin, 403],
