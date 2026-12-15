@@ -44,11 +44,19 @@
 }
 
 .aui-crumb a {
-    display: inline-flex;
-    align-items: center;
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
     min-height: 44px;
+    overflow: hidden;
     color: var(--aui-text-muted);
+    line-height: 44px;
     text-decoration: none;
+    text-overflow: ellipsis;
+}
+
+.aui-crumb > a:first-child {
+    flex-shrink: 0;
 }
 
 .aui-crumb a:hover {
@@ -2898,6 +2906,7 @@ a.aui-table__title:hover {
 /* ---------- Soru düzenleyici ---------- */
 
 .aui-qe-stem,
+.aui-qe-solution,
 .aui-qe-options {
     display: flex;
     flex-direction: column;

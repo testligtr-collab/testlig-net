@@ -74,6 +74,8 @@ test('teacher previews and imports draft questions from csv', async ({ page }, i
   await expect(page.getByText('Sınıf 1 ile 12 arasında bir tam sayı olmalıdır.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Taslak olarak oluştur' })).toHaveCount(0);
 
+  // Önizleme sayfası yeni yüklendi; stil dosyaları bitmeden ölçüm yapılmasın.
+  await page.waitForLoadState('load');
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await assertLayout(page);

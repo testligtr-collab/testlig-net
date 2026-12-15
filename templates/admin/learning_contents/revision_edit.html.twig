@@ -185,12 +185,12 @@
                                     </form>
                                 {% endif %}
                                 {% if editor_blocks|length > 1 %}
-                                    <form method="post" action="{{ path('app_admin_learning_content_revision_remove_block', {id: content.id.toRfc4122}) }}" class="aui-action__form-inline" data-controller="confirm-submit" data-confirm-submit-message-value="Bu blok kaldırılsın mı?" data-warn-unsaved="1">
+                                    <form method="post" action="{{ path('app_admin_learning_content_revision_remove_block', {id: content.id.toRfc4122}) }}" class="aui-action__form-inline" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu blok kaldırılsın mı?" data-warn-unsaved="1">
                                         <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
                                         <input type="hidden" name="expected_revision_id" value="{{ revision.id.toRfc4122 }}">
                                         <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
                                         <input type="hidden" name="index" value="{{ loop.index0 }}">
-                                        {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', small: true, label: 'Kaldır', attrs: { 'data-action': 'confirm-submit#submit' } } only %}
+                                        {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', small: true, label: 'Kaldır' } only %}
                                     </form>
                                 {% endif %}
                             </div>

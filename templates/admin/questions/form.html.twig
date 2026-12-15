@@ -128,7 +128,7 @@
                             {% if errors.fields.explanation|default('') %}
                                 <p class="aui-error" id="question-error-explanation">{{ errors.fields.explanation }}</p>
                             {% endif %}
-                            <div class="aui-qe-stem">
+                            <div class="aui-qe-solution">
                                 <div class="q-field aui-qe-field" data-editor-field data-initial-document="{{ values.explanation_document|default('')|e('html_attr') }}">
                                     {% include 'admin/questions/_editor_tools.html.twig' with { label: 'Çözüm araçları' } only %}
                                     <div class="q-surface" contenteditable="true" role="textbox" aria-multiline="true" data-editor-surface aria-label="Çözüm"></div>
