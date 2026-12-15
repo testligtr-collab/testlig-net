@@ -8,7 +8,7 @@
 
 .is-admin-panel:not(.is-workspace) .panel-topbar {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -27,9 +27,11 @@
 
 .aui-topbar-tools {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
     gap: 12px;
+    max-width: 100%;
 }
 
 .aui-crumb {
@@ -175,6 +177,14 @@
 
     .aui-menu-search {
         width: 200px;
+    }
+}
+
+@media (max-width: 1023px) {
+    .is-admin-panel:not(.is-workspace) .panel-topbar .aui-crumb {
+        flex-wrap: wrap;
+        white-space: normal;
+        overflow: visible;
     }
 }
 
@@ -3589,6 +3599,11 @@ a.aui-table__title:hover {
     font-size: 14px;
     font-weight: 700;
 }
+.aui-qna-mod-reason p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
 .aui-qna-source-list {
     list-style: none;
     margin: 0;
@@ -4183,6 +4198,12 @@ a.aui-table__title:hover {
     font-size: 0.87rem;
     color: #4b5d70;
     overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+}
+.aui-menu-footer-row__tech code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 .aui-menu-footer-row__lock {
     color: #35516d;
