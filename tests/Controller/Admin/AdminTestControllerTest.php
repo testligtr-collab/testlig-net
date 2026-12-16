@@ -926,7 +926,7 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertStringNotContainsString('Taslak soru', $html);
         self::assertStringNotContainsString('Baska ders', $html);
         self::assertStringNotContainsString($seed['question_revision'], $html);
-        self::assertSelectorTextContains('[data-testid="test-detail-policy"]', 'Politika tanımlanmamış');
+        self::assertSelectorTextContains('[data-testid="test-detail-policy"]', 'Erişim kuralı seçilmedi');
 
         $token = (string) $page->filter('form[action$="/incelemeye-gonder"] input[name="_token"]')->attr('value');
         $edit = $client->request('GET', $path.'/duzenle');
@@ -1000,7 +1000,7 @@ final class AdminTestControllerTest extends WebTestCase
         $published = (string) $client->getResponse()->getContent();
         self::assertStringNotContainsString('/duzenle', $published);
         self::assertStringNotContainsString('Yeni sürüm', $published);
-        self::assertSelectorTextContains('[data-testid="test-detail-policy"]', 'Politika tanımlanmamış');
+        self::assertSelectorTextContains('[data-testid="test-detail-policy"]', 'Erişim kuralı seçilmedi');
         $this->submitVisible($client, '/arsivle');
         $archived = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('Arşivlenmiş', $archived);

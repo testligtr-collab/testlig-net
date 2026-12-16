@@ -32,7 +32,7 @@ test('admin test detail keeps publication, access, and catalog apart', async ({ 
     await expect(page.getByTestId('test-detail-points')).toHaveText('10');
     await expect(page.getByTestId('test-detail-duration')).toHaveText('15 dk');
     await expect(page.getByTestId('test-detail-status')).toHaveText('Yayında');
-    await expect(page.getByTestId('test-detail-policy')).toHaveText('Politika tanımlanmamış');
+    await expect(page.getByTestId('test-detail-policy')).toHaveText('Erişim kuralı seçilmedi');
     await expect(page.getByTestId('test-detail-placement-status')).toHaveText('Taslak');
     await expect(page.getByText('Görsel tasarım örneği')).toHaveCount(0);
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
@@ -117,7 +117,7 @@ test('admin test detail keeps publication, access, and catalog apart', async ({ 
     await expect(page.getByRole('checkbox', { name: 'Bu test ücretsiz erişime açılacak' })).toBeVisible();
     await expect(page.locator('#placement-create-form')).toBeVisible();
     await expect(page.getByRole('checkbox', { name: 'Onaylıyorum' })).toBeVisible();
-    await expect(page.getByTestId('test-detail-policy')).toHaveText('Politika tanımlanmamış');
+    await expect(page.getByTestId('test-detail-policy')).toHaveText('Erişim kuralı seçilmedi');
     await expect(page.getByTestId('test-detail-placement-status')).toHaveText('Taslak');
     if (viewport.name === '390') {
       const save = await page.getByRole('button', { name: 'Politikayı kaydet' }).boundingBox();

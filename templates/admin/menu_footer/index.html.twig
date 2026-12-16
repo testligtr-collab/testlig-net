@@ -34,10 +34,6 @@
                     </dd>
                 </div>
                 <div>
-                    <dt>Düzen numarası</dt>
-                    <dd><code data-testid="menu-footer-version">{{ resolved.version }}</code></dd>
-                </div>
-                <div>
                     <dt>Görünür öğe sayısı</dt>
                     <dd>{{ resolved.visibleItemCount() }} / {{ resolved.totalItemCount() }}</dd>
                 </div>
@@ -48,6 +44,7 @@
                     </div>
                 {% endif %}
             </dl>
+            {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Düzen numarası', value: resolved.version, testid: 'menu-footer-version' }] } only %}
         </section>
 
         <section class="aui-card aui-form-section aui-menu-footer-fixed" aria-labelledby="menu-footer-fixed-heading">
@@ -179,10 +176,13 @@
                                                 </span>
                                             </div>
 
-                                            <p class="aui-menu-footer-row__tech">
-                                                Hedef: <code>{{ item.pagePath ?? '—' }}</code>
-                                                · Kimlik: <code>{{ item.itemKey }}</code>
-                                            </p>
+                                            <details class="aui-tech aui-menu-footer-row__tech">
+                                                <summary>Teknik bilgiler</summary>
+                                                <p>
+                                                    Hedef: <code>{{ item.pagePath ?? '—' }}</code>
+                                                    · Kimlik: <code>{{ item.itemKey }}</code>
+                                                </p>
+                                            </details>
 
                                             <p class="aui-menu-footer-row__lock">
                                                 {% if item.pageMissing %}
@@ -258,17 +258,20 @@
                                             </span>
                                         </div>
 
-                                        <p class="aui-menu-footer-row__tech">
-                                            Hedef: <code>{{ def.targetDisplay }}</code>
-                                            · Kimlik: <code>{{ def.key }}</code>
-                                            {% if def.shellLabels is not empty %}
-                                                · Kabuk etiketleri:
-                                                {% for shellName, shellLabel in def.shellLabels %}
-                                                    {% set friendlyShell = shellName == 'homepage' ? 'Ana sayfa' : (shellName == 'catalog' ? 'Katalog' : 'Genel sayfalar') %}
-                                                    {{ friendlyShell }}: “{{ shellLabel }}”{% if not loop.last %}, {% endif %}
-                                                {% endfor %}
-                                            {% endif %}
-                                        </p>
+                                        <details class="aui-tech aui-menu-footer-row__tech">
+                                            <summary>Teknik bilgiler</summary>
+                                            <p>
+                                                Hedef: <code>{{ def.targetDisplay }}</code>
+                                                · Kimlik: <code>{{ def.key }}</code>
+                                                {% if def.shellLabels is not empty %}
+                                                    · Kabuk etiketleri:
+                                                    {% for shellName, shellLabel in def.shellLabels %}
+                                                        {% set friendlyShell = shellName == 'homepage' ? 'Ana sayfa' : (shellName == 'catalog' ? 'Katalog' : 'Genel sayfalar') %}
+                                                        {{ friendlyShell }}: “{{ shellLabel }}”{% if not loop.last %}, {% endif %}
+                                                    {% endfor %}
+                                                {% endif %}
+                                            </p>
+                                        </details>
 
                                         {% if def.lockNote is not null %}
                                             <p class="aui-menu-footer-row__lock">{{ def.lockNote }}</p>
@@ -386,7 +389,10 @@
                                 </span>
                             </div>
 
-                            <p class="aui-menu-footer-row__tech">Hedef: <code data-page-path></code> · Kimlik: <code data-page-key></code></p>
+                            <details class="aui-tech aui-menu-footer-row__tech">
+                                <summary>Teknik bilgiler</summary>
+                                <p>Hedef: <code data-page-path></code> · Kimlik: <code data-page-key></code></p>
+                            </details>
 
                             <p class="aui-menu-footer-row__lock">Etiket sayfa başlığından, adres ziyaretçi sayfasından otomatik üretilir; serbest bağlantı veya özel etiket girilemez.</p>
                         </div>

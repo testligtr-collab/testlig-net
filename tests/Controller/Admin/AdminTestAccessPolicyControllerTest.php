@@ -65,9 +65,9 @@ final class AdminTestAccessPolicyControllerTest extends WebTestCase
         $crawler = $client->request('GET', $seed['path']);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('#access-policy-heading', 'Öğrenci erişimi');
-        self::assertSelectorTextContains('[data-testid="test-detail-policy"]', 'Politika tanımlanmamış');
-        self::assertSelectorTextContains('body', 'Politika tanımlanmamış');
-        self::assertSelectorTextContains('body', 'platform öğrenci keşfi ve yeni deneme başlangıcına uygulanır');
+        self::assertSelectorTextContains('[data-testid="test-detail-policy"]', 'Erişim kuralı seçilmedi');
+        self::assertSelectorTextContains('body', 'Erişim kuralı seçilmedi');
+        self::assertSelectorTextContains('body', 'öğrencinin testi listede görüp yeni denemeye başlamasını belirler');
         self::assertSelectorTextContains('body', 'Ücretsiz seçimi açık onay gerektirir.');
         self::assertSelectorTextNotContains('body', 'Varsayılan kapalı kalır');
         self::assertSelectorExists('form[action$="/erisim"]');
@@ -84,7 +84,7 @@ final class AdminTestAccessPolicyControllerTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Erişim politikası güncellendi.');
         self::assertSelectorTextContains('[data-testid="test-detail-policy"]', 'Lisans gerekli');
         self::assertSelectorTextContains('body', 'Lisans gerekli');
-        self::assertSelectorTextNotContains('body', 'Politika tanımlanmamış');
+        self::assertSelectorTextNotContains('body', 'Erişim kuralı seçilmedi');
         self::assertSame(ResourceAccessClass::EntitlementRequired, $this->policyClass($seed['id']));
         self::assertSame($before + 1, $this->auditCount());
         $this->assertLatestPolicyAudit(
@@ -132,7 +132,7 @@ final class AdminTestAccessPolicyControllerTest extends WebTestCase
         self::assertResponseRedirects($seed['path']);
         $client->followRedirect();
         self::assertSelectorTextContains('body', 'onay kutusu');
-        self::assertSelectorTextContains('body', 'Politika tanımlanmamış');
+        self::assertSelectorTextContains('body', 'Erişim kuralı seçilmedi');
         self::assertNull($this->policyClass($seed['id']));
         self::assertSame($before, $this->auditCount());
 
@@ -167,7 +167,7 @@ final class AdminTestAccessPolicyControllerTest extends WebTestCase
         $this->login($client, 'tapmod-mod@example.com');
         $client->request('GET', $seed['path']);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('body', 'Politika tanımlanmamış');
+        self::assertSelectorTextContains('body', 'Erişim kuralı seçilmedi');
         self::assertSelectorNotExists('form[action$="/erisim"]');
         $token = $this->csrfToken($client, $seed['id']);
 
@@ -205,7 +205,7 @@ final class AdminTestAccessPolicyControllerTest extends WebTestCase
         $this->login($client, 'tapinst-sa@example.com');
         $client->request('GET', $seed['path']);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('body', 'Politika tanımlanmamış');
+        self::assertSelectorTextContains('body', 'Erişim kuralı seçilmedi');
         self::assertSelectorNotExists('form[action$="/erisim"]');
         $token = $this->csrfToken($client, $seed['id']);
 

@@ -37,10 +37,6 @@
                             </span>
                         </dd>
                     </div>
-                    <div class="aui-kv__item">
-                        <dt>Düzen numarası</dt>
-                        <dd><code data-testid="seo-version">{{ resolved.version }}</code></dd>
-                    </div>
                     {% if updated_at_local is not null %}
                         <div class="aui-kv__item">
                             <dt>Son güncelleme</dt>
@@ -48,6 +44,7 @@
                         </div>
                     {% endif %}
                 </dl>
+                {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Düzen numarası', value: resolved.version, testid: 'seo-version' }] } only %}
                 {% if not resolved.hasSavedRecord %}
                     <p class="aui-text-muted">Henüz kayıt yok; ziyaretçiler yerleşik varsayılanları görmeye devam eder. Formu olduğu gibi kaydetmek de güvenlidir; boş alanlar varsayılanlarla çözülür.</p>
                 {% endif %}

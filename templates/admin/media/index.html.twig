@@ -22,13 +22,13 @@
             {% include 'admin/_ui/empty_state.html.twig' with {
                 title: 'Platform medya kaydı yok',
                 body: 'Platform kapsamında kayıtlı bir medya varlığı oluştuğunda burada görünür. Kurum kayıtları listelenmez.',
-                count_label: '0 platform kaydı'
+                count_label: '0 kayıt'
             } only %}
         {% else %}
             {% embed 'admin/_ui/table_card.html.twig' with {
                 title: 'Medya kayıtları',
                 heading_id: 'media-list-heading',
-                count_label: total ~ ' platform kaydı',
+                count_label: total ~ ' kayıt',
                 table_class: ' aui-media-table'
             } %}
                 {% block table %}

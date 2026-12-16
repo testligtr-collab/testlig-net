@@ -21,7 +21,7 @@
                     <div class="aui-page-header__title">
                         <h1 class="aui-page-title" id="admin-system-heading">Sistem durumu</h1>
                     </div>
-                    <p class="aui-page-lead">Uygulama, veri deposu ve şema durumunun özeti; buradan servis başlatılmaz.</p>
+                    <p class="aui-page-lead">Uygulama, veri deposu ve veritabanı yapısının özeti; buradan servis başlatılmaz.</p>
                 </div>
             </div>
         </header>
@@ -52,7 +52,7 @@
                                 </dd>
                             </div>
                             <div class="aui-kv__item">
-                                <dt>Redis</dt>
+                                <dt>Önbellek</dt>
                                 <dd>
                                     {% include 'admin/_ui/status_chip.html.twig' with {
                                         code: system.redisStatus,
@@ -62,7 +62,7 @@
                                 </dd>
                             </div>
                             <div class="aui-kv__item">
-                                <dt>Şema</dt>
+                                <dt>Veritabanı yapısı</dt>
                                 <dd>
                                     {% include 'admin/_ui/status_chip.html.twig' with {
                                         code: system.migrationStatus,
@@ -77,7 +77,7 @@
 
                 {% if system.webhookQueueSummary %}
                     {% embed 'admin/_ui/form_section.html.twig' with {
-                        title: 'Webhook kuyruğu',
+                        title: 'Ödeme bildirim kuyruğu',
                         heading_id: 'admin-system-webhook-heading',
                         description: 'Ödeme işlemi yetkisi olan hesapta görünen kuyruk sayıları.'
                     } %}

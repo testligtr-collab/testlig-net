@@ -125,9 +125,9 @@
 
                 {% embed 'admin/_ui/side_card.html.twig' with { title: 'Öğrenci erişimi', heading_id: 'access-policy-heading' } %}
                     {% block content %}
-                        <p>{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: access_policy_label, variant: policy_variant, testid: 'test-detail-policy' } only %}</p>
+                        <p>{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: access_policy_label == 'Politika tanımlanmamış' ? 'Erişim kuralı seçilmedi' : access_policy_label, variant: policy_variant, testid: 'test-detail-policy' } only %}</p>
                         <p class="aui-card-hint">Yayın ve erişim ayrı yönetilir.</p>
-                        <p class="aui-help">Bu politika platform öğrenci keşfi ve yeni deneme başlangıcına uygulanır. Öğrencinin kendi devam eden veya tamamlanmış denemesi politika değişikliğinden kesilmez. Kurum atamaları bu politikadan bağımsızdır.</p>
+                        <p class="aui-help">Bu kural, öğrencinin testi listede görüp yeni denemeye başlamasını belirler. Devam eden veya bitmiş deneme kural değişince kesilmez. Kurum atamaları bu kuraldan ayrıdır.</p>
                         {% if can_set_access_policy %}
                             <details class="aui-fold">
                                 <summary role="button">Erişimi yönet</summary>
@@ -154,7 +154,7 @@
 
                 {% embed 'admin/_ui/side_card.html.twig' with { title: 'Katalog yerleşimleri', heading_id: 'placements-heading' } %}
                     {% block content %}
-                        <p class="aui-help">Katalog yayını ayrı işlemdir. Yerleşim yalnızca navigasyondur; öğrenci test gövdesi burada gösterilmez.</p>
+                        <p class="aui-help">Katalog yayını ayrı işlemdir. Bu bağlantı öğrencinin menüdeki yerini belirler; test içeriği burada gösterilmez.</p>
                         {% if placements is empty %}
                             <p class="aui-card-hint">Henüz yerleşim yok.</p>
                         {% else %}

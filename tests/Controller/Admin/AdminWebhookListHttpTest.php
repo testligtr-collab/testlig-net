@@ -85,12 +85,12 @@ final class AdminWebhookListHttpTest extends WebTestCase
         $this->loginHttp($client, 'wh_list_empty_sa@example.com', UserRole::SuperAdmin);
         $client->request('GET', '/yonetim/webhook');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Webhook');
-        self::assertSelectorTextContains('body', 'Ödeme webhook kuyruğunu sekmeler halinde buradan görürsün');
+        self::assertSelectorTextContains('h1', 'Ödeme bildirimleri');
+        self::assertSelectorTextContains('body', 'Ödeme bildirim kuyruğunu sekmeler halinde buradan görürsün');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/webhook"][aria-current="page"]');
         self::assertSelectorTextContains('body', 'İşlenecek');
         self::assertSelectorTextContains('body', 'Kuyruk boş');
-        self::assertSelectorTextContains('body', 'Bu sekmede gösterilecek webhook olayı yok.');
+        self::assertSelectorTextContains('body', 'Bu sekmede gösterilecek bildirim olayı yok.');
         // Layout logout may submit; list itself must not expose requeue/write controls.
         self::assertSelectorNotExists('form[action*="yeniden-dene"]');
         self::assertSelectorNotExists('.admin-webhook-page button[type="submit"]');
@@ -137,7 +137,7 @@ final class AdminWebhookListHttpTest extends WebTestCase
         $client->request('GET', '/yonetim/webhook');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('#webhook-list-heading');
-        self::assertSelectorTextContains('body', 'Webhook listesi');
+        self::assertSelectorTextContains('body', 'Bildirim listesi');
         self::assertSelectorTextContains('body', 'Alındı');
         self::assertSelectorTextContains('body', 'İade talebi');
         self::assertSelectorTextContains('body', 'Tahsil edildi');

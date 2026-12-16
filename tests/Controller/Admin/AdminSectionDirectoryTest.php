@@ -85,7 +85,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
             self::assertResponseIsSuccessful();
             self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
             self::assertSelectorTextContains('h1', $section['label']);
-            self::assertSelectorTextContains('.admin-stage', 'Geliştirme aşamasında');
+            self::assertSelectorTextContains('.admin-stage', 'Yakında');
             self::assertSelectorTextContains('body', 'Eksik işlemler');
             self::assertSelectorNotExists('button:contains("Kaydet")');
             self::assertSelectorNotExists('button:contains("Oluştur")');

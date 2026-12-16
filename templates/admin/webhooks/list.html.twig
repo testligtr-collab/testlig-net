@@ -1,11 +1,11 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Webhook — Testlig{% endblock %}
+{% block title %}Ödeme bildirimleri — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
-        current_label: 'Webhook',
+        current_label: 'Ödeme bildirimleri',
         current_href: path('app_admin_webhooks')
     } only %}
 {% endblock %}
@@ -22,13 +22,13 @@
     {% endfor %}
     <div class="aui-page admin-webhook-page">
         {% include 'admin/_ui/page_header.html.twig' with {
-            title: 'Webhook',
-            description: 'Ödeme webhook kuyruğunu sekmeler halinde buradan görürsün.'
+            title: 'Ödeme bildirimleri',
+            description: 'Ödeme bildirim kuyruğunu sekmeler halinde buradan görürsün.'
         } only %}
 
         <div class="admin-webhook-tabs">
             {% include 'admin/_ui/tabs.html.twig' with {
-                aria_label: 'Webhook kuyruk sekmeleri',
+                aria_label: 'Ödeme bildirim kuyruk sekmeleri',
                 items: tab_items
             } only %}
         </div>
@@ -36,11 +36,11 @@
         {% if result.items is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {
                 title: 'Kuyruk boş',
-                body: 'Bu sekmede gösterilecek webhook olayı yok.'
+                body: 'Bu sekmede gösterilecek bildirim olayı yok.'
             } only %}
         {% else %}
             {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Webhook listesi',
+                title: 'Bildirim listesi',
                 heading_id: 'webhook-list-heading',
                 count_label: result.totalCount ~ ' olay',
                 table_class: ' aui-table--wide admin-webhook-table'
