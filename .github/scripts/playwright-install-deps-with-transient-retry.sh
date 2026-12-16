@@ -24,7 +24,7 @@ is_recognized_transient_dns_or_network() {
   fi
 
   grep -Eiq \
-    'Temporary failure resolving|Could not resolve host|Name or service not known|Temporary failure in name resolution|Network is unreachable|Connection timed out|Connection reset by peer|Unable to connect to|Failed to connect to .* port|curl: \(6\)|curl: \(7\)|curl: \(28\)' \
+    'Temporary failure resolving|Could not resolve host|Name or service not known|Temporary failure in name resolution|Network is unreachable|Connection timed out|Connection reset by peer|Unable to connect to|Failed to connect to .* port|curl: \(6\)|curl: \(7\)|curl: \(28\)|403  Forbidden|E: Failed to fetch .* 403' \
     "${log_file}"
 }
 
