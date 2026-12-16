@@ -142,7 +142,7 @@ final class AdminWebhookDetailHttpTest extends WebTestCase
 
         $client->request('GET', '/yonetim/webhook/'.$id);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Webhook detayı');
+        self::assertSelectorTextContains('h1', 'Ödeme bildirimi detayı');
         self::assertSelectorExists('a.admin-webhook-detail__back[href="/yonetim/webhook"]');
         self::assertSelectorTextContains('.admin-webhook-detail__status', 'Alındı');
         self::assertSelectorTextContains('body', 'Yetkilendirildi');
@@ -151,7 +151,7 @@ final class AdminWebhookDetailHttpTest extends WebTestCase
 
         $crawler = $client->getCrawler();
         $nextRetry = $crawler->filterXPath('//dt[contains(normalize-space(.),"Sonraki deneme")]/following-sibling::dd[1]')->text();
-        $lease = $crawler->filterXPath('//dt[contains(normalize-space(.),"Lease bitiş")]/following-sibling::dd[1]')->text();
+        $lease = $crawler->filterXPath('//dt[contains(normalize-space(.),"İşlem kilidi bitişi")]/following-sibling::dd[1]')->text();
         $failure = $crawler->filter('.admin-webhook-detail__failure')->text();
         self::assertSame('—', trim($nextRetry));
         self::assertSame('—', trim($lease));

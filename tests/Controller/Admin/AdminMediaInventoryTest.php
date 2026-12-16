@@ -79,7 +79,7 @@ final class AdminMediaInventoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Medya ve depolama');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorTextContains('body', '1 platform kaydı');
+        self::assertSelectorTextContains('body', '1 kayıt');
         self::assertSame($before, $this->assetCount(), 'GET must not write media assets');
 
         $rows = $crawler->filter('.aui-media-table tbody tr');
@@ -132,7 +132,7 @@ final class AdminMediaInventoryTest extends WebTestCase
         $client->request('GET', '/yonetim/bolum/medya');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Platform medya kaydı yok');
-        self::assertSelectorTextContains('body', '0 platform kaydı');
+        self::assertSelectorTextContains('body', '0 kayıt');
         self::assertSelectorNotExists('.aui-media-table');
 
         foreach ([

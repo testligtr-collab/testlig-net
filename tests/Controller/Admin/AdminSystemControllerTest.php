@@ -33,11 +33,11 @@ final class AdminSystemControllerTest extends WebTestCase
         self::assertSelectorExists('#admin-system-health-heading');
         self::assertSelectorTextContains('.admin-system-page__facts', 'Uygulama');
         self::assertSelectorTextContains('.admin-system-page__facts', 'Veritabanı');
-        self::assertSelectorTextContains('.admin-system-page__facts', 'Redis');
-        self::assertSelectorTextContains('.admin-system-page__facts', 'Şema');
+        self::assertSelectorTextContains('.admin-system-page__facts', 'Önbellek');
+        self::assertSelectorTextContains('.admin-system-page__facts', 'Veritabanı yapısı');
         self::assertSelectorExists('.aui-chip');
         self::assertSelectorNotExists('#admin-system-webhook-heading');
-        self::assertSelectorTextNotContains('body', 'Webhook kuyruğu');
+        self::assertSelectorTextNotContains('body', 'Ödeme bildirim kuyruğu');
         self::assertSelectorNotExists('.admin-system-page form');
         self::assertSelectorNotExists('.admin-system-page button[type="submit"]');
         $this->assertNoSensitiveLeak((string) $client->getResponse()->getContent());
@@ -51,7 +51,7 @@ final class AdminSystemControllerTest extends WebTestCase
         $client->request('GET', '/yonetim/sistem');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('#admin-system-webhook-heading');
-        self::assertSelectorTextContains('body', 'Webhook kuyruğu');
+        self::assertSelectorTextContains('body', 'Ödeme bildirim kuyruğu');
         self::assertSelectorTextContains('body', 'Zamanı gelen');
         self::assertSelectorTextContains('body', 'Teslim edilemeyen');
         $this->assertNoSensitiveLeak((string) $client->getResponse()->getContent());

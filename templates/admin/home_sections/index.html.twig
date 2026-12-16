@@ -33,10 +33,6 @@
                     </dd>
                 </div>
                 <div>
-                    <dt>Düzen numarası</dt>
-                    <dd><code data-testid="home-sections-version">{{ resolved.version }}</code></dd>
-                </div>
-                <div>
                     <dt>Görünür bölüm sayısı</dt>
                     <dd>{{ resolved.visibleSections|length }} / {{ resolved.sections|length }}</dd>
                 </div>
@@ -47,6 +43,7 @@
                     </div>
                 {% endif %}
             </dl>
+            {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Düzen numarası', value: resolved.version, testid: 'home-sections-version' }] } only %}
         </section>
 
         <section class="aui-card aui-form-section aui-home-sections-fixed" aria-labelledby="home-sections-fixed-heading">
@@ -115,12 +112,15 @@
                                 </div>
 
                                 <p class="aui-home-section-row__desc">{{ section.description }}</p>
-                                <p class="aui-home-section-row__tech">
-                                    Kimlik: <code>{{ section.key }}</code>
-                                    {% if section.domId is not null %}
-                                        · Hedef: <code>#{{ section.domId }}</code>
-                                    {% endif %}
-                                </p>
+                                <details class="aui-tech aui-home-section-row__tech">
+                                    <summary>Teknik bilgiler</summary>
+                                    <p>
+                                        Kimlik: <code>{{ section.key }}</code>
+                                        {% if section.domId is not null %}
+                                            · Hedef: <code>#{{ section.domId }}</code>
+                                        {% endif %}
+                                    </p>
+                                </details>
 
                                 {% if section.lockNote is not null %}
                                     <p class="aui-home-section-row__lock">{{ section.lockNote }}</p>

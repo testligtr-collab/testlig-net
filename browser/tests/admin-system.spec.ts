@@ -25,12 +25,12 @@ test('admin system summary layout, role visibility, and status chips', async ({ 
     await expect(sa.getByRole('heading', { level: 1, name: 'Sistem durumu' })).toBeVisible();
     await expect(sa.locator('.admin-system-page')).toBeVisible();
     await expect(sa.getByRole('heading', { level: 2, name: 'Sağlık özeti' })).toBeVisible();
-    await expect(sa.getByRole('heading', { level: 2, name: 'Webhook kuyruğu' })).toBeVisible();
+    await expect(sa.getByRole('heading', { level: 2, name: 'Ödeme bildirim kuyruğu' })).toBeVisible();
     const healthFacts = sa.locator('#admin-system-health-heading').locator('xpath=ancestor::section').locator('dl.admin-system-page__facts');
     await expect(healthFacts).toContainText('Uygulama');
     await expect(healthFacts).toContainText('Veritabanı');
-    await expect(healthFacts).toContainText('Redis');
-    await expect(healthFacts).toContainText('Şema');
+    await expect(healthFacts).toContainText('Önbellek');
+    await expect(healthFacts).toContainText('Veritabanı yapısı');
     await expect(healthFacts.locator('.aui-chip').filter({ hasText: /Çalışıyor|Uyarı|Kullanılamıyor|Güncel/ }).first()).toBeVisible();
     await expect(sa.locator('#admin-system-webhook-heading').locator('xpath=ancestor::section')).toContainText('Zamanı gelen');
     await expect(sa.locator('#admin-system-webhook-heading').locator('xpath=ancestor::section')).toContainText('Teslim edilemeyen');
@@ -85,7 +85,7 @@ test('admin system summary layout, role visibility, and status chips', async ({ 
     await expect(admin.getByRole('heading', { level: 1, name: 'Sistem durumu' })).toBeVisible();
     await expect(admin.locator('.admin-system-page')).toBeVisible();
     await expect(admin.getByRole('heading', { level: 2, name: 'Sağlık özeti' })).toBeVisible();
-    await expect(admin.getByRole('heading', { level: 2, name: 'Webhook kuyruğu' })).toHaveCount(0);
+    await expect(admin.getByRole('heading', { level: 2, name: 'Ödeme bildirim kuyruğu' })).toHaveCount(0);
     await expect(admin.getByText('Webhook kuyruğu')).toHaveCount(0);
     await expect(admin.locator('.aui-chip').first()).toBeVisible();
     await expect(admin.getByText('DATABASE_URL')).toHaveCount(0);

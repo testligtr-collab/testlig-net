@@ -69,7 +69,7 @@ final class AdminUiPresentationTest extends TestCase
     public function testAdminPresentationAvoidsInlineMarkupAndSecretFields(): void
     {
         $root = \dirname(__DIR__, 2);
-        $files = [$root.'/templates/components/admin_icon.html.twig', $root.'/assets/styles/admin.css'];
+        $files = [$root.'/templates/components/admin_icon.html.twig', $root.'/assets/styles/admin.css', $root.'/assets/styles/admin-remainder.css'];
         $directory = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root.'/templates/admin'));
         foreach ($directory as $file) {
             if ($file instanceof \SplFileInfo && $file->isFile() && str_ends_with($file->getFilename(), '.twig')) {
