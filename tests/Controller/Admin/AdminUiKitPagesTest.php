@@ -102,7 +102,8 @@ final class AdminUiKitPagesTest extends WebTestCase
         self::assertGreaterThanOrEqual(2, $total);
 
         self::assertSelectorTextContains('h1', 'Paketler');
-        self::assertSelectorNotExists('.aui-btn--create');
+        self::assertSelectorTextContains('.aui-btn--create', '+ Yeni paket');
+        self::assertSelectorExists('.aui-btn--create[href="/yonetim/paketler/yeni"]');
         self::assertSelectorNotExists('.panel-content .admin-breadcrumb');
         self::assertSelectorExists('.panel-topbar .aui-crumb');
         self::assertSelectorExists('table.aui-table thead th[scope="col"]');

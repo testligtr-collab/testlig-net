@@ -61,7 +61,8 @@ test('admin UI kit: paket listesi, paket ayrıntısı ve platform ayarları temi
     await expect(page.locator('.panel-topbar nav.aui-crumb')).toBeVisible();
     await expect(page.locator('.panel-content .aui-crumb')).toHaveCount(0);
     await expect(page.getByTestId('packages-stat-total')).toBeVisible();
-    await expect(page.locator('.aui-btn--create')).toHaveCount(0);
+    await expect(page.locator('.aui-btn--create')).toHaveCount(1);
+    await expect(page.locator('.aui-btn--create')).toHaveText('+ Yeni paket');
     await assertPlainText(page, `paketler ${viewport.name}`);
     await assertNoHorizontalOverflow(page, `paketler ${viewport.name}`);
     await assertLayout(page);
@@ -69,7 +70,7 @@ test('admin UI kit: paket listesi, paket ayrıntısı ve platform ayarları temi
     await fullPageShot(page, info, `superadmin-admin-ui-kit-paketler-full-${viewport.name}.png`);
 
     // 2) Paket ayrıntısı
-    const href = await page.locator('a[href^="/yonetim/paketler/"]').first().getAttribute('href');
+    const href = await page.locator('a.aui-table__title[href^="/yonetim/paketler/"]').first().getAttribute('href');
     expect(href, 'seeded package detail link').not.toBeNull();
     await page.goto(href ?? '/yonetim/paketler');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
