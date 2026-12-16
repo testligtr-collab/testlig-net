@@ -1,35 +1,77 @@
 {% extends 'admin/layout.html.twig' %}
 {% block title %}Abonelik — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Abonelikler', href: path('app_admin_subscriptions') }],
+        current_label: subscription.offer_code
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-<nav class="admin-breadcrumb" aria-label="Konum">
-    {% include 'admin/_crumb_root.html.twig' %}
-    <span aria-hidden="true">/</span>
-    <a href="{{ path('app_admin_subscriptions') }}">Abonelikler</a>
-    <span aria-hidden="true">/</span>
-    <span>{{ subscription.offer_code }}</span>
-</nav>
-<div class="admin-payment-page">
-    <header class="admin-user-head">
-        <div>
-            <h1 class="panel-greeting">{{ subscription.offer_name }}</h1>
-            <p>{{ subscription.subscriber_type }} · {{ subscription.subscriber_label }} · {{ subscription.status }}</p>
-        </div>
-    </header>
-    <dl class="admin-result-fields">
-        <div><dt>Dönem</dt><dd>{{ subscription.current_period_start|utc_present }} → {{ subscription.current_period_end|utc_present }}</dd></div>
-        <div><dt>İptal nedeni</dt><dd>{{ subscription.cancellation_reason_code ?? '—' }}</dd></div>
-    </dl>
-    <section class="admin-section" aria-labelledby="sub-orders-heading">
-        <h2 id="sub-orders-heading">İlgili siparişler</h2>
-        {% if subscription.orders is empty %}
-            <p class="muted">Sipariş yok.</p>
-        {% else %}
-            <ul>
-                {% for row in subscription.orders %}
-                    <li><a href="{{ path('app_admin_order_detail', {id: row.id}) }}">{{ row.public_reference }}</a> — {{ row.status }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-    </section>
+{% set status_labels = {
+    pending: 'Beklemede',
+    active: 'Aktif',
+    past_due: 'Gecikmiş',
+    cancelled: 'İptal',
+    expired: 'Süresi doldu'
+} %}
+{% set subscriber_labels = { user: 'Kullanıcı', institution: 'Kurum' } %}
+{% set general_items = [
+    { label: 'Abone', value: (subscriber_labels[subscription.subscriber_type]|default(subscription.subscriber_type)) ~ ' · ' ~ subscription.subscriber_label },
+    { label: 'Dönem', value: (subscription.current_period_start|utc_present) ~ ' → ' ~ (subscription.current_period_end|utc_present) },
+    { label: 'İptal nedeni', value: subscription.cancellation_reason_code ?? '—' }
+] %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: subscription.offer_name,
+        description: 'Aboneliğin dönemini ve bağlı siparişlerini buradan görürsün.',
+        back_href: path('app_admin_subscriptions'),
+        back_label: 'Aboneliklere dön',
+        status: { code: subscription.status, label: status_labels[subscription.status]|default(subscription.status) }
+    } only %}
+
+    {% embed 'admin/_ui/form_section.html.twig' with { title: 'Genel bilgiler', heading_id: 'sub-general-heading' } %}
+        {% block content %}
+            {% include 'admin/_ui/kv_grid.html.twig' with { items: general_items } only %}
+        {% endblock %}
+    {% endembed %}
+
+    {% embed 'admin/_ui/table_card.html.twig' with {
+        title: 'İlgili siparişler',
+        heading_id: 'sub-orders-heading',
+        count_label: subscription.orders|length ~ ' sipariş'
+    } %}
+        {% block table %}
+            {% if subscription.orders is empty %}
+                <tbody><tr><td class="aui-table__empty">Bu aboneliğe bağlı sipariş yok.</td></tr></tbody>
+            {% else %}
+                <thead>
+                    <tr>
+                        <th scope="col">Sipariş</th>
+                        <th scope="col">Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in subscription.orders %}
+                        <tr>
+                            <th scope="row" class="aui-table__primary">
+                                <a class="aui-table__title" href="{{ path('app_admin_order_detail', {id: row.id}) }}">{{ row.public_reference }}</a>
+                            </th>
+                            <td>{{ row.status }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% endif %}
+        {% endblock %}
+    {% endembed %}
+
+    {% include 'admin/_ui/tech_details.html.twig' with {
+        items: [
+            { label: 'Teklif kodu', value: subscription.offer_code },
+            { label: 'Abonelik durumu', value: subscription.status }
+        ]
+    } only %}
 </div>
 {% endblock %}

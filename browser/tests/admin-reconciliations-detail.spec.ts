@@ -36,7 +36,7 @@ test('admin reconciliation detail layouts, empty copy, mixed rows, long codes, p
     await page.goto(completedEmpty);
     await expect(page.getByRole('heading', { level: 1, name: 'Uzlaştırma detayı' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Uzlaştırma listesine dön' })).toBeVisible();
-    await expect(page.getByText('Bu ekran koşu başlatmaz')).toBeVisible();
+    await expect(page.getByText('Koşu özetini ve eşleşmeyen fark kayıtlarını buradan görürsün.')).toBeVisible();
     await expect(page.locator('.admin-reconciliation-detail__status', { hasText: 'Tamamlandı' })).toBeVisible();
     await expect(page.getByText('Bu koşuda henüz fark kaydı bulunmuyor')).toBeVisible();
     await expect(page.getByText('koşu durumunu dikkate alın')).toBeVisible();
@@ -52,17 +52,17 @@ test('admin reconciliation detail layouts, empty copy, mixed rows, long codes, p
     await page.setViewportSize(viewport);
     await page.goto(mixed);
     await expect(page.locator('.admin-reconciliation-detail__status', { hasText: 'Tutarsızlıklarla tamamlandı' })).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Yerel geride' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Sağlayıcı geride' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Tutar uyuşmazlığı' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Başarısız' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Webhook yeniden kuyruğa alındı' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Manuel inceleme gerekli' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Yerel geride' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Sağlayıcı geride' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Tutar uyuşmazlığı' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Başarısız' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Webhook yeniden kuyruğa alındı' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Manuel inceleme gerekli' }).first()).toBeVisible();
     if (viewport.width >= 1024) {
       await expect.poll(async () => page.locator('.admin-reconciliation-detail-table td').first().evaluate((el) => getComputedStyle(el).display)).toBe('table-cell');
     } else {
       await expect.poll(async () => page.locator('.admin-reconciliation-detail-table tr').first().evaluate((el) => getComputedStyle(el).display)).toBe('block');
-      await expect(page.locator('.admin-reconciliation-detail__mobile').first()).toBeVisible();
+      await expect(page.locator('.aui-table-scroll').first()).toBeVisible();
     }
     await assertLayout(page);
     await capture(page, info, `admin-uzlastirma-detay-karma-${viewport.name}.png`);
@@ -114,8 +114,8 @@ test('admin reconciliation detail layouts, empty copy, mixed rows, long codes, p
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(pagination);
-    await expect(page.locator('.admin-pagination')).toContainText('2/sayfa');
-    const next = page.locator('.admin-pagination a', { hasText: 'Sonraki' });
+    await expect(page.locator('.aui-pagination')).toContainText('2/sayfa');
+    const next = page.locator('.aui-pagination a', { hasText: 'Sonraki' });
     await expect(next).toBeVisible();
     await expect(next).toHaveAttribute('href', /page_size=2/);
     if (viewport.width < 1024) {

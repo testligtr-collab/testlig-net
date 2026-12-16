@@ -34,8 +34,8 @@ final class AdminSystemControllerTest extends WebTestCase
         self::assertSelectorTextContains('.admin-system-page__facts', 'Uygulama');
         self::assertSelectorTextContains('.admin-system-page__facts', 'Veritabanı');
         self::assertSelectorTextContains('.admin-system-page__facts', 'Redis');
-        self::assertSelectorTextContains('.admin-system-page__facts', 'Migrasyon');
-        self::assertSelectorExists('.admin-status');
+        self::assertSelectorTextContains('.admin-system-page__facts', 'Şema');
+        self::assertSelectorExists('.aui-chip');
         self::assertSelectorNotExists('#admin-system-webhook-heading');
         self::assertSelectorTextNotContains('body', 'Webhook kuyruğu');
         self::assertSelectorNotExists('.admin-system-page form');
@@ -107,8 +107,8 @@ final class AdminSystemControllerTest extends WebTestCase
         self::assertSelectorTextContains('.admin-system-page', 'Uyarı');
         self::assertSelectorTextContains('.admin-system-page', 'Çalışıyor');
         self::assertSelectorTextContains('.admin-system-page', 'Kullanılamıyor');
-        self::assertGreaterThan(0, $crawler->filter('.admin-status--warning')->count());
-        self::assertGreaterThan(0, $crawler->filter('.admin-status--danger')->count());
+        self::assertGreaterThan(0, $crawler->filter('.aui-chip--warning')->count());
+        self::assertGreaterThan(0, $crawler->filter('.aui-chip--danger')->count());
         $this->assertNoSensitiveLeak((string) $client->getResponse()->getContent());
     }
 
@@ -133,7 +133,7 @@ final class AdminSystemControllerTest extends WebTestCase
         $client->request('GET', '/yonetim/sistem');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('.admin-system-page__facts', 'Kullanılamıyor');
-        self::assertSelectorExists('.admin-status--danger');
+        self::assertSelectorExists('.aui-chip--danger');
         $this->assertNoSensitiveLeak((string) $client->getResponse()->getContent());
     }
 
@@ -145,7 +145,7 @@ final class AdminSystemControllerTest extends WebTestCase
         self::assertStringContainsString("'Kullanılamıyor': 'danger'", $template);
         self::assertStringContainsString("'Güncel': 'success'", $template);
         self::assertStringContainsString("'Güncel değil': 'warning'", $template);
-        self::assertStringContainsString('admin-status--{{ status_variant[system.migrationStatus]', $template);
+        self::assertStringContainsString('variant: status_variant[system.migrationStatus]', $template);
         self::assertStringNotContainsString('|raw', $template);
     }
 

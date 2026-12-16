@@ -1,14 +1,14 @@
 {#
   Filtre çubuğu (GET).
-  action: gönderilecek adres; fields: [{kind: search|select, id, name, label, value, placeholder?, options?: [{value, label}], blank_label?}]
+  action: gönderilecek adres; fields: [{kind: search|text|date|select, id, name, label, value, placeholder?, options?: [{value, label}], blank_label?}]
   clear_href: "Temizle" bağlantısı (yalnız filtre etkinse çizilir, active=true).
 #}
-<form method="get" class="aui-filter" action="{{ action }}" aria-label="{{ aria_label|default('Filtrele') }}">
+<form method="get" class="aui-filter{{ form_class|default('') != '' ? ' ' ~ form_class : '' }}" action="{{ action }}" aria-label="{{ aria_label|default('Filtrele') }}">
     {% for hidden_name, hidden_value in hidden|default({}) %}
         <input type="hidden" name="{{ hidden_name }}" value="{{ hidden_value }}">
     {% endfor %}
     {% for field in fields %}
-        <div class="aui-field aui-filter__field{{ field.kind == 'search' ? ' aui-filter__field--grow' : '' }}">
+        <div class="aui-field aui-filter__field{{ field.kind in ['search', 'text'] ? ' aui-filter__field--grow' : '' }}">
             <label class="aui-label" for="{{ field.id }}">{{ field.label }}</label>
             {% if field.kind == 'select' %}
                 <select class="aui-control" id="{{ field.id }}" name="{{ field.name }}">
@@ -17,6 +17,10 @@
                         <option value="{{ option.value }}"{% if option.value == field.value %} selected{% endif %}>{{ option.label }}</option>
                     {% endfor %}
                 </select>
+            {% elseif field.kind == 'date' %}
+                <input class="aui-control" id="{{ field.id }}" type="date" name="{{ field.name }}" value="{{ field.value|default('') }}">
+            {% elseif field.kind == 'text' %}
+                <input class="aui-control" id="{{ field.id }}" type="text" name="{{ field.name }}" value="{{ field.value|default('') }}" placeholder="{{ field.placeholder|default('') }}"{% if field.maxlength|default('') != '' %} maxlength="{{ field.maxlength }}"{% endif %} autocomplete="off">
             {% else %}
                 <input class="aui-control" id="{{ field.id }}" type="search" name="{{ field.name }}" value="{{ field.value|default('') }}" placeholder="{{ field.placeholder|default('') }}"{% if field.maxlength|default('') != '' %} maxlength="{{ field.maxlength }}"{% endif %} autocomplete="off">
             {% endif %}

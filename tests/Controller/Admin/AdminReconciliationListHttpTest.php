@@ -113,8 +113,7 @@ final class AdminReconciliationListHttpTest extends WebTestCase
         $client->request('GET', '/yonetim/uzlastirma');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Uzlaştırma');
-        self::assertSelectorTextContains('body', 'Önceden çalıştırılan uzlaştırma koşularının salt okunur geçmişi');
-        self::assertSelectorTextContains('body', 'Bu ekrandan koşu başlatılmaz');
+        self::assertSelectorTextContains('body', 'Tamamlanmış uzlaştırma koşularının geçmişini buradan görürsün');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/uzlastirma"][aria-current="page"]');
         self::assertSelectorTextContains('body', 'Koşu yok');
         self::assertSelectorTextContains('body', 'Henüz uzlaştırma koşusu kaydı bulunmuyor.');
@@ -191,10 +190,10 @@ final class AdminReconciliationListHttpTest extends WebTestCase
             'page_size' => 2,
         ]);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', '2/sayfa');
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 1 / 3');
-        self::assertSelectorTextContains('.admin-pagination', '6 kayıt');
-        $next = $client->getCrawler()->filter('.admin-pagination a:contains("Sonraki")');
+        self::assertSelectorTextContains('.aui-pagination', '2/sayfa');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
+        self::assertSelectorTextContains('.aui-pagination', '6 koşu');
+        $next = $client->getCrawler()->filter('.aui-pagination a:contains("Sonraki")');
         self::assertCount(1, $next);
         $nextHref = (string) $next->attr('href');
         self::assertStringContainsString('page_size=2', $nextHref);
@@ -205,9 +204,9 @@ final class AdminReconciliationListHttpTest extends WebTestCase
 
         $client->request('GET', $nextHref);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 2 / 3');
-        self::assertSelectorExists('.admin-pagination a:contains("Önceki")');
-        self::assertSelectorExists('.admin-pagination a:contains("Sonraki")');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
+        self::assertSelectorExists('.aui-pagination a:contains("Önceki")');
+        self::assertSelectorExists('.aui-pagination a:contains("Sonraki")');
 
         $emAfter = static::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $emAfter);
