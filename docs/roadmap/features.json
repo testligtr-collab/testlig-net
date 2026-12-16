@@ -751,7 +751,9 @@
         "src/Controller/PaymentWebhookController.php",
         "2026-12-17 kod (Görev 49 Faz 3): Süper yönetici paket ve teklif oluşturur, düzenler, satışa açar ve durdurur. Satışı olan paket silinmez; satışı olmayan taslak onayla silinir. Yazma ADMIN_COMMERCE_MANAGE ile yalnız aktif doğrulanmış süper yöneticidedir. Sipariş satırı fiyatı sipariş anında unit_price_amount_minor olarak saklanır ve sonradan yazılmaz. Ödeme ve sipariş akışı değişmedi. Canlı kabul ve production kabulü ayrıdır."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/285"
+      ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
     },
@@ -1634,7 +1636,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/279",
         "https://github.com/testligtr-collab/testlig-net/pull/280",
         "https://github.com/testligtr-collab/testlig-net/pull/281",
-        "https://github.com/testligtr-collab/testlig-net/pull/282"
+        "https://github.com/testligtr-collab/testlig-net/pull/282",
+        "https://github.com/testligtr-collab/testlig-net/pull/285"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null
