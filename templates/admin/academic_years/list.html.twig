@@ -1,0 +1,115 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Akademik yıllar — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Akademik yıllar' } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set status_labels = { 'planned': 'Planlandı', 'active': 'Aktif', 'closed': 'Kapandı' } %}
+    {% set status_options = [] %}
+    {% for code, label in status_labels %}
+        {% set status_options = status_options|merge([{ value: code, label: label }]) %}
+    {% endfor %}
+    {% set institution_options = [] %}
+    {% for institution in institutions %}
+        {% set institution_options = institution_options|merge([{ value: institution.id, label: institution.name }]) %}
+    {% endfor %}
+    {% set filter_query = {
+        q: filters.q|default(''),
+        institution: filters.institution|default(''),
+        status: filters.status|default('')
+    } %}
+    {% set filters_active = admin_filters_active(filter_query) %}
+    {% set header_actions = can_create ? [{ kind: 'create', label: 'Yeni akademik yıl', href: path('app_admin_academic_year_new') }] : [] %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Akademik yıllar',
+            description: 'Kurumların eğitim dönemlerini ve aktif yılını yönetin.',
+            actions: header_actions
+        } only %}
+
+        {% include 'admin/_ui/stat_row.html.twig' with {
+            aria_label: 'Akademik yıl özeti',
+            items: [
+                { label: 'Toplam yıl', value: summary.total, tone: 'info', attrs: { 'data-year-summary': 'total' } },
+                { label: 'Aktif yıl', value: summary.active, tone: 'success', attrs: { 'data-year-summary': 'active' } },
+                { label: 'Aktif yılı olmayan kurum', value: summary.activeInstitutionsWithoutActiveYear, tone: 'warning', attrs: { 'data-year-summary': 'without' } },
+                { label: 'Bağlı kurum', value: summary.linkedInstitutions, tone: 'neutral', attrs: { 'data-year-summary': 'institutions' } }
+            ]
+        } only %}
+
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: 'info',
+            body: 'Aktif yılı olmayan kurum sayacı yalnız aktif durumdaki kurumları kapsar. Beklemede, askıda ve arşivdeki kurumlar bu sayıya girmez. Sayaçlar seçili filtreden bağımsızdır.'
+        } only %}
+
+        {% include 'admin/_ui/filter_bar.html.twig' with {
+            action: path('app_admin_academic_years'),
+            aria_label: 'Akademik yılları filtrele',
+            active: filters_active,
+            clear_href: path('app_admin_academic_years'),
+            fields: [
+                { kind: 'search', id: 'year-filter-q', name: 'q', label: 'Ara', value: filter_query.q, placeholder: 'Yıl adı ile ara', maxlength: 100 },
+                { kind: 'select', id: 'year-filter-institution', name: 'institution', label: 'Kurum', value: filter_query.institution, blank_label: 'Tüm kurumlar', options: institution_options },
+                { kind: 'select', id: 'year-filter-status', name: 'status', label: 'Durum', value: filter_query.status, blank_label: 'Tüm durumlar', options: status_options }
+            ]
+        } only %}
+
+        {% if result.items is empty %}
+            {% if filters_active %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Sonuç yok',
+                    body: 'Filtrelere uygun kayıt bulunamadı. Filtreleri temizleyip yeniden dene.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% else %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Kayıt yok',
+                    body: can_create ? 'Henüz akademik yıl yok. Sağ üstteki düğmeyle ilk yılı ekle.' : 'Henüz akademik yıl yok.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% endif %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Akademik yıl kayıtları',
+                heading_id: 'year-list-heading',
+                count_label: result.totalCount ~ ' kayıt'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Akademik yıl</th>
+                            <th scope="col">Kurum</th>
+                            <th scope="col">Tarih aralığı</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in result.items %}
+                            <tr>
+                                <td id="year-row-{{ row.id }}" data-label="Akademik yıl"><span class="aui-table__title">{{ row.name }}</span></td>
+                                <td data-label="Kurum">{{ row.institutionName }}</td>
+                                <td data-label="Tarih aralığı">{{ row.rangeLabel }}</td>
+                                <td data-label="Durum">{% include 'admin/institutions/_status.html.twig' with { code: row.status.value } only %}</td>
+                                <td class="aui-table__end" data-label="İşlem">
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_academic_year_detail', { id: row.id }) }}" aria-describedby="year-row-{{ row.id }}">İncele</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% include 'admin/_ui/pagination.html.twig' with {
+                        result: result,
+                        route: 'app_admin_academic_years',
+                        query: filter_query,
+                        noun: 'kayıt'
+                    } only %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
+{% endblock %}

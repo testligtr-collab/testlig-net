@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Soru-Cevap Vitrini — Testlig{% endblock %}
+{% block meta_description %}Uzman öğretmenler tarafından yanıtlanmış ve editoryal olarak derlenmiş herkese açık Testlig Soru-Cevap vitrini.{% endblock %}
+{% block head_extra %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:title" content="Soru-Cevap Vitrini — Testlig">
+    <meta property="og:description" content="Uzman öğretmenler tarafından yanıtlanmış ve editoryal olarak derlenmiş herkese açık Testlig Soru-Cevap vitrini.">
+    <meta property="og:url" content="{{ canonical_url }}">
+{% endblock %}
+{% block body_class %}public-catalog{% endblock %}
+{% block flashes %}{% endblock %}
+{% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
+{% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
+
+{% block body %}
+    <div class="catalog-wrap public-qna-page">
+        <header class="public-qna-hero">
+            <span class="public-qna-eyebrow">TESTLİG SORU-CEVAP VİTRİNİ</span>
+            <h1>Soru-Cevap</h1>
+            <p class="catalog-lead public-qna-lead">Kişisel verilerden arındırılmış, uzman öğretmenlerce yanıtlanan örnek platform soru ve çözümlerini sınıf ve konu bağlamıyla inceleyin.</p>
+        </header>
+
+        {% if page.subjectOptions is not empty %}
+            <nav class="public-qna-filters" aria-label="Ders filtresi">
+                <a
+                    class="public-qna-filter-chip{{ active_subject == '' ? ' is-active' : '' }}"
+                    href="{{ path('app_public_qna_index') }}"
+                    {% if active_subject == '' %}aria-current="page"{% endif %}
+                >Tüm dersler</a>
+                {% for subject in page.subjectOptions %}
+                    <a
+                        class="public-qna-filter-chip{{ active_subject == subject.slug ? ' is-active' : '' }}"
+                        href="{{ path('app_public_qna_index', {ders: subject.slug}) }}"
+                        {% if active_subject == subject.slug %}aria-current="page"{% endif %}
+                    >{{ subject.label }}</a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+
+        {% if page.rows is empty %}
+            <section class="public-qna-empty" role="status" data-testid="public-qna-empty">
+                <h2>Henüz yayımlanmış soru-cevap yok.</h2>
+                <p>Yayımlanan soru-cevap içerikleri hazır olduğunda bu alanda görüntülenecektir.</p>
+                {% if active_subject != '' %}
+                    <p><a class="public-qna-back-link" href="{{ path('app_public_qna_index') }}">Tüm dersleri görüntüle</a></p>
+                {% endif %}
+            </section>
+        {% else %}
+            <p class="public-qna-count" role="status">{{ page.total }} yayımlanmış soru-cevap listeleniyor.</p>
+            <ul class="public-qna-grid" data-testid="public-qna-list">
+                {% for card in page.rows %}
+                    <li class="public-qna-grid__item">
+                        <article class="public-qna-card" data-testid="public-qna-card">
+                            <p class="public-qna-card__meta">
+                                <span class="public-qna-tag">{{ card.subjectName }}</span>
+                                <span>{{ card.gradeValue }}. sınıf</span>
+                                <span aria-hidden="true">·</span>
+                                <span>{{ card.topicName }}</span>
+                            </p>
+                            <h2 class="public-qna-card__title">
+                                <a class="public-qna-card__link" href="{{ path('app_public_qna_show', {slug: card.slug}) }}">{{ card.publicTitle }}</a>
+                            </h2>
+                            <p class="public-qna-card__excerpt">{{ card.questionExcerpt }}</p>
+                            <div class="public-qna-card__foot">
+                                <span>{{ card.publishedAtLocal }}</span>
+                                <a class="public-qna-card__cta" href="{{ path('app_public_qna_show', {slug: card.slug}) }}">Yanıtı incele <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            {% if page.lastPage > 1 %}
+                <nav class="public-qna-pagination" aria-label="Soru-cevap vitrin sayfaları">
+                    {% if page.page > 1 %}
+                        <a class="public-qna-pagination__link" href="{{ path('app_public_qna_index', {
+                            sayfa: page.page - 1,
+                            ders: active_subject != '' ? active_subject : null
+                        }) }}">Önceki</a>
+                    {% endif %}
+                    <span class="public-qna-pagination__status">Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                    {% if page.page < page.lastPage %}
+                        <a class="public-qna-pagination__link" href="{{ path('app_public_qna_index', {
+                            sayfa: page.page + 1,
+                            ders: active_subject != '' ? active_subject : null
+                        }) }}">Sonraki</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        {% endif %}
+
+        {% include 'public_catalog/_cta.html.twig' %}
+    </div>
+{% endblock %}

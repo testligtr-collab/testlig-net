@@ -1,0 +1,37 @@
+{% set flash_testids = { success: 'support-flash' } %}
+{% extends is_granted('ROLE_STUDENT')
+    ? 'student/layout.html.twig'
+    : (is_granted('ROLE_PARENT')
+        ? 'parent/layout.html.twig'
+        : (is_granted('ROLE_TEACHER')
+            ? 'teacher/layout.html.twig'
+            : 'support/_public_layout.html.twig')) %}
+
+{% block flashes %}{% endblock %}
+
+{% block student_content %}
+    <section class="page page--wide support-page" data-testid="support-page">
+        {{ block('support_content') }}
+    </section>
+{% endblock %}
+
+{% block parent_content %}
+    <section class="page page--wide support-page" data-testid="support-page">
+        {{ block('support_content') }}
+    </section>
+{% endblock %}
+
+{% block teacher_content %}
+    <section class="page page--wide support-page" data-testid="support-page">
+        {{ block('support_content') }}
+    </section>
+{% endblock %}
+
+{% block support_frame %}
+    <section class="page page--wide support-page" data-testid="support-page">
+        {% include 'panel/_flashes.html.twig' with { flash_testids: flash_testids } only %}
+        {{ block('support_content') }}
+    </section>
+{% endblock %}
+
+{% block support_content %}{% endblock %}

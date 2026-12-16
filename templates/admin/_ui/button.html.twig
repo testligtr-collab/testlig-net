@@ -1,0 +1,13 @@
+{#
+  Ortak düğme/bağlantı düğmesi.
+  kind: create | primary | secondary | soft | danger (varsayılan secondary); label zorunlu.
+  href verilirse <a>, aksi halde <button type="…">. small=true: tablo içi 36px.
+  Sayfa başına en fazla bir "create" düğmesi kullanılır (page_header bunu uygular).
+#}
+{% set aui_kind = kind|default('secondary') %}
+{% set aui_classes = 'aui-btn aui-btn--' ~ aui_kind ~ (small|default(false) ? ' aui-btn--small' : '') %}
+{% if href|default('') != '' %}
+    <a class="{{ aui_classes }}" href="{{ href }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ label }}</a>
+{% else %}
+    <button type="{{ type|default('button') }}" class="{{ aui_classes }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}{% if disabled|default(false) %} disabled{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ label }}</button>
+{% endif %}

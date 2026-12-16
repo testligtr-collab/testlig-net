@@ -1,0 +1,42 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Önizleme — Ana sayfa bölümleri — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Önizleme'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-home-sections-preview">
+        <section class="aui-card aui-form-section aui-home-sections-preview-banner" aria-label="Önizleme durumu">
+            <div class="aui-home-sections-preview-banner__copy">
+                <h1 class="panel-greeting">Ana sayfa düzeni önizlemesi</h1>
+                <p>
+                    Bu önizleme, kaydedilmiş etkin düzeni (sürüm <code>{{ resolved.version }}</code>
+                    {% if updated_at_local is not null %} · son güncelleme: {{ updated_at_local }}{% endif %}) gösterir.
+                    Önizleme isteği canlı düzeni değiştirmez ve anonim ziyaretçilere kapalıdır.
+                </p>
+                <div class="aui-home-sections-preview-banner__badges">
+                    <span class="aui-chip aui-chip--{{ resolved.hasCustomLayout ? 'success' : 'neutral' }}">
+                        <span class="aui-chip__dot" aria-hidden="true"></span><span>{{ resolved.hasCustomLayout ? 'Kaydedilmiş düzen' : 'Yerleşik varsayılan' }}</span>
+                    </span>
+                    <span class="aui-chip aui-chip--neutral">
+                        <span class="aui-chip__dot" aria-hidden="true"></span><span>Görünür bölüm: {{ resolved.visibleSections|length }} / {{ resolved.sections|length }}</span>
+                    </span>
+                </div>
+            </div>
+            <div class="aui-home-sections-preview-banner__actions">
+                <a class="aui-btn aui-btn--primary" href="{{ path('app_admin_home_sections') }}">Düzenlemeye dön</a>
+                <a class="aui-btn aui-btn--secondary" href="{{ path('app_home') }}">Canlı ana sayfayı aç</a>
+            </div>
+        </section>
+
+        <section class="aui-card aui-form-section aui-home-sections-preview-surface homepage-v2" aria-label="Ana sayfa bölüm önizlemesi">
+            {% include 'homepage/_main.html.twig' with { hero_heading_tag: 'h2' } %}
+        </section>
+    </div>
+{% endblock %}

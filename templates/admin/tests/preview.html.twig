@@ -2,27 +2,87 @@
 
 {% block title %}Test önizleme — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Önizleme',
+        trail: [
+            { label: 'Testler', href: path('app_admin_tests') },
+            { label: 'Test detayı', href: path('app_admin_test_show', {id: assessment_id}) }
+        ]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_tests') }}">Testler</a>
-        <span aria-hidden="true">/</span>
-        <span>Önizleme</span>
-    </nav>
-    <h1 class="panel-greeting">{{ title }}</h1>
-    {% if instructions %}
-        <p>{{ instructions }}</p>
-    {% endif %}
-    <ol>
-        {% for row in rows %}
-            <li>
-                <p>{{ row.stem|join(' ') }}</p>
-                <ol>
-                    {% for option in row.options %}
-                        <li>{{ option }}</li>
+    <div class="aui-page aui-narrow aui-tp">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: title,
+            description: 'Güncel test sürümünün önizlemesidir. Doğru cevaplar ve çözümler gösterilmez.',
+            back_href: path('app_admin_test_show', {id: assessment_id}),
+            back_label: 'Test detayına dön'
+        } only %}
+
+        {% include 'admin/_ui/notice.html.twig' with { tone: 'info', title: 'Test önizlemesi', body: revision_label } only %}
+
+        <ul class="aui-card aui-tp__metrics" aria-label="Test özeti">
+            <li class="aui-tp__metric"><span>Ders</span><strong>{{ subject_name }}</strong></li>
+            <li class="aui-tp__metric"><span>Sınıf</span><strong>{{ grade_label }}</strong></li>
+            <li class="aui-tp__metric"><span>Soru sayısı</span><strong data-testid="test-preview-count">{{ question_count }}</strong></li>
+            <li class="aui-tp__metric"><span>Toplam puan</span><strong data-testid="test-preview-points">{{ total_points }}</strong></li>
+            <li class="aui-tp__metric"><span>Süre</span><strong data-testid="test-preview-duration">{{ duration_label }}</strong></li>
+        </ul>
+
+        <section class="aui-card aui-form-section" aria-labelledby="preview-instructions">
+            <div class="aui-form-section__head">
+                <h2 class="aui-card__title" id="preview-instructions">Yönerge</h2>
+            </div>
+            <div class="aui-form-section__body">
+                {% if instructions %}
+                    <p class="aui-prose-text">{{ instructions }}</p>
+                {% else %}
+                    <p class="aui-prose-text">Yönerge belirtilmemiş.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="aui-stack" aria-labelledby="preview-questions">
+            <h2 class="aui-section-title" id="preview-questions">Sorular</h2>
+            {% if rows is empty %}
+                <p class="aui-help">Bu sürümde soru yok.</p>
+            {% else %}
+                <ol class="aui-tp__questions">
+                    {% for row in rows %}
+                        <li class="aui-card aui-tp__question">
+                            <div class="aui-tp__question-head">
+                                <h3>Soru {{ loop.index }}</h3>
+                                <p>{{ row.points }} puan</p>
+                            </div>
+                            <div class="aui-tp__stem aui-qdoc">
+                                {% include 'components/question_blocks.html.twig' with { blocks: row.stem_blocks } only %}
+                            </div>
+                            {% if row.option_blocks is not empty %}
+                                <ul class="aui-tp__choices">
+                                    {% for blocks in row.option_blocks %}
+                                        {% set letter = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'|slice(loop.index0, 1) %}
+                                        <li class="aui-tp__option">
+                                            <span class="aui-tp__letter">{{ letter != '' ? letter : loop.index }}</span>
+                                            <div class="aui-tp__option-body aui-qdoc">
+                                                {% include 'components/question_blocks.html.twig' with { blocks: blocks } only %}
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                        </li>
                     {% endfor %}
                 </ol>
-                <p class="muted">{{ row.points }} puan</p>
-            </li>
+            {% endif %}
+        </section>
+
+        {% set tech_items = [{ label: 'Test kodu', value: assessment_code }] %}
+        {% for row in rows %}
+            {% set tech_items = tech_items|merge([{ label: 'Soru ' ~ loop.index, value: row.code }]) %}
         {% endfor %}
-    </ol>
+        {% include 'admin/_ui/tech_details.html.twig' with { items: tech_items, button_role: true } only %}
+    </div>
 {% endblock %}

@@ -18,7 +18,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         $homeHtml = (string) $client->getResponse()->getContent();
 
         self::assertStringContainsString('Öğrenmek için', $homeHtml);
-        self::assertStringContainsString('hero-world-clean.png', $homeHtml);
+        self::assertStringContainsString('/images/homepage/hero-world.png', $homeHtml);
         self::assertStringContainsString('hp-hero', $homeHtml);
         self::assertStringContainsString('Sınıfını seç, içerikleri keşfet.', $homeHtml);
         self::assertStringContainsString('Öğrenmenin pek çok yolu var.', $homeHtml);
@@ -38,7 +38,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
             'Dersler, etkinlikler, testler ve sana özel öneriler tek bir öğrenme alanında.',
             $previewHtml,
         );
-        self::assertStringContainsString('hero-world-clean.png', $previewHtml);
+        self::assertStringContainsString('/images/homepage/hero-world.png', $previewHtml);
         self::assertStringContainsString('hp-hero', $previewHtml);
         self::assertStringNotContainsString('Bugünkü öğrenme özeti', $previewHtml);
         self::assertStringNotContainsString('class="hero"', $previewHtml);
@@ -78,16 +78,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         $navLabels = $crawler->filter('nav[aria-label="Ana menü"] a')->each(
             static fn (Crawler $node): string => trim($node->text()),
         );
-        self::assertSame([
-            'Sınıflar',
-            'Haberler',
-            'Simülasyonlar',
-            'Dokümanlar',
-            'Testler',
-            'Videolar',
-            'Soru-Cevap',
-            'Oyunlar',
-        ], $navLabels);
+        self::assertSame(['Ana Sayfa', 'Sınıflar', 'Haberler'], $navLabels);
 
         self::assertSame(0, $crawler->filter('a[href="#"]')->count());
         self::assertStringNotContainsString('href="#"', $html);
@@ -105,21 +96,25 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         self::assertStringNotContainsString('app-store-badge', $html);
         self::assertStringNotContainsString('google-play-badge', $html);
 
-        self::assertSelectorTextContains('#seviyeler', 'Üniversite Hazırlık');
-        self::assertSelectorExists('#universite-hazirlik');
+        self::assertSelectorTextContains('#seviyeler', 'İlkokul');
+        self::assertSelectorTextContains('#seviyeler', 'Ortaokul');
+        self::assertSelectorTextContains('#seviyeler', 'Lise');
+        self::assertSelectorNotExists('#universite-hazirlik');
+        self::assertCount(3, $crawler->filter('#seviyeler article.hp-vcard'));
+        self::assertCount(6, $crawler->filter('#vitrin article.hp-vcard'));
+        self::assertGreaterThanOrEqual(5, $crawler->filter('.hp-vcard__soon-badge')->count());
         self::assertSelectorTextContains('#haberler', 'Platform duyuruları ve eğitim rehberleri burada yer alacak.');
-        self::assertGreaterThanOrEqual(8, substr_count($html, 'İçerikler hazırlanıyor'));
-        self::assertLessThan(6, substr_count($html, '>Hazırlanıyor<'));
-        self::assertLessThan(8, substr_count(mb_strtolower($html), 'yakında'));
+        self::assertCount(0, $crawler->filter('[data-testid="levels-soon"]'));
+        self::assertCount(0, $crawler->filter('[data-testid="showcase-soon"]'));
         self::assertGreaterThanOrEqual(2, substr_count($html, 'Örnek arayüz — veriler temsilidir.'));
-        self::assertStringContainsString('level-universite.png', $html);
         self::assertStringContainsString('© 2026 Testlig', $html);
-        self::assertStringContainsString('role="status"', $html);
-        self::assertSelectorExists('.hp-chip');
         self::assertSelectorExists('.hp-news-band');
         self::assertSelectorExists('.hp-section--devices');
         self::assertSelectorExists('a.skip-link');
         self::assertSelectorExists('[data-controller="grade-books"]');
+        self::assertMatchesRegularExpression('#href="/assets/styles/tokens-[^"]+\\.css"#', $html);
+        self::assertStringContainsString('--tl-font-display: "Space Grotesk"', (string) file_get_contents(\dirname(__DIR__, 2).'/assets/styles/app.css'));
+        self::assertStringContainsString('--tl-cta: #3550e6', (string) file_get_contents(\dirname(__DIR__, 2).'/assets/styles/app.css'));
         self::assertLessThan(
             strpos($html, 'id="closing-title"') ?: \PHP_INT_MAX,
             strpos($html, 'id="haberler"') ?: \PHP_INT_MAX,
@@ -142,6 +137,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
     {
         $root = \dirname(__DIR__, 2);
         self::assertDirectoryExists($root.'/public/images/homepage-preview');
+        self::assertDirectoryExists($root.'/public/images/homepage');
         self::assertDirectoryDoesNotExist($root.'/assets/images/homepage-preview');
         self::assertDirectoryDoesNotExist($root.'/assets/images');
         self::assertFileExists($root.'/src/Homepage/HomepageView.php');
@@ -171,6 +167,28 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
             'devices-trio.png',
         ] as $file) {
             self::assertFileExists($root.'/public/images/homepage-preview/'.$file);
+        }
+
+        foreach ([
+            'hero-world.png',
+            'path-discover.png',
+            'path-practice.png',
+            'path-progress.png',
+            'audience-teacher.png',
+            'audience-parent.png',
+            'institution-panel.png',
+            'devices-trio.png',
+            'category-0.png',
+            'category-1.png',
+            'category-2.png',
+            'category-3.png',
+            'category-4.png',
+            'category-5.png',
+            'category-6.png',
+            'category-7.png',
+            'category-8.png',
+        ] as $file) {
+            self::assertFileExists($root.'/public/images/homepage/'.$file);
         }
 
         self::assertFileDoesNotExist($root.'/public/images/homepage-preview/mobile-app.png');

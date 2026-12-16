@@ -1,0 +1,16 @@
+{#
+  Kişi/ad hücresi: avatar + ad + alt satırlar. initials, name zorunlu; tone (blue|green|violet|amber|teal|rose), lines: [metin], href: ada bağlantı.
+#}
+<span class="aui-person">
+    <span class="aui-avatar aui-avatar--{{ tone|default('blue') }}" aria-hidden="true">{{ initials }}</span>
+    <span class="aui-person__text">
+        {% if href|default('') != '' %}
+            <a class="aui-table__title aui-person__name" href="{{ href }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>{{ name }}</a>
+        {% else %}
+            <span class="aui-person__name"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>{{ name }}</span>
+        {% endif %}
+        {% for line in lines|default([]) %}
+            <span class="aui-person__sub">{{ line }}</span>
+        {% endfor %}
+    </span>
+</span>

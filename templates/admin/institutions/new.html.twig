@@ -2,23 +2,94 @@
 
 {% block title %}Yeni kurum — Testlig{% endblock %}
 
-{% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_institutions') }}">Kurumlar</a>
-        <span aria-hidden="true">/</span>
-        <span>Yeni</span>
-    </nav>
-    <h1 class="panel-greeting">Yeni kurum</h1>
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'Yeni',
+        trail: [{ label: 'Kurumlar', href: path('app_admin_institutions') }]
+    } only %}
+{% endblock %}
 
-    {{ form_start(form, { attr: { class: 'admin-mutation-form' } }) }}
-        {{ form_row(form.name) }}
-        {{ form_row(form.type) }}
-        {{ form_row(form.ownerUserId) }}
-        {{ form_row(form.reasonCode) }}
-        {{ form_row(form.confirm) }}
-        <button type="submit" class="btn btn--primary">Kurumu oluştur</button>
-        <a class="btn btn--ghost" href="{{ path('app_admin_institutions') }}">İptal</a>
-    {{ form_end(form) }}
+{% block panel_content %}
+    {% set owner_errors = form.ownerUserId.vars.errors %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yeni kurum',
+            description: 'Kurum bilgilerini ve ilk sahip hesabını belirle.',
+            back_href: path('app_admin_institutions'),
+            back_label: 'Listeye dön'
+        } only %}
+
+        {{ form_start(form, { attr: { class: 'aui-split aui-split--form', id: 'institution-create-form', novalidate: 'novalidate' } }) }}
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Kurum bilgileri', heading_id: 'institution-create-identity' } %}
+                    {% block content %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.name, attr: { placeholder: 'Kurumun tam adını yazın' } } only %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.type } only %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'İlk kurum sahibi', heading_id: 'institution-create-owner' } %}
+                    {% block content %}
+                        <div
+                            class="aui-field aui-owner{{ owner_errors|length > 0 ? ' aui-field--error' : '' }}"
+                            data-controller="institution-owner-picker"
+                            data-institution-owner-picker-url-value="{{ path('app_admin_institution_owner_search') }}"
+                        >
+                            <label class="aui-label" for="institution-owner-search">İlk sahip hesabı</label>
+                            <input
+                                class="aui-control"
+                                id="institution-owner-search"
+                                type="search"
+                                placeholder="Ad veya e-posta ile kullanıcı ara"
+                                autocomplete="off"
+                                role="combobox"
+                                aria-autocomplete="list"
+                                aria-expanded="false"
+                                aria-controls="institution-owner-results"
+                                data-institution-owner-picker-target="search"
+                            >
+                            {{ form_widget(form.ownerUserId, { attr: { class: 'aui-owner__value' } }) }}
+                            <p class="aui-help">Seçilen hesap kurumun ilk sahibi olarak atanır.</p>
+                            <ul id="institution-owner-results" class="aui-owner__results" role="listbox" hidden data-institution-owner-picker-target="results"></ul>
+                            <p class="aui-owner__empty" role="status" hidden data-institution-owner-picker-target="empty">Sonuç bulunamadı.</p>
+                            <div class="aui-owner__selected" {% if owner_preview is null %}hidden{% endif %} data-institution-owner-picker-target="selected">
+                                <span data-owner-label data-institution-owner-picker-target="label">{% if owner_preview %}{{ owner_preview.name }} · {{ owner_preview.email }}{% endif %}</span>
+                                <button type="button" class="aui-btn aui-btn--secondary aui-btn--small" data-owner-clear data-institution-owner-picker-target="clear">Seçimi temizle</button>
+                            </div>
+                            {% for error in owner_errors %}
+                                <p class="aui-error">{{ error.message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'İşlem gerekçesi', heading_id: 'institution-create-reason' } %}
+                    {% block content %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.reasonCode, label: 'Gerekçe' } only %}
+                        {% include 'admin/_ui/form_confirm.html.twig' with { row: form.confirm } only %}
+                        {% include 'admin/_ui/form_actions.html.twig' with {
+                            actions: [
+                                { kind: 'primary', type: 'submit', label: 'Kurumu oluştur' },
+                                { kind: 'secondary', label: 'İptal', href: path('app_admin_institutions') }
+                            ]
+                        } only %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
+            <div class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'İşlem özeti', heading_id: 'institution-create-summary' } %}
+                    {% block content %}
+                        <ol class="aui-steps">
+                            <li><strong>Kurum kaydı</strong><span>Belirttiğin ad ve türle yeni kurum kaydı oluşturulur.</span></li>
+                            <li><strong>İlk sahip üyeliği</strong><span>Seçilen kullanıcı kurumun ilk sahibi olarak atanır.</span></li>
+                            <li><strong>Gerekçeli işlem</strong><span>İşlem, seçtiğin gerekçe ile kayıt altına alınır.</span></li>
+                        </ol>
+                        {% include 'admin/_ui/notice.html.twig' with { tone: 'info', body: 'Yeni kurum beklemede oluşur. Bu form kurumu aktif yapmaz.' } only %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+        {{ form_end(form) }}
+    </div>
 {% endblock %}

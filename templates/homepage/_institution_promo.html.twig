@@ -3,14 +3,16 @@
         <div>
             <h2 id="kurumlar-title" class="hp-section__title">{{ view.institutionTitle }}</h2>
             <p class="hp-section__lead">{{ view.institutionBody }}</p>
-            <span class="hp-chip" role="status">İçerikler hazırlanıyor</span>
+            {% if feature_enabled('registration') %}
+                <a class="btn btn--cta" href="{{ path('app_register_flow', {flow: 'kurum'}) }}">Kurum başvurusu yap</a>
+            {% endif %}
         </div>
         <figure class="hp-sample-figure">
             <img
                 src="{{ view.institutionImage }}"
                 alt="{{ view.institutionImageAlt }}"
-                width="520"
-                height="320"
+                width="400"
+                height="180"
                 loading="lazy"
                 decoding="async"
             >

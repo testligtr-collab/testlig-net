@@ -1,0 +1,163 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Blog — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Blog'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-blog">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Blog',
+            description: 'Blog yazılarını, kategorilerini ve çift yetkili yayın akışını yönetin.',
+            actions: [
+                { kind: 'secondary', label: 'Herkese açık blog', href: path('app_blog_index') },
+                { kind: 'create', label: '+ Yeni yazı', href: path('app_admin_blog_new') }
+            ]
+        } only %}
+
+        {% include 'admin/_ui/tabs.html.twig' with {
+            aria_label: 'Yayın durumu hızlı filtresi',
+            items: [
+                { id: 'all', label: 'Tümü (' ~ page.totalAll ~ ')', href: path('app_admin_blog', active_category != '' ? {kategori: active_category} : {}), current: active_status == '' },
+                { id: 'draft', label: 'Taslak (' ~ page.draftCount ~ ')', href: path('app_admin_blog', active_category != '' ? {durum: 'taslak', kategori: active_category} : {durum: 'taslak'}), current: active_status == 'taslak' },
+                { id: 'published', label: 'Yayında (' ~ page.publishedCount ~ ')', href: path('app_admin_blog', active_category != '' ? {durum: 'yayinda', kategori: active_category} : {durum: 'yayinda'}), current: active_status == 'yayinda' },
+                { id: 'unpublished', label: 'Yayından kaldırıldı (' ~ page.unpublishedCount ~ ')', href: path('app_admin_blog', active_category != '' ? {durum: 'yayindan-kaldirildi', kategori: active_category} : {durum: 'yayindan-kaldirildi'}), current: active_status == 'yayindan-kaldirildi' }
+            ]
+        } only %}
+
+        {% include 'admin/_ui/filter_bar.html.twig' with {
+            action: path('app_admin_blog'),
+            aria_label: 'Blog yazısı filtreleri',
+            active: has_active_filters,
+            clear_href: path('app_admin_blog'),
+            fields: [
+                {
+                    kind: 'select',
+                    id: 'blog-filter-status',
+                    name: 'durum',
+                    label: 'Durum',
+                    value: active_status,
+                    blank_label: 'Tümü',
+                    options: [
+                        { value: 'taslak', label: 'Taslak' },
+                        { value: 'yayinda', label: 'Yayında' },
+                        { value: 'yayindan-kaldirildi', label: 'Yayından kaldırıldı' }
+                    ]
+                },
+                {
+                    kind: 'select',
+                    id: 'blog-filter-category',
+                    name: 'kategori',
+                    label: 'Kategori',
+                    value: active_category,
+                    blank_label: 'Tüm kategoriler',
+                    options: categories|map(c => { value: c.id.toRfc4122, label: c.name })
+                }
+            ]
+        } only %}
+
+        <div class="aui-split">
+            <div class="aui-split__main">
+                {% if page.posts is empty %}
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: has_active_filters ? 'Filtreye uygun blog yazısı yok' : 'Henüz blog yazısı yok',
+                        body: has_active_filters ? 'Farklı bir durum veya kategori filtresi seçebilirsiniz.' : 'İlk blog yazısını taslak olarak oluşturabilirsiniz.',
+                        count_label: '0 kayıt'
+                    } only %}
+                {% else %}
+                    {% embed 'admin/_ui/table_card.html.twig' with {
+                        title: 'Yazı listesi',
+                        heading_id: 'blog-list-heading',
+                        count_label: page.filteredTotal ~ ' kayıt',
+                        table_class: ' aui-blog-table'
+                    } %}
+                        {% block table %}
+                            <thead>
+                                <tr>
+                                    <th scope="col">Başlık</th>
+                                    <th scope="col">Kategori</th>
+                                    <th scope="col">Durum</th>
+                                    <th scope="col">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for post in page.posts %}
+                                    {% set status = admin_status(post.status.value) %}
+                                    <tr data-blog-row data-status="{{ post.status.value }}">
+                                        <td data-label="Başlık">
+                                            <span class="aui-table__title">{{ post.title }}</span>
+                                            <span class="aui-text-muted">/blog/{{ post.slug }}</span>
+                                        </td>
+                                        <td data-label="Kategori">{{ post.category ? post.category.name : '—' }}</td>
+                                        <td data-label="Durum" class="aui-nowrap">
+                                            {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status.label, variant: status.variant } only %}
+                                        </td>
+                                        <td data-label="İşlem">
+                                            <div class="aui-pages__action-links">
+                                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_blog_show', {id: post.id.toRfc4122}) }}">İncele</a>
+                                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_blog_preview', {id: post.id.toRfc4122}) }}">Önizle</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        {% endblock %}
+                        {% block footer %}
+                            {% if page.lastPage > 1 %}
+                                <nav class="aui-pagination" aria-label="Blog yönetim sayfaları">
+                                    <p class="aui-pagination__meta">Sayfa {{ page.page }} / {{ page.lastPage }}</p>
+                                    <div class="aui-pagination__links">
+                                        {% if page.page > 1 %}
+                                            <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_blog', {
+                                                sayfa: page.page - 1,
+                                                durum: active_status != '' ? active_status : null,
+                                                kategori: active_category != '' ? active_category : null
+                                            }) }}">Önceki</a>
+                                        {% endif %}
+                                        {% if page.page < page.lastPage %}
+                                            <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_blog', {
+                                                sayfa: page.page + 1,
+                                                durum: active_status != '' ? active_status : null,
+                                                kategori: active_category != '' ? active_category : null
+                                            }) }}">Sonraki</a>
+                                        {% endif %}
+                                    </div>
+                                </nav>
+                            {% endif %}
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
+            </div>
+
+            <aside class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Blog kategorileri', heading_id: 'blog-categories-title' } %}
+                    {% block content %}
+                        <form class="aui-blog-category-form aui-stack" method="post" action="{{ path('app_admin_blog_category_create') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('blog_category') }}">
+                            <div class="aui-field">
+                                <label class="aui-label" for="blog-category-name">Kategori adı</label>
+                                <input class="aui-control" id="blog-category-name" type="text" name="name" required maxlength="80" autocomplete="off">
+                            </div>
+                            <button type="submit" class="aui-btn aui-btn--primary">Kategori ekle</button>
+                        </form>
+                        {% if categories is empty %}
+                            <p class="aui-text-muted">Henüz blog kategorisi yok.</p>
+                        {% else %}
+                            <ul class="aui-blog-categories__list">
+                                {% for category in categories %}
+                                    <li>{{ category.name }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+            </aside>
+        </div>
+    </div>
+{% endblock %}

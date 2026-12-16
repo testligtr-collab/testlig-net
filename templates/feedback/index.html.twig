@@ -1,0 +1,44 @@
+{% extends 'feedback/layout.html.twig' %}
+
+{% block title %}Geri bildirimlerim — Testlig{% endblock %}
+
+{% block feedback_content %}
+    <header class="support-page__head">
+        <h1>Geri bildirimlerim</h1>
+        <p class="muted">Yalnız kendi gönderdiğin öneri ve sorun bildirimleri listelenir. Geri bildirimlere yanıt verilmez; yanıt bekliyorsan <a href="{{ path('app_support_index') }}">destek talebi</a> kullan.</p>
+        <p class="support-page__actions">
+            <a class="btn btn--primary" href="{{ path('app_feedback_new') }}" data-testid="feedback-new-link">Geri bildirim gönder</a>
+        </p>
+    </header>
+
+    {% if page.rows is empty %}
+        <p class="muted" role="status" data-testid="feedback-empty">Henüz bir geri bildirimin yok.</p>
+    {% else %}
+        <ul class="support-list" data-testid="feedback-list">
+            {% for feedback in page.rows %}
+                <li class="support-list__item" data-testid="feedback-row" data-status="{{ feedback.userFacingStatus.userKey() }}">
+                    <a class="support-list__subject" href="{{ path('app_feedback_show', {id: feedback.id.toRfc4122()}) }}">{{ feedback.subject }}</a>
+                    <span class="support-list__meta">
+                        <span class="feedback-kind" data-testid="feedback-row-kind">Geri bildirim · {{ feedback.type.label() }}</span>
+                        <span class="support-status feedback-status--{{ feedback.userFacingStatus.userKey() }}" data-testid="feedback-row-status">{{ feedback.userFacingStatus.userLabel() }}</span>
+                        <span class="muted">{{ feedback.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</span>
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+
+        {% if page.lastPage > 1 %}
+            <nav class="support-pagination" aria-label="Geri bildirim sayfaları">
+                {% if page.page > 1 %}
+                    <a href="{{ path('app_feedback_index', {page: page.page - 1}) }}">Önceki</a>
+                {% endif %}
+                <span>Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                {% if page.page < page.lastPage %}
+                    <a href="{{ path('app_feedback_index', {page: page.page + 1}) }}">Sonraki</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% endif %}
+
+    <p class="muted support-page__tz">Saatler Europe/Istanbul saat dilimindedir.</p>
+{% endblock %}

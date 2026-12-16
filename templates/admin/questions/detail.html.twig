@@ -2,113 +2,179 @@
 
 {% block title %}Soru — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Soru',
+        trail: [{ label: 'Soru Havuzu', href: path('app_admin_questions') }]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_questions') }}">Sorular</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ question.code }}</span>
-    </nav>
-    <div class="admin-page-header">
-        <h1 class="panel-greeting">Soru</h1>
-        <a class="btn btn--ghost" href="{{ path('app_admin_question_preview', {id: question.id.toRfc4122}) }}">Önizleme</a>
-        {% if can_edit %}
-            <a class="btn btn--primary" href="{{ path('app_admin_question_edit', {id: question.id.toRfc4122}) }}">Düzenle</a>
-        {% endif %}
-    </div>
+    {% set status = admin_status(question.status.value) %}
+    {% set header_actions = [{ kind: 'secondary', label: 'Önizleme', href: path('app_admin_question_preview', {id: question.id.toRfc4122}) }] %}
+    {% if can_edit %}
+        {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Düzenle', href: path('app_admin_question_edit', {id: question.id.toRfc4122}) }]) %}
+    {% endif %}
+    {% set flow_forms = {
+        submit: { route: 'app_admin_question_submit', title: 'İncelemeye gönder', confirm: '' },
+        return: { route: 'app_admin_question_return', title: 'Taslağa döndür', confirm: '' },
+        publish: { route: 'app_admin_question_publish', title: 'Yayınla', confirm: 'Soruyu yayımlamak istediğinize emin misiniz?' },
+        archive: { route: 'app_admin_question_archive', title: 'Arşivle', confirm: 'Arşivleme geri alınamaz. Devam edilsin mi?' }
+    } %}
+    {% set flow = flow_forms[progress.next.kind]|default(null) %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: heading,
+            description: 'Soru metnini, kullanıldığı testleri ve yayın durumunu buradan yönet.',
+            back_href: path('app_admin_questions'),
+            back_label: 'Soru Havuzuna dön',
+            actions: header_actions
+        } only %}
 
-    <section class="workflow-progress" aria-label="İlerleme">
-        <ol class="workflow-steps">
-            {% for step in progress.steps %}
-                <li class="{{ step.done ? 'is-done' : '' }}">{{ step.label }}</li>
-            {% endfor %}
-        </ol>
-        <p><strong>{{ progress.next.label }}</strong> {{ progress.next.hint }}</p>
-    </section>
-    <form id="question-csrf" hidden>
-        <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
-    </form>
+        <section class="aui-card aui-statusline" aria-label="Soru durumu">
+            <dl class="aui-kv aui-kv--tight aui-statusline__list">
+                <div class="aui-kv__item">
+                    <dt>Durum</dt>
+                    <dd>{% include 'admin/_ui/status_chip.html.twig' with { code: question.status.value } only %}</dd>
+                </div>
+                <div class="aui-kv__item">
+                    <dt>Sürüm</dt>
+                    <dd>Sürüm #{{ revision_number }}</dd>
+                </div>
+                <div class="aui-kv__item">
+                    <dt>Tür</dt>
+                    <dd>{{ type_label }}</dd>
+                </div>
+            </dl>
+        </section>
 
-    <dl class="account-dl">
-        <dt>Kod</dt>
-        <dd>{{ question.code }}</dd>
-        <dt>Durum</dt>
-        <dd>{{ status_label }}</dd>
-        <dt>Ders</dt>
-        <dd>{{ subject_name }}</dd>
-        <dt>Sınıf</dt>
-        <dd>{{ grade_label }}</dd>
-        <dt>Kazanım</dt>
-        <dd>{{ outcome_label }}</dd>
-        <dt>Zorluk</dt>
-        <dd>{{ difficulty_label }}</dd>
-    </dl>
+        <form id="question-csrf" hidden>
+            <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
+        </form>
 
-    <h2>Soru kökü</h2>
-    {% for line in stem_lines %}
-        <p>{{ line }}</p>
-    {% endfor %}
+        <div class="aui-split aui-split--content">
+            <div class="aui-split__main">
+                <section class="aui-card aui-qprev" aria-labelledby="question-preview-heading" data-testid="question-preview">
+                    <div class="aui-card__head">
+                        <h2 class="aui-card__title" id="question-preview-heading">Soru</h2>
+                    </div>
+                    <div class="aui-qprev__body aui-qdoc">
+                        {% if stem_blocks|default([]) is not empty %}
+                            {% include 'components/question_blocks.html.twig' with { blocks: stem_blocks } only %}
+                        {% else %}
+                            {% for line in stem_lines %}
+                                <p>{{ line }}</p>
+                            {% else %}
+                                <p>Soru metni yok.</p>
+                            {% endfor %}
+                        {% endif %}
+                        {% if image_note %}
+                            <div class="aui-qimg__frame"><p>{{ image_note }}</p></div>
+                        {% endif %}
+                        {% if option_lines is not empty %}
+                            <ol class="aui-qchoices">
+                                {% for line in option_lines %}
+                                    <li>
+                                        <span class="aui-qletter" aria-hidden="true">{{ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[loop.index0:1] }}</span>
+                                        <span class="aui-qchoices__text">
+                                            {% if option_blocks[loop.index0]|default([]) is not empty %}
+                                                {% include 'components/question_blocks.html.twig' with { blocks: option_blocks[loop.index0] } only %}
+                                            {% else %}
+                                                {{ line }}
+                                            {% endif %}
+                                        </span>
+                                        {% if correct_position == loop.index %}
+                                            <span class="aui-chip aui-chip--success aui-qchoices__answer">Doğru cevap</span>
+                                        {% endif %}
+                                    </li>
+                                {% endfor %}
+                            </ol>
+                        {% endif %}
+                        {% if explanation_blocks|default([]) is not empty or explanation_lines is not empty %}
+                            <h3 class="aui-qprev__sub">Çözüm</h3>
+                            {% if explanation_blocks|default([]) is not empty %}
+                                {% include 'components/question_blocks.html.twig' with { blocks: explanation_blocks } only %}
+                            {% else %}
+                                {% for line in explanation_lines %}
+                                    <p>{{ line }}</p>
+                                {% endfor %}
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </section>
+            </div>
 
-    <h2>Seçenekler</h2>
-    <ol>
-        {% for line in option_lines %}
-            <li>
-                {{ line }}
-                {% if correct_position == loop.index %}
-                    <span>Doğru cevap</span>
+            <aside class="aui-split__side" aria-label="Kullanım, yayın ve ders bilgileri">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kullanıldığı testler', heading_id: 'question-usage-heading' } %}
+                    {% block content %}
+                        {% include 'admin/questions/_usages.html.twig' with { usages: usages|default([]), can_view_tests: can_view_tests|default(false) } only %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Ders ve kazanım', heading_id: 'question-relations-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv aui-kv--stack">
+                            <div class="aui-kv__item"><dt>Ders</dt><dd>{{ subject_name }}</dd></div>
+                            <div class="aui-kv__item"><dt>Sınıf</dt><dd>{{ grade_label }}</dd></div>
+                            <div class="aui-kv__item"><dt>Program</dt><dd>{{ program_name ?: 'Bu sürümde program veya kazanım bağlantısı yok.' }}</dd></div>
+                            {% if outcome_code %}
+                                <div class="aui-kv__item"><dt>Kazanım</dt><dd><strong>{{ outcome_code }}</strong> {{ outcome_text }}</dd></div>
+                            {% endif %}
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın', heading_id: 'question-publication-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv aui-kv--stack">
+                            <div class="aui-kv__item"><dt>Durum</dt><dd>{{ status.label }}</dd></div>
+                            <div class="aui-kv__item"><dt>Sürüm</dt><dd>Sürüm #{{ revision_number }}</dd></div>
+                            <div class="aui-kv__item"><dt>Zorluk</dt><dd>{{ difficulty_label }}</dd></div>
+                            {% if published_label %}
+                                <div class="aui-kv__item"><dt>Yayın zamanı</dt><dd>{{ published_label }}</dd></div>
+                            {% endif %}
+                        </dl>
+                        <p class="aui-help">Soru yayını, teste eklenme ve öğrenciye sunulma ayrı kurallardır.</p>
+                        <p class="aui-card-hint"><strong>{{ progress.next.label }}</strong> {{ progress.next.hint }}</p>
+                    {% endblock %}
+                {% endembed %}
+
+                {% if image_note or can_scan_image %}
+                    {% embed 'admin/_ui/side_card.html.twig' with { title: 'Görsel', heading_id: 'question-image-heading' } %}
+                        {% block content %}
+                            {% if image_note %}<p class="aui-card-hint">{{ image_note }}</p>{% endif %}
+                            {% if can_scan_image %}
+                                <form method="post" action="{{ path('app_admin_question_image_scan', {id: question.id.toRfc4122}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('question_image_scan') }}">
+                                    {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'secondary', type: 'submit', label: 'Görseli tara' }] } only %}
+                                </form>
+                            {% endif %}
+                        {% endblock %}
+                    {% endembed %}
                 {% endif %}
-            </li>
-        {% endfor %}
-    </ol>
 
-    {% if explanation_lines is not empty %}
-        <h2>Çözüm</h2>
-        {% for line in explanation_lines %}
-            <p>{{ line }}</p>
-        {% endfor %}
-    {% endif %}
+                {% if flow %}
+                    <section class="aui-card aui-side-card" aria-labelledby="question-flow-heading">
+                        <h2 class="aui-card__title aui-side-card__title" id="question-flow-heading">{{ flow.title }}</h2>
+                        <form method="post" action="{{ path(flow.route, {id: question.id.toRfc4122}) }}" class="aui-stack"{% if flow.confirm != '' %} data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="{{ flow.confirm }}"{% endif %} data-warn-unsaved="1">
+                            <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
+                            <input type="hidden" name="expected_revision" value="{{ revision_number }}">
+                            {% include 'admin/_ui/field.html.twig' with { kind: 'textarea', id: 'question-flow-note', name: 'operator_note', label: 'İşlem notu', rows: 2, attrs: { maxlength: 500 } } only %}
+                            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: flow.title }] } only %}
+                        </form>
+                    </section>
+                {% endif %}
 
-    {% if can_scan_image %}
-        <form method="post" action="{{ path('app_admin_question_image_scan', {id: question.id.toRfc4122}) }}" class="stack-sm">
-            <input type="hidden" name="_token" value="{{ csrf_token('question_image_scan') }}">
-            <button class="btn btn--primary" type="submit">Görseli tara</button>
-        </form>
-    {% endif %}
-
-    {% if progress.next.kind == 'submit' %}
-        <form method="post" action="{{ path('app_admin_question_submit', {id: question.id.toRfc4122}) }}" class="stack-sm" data-warn-unsaved="1">
-            <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
-            <input type="hidden" name="expected_revision" value="{{ revision_number }}">
-            <label>İşlem notu
-                <textarea name="operator_note" maxlength="500" rows="2" class="revision-text"></textarea>
-            </label>
-            <button class="btn btn--primary" type="submit">İncelemeye gönder</button>
-        </form>
-    {% elseif progress.next.kind == 'return' %}
-        <form method="post" action="{{ path('app_admin_question_return', {id: question.id.toRfc4122}) }}" class="stack-sm" data-warn-unsaved="1">
-            <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
-            <input type="hidden" name="expected_revision" value="{{ revision_number }}">
-            <label>İşlem notu
-                <textarea name="operator_note" maxlength="500" rows="2" class="revision-text"></textarea>
-            </label>
-            <button class="btn btn--primary" type="submit">Taslağa döndür</button>
-        </form>
-    {% elseif progress.next.kind == 'publish' %}
-        <form method="post" action="{{ path('app_admin_question_publish', {id: question.id.toRfc4122}) }}" class="stack-sm" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Soruyu yayımlamak istediğinize emin misiniz?" data-warn-unsaved="1">
-            <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
-            <input type="hidden" name="expected_revision" value="{{ revision_number }}">
-            <label>İşlem notu
-                <textarea name="operator_note" maxlength="500" rows="2" class="revision-text"></textarea>
-            </label>
-            <button class="btn btn--primary" type="submit">Yayınla</button>
-        </form>
-    {% elseif progress.next.kind == 'archive' %}
-        <form method="post" action="{{ path('app_admin_question_archive', {id: question.id.toRfc4122}) }}" class="stack-sm" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Arşivleme geri alınamaz. Devam edilsin mi?" data-warn-unsaved="1">
-            <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
-            <input type="hidden" name="expected_revision" value="{{ revision_number }}">
-            <label>İşlem notu
-                <textarea name="operator_note" maxlength="500" rows="2" class="revision-text"></textarea>
-            </label>
-            <button class="btn btn--primary" type="submit">Arşivle</button>
-        </form>
-    {% endif %}
+                {% include 'admin/_ui/tech_details.html.twig' with {
+                    items: [
+                        { label: 'Teknik kod', value: question.code },
+                        { label: 'Kısa ref', value: question.id.toRfc4122|slice(0, 8) },
+                        { label: 'Kapsam', value: 'Platform' },
+                        { label: 'Tür', value: type_label }
+                    ]
+                } only %}
+            </aside>
+        </div>
+    </div>
 {% endblock %}

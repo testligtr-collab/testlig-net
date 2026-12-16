@@ -1,0 +1,12 @@
+{#
+  Seçim kartı (radio veya checkbox). kind: radio | checkbox. name, value, title zorunlu.
+  checked, description, meta (ek satır), attrs (data-testid vb.), id.
+#}
+<label class="aui-choice">
+    <input class="aui-choice__input" type="{{ kind|default('checkbox') }}" name="{{ name }}" value="{{ value }}"{% if id|default('') != '' %} id="{{ id }}"{% endif %}{% if checked|default(false) %} checked{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>
+    <span class="aui-choice__body">
+        <span class="aui-choice__title">{{ title }}</span>
+        {% if description|default('') != '' %}<span class="aui-choice__desc">{{ description }}</span>{% endif %}
+        {% if meta|default('') != '' %}<span class="aui-choice__meta">{{ meta }}</span>{% endif %}
+    </span>
+</label>

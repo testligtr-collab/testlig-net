@@ -1,0 +1,41 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Yeni simülasyon taslağı — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Yeni taslak',
+        trail: [{ label: 'Simülasyonlar', href: path('app_admin_simulations') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-sim">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yeni simülasyon taslağı',
+            description: 'Taslak platform simülasyonu olarak kaydedilir; inceleme ve yayın ayrı adımlardır.',
+            back_href: path('app_admin_simulations'),
+            back_label: 'Listeye dön'
+        } only %}
+
+        {{ form_start(form, { attr: { class: 'aui-stack aui-sim__form' } }) }}
+            {% embed 'admin/_ui/form_section.html.twig' with { title: 'Taslak bilgileri', heading_id: 'sim-draft-fields-heading' } %}
+                {% block content %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.title } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.summary } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.code } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.gradeLevel } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.subjectId } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.learningOutcomeId } only %}
+                    {% include 'admin/_ui/form_actions.html.twig' with {
+                        actions: [
+                            { kind: 'primary', type: 'submit', label: 'Taslak oluştur' },
+                            { kind: 'secondary', label: 'Vazgeç', href: path('app_admin_simulations') }
+                        ]
+                    } only %}
+                {% endblock %}
+            {% endembed %}
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

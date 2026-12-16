@@ -1,0 +1,12 @@
+{# Kurum, şube, akademik yıl ve sınıf durum etiketi (Türkçe). code: durum kodu. #}
+{% set aui_labels = {
+    'pending': { label: 'Beklemede', variant: 'warning' },
+    'active': { label: 'Aktif', variant: 'success' },
+    'suspended': { label: 'Askıda', variant: 'danger' },
+    'archived': { label: 'Arşiv', variant: 'neutral' },
+    'planned': { label: 'Planlandı', variant: 'info' },
+    'closed': { label: 'Kapandı', variant: 'neutral' },
+    'ended': { label: 'Sona erdi', variant: 'neutral' }
+} %}
+{% set aui_row = aui_labels[code]|default({ label: code, variant: 'neutral' }) %}
+{% include 'admin/_ui/status_chip.html.twig' with { code: code, label: aui_row.label, variant: aui_row.variant } only %}

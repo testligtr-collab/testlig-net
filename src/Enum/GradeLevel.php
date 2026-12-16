@@ -18,4 +18,23 @@ enum GradeLevel: int
     case Grade10 = 10;
     case Grade11 = 11;
     case Grade12 = 12;
+
+    public function stageKey(): string
+    {
+        return match (true) {
+            $this->value <= 4 => 'ilkokul',
+            $this->value <= 8 => 'ortaokul',
+            default => 'lise',
+        };
+    }
+
+    /**
+     * Grades that belong to a stage key from {@see stageKey()}; empty for any other key.
+     *
+     * @return list<self>
+     */
+    public static function forStage(string $stage): array
+    {
+        return array_values(array_filter(self::cases(), static fn (self $grade): bool => $grade->stageKey() === $stage));
+    }
 }

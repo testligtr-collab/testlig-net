@@ -11,9 +11,18 @@
                                 <li>{{ item }}</li>
                             {% endfor %}
                         </ul>
-                        <p class="hp-status" role="status">Hazırlanıyor</p>
+                        {% if feature_enabled('registration') %}
+                            <a class="btn btn--cta" href="{{ path('app_register_flow', {flow: audience.registerFlow}) }}">{{ audience.actionLabel }}</a>
+                        {% endif %}
                     </div>
-                    <img src="{{ audience.image }}" alt="{{ audience.imageAlt }}" width="280" height="200" loading="lazy" decoding="async">
+                    <img
+                        src="{{ audience.image }}"
+                        alt="{{ audience.imageAlt }}"
+                        width="{{ audience.imageWidth }}"
+                        height="{{ audience.imageHeight }}"
+                        loading="lazy"
+                        decoding="async"
+                    >
                 </article>
             {% endfor %}
         </div>

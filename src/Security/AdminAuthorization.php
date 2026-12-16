@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
+use App\Enum\CurriculumOperation;
 use App\Enum\ModeratorModuleGrant;
 use App\Enum\UserRole;
 use App\Exception\CommerceException;
@@ -22,6 +23,7 @@ final class AdminAuthorization
         private readonly ActiveVerifiedUserPolicy $activeVerifiedUserPolicy,
         private readonly CommerceAuthorization $commerceAuthorization,
         private readonly UserModulePermissionPolicy $modulePermissions,
+        private readonly CurriculumActorPolicy $curriculumActors,
     ) {
     }
 
@@ -47,6 +49,14 @@ final class AdminAuthorization
     public function assertCanOperatePayments(User $actor): void
     {
         $this->commerceAuthorization->assertCanOperatePayments($actor);
+    }
+
+    /**
+     * Commerce catalog read (packages, offers, orders, subscriptions, licenses): ADMIN or SUPER_ADMIN.
+     */
+    public function assertCanViewCommerce(User $actor): void
+    {
+        $this->assertCanAccessAdminShell($actor);
     }
 
     /**
@@ -109,6 +119,30 @@ final class AdminAuthorization
     public function assertCanManageInstitutions(User $actor): void
     {
         $this->assertCanCreateInstitutions($actor);
+    }
+
+    public function assertCanViewBranches(User $actor): void
+    {
+        $this->assertActiveVerified($actor);
+        if (!$this->activeVerifiedUserPolicy->isSuperAdmin($actor)) {
+            throw CommerceException::unauthorized();
+        }
+    }
+
+    public function assertCanViewAcademicYears(User $actor): void
+    {
+        $this->assertActiveVerified($actor);
+        if (!$this->activeVerifiedUserPolicy->isSuperAdmin($actor)) {
+            throw CommerceException::unauthorized();
+        }
+    }
+
+    public function assertCanViewClassrooms(User $actor): void
+    {
+        $this->assertActiveVerified($actor);
+        if (!$this->activeVerifiedUserPolicy->isSuperAdmin($actor)) {
+            throw CommerceException::unauthorized();
+        }
     }
 
     /**
@@ -209,9 +243,61 @@ final class AdminAuthorization
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
     }
 
+    public function canViewCommerce(User $actor): bool
+    {
+        return $this->canAccessAdminShell($actor);
+    }
+
     public function canViewPlannedAdminSections(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    public function canManagePlatformSettings(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    public function canManageQnaExpertAssignments(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    public function canManageQnaModeration(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    public function canManageQnaPublications(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    public function assertCanManageQnaModeration(User $actor): void
+    {
+        if (!$this->canManageQnaModeration($actor)) {
+            throw CommerceException::unauthorized();
+        }
+    }
+
+    public function assertCanManageQnaPublications(User $actor): void
+    {
+        if (!$this->canManageQnaPublications($actor)) {
+            throw CommerceException::unauthorized();
+        }
+    }
+
+    public function canAccessExpertQnaQueue(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
+            && $this->hasAnyRole($actor, [UserRole::ExpertTeacher]);
+    }
+
+    public function assertCanAccessExpertQnaQueue(User $actor): void
+    {
+        if (!$this->canAccessExpertQnaQueue($actor)) {
+            throw CommerceException::unauthorized();
+        }
     }
 
     public function canViewSecurityAudit(User $actor): bool
@@ -254,6 +340,51 @@ final class AdminAuthorization
         return $this->canCreateInstitutions($actor);
     }
 
+    public function canViewBranches(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    public function canCreateBranches(User $actor): bool
+    {
+        return $this->canViewBranches($actor);
+    }
+
+    public function canManageBranches(User $actor): bool
+    {
+        return $this->canViewBranches($actor);
+    }
+
+    public function canViewAcademicYears(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    public function canCreateAcademicYears(User $actor): bool
+    {
+        return $this->canViewAcademicYears($actor);
+    }
+
+    public function canManageAcademicYears(User $actor): bool
+    {
+        return $this->canViewAcademicYears($actor);
+    }
+
+    public function canViewClassrooms(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    public function canCreateClassrooms(User $actor): bool
+    {
+        return $this->canViewClassrooms($actor);
+    }
+
+    public function canManageClassrooms(User $actor): bool
+    {
+        return $this->canViewClassrooms($actor);
+    }
+
     public function canViewMemberships(User $actor): bool
     {
         return $this->canCreateInstitutions($actor);
@@ -262,6 +393,31 @@ final class AdminAuthorization
     public function canManageMemberships(User $actor): bool
     {
         return $this->canCreateInstitutions($actor);
+    }
+
+    public function canViewCurriculum(User $actor): bool
+    {
+        return $this->curriculumActors->allows($actor, CurriculumOperation::View);
+    }
+
+    public function canManageCurriculum(User $actor): bool
+    {
+        return $this->curriculumActors->allows($actor, CurriculumOperation::Manage);
+    }
+
+    public function canPublishCurriculum(User $actor): bool
+    {
+        return $this->curriculumActors->allows($actor, CurriculumOperation::Publish);
+    }
+
+    public function canArchiveCurriculum(User $actor): bool
+    {
+        return $this->curriculumActors->allows($actor, CurriculumOperation::Archive);
+    }
+
+    public function canChangeCurriculumAvailability(User $actor): bool
+    {
+        return $this->curriculumActors->allows($actor, CurriculumOperation::Availability);
     }
 
     public function canViewCatalog(User $actor): bool

@@ -1,0 +1,10 @@
+{#
+  Bilgi kutusu. tone: info (mavi) | warning (sarı, "Bilmen gereken") | error (kırmızı, role="alert") | success.
+  title isteğe bağlı, body zorunlu.
+#}
+{% set aui_tone = tone|default('info') %}
+{% set aui_role = role|default(aui_tone == 'error' ? 'alert' : null) %}
+<div class="aui-notice aui-notice--{{ aui_tone }}"{% if aui_role is not null %} role="{{ aui_role }}"{% endif %}{% if aui_role == 'alert' %} tabindex="-1"{% endif %}{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
+    {% if title|default('') != '' %}<p class="aui-notice__title">{{ title }}</p>{% endif %}
+    <p class="aui-notice__body">{{ body }}</p>
+</div>

@@ -1,0 +1,24 @@
+{# Site-wide announcement strip. `preview: true` renders the static admin preview without dismiss behaviour. #}
+{% set preview = preview|default(false) %}
+<div
+    class="platform-banner platform-banner--{{ banner.tone }}"
+    role="region"
+    aria-label="Duyuru"
+    data-testid="{{ preview ? 'platform-banner-preview' : 'platform-banner' }}"
+    {% if not preview %}
+        data-controller="platform-banner"
+        data-platform-banner-key-value="testlig.banner.{{ banner.hash }}"
+    {% else %}
+        data-platform-settings-target="preview"
+    {% endif %}
+>
+    <p class="platform-banner__text">
+        <span class="platform-banner__message"{% if preview %} data-platform-settings-target="previewText"{% endif %}>{{ banner.text }}</span>
+        {% if banner.href|default(null) %}
+            <a class="platform-banner__link" href="{{ banner.href }}">{{ banner.link_label }}</a>
+        {% endif %}
+    </p>
+    {% if not preview %}
+        <button type="button" class="platform-banner__close" aria-label="Duyuruyu kapat" data-action="platform-banner#dismiss">&times;</button>
+    {% endif %}
+</div>

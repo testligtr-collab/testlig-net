@@ -1,0 +1,93 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Geri bildirimler — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Destek talepleri', href: path('app_admin_support') }],
+        current_label: 'Geri bildirimler'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page admin-support-page admin-feedback-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Geri bildirimler',
+            description: 'Öneri ve sorun bildirimlerini inceler; istenmeyen kayıtları spam olarak ayırırsın.',
+            actions: [
+                { kind: 'secondary', label: 'Destek taleplerine dön', href: path('app_admin_support'), testid: 'admin-feedback-tickets-link' }
+            ]
+        } only %}
+
+        <nav class="aui-tabs" aria-label="Geri bildirim durum filtresi" data-testid="admin-feedback-filters">
+            {% for key, label in {new: 'Yeni', reviewed: 'İncelendi', spam: 'Spam', all: 'Tümü (spam hariç)'} %}
+                {% set count = key == 'all' ? counts.new + counts.reviewed : attribute(counts, key) %}
+                <a class="aui-tabs__link" href="{{ key == default_filter ? path('app_admin_feedback') : path('app_admin_feedback', {status: key}) }}" {% if active_filter == key %}aria-current="page"{% endif %} data-testid="admin-feedback-filter-{{ key }}">{{ label }} ({{ count }})</a>
+            {% endfor %}
+        </nav>
+
+        {% if page.rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Gösterilecek geri bildirim yok',
+                body: 'Seçilen durumla eşleşen geri bildirim bulunamadı.'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Geri bildirim listesi',
+                heading_id: 'feedback-list-heading',
+                count_label: page.total ~ ' geri bildirim'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Tür</th>
+                            <th scope="col">Konu</th>
+                            <th scope="col">Gönderim</th>
+                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for feedback in page.rows %}
+                            <tr data-testid="admin-feedback-row" data-status="{{ feedback.status.value }}">
+                                <td>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: feedback.status.value,
+                                        label: feedback.status.adminLabel(),
+                                        variant: feedback.status.adminBadgeVariant()
+                                    } only %}
+                                </td>
+                                <td>{{ feedback.type.label() }}</td>
+                                <td class="aui-table__primary"><span class="aui-table__title admin-support-page__subject">{{ feedback.subject }}</span></td>
+                                <td>{{ feedback.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</td>
+                                <td class="aui-table__end">
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_feedback_show', {id: feedback.id.toRfc4122()}) }}">İncele</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if page.lastPage > 1 %}
+                        <nav class="aui-pagination" aria-label="Geri bildirim sayfaları">
+                            <p class="aui-pagination__meta">Sayfa {{ page.page }} / {{ page.lastPage }}</p>
+                            <div class="aui-pagination__links">
+                                {% if page.page > 1 %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_feedback', {page: page.page - 1, status: active_filter != default_filter ? active_filter : null}) }}">Önceki</a>
+                                {% else %}
+                                    <span class="aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Önceki</span>
+                                {% endif %}
+                                {% if page.page < page.lastPage %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_feedback', {page: page.page + 1, status: active_filter != default_filter ? active_filter : null}) }}">Sonraki</a>
+                                {% else %}
+                                    <span class="aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Sonraki</span>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
+{% endblock %}

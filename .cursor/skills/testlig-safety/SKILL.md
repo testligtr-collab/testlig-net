@@ -22,7 +22,7 @@ Apply these invariants for every matching task. Prefer stopping over unsafe impr
 ## Hard stops
 
 - Do not run destructive/irreversible commands (`reset --hard`, force-push to main, volume delete, `prune`, hard delete) without explicit user permission for that action.
-- Do not open Docker Desktop or run `docker` / `docker compose` unless the user explicitly requests Docker for this task.
+- Local Docker is allowed for tests, lint and static analysis (`up -d`, `exec`, `run --rm`). Never run `docker compose down -v`, delete volumes, `prune`, or point Docker at production data.
 - Never write secrets, passwords, tokens, connection strings, or verification URLs into logs, commits, PRs, or chat responses.
 - Do not change users/roles, DNS, SMTP, catalog trees, `CurriculumProgram`, or production LearningContent/placements unless the task scope explicitly allows it.
 - Do not broaden a production operation on your own; if scope is ambiguous, ask the user.

@@ -24,9 +24,11 @@ final class RegistrationControllerTest extends WebTestCase
 {
     use MailerAssertionsTrait;
 
+    private static int $ipCounter = 10;
+
     public function testRegisterChooserShowsFourOptions(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $crawler = $client->request('GET', '/kayit');
 
         self::assertResponseIsSuccessful();
@@ -37,9 +39,45 @@ final class RegistrationControllerTest extends WebTestCase
         self::assertGreaterThanOrEqual(1, $crawler->filter('a[href="/kayit/kurum"]')->count());
     }
 
-    public function testSuccessfulStudentRegistrationCreatesPendingStudentAndSendsEmail(): void
+    public function testIpRateLimitBlocksFurtherRegistrationWithoutCreatingAccount(): void
     {
         $client = static::createClient();
+        $client->setServerParameter('REMOTE_ADDR', '198.51.100.77');
+
+        for ($i = 0; $i < 5; ++$i) {
+            $crawler = $client->request('GET', '/kayit/ogrenci');
+            $client->submit($crawler->selectButton('Kayıt ol')->form([
+                'registration_form[firstName]' => 'Limit',
+                'registration_form[lastName]' => 'Test',
+                'registration_form[email]' => "reg-limit-{$i}@example.com",
+                'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
+                'registration_form[plainPassword][second]' => 'Guclu-Parola-123!',
+                'registration_form[agreeTerms]' => true,
+            ]));
+            self::assertResponseRedirects('/kayit/eposta-kontrol');
+        }
+
+        $crawler = $client->request('GET', '/kayit/ogrenci');
+        $client->submit($crawler->selectButton('Kayıt ol')->form([
+            'registration_form[firstName]' => 'Limit',
+            'registration_form[lastName]' => 'Overflow',
+            'registration_form[email]' => 'reg-limit-overflow@example.com',
+            'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
+            'registration_form[plainPassword][second]' => 'Guclu-Parola-123!',
+            'registration_form[agreeTerms]' => true,
+        ]));
+        self::assertResponseStatusCodeSame(429);
+        self::assertSelectorTextContains('body', 'Çok fazla istek');
+        self::assertSelectorExists('form');
+
+        /** @var UserRepository $users */
+        $users = static::getContainer()->get(UserRepository::class);
+        self::assertNull($users->findOneByNormalizedEmail('reg-limit-overflow@example.com'));
+    }
+
+    public function testSuccessfulStudentRegistrationCreatesPendingStudentAndSendsEmail(): void
+    {
+        $client = $this->newClient();
         $crawler = $client->request('GET', '/kayit/ogrenci');
         $form = $crawler->selectButton('Kayıt ol')->form([
             'registration_form[firstName]' => 'Ayşe',
@@ -75,7 +113,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testParentRegistrationAssignsParentRoleOnly(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $crawler = $client->request('GET', '/kayit/veli');
         $form = $crawler->selectButton('Kayıt ol')->form([
             'registration_form[firstName]' => 'Veli',
@@ -100,7 +138,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testTeacherPathCreatesBaseUserWithoutTeacherRole(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $crawler = $client->request('GET', '/kayit/ogretmen');
         $form = $crawler->selectButton('Hesap oluştur')->form([
             'registration_form[firstName]' => 'Öğret',
@@ -130,7 +168,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testClientCannotInjectAccountTypeOrPrivilegedFieldsOnStudentPath(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $crawler = $client->request('GET', '/kayit/ogrenci');
         $form = $crawler->selectButton('Kayıt ol')->form([
             'registration_form[firstName]' => 'Hack',
@@ -159,7 +197,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testDuplicateEmailIsRejectedWithGenericMessage(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $this->registerViaService('dup@example.com', 'Guclu-Parola-123!');
 
         $crawler = $client->request('GET', '/kayit/ogrenci');
@@ -180,7 +218,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testWeakPasswordAndMissingTermsAreRejected(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $crawler = $client->request('GET', '/kayit/ogrenci');
         self::assertSelectorTextContains('body', 'En az 8 karakter kullanın.');
         $form = $crawler->selectButton('Kayıt ol')->form([
@@ -200,7 +238,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testLettersOnlyEightCharPasswordIsAccepted(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $crawler = $client->request('GET', '/kayit/ogrenci');
         $form = $crawler->selectButton('Kayıt ol')->form([
             'registration_form[firstName]' => 'Sade',
@@ -216,7 +254,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testTurkishAndSpacedPassphraseAcceptedOnRegistration(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $crawler = $client->request('GET', '/kayit/ogrenci');
         $form = $crawler->selectButton('Kayıt ol')->form([
             'registration_form[firstName]' => 'Türk',
@@ -232,7 +270,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testMismatchedPasswordsRejected(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $crawler = $client->request('GET', '/kayit/ogrenci');
         $form = $crawler->selectButton('Kayıt ol')->form([
             'registration_form[firstName]' => 'Ali',
@@ -249,7 +287,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testInvalidCsrfIsRejected(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $client->request('POST', '/kayit/ogrenci', [
             'registration_form' => [
                 'firstName' => 'Csrf',
@@ -265,7 +303,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testMailerTransportFailureStillRedirectsWithoutHttp500(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $client->disableReboot();
 
         $failingSender = new class implements \App\Service\EmailVerificationSenderInterface {
@@ -311,7 +349,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testVerifiedUserCanSubmitTeacherApplicationWithoutPrivilege(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $user = $this->activeBaseUser('teacher-ui@example.com');
         $this->login($client, $user);
 
@@ -340,7 +378,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testInstitutionApplicationDoesNotCreateInstitution(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $user = $this->activeBaseUser('inst-ui@example.com');
         $this->login($client, $user);
 
@@ -375,7 +413,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testUnverifiedUserCannotSubmitTeacherApplication(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $factory = static::getContainer()->get(UserFactory::class);
         self::assertInstanceOf(UserFactory::class, $factory);
         $pending = $factory->createAndPersist('pending-ui@example.com', 'Guclu-Parola-123!', 'Pen', 'Ding', UserRole::User);
@@ -391,7 +429,7 @@ final class RegistrationControllerTest extends WebTestCase
 
     public function testApplicationRoutesRequireAuthentication(): void
     {
-        $client = static::createClient();
+        $client = $this->newClient();
         $client->request('GET', '/basvuru/ogretmen');
         self::assertResponseRedirects('/giris');
         $client->request('GET', '/basvuru/kurum');
@@ -421,6 +459,15 @@ final class RegistrationControllerTest extends WebTestCase
     private function login(KernelBrowser $client, User $user): void
     {
         $client->loginUser($user);
+    }
+
+    private function newClient(): KernelBrowser
+    {
+        $client = static::createClient();
+        $client->setServerParameter('REMOTE_ADDR', \sprintf('203.0.113.%d', self::$ipCounter % 200));
+        ++self::$ipCounter;
+
+        return $client;
     }
 
     protected function tearDown(): void

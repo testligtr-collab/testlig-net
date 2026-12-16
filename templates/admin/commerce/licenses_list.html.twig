@@ -1,0 +1,97 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Lisanslar — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Lisanslar' } only %}
+{% endblock %}
+
+{% block panel_content %}
+{% set content_filters = { status: filters.status|default(''), q: filters.q|default('') } %}
+{% set filtering = admin_filters_active(content_filters) %}
+{% set status_labels = {
+    pending: 'Beklemede',
+    active: 'Aktif',
+    suspended: 'Askıda',
+    expired: 'Süresi doldu',
+    revoked: 'İptal edildi'
+} %}
+{% set licensee_labels = { user: 'Kullanıcı', institution: 'Kurum' } %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: 'Lisanslar',
+        description: 'Erişim lisanslarını ve geçerliliklerini buradan görürsün.'
+    } only %}
+
+    {% include 'admin/_ui/filter_bar.html.twig' with {
+        action: path('app_admin_licenses'),
+        aria_label: 'Lisansları filtrele',
+        active: filtering,
+        clear_href: path('app_admin_licenses'),
+        fields: [
+            { kind: 'search', id: 'lic-q', name: 'q', label: 'Ara', value: filters.q|default(''), placeholder: 'Sahip veya paket' },
+            { kind: 'select', id: 'lic-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Hepsi', options: [
+                { value: 'pending', label: status_labels.pending },
+                { value: 'active', label: status_labels.active },
+                { value: 'suspended', label: status_labels.suspended },
+                { value: 'expired', label: status_labels.expired },
+                { value: 'revoked', label: status_labels.revoked }
+            ] }
+        ]
+    } only %}
+
+    {% if result.items is empty %}
+        {% include 'admin/_ui/empty_state.html.twig' with {
+            title: filtering ? 'Sonuç yok' : 'Lisans yok',
+            body: filtering ? 'Bu filtrelere uyan lisans bulunamadı. Filtreleri temizleyip tekrar bakabilirsin.' : 'Henüz listelenecek bir lisans yok.'
+        } only %}
+    {% else %}
+        {% embed 'admin/_ui/table_card.html.twig' with {
+            title: 'Lisans listesi',
+            heading_id: 'lic-list-heading',
+            count_label: result.totalCount ~ ' lisans'
+        } %}
+            {% block table %}
+                <thead>
+                    <tr>
+                        <th scope="col">Sahip</th>
+                        <th scope="col">Kaynak</th>
+                        <th scope="col">Paket</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col">Geçerlilik</th>
+                        <th scope="col">Koltuk</th>
+                        <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in result.items %}
+                        <tr>
+                            <th scope="row" class="aui-table__primary">
+                                <span class="aui-table__title">{{ licensee_labels[row.licensee_type]|default(row.licensee_type) }} · {{ row.licensee_label }}</span>
+                            </th>
+                            <td>{{ row.source_type }}</td>
+                            <td>
+                                <span class="aui-table__title">{{ row.package_name }}</span>
+                                <span class="aui-table__sub">{{ row.package_code }}</span>
+                            </td>
+                            <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status, label: status_labels[row.status]|default(row.status) } only %}</td>
+                            <td>{{ row.valid_from|utc_present }} → {{ row.valid_until|utc_present }}</td>
+                            <td>{% if row.seat_limit is null %}—{% else %}{{ row.active_seats ?? 0 }}/{{ row.seat_limit }}{% endif %}</td>
+                            <td class="aui-table__end">
+                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_license_detail', {id: row.id}) }}">Ayrıntı</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% endblock %}
+            {% block footer %}
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: result,
+                    route: 'app_admin_licenses',
+                    query: content_filters,
+                    noun: 'lisans'
+                } only %}
+            {% endblock %}
+        {% endembed %}
+    {% endif %}
+</div>
+{% endblock %}

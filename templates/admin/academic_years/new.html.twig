@@ -1,0 +1,60 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Yeni akademik yıl — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'Yeni',
+        trail: [{ label: 'Akademik yıllar', href: path('app_admin_academic_years') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yeni akademik yıl',
+            description: 'Yılı mevcut bir kuruma bağla.',
+            back_href: path('app_admin_academic_years'),
+            back_label: 'Listeye dön'
+        } only %}
+
+        {{ form_start(form, { attr: { class: 'aui-split aui-split--form', novalidate: 'novalidate' } }) }}
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Yıl bilgileri', heading_id: 'year-create-identity' } %}
+                    {% block content %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.institutionId } only %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.name, attr: { placeholder: 'Dönem adı' } } only %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.startsOn, attr: { type: 'date' } } only %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.endsOn, attr: { type: 'date' } } only %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'İşlem gerekçesi', heading_id: 'year-create-reason' } %}
+                    {% block content %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.reasonCode, label: 'Gerekçe' } only %}
+                        {% include 'admin/_ui/form_confirm.html.twig' with { row: form.confirm } only %}
+                        {% include 'admin/_ui/form_actions.html.twig' with {
+                            actions: [
+                                { kind: 'primary', type: 'submit', label: 'Yılı oluştur' },
+                                { kind: 'secondary', label: 'İptal', href: path('app_admin_academic_years') }
+                            ]
+                        } only %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
+            <div class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'İşlem özeti', heading_id: 'year-create-summary' } %}
+                    {% block content %}
+                        <ol class="aui-steps">
+                            <li><strong>Planlandı olarak oluşur</strong><span>Yeni yıl aktif olmaz. Aktifleştirme ayrı onay ister.</span></li>
+                            <li><strong>Kuruma bağlı kalır</strong><span>Kayıtlı yılın kurumu sonradan değiştirilemez.</span></li>
+                        </ol>
+                        {% include 'admin/_ui/notice.html.twig' with { tone: 'info', body: 'Yeni yıl planlandı durumunda oluşur. Bu form yılı aktif yapmaz.' } only %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

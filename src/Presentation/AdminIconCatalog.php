@@ -19,6 +19,7 @@ final class AdminIconCatalog
         'system',
         'users',
         'institutions',
+        'calendar',
         'catalog',
         'learning_contents',
         'questions',
@@ -33,6 +34,7 @@ final class AdminIconCatalog
         'media_pdf',
         'media_play',
         'media_cloud',
+        'archive',
         self::DEFAULT,
     ];
 

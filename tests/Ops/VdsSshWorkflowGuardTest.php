@@ -176,13 +176,16 @@ final class VdsSshWorkflowGuardTest extends TestCase
             '.github/workflows/ops-clamav-access-probe.yml',
             '.github/workflows/ops-php-identity-exit-diagnostic.yml',
             '.github/workflows/ops-php-security-inventory.yml',
+            '.github/workflows/ops-lsphp83-security-apply.yml',
             '.github/workflows/ops-web-runtime-identity-window.yml',
             '.github/workflows/ops-clamav-socket-group.yml',
             '.github/workflows/ops-ols-refresh.yml',
+            '.github/workflows/ops-homework-pdf-inventory.yml',
         ];
         foreach ($ops as $relative) {
             $text = $this->read($relative);
-            self::assertSame(1, $this->commandCount($text, 'ssh'), $relative);
+            $expectedSsh = '.github/workflows/ops-lsphp83-security-apply.yml' === $relative ? 2 : 1;
+            self::assertSame($expectedSsh, $this->commandCount($text, 'ssh'), $relative);
             self::assertSame(0, $this->commandCount($text, 'scp'), $relative);
             self::assertStringContainsString('ssh testlig-vds', $text, $relative);
             self::assertStringContainsString('gha-ssh-close-master.sh', $text, $relative);
@@ -192,6 +195,14 @@ final class VdsSshWorkflowGuardTest extends TestCase
                 $relative,
             );
         }
+
+        $lsphp83 = $this->read('.github/workflows/ops-lsphp83-security-apply.yml');
+        self::assertStringContainsString("github.event.inputs.mode == 'diagnose'", $lsphp83);
+        self::assertStringContainsString("github.event.inputs.mode == 'apply'", $lsphp83);
+        self::assertStringContainsString('apply-lsphp83-php2shell-mitigation', $lsphp83);
+        self::assertSame(2, substr_count($lsphp83, 'group: testlig-vds-ssh'));
+        self::assertStringContainsString(' diagnose" < deploy/vds/gha-lsphp83-security-apply-remote.sh', $lsphp83);
+        self::assertStringContainsString(' apply" < deploy/vds/gha-lsphp83-security-apply-remote.sh', $lsphp83);
 
         $bootstrap = $this->read('.github/workflows/ops-superadmin-bootstrap.yml');
         self::assertStringContainsString('install-helper', $bootstrap);
@@ -1097,7 +1108,7 @@ BASH);
                 $paths[] = $path;
             }
         }
-        self::assertCount(17, $paths);
+        self::assertCount(19, $paths);
 
         return $paths;
     }
@@ -1110,6 +1121,7 @@ BASH);
         return [
             $this->root().'/deploy/vds/gha-ssh-config.sh',
             $this->root().'/deploy/vds/gha-ssh-close-master.sh',
+            $this->root().'/deploy/vds/gha-ssh-target-diag.sh',
             $this->root().'/deploy/vds/gha-deploy-once.sh',
             $this->root().'/deploy/vds/gha-learning-content-package-import-entry.sh',
             $this->root().'/deploy/vds/gha-learning-content-package-import-remote.sh',
@@ -1120,9 +1132,11 @@ BASH);
             $this->root().'/deploy/vds/gha-clamav-access-probe-remote.sh',
             $this->root().'/deploy/vds/gha-php-identity-exit-remote.sh',
             $this->root().'/deploy/vds/gha-php-security-inventory-remote.sh',
+            $this->root().'/deploy/vds/gha-lsphp83-security-apply-remote.sh',
             $this->root().'/deploy/vds/gha-web-runtime-identity-window-remote.sh',
             $this->root().'/deploy/vds/gha-clamav-socket-group-remote.sh',
             $this->root().'/deploy/vds/gha-ols-refresh-remote.sh',
+            $this->root().'/deploy/vds/gha-homework-pdf-inventory-remote.sh',
         ];
     }
 

@@ -1,0 +1,139 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Sınıflar — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Sınıflar' } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set status_labels = { 'active': 'Aktif', 'archived': 'Arşiv' } %}
+    {% set status_options = [] %}
+    {% for code, label in status_labels %}
+        {% set status_options = status_options|merge([{ value: code, label: label }]) %}
+    {% endfor %}
+    {% set institution_options = [] %}
+    {% for institution in institutions %}
+        {% set institution_options = institution_options|merge([{ value: institution.id, label: institution.name }]) %}
+    {% endfor %}
+    {% set year_options = [] %}
+    {% for year in years %}
+        {% set year_options = year_options|merge([{ value: year.id, label: year.label }]) %}
+    {% endfor %}
+    {% set filter_query = {
+        q: filters.q|default(''),
+        institution: filters.institution|default(''),
+        year: filters.year|default(''),
+        status: filters.status|default('')
+    } %}
+    {% set filters_active = admin_filters_active(filter_query) %}
+    {% set header_actions = can_create ? [{ kind: 'create', label: 'Yeni sınıf', href: path('app_admin_classroom_new') }] : [] %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Sınıflar',
+            description: 'Kurum ve akademik yıl kapsamındaki sınıfları yönetin.',
+            actions: header_actions
+        } only %}
+
+        {% include 'admin/_ui/stat_row.html.twig' with {
+            aria_label: 'Sınıf özeti',
+            items: [
+                { label: 'Toplam sınıf', value: summary.total, tone: 'info', attrs: { 'data-classroom-summary': 'total' } },
+                { label: 'Aktif sınıf', value: summary.active, tone: 'success', attrs: { 'data-classroom-summary': 'active' } },
+                { label: 'Öğretmen atanmamış', value: summary.activeWithoutActiveTeacher, tone: 'warning', attrs: { 'data-classroom-summary': 'without' } },
+                { label: 'Bağlı kurum', value: summary.linkedInstitutions, tone: 'neutral', attrs: { 'data-classroom-summary': 'institutions' } }
+            ]
+        } only %}
+
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: 'info',
+            body: 'Öğretmen atanmamış sayacı yalnız aktif sınıfları kapsar. Sonlanmış öğretmen ataması atanmış sayılmaz. Öğrenci sayısı aktif kayıtlardır. Sayaçlar seçili filtreden bağımsızdır.'
+        } only %}
+
+        {% include 'admin/_ui/filter_bar.html.twig' with {
+            action: path('app_admin_classrooms'),
+            aria_label: 'Sınıfları filtrele',
+            active: filters_active,
+            clear_href: path('app_admin_classrooms'),
+            fields: [
+                { kind: 'search', id: 'classroom-filter-q', name: 'q', label: 'Ara', value: filter_query.q, placeholder: 'Sınıf adı veya kod', maxlength: 100 },
+                { kind: 'select', id: 'classroom-filter-institution', name: 'institution', label: 'Kurum', value: filter_query.institution, blank_label: 'Tüm kurumlar', options: institution_options },
+                { kind: 'select', id: 'classroom-filter-year', name: 'year', label: 'Akademik yıl', value: filter_query.year, blank_label: 'Tüm yıllar', options: year_options },
+                { kind: 'select', id: 'classroom-filter-status', name: 'status', label: 'Durum', value: filter_query.status, blank_label: 'Tüm durumlar', options: status_options }
+            ]
+        } only %}
+
+        {% if result.items is empty %}
+            {% if filters_active %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Sonuç yok',
+                    body: 'Filtrelere uygun kayıt bulunamadı. Filtreleri temizleyip yeniden dene.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% else %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Kayıt yok',
+                    body: can_create ? 'Henüz sınıf yok. Sağ üstteki düğmeyle ilk sınıfı ekle.' : 'Henüz sınıf yok.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% endif %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Sınıf kayıtları',
+                heading_id: 'classroom-list-heading',
+                count_label: result.totalCount ~ ' kayıt',
+                table_class: ' aui-table--wide'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Sınıf</th>
+                            <th scope="col">Kurum / Akademik yıl</th>
+                            <th scope="col">Öğretmen</th>
+                            <th scope="col" class="aui-table__num">Öğrenci</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in result.items %}
+                            <tr>
+                                <td id="classroom-row-{{ row.id }}" data-label="Sınıf">
+                                    {% include 'admin/_ui/person.html.twig' with {
+                                        initials: row.name|slice(0, 2)|upper,
+                                        tone: row.status.value == 'active' ? 'blue' : 'violet',
+                                        name: row.name,
+                                        lines: [row.gradeLabel ~ (row.sectionCode ? ' · Kod: ' ~ row.sectionCode : '')]
+                                    } only %}
+                                </td>
+                                <td data-label="Kurum / Akademik yıl">
+                                    <span class="aui-table__title">{{ row.institutionName }}</span>
+                                    <span class="aui-table__sub">{{ row.academicYearName }}</span>
+                                </td>
+                                <td data-label="Öğretmen">{{ row.teacherSummary }}</td>
+                                <td class="aui-table__num" data-label="Öğrenci">{{ row.activeStudentCount }}</td>
+                                <td data-label="Durum">{% include 'admin/institutions/_status.html.twig' with { code: row.status.value } only %}</td>
+                                <td class="aui-table__end" data-label="İşlem">
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_classroom_detail', { id: row.id }) }}" aria-describedby="classroom-row-{{ row.id }}">İncele</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% include 'admin/_ui/pagination.html.twig' with {
+                        result: result,
+                        route: 'app_admin_classrooms',
+                        query: filter_query,
+                        noun: 'kayıt'
+                    } only %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: 'info',
+            body: 'Sınıf kayıtları bağlı kurum ve akademik yıl kapsamında yönetilir. Oluşturma üyelik, rol veya öğrenci kaydı vermez.'
+        } only %}
+    </div>
+{% endblock %}

@@ -2,44 +2,126 @@
 
 {% block title %}Webhook detayı — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Webhook', href: path('app_admin_webhooks') }],
+        current_label: 'Detay'
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_webhooks') }}">Webhook</a>
-        <span aria-hidden="true">/</span>
-        <span>Detay</span>
-    </nav>
-    <h1 class="panel-greeting">Webhook olayı</h1>
+    {% set status = admin_webhook_status(event.status.value) %}
+    {% set environment_label = admin_webhook_environment(event.environment.value) %}
+    {% set event_type_label = admin_webhook_event_type(event.eventType.value) %}
+    <div class="aui-page admin-webhook-detail">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Webhook detayı',
+            description: 'Webhook olayının durumunu ve zamanını buradan görürsün.',
+            back_href: path('app_admin_webhooks'),
+            back_label: 'Webhook listesine dön',
+            back_class: 'admin-webhook-detail__back',
+            status: { code: event.status.value, label: status.label, variant: status.variant }
+        } only %}
+        <span class="sr-only admin-webhook-detail__status">{{ status.label }}</span>
 
-    <dl class="admin-health-list">
-        <div><dt>Durum</dt><dd>{{ event.status.value }}</dd></div>
-        <div><dt>Sağlayıcı</dt><dd>{{ event.providerCode }} / {{ event.environment.value }}</dd></div>
-        <div><dt>Olay türü</dt><dd>{{ event.eventType.value }}</dd></div>
-        <div><dt>Alınma</dt><dd>{{ event.receivedAt|utc_present }}</dd></div>
-        <div><dt>Sonraki deneme</dt><dd>{{ event.nextRetryAt|utc_present }}</dd></div>
-        <div><dt>Lease bitiş</dt><dd>{{ event.leaseExpiresAt|utc_present }}</dd></div>
-        <div><dt>Deneme sayısı</dt><dd>{{ event.attemptCount }}</dd></div>
-        <div><dt>Son hata</dt><dd>{{ event.lastFailureReasonCode|default('—') }}</dd></div>
-        <div><dt>Ödeme denemesi</dt>
-            <dd>
-                {% if event.paymentAttemptId %}
-                    <a href="{{ path('app_admin_payment_detail', { attemptId: event.paymentAttemptId }) }}">Detay</a>
-                {% else %}
-                    —
-                {% endif %}
-            </dd>
+        <div class="aui-split">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Olay özeti', heading_id: 'webhook-summary-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv">
+                            <div class="aui-kv__item">
+                                <dt>Durum</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with { code: event.status.value, label: status.label, variant: status.variant } only %}
+                                    {% if event.isStaleLease %}
+                                        <p class="admin-webhook-detail__stale">{{ admin_webhook_stale_note() }}</p>
+                                    {% endif %}
+                                </dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Sağlayıcı</dt>
+                                <dd><span class="admin-webhook-detail__provider">{{ event.providerCode }}</span></dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Ortam</dt>
+                                <dd><span class="admin-webhook-detail__environment admin-webhook-detail__environment--{{ event.environment.value }}">{{ environment_label }}</span></dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Olay türü</dt>
+                                <dd><span class="admin-webhook-detail__event-type">{{ event_type_label }}</span></dd>
+                            </div>
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Zaman ve deneme', heading_id: 'webhook-timing-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv">
+                            <div class="aui-kv__item">
+                                <dt>Alınma</dt>
+                                <dd>{{ event.receivedAt|utc_present }}</dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Deneme sayısı</dt>
+                                <dd><span class="admin-webhook-detail__attempts">{{ event.attemptCount }}</span></dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Sonraki deneme</dt>
+                                <dd>{{ event.nextRetryAt|utc_present }}</dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Lease bitiş</dt>
+                                <dd>{{ event.leaseExpiresAt|utc_present }}</dd>
+                            </div>
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Hata', heading_id: 'webhook-failure-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv">
+                            <div class="aui-kv__item">
+                                <dt>Son hata kodu</dt>
+                                <dd><code class="admin-webhook-detail__failure">{{ event.lastFailureReasonCode|default('—') }}</code></dd>
+                            </div>
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Ödeme denemesi', heading_id: 'webhook-payment-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv">
+                            <div class="aui-kv__item">
+                                <dt>Bağlantı</dt>
+                                <dd>
+                                    {% if event.paymentAttemptId %}
+                                        <a class="admin-webhook-detail__payment-link" href="{{ path('app_admin_payment_detail', { attemptId: event.paymentAttemptId }) }}">Ödeme detayına git</a>
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </dd>
+                            </div>
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+            </div>
         </div>
-    </dl>
 
-    {% if requeue_form %}
-        <section class="surface stack-md" aria-labelledby="requeue-heading">
-            <h2 id="requeue-heading" class="u-h-sm">Dead-letter yeniden dene</h2>
-            {{ form_start(requeue_form) }}
-                {{ form_row(requeue_form.reasonCode) }}
-                {{ form_row(requeue_form.confirm) }}
-                <button type="submit" class="btn btn--primary">Yeniden kuyruğa al</button>
-            {{ form_end(requeue_form) }}
-        </section>
-    {% endif %}
+        {% if requeue_form %}
+            {# form_section değil: detay özeti 4 kart; yeniden kuyruk ayrı panel #}
+            <section class="admin-webhook-detail__requeue" aria-labelledby="requeue-heading">
+                <h2 id="requeue-heading" class="aui-form-section__title">Yeniden kuyruğa alma</h2>
+                <p class="admin-webhook-detail__requeue-note">
+                    Bu işlem olayı yeniden işlem kuyruğuna alır; bu POST doğrudan sağlayıcıya HTTP çağrısı yapmaz.
+                    Sonraki processor işlemi ayrıdır.
+                </p>
+                {{ form_start(requeue_form, { attr: { class: 'aui-form admin-webhook-detail__requeue-form' } }) }}
+                    {{ form_row(requeue_form.reasonCode) }}
+                    {{ form_row(requeue_form.confirm) }}
+                    <button type="submit" class="aui-btn aui-btn--primary admin-webhook-detail__requeue-submit">Yeniden kuyruğa al</button>
+                {{ form_end(requeue_form) }}
+            </section>
+        {% endif %}
+    </div>
 {% endblock %}

@@ -1,61 +1,95 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Webhook kuyruğu — Testlig{% endblock %}
+{% block title %}Webhook — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'Webhook',
+        current_href: path('app_admin_webhooks')
+    } only %}
+{% endblock %}
 
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <span>Webhook</span>
-    </nav>
-    <h1 class="panel-greeting">Webhook kuyruğu</h1>
+    {% set tab_items = [] %}
+    {% for t in tabs %}
+        {% set tab_items = tab_items|merge([{
+            id: t,
+            label: admin_webhook_tab(t),
+            href: path('app_admin_webhooks', { tab: t }),
+            current: t == tab
+        }]) %}
+    {% endfor %}
+    <div class="aui-page admin-webhook-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Webhook',
+            description: 'Ödeme webhook kuyruğunu sekmeler halinde buradan görürsün.'
+        } only %}
 
-    <div class="admin-tabs" role="tablist">
-        {% for t in tabs %}
-            <a
-                class="admin-tab{% if t == tab %} is-active{% endif %}"
-                href="{{ path('app_admin_webhooks', { tab: t }) }}"
-                {% if t == tab %}aria-current="page"{% endif %}
-            >{{ t }}</a>
-        {% endfor %}
-    </div>
-
-    {% if result.items is empty %}
-        {% include 'components/empty_state.html.twig' with {
-            title: 'Kuyruk boş',
-            body: 'Bu sekmede gösterilecek webhook olayı yok.'
-        } %}
-    {% else %}
-        <div class="admin-table-wrap">
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Alınma</th>
-                        <th>Durum</th>
-                        <th>Sağlayıcı</th>
-                        <th>Tür</th>
-                        <th>Deneme</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for row in result.items %}
-                        <tr>
-                            <td>{{ row.receivedAt|utc_present }}</td>
-                            <td>{{ row.status.value }}{% if row.isStaleLease %} (stale){% endif %}</td>
-                            <td>{{ row.providerCode }} / {{ row.environment.value }}</td>
-                            <td>{{ row.eventType.value }}</td>
-                            <td>{{ row.attemptCount }}</td>
-                            <td><a href="{{ path('app_admin_webhook_detail', { eventId: row.eventId }) }}">Detay</a></td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <div class="admin-webhook-tabs">
+            {% include 'admin/_ui/tabs.html.twig' with {
+                aria_label: 'Webhook kuyruk sekmeleri',
+                items: tab_items
+            } only %}
         </div>
-        {% include 'components/admin_pagination.html.twig' with {
+
+        {% if result.items is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Kuyruk boş',
+                body: 'Bu sekmede gösterilecek webhook olayı yok.'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Webhook listesi',
+                heading_id: 'webhook-list-heading',
+                count_label: result.totalCount ~ ' olay',
+                table_class: ' aui-table--wide admin-webhook-table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Alınma</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Sağlayıcı</th>
+                            <th scope="col">Tür</th>
+                            <th scope="col">Deneme</th>
+                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in result.items %}
+                            {% set status = admin_webhook_status(row.status.value) %}
+                            {% set environment_label = admin_webhook_environment(row.environment.value) %}
+                            {% set event_type_label = admin_webhook_event_type(row.eventType.value) %}
+                            <tr>
+                                <td>{{ row.receivedAt|utc_present }}</td>
+                                <td>
+                                    {% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, label: status.label, variant: status.variant } only %}
+                                    {% if row.isStaleLease %}
+                                        <span class="aui-table__sub admin-webhook__stale">{{ admin_webhook_stale_note() }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="aui-table__title">{{ row.providerCode }}</span>
+                                    <span class="aui-table__sub admin-webhook__environment admin-webhook__environment--{{ row.environment.value }}">{{ environment_label }}</span>
+                                </td>
+                                <td class="admin-webhook__event-type">{{ event_type_label }}</td>
+                                <td>{{ row.attemptCount }}</td>
+                                <td class="aui-table__end">
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_webhook_detail', { eventId: row.eventId }) }}">Ayrıntı</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+
+        {% include 'admin/_ui/pagination.html.twig' with {
             result: result,
             route: 'app_admin_webhooks',
-            query: { tab: tab }
-        } %}
-    {% endif %}
+            query: { tab: tab },
+            noun: 'olay'
+        } only %}
+    </div>
 {% endblock %}

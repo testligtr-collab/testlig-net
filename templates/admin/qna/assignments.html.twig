@@ -1,0 +1,113 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Uzman ders atamaları — Soru-cevap — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Uzman ders atamaları',
+        trail: [{ label: 'Soru-cevap', href: path('app_admin_qna') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-qna-assign">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Uzman ders atamaları',
+            description: 'Doğrulanmış uzman öğretmenleri platform derslerine ata; atama kalkınca mevcut soru ve yanıtlar korunur.',
+            back_href: path('app_admin_qna'),
+            back_label: 'Soru-cevap özetine dön'
+        } only %}
+
+        {% embed 'admin/_ui/form_section.html.twig' with {
+            title: 'Yeni uzman ders ataması',
+            heading_id: 'qna-assign-heading'
+        } %}
+            {% block content %}
+                {% if error_message is not null %}
+                    {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: error_message } only %}
+                {% endif %}
+
+                {% if page.expertOptions is empty or page.subjectOptions is empty %}
+                    <p class="aui-text-muted">Atama yapılabilmesi için sistemde en az bir aktif ve e-postası doğrulanmış uzman öğretmen ile en az bir aktif platform dersi bulunmalıdır.</p>
+                {% else %}
+                    <form method="post" action="{{ path('app_admin_qna_expert_assign') }}" class="aui-qna-assign-form aui-stack" novalidate>
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_assign_id) }}">
+                        <div class="aui-grid-2 aui-qna-assign-form__grid">
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-expert-select">Uzman öğretmen</label>
+                                <select class="aui-control" id="qna-expert-select" name="expert_id"{% if error_message is not null %} aria-invalid="true"{% endif %}>
+                                    <option value="">Uzman seçin</option>
+                                    {% for option in page.expertOptions %}
+                                        <option value="{{ option.id }}" {% if selected_expert_id == option.id %}selected{% endif %}>{{ option.label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-subject-select">Platform dersi</label>
+                                <select class="aui-control" id="qna-subject-select" name="subject_id"{% if error_message is not null %} aria-invalid="true"{% endif %}>
+                                    <option value="">Ders seçin</option>
+                                    {% for option in page.subjectOptions %}
+                                        <option value="{{ option.id }}" {% if selected_subject_id == option.id %}selected{% endif %}>{{ option.label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="aui-form-actions aui-form-actions--inline">
+                            <button type="submit" class="aui-btn aui-btn--primary">Atamayı kaydet</button>
+                        </div>
+                    </form>
+                {% endif %}
+            {% endblock %}
+        {% endembed %}
+
+        {% if page.assignments is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Henüz etkin uzman ders ataması yok',
+                body: 'Yukarıdaki formdan aktif ve doğrulanmış bir uzmana platform dersi atadığınızda uzman kuyruğu yalnız o derse ait platform sorularını açar.',
+                count_label: '0 kayıt'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Etkin atamalar',
+                heading_id: 'qna-assignments-list-heading',
+                count_label: page.assignments|length ~ ' kayıt',
+                table_class: ' aui-qna-assign-table aui-qna-assign__table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Uzman öğretmen</th>
+                            <th scope="col">Platform dersi</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Atanma</th>
+                            <th scope="col">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in page.assignments %}
+                            <tr data-qna-assignment-row>
+                                <td data-label="Uzman öğretmen">
+                                    <strong>{{ row.expertFullName }}</strong>
+                                    <span class="aui-text-muted aui-qna-assign__email">{{ row.expertEmail }}</span>
+                                </td>
+                                <td data-label="Platform dersi">{{ row.subjectLabel }}</td>
+                                <td data-label="Durum" class="aui-nowrap">
+                                    {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.statusLabel, variant: 'success' } only %}
+                                </td>
+                                <td data-label="Atanma" class="aui-nowrap">{{ row.assignedAtLocal }} · {{ row.assignedByName }}</td>
+                                <td data-label="İşlem">
+                                    <form method="post" action="{{ path('app_admin_qna_expert_revoke', {id: row.id}) }}" class="aui-qna-revoke-form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_revoke_prefix ~ row.id) }}">
+                                        <button type="submit" class="aui-btn aui-btn--secondary aui-btn--small aui-qna-revoke-btn">Atamayı kaldır</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
+{% endblock %}

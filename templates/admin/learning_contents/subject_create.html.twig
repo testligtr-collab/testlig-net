@@ -2,21 +2,37 @@
 
 {% block title %}Yeni konu alanı — Testlig{% endblock %}
 
-{% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_learning_contents') }}">İçerikler</a>
-        <span aria-hidden="true">/</span>
-        <span>Konu alanı</span>
-    </nav>
-    <h1 class="panel-greeting">Yeni canonical konu alanı</h1>
-    <p class="muted">Yalnız Süper Yönetici. Production’da otomatik oluşturma yok.</p>
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Konu alanı',
+        trail: [{ label: 'Öğrenme İçerikleri', href: path('app_admin_learning_contents') }]
+    } only %}
+{% endblock %}
 
-    {{ form_start(form) }}
-        {{ form_row(form.code) }}
-        {{ form_row(form.name) }}
-        <button type="submit" class="btn btn--primary">Oluştur</button>
-        <a class="btn btn--ghost" href="{{ path('app_admin_learning_contents') }}">İptal</a>
-    {{ form_end(form) }}
+{% block panel_content %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yeni konu alanı',
+            description: 'İçerikleri ilişkilendirmek için bir konu alanı ekle; bu işlemi yalnız Süper Yönetici yapabilir.',
+            back_href: path('app_admin_learning_contents'),
+            back_label: 'Listeye dön'
+        } only %}
+
+        {{ form_start(form, { attr: { class: 'aui-form', novalidate: 'novalidate' } }) }}
+            {% embed 'admin/_ui/form_section.html.twig' with { title: 'Konu alanı bilgileri', heading_id: 'subject-create-heading' } %}
+                {% block content %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.name } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.code } only %}
+                    {% include 'admin/_ui/notice.html.twig' with { tone: 'info', body: 'Bu işlem öğrenme içeriği oluşturmaz.' } only %}
+                {% endblock %}
+            {% endembed %}
+            {% include 'admin/_ui/form_actions.html.twig' with {
+                actions: [
+                    { kind: 'secondary', label: 'İptal', href: path('app_admin_learning_contents') },
+                    { kind: 'primary', type: 'submit', label: 'Konu alanını oluştur' }
+                ]
+            } only %}
+        {{ form_end(form) }}
+    </div>
 {% endblock %}

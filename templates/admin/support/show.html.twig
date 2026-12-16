@@ -1,0 +1,97 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Destek talebi — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Destek talepleri', href: path('app_admin_support') }],
+        current_label: 'Talep detayı'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set owner_status = admin_status(ticket.owner.status.value) %}
+    {% set reply_field_attrs = { maxlength: reply_max } %}
+    {% if error_message is not null %}
+        {% set reply_field_attrs = reply_field_attrs|merge({ 'aria-invalid': 'true' }) %}
+    {% endif %}
+    <div class="aui-page admin-support-detail-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: ticket.subject,
+            description: 'Gönderim: ' ~ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') ~ '. Talebi inceler, gerekirse tek yanıt yazarsın.',
+            back_href: path('app_admin_support'),
+            back_label: 'Listeye dön',
+            heading_testid: 'admin-support-subject',
+            status: { code: ticket.status.value, label: ticket.status.label(), variant: ticket.status.badgeVariant(), testid: 'admin-support-status' }
+        } only %}
+
+        {% if error_message is not null %}
+            {% include 'admin/_ui/notice.html.twig' with {
+                tone: 'error',
+                body: error_message,
+                testid: 'admin-support-error'
+            } only %}
+        {% endif %}
+
+        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Talep sahibi', heading_id: 'support-account-heading' } %}
+            {% block content %}
+                <dl class="aui-kv">
+                    <div class="aui-kv__item">
+                        <dt>E-posta</dt>
+                        <dd class="admin-support-page__wrap" data-testid="admin-support-owner-email">{{ ticket.owner.email }}</dd>
+                    </div>
+                    <div class="aui-kv__item">
+                        <dt>Hesap durumu</dt>
+                        <dd>
+                            {% include 'admin/_ui/status_chip.html.twig' with {
+                                code: ticket.owner.status.value,
+                                label: owner_status.label,
+                                variant: owner_status.variant
+                            } only %}
+                        </dd>
+                    </div>
+                </dl>
+            {% endblock %}
+        {% endembed %}
+
+        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Talep metni', heading_id: 'support-body-heading' } %}
+            {% block content %}
+                <div class="aui-readonly" data-testid="admin-support-body">{{ ticket.body|nl2br }}</div>
+            {% endblock %}
+        {% endembed %}
+
+        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Yanıt', heading_id: 'support-reply-heading' } %}
+            {% block content %}
+                {% if ticket.replyBody is not null %}
+                    <div class="aui-readonly" data-testid="admin-support-reply">{{ ticket.replyBody|nl2br }}</div>
+                    {% if ticket.repliedAt %}
+                        <p class="aui-help">Yanıtlandı: {{ ticket.repliedAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</p>
+                    {% endif %}
+                    <p class="aui-help">Bu talebe tek yanıt verilebilir; yanıt değiştirilemez.</p>
+                {% else %}
+                    <form method="post" action="{{ path('app_admin_support_reply', {id: ticket.id.toRfc4122()}) }}" class="aui-form" novalidate data-testid="admin-support-reply-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_reply_id) }}">
+                        <input type="hidden" name="expected_version" value="{{ ticket.version }}">
+                        <input type="hidden" name="expected_status" value="{{ ticket.status.value }}">
+
+                        {% include 'admin/_ui/field.html.twig' with {
+                            kind: 'textarea',
+                            id: 'admin-support-reply',
+                            name: 'reply_body',
+                            label: 'Yanıt metni',
+                            value: reply_input,
+                            rows: 6,
+                            help: 'En az ' ~ reply_min ~ ', en fazla ' ~ reply_max|number_format(0, ',', '.') ~ ' karakter. Düz metin olarak kaydedilir ve talep sahibine gösterilir. E-posta bildirimi gönderilmez.',
+                            attrs: reply_field_attrs
+                        } only %}
+
+                        {% include 'admin/_ui/form_actions.html.twig' with {
+                            actions: [{ kind: 'primary', label: 'Yanıtı kaydet', type: 'submit' }]
+                        } only %}
+                    </form>
+                {% endif %}
+            {% endblock %}
+        {% endembed %}
+    </div>
+{% endblock %}

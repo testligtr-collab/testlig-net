@@ -1,0 +1,14 @@
+{#
+  Shared flash strip for panel shells and public support/feedback frames.
+  Optional: flash_testids = { success: 'feedback-flash', error: '…' }
+#}
+{% for label, messages in app.flashes %}
+    {% for message in messages %}
+        <div
+            class="pnl-flash flash flash-{{ label }}"
+            role="status"
+            tabindex="-1"
+            {% if flash_testids[label]|default('') != '' %}data-testid="{{ flash_testids[label] }}"{% endif %}
+        >{{ message }}</div>
+    {% endfor %}
+{% endfor %}

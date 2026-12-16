@@ -1,0 +1,106 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Şube detayı — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'Ref ' ~ branch.shortRef,
+        trail: [{ label: 'Şube ve kampüsler', href: path('app_admin_branches') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set kind_labels = { 'branch': 'Şube', 'campus': 'Kampüs' } %}
+    {% set status_labels = { 'pending': 'Beklemede', 'active': 'Aktif', 'suspended': 'Askıda', 'archived': 'Arşiv' } %}
+    <div class="aui-page" data-testid="branch-detail-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Şube detayı',
+            description: 'Kayıt bilgilerini, bağlı kurumu ve durumu yönet.',
+            back_href: path('app_admin_branches'),
+            back_label: 'Listeye dön'
+        } only %}
+
+        <section class="aui-card aui-lead-card" aria-labelledby="branch-profile-name">
+            <span class="aui-avatar aui-avatar--lg aui-avatar--{{ branch.kind.value == 'campus' ? 'violet' : 'blue' }}" aria-hidden="true">{{ branch.name|slice(0, 2)|upper }}</span>
+            <div class="aui-lead-card__text">
+                <h2 class="aui-lead-card__name" id="branch-profile-name">{{ branch.name }}</h2>
+                <p class="aui-lead-card__meta">Kod {{ branch.code }} · {{ branch.institutionName }}</p>
+                <div class="aui-tags">
+                    <span class="aui-tag{{ branch.kind.value == 'campus' ? ' aui-tag--parent' : ' aui-tag--student' }}">{{ kind_labels[branch.kind.value]|default(branch.kind.value) }}</span>
+                    {% include 'admin/institutions/_status.html.twig' with { code: branch.status.value } only %}
+                </div>
+                <p class="aui-lead-card__meta" data-branch-access>{{ branch.accessNote }}</p>
+            </div>
+        </section>
+
+        <div class="aui-split" data-testid="branch-detail-grid">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Bağlı kurum',
+                    heading_id: 'branch-facts',
+                    description: 'Bağlı kurum bu kayıtta değiştirilemez. Kurum askıda veya arşivdeyken şube erişimi açılmaz.'
+                } %}
+                    {% block content %}
+                        {% include 'admin/_ui/kv_grid.html.twig' with {
+                            items: [
+                                { label: 'Kurum', value: branch.institutionName },
+                                { label: 'Kurum durumu', value: status_labels[branch.institutionStatus.value]|default(branch.institutionStatus.value) },
+                                { label: 'Yerel durum', value: status_labels[branch.status.value]|default(branch.status.value) },
+                                { label: 'Erişim', value: branch.accessNote }
+                            ]
+                        } only %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% if update_form %}
+                    {% embed 'admin/_ui/form_section.html.twig' with {
+                        title: 'Temel bilgiler',
+                        heading_id: 'branch-edit',
+                        description: 'Şubenin adını, kodunu ve türünü düzenle.'
+                    } %}
+                        {% block content %}
+                            {{ form_start(update_form, { attr: { class: 'aui-stack', novalidate: 'novalidate' } }) }}
+                                {% include 'admin/_ui/form_row.html.twig' with { row: update_form.name } only %}
+                                {% include 'admin/_ui/form_row.html.twig' with { row: update_form.code } only %}
+                                {% include 'admin/_ui/form_row.html.twig' with { row: update_form.kind } only %}
+                                {% include 'admin/_ui/form_row.html.twig' with { row: update_form.reasonCode, label: 'Gerekçe' } only %}
+                                {% include 'admin/_ui/form_confirm.html.twig' with { row: update_form.confirm } only %}
+                                <div class="aui-form-actions aui-form-actions--inline">
+                                    <button type="submit" class="aui-btn aui-btn--primary">Bilgileri kaydet</button>
+                                </div>
+                            {{ form_end(update_form) }}
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
+            </div>
+
+            <div class="aui-split__side">
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Durumu güncelle',
+                    heading_id: 'branch-status',
+                    description: 'Aktifleştirme, bağlı kurum aktifse uygulanır.'
+                } %}
+                    {% block content %}
+                        <p class="aui-inline-status">
+                            <span class="aui-text-muted">Mevcut durum</span>
+                            {% include 'admin/institutions/_status.html.twig' with { code: branch.status.value } only %}
+                        </p>
+                        {% if status_form %}
+                            {{ form_start(status_form, { attr: { class: 'aui-stack', novalidate: 'novalidate' } }) }}
+                                {% include 'admin/_ui/form_row.html.twig' with { row: status_form.action } only %}
+                                {% include 'admin/_ui/form_row.html.twig' with { row: status_form.reasonCode, label: 'İşlem gerekçesi' } only %}
+                                {% include 'admin/_ui/form_confirm.html.twig' with { row: status_form.confirm } only %}
+                                <div class="aui-form-actions aui-form-actions--inline">
+                                    <button type="submit" class="aui-btn aui-btn--primary">Durumu kaydet</button>
+                                </div>
+                            {{ form_end(status_form) }}
+                        {% else %}
+                            <p class="aui-help">Bu kayıt için durum geçişi yok.</p>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

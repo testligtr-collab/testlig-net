@@ -1,0 +1,66 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Simülasyonlar — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Simülasyonlar' } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-sim">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Simülasyonlar',
+            description: 'Platformun simülasyon taslakları burada listelenir; yeni taslak oluşturabilir ve içeriğini açabilirsin.',
+            actions: [{ kind: 'create', label: 'Yeni taslak', href: path('app_admin_simulations_new') }]
+        } only %}
+
+        {% if rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Gösterilecek simülasyon taslağı yok',
+                body: 'Yeni taslak oluşturduğunda burada görünür. Kurumlara ait kayıtlar bu listede yer almaz.',
+                count_label: '0 kayıt'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Simülasyon taslakları',
+                heading_id: 'simulations-list-heading',
+                count_label: total ~ ' kayıt',
+                table_class: ' aui-sim-table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Başlık</th>
+                            <th scope="col">Ders</th>
+                            <th scope="col">Güncellendi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                <td><a class="aui-sim__open" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">{{ row.content_title }}</a></td>
+                                <td>{{ row.subject_name }}</td>
+                                <td class="aui-nowrap">{{ row.updated_at_label }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if last_page > 1 %}
+                        <nav class="aui-pagination" aria-label="Simülasyon taslakları sayfaları">
+                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                            <div class="aui-pagination__links">
+                                {% if page > 1 %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_simulations', {page: page - 1}) }}">Önceki</a>
+                                {% endif %}
+                                {% if page < last_page %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_simulations', {page: page + 1}) }}">Sonraki</a>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
+{% endblock %}

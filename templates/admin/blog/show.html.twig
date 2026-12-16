@@ -1,0 +1,140 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% set status = admin_status(post.status.value) %}
+{% set is_draft = post.status.value == 'draft' %}
+{% set is_published = post.status.value == 'published' %}
+{% set is_unpublished = post.status.value == 'unpublished' %}
+{% set header_actions = [{ kind: 'secondary', label: 'Önizleme', href: path('app_admin_blog_preview', {id: post.id.toRfc4122}) }] %}
+{% if post.status.canEdit %}
+    {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Yazıyı düzenle', href: path('app_admin_blog_edit', {id: post.id.toRfc4122}) }]) %}
+{% endif %}
+
+{% block title %}{{ post.title }} — Blog — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: post.title,
+        trail: [{ label: 'Blog', href: path('app_admin_blog') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-blog-show">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: post.title,
+            description: 'Yazı içeriğini ve yayın durumunu buradan yönet.',
+            back_href: path('app_admin_blog'),
+            back_label: 'Listeye dön',
+            status: { code: '', label: status.label, variant: status.variant, testid: 'blog-status-badge' },
+            actions: header_actions
+        } only %}
+
+        {% if error_message is defined and error_message is not null %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: error_message } only %}
+        {% endif %}
+
+        <div class="aui-split">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Yazı içeriği', heading_id: 'blog-read-heading' } %}
+                    {% block content %}
+                        <div class="aui-blog-show-summary">
+                            <h3 class="aui-qna-mod-reason__title">Kısa özet</h3>
+                            <p>{{ post.summary }}</p>
+                        </div>
+                        <div class="aui-blog-show-body">
+                            <h3 class="aui-qna-mod-reason__title">Yazı metni</h3>
+                            <div class="aui-blog-show-body__text">{{ post.body|nl2br }}</div>
+                        </div>
+                        {% if is_published %}
+                            <p><a href="{{ path('app_blog_show', {slug: post.slug}) }}">Ziyaretçi sayfasını aç</a></p>
+                        {% endif %}
+                        {% if is_unpublished %}
+                            <p class="aui-text-muted">Bu yazı yayından kaldırıldı. Ziyaretçilere kapalıdır.</p>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Yayın işlemleri', heading_id: 'blog-actions-heading' } %}
+                    {% block content %}
+                        <div class="aui-blog-show-actions">
+                            <a class="aui-btn aui-btn--secondary" href="{{ path('app_admin_blog_preview', {id: post.id.toRfc4122}) }}">Ziyaretçi önizlemesi</a>
+
+                            {% if post.status.canPublish %}
+                                <form method="post" action="{{ path('app_admin_blog_publish', {id: post.id.toRfc4122}) }}" data-testid="blog-publish-form">
+                                    <input id="blog-publish-token" type="hidden" name="_token" value="{{ csrf_token('blog_post_publish_' ~ post.id.toRfc4122) }}">
+                                    <input type="hidden" name="expected_version" value="{{ post.version }}">
+                                    <input type="hidden" name="expected_status" value="{{ post.status.value }}">
+                                    <button type="submit" class="aui-btn aui-btn--primary" {% if not can_publish %}disabled{% endif %}>Yayımla</button>
+                                </form>
+                                {% if blocks_self_publish %}
+                                    <p class="aui-text-muted" data-testid="blog-sod-note">Blog yazısını oluşturan veya son düzenleyen yetkili kendi yazısını yayımlayamaz.</p>
+                                {% elseif not has_category %}
+                                    <p class="aui-text-muted">Yayımlamak için önce yazıya bir kategori seçin.</p>
+                                {% endif %}
+                            {% endif %}
+
+                            {% if post.status.canUnpublish %}
+                                <form method="post" action="{{ path('app_admin_blog_unpublish', {id: post.id.toRfc4122}) }}" data-testid="blog-unpublish-form">
+                                    <input id="blog-unpublish-token" type="hidden" name="_token" value="{{ csrf_token('blog_post_unpublish_' ~ post.id.toRfc4122) }}">
+                                    <input type="hidden" name="expected_version" value="{{ post.version }}">
+                                    <input type="hidden" name="expected_status" value="{{ post.status.value }}">
+                                    <button type="submit" class="aui-btn aui-btn--danger">Yayından kaldır</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
+            <aside class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Özet bilgiler', heading_id: 'blog-meta-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv aui-blog-show-meta">
+                            <div class="aui-kv__item">
+                                <dt>Durum</dt>
+                                <dd>{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status.label, variant: status.variant } only %}</dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Kategori</dt>
+                                <dd>{{ post.category ? post.category.name : '—' }}</dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Oluşturuldu</dt>
+                                <dd>{{ created_at_local }}</dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Son güncelleme</dt>
+                                <dd>{{ updated_at_local }}</dd>
+                            </div>
+                            {% if published_at_local %}
+                                <div class="aui-kv__item">
+                                    <dt>Yayın tarihi</dt>
+                                    <dd>{{ published_at_local }}</dd>
+                                </div>
+                            {% endif %}
+                            {% if unpublished_at_local %}
+                                <div class="aui-kv__item">
+                                    <dt>Kaldırılma tarihi</dt>
+                                    <dd>{{ unpublished_at_local }}</dd>
+                                </div>
+                            {% endif %}
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+
+                <div class="aui-blog-show-tech">
+                    {% include 'admin/_ui/tech_details.html.twig' with {
+                        button_role: true,
+                        items: [
+                            { label: 'Kimlik', value: post.id.toRfc4122 },
+                            { label: 'Ziyaretçi URL’si', value: '/blog/' ~ post.slug },
+                            { label: 'Sürüm numarası', value: post.version }
+                        ]
+                    } only %}
+                </div>
+            </aside>
+        </div>
+    </div>
+{% endblock %}

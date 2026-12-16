@@ -1,0 +1,138 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% set status = admin_status(page.status.value) %}
+{% set is_published = page.status.value == 'published' %}
+{% set is_unpublished = page.status.value == 'unpublished' %}
+{% set header_actions = [{ kind: 'secondary', label: 'Önizleme', href: path('app_admin_pages_preview', {id: page.id.toRfc4122}) }] %}
+{% if page.status.canEdit %}
+    {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Sayfayı düzenle', href: path('app_admin_pages_edit', {id: page.id.toRfc4122}) }]) %}
+{% endif %}
+
+{% block title %}{{ page.title }} — Sayfalar — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: page.title,
+        trail: [{ label: 'Sayfalar', href: path('app_admin_pages') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-pages-show">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: page.title,
+            description: 'Sayfa içeriğini ve yayın durumunu buradan yönet.',
+            back_href: path('app_admin_pages'),
+            back_label: 'Listeye dön',
+            status: { code: '', label: status.label, variant: status.variant, testid: 'page-status-badge' },
+            actions: header_actions
+        } only %}
+
+        {% if error_message is defined and error_message is not null %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: error_message } only %}
+        {% endif %}
+
+        <div class="aui-split">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Sayfa içeriği', heading_id: 'page-read-heading' } %}
+                    {% block content %}
+                        <div class="aui-pages-show-summary">
+                            <h3 class="aui-qna-mod-reason__title">Kısa özet</h3>
+                            <p>{{ page.summary }}</p>
+                        </div>
+                        <div class="aui-pages-show-body">
+                            <h3 class="aui-qna-mod-reason__title">Sayfa metni</h3>
+                            <div class="aui-pages-show-body__text">{{ page.body|nl2br }}</div>
+                        </div>
+                        <p class="aui-pages-show-public">
+                            <span>Ziyaretçi adresi: </span>
+                            {% if is_published %}
+                                <a href="{{ path('app_public_page_show', {slug: page.slug}) }}">/sayfalar/{{ page.slug }}</a>
+                            {% else %}
+                                <code>/sayfalar/{{ page.slug }}</code>
+                            {% endif %}
+                        </p>
+                        {% if is_unpublished %}
+                            <p class="aui-text-muted">Bu sayfa yayından kaldırıldı. Ziyaretçilere kapalıdır.</p>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Yayın işlemleri', heading_id: 'page-actions-heading' } %}
+                    {% block content %}
+                        <div class="aui-pages-show-actions">
+                            <a class="aui-btn aui-btn--secondary" href="{{ path('app_admin_pages_preview', {id: page.id.toRfc4122}) }}">Ziyaretçi önizlemesi</a>
+
+                            {% if page.status.canPublish %}
+                                <form method="post" action="{{ path('app_admin_pages_publish', {id: page.id.toRfc4122}) }}" data-testid="page-publish-form">
+                                    <input id="page-publish-token" type="hidden" name="_token" value="{{ csrf_token('site_page_publish_' ~ page.id.toRfc4122) }}">
+                                    <input type="hidden" name="expected_version" value="{{ page.version }}">
+                                    <input type="hidden" name="expected_status" value="{{ page.status.value }}">
+                                    <button type="submit" class="aui-btn aui-btn--primary">Yayımla</button>
+                                </form>
+                            {% endif %}
+
+                            {% if page.status.canUnpublish %}
+                                <form method="post" action="{{ path('app_admin_pages_unpublish', {id: page.id.toRfc4122}) }}" data-testid="page-unpublish-form">
+                                    <input id="page-unpublish-token" type="hidden" name="_token" value="{{ csrf_token('site_page_unpublish_' ~ page.id.toRfc4122) }}">
+                                    <input type="hidden" name="expected_version" value="{{ page.version }}">
+                                    <input type="hidden" name="expected_status" value="{{ page.status.value }}">
+                                    <button type="submit" class="aui-btn aui-btn--danger">Yayından kaldır</button>
+                                </form>
+                                <p class="aui-text-muted" data-testid="page-edit-locked-note">Yayındaki sayfa doğrudan düzenlenemez. İçeriği değiştirmek için önce yayından kaldırın; ziyaretçi metni, yeniden yayımlayana kadar eski hâliyle kalır.</p>
+                            {% endif %}
+                        </div>
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
+            <aside class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Özet bilgiler', heading_id: 'page-meta-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv aui-pages-show-meta">
+                            <div class="aui-kv__item">
+                                <dt>Durum</dt>
+                                <dd>{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status.label, variant: status.variant } only %}</dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Adres</dt>
+                                <dd><code>/sayfalar/{{ page.slug }}</code></dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Oluşturuldu</dt>
+                                <dd>{{ created_at_local }}</dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Son güncelleme</dt>
+                                <dd>{{ updated_at_local }}</dd>
+                            </div>
+                            {% if published_at_local %}
+                                <div class="aui-kv__item">
+                                    <dt>Yayın tarihi</dt>
+                                    <dd>{{ published_at_local }}</dd>
+                                </div>
+                            {% endif %}
+                            {% if unpublished_at_local %}
+                                <div class="aui-kv__item">
+                                    <dt>Kaldırılma tarihi</dt>
+                                    <dd>{{ unpublished_at_local }}</dd>
+                                </div>
+                            {% endif %}
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+
+                {% include 'admin/_ui/tech_details.html.twig' with {
+                    button_role: true,
+                    items: [
+                        { label: 'Kimlik', value: page.id.toRfc4122 },
+                        { label: 'Ziyaretçi URL’si', value: '/sayfalar/' ~ page.slug },
+                        { label: 'Sürüm numarası', value: page.version }
+                    ]
+                } only %}
+            </aside>
+        </div>
+    </div>
+{% endblock %}

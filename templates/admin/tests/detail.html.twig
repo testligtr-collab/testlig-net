@@ -1,207 +1,240 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Test — Testlig{% endblock %}
+{% block title %}Test detayı — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Test detayı',
+        trail: [{ label: 'Testler', href: path('app_admin_tests') }]
+    } only %}
+{% endblock %}
 
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_tests') }}">Testler</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ assessment.code }}</span>
-    </nav>
-    <div class="admin-page-header">
-        <h1 class="panel-greeting">{{ revision.title }}</h1>
-        <a class="btn btn--ghost" href="{{ path('app_admin_test_preview', {id: assessment.id.toRfc4122}) }}">Önizleme</a>
-        {% if can_view_results %}
-            <a class="btn btn--ghost" href="{{ path('app_admin_test_results', {id: assessment.id.toRfc4122}) }}">Sonuçlar</a>
-        {% endif %}
-        {% if can_edit %}
-            <a class="btn btn--primary" href="{{ path('app_admin_test_edit', {id: assessment.id.toRfc4122}) }}">Düzenle</a>
-        {% endif %}
-    </div>
-
-    <section class="workflow-progress" aria-label="İlerleme">
-        <ol class="workflow-steps">
-            {% for step in progress.steps %}
-                <li class="{{ step.done ? 'is-done' : '' }}">{{ step.label }}</li>
-            {% endfor %}
-        </ol>
-        <p><strong>{{ progress.next.label }}</strong> {{ progress.next.hint }}</p>
-    </section>
-
-    <dl class="account-dl">
-        <dt>Kod</dt>
-        <dd>{{ assessment.code }}</dd>
-        <dt>Tür</dt>
-        <dd>{{ type_label }}</dd>
-        <dt>Durum</dt>
-        <dd>{{ status_label }}</dd>
-        <dt>Ders</dt>
-        <dd>{{ subject_name }}</dd>
-        <dt>Sınıf</dt>
-        <dd>{{ grade_label }}</dd>
-        <dt>Soru sayısı</dt>
-        <dd>{{ question_count }}</dd>
-        <dt>Toplam puan</dt>
-        <dd>{{ total_points }}</dd>
-        <dt>Tahmini süre</dt>
-        <dd>{{ duration_label }}</dd>
-    </dl>
-
-    {% if revision.instructions %}
-        <h2>Yönerge</h2>
-        <p>{{ revision.instructions }}</p>
+    {% set test_status = admin_status(assessment.status.value) %}
+    {% set policy_variant = 'warning' %}
+    {% if access_policy and access_policy.accessClass.value == 'free' %}
+        {% set policy_variant = 'success' %}
+    {% elseif access_policy and access_policy.accessClass.value == 'entitlement_required' %}
+        {% set policy_variant = 'info' %}
     {% endif %}
+    {% set header_actions = [{ kind: 'secondary', label: 'Önizleme', href: path('app_admin_test_preview', {id: assessment.id.toRfc4122}) }] %}
+    {% if can_view_results %}
+        {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Sonuçlar', href: path('app_admin_test_results', {id: assessment.id.toRfc4122}) }]) %}
+    {% endif %}
+    {% if can_edit %}
+        {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Düzenle', href: path('app_admin_test_edit', {id: assessment.id.toRfc4122}) }]) %}
+    {% endif %}
+    {% set tech_items = [
+        { label: 'Teknik kod', value: assessment.code },
+        { label: 'Sürüm', value: revision.revisionNumber }
+    ] %}
+    {% for row in rows %}
+        {% set tech_items = tech_items|merge([{ label: row.position ~ '. soru', value: row.code }]) %}
+    {% endfor %}
+    {% set flow_forms = {
+        submit: { route: 'app_admin_test_submit', button: 'İncelemeye gönder', kind: 'primary' },
+        return: { route: 'app_admin_test_return', button: 'Taslağa döndür', kind: 'primary' },
+        publish: { route: 'app_admin_test_publish', button: 'Yayınla', kind: 'primary' },
+        archive: { route: 'app_admin_test_archive', button: 'Arşivle', kind: 'danger' }
+    } %}
+    {% set flow = flow_forms[progress.next.kind]|default(null) %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: revision.title,
+            description: 'Testin içeriğini, yayın durumunu ve öğrenci erişimini buradan yönet.',
+            back_href: path('app_admin_tests'),
+            back_label: 'Listeye dön',
+            status: { code: assessment.status.value, testid: 'test-detail-status' },
+            actions: header_actions
+        } only %}
 
-    <h2>Sorular</h2>
-    <ol>
-        {% for row in rows %}
-            <li>{{ row.code }} — {{ row.stem }} ({{ row.points }} puan)</li>
-        {% endfor %}
-    </ol>
+        <section class="aui-card aui-statusline" aria-label="Test özeti">
+            <dl class="aui-kv aui-kv--tight aui-statusline__list">
+                <div class="aui-kv__item"><dt>Test türü</dt><dd>{{ type_label }}</dd></div>
+                <div class="aui-kv__item"><dt>Ders</dt><dd>{{ subject_name }}</dd></div>
+                <div class="aui-kv__item"><dt>Sınıf</dt><dd>{{ grade_label }}</dd></div>
+                <div class="aui-kv__item"><dt>Soru sayısı</dt><dd data-testid="test-detail-count">{{ question_count }}</dd></div>
+                <div class="aui-kv__item"><dt>Toplam puan</dt><dd data-testid="test-detail-points">{{ total_points }}</dd></div>
+                <div class="aui-kv__item"><dt>Süre</dt><dd data-testid="test-detail-duration">{{ duration_label }}</dd></div>
+            </dl>
+        </section>
 
-    <section class="admin-section" aria-labelledby="access-policy-heading">
-        <h2 id="access-policy-heading">Erişim politikası</h2>
-        <p><strong>Mevcut durum:</strong> {{ access_policy_label }}</p>
-        <p class="muted">Bu politika platform öğrenci keşfi ve yeni deneme başlangıcına uygulanır. Öğrencinin kendi devam eden veya tamamlanmış denemesi politika değişikliğinden kesilmez. Kurum atamaları bu politikadan bağımsızdır.</p>
-        {% if can_set_access_policy %}
-            <p class="muted">Ücretsiz seçimi açık onay gerektirir.</p>
-            <form method="post" action="{{ path('app_admin_test_policy', {id: assessment.id.toRfc4122}) }}" class="stack-sm">
-                <input type="hidden" name="_token" value="{{ csrf_token('assessment_access_policy_' ~ assessment.id.toRfc4122) }}">
-                <label>Politika
-                    <select name="access_class" id="access_class">
-                        <option value="entitlement_required" {% if access_policy and access_policy.accessClass.value == 'entitlement_required' %}selected{% endif %}>Lisans gerekli</option>
-                        <option value="free" {% if access_policy and access_policy.accessClass.value == 'free' %}selected{% endif %}>Ücretsiz</option>
-                    </select>
-                </label>
-                <label>
-                    <input type="checkbox" name="confirm_free" value="1">
-                    Bu test ücretsiz erişime açılacak
-                </label>
-                <button type="submit" class="btn btn--primary">Politikayı kaydet</button>
-            </form>
-        {% endif %}
-    </section>
+        <div class="aui-split aui-split--content">
+            <div class="aui-split__main">
+                <section class="aui-card aui-form-section" aria-labelledby="test-content-heading">
+                    <div class="aui-form-section__head">
+                        <h2 class="aui-card__title" id="test-content-heading">Test içeriği</h2>
+                    </div>
+                    <div class="aui-form-section__body">
+                        <h3 class="aui-subtitle">Yönerge</h3>
+                        {% if revision.instructions %}
+                            <p class="aui-prose-text">{{ revision.instructions }}</p>
+                        {% else %}
+                            <p class="aui-help">Yönerge yok.</p>
+                        {% endif %}
+                        <h3 class="aui-subtitle">Sorular</h3>
+                        {% if rows is empty %}
+                            <p class="aui-help">Bu sürümde soru yok.</p>
+                        {% else %}
+                            <ol class="aui-test-questions">
+                                {% for row in rows %}
+                                    <li class="aui-test-questions__item">
+                                        <span class="aui-test-questions__index">{{ row.position }}</span>
+                                        <p class="aui-test-questions__stem">{{ row.stem ?: 'Soru özeti yok.' }}</p>
+                                        <span class="aui-chip aui-chip--neutral">{{ row.points }} puan</span>
+                                    </li>
+                                {% endfor %}
+                            </ol>
+                        {% endif %}
+                    </div>
+                </section>
 
-    <section class="admin-section" aria-labelledby="placements-heading">
-        <h2 id="placements-heading">Katalog yerleşimleri</h2>
-        <p class="muted">Yerleşim yalnızca navigasyondur; öğrenci test gövdesi burada gösterilmez.</p>
-        {% if placements is empty %}
-            <p class="muted">Henüz yerleşim yok.</p>
-        {% else %}
-            <div class="admin-table-wrap">
-                <table class="admin-table">
-                    <thead><tr><th>Konu</th><th>Başlık</th><th>Slug</th><th>Sıra</th><th>Durum</th><th></th></tr></thead>
-                    <tbody>
-                        {% for p in placements %}
-                            <tr>
-                                <td>
-                                    {% if is_granted('ADMIN_CATALOG_VIEW') %}
-                                        <a href="{{ path('app_admin_catalog_topic', {id: p.catalogTopic.id.toRfc4122}) }}">{{ p.catalogTopic.unit.subject.name }} / {{ p.catalogTopic.unit.name }} / {{ p.catalogTopic.name }}</a>
-                                    {% else %}
-                                        {{ p.catalogTopic.unit.subject.name }} / {{ p.catalogTopic.unit.name }} / {{ p.catalogTopic.name }}
-                                    {% endif %}
-                                </td>
-                                <td>{{ p.displayTitle }}</td>
-                                <td><code>{{ p.slug }}</code></td>
-                                <td>{{ p.position }}</td>
-                                <td>{{ p.visibilityStatus.value|workflow_label('status') }}</td>
-                                <td>
-                                    {% if is_granted('CATALOG_TOPIC_ASSESSMENT_PUBLISH', p) and p.visibilityStatus.value == 'draft' %}
-                                        <form method="post" action="{{ path('app_admin_test_placement_publish', {placementId: p.id.toRfc4122}) }}" class="stack-sm u-inline-block" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Yerleşimi yayımlamak istediğinize emin misiniz?">
-                                            <input type="hidden" name="_token" value="{{ csrf_token('test_placement_publish_' ~ p.id.toRfc4122) }}">
-                                            <input type="hidden" name="note" value="{{ reason_placement_publish }}">
-                                            <label>
-                                                <input type="checkbox" name="confirm_publish" value="1" required>
-                                                Onaylıyorum
-                                            </label>
-                                            <button type="submit" class="btn btn--primary">Yerleşimi yayımla</button>
-                                        </form>
-                                    {% endif %}
-                                    {% if is_granted('CATALOG_TOPIC_ASSESSMENT_ARCHIVE', p) and p.visibilityStatus.value != 'archived' %}
-                                        <form method="post" action="{{ path('app_admin_test_placement_archive', {placementId: p.id.toRfc4122}) }}" class="u-inline" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Arşivleme geri alınamaz. Devam?">
-                                            <input type="hidden" name="_token" value="{{ csrf_token('test_placement_archive_' ~ p.id.toRfc4122) }}">
-                                            <input type="hidden" name="note" value="{{ reason_placement_archive }}">
-                                            <button type="submit" class="btn btn--ghost">Arşivle</button>
-                                        </form>
-                                    {% endif %}
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                {% include 'admin/_ui/tech_details.html.twig' with { items: tech_items, button_role: true } only %}
             </div>
-        {% endif %}
 
-        {% if can_create_placement %}
-            <h3 id="placement-form">Yerleşim ekle</h3>
-            {% if bindable_topics is empty %}
-                <p class="muted">Eşlenmiş katalog konusu yok. Önce müfredatta canonical eşleme yapın ve test ders/sınıfı ile uyuşan konuları yayımlayın.</p>
-            {% else %}
-                <form method="post" action="{{ path('app_admin_test_placement_create', {id: assessment.id.toRfc4122}) }}" class="stack-sm" id="placement-create-form" data-controller="placement-defaults">
-                    <input type="hidden" name="_token" value="{{ csrf_token('test_placement_' ~ assessment.id.toRfc4122) }}">
-                    <input type="hidden" name="note" value="{{ reason_placement_create }}">
-                    <label>Katalog konusu
-                        <select name="catalog_topic_id" id="placement-topic" required>
-                            <option value="">Seçin</option>
-                            {% for t in bindable_topics %}
-                                <option value="{{ t.id.toRfc4122 }}" data-next-position="{{ suggested_positions[t.id.toRfc4122]|default(0) }}">{{ t.unit.subject.name }} / {{ t.unit.name }} / {{ t.name }}</option>
-                            {% endfor %}
-                        </select>
-                    </label>
-                    <label>Görünen başlık
-                        <input type="text" name="display_title" required minlength="2" maxlength="200" value="{{ revision.title }}">
-                    </label>
-                    <p class="muted">Kısa adres başlıktan otomatik üretilir.</p>
-                    <label>Özet
-                        <textarea name="summary" maxlength="3000" rows="3" class="revision-text"></textarea>
-                    </label>
-                    <label>Sıra
-                        <input type="number" name="position" id="placement-position" required value="0" min="0" step="1">
-                    </label>
-                    <label>İşlem notu (opsiyonel)
-                        <textarea name="operator_note" maxlength="500" rows="2"></textarea>
-                    </label>
-                    <button type="submit" class="btn btn--primary">Taslak yerleşim oluştur</button>
-                </form>
-            {% endif %}
-        {% endif %}
-    </section>
+            <aside class="aui-split__side" aria-label="Yayın, erişim ve katalog">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın durumu', heading_id: 'test-publish-heading' } %}
+                    {% block content %}
+                        <p>{% include 'admin/_ui/status_chip.html.twig' with { code: assessment.status.value } only %}</p>
+                        {% if assessment.status.value == 'published' %}
+                            <p class="aui-card-hint">Yayımlanmış sürüm korunur.</p>
+                        {% endif %}
+                        <p class="aui-card-hint"><strong>{{ progress.next.label }}</strong></p>
+                        {% if progress.next.hint %}
+                            <p class="aui-card-hint">{{ progress.next.hint }}</p>
+                        {% endif %}
+                        {% if flow %}
+                            <details class="aui-fold">
+                                <summary role="button">İşlemler</summary>
+                                <div class="aui-fold__body">
+                                    <form method="post" action="{{ path(flow.route, {id: assessment.id.toRfc4122}) }}" class="aui-stack aui-fold__form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('test_editor') }}">
+                                        <input type="hidden" name="expected_revision" value="{{ revision.revisionNumber }}">
+                                        {% include 'admin/_ui/field.html.twig' with { kind: 'textarea', id: 'test-flow-note', name: 'operator_note', label: 'İşlem notu', rows: 2, attrs: { maxlength: 500 } } only %}
+                                        {% if progress.next.kind == 'archive' %}
+                                            <p class="aui-help">Bu işlem geri alınamaz.</p>
+                                        {% endif %}
+                                        {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: flow.kind, type: 'submit', label: flow.button }] } only %}
+                                    </form>
+                                </div>
+                            </details>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
 
-    {% if progress.next.kind == 'submit' %}
-        <form method="post" action="{{ path('app_admin_test_submit', {id: assessment.id.toRfc4122}) }}" class="stack-sm">
-            <input type="hidden" name="_token" value="{{ csrf_token('test_editor') }}">
-            <input type="hidden" name="expected_revision" value="{{ revision.revisionNumber }}">
-            <label>İşlem notu
-                <textarea name="operator_note" maxlength="500" rows="2"></textarea>
-            </label>
-            <button class="btn btn--primary" type="submit">İncelemeye gönder</button>
-        </form>
-    {% elseif progress.next.kind == 'return' %}
-        <form method="post" action="{{ path('app_admin_test_return', {id: assessment.id.toRfc4122}) }}" class="stack-sm">
-            <input type="hidden" name="_token" value="{{ csrf_token('test_editor') }}">
-            <input type="hidden" name="expected_revision" value="{{ revision.revisionNumber }}">
-            <label>İşlem notu
-                <textarea name="operator_note" maxlength="500" rows="2"></textarea>
-            </label>
-            <button class="btn btn--primary" type="submit">Taslağa döndür</button>
-        </form>
-    {% elseif progress.next.kind == 'publish' %}
-        <form method="post" action="{{ path('app_admin_test_publish', {id: assessment.id.toRfc4122}) }}" class="stack-sm">
-            <input type="hidden" name="_token" value="{{ csrf_token('test_editor') }}">
-            <input type="hidden" name="expected_revision" value="{{ revision.revisionNumber }}">
-            <label>İşlem notu
-                <textarea name="operator_note" maxlength="500" rows="2"></textarea>
-            </label>
-            <button class="btn btn--primary" type="submit">Yayınla</button>
-        </form>
-    {% elseif progress.next.kind == 'archive' %}
-        <form method="post" action="{{ path('app_admin_test_archive', {id: assessment.id.toRfc4122}) }}" class="stack-sm">
-            <input type="hidden" name="_token" value="{{ csrf_token('test_editor') }}">
-            <input type="hidden" name="expected_revision" value="{{ revision.revisionNumber }}">
-            <label>İşlem notu
-                <textarea name="operator_note" maxlength="500" rows="2"></textarea>
-            </label>
-            <button class="btn btn--primary" type="submit">Arşivle</button>
-        </form>
-    {% endif %}
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Öğrenci erişimi', heading_id: 'access-policy-heading' } %}
+                    {% block content %}
+                        <p>{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: access_policy_label, variant: policy_variant, testid: 'test-detail-policy' } only %}</p>
+                        <p class="aui-card-hint">Yayın ve erişim ayrı yönetilir.</p>
+                        <p class="aui-help">Bu politika platform öğrenci keşfi ve yeni deneme başlangıcına uygulanır. Öğrencinin kendi devam eden veya tamamlanmış denemesi politika değişikliğinden kesilmez. Kurum atamaları bu politikadan bağımsızdır.</p>
+                        {% if can_set_access_policy %}
+                            <details class="aui-fold">
+                                <summary role="button">Erişimi yönet</summary>
+                                <div class="aui-fold__body">
+                                    <form method="post" action="{{ path('app_admin_test_policy', {id: assessment.id.toRfc4122}) }}" class="aui-stack aui-fold__form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('assessment_access_policy_' ~ assessment.id.toRfc4122) }}">
+                                        <p class="aui-help">Ücretsiz seçimi açık onay gerektirir.</p>
+                                        {% include 'admin/_ui/field.html.twig' with {
+                                            kind: 'select', id: 'access_class', name: 'access_class', label: 'Politika',
+                                            value: access_policy ? access_policy.accessClass.value : '',
+                                            options: [{ value: 'entitlement_required', label: 'Lisans gerekli' }, { value: 'free', label: 'Ücretsiz' }]
+                                        } only %}
+                                        <label class="aui-choice">
+                                            <input class="aui-choice__input" type="checkbox" name="confirm_free" value="1">
+                                            <span class="aui-choice__body"><span class="aui-choice__title">Bu test ücretsiz erişime açılacak</span></span>
+                                        </label>
+                                        {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Politikayı kaydet' }] } only %}
+                                    </form>
+                                </div>
+                            </details>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Katalog yerleşimleri', heading_id: 'placements-heading' } %}
+                    {% block content %}
+                        <p class="aui-help">Katalog yayını ayrı işlemdir. Yerleşim yalnızca navigasyondur; öğrenci test gövdesi burada gösterilmez.</p>
+                        {% if placements is empty %}
+                            <p class="aui-card-hint">Henüz yerleşim yok.</p>
+                        {% else %}
+                            <ul class="aui-placements">
+                                {% for p in placements %}
+                                    {% set placement_variant = p.visibilityStatus.value == 'published' ? 'success' : (p.visibilityStatus.value == 'in_review' ? 'warning' : 'neutral') %}
+                                    <li class="aui-placements__item">
+                                        <div class="aui-placements__text">
+                                            <p class="aui-placements__path">
+                                                {% if is_granted('ADMIN_CATALOG_VIEW') %}
+                                                    <a href="{{ path('app_admin_catalog_topic', {id: p.catalogTopic.id.toRfc4122}) }}">{{ p.catalogTopic.unit.subject.name }} / {{ p.catalogTopic.unit.name }} / {{ p.catalogTopic.name }}</a>
+                                                {% else %}
+                                                    {{ p.catalogTopic.unit.subject.name }} / {{ p.catalogTopic.unit.name }} / {{ p.catalogTopic.name }}
+                                                {% endif %}
+                                            </p>
+                                            <p class="aui-card-hint">{{ p.displayTitle }}</p>
+                                            <p class="aui-help"><code>{{ p.slug }}</code> · Sıra {{ p.position }}</p>
+                                        </div>
+                                        {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: p.visibilityStatus.value|workflow_label('status'), variant: placement_variant, testid: 'test-detail-placement-status' } only %}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        {% if can_create_placement or placements is not empty %}
+                            <details class="aui-fold">
+                                <summary role="button">Yerleşim işlemleri</summary>
+                                <div class="aui-fold__body">
+                                    {% for p in placements %}
+                                        {% if is_granted('CATALOG_TOPIC_ASSESSMENT_PUBLISH', p) and p.visibilityStatus.value == 'draft' %}
+                                            <form method="post" action="{{ path('app_admin_test_placement_publish', {placementId: p.id.toRfc4122}) }}" class="aui-stack aui-fold__form" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Yerleşimi yayımlamak istediğinize emin misiniz?">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('test_placement_publish_' ~ p.id.toRfc4122) }}">
+                                                <input type="hidden" name="note" value="{{ reason_placement_publish }}">
+                                                <p class="aui-card-hint aui-card-hint--strong">{{ p.displayTitle }}</p>
+                                                <label class="aui-choice">
+                                                    <input class="aui-choice__input" type="checkbox" name="confirm_publish" value="1" required>
+                                                    <span class="aui-choice__body"><span class="aui-choice__title">Onaylıyorum</span></span>
+                                                </label>
+                                                {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Yerleşimi yayımla' }] } only %}
+                                            </form>
+                                        {% endif %}
+                                        {% if is_granted('CATALOG_TOPIC_ASSESSMENT_ARCHIVE', p) and p.visibilityStatus.value != 'archived' %}
+                                            <form method="post" action="{{ path('app_admin_test_placement_archive', {placementId: p.id.toRfc4122}) }}" class="aui-stack aui-fold__form" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Arşivleme geri alınamaz. Devam?">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('test_placement_archive_' ~ p.id.toRfc4122) }}">
+                                                <input type="hidden" name="note" value="{{ reason_placement_archive }}">
+                                                <p class="aui-card-hint aui-card-hint--strong">{{ p.displayTitle }}</p>
+                                                {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'secondary', type: 'submit', label: 'Arşivle' }] } only %}
+                                            </form>
+                                        {% endif %}
+                                    {% endfor %}
+                                    {% if can_create_placement %}
+                                        <h3 class="aui-fold__title" id="placement-form">Yerleşim ekle</h3>
+                                        {% if bindable_topics is empty %}
+                                            <p class="aui-help">Eşlenmiş katalog konusu yok. Önce müfredatta eşleme yapın ve test ders/sınıfı ile uyuşan konuları yayımlayın.</p>
+                                        {% else %}
+                                            <form method="post" action="{{ path('app_admin_test_placement_create', {id: assessment.id.toRfc4122}) }}" class="aui-stack aui-fold__form" id="placement-create-form" data-controller="placement-defaults">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('test_placement_' ~ assessment.id.toRfc4122) }}">
+                                                <input type="hidden" name="note" value="{{ reason_placement_create }}">
+                                                <div class="aui-field">
+                                                    <label class="aui-label" for="placement-topic">Katalog konusu</label>
+                                                    <select class="aui-control" name="catalog_topic_id" id="placement-topic" required>
+                                                        <option value="">Seçin</option>
+                                                        {% for t in bindable_topics %}
+                                                            <option value="{{ t.id.toRfc4122 }}" data-next-position="{{ suggested_positions[t.id.toRfc4122]|default(0) }}">{{ t.unit.subject.name }} / {{ t.unit.name }} / {{ t.name }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                </div>
+                                                {% include 'admin/_ui/field.html.twig' with { kind: 'text', id: 'placement-title', name: 'display_title', label: 'Görünen başlık', value: revision.title, help: 'Kısa adres başlıktan otomatik üretilir.', attrs: { required: 'required', minlength: 2, maxlength: 200 } } only %}
+                                                {% include 'admin/_ui/field.html.twig' with { kind: 'textarea', id: 'placement-summary', name: 'summary', label: 'Özet', rows: 3, attrs: { maxlength: 3000 } } only %}
+                                                {% include 'admin/_ui/field.html.twig' with { kind: 'number', id: 'placement-position', name: 'position', label: 'Sıra', value: 0, attrs: { required: 'required', min: 0, step: 1 } } only %}
+                                                {% include 'admin/_ui/field.html.twig' with { kind: 'textarea', id: 'placement-note', name: 'operator_note', label: 'İşlem notu (opsiyonel)', rows: 2, attrs: { maxlength: 500 } } only %}
+                                                {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Taslak yerleşim oluştur' }] } only %}
+                                            </form>
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+                            </details>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+            </aside>
+        </div>
+    </div>
 {% endblock %}

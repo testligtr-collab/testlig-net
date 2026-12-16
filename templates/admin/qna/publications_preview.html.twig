@@ -1,0 +1,32 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Yönetim önizlemesi — {{ detail.publicTitle }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Önizleme',
+        trail: [
+            { label: 'Soru-cevap', href: path('app_admin_qna') },
+            { label: 'Vitrin yayınları', href: path('app_admin_qna_publications') },
+            { label: 'Yayın kaydı', href: path('app_admin_qna_publications_show', {id: detail.id}) }
+        ]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-qna-preview">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yönetim önizlemesi',
+            description: 'Aşağıdaki alan ziyaretçinin vitrinde göreceği editoryal başlık, soru ve yanıt metnini birebir gösterir.',
+            back_href: path('app_admin_qna_publications_show', {id: detail.id}),
+            back_label: 'Düzenlemeye dön',
+            status: { code: '', label: detail.statusLabel, variant: detail.statusVariant, testid: 'preview-status-badge' }
+        } only %}
+
+        <section class="aui-preview aui-qna-preview-surface" aria-label="Ziyaretçi görünümü önizlemesi">
+            {% include 'public_qna/_detail_article.html.twig' with { item: item, preview_mode: true } only %}
+        </section>
+    </div>
+{% endblock %}

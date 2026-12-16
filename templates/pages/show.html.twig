@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ meta_title }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
+{% block head_extra %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:title" content="{{ page.title }} — Testlig">
+    <meta property="og:description" content="{{ page.summary }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+{% endblock %}
+{% block body_class %}public-catalog{% endblock %}
+{% block flashes %}{% endblock %}
+{% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
+{% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
+
+{% block body %}
+    <div class="catalog-wrap public-page-wrap">
+        <nav class="public-page-breadcrumb" aria-label="Konum">
+            <a href="{{ path('app_home') }}">Ana Sayfa</a>
+            <span aria-hidden="true">/</span>
+            <span class="public-page-crumb">{{ page.title }}</span>
+        </nav>
+
+        {% include 'pages/_article.html.twig' with {
+            page: page,
+            published_at_label: published_at_label
+        } only %}
+
+        {% include 'public_catalog/_cta.html.twig' %}
+    </div>
+{% endblock %}

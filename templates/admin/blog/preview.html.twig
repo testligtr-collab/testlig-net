@@ -1,0 +1,37 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% set status = admin_status(post.status.value) %}
+
+{% block title %}Yönetim önizlemesi — {{ post.title }} — Blog — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Önizleme',
+        trail: [
+            { label: 'Blog', href: path('app_admin_blog') },
+            { label: post.title, href: path('app_admin_blog_show', {id: post.id.toRfc4122}) }
+        ]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-blog-preview">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yönetim önizlemesi',
+            description: 'Aşağıdaki alan ziyaretçinin /blog/' ~ post.slug ~ ' adresinde göreceği çıktıyı birebir gösterir.',
+            back_href: path('app_admin_blog_show', {id: post.id.toRfc4122}),
+            back_label: 'Yazıya dön',
+            status: { code: '', label: status.label, variant: status.variant, testid: 'blog-preview-status-badge' }
+        } only %}
+
+        <section class="aui-preview aui-blog-preview-surface" aria-label="Ziyaretçi görünümü önizlemesi">
+            {% include 'blog/_article.html.twig' with {
+                post: post,
+                published_at_label: published_at_label,
+                preview_mode: true
+            } only %}
+        </section>
+    </div>
+{% endblock %}

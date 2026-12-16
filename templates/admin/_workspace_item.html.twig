@@ -1,0 +1,9 @@
+<li>
+    <a href="{{ item.href }}">{{ item.title }}</a>
+    <span>{{ item.kind }}</span>
+    <span class="ws-badge">{{ item.status }}</span>
+    {% if item.waitingLong %}
+        <span class="ws-badge ws-badge--late" data-waiting-long>48 saatten uzun bekliyor</span>
+    {% endif %}
+    <time>{{ item.updatedAt }}</time>
+</li>

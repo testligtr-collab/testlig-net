@@ -1,0 +1,110 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Soru-cevap — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Soru-cevap'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set header_actions = [] %}
+    {% if can_moderate_qna|default(false) %}
+        {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Moderasyon', href: path('app_admin_qna_moderation') }]) %}
+    {% endif %}
+    {% if can_manage_qna_publications|default(false) %}
+        {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Vitrin yayınları', href: path('app_admin_qna_publications') }]) %}
+    {% endif %}
+    {% if can_manage_expert_assignments|default(false) %}
+        {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Uzman ders atamaları', href: path('app_admin_qna_expert_assignments') }]) %}
+    {% endif %}
+    <div class="aui-page aui-qna">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Soru-cevap',
+            description: 'Platform sorularının durum ve konu özetini buradan izle; öğrenci kimliği, soru metni ve uzman yanıtı bu listede açılmaz.',
+            actions: header_actions
+        } only %}
+
+        <div data-testid="admin-qna-metrics">
+            {% include 'admin/_ui/stat_row.html.twig' with {
+                aria_label: 'Durum özeti',
+                items: [
+                    { label: 'Toplam soru', value: overview.total, tone: 'info', attrs: { 'data-metric': 'total' } },
+                    { label: 'Yanıt bekliyor', value: overview.pendingCount, tone: 'warning', attrs: { 'data-metric': 'pending' } },
+                    { label: 'Yanıtlandı', value: overview.answeredCount, tone: 'success', attrs: { 'data-metric': 'answered' } }
+                ]
+            } only %}
+        </div>
+
+        {% include 'admin/_ui/tabs.html.twig' with {
+            aria_label: 'Durum filtresi',
+            items: [
+                { id: 'all', label: 'Tümü (' ~ overview.total ~ ')', href: path('app_admin_qna'), current: active_filter == '' },
+                { id: 'pending', label: 'Yanıt bekliyor (' ~ overview.pendingCount ~ ')', href: path('app_admin_qna', {durum: 'bekleyen'}), current: active_filter == 'bekleyen' },
+                { id: 'answered', label: 'Yanıtlandı (' ~ overview.answeredCount ~ ')', href: path('app_admin_qna', {durum: 'yanitlanan'}), current: active_filter == 'yanitlanan' }
+            ]
+        } only %}
+
+        {% if overview.rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Gösterilecek soru-cevap kaydı yok',
+                body: 'Öğrenciler erişebildikleri platform konularından soru gönderdiğinde durum ve konu bağlamı burada özetlenir.',
+                count_label: '0 kayıt'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Kayıt özeti',
+                heading_id: 'qna-list-heading',
+                count_label: overview.rows|length ~ ' kayıt',
+                table_class: ' aui-qna-table aui-qna__table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Kapsam</th>
+                            <th scope="col">Konu bağlamı</th>
+                            <th scope="col">Oluşturuldu</th>
+                            <th scope="col">Yanıtlandı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in overview.rows %}
+                            <tr>
+                                <td data-label="Durum">
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: '',
+                                        label: row.statusLabel,
+                                        variant: row.statusKey == 'answered' ? 'success' : 'warning'
+                                    } only %}
+                                </td>
+                                <td data-label="Kapsam">{{ row.scopeLabel }}</td>
+                                <td data-label="Konu bağlamı">{{ row.contextLabel }}</td>
+                                <td data-label="Oluşturuldu" class="aui-nowrap">{{ row.createdAtLocal }}</td>
+                                <td data-label="Yanıtlandı" class="aui-nowrap">{{ row.answeredAtLocal ?? '—' }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if overview.lastPage > 1 %}
+                        <nav class="aui-pagination" aria-label="Soru-cevap sayfaları">
+                            <p class="aui-pagination__meta">Sayfa {{ overview.page }} / {{ overview.lastPage }}</p>
+                            <div class="aui-pagination__links">
+                                {% if overview.page > 1 %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna', {page: overview.page - 1, durum: active_filter != '' ? active_filter : null}) }}">Önceki</a>
+                                {% endif %}
+                                {% if overview.page < overview.lastPage %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna', {page: overview.page + 1, durum: active_filter != '' ? active_filter : null}) }}">Sonraki</a>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
+{% endblock %}

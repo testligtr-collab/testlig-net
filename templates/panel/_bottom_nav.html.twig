@@ -1,0 +1,66 @@
+{# @var pnl array from panel_nav(); four primary tabs plus the drawer toggle keep the bar at five targets. #}
+<div class="pnl-bottom">
+    <nav class="pnl-bottom-nav" aria-label="Alt gezinme">
+        <ul role="list">
+            {% for item in pnl.primary|slice(0, 4) %}
+                <li>
+                    <a class="pnl-bottom-nav__link" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>
+                        {% include 'components/admin_icon.html.twig' with {icon: item.icon} only %}
+                        <span class="pnl-bottom-nav__label">{{ item.label }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+            <li>
+                <button
+                    type="button"
+                    class="nav-toggle pnl-bottom-nav__more"
+                    data-mobile-nav-target="button"
+                    data-action="mobile-nav#toggle"
+                    aria-expanded="false"
+                    aria-controls="{{ pnl.drawer_id }}"
+                >
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" d="M4 7h16v2H4V7zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/>
+                    </svg>
+                    <span class="pnl-bottom-nav__label">Daha fazla</span>
+                    <span class="sr-only">: Menüyü aç veya kapat</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <div
+        id="{{ pnl.drawer_id }}"
+        class="pnl-drawer"
+        data-mobile-nav-target="drawer"
+        data-action="click->mobile-nav#closeOnNavigate"
+        hidden
+    >
+        <nav aria-label="{{ pnl.mobile_label }}">
+            <ul class="pnl-drawer__list" role="list">
+                {% for item in pnl.items %}
+                    <li>
+                        <a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>
+                            {% include 'components/admin_icon.html.twig' with {icon: item.icon} only %}
+                            <span>{{ item.label }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+                {% if pnl.notifications %}
+                    <li>
+                        <a href="{{ pnl.notifications_href }}"{% if pnl.notifications_current %} aria-current="page"{% endif %}>
+                            {% include 'components/admin_icon.html.twig' with {icon: 'default'} only %}
+                            <span>Bildirimler{% if notification_count > 0 %} ({{ notification_count }}){% endif %}</span>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        <div class="pnl-drawer__actions">
+            <form method="post" action="{{ path('app_logout') }}" class="logout-form">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                <button type="submit" class="btn btn--ghost btn--block">Çıkış</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,114 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Bildirimler — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Bildirimler' } only %}
+{% endblock %}
+
+{% block panel_content %}
+{% set type_options = [] %}
+{% set type_stats = [] %}
+{% for type in types %}
+    {% set type_options = type_options|merge([{ value: type.value, label: type.label() }]) %}
+    {% set type_stats = type_stats|merge([{ label: type.label(), value: attribute(counts.by_type, type.value).total, tone: 'neutral' }]) %}
+{% endfor %}
+{% set content_filters = {
+    type: filters.type|default(''),
+    durum: filters.durum|default(''),
+    from: filters.from|default(''),
+    to: filters.to|default('')
+} %}
+{% set filtering = admin_filters_active(content_filters) %}
+{% set stat_items = [
+    { label: 'Toplam', value: counts.total, tone: 'info', testid: 'admin-notification-total' },
+    { label: 'Okunmamış', value: counts.unread, tone: 'warning', testid: 'admin-notification-unread' },
+    { label: 'Okundu', value: counts.read, tone: 'success', testid: 'admin-notification-read' }
+]|merge(type_stats) %}
+<div class="aui-page" data-testid="admin-notifications-overview">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: 'Bildirimler',
+        description: 'Uygulama içi bildirimlerin tür ve okundu durumunu buradan izlersin.'
+    } only %}
+
+    {% include 'admin/_ui/stat_row.html.twig' with {
+        aria_label: 'Bildirim özeti',
+        items: stat_items
+    } only %}
+
+    {% include 'admin/_ui/filter_bar.html.twig' with {
+        action: path('app_admin_notifications_overview'),
+        aria_label: 'Bildirimleri filtrele',
+        active: filtering,
+        clear_href: path('app_admin_notifications_overview'),
+        fields: [
+            { kind: 'select', id: 'notification-filter-type', name: 'type', label: 'Tür', value: filters.type, blank_label: 'Tümü', options: type_options },
+            { kind: 'select', id: 'notification-filter-durum', name: 'durum', label: 'Durum', value: filters.durum, blank_label: 'Tümü', options: [
+                { value: 'okunmamis', label: 'Okunmamış' },
+                { value: 'okundu', label: 'Okundu' }
+            ] },
+            { kind: 'date', id: 'notification-filter-from', name: 'from', label: 'Başlangıç', value: filters.from },
+            { kind: 'date', id: 'notification-filter-to', name: 'to', label: 'Bitiş', value: filters.to }
+        ]
+    } only %}
+
+    {% if rows is empty %}
+        {% include 'admin/_ui/empty_state.html.twig' with {
+            title: 'Gösterilecek bildirim yok.',
+            body: 'Seçilen filtrelerle eşleşen bildirim bulunamadı.'
+        } only %}
+    {% else %}
+        {% embed 'admin/_ui/table_card.html.twig' with {
+            title: 'Son bildirimler',
+            heading_id: 'notification-list-heading',
+            count_label: total ~ ' bildirim'
+        } %}
+            {% block table %}
+                <thead>
+                    <tr>
+                        <th scope="col">Tür</th>
+                        <th scope="col">Oluşturulma</th>
+                        <th scope="col">Okundu</th>
+                        <th scope="col">Kaynak</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for notification in rows %}
+                        <tr data-testid="admin-notification-row">
+                            <td>{{ notification.type.label() }}</td>
+                            <td><time datetime="{{ notification.createdAt|date('c') }}">{{ notification.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</time></td>
+                            <td>{{ notification.read ? 'Evet' : 'Hayır' }}</td>
+                            <td>{{ notification.sourceType }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% endblock %}
+            {% block footer %}
+                {% if last_page > 1 %}
+                    {% set query = {
+                        type: filters.type ?: null,
+                        durum: filters.durum ?: null,
+                        from: filters.from ?: null,
+                        to: filters.to ?: null
+                    } %}
+                    <nav class="aui-pagination" aria-label="Bildirim listesi sayfaları">
+                        <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                        <div class="aui-pagination__links">
+                            {% if page > 1 %}
+                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_notifications_overview', query|merge({page: page - 1})) }}">Önceki</a>
+                            {% else %}
+                                <span class="aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Önceki</span>
+                            {% endif %}
+                            {% if page < last_page %}
+                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_notifications_overview', query|merge({page: page + 1})) }}">Sonraki</a>
+                            {% else %}
+                                <span class="aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Sonraki</span>
+                            {% endif %}
+                        </div>
+                    </nav>
+                {% endif %}
+            {% endblock %}
+        {% endembed %}
+    {% endif %}
+</div>
+{% endblock %}

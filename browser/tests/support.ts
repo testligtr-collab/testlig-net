@@ -9,6 +9,21 @@ export const VIEWPORTS = [
   { name: '1280', width: 1280, height: 900 },
 ] as const;
 
+/**
+ * Fake / broken home-page copy. Unicode-aware so Turkish words like "alınan"
+ * are not treated as the token "NaN" (JS \\b is ASCII-only).
+ * NaN / undefined / null are case-sensitive; phrase matches use /iu separately.
+ */
+const HOME_PLACEHOLDER_TOKEN = /(?<![\p{L}\p{N}_])(NaN|undefined|null)(?![\p{L}\p{N}_])/u;
+const HOME_PLACEHOLDER_PHRASE = /lorem ipsum|örnek veri|%--/iu;
+
+export function matchesHomePlaceholder(text: string): boolean {
+  HOME_PLACEHOLDER_TOKEN.lastIndex = 0;
+  HOME_PLACEHOLDER_PHRASE.lastIndex = 0;
+
+  return HOME_PLACEHOLDER_TOKEN.test(text) || HOME_PLACEHOLDER_PHRASE.test(text);
+}
+
 type Manifest = {
   password: string;
   users: Record<string, string>;
@@ -25,13 +40,23 @@ type Manifest = {
     confirmDetail: string;
     questionEdit: string;
     questionReview: string;
+    questionPublished: string;
     questionSubjectCode: string;
     questionOutcomeCode: string;
     classroomName: string;
     contentTitle: string;
     testTitle: string;
+    testPublishedDetail: string;
+    testPreview: string;
+    testResults: string;
+    testResultsEmpty: string;
+    testResultCompleted: string;
+    testResultOpen: string;
+    testResultStudent: string;
     foreignTitle: string;
     endedClassroom: string;
+    parentChildOne: string;
+    parentChildTwo: string;
     userDetail: string;
     teachers: string;
     teacher: string;
@@ -39,8 +64,46 @@ type Manifest = {
     teacherApplication: string;
     institutionApplications: string;
     institutionApplication: string;
+    institutions: string;
+    institutionNew: string;
+    institution: string;
+    branches: string;
+    branchNew: string;
+    branch: string;
+    branchPending: string;
     modulePermissions: string;
     modulePermission: string;
+    curriculum: string;
+    curriculumNew: string;
+    curriculumProgram: string;
+    curriculumDraft: string;
+    homeworkList: string;
+    homeworkNew: string;
+    homeworkDetail: string;
+    homeworkEdit: string;
+    homeworkLongDetail: string;
+    homeworkLongEdit: string;
+    homeworkTitle: string;
+    homeworkConfirm: string;
+    homeworkAssignedDetail: string;
+    homeworkAssignedEdit: string;
+    homeworkAssignedConfirm: string;
+    homeworkZeroDetail: string;
+    homeworkZeroConfirm: string;
+    homeworkAssignedTitle: string;
+    homeworkAssignedRecipients: string;
+    homeworkZeroTitle: string;
+    homeworkLongTitle: string;
+    evaluateList: string;
+    evaluateTitle: string;
+    evaluateSubmissionWait: string;
+    evaluateSubmissionReviewed: string;
+    evaluatePdfName: string;
+    evaluateSubmissionRework: string;
+    evaluateStudentDetail: string;
+    newsList: string;
+    newsLongTitle: string;
+    newsLongCategory: string;
   };
 };
 
@@ -115,7 +178,7 @@ export async function assertLayout(page: Page): Promise<void> {
     scroll: Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth ?? 0),
     width: document.documentElement.clientWidth,
     outside: Array.from(document.querySelectorAll('main a, main button, header a, header button')).filter((node) => {
-      if (!(node instanceof HTMLElement) || node.closest('.bottom-nav, .table-scroll, .admin-table-wrap, .panel-sidebar')) {
+      if (!(node instanceof HTMLElement) || node.closest('.bottom-nav, .table-scroll, .admin-table-wrap, .aui-table-scroll, .panel-sidebar')) {
         return false;
       }
       const box = node.getBoundingClientRect();
@@ -168,4 +231,43 @@ export async function openMobile(page: Page): Promise<void> {
   }
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+}
+
+/** Admin yonetim sol menüsünde akordiyon grubu açar (accordion v2). */
+export async function openAdminNavGroup(page: Page, groupId: string): Promise<void> {
+  const toggle = page.locator(`#nav-group-${groupId} [data-admin-nav-target="toggle"]`);
+  if (await toggle.count() === 0) {
+    return;
+  }
+  if ((await toggle.getAttribute('aria-expanded')) !== 'true') {
+    await toggle.click();
+  }
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+}
+
+export async function expectAdminPanelRole(page: Page, label: string): Promise<void> {
+  const avatar = page.locator('.admin-topbar-avatar');
+  await expect(avatar).toBeVisible();
+  await avatar.click();
+  await expect(page.locator('.admin-topbar-menu .panel-role')).toHaveText(label);
+  await avatar.click();
+}
+
+export async function logoutFromShell(page: Page): Promise<void> {
+  const avatar = page.locator('.admin-topbar-avatar');
+  if (await avatar.count() > 0 && await avatar.isVisible()) {
+    await avatar.click();
+    await expect(page.locator('.admin-topbar-menu')).toBeVisible();
+    await page.locator('.admin-topbar-menu button[type="submit"]').click();
+    await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
+    return;
+  }
+  const sidebarLogout = page.locator('#panel-sidebar .admin-logout-form button[type="submit"]');
+  if (await sidebarLogout.count() > 0 && await sidebarLogout.isVisible()) {
+    await sidebarLogout.click();
+    await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
+    return;
+  }
+  await page.getByRole('button', { name: 'Çıkış' }).first().click();
+  await page.waitForURL((url) => url.pathname === '/' || url.pathname.endsWith('/giris'));
 }

@@ -1,0 +1,77 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Lisans — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Lisanslar', href: path('app_admin_licenses') }],
+        current_label: license.package_code
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+{% set status_labels = {
+    pending: 'Beklemede',
+    active: 'Aktif',
+    suspended: 'Askıda',
+    expired: 'Süresi doldu',
+    revoked: 'İptal edildi'
+} %}
+{% set licensee_labels = { user: 'Kullanıcı', institution: 'Kurum' } %}
+{% set general_items = [
+    { label: 'Sahip', value: (licensee_labels[license.licensee_type]|default(license.licensee_type)) ~ ' · ' ~ license.licensee_label },
+    { label: 'Kaynak', value: license.source_type },
+    { label: 'Geçerlilik', value: (license.valid_from|utc_present) ~ ' → ' ~ (license.valid_until|utc_present) },
+    { label: 'Koltuk', value: license.seat_limit is null ? '—' : ((license.active_seats ?? 0) ~ '/' ~ license.seat_limit) }
+] %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: license.package_name,
+        description: 'Lisansın sahipliğini, geçerliliğini ve koltuklarını buradan görürsün.',
+        back_href: path('app_admin_licenses'),
+        back_label: 'Lisanslara dön',
+        status: { code: license.status, label: status_labels[license.status]|default(license.status) }
+    } only %}
+
+    {% embed 'admin/_ui/form_section.html.twig' with { title: 'Genel bilgiler', heading_id: 'lic-general-heading' } %}
+        {% block content %}
+            {% include 'admin/_ui/kv_grid.html.twig' with { items: general_items } only %}
+        {% endblock %}
+    {% endembed %}
+
+    {% embed 'admin/_ui/table_card.html.twig' with {
+        title: 'Koltuk listesi',
+        heading_id: 'lic-seats-heading',
+        count_label: license.seats|length ~ ' koltuk'
+    } %}
+        {% block table %}
+            {% if license.seats is empty %}
+                <tbody><tr><td class="aui-table__empty">Bu lisans için koltuk kaydı yok.</td></tr></tbody>
+            {% else %}
+                <thead>
+                    <tr>
+                        <th scope="col">Öğrenci</th>
+                        <th scope="col">Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for seat in license.seats %}
+                        <tr>
+                            <th scope="row" class="aui-table__primary"><span class="aui-table__title">{{ seat.student_name }}</span></th>
+                            <td>{{ seat.status }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% endif %}
+        {% endblock %}
+    {% endembed %}
+
+    {% include 'admin/_ui/tech_details.html.twig' with {
+        items: [
+            { label: 'Paket kodu', value: license.package_code },
+            { label: 'Lisans durumu', value: license.status },
+            { label: 'Kaynak türü', value: license.source_type }
+        ]
+    } only %}
+</div>
+{% endblock %}

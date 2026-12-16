@@ -1,0 +1,18 @@
+{# @var pnl array from panel_nav() #}
+<aside class="pnl-sidebar" id="{{ pnl.sidebar_id }}" data-panel-shell-target="sidebar">
+    <div class="pnl-sidebar__brand">
+        {% include 'components/brand.html.twig' with {href: pnl.brand_href} only %}
+    </div>
+    <nav class="pnl-sidebar__nav" aria-label="{{ pnl.label }}">
+        <ul class="pnl-nav" role="list">
+            {% for item in pnl.items %}
+                <li>
+                    <a class="pnl-nav__link" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>
+                        {% include 'components/admin_icon.html.twig' with {icon: item.icon} only %}
+                        <span class="pnl-nav__label">{{ item.label }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </nav>
+</aside>

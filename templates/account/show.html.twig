@@ -1,95 +1,25 @@
-{% extends 'base.html.twig' %}
+{% extends is_granted('ROLE_STUDENT')
+    ? 'student/layout.html.twig'
+    : (is_granted('ROLE_PARENT')
+        ? 'parent/layout.html.twig'
+        : (is_granted('ROLE_TEACHER')
+            ? 'teacher/layout.html.twig'
+            : 'account/_public_layout.html.twig')) %}
 
 {% block title %}Hesabım — Testlig{% endblock %}
 
-{% block body_class %}{% if is_granted('ROLE_STUDENT') or is_granted('ROLE_PARENT') %}is-student-surface{% endif %}{% endblock %}
-
-{% block site_chrome %}
-    {% if is_granted('ROLE_STUDENT') %}
-        {% include 'student/_header.html.twig' %}
-    {% elseif is_granted('ROLE_PARENT') %}
-        {% include 'parent/_header.html.twig' %}
-    {% else %}
-        {{ parent() }}
-    {% endif %}
+{% block student_content %}
+    {% include 'account/_show_content.html.twig' %}
 {% endblock %}
 
-{% block site_footer %}
-    {% if is_granted('ROLE_STUDENT') %}
-        {% include 'student/_footer.html.twig' %}
-    {% elseif is_granted('ROLE_PARENT') %}
-        {% include 'parent/_footer.html.twig' %}
-    {% else %}
-        {{ parent() }}
-    {% endif %}
+{% block parent_content %}
+    {% include 'account/_show_content.html.twig' %}
 {% endblock %}
 
-{% block body %}
-<div class="{% if is_granted('ROLE_STUDENT') %}student-page{% endif %}">
-<section class="{% if is_granted('ROLE_STUDENT') %}student-form-card{% else %}page{% endif %}">
-    <h1>Hesabım</h1>
-    <dl class="account-dl">
-        <dt>Ad</dt>
-        <dd>{{ user.firstName }}</dd>
-        <dt>Soyad</dt>
-        <dd>{{ user.lastName }}</dd>
-        <dt>E-posta</dt>
-        <dd>{{ user.email }}</dd>
-    </dl>
-    {% if teacher_classrooms_href %}
-        <p><a class="btn" href="{{ teacher_classrooms_href }}">Sınıflarım</a></p>
-    {% endif %}
-    <p><a class="btn" href="{{ path('app_account_change_password') }}">Parola değiştir</a></p>
-    {% if institution_memberships is not empty %}
-        <section>
-            <h2>Kurum üyeliklerim</h2>
-            <ul>
-                {% for membership in institution_memberships %}
-                    <li>
-                        {{ membership.institutionName }} · {{ membership.roleLabel }} · {{ membership.statusLabel }}
-                        {% if membership.classroomNames is not empty %}
-                            · {{ membership.classroomNames|join(', ') }}
-                        {% endif %}
-                    </li>
-                {% endfor %}
-            </ul>
-        </section>
-    {% endif %}
-    {% if workspace %}
-        <section class="ws-summary" aria-labelledby="workspace-heading">
-            <h2 id="workspace-heading">Çalışma alanı</h2>
-            <ul class="admin-metric-grid">
-                <li class="admin-metric"><span class="admin-metric__label">{% if workspace.ownContentCounts %}Taslak içeriklerim{% else %}Taslak içerikler{% endif %}</span><span class="admin-metric__value">{{ workspace.draftContents }}</span></li>
-                <li class="admin-metric"><span class="admin-metric__label">İnceleme bekleyenler</span><span class="admin-metric__value">{{ workspace.reviewContents }}</span></li>
-                <li class="admin-metric"><span class="admin-metric__label">Sorularım</span><span class="admin-metric__value">{{ workspace.myQuestions }}</span></li>
-                <li class="admin-metric"><span class="admin-metric__label">Testlerim</span><span class="admin-metric__value">{{ workspace.myTests }}</span></li>
-            </ul>
-            <p>
-                {% if learning_contents_href %}
-                    <a class="btn btn--cta" href="{{ learning_contents_href }}">İçerikler</a>
-                {% endif %}
-                {% if questions_href %}
-                    <a class="btn btn--ghost" href="{{ questions_href }}">Sorular</a>
-                {% endif %}
-                {% if tests_href %}
-                    <a class="btn btn--ghost" href="{{ tests_href }}">Testler</a>
-                {% endif %}
-                {% if workspace.canCreateContent %}
-                    <a class="btn btn--ghost" href="{{ path('app_admin_learning_content_new') }}">Yeni içerik</a>
-                {% endif %}
-            </p>
-        </section>
-    {% else %}
-        {% if learning_contents_href %}
-            <p><a class="btn" href="{{ learning_contents_href }}">İçerikler</a></p>
-        {% endif %}
-        {% if questions_href %}
-            <p><a class="btn" href="{{ questions_href }}">Sorular</a></p>
-        {% endif %}
-        {% if tests_href %}
-            <p><a class="btn" href="{{ tests_href }}">Testler</a></p>
-        {% endif %}
-    {% endif %}
-</section>
-</div>
+{% block teacher_content %}
+    {% include 'account/_show_content.html.twig' %}
+{% endblock %}
+
+{% block account_content %}
+    {% include 'account/_show_content.html.twig' %}
 {% endblock %}

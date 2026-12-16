@@ -1,27 +1,18 @@
-{% extends 'base.html.twig' %}
+{% extends 'panel/_shell.html.twig' %}
+
+{% set panel_role = 'teacher' %}
 
 {% block body_class %}is-workspace{% endblock %}
 
-{% block stylesheets %}
+{% block panel_head %}
     <meta name="robots" content="noindex, nofollow">
-    {{ parent() }}
+{% endblock %}
+
+{% block panel_stylesheets %}
     <link rel="stylesheet" href="{{ mapped_asset('styles/workspace.css') }}">
 {% endblock %}
 
-{% block site_chrome %}
-    {% include 'teacher/_header.html.twig' %}
-{% endblock %}
-
-{% block site_footer %}
-    <footer class="workspace-footer">
-        <p>Testlig</p>
-        <nav aria-label="Yasal">
-            {% include 'legal/_links.html.twig' %}
-        </nav>
-    </footer>
-{% endblock %}
-
-{% block body %}
+{% block panel_content %}
     <div class="workspace-page">
         {% block teacher_content %}{% endblock %}
     </div>

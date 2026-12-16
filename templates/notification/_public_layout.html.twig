@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <meta name="robots" content="noindex, nofollow">
+    {{ parent() }}
+{% endblock %}
+
+{% block body %}
+    {% include 'panel/_flashes.html.twig' with { flash_testids: flash_testids|default({}) } only %}
+    {% block notification_content %}{% endblock %}
+{% endblock %}

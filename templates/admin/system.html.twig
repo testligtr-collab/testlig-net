@@ -2,33 +2,112 @@
 
 {% block title %}Sistem durumu — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Sistem' } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <span>Sistem</span>
-    </nav>
-    <h1 class="panel-greeting">Sistem durumu</h1>
+    {% set status_variant = {
+        'Çalışıyor': 'success',
+        'Uyarı': 'warning',
+        'Kullanılamıyor': 'danger',
+        'Güncel': 'success',
+        'Güncel değil': 'warning'
+    } %}
+    <div class="aui-page admin-system-page">
+        <header class="aui-page-header">
+            <div class="aui-page-header__row">
+                <div class="aui-page-header__text">
+                    <div class="aui-page-header__title">
+                        <h1 class="aui-page-title" id="admin-system-heading">Sistem durumu</h1>
+                    </div>
+                    <p class="aui-page-lead">Uygulama, veri deposu ve şema durumunun özeti; buradan servis başlatılmaz.</p>
+                </div>
+            </div>
+        </header>
 
-    <dl class="admin-health-list">
-        <div><dt>Uygulama</dt><dd>{{ system.applicationStatus }}</dd></div>
-        <div><dt>Veritabanı</dt><dd>{{ system.databaseStatus }}</dd></div>
-        <div><dt>Redis</dt><dd>{{ system.redisStatus }}</dd></div>
-        <div><dt>Migrasyon</dt><dd>{{ system.migrationStatus }}</dd></div>
-    </dl>
+        <div class="aui-split">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Sağlık özeti', heading_id: 'admin-system-health-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv admin-system-page__facts">
+                            <div class="aui-kv__item">
+                                <dt>Uygulama</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: system.applicationStatus,
+                                        label: system.applicationStatus,
+                                        variant: status_variant[system.applicationStatus]|default('danger')
+                                    } only %}
+                                </dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Veritabanı</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: system.databaseStatus,
+                                        label: system.databaseStatus,
+                                        variant: status_variant[system.databaseStatus]|default('danger')
+                                    } only %}
+                                </dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Redis</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: system.redisStatus,
+                                        label: system.redisStatus,
+                                        variant: status_variant[system.redisStatus]|default('danger')
+                                    } only %}
+                                </dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Şema</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: system.migrationStatus,
+                                        label: system.migrationStatus,
+                                        variant: status_variant[system.migrationStatus]|default('danger')
+                                    } only %}
+                                </dd>
+                            </div>
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
 
-    <p class="muted">{{ system.utcNote }}</p>
-
-    {% if system.webhookQueueSummary %}
-        <section class="surface stack-md" aria-labelledby="whq-heading">
-            <h2 id="whq-heading" class="u-h-sm">Webhook kuyruğu</h2>
-            <ul class="list-plain">
-                <li>Zamanı gelen: {{ system.webhookQueueSummary.due }}</li>
-                <li>Yeniden denenecek: {{ system.webhookQueueSummary.retry_pending }}</li>
-                <li>İşleniyor: {{ system.webhookQueueSummary.processing }}</li>
-                <li>Süresi geçmiş işlem: {{ system.webhookQueueSummary.stale_lease }}</li>
-                <li>Teslim edilemeyen: {{ system.webhookQueueSummary.dead_letter }}</li>
-            </ul>
-        </section>
-    {% endif %}
+                {% if system.webhookQueueSummary %}
+                    {% embed 'admin/_ui/form_section.html.twig' with {
+                        title: 'Webhook kuyruğu',
+                        heading_id: 'admin-system-webhook-heading',
+                        description: 'Ödeme işlemi yetkisi olan hesapta görünen kuyruk sayıları.'
+                    } %}
+                        {% block content %}
+                            <dl class="aui-kv admin-system-page__facts admin-system-page__facts--queue">
+                                <div class="aui-kv__item">
+                                    <dt>Zamanı gelen</dt>
+                                    <dd>{{ system.webhookQueueSummary.due }}</dd>
+                                </div>
+                                <div class="aui-kv__item">
+                                    <dt>Yeniden denenecek</dt>
+                                    <dd>{{ system.webhookQueueSummary.retry_pending }}</dd>
+                                </div>
+                                <div class="aui-kv__item">
+                                    <dt>İşleniyor</dt>
+                                    <dd>{{ system.webhookQueueSummary.processing }}</dd>
+                                </div>
+                                <div class="aui-kv__item">
+                                    <dt>Süresi geçmiş işlem</dt>
+                                    <dd>{{ system.webhookQueueSummary.stale_lease }}</dd>
+                                </div>
+                                <div class="aui-kv__item">
+                                    <dt>Teslim edilemeyen</dt>
+                                    <dd>{{ system.webhookQueueSummary.dead_letter }}</dd>
+                                </div>
+                            </dl>
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
 {% endblock %}

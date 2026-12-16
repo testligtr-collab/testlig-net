@@ -2,24 +2,86 @@
 
 {% block title %}Ödeme detayı — Testlig{% endblock %}
 
-{% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_payments') }}">Ödemeler</a>
-        <span aria-hidden="true">/</span>
-        <span>Detay</span>
-    </nav>
-    <h1 class="panel-greeting">Ödeme denemesi</h1>
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Ödemeler', href: path('app_admin_payments') }],
+        current_label: 'Detay'
+    } only %}
+{% endblock %}
 
-    <dl class="admin-health-list">
-        <div><dt>Durum</dt><dd>{{ attempt.status.value }}</dd></div>
-        <div><dt>Sağlayıcı</dt><dd>{{ attempt.providerCode }} / {{ attempt.environment.value }}</dd></div>
-        <div><dt>Tutar</dt><dd>{{ attempt.amountMinor|money_try(attempt.currency) }}</dd></div>
-        <div><dt>Sipariş</dt><dd><code>{{ attempt.orderPublicReference }}</code></dd></div>
-        <div><dt>Oluşturulma</dt><dd>{{ attempt.createdAt|utc_present }}</dd></div>
-        <div><dt>Yetkilendirme</dt><dd>{{ attempt.authorizedAt|utc_present }}</dd></div>
-        <div><dt>Tahsil</dt><dd>{{ attempt.capturedAt|utc_present }}</dd></div>
-        <div><dt>Hata kodu</dt><dd>{{ attempt.failureCode|default('—') }}</dd></div>
-    </dl>
+{% block panel_content %}
+    {% set status = admin_payment_status(attempt.status.value) %}
+    {% set environment_label = admin_payment_environment(attempt.environment.value) %}
+    {% set timeline_items = [
+        { label: 'Oluşturulma', value: attempt.createdAt|utc_present },
+        { label: 'Yetkilendirme', value: attempt.authorizedAt|utc_present },
+        { label: 'Tahsil', value: attempt.capturedAt|utc_present }
+    ] %}
+    <div class="aui-page admin-payment-detail">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Ödeme detayı',
+            description: 'Ödeme denemesinin özetini ve zaman çizelgesini buradan görürsün.',
+            back_href: path('app_admin_payments'),
+            back_label: 'Ödemeler listesine dön',
+            back_class: 'admin-payment-detail__back',
+            status: { code: attempt.status.value, label: status.label, variant: status.variant, testid: 'payment-detail-status' }
+        } only %}
+        <span class="sr-only admin-payment-detail__status">{{ status.label }}</span>
+
+        <div class="aui-split">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Ödeme özeti', heading_id: 'payment-summary-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv">
+                            <div class="aui-kv__item">
+                                <dt>Durum</dt>
+                                <dd>{% include 'admin/_ui/status_chip.html.twig' with { code: attempt.status.value, label: status.label, variant: status.variant } only %}</dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Sağlayıcı</dt>
+                                <dd><span class="admin-payment__provider">{{ attempt.providerCode }}</span></dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Ortam</dt>
+                                <dd><span class="admin-payment__environment admin-payment__environment--{{ attempt.environment.value }}">{{ environment_label }}</span></dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Tutar</dt>
+                                <dd><span class="admin-payment__amount">{{ attempt.amountMinor|money_try(attempt.currency) }}</span></dd>
+                            </div>
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Sipariş', heading_id: 'payment-order-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv">
+                            <div class="aui-kv__item">
+                                <dt>Sipariş referansı</dt>
+                                <dd><code class="admin-payment__reference">{{ attempt.orderPublicReference }}</code></dd>
+                            </div>
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Tarihler', heading_id: 'payment-timeline-heading' } %}
+                    {% block content %}
+                        {% include 'admin/_ui/kv_grid.html.twig' with { items: timeline_items } only %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Hata', heading_id: 'payment-failure-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv">
+                            <div class="aui-kv__item">
+                                <dt>Hata kodu</dt>
+                                <dd><code class="admin-payment-detail__failure">{{ attempt.failureCode|default('—') }}</code></dd>
+                            </div>
+                        </dl>
+                    {% endblock %}
+                {% endembed %}
+            </div>
+        </div>
+    </div>
 {% endblock %}

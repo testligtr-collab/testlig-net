@@ -3,13 +3,11 @@
 {% block title %}Öğretmen başvurusu — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_teacher_applications') }}">Öğretmen başvuruları</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ row.shortRef }}</span>
-    </nav>
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: row.shortRef,
+        trail: [{ label: 'Öğretmen başvuruları', href: path('app_admin_teacher_applications') }]
+    } only %}
 {% endblock %}
 
 {% block panel_content %}
@@ -42,162 +40,126 @@
     } %}
     {% set submitted_month = row.submittedAt|utc_present('n') %}
     {% set decided_month = row.decidedAt ? row.decidedAt|utc_present('n') : null %}
-    <div class="admin-user-detail-page admin-teacher-app-page">
-        <header class="admin-user-detail-head">
-            <div>
-                <h1 class="panel-greeting">Öğretmen başvurusu</h1>
-                <p>Başvuru onayı öğretmen rolü vermez.</p>
-            </div>
-            <div class="admin-user-detail-head__actions">
-                <a class="admin-user-detail-link" href="{{ path('app_admin_teacher_applications') }}">
-                    <span aria-hidden="true">←</span>
-                    Listeye dön
-                </a>
-                {% if audit_href %}
-                    <a class="admin-user-detail-link" href="{{ audit_href }}">
-                        {% include 'components/admin_icon.html.twig' with { icon: 'clock' } only %}
-                        İşlem geçmişi
-                    </a>
-                {% endif %}
-            </div>
-        </header>
+    <div class="aui-page" data-testid="teacher-app-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Öğretmen başvurusu',
+            description: 'Başvuru onayı öğretmen rolü vermez.',
+            back_href: path('app_admin_teacher_applications'),
+            back_label: 'Listeye dön',
+            actions: audit_href ? [{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }] : []
+        } only %}
 
-        <section class="admin-user-detail-profile" aria-label="Başvuran">
-            <div class="admin-user-detail-identity">
-                <span class="admin-user-avatar admin-user-avatar--{{ row.avatarTone() }}" aria-hidden="true">{{ row.initials() }}</span>
-                <div class="admin-user-detail-identity__copy">
-                    <h2 class="admin-user-detail-name admin-teacher-app-name">{{ row.displayName() }}</h2>
-                    <p class="admin-user-detail-email">{{ row.email }}</p>
-                    <p class="admin-user-detail-ref">Ref {{ row.shortRef }}</p>
-                    <div class="admin-user-detail-pills">
-                        {% include 'admin/teacher_applications/_status.html.twig' with { code: row.status.value } only %}
-                        {% if row.accountStatus.value == 'suspended' %}
-                            {% include 'admin/_status.html.twig' with { code: row.accountStatus.value, variant: 'danger' } only %}
-                        {% else %}
-                            {% include 'admin/_status.html.twig' with { code: row.accountStatus.value } only %}
-                        {% endif %}
-                        {% for role in row.globalRoles %}
-                            <span class="admin-user-role admin-user-role--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
-                        {% endfor %}
-                    </div>
+        <section class="aui-card aui-lead-card" aria-label="Başvuran">
+            <span class="aui-avatar aui-avatar--lg aui-avatar--{{ row.avatarTone() }}" aria-hidden="true">{{ row.initials() }}</span>
+            <div class="aui-lead-card__text">
+                <h2 class="aui-lead-card__name" data-testid="application-name">{{ row.displayName() }}</h2>
+                <p class="aui-lead-card__meta">{{ row.email }}</p>
+                <p class="aui-lead-card__meta">Ref {{ row.shortRef }}</p>
+                <div class="aui-tags">
+                    {% include 'admin/teacher_applications/_status.html.twig' with { code: row.status.value } only %}
+                    {% include 'admin/_ui/status_chip.html.twig' with { code: row.accountStatus.value, variant: row.accountStatus.value == 'suspended' ? 'danger' : null } only %}
+                    {% for role in row.globalRoles %}
+                        <span class="aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
+                    {% endfor %}
                 </div>
             </div>
-            <dl class="admin-user-detail-meta">
-                <div>
-                    <dt>E-posta doğrulaması</dt>
-                    <dd class="admin-user-verify admin-user-verify--{{ row.emailVerified ? 'yes' : 'no' }}">
-                        {% include 'components/admin_icon.html.twig' with { icon: row.emailVerified ? 'tests' : 'clock' } only %}
-                        <span>{{ row.emailVerified ? 'Doğrulanmış' : 'Doğrulanmamış' }}</span>
-                    </dd>
-                </div>
-                <div>
-                    <dt>Başvuru tarihi</dt>
-                    <dd class="admin-user-detail-date">{{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }} · {{ row.submittedAt|utc_present('H:i') }}</dd>
-                </div>
-            </dl>
+            {% include 'admin/_ui/kv_grid.html.twig' with {
+                items: [
+                    { label: 'E-posta doğrulaması', value: row.emailVerified ? 'Doğrulanmış' : 'Doğrulanmamış' },
+                    { label: 'Başvuru tarihi', value: row.submittedAt|utc_present('j') ~ ' ' ~ month_labels[submitted_month]|default(submitted_month) ~ ' ' ~ row.submittedAt|utc_present('Y') ~ ' · ' ~ row.submittedAt|utc_present('H:i') }
+                ]
+            } only %}
         </section>
 
-        <section class="admin-user-detail-card" aria-labelledby="teacher-app-facts-heading">
-            <h2 id="teacher-app-facts-heading">
-                {% include 'components/admin_icon.html.twig' with { icon: 'account' } only %}
-                Başvuru kaydı
-            </h2>
-            <p>Bu kayıt branş, okul veya belge alanı tutmaz.</p>
-            <dl class="admin-teacher-app-facts">
-                <div>
-                    <dt>Durum</dt>
-                    <dd>{% include 'admin/teacher_applications/_status.html.twig' with { code: row.status.value } only %}</dd>
-                </div>
-                <div>
-                    <dt>Karar tarihi</dt>
-                    <dd>
-                        {% if row.decidedAt %}
-                            {{ row.decidedAt|utc_present('j') }} {{ month_labels[decided_month]|default(decided_month) }} {{ row.decidedAt|utc_present('Y') }} · {{ row.decidedAt|utc_present('H:i') }}
-                        {% else %}
-                            Kayıtlı karar tarihi yok
-                        {% endif %}
-                    </dd>
-                </div>
-                <div>
-                    <dt>Karar gerekçesi</dt>
-                    <dd>
-                        {% if row.decisionReasonCode %}
-                            {{ reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) }}
-                        {% else %}
-                            Kayıtlı gerekçe yok
-                        {% endif %}
-                    </dd>
-                </div>
-            </dl>
-        </section>
+        {% embed 'admin/_ui/form_section.html.twig' with {
+            title: 'Başvuru kaydı',
+            heading_id: 'teacher-app-facts-heading',
+            description: 'Bu kayıt branş, okul veya belge bilgisi tutmaz.'
+        } %}
+            {% block content %}
+                {% set decided_text = row.decidedAt
+                    ? row.decidedAt|utc_present('j') ~ ' ' ~ month_labels[decided_month]|default(decided_month) ~ ' ' ~ row.decidedAt|utc_present('Y') ~ ' · ' ~ row.decidedAt|utc_present('H:i')
+                    : 'Kayıtlı karar tarihi yok' %}
+                {% set reason_text = row.decisionReasonCode ? reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) : 'Kayıtlı gerekçe yok' %}
+                {% include 'admin/_ui/kv_grid.html.twig' with {
+                    items: [
+                        { label: 'Karar tarihi', value: decided_text },
+                        { label: 'Karar gerekçesi', value: reason_text }
+                    ]
+                } only %}
+            {% endblock %}
+        {% endembed %}
 
         {% if application.status.value == 'pending' %}
-            <div class="admin-user-detail-forms">
-                <section class="admin-user-detail-card" aria-labelledby="teacher-app-approve-heading">
-                    <h2 id="teacher-app-approve-heading">
-                        {% include 'components/admin_icon.html.twig' with { icon: 'tests' } only %}
-                        Başvuruyu onayla
-                    </h2>
-                    <p>Onay yalnız bu başvurunun durumunu değiştirir.</p>
-                    <form class="admin-user-detail-form" method="post" action="{{ path('app_admin_teacher_application_approve', { id: application.id }) }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_approve') }}">
-                        <div class="admin-user-detail-actions">
-                            <button class="admin-user-detail-submit" type="submit">Onayla</button>
-                        </div>
-                    </form>
-                </section>
-                <section class="admin-user-detail-card" aria-labelledby="teacher-app-reject-heading">
-                    <h2 id="teacher-app-reject-heading">
-                        {% include 'components/admin_icon.html.twig' with { icon: 'ban' } only %}
-                        Başvuruyu reddet
-                    </h2>
-                    <p>Ret nedenini listeden seçin.</p>
-                    <form class="admin-user-detail-form" method="post" action="{{ path('app_admin_teacher_application_reject', { id: application.id }) }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_reject') }}">
-                        {% if reason_invalid %}
-                            <p class="admin-user-detail-errors" role="alert">{{ reason_error }}</p>
-                        {% endif %}
-                        <label class="admin-user-detail-field" for="teacher-application-reason">
-                            <span>Ret nedeni</span>
-                            <select id="teacher-application-reason" name="reason_code" {% if reason_invalid %}aria-invalid="true"{% endif %}>
-                                <option value="" {% if posted_reason == '' %}selected{% endif %}>Ret nedeni seçin</option>
-                                {% for code, label in reject_reasons %}
-                                    <option value="{{ code }}" {% if posted_reason == code %}selected{% endif %}>{{ label }}</option>
-                                {% endfor %}
-                                {% if posted_reason != '' and posted_reason not in reject_reasons|keys %}
-                                    <option value="{{ posted_reason }}" selected>{{ legacy_reason_label }}</option>
-                                {% endif %}
-                            </select>
-                        </label>
-                        <div class="admin-user-detail-actions">
-                            <button class="admin-user-detail-submit admin-teacher-app-reject" type="submit">Reddet</button>
-                        </div>
-                    </form>
-                </section>
+            <div class="aui-grid-2">
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Başvuruyu onayla',
+                    heading_id: 'teacher-app-approve-heading',
+                    description: 'Onay yalnız bu başvurunun durumunu değiştirir.'
+                } %}
+                    {% block content %}
+                        <form class="aui-stack" method="post" action="{{ path('app_admin_teacher_application_approve', { id: application.id }) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_approve') }}">
+                            <div class="aui-form-actions aui-form-actions--inline">
+                                <button class="aui-btn aui-btn--primary" type="submit">Onayla</button>
+                            </div>
+                        </form>
+                    {% endblock %}
+                {% endembed %}
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Başvuruyu reddet',
+                    heading_id: 'teacher-app-reject-heading',
+                    description: 'Ret nedenini listeden seç.'
+                } %}
+                    {% block content %}
+                        <form class="aui-stack" method="post" action="{{ path('app_admin_teacher_application_reject', { id: application.id }) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_reject') }}">
+                            {% if reason_invalid %}
+                                <div class="aui-notice aui-notice--error" role="alert" tabindex="-1"><p class="aui-notice__body">{{ reason_error }}</p></div>
+                            {% endif %}
+                            <div class="aui-field{{ reason_invalid ? ' aui-field--error' : '' }}">
+                                <label class="aui-label" for="teacher-application-reason">Ret nedeni</label>
+                                <select class="aui-control" id="teacher-application-reason" name="reason_code" {% if reason_invalid %}aria-invalid="true"{% endif %}>
+                                    <option value="" {% if posted_reason == '' %}selected{% endif %}>Ret nedeni seçin</option>
+                                    {% for code, label in reject_reasons %}
+                                        <option value="{{ code }}" {% if posted_reason == code %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                    {% if posted_reason != '' and posted_reason not in reject_reasons|keys %}
+                                        <option value="{{ posted_reason }}" selected>{{ legacy_reason_label }}</option>
+                                    {% endif %}
+                                </select>
+                            </div>
+                            <div class="aui-form-actions aui-form-actions--inline">
+                                <button class="aui-btn aui-btn--danger" type="submit">Reddet</button>
+                            </div>
+                        </form>
+                    {% endblock %}
+                {% endembed %}
             </div>
         {% endif %}
 
         {% if application.status.value == 'approved' %}
-            <section class="admin-user-detail-card" aria-labelledby="teacher-app-grant-heading">
-                <h2 id="teacher-app-grant-heading">
-                    {% include 'components/admin_icon.html.twig' with { icon: 'users' } only %}
-                    Öğretmen rolü
-                </h2>
-                <p>Bu işlem yalnız öğretmen rolü verir.</p>
-                {% if row.holdsTeacherRole() %}
-                    <p class="admin-user-detail-current admin-user-detail-current--success">Bu hesapta öğretmen rolü zaten var.</p>
-                {% endif %}
-                <form class="admin-user-detail-form" method="post" action="{{ path('app_admin_teacher_application_grant_role', { id: application.id }) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_grant_role') }}">
-                    <label class="admin-user-detail-confirm">
-                        <input type="checkbox" name="confirm" value="1">
-                        <span>Öğretmen rolünü vermeyi onaylıyorum</span>
-                    </label>
-                    <div class="admin-user-detail-actions">
-                        <button class="admin-user-detail-submit" type="submit">Öğretmen rolü ver</button>
-                    </div>
-                </form>
-            </section>
+            {% embed 'admin/_ui/form_section.html.twig' with {
+                title: 'Öğretmen rolü',
+                heading_id: 'teacher-app-grant-heading',
+                description: 'Bu işlem yalnız öğretmen rolü verir.'
+            } %}
+                {% block content %}
+                    {% if row.holdsTeacherRole() %}
+                        {% include 'admin/_ui/notice.html.twig' with { tone: 'success', body: 'Bu hesapta öğretmen rolü zaten var.', role: 'status' } only %}
+                    {% endif %}
+                    <form class="aui-stack" method="post" action="{{ path('app_admin_teacher_application_grant_role', { id: application.id }) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_grant_role') }}">
+                        <label class="aui-choice">
+                            <input class="aui-choice__input" type="checkbox" name="confirm" value="1">
+                            <span class="aui-choice__body"><span class="aui-choice__title">Öğretmen rolünü vermeyi onaylıyorum</span></span>
+                        </label>
+                        <div class="aui-form-actions aui-form-actions--inline">
+                            <button class="aui-btn aui-btn--primary" type="submit">Öğretmen rolü ver</button>
+                        </div>
+                    </form>
+                {% endblock %}
+            {% endembed %}
         {% endif %}
     </div>
 {% endblock %}

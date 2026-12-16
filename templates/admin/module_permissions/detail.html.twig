@@ -3,13 +3,11 @@
 {% block title %}Modül izinleri — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_module_permissions') }}">Rol ve modül izinleri</a>
-        <span aria-hidden="true">/</span>
-        <span>İzinler</span>
-    </nav>
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'İzinler',
+        trail: [{ label: 'Rol ve modül izinleri', href: path('app_admin_module_permissions') }]
+    } only %}
 {% endblock %}
 
 {% block panel_content %}
@@ -19,45 +17,55 @@
         'suspended': 'Askıda',
         'archived': 'Arşiv'
     } %}
-    <div class="admin-user-page admin-module-permission-page">
-        <header class="admin-user-head">
-            <div>
-                <h1 class="panel-greeting">Modül izinleri</h1>
-                <p>Doğrudan izin, rolün verdiği erişime eklenir. Rolden gelen erişim bu formdan kaldırılmaz.</p>
+    <div class="aui-page" data-testid="module-permission-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Modül izinleri',
+            description: 'Doğrudan izin, rolün verdiği erişime eklenir; rolden gelen erişim bu formdan kaldırılmaz.',
+            back_href: path('app_admin_module_permissions'),
+            back_label: 'Listeye dön',
+            actions: [{ kind: 'secondary', label: 'Kullanıcı detayı', href: path('app_admin_user_detail', { id: detail.id }) }]
+        } only %}
+
+        <section class="aui-card aui-lead-card" aria-label="Hesap">
+            <div class="aui-lead-card__text">
+                <h2 class="aui-lead-card__name" data-testid="user-detail-name">{{ detail.fullName }}</h2>
+                <p class="aui-lead-card__meta" data-testid="user-detail-email">{{ detail.email }}</p>
+                <p class="aui-lead-card__meta">{{ detail.roleLabel }} · {{ status_labels[detail.status]|default('Belirtilmemiş') }}</p>
             </div>
-            <a class="admin-user-clear" href="{{ path('app_admin_user_detail', { id: detail.id }) }}">Kullanıcı detayı</a>
-        </header>
-
-        <section class="admin-module-card admin-module-account">
-            <h2 class="admin-user-detail-name">{{ detail.fullName }}</h2>
-            <p class="admin-user-detail-email">{{ detail.email }}</p>
-            <p>{{ detail.roleLabel }} · {{ status_labels[detail.status]|default('Belirtilmemiş') }}</p>
-            {% if not detail.appliesNow %}
-                <p class="admin-module-permission-note">Doğrudan izin, hesap aktif ve e-postası doğrulanmışken uygulanır.</p>
-            {% endif %}
         </section>
+        {% if not detail.appliesNow %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'warning', title: 'Bilmen gereken', body: 'Doğrudan izin, hesap aktif ve e-postası doğrulanmışken uygulanır.', role: 'note' } only %}
+        {% endif %}
 
-        <form method="post" action="{{ path('app_admin_module_permission_save', { id: detail.id }) }}">
+        <form class="aui-stack" method="post" action="{{ path('app_admin_module_permission_save', { id: detail.id }) }}">
             <input type="hidden" name="_token" value="{{ csrf_token('module_permissions_' ~ detail.id) }}">
             <input type="hidden" name="version" value="{{ detail.version }}">
-            <div class="admin-module-grid">
+            <div class="aui-grid-2">
                 {% for grant in grants %}
-                    <article class="admin-module-card">
-                        <h2>{{ grant.moduleLabel }}</h2>
-                        <p class="admin-module-lock">{{ grant.roleAccessLabel }}</p>
-                        <label>
-                            <input type="checkbox" name="permissions[]" value="{{ grant.value }}" {% if grant.value in detail.grantCodes %}checked{% endif %}>
-                            <span>{{ grant.actionLabel }}</span>
-                        </label>
-                        <p class="admin-module-protected">{{ grant.protectedLabel }}</p>
-                    </article>
+                    <section class="aui-card aui-form-section" aria-labelledby="grant-{{ loop.index }}-heading">
+                        <div class="aui-form-section__head">
+                            <h2 class="aui-card__title" id="grant-{{ loop.index }}-heading">{{ grant.moduleLabel }}</h2>
+                            <p class="aui-form-section__desc">{{ grant.roleAccessLabel }}</p>
+                        </div>
+                        <div class="aui-form-section__body">
+                            <label class="aui-choice">
+                                <input class="aui-choice__input" type="checkbox" name="permissions[]" value="{{ grant.value }}" {% if grant.value in detail.grantCodes %}checked{% endif %}>
+                                <span class="aui-choice__body">
+                                    <span class="aui-choice__title">{{ grant.actionLabel }}</span>
+                                    <span class="aui-choice__desc">{{ grant.protectedLabel }}</span>
+                                </span>
+                            </label>
+                        </div>
+                    </section>
                 {% endfor %}
             </div>
-            <p class="admin-module-permission-note">Kurum içeriğinde üyelik ve sahiplik şartı durur. Modül izni onun yerine geçmez.</p>
-            <div class="admin-user-detail-actions">
-                <button class="admin-user-detail-submit" type="submit">Kaydet</button>
-                <a class="admin-user-detail" href="{{ path('app_admin_module_permissions') }}">Vazgeç</a>
-            </div>
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'info', body: 'Kurum içeriğinde üyelik ve sahiplik şartı durur; modül izni onun yerine geçmez.', role: 'note' } only %}
+            {% include 'admin/_ui/form_actions.html.twig' with {
+                actions: [
+                    { kind: 'secondary', label: 'Vazgeç', href: path('app_admin_module_permissions') },
+                    { kind: 'primary', label: 'Kaydet', type: 'submit' }
+                ]
+            } only %}
         </form>
     </div>
 {% endblock %}

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex, nofollow">
+        <title>Bakımdayız — Testlig</title>
+        <link rel="stylesheet" href="{{ mapped_asset('styles/tokens.css') }}">
+        <link rel="stylesheet" href="{{ mapped_asset('styles/maintenance.css') }}">
+    </head>
+    <body class="maintenance-page">
+        <main class="maintenance" role="main" data-testid="maintenance-page">
+            <p class="maintenance__brand">Testlig</p>
+            <h1 class="maintenance__title">Kısa bir bakımdayız</h1>
+            <p class="maintenance__message" data-testid="maintenance-message">{{ message }}</p>
+            <p class="maintenance__hint">Bu sayfa kısa süre içinde kendiliğinden düzelir. Yönetici girişi için <a href="{{ path('app_login') }}">giriş sayfasına</a> gidin.</p>
+        </main>
+    </body>
+</html>

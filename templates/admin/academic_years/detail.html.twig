@@ -1,0 +1,87 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Akademik yıl detayı — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'Ref ' ~ year.shortRef,
+        trail: [{ label: 'Akademik yıllar', href: path('app_admin_academic_years') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set status_labels = { 'planned': 'Planlandı', 'active': 'Aktif', 'closed': 'Kapandı' } %}
+    {% set institution_labels = { 'pending': 'Beklemede', 'active': 'Aktif', 'suspended': 'Askıda', 'archived': 'Arşiv' } %}
+    <div class="aui-page" data-testid="academic-year-detail-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Akademik yıl detayı',
+            description: 'Kurum bağlantısını, tarih aralığını ve aktiflik durumunu gör.',
+            back_href: path('app_admin_academic_years'),
+            back_label: 'Listeye dön'
+        } only %}
+
+        <section class="aui-card aui-lead-card" aria-labelledby="year-profile-name">
+            <div class="aui-lead-card__text">
+                <h2 class="aui-lead-card__name" id="year-profile-name">{{ year.name }}</h2>
+                <p class="aui-lead-card__meta">{{ year.institutionName }}</p>
+                <div class="aui-tags">
+                    {% include 'admin/institutions/_status.html.twig' with { code: year.status.value } only %}
+                </div>
+            </div>
+        </section>
+
+        <div class="aui-split" data-testid="academic-year-detail-grid">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Bağlı kurum',
+                    heading_id: 'year-facts',
+                    description: 'Kayıtlı yılın kurumu değiştirilemez.'
+                } %}
+                    {% block content %}
+                        {% include 'admin/_ui/kv_grid.html.twig' with {
+                            items: [
+                                { label: 'Kurum', value: year.institutionName, href: path('app_admin_institution_detail', { id: year.institutionId }) },
+                                { label: 'Kurum durumu', value: institution_labels[year.institutionStatus.value]|default(year.institutionStatus.value) },
+                                { label: 'Tarih aralığı', value: year.rangeLabel },
+                                { label: 'Yıl durumu', value: status_labels[year.status.value]|default(year.status.value) }
+                            ]
+                        } only %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
+            <div class="aui-split__side">
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Aktif yıl',
+                    heading_id: 'year-activation',
+                    description: 'Aktifleştirme sınıf, öğretmen ataması, öğrenci kaydı veya sonuç taşımaz.'
+                } %}
+                    {% block content %}
+                        {% if year.activeYearId == year.id %}
+                            <p class="aui-card-hint" data-year-active>Bu yıl kurumun aktif yılıdır.</p>
+                        {% elseif year.activeYearName %}
+                            <p class="aui-card-hint" data-year-active>Mevcut aktif yıl: {{ year.activeYearName }}. Aktifleştirme bu yılı kapatır.</p>
+                        {% else %}
+                            <p class="aui-card-hint" data-year-active>Bu kurumda aktif akademik yıl yok.</p>
+                        {% endif %}
+                        {% if activate_form %}
+                            <p class="aui-card-hint">Aktifleştirilecek yıl: {{ year.name }}.</p>
+                            {{ form_start(activate_form, { attr: { class: 'aui-stack', novalidate: 'novalidate' } }) }}
+                                {% include 'admin/_ui/form_row.html.twig' with { row: activate_form.reasonCode, label: 'Gerekçe' } only %}
+                                {% include 'admin/_ui/form_confirm.html.twig' with { row: activate_form.confirm } only %}
+                                <div class="aui-form-actions aui-form-actions--inline">
+                                    <button type="submit" class="aui-btn aui-btn--primary">Yılı aktifleştir</button>
+                                </div>
+                            {{ form_end(activate_form) }}
+                        {% elseif year.status.value == 'closed' %}
+                            <p class="aui-help">Kapalı bir yıl yeniden aktifleştirilemez.</p>
+                        {% elseif year.institutionStatus.value != 'active' and year.status.value == 'planned' %}
+                            <p class="aui-help">Aktif olmayan kurumda akademik yıl aktifleştirilemez.</p>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

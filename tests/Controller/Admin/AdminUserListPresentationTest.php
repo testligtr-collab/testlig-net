@@ -61,11 +61,11 @@ final class AdminUserListPresentationTest extends WebTestCase
         $client->request('GET', '/yonetim/kullanicilar', ['q' => 'user_list_view_pending@example.com']);
         self::assertResponseIsSuccessful();
         self::assertSame($open, $this->summary($client));
-        self::assertSelectorTextContains('.admin-user-list__count', '1 kullanıcı');
+        self::assertSelectorTextContains('[data-testid="user-list-count"]', '1 kullanıcı');
         self::assertSelectorTextContains('body', 'user_list_view_pending@example.com');
         self::assertSelectorTextContains('body', 'Doğrulama bekliyor');
         self::assertSelectorTextContains('body', 'Bekliyor');
-        self::assertSelectorExists('a.admin-user-detail');
+        self::assertSelectorExists('[data-testid="user-detail-link"]');
 
         $client->request('GET', '/yonetim/kullanicilar', ['q' => $longEmail, 'status' => 'active', 'role' => UserRole::Parent->value, 'verified' => '1']);
         self::assertResponseIsSuccessful();
@@ -79,25 +79,25 @@ final class AdminUserListPresentationTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Öğretmen');
         self::assertSelectorTextContains('body', 'Veli');
         self::assertSelectorTextContains('body', 'Ref ');
-        self::assertSelectorExists('td.admin-user-person .admin-user-person__layout');
-        self::assertSelectorExists('td.admin-user-date .admin-user-date__stack');
-        self::assertSelectorExists('a.admin-user-clear[href="/yonetim/kullanicilar"]');
-        $detail = $client->getCrawler()->filter('a.admin-user-detail')->attr('href');
+        self::assertSelectorExists('td .aui-person');
+        self::assertSelectorExists('td .aui-date-stack');
+        self::assertSelectorExists('a.aui-link-strong[href="/yonetim/kullanicilar"]');
+        $detail = $client->getCrawler()->filter('[data-testid="user-detail-link"]')->attr('href');
         self::assertIsString($detail);
         self::assertStringStartsWith('/yonetim/kullanicilar/', $detail);
 
         $client->request('GET', '/yonetim/kullanicilar', ['q' => 'user_list_view_suspended@example.com']);
         self::assertResponseIsSuccessful();
         self::assertSame($open, $this->summary($client));
-        self::assertSelectorExists('.admin-status--danger');
+        self::assertSelectorExists('.aui-chip--danger');
         self::assertSelectorTextContains('body', 'Askıda');
 
         $client->request('GET', '/yonetim/kullanicilar', ['q' => 'user_list_view_missing_token']);
         self::assertResponseIsSuccessful();
         self::assertSame($open, $this->summary($client));
-        self::assertSelectorTextContains('.admin-user-list__count', '0 kullanıcı');
+        self::assertSelectorTextContains('[data-testid="user-list-count"]', '0 kullanıcı');
         self::assertSelectorTextContains('body', 'Filtrelere uygun kullanıcı bulunamadı.');
-        self::assertSelectorNotExists('a.admin-user-detail');
+        self::assertSelectorNotExists('[data-testid="user-detail-link"]');
     }
 
     private function browser(): KernelBrowser

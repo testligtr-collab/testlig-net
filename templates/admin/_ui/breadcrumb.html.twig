@@ -1,0 +1,24 @@
+{#
+  Sayfa yolu YALNIZ üst çubukta gösterilir (sayfa içinde ikinci bir yol yazılmaz).
+  workspace: çalışma alanı kabuğunda kök bağlantı 'Çalışma alanı' olur.
+  sections: nav_sections; current_label: bu sayfanın adı; trail: ara bağlantılar [{label, href}].
+#}
+{% set aui_sections = sections|default([])|filter(s => (s['items']|filter(i => i.current)|length) > 0) %}
+<nav class="aui-crumb" aria-label="Konum">
+    {% if workspace|default(false) %}<a href="{{ path('app_workspace_dashboard') }}">Çalışma alanı</a>{% else %}<a href="{{ path('app_admin_dashboard') }}">Yönetim</a>{% endif %}
+    {% set aui_first_label = trail|default([]) is not empty ? (trail|default([])|first).label : current_label %}
+{% if aui_sections is not empty and (aui_sections|first).id != 'overview' and (aui_sections|first).label != aui_first_label %}
+        <span class="aui-crumb__sep" aria-hidden="true">/</span>
+        <span class="aui-crumb__section">{{ (aui_sections|first).label }}</span>
+    {% endif %}
+    {% for step in trail|default([]) %}
+        <span class="aui-crumb__sep" aria-hidden="true">/</span>
+        <a href="{{ step.href }}">{{ step.label }}</a>
+    {% endfor %}
+    <span class="aui-crumb__sep" aria-hidden="true">/</span>
+    {% if current_href|default('') != '' %}
+        <a href="{{ current_href }}" aria-current="page">{{ current_label }}</a>
+    {% else %}
+        <span class="aui-crumb__current" aria-current="page">{{ current_label }}</span>
+    {% endif %}
+</nav>

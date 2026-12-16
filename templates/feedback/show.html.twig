@@ -1,0 +1,23 @@
+{% extends 'feedback/layout.html.twig' %}
+
+{% block title %}Geri bildirim — Testlig{% endblock %}
+
+{% block feedback_content %}
+    <p class="eyebrow"><a href="{{ path('app_feedback_index') }}">← Geri bildirimlerim</a></p>
+
+    <header class="support-page__head">
+        <p class="feedback-kind" data-testid="feedback-kind">Geri bildirim · {{ feedback.type.label() }}</p>
+        <h1 class="support-page__title" data-testid="feedback-subject">{{ feedback.subject }}</h1>
+        <p class="support-page__meta">
+            <span class="support-status feedback-status--{{ feedback.userFacingStatus.userKey() }}" data-testid="feedback-status">{{ feedback.userFacingStatus.userLabel() }}</span>
+            <span class="muted">Gönderim: {{ feedback.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }} (Europe/Istanbul)</span>
+        </p>
+    </header>
+
+    <section class="support-block" aria-labelledby="feedback-body-heading">
+        <h2 id="feedback-body-heading">Mesajın</h2>
+        <div class="support-readonly" data-testid="feedback-body">{{ feedback.body|nl2br }}</div>
+    </section>
+
+    <p class="muted" data-testid="feedback-no-reply">Geri bildirimlere yanıt verilmez. Yanıt bekliyorsan <a href="{{ path('app_support_new') }}">Destek Talebi</a> oluşturabilirsin.</p>
+{% endblock %}

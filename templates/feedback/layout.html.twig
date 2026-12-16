@@ -1,0 +1,37 @@
+{% set flash_testids = { success: 'feedback-flash' } %}
+{% extends is_granted('ROLE_STUDENT')
+    ? 'student/layout.html.twig'
+    : (is_granted('ROLE_PARENT')
+        ? 'parent/layout.html.twig'
+        : (is_granted('ROLE_TEACHER')
+            ? 'teacher/layout.html.twig'
+            : 'feedback/_public_layout.html.twig')) %}
+
+{% block flashes %}{% endblock %}
+
+{% block student_content %}
+    <section class="page page--wide support-page feedback-page" data-testid="feedback-page">
+        {{ block('feedback_content') }}
+    </section>
+{% endblock %}
+
+{% block parent_content %}
+    <section class="page page--wide support-page feedback-page" data-testid="feedback-page">
+        {{ block('feedback_content') }}
+    </section>
+{% endblock %}
+
+{% block teacher_content %}
+    <section class="page page--wide support-page feedback-page" data-testid="feedback-page">
+        {{ block('feedback_content') }}
+    </section>
+{% endblock %}
+
+{% block feedback_frame %}
+    <section class="page page--wide support-page feedback-page" data-testid="feedback-page">
+        {% include 'panel/_flashes.html.twig' with { flash_testids: flash_testids } only %}
+        {{ block('feedback_content') }}
+    </section>
+{% endblock %}
+
+{% block feedback_content %}{% endblock %}

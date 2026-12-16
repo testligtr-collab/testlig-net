@@ -1,0 +1,268 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Müfredat Yönetimi — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Müfredat Yönetimi' } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set status_labels = { 'draft': 'Taslak', 'published': 'Yayında', 'retired': 'Emekli' } %}
+    {% set status_variants = { 'draft': 'neutral', 'published': 'success', 'retired': 'neutral' } %}
+    {% set stage_grades = { 'ilkokul': [1, 2, 3, 4], 'ortaokul': [5, 6, 7, 8], 'lise': [9, 10, 11, 12] } %}
+    {% set stage_gates = [] %}
+    {% set grade_gates = {} %}
+    {% for gate in gates %}
+        {% if gate.kind == 'stage' %}
+            {% set stage_gates = stage_gates|merge([gate]) %}
+        {% else %}
+            {% set grade_gates = grade_gates|merge({ ('g' ~ gate.gateKey): gate }) %}
+        {% endif %}
+    {% endfor %}
+    {% set selected_stage = filters.kademe %}
+    {% if filters.sinif %}
+        {% set selected_value = filters.sinif + 0 %}
+        {% set selected_stage = selected_value <= 4 ? 'ilkokul' : (selected_value <= 8 ? 'ortaokul' : 'lise') %}
+    {% endif %}
+    {% set status_options = [] %}
+    {% for value, label in status_labels %}
+        {% set status_options = status_options|merge([{ value: value, label: label }]) %}
+    {% endfor %}
+    {% set subject_options = [] %}
+    {% for subject in subjects %}
+        {% set subject_options = subject_options|merge([{ value: subject.id, label: subject.name }]) %}
+    {% endfor %}
+    {% set grade_options = [] %}
+    {% for grade in grades %}
+        {% set grade_options = grade_options|merge([{ value: grade.value ~ '', label: grade.value ~ '. sınıf' }]) %}
+    {% endfor %}
+    {% set filter_query = { q: filters.q|default(''), ders: filters.ders|default(''), sinif: filters.sinif|default(''), durum: filters.durum|default(''), kademe: filters.kademe|default('') } %}
+    {% set filters_active = admin_filters_active({ q: filters.q|default(''), ders: filters.ders|default(''), sinif: filters.sinif|default(''), durum: filters.durum|default('') }) %}
+    {% set header_actions = can_manage ? [{ kind: 'create', label: 'Yeni program', href: path('app_admin_curriculum_new') }] : [] %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Müfredat Yönetimi',
+            description: 'Kademe, sınıf düzeyi, ders ve programı buradan seç ve yönet.',
+            actions: header_actions
+        } only %}
+
+        {% if gate_error %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: gate_error } only %}
+        {% endif %}
+
+        <div class="aui-notice aui-notice--info">
+            <p class="aui-notice__body">Kazanımlar programın içindedir. Öğrenci kataloğu ayrı bir yayın zinciridir. Operasyonel sınıf adı, örneğin 5-A, bu listedeki sınıf düzeyi değildir. Kademe ve sınıf düzeyi sabittir. Yeni düzey eklenmez. Sınıf düzeyi silinmez. Pasif kayıt öğrenci erişimini kapatır; yeniden açmak alt kayıtların kendi durumunu değiştirmez. Arşiv ve emekli ayrıdır, geri açılmaz. Sayaçlar seçili filtreden bağımsızdır.</p>
+        </div>
+
+        <section class="aui-stage-grid" aria-label="Kademe">
+            {% for gate in stage_gates %}
+                <article class="aui-card aui-stage{% if selected_stage == gate.gateKey %} is-selected{% endif %}">
+                    <div class="aui-stage__head">
+                        <h2 class="aui-stage__title">
+                            <a href="{{ path('app_admin_curriculum', { q: filters.q, ders: filters.ders, kademe: gate.gateKey, durum: filters.durum }) }}"{% if selected_stage == gate.gateKey %} aria-current="page"{% endif %}>{{ gate.label }}</a>
+                        </h2>
+                        {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: gate.status.value == 'active' ? 'Aktif' : 'Pasif', variant: gate.status.value == 'active' ? 'success' : 'warning' } only %}
+                    </div>
+                    <p class="aui-card-hint">Sabit kademe. Oluşturulmaz ve silinmez.</p>
+                </article>
+            {% endfor %}
+        </section>
+
+        {% if selected_stage %}
+            <div class="aui-grade-nav" aria-label="Seçilen kademenin sınıf düzeyleri">
+                {% for grade in stage_grades[selected_stage] %}
+                    {% set grade_gate = grade_gates['g' ~ grade]|default(null) %}
+                    <a class="aui-grade{% if filters.sinif == grade ~ '' %} is-selected{% endif %}" href="{{ path('app_admin_curriculum', { q: filters.q, ders: filters.ders, sinif: grade, durum: filters.durum }) }}"{% if filters.sinif == grade ~ '' %} aria-current="page"{% endif %}>
+                        <span>{{ grade }}. sınıf</span>
+                        <small>{{ grade_gate and grade_gate.status.value == 'active' ? 'Aktif' : 'Pasif' }}</small>
+                    </a>
+                {% endfor %}
+            </div>
+            {% if can_manage or can_availability %}
+                <details class="aui-fold">
+                    <summary role="button">İşlemler</summary>
+                    <div class="aui-fold__body">
+                        {% for gate in stage_gates %}
+                            {% if gate.gateKey == selected_stage %}
+                                {% if can_manage %}
+                                    <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_stage_rename', { key: gate.gateKey }) }}">
+                                        <p class="aui-help">Ad değişikliği kademenin kimliğini değiştirmez.</p>
+                                        <label class="aui-field"><span class="aui-label">Görünen ad</span><input class="aui-control" name="admin_curriculum_rename_gate[title]" value="{{ gate.label }}" maxlength="80"></label>
+                                        <input type="hidden" name="admin_curriculum_rename_gate[reasonCode]" value="curriculum_correction">
+                                        <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_rename_gate[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Ad değişikliğini onaylıyorum</span></span></label>
+                                        <input type="hidden" name="admin_curriculum_rename_gate[_token]" value="{{ csrf_token('admin_curriculum_rename_gate_stage_' ~ gate.gateKey) }}">
+                                        <div><button class="aui-btn aui-btn--secondary" type="submit">Adı kaydet</button></div>
+                                    </form>
+                                {% endif %}
+                                {% if can_availability and gate.status.value == 'active' %}
+                                    <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_stage_access', { key: gate.gateKey, mode: 'pasif' }) }}">
+                                        <p class="aui-help">Pasif yapmak öğrenciyi kapatır. Alt kayıtların kendi durumu değişmez. Bu işlem arşiv değildir.</p>
+                                        <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_passive_gate[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Pasif yapmayı onaylıyorum. Alt kayıtların kendi durumu değişmez.</span></span></label>
+                                        <input type="hidden" name="admin_curriculum_passive_gate[reasonCode]" value="curriculum_passive">
+                                        <input type="hidden" name="admin_curriculum_passive_gate[_token]" value="{{ csrf_token('admin_curriculum_pasif_gate_stage_' ~ gate.gateKey) }}">
+                                        <div><button class="aui-btn aui-btn--secondary" type="submit">{{ gate.gateKey == 'ilkokul' ? 'İlkokulu pasif yap' : (gate.gateKey == 'ortaokul' ? 'Ortaokulu pasif yap' : 'Liseyi pasif yap') }}</button></div>
+                                    </form>
+                                {% elseif can_availability %}
+                                    <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_stage_access', { key: gate.gateKey, mode: 'aktif' }) }}">
+                                        <p class="aui-help">Yeniden açmak alt kayıtların kendi durumunu yazmaz.</p>
+                                        <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_active_gate[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Yeniden aktif etmeyi onaylıyorum. Alt kayıtların kendi durumu değişmez.</span></span></label>
+                                        <input type="hidden" name="admin_curriculum_active_gate[reasonCode]" value="curriculum_activate">
+                                        <input type="hidden" name="admin_curriculum_active_gate[_token]" value="{{ csrf_token('admin_curriculum_aktif_gate_stage_' ~ gate.gateKey) }}">
+                                        <div><button class="aui-btn aui-btn--secondary" type="submit">{{ gate.label }} düzeyini yeniden aktif yap</button></div>
+                                    </form>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                        {% for grade in stage_grades[selected_stage] %}
+                            {% set grade_gate = grade_gates['g' ~ grade]|default(null) %}
+                            {% if grade_gate and can_manage %}
+                                <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_grade_rename', { grade: grade_gate.gateKey }) }}">
+                                    <label class="aui-field"><span class="aui-label">{{ grade }}. sınıf görünen adı</span><input class="aui-control" name="admin_curriculum_rename_gate[title]" value="{{ grade_gate.label }}" maxlength="80"></label>
+                                    <input type="hidden" name="admin_curriculum_rename_gate[reasonCode]" value="curriculum_correction">
+                                    <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_rename_gate[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Ad değişikliğini onaylıyorum</span></span></label>
+                                    <input type="hidden" name="admin_curriculum_rename_gate[_token]" value="{{ csrf_token('admin_curriculum_rename_gate_grade_' ~ grade_gate.gateKey) }}">
+                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Adı kaydet</button></div>
+                                </form>
+                            {% endif %}
+                            {% if grade_gate and can_availability and grade_gate.status.value == 'active' %}
+                                <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_grade_access', { grade: grade_gate.gateKey, mode: 'pasif' }) }}">
+                                    <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_passive_gate[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Pasif yapmayı onaylıyorum. Alt kayıtların kendi durumu değişmez.</span></span></label>
+                                    <input type="hidden" name="admin_curriculum_passive_gate[reasonCode]" value="curriculum_passive">
+                                    <input type="hidden" name="admin_curriculum_passive_gate[_token]" value="{{ csrf_token('admin_curriculum_pasif_gate_grade_' ~ grade_gate.gateKey) }}">
+                                    <div><button class="aui-btn aui-btn--secondary" type="submit">{{ grade_gate.label }} düzeyini pasif yap</button></div>
+                                </form>
+                            {% elseif grade_gate and can_availability %}
+                                <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_grade_access', { grade: grade_gate.gateKey, mode: 'aktif' }) }}">
+                                    <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_active_gate[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Yeniden aktif etmeyi onaylıyorum. Alt kayıtların kendi durumu değişmez.</span></span></label>
+                                    <input type="hidden" name="admin_curriculum_active_gate[reasonCode]" value="curriculum_activate">
+                                    <input type="hidden" name="admin_curriculum_active_gate[_token]" value="{{ csrf_token('admin_curriculum_aktif_gate_grade_' ~ grade_gate.gateKey) }}">
+                                    <div><button class="aui-btn aui-btn--secondary" type="submit">{{ grade_gate.label }} düzeyini yeniden aktif yap</button></div>
+                                </form>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </details>
+            {% endif %}
+        {% else %}
+            <p class="aui-card-hint">Bir kademe seçin. Sınıf düzeyleri seçilen kademenin altında açılır.</p>
+        {% endif %}
+
+        {% include 'admin/_ui/stat_row.html.twig' with {
+            aria_label: 'Program özeti',
+            items: [
+                { label: 'Toplam program', value: summary.total, tone: 'info', attrs: { 'data-curriculum-summary': 'total' } },
+                { label: 'Taslak', value: summary.draft, tone: 'warning', attrs: { 'data-curriculum-summary': 'draft' } },
+                { label: 'Yayında', value: summary.published, tone: 'success', attrs: { 'data-curriculum-summary': 'published' } },
+                { label: 'Emekli', value: summary.retired, tone: 'neutral', attrs: { 'data-curriculum-summary': 'retired' } }
+            ]
+        } only %}
+
+        <section class="aui-section-stack" aria-labelledby="curriculum-programs">
+            <h2 class="aui-section-title" id="curriculum-programs">Program ve kazanımlar</h2>
+            <p class="aui-page-lead">{% if filters.sinif %}{{ filters.sinif }}. sınıf düzeyinin programları. Katalog kaydı bu listeden ayrıdır.{% else %}Sınıf seçilince liste o düzeyle sınırlanır. Katalog yayını programın yayınını değiştirmez.{% endif %}</p>
+
+            {% include 'admin/_ui/filter_bar.html.twig' with {
+                action: path('app_admin_curriculum'),
+                aria_label: 'Programları filtrele',
+                active: filters_active,
+                clear_href: path('app_admin_curriculum'),
+                hidden: filters.kademe ? { kademe: filters.kademe } : {},
+                fields: [
+                    { kind: 'search', id: 'curriculum-filter-q', name: 'q', label: 'Program adı veya kod', value: filters.q|default(''), placeholder: 'Program adı veya kod', maxlength: 100 },
+                    { kind: 'select', id: 'curriculum-filter-subject', name: 'ders', label: 'Ders', value: filters.ders|default(''), blank_label: 'Tüm dersler', options: subject_options },
+                    { kind: 'select', id: 'curriculum-filter-grade', name: 'sinif', label: 'Sınıf düzeyi', value: filters.sinif|default(''), blank_label: 'Tüm sınıflar', options: grade_options },
+                    { kind: 'select', id: 'curriculum-filter-status', name: 'durum', label: 'Durum', value: filters.durum|default(''), blank_label: 'Tüm durumlar', options: status_options }
+                ]
+            } only %}
+
+            {% if rows is empty %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Kayıt yok',
+                    body: filters.sinif ? 'Bu sınıf düzeyinde program yok. Başka bir sınıf düzeyi seç ya da filtreleri temizle.' : 'Filtrelere uygun program bulunamadı. Filtreleri temizleyip yeniden dene.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% else %}
+                {% embed 'admin/_ui/table_card.html.twig' with {
+                    title: 'Program listesi',
+                    heading_id: 'curriculum-program-list-heading',
+                    count_label: rows|length ~ ' kayıt',
+                    table_class: ' aui-table--wide aui-curriculum-program-table'
+                } %}
+                    {% block table %}
+                        <thead>
+                            <tr>
+                                <th scope="col">Program</th>
+                                <th scope="col">Ders</th>
+                                <th scope="col">Sınıf</th>
+                                <th scope="col">Sürüm</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in rows %}
+                                <tr>
+                                    <td id="curriculum-program-{{ row.id }}" data-label="Program">
+                                        <span class="aui-table__title aui-curriculum-program__name">{{ row.name }}</span>
+                                        <details class="aui-tech aui-tech--inline">
+                                            <summary>Teknik bilgiler</summary>
+                                            <dl class="aui-kv aui-kv--tight">
+                                                <div class="aui-kv__item"><dt>Teknik kod</dt><dd><code>{{ row.code }}</code></dd></div>
+                                            </dl>
+                                            <p class="aui-help">Bu kod resmî kazanım kodu değildir.</p>
+                                        </details>
+                                    </td>
+                                    <td class="aui-curriculum-program__subject" data-label="Ders">{{ row.subject.name }}</td>
+                                    <td class="aui-curriculum-program__grade" data-label="Sınıf">{{ row.gradeLevel.value }}. sınıf</td>
+                                    <td class="aui-curriculum-program__version" data-label="Sürüm">{{ row.version }}</td>
+                                    <td class="aui-curriculum-program__status" data-label="Durum">{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status_labels[row.status.value], variant: status_variants[row.status.value] } only %}</td>
+                                    <td class="aui-table__end aui-curriculum-program__action" data-label="İşlem"><a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_curriculum_show', { id: row.id }) }}" aria-describedby="curriculum-program-{{ row.id }}">İncele</a></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    {% endblock %}
+                    {% block footer %}
+                        {% if pages > 1 %}
+                            <nav class="aui-pagination" aria-label="Sayfalar">
+                                <p class="aui-pagination__meta">Sayfa {{ page }} / {{ pages }}</p>
+                            </nav>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+            {% endif %}
+        </section>
+
+        {% if filters.sinif and can_catalog %}
+            {% embed 'admin/_ui/form_section.html.twig' with {
+                title: 'Öğrenci kataloğu',
+                heading_id: 'curriculum-catalog',
+                description: 'Bu liste ' ~ filters.sinif ~ '. sınıf düzeyinin katalog dersleridir. Katalog yayını programın yayınını değiştirmez. Program yayını katalog kaydını yayınlamaz.'
+            } %}
+                {% block content %}
+                    {% if catalog_subjects is empty %}
+                        <p class="aui-card-hint">Bu sınıf düzeyinde öğrenci kataloğu kaydı yok.</p>
+                    {% else %}
+                        <ul class="aui-relations">
+                            {% for subject in catalog_subjects %}
+                                {% set catalog_labels = { 'draft': 'Katalog taslağı', 'published': 'Katalog yayında', 'archived': 'Katalog arşivi' } %}
+                                <li>
+                                    <a href="{{ path('app_admin_catalog_subject', { id: subject.id }) }}">{{ subject.name }}</a>
+                                    <span>{{ catalog_labels[subject.status.value]|default(subject.status.value) }}</span>
+                                    {% if subject.canonicalSubject %}
+                                        <span>Bağlı ders: {{ subject.canonicalSubject.name }}</span>
+                                    {% else %}
+                                        <span>Programa bağlı ders yok</span>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+
+        {% if can_catalog %}
+            <p class="aui-card-hint"><a href="{{ path('app_admin_catalog') }}">Müfredat kataloğu</a> yayımlanmış ders, ünite ve konu zinciri içindir. Program sürümünü değiştirmez.</p>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -217,8 +217,8 @@ final class InstitutionWorkspaceControllerTest extends WebTestCase
         $client->followRedirect();
         $html = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('Ada Koleji', $html);
-        self::assertMatchesRegularExpression('/Aktif öğretmen<\/h3>\s*<p>1<\/p>/', $html);
-        self::assertMatchesRegularExpression('/Aktif öğrenci<\/h3>\s*<p>0<\/p>/', $html);
+        self::assertMatchesRegularExpression('/Aktif öğretmen<\/h3>\s*<p[^>]*>1<\/p>/', $html);
+        self::assertMatchesRegularExpression('/Aktif öğrenci<\/h3>\s*<p[^>]*>0<\/p>/', $html);
 
         $session = $client->getRequest()->getSession();
         $session->set(InstitutionWorkspaceGate::SESSION_KEY, '00000000-0000-7000-8000-000000000099');

@@ -1,0 +1,26 @@
+{% set flash_testids = { success: 'notification-flash' } %}
+{% extends is_granted('ROLE_STUDENT')
+    ? 'student/layout.html.twig'
+    : (is_granted('ROLE_PARENT')
+        ? 'parent/layout.html.twig'
+        : (is_granted('ROLE_TEACHER')
+            ? 'teacher/layout.html.twig'
+            : 'notification/_public_layout.html.twig')) %}
+
+{% block title %}Bildirimler — Testlig{% endblock %}
+
+{% block student_content %}
+    {% include 'notification/_index_content.html.twig' %}
+{% endblock %}
+
+{% block parent_content %}
+    {% include 'notification/_index_content.html.twig' %}
+{% endblock %}
+
+{% block teacher_content %}
+    {% include 'notification/_index_content.html.twig' %}
+{% endblock %}
+
+{% block notification_content %}
+    {% include 'notification/_index_content.html.twig' %}
+{% endblock %}

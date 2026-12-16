@@ -3,7 +3,9 @@
         <h2 id="closing-title" class="hp-section__title">{{ view.closingTitle }}</h2>
         <p class="hp-section__lead hp-section__lead--center">{{ view.closingLead }}</p>
         <div class="btn-group hp-closing__actions">
-            {% include 'components/button.html.twig' with { label: 'Ücretsiz Kayıt Ol', href: path('app_register'), variant: 'cta' } %}
+            {% if feature_enabled('registration') %}
+                {% include 'components/button.html.twig' with { label: 'Ücretsiz Kayıt Ol', href: path('app_register'), variant: 'cta' } %}
+            {% endif %}
             {% include 'components/button.html.twig' with { label: 'Kurumlar için', href: '#kurumlar', variant: 'ghost' } %}
         </div>
     </div>

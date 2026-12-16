@@ -1,0 +1,156 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Yeni program — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Yeni',
+        trail: [{ label: 'Müfredat Yönetimi', href: path('app_admin_curriculum') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yeni program',
+            description: 'Önce dersi seç ya da oluştur, sonra programın taslak sürümünü ekle.',
+            back_href: path('app_admin_curriculum'),
+            back_label: 'Listeye dön'
+        } only %}
+
+        {% include 'admin/_ui/notice.html.twig' with { tone: 'info', body: 'Program taslak oluşur. Bu form programı yayınlamaz. Sınıf düzeyi 1 ile 12 arasından seçilir.' } only %}
+
+        {% if rename_error %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: rename_error } only %}
+        {% endif %}
+
+        <div class="aui-grid-2" data-testid="curriculum-new-grid">
+            <div class="aui-split__main">
+                {{ form_start(subject_form, { attr: { class: 'aui-form', novalidate: 'novalidate' } }) }}
+                    {% embed 'admin/_ui/form_section.html.twig' with {
+                        title: 'Ders',
+                        heading_id: 'curriculum-subject-create',
+                        description: 'Ders, programların bağlandığı genel kayıttır. Kodu sonradan değişmez.'
+                    } %}
+                        {% block content %}
+                            {% for field in subject_form %}
+                                {% if field.vars.name != '_token' %}
+                                    {% include 'admin/_ui/form_row.html.twig' with { row: field } only %}
+                                {% endif %}
+                            {% endfor %}
+                            {% if subject_form.vars.errors|length > 0 %}
+                                <div class="aui-notice aui-notice--error" role="alert" tabindex="-1">
+                                    {% for error in subject_form.vars.errors %}
+                                        <p class="aui-notice__body">{{ error.message }}</p>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Dersi oluştur' }] } only %}
+                        {% endblock %}
+                    {% endembed %}
+                {{ form_end(subject_form) }}
+
+                {% for subject in subject_cards %}
+                    <article class="aui-card aui-form-section aui-curriculum-subject" aria-labelledby="curriculum-subject-{{ subject.id }}">
+                        <div class="aui-form-section__head">
+                            <h2 class="aui-card__title" id="curriculum-subject-{{ subject.id }}">{{ subject.name }}</h2>
+                            <p class="aui-form-section__desc">Kendi durumu: {{ subject.status.value == 'active' ? 'Aktif' : (subject.status.value == 'archived' ? 'Arşiv' : 'Pasif') }}. Pasif ders öğrenciyi kapatır. Arşiv geri açılmaz.</p>
+                        </div>
+                        <div class="aui-form-section__body">
+                            <details class="aui-fold">
+                                <summary role="button">İşlemler</summary>
+                                <div class="aui-fold__body">
+                                    <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_subject_rename', { subject: subject.id }) }}">
+                                        <div class="aui-field">
+                                            <label class="aui-label" for="subject-name-{{ subject.id }}">Ders adı</label>
+                                            <input class="aui-control" id="subject-name-{{ subject.id }}" name="admin_curriculum_rename_subject[title]" value="{{ subject.name }}" maxlength="160">
+                                        </div>
+                                        <input type="hidden" name="admin_curriculum_rename_subject[reasonCode]" value="curriculum_correction">
+                                        <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_rename_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Ad değişikliğini onaylıyorum</span></span></label>
+                                        <input type="hidden" name="admin_curriculum_rename_subject[_token]" value="{{ csrf_token('admin_curriculum_rename_' ~ subject.id) }}">
+                                        <div><button class="aui-btn aui-btn--secondary" type="submit">Ders adını kaydet</button></div>
+                                    </form>
+                                    {% if can_availability and subject.status.value == 'active' %}
+                                        <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_subject_access', { subject: subject.id, mode: 'pasif' }) }}">
+                                            <p class="aui-help">Pasif ders öğrenciyi kapatır. Programa bağlı ünite, konu ve kazanımın kendi durumu değişmez.</p>
+                                            <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_passive_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Dersi pasif yapmayı onaylıyorum</span></span></label>
+                                            <input type="hidden" name="admin_curriculum_passive_subject[reasonCode]" value="curriculum_passive">
+                                            <input type="hidden" name="admin_curriculum_passive_subject[_token]" value="{{ csrf_token('admin_curriculum_pasif_' ~ subject.id) }}">
+                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Dersi pasif yap</button></div>
+                                        </form>
+                                    {% elseif can_availability %}
+                                        <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_subject_access', { subject: subject.id, mode: 'aktif' }) }}">
+                                            <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_active_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Dersi yeniden aktif etmeyi onaylıyorum</span></span></label>
+                                            <input type="hidden" name="admin_curriculum_active_subject[reasonCode]" value="curriculum_activate">
+                                            <input type="hidden" name="admin_curriculum_active_subject[_token]" value="{{ csrf_token('admin_curriculum_aktif_' ~ subject.id) }}">
+                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Dersi yeniden aktif yap</button></div>
+                                        </form>
+                                    {% endif %}
+                                    {% if can_archive and subject.status.value != 'archived' %}
+                                        <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_subject_archive', { subject: subject.id }) }}">
+                                            <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_archive_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Dersi arşivlemeyi onaylıyorum. Arşiv geri açılmaz.</span></span></label>
+                                            <input type="hidden" name="admin_curriculum_archive_subject[reasonCode]" value="curriculum_archive">
+                                            <input type="hidden" name="admin_curriculum_archive_subject[_token]" value="{{ csrf_token('admin_curriculum_archive_subject_' ~ subject.id) }}">
+                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Dersi arşivle</button></div>
+                                        </form>
+                                    {% endif %}
+                                    {% if can_archive and subject.status.value == 'active' %}
+                                        <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_subject_delete', { subject: subject.id }) }}">
+                                            <p class="aui-help">Bağlı program, içerik, soru, test veya sınıf dersi silmeyi durdurur.</p>
+                                            <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_delete_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Kalıcı silmeyi onaylıyorum</span></span></label>
+                                            <input type="hidden" name="admin_curriculum_delete_subject[reasonCode]" value="curriculum_delete">
+                                            <input type="hidden" name="admin_curriculum_delete_subject[_token]" value="{{ csrf_token('admin_curriculum_delete_subject_' ~ subject.id) }}">
+                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Dersi sil</button></div>
+                                        </form>
+                                    {% endif %}
+                                </div>
+                            </details>
+                            <details class="aui-tech">
+                                <summary>Teknik bilgiler</summary>
+                                <dl class="aui-kv aui-kv--tight">
+                                    <div class="aui-kv__item"><dt>Teknik kod</dt><dd><code>{{ subject.code }}</code></dd></div>
+                                </dl>
+                                <p class="aui-help">Kod değişmez. Bu kod resmî kazanım kodu değildir.</p>
+                            </details>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <div class="aui-split__main">
+                {{ form_start(program_form, { attr: { class: 'aui-form', novalidate: 'novalidate' } }) }}
+                    {% embed 'admin/_ui/form_section.html.twig' with {
+                        title: 'Program sürümü',
+                        heading_id: 'curriculum-program-create',
+                        description: 'Kod, program içindeki teknik koddur. Resmî kazanım kodu değildir.'
+                    } %}
+                        {% block content %}
+                            {% if subjects is empty %}
+                                {% include 'admin/_ui/notice.html.twig' with { tone: 'warning', title: 'Bilmen gereken', body: 'Önce bir ders oluşturun. Boş listeden örnek ders seçilmez.', role: 'status' } only %}
+                            {% endif %}
+                            {% for field in program_form %}
+                                {% if field.vars.name != '_token' %}
+                                    {% include 'admin/_ui/form_row.html.twig' with { row: field } only %}
+                                {% endif %}
+                            {% endfor %}
+                            {% if program_form.vars.errors|length > 0 %}
+                                <div class="aui-notice aui-notice--error" role="alert" tabindex="-1">
+                                    {% for error in program_form.vars.errors %}
+                                        <p class="aui-notice__body">{{ error.message }}</p>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            {% include 'admin/_ui/form_actions.html.twig' with {
+                                actions: [
+                                    { kind: 'secondary', label: 'İptal', href: path('app_admin_curriculum') },
+                                    { kind: 'primary', type: 'submit', label: 'Taslak programı oluştur' }
+                                ]
+                            } only %}
+                        {% endblock %}
+                    {% endembed %}
+                {{ form_end(program_form) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

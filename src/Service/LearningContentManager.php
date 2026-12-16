@@ -91,6 +91,7 @@ final class LearningContentManager
         private readonly ClockInterface $clock,
         private readonly LearningDocumentManager $learningDocuments,
         private readonly UserModulePermissionPolicy $modulePermissions,
+        private readonly CurriculumStudentAccess $studentAccess,
     ) {
     }
 
@@ -529,6 +530,7 @@ final class LearningContentManager
 
     public function submitForReview(LearningContent $content, User $actor, string $reasonCode, ?string $operatorNote = null): void
     {
+        $this->assertSimulationLifecycleClosed($content);
         $this->transition($content, $actor, $reasonCode, SecurityAuditAction::LearningContentSubmittedForReview, true, static function (LearningContent $c, LearningContentRevision $r, \DateTimeImmutable $now): void {
             if (!$r->isSealed()) {
                 $r->seal($now);
@@ -553,6 +555,7 @@ final class LearningContentManager
 
     public function publish(LearningContent $content, User $actor, string $reasonCode, ?string $operatorNote = null): void
     {
+        $this->assertSimulationLifecycleClosed($content);
         $reasonCode = $this->normalizeReasonCode($reasonCode);
         $operatorNote = $this->boundedOperatorNote($operatorNote);
         $contentId = $content->getId();
@@ -572,6 +575,7 @@ final class LearningContentManager
                 if (!$lockedContent instanceof LearningContent) {
                     throw LearningContentException::notFound();
                 }
+                $this->assertSimulationLifecycleClosed($lockedContent);
                 $this->assertContentSnapshotUnchanged($lockedContent, $snapshot, full: true);
 
                 if (null === $snapshot['current_revision_id']) {
@@ -1249,7 +1253,7 @@ final class LearningContentManager
             if (!$outcome instanceof CurriculumLearningOutcome) {
                 throw LearningContentException::alignmentInvalid('Learning outcome not found.');
             }
-            if (CurriculumContentStatus::Active !== $outcome->getStatus()) {
+            if (!$this->studentAccess->chainActive($outcome)) {
                 throw LearningContentException::alignmentInvalid('Learning outcome must be active.');
             }
             $program = $outcome->getCurriculumProgram();
@@ -1376,10 +1380,27 @@ final class LearningContentManager
     private function assertPublishableAlignments(LearningContentRevision $revision, LearningContent $content): void
     {
         $rows = $this->entityManager->getConnection()->fetchAllAssociative(
-            'SELECT a.is_primary, a.subject_id, p.status AS program_status, o.status AS outcome_status
+            'SELECT a.is_primary, a.subject_id, p.status AS program_status, p.student_access AS program_access,
+                    s.status AS subject_status, o.status AS outcome_status, u.status AS unit_status,
+                    t.status AS topic_status, pt.status AS parent_status,
+                    stage_gate.status AS stage_status, grade_gate.status AS grade_status
                FROM learning_content_outcome_alignments a
                INNER JOIN curriculum_programs p ON p.id = a.curriculum_program_id
+               INNER JOIN subjects s ON s.id = p.subject_id
                INNER JOIN curriculum_learning_outcomes o ON o.id = a.learning_outcome_id
+               INNER JOIN curriculum_units u ON u.id = o.unit_id
+               INNER JOIN curriculum_topics t ON t.id = o.topic_id
+               LEFT JOIN curriculum_topics pt ON pt.id = t.parent_id
+               LEFT JOIN curriculum_access_gates stage_gate
+                 ON stage_gate.kind = \'stage\'
+                AND stage_gate.gate_key = (CASE
+                    WHEN p.grade_level <= 4 THEN \'ilkokul\'
+                    WHEN p.grade_level <= 8 THEN \'ortaokul\'
+                    ELSE \'lise\'
+                END) COLLATE utf8mb4_unicode_ci
+               LEFT JOIN curriculum_access_gates grade_gate
+                 ON grade_gate.kind = \'grade\'
+                AND grade_gate.gate_key = CAST(p.grade_level AS CHAR) COLLATE utf8mb4_unicode_ci
               WHERE a.revision_id = ?',
             [$revision->getId()->toBinary()],
             [ParameterType::BINARY],
@@ -1399,7 +1420,15 @@ final class LearningContentManager
             if (CurriculumStatus::Published->value !== (string) $row['program_status']) {
                 throw LearningContentException::curriculumNotPublished();
             }
-            if (CurriculumContentStatus::Active->value !== (string) $row['outcome_status']) {
+            if ('active' !== (string) $row['program_access']
+                || 'active' !== (string) ($row['stage_status'] ?? '')
+                || 'active' !== (string) ($row['grade_status'] ?? '')
+                || SubjectStatus::Active->value !== (string) $row['subject_status']
+                || CurriculumContentStatus::Active->value !== (string) $row['outcome_status']
+                || CurriculumContentStatus::Active->value !== (string) $row['unit_status']
+                || CurriculumContentStatus::Active->value !== (string) $row['topic_status']
+                || (null !== $row['parent_status'] && CurriculumContentStatus::Active->value !== (string) $row['parent_status'])
+            ) {
                 throw LearningContentException::alignmentInvalid('Learning outcome must be active.');
             }
         }
@@ -1523,6 +1552,16 @@ final class LearningContentManager
         }
         if (!$contentInstitution->getId()->equals($assetInstitution->getId())) {
             throw LearningContentException::scopeMismatch();
+        }
+    }
+
+    /**
+     * Simulation drafts stay out of review/publish until a later M21 motor slice.
+     */
+    private function assertSimulationLifecycleClosed(LearningContent $content): void
+    {
+        if (LearningContentType::Simulation === $content->getContentType()) {
+            throw LearningContentException::invalidInput('Simülasyon taslakları henüz incelemeye veya yayına alınamaz.');
         }
     }
 

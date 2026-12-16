@@ -2,6 +2,10 @@
 
 {% block title %}Kurumlar — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Kurumlar' } only %}
+{% endblock %}
+
 {% block panel_content %}
     {% set type_labels = {
         'school': 'Okul',
@@ -15,86 +19,109 @@
         'suspended': 'Askıda',
         'archived': 'Arşiv'
     } %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <span>Kurumlar</span>
-    </nav>
-    <div class="admin-page-header">
-        <h1 class="panel-greeting">Kurumlar</h1>
-        {% if can_create %}
-            <a class="btn btn--primary" href="{{ path('app_admin_institution_new') }}">Yeni kurum</a>
+    {% set type_options = [] %}
+    {% for code, label in type_labels %}
+        {% set type_options = type_options|merge([{ value: code, label: label }]) %}
+    {% endfor %}
+    {% set status_options = [] %}
+    {% for code, label in status_labels %}
+        {% set status_options = status_options|merge([{ value: code, label: label }]) %}
+    {% endfor %}
+    {% set filter_query = { q: filters.q|default(''), type: filters.type|default(''), status: filters.status|default('') } %}
+    {% set filters_active = admin_filters_active(filter_query) %}
+    {% set header_actions = can_create ? [{ kind: 'create', label: '+ Yeni kurum', href: path('app_admin_institution_new') }] : [] %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Kurumlar',
+            description: 'Kurumları ve durumlarını tek yerden yönet.',
+            actions: header_actions
+        } only %}
+
+        {% include 'admin/_ui/stat_row.html.twig' with {
+            aria_label: 'Kurum özeti',
+            items: [
+                { label: 'Toplam kurum', value: summary.total, tone: 'info', attrs: { 'data-institution-summary': 'total' } },
+                { label: 'Aktif kurum', value: summary.active, tone: 'success', attrs: { 'data-institution-summary': 'active' } },
+                { label: 'Bekleyen kurum', value: summary.pending, tone: 'warning', attrs: { 'data-institution-summary': 'pending' } },
+                { label: 'Aktif üyelik', value: summary.activeMemberships, tone: 'neutral', attrs: { 'data-institution-summary': 'memberships' } }
+            ]
+        } only %}
+
+        {% include 'admin/_ui/filter_bar.html.twig' with {
+            action: path('app_admin_institutions'),
+            aria_label: 'Kurumları filtrele',
+            active: filters_active,
+            clear_href: path('app_admin_institutions'),
+            fields: [
+                { kind: 'search', id: 'institution-filter-q', name: 'q', label: 'Ara', value: filters.q|default(''), placeholder: 'Kurum adı veya slug', maxlength: 100 },
+                { kind: 'select', id: 'institution-filter-type', name: 'type', label: 'Tür', value: filters.type|default(''), blank_label: 'Tüm türler', options: type_options },
+                { kind: 'select', id: 'institution-filter-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Tüm durumlar', options: status_options }
+            ]
+        } only %}
+
+        {% if result.items is empty %}
+            {% if filters_active %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Sonuç yok',
+                    body: 'Filtrelere uygun kurum bulunamadı. Filtreleri temizleyip yeniden dene.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% else %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Kayıt yok',
+                    body: can_create ? 'Henüz kurum yok. Sağ üstteki düğmeyle ilk kurumu ekle.' : 'Henüz kurum yok.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% endif %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Kurum listesi',
+                heading_id: 'institution-list-heading',
+                count_label: result.totalCount ~ ' kayıt',
+                table_class: ' aui-table--wide'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Kurum</th>
+                            <th scope="col">Tür</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Aktif üye</th>
+                            <th scope="col">Oluşturulma</th>
+                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in result.items %}
+                            <tr>
+                                <td id="institution-row-{{ row.id }}" data-label="Kurum">
+                                    {% include 'admin/_ui/person.html.twig' with {
+                                        initials: row.name|slice(0, 2)|upper,
+                                        tone: 'blue',
+                                        name: row.name,
+                                        lines: ['Ref ' ~ row.shortRef ~ ' · ' ~ row.slug]
+                                    } only %}
+                                </td>
+                                <td data-label="Tür">{{ type_labels[row.type.value]|default(row.type.value) }}</td>
+                                <td data-label="Durum">{% include 'admin/institutions/_status.html.twig' with { code: row.status.value } only %}</td>
+                                <td class="aui-table__num" data-label="Aktif üye">{{ row.activeMemberCount }}</td>
+                                <td data-label="Oluşturulma">{% include 'admin/institutions/_date.html.twig' with { at: row.createdAt, stack: true } only %}</td>
+                                <td class="aui-table__end" data-label="İşlem">
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_institution_detail', { id: row.id }) }}" aria-describedby="institution-row-{{ row.id }}">Detay</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% include 'admin/_ui/pagination.html.twig' with {
+                        result: result,
+                        route: 'app_admin_institutions',
+                        query: filter_query,
+                        noun: 'kurum'
+                    } only %}
+                {% endblock %}
+            {% endembed %}
         {% endif %}
     </div>
-
-    <form method="get" class="admin-filters" action="{{ path('app_admin_institutions') }}">
-        <label>Ara
-            <input type="search" name="q" value="{{ filters.q|default('') }}" maxlength="100" autocomplete="off">
-        </label>
-        <label>Tür
-            <select name="type">
-                <option value="">—</option>
-                {% for t in ['school','course_center','tutoring_center','other'] %}
-                    <option value="{{ t }}" {% if filters.type|default('') == t %}selected{% endif %}>{{ type_labels[t] }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        <label>Durum
-            <select name="status">
-                <option value="">—</option>
-                {% for s in ['pending','active','suspended','archived'] %}
-                    <option value="{{ s }}" {% if filters.status|default('') == s %}selected{% endif %}>{{ status_labels[s] }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        {% include 'admin/_filter_actions.html.twig' with { clear_href: path('app_admin_institutions'), filters: filters } only %}
-    </form>
-
-    {% if result.items is empty %}
-        {% include 'components/empty_state.html.twig' with {
-            title: 'Kayıt yok',
-            body: 'Filtrelere uygun kurum bulunamadı.'
-        } %}
-    {% else %}
-        <div class="admin-table-wrap">
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Ref</th>
-                        <th>Ad</th>
-                        <th>Slug</th>
-                        <th>Tür</th>
-                        <th>Durum</th>
-                        <th>Aktif üye</th>
-                        <th>Oluşturulma</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for row in result.items %}
-                        <tr>
-                            <td><code>{{ row.shortRef }}</code></td>
-                            <td>{{ row.name }}</td>
-                            <td><code>{{ row.slug }}</code></td>
-                            <td data-label="Tür">{{ type_labels[row.type.value]|default(row.type.value) }}</td>
-                            <td data-label="Durum">{% include 'components/status_chip.html.twig' with { label: status_labels[row.status.value]|default(row.status.value), variant: 'accent' } %}</td>
-                            <td>{{ row.activeMemberCount }}</td>
-                            <td>{{ row.createdAt|utc_present }}</td>
-                            <td><a href="{{ path('app_admin_institution_detail', { id: row.id }) }}">Detay</a></td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    {% endif %}
-
-    {% include 'components/admin_pagination.html.twig' with {
-        result: result,
-        route: 'app_admin_institutions',
-        query: {
-            q: filters.q|default(''),
-            type: filters.type|default(''),
-            status: filters.status|default('')
-        }
-    } %}
 {% endblock %}

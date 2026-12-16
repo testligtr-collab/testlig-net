@@ -1,0 +1,80 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Ödev ve projeler — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Ödev ve projeler' } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set status_variants = { assigned: 'info', draft: 'warning' } %}
+    <div class="aui-page" data-testid="admin-homework-overview">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Ödev ve projeler',
+            description: 'Sınıflara atanmış ödevlerin kurum, sınıf, durum ve teslim özetini buradan izle.'
+        } only %}
+
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: 'info',
+            body: 'Teslim metni ve öğrenci bilgisi burada açılmaz. Saatler Türkiye saatine göre gösterilir. Teslim sayısı yalnız gönderilmiş kayıtları sayar; taslaklar dahil değildir.'
+        } only %}
+
+        {% if rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Henüz atanmış ödev yok.',
+                body: 'Öğretmenler sınıflarına ödev atadığında kayıtlar burada görünür.',
+                count_label: '0 kayıt'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Atanmış ödevler',
+                heading_id: 'homework-list-heading',
+                count_label: total ~ ' kayıt',
+                count_testid: 'admin-homework-count',
+                table_class: ' aui-table--wide aui-hw-table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Ödev</th>
+                            <th scope="col">Kurum</th>
+                            <th scope="col">Sınıf</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Son teslim</th>
+                            <th scope="col" class="aui-table__num">Teslim sayısı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr data-testid="admin-homework-row" data-status="{{ row.statusValue }}" data-submissions="{{ row.submissionCount }}">
+                                <td data-label="Ödev"><span class="aui-table__title aui-hw__title">{{ row.title }}</span></td>
+                                <td data-label="Kurum">{{ row.institutionName }}</td>
+                                <td data-label="Sınıf">{{ row.classroomName }}</td>
+                                <td data-label="Durum" class="aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.statusLabel, variant: status_variants[row.statusValue]|default('neutral') } only %}</td>
+                                <td data-label="Son teslim" class="aui-nowrap">
+                                    <time datetime="{{ row.dueAt|date('c') }}">{{ row.dueAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</time>
+                                </td>
+                                <td data-label="Teslim sayısı" class="aui-table__num" data-testid="admin-homework-submissions">{{ row.submissionCount }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if last_page > 1 %}
+                        <nav class="aui-pagination" aria-label="Ödev listesi sayfaları" data-testid="admin-homework-pagination">
+                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                            <div class="aui-pagination__links">
+                                {% if page > 1 %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page - 1}) }}">Önceki</a>
+                                {% endif %}
+                                {% if page < last_page %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page + 1}) }}">Sonraki</a>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
+{% endblock %}

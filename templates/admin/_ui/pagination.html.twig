@@ -1,0 +1,21 @@
+{# Tablo altı sayfalama. result: AdminPagedResult; route, route_params, query; noun: "paket" gibi çoğul olmayan ad. #}
+{% set aui_total = result.totalCount %}
+{% set aui_pages = result.totalPages() %}
+{% set aui_first = aui_total == 0 ? 0 : ((result.page - 1) * result.pageSize) + 1 %}
+{% set aui_last = min(aui_total, result.page * result.pageSize) %}
+{% set aui_params = route_params|default({})|merge(query|default({})) %}
+<nav class="aui-pagination" aria-label="Sayfalama">
+    <p class="aui-pagination__meta">{{ aui_total }} {{ noun|default('kayıt') }} içinden {{ aui_first }}–{{ aui_last }} gösteriliyor · {{ result.pageSize }}/sayfa</p>
+    <div class="aui-pagination__links">
+        {% if result.page > 1 %}
+            <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path(route, aui_params|merge({ page: result.page - 1, page_size: result.pageSize })) }}">Önceki</a>
+        {% else %}
+            <span class="aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Önceki</span>
+        {% endif %}
+        {% if result.page < aui_pages %}
+            <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path(route, aui_params|merge({ page: result.page + 1, page_size: result.pageSize })) }}">Sonraki</a>
+        {% else %}
+            <span class="aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Sonraki</span>
+        {% endif %}
+    </div>
+</nav>

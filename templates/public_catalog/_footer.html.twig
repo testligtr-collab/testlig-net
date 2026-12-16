@@ -1,13 +1,17 @@
+{% set footer_cols = public_footer_columns('catalog') %}
 <footer class="site-footer">
     <div class="container site-footer__grid">
-        <div>
-            <h2>Keşfet</h2>
-            <ul>
-                <li><a href="{{ path('app_public_catalog') }}">Dersleri keşfet</a></li>
-                <li><a href="{{ path('app_login') }}">Giriş yap</a></li>
-                <li><a href="{{ path('app_register') }}">Ücretsiz hesap oluştur</a></li>
-            </ul>
-        </div>
+        {% if footer_cols.explore is not empty %}
+            <div>
+                <h2>Keşfet</h2>
+                <ul>
+                    {% for item in footer_cols.explore %}
+                        {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? path(item.route) ~ '#' ~ item.fragment : path(item.route)) %}
+                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
         <div>
             <h2>Yasal</h2>
             {% include 'legal/_links.html.twig' %}

@@ -1,0 +1,89 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Medya ve depolama — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Medya ve depolama'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-media">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Medya ve depolama',
+            description: 'Platform kapsamındaki kayıtlı medya varlıklarını buradan gör. Liste, depolama sunucusuna istek atmadan kayıt bilgisinden gelir.'
+        } only %}
+
+        {% if rows is empty %}
+            <h2 id="media-list-heading" class="sr-only">Medya kayıtları</h2>
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Platform medya kaydı yok',
+                body: 'Platform kapsamında kayıtlı bir medya varlığı oluştuğunda burada görünür. Kurum kayıtları listelenmez.',
+                count_label: '0 platform kaydı'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Medya kayıtları',
+                heading_id: 'media-list-heading',
+                count_label: total ~ ' platform kaydı',
+                table_class: ' aui-media-table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Tür</th>
+                            <th scope="col">Boyut</th>
+                            <th scope="col">Depolama</th>
+                            <th scope="col">Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                <td data-label="Tür">
+                                    <span class="admin-result-field__label sr-only">Tür</span>
+                                    <span class="admin-result-field__value">{{ row.kind_label }}</span>
+                                </td>
+                                <td data-label="Boyut" class="aui-nowrap">
+                                    <span class="admin-result-field__label sr-only">Boyut</span>
+                                    <span class="admin-result-field__value">{{ row.byte_size_label }}</span>
+                                </td>
+                                <td data-label="Depolama">
+                                    <span class="admin-result-field__label sr-only">Depolama</span>
+                                    <span class="admin-result-field__value">{{ row.storage_label }}</span>
+                                </td>
+                                <td data-label="Durum" class="aui-nowrap">
+                                    <span class="admin-result-field__label sr-only">Durum</span>
+                                    <span class="admin-status sr-only">{{ row.status_label }}</span>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: '',
+                                        label: row.status_label,
+                                        variant: row.status_tone == 'success' ? 'success' : (row.status_tone == 'warning' ? 'warning' : 'neutral')
+                                    } only %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if last_page > 1 %}
+                        <nav class="aui-pagination" aria-label="Medya listesi sayfaları">
+                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                            <div class="aui-pagination__links">
+                                {% if page > 1 %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_media_inventory', {page: page - 1}) }}">Önceki</a>
+                                {% endif %}
+                                {% if page < last_page %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_media_inventory', {page: page + 1}) }}">Sonraki</a>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
+{% endblock %}

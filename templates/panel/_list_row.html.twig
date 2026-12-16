@@ -1,0 +1,27 @@
+{#
+  List row for panel lists.
+  Required: title
+  Optional: href, meta, badge ({state, label} for _status_badge), action_href, action_label
+#}
+<li class="pnl-list-row">
+    <div class="pnl-list-row__main">
+        {% if href|default('') != '' %}
+            <a class="pnl-list-row__title" href="{{ href }}">{{ title }}</a>
+        {% else %}
+            <p class="pnl-list-row__title">{{ title }}</p>
+        {% endif %}
+        {% if meta|default('') != '' %}
+            <p class="pnl-list-row__meta">{{ meta }}</p>
+        {% endif %}
+    </div>
+    {% if badge|default(null) or action_href|default('') != '' %}
+        <div class="pnl-list-row__side">
+            {% if badge|default(null) %}
+                {% include 'panel/_status_badge.html.twig' with {state: badge.state, label: badge.label} only %}
+            {% endif %}
+            {% if action_href|default('') != '' %}
+                <a class="btn btn--ghost" href="{{ action_href }}">{{ action_label }}</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</li>

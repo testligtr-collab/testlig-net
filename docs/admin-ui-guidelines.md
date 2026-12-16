@@ -4,23 +4,25 @@ Bu kabuk yalnız `/yonetim` ve onun altında açılan sayfalar içindir. Öğren
 
 ## Renk
 
-Mevcut Testlig tokenları kullanılır: mavi ana renk, turuncu yalnız ana eylem, açık mavi-gri zemin, beyaz kart. Yeni renk `assets/styles/admin.css` içinde bu tokenlara bağlanır. Sayfa içine `style=""` yazılmaz. Renk, metinsiz durum anlatmaz.
+Admin kabuğu `--adm-*` tokenlarını kullanır (`assets/styles/admin.css` başı): zemin `#F3F5FA`, yüzey `#FFFFFF`, çizgi `#E3E8F2`, metin `#0E1630`, ikincil `#5B6584`, ana `#3550E6` (hover `#2238B8`, soft `#E8ECFF`), oluşturma eylemi `#F26B3A`, başarı/uyarı/tehlike/nötr soft çiftleri. Grup renk aileleri: panel, people, campus, learn, media, qna, support, site, pay, safe, dev. Mevcut `--tl-*` referansları admin kökünde bu tokenlara bağlanır. Sayfa içine `style=""` yazılmaz. Renk, metinsiz durum anlatmaz; WCAG AA (4.5:1) korunur.
 
 ## Menü
 
-`AdminNavBuilder` tek yetki kaynağıdır. Şablon `is_granted` veya `ROLE_*` ile yeni menü kararı vermez. Operasyon grubu yalnız builder öğeyi ürettiyse görünür. İkon adı istekten okunmaz; `AdminIconCatalog` bilinmeyen adı `default` yapar.
+`AdminNavBuilder` tek yetki ve sıra kaynağıdır. Şablon `is_granted` veya `ROLE_*` ile yeni menü kararı vermez. Sol menü açık renkli (beyaz zemin); gruplar `details/summary`, ton noktası ve öğe sayısı gösterir. “Menüde ara” istemci filtresidir (Stimulus `admin-nav`, Ctrl+K); JS yoksa menü aynen çalışır. Açık/kapalı gruplar `localStorage` ile hatırlanır; aktif sayfanın grubu her zaman açıktır. Geliştiriliyor grubu planlı öğeleri taşır ve soluk metin kullanır. İkon adı istekten okunmaz; `AdminIconCatalog` bilinmeyen adı `default` yapar.
 
 Admin ödeme, webhook, uzlaştırma ve denetim bağlantısını görmez. SuperAdmin bu bağlantıları görür. İki rol de üyelik olmadan `/kurum` açamaz.
 
 ## Bileşenler
 
-- `admin-sidebar` / `panel-sidebar`: marka, ad, rol, gruplar, ana sayfa, hesabım, CSRF’li çıkış
-- `admin-topbar`: 1024 px altında menü, “Yönetim” ve baş harf
-- `admin-metric`: gerçek sayım; bağlantısı olmayan kart tıklanabilir görünmez
+- `admin-sidebar` / `panel-sidebar`: marka, arama, ad, rol, tonlu gruplar, ana sayfa, hesabım, CSRF’li çıkış
+- `admin-topbar`: beyaz, alt çizgi; 1024 px altında menü; breadcrumb ve baş harf
+- `admin-metric`: gerçek sayım; renk ailesi ikon kutusu; bağlantısı olmayan kart tıklanabilir görünmez
 - `admin-filters`: etiketli GET araç çubuğu ve aktif filtrede “Temizle”
 - `admin-table` / `admin-table-wrap`: yatay kaydırma yalnız bu kapsayıcıda
-- `admin-status`: Türkçe etiket ve varyant noktası
+- `admin-status`: Türkçe etiket ve varyant noktası (token soft zeminler)
+- Butonlar min 44px; turuncu yalnız oluştur; birincil mavi; tehlike çerçeveli
 - `empty-state` ve `admin-flash`
+- Fontlar self-host: gövde Inter, başlık/metrik Space Grotesk (`assets/fonts/`, OFL)
 
 ## Eşikler
 
@@ -44,6 +46,19 @@ Domain değeri değişmez. `AdminStatusLabels` onu Türkçe metne ve `neutral`, 
 5. Yazma formu POST, CSRF ve mevcut voter ile kalsın.
 6. E-posta, UUID, storage key, ciphertext ve parola özetini listeye koyma.
 7. `docs/browser-acceptance.md` içindeki ekran listesine sentetik görüntüyü ekle.
+
+## Haberler listesi görsel referansı (8 Kasım 2026)
+
+`/yonetim/haberler` başlık, kısa açıklama, `+ Yeni haber`, beyaz Haber listesi kartı ve ayrı Kategoriler kartından oluşur. Masaüstü tablo sütunları Başlık, Kategori, Durum, İşlemdir. Durum `admin-status` ile Türkçe metin ve renkli noktadır. Mobilde etiketli kartlar ve en az 44 px İncele hedefi vardır. Kategori kartı masaüstünde içerik yüksekliğindedir; mobilde listenin altındadır. Sayaç, filtre, sayfalama ve haber görseli yoktur. Liste en yeni 100 kayıttır. Oluşturma, düzenleme ve detay bu dilimde yeniden tasarlanmaz. CI ekranı canlı görsel kabul değildir.
+
+## Haber oluşturma ve düzenleme görsel referansı (8 Kasım 2026)
+
+`/yonetim/haberler/yeni` ve taslak `/yonetim/haberler/{id}/duzenle` aynı ortak form düzenini kullanır. Başlık Yeni haber veya Haberi düzenle’dir. Ana beyaz kartta mevcut düz metin alanları (başlık, özet, kategori, gövde) ve kısa yardım metinleri vardır. Birincil eylem taslak kaydı anlatır (Taslağı kaydet / Taslağı güncelle); yayın düğmesi yoktur. Sağda yalnız gerçek durum/yardım özeti vardır; masaüstünde ana kolon kadar uzamaz. Mobilde tek kolon ve en az 44 px eylem hedefleri vardır. Liste ve detay bu dilimde yeniden tasarlanmaz. CI ekranı canlı görsel kabul değildir.
+
+
+## Haber detayı görsel referansı (9 Kasım 2026)
+
+/yonetim/haberler/{id} gerçek haber başlığı, Türkçe durum etiketi, Listeye dön ve taslakta Haberi düzenle ile açılır. Ana beyaz kartta özet ve düz metin gövde (satır sonları korunur) vardır. İşlemler ayrı kartta yalnız mevcut sunucu kurallarına göre görünür. Yan özet kartında durum, kategori ve varsa yayın tarihi vardır; masaüstünde ana kolon kadar uzamaz. UUID ve slug kapalı Teknik bilgiler alanındadır. Mobil tek kolon ve en az 44 px eylem hedefleri vardır. Liste ve form bu dilimde yeniden tasarlanmaz. CI ekranı canlı görsel kabul değildir.
 
 ## Genel Bakış görsel referansı (21 Ekim 2026)
 

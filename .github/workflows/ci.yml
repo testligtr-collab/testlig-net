@@ -16,7 +16,8 @@ concurrency:
 jobs:
   quality:
     name: Quality & tests
-    runs-on: ubuntu-latest
+    # Identity-window checks call chcon, which fails on the Ubuntu 26.04 runner image.
+    runs-on: ubuntu-24.04
 
     services:
       mariadb:
@@ -82,6 +83,9 @@ jobs:
       - name: Location cascade regression
         run: node --experimental-detect-module --import ./tests/js/register-stimulus-stub.mjs --test tests/js/location_cascade_controller.test.mjs
 
+      - name: Homework text counter regression
+        run: node --experimental-detect-module --test tests/js/homework_text.test.mjs
+
       - name: Setup PHP 8.3
         uses: shivammathur/setup-php@v2
         with:
@@ -106,7 +110,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Security audit
-        run: composer audit --no-interaction
+        run: bash .github/scripts/composer-audit-with-transient-retry.sh
 
       - name: PHP-CS-Fixer
         run: vendor/bin/php-cs-fixer fix --dry-run --diff --ansi
@@ -157,7 +161,8 @@ jobs:
 
   browser-acceptance:
     name: Browser acceptance
-    runs-on: ubuntu-latest
+    # Playwright 1.55.1 cannot install Chromium system dependencies on Ubuntu 26.04.
+    runs-on: ubuntu-24.04
 
     services:
       mariadb:
@@ -249,9 +254,13 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('browser/package-lock.json') }}
 
-      - name: Install Chromium
+      - name: Install Chromium browser
         working-directory: browser
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install chromium
+
+      - name: Install Chromium system dependencies
+        working-directory: browser
+        run: bash ../.github/scripts/playwright-install-deps-with-transient-retry.sh chromium
 
       - name: Wait for MariaDB
         run: |
@@ -304,4 +313,6 @@ jobs:
           path: |
             browser/test-results
             browser/playwright-report
+            var/browser-server.log
+            var/log
           if-no-files-found: ignore

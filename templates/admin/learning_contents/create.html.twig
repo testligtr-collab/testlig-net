@@ -1,42 +1,57 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Yeni taslak içerik — Testlig{% endblock %}
+{% block title %}Yeni öğrenme içeriği — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Yeni içerik',
+        trail: [{ label: 'Öğrenme İçerikleri', href: path('app_admin_learning_contents') }]
+    } only %}
+{% endblock %}
 
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_learning_contents') }}">İçerikler</a>
-        <span aria-hidden="true">/</span>
-        <span>Yeni taslak</span>
-    </nav>
-    <div class="admin-page-header">
-        <h1 class="panel-greeting">Yeni taslak içerik</h1>
-        {% if can_create_subject %}
-            <a class="btn btn--ghost" href="{{ path('app_admin_learning_content_subject_new') }}">Konu alanı ekle</a>
-        {% endif %}
-    </div>
-    <p class="muted">Platform kapsamı · boş paragraf gövdesi · bir birincil öğrenme kazanımı. Gerçek ders metni eklenmez.</p>
+    {% set header_actions = can_create_subject ? [{ kind: 'secondary', label: 'Konu alanı ekle', href: path('app_admin_learning_content_subject_new') }] : [] %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yeni öğrenme içeriği',
+            description: 'Temel bilgileri girerek taslak oluştur; bu form yayın veya ücretsiz erişim vermez.',
+            back_href: path('app_admin_learning_contents'),
+            back_label: 'Listeye dön',
+            actions: header_actions
+        } only %}
 
-    {{ form_start(form) }}
-        <fieldset class="ws-section">
-            <legend>Temel bilgiler</legend>
-            {{ form_row(form.code) }}
-            {{ form_row(form.title) }}
-            {{ form_row(form.summary) }}
-            {{ form_row(form.contentType) }}
-        </fieldset>
-        <fieldset class="ws-section">
-            <legend>Ders ve sınıf</legend>
-            {{ form_row(form.gradeLevel) }}
-            {{ form_row(form.subjectId) }}
-        </fieldset>
-        <fieldset class="ws-section">
-            <legend>Kazanım</legend>
-            {{ form_row(form.learningOutcomeId) }}
-            <p class="muted">Erişim, içerik sürümü ve katalog yerleşimi taslak oluşturulduktan sonra ayrı adımlardır.</p>
-        </fieldset>
-        <button type="submit" class="btn btn--cta">Taslak oluştur</button>
-        <a class="btn btn--ghost" href="{{ path('app_admin_learning_contents') }}">İptal</a>
-    {{ form_end(form) }}
+        {{ form_start(form, { attr: { class: 'aui-split aui-split--form', novalidate: 'novalidate' } }) }}
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'İçerik bilgileri', heading_id: 'content-fields-heading' } %}
+                    {% block content %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.title } only %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.summary } only %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.contentType } only %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.code } only %}
+                    {% endblock %}
+                {% endembed %}
+                {% include 'admin/_ui/form_actions.html.twig' with {
+                    actions: [
+                        { kind: 'secondary', label: 'İptal', href: path('app_admin_learning_contents') },
+                        { kind: 'primary', type: 'submit', label: 'Taslak oluştur' }
+                    ]
+                } only %}
+            </div>
+
+            <div class="aui-split__side">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Ders ve sınıf', heading_id: 'subject-fields-heading' } %}
+                    {% block content %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.gradeLevel } only %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.subjectId } only %}
+                    {% endblock %}
+                {% endembed %}
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Kazanım bağlantısı', heading_id: 'outcome-fields-heading' } %}
+                    {% block content %}
+                        {% include 'admin/_ui/form_row.html.twig' with { row: form.learningOutcomeId } only %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+        {{ form_end(form) }}
+    </div>
 {% endblock %}

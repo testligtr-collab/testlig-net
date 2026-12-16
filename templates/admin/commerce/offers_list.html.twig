@@ -1,0 +1,86 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Teklifler — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Teklifler' } only %}
+{% endblock %}
+
+{% block panel_content %}
+{% set content_filters = { status: filters.status|default(''), q: filters.q|default('') } %}
+{% set filtering = admin_filters_active(content_filters) %}
+{% set target_labels = { individual: 'Bireysel', institution: 'Kurum' } %}
+{% set billing_labels = { one_time: 'Tek sefer', recurring: 'Yinelenen' } %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: 'Teklifler',
+        description: 'Satışa sunulan teklifleri ve fiyatlarını buradan görürsün.'
+    } only %}
+
+    {% include 'admin/_ui/filter_bar.html.twig' with {
+        action: path('app_admin_offers'),
+        aria_label: 'Teklifleri filtrele',
+        active: filtering,
+        clear_href: path('app_admin_offers'),
+        fields: [
+            { kind: 'search', id: 'offer-q', name: 'q', label: 'Ara', value: filters.q|default(''), placeholder: 'Teklif adı veya kodu' },
+            { kind: 'select', id: 'offer-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Hepsi', options: [
+                { value: 'draft', label: 'Taslak' },
+                { value: 'active', label: 'Satışta' },
+                { value: 'retired', label: 'Satış durdu' }
+            ] }
+        ]
+    } only %}
+
+    {% if result.items is empty %}
+        {% include 'admin/_ui/empty_state.html.twig' with {
+            title: filtering ? 'Sonuç yok' : 'Teklif yok',
+            body: filtering ? 'Bu filtrelere uyan teklif bulunamadı. Filtreleri temizleyip tekrar bakabilirsin.' : 'Henüz listelenecek bir teklif yok.'
+        } only %}
+    {% else %}
+        {% embed 'admin/_ui/table_card.html.twig' with {
+            title: 'Teklif listesi',
+            heading_id: 'offer-list-heading',
+            count_label: result.totalCount ~ ' teklif'
+        } %}
+            {% block table %}
+                <thead>
+                    <tr>
+                        <th scope="col">Teklif</th>
+                        <th scope="col">Paket</th>
+                        <th scope="col">Fiyat</th>
+                        <th scope="col">Faturalama</th>
+                        <th scope="col">Kimler için</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in result.items %}
+                        <tr>
+                            <th scope="row" class="aui-table__primary">
+                                <a class="aui-table__title" href="{{ path('app_admin_offer_detail', {id: row.id}) }}">{{ row.name }}</a>
+                            </th>
+                            <td>{{ row.package_code }} · Sürüm {{ row.version_number }}</td>
+                            <td class="aui-table__strong">{{ row.price_amount_minor|money_try(row.currency) }}</td>
+                            <td>{{ billing_labels[row.billing_type]|default(row.billing_type) }}{% if row.billing_interval %} / {{ row.billing_interval }}{% endif %}</td>
+                            <td>{{ target_labels[row.target_type]|default(row.target_type) }}</td>
+                            <td>{% include 'admin/commerce/_status_chip.html.twig' with { code: row.status } only %}</td>
+                            <td class="aui-table__end">
+                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_offer_detail', {id: row.id}) }}" aria-label="{{ row.name }} teklifinin ayrıntıları">Ayrıntı</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% endblock %}
+            {% block footer %}
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: result,
+                    route: 'app_admin_offers',
+                    query: content_filters,
+                    noun: 'teklif'
+                } only %}
+            {% endblock %}
+        {% endembed %}
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,22 +1,18 @@
-{% extends 'base.html.twig' %}
+{% extends 'panel/_shell.html.twig' %}
+
+{% set panel_role = 'parent' %}
 
 {% block body_class %}is-student-surface is-parent-surface{% endblock %}
 
-{% block stylesheets %}
+{% block panel_head %}
     <meta name="robots" content="noindex, nofollow">
-    {{ parent() }}
+{% endblock %}
+
+{% block panel_stylesheets %}
     <link rel="stylesheet" href="{{ mapped_asset('styles/portal.css') }}">
 {% endblock %}
 
-{% block site_chrome %}
-    {% include 'parent/_header.html.twig' %}
-{% endblock %}
-
-{% block site_footer %}
-    {% include 'parent/_footer.html.twig' %}
-{% endblock %}
-
-{% block body %}
+{% block panel_content %}
     <div class="student-page">
         {% block parent_content %}{% endblock %}
     </div>

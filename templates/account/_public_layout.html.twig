@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block flashes %}{% endblock %}
+
+{% block body %}
+    {% include 'panel/_flashes.html.twig' with { flash_testids: flash_testids|default({}) } only %}
+    {% block account_content %}{% endblock %}
+{% endblock %}
+

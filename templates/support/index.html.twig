@@ -1,0 +1,43 @@
+{% extends 'support/layout.html.twig' %}
+
+{% block title %}Destek taleplerim — Testlig{% endblock %}
+
+{% block support_content %}
+    <header class="support-page__head">
+        <h1>Destek taleplerim</h1>
+        <p class="muted">Yalnız kendi gönderdiğin talepler listelenir. Yanıt geldiğinde talebin durumunda görünür.</p>
+        <p class="support-page__actions">
+            <a class="btn btn--primary" href="{{ path('app_support_new') }}" data-testid="support-new-link">Yeni destek talebi</a>
+        </p>
+    </header>
+
+    {% if page.rows is empty %}
+        <p class="muted" role="status" data-testid="support-empty">Henüz bir destek talebin yok.</p>
+    {% else %}
+        <ul class="support-list" data-testid="support-list">
+            {% for ticket in page.rows %}
+                <li class="support-list__item" data-testid="support-row" data-status="{{ ticket.status.value }}">
+                    <a class="support-list__subject" href="{{ path('app_support_show', {id: ticket.id.toRfc4122()}) }}">{{ ticket.subject }}</a>
+                    <span class="support-list__meta">
+                        <span class="support-status support-status--{{ ticket.status.value }}" data-testid="support-row-status">{{ ticket.status.label() }}</span>
+                        <span class="muted">{{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</span>
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+
+        {% if page.lastPage > 1 %}
+            <nav class="support-pagination" aria-label="Destek talebi sayfaları">
+                {% if page.page > 1 %}
+                    <a href="{{ path('app_support_index', {page: page.page - 1}) }}">Önceki</a>
+                {% endif %}
+                <span>Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                {% if page.page < page.lastPage %}
+                    <a href="{{ path('app_support_index', {page: page.page + 1}) }}">Sonraki</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% endif %}
+
+    <p class="muted support-page__tz">Saatler Europe/Istanbul saat dilimindedir.</p>
+{% endblock %}

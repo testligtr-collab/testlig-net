@@ -32,7 +32,10 @@
     "M28",
     "M29",
     "M30",
-    "M31"
+    "M31",
+    "M32",
+    "M33",
+    "M34"
   ],
   "required_feature_ids": [
     "M01-email-registration",
@@ -106,6 +109,14 @@
     "X07-mobile-acceptance",
     "X08-classroom-pilot",
     "X09-roadmap-governance",
-    "X10-admin-navigation"
-  ]
+    "X10-admin-navigation",
+    "M32-platform-settings",
+    "M33-privacy-requests",
+    "M30-api-clients",
+    "M25-announcements",
+    "M34-abuse-protection",
+    "X12-superadmin-recovery",
+    "M06-calendar-attendance"
+  ],
+  "updated_at": "2026-12-09"
 }

@@ -2,105 +2,153 @@
 
 {% block title %}{{ subject.name }} — Müfredat — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: subject.name,
+        trail: [{ label: 'Müfredat kataloğu', href: path('app_admin_catalog') }]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_catalog') }}">Müfredat</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ subject.name }}</span>
-    </nav>
-    <div class="admin-page-header">
-        <h1 class="panel-greeting">{{ subject.name }}</h1>
-        {% if can_manage %}
-            <a class="btn btn--ghost" href="{{ path('app_admin_catalog_subject_edit', {id: subject.id.toRfc4122}) }}">Düzenle</a>
-            <a class="btn btn--primary" href="{{ path('app_admin_catalog_unit_new', {id: subject.id.toRfc4122}) }}">Ünite ekle</a>
-        {% endif %}
-    </div>
-    <dl class="account-dl">
-        <dt>Sınıf</dt><dd>{{ subject.gradeLevel.value }}. sınıf</dd>
-        <dt>Slug</dt><dd><code>{{ subject.slug }}</code></dd>
-        <dt>Durum</dt><dd>{{ subject.status.labelTr }}</dd>
-        <dt>Sıra</dt><dd>{{ subject.position }}</dd>
-        {% if subject.sourceCode %}
-            <dt>Kaynak kod</dt><dd><code>{{ subject.sourceCode }}</code>{% if subject.sourceOccurrence > 1 %} · occ {{ subject.sourceOccurrence }}{% endif %}</dd>
-            <dt>Kaynak sürüm</dt><dd><code>{{ subject.sourceVersion }}</code></dd>
-            {% if subject.sourceUrl %}
-                <dt>Kaynak</dt><dd><a href="{{ subject.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a></dd>
-            {% endif %}
-        {% endif %}
-    </dl>
-
-    <section class="admin-section" aria-labelledby="canonical-map-heading">
-        <h2 id="canonical-map-heading">Canonical konu alanı</h2>
-        <p class="muted">Eşleme yalnız açık UUID seçimi ile yapılır; isim veya slug otomatik eşlenmez.</p>
-        <dl class="account-dl">
-            <dt>Mevcut eşleme</dt>
-            <dd>
-                {% if subject.canonicalSubject %}
-                    <strong>{{ subject.canonicalSubject.name }}</strong>
-                    · <code>{{ subject.canonicalSubject.code }}</code>
-                    · <code>{{ subject.canonicalSubject.id.toRfc4122 }}</code>
-                {% else %}
-                    <span class="muted">Eşleme yok</span>
-                {% endif %}
-            </dd>
-        </dl>
-        {% if can_map_canonical %}
-            <form method="post" action="{{ path('app_admin_catalog_subject_canonical', {id: subject.id.toRfc4122}) }}" class="stack-sm">
-                <input type="hidden" name="_token" value="{{ csrf_token('catalog_canonical_map_' ~ subject.id.toRfc4122) }}">
-                <label>Aktif konu alanı
-                    <select name="canonical_subject_id">
-                        <option value="">— Eşlemeyi kaldır —</option>
-                        {% for cs in canonical_subjects %}
-                            <option value="{{ cs.id.toRfc4122 }}"
-                                {% if subject.canonicalSubject and subject.canonicalSubject.id.equals(cs.id) %}selected{% endif %}>
-                                {{ cs.name }} ({{ cs.code }}) · {{ cs.id.toRfc4122 }}
-                            </option>
-                        {% endfor %}
-                    </select>
-                </label>
-                <button type="submit" class="btn btn--primary">Eşlemeyi kaydet</button>
-            </form>
-        {% endif %}
-    </section>
-
+    {% set header_actions = [] %}
+    {% if is_granted('ADMIN_CURRICULUM_VIEW') %}
+        {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Müfredat Yönetimine dön', href: path('app_admin_curriculum', { sinif: subject.gradeLevel.value }) }]) %}
+    {% endif %}
     {% if can_manage %}
-        <div class="admin-actions stack-sm">
-            {% if subject.status.value == 'draft' %}
-                <form method="post" action="{{ path('app_admin_catalog_subject_publish', {id: subject.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu dersi yayımlamak istediğinize emin misiniz?">
-                    <input type="hidden" name="_token" value="{{ csrf_token('catalog_publish_' ~ subject.id.toRfc4122) }}">
-                    <button type="submit" class="btn btn--primary">Yayımla</button>
-                </form>
-            {% endif %}
-            {% if subject.status.value != 'archived' %}
-                <form method="post" action="{{ path('app_admin_catalog_subject_archive', {id: subject.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu dersi arşivlemek istediğinize emin misiniz?">
-                    <input type="hidden" name="_token" value="{{ csrf_token('catalog_archive_' ~ subject.id.toRfc4122) }}">
-                    <button type="submit" class="btn btn--ghost">Arşivle</button>
-                </form>
-            {% endif %}
-        </div>
+        {% set header_actions = header_actions|merge([
+            { kind: 'secondary', label: 'Düzenle', href: path('app_admin_catalog_subject_edit', {id: subject.id.toRfc4122}) },
+            { kind: 'create', label: 'Ünite ekle', href: path('app_admin_catalog_unit_new', {id: subject.id.toRfc4122}) }
+        ]) %}
     {% endif %}
+    {% set tech_items = [{ label: 'Kısa adres', value: subject.slug }] %}
+    {% if subject.sourceCode %}
+        {% set tech_items = tech_items|merge([
+            { label: 'Kaynak kod', value: subject.sourceCode ~ (subject.sourceOccurrence > 1 ? ' · ' ~ subject.sourceOccurrence ~ '. kayıt' : '') },
+            { label: 'Kaynak sürüm', value: subject.sourceVersion }
+        ]) %}
+    {% endif %}
+    {% if subject.canonicalSubject %}
+        {% set tech_items = tech_items|merge([
+            { label: 'Eşlenen ders kodu', value: subject.canonicalSubject.code },
+            { label: 'Eşlenen ders kimliği', value: subject.canonicalSubject.id.toRfc4122 }
+        ]) %}
+    {% endif %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: subject.name,
+            description: 'Dersin bilgilerini, müfredat eşlemesini ve ünitelerini yönet.',
+            back_href: path('app_admin_catalog'),
+            back_label: 'Listeye dön',
+            status: { code: subject.status.value, label: subject.status.labelTr },
+            actions: header_actions
+        } only %}
 
-    <h2>Üniteler</h2>
-    {% if units is empty %}
-        <p class="muted">Henüz ünite yok.</p>
-    {% else %}
-        <div class="admin-table-wrap">
-            <table class="admin-table">
-                <thead><tr><th>Ad</th><th>Slug</th><th>Durum</th><th>Sıra</th><th></th></tr></thead>
-                <tbody>
-                    {% for u in units %}
-                        <tr>
-                            <td>{{ u.name }}</td>
-                            <td><code>{{ u.slug }}</code></td>
-                            <td>{{ u.status.labelTr }}</td>
-                            <td>{{ u.position }}</td>
-                            <td><a href="{{ path('app_admin_catalog_unit', {id: u.id.toRfc4122}) }}">Detay</a></td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <div class="aui-split">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Ders bilgileri', heading_id: 'catalog-subject-facts' } %}
+                    {% block content %}
+                        <dl class="aui-kv">
+                            <div class="aui-kv__item"><dt>Sınıf</dt><dd>{{ subject.gradeLevel.value }}. sınıf</dd></div>
+                            <div class="aui-kv__item"><dt>Durum</dt><dd>{{ subject.status.labelTr }}</dd></div>
+                            <div class="aui-kv__item"><dt>Sıra</dt><dd>{{ subject.position }}</dd></div>
+                            {% if subject.sourceCode and subject.sourceUrl %}
+                                <div class="aui-kv__item"><dt>Kaynak</dt><dd><a href="{{ subject.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a></dd></div>
+                            {% endif %}
+                        </dl>
+                        {% include 'admin/_ui/tech_details.html.twig' with { items: tech_items } only %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% if units is empty %}
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: 'Henüz ünite yok',
+                        body: can_manage ? 'Bu derse ilk üniteyi eklemek için sağ üstteki düğmeyi kullan.' : 'Bu derse henüz ünite eklenmemiş.',
+                        count_label: '0 kayıt'
+                    } only %}
+                {% else %}
+                    {% embed 'admin/_ui/table_card.html.twig' with {
+                        title: 'Üniteler',
+                        heading_id: 'catalog-units-heading',
+                        count_label: units|length ~ ' kayıt'
+                    } %}
+                        {% block table %}
+                            <thead>
+                                <tr>
+                                    <th scope="col">Ünite</th>
+                                    <th scope="col">Durum</th>
+                                    <th scope="col">Sıra</th>
+                                    <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for u in units %}
+                                    <tr>
+                                        <td id="catalog-unit-{{ u.id.toRfc4122 }}"><span class="aui-table__title">{{ u.name }}</span></td>
+                                        <td>{% include 'admin/_ui/status_chip.html.twig' with { code: u.status.value, label: u.status.labelTr } only %}</td>
+                                        <td class="aui-table__num">{{ u.position }}</td>
+                                        <td class="aui-table__end"><a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_catalog_unit', {id: u.id.toRfc4122}) }}" aria-describedby="catalog-unit-{{ u.id.toRfc4122 }}">Detay</a></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
+            </div>
+
+            <div class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Müfredat dersi eşlemesi', heading_id: 'canonical-map-heading' } %}
+                    {% block content %}
+                        <p class="aui-help">Eşleme yalnız açık seçimle yapılır; ad veya kısa adres otomatik eşlenmez.</p>
+                        <p class="aui-card-hint">
+                            {% if subject.canonicalSubject %}
+                                Mevcut eşleme: <strong>{{ subject.canonicalSubject.name }}</strong>
+                            {% else %}
+                                Eşleme yok
+                            {% endif %}
+                        </p>
+                        {% if can_map_canonical %}
+                            <form method="post" action="{{ path('app_admin_catalog_subject_canonical', {id: subject.id.toRfc4122}) }}" class="aui-stack">
+                                <input type="hidden" name="_token" value="{{ csrf_token('catalog_canonical_map_' ~ subject.id.toRfc4122) }}">
+                                <div class="aui-field">
+                                    <label class="aui-label" for="catalog-canonical-select">Aktif konu alanı</label>
+                                    <select class="aui-control" id="catalog-canonical-select" name="canonical_subject_id">
+                                        <option value="">— Eşlemeyi kaldır —</option>
+                                        {% for cs in canonical_subjects %}
+                                            <option value="{{ cs.id.toRfc4122 }}"
+                                                {% if subject.canonicalSubject and subject.canonicalSubject.id.equals(cs.id) %}selected{% endif %}>
+                                                {{ cs.name }} ({{ cs.code }})
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                {% include 'admin/_ui/button.html.twig' with { kind: 'primary', type: 'submit', label: 'Eşlemeyi kaydet' } only %}
+                            </form>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% if can_manage and subject.status.value != 'archived' %}
+                    {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın durumu', heading_id: 'catalog-subject-publish-heading' } %}
+                        {% block content %}
+                            <div class="aui-stack">
+                                {% if subject.status.value == 'draft' %}
+                                    <form method="post" action="{{ path('app_admin_catalog_subject_publish', {id: subject.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu dersi yayımlamak istediğinize emin misiniz?">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('catalog_publish_' ~ subject.id.toRfc4122) }}">
+                                        {% include 'admin/_ui/button.html.twig' with { kind: 'primary', type: 'submit', label: 'Yayımla' } only %}
+                                    </form>
+                                {% endif %}
+                                {% if subject.status.value != 'archived' %}
+                                    <form method="post" action="{{ path('app_admin_catalog_subject_archive', {id: subject.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu dersi arşivlemek istediğinize emin misiniz?">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('catalog_archive_' ~ subject.id.toRfc4122) }}">
+                                        {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', label: 'Arşivle' } only %}
+                                    </form>
+                                {% endif %}
+                            </div>
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
+            </div>
         </div>
-    {% endif %}
+    </div>
 {% endblock %}

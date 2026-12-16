@@ -1,0 +1,135 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% set is_edit = page is not null %}
+{% set page_title = is_edit ? 'Sayfayı düzenle' : 'Yeni sayfa' %}
+{% set crumb_current = is_edit ? 'Düzenle' : 'Yeni' %}
+{% set form_action = is_edit
+    ? path('app_admin_pages_update', {id: page.id.toRfc4122})
+    : path('app_admin_pages_create') %}
+{% set token_id = is_edit ? 'site_page_update_' ~ page.id.toRfc4122 : 'site_page_create' %}
+{% set submit_label = is_edit ? 'Değişiklikleri kaydet' : 'Taslağı kaydet' %}
+{% set back_href = is_edit
+    ? path('app_admin_pages_show', {id: page.id.toRfc4122})
+    : path('app_admin_pages') %}
+{% set back_label = is_edit ? 'Sayfaya dön' : 'Listeye dön' %}
+{% set trail = [{ label: 'Sayfalar', href: path('app_admin_pages') }] %}
+{% if is_edit %}
+    {% set trail = trail|merge([{ label: page.title, href: path('app_admin_pages_show', {id: page.id.toRfc4122}) }]) %}
+{% endif %}
+
+{% block title %}{{ page_title }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: crumb_current,
+        trail: trail
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-pages-form">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: page_title,
+            description: is_edit
+                ? (slug_locked
+                    ? 'Sayfa alanlarını güncelle; bu sayfa daha önce yayımlandığı için adresi sabittir.'
+                    : 'Sayfa alanlarını güncelle.')
+                : 'Sayfa taslak olarak kaydedilir; yayımlama ayrı bir işlemdir.',
+            back_href: back_href,
+            back_label: back_label
+        } only %}
+
+        {% if error_message is defined and error_message is not null %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: error_message } only %}
+        {% endif %}
+
+        <div class="aui-split aui-split--form">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Sayfa içeriği', heading_id: 'page-form-fields-heading' } %}
+                    {% block content %}
+                        <form class="aui-pages-form aui-stack" method="post" action="{{ form_action }}" novalidate>
+                            <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+                            {% if is_edit %}
+                                <input type="hidden" name="expected_version" value="{{ page.version }}">
+                                <input type="hidden" name="expected_status" value="{{ page.status.value }}">
+                            {% else %}
+                                <input type="hidden" name="create_token" value="{{ create_token|default('') }}">
+                            {% endif %}
+
+                            <div class="aui-field">
+                                <label class="aui-label" for="page-title">Başlık</label>
+                                <input class="aui-control" id="page-title" type="text" name="title" value="{{ title_value }}" required maxlength="{{ title_max }}" autocomplete="off" aria-describedby="page-title-help">
+                                <p id="page-title-help" class="aui-help">{{ title_min }}–{{ title_max }} karakter. Düz metin.</p>
+                            </div>
+
+                            <div class="aui-field">
+                                <label class="aui-label" for="page-slug">Sayfa adresi</label>
+                                <input class="aui-control" id="page-slug" type="text" name="slug" value="{{ slug_value }}" {% if slug_locked %}disabled{% endif %} maxlength="{{ slug_max }}" autocomplete="off" aria-describedby="page-slug-help">
+                                <p id="page-slug-help" class="aui-help">
+                                    {% if slug_locked %}
+                                        Adres ilk yayımdan sonra sabittir: <code>/sayfalar/{{ page.slug }}</code>
+                                    {% elseif is_edit %}
+                                        Ziyaretçi adresi: <code>/sayfalar/…</code> Yalnızca küçük harf, rakam ve tire. İlk yayımdan önce değiştirilebilir.
+                                    {% else %}
+                                        Boş bırakılırsa başlıktan üretilir. Yalnızca küçük harf, rakam ve tire (ör. hakkimizda). Ziyaretçi adresi <code>/sayfalar/…</code> olur.
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                            <div class="aui-field">
+                                <label class="aui-label" for="page-summary">Kısa özet</label>
+                                <input class="aui-control" id="page-summary" type="text" name="summary" value="{{ summary_value }}" required maxlength="{{ summary_max }}" autocomplete="off" aria-describedby="page-summary-help">
+                                <p id="page-summary-help" class="aui-help">{{ summary_min }}–{{ summary_max }} karakter. Sayfa başında özet olarak görünür.</p>
+                            </div>
+
+                            <div class="aui-field">
+                                <label class="aui-label" for="page-body">Sayfa metni</label>
+                                <textarea class="aui-control" id="page-body" name="body" required maxlength="{{ body_max }}" rows="12" aria-describedby="page-body-help">{{ body_value }}</textarea>
+                                <p id="page-body-help" class="aui-help">{{ body_min }}–{{ body_max }} karakter. Düz metin; paragraf ve satır sonları korunur, HTML etiketleri kabul edilmez.</p>
+                            </div>
+
+                            <fieldset class="aui-fieldset">
+                                <legend class="aui-fieldset__legend">Arama görünümü (isteğe bağlı)</legend>
+
+                                <div class="aui-field">
+                                    <label class="aui-label" for="page-seo-title">Arama başlığı</label>
+                                    <input class="aui-control" id="page-seo-title" type="text" name="seo_title" value="{{ seo_title_value }}" maxlength="{{ seo_title_max }}" autocomplete="off" aria-describedby="page-seo-title-help" data-testid="page-seo-title">
+                                    <p id="page-seo-title-help" class="aui-help">En fazla {{ seo_title_max }} karakter, düz metin. Boş bırakılırsa sayfa başlığı kullanılır (“{{ title_value is not empty ? title_value : 'Sayfa başlığı' }} — Testlig”). Yalnızca tarayıcı sekmesi ve arama sonucu başlığı değişir; sayfadaki H1, adres ve menü etiketi aynı kalır. İki alan da temizlenirse sayfa varsayılan görünümüne döner.</p>
+                                </div>
+
+                                <div class="aui-field">
+                                    <label class="aui-label" for="page-seo-description">Meta açıklaması</label>
+                                    <textarea class="aui-control" id="page-seo-description" name="seo_description" maxlength="{{ seo_description_max }}" rows="3" aria-describedby="page-seo-description-help" data-testid="page-seo-description">{{ seo_description_value }}</textarea>
+                                    <p id="page-seo-description-help" class="aui-help">En fazla {{ seo_description_max }} karakter, düz metin. Boş bırakılırsa kısa özet kullanılır. Bir alan boşken diğeri özel değer taşıyabilir.</p>
+                                </div>
+                            </fieldset>
+
+                            <div class="aui-form-actions aui-form-actions--inline">
+                                <button type="submit" class="aui-btn aui-btn--primary">{{ submit_label }}</button>
+                                <a class="aui-btn aui-btn--secondary" href="{{ back_href }}">İptal</a>
+                            </div>
+                        </form>
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
+            <aside class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın kuralları', heading_id: 'page-form-help-heading' } %}
+                    {% block content %}
+                        <ul class="aui-list">
+                            <li><strong>Taslak olarak başlar</strong> Kaydetme işlemi sayfayı otomatik yayımlamaz.</li>
+                            <li><strong>Sabit adres</strong> Adres ilk yayıma kadar düzenlenebilir; ilk yayımdan sonra başlık değişse bile aynı kalır.</li>
+                            <li><strong>Yayındaki sayfa kilitli</strong> Yayındaki sayfayı düzenlemek için önce yayından kaldırın; ziyaretçi metni ancak yeniden yayımladığınızda değişir.</li>
+                            <li><strong>Düz metin</strong> Başlık, özet ve sayfa metninde HTML etiketleri kabul edilmez.</li>
+                            {% if is_edit %}
+                                <li><strong>Mevcut durum</strong> {{ page.status.labelTr }}</li>
+                            {% endif %}
+                        </ul>
+                    {% endblock %}
+                {% endembed %}
+            </aside>
+        </div>
+    </div>
+{% endblock %}

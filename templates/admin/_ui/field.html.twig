@@ -1,0 +1,31 @@
+{#
+  Form alanı. kind: text | search | select | textarea | datetime-local | email | number.
+  id, name, label zorunlu. value, help (yardım metni), error (hata iletisi), required, placeholder,
+  options ([{value, label}], select için), attrs (ek öznitelikler: data-testid, maxlength, rows …).
+  Hata durumunda aria-invalid="true", kırmızı çerçeve ve alanın altında ileti çizilir.
+#}
+{% set aui_kind = kind|default('text') %}
+{% set aui_error = error|default('') %}
+{% set aui_describe = [] %}
+{% if help|default('') != '' %}{% set aui_describe = aui_describe|merge([id ~ '-help']) %}{% endif %}
+{% if aui_error != '' %}{% set aui_describe = aui_describe|merge([id ~ '-error']) %}{% endif %}
+<div class="aui-field{{ aui_error != '' ? ' aui-field--error' : '' }}">
+    <label class="aui-label" for="{{ id }}">{{ label }}{% if required|default(false) %} <span class="aui-required">(zorunlu)</span>{% endif %}</label>
+    {% if aui_kind == 'select' %}
+        <select class="aui-control" id="{{ id }}" name="{{ name }}"{% if aui_error != '' %} aria-invalid="true"{% endif %}{% if aui_describe is not empty %} aria-describedby="{{ aui_describe|join(' ') }}"{% endif %}{% if required|default(false) %} required{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>
+            {% for option in options|default([]) %}
+                <option value="{{ option.value }}"{% if option.value == value|default('') %} selected{% endif %}>{{ option.label }}</option>
+            {% endfor %}
+        </select>
+    {% elseif aui_kind == 'textarea' %}
+        <textarea class="aui-control aui-control--area" id="{{ id }}" name="{{ name }}" rows="{{ rows|default(3) }}"{% if placeholder|default('') != '' %} placeholder="{{ placeholder }}"{% endif %}{% if aui_error != '' %} aria-invalid="true"{% endif %}{% if aui_describe is not empty %} aria-describedby="{{ aui_describe|join(' ') }}"{% endif %}{% if required|default(false) %} required{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ value|default('') }}</textarea>
+    {% else %}
+        <input class="aui-control" id="{{ id }}" type="{{ aui_kind }}" name="{{ name }}" value="{{ value|default('') }}"{% if placeholder|default('') != '' %} placeholder="{{ placeholder }}"{% endif %}{% if aui_error != '' %} aria-invalid="true"{% endif %}{% if aui_describe is not empty %} aria-describedby="{{ aui_describe|join(' ') }}"{% endif %}{% if required|default(false) %} required{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>
+    {% endif %}
+    {% if aui_error != '' %}
+        <p class="aui-error" id="{{ id }}-error">{{ aui_error }}</p>
+    {% endif %}
+    {% if help|default('') != '' %}
+        <p class="aui-help" id="{{ id }}-help">{{ help }}</p>
+    {% endif %}
+</div>

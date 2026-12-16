@@ -2,25 +2,62 @@
 
 {% block title %}Soru önizleme — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Önizleme',
+        trail: [
+            { label: 'Soru Havuzu', href: path('app_admin_questions') },
+            { label: 'Soru', href: path('app_admin_question_show', {id: question.id.toRfc4122}) }
+        ]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_question_show', {id: question.id.toRfc4122}) }}">Soru</a>
-        <span aria-hidden="true">/</span>
-        <span>Önizleme</span>
-    </nav>
-    <h1 class="panel-greeting">Önizleme</h1>
-    {% for line in stem_lines %}
-        <p>{{ line }}</p>
-    {% endfor %}
-    <ol>
-        {% for line in option_lines %}
-            <li>{{ line }}</li>
-        {% endfor %}
-    </ol>
-    {% if explanation_lines is not empty %}
-        <h2>Çözüm</h2>
-        {% for line in explanation_lines %}
-            <p>{{ line }}</p>
-        {% endfor %}
-    {% endif %}
+    <div class="aui-page aui-narrow">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Önizleme',
+            description: 'Bu görünüm cevap anahtarını göstermez.',
+            back_href: path('app_admin_question_show', {id: question.id.toRfc4122}),
+            back_label: 'Soruya dön'
+        } only %}
+
+        <section class="aui-card aui-qprev" aria-labelledby="question-preview-heading" data-testid="question-preview">
+            <div class="aui-card__head">
+                <h2 class="aui-card__title" id="question-preview-heading">Soru</h2>
+            </div>
+            <div class="aui-qprev__body aui-qdoc">
+                {% if stem_blocks|default([]) is not empty %}
+                    {% include 'components/question_blocks.html.twig' with { blocks: stem_blocks } only %}
+                {% else %}
+                    {% for line in stem_lines %}
+                        <p>{{ line }}</p>
+                    {% endfor %}
+                {% endif %}
+                <ol class="aui-qchoices">
+                    {% for line in option_lines %}
+                        <li>
+                            <span class="aui-qletter" aria-hidden="true">{{ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[loop.index0:1] }}</span>
+                            <span class="aui-qchoices__text">
+                                {% if option_blocks[loop.index0]|default([]) is not empty %}
+                                    {% include 'components/question_blocks.html.twig' with { blocks: option_blocks[loop.index0] } only %}
+                                {% else %}
+                                    {{ line }}
+                                {% endif %}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ol>
+                {% if explanation_blocks|default([]) is not empty %}
+                    <h3 class="aui-qprev__sub">Çözüm</h3>
+                    {% include 'components/question_blocks.html.twig' with { blocks: explanation_blocks } only %}
+                {% elseif explanation_lines is not empty %}
+                    <h3 class="aui-qprev__sub">Çözüm</h3>
+                    {% for line in explanation_lines %}
+                        <p>{{ line }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </section>
+    </div>
 {% endblock %}

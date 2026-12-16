@@ -1,0 +1,82 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Soru Detayı — Soru-Cevap — Testlig{% endblock %}
+
+{% block student_content %}
+<section class="shw-page sqna-page">
+    <p class="shw-back">
+        <a href="{{ path('app_student_qna_index') }}">← Sorularıma dön</a>
+    </p>
+
+    <header class="shw-head shw-head--detail">
+        <div class="shw-head__text">
+            <h1 class="shw-wrap">{{ detail.topicName }}</h1>
+            <p class="shw-item__meta">
+                <span class="shw-pill shw-pill--class">{{ detail.gradeValue }}. sınıf · {{ detail.subjectName }} · {{ detail.unitName }}</span>
+                <span class="shw-pill sqna-pill--{{ detail.statusKey }}">{{ detail.statusLabel }}</span>
+            </p>
+        </div>
+    </header>
+
+    {% for message in app.flashes('success') %}
+        <div class="shw-alert shw-alert--ok" role="status" tabindex="-1">{{ message }}</div>
+    {% endfor %}
+
+    <div class="shw-detail">
+        <div class="shw-detail__main">
+            {% if detail.moderated %}
+                <article class="shw-card" aria-labelledby="sqna-moderation-heading">
+                    <h2 id="sqna-moderation-heading">Moderasyon durumu</h2>
+                    <p class="shw-hint" role="status" data-testid="sqna-moderation-notice">{{ detail.moderationNotice }}</p>
+                    <p class="shw-hint">Gönderim: {{ detail.createdAtLocal }} (Europe/Istanbul)</p>
+                </article>
+            {% else %}
+                <article class="shw-card">
+                    <h2>Sorun</h2>
+                    <div class="shw-readonly shw-wrap" data-testid="sqna-question-body">{{ detail.questionText|nl2br }}</div>
+                    <p class="shw-hint">Gönderim: {{ detail.createdAtLocal }} (Europe/Istanbul)</p>
+                </article>
+
+                <article class="shw-card" aria-labelledby="sqna-answer-heading">
+                    <h2 id="sqna-answer-heading">Uzman yanıtı</h2>
+                    {% if detail.answered and detail.answerText is not null %}
+                        <div class="shw-readonly shw-wrap" data-testid="sqna-answer-body">{{ detail.answerText|nl2br }}</div>
+                        {% if detail.answeredAtLocal %}
+                            <p class="shw-hint">Yanıtlandı: {{ detail.answeredAtLocal }} (Europe/Istanbul)</p>
+                        {% endif %}
+                    {% else %}
+                        <p class="shw-hint" role="status">Sorun henüz yanıtlanmadı. Yetkili bir uzman yanıtladığında burada görünecektir.</p>
+                    {% endif %}
+                </article>
+            {% endif %}
+        </div>
+
+        <aside class="shw-detail__side">
+            <article class="shw-card">
+                <h2>Konu bilgileri</h2>
+                <dl class="shw-dl">
+                    <div>
+                        <dt>Ders</dt>
+                        <dd class="shw-wrap">{{ detail.subjectName }}</dd>
+                    </div>
+                    <div>
+                        <dt>Ünite</dt>
+                        <dd class="shw-wrap">{{ detail.unitName }}</dd>
+                    </div>
+                    <div>
+                        <dt>Konu</dt>
+                        <dd class="shw-wrap">{{ detail.topicName }}</dd>
+                    </div>
+                    <div>
+                        <dt>Durum</dt>
+                        <dd><span class="shw-pill sqna-pill--{{ detail.statusKey }}">{{ detail.statusLabel }}</span></dd>
+                    </div>
+                </dl>
+                <p class="shw-hint">
+                    <a class="shw-link" href="{{ detail.topicHref }}">Konu sayfasına git →</a>
+                </p>
+            </article>
+        </aside>
+    </div>
+</section>
+{% endblock %}

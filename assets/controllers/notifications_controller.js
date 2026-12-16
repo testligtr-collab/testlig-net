@@ -4,7 +4,13 @@ export default class extends Controller {
     static targets = ['button', 'panel'];
 
     connect() {
+        this.boundKeydown = this.keydown.bind(this);
+        document.addEventListener('keydown', this.boundKeydown);
         this.close();
+    }
+
+    disconnect() {
+        document.removeEventListener('keydown', this.boundKeydown);
     }
 
     toggle() {
@@ -22,9 +28,19 @@ export default class extends Controller {
         this.panelTarget.classList.add('is-open');
     }
 
-    close() {
+    close(returnFocus = false) {
         this.buttonTarget.setAttribute('aria-expanded', 'false');
         this.panelTarget.hidden = true;
         this.panelTarget.classList.remove('is-open');
+        if (returnFocus) {
+            this.buttonTarget.focus();
+        }
+    }
+
+    keydown(event) {
+        if (event.key === 'Escape' && this.buttonTarget.getAttribute('aria-expanded') === 'true') {
+            event.preventDefault();
+            this.close(true);
+        }
     }
 }

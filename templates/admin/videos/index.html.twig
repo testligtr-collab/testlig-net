@@ -1,0 +1,69 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Videolar — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Videolar'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="aui-page aui-videos">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Videolar',
+            description: 'Platform ders içeriğine bağlı YouTube ve Vimeo kayıtlarını buradan gör.'
+        } only %}
+
+        {% if rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Gösterilecek platform videosu yok',
+                body: 'Platform ders içeriğinin güncel sürümüne bağlı bir YouTube veya Vimeo bloğu olduğunda burada görünür. Kurum kayıtları listelenmez.',
+                count_label: '0 kayıt'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Video kayıtları',
+                heading_id: 'videos-list-heading',
+                count_label: total ~ ' kayıt',
+                table_class: ' aui-videos-table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">İçerik</th>
+                            <th scope="col">Sağlayıcı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                <td data-label="İçerik">
+                                    <a class="aui-videos__open" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">{{ row.content_title }}</a>
+                                </td>
+                                <td data-label="Sağlayıcı"><span class="admin-result-field__value">{{ row.provider_label }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if last_page > 1 %}
+                        <nav class="aui-pagination" aria-label="Video listesi sayfaları">
+                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                            <div class="aui-pagination__links">
+                                {% if page > 1 %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_videos_inventory', {page: page - 1}) }}">Önceki</a>
+                                {% endif %}
+                                {% if page < last_page %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_videos_inventory', {page: page + 1}) }}">Sonraki</a>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
+{% endblock %}

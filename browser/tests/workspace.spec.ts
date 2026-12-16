@@ -40,7 +40,7 @@ test('expert workspace can start content but not publish', async ({ browser }, i
   await session.page.setViewportSize({ width: 1280, height: 900 });
   await session.page.goto('/calisma-alani');
   await expect(session.page.getByRole('link', { name: 'Yeni içerik' })).toBeVisible();
-  await expect(session.page.locator('.panel-role')).toHaveText('Uzman Öğretmen');
+  await expect(session.page.locator('.workspace-header .panel-role')).toHaveText('Uzman Öğretmen');
   await expect(session.page.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);
   await assertLayout(session.page);
   await shot(session.page, info, 'expert', 'calisma-alani', '1280');
@@ -69,14 +69,14 @@ test('admin and superadmin overview stays on yonetim', async ({ browser }) => {
   const data = manifest();
   const admin = await openAs(browser, data.users.admin);
   await admin.page.goto('/yonetim');
-  await expect(admin.page.getByRole('link', { name: 'Genel Bakış', exact: true })).toHaveAttribute('href', '/yonetim');
+  await expect(admin.page.getByRole('link', { name: 'Genel bakış', exact: true })).toHaveAttribute('href', '/yonetim');
   expect((await admin.page.request.get('/calisma-alani')).status()).toBe(200);
   await assertClean(admin.page);
   await admin.close();
 
   const superadmin = await openAs(browser, data.users.superadmin);
   await superadmin.page.goto('/yonetim');
-  await expect(superadmin.page.getByRole('link', { name: 'Genel Bakış', exact: true })).toHaveAttribute('href', '/yonetim');
+  await expect(superadmin.page.getByRole('link', { name: 'Genel bakış', exact: true })).toHaveAttribute('href', '/yonetim');
   await assertClean(superadmin.page);
   await superadmin.close();
 });

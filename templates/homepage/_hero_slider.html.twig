@@ -1,0 +1,61 @@
+<section class="hp-hero hp-hero--slides" aria-labelledby="hp-hero-title" data-controller="hero-slider">
+    <div class="container">
+        <div class="hp-hero__slides">
+            {% for slide in hero_slides %}
+                <article class="hp-hero__slide" data-hero-slider-target="slide"{% if not loop.first %} hidden{% endif %}>
+                    <div class="hp-hero__grid">
+                        <div class="hp-hero__copy">
+                            {% if loop.first %}
+                                {% if hero_heading_tag|default('h1') == 'h2' %}
+                                    <h2 id="hp-hero-title" class="hp-hero__title">{{ slide.title }}</h2>
+                                {% else %}
+                                    <h1 id="hp-hero-title" class="hp-hero__title">{{ slide.title }}</h1>
+                                {% endif %}
+                            {% else %}
+                                <h2 class="hp-hero__title">{{ slide.title }}</h2>
+                            {% endif %}
+                            {% if slide.lead is not empty %}
+                                <p class="hp-hero__lead">{{ slide.lead }}</p>
+                            {% endif %}
+                            {% if slide.buttonHref is not null %}
+                                <div class="btn-group hp-hero__actions">
+                                    {% include 'components/button.html.twig' with { label: slide.buttonLabel, href: slide.buttonHref, variant: 'cta' } %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="hp-hero__media">
+                            <img
+                                src="{{ slide.imagePath }}"
+                                alt="{{ slide.imageAlt }}"
+                                width="{{ slide.imageWidth }}"
+                                height="{{ slide.imageHeight }}"
+                                decoding="async"
+                                {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+                            >
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+        {% if hero_slides|length > 1 %}
+            <div class="hp-hero__controls" data-hero-slider-target="controls" hidden>
+                <button type="button" class="btn btn--ghost hp-hero__nav" data-action="hero-slider#prev" aria-label="Önceki slayt">Önceki</button>
+                <div class="hp-hero__dots" role="group" aria-label="Slayt seçimi">
+                    {% for slide in hero_slides %}
+                        <button
+                            type="button"
+                            class="hp-hero__dot"
+                            data-hero-slider-target="dot"
+                            data-action="hero-slider#goTo"
+                            data-index="{{ loop.index0 }}"
+                            aria-label="{{ loop.index }}. slayda git"
+                            {% if loop.first %}aria-current="true"{% endif %}
+                        >{{ loop.index }}</button>
+                    {% endfor %}
+                </div>
+                <p class="hp-hero__position" role="status" data-hero-slider-target="position">Slayt 1 / {{ hero_slides|length }}</p>
+                <button type="button" class="btn btn--ghost hp-hero__nav" data-action="hero-slider#next" aria-label="Sonraki slayt">Sonraki</button>
+            </div>
+        {% endif %}
+    </div>
+</section>

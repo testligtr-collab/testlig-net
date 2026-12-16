@@ -1,0 +1,18 @@
+<article class="public-blog-detail" data-testid="public-blog-detail">
+    <header class="public-blog-detail__head">
+        <div class="public-blog-detail__meta">
+            {% if post.category %}
+                <span class="public-blog-tag">{{ post.category.name }}</span>
+            {% endif %}
+            {% if published_at_label %}
+                <span class="public-blog-detail__date">Yayın tarihi: {{ published_at_label }}</span>
+            {% endif %}
+        </div>
+        <h1 class="public-blog-detail__title">{{ post.title }}</h1>
+        <p class="public-blog-detail__summary">{{ post.summary }}</p>
+    </header>
+
+    <section class="public-blog-detail__body" aria-label="Yazı metni">
+        <div class="public-blog-detail__prose" data-testid="public-blog-body">{{ post.body|nl2br }}</div>
+    </section>
+</article>

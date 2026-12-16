@@ -2,48 +2,70 @@
 
 {% block title %}Sonuç detayı — Testlig{% endblock %}
 
-{% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_test_results', {id: assessment_id, q: search}) }}">Sonuçlar</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ detail.studentName }}</span>
-    </nav>
-    <h1 class="panel-greeting">{{ detail.title }}</h1>
-    <p>{{ detail.studentName }} · {{ detail.statusLabel }}</p>
-    <ul class="student-test-facts">
-        <li>Başlangıç: {{ detail.startedAt }}</li>
-        {% if detail.completedAt %}
-            <li>Tamamlanma: {{ detail.completedAt }}</li>
-        {% endif %}
-        {% if detail.revealed %}
-            <li>Doğru: {{ detail.correct }}</li>
-            <li>Yanlış: {{ detail.incorrect }}</li>
-            <li>Boş: {{ detail.unanswered }}</li>
-            <li>Puan: {{ detail.earned }} / {{ detail.total }}</li>
-            <li>Yüzde: {{ detail.percentage }}</li>
-        {% endif %}
-    </ul>
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: 'Sonuç detayı',
+        trail: [
+            { label: 'Testler', href: path('app_admin_tests') },
+            { label: 'Sonuçlar', href: path('app_admin_test_results', {id: assessment_id, q: search, page: page}) }
+        ]
+    } only %}
+{% endblock %}
 
-    {% if detail.revealed %}
-        <ol class="student-test-review">
-            {% for question in detail.questions %}
-                <li>
-                    <h2>Soru {{ question.position }}</h2>
-                    {% for line in question.stem %}
-                        <p>{{ line }}</p>
-                    {% endfor %}
-                    <p>Öğrencinin cevabı: {% if question.studentAnswer %}{{ question.studentAnswer }}{% else %}Boş{% endif %}</p>
-                    <p>Doğru cevap: {{ question.correctAnswer }}</p>
-                    <p>{{ question.label }}</p>
-                    {% if question.explanation %}
-                        {% for line in question.explanation %}
-                            <p>{{ line }}</p>
-                        {% endfor %}
-                    {% endif %}
-                </li>
-            {% endfor %}
-        </ol>
-    {% else %}
-        <p role="status">Bu deneme henüz tamamlanmadı.</p>
-    {% endif %}
+{% block panel_content %}
+    {# admin-test-results--detail: formül kaydırma betiğinin (formula_scroll.js) kök bağlantısıdır. #}
+    <div class="aui-page aui-narrow aui-result admin-test-results--detail">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: detail.title,
+            description: detail.studentName ~ ' · ' ~ detail.statusLabel,
+            back_href: path('app_admin_test_results', {id: assessment_id, q: search, page: page}),
+            back_label: 'Sonuç listesine dön'
+        } only %}
+
+        <section class="aui-card aui-statusline" aria-label="Deneme özeti">
+            <dl class="aui-kv aui-kv--tight aui-statusline__list">
+                <div class="aui-kv__item"><dt>Başlangıç</dt><dd>{{ detail.startedAt }}</dd></div>
+                <div class="aui-kv__item"><dt>Bitiş</dt><dd>{{ detail.completedAt|default('—') }}</dd></div>
+                {% if detail.revealed %}
+                    <div class="aui-kv__item"><dt>Puan</dt><dd>{{ detail.earned }} / {{ detail.total }}</dd></div>
+                    <div class="aui-kv__item"><dt>Yüzde</dt><dd>{{ detail.percentage }}</dd></div>
+                    <div class="aui-kv__item"><dt>Doğru, yanlış, boş</dt><dd>{{ detail.correct }} / {{ detail.incorrect }} / {{ detail.unanswered }}</dd></div>
+                {% else %}
+                    <div class="aui-kv__item"><dt>Puan</dt><dd>—</dd></div>
+                    <div class="aui-kv__item"><dt>Yüzde</dt><dd>—</dd></div>
+                    <div class="aui-kv__item"><dt>Doğru, yanlış, boş</dt><dd>— / — / —</dd></div>
+                {% endif %}
+            </dl>
+        </section>
+
+        {% if detail.revealed %}
+            <ol class="aui-result__questions">
+                {% for question in detail.questions %}
+                    <li class="aui-card aui-result__question">
+                        <div class="aui-result__question-head">
+                            <h2>Soru {{ question.position }}</h2>
+                            <p>{{ question.points }} puan</p>
+                        </div>
+                        <div class="aui-result__stem aui-qdoc">
+                            {% include 'components/question_blocks.html.twig' with { blocks: question.stemBlocks } only %}
+                        </div>
+                        <div class="aui-result__answers">
+                            <p><span class="aui-result__tag">Öğrencinin cevabı</span> {% if question.studentAnswer %}{{ question.studentAnswer }}{% else %}Boş{% endif %}</p>
+                            <p><span class="aui-result__tag">Doğru cevap</span> {{ question.correctAnswer }}</p>
+                            <p class="aui-result__outcome">{{ question.label }}</p>
+                        </div>
+                        {% if question.explanationBlocks %}
+                            <div class="aui-result__solution aui-qdoc">
+                                <h3>Çözüm</h3>
+                                {% include 'components/question_blocks.html.twig' with { blocks: question.explanationBlocks } only %}
+                            </div>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'info', role: 'status', body: 'Bu deneme henüz tamamlanmadı.' } only %}
+        {% endif %}
+    </div>
 {% endblock %}

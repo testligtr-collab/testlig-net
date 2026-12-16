@@ -1,62 +1,86 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Güvenlik denetimi — Testlig{% endblock %}
+{% block title %}Denetim — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Denetim' } only %}
+{% endblock %}
 
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <span>Denetim</span>
-    </nav>
-    <h1 class="panel-greeting">Güvenlik denetim olayları</h1>
+    <div class="aui-page admin-audit-list">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Güvenlik denetim olayları',
+            description: 'Sistem güvenlik olaylarını buradan görürsün.'
+        } only %}
 
-    {% if webRuntimeIdentityEnabled and webRuntimeIdentityNonce %}
-        <form method="post" action="{{ path('app_admin_web_runtime_identity') }}">
-            <input type="hidden" name="_token" value="{{ csrf_token('web_runtime_identity') }}">
-            <input type="hidden" name="nonce" value="{{ webRuntimeIdentityNonce }}">
-            <button type="submit">Çalışma kimliğini ölç</button>
-        </form>
-    {% endif %}
+        {% if webRuntimeIdentityEnabled and webRuntimeIdentityNonce %}
+            <form class="aui-form admin-audit-list__identity" method="post" action="{{ path('app_admin_web_runtime_identity') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('web_runtime_identity') }}">
+                <input type="hidden" name="nonce" value="{{ webRuntimeIdentityNonce }}">
+                {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', label: 'Çalışma kimliğini ölç', type: 'submit' } only %}
+            </form>
+        {% endif %}
 
-    {% if result.items is empty %}
-        {% include 'components/empty_state.html.twig' with {
-            title: 'Olay yok',
-            body: 'Gösterilecek denetim kaydı bulunamadı.'
-        } %}
-    {% else %}
-        <div class="admin-table-wrap">
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Zaman</th>
-                        <th>Aksiyon</th>
-                        <th>Aktör</th>
-                        <th>Sonuç</th>
-                        <th>Metadata</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for row in result.items %}
+        {% if result.items is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Olay yok',
+                body: 'Gösterilecek denetim kaydı bulunamadı.'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Denetim olayları',
+                heading_id: 'audit-list-heading',
+                count_label: result.totalCount ~ ' olay',
+                table_class: ' aui-table--wide admin-audit-table'
+            } %}
+                {% block table %}
+                    <thead>
                         <tr>
-                            <td>{{ row.occurredAt|utc_present }}</td>
-                            <td>{{ row.action.value }}</td>
-                            <td>{{ row.actorType.value }}</td>
-                            <td>{{ row.outcome.value }}</td>
-                            <td>
-                                <ul class="list-plain admin-meta-list">
-                                    {% for key, value in row.metadata %}
-                                        <li><code>{{ key }}</code>: {{ value }}</li>
-                                    {% endfor %}
-                                </ul>
-                            </td>
+                            <th scope="col">Zaman</th>
+                            <th scope="col">Aksiyon</th>
+                            <th scope="col">Aktör</th>
+                            <th scope="col">Sonuç</th>
+                            <th scope="col">Metadata</th>
                         </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-        {% include 'components/admin_pagination.html.twig' with {
+                    </thead>
+                    <tbody>
+                        {% for row in result.items %}
+                            {% set action_label = admin_audit_action(row.action.value) %}
+                            {% set actor_label = admin_audit_actor_type(row.actorType.value) %}
+                            {% set outcome = admin_audit_outcome(row.outcome.value) %}
+                            <tr>
+                                <td class="admin-audit__when-cell">{{ row.occurredAt|utc_present }}</td>
+                                <td class="admin-audit__action-cell"><span class="admin-audit__action">{{ action_label }}</span></td>
+                                <td class="admin-audit__actor-cell"><span class="admin-audit__actor">{{ actor_label }}</span></td>
+                                <td class="admin-audit__outcome">
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: row.outcome.value,
+                                        label: outcome.label,
+                                        variant: outcome.variant
+                                    } only %}
+                                </td>
+                                <td class="admin-audit__meta-cell">
+                                    {% if row.metadata is empty %}
+                                        <span class="admin-audit__meta-empty">—</span>
+                                    {% else %}
+                                        <ul class="list-plain admin-meta-list admin-audit__meta">
+                                            {% for key, value in row.metadata %}
+                                                <li><code>{{ key }}</code>: {% if value is iterable %}{{ value|join(', ') }}{% else %}{{ value }}{% endif %}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+
+        {% include 'admin/_ui/pagination.html.twig' with {
             result: result,
-            route: 'app_admin_audit'
-        } %}
-    {% endif %}
+            route: 'app_admin_audit',
+            noun: 'olay'
+        } only %}
+    </div>
 {% endblock %}

@@ -2,51 +2,69 @@
 
 {% block title %}Müfredat kataloğu — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Müfredat kataloğu' } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <span>Müfredat</span>
-    </nav>
-    <div class="admin-page-header">
-        <h1 class="panel-greeting">Müfredat kataloğu</h1>
-        {% if can_manage %}
-            <a class="btn btn--primary" href="{{ path('app_admin_catalog_subject_new') }}">Yeni ders</a>
+    {% set published_count = subjects|filter(s => s.status.value == 'published')|length %}
+    {% set draft_count = subjects|filter(s => s.status.value == 'draft')|length %}
+    {% set header_actions = can_manage ? [{ kind: 'create', label: 'Yeni ders', href: path('app_admin_catalog_subject_new') }] : [] %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Müfredat kataloğu',
+            description: 'Öğrencinin gördüğü ders, ünite ve konu zincirini buradan yönet.',
+            actions: header_actions
+        } only %}
+
+        <div class="aui-notice aui-notice--info">
+            <p class="aui-notice__body">Öğrenci, yayımlanmış dersin yayımlanmış ünitesindeki yayımlanmış konuyu görür. Operasyonel sınıf adı, örneğin 5-A, bu katalog değildir. Program sürümü ve kazanım <a href="{{ path('app_admin_curriculum') }}">Müfredat Yönetimi</a> ekranındadır; iki kayıt birbirinin yerine geçmez ve katalog yayını programın yayınını değiştirmez.</p>
+        </div>
+
+        {% include 'admin/_ui/stat_row.html.twig' with {
+            aria_label: 'Ders özeti',
+            items: [
+                { label: 'Toplam ders', value: subjects|length, tone: 'info' },
+                { label: 'Yayında', value: published_count, tone: 'success' },
+                { label: 'Taslak', value: draft_count, tone: 'warning' }
+            ]
+        } only %}
+
+        {% if subjects is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Henüz ders yok',
+                body: can_manage ? 'İlk dersi eklemek için sağ üstteki düğmeyi kullan; öğrenci kataloğu buradan dolar.' : 'Henüz ders eklenmemiş.',
+                count_label: '0 kayıt'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Dersler',
+                heading_id: 'catalog-subject-list-heading',
+                count_label: subjects|length ~ ' kayıt'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Ders</th>
+                            <th scope="col">Sınıf</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Sıra</th>
+                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in subjects %}
+                            <tr>
+                                <td id="catalog-subject-{{ s.id.toRfc4122 }}"><span class="aui-table__title">{{ s.name }}</span></td>
+                                <td>{{ s.gradeLevel.value }}. sınıf</td>
+                                <td>{% include 'admin/_ui/status_chip.html.twig' with { code: s.status.value, label: s.status.labelTr } only %}</td>
+                                <td class="aui-table__num">{{ s.position }}</td>
+                                <td class="aui-table__end"><a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_catalog_subject', {id: s.id.toRfc4122}) }}" aria-describedby="catalog-subject-{{ s.id.toRfc4122 }}">Detay</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+            {% endembed %}
         {% endif %}
     </div>
-    <p class="muted">Öğrenci paneli yalnız yayımlanmış ders → ünite → konu zincirini gösterir. Stage 2.7 kurum müfredatı ayrıdır.</p>
-
-    {% if subjects is empty %}
-        {% include 'components/empty_state.html.twig' with {
-            title: 'Henüz ders yok',
-            body: 'İlk dersi ekleyerek öğrenci kataloğunu doldurabilirsiniz.'
-        } %}
-    {% else %}
-        <div class="admin-table-wrap">
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Sınıf</th>
-                        <th>Ad</th>
-                        <th>Slug</th>
-                        <th>Durum</th>
-                        <th>Sıra</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for s in subjects %}
-                        <tr>
-                            <td>{{ s.gradeLevel.value }}. sınıf</td>
-                            <td>{{ s.name }}</td>
-                            <td><code>{{ s.slug }}</code></td>
-                            <td>{{ s.status.labelTr }}</td>
-                            <td>{{ s.position }}</td>
-                            <td><a href="{{ path('app_admin_catalog_subject', {id: s.id.toRfc4122}) }}">Detay</a></td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    {% endif %}
 {% endblock %}

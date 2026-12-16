@@ -1,0 +1,47 @@
+{# @var pnl array from panel_nav() #}
+<header class="pnl-topbar">
+    <button
+        type="button"
+        class="pnl-rail-toggle"
+        data-panel-shell-target="menuButton"
+        data-action="panel-shell#menu"
+        aria-expanded="false"
+        aria-controls="{{ pnl.sidebar_id }}"
+    >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M4 7h16v2H4V7zm0 5h16v2H4v-2zm0 5h16v2H4v-2z"/>
+        </svg>
+        <span class="sr-only">Kenar menüsünü genişlet</span>
+    </button>
+
+    <div class="pnl-topbar__brand">
+        {% include 'components/brand.html.twig' with {href: pnl.brand_href} only %}
+    </div>
+
+    <div class="pnl-topbar__context">
+        {% if panel_context|default('') %}
+            <p class="pnl-topbar__title">{{ panel_context }}</p>
+            <p class="pnl-topbar__role">{{ panel_context_role|default(pnl.role_label) }}</p>
+        {% else %}
+            <p class="pnl-topbar__title">{{ pnl.role_label }}</p>
+        {% endif %}
+    </div>
+
+    <div class="pnl-topbar__actions">
+        {% if pnl.notifications %}
+            <a
+                class="pnl-icon-btn notification-bell"
+                href="{{ pnl.notifications_href }}"
+                aria-label="Bildirimler{% if notification_count > 0 %}: {{ notification_count }} okunmamış{% endif %}"
+                {% if pnl.notifications_current %}aria-current="page"{% endif %}
+            >
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.35-1.65h-4.7A2.5 2.5 0 0 0 12 22Zm7-5.5-1.5-1.7V10a5.5 5.5 0 0 0-4.25-5.35V4a1.25 1.25 0 0 0-2.5 0v.65A5.5 5.5 0 0 0 6.5 10v4.8L5 16.5V18h14v-1.5Z"/></svg>
+                {% if notification_count > 0 %}<span class="notification-badge">{{ notification_count > 99 ? '99+' : notification_count }}</span>{% endif %}
+            </a>
+        {% endif %}
+        <form method="post" action="{{ path('app_logout') }}" class="logout-form pnl-logout">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+            <button type="submit" class="btn btn--ghost">Çıkış</button>
+        </form>
+    </div>
+</header>

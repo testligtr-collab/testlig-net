@@ -2,118 +2,160 @@
 
 {% block title %}{{ topic.name }} — Müfredat — Testlig{% endblock %}
 
-{% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_admin_catalog') }}">Müfredat</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) }}">{{ subject.name }}</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_admin_catalog_unit', {id: unit.id.toRfc4122}) }}">{{ unit.name }}</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ topic.name }}</span>
-    </nav>
-    <div class="admin-page-header">
-        <h1 class="panel-greeting">{{ topic.name }}</h1>
-        {% if can_manage %}
-            <a class="btn btn--ghost" href="{{ path('app_admin_catalog_topic_edit', {id: topic.id.toRfc4122}) }}">Düzenle</a>
-        {% endif %}
-    </div>
-    <dl class="account-dl">
-        <dt>Durum</dt><dd>{{ topic.status.labelTr }}</dd>
-        <dt>Slug</dt><dd><code>{{ topic.slug }}</code></dd>
-        <dt>Sıra</dt><dd>{{ topic.position }}</dd>
-        <dt>Canonical</dt>
-        <dd>
-            {% if subject.canonicalSubject %}
-                {{ subject.canonicalSubject.name }} · <code>{{ subject.canonicalSubject.code }}</code>
-            {% else %}
-                <span class="muted">Eşleme yok — yerleşim subject uyumu doğrulanamaz</span>
-            {% endif %}
-        </dd>
-    </dl>
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: topic.name,
+        trail: [
+            { label: 'Müfredat kataloğu', href: path('app_admin_catalog') },
+            { label: subject.name, href: path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) },
+            { label: unit.name, href: path('app_admin_catalog_unit', {id: unit.id.toRfc4122}) }
+        ]
+    } only %}
+{% endblock %}
 
-    <section class="admin-section" aria-labelledby="placements-heading">
-        <h2 id="placements-heading">Öğrenme yerleşimleri</h2>
-        <p class="muted">Yerleşim yayınlamak için bağlı öğrenme içeriği yayımlanmış ve mühürlü olmalıdır. Öğrenci gövdesi burada gösterilmez.</p>
+{% block panel_content %}
+    {% set header_actions = can_manage ? [{ kind: 'secondary', label: 'Düzenle', href: path('app_admin_catalog_topic_edit', {id: topic.id.toRfc4122}) }] : [] %}
+    <div class="aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: topic.name,
+            description: 'Konunun bilgilerini ve öğrenme içeriği yerleşimlerini yönet.',
+            back_href: path('app_admin_catalog_unit', {id: unit.id.toRfc4122}),
+            back_label: 'Üniteye dön',
+            status: { code: topic.status.value, label: topic.status.labelTr },
+            actions: header_actions
+        } only %}
+
+        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Konu bilgileri', heading_id: 'catalog-topic-facts' } %}
+            {% block content %}
+                <dl class="aui-kv">
+                    <div class="aui-kv__item"><dt>Durum</dt><dd>{{ topic.status.labelTr }}</dd></div>
+                    <div class="aui-kv__item"><dt>Sıra</dt><dd>{{ topic.position }}</dd></div>
+                    <div class="aui-kv__item">
+                        <dt>Müfredat dersi</dt>
+                        <dd>
+                            {% if subject.canonicalSubject %}
+                                {{ subject.canonicalSubject.name }}
+                            {% else %}
+                                <span class="aui-text-muted">Eşleme yok — yerleşim ders uyumu doğrulanamaz</span>
+                            {% endif %}
+                        </dd>
+                    </div>
+                </dl>
+                {% include 'admin/_ui/tech_details.html.twig' with {
+                    items: [{ label: 'Kısa adres', value: topic.slug }]|merge(subject.canonicalSubject ? [{ label: 'Eşlenen ders kodu', value: subject.canonicalSubject.code }] : [])
+                } only %}
+            {% endblock %}
+        {% endembed %}
+
+        {% include 'admin/_ui/notice.html.twig' with { tone: 'info', body: 'Yerleşim yayınlamak için bağlı öğrenme içeriği yayımlanmış ve mühürlü olmalıdır. Öğrenci gövdesi burada gösterilmez.' } only %}
 
         {% if placements is empty %}
-            <p class="muted">Henüz yerleşim yok.</p>
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Henüz yerleşim yok',
+                body: 'Bu konuya henüz öğrenme içeriği yerleştirilmemiş.',
+                count_label: '0 kayıt'
+            } only %}
         {% else %}
-            <div class="admin-table-wrap">
-                <table class="admin-table">
-                    <thead><tr><th>Başlık</th><th>İçerik</th><th>Slug</th><th>Sıra</th><th>Durum</th><th></th></tr></thead>
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Öğrenme yerleşimleri',
+                heading_id: 'placements-heading',
+                count_label: placements|length ~ ' kayıt',
+                table_class: ' aui-table--wide'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Başlık</th>
+                            <th scope="col">İçerik</th>
+                            <th scope="col">Sıra</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
                     <tbody>
                         {% for p in placements %}
                             <tr>
-                                <td>{{ p.displayTitle }}</td>
+                                <td><span class="aui-table__title">{{ p.displayTitle }}</span><span class="aui-table__sub">Kısa adres: {{ p.slug }}</span></td>
                                 <td>
                                     <a href="{{ path('app_admin_learning_content', {id: p.learningContent.id.toRfc4122}) }}">{{ p.learningContent.title }}</a>
-                                    · {{ p.learningContent.status.value|workflow_label('status') }}
+                                    <span class="aui-table__sub">{{ p.learningContent.status.value|workflow_label('status') }}</span>
                                 </td>
-                                <td><code>{{ p.slug }}</code></td>
-                                <td>{{ p.position }}</td>
+                                <td class="aui-table__num">{{ p.position }}</td>
                                 <td>{{ p.visibilityStatus.value|workflow_label('status') }}</td>
-                                <td>
+                                <td class="aui-table__end">
                                     {% if is_granted('CATALOG_TOPIC_LESSON_PUBLISH', p) and p.visibilityStatus.value == 'draft' %}
-                                        <form method="post" action="{{ path('app_admin_catalog_placement_publish', {id: p.id.toRfc4122}) }}" class="stack-sm u-inline-block" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Yerleşimi yayımlamak istediğinize emin misiniz?">
+                                        <form method="post" action="{{ path('app_admin_catalog_placement_publish', {id: p.id.toRfc4122}) }}" class="aui-stack" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Yerleşimi yayımlamak istediğinize emin misiniz?">
                                             <input type="hidden" name="_token" value="{{ csrf_token('catalog_placement_publish_' ~ p.id.toRfc4122) }}">
                                             <input type="hidden" name="note" value="{{ reason_placement_publish }}">
-                                            <label>
-                                                <input type="checkbox" name="confirm_publish" value="1" required>
-                                                Onaylıyorum
+                                            <label class="aui-choice">
+                                                <input class="aui-choice__input" type="checkbox" name="confirm_publish" value="1" required>
+                                                <span class="aui-choice__body"><span class="aui-choice__title">Onaylıyorum</span></span>
                                             </label>
-                                            <button type="submit" class="btn btn--ghost">Yayımla</button>
+                                            {% include 'admin/_ui/button.html.twig' with { kind: 'soft', type: 'submit', small: true, label: 'Yayımla' } only %}
                                         </form>
                                     {% endif %}
                                     {% if is_granted('CATALOG_TOPIC_LESSON_ARCHIVE', p) and p.visibilityStatus.value != 'archived' %}
-                                        <form method="post" action="{{ path('app_admin_catalog_placement_archive', {id: p.id.toRfc4122}) }}" class="u-inline" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Arşivleme geri alınamaz. Devam?">
+                                        <form method="post" action="{{ path('app_admin_catalog_placement_archive', {id: p.id.toRfc4122}) }}" class="aui-action__form-inline" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Arşivleme geri alınamaz. Devam?">
                                             <input type="hidden" name="_token" value="{{ csrf_token('catalog_placement_archive_' ~ p.id.toRfc4122) }}">
                                             <input type="hidden" name="note" value="{{ reason_placement_archive }}">
-                                            <button type="submit" class="btn btn--ghost">Arşivle</button>
+                                            {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', small: true, label: 'Arşivle' } only %}
                                         </form>
                                     {% endif %}
                                 </td>
                             </tr>
                         {% endfor %}
                     </tbody>
-                </table>
-            </div>
+                {% endblock %}
+            {% endembed %}
         {% endif %}
 
         {% if can_create_placement %}
-            <h3>Yeni yerleşim</h3>
-            {% if not subject.canonicalSubject %}
-                <p class="muted">Canonical konu alanı eşlemesi yok. Önce ders sayfasından eşleyin.</p>
-            {% elseif published_contents is empty %}
-                <p class="muted">Bu canonical subject için yayımlanmış platform içeriği yok.</p>
-            {% else %}
-                <form method="post" action="{{ path('app_admin_catalog_topic_placement_create', {id: topic.id.toRfc4122}) }}" class="stack-sm" id="topic-placement-form" data-controller="placement-defaults">
-                    <input type="hidden" name="_token" value="{{ csrf_token('catalog_topic_placement_' ~ topic.id.toRfc4122) }}">
-                    <input type="hidden" name="note" value="{{ reason_placement_create }}">
-                    <label>Yayımlanmış içerik
-                        <select name="learning_content_id" id="topic-placement-content" required>
-                            <option value="">Seçin</option>
-                            {% for c in published_contents %}
-                                <option value="{{ c.id.toRfc4122 }}" data-title="{{ c.title }}" data-summary="{{ c.summary }}">{{ c.title }} ({{ c.code }})</option>
-                            {% endfor %}
-                        </select>
-                    </label>
-                    <label>Görünen başlık
-                        <input type="text" name="display_title" id="topic-placement-title" required minlength="2" maxlength="200">
-                    </label>
-                    <p class="muted">Kısa adres başlıktan otomatik üretilir. Sıra, bu konudaki sonraki boş değerdir.</p>
-                    <label>Özet
-                        <textarea name="summary" id="topic-placement-summary" maxlength="3000" rows="3" class="revision-text"></textarea>
-                    </label>
-                    <label>Sıra
-                        <input type="number" name="position" required value="{{ suggested_position }}" min="0" step="1">
-                    </label>
-                    <label>İşlem notu (opsiyonel)
-                        <textarea name="operator_note" maxlength="500" rows="2"></textarea>
-                    </label>
-                    <button type="submit" class="btn btn--primary">Taslak yerleşim oluştur</button>
-                </form>
-            {% endif %}
+            {% embed 'admin/_ui/form_section.html.twig' with {
+                title: 'Yeni yerleşim',
+                heading_id: 'placement-create-heading',
+                description: 'Yayımlanmış bir öğrenme içeriğini bu konuya taslak olarak yerleştir.'
+            } %}
+                {% block content %}
+                    {% if not subject.canonicalSubject %}
+                        {% include 'admin/_ui/notice.html.twig' with { tone: 'warning', title: 'Bilmen gereken', body: 'Müfredat dersi eşlemesi yok. Önce ders sayfasından eşle.', role: 'status' } only %}
+                    {% elseif published_contents is empty %}
+                        {% include 'admin/_ui/notice.html.twig' with { tone: 'warning', title: 'Bilmen gereken', body: 'Bu müfredat dersi için yayımlanmış platform içeriği yok.', role: 'status' } only %}
+                    {% else %}
+                        <form method="post" action="{{ path('app_admin_catalog_topic_placement_create', {id: topic.id.toRfc4122}) }}" class="aui-stack" id="topic-placement-form" data-controller="placement-defaults">
+                            <input type="hidden" name="_token" value="{{ csrf_token('catalog_topic_placement_' ~ topic.id.toRfc4122) }}">
+                            <input type="hidden" name="note" value="{{ reason_placement_create }}">
+                            <div class="aui-field">
+                                <label class="aui-label" for="topic-placement-content">Yayımlanmış içerik</label>
+                                <select class="aui-control" name="learning_content_id" id="topic-placement-content" required>
+                                    <option value="">Seçin</option>
+                                    {% for c in published_contents %}
+                                        <option value="{{ c.id.toRfc4122 }}" data-title="{{ c.title }}" data-summary="{{ c.summary }}">{{ c.title }} ({{ c.code }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="topic-placement-title">Görünen başlık</label>
+                                <input class="aui-control" type="text" name="display_title" id="topic-placement-title" required minlength="2" maxlength="200">
+                                <p class="aui-help">Kısa adres başlıktan otomatik üretilir. Sıra, bu konudaki sonraki boş değerdir.</p>
+                            </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="topic-placement-summary">Özet</label>
+                                <textarea class="aui-control aui-control--area" name="summary" id="topic-placement-summary" maxlength="3000" rows="3"></textarea>
+                            </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="topic-placement-position">Sıra</label>
+                                <input class="aui-control" type="number" name="position" id="topic-placement-position" required value="{{ suggested_position }}" min="0" step="1">
+                            </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="topic-placement-note">İşlem notu (opsiyonel)</label>
+                                <textarea class="aui-control aui-control--area" name="operator_note" id="topic-placement-note" maxlength="500" rows="2"></textarea>
+                            </div>
+                            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Taslak yerleşim oluştur' }] } only %}
+                        </form>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
         {% endif %}
-    </section>
+    </div>
 {% endblock %}

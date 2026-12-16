@@ -25,13 +25,14 @@ test('teacher workspace editors run without a publish button', async ({ page }, 
     expect(workspace?.headers()['x-content-type-options'] ?? '').toBe('nosniff');
     expect(workspace?.headers()['content-security-policy'] ?? '').toContain("default-src 'self'");
     expect(workspace?.headers()['referrer-policy'] ?? '').toBe('no-referrer');
-    await expect(page.locator('.panel-role')).toHaveText('Öğretmen');
+    await expect(page.locator('.workspace-header .panel-role')).toHaveText('Öğretmen');
     await expect(page.getByRole('heading', { level: 1, name: 'Çalışma alanı' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Ödemeler' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);
     await expect(page.locator('#review-queue')).toHaveCount(0);
     await expect(page.locator('[data-metric="drafts"] .workspace-metric__value')).toHaveText('1');
-    await expect(page.locator('[data-metric="classrooms"] .workspace-metric__value')).toHaveText('1');
+    // Sinif A plus the student-less homework classroom used for the zero-recipient assign screen.
+    await expect(page.locator('[data-metric="classrooms"] .workspace-metric__value')).toHaveText('2');
     await expect(page.getByText(data.paths.foreignTitle)).toHaveCount(0);
     await expect(page.getByText(data.paths.endedClassroom)).toHaveCount(0);
     await assertLayout(page);
@@ -58,14 +59,16 @@ test('teacher workspace editors run without a publish button', async ({ page }, 
   }
 
   await page.setViewportSize({ width: 1280, height: 900 });
-  const blocks = page.locator('span.muted', { hasText: /^Blok \d+:$/ });
+  const blocks = page.locator('span.aui-text-muted', { hasText: /^Blok \d+:$/ });
   const before = await blocks.count();
   await page.locator('select[name="block_type"]').selectOption('paragraph');
   await page.getByRole('button', { name: 'Yeni blok ekle' }).click();
   await expect(blocks).toHaveCount(before + 1);
+  await page.waitForLoadState('networkidle');
   await page.getByRole('button', { name: 'Kaldır' }).first().click();
   await page.getByRole('dialog', { name: 'İşlemi onayla' }).getByRole('button', { name: 'Onayla' }).click();
   await expect(blocks).toHaveCount(before);
+  await page.waitForLoadState('networkidle');
 
   await page.locator('#revision-save-form textarea').first().fill('Kaydedilmeyen degisiklik');
   const blocked = await page.evaluate(() => {

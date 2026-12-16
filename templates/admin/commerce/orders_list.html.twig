@@ -1,0 +1,94 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}Siparişler — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Siparişler' } only %}
+{% endblock %}
+
+{% block panel_content %}
+{% set content_filters = { status: filters.status|default(''), q: filters.q|default('') } %}
+{% set filtering = admin_filters_active(content_filters) %}
+{% set status_labels = {
+    draft: 'Taslak',
+    awaiting_payment: 'Ödeme bekliyor',
+    paid: 'Ödendi',
+    cancelled: 'İptal',
+    expired: 'Süresi doldu',
+    failed: 'Başarısız'
+} %}
+{% set purchaser_labels = { user: 'Kullanıcı', institution: 'Kurum' } %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: 'Siparişler',
+        description: 'Alınan siparişleri buradan görürsün; alıcı e-postası maskelenir.'
+    } only %}
+
+    {% include 'admin/_ui/filter_bar.html.twig' with {
+        action: path('app_admin_orders'),
+        aria_label: 'Siparişleri filtrele',
+        active: filtering,
+        clear_href: path('app_admin_orders'),
+        fields: [
+            { kind: 'search', id: 'order-q', name: 'q', label: 'Ara', value: filters.q|default(''), placeholder: 'Sipariş no veya alıcı' },
+            { kind: 'select', id: 'order-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Hepsi', options: [
+                { value: 'draft', label: status_labels.draft },
+                { value: 'awaiting_payment', label: status_labels.awaiting_payment },
+                { value: 'paid', label: status_labels.paid },
+                { value: 'cancelled', label: status_labels.cancelled },
+                { value: 'expired', label: status_labels.expired },
+                { value: 'failed', label: status_labels.failed }
+            ] }
+        ]
+    } only %}
+
+    {% if result.items is empty %}
+        {% include 'admin/_ui/empty_state.html.twig' with {
+            title: filtering ? 'Sonuç yok' : 'Sipariş yok',
+            body: filtering ? 'Bu filtrelere uyan sipariş bulunamadı. Filtreleri temizleyip tekrar bakabilirsin.' : 'Henüz listelenecek bir sipariş yok.'
+        } only %}
+    {% else %}
+        {% embed 'admin/_ui/table_card.html.twig' with {
+            title: 'Sipariş listesi',
+            heading_id: 'order-list-heading',
+            count_label: result.totalCount ~ ' sipariş'
+        } %}
+            {% block table %}
+                <thead>
+                    <tr>
+                        <th scope="col">Sipariş no</th>
+                        <th scope="col">Alıcı</th>
+                        <th scope="col">Toplam</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col">Tarih</th>
+                        <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in result.items %}
+                        <tr>
+                            <th scope="row" class="aui-table__primary">
+                                <a class="aui-table__title" href="{{ path('app_admin_order_detail', {id: row.id}) }}">{{ row.public_reference }}</a>
+                            </th>
+                            <td>{{ purchaser_labels[row.purchaser_type]|default(row.purchaser_type) }} · {{ row.purchaser_label }}</td>
+                            <td class="aui-table__strong">{{ row.grand_total_amount_minor|money_try(row.currency) }}</td>
+                            <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status, label: status_labels[row.status]|default(row.status) } only %}</td>
+                            <td>{{ row.created_at|utc_present }}</td>
+                            <td class="aui-table__end">
+                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_order_detail', {id: row.id}) }}" aria-label="{{ row.public_reference }} siparişinin ayrıntıları">Ayrıntı</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            {% endblock %}
+            {% block footer %}
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: result,
+                    route: 'app_admin_orders',
+                    query: content_filters,
+                    noun: 'sipariş'
+                } only %}
+            {% endblock %}
+        {% endembed %}
+    {% endif %}
+</div>
+{% endblock %}

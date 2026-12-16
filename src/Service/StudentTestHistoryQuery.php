@@ -45,6 +45,38 @@ final class StudentTestHistoryQuery
             ->setMaxResults(self::LIMIT)
             ->getQuery()
             ->getResult();
+
+        return $this->cards($attempts);
+    }
+
+    /**
+     * The student's most recently finished (submitted or expired) owned test, same scope as
+     * {@see listFor()}. Null when nothing is finished yet.
+     */
+    public function latestCompletedFor(User $student): ?StudentTestHistoryCard
+    {
+        /** @var list<AssessmentAttempt> $attempts */
+        $attempts = $this->base($student)
+            ->select('a', 'rev', 'ass', 'subj')
+            ->addSelect('COALESCE(a.submittedAt, a.expiredAt, a.startedAt) AS HIDDEN sortAt')
+            ->andWhere('a.status <> :inProgress')
+            ->setParameter('inProgress', AssessmentAttemptStatus::InProgress)
+            ->orderBy('sortAt', 'DESC')
+            ->addOrderBy('a.id', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getResult();
+
+        return $this->cards($attempts)[0] ?? null;
+    }
+
+    /**
+     * @param array<mixed> $attempts
+     *
+     * @return list<StudentTestHistoryCard>
+     */
+    private function cards(array $attempts): array
+    {
         $loaded = [];
         foreach ($attempts as $row) {
             $attempt = $this->attemptFrom($row);

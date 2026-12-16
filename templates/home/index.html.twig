@@ -1,8 +1,23 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Testlig — Öğrenmek için ihtiyacın olan her şey burada{% endblock %}
+{% block title %}{{ seo.title }}{% endblock %}
 
-{% block meta_description %}Dersler, etkinlikler, testler ve sana özel öneriler tek bir öğrenme alanında. Testlig ile öğrenmeye başla.{% endblock %}
+{% block meta_description %}{{ seo.description }}{% endblock %}
+
+{% block head_extra %}
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ seo.pageUrl }}">
+    <meta property="og:title" content="{{ seo.socialTitle }}">
+    <meta property="og:description" content="{{ seo.socialDescription }}">
+    <meta property="og:image" content="{{ seo.socialImageUrl }}">
+    <meta property="og:image:width" content="{{ seo.socialImage.width }}">
+    <meta property="og:image:height" content="{{ seo.socialImage.height }}">
+    <meta property="og:image:alt" content="{{ seo.socialImage.alt }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ seo.socialTitle }}">
+    <meta name="twitter:description" content="{{ seo.socialDescription }}">
+    <meta name="twitter:image" content="{{ seo.socialImageUrl }}">
+{% endblock %}
 
 {% block body_class %}homepage-v2{% endblock %}
 

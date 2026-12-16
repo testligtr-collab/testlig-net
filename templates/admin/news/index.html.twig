@@ -2,66 +2,94 @@
 
 {% block title %}Haberler — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Haberler'
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        {% include 'admin/_crumb_root.html.twig' %}
-        <span aria-hidden="true">/</span>
-        <span>Haberler</span>
-    </nav>
-    <div class="admin-page-header">
-        <h1 class="panel-greeting">Haberler</h1>
-        <a class="btn btn--primary" href="{{ path('app_admin_news_new') }}">Yeni haber</a>
-    </div>
-    <p class="muted">Taslaklar yalnız yönetim ekranında durur. Sitede yalnızca yayındaki haberler görünür. Haber görseli bu bölümde yoktur.</p>
+    <div class="aui-page aui-news">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Haberler',
+            description: 'Haber taslaklarını ve yayın durumlarını yönetin.',
+            actions: [{ kind: 'create', label: 'Yeni haber', href: path('app_admin_news_new') }]
+        } only %}
 
-    {% if articles is empty %}
-        {% include 'components/empty_state.html.twig' with {
-            title: 'Henüz haber yok',
-            body: 'İlk haberi taslak olarak kaydedebilirsin.'
-        } %}
-    {% else %}
-        <div class="admin-table-wrap">
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Başlık</th>
-                        <th>Kategori</th>
-                        <th>Durum</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for article in articles %}
-                        <tr>
-                            <td>{{ article.title }}</td>
-                            <td>{{ article.category ? article.category.name : '—' }}</td>
-                            <td>{{ article.status.labelTr }}</td>
-                            <td><a href="{{ path('app_admin_news_show', {id: article.id.toRfc4122}) }}">Aç</a></td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <div class="aui-split">
+            <div class="aui-split__main aui-news-list">
+                {% if articles is empty %}
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: 'Henüz haber yok',
+                        body: 'İlk haberi taslak olarak kaydedebilirsin.',
+                        count_label: '0 kayıt'
+                    } only %}
+                {% else %}
+                    {% if articles|length >= 100 %}
+                        <p class="aui-text-muted">Listede en yeni 100 kayıt görünüyor.</p>
+                    {% endif %}
+                    {% embed 'admin/_ui/table_card.html.twig' with {
+                        title: 'Haber listesi',
+                        heading_id: 'news-list-heading',
+                        count_label: articles|length ~ ' kayıt',
+                        table_class: ' aui-news-table'
+                    } %}
+                        {% block table %}
+                            <thead>
+                                <tr>
+                                    <th scope="col">Başlık</th>
+                                    <th scope="col">Kategori</th>
+                                    <th scope="col">Durum</th>
+                                    <th scope="col">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for article in articles %}
+                                    {% set status = admin_status(article.status.value) %}
+                                    <tr>
+                                        <td data-label="Başlık" class="aui-news__title-cell">
+                                            <span class="aui-news__title">{{ article.title }}</span>
+                                        </td>
+                                        <td data-label="Kategori">{{ article.category ? article.category.name : '—' }}</td>
+                                        <td data-label="Durum" class="aui-news__status aui-nowrap">
+                                            {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status.label, variant: status.variant } only %}
+                                        </td>
+                                        <td data-label="İşlem" class="aui-news__action">
+                                            <a class="aui-news__open aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_news_show', {id: article.id.toRfc4122}) }}">İncele</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
+            </div>
+
+            <aside class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kategoriler', heading_id: 'news-categories-title' } %}
+                    {% block content %}
+                        <form class="aui-news-category-form aui-stack" method="post" action="{{ path('app_admin_news_category_create') }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('news_category') }}">
+                            <div class="aui-field">
+                                <label class="aui-label" for="news-category-name">Kategori adı</label>
+                                <input class="aui-control" id="news-category-name" type="text" name="name" required maxlength="80" autocomplete="off">
+                            </div>
+                            <button type="submit" class="aui-btn aui-btn--primary">Kategori ekle</button>
+                        </form>
+                        {% if categories is empty %}
+                            <p class="aui-text-muted">Henüz kategori yok.</p>
+                        {% else %}
+                            <ul class="aui-news-categories__list">
+                                {% for category in categories %}
+                                    <li>{{ category.name }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+            </aside>
         </div>
-    {% endif %}
-
-    <section class="admin-section" aria-labelledby="news-categories-title">
-        <h2 id="news-categories-title">Kategoriler</h2>
-        {% if categories is empty %}
-            <p>Henüz kategori yok.</p>
-        {% else %}
-            <ul>
-                {% for category in categories %}
-                    <li>{{ category.name }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-        <form class="admin-form" method="post" action="{{ path('app_admin_news_category_create') }}">
-            <input type="hidden" name="_token" value="{{ csrf_token('news_category') }}">
-            <label>
-                <span>Kategori adı</span>
-                <input type="text" name="name" required maxlength="80" autocomplete="off">
-            </label>
-            <button type="submit" class="btn btn--primary">Kategoriyi kaydet</button>
-        </form>
-    </section>
+    </div>
 {% endblock %}

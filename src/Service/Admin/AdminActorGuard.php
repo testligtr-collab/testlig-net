@@ -55,6 +55,11 @@ final class AdminActorGuard
         return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanOperatePayments(...));
     }
 
+    public function requireCommerceView(Uuid $actorId): User
+    {
+        return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanViewCommerce(...));
+    }
+
     public function requireAuditView(Uuid $actorId): User
     {
         return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanViewSecurityAudit(...));
@@ -83,6 +88,21 @@ final class AdminActorGuard
     public function requireInstitutionsManage(Uuid $actorId): User
     {
         return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanManageInstitutions(...));
+    }
+
+    public function requireBranchesView(Uuid $actorId): User
+    {
+        return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanViewBranches(...));
+    }
+
+    public function requireAcademicYearsView(Uuid $actorId): User
+    {
+        return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanViewAcademicYears(...));
+    }
+
+    public function requireClassroomsView(Uuid $actorId): User
+    {
+        return $this->withFreshActor($actorId, $this->adminAuthorization->assertCanViewClassrooms(...));
     }
 
     public function requireMembershipsView(Uuid $actorId): User
