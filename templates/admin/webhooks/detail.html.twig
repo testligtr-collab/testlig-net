@@ -20,10 +20,10 @@
             description: 'Webhook olayının durumunu ve zamanını buradan görürsün.',
             back_href: path('app_admin_webhooks'),
             back_label: 'Webhook listesine dön',
+            back_class: 'admin-webhook-detail__back',
             status: { code: event.status.value, label: status.label, variant: status.variant }
         } only %}
         <span class="sr-only admin-webhook-detail__status">{{ status.label }}</span>
-        <a class="sr-only admin-webhook-detail__back" href="{{ path('app_admin_webhooks') }}">Webhook listesine dön</a>
 
         <div class="aui-split">
             <div class="aui-split__main">
@@ -109,19 +109,19 @@
         </div>
 
         {% if requeue_form %}
-            {% embed 'admin/_ui/form_section.html.twig' with { title: 'Yeniden kuyruğa alma', heading_id: 'requeue-heading' } %}
-                {% block content %}
-                    <p class="admin-webhook-detail__requeue-note">
-                        Bu işlem olayı yeniden işlem kuyruğuna alır; bu POST doğrudan sağlayıcıya HTTP çağrısı yapmaz.
-                        Sonraki processor işlemi ayrıdır.
-                    </p>
-                    {{ form_start(requeue_form, { attr: { class: 'aui-form admin-webhook-detail__requeue-form' } }) }}
-                        {{ form_row(requeue_form.reasonCode) }}
-                        {{ form_row(requeue_form.confirm) }}
-                        <button type="submit" class="aui-btn aui-btn--primary admin-webhook-detail__requeue-submit">Yeniden kuyruğa al</button>
-                    {{ form_end(requeue_form) }}
-                {% endblock %}
-            {% endembed %}
+            {# form_section değil: detay özeti 4 kart; yeniden kuyruk ayrı panel #}
+            <section class="admin-webhook-detail__requeue" aria-labelledby="requeue-heading">
+                <h2 id="requeue-heading" class="aui-form-section__title">Yeniden kuyruğa alma</h2>
+                <p class="admin-webhook-detail__requeue-note">
+                    Bu işlem olayı yeniden işlem kuyruğuna alır; bu POST doğrudan sağlayıcıya HTTP çağrısı yapmaz.
+                    Sonraki processor işlemi ayrıdır.
+                </p>
+                {{ form_start(requeue_form, { attr: { class: 'aui-form admin-webhook-detail__requeue-form' } }) }}
+                    {{ form_row(requeue_form.reasonCode) }}
+                    {{ form_row(requeue_form.confirm) }}
+                    <button type="submit" class="aui-btn aui-btn--primary admin-webhook-detail__requeue-submit">Yeniden kuyruğa al</button>
+                {{ form_end(requeue_form) }}
+            </section>
         {% endif %}
     </div>
 {% endblock %}

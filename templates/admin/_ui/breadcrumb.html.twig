@@ -16,5 +16,9 @@
         <a href="{{ step.href }}">{{ step.label }}</a>
     {% endfor %}
     <span class="aui-crumb__sep" aria-hidden="true">/</span>
-    <span class="aui-crumb__current" aria-current="page">{{ current_label }}</span>
+    {% if current_href|default('') != '' %}
+        <a href="{{ current_href }}" aria-current="page">{{ current_label }}</a>
+    {% else %}
+        <span class="aui-crumb__current" aria-current="page">{{ current_label }}</span>
+    {% endif %}
 </nav>

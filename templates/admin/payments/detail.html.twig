@@ -24,11 +24,10 @@
             description: 'Ödeme denemesinin özetini ve zaman çizelgesini buradan görürsün.',
             back_href: path('app_admin_payments'),
             back_label: 'Ödemeler listesine dön',
+            back_class: 'admin-payment-detail__back',
             status: { code: attempt.status.value, label: status.label, variant: status.variant, testid: 'payment-detail-status' }
         } only %}
-        {# Test uyumu: eski BEM seçicileri #}
         <span class="sr-only admin-payment-detail__status">{{ status.label }}</span>
-        <a class="sr-only admin-payment-detail__back" href="{{ path('app_admin_payments') }}">Ödemeler listesine dön</a>
 
         <div class="aui-split">
             <div class="aui-split__main">

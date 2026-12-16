@@ -9,7 +9,7 @@
 {% set aui_others = aui_actions|filter(a => (a.kind|default('')) != 'create') %}
 <header class="aui-page-header">
     {% if back_href|default('') != '' %}
-        <a class="aui-back{% if back_class|default('') != '' %} {{ back_class }}{% endif %}" href="{{ back_href }}"><span aria-hidden="true">←</span> {{ back_label }}</a>
+        <a class="aui-back{% if back_class|default('') != '' %} {{ back_class }}{% endif %}" href="{{ back_href }}">{{ back_label }}</a>
     {% endif %}
     <div class="aui-page-header__row">
         <div class="aui-page-header__text">
