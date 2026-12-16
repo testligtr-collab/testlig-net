@@ -4,7 +4,7 @@
 # Does not run Composer, migrations, cache clear, cache warmup, or package commands.
 # Does not read or write env files, groups, ACL, ClamAV, or application data.
 # Fixture-only variables are TESTLIG_OLS_REFRESH_ROOT, TESTLIG_OLS_REFRESH_LSWSCTRL,
-# TESTLIG_OLS_REFRESH_HEALTH_BODY, and TESTLIG_OLS_REFRESH_SLEEP.
+# TESTLIG_OLS_REFRESH_HEALTH_BODY, TESTLIG_OLS_REFRESH_HOME_HEADERS, and TESTLIG_OLS_REFRESH_SLEEP.
 # The workflow must not set them.
 set -euo pipefail
 
@@ -14,11 +14,13 @@ if [ -n "$root" ]; then
   site="${root}/home/testlig.net"
   lswsctrl="${TESTLIG_OLS_REFRESH_LSWSCTRL:-${root}/usr/local/lsws/bin/lswsctrl}"
   health_body="${TESTLIG_OLS_REFRESH_HEALTH_BODY:-${root}/health.json}"
+  home_headers="${TESTLIG_OLS_REFRESH_HOME_HEADERS:-${root}/home.headers}"
   pause_seconds="${TESTLIG_OLS_REFRESH_SLEEP:-1}"
 else
   site="/home/testlig.net"
   lswsctrl="/usr/local/lsws/bin/lswsctrl"
   health_body="/tmp/testlig-health.json"
+  home_headers="/tmp/testlig-home.headers"
   pause_seconds=1
 fi
 app_link="${site}/app"
@@ -40,6 +42,36 @@ read_revision() {
 safe_output() {
   printf '%s' "$1" | tr '\r\n' '  ' | head -c 400
   printf '\n'
+}
+
+# One valid X-Testlig-Release header, same rule as the deploy served-release check.
+observed_release_from_headers() {
+  local file="$1"
+  local count=0
+  local value=""
+  local line=""
+  local lower=""
+  if [ ! -f "$file" ] || [ ! -r "$file" ]; then
+    printf ''
+    return 0
+  fi
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    lower="$(printf '%s' "$line" | tr '[:upper:]' '[:lower:]')"
+    case "$lower" in
+      x-testlig-release:*)
+        count=$((count + 1))
+        value="${lower#x-testlig-release:}"
+        value="${value#"${value%%[![:space:]]*}"}"
+        value="${value%"${value##*[![:space:]]}"}"
+        ;;
+    esac
+  done <"$file"
+  if [ "$count" -eq 1 ] && printf '%s' "$value" | grep -Eq '^[0-9a-f]{40}$'; then
+    printf '%s' "$value"
+    return 0
+  fi
+  printf ''
 }
 
 if ! printf '%s' "$expected" | grep -Eq '^[0-9a-f]{40}$'; then
@@ -80,22 +112,34 @@ printf 'release_before=%s\n' "$release_before"
 printf 'revision_before=%s\n' "$release_revision"
 
 set +e
-stop_output="$("$lswsctrl" stop 2>&1)"
-stop_status=$?
+restart_output="$("$lswsctrl" restart 2>&1)"
+restart_status=$?
 set -e
-printf 'lswsctrl_stop_status=%s\n' "$stop_status"
-printf 'lswsctrl_stop_output='
-safe_output "$stop_output"
+printf 'lswsctrl_restart_status=%s\n' "$restart_status"
+printf 'lswsctrl_restart_output='
+safe_output "$restart_output"
 sleep "$pause_seconds"
 
-set +e
-start_output="$("$lswsctrl" start 2>&1)"
-start_status=$?
-set -e
-printf 'lswsctrl_start_status=%s\n' "$start_status"
-printf 'lswsctrl_start_output='
-safe_output "$start_output"
-sleep "$pause_seconds"
+start_status=0
+if [ "$restart_status" -ne 0 ]; then
+  set +e
+  stop_output="$("$lswsctrl" stop 2>&1)"
+  stop_status=$?
+  set -e
+  printf 'lswsctrl_stop_status=%s\n' "$stop_status"
+  printf 'lswsctrl_stop_output='
+  safe_output "$stop_output"
+  sleep "$pause_seconds"
+
+  set +e
+  start_output="$("$lswsctrl" start 2>&1)"
+  start_status=$?
+  set -e
+  printf 'lswsctrl_start_status=%s\n' "$start_status"
+  printf 'lswsctrl_start_output='
+  safe_output "$start_output"
+  sleep "$pause_seconds"
+fi
 
 target_after="$(readlink -f "$app_link" 2>/dev/null || true)"
 release_after="$(basename "$target_after")"
@@ -115,7 +159,7 @@ if [ "$target_after" != "$target" ] || [ "$release_after" != "$release_before" ]
 fi
 printf 'release_identity_unchanged=yes\n'
 
-if [ "$start_status" -ne 0 ]; then
+if [ "$restart_status" -ne 0 ] && [ "$start_status" -ne 0 ]; then
   printf 'stop_reason=start_failed\n'
   exit 1
 fi
@@ -134,12 +178,19 @@ if ! grep -q '"status":"ok"' "$health_body" 2>/dev/null; then
   exit 1
 fi
 
-home_code="$(curl -sk --max-time 15 -o /dev/null -w '%{http_code}' \
+home_code="$(curl -sk --max-time 15 -D "$home_headers" -o /dev/null -w '%{http_code}' \
   --resolve "${health_host}:443:127.0.0.1" \
   "https://${health_host}/" || true)"
 printf 'local_home_status=%s\n' "$home_code"
 if [ "$home_code" != "200" ]; then
   printf 'stop_reason=home_status\n'
+  exit 1
+fi
+
+observed_release_after="$(observed_release_from_headers "$home_headers")"
+printf 'observed_release_after=%s\n' "$observed_release_after"
+if [ "$observed_release_after" != "$expected" ]; then
+  printf 'stop_reason=release_not_served\n'
   exit 1
 fi
 

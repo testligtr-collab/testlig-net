@@ -31,10 +31,14 @@ final class OlsRefreshScriptTest extends TestCase
         self::assertStringNotContainsString('TESTLIG_OLS_REFRESH_ROOT', $workflow);
         self::assertStringNotContainsString('.env', $workflow);
         $script = (string) file_get_contents(\dirname(__DIR__, 2).'/deploy/vds/gha-ols-refresh-remote.sh');
+        self::assertSame(1, substr_count($script, '"$lswsctrl" restart'));
         self::assertSame(1, substr_count($script, '"$lswsctrl" stop'));
         self::assertSame(1, substr_count($script, '"$lswsctrl" start'));
-        self::assertStringNotContainsString('restart', $script);
+        self::assertStringContainsString('observed_release_after=', $script);
+        self::assertStringContainsString('stop_reason=release_not_served', $script);
+        self::assertStringContainsString('--resolve', $script);
         self::assertStringNotContainsString('cache:clear', $script);
+        self::assertStringNotContainsString('TESTLIG_OLS_REFRESH_HOME_HEADERS', $workflow);
         self::assertStringNotContainsString('cache:warmup', $script);
         self::assertStringNotContainsString('composer', $script);
         self::assertStringNotContainsString('doctrine:migrations', $script);
@@ -89,43 +93,100 @@ final class OlsRefreshScriptTest extends TestCase
         self::assertFileDoesNotExist($conflict.'/lsws.log');
     }
 
+    public function testSuccessfulRestartDoesNotStopOrStart(): void
+    {
+        $root = $this->prepared();
+
+        $result = $this->runRefresh($root, self::SHA);
+
+        self::assertSame(0, $result['exit'], $result['output']);
+        self::assertStringContainsString('lswsctrl_restart_status=0', $result['output']);
+        self::assertStringNotContainsString('lswsctrl_stop_status=', $result['output']);
+        self::assertStringNotContainsString('lswsctrl_start_status=', $result['output']);
+        self::assertStringContainsString('observed_release_after='.self::SHA, $result['output']);
+        self::assertStringContainsString('result=refreshed', $result['output']);
+        self::assertSame("restart\n", (string) file_get_contents($root.'/lsws.log'));
+    }
+
+    public function testRestartFailureFallsBackToStopStartOnce(): void
+    {
+        $root = $this->prepared();
+
+        $result = $this->runRefresh($root, self::SHA, ['TESTLIG_OLS_REFRESH_RESTART_STATUS' => '2']);
+
+        self::assertSame(0, $result['exit'], $result['output']);
+        self::assertStringContainsString('lswsctrl_restart_status=2', $result['output']);
+        self::assertStringContainsString('lswsctrl_stop_status=0', $result['output']);
+        self::assertStringContainsString('lswsctrl_start_status=0', $result['output']);
+        self::assertStringContainsString('observed_release_after='.self::SHA, $result['output']);
+        self::assertStringContainsString('result=refreshed', $result['output']);
+        self::assertSame("restart\nstop\nstart\n", (string) file_get_contents($root.'/lsws.log'));
+    }
+
     public function testStopFailureStillStartsOnce(): void
     {
         $root = $this->prepared();
 
-        $result = $this->runRefresh($root, self::SHA, ['TESTLIG_OLS_REFRESH_STOP_STATUS' => '3']);
+        $result = $this->runRefresh($root, self::SHA, [
+            'TESTLIG_OLS_REFRESH_RESTART_STATUS' => '2',
+            'TESTLIG_OLS_REFRESH_STOP_STATUS' => '3',
+        ]);
 
         self::assertSame(0, $result['exit'], $result['output']);
         self::assertStringContainsString('lswsctrl_stop_status=3', $result['output']);
         self::assertStringContainsString('lswsctrl_start_status=0', $result['output']);
         self::assertStringContainsString('release_identity_unchanged=yes', $result['output']);
         self::assertStringContainsString('result=refreshed', $result['output']);
-        self::assertSame("stop\nstart\n", (string) file_get_contents($root.'/lsws.log'));
+        self::assertSame("restart\nstop\nstart\n", (string) file_get_contents($root.'/lsws.log'));
     }
 
     public function testStartOrHealthFailureIsNotSuccess(): void
     {
         $start = $this->prepared();
-        $startResult = $this->runRefresh($start, self::SHA, ['TESTLIG_OLS_REFRESH_START_STATUS' => '4']);
+        $startResult = $this->runRefresh($start, self::SHA, [
+            'TESTLIG_OLS_REFRESH_RESTART_STATUS' => '2',
+            'TESTLIG_OLS_REFRESH_START_STATUS' => '4',
+        ]);
         self::assertNotSame(0, $startResult['exit']);
         self::assertStringContainsString('lswsctrl_start_status=4', $startResult['output']);
         self::assertStringContainsString('stop_reason=start_failed', $startResult['output']);
         self::assertStringNotContainsString('result=refreshed', $startResult['output']);
-        self::assertSame("stop\nstart\n", (string) file_get_contents($start.'/lsws.log'));
+        self::assertSame("restart\nstop\nstart\n", (string) file_get_contents($start.'/lsws.log'));
 
         $health = $this->prepared();
         $healthResult = $this->runRefresh($health, self::SHA, ['TESTLIG_OLS_REFRESH_CURL_CODE' => '500']);
         self::assertNotSame(0, $healthResult['exit']);
         self::assertStringContainsString('local_health_status=500', $healthResult['output']);
         self::assertStringContainsString('stop_reason=health_status', $healthResult['output']);
-        self::assertSame("stop\nstart\n", (string) file_get_contents($health.'/lsws.log'));
+        self::assertSame("restart\n", (string) file_get_contents($health.'/lsws.log'));
 
         $home = $this->prepared();
         $homeResult = $this->runRefresh($home, self::SHA, ['TESTLIG_OLS_REFRESH_HOME_CODE' => '500']);
         self::assertNotSame(0, $homeResult['exit']);
         self::assertStringContainsString('local_home_status=500', $homeResult['output']);
         self::assertStringContainsString('stop_reason=home_status', $homeResult['output']);
-        self::assertSame("stop\nstart\n", (string) file_get_contents($home.'/lsws.log'));
+        self::assertSame("restart\n", (string) file_get_contents($home.'/lsws.log'));
+    }
+
+    public function testServedReleaseMismatchIsNotSuccess(): void
+    {
+        $stale = $this->prepared();
+        $staleResult = $this->runRefresh($stale, self::SHA, [
+            'TESTLIG_OLS_REFRESH_OBSERVED_SHA' => 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+        ]);
+        self::assertNotSame(0, $staleResult['exit']);
+        self::assertStringContainsString('observed_release_after=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', $staleResult['output']);
+        self::assertStringContainsString('stop_reason=release_not_served', $staleResult['output']);
+        self::assertStringNotContainsString('result=refreshed', $staleResult['output']);
+        self::assertSame("restart\n", (string) file_get_contents($stale.'/lsws.log'));
+
+        $missing = $this->prepared();
+        $missingResult = $this->runRefresh($missing, self::SHA, ['TESTLIG_OLS_REFRESH_OBSERVED_SHA' => 'missing']);
+        self::assertNotSame(0, $missingResult['exit']);
+        self::assertStringContainsString('observed_release_after=', $missingResult['output']);
+        self::assertStringContainsString('stop_reason=release_not_served', $missingResult['output']);
+        self::assertStringNotContainsString('result=refreshed', $missingResult['output']);
+        self::assertSame("restart\n", (string) file_get_contents($missing.'/lsws.log'));
     }
 
     public function testRefreshKeepsTheSameReleaseIdentity(): void
@@ -140,8 +201,9 @@ final class OlsRefreshScriptTest extends TestCase
         self::assertStringContainsString('revision_before='.self::SHA, $result['output']);
         self::assertStringContainsString('revision_after='.self::SHA, $result['output']);
         self::assertStringContainsString('release_identity_unchanged=yes', $result['output']);
+        self::assertStringContainsString('observed_release_after='.self::SHA, $result['output']);
         self::assertSame(self::SHA, trim((string) file_get_contents($root.'/home/testlig.net/releases/rel/REVISION')));
-        self::assertSame("stop\nstart\n", (string) file_get_contents($root.'/lsws.log'));
+        self::assertSame("restart\n", (string) file_get_contents($root.'/lsws.log'));
     }
 
     public function testChangedRevisionAfterStartIsNotSuccess(): void
@@ -153,7 +215,7 @@ final class OlsRefreshScriptTest extends TestCase
         self::assertNotSame(0, $result['exit']);
         self::assertStringContainsString('release_identity_unchanged=no', $result['output']);
         self::assertStringNotContainsString('result=refreshed', $result['output']);
-        self::assertSame("stop\nstart\n", (string) file_get_contents($root.'/lsws.log'));
+        self::assertSame("restart\n", (string) file_get_contents($root.'/lsws.log'));
     }
 
     private function prepared(): string
@@ -181,6 +243,10 @@ final class OlsRefreshScriptTest extends TestCase
         $this->write($root.'/bin/lswsctrl', <<<'BASH'
 #!/usr/bin/env bash
 printf '%s\n' "$1" >> "$TESTLIG_OLS_REFRESH_LSWS_LOG"
+if [ "$1" = restart ] && [ "${TESTLIG_OLS_REFRESH_RESTART_STATUS:-0}" != 0 ]; then
+  printf '%s\n' restart-failed
+  exit "$TESTLIG_OLS_REFRESH_RESTART_STATUS"
+fi
 if [ "$1" = stop ] && [ "${TESTLIG_OLS_REFRESH_STOP_STATUS:-0}" != 0 ]; then
   printf '%s\n' stop-failed
   exit "$TESTLIG_OLS_REFRESH_STOP_STATUS"
@@ -189,7 +255,7 @@ if [ "$1" = start ] && [ "${TESTLIG_OLS_REFRESH_START_STATUS:-0}" != 0 ]; then
   printf '%s\n' start-failed
   exit "$TESTLIG_OLS_REFRESH_START_STATUS"
 fi
-if [ "$1" = start ] && [ "${TESTLIG_OLS_REFRESH_MUTATE_REVISION:-}" = yes ]; then
+if { [ "$1" = restart ] || [ "$1" = start ]; } && [ "${TESTLIG_OLS_REFRESH_MUTATE_REVISION:-}" = yes ]; then
   printf '%s\n' mutated > "$TESTLIG_OLS_REFRESH_REVISION_FILE"
 fi
 printf '%s\n' ok
@@ -209,15 +275,33 @@ if [ "$seen" != 0 ] && [ -n "${TESTLIG_OLS_REFRESH_HOME_CODE:-}" ]; then
 fi
 body="${TESTLIG_OLS_REFRESH_CURL_BODY:-{\"status\":\"ok\"}}"
 out=""
+headers=""
 prev=""
 for arg in "$@"; do
   if [ "$prev" = "-o" ]; then
     out="$arg"
   fi
+  if [ "$prev" = "-D" ]; then
+    headers="$arg"
+  fi
   prev="$arg"
 done
 if [ -n "$out" ] && [ "$out" != /dev/null ]; then
   printf '%s' "$body" > "$out"
+fi
+if [ -n "$headers" ]; then
+  if [ "${TESTLIG_OLS_REFRESH_OBSERVED_SHA+x}" = x ]; then
+    observed="$TESTLIG_OLS_REFRESH_OBSERVED_SHA"
+  else
+    observed="$EXPECTED_SHA"
+  fi
+  {
+    printf 'HTTP/1.1 %s\r\n' "$code"
+    if [ -n "$observed" ] && [ "$observed" != missing ]; then
+      printf 'X-Testlig-Release: %s\r\n' "$observed"
+    fi
+    printf '\r\n'
+  } > "$headers"
 fi
 printf '%s' "$code"
 exit 0
@@ -246,6 +330,7 @@ BASH);
         $env['TESTLIG_OLS_REFRESH_ROOT'] = $this->bashPath($root);
         $env['TESTLIG_OLS_REFRESH_LSWSCTRL'] = $bin.'/lswsctrl';
         $env['TESTLIG_OLS_REFRESH_HEALTH_BODY'] = $this->bashPath($root.'/health.json');
+        $env['TESTLIG_OLS_REFRESH_HOME_HEADERS'] = $this->bashPath($root.'/home.headers');
         $env['TESTLIG_OLS_REFRESH_SLEEP'] = '0';
         $env['TESTLIG_OLS_REFRESH_LSWS_LOG'] = $this->bashPath($root.'/lsws.log');
         $env['TESTLIG_OLS_REFRESH_CURL_LOG'] = $this->bashPath($root.'/curl.log');
@@ -255,7 +340,16 @@ BASH);
         $env['PATH'] = $path;
         $env['Path'] = $path;
         $env['MSYS'] = 'winsymlinks:lnk';
-        unset($env['TESTLIG_OLS_REFRESH_STOP_STATUS'], $env['TESTLIG_OLS_REFRESH_START_STATUS'], $env['TESTLIG_OLS_REFRESH_CURL_CODE'], $env['TESTLIG_OLS_REFRESH_CURL_BODY'], $env['TESTLIG_OLS_REFRESH_HOME_CODE'], $env['TESTLIG_OLS_REFRESH_MUTATE_REVISION']);
+        unset(
+            $env['TESTLIG_OLS_REFRESH_RESTART_STATUS'],
+            $env['TESTLIG_OLS_REFRESH_STOP_STATUS'],
+            $env['TESTLIG_OLS_REFRESH_START_STATUS'],
+            $env['TESTLIG_OLS_REFRESH_CURL_CODE'],
+            $env['TESTLIG_OLS_REFRESH_CURL_BODY'],
+            $env['TESTLIG_OLS_REFRESH_HOME_CODE'],
+            $env['TESTLIG_OLS_REFRESH_MUTATE_REVISION'],
+            $env['TESTLIG_OLS_REFRESH_OBSERVED_SHA'],
+        );
         foreach ($extra as $name => $value) {
             $env[$name] = $value;
         }
