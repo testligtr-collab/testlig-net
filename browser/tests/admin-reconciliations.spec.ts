@@ -30,16 +30,15 @@ test('admin reconciliation list layout, statuses, long provider, pagination', as
     await page.setViewportSize(viewport);
     await page.goto(listPath);
     await expect(page.getByRole('heading', { level: 1, name: 'Uzlaştırma' })).toBeVisible();
-    await expect(page.getByText('Önceden çalıştırılan uzlaştırma koşularının salt okunur geçmişi')).toBeVisible();
-    await expect(page.getByText('Bu ekrandan koşu başlatılmaz')).toBeVisible();
+    await expect(page.getByText('Tamamlanmış uzlaştırma koşularının geçmişini buradan görürsün.')).toBeVisible();
     if (viewport.width >= 1024) {
       await expect(page.getByRole('link', { name: 'Uzlaştırma', exact: true })).toBeVisible();
     }
     await expect(page.getByRole('heading', { level: 2, name: 'Uzlaştırma koşuları' })).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Tamamlandı' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Tutarsızlıklarla tamamlandı' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Başarısız' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Devam ediyor' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Tamamlandı' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Tutarsızlıklarla tamamlandı' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Başarısız' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Devam ediyor' }).first()).toBeVisible();
     await expect(page.locator('.admin-reconciliation__environment--sandbox:visible').first()).toHaveText('Test (sandbox)');
     await expect(page.locator('.admin-reconciliation__environment--production:visible').first()).toHaveText('Canlı');
     await expect(page.getByText(longProvider).filter({ visible: true }).first()).toBeVisible();
@@ -78,7 +77,7 @@ test('admin reconciliation list layout, statuses, long provider, pagination', as
     await expect(provider).toHaveText(longProvider);
     const metrics = await provider.evaluate((el) => {
       const box = el.getBoundingClientRect();
-      const wrap = el.closest('.admin-table-wrap, .admin-reconciliation-list__card, main') as HTMLElement | null;
+      const wrap = el.closest('.aui-table-scroll, .aui-table-card, main') as HTMLElement | null;
       return {
         overflow: wrap ? el.scrollWidth - wrap.clientWidth : 0,
         right: box.right - document.documentElement.clientWidth,
@@ -101,9 +100,9 @@ test('admin reconciliation list layout, statuses, long provider, pagination', as
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(paginationPath);
-    await expect(page.locator('.admin-pagination')).toContainText('2/sayfa');
-    await expect(page.locator('.admin-pagination a', { hasText: 'Sonraki' })).toBeVisible();
-    const next = page.locator('.admin-pagination a', { hasText: 'Sonraki' });
+    await expect(page.locator('.aui-pagination')).toContainText('2/sayfa');
+    await expect(page.locator('.aui-pagination a', { hasText: 'Sonraki' })).toBeVisible();
+    const next = page.locator('.aui-pagination a', { hasText: 'Sonraki' });
     await expect(next).toHaveAttribute('href', /page_size=2/);
     if (viewport.width < 1024) {
       const box = await next.boundingBox();

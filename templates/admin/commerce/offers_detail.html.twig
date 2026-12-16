@@ -1,26 +1,45 @@
 {% extends 'admin/layout.html.twig' %}
 {% block title %}Teklif — {{ offer.code }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Teklifler', href: path('app_admin_offers') }],
+        current_label: offer.code
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-<nav class="admin-breadcrumb" aria-label="Konum">
-    {% include 'admin/_crumb_root.html.twig' %}
-    <span aria-hidden="true">/</span>
-    <a href="{{ path('app_admin_offers') }}">Teklifler</a>
-    <span aria-hidden="true">/</span>
-    <span>{{ offer.code }}</span>
-</nav>
-<div class="admin-payment-page">
-    <header class="admin-user-head">
-        <div>
-            <h1 class="panel-greeting">{{ offer.name }}</h1>
-            <p>{{ offer.code }} · {{ offer.status }}</p>
-        </div>
-    </header>
-    <dl class="admin-result-fields">
-        <div><dt>Paket</dt><dd><a href="{{ path('app_admin_package_detail', {id: offer.package_id}) }}">{{ offer.package_name }} ({{ offer.package_code }})</a> v{{ offer.version_number }}</dd></div>
-        <div><dt>Fiyat</dt><dd>{{ offer.price_amount_minor|money_try(offer.currency) }}</dd></div>
-        <div><dt>Faturalama</dt><dd>{{ offer.billing_type }}{% if offer.billing_interval %} / {{ offer.billing_interval }}{% endif %}</dd></div>
-        <div><dt>Hedef</dt><dd>{{ offer.target_type }}</dd></div>
-        <div><dt>Sipariş sayısı</dt><dd>{{ offer.order_count }}</dd></div>
-    </dl>
+{% set target_labels = { individual: 'Bireysel', institution: 'Kurum' } %}
+{% set billing_labels = { one_time: 'Tek sefer', recurring: 'Yinelenen' } %}
+{% set general_items = [
+    { label: 'Paket', value: offer.package_name ~ ' (' ~ offer.package_code ~ ') · Sürüm ' ~ offer.version_number, href: path('app_admin_package_detail', {id: offer.package_id}) },
+    { label: 'Fiyat', value: offer.price_amount_minor|money_try(offer.currency) },
+    { label: 'Faturalama', value: billing_labels[offer.billing_type]|default(offer.billing_type) ~ (offer.billing_interval ? ' / ' ~ offer.billing_interval : '') },
+    { label: 'Kimler için', value: target_labels[offer.target_type]|default(offer.target_type) },
+    { label: 'Sipariş sayısı', value: offer.order_count }
+] %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: offer.name,
+        description: 'Teklifin paket, fiyat ve faturalama bilgilerini buradan görürsün.',
+        back_href: path('app_admin_offers'),
+        back_label: 'Tekliflere dön',
+        status: { code: offer.status, label: admin_commerce_status(offer.status).label, variant: admin_commerce_status(offer.status).variant }
+    } only %}
+
+    {% embed 'admin/_ui/form_section.html.twig' with { title: 'Genel bilgiler', heading_id: 'offer-general-heading' } %}
+        {% block content %}
+            {% include 'admin/_ui/kv_grid.html.twig' with { items: general_items } only %}
+        {% endblock %}
+    {% endembed %}
+
+    {% include 'admin/_ui/tech_details.html.twig' with {
+        items: [
+            { label: 'Teklif kodu', value: offer.code },
+            { label: 'Teklif durumu', value: offer.status },
+            { label: 'Hedef türü', value: offer.target_type }
+        ]
+    } only %}
 </div>
 {% endblock %}

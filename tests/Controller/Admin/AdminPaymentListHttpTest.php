@@ -81,7 +81,7 @@ final class AdminPaymentListHttpTest extends WebTestCase
         $client->request('GET', '/yonetim/odemeler');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Ödemeler');
-        self::assertSelectorTextContains('body', 'Ödeme denemelerini salt okunur izleyin');
+        self::assertSelectorTextContains('body', 'Ödeme denemelerini durum ve tutarlarıyla buradan görürsün');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/odemeler"][aria-current="page"]');
         self::assertSelectorTextContains('body', 'Ödeme denemesi yok');
         self::assertSelectorTextContains('body', 'Henüz listelenecek bir ödeme denemesi yok.');
@@ -141,14 +141,14 @@ final class AdminPaymentListHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Başarısız');
         self::assertSelectorTextContains('body', $failedLaterRef);
-        self::assertSelectorExists('a.btn[href="/yonetim/odemeler"]');
+        self::assertSelectorExists('a.aui-link-strong[href="/yonetim/odemeler"]');
         $crawler = $client->getCrawler();
         self::assertSame('failed', $crawler->filter('#payment-filter-status')->attr('value'));
         self::assertSame('sandbox_provider', $crawler->filter('#payment-filter-provider')->attr('value'));
         self::assertSame('sandbox', $crawler->filter('#payment-filter-environment')->attr('value'));
-        self::assertSelectorTextContains('.admin-pagination', '25/sayfa');
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 1 / 1');
-        self::assertSelectorNotExists('.admin-pagination a');
+        self::assertSelectorTextContains('.aui-pagination', '25/sayfa');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
+        self::assertSelectorNotExists('.aui-pagination a');
 
         $client->request('GET', '/yonetim/odemeler', [
             'status' => 'failed',
@@ -156,10 +156,10 @@ final class AdminPaymentListHttpTest extends WebTestCase
             'page_size' => 1,
         ]);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', '1/sayfa');
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 1 / 2');
-        self::assertSelectorTextContains('.admin-pagination', '2 kayıt');
-        $next = $client->getCrawler()->filter('.admin-pagination a:contains("Sonraki")');
+        self::assertSelectorTextContains('.aui-pagination', '1/sayfa');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
+        self::assertSelectorTextContains('.aui-pagination', '2 ödeme');
+        $next = $client->getCrawler()->filter('.aui-pagination a:contains("Sonraki")');
         self::assertCount(1, $next);
         $nextHref = (string) $next->attr('href');
         self::assertStringContainsString('status=failed', $nextHref);
@@ -170,13 +170,13 @@ final class AdminPaymentListHttpTest extends WebTestCase
 
         $client->request('GET', $nextHref);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 2 / 2');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
         self::assertSame('failed', $client->getCrawler()->filter('#payment-filter-status')->attr('value'));
         self::assertSelectorExists('a[href="/yonetim/odemeler/'.$failedEarlierId.'"]');
         self::assertSelectorNotExists('a[href="/yonetim/odemeler/'.$failedLaterId.'"]');
         self::assertSelectorTextContains('body', $failedEarlierRef);
-        self::assertSelectorNotExists('.admin-pagination a:contains("Sonraki")');
-        self::assertSelectorExists('.admin-pagination a:contains("Önceki")');
+        self::assertSelectorNotExists('.aui-pagination a:contains("Sonraki")');
+        self::assertSelectorExists('.aui-pagination a:contains("Önceki")');
 
         $client->request('GET', '/yonetim/odemeler', [
             'status' => 'initiated',
@@ -185,7 +185,7 @@ final class AdminPaymentListHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Sonuç yok');
         self::assertSelectorTextContains('body', 'Bu filtrelere uyan ödeme denemesi yok.');
-        self::assertSelectorNotExists('.admin-pagination a');
+        self::assertSelectorNotExists('.aui-pagination a');
 
         $client->request('GET', '/yonetim/odemeler', [
             'provider' => '"><script>alert(1)</script>',

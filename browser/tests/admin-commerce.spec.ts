@@ -48,7 +48,7 @@ test('admin commerce packages and orders lists render without horizontal overflo
 
     await page.goto('/yonetim/siparisler');
     await expect(page.getByRole('heading', { level: 1, name: 'Siparişler' })).toBeVisible();
-    await expect(page.getByText('Siparişleri salt okunur izleyin. Alıcı e-postası maskelenir.')).toBeVisible();
+    await expect(page.getByText('Alınan siparişleri buradan görürsün; alıcı e-postası maskelenir.')).toBeVisible();
     await assertNoHorizontalOverflow(page);
     await assertLayout(page);
     await capture(page, info, `admin-siparisler-${viewport.name}.png`);

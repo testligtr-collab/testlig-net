@@ -77,7 +77,7 @@ test('admin payment detail layouts for domain statuses', async ({ page }, info) 
       await expect(page.getByText('br_pay_cap_ref')).toHaveCount(0);
 
       if (viewport.width >= 1024) {
-        const cards = page.locator('.admin-payment-detail__card');
+        const cards = page.locator('.admin-payment-detail .aui-form-section');
         await expect(cards).toHaveCount(4);
         const summary = await cards.nth(0).boundingBox();
         const order = await cards.nth(1).boundingBox();
@@ -114,7 +114,7 @@ async function assertFailureFits(page: Page, failure: string): Promise<void> {
     if (!el || !(el.textContent ?? '').includes(code)) {
       return null;
     }
-    const card = el.closest('.admin-payment-detail__card') as HTMLElement | null;
+    const card = el.closest('.aui-form-section') as HTMLElement | null;
     const box = el.getBoundingClientRect();
     const cardBox = card?.getBoundingClientRect();
     const viewport = document.documentElement.clientWidth;

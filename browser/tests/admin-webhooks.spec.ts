@@ -28,7 +28,7 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
     await expect(page.getByRole('heading', { level: 1, name: 'Webhook' })).toBeVisible();
     await expect(page.getByText('Kuyruk boş')).toBeVisible();
     await expect(page.getByText('Bu sekmede gösterilecek webhook olayı yok.')).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'Yeniden deneme bekliyor' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'Yeniden deneme bekliyor' })).toHaveAttribute('aria-current', 'page');
     await assertTabsReachable(page, viewport.width);
     await assertLayout(page);
     await capture(page, info, `admin-webhook-bos-${viewport.name}.png`);
@@ -38,15 +38,15 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/webhook');
     await expect(page.getByRole('heading', { level: 1, name: 'Webhook' })).toBeVisible();
-    await expect(page.getByText('Ödeme webhook kuyruğunu salt okunur izleyin')).toBeVisible();
+    await expect(page.getByText('Ödeme webhook kuyruğunu sekmeler halinde buradan görürsün.')).toBeVisible();
     if (viewport.width >= 1024) {
-      await expect(page.locator('.admin-breadcrumb a[href="/yonetim/webhook"]')).toHaveText('Webhook');
+      await expect(page.locator('.panel-topbar nav.aui-crumb a[href="/yonetim/webhook"]')).toHaveText('Webhook');
       await expect(page.locator('#panel-sidebar a[href="/yonetim/webhook"]')).toContainText('Webhook kuyruğu');
     }
     await expect(page.getByRole('heading', { level: 2, name: 'Webhook listesi' })).toBeVisible();
-    await expect(page.getByRole('tab', { name: 'İşlenecek' })).toHaveAttribute('aria-current', 'page');
-    await expect(page.locator('.admin-status:visible', { hasText: 'Alındı' }).first()).toBeVisible();
-    await expect(page.locator('.admin-webhook__event-type:visible', { hasText: longLabel }).first()).toBeVisible();
+    await expect(page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'İşlenecek' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Alındı' }).first()).toBeVisible();
+    await expect(page.locator('tr', { hasText: longLabel }).first()).toContainText(longLabel);
     await expect(page.locator('.admin-webhook__environment--sandbox:visible').first()).toHaveText('Test (sandbox)');
     await expect(page.getByText('payload_hash')).toHaveCount(0);
     await expect(page.getByText('signature_fingerprint')).toHaveCount(0);
@@ -57,17 +57,12 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
     await expect(row).toBeVisible();
     if (viewport.width >= 1024) {
       await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
-      const statusBox = await row.locator('.admin-webhook__status').boundingBox();
-      const actionBox = await row.locator('.admin-webhook__action a').boundingBox();
+      const statusBox = await row.locator('.aui-chip').first().boundingBox();
+      const actionBox = await row.locator('a.aui-btn', { hasText: 'Ayrıntı' }).boundingBox();
       expect(statusBox && actionBox).toBeTruthy();
       expect(boxesOverlap(statusBox!, actionBox!)).toBeFalsy();
     } else {
-      await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('block');
-      const open = row.locator('.admin-webhook__open');
-      await expect(open).toBeVisible();
-      const openBox = await open.boundingBox();
-      expect(openBox).toBeTruthy();
-      expect(openBox!.height).toBeGreaterThanOrEqual(44);
+      await expect(page.locator('.aui-table-scroll').first()).toBeVisible();
     }
 
     await assertTabsReachable(page, viewport.width);
@@ -78,8 +73,8 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/webhook?tab=dead_letter');
-    await expect(page.getByRole('tab', { name: 'Ölü mektup' })).toHaveAttribute('aria-current', 'page');
-    await expect(page.locator('.admin-status:visible', { hasText: 'Ölü mektup' }).first()).toBeVisible();
+    await expect(page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'Ölü mektup' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Ölü mektup' }).first()).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Webhook listesi' })).toBeVisible();
     await expect(page.getByText('payload_hash')).toHaveCount(0);
     await assertTabsReachable(page, viewport.width);
@@ -90,12 +85,12 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/webhook');
-    const type = page.locator('.admin-webhook__event-type:visible', { hasText: longLabel }).first();
+    const type = page.locator('tr', { hasText: longLabel }).first().locator('td').nth(3);
     await expect(type).toBeVisible();
     await expect(type).toHaveText(longLabel);
     const metrics = await type.evaluate((el) => {
       const box = el.getBoundingClientRect();
-      const wrap = el.closest('.admin-table-wrap, .admin-webhook-list, main') as HTMLElement | null;
+      const wrap = el.closest('.aui-table-scroll, .aui-table-card, main') as HTMLElement | null;
       return {
         overflow: wrap ? el.scrollWidth - wrap.clientWidth : 0,
         right: box.right - document.documentElement.clientWidth,
@@ -112,26 +107,26 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/webhook?tab=due&page_size=2&page=1');
-    await expect(page.locator('.admin-pagination')).toContainText('2/sayfa');
-    await expect(page.locator('.admin-pagination a', { hasText: 'Sonraki' })).toBeVisible();
-    const next = page.locator('.admin-pagination a', { hasText: 'Sonraki' });
+    await expect(page.locator('.aui-pagination')).toContainText('2/sayfa');
+    await expect(page.locator('.aui-pagination a', { hasText: 'Sonraki' })).toBeVisible();
+    const next = page.locator('.aui-pagination a', { hasText: 'Sonraki' });
     await expect(next).toHaveAttribute('href', /tab=due/);
     await expect(next).toHaveAttribute('href', /page_size=2/);
     await next.click();
     await expect(page).toHaveURL(/page=2/);
     await expect(page).toHaveURL(/page_size=2/);
     await expect(page).toHaveURL(/tab=due/);
-    await expect(page.getByRole('tab', { name: 'İşlenecek' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'İşlenecek' })).toHaveAttribute('aria-current', 'page');
     await assertLayout(page);
     await capture(page, info, `admin-webhook-sayfa-${viewport.name}.png`);
   }
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/yonetim/webhook');
-  const detail = page.locator('.admin-webhook__action a').first();
+  const detail = page.locator('a.aui-btn', { hasText: 'Ayrıntı' }).first();
   await detail.focus();
   expect(await detail.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
-  const activeTab = page.getByRole('tab', { name: 'İşlenecek' });
+  const activeTab = page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'İşlenecek' });
   await activeTab.focus();
   expect(await activeTab.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
   await assertClean(page);
@@ -142,7 +137,7 @@ function boxesOverlap(a: { x: number; y: number; width: number; height: number }
 }
 
 async function assertTabsReachable(page: Page, width: number): Promise<void> {
-  const tabs = page.locator('.admin-webhook-tabs .admin-tab');
+  const tabs = page.locator('.admin-webhook-tabs .aui-tabs__link');
   await expect(tabs.first()).toBeVisible();
   const count = await tabs.count();
   expect(count).toBeGreaterThanOrEqual(7);

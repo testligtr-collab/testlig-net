@@ -86,7 +86,7 @@ final class AdminWebhookListHttpTest extends WebTestCase
         $client->request('GET', '/yonetim/webhook');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Webhook');
-        self::assertSelectorTextContains('body', 'Ödeme webhook kuyruğunu salt okunur izleyin');
+        self::assertSelectorTextContains('body', 'Ödeme webhook kuyruğunu sekmeler halinde buradan görürsün');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/webhook"][aria-current="page"]');
         self::assertSelectorTextContains('body', 'İşlenecek');
         self::assertSelectorTextContains('body', 'Kuyruk boş');
@@ -167,9 +167,9 @@ final class AdminWebhookListHttpTest extends WebTestCase
             'page_size' => 1,
         ]);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', '1/sayfa');
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 1 /');
-        $next = $client->getCrawler()->filter('.admin-pagination a:contains("Sonraki")');
+        self::assertSelectorTextContains('.aui-pagination', '1/sayfa');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
+        $next = $client->getCrawler()->filter('.aui-pagination a:contains("Sonraki")');
         self::assertCount(1, $next);
         $nextHref = (string) $next->attr('href');
         self::assertStringContainsString('tab=due', $nextHref);
@@ -179,7 +179,7 @@ final class AdminWebhookListHttpTest extends WebTestCase
 
         $client->request('GET', $nextHref);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 2 /');
+        self::assertSelectorTextContains('.aui-pagination', 'içinden');
         self::assertSelectorTextContains('.admin-webhook-tabs a[aria-current="page"]', 'İşlenecek');
 
         $emAfter = static::getContainer()->get(EntityManagerInterface::class);

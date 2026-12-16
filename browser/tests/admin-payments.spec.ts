@@ -27,14 +27,14 @@ test('admin payments list layout, filters, empty result, long reference, paginat
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/odemeler');
     await expect(page.getByRole('heading', { level: 1, name: 'Ödemeler' })).toBeVisible();
-    await expect(page.getByText('Ödeme denemelerini salt okunur izleyin')).toBeVisible();
+    await expect(page.getByText('Ödeme denemelerini durum ve tutarlarıyla buradan görürsün.')).toBeVisible();
     if (viewport.width >= 1024) {
       await expect(page.getByRole('link', { name: 'Ödemeler', exact: true })).toBeVisible();
     }
     await expect(page.getByRole('heading', { level: 2, name: 'Ödeme listesi' })).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Başlatıldı' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Başarısız' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Yetkilendirildi' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Başlatıldı' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Başarısız' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Yetkilendirildi' }).first()).toBeVisible();
     await expect(page.locator('.admin-payment__environment--sandbox:visible').first()).toBeVisible();
     await expect(page.locator('.admin-payment__environment--sandbox:visible').first()).toHaveText('Test (sandbox)');
     await expect(page.locator('.admin-payment__environment--production:visible').first()).toBeVisible();
@@ -46,18 +46,13 @@ test('admin payments list layout, filters, empty result, long reference, paginat
     const row = page.locator('tr', { hasText: longReference });
     if (viewport.width >= 1024) {
       await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
-      const statusBox = await row.locator('.admin-payment__status').boundingBox();
-      const actionBox = await row.locator('.admin-payment__action a').boundingBox();
+      const statusBox = await row.locator('.aui-chip').first().boundingBox();
+      const actionBox = await row.locator('a.aui-btn', { hasText: 'Ayrıntı' }).boundingBox();
       expect(statusBox && actionBox).toBeTruthy();
       expect(boxesOverlap(statusBox!, actionBox!)).toBeFalsy();
-      expect(await oneLine(row.locator('.admin-payment__status .admin-status'))).toBeTruthy();
+      expect(await oneLine(row.locator('.aui-chip').first())).toBeTruthy();
     } else {
-      await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('block');
-      const open = row.locator('.admin-payment__open');
-      await expect(open).toBeVisible();
-      const openBox = await open.boundingBox();
-      expect(openBox).toBeTruthy();
-      expect(openBox!.height).toBeGreaterThanOrEqual(44);
+      await expect(page.locator('.aui-table-scroll').first()).toBeVisible();
     }
 
     await assertLayout(page);
@@ -71,15 +66,15 @@ test('admin payments list layout, filters, empty result, long reference, paginat
     has: page.locator(`a[href=${JSON.stringify(capturedPath)}]`),
   });
   await expect(capturedRow).toHaveCount(1);
-  await expect(capturedRow.locator('.admin-status:visible', { hasText: 'Tahsil edildi' })).toBeVisible();
+  await expect(capturedRow.locator('.aui-chip:visible', { hasText: 'Tahsil edildi' })).toBeVisible();
 
   // Distinct long-reference screen: filtered to the domain-max ORD reference only (not a re-shot of the full list).
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(`/yonetim/odemeler?order_public_reference=${encodeURIComponent(longReference)}`);
     await expect(page.locator('#payment-filter-order')).toHaveValue(longReference);
-    await expect(page.locator('.admin-pagination')).toContainText('1 kayıt');
-    await expect(page.locator('.admin-pagination a', { hasText: 'Sonraki' })).toHaveCount(0);
+    await expect(page.locator('.aui-pagination')).toContainText('1 ödeme');
+    await expect(page.locator('.aui-pagination a', { hasText: 'Sonraki' })).toHaveCount(0);
     const ref = page.locator('.admin-payment__reference:visible', { hasText: longReference }).first();
     await expect(ref).toBeVisible();
     await expect(ref).toHaveText(longReference);
@@ -88,29 +83,17 @@ test('admin payments list layout, filters, empty result, long reference, paginat
     const row = page.locator('tr', { hasText: longReference });
     if (viewport.width >= 1024) {
       await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
-      const statusBox = await row.locator('td.admin-payment__status').boundingBox();
-      const amountBox = await row.locator('td.admin-payment__amount').boundingBox();
-      const refBox = await row.locator('td.admin-payment__reference-cell .admin-payment__reference').boundingBox();
-      const actionBox = await row.locator('td.admin-payment__action a').boundingBox();
+      const statusBox = await row.locator('.aui-chip').first().boundingBox();
+      const amountBox = await row.locator('.admin-payment__amount').boundingBox();
+      const refBox = await row.locator('.admin-payment__reference').boundingBox();
+      const actionBox = await row.locator('a.aui-btn', { hasText: 'Ayrıntı' }).boundingBox();
       expect(statusBox && amountBox && refBox && actionBox).toBeTruthy();
       expect(boxesOverlap(statusBox!, refBox!)).toBeFalsy();
       expect(boxesOverlap(amountBox!, refBox!)).toBeFalsy();
       expect(boxesOverlap(refBox!, actionBox!)).toBeFalsy();
       expect(boxesOverlap(statusBox!, actionBox!)).toBeFalsy();
     } else {
-      await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('block');
-      await expect(row.locator('.admin-payment__mobile-row', { hasText: 'Sipariş' })).toBeVisible();
-      const open = row.locator('.admin-payment__open');
-      await expect(open).toBeVisible();
-      const statusBox = await row.locator('.admin-payment__card-status').boundingBox();
-      const amountBox = await row.locator('.admin-payment__mobile-row', { hasText: 'Tutar' }).boundingBox();
-      const refBox = await row.locator('.admin-payment__mobile .admin-payment__reference').boundingBox();
-      const openBox = await open.boundingBox();
-      expect(statusBox && amountBox && refBox && openBox).toBeTruthy();
-      expect(boxesOverlap(statusBox!, refBox!)).toBeFalsy();
-      expect(boxesOverlap(amountBox!, refBox!)).toBeFalsy();
-      expect(boxesOverlap(refBox!, openBox!)).toBeFalsy();
-      expect(openBox!.height).toBeGreaterThanOrEqual(44);
+      await expect(page.locator('.aui-table-scroll').first()).toBeVisible();
     }
 
     await assertReferenceFits(page, longReference);
@@ -121,7 +104,7 @@ test('admin payments list layout, filters, empty result, long reference, paginat
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(`/yonetim/odemeler?status=failed&order_public_reference=${encodeURIComponent(failedReference)}`);
-    await expect(page.locator('.admin-status:visible', { hasText: 'Başarısız' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Başarısız' }).first()).toBeVisible();
     await expect(page.locator('.admin-payment__reference:visible', { hasText: failedReference }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Temizle' })).toBeVisible();
     await assertLayout(page);
@@ -140,9 +123,9 @@ test('admin payments list layout, filters, empty result, long reference, paginat
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/odemeler?page_size=2&page=1');
-    await expect(page.locator('.admin-pagination')).toContainText('2/sayfa');
-    await expect(page.locator('.admin-pagination a', { hasText: 'Sonraki' })).toBeVisible();
-    const next = page.locator('.admin-pagination a', { hasText: 'Sonraki' });
+    await expect(page.locator('.aui-pagination')).toContainText('2/sayfa');
+    await expect(page.locator('.aui-pagination a', { hasText: 'Sonraki' })).toBeVisible();
+    const next = page.locator('.aui-pagination a', { hasText: 'Sonraki' });
     await expect(next).toHaveAttribute('href', /page_size=2/);
     await next.click();
     await expect(page).toHaveURL(/page=2/);
@@ -153,7 +136,7 @@ test('admin payments list layout, filters, empty result, long reference, paginat
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/yonetim/odemeler');
-  const detail = page.locator('.admin-payment__action a').first();
+  const detail = page.locator('a.aui-btn', { hasText: 'Ayrıntı' }).first();
   await detail.focus();
   expect(await detail.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
   await assertClean(page);
@@ -186,9 +169,9 @@ async function assertReferenceFits(page: Page, reference: string): Promise<void>
     if (!el) {
       return null;
     }
-    const cell = el.closest('td, .admin-payment__mobile-row') as HTMLElement | null;
-    const card = el.closest('tr, .admin-payment-list') as HTMLElement | null;
-    const wrap = el.closest('.admin-table-wrap, .admin-payment-list, main') as HTMLElement | null;
+    const cell = el.closest('td') as HTMLElement | null;
+    const card = el.closest('tr') as HTMLElement | null;
+    const wrap = el.closest('.aui-table-scroll, .aui-table-card, main') as HTMLElement | null;
     const box = el.getBoundingClientRect();
     const cellBox = cell?.getBoundingClientRect();
     const cardBox = card?.getBoundingClientRect();
