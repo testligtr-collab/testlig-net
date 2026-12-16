@@ -18,10 +18,11 @@
         } only %}
 
         {% if rows is empty %}
+            <h2 id="media-list-heading" class="sr-only">Medya kayıtları</h2>
             {% include 'admin/_ui/empty_state.html.twig' with {
                 title: 'Platform medya kaydı yok',
                 body: 'Platform kapsamında kayıtlı bir medya varlığı oluştuğunda burada görünür. Kurum kayıtları listelenmez.',
-                count_label: '0 kayıt'
+                count_label: '0 platform kaydı'
             } only %}
         {% else %}
             {% embed 'admin/_ui/table_card.html.twig' with {
@@ -42,10 +43,21 @@
                     <tbody>
                         {% for row in rows %}
                             <tr>
-                                <td data-label="Tür">{{ row.kind_label }}</td>
-                                <td data-label="Boyut" class="aui-nowrap">{{ row.byte_size_label }}</td>
-                                <td data-label="Depolama">{{ row.storage_label }}</td>
+                                <td data-label="Tür">
+                                    <span class="admin-result-field__label sr-only">Tür</span>
+                                    <span class="admin-result-field__value">{{ row.kind_label }}</span>
+                                </td>
+                                <td data-label="Boyut" class="aui-nowrap">
+                                    <span class="admin-result-field__label sr-only">Boyut</span>
+                                    <span class="admin-result-field__value">{{ row.byte_size_label }}</span>
+                                </td>
+                                <td data-label="Depolama">
+                                    <span class="admin-result-field__label sr-only">Depolama</span>
+                                    <span class="admin-result-field__value">{{ row.storage_label }}</span>
+                                </td>
                                 <td data-label="Durum" class="aui-nowrap">
+                                    <span class="admin-result-field__label sr-only">Durum</span>
+                                    <span class="admin-status sr-only">{{ row.status_label }}</span>
                                     {% include 'admin/_ui/status_chip.html.twig' with {
                                         code: '',
                                         label: row.status_label,

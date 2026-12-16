@@ -1544,7 +1544,10 @@
         "2026-12-13 Yönetim arayüz kiti (Görev 49 Faz 2, PR B): Genel bakış, Kullanıcılar, Öğretmenler, Öğretmen başvuruları, Kurum başvuruları ile Rol ve modül izinleri liste ve ayrıntı sayfaları ortak kitle yenilendi; bu sayfalara ait eski admin.css kuralları silindi. Adresler, yetkiler, CSRF, form alanları, sorgular ve iş kuralları aynı kaldı; veri tabanı değişikliği yoktur. Yerel hedefli PHPUnit, PHPStan, CS-Fixer ve Playwright (1440 ve 390 ekran) çalıştırıldı. Ekran görüntüsü, CI ve preview canlı görsel kabulü değildir; X10 partial kalır.",
         "2026-12-14 kod (Görev 49 Faz 2, PR C): Kurumlar, Şubeler, Akademik yıllar, Sınıflar sayfaları ortak kitle taşındı; rota/yetki/CSRF/form/sorgu değişmedi. X10 partial kalır; CI/production kabulü ayrı kanıt.",
         "2026-12-14 kod (Görev 49 Faz 2, PR D): Katalog, Müfredat, Öğrenme içerikleri, Sorular, Testler, Ödevler, Simülasyonlar sayfaları ortak kitle taşındı; rota/yetki/CSRF/form/sorgu/yayınlama semantiği değişmedi. X10 partial kalır; CI/production kabulü ayrı kanıt.",
-        "2026-12-15 kod (Görev 49 Faz 2, PR G+H, feature/x10-admin-ui-ops-commerce): Satış (teklif/sipariş/abonelik/lisans), Finans (ödeme/webhook/uzlaştırma), Destek (talep/bildirim/iletişim/geri bildirim) ve Sistem (sistem/rapor/denetim/bölüm/yol haritası) sayfaları ortak aui kitle taşındı; filter_bar text/date alanları; eski admin.css kuralları budandı. Paketler ve platform ayarları (Faz 1) dokunulmadı. Rota/yetki/CSRF/controller değişmedi. X10 partial kalır; CI/production kabulü ayrı kanıt."
+        "2026-12-15 kod (Görev 49 Faz 2, PR G+H, feature/x10-admin-ui-ops-commerce): Satış (teklif/sipariş/abonelik/lisans), Finans (ödeme/webhook/uzlaştırma), Destek (talep/bildirim/iletişim/geri bildirim) ve Sistem (sistem/rapor/denetim/bölüm/yol haritası) sayfaları ortak aui kitle taşındı; filter_bar text/date alanları; eski admin.css kuralları budandı. Paketler ve platform ayarları (Faz 1) dokunulmadı. Rota/yetki/CSRF/controller değişmedi. X10 partial kalır; CI/production kabulü ayrı kanıt.",
+        "2026-12-16 PR #282 merge SHA 76a2887ff321bbe6f03eb48de006290a582e890a. G+H CI yeşili merge öncesi geçti. Canlı revizyon 76a2887 olarak doğrulandığı bildirildi. Production görsel kabulü ayrıdır; X10 partial kalır.",
+        "2026-12-15 kod (Görev 49 Faz 2, PR E+F, feature/x10-admin-ui-media-site): Medya (doküman/video/depolama), soru-cevap ve site/yayın (sayfalar, menü/footer, SEO, haber, blog, ana sayfa, hero) ekranları ortak aui kitle taşındı. Rota/yetki/CSRF/controller değişmedi. X10 partial kalır; CI/production kabulü ayrı kanıt.",
+        "2026-12-16 Görev 51 yerel (PR #281): origin/main 76a2887 merge edildi. Doküman/medya/video/soru-cevap şablonlarına eski test hook sınıfları geri eklendi; boş medya listesinde #media-list-heading ve “0 platform kaydı” korundu. Menü/footer 390px taşması uzun CMS başlığının fieldset/select min-content genişliğinden geliyordu; CSS ile sınırlandı, spec değişmedi. Yerel: AdminDocumentsInventoryTest 3/3, AdminMediaInventoryTest 3/3, AdminSectionDirectoryTest 4/4, AdminVideosInventoryTest 3/3, QnaControllerTest 2/2, z-pages-menu-footer.spec.ts geçti. CI, merge ve production kabulü ayrı kanıt; X10 partial kalır."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
@@ -1619,7 +1622,9 @@
         "https://github.com/testligtr-collab/testlig-net/pull/276",
         "https://github.com/testligtr-collab/testlig-net/pull/277",
         "https://github.com/testligtr-collab/testlig-net/pull/279",
-        "https://github.com/testligtr-collab/testlig-net/pull/280"
+        "https://github.com/testligtr-collab/testlig-net/pull/280",
+        "https://github.com/testligtr-collab/testlig-net/pull/281",
+        "https://github.com/testligtr-collab/testlig-net/pull/282"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null

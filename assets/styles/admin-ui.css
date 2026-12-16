@@ -5408,3 +5408,45 @@ a.aui-table__title:hover {
     left: 0 !important;
     top: 0 !important;
 }
+
+/* Inventory/QnA test hooks stay in the DOM without duplicating visible labels. */
+.aui-page.aui-docs .admin-result-field__label,
+.aui-page.aui-media .admin-result-field__label,
+.aui-page.aui-docs .admin-status.sr-only,
+.aui-page.aui-media .admin-status.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    display: block !important;
+}
+
+/* Görev 51: uzun CMS başlığı fieldset/select min-content genişliğini şişirmesin.
+   min-width:0, UA fieldset { min-inline-size: min-content } kuralını ezmez. */
+.is-admin-panel:not(.is-workspace) .panel-content:has(.aui-page.aui-menu-footer) {
+    min-width: 0;
+    max-width: 100%;
+}
+.aui-page.aui-menu-footer fieldset.aui-menu-footer-group,
+.aui-page.aui-menu-footer .aui-menu-footer-form,
+.aui-page.aui-menu-footer .aui-card,
+.aui-page.aui-menu-footer .aui-menu-footer-list,
+.aui-page.aui-menu-footer .aui-menu-footer-row,
+.aui-page.aui-menu-footer .aui-menu-footer-page-add,
+.aui-page.aui-menu-footer .aui-menu-footer-page-add__row {
+    min-width: 0;
+    min-inline-size: 0;
+    max-width: 100%;
+}
+.aui-page.aui-menu-footer select.aui-menu-footer-select {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-inline-size: 0;
+}

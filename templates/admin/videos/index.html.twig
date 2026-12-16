@@ -43,7 +43,7 @@
                                 <td data-label="İçerik">
                                     <a class="aui-videos__open" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">{{ row.content_title }}</a>
                                 </td>
-                                <td data-label="Sağlayıcı">{{ row.provider_label }}</td>
+                                <td data-label="Sağlayıcı"><span class="admin-result-field__value">{{ row.provider_label }}</span></td>
                             </tr>
                         {% endfor %}
                     </tbody>
