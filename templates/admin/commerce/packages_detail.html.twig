@@ -27,14 +27,38 @@
     { label: 'Oluşturulma', value: package.created_at|utc_present },
     { label: 'Son değişiklik', value: package.updated_at|utc_present }
 ]) %}
+{% set can_manage = is_granted('ADMIN_COMMERCE_MANAGE') %}
+{% set header_actions = [] %}
+{% if can_manage and package.status != 'retired' %}
+    {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Düzenle', href: path('app_admin_package_edit', {id: package.id}) }]) %}
+{% endif %}
+{% if can_manage and package.status == 'active' %}
+    {% set header_actions = header_actions|merge([{ kind: 'danger', label: 'Satışı durdur', href: path('app_admin_package_retire_confirm', {id: package.id}) }]) %}
+{% endif %}
 <div class="aui-page">
     {% include 'admin/_ui/page_header.html.twig' with {
         title: package.name,
         description: 'Paketin bilgilerini, tekliflerini ve sürümlerini buradan görürsün.',
         back_href: path('app_admin_packages'),
         back_label: 'Paketlere dön',
-        status: { code: package.status, label: admin_commerce_status(package.status).label, variant: admin_commerce_status(package.status).variant }
+        status: { code: package.status, label: admin_commerce_status(package.status).label, variant: admin_commerce_status(package.status).variant },
+        actions: header_actions
     } only %}
+
+    {% if can_manage %}
+        <div class="aui-form-actions">
+            {% if package.status == 'draft' %}
+                <form method="post" action="{{ path('app_admin_package_activate', {id: package.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('admin_package_activate_' ~ package.id) }}">
+                    <button type="submit" class="aui-btn aui-btn--primary">Satışa aç</button>
+                </form>
+                <a class="aui-btn aui-btn--danger" href="{{ path('app_admin_package_delete_confirm', {id: package.id}) }}">Taslağı sil</a>
+            {% endif %}
+            {% if package.status == 'active' %}
+                <a class="aui-btn aui-btn--secondary" href="{{ path('app_admin_offer_new', {id: package.id}) }}">Teklif ekle</a>
+            {% endif %}
+        </div>
+    {% endif %}
 
     <div class="aui-split">
         <div class="aui-split__main">
@@ -100,10 +124,38 @@
                                 <tr>
                                     <th scope="row" class="aui-table__primary"><span class="aui-table__title">Sürüm {{ version.version_number }}</span></th>
                                     <td>{% include 'admin/commerce/_status_chip.html.twig' with { code: version.status } only %}</td>
-                                    <td>{{ version_total > 0 ? version_total ~ ' öğe' : 'Henüz yok' }}</td>
+                                    <td>
+                                        {{ version_total > 0 ? version_total ~ ' öğe' : 'Henüz yok' }}
+                                        {% if can_manage and version.status == 'draft' and package.status != 'retired' %}
+                                            <form method="post" action="{{ path('app_admin_package_version_grant', {id: package.id, versionId: version.id}) }}" class="aui-stack">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('admin_package_grant_' ~ version.id) }}">
+                                                <label class="aui-label" for="grade-{{ version.id }}">Sınıf kapsamı</label>
+                                                <select class="aui-control" id="grade-{{ version.id }}" name="grade_level">
+                                                    {% for grade in 1..12 %}
+                                                        <option value="{{ grade }}">{{ grade }}. sınıf testleri</option>
+                                                    {% endfor %}
+                                                </select>
+                                                <button type="submit" class="aui-btn aui-btn--secondary aui-btn--small">Kapsam ekle</button>
+                                            </form>
+                                            {% if version_total > 0 %}
+                                                <form method="post" action="{{ path('app_admin_package_version_activate', {id: package.id, versionId: version.id}) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('admin_package_version_activate_' ~ version.id) }}">
+                                                    <button type="submit" class="aui-btn aui-btn--primary aui-btn--small">Sürümü yayına al</button>
+                                                </form>
+                                            {% endif %}
+                                        {% endif %}
+                                    </td>
                                 </tr>
                             {% endfor %}
                         </tbody>
+                    {% endif %}
+                {% endblock %}
+                {% block footer %}
+                    {% if can_manage and package.status != 'retired' %}
+                        <form method="post" action="{{ path('app_admin_package_version_create', {id: package.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('admin_package_version_' ~ package.id) }}">
+                            <button type="submit" class="aui-btn aui-btn--secondary aui-btn--small">Sürüm hazırla</button>
+                        </form>
                     {% endif %}
                 {% endblock %}
             {% endembed %}

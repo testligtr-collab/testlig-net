@@ -1,0 +1,36 @@
+{% extends 'admin/layout.html.twig' %}
+{% block title %}{{ title }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: title
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: title,
+        description: description,
+        back_href: back_href,
+        back_label: 'Geri dön'
+    } only %}
+
+    {% embed 'admin/_ui/form_section.html.twig' with { title: subject, heading_id: 'confirm-heading' } %}
+        {% block content %}
+            <form method="post" action="{{ action }}" class="aui-stack">
+                <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+                <label class="aui-label">
+                    <input type="checkbox" name="confirm" value="1" required>
+                    Onaylıyorum
+                </label>
+                <div class="aui-form-actions aui-form-actions--inline">
+                    <button type="submit" class="aui-btn aui-btn--danger">{{ submit_label }}</button>
+                    <a class="aui-btn aui-btn--secondary" href="{{ back_href }}">Vazgeç</a>
+                </div>
+            </form>
+        {% endblock %}
+    {% endembed %}
+</div>
+{% endblock %}

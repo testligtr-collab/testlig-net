@@ -248,6 +248,14 @@ final class AdminAuthorization
         return $this->canAccessAdminShell($actor);
     }
 
+    /**
+     * Package and offer writes: active verified SUPER_ADMIN only.
+     */
+    public function canManageCommerceCatalog(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
     public function canViewPlannedAdminSections(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);

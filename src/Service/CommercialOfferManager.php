@@ -163,6 +163,7 @@ final class CommercialOfferManager
                     $freshActor,
                     $offer,
                     $reasonCode,
+                    ['code', 'name', 'description', 'billing_type', 'billing_interval', 'price_amount_minor', 'tax_rate_basis_points', 'valid_from', 'valid_until'],
                 );
                 $this->entityManager->flush();
 
@@ -223,6 +224,32 @@ final class CommercialOfferManager
                     $billingType,
                 );
 
+                $changedFields = [];
+                if ($locked->getName() !== $name) {
+                    $changedFields[] = 'name';
+                }
+                if ($locked->getDescription() !== $description) {
+                    $changedFields[] = 'description';
+                }
+                if ($locked->getBillingType() !== $billingType) {
+                    $changedFields[] = 'billing_type';
+                }
+                if ($locked->getBillingInterval() !== $billingInterval) {
+                    $changedFields[] = 'billing_interval';
+                }
+                if ($locked->getPriceAmountMinor() !== $priceAmountMinor) {
+                    $changedFields[] = 'price_amount_minor';
+                }
+                if ($locked->getTaxRateBasisPoints() !== $taxRateBasisPoints) {
+                    $changedFields[] = 'tax_rate_basis_points';
+                }
+                if ($this->instantKey($locked->getValidFrom()) !== $this->instantKey($validFrom)) {
+                    $changedFields[] = 'valid_from';
+                }
+                if ($this->instantKey($locked->getValidUntil()) !== $this->instantKey($validUntil)) {
+                    $changedFields[] = 'valid_until';
+                }
+
                 $price = Money::fromMinor($priceAmountMinor, $locked->getCurrency());
                 $offerHash = $this->offerHasher->hash(
                     $locked->getId(),
@@ -258,6 +285,7 @@ final class CommercialOfferManager
                     $freshActor,
                     $locked,
                     $reasonCode,
+                    $changedFields,
                 );
                 $this->entityManager->flush();
 
@@ -396,7 +424,7 @@ final class CommercialOfferManager
 
                 $mutator($locked, $freshActor, $this->utcNow());
 
-                $this->recordAudit($action, $freshActor, $locked, $reasonCode);
+                $this->recordAudit($action, $freshActor, $locked, $reasonCode, ['status']);
                 $this->entityManager->flush();
 
                 return $locked;
@@ -446,11 +474,15 @@ final class CommercialOfferManager
         return $freshActor;
     }
 
+    /**
+     * @param list<string> $changedFields
+     */
     private function recordAudit(
         SecurityAuditAction $action,
         User $actor,
         CommercialOffer $offer,
         string $reasonCode,
+        array $changedFields,
     ): void {
         $this->auditRecorder->record(new SecurityAuditContext(
             action: $action,
@@ -473,9 +505,15 @@ final class CommercialOfferManager
                 'tax_rate_basis_points' => $offer->getTaxRateBasisPoints(),
                 'status' => $offer->getStatus()->value,
                 'schema_version' => $offer->getSchemaVersion(),
+                'changed_fields' => $changedFields,
             ],
             captureRequestHashes: false,
         ), false);
+    }
+
+    private function instantKey(?\DateTimeImmutable $instant): ?string
+    {
+        return $instant?->format('Y-m-d H:i:s');
     }
 
     private function utcNow(): \DateTimeImmutable

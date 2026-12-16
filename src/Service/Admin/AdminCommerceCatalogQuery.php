@@ -303,6 +303,11 @@ final class AdminCommerceCatalogQuery
             'target_type' => $offer->getTargetType()->value,
             'status' => $offer->getStatus()->value,
             'order_count' => $orderCount,
+            'description' => $offer->getDescription(),
+            'tax_rate_basis_points' => $offer->getTaxRateBasisPoints(),
+            'valid_from' => $offer->getValidFrom(),
+            'valid_until' => $offer->getValidUntil(),
+            'package_version_id' => $offer->getPackageVersion()->getId()->toRfc4122(),
         ];
     }
 

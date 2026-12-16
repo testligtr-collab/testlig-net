@@ -28,6 +28,7 @@ final class AdminPackageChangeLog
         'access_package_updated' => 'Paket bilgileri güncellendi',
         'access_package_activated' => 'Paket satışa açıldı',
         'access_package_retired' => 'Paketin satışı durduruldu',
+        'access_package_deleted' => 'Paket silindi',
         'access_package_version_created' => 'Yeni paket sürümü hazırlandı',
         'access_package_version_updated' => 'Paket sürümü güncellendi',
         'access_package_version_activated' => 'Paket sürümü yayına alındı',

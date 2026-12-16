@@ -13,6 +13,7 @@ final class AdminPermission
     public const ADMIN_SYSTEM_VIEW = 'ADMIN_SYSTEM_VIEW';
     public const ADMIN_PAYMENT_OPS = 'ADMIN_PAYMENT_OPS';
     public const ADMIN_COMMERCE_VIEW = 'ADMIN_COMMERCE_VIEW';
+    public const ADMIN_COMMERCE_MANAGE = 'ADMIN_COMMERCE_MANAGE';
     public const ADMIN_AUDIT_VIEW = 'ADMIN_AUDIT_VIEW';
     public const ADMIN_DEAD_LETTER_REQUEUE = 'ADMIN_DEAD_LETTER_REQUEUE';
     public const ADMIN_USERS_VIEW = 'ADMIN_USERS_VIEW';
@@ -62,6 +63,7 @@ final class AdminPermission
             self::ADMIN_SYSTEM_VIEW,
             self::ADMIN_PAYMENT_OPS,
             self::ADMIN_COMMERCE_VIEW,
+            self::ADMIN_COMMERCE_MANAGE,
             self::ADMIN_AUDIT_VIEW,
             self::ADMIN_DEAD_LETTER_REQUEUE,
             self::ADMIN_USERS_VIEW,

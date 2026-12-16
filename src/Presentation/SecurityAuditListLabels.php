@@ -151,6 +151,7 @@ final class SecurityAuditListLabels
         'access_package_updated' => 'Erişim paketi güncellendi',
         'access_package_activated' => 'Erişim paketi etkinleştirildi',
         'access_package_retired' => 'Erişim paketi emekli edildi',
+        'access_package_deleted' => 'Erişim paketi silindi',
         'access_package_version_created' => 'Erişim paketi sürümü oluşturuldu',
         'access_package_version_updated' => 'Erişim paketi sürümü güncellendi',
         'access_package_version_activated' => 'Erişim paketi sürümü etkinleştirildi',

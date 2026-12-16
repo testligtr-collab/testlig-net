@@ -1,0 +1,73 @@
+{% extends 'admin/layout.html.twig' %}
+{% set page_title = editing ? 'Paketi düzenle' : 'Yeni paket' %}
+{% block title %}{{ page_title }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [{ label: 'Paketler', href: path('app_admin_packages') }],
+        current_label: editing ? 'Düzenle' : 'Yeni'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: page_title,
+        description: editing ? 'Paket adını ve erişim süresini güncelle. Paket kodu değişmez.' : 'Paket taslak olarak kaydedilir. Satışa açmadan önce bir sürüm gerekir.',
+        back_href: editing ? path('app_admin_package_detail', {id: package_id}) : path('app_admin_packages'),
+        back_label: editing ? 'Pakete dön' : 'Paketlere dön'
+    } only %}
+
+    {% if error %}
+        <div class="aui-notice aui-notice--error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% embed 'admin/_ui/form_section.html.twig' with { title: 'Paket bilgileri', heading_id: 'package-form-heading' } %}
+        {% block content %}
+            <form class="aui-stack" method="post" action="{{ editing ? path('app_admin_package_edit', {id: package_id}) : path('app_admin_package_new') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+                {% if not editing %}
+                    <div class="aui-field">
+                        <label class="aui-label" for="package-code">Paket kodu</label>
+                        <input class="aui-control" id="package-code" name="code" value="{{ values.code }}" required maxlength="64" autocomplete="off">
+                        <p class="aui-help">Küçük harf, rakam ve alt çizgi. Sonradan değişmez.</p>
+                    </div>
+                    <div class="aui-field">
+                        <label class="aui-label" for="package-target">Kimler için</label>
+                        <select class="aui-control" id="package-target" name="target_type">
+                            <option value="individual"{% if values.target_type == 'individual' %} selected{% endif %}>Bireysel kullanıcılar</option>
+                            <option value="institution"{% if values.target_type == 'institution' %} selected{% endif %}>Kurumlar</option>
+                        </select>
+                    </div>
+                {% else %}
+                    <input type="hidden" name="code" value="{{ values.code }}">
+                    <input type="hidden" name="target_type" value="{{ values.target_type }}">
+                {% endif %}
+                <div class="aui-field">
+                    <label class="aui-label" for="package-name">Paket adı</label>
+                    <input class="aui-control" id="package-name" name="name" value="{{ values.name }}" required maxlength="200" autocomplete="off">
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="package-description">Açıklama</label>
+                    <textarea class="aui-control" id="package-description" name="description" maxlength="4000" rows="4">{{ values.description }}</textarea>
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="package-validity">Erişim süresi (gün)</label>
+                    <input class="aui-control" id="package-validity" name="default_validity_days" value="{{ values.default_validity_days }}" inputmode="numeric" autocomplete="off">
+                    <p class="aui-help">Tam sayı. Boş bırakılırsa süre sınırı yoktur.</p>
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="package-seats">Kurum başına kullanıcı sayısı</label>
+                    <input class="aui-control" id="package-seats" name="default_seat_limit" value="{{ values.default_seat_limit }}" inputmode="numeric" autocomplete="off">
+                    <p class="aui-help">Yalnız kurum paketinde kullanılır. Tam sayı.</p>
+                </div>
+                <div class="aui-form-actions aui-form-actions--inline">
+                    <button type="submit" class="aui-btn aui-btn--primary">{{ editing ? 'Kaydet' : 'Taslağı kaydet' }}</button>
+                    <a class="aui-btn aui-btn--secondary" href="{{ editing ? path('app_admin_package_detail', {id: package_id}) : path('app_admin_packages') }}">Vazgeç</a>
+                </div>
+            </form>
+        {% endblock %}
+    {% endembed %}
+</div>
+{% endblock %}
