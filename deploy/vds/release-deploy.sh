@@ -18,9 +18,107 @@ APP_USER="${APP_USER:-testl3865}"
 APP_GROUP="${APP_GROUP:-testl3865}"
 HEALTH_URL="${HEALTH_URL:-https://127.0.0.1/health}"
 HEALTH_HOST="${HEALTH_HOST:-testlig.net}"
+# TESTLIG_RELEASE_LSWSCTRL and the OLS wait budgets are only for isolated PHPUnit deploy tests.
+# Production workflows must leave them unset.
+LSWSCTRL="${TESTLIG_RELEASE_LSWSCTRL:-/usr/local/lsws/bin/lswsctrl}"
+OLS_RELEASE_INTERVAL="${TESTLIG_RELEASE_OLS_INTERVAL:-2}"
+OLS_RELEASE_BUDGET="${TESTLIG_RELEASE_OLS_BUDGET:-30}"
+OLS_STOP_BUDGET="${TESTLIG_RELEASE_OLS_STOP_BUDGET:-15}"
 
 log() { printf '[deploy] %s\n' "$*"; }
 die() { printf '[deploy] ERROR: %s\n' "$*" >&2; exit 1; }
+
+safe_output() {
+  printf '%s' "$1" | tr '\r\n' '  ' | head -c 400
+}
+
+# One valid X-Testlig-Release header, same rule as the deploy served-release check.
+observed_release_from_headers() {
+  local text="$1"
+  local count=0
+  local value=""
+  local line=""
+  local lower=""
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%$'\r'}"
+    lower="$(printf '%s' "$line" | tr '[:upper:]' '[:lower:]')"
+    case "$lower" in
+      x-testlig-release:*)
+        count=$((count + 1))
+        value="${lower#x-testlig-release:}"
+        value="${value#"${value%%[![:space:]]*}"}"
+        value="${value%"${value##*[![:space:]]}"}"
+        ;;
+    esac
+  done <<<"$text"
+  if [[ "$count" -eq 1 ]] && printf '%s' "$value" | grep -Eq '^[0-9a-f]{40}$'; then
+    printf '%s' "$value"
+    return 0
+  fi
+  printf ''
+}
+
+observe_local_release() {
+  local headers=""
+  headers="$(curl -sk --max-time 15 -D - -o /dev/null \
+    --resolve "${HEALTH_HOST}:443:127.0.0.1" \
+    "https://${HEALTH_HOST}/" || true)"
+  observed_release_from_headers "$headers"
+}
+
+# Poll local homepage until the expected SHA is served, or the budget ends.
+# Sets LOCAL_RELEASE_OBSERVED and LOCAL_RELEASE_WAIT. Returns 0 on match.
+wait_for_local_release() {
+  local budget="$1"
+  local waited=0
+  local observed=""
+  LOCAL_RELEASE_OBSERVED=""
+  LOCAL_RELEASE_WAIT=0
+  while true; do
+    observed="$(observe_local_release)"
+    LOCAL_RELEASE_OBSERVED="$observed"
+    LOCAL_RELEASE_WAIT="$waited"
+    if [[ "$observed" == "$SHA" ]]; then
+      return 0
+    fi
+    if (( waited >= budget )); then
+      return 1
+    fi
+    sleep "$OLS_RELEASE_INTERVAL"
+    waited=$((waited + OLS_RELEASE_INTERVAL))
+  done
+}
+
+log_local_release() {
+  log "local_release_observed=${LOCAL_RELEASE_OBSERVED}"
+  log "local_release_wait_s=${LOCAL_RELEASE_WAIT}"
+}
+
+ols_status_is_stopped() {
+  local text=""
+  text="$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')"
+  [[ "$text" == *"not running"* || "$text" == *"stopped"* ]]
+}
+
+wait_for_ols_stop() {
+  local waited=0
+  local status_output=""
+  local status_code=0
+  while (( waited < OLS_STOP_BUDGET )); do
+    set +e
+    status_output="$("$LSWSCTRL" status 2>&1)"
+    status_code=$?
+    set -e
+    log "ols_status_status=${status_code}"
+    log "ols_status_output=$(safe_output "$status_output")"
+    if ols_status_is_stopped "$status_output"; then
+      return 0
+    fi
+    sleep 1
+    waited=$((waited + 1))
+  done
+  return 0
+}
 
 [[ -f "$TARBALL" ]] || die "tarball missing: $TARBALL"
 [[ -x "$PHP_BIN" ]] || die "PHP binary missing: $PHP_BIN"
@@ -206,14 +304,45 @@ rollback() {
 
 log "atomic symlink switch"
 ln -sfn "releases/${RELEASE_NAME}" "$APP_LINK"
-# Ensure OLS re-reads .htaccess and recycles lsphp opcache after docroot symlink change
+# Ensure OLS re-reads .htaccess after the docroot symlink change.
 touch "$APP_LINK/public/.htaccess" 2>/dev/null || true
-if [[ -x /usr/local/lsws/bin/lswsctrl ]]; then
-  # Soft restart can leave stale PHP opcodes; stop/start recycles lsphp workers.
-  /usr/local/lsws/bin/lswsctrl stop >/dev/null 2>&1 || true
-  sleep 1
-  /usr/local/lsws/bin/lswsctrl start >/dev/null 2>&1 || /usr/local/lsws/bin/lswsctrl restart >/dev/null 2>&1 || true
-  sleep 1
+if [[ ! -x "$LSWSCTRL" ]]; then
+  log "ols_restart=skipped"
+else
+  # Soft restart (SIGUSR1). A stale served SHA falls back once to stop, wait, start.
+  set +e
+  restart_output="$("$LSWSCTRL" restart 2>&1)"
+  restart_status=$?
+  set -e
+  log "ols_restart_status=${restart_status}"
+  log "ols_restart_output=$(safe_output "$restart_output")"
+
+  if wait_for_local_release "$OLS_RELEASE_BUDGET"; then
+    log_local_release
+  else
+    log_local_release
+    set +e
+    stop_output="$("$LSWSCTRL" stop 2>&1)"
+    stop_status=$?
+    set -e
+    log "ols_stop_status=${stop_status}"
+    log "ols_stop_output=$(safe_output "$stop_output")"
+    wait_for_ols_stop
+    set +e
+    start_output="$("$LSWSCTRL" start 2>&1)"
+    start_status=$?
+    set -e
+    log "ols_start_status=${start_status}"
+    log "ols_start_output=$(safe_output "$start_output")"
+
+    if wait_for_local_release "$OLS_RELEASE_BUDGET"; then
+      log_local_release
+    else
+      log_local_release
+      # Release is already activated. Do not fail or roll back; External revision still checks.
+      log "WARNING local_release_mismatch"
+    fi
+  fi
 fi
 
 # Health check from localhost (health-restrict allows 127.0.0.1)

@@ -37,8 +37,21 @@ final class ReleaseDeployScriptTest extends TestCase
 
         $deployYml = (string) file_get_contents($root.'/.github/workflows/deploy.yml');
         $ghaOnce = (string) file_get_contents($root.'/deploy/vds/gha-deploy-once.sh');
+        $deployScript = (string) file_get_contents($root.'/deploy/vds/release-deploy.sh');
         self::assertStringNotContainsString('TESTLIG_RELEASE_SITE_ROOT', $deployYml);
         self::assertStringNotContainsString('TESTLIG_RELEASE_SITE_ROOT', $ghaOnce);
+        foreach (['TESTLIG_RELEASE_LSWSCTRL', 'TESTLIG_RELEASE_OLS_INTERVAL', 'TESTLIG_RELEASE_OLS_BUDGET', 'TESTLIG_RELEASE_OLS_STOP_BUDGET'] as $fixtureVar) {
+            self::assertStringNotContainsString($fixtureVar, $deployYml);
+            self::assertStringNotContainsString($fixtureVar, $ghaOnce);
+        }
+        self::assertStringContainsString('"$LSWSCTRL" restart', $deployScript);
+        self::assertStringContainsString('ols_restart=skipped', $deployScript);
+        self::assertStringNotContainsString('lswsctrl stop >/dev/null', $deployScript);
+        self::assertStringContainsString('WARNING local_release_mismatch', $deployScript);
+        self::assertStringContainsString('local_release_observed=', $deployScript);
+        self::assertLessThan(strpos($deployScript, 'health check'), strpos($deployScript, 'ols_restart_status='));
+        self::assertStringContainsString('External revision (served release over HTTPS)', $deployYml);
+        self::assertStringContainsString('timeout-minutes: 22', $deployYml);
     }
 
     public function testReleaseDeployPreservesDurablePdfsAcrossSevenReleasesAndPrunesOldReleases(): void
@@ -231,6 +244,92 @@ final class ReleaseDeployScriptTest extends TestCase
         self::assertSame([$active], glob($siteRoot.'/releases/*', \GLOB_ONLYDIR) ?: []);
     }
 
+    public function testSuccessfulRestartDoesNotStopOrStartAndLogsRestartOutput(): void
+    {
+        if ('\\' === \DIRECTORY_SEPARATOR) {
+            self::markTestSkipped('POSIX bash + symlinks required for release-deploy test');
+        }
+
+        [$siteRoot, $tarball, $env, $previous, $lswsLog] = $this->olsDeployFixture('match');
+        $sha = str_repeat('a', 40);
+        $process = new Process(['bash', \dirname(__DIR__, 2).'/deploy/vds/release-deploy.sh', $sha, $tarball], null, $env);
+        $process->run();
+
+        self::assertTrue($process->isSuccessful(), $process->getOutput().' / '.$process->getErrorOutput());
+        self::assertStringContainsString('ols_restart_status=0', $process->getOutput());
+        self::assertStringContainsString('ols_restart_output=[OK] Send SIGUSR1 to fixture', $process->getOutput());
+        self::assertStringContainsString('local_release_observed='.$sha, $process->getOutput());
+        self::assertStringContainsString('local_release_wait_s=0', $process->getOutput());
+        self::assertStringNotContainsString('ols_stop_status=', $process->getOutput());
+        self::assertStringNotContainsString('WARNING local_release_mismatch', $process->getOutput());
+        self::assertStringContainsString('[deploy] OK release=', $process->getOutput());
+        self::assertSame("restart\n", (string) file_get_contents($lswsLog));
+        self::assertNotSame($previous, realpath($siteRoot.'/app'));
+    }
+
+    public function testStaleReleaseAfterRestartFallsBackToStopStartOnce(): void
+    {
+        if ('\\' === \DIRECTORY_SEPARATOR) {
+            self::markTestSkipped('POSIX bash + symlinks required for release-deploy test');
+        }
+
+        [$siteRoot, $tarball, $env, $previous, $lswsLog] = $this->olsDeployFixture('stale-until-start');
+        $sha = str_repeat('b', 40);
+        $process = new Process(['bash', \dirname(__DIR__, 2).'/deploy/vds/release-deploy.sh', $sha, $tarball], null, $env);
+        $process->setTimeout(30);
+        $process->run();
+
+        self::assertTrue($process->isSuccessful(), $process->getOutput().' / '.$process->getErrorOutput());
+        self::assertStringContainsString('ols_restart_output=[OK] Send SIGUSR1 to fixture', $process->getOutput());
+        self::assertStringContainsString('ols_stop_status=0', $process->getOutput());
+        self::assertStringContainsString('ols_start_status=0', $process->getOutput());
+        self::assertStringContainsString('local_release_observed='.$sha, $process->getOutput());
+        self::assertStringNotContainsString('WARNING local_release_mismatch', $process->getOutput());
+        self::assertSame("restart\nstop\nstatus\nstart\n", (string) file_get_contents($lswsLog));
+        self::assertNotSame($previous, realpath($siteRoot.'/app'));
+    }
+
+    public function testPersistentStaleReleaseWarnsAndDoesNotFailDeploy(): void
+    {
+        if ('\\' === \DIRECTORY_SEPARATOR) {
+            self::markTestSkipped('POSIX bash + symlinks required for release-deploy test');
+        }
+
+        [$siteRoot, $tarball, $env, $previous, $lswsLog] = $this->olsDeployFixture('always-stale');
+        $sha = str_repeat('c', 40);
+        $process = new Process(['bash', \dirname(__DIR__, 2).'/deploy/vds/release-deploy.sh', $sha, $tarball], null, $env);
+        $process->setTimeout(30);
+        $process->run();
+
+        self::assertTrue($process->isSuccessful(), $process->getOutput().' / '.$process->getErrorOutput());
+        self::assertStringContainsString('WARNING local_release_mismatch', $process->getOutput());
+        self::assertStringContainsString('[deploy] OK release=', $process->getOutput());
+        self::assertStringNotContainsString('rollback ->', $process->getOutput());
+        self::assertSame("restart\nstop\nstatus\nstart\n", (string) file_get_contents($lswsLog));
+        self::assertNotSame($previous, realpath($siteRoot.'/app'));
+        self::assertSame($sha, trim((string) file_get_contents($siteRoot.'/shared/CURRENT_REVISION')));
+    }
+
+    public function testHealthFailureAfterRestartStillRollsBack(): void
+    {
+        if ('\\' === \DIRECTORY_SEPARATOR) {
+            self::markTestSkipped('POSIX bash + symlinks required for release-deploy test');
+        }
+
+        [$siteRoot, $tarball, $env, $previous, $lswsLog] = $this->olsDeployFixture('match', true);
+        $process = new Process(['bash', \dirname(__DIR__, 2).'/deploy/vds/release-deploy.sh', str_repeat('e', 40), $tarball], null, $env);
+        $process->run();
+
+        self::assertFalse($process->isSuccessful());
+        self::assertStringContainsString('ols_restart_status=0', $process->getOutput());
+        self::assertStringContainsString('health failed code=500', $process->getOutput());
+        self::assertStringContainsString('rollback -> '.$previous, $process->getOutput());
+        self::assertStringContainsString('health check failed after switch; rolled back', $process->getErrorOutput());
+        self::assertSame($previous, realpath($siteRoot.'/app'));
+        self::assertSame("restart\n", (string) file_get_contents($lswsLog));
+        self::assertFileDoesNotExist($siteRoot.'/shared/CURRENT_REVISION');
+    }
+
     /**
      * @return array{0: string, 1: string, 2: array<string, string>}
      */
@@ -268,6 +367,106 @@ final class ReleaseDeployScriptTest extends TestCase
             'COMPOSER_BIN' => $binDir.'/composer',
             'HEALTH_URL' => 'https://127.0.0.1/healthz',
         ]];
+    }
+
+    /**
+     * @return array{0: string, 1: string, 2: array<string, string>, 3: string, 4: string}
+     */
+    private function olsDeployFixture(string $releaseMode, bool $healthFail = false): array
+    {
+        [$siteRoot, $tarball, $env] = $this->deployFixture();
+        $previous = $siteRoot.'/releases/20260101000000-000000000001';
+        self::assertTrue(mkdir($previous, 0755, true));
+        self::assertTrue(symlink($previous, $siteRoot.'/app'));
+
+        $binDir = \dirname($env['PHP_BIN']);
+        $lswsLog = $binDir.'/lsws.log';
+        $lswsState = $binDir.'/lsws.state';
+        file_put_contents($lswsState, "running\n");
+        $this->writeExecutable($binDir.'/lswsctrl', <<<'BASH'
+#!/usr/bin/env bash
+printf '%s\n' "$1" >> "$TESTLIG_LSWS_LOG"
+case "$1" in
+  restart)
+    printf '%s\n' '[OK] Send SIGUSR1 to fixture'
+    exit 0
+    ;;
+  stop)
+    printf 'stopped\n' > "$TESTLIG_LSWS_STATE"
+    printf '%s\n' 'stop-ok'
+    exit 0
+    ;;
+  start)
+    printf 'running\n' > "$TESTLIG_LSWS_STATE"
+    printf '%s\n' 'start-ok'
+    exit 0
+    ;;
+  status)
+    if [[ -f "$TESTLIG_LSWS_STATE" ]] && grep -qx stopped "$TESTLIG_LSWS_STATE"; then
+      printf '%s\n' 'litespeed is not running'
+    else
+      printf '%s\n' 'litespeed is running with PID 1.'
+    fi
+    exit 0
+    ;;
+esac
+exit 0
+BASH);
+        $healthCode = $healthFail ? '500' : '200';
+        $this->writeExecutable($binDir.'/curl', str_replace(
+            ['__HEALTH_CODE__', '__RELEASE_MODE__'],
+            [$healthCode, $releaseMode],
+            <<<'BASH'
+#!/usr/bin/env bash
+out=''
+dump_headers=0
+url=''
+prev=''
+for arg in "$@"; do
+  if [[ "$prev" == "-o" ]]; then out="$arg"; fi
+  if [[ "$arg" == "-D" ]]; then dump_headers=1; fi
+  case "$arg" in
+    http*) url="$arg" ;;
+  esac
+  prev="$arg"
+done
+if [[ "$url" == *healthz* ]]; then
+  if [[ -n "$out" && "$out" != /dev/null ]]; then
+    printf '{"status":"ok"}' > "$out"
+  fi
+  printf '__HEALTH_CODE__'
+  exit 0
+fi
+observed='ffffffffffffffffffffffffffffffffffffffff'
+if [[ "__RELEASE_MODE__" == "match" ]]; then
+  observed="$(tr -d '[:space:]' < "$TESTLIG_RELEASE_SITE_ROOT/app/REVISION")"
+elif [[ "__RELEASE_MODE__" == "stale-until-start" ]] && grep -qx start "$TESTLIG_LSWS_LOG" 2>/dev/null; then
+  observed="$(tr -d '[:space:]' < "$TESTLIG_RELEASE_SITE_ROOT/app/REVISION")"
+fi
+if [[ "$dump_headers" == 1 ]]; then
+  printf 'HTTP/1.1 200\r\n'
+  printf 'X-Testlig-Release: %s\r\n' "$observed"
+  printf '\r\n'
+fi
+if [[ -n "$out" && "$out" != /dev/null ]]; then
+  printf '{"status":"ok"}' > "$out"
+fi
+printf '200'
+exit 0
+BASH,
+        ));
+
+        $env['TESTLIG_RELEASE_LSWSCTRL'] = $binDir.'/lswsctrl';
+        $env['TESTLIG_RELEASE_OLS_INTERVAL'] = '1';
+        $env['TESTLIG_RELEASE_OLS_BUDGET'] = '2';
+        $env['TESTLIG_RELEASE_OLS_STOP_BUDGET'] = '2';
+        $env['TESTLIG_LSWS_LOG'] = $lswsLog;
+        $env['TESTLIG_LSWS_STATE'] = $lswsState;
+
+        $previousReal = realpath($previous);
+        self::assertIsString($previousReal);
+
+        return [$siteRoot, $tarball, $env, $previousReal, $lswsLog];
     }
 
     private function writeExecutable(string $path, string $content): void
