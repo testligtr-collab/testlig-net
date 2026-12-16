@@ -1,11 +1,11 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Webhook detayı — Testlig{% endblock %}
+{% block title %}Ödeme bildirimi detayı — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
-        trail: [{ label: 'Webhook', href: path('app_admin_webhooks') }],
+        trail: [{ label: 'Ödeme bildirimleri', href: path('app_admin_webhooks') }],
         current_label: 'Detay'
     } only %}
 {% endblock %}
@@ -16,10 +16,10 @@
     {% set event_type_label = admin_webhook_event_type(event.eventType.value) %}
     <div class="aui-page admin-webhook-detail">
         {% include 'admin/_ui/page_header.html.twig' with {
-            title: 'Webhook detayı',
-            description: 'Webhook olayının durumunu ve zamanını buradan görürsün.',
+            title: 'Ödeme bildirimi detayı',
+            description: 'Bildirimin durumunu ve zamanını buradan görürsün.',
             back_href: path('app_admin_webhooks'),
-            back_label: 'Webhook listesine dön',
+            back_label: 'Bildirim listesine dön',
             back_class: 'admin-webhook-detail__back',
             status: { code: event.status.value, label: status.label, variant: status.variant }
         } only %}
@@ -71,7 +71,7 @@
                                 <dd>{{ event.nextRetryAt|utc_present }}</dd>
                             </div>
                             <div class="aui-kv__item">
-                                <dt>Lease bitiş</dt>
+                                <dt>İşlem kilidi bitişi</dt>
                                 <dd>{{ event.leaseExpiresAt|utc_present }}</dd>
                             </div>
                         </dl>

@@ -102,11 +102,11 @@ test('admin webhook detail layouts for domain statuses without requeue submit', 
     for (const viewport of VIEWPORTS) {
       await page.setViewportSize(viewport);
       await page.goto(scenario.path);
-      await expect(page.getByRole('heading', { level: 1, name: 'Webhook detayı' })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: 'Ödeme bildirimi detayı' })).toBeVisible();
       const back = page.locator('a.admin-webhook-detail__back');
       await expect(back).toBeVisible();
       await expect(back).toHaveAttribute('href', '/yonetim/webhook');
-      await expect(back).toHaveText('Webhook listesine dön');
+      await expect(back).toHaveText('Bildirim listesine dön');
       if (viewport.width < 1024) {
         const backBox = await back.boundingBox();
         expect(backBox).toBeTruthy();
@@ -119,7 +119,7 @@ test('admin webhook detail layouts for domain statuses without requeue submit', 
       await expect(page.locator('.admin-webhook-detail__failure')).toHaveText(scenario.failure);
 
       const nextRetry = await factText(page, 'Sonraki deneme');
-      const lease = await factText(page, 'Lease bitiş');
+      const lease = await factText(page, 'İşlem kilidi bitişi');
       if (scenario.expectEmptyTiming) {
         expect(nextRetry).toBe('—');
         expect(lease).toBe('—');

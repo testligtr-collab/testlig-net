@@ -755,7 +755,7 @@ test('superadmin media inventory page', async ({ browser }, info) => {
   await expect(page.locator('.admin-stage')).toHaveCount(0);
   // Seeded suite has one ready platform image; empty copy is covered by HTTP when none exist.
   await expect(page.getByText('Platform medya kaydı yok')).toHaveCount(0);
-  await expect(page.getByText('1 platform kaydı')).toBeVisible();
+  await expect(page.getByText('1 kayıt')).toBeVisible();
   const inventory = page.locator('.aui-media-table');
   await expect(inventory).toContainText('Görsel');
   await expect(inventory).toContainText('2 KB');

@@ -33,10 +33,6 @@
                     </dd>
                 </div>
                 <div>
-                    <dt>Düzen numarası</dt>
-                    <dd><code data-testid="hero-slider-version">{{ resolved.version }}</code></dd>
-                </div>
-                <div>
                     <dt>Slayt sayısı</dt>
                     <dd>{{ resolved.slideCount() }} / {{ max_slides }}</dd>
                 </div>
@@ -47,6 +43,7 @@
                     </div>
                 {% endif %}
             </dl>
+            {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Düzen numarası', value: resolved.version, testid: 'hero-slider-version' }] } only %}
             {% if not resolved.hasSavedRecord %}
                 <p class="aui-text-muted">Henüz kayıt yok; aşağıdaki form mevcut varsayılan Hero metinlerinden başlatıldı. Kaydedene kadar ziyaretçiler yerleşik varsayılannı görmeye devam eder.</p>
             {% endif %}

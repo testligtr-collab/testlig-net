@@ -16,10 +16,10 @@
             <div class="aui-hero-slider-preview-banner__copy">
                 <h1 class="panel-greeting">Hero vitrini önizlemesi</h1>
                 <p>
-                    Bu önizleme, kaydedilmiş etkin vitrini (sürüm <code data-testid="hero-slider-preview-version">{{ resolved.version }}</code>
-                    {% if updated_at_local is not null %} · son güncelleme: {{ updated_at_local }}{% endif %}) ziyaretçi Hero bileşeniyle gösterir.
+                    Bu önizleme, kaydedilmiş etkin vitrini{% if updated_at_local is not null %} (son güncelleme: {{ updated_at_local }}){% endif %} ziyaretçi Hero bileşeniyle gösterir.
                     Önizleme isteği canlı ayarı değiştirmez ve anonim ziyaretçilere kapalıdır.
                 </p>
+                {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Sürüm', value: resolved.version, testid: 'hero-slider-preview-version' }] } only %}
                 <div class="aui-hero-slider-preview-banner__badges">
                     <span class="aui-chip aui-chip--{{ resolved.isCustomActive() ? 'success' : 'neutral' }}">
                         <span class="aui-chip__dot" aria-hidden="true"></span><span>{{ resolved.isCustomActive() ? 'Özel vitrin etkin' : 'Varsayılan düzen etkin' }}</span>

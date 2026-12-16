@@ -16,10 +16,10 @@
             <div class="aui-menu-footer-preview-banner__copy">
                 <h1 class="panel-greeting">Menü ve alt bilgi düzeni önizlemesi</h1>
                 <p>
-                    Bu önizleme, kaydedilmiş etkin düzeni (sürüm <code data-testid="menu-footer-preview-version">{{ resolved.version }}</code>
-                    {% if updated_at_local is not null %} · son güncelleme: {{ updated_at_local }}{% endif %}) ziyaretçi bileşenleriyle gösterir.
+                    Bu önizleme, kaydedilmiş etkin düzeni{% if updated_at_local is not null %} (son güncelleme: {{ updated_at_local }}){% endif %} ziyaretçi bileşenleriyle gösterir.
                     Önizleme isteği canlı ayarı değiştirmez ve anonim ziyaretçilere kapalıdır.
                 </p>
+                {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Sürüm', value: resolved.version, testid: 'menu-footer-preview-version' }] } only %}
                 <div class="aui-menu-footer-preview-banner__badges">
                     <span class="aui-chip aui-chip--{{ resolved.hasSavedRecord and not resolved.matchesDefaults ? 'success' : 'neutral' }}">
                         <span class="aui-chip__dot" aria-hidden="true"></span><span>{{ resolved.hasSavedRecord and not resolved.matchesDefaults ? 'Özel düzen etkin' : 'Varsayılan düzen etkin' }}</span>

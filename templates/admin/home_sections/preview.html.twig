@@ -16,10 +16,10 @@
             <div class="aui-home-sections-preview-banner__copy">
                 <h1 class="panel-greeting">Ana sayfa düzeni önizlemesi</h1>
                 <p>
-                    Bu önizleme, kaydedilmiş etkin düzeni (sürüm <code>{{ resolved.version }}</code>
-                    {% if updated_at_local is not null %} · son güncelleme: {{ updated_at_local }}{% endif %}) gösterir.
+                    Bu önizleme, kaydedilmiş etkin düzeni{% if updated_at_local is not null %} (son güncelleme: {{ updated_at_local }}){% endif %} gösterir.
                     Önizleme isteği canlı düzeni değiştirmez ve anonim ziyaretçilere kapalıdır.
                 </p>
+                {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Sürüm', value: resolved.version }] } only %}
                 <div class="aui-home-sections-preview-banner__badges">
                     <span class="aui-chip aui-chip--{{ resolved.hasCustomLayout ? 'success' : 'neutral' }}">
                         <span class="aui-chip__dot" aria-hidden="true"></span><span>{{ resolved.hasCustomLayout ? 'Kaydedilmiş düzen' : 'Yerleşik varsayılan' }}</span>

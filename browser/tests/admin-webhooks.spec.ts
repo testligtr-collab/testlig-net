@@ -25,9 +25,9 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/webhook?tab=retry_pending');
-    await expect(page.getByRole('heading', { level: 1, name: 'Webhook' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Ödeme bildirimleri' })).toBeVisible();
     await expect(page.getByText('Kuyruk boş')).toBeVisible();
-    await expect(page.getByText('Bu sekmede gösterilecek webhook olayı yok.')).toBeVisible();
+    await expect(page.getByText('Bu sekmede gösterilecek bildirim olayı yok.')).toBeVisible();
     await expect(page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'Yeniden deneme bekliyor' })).toHaveAttribute('aria-current', 'page');
     await assertTabsReachable(page, viewport.width);
     await assertLayout(page);
@@ -37,13 +37,13 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/webhook');
-    await expect(page.getByRole('heading', { level: 1, name: 'Webhook' })).toBeVisible();
-    await expect(page.getByText('Ödeme webhook kuyruğunu sekmeler halinde buradan görürsün.')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Ödeme bildirimleri' })).toBeVisible();
+    await expect(page.getByText('Ödeme bildirim kuyruğunu sekmeler halinde buradan görürsün.')).toBeVisible();
     if (viewport.width >= 1024) {
-      await expect(page.locator('.panel-topbar nav.aui-crumb a[href="/yonetim/webhook"]')).toHaveText('Webhook');
+      await expect(page.locator('.panel-topbar nav.aui-crumb a[href="/yonetim/webhook"]')).toHaveText('Ödeme bildirimleri');
       await expect(page.locator('#panel-sidebar a[href="/yonetim/webhook"]')).toContainText('Webhook kuyruğu');
     }
-    await expect(page.getByRole('heading', { level: 2, name: 'Webhook listesi' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Bildirim listesi' })).toBeVisible();
     await expect(page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'İşlenecek' })).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.aui-chip:visible', { hasText: 'Alındı' }).first()).toBeVisible();
     await expect(page.locator('tr', { hasText: longLabel }).first()).toContainText(longLabel);
@@ -75,7 +75,7 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
     await page.goto('/yonetim/webhook?tab=dead_letter');
     await expect(page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'Ölü mektup' })).toHaveAttribute('aria-current', 'page');
     await expect(page.locator('.aui-chip:visible', { hasText: 'Ölü mektup' }).first()).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Webhook listesi' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Bildirim listesi' })).toBeVisible();
     await expect(page.getByText('payload_hash')).toHaveCount(0);
     await assertTabsReachable(page, viewport.width);
     await assertLayout(page);

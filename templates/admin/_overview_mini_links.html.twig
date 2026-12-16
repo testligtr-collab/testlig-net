@@ -75,7 +75,7 @@
     orders: 'Siparişleri görmek ve durumunu izlemek.',
     coupons: 'Kupon ve kampanya tanımlamak.',
     payments: 'Ödeme denemelerini izlemek.',
-    webhooks: 'Webhook kuyruğunu görmek.',
+    webhooks: 'Ödeme bildirim kuyruğunu görmek.',
     reconciliations: 'Ödeme uzlaştırmasını görmek.',
     sms: 'SMS gönderimini ve sağlayıcı durumunu görmek.',
     ai: 'Yapay zeka sağlayıcısını ve kullanım sınırını yönetmek.',
@@ -84,7 +84,7 @@
     simulations: 'Platform simülasyon taslaklarını yönetmek.',
     games: 'Eğitsel oyunları kataloglamak ve skoru tutmak.',
     live_lessons: 'Canlı ders planlamak ve katılımı görmek.',
-    qna: 'Öğrenci soru-cevap durumunu salt okunur izlemek.',
+    qna: 'Öğrenci soru-cevap durumunu izlemek.',
     qna_moderation: 'Soru-cevap kayıtlarını gizlemek ve geri açmak.',
     qna_publications: 'Yanıtlanmış platform sorularından herkese açık vitrin hazırlamak ve yayımlamak.',
     guidance: 'Rehberlik görüşmelerini ve notlarını yönetmek.',
@@ -103,7 +103,7 @@
             <span class="aui-nav-link__copy">
                 <span class="aui-nav-link__line">
                     <span class="aui-nav-link__title">{{ item.label }}</span>
-                    <span class="aui-nav-link__stage">{{ item.stage == 'planned' ? 'Geliştirme aşamasında' : 'Çalışıyor' }}</span>
+                    <span class="aui-nav-link__stage">{{ item.stage == 'planned' ? 'Yakında' : 'Çalışıyor' }}</span>
                 </span>
                 <span class="aui-nav-link__blurb">{{ blurbs[item.id]|default('') }}</span>
             </span>
