@@ -121,22 +121,22 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Medya ve depolama');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-media-inventory-page');
-        self::assertSelectorTextContains('#media-summary-heading', 'Medya envanteri');
+        self::assertSelectorExists('.aui-media');
+        self::assertSelectorTextContains('#media-list-heading', 'Medya kayıtları');
 
         $client->request('GET', '/yonetim/bolum/dokumanlar');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Dokümanlar');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-documents-inventory-page');
+        self::assertSelectorExists('.aui-docs');
 
         $client->request('GET', '/yonetim/bolum/videolar');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Videolar');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-videos-inventory-page');
+        self::assertSelectorExists('.aui-videos');
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
@@ -163,7 +163,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Soru-cevap');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-qna-overview-page');
+        self::assertSelectorExists('.aui-qna');
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
@@ -176,7 +176,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Ana sayfa bölümleri');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-home-sections-page');
+        self::assertSelectorExists('.aui-home-sections');
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
@@ -189,7 +189,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Menü ve footer');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-menu-footer-page');
+        self::assertSelectorExists('.aui-menu-footer');
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
@@ -202,7 +202,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Sayfalar');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-pages-page');
+        self::assertSelectorExists('.aui-pages');
         self::assertSelectorExists('a[href="/yonetim/bolum/sayfalar/yeni"]');
 
         $client->request('GET', '/yonetim');
@@ -216,7 +216,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'SEO');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertSelectorExists('.admin-seo-page');
+        self::assertSelectorExists('.aui-seo');
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();

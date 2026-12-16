@@ -77,10 +77,10 @@ test('admin news list layout, statuses, empty, long text, and category errors', 
     await expect(page.getByRole('heading', { level: 2, name: 'Haber listesi' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Kategoriler' })).toBeVisible();
     await expect(page.getByText('Ornek haber basligi').filter({ visible: true }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Taslak' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'İncelemede' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Yayında' }).first()).toBeVisible();
-    await expect(page.locator('.admin-status:visible', { hasText: 'Arşivlenmiş' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Taslak' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'İncelemede' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Yayında' }).first()).toBeVisible();
+    await expect(page.locator('.aui-chip:visible', { hasText: 'Arşivlenmiş' }).first()).toBeVisible();
     await expect(page.getByText(longTitle).filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByText(longCategory).filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByText('Uzun ozet metni listeye basilmaz.')).toHaveCount(0);
@@ -88,22 +88,22 @@ test('admin news list layout, statuses, empty, long text, and category errors', 
     const row = page.locator('tr', { hasText: longTitle });
     if (viewport.width >= 1024) {
       await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
-      const statusBox = await row.locator('.admin-news__status').boundingBox();
-      const actionBox = await row.locator('.admin-news__action a').boundingBox();
+      const statusBox = await row.locator('.aui-news__status').boundingBox();
+      const actionBox = await row.locator('.aui-news__action a').boundingBox();
       expect(statusBox && actionBox).toBeTruthy();
       expect(boxesOverlap(statusBox!, actionBox!)).toBeFalsy();
-      expect(await oneLine(row.locator('.admin-news__status .admin-status'))).toBeTruthy();
+      expect(await oneLine(row.locator('.aui-news__status .aui-chip'))).toBeTruthy();
     } else {
       await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('block');
-      const open = row.locator('.admin-news__open');
+      const open = row.locator('.aui-news__open');
       await expect(open).toBeVisible();
       const openBox = await open.boundingBox();
       expect(openBox).toBeTruthy();
       expect(openBox!.height).toBeGreaterThanOrEqual(44);
     }
 
-    const listBox = await page.locator('.admin-news-list').boundingBox();
-    const categoriesBox = await page.locator('.admin-news-categories').boundingBox();
+    const listBox = await page.locator('.aui-news-list').boundingBox();
+    const categoriesBox = await page.locator('.aui-news .aui-split__side').boundingBox();
     expect(listBox && categoriesBox).toBeTruthy();
     if (viewport.width >= 1024) {
       expect(categoriesBox!.height).toBeLessThan(listBox!.height + 80);

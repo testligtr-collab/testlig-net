@@ -247,7 +247,7 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
         $this->assertClientStatus($saClient, 403);
 
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
-        $token = (string) $saClient->getCrawler()->filter('form.admin-menu-footer-form input[name="_token"]')->attr('value');
+        $token = (string) $saClient->getCrawler()->filter('form.aui-menu-footer-form input[name="_token"]')->attr('value');
         $version = $this->currentVersion($saClient);
         $saClient->request('POST', '/yonetim/bolum/menu-footer', [
             '_token' => $token,
@@ -259,7 +259,7 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
         $this->assertClientStatus($saClient, 409);
 
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
-        $token = (string) $saClient->getCrawler()->filter('form.admin-menu-footer-form input[name="_token"]')->attr('value');
+        $token = (string) $saClient->getCrawler()->filter('form.aui-menu-footer-form input[name="_token"]')->attr('value');
         $version = $this->currentVersion($saClient);
         $saClient->request('POST', '/yonetim/bolum/menu-footer', [
             '_token' => $token,
@@ -272,7 +272,7 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
 
         $draft = $this->createPage($sa, 'Taslak Hakkımızda', 'taslak-hakkimizda', false);
         $saClient->request('GET', '/yonetim/bolum/menu-footer');
-        $token = (string) $saClient->getCrawler()->filter('form.admin-menu-footer-form input[name="_token"]')->attr('value');
+        $token = (string) $saClient->getCrawler()->filter('form.aui-menu-footer-form input[name="_token"]')->attr('value');
         $version = $this->currentVersion($saClient);
         $saClient->request('POST', '/yonetim/bolum/menu-footer', [
             '_token' => $token,
@@ -329,7 +329,7 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
     private function submitMenuFooterForm(KernelBrowser $client, int $expectedVersion, array $payload): void
     {
         $crawler = $client->request('GET', '/yonetim/bolum/menu-footer');
-        $token = (string) $crawler->filter('form.admin-menu-footer-form input[name="_token"]')->attr('value');
+        $token = (string) $crawler->filter('form.aui-menu-footer-form input[name="_token"]')->attr('value');
         $client->request('POST', '/yonetim/bolum/menu-footer', [
             '_token' => $token,
             'expected_version' => (string) $expectedVersion,

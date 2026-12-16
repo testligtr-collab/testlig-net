@@ -188,10 +188,10 @@ final class AdminVideosInventoryTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Videolar');
         self::assertSelectorNotExists('.admin-stage');
-        self::assertMatchesRegularExpression('/\d+ kayıt/u', $crawler->filter('.admin-videos-inventory-page__count')->text());
+        self::assertMatchesRegularExpression('/\d+ kayıt/u', $crawler->filter('.aui-chip--count')->text());
         self::assertSame($before, $this->contentCount(), 'GET must not write learning contents');
 
-        $opens = $crawler->filter('a.admin-videos-inventory-page__open');
+        $opens = $crawler->filter('a.aui-videos__open');
         $ourRows = $opens->reduce(
             static fn (Crawler $node): bool => $platformTitle === trim($node->text()),
         );
@@ -203,9 +203,9 @@ final class AdminVideosInventoryTest extends WebTestCase
         self::assertSame($expectedHref, $ourRows->eq(1)->attr('href'));
 
         $providerByTitle = [];
-        $crawler->filter('.admin-videos-inventory-page__table tbody tr')->each(
+        $crawler->filter('.aui-videos-table tbody tr')->each(
             static function (Crawler $row) use (&$providerByTitle): void {
-                $title = trim($row->filter('a.admin-videos-inventory-page__open')->text(''));
+                $title = trim($row->filter('a.aui-videos__open')->text(''));
                 $provider = trim($row->filter('.admin-result-field__value')->text(''));
                 if ('' !== $title && '' !== $provider) {
                     $providerByTitle[$title][] = $provider;
@@ -238,14 +238,14 @@ final class AdminVideosInventoryTest extends WebTestCase
         ] as $privateValue) {
             self::assertStringNotContainsString($privateValue, $html);
         }
-        $page = $crawler->filter('.admin-videos-inventory-page');
+        $page = $crawler->filter('.aui-videos');
         self::assertGreaterThanOrEqual(1, $page->count());
         $pageHtml = $page->html();
         self::assertStringNotContainsString('Yükle', $pageHtml);
         self::assertStringNotContainsString('Sil', $pageHtml);
         self::assertStringNotContainsString('iframe', $pageHtml);
-        self::assertSelectorNotExists('.admin-videos-inventory-page form');
-        self::assertSelectorNotExists('.admin-videos-inventory-page button');
+        self::assertSelectorNotExists('.aui-videos form');
+        self::assertSelectorNotExists('.aui-videos button');
     }
 
     public function testEmptyStateAndAccessGates(): void
@@ -255,14 +255,14 @@ final class AdminVideosInventoryTest extends WebTestCase
         $client->loginUser($sa);
         $client->request('GET', '/yonetim/bolum/videolar');
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('.admin-videos-inventory-page');
+        self::assertSelectorExists('.aui-videos');
         self::assertSelectorNotExists('.admin-stage');
         $inventory = static::getContainer()->get(LearningContentRepository::class);
         self::assertInstanceOf(LearningContentRepository::class, $inventory);
         if (0 === $inventory->countPlatformLinkedVideosForAdmin()) {
             self::assertSelectorTextContains('body', 'Gösterilecek platform videosu yok');
             self::assertSelectorTextContains('body', '0 kayıt');
-            self::assertSelectorNotExists('.admin-videos-inventory-page__table');
+            self::assertSelectorNotExists('.aui-videos-table');
         }
 
         foreach ([

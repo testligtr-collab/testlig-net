@@ -214,17 +214,17 @@ final class QnaControllerTest extends WebTestCase
         self::assertSelectorTextContains('[data-metric="total"]', '2');
         self::assertSelectorTextContains('[data-metric="pending"]', '2');
         self::assertSelectorTextContains('[data-metric="answered"]', '0');
-        self::assertSelectorTextContains('.admin-qna-overview-page__table', '1. sınıf · Matematik · Sayılar · Toplama');
-        self::assertSelectorTextContains('.admin-qna-overview-page__table', 'Yanıt bekliyor');
+        self::assertSelectorTextContains('.aui-qna__table', '1. sınıf · Matematik · Sayılar · Toplama');
+        self::assertSelectorTextContains('.aui-qna__table', 'Yanıt bekliyor');
 
         $adminHtml = (string) $saClient->getResponse()->getContent();
         self::assertStringNotContainsString($seed['studentEmail'], $adminHtml);
         self::assertStringNotContainsString('OgrenciAd', $adminHtml);
         self::assertStringNotContainsString('uzunkelimesarmalama', $adminHtml);
         self::assertStringNotContainsString('alert(', $adminHtml);
-        self::assertSelectorNotExists('.admin-qna-overview-page form');
-        self::assertSelectorNotExists('.admin-qna-overview-page textarea');
-        self::assertSelectorNotExists('.admin-qna-overview-page button');
+        self::assertSelectorNotExists('.aui-qna form');
+        self::assertSelectorNotExists('.aui-qna textarea');
+        self::assertSelectorNotExists('.aui-qna button');
         self::assertStringNotContainsString('Yanıtı gönder', $adminHtml);
         self::assertStringNotContainsString('/yanitla', $adminHtml);
 
@@ -232,7 +232,7 @@ final class QnaControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'Uzman ders atamaları');
-        $assignToken = (string) $assignCrawler->filter('form.admin-qna-assign-form input[name="_token"]')->attr('value');
+        $assignToken = (string) $assignCrawler->filter('form.aui-qna-assign-form input[name="_token"]')->attr('value');
 
         // Bad CSRF on assign -> 403 and zero rows inserted.
         $saClient->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari', [
@@ -289,8 +289,8 @@ final class QnaControllerTest extends WebTestCase
         $assignCrawler = $saClient->followRedirect();
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Uzman ders ataması kaydedildi.');
-        self::assertSelectorTextContains('.admin-qna-assignments-page__table', $seed['expertEmail']);
-        self::assertSelectorTextContains('.admin-qna-assignments-page__table', 'Matematik');
+        self::assertSelectorTextContains('.aui-qna-assign__table', $seed['expertEmail']);
+        self::assertSelectorTextContains('.aui-qna-assign__table', 'Matematik');
 
         // Duplicate POST -> no second active row for Expert A + Matematik.
         $saClient->request('POST', '/yonetim/bolum/soru-cevap/uzman-atamalari', [
@@ -309,8 +309,8 @@ final class QnaControllerTest extends WebTestCase
             $rowText = $rowNode->textContent;
             if (str_contains($rowText, $seed['expertEmail'])) {
                 $rowCrawler = new \Symfony\Component\DomCrawler\Crawler($rowNode);
-                $expertARevokeAction = (string) $rowCrawler->filter('form.admin-qna-revoke-form')->attr('action');
-                $expertARevokeToken = (string) $rowCrawler->filter('form.admin-qna-revoke-form input[name="_token"]')->attr('value');
+                $expertARevokeAction = (string) $rowCrawler->filter('form.aui-qna-revoke-form')->attr('action');
+                $expertARevokeToken = (string) $rowCrawler->filter('form.aui-qna-revoke-form input[name="_token"]')->attr('value');
                 break;
             }
         }

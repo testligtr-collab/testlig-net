@@ -23,6 +23,25 @@ final class PlaywrightInstallDepsRetryScriptTest extends TestCase
         self::assertSame(1, $this->callCount($root));
     }
 
+    public function testRecognizedHttp403FetchFailureRetriesOnceAndSucceeds(): void
+    {
+        $root = $this->fixture();
+        $bin = $this->fakeInstaller($root, [
+            [
+                'exit' => 100,
+                'output' => "E: Failed to fetch https://packages.microsoft.com/ubuntu/24.04/prod/dists/noble/InRelease  403  Forbidden [IP: 13.107.246.40 443]\nFailed to install browser dependencies\n",
+            ],
+            ['exit' => 0, 'output' => "Installing dependencies...\nok\n"],
+        ]);
+
+        $result = $this->runScript($root, $bin);
+
+        self::assertSame(0, $result['exit']);
+        self::assertStringContainsString('transient_dns_or_network detected', $result['output']);
+        self::assertStringContainsString('playwright-install-deps: ok attempts=2', $result['output']);
+        self::assertSame(2, $this->callCount($root));
+    }
+
     public function testRecognizedDnsFailureRetriesOnceAndSucceeds(): void
     {
         $root = $this->fixture();

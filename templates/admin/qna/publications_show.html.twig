@@ -2,176 +2,164 @@
 
 {% block title %}Vitrin kaydı düzenle — Soru-cevap — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Yayın kaydı',
+        trail: [
+            { label: 'Soru-cevap', href: path('app_admin_qna') },
+            { label: 'Vitrin yayınları', href: path('app_admin_qna_publications') }
+        ]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <div class="admin-qna-publications-detail-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <a href="{{ path('app_admin_qna') }}">Soru-cevap</a>
-            <span aria-hidden="true">/</span>
-            <a href="{{ path('app_admin_qna_publications') }}">Vitrin yayınları</a>
-            <span aria-hidden="true">/</span>
-            <span>Yayın kaydı</span>
-        </nav>
-
-        <header class="admin-user-head">
-            <div class="admin-qna-moderation-detail-page__head-text">
-                <h1 class="panel-greeting admin-qna-wrap">{{ detail.publicTitle }}</h1>
-                <p class="muted">{{ detail.source.gradeValue }}. sınıf · {{ detail.source.canonicalSubjectName }} · {{ detail.source.unitName }} · {{ detail.source.topicName }}</p>
-            </div>
-            <div class="admin-qna-moderation-detail-page__badges">
-                <span class="admin-status admin-status--{{ detail.statusVariant }}" data-testid="pub-status-badge">
-                    <span class="admin-status__dot" aria-hidden="true"></span>
-                    <span>{{ detail.statusLabel }}</span>
-                </span>
-                <span class="admin-status admin-status--{{ detail.source.visibilityVariant }}" data-testid="pub-source-visibility-badge">
-                    <span class="admin-status__dot" aria-hidden="true"></span>
-                    <span>Kaynak: {{ detail.source.visibilityLabel }}</span>
-                </span>
-                <a class="btn btn--ghost" href="{{ path('app_admin_qna_publications_preview', {id: detail.id}) }}">Ziyaretçi önizlemesi</a>
-                <a class="btn btn--ghost" href="{{ path('app_admin_qna_publications') }}">Listeye dön</a>
-            </div>
-        </header>
-
-        {% if error_message is not null %}
-            <div class="admin-flash admin-flash--error" role="alert" tabindex="-1">{{ error_message }}</div>
-        {% endif %}
-
-        <div class="admin-qna-anonymize-warning" role="note" data-testid="qna-pub-anonymize-warning">
-            <strong>Gizlilik uyarısı:</strong> Gerçek ad, e-posta, okul, sınıf kimliği, iletişim bilgisi veya özel ayrıntıları ziyaretçi metnine eklemeyin. Başlık güncellense bile URL adresi (<code>/soru-cevap/{{ detail.slug }}</code>) sabit kalır.
+    <div class="aui-page aui-qna-pub-detail">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: detail.publicTitle,
+            description: detail.source.gradeValue ~ '. sınıf · ' ~ detail.source.canonicalSubjectName ~ ' · ' ~ detail.source.unitName ~ ' · ' ~ detail.source.topicName,
+            back_href: path('app_admin_qna_publications'),
+            back_label: 'Listeye dön',
+            actions: [
+                { kind: 'secondary', label: 'Ziyaretçi önizlemesi', href: path('app_admin_qna_publications_preview', {id: detail.id}) }
+            ]
+        } only %}
+        <div class="aui-tags aui-qna-mod-detail__badges">
+            <span data-testid="pub-status-badge">
+                {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: detail.statusLabel, variant: detail.statusVariant } only %}
+            </span>
+            <span data-testid="pub-source-visibility-badge">
+                {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: 'Kaynak: ' ~ detail.source.visibilityLabel, variant: detail.source.visibilityVariant } only %}
+            </span>
         </div>
 
-        <div class="admin-qna-moderation-detail-grid">
-            <div class="admin-qna-moderation-detail-main">
-                <section class="admin-section" aria-labelledby="qna-pub-edit-heading">
-                    <h2 id="qna-pub-edit-heading">Editoryal yayın metni</h2>
-                    <form method="post" action="{{ path('app_admin_qna_publications_update', {id: detail.id}) }}" class="admin-qna-moderation-form" novalidate>
-                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_update_id) }}">
-                        <input type="hidden" name="expected_version" value="{{ detail.version }}">
-                        <input type="hidden" name="expected_status" value="{{ detail.statusKey }}">
+        {% if error_message is not null %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: error_message } only %}
+        {% endif %}
 
-                        <div class="admin-qna-moderation-form__field">
-                            <label for="qna-pub-edit-title">Vitrin başlığı</label>
-                            <input
-                                id="qna-pub-edit-title"
-                                name="public_title"
-                                type="text"
-                                maxlength="{{ title_max }}"
-                                value="{{ title_input }}"
-                                {% if error_message is not null %}aria-invalid="true"{% endif %}
-                            >
-                            <p class="muted">Zorunlu ({{ title_min }}–{{ title_max }} karakter).</p>
-                        </div>
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: 'warning',
+            title: 'Gizlilik uyarısı',
+            body: 'Gerçek ad, e-posta, okul, sınıf kimliği, iletişim bilgisi veya özel ayrıntıları ziyaretçi metnine eklemeyin. Başlık güncellense bile URL adresi (/soru-cevap/' ~ detail.slug ~ ') sabit kalır.',
+            testid: 'qna-pub-anonymize-warning'
+        } only %}
 
-                        <div class="admin-qna-moderation-form__field">
-                            <label for="qna-pub-edit-question">Yayımlanacak soru</label>
-                            <textarea
-                                id="qna-pub-edit-question"
-                                name="public_question_text"
-                                rows="6"
-                                maxlength="{{ question_max }}"
-                                {% if error_message is not null %}aria-invalid="true"{% endif %}
-                            >{{ question_input }}</textarea>
-                            <p class="muted">Zorunlu ({{ question_min }}–{{ question_max }} karakter).</p>
-                        </div>
+        <div class="aui-split aui-qna-mod-detail__grid">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Editoryal yayın metni', heading_id: 'qna-pub-edit-heading' } %}
+                    {% block content %}
+                        <form method="post" action="{{ path('app_admin_qna_publications_update', {id: detail.id}) }}" class="aui-qna-moderation-form aui-stack" novalidate>
+                            <input type="hidden" name="_token" value="{{ csrf_token(csrf_update_id) }}">
+                            <input type="hidden" name="expected_version" value="{{ detail.version }}">
+                            <input type="hidden" name="expected_status" value="{{ detail.statusKey }}">
 
-                        <div class="admin-qna-moderation-form__field">
-                            <label for="qna-pub-edit-answer">Yayımlanacak yanıt</label>
-                            <textarea
-                                id="qna-pub-edit-answer"
-                                name="public_answer_text"
-                                rows="8"
-                                maxlength="{{ answer_max }}"
-                                {% if error_message is not null %}aria-invalid="true"{% endif %}
-                            >{{ answer_input }}</textarea>
-                            <p class="muted">Zorunlu ({{ answer_min }}–{{ answer_max }} karakter).</p>
-                        </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-pub-edit-title">Vitrin başlığı</label>
+                                <input class="aui-control" id="qna-pub-edit-title" name="public_title" type="text" maxlength="{{ title_max }}" value="{{ title_input }}"{% if error_message is not null %} aria-invalid="true"{% endif %}>
+                                <p class="aui-help">Zorunlu ({{ title_min }}–{{ title_max }} karakter).</p>
+                            </div>
 
-                        <div class="admin-qna-moderation-form__actions">
-                            <button type="submit" class="btn btn--primary">Editoryal metni kaydet</button>
-                        </div>
-                    </form>
-                </section>
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-pub-edit-question">Yayımlanacak soru</label>
+                                <textarea class="aui-control" id="qna-pub-edit-question" name="public_question_text" rows="6" maxlength="{{ question_max }}"{% if error_message is not null %} aria-invalid="true"{% endif %}>{{ question_input }}</textarea>
+                                <p class="aui-help">Zorunlu ({{ question_min }}–{{ question_max }} karakter).</p>
+                            </div>
+
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-pub-edit-answer">Yayımlanacak yanıt</label>
+                                <textarea class="aui-control" id="qna-pub-edit-answer" name="public_answer_text" rows="8" maxlength="{{ answer_max }}"{% if error_message is not null %} aria-invalid="true"{% endif %}>{{ answer_input }}</textarea>
+                                <p class="aui-help">Zorunlu ({{ answer_min }}–{{ answer_max }} karakter).</p>
+                            </div>
+
+                            <div class="aui-form-actions aui-form-actions--inline">
+                                <button type="submit" class="aui-btn aui-btn--primary">Editoryal metni kaydet</button>
+                            </div>
+                        </form>
+                    {% endblock %}
+                {% endembed %}
             </div>
 
-            <aside class="admin-qna-moderation-detail-side">
-                <section class="admin-section" aria-labelledby="qna-pub-workflow-heading">
-                    <h2 id="qna-pub-workflow-heading">Yayın akışı</h2>
-                    <dl class="admin-qna-moderation-dl">
-                        <div>
-                            <dt>Yayın durumu</dt>
-                            <dd>{{ detail.statusLabel }}</dd>
-                        </div>
-                        <div>
-                            <dt>Sabit ziyaretçi URL’si</dt>
-                            <dd class="admin-qna-wrap">
-                                {% if detail.statusKey == 'published' and detail.source.eligibleForPublish %}
-                                    <a href="{{ path('app_public_qna_show', {slug: detail.slug}) }}">/soru-cevap/{{ detail.slug }}</a>
+            <aside class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın akışı', heading_id: 'qna-pub-workflow-heading' } %}
+                    {% block content %}
+                        <dl class="aui-kv aui-qna-mod-dl">
+                            <div class="aui-kv__item">
+                                <dt>Yayın durumu</dt>
+                                <dd>{{ detail.statusLabel }}</dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Sabit ziyaretçi URL’si</dt>
+                                <dd class="aui-qna-wrap">
+                                    {% if detail.statusKey == 'published' and detail.source.eligibleForPublish %}
+                                        <a href="{{ path('app_public_qna_show', {slug: detail.slug}) }}">/soru-cevap/{{ detail.slug }}</a>
+                                    {% else %}
+                                        <code>/soru-cevap/{{ detail.slug }}</code>
+                                    {% endif %}
+                                </dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Son güncelleme</dt>
+                                <dd>{{ detail.updatedAtLocal }} (Europe/Istanbul)</dd>
+                            </div>
+                            {% if detail.publishedAtLocal %}
+                                <div class="aui-kv__item">
+                                    <dt>Son yayımlanma</dt>
+                                    <dd>{{ detail.publishedAtLocal }} (Europe/Istanbul)</dd>
+                                </div>
+                            {% endif %}
+                            {% if detail.unpublishedAtLocal %}
+                                <div class="aui-kv__item">
+                                    <dt>Son kaldırma</dt>
+                                    <dd>{{ detail.unpublishedAtLocal }} (Europe/Istanbul)</dd>
+                                </div>
+                            {% endif %}
+                        </dl>
+
+                        <div class="aui-qna-pub-workflow-actions">
+                            <a class="aui-btn aui-btn--secondary" href="{{ path('app_admin_qna_publications_preview', {id: detail.id}) }}">Önizle</a>
+
+                            {% if detail.statusKey != 'published' %}
+                                {% if detail.canPublish %}
+                                    <form method="post" action="{{ path('app_admin_qna_publications_publish', {id: detail.id}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_publish_id) }}">
+                                        <input type="hidden" name="expected_version" value="{{ detail.version }}">
+                                        <input type="hidden" name="expected_status" value="{{ detail.statusKey }}">
+                                        <button type="submit" class="aui-btn aui-btn--primary">Vitrinde yayımla</button>
+                                    </form>
                                 {% else %}
-                                    <code>/soru-cevap/{{ detail.slug }}</code>
+                                    <p class="aui-text-muted" role="status">Kaynak soru şu anda yayımlanabilir durumda değil ({{ detail.source.visibilityLabel }} / {{ detail.source.answerStatusLabel }}). Kaynak moderasyonda geri açılmadan yayımlanamaz.</p>
                                 {% endif %}
-                            </dd>
-                        </div>
-                        <div>
-                            <dt>Son güncelleme</dt>
-                            <dd>{{ detail.updatedAtLocal }} (Europe/Istanbul)</dd>
-                        </div>
-                        {% if detail.publishedAtLocal %}
-                            <div>
-                                <dt>Son yayımlanma</dt>
-                                <dd>{{ detail.publishedAtLocal }} (Europe/Istanbul)</dd>
-                            </div>
-                        {% endif %}
-                        {% if detail.unpublishedAtLocal %}
-                            <div>
-                                <dt>Son kaldırma</dt>
-                                <dd>{{ detail.unpublishedAtLocal }} (Europe/Istanbul)</dd>
-                            </div>
-                        {% endif %}
-                    </dl>
+                            {% endif %}
 
-                    <div class="admin-qna-pub-workflow-actions">
-                        <a class="btn btn--ghost" href="{{ path('app_admin_qna_publications_preview', {id: detail.id}) }}">Önizle</a>
-
-                        {% if detail.statusKey != 'published' %}
-                            {% if detail.canPublish %}
-                                <form method="post" action="{{ path('app_admin_qna_publications_publish', {id: detail.id}) }}">
-                                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_publish_id) }}">
+                            {% if detail.canUnpublish %}
+                                <form method="post" action="{{ path('app_admin_qna_publications_unpublish', {id: detail.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_unpublish_id) }}">
                                     <input type="hidden" name="expected_version" value="{{ detail.version }}">
                                     <input type="hidden" name="expected_status" value="{{ detail.statusKey }}">
-                                    <button type="submit" class="btn btn--primary">Vitrinde yayımla</button>
+                                    <button type="submit" class="aui-btn aui-btn--danger">Yayından kaldır</button>
                                 </form>
-                            {% else %}
-                                <p class="muted" role="status">Kaynak soru şu anda yayımlanabilir durumda değil ({{ detail.source.visibilityLabel }} / {{ detail.source.answerStatusLabel }}). Kaynak moderasyonda geri açılmadan yayımlanamaz.</p>
                             {% endif %}
-                        {% endif %}
+                        </div>
+                    {% endblock %}
+                {% endembed %}
 
-                        {% if detail.canUnpublish %}
-                            <form method="post" action="{{ path('app_admin_qna_publications_unpublish', {id: detail.id}) }}">
-                                <input type="hidden" name="_token" value="{{ csrf_token(csrf_unpublish_id) }}">
-                                <input type="hidden" name="expected_version" value="{{ detail.version }}">
-                                <input type="hidden" name="expected_status" value="{{ detail.statusKey }}">
-                                <button type="submit" class="btn btn--danger">Yayından kaldır</button>
-                            </form>
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kaynak soru (özel referans)', heading_id: 'qna-pub-source-heading' } %}
+                    {% block content %}
+                        <p class="aui-text-muted">Bu bölüm yalnızca editör doğrulaması içindir; ziyaretçi vitrinine doğrudan aktarılmaz.</p>
+                        <p class="aui-text-muted">
+                            <a href="{{ path('app_admin_qna_moderation_show', {id: detail.source.questionId}) }}">Moderasyon kaydını aç</a>
+                        </p>
+                        <h3 class="aui-qna-mod-reason__title">Özgün soru</h3>
+                        <div class="aui-readonly aui-qna-wrap" data-testid="source-ref-question">{{ detail.source.questionText|nl2br }}</div>
+                        <h3 class="aui-qna-mod-reason__title">Özgün yanıt</h3>
+                        {% if detail.source.answerText is not null %}
+                            <div class="aui-readonly aui-qna-wrap" data-testid="source-ref-answer">{{ detail.source.answerText|nl2br }}</div>
+                        {% else %}
+                            <p class="aui-text-muted">Yanıt yok.</p>
                         {% endif %}
-                    </div>
-                </section>
-
-                <section class="admin-section" aria-labelledby="qna-pub-source-heading">
-                    <h2 id="qna-pub-source-heading">Kaynak soru (özel referans)</h2>
-                    <p class="muted">Bu bölüm yalnızca editör doğrulaması içindir; ziyaretçi vitrinine doğrudan aktarılmaz.</p>
-                    <p class="muted">
-                        <a href="{{ path('app_admin_qna_moderation_show', {id: detail.source.questionId}) }}">Moderasyon kaydını aç</a>
-                    </p>
-                    <h3>Özgün soru</h3>
-                    <div class="admin-qna-moderation-readonly admin-qna-wrap" data-testid="source-ref-question">{{ detail.source.questionText|nl2br }}</div>
-                    <h3>Özgün yanıt</h3>
-                    {% if detail.source.answerText is not null %}
-                        <div class="admin-qna-moderation-readonly admin-qna-wrap" data-testid="source-ref-answer">{{ detail.source.answerText|nl2br }}</div>
-                    {% else %}
-                        <p class="muted">Yanıt yok.</p>
-                    {% endif %}
-                </section>
+                    {% endblock %}
+                {% endembed %}
             </aside>
         </div>
     </div>

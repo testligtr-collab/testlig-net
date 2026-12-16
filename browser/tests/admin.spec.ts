@@ -756,7 +756,7 @@ test('superadmin media inventory page', async ({ browser }, info) => {
   // Seeded suite has one ready platform image; empty copy is covered by HTTP when none exist.
   await expect(page.getByText('Platform medya kaydı yok')).toHaveCount(0);
   await expect(page.getByText('1 platform kaydı')).toBeVisible();
-  const inventory = page.locator('.admin-media-inventory-page__table');
+  const inventory = page.locator('.aui-media-table');
   await expect(inventory).toContainText('Görsel');
   await expect(inventory).toContainText('2 KB');
   await expect(inventory).toContainText('Yerel');
@@ -769,8 +769,8 @@ test('superadmin media inventory page', async ({ browser }, info) => {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/bolum/medya');
     await expect(page.getByRole('heading', { level: 1, name: 'Medya ve depolama' })).toBeVisible();
-    await expect(page.locator('.admin-media-inventory-page__table')).toContainText('Görsel');
-    await expect(page.locator('.admin-media-inventory-page__table')).toContainText('Hazır');
+    await expect(page.locator('.aui-media-table')).toContainText('Görsel');
+    await expect(page.locator('.aui-media-table')).toContainText('Hazır');
     await assertLayout(page);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     expect(overflow).toBe(false);
@@ -796,9 +796,9 @@ test('superadmin documents inventory page', async ({ browser }, info) => {
   await expect(page.locator('.admin-stage')).toHaveCount(0);
   // Seeded suite links calisma-notu.pdf into platform content "Toplama anlatimi".
   await expect(page.getByText('Gösterilecek platform dokümanı yok')).toHaveCount(0);
-  await expect(page.locator('.admin-documents-inventory-page__table')).toContainText('Toplama anlatimi');
-  await expect(page.locator('.admin-documents-inventory-page__table')).toContainText('PDF');
-  await expect(page.locator('.admin-documents-inventory-page__table')).toContainText('Kullanıma hazır');
+  await expect(page.locator('.aui-docs-table')).toContainText('Toplama anlatimi');
+  await expect(page.locator('.aui-docs-table')).toContainText('PDF');
+  await expect(page.locator('.aui-docs-table')).toContainText('Kullanıma hazır');
   const openContent = page.getByRole('link', { name: 'Toplama anlatimi' });
   await expect(openContent).toBeVisible();
   const openBox = await openContent.boundingBox();
@@ -810,12 +810,12 @@ test('superadmin documents inventory page', async ({ browser }, info) => {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/bolum/dokumanlar');
     await expect(page.getByRole('heading', { level: 1, name: 'Dokümanlar' })).toBeVisible();
-    await expect(page.locator('.admin-documents-inventory-page__table')).toContainText('Toplama anlatimi');
-    await expect(page.locator('.admin-documents-inventory-page__table')).toContainText('Kullanıma hazır');
+    await expect(page.locator('.aui-docs-table')).toContainText('Toplama anlatimi');
+    await expect(page.locator('.aui-docs-table')).toContainText('Kullanıma hazır');
     await assertLayout(page);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     expect(overflow).toBe(false);
-    const focusTarget = page.locator('.admin-documents-inventory-page a, .admin-documents-inventory-page [tabindex="0"]').first();
+    const focusTarget = page.locator('.aui-docs a, .aui-docs [tabindex="0"]').first();
     if (await focusTarget.count()) {
       await focusTarget.focus();
       const focusStyle = await focusTarget.evaluate((node) => getComputedStyle(node).outlineStyle);
@@ -843,10 +843,10 @@ test('superadmin videos inventory page', async ({ browser }, info) => {
   await expect(page.locator('.admin-stage')).toHaveCount(0);
   // Student topic lesson keeps YouTube only; Vimeo lives on a separate inventory-only content.
   await expect(page.getByText('Gösterilecek platform videosu yok')).toHaveCount(0);
-  await expect(page.locator('.admin-videos-inventory-page__table')).toContainText('Toplama anlatimi');
-  await expect(page.locator('.admin-videos-inventory-page__table')).toContainText('Envanter Vimeo Ornek');
-  await expect(page.locator('.admin-videos-inventory-page__table')).toContainText('YouTube');
-  await expect(page.locator('.admin-videos-inventory-page__table')).toContainText('Vimeo');
+  await expect(page.locator('.aui-videos-table')).toContainText('Toplama anlatimi');
+  await expect(page.locator('.aui-videos-table')).toContainText('Envanter Vimeo Ornek');
+  await expect(page.locator('.aui-videos-table')).toContainText('YouTube');
+  await expect(page.locator('.aui-videos-table')).toContainText('Vimeo');
   const openYoutube = page.getByRole('link', { name: 'Toplama anlatimi' });
   await expect(openYoutube).toHaveCount(1);
   await expect(openYoutube).toBeVisible();
@@ -857,16 +857,16 @@ test('superadmin videos inventory page', async ({ browser }, info) => {
   await expect(page.getByText('BrowserVid1')).toHaveCount(0);
   await expect(page.getByText('246813579')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Yükle|Sil/ })).toHaveCount(0);
-  await expect(page.locator('.admin-videos-inventory-page iframe')).toHaveCount(0);
+  await expect(page.locator('.aui-videos iframe')).toHaveCount(0);
 
   for (const viewport of [...NEWS_VIEWPORTS, { name: '1440', width: 1440, height: 900 }, { name: '1920', width: 1920, height: 1080 }]) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/bolum/videolar');
     await expect(page.getByRole('heading', { level: 1, name: 'Videolar' })).toBeVisible();
-    await expect(page.locator('.admin-videos-inventory-page__table')).toContainText('Toplama anlatimi');
-    await expect(page.locator('.admin-videos-inventory-page__table')).toContainText('Envanter Vimeo Ornek');
-    await expect(page.locator('.admin-videos-inventory-page__table')).toContainText('YouTube');
-    await expect(page.locator('.admin-videos-inventory-page__table')).toContainText('Vimeo');
+    await expect(page.locator('.aui-videos-table')).toContainText('Toplama anlatimi');
+    await expect(page.locator('.aui-videos-table')).toContainText('Envanter Vimeo Ornek');
+    await expect(page.locator('.aui-videos-table')).toContainText('YouTube');
+    await expect(page.locator('.aui-videos-table')).toContainText('Vimeo');
     await assertLayout(page);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     expect(overflow).toBe(false);

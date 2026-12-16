@@ -4,32 +4,30 @@
 
 {% block title %}Yönetim önizlemesi — {{ page.title }} — Sayfalar — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Önizleme',
+        trail: [
+            { label: 'Sayfalar', href: path('app_admin_pages') },
+            { label: page.title, href: path('app_admin_pages_show', {id: page.id.toRfc4122}) }
+        ]
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <div class="admin-pages-preview-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <a href="{{ path('app_admin_pages') }}">Sayfalar</a>
-            <span aria-hidden="true">/</span>
-            <a href="{{ path('app_admin_pages_show', {id: page.id.toRfc4122}) }}">{{ page.title }}</a>
-            <span aria-hidden="true">/</span>
-            <span>Önizleme</span>
-        </nav>
+    <div class="aui-page aui-pages-preview">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yönetim önizlemesi',
+            title_tag: 'h2',
+            description: 'Aşağıdaki alan ziyaretçinin /sayfalar/' ~ page.slug ~ ' adresinde göreceği çıktıyı birebir gösterir.',
+            back_href: path('app_admin_pages_show', {id: page.id.toRfc4122}),
+            back_label: 'Sayfaya dön',
+            status: { code: '', label: status.label, variant: status.variant, testid: 'page-preview-status-badge' }
+        } only %}
 
-        <section class="admin-section admin-pages-preview-banner" aria-label="Önizleme durumu">
-            <div class="admin-pages-preview-banner__copy">
-                <span class="admin-status admin-status--{{ status.variant }}" data-testid="page-preview-status-badge">
-                    <span class="admin-status__dot" aria-hidden="true"></span>
-                    <span>{{ status.label }}</span>
-                </span>
-                <p>Yönetim önizlemesi: Aşağıdaki alan ziyaretçinin <code>/sayfalar/{{ page.slug }}</code> adresinde göreceği çıktıyı birebir gösterir. Bu sayfa anonim erişime kapalıdır.</p>
-            </div>
-            <div class="admin-pages-preview-banner__actions">
-                <a class="btn btn--ghost" href="{{ path('app_admin_pages_show', {id: page.id.toRfc4122}) }}">Sayfaya dön</a>
-            </div>
-        </section>
-
-        <section class="admin-section admin-pages-preview-surface" aria-label="Ziyaretçi görünümü önizlemesi">
+        <section class="aui-preview aui-pages-preview-surface" aria-label="Ziyaretçi görünümü önizlemesi">
             {% include 'pages/_article.html.twig' with {
                 page: page,
                 published_at_label: published_at_label,

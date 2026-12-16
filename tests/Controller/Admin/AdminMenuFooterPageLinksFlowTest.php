@@ -264,7 +264,7 @@ final class AdminMenuFooterPageLinksFlowTest extends WebTestCase
     private function submitMenuFooterForm(KernelBrowser $client, int $expectedVersion, array $payload): void
     {
         $crawler = $client->request('GET', '/yonetim/bolum/menu-footer');
-        $token = (string) $crawler->filter('form.admin-menu-footer-form input[name="_token"]')->attr('value');
+        $token = (string) $crawler->filter('form.aui-menu-footer-form input[name="_token"]')->attr('value');
         $client->request('POST', '/yonetim/bolum/menu-footer', [
             '_token' => $token,
             'expected_version' => (string) $expectedVersion,

@@ -48,7 +48,7 @@ final class AdminNewsFormHttpTest extends WebTestCase
         self::assertSelectorExists('label[for="news-summary"]');
         self::assertSelectorExists('label[for="news-category"]');
         self::assertSelectorExists('label[for="news-body"]');
-        self::assertSelectorTextContains('.admin-news-article-form button[type="submit"]', 'Taslağı kaydet');
+        self::assertSelectorTextContains('.aui-news-article-form button[type="submit"]', 'Taslağı kaydet');
         self::assertSame($auditsBefore, $this->auditCount());
         self::assertSame($articlesBefore, $this->tableCount('news_articles'));
 
@@ -60,7 +60,7 @@ final class AdminNewsFormHttpTest extends WebTestCase
         self::assertSame('Duzenlenecek ozet burada durur.', $client->getCrawler()->filter('#news-summary')->attr('value'));
         self::assertSelectorTextContains('#news-body', 'Duzenlenecek govde burada durur.');
         self::assertSame($category->getId()->toRfc4122(), $client->getCrawler()->filter('#news-category option[selected]')->attr('value'));
-        self::assertSelectorTextContains('.admin-news-article-form button[type="submit"]', 'Taslağı güncelle');
+        self::assertSelectorTextContains('.aui-news-article-form button[type="submit"]', 'Taslağı güncelle');
         self::assertSame($auditsBefore, $this->auditCount());
         self::assertSame($articlesBefore, $this->tableCount('news_articles'));
     }

@@ -82,7 +82,7 @@ final class AdminMediaInventoryTest extends WebTestCase
         self::assertSelectorTextContains('body', '1 platform kaydı');
         self::assertSame($before, $this->assetCount(), 'GET must not write media assets');
 
-        $rows = $crawler->filter('.admin-media-inventory-page__table tbody tr');
+        $rows = $crawler->filter('.aui-media-table tbody tr');
         self::assertCount(1, $rows);
         self::assertSame(
             ['Tür', 'Boyut', 'Depolama', 'Durum'],
@@ -113,14 +113,14 @@ final class AdminMediaInventoryTest extends WebTestCase
         ] as $privateValue) {
             self::assertStringNotContainsString($privateValue, $html);
         }
-        $page = $crawler->filter('.admin-media-inventory-page');
+        $page = $crawler->filter('.aui-media');
         self::assertGreaterThanOrEqual(1, $page->count());
         $pageHtml = $page->html();
         self::assertStringNotContainsString('Yükle', $pageHtml);
         self::assertStringNotContainsString('Sil', $pageHtml);
         // Layout logout may submit; the inventory shell itself must stay read-only.
-        self::assertSelectorNotExists('.admin-media-inventory-page form');
-        self::assertSelectorNotExists('.admin-media-inventory-page button');
+        self::assertSelectorNotExists('.aui-media form');
+        self::assertSelectorNotExists('.aui-media button');
     }
 
     public function testEmptyStateAndAccessGates(): void
@@ -133,7 +133,7 @@ final class AdminMediaInventoryTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Platform medya kaydı yok');
         self::assertSelectorTextContains('body', '0 platform kaydı');
-        self::assertSelectorNotExists('.admin-media-inventory-page__table');
+        self::assertSelectorNotExists('.aui-media-table');
 
         foreach ([
             ['media-deny-admin@example.com', UserRole::Admin, 403],

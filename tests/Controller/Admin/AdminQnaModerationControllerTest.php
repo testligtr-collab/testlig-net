@@ -145,8 +145,8 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         // Filter by Fen subject -> shows only Fen question.
         $saClient->request('GET', '/yonetim/bolum/soru-cevap/moderasyon', ['ders' => $seed['otherSubjectId']]);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-qna-moderation-page__table', 'Fen Bilimleri');
-        self::assertSelectorTextNotContains('.admin-qna-moderation-page__table', 'Matematik');
+        self::assertSelectorTextContains('.aui-qna-mod-table', 'Fen Bilimleri');
+        self::assertSelectorTextNotContains('.aui-qna-mod-table', 'Matematik');
 
         // Open expert client BEFORE hiding to capture a valid same-session pre-hide answer CSRF token.
         $expertClient = $this->newClient();
@@ -170,8 +170,8 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         self::assertStringNotContainsString($seed['expertEmail'], $detailHtml);
         self::assertStringNotContainsString('OgrenciAd', $detailHtml);
 
-        $hideAction = (string) $crawler->filter('form.admin-qna-moderation-form')->attr('action');
-        $hideToken = (string) $crawler->filter('form.admin-qna-moderation-form input[name="_token"]')->attr('value');
+        $hideAction = (string) $crawler->filter('form.aui-qna-moderation-form')->attr('action');
+        $hideToken = (string) $crawler->filter('form.aui-qna-moderation-form input[name="_token"]')->attr('value');
 
         // Keep an initial stale tab payload (v0, visible) before executing hide.
         $staleFormPayload = [
@@ -291,8 +291,8 @@ final class AdminQnaModerationControllerTest extends WebTestCase
 
         // SuperAdmin unhides pending question -> 303 PRG, visible again, returns to expert queue.
         $this->useClient($saClient);
-        $unhideAction = (string) $afterHideCrawler->filter('form.admin-qna-moderation-form')->attr('action');
-        $unhideToken = (string) $afterHideCrawler->filter('form.admin-qna-moderation-form input[name="_token"]')->attr('value');
+        $unhideAction = (string) $afterHideCrawler->filter('form.aui-qna-moderation-form')->attr('action');
+        $unhideToken = (string) $afterHideCrawler->filter('form.aui-qna-moderation-form input[name="_token"]')->attr('value');
         $saClient->request('POST', $unhideAction, [
             '_token' => $unhideToken,
             'expected_visibility' => 'hidden',
@@ -311,8 +311,8 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         // Chain B: Hide & unhide answered question via HTTP preserves answer & Yanıtlandı status.
         $ansCrawler = $saClient->request('GET', '/yonetim/bolum/soru-cevap/moderasyon/'.$seed['answeredQuestionId']);
         self::assertResponseIsSuccessful();
-        $ansHideAction = (string) $ansCrawler->filter('form.admin-qna-moderation-form')->attr('action');
-        $ansHideToken = (string) $ansCrawler->filter('form.admin-qna-moderation-form input[name="_token"]')->attr('value');
+        $ansHideAction = (string) $ansCrawler->filter('form.aui-qna-moderation-form')->attr('action');
+        $ansHideToken = (string) $ansCrawler->filter('form.aui-qna-moderation-form input[name="_token"]')->attr('value');
 
         $saClient->request('POST', $ansHideAction, [
             '_token' => $ansHideToken,
@@ -345,8 +345,8 @@ final class AdminQnaModerationControllerTest extends WebTestCase
 
         // Unhide answered question -> same answer and Yanıtlandı restored cleanly, no 2nd answer.
         $this->useClient($saClient);
-        $ansUnhideAction = (string) $ansAfterHide->filter('form.admin-qna-moderation-form')->attr('action');
-        $ansUnhideToken = (string) $ansAfterHide->filter('form.admin-qna-moderation-form input[name="_token"]')->attr('value');
+        $ansUnhideAction = (string) $ansAfterHide->filter('form.aui-qna-moderation-form')->attr('action');
+        $ansUnhideToken = (string) $ansAfterHide->filter('form.aui-qna-moderation-form input[name="_token"]')->attr('value');
         $saClient->request('POST', $ansUnhideAction, [
             '_token' => $ansUnhideToken,
             'expected_visibility' => 'hidden',
@@ -370,12 +370,12 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         $saClient->request('GET', '/yonetim/bolum/soru-cevap/moderasyon');
         self::assertResponseIsSuccessful();
         self::assertCount(25, $saClient->getCrawler()->filter('[data-qna-moderation-row]'));
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 1 / 2');
+        self::assertSelectorTextContains('.aui-pagination', 'Sayfa 1 / 2');
 
         $saClient->request('GET', '/yonetim/bolum/soru-cevap/moderasyon', ['page' => 2]);
         self::assertResponseIsSuccessful();
         self::assertCount(3, $saClient->getCrawler()->filter('[data-qna-moderation-row]'));
-        self::assertSelectorTextContains('.admin-pagination', 'Sayfa 2 / 2');
+        self::assertSelectorTextContains('.aui-pagination', 'Sayfa 2 / 2');
 
         // Audit metadata never contains reason/text/email.
         $auditRows = $this->getConnection()->fetchFirstColumn(

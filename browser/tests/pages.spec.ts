@@ -182,7 +182,7 @@ test('M29-cms Sayfalar SuperAdmin lifecycle, visitor route, slug lock, and 390/1
   await pagesNavLink.click();
   await expect(saPage).toHaveURL(/\/yonetim\/bolum\/sayfalar$/);
   await expect(saPage.locator('#panel-sidebar a[href="/yonetim/bolum/sayfalar"]')).toHaveAttribute('aria-current', 'page');
-  await expect(saPage.locator('.admin-pages-list')).toContainText('Henüz sayfa yok');
+  await expect(saPage.locator('.aui-pages')).toContainText('Henüz sayfa yok');
 
   await saPage.getByRole('link', { name: /Yeni sayfa/ }).click();
   await expect(saPage).toHaveURL(/\/yonetim\/bolum\/sayfalar\/yeni$/);
@@ -207,7 +207,7 @@ test('M29-cms Sayfalar SuperAdmin lifecycle, visitor route, slug lock, and 390/1
   for (const vp of PAGE_VIEWPORTS) {
     await saPage.setViewportSize(vp);
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-pages-form-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-pages-form');
     await shot(saPage, info, 'pages-admin', 'form', vp.name);
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });
@@ -223,7 +223,7 @@ test('M29-cms Sayfalar SuperAdmin lifecycle, visitor route, slug lock, and 390/1
   const adminDetailPath = new URL(saPage.url()).pathname;
   const pageId = adminDetailPath.split('/').pop() ?? '';
   expect(pageId).toMatch(/^[0-9a-f-]+$/);
-  const shownVisitorPath = ((await saPage.locator('.admin-pages-show-public code').first().textContent()) ?? '').trim();
+  const shownVisitorPath = ((await saPage.locator('.aui-pages-show-public code').first().textContent()) ?? '').trim();
   expect(shownVisitorPath).toBe(visitorPath);
 
   // Step 2: Authorized preview renders the visitor template; anonymous is kept out and the draft URL 404s.
@@ -235,7 +235,7 @@ test('M29-cms Sayfalar SuperAdmin lifecycle, visitor route, slug lock, and 390/1
   for (const vp of PAGE_VIEWPORTS) {
     await saPage.setViewportSize(vp);
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-pages-preview-surface');
+    await assertNoHorizontalOverflow(saPage, '.aui-pages-preview-surface');
     await shot(saPage, info, 'pages-admin', 'onizleme', vp.name);
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });
@@ -278,12 +278,12 @@ test('M29-cms Sayfalar SuperAdmin lifecycle, visitor route, slug lock, and 390/1
     await saPage.setViewportSize(vp);
     await saPage.goto('/yonetim/bolum/sayfalar?durum=yayinda');
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-pages-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-pages');
     await shot(saPage, info, 'pages-admin', 'liste', vp.name);
 
     await saPage.goto(adminDetailPath);
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-pages-show-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-pages-show');
     await shot(saPage, info, 'pages-admin', 'detay', vp.name);
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });

@@ -271,7 +271,7 @@ final class BlogFlowTest extends WebTestCase
         self::assertResponseStatusCodeSame(303);
         $publisher->followRedirect();
         self::assertSelectorTextContains('h1', 'Güncellenmiş Başlık İlk Slug Korunur');
-        self::assertSelectorTextContains('.admin-blog-show-tech', '/blog/canary-blog-title-11-verimli-ders-plani');
+        self::assertSelectorTextContains('.aui-blog-show-tech', '/blog/canary-blog-title-11-verimli-ders-plani');
 
         $staleForm->setValues([
             'title' => 'Eski Form Üzerine Yazmamalı',

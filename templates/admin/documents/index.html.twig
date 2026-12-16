@@ -2,84 +2,87 @@
 
 {% block title %}Dokümanlar — Testlig{% endblock %}
 
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Dokümanlar'
+    } only %}
+{% endblock %}
+
 {% block panel_content %}
-    <div class="admin-documents-inventory-page">
-        {% include 'admin/_page_header.html.twig' with {
+    <div class="aui-page aui-docs">
+        {% include 'admin/_ui/page_header.html.twig' with {
             title: 'Dokümanlar',
-            crumb_label: 'Dokümanlar',
-            description: 'Yalnız platform ders içeriğine bağlı doküman kayıtları listelenir. Kurum içeriği ve bağımsız dosya kayıtları burada yer almaz.'
+            description: 'Platform ders içeriğine bağlı PDF kayıtlarını buradan gör.'
         } only %}
 
-        <section class="admin-section admin-documents-inventory-page__summary" aria-labelledby="documents-summary-heading">
-            <h2 id="documents-summary-heading">Doküman envanteri</h2>
-            <p class="admin-documents-inventory-page__count" role="status">{{ total }} kayıt</p>
-        </section>
-
         {% if rows is empty %}
-            {% include 'components/empty_state.html.twig' with {
+            {% include 'admin/_ui/empty_state.html.twig' with {
                 title: 'Gösterilecek platform dokümanı yok',
-                body: 'Platform ders içeriğinin güncel sürümüne bağlı bir PDF olduğunda burada görünür. Kurum kayıtları ve içeriğe bağlanmamış dosyalar listelenmez.'
-            } %}
+                body: 'Platform ders içeriğinin güncel sürümüne bağlı bir PDF olduğunda burada görünür. Kurum kayıtları ve içeriğe bağlanmamış dosyalar listelenmez.',
+                count_label: '0 kayıt'
+            } only %}
         {% else %}
-            <section class="admin-section admin-documents-inventory-page__list" aria-labelledby="documents-list-heading">
-                <h2 id="documents-list-heading">Kayıt listesi</h2>
-                <div class="admin-table-wrap" role="region" aria-label="Doküman envanteri" tabindex="0">
-                    <table class="admin-table admin-documents-inventory-page__table">
-                        <thead>
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Doküman kayıtları',
+                heading_id: 'documents-list-heading',
+                count_label: total ~ ' kayıt',
+                table_class: ' aui-docs-table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">İçerik</th>
+                            <th scope="col">Tür</th>
+                            <th scope="col">Boyut</th>
+                            <th scope="col">Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
                             <tr>
-                                <th scope="col">İçerik</th>
-                                <th scope="col">Tür</th>
-                                <th scope="col">Boyut</th>
-                                <th scope="col">Durum</th>
+                                <td data-label="İçerik">
+                                    <span class="admin-result-field__label sr-only">İçerik</span>
+                                    <a class="aui-docs__open" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">{{ row.content_title }}</a>
+                                </td>
+                                <td data-label="Tür">
+                                    <span class="admin-result-field__label sr-only">Tür</span>
+                                    <span class="admin-result-field__value">{{ row.kind_label }}</span>
+                                </td>
+                                <td data-label="Boyut" class="aui-nowrap">
+                                    <span class="admin-result-field__label sr-only">Boyut</span>
+                                    <span class="admin-result-field__value">{{ row.byte_size_label }}</span>
+                                </td>
+                                <td data-label="Durum" class="aui-nowrap">
+                                    <span class="admin-result-field__label sr-only">Durum</span>
+                                    <span class="admin-status sr-only">{{ row.status_label }}</span>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: '',
+                                        label: row.status_label,
+                                        variant: row.status_tone == 'success' ? 'success' : (row.status_tone == 'warning' ? 'warning' : 'neutral')
+                                    } only %}
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            {% for row in rows %}
-                                <tr>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">İçerik</span>
-                                            <a class="admin-documents-inventory-page__open" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">{{ row.content_title }}</a>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Tür</span>
-                                            <span class="admin-result-field__value">{{ row.kind_label }}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Boyut</span>
-                                            <span class="admin-result-field__value">{{ row.byte_size_label }}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="admin-result-field">
-                                            <span class="admin-result-field__label">Durum</span>
-                                            <span class="admin-status admin-status--{{ row.status_tone }}">
-                                                <span class="admin-status__dot" aria-hidden="true"></span>
-                                                <span>{{ row.status_label }}</span>
-                                            </span>
-                                        </div>
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
-                {% if last_page > 1 %}
-                    <nav class="admin-pagination" aria-label="Doküman envanteri sayfaları">
-                        {% if page > 1 %}
-                            <a href="{{ path('app_admin_documents_inventory', {page: page - 1}) }}">Önceki</a>
-                        {% endif %}
-                        <span>Sayfa {{ page }} / {{ last_page }}</span>
-                        {% if page < last_page %}
-                            <a href="{{ path('app_admin_documents_inventory', {page: page + 1}) }}">Sonraki</a>
-                        {% endif %}
-                    </nav>
-                {% endif %}
-            </section>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if last_page > 1 %}
+                        <nav class="aui-pagination" aria-label="Doküman listesi sayfaları">
+                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                            <div class="aui-pagination__links">
+                                {% if page > 1 %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_documents_inventory', {page: page - 1}) }}">Önceki</a>
+                                {% endif %}
+                                {% if page < last_page %}
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_documents_inventory', {page: page + 1}) }}">Sonraki</a>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
         {% endif %}
     </div>
 {% endblock %}

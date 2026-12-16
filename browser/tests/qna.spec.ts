@@ -164,8 +164,8 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await saPage.getByRole('button', { name: 'Atamayı kaydet' }).click();
   await expect(saPage.getByText('Uzman ders ataması kaydedildi.')).toBeVisible();
   await expect(saPage.locator('[data-qna-assignment-row]')).toHaveCount(1);
-  await expect(saPage.locator('.admin-qna-assignments-page__table')).toContainText(data.users.expert);
-  await expect(saPage.locator('.admin-qna-assignments-page__table')).toContainText('Matematik');
+  await expect(saPage.locator('.aui-qna-assign__table')).toContainText(data.users.expert);
+  await expect(saPage.locator('.aui-qna-assign__table')).toContainText('Matematik');
 
   // Duplicate assign submit does not multiply active rows.
   await saPage.getByLabel('Uzman öğretmen').selectOption({ label: `Deneme Uzman (${data.users.expert})` });
@@ -178,7 +178,7 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
     await saPage.setViewportSize(vp);
     await saPage.goto('/yonetim/bolum/soru-cevap/uzman-atamalari');
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-qna-assignments-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-qna-assign');
     await shot(saPage, info, 'qna-admin', 'atamalar', vp.name);
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });
@@ -341,7 +341,7 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
     await saPage.setViewportSize(vp);
     await saPage.goto('/yonetim/bolum/soru-cevap');
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-qna-overview-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-qna');
     await shot(saPage, info, 'qna-admin', 'ozet', vp.name);
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });
@@ -621,12 +621,12 @@ test('Q&A moderation real end-to-end flow: SuperAdmin hides/unhides pending and 
     await saPage.setViewportSize(vp);
     await saPage.goto('/yonetim/bolum/soru-cevap/moderasyon?gorunurluk=gizli');
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-qna-moderation-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-qna-mod');
     await shot(saPage, info, 'qna-admin', 'moderasyon-liste', vp.name);
 
     await saPage.goto(chainADetailPath);
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-qna-moderation-detail-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-qna-mod-detail');
     const vpReason = saPage.getByLabel('Moderasyon gerekçesi', { exact: true });
     await vpReason.focus();
     await expect(vpReason).toBeFocused();
@@ -873,7 +873,7 @@ test('M23-qna public showcase & editorial workflow: 5-step end-to-end chain acro
   for (const vp of QNA_VIEWPORTS) {
     await saPage.setViewportSize(vp);
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-qna-publications-form-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-qna-pub-form');
     await shot(saPage, info, 'qna-admin', 'vitrin-form', vp.name);
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });
@@ -913,7 +913,7 @@ test('M23-qna public showcase & editorial workflow: 5-step end-to-end chain acro
     await saPage.setViewportSize(vp);
     await saPage.goto('/yonetim/bolum/soru-cevap/vitrin');
     await assertLayout(saPage);
-    await assertNoHorizontalOverflow(saPage, '.admin-qna-publications-page');
+    await assertNoHorizontalOverflow(saPage, '.aui-qna-pub');
     await shot(saPage, info, 'qna-admin', 'vitrin-liste', vp.name);
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });

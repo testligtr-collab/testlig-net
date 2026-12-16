@@ -2,145 +2,153 @@
 
 {% block title %}Yeni vitrin taslağı — Soru-cevap — Testlig{% endblock %}
 
-{% block panel_content %}
-    <div class="admin-qna-publications-form-page">
-        <nav class="admin-breadcrumb" aria-label="Konum">
-            {% include 'admin/_crumb_root.html.twig' %}
-            <span aria-hidden="true">/</span>
-            <a href="{{ path('app_admin_qna') }}">Soru-cevap</a>
-            <span aria-hidden="true">/</span>
-            <a href="{{ path('app_admin_qna_publications') }}">Vitrin yayınları</a>
-            <span aria-hidden="true">/</span>
-            <span>Yeni taslak</span>
-        </nav>
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Yeni taslak',
+        trail: [
+            { label: 'Soru-cevap', href: path('app_admin_qna') },
+            { label: 'Vitrin yayınları', href: path('app_admin_qna_publications') }
+        ]
+    } only %}
+{% endblock %}
 
-        <header class="admin-user-head">
-            <div class="admin-qna-publications-page__head-text">
-                <h1 class="panel-greeting">Yeni vitrin taslağı oluştur</h1>
-                <p>Görünür, yanıtlanmış ve platform kapsamındaki bir kaynak sorudan ziyaretçiler için tamamen ayrı ve anonimleştirilmiş bir editoryal metin hazırlayın.</p>
-            </div>
-            <a class="btn btn--ghost" href="{{ path('app_admin_qna_publications') }}">Vitrin listesine dön</a>
-        </header>
+{% block panel_content %}
+    <div class="aui-page aui-qna-pub-form">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            title: 'Yeni vitrin taslağı oluştur',
+            description: 'Görünür ve yanıtlanmış bir platform sorusundan ziyaretçiler için ayrı, anonimleştirilmiş bir editoryal metin hazırla.',
+            back_href: path('app_admin_qna_publications'),
+            back_label: 'Vitrin listesine dön'
+        } only %}
 
         {% if error_message is not null %}
-            <div class="admin-flash admin-flash--error" role="alert" tabindex="-1">{{ error_message }}</div>
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: error_message } only %}
         {% endif %}
 
-        <div class="admin-qna-anonymize-warning" role="note" data-testid="qna-pub-anonymize-warning">
-            <strong>Gizlilik ve anonimleştirme uyarısı:</strong> Ziyaretçiye gösterilecek alanlara öğrenci veya uzmanın gerçek adını, e-posta adresini, okul, sınıf veya iletişim bilgilerini ve özel ayrıntıları kesinlikle yazmayın. Alanlar bilerek boş başlar; özgün soru veya yanıt otomatik kopyalanmaz.
-        </div>
+        {% include 'admin/_ui/notice.html.twig' with {
+            tone: 'warning',
+            title: 'Gizlilik ve anonimleştirme uyarısı',
+            body: 'Ziyaretçiye gösterilecek alanlara öğrenci veya uzmanın gerçek adını, e-posta adresini, okul, sınıf veya iletişim bilgilerini ve özel ayrıntıları kesinlikle yazmayın. Alanlar bilerek boş başlar; özgün soru veya yanıt otomatik kopyalanmaz.',
+            testid: 'qna-pub-anonymize-warning'
+        } only %}
 
-        <div class="admin-qna-moderation-detail-grid">
-            <div class="admin-qna-moderation-detail-main">
-                <section class="admin-section" aria-labelledby="qna-pub-new-form-heading">
-                    <h2 id="qna-pub-new-form-heading">Editoryal vitrin metni</h2>
+        <div class="aui-split aui-qna-mod-detail__grid">
+            <div class="aui-split__main">
+                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Editoryal vitrin metni', heading_id: 'qna-pub-new-form-heading' } %}
+                    {% block content %}
+                        <form method="get" action="{{ path('app_admin_qna_publications_new') }}" class="aui-qna-source-picker aui-stack">
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-pub-source-preview-select">Önce kaynak bağlamını inceleyin (isteğe bağlı)</label>
+                                <div class="aui-qna-source-picker__row">
+                                    <select class="aui-control" id="qna-pub-source-preview-select" name="soru">
+                                        <option value="">Kaynak soru seçin</option>
+                                        {% for source in eligible_sources %}
+                                            <option value="{{ source.questionId }}" {% if selected_source_id == source.questionId %}selected{% endif %}>
+                                                {{ source.subjectName }} · {{ source.gradeValue }}. sınıf — {{ source.questionExcerpt }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit" class="aui-btn aui-btn--secondary">Kaynağı yükle</button>
+                                </div>
+                            </div>
+                        </form>
 
-                    <form method="get" action="{{ path('app_admin_qna_publications_new') }}" class="admin-qna-source-picker">
-                        <div class="admin-qna-moderation-form__field">
-                            <label for="qna-pub-source-preview-select">Önce kaynak bağlamını inceleyin (isteğe bağlı)</label>
-                            <div class="admin-qna-source-picker__row">
-                                <select id="qna-pub-source-preview-select" name="soru">
-                                    <option value="">Kaynak soru seçin</option>
+                        <form method="post" action="{{ path('app_admin_qna_publications_create') }}" class="aui-qna-moderation-form aui-stack" novalidate>
+                            <input type="hidden" name="_token" value="{{ csrf_token(csrf_create_id) }}">
+
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-pub-question-id">Kaynak platform sorusu</label>
+                                <select class="aui-control" id="qna-pub-question-id" name="question_id"{% if error_message is not null and selected_source_id == '' %} aria-invalid="true"{% endif %}>
+                                    <option value="">Yanıtlanmış ve görünür kaynak seçin</option>
                                     {% for source in eligible_sources %}
                                         <option value="{{ source.questionId }}" {% if selected_source_id == source.questionId %}selected{% endif %}>
-                                            {{ source.subjectName }} · {{ source.gradeValue }}. sınıf — {{ source.questionExcerpt }}
+                                            {{ source.subjectName }} · {{ source.contextLabel }} ({{ source.answeredAtLocal }})
                                         </option>
                                     {% endfor %}
                                 </select>
-                                <button type="submit" class="btn btn--ghost">Kaynağı yükle</button>
+                                <p class="aui-help">Yalnız görünür ve yanıtlanmış platform soruları seçilebilir. Her kaynak soru için en fazla bir vitrin kaydı açılabilir.</p>
                             </div>
-                        </div>
-                    </form>
 
-                    <form method="post" action="{{ path('app_admin_qna_publications_create') }}" class="admin-qna-moderation-form" novalidate>
-                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_create_id) }}">
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-pub-title">Vitrin başlığı</label>
+                                <input
+                                    class="aui-control"
+                                    id="qna-pub-title"
+                                    name="public_title"
+                                    type="text"
+                                    maxlength="{{ title_max }}"
+                                    value="{{ title_input }}"
+                                    aria-describedby="qna-pub-title-help"
+                                    {% if error_message is not null %}aria-invalid="true"{% endif %}
+                                >
+                                <p id="qna-pub-title-help" class="aui-help">Zorunlu ({{ title_min }}–{{ title_max }} karakter). Kalıcı URL slug’ı ilk kayıttan sonra başlık düzenlense bile korunur.</p>
+                            </div>
 
-                        <div class="admin-qna-moderation-form__field">
-                            <label for="qna-pub-question-id">Kaynak platform sorusu</label>
-                            <select id="qna-pub-question-id" name="question_id" {% if error_message is not null and selected_source_id == '' %}aria-invalid="true"{% endif %}>
-                                <option value="">Yanıtlanmış ve görünür kaynak seçin</option>
-                                {% for source in eligible_sources %}
-                                    <option value="{{ source.questionId }}" {% if selected_source_id == source.questionId %}selected{% endif %}>
-                                        {{ source.subjectName }} · {{ source.contextLabel }} ({{ source.answeredAtLocal }})
-                                    </option>
-                                {% endfor %}
-                            </select>
-                            <p class="muted">Yalnız platform kapsamındaki görünür ve yanıtlanmış sorular seçilebilir. Her kaynak soru için en fazla bir vitrin kaydı açılabilir.</p>
-                        </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-pub-question-text">Yayımlanacak soru (anonimleştirilmiş)</label>
+                                <textarea
+                                    class="aui-control"
+                                    id="qna-pub-question-text"
+                                    name="public_question_text"
+                                    rows="6"
+                                    maxlength="{{ question_max }}"
+                                    aria-describedby="qna-pub-question-help"
+                                    {% if error_message is not null %}aria-invalid="true"{% endif %}
+                                >{{ question_input }}</textarea>
+                                <p id="qna-pub-question-help" class="aui-help">Zorunlu ({{ question_min }}–{{ question_max }} karakter). Öğrencinin özgün sorusu otomatik kopyalanmaz; kişisel bilgi içermeyen ziyaretçi sorusunu yazın.</p>
+                            </div>
 
-                        <div class="admin-qna-moderation-form__field">
-                            <label for="qna-pub-title">Vitrin başlığı</label>
-                            <input
-                                id="qna-pub-title"
-                                name="public_title"
-                                type="text"
-                                maxlength="{{ title_max }}"
-                                value="{{ title_input }}"
-                                aria-describedby="qna-pub-title-help"
-                                {% if error_message is not null %}aria-invalid="true"{% endif %}
-                            >
-                            <p id="qna-pub-title-help" class="muted">Zorunlu ({{ title_min }}–{{ title_max }} karakter). Kalıcı URL slug’ı ilk kayıttan sonra başlık düzenlense bile korunur.</p>
-                        </div>
+                            <div class="aui-field">
+                                <label class="aui-label" for="qna-pub-answer-text">Yayımlanacak yanıt (anonimleştirilmiş)</label>
+                                <textarea
+                                    class="aui-control"
+                                    id="qna-pub-answer-text"
+                                    name="public_answer_text"
+                                    rows="8"
+                                    maxlength="{{ answer_max }}"
+                                    aria-describedby="qna-pub-answer-help"
+                                    {% if error_message is not null %}aria-invalid="true"{% endif %}
+                                >{{ answer_input }}</textarea>
+                                <p id="qna-pub-answer-help" class="aui-help">Zorunlu ({{ answer_min }}–{{ answer_max }} karakter). Uzmanın özgün yanıtı otomatik kopyalanmaz; herkesin yararlanabileceği açık anlatımı yazın.</p>
+                            </div>
 
-                        <div class="admin-qna-moderation-form__field">
-                            <label for="qna-pub-question-text">Yayımlanacak soru (anonimleştirilmiş)</label>
-                            <textarea
-                                id="qna-pub-question-text"
-                                name="public_question_text"
-                                rows="6"
-                                maxlength="{{ question_max }}"
-                                aria-describedby="qna-pub-question-help"
-                                {% if error_message is not null %}aria-invalid="true"{% endif %}
-                            >{{ question_input }}</textarea>
-                            <p id="qna-pub-question-help" class="muted">Zorunlu ({{ question_min }}–{{ question_max }} karakter). Öğrencinin özgün sorusu otomatik kopyalanmaz; kişisel bilgi içermeyen ziyaretçi sorusunu yazın.</p>
-                        </div>
-
-                        <div class="admin-qna-moderation-form__field">
-                            <label for="qna-pub-answer-text">Yayımlanacak yanıt (anonimleştirilmiş)</label>
-                            <textarea
-                                id="qna-pub-answer-text"
-                                name="public_answer_text"
-                                rows="8"
-                                maxlength="{{ answer_max }}"
-                                aria-describedby="qna-pub-answer-help"
-                                {% if error_message is not null %}aria-invalid="true"{% endif %}
-                            >{{ answer_input }}</textarea>
-                            <p id="qna-pub-answer-help" class="muted">Zorunlu ({{ answer_min }}–{{ answer_max }} karakter). Uzmanın özgün yanıtı otomatik kopyalanmaz; herkesin yararlanabileceği açık anlatımı yazın.</p>
-                        </div>
-
-                        <div class="admin-qna-moderation-form__actions">
-                            <button type="submit" class="btn btn--primary">Taslak olarak kaydet</button>
-                        </div>
-                    </form>
-                </section>
+                            <div class="aui-form-actions aui-form-actions--inline">
+                                <button type="submit" class="aui-btn aui-btn--primary">Taslak olarak kaydet</button>
+                            </div>
+                        </form>
+                    {% endblock %}
+                {% endembed %}
             </div>
 
-            <aside class="admin-qna-moderation-detail-side">
-                <section class="admin-section" aria-labelledby="qna-pub-ref-heading">
-                    <h2 id="qna-pub-ref-heading">Kaynak soru bağlamı (salt okunur)</h2>
-                    {% if source_context is null %}
-                        <p class="muted" role="status">Kaynak metni incelemek için yukarıdan bir soru seçin. Bu referans alanı ziyaretçiye gösterilmez ve forma otomatik aktarılmaz.</p>
-                    {% else %}
-                        <dl class="admin-qna-moderation-dl">
-                            <div>
-                                <dt>Durum</dt>
-                                <dd>{{ source_context.visibilityLabel }} · {{ source_context.answerStatusLabel }} · {{ source_context.scopeLabel }}</dd>
-                            </div>
-                            <div>
-                                <dt>Konu bağlamı</dt>
-                                <dd>{{ source_context.gradeValue }}. sınıf · {{ source_context.canonicalSubjectName }} · {{ source_context.unitName }} · {{ source_context.topicName }}</dd>
-                            </div>
-                        </dl>
-                        <h3>Özgün soru (özel referans)</h3>
-                        <div class="admin-qna-moderation-readonly admin-qna-wrap" data-testid="source-ref-question">{{ source_context.questionText|nl2br }}</div>
-                        <h3>Özgün uzman yanıtı (özel referans)</h3>
-                        {% if source_context.answerText is not null %}
-                            <div class="admin-qna-moderation-readonly admin-qna-wrap" data-testid="source-ref-answer">{{ source_context.answerText|nl2br }}</div>
+            <aside class="aui-split__side">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kaynak soru bağlamı (yalnız referans)', heading_id: 'qna-pub-ref-heading' } %}
+                    {% block content %}
+                        {% if source_context is null %}
+                            <p class="aui-text-muted" role="status">Kaynak metni incelemek için yukarıdan bir soru seçin. Bu referans alanı ziyaretçiye gösterilmez ve forma otomatik aktarılmaz.</p>
                         {% else %}
-                            <p class="muted">Henüz yanıt yok.</p>
+                            <dl class="aui-kv aui-qna-mod-dl">
+                                <div class="aui-kv__item">
+                                    <dt>Durum</dt>
+                                    <dd>{{ source_context.visibilityLabel }} · {{ source_context.answerStatusLabel }} · {{ source_context.scopeLabel }}</dd>
+                                </div>
+                                <div class="aui-kv__item">
+                                    <dt>Konu bağlamı</dt>
+                                    <dd>{{ source_context.gradeValue }}. sınıf · {{ source_context.canonicalSubjectName }} · {{ source_context.unitName }} · {{ source_context.topicName }}</dd>
+                                </div>
+                            </dl>
+                            <h3 class="aui-qna-mod-reason__title">Özgün soru (özel referans)</h3>
+                            <div class="aui-readonly aui-qna-wrap" data-testid="source-ref-question">{{ source_context.questionText|nl2br }}</div>
+                            <h3 class="aui-qna-mod-reason__title">Özgün uzman yanıtı (özel referans)</h3>
+                            {% if source_context.answerText is not null %}
+                                <div class="aui-readonly aui-qna-wrap" data-testid="source-ref-answer">{{ source_context.answerText|nl2br }}</div>
+                            {% else %}
+                                <p class="aui-text-muted">Henüz yanıt yok.</p>
+                            {% endif %}
                         {% endif %}
-                    {% endif %}
-                </section>
+                    {% endblock %}
+                {% endembed %}
             </aside>
         </div>
     </div>
