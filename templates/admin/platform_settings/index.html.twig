@@ -242,16 +242,14 @@
                             {% if card.reentry %}
                                 <p class="aui-help" data-testid="platform-storage-reentry-{{ code }}">Yeniden girilmesi gerekiyor</p>
                             {% endif %}
-                            <form method="post" action="{{ path('app_admin_storage_credential_save') }}" class="aui-form" autocomplete="off">
-                                <input type="hidden" name="_token" value="{{ csrf_token(csrf_credential_save_id) }}">
-                                <input type="hidden" name="provider" value="{{ code }}">
+                            <div class="aui-form">
                                 {% if code == 'bunny' %}
                                     {% include 'admin/_ui/field.html.twig' with {
                                         id: 'bunny-zone',
                                         name: 'zone',
                                         label: 'Depolama alanı adı',
                                         value: card.zone,
-                                        attrs: { 'data-testid': 'platform-storage-bunny-zone', autocomplete: 'off' }
+                                        attrs: { form: 'storage-credential-save-bunny', 'data-testid': 'platform-storage-bunny-zone', autocomplete: 'off' }
                                     } only %}
                                     {% if card.secrets.access_key is defined %}
                                         <p class="aui-help" data-testid="platform-storage-bunny-access-saved">{{ card.secrets.access_key.label }}</p>
@@ -263,7 +261,7 @@
                                         label: 'Şifre',
                                         value: '',
                                         help: 'Kayıtlı şifre gösterilmez. Boş bırakırsan eski değer korunur.',
-                                        attrs: { 'data-testid': 'platform-storage-bunny-access', autocomplete: 'new-password' }
+                                        attrs: { form: 'storage-credential-save-bunny', 'data-testid': 'platform-storage-bunny-access', autocomplete: 'new-password' }
                                     } only %}
                                 {% else %}
                                     {% include 'admin/_ui/field.html.twig' with {
@@ -271,7 +269,7 @@
                                         name: 'account_id',
                                         label: 'Hesap kimliği',
                                         value: card.account_id,
-                                        attrs: { 'data-testid': 'platform-storage-r2-account', autocomplete: 'off' }
+                                        attrs: { form: 'storage-credential-save-r2', 'data-testid': 'platform-storage-r2-account', autocomplete: 'off' }
                                     } only %}
                                     {% if card.secrets.access_key_id is defined %}
                                         <p class="aui-help" data-testid="platform-storage-r2-access-saved">{{ card.secrets.access_key_id.label }}</p>
@@ -283,7 +281,7 @@
                                         label: 'Erişim anahtarı kimliği',
                                         value: '',
                                         help: 'Kayıtlı değer gösterilmez. Boş bırakırsan eski değer korunur.',
-                                        attrs: { 'data-testid': 'platform-storage-r2-access', autocomplete: 'new-password' }
+                                        attrs: { form: 'storage-credential-save-r2', 'data-testid': 'platform-storage-r2-access', autocomplete: 'new-password' }
                                     } only %}
                                     {% if card.secrets.secret_access_key is defined %}
                                         <p class="aui-help" data-testid="platform-storage-r2-secret-saved">{{ card.secrets.secret_access_key.label }}</p>
@@ -295,14 +293,14 @@
                                         label: 'Gizli erişim anahtarı',
                                         value: '',
                                         help: 'Kayıtlı değer gösterilmez. Boş bırakırsan eski değer korunur.',
-                                        attrs: { 'data-testid': 'platform-storage-r2-secret', autocomplete: 'new-password' }
+                                        attrs: { form: 'storage-credential-save-r2', 'data-testid': 'platform-storage-r2-secret', autocomplete: 'new-password' }
                                     } only %}
                                     {% include 'admin/_ui/field.html.twig' with {
                                         id: 'r2-bucket',
                                         name: 'bucket',
                                         label: 'Kova adı',
                                         value: card.bucket,
-                                        attrs: { 'data-testid': 'platform-storage-r2-bucket', autocomplete: 'off' }
+                                        attrs: { form: 'storage-credential-save-r2', 'data-testid': 'platform-storage-r2-bucket', autocomplete: 'off' }
                                     } only %}
                                 {% endif %}
                                 {% include 'admin/_ui/field.html.twig' with {
@@ -311,21 +309,19 @@
                                     name: 'current_password',
                                     label: 'Mevcut parolan',
                                     value: '',
-                                    attrs: { 'data-testid': 'platform-storage-' ~ code ~ '-password', autocomplete: 'current-password' }
+                                    attrs: { form: 'storage-credential-save-' ~ code, 'data-testid': 'platform-storage-' ~ code ~ '-password', autocomplete: 'current-password' }
                                 } only %}
-                                <button type="submit" class="aui-btn aui-btn--primary" data-testid="platform-storage-{{ code }}-save">Bağlantı bilgilerini kaydet</button>
-                            </form>
+                                <button type="submit" form="storage-credential-save-{{ code }}" class="aui-btn aui-btn--primary" data-testid="platform-storage-{{ code }}-save">Bağlantı bilgilerini kaydet</button>
+                            </div>
                             {% if card.saved %}
-                                <form method="post" action="{{ path('app_admin_storage_credential_remove') }}" class="aui-form">
-                                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_credential_remove_id) }}">
-                                    <input type="hidden" name="provider" value="{{ code }}">
+                                <div class="aui-form">
                                     {% include 'admin/_ui/choice_card.html.twig' with {
                                         kind: 'checkbox',
                                         name: 'confirm_remove',
                                         value: '1',
                                         checked: false,
                                         title: 'Kayıtlı bağlantı bilgilerini kaldırmayı onaylıyorum',
-                                        attrs: { 'data-testid': 'platform-storage-' ~ code ~ '-confirm-remove' }
+                                        attrs: { form: 'storage-credential-remove-' ~ code, 'data-testid': 'platform-storage-' ~ code ~ '-confirm-remove' }
                                     } only %}
                                     {% include 'admin/_ui/field.html.twig' with {
                                         kind: 'password',
@@ -333,10 +329,10 @@
                                         name: 'current_password',
                                         label: 'Mevcut parolan',
                                         value: '',
-                                        attrs: { 'data-testid': 'platform-storage-' ~ code ~ '-remove-password', autocomplete: 'current-password' }
+                                        attrs: { form: 'storage-credential-remove-' ~ code, 'data-testid': 'platform-storage-' ~ code ~ '-remove-password', autocomplete: 'current-password' }
                                     } only %}
-                                    <button type="submit" class="aui-btn aui-btn--danger" data-testid="platform-storage-{{ code }}-remove">Bağlantı bilgilerini kaldır</button>
-                                </form>
+                                    <button type="submit" form="storage-credential-remove-{{ code }}" class="aui-btn aui-btn--danger" data-testid="platform-storage-{{ code }}-remove">Bağlantı bilgilerini kaldır</button>
+                                </div>
                             {% endif %}
                         {% endblock %}
                     {% endembed %}
@@ -380,6 +376,17 @@
             <form id="platform-storage-test-{{ provider.code }}" method="post" action="{{ path('app_admin_storage_connection_test') }}" hidden>
                 <input type="hidden" name="_token" value="{{ csrf_token(csrf_test_id) }}">
                 <input type="hidden" name="provider" value="{{ provider.code }}">
+            </form>
+        {% endfor %}
+
+        {% for code in ['bunny', 'r2'] %}
+            <form id="storage-credential-save-{{ code }}" method="post" action="{{ path('app_admin_storage_credential_save') }}" hidden>
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_credential_save_id) }}">
+                <input type="hidden" name="provider" value="{{ code }}">
+            </form>
+            <form id="storage-credential-remove-{{ code }}" method="post" action="{{ path('app_admin_storage_credential_remove') }}" hidden>
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_credential_remove_id) }}">
+                <input type="hidden" name="provider" value="{{ code }}">
             </form>
         {% endfor %}
 

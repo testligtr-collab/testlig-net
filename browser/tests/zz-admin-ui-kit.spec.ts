@@ -88,6 +88,7 @@ test('admin UI kit: paket listesi, paket ayrıntısı ve platform ayarları temi
       await expect(page.getByRole('heading', { level: 1, name: 'Platform ayarları' })).toBeVisible();
       await expect(page.locator(`#aui-tab-${tab}`)).toHaveAttribute('aria-current', 'page');
       await expect(page.locator('.aui-tabs a[aria-current="page"]')).toHaveCount(1);
+      await expect(page.locator('form.aui-split__main form')).toHaveCount(0);
       if (tab === 'depolama') {
         await expect(page.getByRole('heading', { name: 'Yeni dosyalar nereye kaydedilsin?' })).toBeVisible();
         await expect(page.getByRole('heading', { name: 'Kayıtlı dosyalar' })).toBeVisible();

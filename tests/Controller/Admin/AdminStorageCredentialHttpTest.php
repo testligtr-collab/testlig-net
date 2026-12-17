@@ -307,7 +307,7 @@ final class AdminStorageCredentialHttpTest extends WebTestCase
     private function saveToken(KernelBrowser $client): string
     {
         $crawler = $client->request('GET', '/yonetim/bolum/ayarlar?sekme=depolama');
-        $token = $crawler->filter('[data-testid="platform-storage-credentials-bunny"] input[name="_token"]')->attr('value');
+        $token = $crawler->filter('#storage-credential-save-bunny input[name="_token"]')->attr('value');
         self::assertIsString($token);
 
         return $token;
@@ -316,10 +316,7 @@ final class AdminStorageCredentialHttpTest extends WebTestCase
     private function removeToken(KernelBrowser $client): string
     {
         $crawler = $client->request('GET', '/yonetim/bolum/ayarlar?sekme=depolama');
-        $token = $crawler->filter('[data-testid="platform-storage-bunny-remove"]')->ancestors()->filter('input[name="_token"]')->attr('value');
-        if (!\is_string($token) || '' === $token) {
-            $token = $crawler->filter('form[action="/yonetim/bolum/ayarlar/depolama/bilgi/kaldir"] input[name="_token"]')->attr('value');
-        }
+        $token = $crawler->filter('#storage-credential-remove-bunny input[name="_token"]')->attr('value');
         self::assertIsString($token);
 
         return $token;

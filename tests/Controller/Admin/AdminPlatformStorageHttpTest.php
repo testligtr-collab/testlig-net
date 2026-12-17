@@ -43,6 +43,9 @@ final class AdminPlatformStorageHttpTest extends WebTestCase
         self::assertSelectorExists('[data-testid="platform-storage-files"]');
         self::assertSelectorExists('input[name="access_key"][value=""]');
         self::assertSelectorExists('input[name="secret_access_key"][value=""]');
+        self::assertSame(0, $crawler->filter('form.aui-split__main form')->count());
+        self::assertSelectorExists('#bunny-access-key[form="storage-credential-save-bunny"][value=""]');
+        self::assertSelectorExists('[data-testid="platform-storage-bunny-save"][form="storage-credential-save-bunny"]');
         self::assertSelectorExists('[data-testid="platform-storage-bunny-save"]');
         self::assertSelectorTextContains('#storage-keys-heading', 'Anahtarlar neden burada yok?');
         self::assertSelectorTextContains('.aui-split__side', 'Şifre kaydedildikten sonra bir daha gösterilmez.');
