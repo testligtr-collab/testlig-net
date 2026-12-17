@@ -230,6 +230,114 @@
                     {% endblock %}
                 {% endembed %}
 
+                {% for code, title in { bunny: 'Bunny.net bağlantı bilgileri', r2: 'Cloudflare R2 bağlantı bilgileri' } %}
+                    {% set card = storage.credentials[code] %}
+                    {% embed 'admin/_ui/form_section.html.twig' with {
+                        title: title,
+                        heading_id: 'storage-credentials-' ~ code,
+                        description: 'Bağlantı bilgileri',
+                        testid: 'platform-storage-credentials-' ~ code
+                    } %}
+                        {% block content %}
+                            {% if card.reentry %}
+                                <p class="aui-help" data-testid="platform-storage-reentry-{{ code }}">Yeniden girilmesi gerekiyor</p>
+                            {% endif %}
+                            <div class="aui-form">
+                                {% if code == 'bunny' %}
+                                    {% include 'admin/_ui/field.html.twig' with {
+                                        id: 'bunny-zone',
+                                        name: 'zone',
+                                        label: 'Depolama alanı adı',
+                                        value: card.zone,
+                                        attrs: { form: 'storage-credential-save-bunny', 'data-testid': 'platform-storage-bunny-zone', autocomplete: 'off' }
+                                    } only %}
+                                    {% if card.secrets.access_key is defined %}
+                                        <p class="aui-help" data-testid="platform-storage-bunny-access-saved">{{ card.secrets.access_key.label }}</p>
+                                    {% endif %}
+                                    {% include 'admin/_ui/field.html.twig' with {
+                                        kind: 'password',
+                                        id: 'bunny-access-key',
+                                        name: 'access_key',
+                                        label: 'Şifre',
+                                        value: '',
+                                        help: 'Kayıtlı şifre gösterilmez. Boş bırakırsan eski değer korunur.',
+                                        attrs: { form: 'storage-credential-save-bunny', 'data-testid': 'platform-storage-bunny-access', autocomplete: 'new-password' }
+                                    } only %}
+                                {% else %}
+                                    {% include 'admin/_ui/field.html.twig' with {
+                                        id: 'r2-account-id',
+                                        name: 'account_id',
+                                        label: 'Hesap kimliği',
+                                        value: card.account_id,
+                                        attrs: { form: 'storage-credential-save-r2', 'data-testid': 'platform-storage-r2-account', autocomplete: 'off' }
+                                    } only %}
+                                    {% if card.secrets.access_key_id is defined %}
+                                        <p class="aui-help" data-testid="platform-storage-r2-access-saved">{{ card.secrets.access_key_id.label }}</p>
+                                    {% endif %}
+                                    {% include 'admin/_ui/field.html.twig' with {
+                                        kind: 'password',
+                                        id: 'r2-access-key-id',
+                                        name: 'access_key_id',
+                                        label: 'Erişim anahtarı kimliği',
+                                        value: '',
+                                        help: 'Kayıtlı değer gösterilmez. Boş bırakırsan eski değer korunur.',
+                                        attrs: { form: 'storage-credential-save-r2', 'data-testid': 'platform-storage-r2-access', autocomplete: 'new-password' }
+                                    } only %}
+                                    {% if card.secrets.secret_access_key is defined %}
+                                        <p class="aui-help" data-testid="platform-storage-r2-secret-saved">{{ card.secrets.secret_access_key.label }}</p>
+                                    {% endif %}
+                                    {% include 'admin/_ui/field.html.twig' with {
+                                        kind: 'password',
+                                        id: 'r2-secret-access-key',
+                                        name: 'secret_access_key',
+                                        label: 'Gizli erişim anahtarı',
+                                        value: '',
+                                        help: 'Kayıtlı değer gösterilmez. Boş bırakırsan eski değer korunur.',
+                                        attrs: { form: 'storage-credential-save-r2', 'data-testid': 'platform-storage-r2-secret', autocomplete: 'new-password' }
+                                    } only %}
+                                    {% include 'admin/_ui/field.html.twig' with {
+                                        id: 'r2-bucket',
+                                        name: 'bucket',
+                                        label: 'Kova adı',
+                                        value: card.bucket,
+                                        attrs: { form: 'storage-credential-save-r2', 'data-testid': 'platform-storage-r2-bucket', autocomplete: 'off' }
+                                    } only %}
+                                {% endif %}
+                                {% include 'admin/_ui/field.html.twig' with {
+                                    kind: 'password',
+                                    id: code ~ '-current-password',
+                                    name: 'current_password',
+                                    label: 'Mevcut parolan',
+                                    value: '',
+                                    attrs: { form: 'storage-credential-save-' ~ code, 'data-testid': 'platform-storage-' ~ code ~ '-password', autocomplete: 'current-password' }
+                                } only %}
+                                <button type="submit" form="storage-credential-save-{{ code }}" class="aui-btn aui-btn--primary" data-testid="platform-storage-{{ code }}-save">Bağlantı bilgilerini kaydet</button>
+                            </div>
+                            {% if card.saved %}
+                                <div class="aui-form">
+                                    {% include 'admin/_ui/choice_card.html.twig' with {
+                                        kind: 'checkbox',
+                                        name: 'confirm_remove',
+                                        value: '1',
+                                        checked: false,
+                                        title: 'Kayıtlı bağlantı bilgilerini kaldırmayı onaylıyorum',
+                                        attrs: { form: 'storage-credential-remove-' ~ code, 'data-testid': 'platform-storage-' ~ code ~ '-confirm-remove' }
+                                    } only %}
+                                    {% include 'admin/_ui/field.html.twig' with {
+                                        kind: 'password',
+                                        id: code ~ '-remove-password',
+                                        name: 'current_password',
+                                        label: 'Mevcut parolan',
+                                        value: '',
+                                        attrs: { form: 'storage-credential-remove-' ~ code, 'data-testid': 'platform-storage-' ~ code ~ '-remove-password', autocomplete: 'current-password' }
+                                    } only %}
+                                    <button type="submit" form="storage-credential-remove-{{ code }}" class="aui-btn aui-btn--danger" data-testid="platform-storage-{{ code }}-remove">Bağlantı bilgilerini kaldır</button>
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endembed %}
+                {% endfor %}
+
                 {% embed 'admin/_ui/table_card.html.twig' with {
                     title: 'Kayıtlı dosyalar',
                     heading_id: 'storage-files-heading',
@@ -268,6 +376,17 @@
             <form id="platform-storage-test-{{ provider.code }}" method="post" action="{{ path('app_admin_storage_connection_test') }}" hidden>
                 <input type="hidden" name="_token" value="{{ csrf_token(csrf_test_id) }}">
                 <input type="hidden" name="provider" value="{{ provider.code }}">
+            </form>
+        {% endfor %}
+
+        {% for code in ['bunny', 'r2'] %}
+            <form id="storage-credential-save-{{ code }}" method="post" action="{{ path('app_admin_storage_credential_save') }}" hidden>
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_credential_save_id) }}">
+                <input type="hidden" name="provider" value="{{ code }}">
+            </form>
+            <form id="storage-credential-remove-{{ code }}" method="post" action="{{ path('app_admin_storage_credential_remove') }}" hidden>
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_credential_remove_id) }}">
+                <input type="hidden" name="provider" value="{{ code }}">
             </form>
         {% endfor %}
 
@@ -331,15 +450,15 @@
             {% if active_tab == 'depolama' %}
                 {% embed 'admin/_ui/side_card.html.twig' with { title: 'Anahtarlar neden burada yok?', heading_id: 'storage-keys-heading' } %}
                     {% block content %}
-                        <p class="aui-help">Bunny ve R2 anahtarları güvenlik için panelde gösterilmez ve buradan girilmez. Sunucudaki ayar dosyasında durur. Bu ekran yalnızca bağlantının kurulu olup olmadığını gösterir ve test eder.</p>
+                        <p class="aui-help">Şifre kaydedildikten sonra bir daha gösterilmez. Değiştirmek için yenisini yaz; kaydetmeden önce bağlantı test edilir ve parolanı sorarız.</p>
                     {% endblock %}
                 {% endembed %}
                 {% embed 'admin/_ui/side_card.html.twig' with { title: 'Bunny’yi açmak için', heading_id: 'storage-bunny-heading' } %}
                     {% block content %}
                         <ol class="aui-help">
                             <li>Bunny hesabında bir depolama alanı aç.</li>
-                            <li>Alan adını ve erişim bilgisini sunucu ayar dosyasına ekle.</li>
-                            <li>Bu sayfada “Bağlantıyı test et”e bas.</li>
+                            <li>Alan adını ve şifreyi bu sayfadaki bağlantı bilgilerine yaz.</li>
+                            <li>Kaydetmeden önce bağlantı test edilir ve parolan sorulur.</li>
                             <li>Test geçince Bunny’yi seçip kaydet.</li>
                         </ol>
                     {% endblock %}

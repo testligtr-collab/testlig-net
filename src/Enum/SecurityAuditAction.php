@@ -257,6 +257,7 @@ enum SecurityAuditAction: string
     case ContactSupportUpdated = 'contact_support_updated';
     case PlatformSettingsUpdated = 'platform_settings_updated';
     case StorageConnectionTested = 'storage_connection_tested';
+    case StorageCredentialsChanged = 'storage_credentials_changed';
     case SitePageCreated = 'site_page_created';
     case SitePageUpdated = 'site_page_updated';
     case SitePagePublished = 'site_page_published';

@@ -39,11 +39,11 @@ final class PlatformSettingsException extends \RuntimeException
         return new self(self::REASON_INVALID, $message);
     }
 
-    public static function rateLimited(): self
+    public static function rateLimited(?string $message = null): self
     {
         return new self(
             self::REASON_RATE_LIMITED,
-            'Bağlantı testi dakikada en fazla 3 kez yapılabilir. Biraz sonra tekrar deneyin.',
+            $message ?? 'Bağlantı testi dakikada en fazla 3 kez yapılabilir. Biraz sonra tekrar deneyin.',
         );
     }
 

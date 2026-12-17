@@ -105,6 +105,34 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->findOneById($id);
     }
 
+    /**
+     * @return list<User>
+     */
+    public function findActiveVerifiedSuperAdmins(): array
+    {
+        $roleJson = json_encode(UserRole::SuperAdmin->value, \JSON_THROW_ON_ERROR);
+        $ids = $this->getEntityManager()->getConnection()->fetchFirstColumn(
+            'SELECT id FROM users
+              WHERE status = :status
+                AND email_verified_at IS NOT NULL
+                AND JSON_CONTAINS(global_roles, :role, \'$\') = 1
+              ORDER BY created_at ASC',
+            [
+                'status' => UserStatus::Active->value,
+                'role' => $roleJson,
+            ],
+        );
+        $users = [];
+        foreach ($ids as $idBinary) {
+            $user = $this->findOneById(Uuid::fromBinary((string) $idBinary));
+            if ($user instanceof User) {
+                $users[] = $user;
+            }
+        }
+
+        return $users;
+    }
+
     public function save(User $user, bool $flush = true): void
     {
         $this->getEntityManager()->persist($user);

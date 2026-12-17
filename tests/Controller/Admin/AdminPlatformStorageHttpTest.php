@@ -41,11 +41,17 @@ final class AdminPlatformStorageHttpTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="platform-storage-card"]', 'Kurulu');
         self::assertSelectorTextContains('[data-testid="platform-storage-card"]', 'Eksik');
         self::assertSelectorExists('[data-testid="platform-storage-files"]');
-        self::assertSelectorNotExists('input[type="password"]');
-        self::assertSelectorNotExists('input[name*="access"]');
-        self::assertSelectorNotExists('input[name*="secret"]');
-        self::assertSelectorNotExists('input[name*="password"]');
-        $this->assertSecretsAbsent((string) $client->getResponse()->getContent());
+        self::assertSelectorExists('input[name="access_key"][value=""]');
+        self::assertSelectorExists('input[name="secret_access_key"][value=""]');
+        self::assertSame(0, $crawler->filter('form.aui-split__main form')->count());
+        self::assertSelectorExists('#bunny-access-key[form="storage-credential-save-bunny"][value=""]');
+        self::assertSelectorExists('[data-testid="platform-storage-bunny-save"][form="storage-credential-save-bunny"]');
+        self::assertSelectorExists('[data-testid="platform-storage-bunny-save"]');
+        self::assertSelectorTextContains('#storage-keys-heading', 'Anahtarlar neden burada yok?');
+        self::assertSelectorTextContains('.aui-split__side', 'Şifre kaydedildikten sonra bir daha gösterilmez.');
+        $html = (string) $client->getResponse()->getContent();
+        $this->assertSecretsAbsent($html);
+        $this->assertSecretInputsEmpty($html);
 
         $token = $crawler->filter('form.aui-split__main input[name="_token"]')->attr('value');
         self::assertIsString($token);
@@ -124,6 +130,15 @@ final class AdminPlatformStorageHttpTest extends WebTestCase
         self::assertNotSame('', $token);
 
         return $token;
+    }
+
+    private function assertSecretInputsEmpty(string $html): void
+    {
+        self::assertGreaterThan(0, preg_match_all('/<input\b[^>]*(?:name="(?:access_key|access_key_id|secret_access_key|current_password)")[^>]*>/', $html, $matches));
+        self::assertNotSame([], $matches[0]);
+        foreach ($matches[0] as $tag) {
+            self::assertMatchesRegularExpression('/\bvalue=""/', $tag);
+        }
     }
 
     private function assertSecretsAbsent(string $html): void

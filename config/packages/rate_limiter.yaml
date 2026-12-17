@@ -46,6 +46,11 @@ framework:
             limit: 3
             interval: '1 minute'
 
+        admin_storage_credential_reauth:
+            policy: 'sliding_window'
+            limit: 5
+            interval: '15 minutes'
+
         admin_user_roles:
             policy: 'sliding_window'
             limit: 10
@@ -269,6 +274,10 @@ when@test:
                 policy: 'fixed_window'
                 limit: 3
                 interval: '1 minute'
+            admin_storage_credential_reauth:
+                policy: 'fixed_window'
+                limit: 5
+                interval: '15 minutes'
             admin_user_roles:
                 policy: 'fixed_window'
                 limit: 5

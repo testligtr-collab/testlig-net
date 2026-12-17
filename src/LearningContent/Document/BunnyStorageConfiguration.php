@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\LearningContent\Document;
 
 use App\Exception\LearningContentException;
+use App\Storage\StorageCredentialSource;
 
 /**
- * Bunny Storage settings from the environment. Values are not written to the database or logs.
+ * Bunny Storage settings. Panel values win when they decrypt; otherwise the environment is used.
+ * Values are never written to logs.
  */
 final class BunnyStorageConfiguration
 {
@@ -17,6 +19,7 @@ final class BunnyStorageConfiguration
         private readonly string $zone,
         private readonly string $accessKey,
         private readonly string $endpoint,
+        private readonly ?StorageCredentialSource $source = null,
     ) {
     }
 
@@ -29,24 +32,26 @@ final class BunnyStorageConfiguration
 
     public function isReady(): bool
     {
-        return self::ENDPOINT === $this->endpoint
-            && 1 === preg_match('/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/', $this->zone)
-            && '' !== $this->accessKey
-            && !preg_match('/\s/', $this->accessKey);
+        [$zone, $accessKey, $endpoint] = $this->values();
+
+        return self::ENDPOINT === $endpoint
+            && 1 === preg_match('/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/', $zone)
+            && '' !== $accessKey
+            && !preg_match('/\s/', $accessKey);
     }
 
     public function zone(): string
     {
         $this->assertReady();
 
-        return $this->zone;
+        return $this->values()[0];
     }
 
     public function accessKey(): string
     {
         $this->assertReady();
 
-        return $this->accessKey;
+        return $this->values()[1];
     }
 
     public function endpoint(): string
@@ -54,5 +59,22 @@ final class BunnyStorageConfiguration
         $this->assertReady();
 
         return self::ENDPOINT;
+    }
+
+    /**
+     * @return array{0: string, 1: string, 2: string}
+     */
+    private function values(): array
+    {
+        if (!$this->source instanceof StorageCredentialSource) {
+            return [$this->zone, $this->accessKey, $this->endpoint];
+        }
+
+        $resolved = $this->source->bunny();
+        if ($resolved['reentry']) {
+            return ['', '', self::ENDPOINT];
+        }
+
+        return [$resolved['zone'], $resolved['access_key'], $resolved['endpoint']];
     }
 }

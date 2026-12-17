@@ -18,6 +18,8 @@ use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\StorageConnectionTester;
 use App\Service\Admin\StorageInventoryQuery;
+use App\Storage\StorageCredentialManager;
+use App\Storage\StorageCredentialSource;
 use App\Time\UtcInstant;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -34,6 +36,8 @@ final class AdminPlatformSettingsController extends AdminBaseController
     private const CSRF_SAVE_ID = 'admin_platform_settings_save';
     private const CSRF_RESET_ID = 'admin_platform_settings_reset';
     private const CSRF_TEST_ID = 'admin_storage_connection_test';
+    private const CSRF_CREDENTIAL_SAVE_ID = 'admin_storage_credential_save';
+    private const CSRF_CREDENTIAL_REMOVE_ID = 'admin_storage_credential_remove';
     private const TABS = ['bakim', 'duyuru', 'ozellikler', 'depolama'];
     private const TAB_SESSION_KEY = 'admin_platform_settings_tab';
 
@@ -46,6 +50,8 @@ final class AdminPlatformSettingsController extends AdminBaseController
         private readonly StorageConnectionTester $storageTester,
         private readonly StorageConnectionProbeRepository $probes,
         private readonly StorageInventoryQuery $inventory,
+        private readonly StorageCredentialManager $credentials,
+        private readonly StorageCredentialSource $credentialSource,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -160,6 +166,63 @@ final class AdminPlatformSettingsController extends AdminBaseController
                 $ok ? 'success' : 'error',
                 $ok ? 'Bağlantı testi geçti.' : 'Bağlantı testi geçmedi. Ayar eksikse önce sunucu ayarını tamamlayın.',
             );
+        } catch (PlatformSettingsException $e) {
+            if (PlatformSettingsException::REASON_UNAUTHORIZED === $e->reason()) {
+                throw $this->createAccessDeniedException($e->getMessage());
+            }
+            if (PlatformSettingsException::REASON_RATE_LIMITED === $e->reason()) {
+                return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_TOO_MANY_REQUESTS, 'error', null, 'depolama');
+            }
+
+            return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY, 'error', null, 'depolama');
+        }
+
+        if ($request->hasSession()) {
+            $request->getSession()->set(self::TAB_SESSION_KEY, 'depolama');
+        }
+
+        return $this->redirectNoStore();
+    }
+
+    #[Route('/depolama/bilgi', name: 'app_admin_storage_credential_save', methods: ['POST'], priority: 20)]
+    public function saveStorageCredentials(Request $request): Response
+    {
+        return $this->handleCredentialPost($request, false);
+    }
+
+    #[Route('/depolama/bilgi/kaldir', name: 'app_admin_storage_credential_remove', methods: ['POST'], priority: 20)]
+    public function removeStorageCredentials(Request $request): Response
+    {
+        return $this->handleCredentialPost($request, true);
+    }
+
+    private function handleCredentialPost(Request $request, bool $remove): Response
+    {
+        $payload = $request->request->all();
+        $this->requireCsrfTokenPresent($payload);
+        $csrfId = $remove ? self::CSRF_CREDENTIAL_REMOVE_ID : self::CSRF_CREDENTIAL_SAVE_ID;
+        if (!$this->isCsrfTokenValid($csrfId, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
+        }
+
+        $provider = $request->request->getString('provider');
+        $password = $request->request->getString('current_password');
+        try {
+            if ($remove) {
+                $confirmed = \in_array($payload['confirm_remove'] ?? null, ['1', 'on', 'true', 1, true], true);
+                $this->credentials->remove($this->requireActorId(), $provider, $password, $confirmed);
+                $this->addFlash('success', 'Bağlantı bilgileri kaldırıldı.');
+            } else {
+                $this->credentials->save($this->requireActorId(), $provider, [
+                    'zone' => $request->request->getString('zone'),
+                    'access_key' => $request->request->getString('access_key'),
+                    'account_id' => $request->request->getString('account_id'),
+                    'access_key_id' => $request->request->getString('access_key_id'),
+                    'secret_access_key' => $request->request->getString('secret_access_key'),
+                    'bucket' => $request->request->getString('bucket'),
+                ], $password);
+                $this->addFlash('success', 'Bağlantı bilgileri kaydedildi.');
+            }
         } catch (PlatformSettingsException $e) {
             if (PlatformSettingsException::REASON_UNAUTHORIZED === $e->reason()) {
                 throw $this->createAccessDeniedException($e->getMessage());
@@ -300,6 +363,8 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'csrf_save_id' => self::CSRF_SAVE_ID,
             'csrf_reset_id' => self::CSRF_RESET_ID,
             'csrf_test_id' => self::CSRF_TEST_ID,
+            'csrf_credential_save_id' => self::CSRF_CREDENTIAL_SAVE_ID,
+            'csrf_credential_remove_id' => self::CSRF_CREDENTIAL_REMOVE_ID,
             'storage' => $this->storageView($snapshot),
             'updated_at_local' => null !== $snapshot->updatedAt
                 ? UtcInstant::formatForUser($snapshot->updatedAt, PlatformSettingsManager::DISPLAY_ZONE, 'd.m.Y H:i')
@@ -342,6 +407,46 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'active' => $active,
             'providers' => $providers,
             'files' => $this->inventory->rows(),
+            'credentials' => [
+                'bunny' => $this->credentialCard('bunny'),
+                'r2' => $this->credentialCard('r2'),
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function credentialCard(string $provider): array
+    {
+        $display = $this->credentialSource->display($provider);
+        $secrets = [];
+        foreach ($display['secrets'] as $field => $secret) {
+            $updated = null;
+            if (\is_string($secret['updated_at'] ?? null) && '' !== $secret['updated_at']) {
+                $updated = UtcInstant::formatForUser(
+                    new \DateTimeImmutable($secret['updated_at'], new \DateTimeZone('UTC')),
+                    PlatformSettingsManager::DISPLAY_ZONE,
+                    'd.m.Y H:i',
+                );
+            }
+            $last4 = \is_string($secret['last4'] ?? null) ? $secret['last4'] : '';
+            $secrets[$field] = [
+                'saved' => $secret['saved'],
+                'label' => '' !== $last4
+                    ? 'Kayıtlı · son 4: ••••'.$last4.($updated ? ' · '.$updated : '')
+                    : 'Kayıtlı',
+            ];
+        }
+
+        return [
+            'origin' => $display['origin'],
+            'reentry' => $display['reentry'],
+            'zone' => $display['zone'],
+            'account_id' => $display['account_id'],
+            'bucket' => $display['bucket'],
+            'secrets' => $secrets,
+            'saved' => 'panel' === $display['origin'],
         ];
     }
 }

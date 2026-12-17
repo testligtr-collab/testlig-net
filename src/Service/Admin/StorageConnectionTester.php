@@ -12,7 +12,9 @@ use App\Enum\SecurityAuditActorType;
 use App\Enum\SecurityAuditOutcome;
 use App\Exception\PlatformSettingsException;
 use App\LearningContent\Document\BunnyLearningDocumentStorage;
+use App\LearningContent\Document\BunnyStorageClient;
 use App\LearningContent\Document\BunnyStorageConfiguration;
+use App\LearningContent\Document\CloudflareR2ObjectClient;
 use App\LearningContent\Document\LearningDocumentByteStore;
 use App\LearningContent\Document\LearningDocumentStorage;
 use App\LearningContent\Document\R2Configuration;
@@ -27,10 +29,11 @@ use Psr\Clock\ClockInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Uid\Uuid;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
  * SuperAdmin connection probe: write, read back, then delete a temporary object.
- * Secrets stay in the environment and are never returned.
+ * Secrets are never returned.
  */
 final class StorageConnectionTester
 {
@@ -45,6 +48,9 @@ final class StorageConnectionTester
         private readonly StorageConnectionProbeRepository $probes,
         private readonly SecurityAuditRecorder $auditRecorder,
         private readonly ClockInterface $clock,
+        private readonly HttpClientInterface $httpClient,
+        #[Autowire('%kernel.project_dir%/var/learning-document-private')]
+        private readonly string $probeDirectory,
         #[Autowire(service: 'limiter.admin_storage_connection_test')]
         private readonly RateLimiterFactory $limiter,
     ) {
@@ -84,6 +90,22 @@ final class StorageConnectionTester
         return $ok;
     }
 
+    /**
+     * Write, read back, and delete using candidate values that are not saved yet.
+     *
+     * @param array<string, string> $fields
+     */
+    public function probeCandidate(string $provider, array $fields): bool
+    {
+        try {
+            $store = $this->candidateStore($provider, $fields);
+        } catch (\Throwable) {
+            return false;
+        }
+
+        return $this->probeStore($store);
+    }
+
     public function isConfigured(string $provider): bool
     {
         return match ($provider) {
@@ -100,7 +122,11 @@ final class StorageConnectionTester
             return false;
         }
 
-        $store = $this->store($provider);
+        return $this->probeStore($this->store($provider));
+    }
+
+    private function probeStore(LearningDocumentByteStore $store): bool
+    {
         $bytes = 'testlig-storage-probe-'.bin2hex(random_bytes(8));
         $sha = hash('sha256', $bytes);
         $key = null;
@@ -116,6 +142,37 @@ final class StorageConnectionTester
                 $store->deleteQuietly($key);
             }
         }
+    }
+
+    /**
+     * @param array<string, string> $fields
+     */
+    private function candidateStore(string $provider, array $fields): LearningDocumentByteStore
+    {
+        if ('bunny' === $provider) {
+            $configuration = new BunnyStorageConfiguration(
+                $fields['zone'] ?? '',
+                $fields['access_key'] ?? '',
+                BunnyStorageConfiguration::ENDPOINT,
+            );
+
+            return new BunnyLearningDocumentStorage(
+                new BunnyStorageClient($this->httpClient, $configuration),
+                $this->probeDirectory,
+            );
+        }
+
+        $configuration = new R2Configuration(
+            $fields['account_id'] ?? '',
+            $fields['access_key_id'] ?? '',
+            $fields['secret_access_key'] ?? '',
+            $fields['bucket'] ?? '',
+        );
+
+        return new R2LearningDocumentStorage(
+            new CloudflareR2ObjectClient($configuration),
+            $this->probeDirectory,
+        );
     }
 
     private function store(string $provider): LearningDocumentByteStore
