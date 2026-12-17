@@ -114,16 +114,17 @@ final class PlatformSettingsSnapshot
     }
 
     /**
-     * Missing, unknown or corrupt state means the module stays available (fail-open).
+     * Missing, unknown or corrupt state uses the flag default.
+     * Public modules stay available. Bot protection stays off.
      */
     public function isFeatureEnabled(FeatureFlag $flag): bool
     {
-        return $this->featureFlags[$flag->value] ?? true;
+        return $this->featureFlags[$flag->value] ?? $flag->defaultEnabled();
     }
 
     /**
      * Reads the stored JSON column (or a cached array): keeps only known flag keys with boolean values,
-     * anything corrupt degrades to an empty map, which means every flag is ON.
+     * anything corrupt degrades to an empty map, which means each flag uses its own default.
      *
      * @return array<string, bool>
      */

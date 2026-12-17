@@ -19,6 +19,7 @@ final class AdminSystemHealthView
         public readonly string $migrationStatus,
         public readonly string $utcNote,
         public readonly ?array $webhookQueueSummary,
+        public readonly string $turnstileStatus = 'Kapalı',
     ) {
     }
 }

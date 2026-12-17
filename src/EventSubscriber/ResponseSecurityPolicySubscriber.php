@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\EventSubscriber;
 
 use App\Security\ContentSecurityPolicy;
+use App\Turnstile\TurnstilePolicy;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -44,6 +45,7 @@ final class ResponseSecurityPolicySubscriber implements EventSubscriberInterface
     public function __construct(
         #[Autowire('%kernel.environment%')]
         private readonly string $environment,
+        private readonly TurnstilePolicy $turnstile,
     ) {
     }
 
@@ -99,6 +101,7 @@ final class ResponseSecurityPolicySubscriber implements EventSubscriberInterface
         $response->headers->set('Content-Security-Policy', ContentSecurityPolicy::header(
             $nonce,
             'prod' === $this->environment && $request->isSecure(),
+            $this->turnstile->widgetRequired($request),
         ));
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
     }

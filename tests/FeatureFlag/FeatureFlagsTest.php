@@ -18,20 +18,21 @@ use Symfony\Component\Uid\Uuid;
 
 final class FeatureFlagsTest extends TestCase
 {
-    public function testEveryFlagIsOnByDefault(): void
+    public function testPublicModulesAreOnAndBotProtectionIsOffByDefault(): void
     {
         $defaults = PlatformSettingsSnapshot::defaults();
 
         foreach (FeatureFlag::cases() as $flag) {
-            self::assertTrue($defaults->isFeatureEnabled($flag), $flag->value);
+            self::assertSame($flag->defaultEnabled(), $defaults->isFeatureEnabled($flag), $flag->value);
         }
+        self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::BotProtection));
         self::assertSame([], $defaults->featureFlags);
     }
 
-    public function testTheFirstVersionHasExactlyTheFiveAgreedFlags(): void
+    public function testTheAgreedFlagsIncludeBotProtectionOffByDefault(): void
     {
         self::assertSame(
-            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news'],
+            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news', 'bot_protection'],
             FeatureFlag::keys(),
         );
         foreach (FeatureFlag::cases() as $flag) {
@@ -48,19 +49,21 @@ final class FeatureFlagsTest extends TestCase
         self::assertFalse($snapshot->isFeatureEnabled(FeatureFlag::News));
         self::assertTrue($snapshot->isFeatureEnabled(FeatureFlag::Registration));
         self::assertTrue($snapshot->isFeatureEnabled(FeatureFlag::PublicQna), 'missing key means ON');
+        self::assertFalse($snapshot->isFeatureEnabled(FeatureFlag::BotProtection), 'missing key means OFF');
     }
 
-    public function testCorruptJsonMeansEveryFlagIsOn(): void
+    public function testCorruptJsonUsesEachFlagDefault(): void
     {
         foreach (['{not json', '"a string"', '123', '', 'null'] as $raw) {
             $snapshot = PlatformSettingsSnapshot::fromRow($this->row($raw));
             foreach (FeatureFlag::cases() as $flag) {
-                self::assertTrue($snapshot->isFeatureEnabled($flag), $raw.' / '.$flag->value);
+                self::assertSame($flag->defaultEnabled(), $snapshot->isFeatureEnabled($flag), $raw.' / '.$flag->value);
             }
         }
         $missingColumn = $this->row(null);
         unset($missingColumn['feature_flags']);
         self::assertTrue(PlatformSettingsSnapshot::fromRow($missingColumn)->isFeatureEnabled(FeatureFlag::News));
+        self::assertFalse(PlatformSettingsSnapshot::fromRow($missingColumn)->isFeatureEnabled(FeatureFlag::BotProtection));
     }
 
     public function testUnknownKeysAndNonBooleanValuesAreIgnored(): void
@@ -82,9 +85,10 @@ final class FeatureFlagsTest extends TestCase
         $legacy = $snapshot->toCache();
         unset($legacy['feature_flags']);
         self::assertTrue(PlatformSettingsSnapshot::fromCache($legacy)->isFeatureEnabled(FeatureFlag::News));
+        self::assertFalse(PlatformSettingsSnapshot::fromCache($legacy)->isFeatureEnabled(FeatureFlag::BotProtection));
     }
 
-    public function testDatabaseFailureLeavesEveryFlagOn(): void
+    public function testDatabaseFailureKeepsPublicFlagsOnAndBotProtectionOff(): void
     {
         $repository = $this->createMock(PlatformSettingsRepository::class);
         $repository->method('fetchRow')->willThrowException(new \RuntimeException('database is down'));
@@ -92,7 +96,7 @@ final class FeatureFlagsTest extends TestCase
         $flags = new FeatureFlags($provider);
 
         foreach (FeatureFlag::cases() as $flag) {
-            self::assertTrue($flags->isEnabled($flag), $flag->value);
+            self::assertSame($flag->defaultEnabled(), $flags->isEnabled($flag), $flag->value);
         }
     }
 

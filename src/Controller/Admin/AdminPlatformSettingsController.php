@@ -21,6 +21,8 @@ use App\Service\Admin\StorageInventoryQuery;
 use App\Storage\StorageCredentialManager;
 use App\Storage\StorageCredentialSource;
 use App\Time\UtcInstant;
+use App\Turnstile\TurnstileCredentialManager;
+use App\Turnstile\TurnstilePolicy;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -38,7 +40,10 @@ final class AdminPlatformSettingsController extends AdminBaseController
     private const CSRF_TEST_ID = 'admin_storage_connection_test';
     private const CSRF_CREDENTIAL_SAVE_ID = 'admin_storage_credential_save';
     private const CSRF_CREDENTIAL_REMOVE_ID = 'admin_storage_credential_remove';
-    private const TABS = ['bakim', 'duyuru', 'ozellikler', 'depolama'];
+    private const CSRF_TURNSTILE_SAVE_ID = 'admin_turnstile_credential_save';
+    private const CSRF_TURNSTILE_TEST_ID = 'admin_turnstile_credential_test';
+    private const CSRF_TURNSTILE_REMOVE_ID = 'admin_turnstile_credential_remove';
+    private const TABS = ['bakim', 'duyuru', 'ozellikler', 'depolama', 'guvenlik'];
     private const TAB_SESSION_KEY = 'admin_platform_settings_tab';
 
     public function __construct(
@@ -52,6 +57,8 @@ final class AdminPlatformSettingsController extends AdminBaseController
         private readonly StorageInventoryQuery $inventory,
         private readonly StorageCredentialManager $credentials,
         private readonly StorageCredentialSource $credentialSource,
+        private readonly TurnstileCredentialManager $turnstileCredentials,
+        private readonly TurnstilePolicy $turnstilePolicy,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -194,6 +201,72 @@ final class AdminPlatformSettingsController extends AdminBaseController
     public function removeStorageCredentials(Request $request): Response
     {
         return $this->handleCredentialPost($request, true);
+    }
+
+    #[Route('/guvenlik/anahtar', name: 'app_admin_turnstile_credential_save', methods: ['POST'], priority: 20)]
+    public function saveTurnstileCredentials(Request $request): Response
+    {
+        return $this->handleTurnstilePost($request, 'save');
+    }
+
+    #[Route('/guvenlik/test', name: 'app_admin_turnstile_credential_test', methods: ['POST'], priority: 20)]
+    public function testTurnstileCredentials(Request $request): Response
+    {
+        return $this->handleTurnstilePost($request, 'test');
+    }
+
+    #[Route('/guvenlik/anahtar/kaldir', name: 'app_admin_turnstile_credential_remove', methods: ['POST'], priority: 20)]
+    public function removeTurnstileCredentials(Request $request): Response
+    {
+        return $this->handleTurnstilePost($request, 'remove');
+    }
+
+    private function handleTurnstilePost(Request $request, string $mode): Response
+    {
+        $payload = $request->request->all();
+        $this->requireCsrfTokenPresent($payload);
+        $csrfId = match ($mode) {
+            'test' => self::CSRF_TURNSTILE_TEST_ID,
+            'remove' => self::CSRF_TURNSTILE_REMOVE_ID,
+            default => self::CSRF_TURNSTILE_SAVE_ID,
+        };
+        if (!$this->isCsrfTokenValid($csrfId, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
+        }
+
+        try {
+            if ('test' === $mode) {
+                $this->turnstileCredentials->test($this->requireActorId());
+                $this->addFlash('success', 'Robot doğrulaması anahtarı geçerli.');
+            } elseif ('remove' === $mode) {
+                $confirmed = \in_array($payload['confirm_remove'] ?? null, ['1', 'on', 'true', 1, true], true);
+                $this->turnstileCredentials->remove($this->requireActorId(), $request->request->getString('current_password'), $confirmed);
+                $this->addFlash('success', 'Robot doğrulaması anahtarları kaldırıldı.');
+            } else {
+                $this->turnstileCredentials->save(
+                    $this->requireActorId(),
+                    $request->request->getString('site_key'),
+                    $request->request->getString('secret_key'),
+                    $request->request->getString('current_password'),
+                );
+                $this->addFlash('success', 'Robot doğrulaması anahtarları kaydedildi.');
+            }
+        } catch (PlatformSettingsException $e) {
+            if (PlatformSettingsException::REASON_UNAUTHORIZED === $e->reason()) {
+                throw $this->createAccessDeniedException($e->getMessage());
+            }
+            if (PlatformSettingsException::REASON_RATE_LIMITED === $e->reason()) {
+                return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_TOO_MANY_REQUESTS, 'error', null, 'guvenlik');
+            }
+
+            return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY, 'error', null, 'guvenlik');
+        }
+
+        if ($request->hasSession()) {
+            $request->getSession()->set(self::TAB_SESSION_KEY, 'guvenlik');
+        }
+
+        return $this->redirectNoStore();
     }
 
     private function handleCredentialPost(Request $request, bool $remove): Response
@@ -366,6 +439,10 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'csrf_credential_save_id' => self::CSRF_CREDENTIAL_SAVE_ID,
             'csrf_credential_remove_id' => self::CSRF_CREDENTIAL_REMOVE_ID,
             'storage' => $this->storageView($snapshot),
+            'turnstile' => $this->turnstileView(),
+            'csrf_turnstile_save_id' => self::CSRF_TURNSTILE_SAVE_ID,
+            'csrf_turnstile_test_id' => self::CSRF_TURNSTILE_TEST_ID,
+            'csrf_turnstile_remove_id' => self::CSRF_TURNSTILE_REMOVE_ID,
             'updated_at_local' => null !== $snapshot->updatedAt
                 ? UtcInstant::formatForUser($snapshot->updatedAt, PlatformSettingsManager::DISPLAY_ZONE, 'd.m.Y H:i')
                 : null,
@@ -447,6 +524,27 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'bucket' => $display['bucket'],
             'secrets' => $secrets,
             'saved' => 'panel' === $display['origin'],
+        ];
+    }
+
+    /**
+     * @return array{site_key: string, secret_saved: bool, secret_label: string, reentry: bool, saved: bool, ready: bool}
+     */
+    private function turnstileView(): array
+    {
+        $turnstile = $this->credentialSource->turnstile();
+        $display = $this->credentialSource->display('turnstile');
+        $secret = $display['secrets']['secret_key'] ?? null;
+        $last4 = \is_array($secret) && \is_string($secret['last4'] ?? null) ? $secret['last4'] : '';
+        $saved = '' !== $turnstile['secret_key'] || $turnstile['reentry'] || '' !== $last4;
+
+        return [
+            'site_key' => $turnstile['site_key'],
+            'secret_saved' => $saved,
+            'secret_label' => '' !== $last4 ? 'Kayıtlı · son 4: ••••'.$last4 : ($saved ? 'Kayıtlı' : 'Kayıtlı değil'),
+            'reentry' => $turnstile['reentry'],
+            'saved' => $saved,
+            'ready' => $this->turnstilePolicy->keysReady(),
         ];
     }
 }

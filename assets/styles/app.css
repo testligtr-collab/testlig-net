@@ -5383,3 +5383,11 @@ textarea.revision-text { field-sizing: content; }
     font-weight: 600;
     text-align: center;
 }
+.turnstile-slot {
+    max-width: 100%;
+    margin: 0.75rem 0;
+    overflow-x: auto;
+}
+.turnstile-slot .cf-turnstile {
+    max-width: 100%;
+}

@@ -21,6 +21,7 @@ Resmî başlıklar:
 - Çocuk hesabı için yaş eşiği ve veli rızasının hukuki modeli
 - Kurumun veri sorumlusu mu yoksa veri işleyen mi olduğu
 - E-posta, barındırma ve video sağlayıcılarının sözleşmesel rolü
+- Robot doğrulaması açılmadan önce Cloudflare Turnstile için KVKK aydınlatması: form gönderiminde IP ve tarayıcı bilgisinin Cloudflare’e gitmesi ve yurt dışı aktarımın hukuki dayanağı
 - Reklam veya analitik açılmadan önce rıza ve çocuk güvenliği tasarımı
 - Ödeme açılmadan önce tüketici ve mesafeli sözleşme metinleri
 - Metin sürümü, yürürlük tarihi, mevcut kullanıcı geçişi ve kabul kanıtının nasıl saklanacağı

@@ -24,6 +24,7 @@
             <input id="password" type="password" name="_password" required autocomplete="current-password">
         </div>
         <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+        {% include 'components/turnstile_widget.html.twig' with { action: 'login' } only %}
         <button class="btn" type="submit">Giriş yap</button>
     </form>
 

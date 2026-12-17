@@ -86,6 +86,7 @@ final class SecurityHeaderPolicyTest extends WebTestCase
         self::assertStringNotContainsString('unsafe-inline', $policy);
         self::assertStringNotContainsString('unsafe-eval', $policy);
         self::assertStringNotContainsString("script-src 'self' *", $policy);
+        self::assertStringNotContainsString('challenges.cloudflare.com', $policy);
         if ($upgrade) {
             self::assertStringContainsString('upgrade-insecure-requests', $policy);
         } else {

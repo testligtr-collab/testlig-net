@@ -309,8 +309,21 @@ services:
         arguments:
             $migrations: '@doctrine.migrations.dependency_factory'
 
+    App\Turnstile\TurnstileHttpClient:
+        arguments:
+            $inner: '@http_client'
+
+    App\Turnstile\TurnstileVerifier:
+        arguments:
+            $httpClient: '@App\Turnstile\TurnstileHttpClient'
+
 when@test:
     services:
+        App\Turnstile\TurnstileHttpClient:
+            public: true
+            arguments:
+                $inner: '@http_client'
+
         App\Homework\Pdf\HomeworkPdfStoragePaths:
             public: true
             arguments:

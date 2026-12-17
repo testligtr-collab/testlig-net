@@ -10,10 +10,19 @@ namespace App\Security;
  */
 final class ContentSecurityPolicy
 {
-    public static function header(string $nonce, bool $upgradeInsecureRequests): string
+    public static function header(string $nonce, bool $upgradeInsecureRequests, bool $allowTurnstile = false): string
     {
         if (1 !== preg_match('/^[a-f0-9]{32}$/', $nonce)) {
             throw new \InvalidArgumentException('CSP nonce must be 32 hex characters.');
+        }
+
+        $scriptSrc = "script-src 'self' 'nonce-".$nonce."'";
+        $frameSrc = 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com';
+        $connectSrc = "connect-src 'self'";
+        if ($allowTurnstile) {
+            $scriptSrc .= ' https://challenges.cloudflare.com';
+            $frameSrc .= ' https://challenges.cloudflare.com';
+            $connectSrc .= ' https://challenges.cloudflare.com';
         }
 
         $directives = [
@@ -22,12 +31,12 @@ final class ContentSecurityPolicy
             "object-src 'none'",
             "frame-ancestors 'none'",
             "form-action 'self'",
-            "script-src 'self' 'nonce-".$nonce."'",
+            $scriptSrc,
             "style-src 'self'",
             "img-src 'self' data:",
             "font-src 'self'",
-            "connect-src 'self'",
-            'frame-src https://www.youtube-nocookie.com https://player.vimeo.com',
+            $connectSrc,
+            $frameSrc,
             "media-src 'self'",
         ];
         if ($upgradeInsecureRequests) {

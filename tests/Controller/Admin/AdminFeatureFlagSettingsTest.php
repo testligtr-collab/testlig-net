@@ -38,7 +38,11 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         self::assertSelectorExists('[data-testid="platform-features-card"]');
         self::assertSelectorTextContains('#features-heading', 'Özellikler');
         foreach (FeatureFlag::cases() as $flag) {
-            self::assertSelectorExists(\sprintf('[data-testid="platform-feature-%s"][checked]', $flag->value), $flag->value);
+            if ($flag->defaultEnabled()) {
+                self::assertSelectorExists(\sprintf('[data-testid="platform-feature-%s"][checked]', $flag->value), $flag->value);
+            } else {
+                self::assertSelectorNotExists(\sprintf('[data-testid="platform-feature-%s"][checked]', $flag->value), $flag->value);
+            }
             self::assertSelectorTextContains('[data-testid="platform-features-card"]', $flag->label());
         }
     }
@@ -52,7 +56,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         $this->submit($client, ['features' => ['registration', 'teacher_application', 'institution_application', 'public_qna']]);
         self::assertResponseRedirects(self::PATH);
         self::assertSame(
-            ['registration' => true, 'teacher_application' => true, 'institution_application' => true, 'public_qna' => true, 'news' => false],
+            ['registration' => true, 'teacher_application' => true, 'institution_application' => true, 'public_qna' => true, 'news' => false, 'bot_protection' => false],
             $this->storedFlags(),
         );
         self::assertSame(1, (int) $this->row()['version']);
@@ -76,7 +80,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
 
         // Re-open it.
         $client = $this->loggedInClient($sa);
-        $this->submit($client, ['banner_enabled' => '1', 'banner_text' => 'Duyuru', 'banner_tone' => 'info', 'features' => FeatureFlag::keys()], 2);
+        $this->submit($client, ['banner_enabled' => '1', 'banner_text' => 'Duyuru', 'banner_tone' => 'info', 'features' => $this->publicFlags()], 2);
         self::assertResponseRedirects(self::PATH);
         self::assertTrue($this->storedFlags()['news']);
         $visitor = $this->browser();
@@ -85,7 +89,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
 
         // An unchanged re-save does not bump the version.
         $client = $this->loggedInClient($sa);
-        $this->submit($client, ['banner_enabled' => '1', 'banner_text' => 'Duyuru', 'banner_tone' => 'info', 'features' => FeatureFlag::keys()], 3);
+        $this->submit($client, ['banner_enabled' => '1', 'banner_text' => 'Duyuru', 'banner_tone' => 'info', 'features' => $this->publicFlags()], 3);
         self::assertSame(3, (int) $this->row()['version']);
 
         $audits = array_map(static fn (string $m): array => json_decode($m, true, 512, \JSON_THROW_ON_ERROR), $this->auditMetadata());
@@ -107,7 +111,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         self::assertResponseRedirects(self::PATH);
         $stored = $this->storedFlags();
         self::assertSame(FeatureFlag::keys(), array_keys($stored));
-        self::assertSame(['registration' => true, 'teacher_application' => false, 'institution_application' => false, 'public_qna' => false, 'news' => true], $stored);
+        self::assertSame(['registration' => true, 'teacher_application' => false, 'institution_application' => false, 'public_qna' => false, 'news' => true, 'bot_protection' => false], $stored);
         self::assertStringNotContainsString('made_up_flag', (string) $this->row()['feature_flags']);
     }
 
@@ -139,18 +143,20 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         $last = end($audits);
         self::assertIsArray($last);
         self::assertTrue($last['reset_to_default']);
-        self::assertSame(FeatureFlag::keys(), $last['feature_flags_enabled']);
+        self::assertSame($this->publicFlags(), $last['feature_flags_enabled']);
     }
 
     public function testStaleVersionIsRejectedWithConflictAndWritesNothing(): void
     {
         $client = $this->loggedInClient($this->createUser('ffadmin_sa_conflict@example.com', UserRole::SuperAdmin));
-        $this->submit($client, ['features' => FeatureFlag::keys()]);
+        $this->submit($client, ['features' => $this->publicFlags()]);
         self::assertSame(1, (int) $this->row()['version']);
 
         $this->submit($client, ['features' => []], 0);
         self::assertResponseStatusCodeSame(409);
-        self::assertSame(array_fill_keys(FeatureFlag::keys(), true), $this->storedFlags());
+        $expected = array_fill_keys($this->publicFlags(), true);
+        $expected['bot_protection'] = false;
+        self::assertSame($expected, $this->storedFlags());
         self::assertSame(1, (int) $this->row()['version']);
     }
 
@@ -192,6 +198,17 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
             $payload['features_submitted'] = '1';
         }
         $client->request('POST', self::PATH, $payload);
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function publicFlags(): array
+    {
+        return array_values(array_filter(
+            FeatureFlag::keys(),
+            static fn (string $key): bool => 'bot_protection' !== $key,
+        ));
     }
 
     /**

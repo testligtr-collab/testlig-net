@@ -39,8 +39,8 @@ final class StorageCredentialMailer
                     (new TemplatedEmail())
                         ->from(new Address($this->fromEmail, $this->fromName))
                         ->to(new Address($recipient->getEmail()))
-                        ->subject('Depolama bağlantı bilgileri değiştirildi')
-                        ->textTemplate('email/storage_credentials_changed.txt.twig')
+                        ->subject('turnstile' === $provider ? 'Robot doğrulaması anahtarları değiştirildi' : 'Depolama bağlantı bilgileri değiştirildi')
+                        ->textTemplate('turnstile' === $provider ? 'email/turnstile_credentials_changed.txt.twig' : 'email/storage_credentials_changed.txt.twig')
                         ->context([
                             'who' => $who,
                             'when' => $when,

@@ -83,3 +83,8 @@ Gerçek Chromium kabulü `docs/browser-acceptance.md` içindedir. PHPUnit hâlâ
 ## Bu PR’da yapılmayanlar
 
 Yeni ürün alanı, yeni soru tipi, ödev, ödeme, reklam, yeni rol, production seed, hukuki metin ve migration yok. Hız sınırı aynı kaldı.
+
+## Canlı yayın öncesi güvenlik
+
+- Süper Yönetici girişinde iki aşamalı doğrulama — canlı yayından ÖNCE açılacak (kullanıcı kararı 17.12: geliştirme sırasında kapalı).
+- Turnstile: `bot_protection` bayrağı açılmalı + gizlilik metnine Cloudflare (IP/tarayıcı bilgisi, yurt dışı aktarım) maddesi eklenmeli.

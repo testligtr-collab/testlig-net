@@ -82,8 +82,8 @@ test('admin UI kit: paket listesi, paket ayrıntısı ve platform ayarları temi
     await shot(page, info, 'superadmin', 'admin-ui-kit-paket-detay', viewport.name);
     await fullPageShot(page, info, `superadmin-admin-ui-kit-paket-detay-full-${viewport.name}.png`);
 
-    // 3) Platform ayarları (dört sekme)
-    for (const tab of ['bakim', 'duyuru', 'ozellikler', 'depolama'] as const) {
+    // 3) Platform ayarları (beş sekme)
+    for (const tab of ['bakim', 'duyuru', 'ozellikler', 'depolama', 'guvenlik'] as const) {
       await page.goto(`/yonetim/bolum/ayarlar?sekme=${tab}`);
       await expect(page.getByRole('heading', { level: 1, name: 'Platform ayarları' })).toBeVisible();
       await expect(page.locator(`#aui-tab-${tab}`)).toHaveAttribute('aria-current', 'page');
@@ -96,6 +96,10 @@ test('admin UI kit: paket listesi, paket ayrıntısı ve platform ayarları temi
         await expect(page.locator('input[name="access_key"]')).toHaveValue('');
         await expect(page.locator('input[name="secret_access_key"]')).toHaveValue('');
         await expect(page.getByRole('button', { name: 'Bağlantıyı test et' })).toHaveCount(3);
+      }
+      if (tab === 'guvenlik') {
+        await expect(page.getByRole('heading', { name: 'Robot doğrulaması (Cloudflare Turnstile)' })).toBeVisible();
+        await expect(page.locator('input[name="secret_key"]')).toHaveValue('');
       }
       await assertPlainText(page, `ayarlar ${tab} ${viewport.name}`);
       await assertNoHorizontalOverflow(page, `ayarlar ${tab} ${viewport.name}`);

@@ -54,6 +54,7 @@
             {% endif %}
         </div>
 
+        {% include 'components/turnstile_widget.html.twig' with { action: 'support' } only %}
         <div class="support-page__actions">
             <button type="submit" class="btn btn--primary">Talebi gönder</button>
             <a class="btn btn--ghost" href="{{ path('app_support_index') }}">Vazgeç</a>
