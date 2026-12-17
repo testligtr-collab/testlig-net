@@ -8,8 +8,8 @@ const PANEL_VIEWPORTS = [
 ] as const;
 
 const ROLES = [
-  { role: 'student', user: 'student', path: '/ogrenci', nav: 'Öğrenci menüsü', current: 'Panel' },
-  { role: 'parent', user: 'parent', path: '/veli', nav: 'Veli menüsü', current: 'Panel' },
+  { role: 'student', user: 'student', path: '/ogrenci', nav: 'Öğrenci menüsü', current: 'Panelim' },
+  { role: 'parent', user: 'parent', path: '/veli', nav: 'Veli menüsü', current: 'Panelim' },
   { role: 'teacher', user: 'teacher', path: '/ogretmen/siniflarim', nav: 'Öğretmen menüsü', current: 'Sınıflarım' },
   { role: 'institution', user: 'owner', path: '/kurum', nav: 'Kurum menüsü', current: 'Genel bakış' },
 ] as const;

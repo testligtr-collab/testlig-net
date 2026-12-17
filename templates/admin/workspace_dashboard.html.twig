@@ -38,7 +38,8 @@
     {% endif %}
 
     {% if teacher %}
-        <section class="pui-grid-4" data-section="teacher">
+        <div data-section="teacher">
+        <section class="pui-grid-4">
             <div class="pui-stat" data-teacher-metric="students">
                 <span class="pui-stat__icon pui-stat__icon--violet" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
                 <div>
@@ -63,13 +64,13 @@
                     <span class="pui-stat__hint">Teslim tarihi geçmemiş</span>
                 </div>
             </div>
-            {% set review_card = cards|filter(c => c.key == 'review')|first %}
-            <div class="pui-stat">
+            {% set drafts_card = cards|filter(c => c.key == 'drafts')|first %}
+            <div class="pui-stat" data-metric="drafts">
                 <span class="pui-stat__icon pui-stat__icon--ok" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'learning_contents'} only %}</span>
                 <div>
-                    <span class="pui-stat__label">İncelemedeki içerik</span>
-                    <span class="pui-stat__value">{{ review_card ? review_card.value : 0 }}</span>
-                    <span class="pui-stat__hint">{{ review_card ? review_card.hint : 'İçerik akışın' }}</span>
+                    <span class="pui-stat__label">{{ drafts_card ? drafts_card.label : 'Taslak içeriklerim' }}</span>
+                    <span class="pui-stat__value">{{ drafts_card ? drafts_card.value : 0 }}</span>
+                    <span class="pui-stat__hint">{{ drafts_card ? drafts_card.hint : 'Sahibi olduğunuz taslaklar.' }}</span>
                 </div>
             </div>
         </section>
@@ -101,9 +102,10 @@
                     {% endfor %}
                 {% endif %}
             </div>
-            <div class="pui-card">
+            <div class="pui-card" data-metric="classrooms">
                 <div class="pui-section-head">
                     <h2>Sınıflarım</h2>
+                    <span class="pui-stat__value pui-count">{{ teacher.classrooms|length }}</span>
                     <a href="{{ path('app_teacher_classrooms') }}">Tümü</a>
                 </div>
                 {% for classroom in teacher.classrooms %}
@@ -117,6 +119,7 @@
                 {% endfor %}
             </div>
         </section>
+        </div>
     {% elseif cards is not empty %}
         <section class="pui-grid-4" aria-labelledby="workspace-summary-heading">
             <h2 id="workspace-summary-heading" class="sr-only">Bugün</h2>

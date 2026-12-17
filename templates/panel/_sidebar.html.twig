@@ -5,7 +5,7 @@
             <span class="pui-brand__mark" aria-hidden="true">T</span>
             <span class="pui-brand__name">Testlig</span>
         </a>
-        <span class="pui-role-chip">{{ pnl.role_label }}</span>
+        <span class="pui-role-chip panel-role">{{ panel_role_label|default(pnl.role_label) }}</span>
     </div>
     <nav class="pnl-sidebar__nav pui-sidebar__nav" aria-label="{{ pnl.label }}">
         {% for group in pnl.groups %}
@@ -29,7 +29,7 @@
             <span class="pui-user-card__avatar" aria-hidden="true">{{ panel_user_initials }}</span>
             <div class="pui-user-card__text">
                 <span class="pui-user-card__name">{{ panel_user_name != '' ? panel_user_name : pnl.role_label }}</span>
-                <span class="pui-user-card__meta">{{ panel_context_role|default(pnl.role_label) }}</span>
+                <span class="pui-user-card__meta">{{ panel_context_role|default(panel_role_label|default(pnl.role_label)) }}</span>
             </div>
         </div>
         <div class="pui-user-card__actions">

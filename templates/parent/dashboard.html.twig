@@ -13,26 +13,26 @@
             <p style="margin: 0; font-size: 15px; color: var(--pui-muted)">Çocuklarının son durumunu buradan takip edersin.</p>
         </div>
         {% if children|length > 1 %}
-            <div class="pui-child-pills" role="group" aria-label="Çocuk seç">
+            <nav class="pui-child-pills" aria-label="Çocuk seçimi">
                 {% for option in children %}
                     <a
                         class="pui-child-pill{% if option.reference == child.reference %} is-current{% endif %}"
                         href="{{ path('app_parent_dashboard', {cocuk: option.reference}) }}"
-                        {% if option.reference == child.reference %}aria-current="true"{% endif %}
+                        {% if option.reference == child.reference %}aria-current="page"{% endif %}
                     >
                         <span class="pui-child-pill__avatar" aria-hidden="true">{{ option.displayName|slice(0, 1)|upper }}</span>
-                        {{ option.displayName|split(' ')|first }}
+                        <span class="pui-child-pill__name">{{ option.displayName }}</span>
                     </a>
                 {% endfor %}
-            </div>
+            </nav>
         {% endif %}
     </div>
 
     <section class="pui-grid-3">
-        <div class="pui-card pui-card--pad pui-span-2" style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <div class="pui-card pui-card--pad pui-span-2" data-child-card style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
             <span class="pui-avatar pui-avatar--lg" aria-hidden="true">{{ initials }}</span>
             <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 22px; font-weight: 700">{{ child.displayName }}</span>
+                <h2 style="margin: 0; font-size: 22px; font-weight: 700">{{ child.displayName }}</h2>
                 <span style="font-size: 15px; color: #3A4466">{{ child.gradeLabel }}</span>
                 {% if child.subjectNames is not empty %}
                     <div class="pui-actions" style="padding-top: 4px">
