@@ -4,12 +4,10 @@
 
 {% block panel_content %}
 <div class="pui-page">
-    <div class="pui-actions" style="align-items: flex-end; justify-content: space-between">
-        <div style="flex: 1; min-width: 220px">
-            <h1 style="margin: 0 0 6px; font-family: var(--pnl-font-display, 'Space Grotesk', sans-serif); font-size: 30px; font-weight: 700">
-                Merhaba{% if greeting_name %}, {{ greeting_name }}{% endif %}
-            </h1>
-            <p style="margin: 0; font-size: 15px; color: var(--pui-muted)">
+    <div class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Merhaba{% if greeting_name %}, {{ greeting_name }}{% endif %}</h1>
+            <p>
                 {% if teacher and teacher.pendingCount > 0 %}
                     {{ teacher.pendingCount }} teslim değerlendirmeni bekliyor. Sınıfların ve içeriklerin tek ekranda.
                 {% else %}
@@ -17,7 +15,7 @@
                 {% endif %}
             </p>
         </div>
-        <div class="pui-actions">
+        <div class="pui-page-head__actions">
             {% if home.actions is not empty and view in ['hepsi', 'uretim'] %}
                 {% for action in home.actions|slice(0, 1) %}
                     <a class="pui-btn pui-btn--ghost" href="{{ action.href }}">{{ action.label }}</a>
@@ -147,7 +145,7 @@
 
     {% if home.showContent and home.flow is not empty and view in ['hepsi', 'uretim', 'inceleme'] %}
         <section aria-labelledby="workspace-flow-heading">
-            <div class="pui-section-head" style="padding-left: 0">
+            <div class="pui-section-head pui-section-head--flush">
                 <h2 id="workspace-flow-heading">İçeriklerim</h2>
                 <a href="{{ path('app_admin_learning_contents') }}">Tüm içerikler</a>
             </div>
@@ -155,7 +153,7 @@
                 {% for column in home.flow %}
                     {% if view != 'inceleme' or column.key == 'in_review' %}
                         <div class="pui-card pui-card--pad" data-flow="{{ column.key }}"{% if column.key == 'in_review' and home.canReview %} id="review-queue"{% endif %}>
-                            <div class="pui-actions" style="margin-bottom: 10px">
+                            <div class="pui-actions pui-actions--flow">
                                 {% if column.key == 'draft' %}
                                     <span class="pui-pill pui-pill--soft">Taslak</span>
                                 {% elseif column.key == 'in_review' %}
@@ -163,10 +161,10 @@
                                 {% else %}
                                     <span class="pui-pill pui-pill--ok">Yayında</span>
                                 {% endif %}
-                                <span style="font-size: 13px; font-weight: 600; color: var(--pui-muted)" data-flow-count>{{ column.count }}</span>
+                                <span class="pui-flow-count" data-flow-count>{{ column.count }}</span>
                             </div>
                             {% if column.items is empty %}
-                                <p style="margin: 0; color: var(--pui-muted); font-size: 14px">Kayıt yok.</p>
+                                <p class="pui-muted-copy">Güncel içerik yok</p>
                             {% else %}
                                 {% for item in column.items|slice(0, 3) %}
                                     {% include 'admin/_workspace_item.html.twig' with { item: item } only %}

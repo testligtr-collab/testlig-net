@@ -425,7 +425,8 @@ body[data-panel-role] {
     gap: 6px;
 }
 
-.pui-page-head h1 {
+.pui-page-head h1,
+.pui-page-head__text > h1 {
     margin: 0;
     font-family: var(--pnl-font-display, "Space Grotesk", sans-serif);
     font-size: clamp(1.5rem, 2vw + 1rem, 1.875rem);
@@ -434,16 +435,216 @@ body[data-panel-role] {
     color: var(--pui-ink);
 }
 
-.pui-page-head p {
+.pui-page-head p,
+.pui-page-head__text > p {
     margin: 0;
     font-size: 15px;
     color: var(--pui-muted);
+}
+
+.pui-page-head__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .pui-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+.pui-actions--spread {
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.pui-actions--tight {
+    margin-bottom: 12px;
+}
+
+.pui-actions--flow {
+    margin-bottom: 10px;
+}
+
+.pui-actions--pad-top {
+    padding-top: 4px;
+}
+
+.pui-lead {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #3A4466;
+}
+
+.pui-muted-copy {
+    margin: 0;
+    font-size: 14px;
+    color: var(--pui-muted);
+}
+
+.pui-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pui-stack--tight {
+    gap: 4px;
+}
+
+.pui-stack--center {
+    justify-content: center;
+    gap: 2px;
+}
+
+.pui-stack--grow {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pui-card--stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pui-card--banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.pui-card--hero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    align-items: center;
+}
+
+.pui-card--metric {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+.pui-eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6B7591;
+}
+
+.pui-title-sm {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pui-title-md {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.pui-title-block {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pui-copy-block {
+    display: block;
+    font-size: 14px;
+    color: var(--pui-muted);
+}
+
+.pui-copy {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.pui-copy--body {
+    font-size: 15px;
+    color: #3A4466;
+}
+
+.pui-copy--muted {
+    font-size: 14px;
+    color: var(--pui-muted);
+}
+
+.pui-copy--label {
+    font-size: 13px;
+    color: var(--pui-muted);
+}
+
+.pui-metric-value {
+    font-family: var(--pnl-font-display, "Space Grotesk", sans-serif);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--pui-ink);
+}
+
+.pui-metric-value--accent {
+    color: var(--pui-accent-ink);
+}
+
+.pui-split-stack {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pui-section-head--flush {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.pui-btn--footer {
+    margin-top: auto;
+}
+
+.pui-pill--start {
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+.pui-flow-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pui-muted);
+}
+
+.pui-switch-title {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.pui-text-accent {
+    color: var(--pui-accent-ink);
+    font-weight: 600;
+}
+
+.pui-table__strong {
+    font-weight: 600;
+}
+
+.pui-grow {
+    flex: 1;
+    min-width: 200px;
+}
+
+.pui-grow--wide {
+    min-width: 220px;
 }
 
 .pui-btn {
@@ -655,6 +856,23 @@ body[data-panel-role] {
     border-radius: var(--pui-radius);
     color: #fff;
     text-decoration: none;
+    background: var(--pui-accent);
+}
+
+.pui-quick--blue {
+    background: #3550E6;
+}
+
+.pui-quick--violet {
+    background: #6741D9;
+}
+
+.pui-quick--teal {
+    background: #0B7285;
+}
+
+.pui-quick--orange {
+    background: #C2410C;
 }
 
 .pui-quick__icon {
@@ -673,6 +891,7 @@ body[data-panel-role] {
 }
 
 .pui-quick__meta {
+    display: block;
     font-size: 14px;
     color: rgba(255, 255, 255, .92);
 }

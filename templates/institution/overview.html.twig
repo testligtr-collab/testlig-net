@@ -5,15 +5,15 @@
 {% block institution_content %}
 {% set todo_count = (todo.classroomsWithoutTeacher > 0 ? 1 : 0) + (todo.pendingTeacherInvites > 0 ? 1 : 0) %}
 <div class="pui-page">
-    <div class="pui-actions" style="align-items: flex-end; justify-content: space-between">
-        <div style="flex: 1; min-width: 220px">
-            <h1 style="margin: 0 0 6px; font-family: var(--pnl-font-display, 'Space Grotesk', sans-serif); font-size: 30px; font-weight: 700">{{ overview.institutionName }}</h1>
-            <p style="margin: 0; font-size: 15px; color: var(--pui-muted)">
+    <div class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>{{ overview.institutionName }}</h1>
+            <p>
                 {{ overview.typeLabel }} · {{ overview.statusLabel }}
                 {% if overview.createdAtLabel %} · Oluşturulma {{ overview.createdAtLabel }}{% endif %}
             </p>
         </div>
-        <div class="pui-actions">
+        <div class="pui-page-head__actions">
             <a class="pui-btn pui-btn--ghost" href="{{ path('app_institution_teachers') }}">Öğretmen davet et</a>
             <a class="pui-btn pui-btn--solid" href="{{ path('app_institution_classroom_new') }}">Yeni sınıf</a>
         </div>
@@ -21,7 +21,7 @@
 
     {% if overview.canSwitch %}
         <section class="pui-card pui-card--pad" aria-labelledby="institution-switch-title">
-            <h2 id="institution-switch-title" style="margin: 0 0 12px; font-size: 17px">Kurum değiştir</h2>
+            <h2 id="institution-switch-title" class="pui-switch-title">Kurum değiştir</h2>
             <div class="pui-actions">
                 {% for option in options %}
                     <form method="post" action="{{ path('app_institution_context') }}">
@@ -139,10 +139,10 @@
                                     {% if row.teacherCount > 0 %}
                                         {{ row.teacherCount }} öğretmen
                                     {% else %}
-                                        <span style="color: var(--pui-accent-ink); font-weight: 600">Atanmadı</span>
+                                        <span class="pui-text-accent">Atanmadı</span>
                                     {% endif %}
                                 </td>
-                                <td class="pui-table__right" style="font-weight: 600">{{ row.studentCount }}</td>
+                                <td class="pui-table__right pui-table__strong">{{ row.studentCount }}</td>
                                 <td>
                                     {% if row.teacherCount < 1 %}
                                         <span class="pui-pill pui-pill--warn">Öğretmen yok</span>

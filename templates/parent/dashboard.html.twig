@@ -7,10 +7,10 @@
 {% set name_parts = child.displayName|split(' ') %}
 {% set initials = (name_parts|first|slice(0, 1) ~ (name_parts|length > 1 ? name_parts|last|slice(0, 1) : ''))|upper %}
 <div class="pui-page">
-    <div class="pui-actions" style="align-items: flex-end; justify-content: space-between">
-        <div style="flex: 1; min-width: 220px">
-            <h1 style="margin: 0 0 6px; font-family: var(--pnl-font-display, 'Space Grotesk', sans-serif); font-size: 30px; font-weight: 700">Merhaba, {{ parent_name }}</h1>
-            <p style="margin: 0; font-size: 15px; color: var(--pui-muted)">Çocuklarının son durumunu buradan takip edersin.</p>
+    <div class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Merhaba, {{ parent_name }}</h1>
+            <p>Çocuklarının son durumunu buradan takip edersin.</p>
         </div>
         {% if children|length > 1 %}
             <nav class="pui-child-pills" aria-label="Çocuk seçimi">
@@ -29,13 +29,13 @@
     </div>
 
     <section class="pui-grid-3">
-        <div class="pui-card pui-card--pad pui-span-2" data-child-card style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center">
+        <div class="pui-card pui-card--pad pui-span-2 pui-card--hero" data-child-card>
             <span class="pui-avatar pui-avatar--lg" aria-hidden="true">{{ initials }}</span>
-            <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 6px">
-                <h2 style="margin: 0; font-size: 22px; font-weight: 700">{{ child.displayName }}</h2>
-                <span style="font-size: 15px; color: #3A4466">{{ child.gradeLabel }}</span>
+            <div class="pui-stack--grow">
+                <h2 class="pui-title-md">{{ child.displayName }}</h2>
+                <span class="pui-copy--body">{{ child.gradeLabel }}</span>
                 {% if child.subjectNames is not empty %}
-                    <div class="pui-actions" style="padding-top: 4px">
+                    <div class="pui-actions pui-actions--pad-top">
                         {% for name in child.subjectNames %}
                             <span class="pui-pill pui-pill--soft">{{ name }}</span>
                         {% endfor %}
@@ -44,14 +44,14 @@
             </div>
             <a class="pui-btn pui-btn--solid" href="{{ path('app_parent_child', {reference: child.reference}) }}">{{ name_parts|first }}’in sayfası</a>
         </div>
-        <div style="display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 20px">
-            <div class="pui-card pui-card--pad" style="display: flex; flex-direction: column; justify-content: center; gap: 2px">
-                <span style="font-size: 13px; color: var(--pui-muted)">Son testler</span>
-                <span style="font-family: var(--pnl-font-display, 'Space Grotesk', sans-serif); font-size: 30px; font-weight: 700">{{ child.recentTests|length }}</span>
+        <div class="pui-split-stack">
+            <div class="pui-card pui-card--pad pui-card--metric">
+                <span class="pui-copy--label">Son testler</span>
+                <span class="pui-metric-value">{{ child.recentTests|length }}</span>
             </div>
-            <div class="pui-card pui-card--pad" style="display: flex; flex-direction: column; justify-content: center; gap: 2px">
-                <span style="font-size: 13px; color: var(--pui-muted)">Ortalama başarı</span>
-                <span style="font-family: var(--pnl-font-display, 'Space Grotesk', sans-serif); font-size: 30px; font-weight: 700; color: var(--pui-accent-ink)">
+            <div class="pui-card pui-card--pad pui-card--metric">
+                <span class="pui-copy--label">Ortalama başarı</span>
+                <span class="pui-metric-value pui-metric-value--accent">
                     {% if selected_average is not null %}%{{ selected_average }}{% else %}—{% endif %}
                 </span>
             </div>
@@ -108,11 +108,11 @@
         {% endif %}
     </section>
 
-    <section class="pui-card pui-card--pad" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+    <section class="pui-card pui-card--pad pui-card--banner">
         <span class="pui-row__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
-        <div style="flex: 1; min-width: 220px">
-            <span style="display: block; font-size: 16px; font-weight: 700">Başka bir çocuğunu ekle</span>
-            <span style="display: block; font-size: 14px; color: var(--pui-muted)">Çocuğunun profilindeki bağlantı kodunu girmen yeterli.</span>
+        <div class="pui-grow pui-grow--wide">
+            <span class="pui-title-block">Başka bir çocuğunu ekle</span>
+            <span class="pui-copy-block">Çocuğunun profilindeki bağlantı kodunu girmen yeterli.</span>
         </div>
         <a class="pui-btn pui-btn--ghost" href="{{ path('app_parent_link') }}">Bağlantı kodu gir</a>
     </section>

@@ -3,40 +3,43 @@
 {% block title %}Öğrenci Paneli — Testlig{% endblock %}
 
 {% block student_content %}
+{% set quick_tones = ['blue', 'violet', 'teal', 'orange'] %}
 <div class="pui-page">
     <section class="pui-grid-3">
         <div class="pui-card pui-card--pad pui-span-2">
-            <div class="pui-actions" style="margin-bottom: 12px">
+            <div class="pui-actions pui-actions--tight">
                 <span class="pui-pill">{{ 'now'|date('l, d F') }}</span>
                 <span class="pui-pill pui-pill--soft">{{ profile.gradeLevel.value }}. sınıf</span>
             </div>
-            <h1 style="margin: 0 0 8px; font-family: var(--pnl-font-display, 'Space Grotesk', sans-serif); font-size: 30px; font-weight: 700">Merhaba, {{ user.firstName }}</h1>
+            <div class="pui-page-head__text">
+                <h1>Merhaba, {{ user.firstName }}</h1>
+            </div>
             {% if pending_homework is not empty %}
-                <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #3A4466">
+                <p class="pui-lead">
                     Bekleyen {{ pending_homework_total }} ödevin var.
                     {% if pending_homework[0].dueAtLocal is defined %}
                         En yakını <strong>{{ pending_homework[0].dueAtLocal }}</strong>’de teslim.
                     {% endif %}
                 </p>
             {% else %}
-                <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #3A4466">Yayımlanan ders ve testlerden devam edebilirsin.</p>
+                <p class="pui-lead">Yayımlanan ders ve testlerden devam edebilirsin.</p>
             {% endif %}
             <div class="pui-actions">
                 <a class="pui-btn pui-btn--primary" href="{{ path('app_student_homeworks') }}">Ödevlerime git</a>
                 <a class="pui-btn pui-btn--ghost" href="{{ path('app_student_tests') }}">Test çöz</a>
             </div>
         </div>
-        <div class="pui-card pui-card--pad" style="display: flex; flex-direction: column; gap: 14px">
-            <h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #6B7591">Kaldığın yerden devam et</h2>
+        <div class="pui-card pui-card--pad pui-card--stack">
+            <h2 class="pui-eyebrow">Kaldığın yerden devam et</h2>
             {% if continue_test %}
-                <div style="display: flex; flex-direction: column; gap: 4px">
-                    <span style="font-size: 17px; font-weight: 700">{{ continue_test.title }}</span>
-                    <span style="font-size: 14px; color: var(--pui-muted)">{{ continue_test.subject }}{% if continue_test.stateLabel %} · {{ continue_test.stateLabel }}{% endif %}</span>
+                <div class="pui-stack pui-stack--tight">
+                    <span class="pui-copy">{{ continue_test.title }}</span>
+                    <span class="pui-copy--muted">{{ continue_test.subject }}{% if continue_test.stateLabel %} · {{ continue_test.stateLabel }}{% endif %}</span>
                 </div>
-                <a class="pui-btn pui-btn--solid" style="margin-top: auto" href="{{ path('app_student_test_solve', {code: continue_test.code}) }}">Teste devam et</a>
+                <a class="pui-btn pui-btn--solid pui-btn--footer" href="{{ path('app_student_test_solve', {code: continue_test.code}) }}">Teste devam et</a>
             {% else %}
-                <p style="margin: 0; color: var(--pui-muted); font-size: 14px">Şu anda devam eden bir testin yok.</p>
-                <a class="pui-btn pui-btn--ghost" style="margin-top: auto" href="{{ path('app_student_tests') }}">Testlere git</a>
+                <p class="pui-muted-copy">Şu anda devam eden bir testin yok.</p>
+                <a class="pui-btn pui-btn--ghost pui-btn--footer" href="{{ path('app_student_tests') }}">Testlere git</a>
             {% endif %}
         </div>
     </section>
@@ -67,21 +70,21 @@
                 </div>
             {% endif %}
             {% if last_result %}
-                <div class="pui-card pui-card--pad" data-section="last-result" style="display: flex; flex-direction: column; gap: 14px">
-                    <h2 style="margin: 0; font-size: 17px; font-weight: 700">Son test sonucun</h2>
-                    <div style="display: flex; flex-direction: column; gap: 4px">
-                        <span style="font-size: 15px; font-weight: 700">{{ last_result.title }}</span>
-                        <span style="font-size: 14px; color: var(--pui-muted)">
+                <div class="pui-card pui-card--pad pui-card--stack" data-section="last-result">
+                    <h2 class="pui-title-sm">Son test sonucun</h2>
+                    <div class="pui-stack pui-stack--tight">
+                        <span class="pui-copy">{{ last_result.title }}</span>
+                        <span class="pui-copy--muted">
                             {{ last_result.subject }}
                             {% if last_result.correct is not null %} · {{ last_result.correct }} doğru{% endif %}
                             {% if last_result.completedAt %} · {{ last_result.completedAt }}{% endif %}
                         </span>
                         {% if last_result.percentage %}
-                            <span class="pui-pill pui-pill--ok" style="align-self: flex-start; margin-top: 8px">{{ last_result.percentage }}</span>
+                            <span class="pui-pill pui-pill--ok pui-pill--start">{{ last_result.percentage }}</span>
                         {% endif %}
                     </div>
                     {% if last_result.code %}
-                        <a class="pui-btn pui-btn--ghost" style="margin-top: auto" href="{{ path('app_student_test_result', {code: last_result.code}) }}">Sonucu gör</a>
+                        <a class="pui-btn pui-btn--ghost pui-btn--footer" href="{{ path('app_student_test_result', {code: last_result.code}) }}">Sonucu gör</a>
                     {% endif %}
                 </div>
             {% endif %}
@@ -89,20 +92,21 @@
     {% endif %}
 
     <section>
-        <div class="pui-section-head" style="padding-left: 0">
+        <div class="pui-section-head pui-section-head--flush">
             <h2>Hızlı erişim</h2>
         </div>
         <div class="pui-grid-4">
             {% for link in quickLinks %}
                 {% if not link.soon and link.href %}
-                    <a class="pui-quick" href="{{ link.href }}" style="background: {{ loop.index0 == 0 ? '#3550E6' : (loop.index0 == 1 ? '#6741D9' : (loop.index0 == 2 ? '#0B7285' : '#C2410C')) }}">
+                    {% set tone = quick_tones[loop.index0 % quick_tones|length] %}
+                    <a class="pui-quick pui-quick--{{ tone }}" href="{{ link.href }}">
                         <span class="pui-quick__icon" aria-hidden="true">
                             {% set icon = link.label starts with 'Ders' ? 'catalog' : (link.label starts with 'Test' ? 'tests' : (link.label starts with 'Soru' ? 'questions' : 'clock')) %}
                             {% include 'components/admin_icon.html.twig' with {icon: icon} only %}
                         </span>
                         <span>
                             <span class="pui-quick__title">{{ link.label }}</span>
-                            {% if link.hint|default('') %}<span class="pui-quick__meta" style="display:block">{{ link.hint }}</span>{% endif %}
+                            {% if link.hint|default('') %}<span class="pui-quick__meta">{{ link.hint }}</span>{% endif %}
                         </span>
                     </a>
                 {% endif %}
@@ -111,11 +115,11 @@
     </section>
 
     {% if institution_memberships is not empty %}
-        <section class="pui-card pui-card--pad" aria-labelledby="institution-heading" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+        <section class="pui-card pui-card--pad pui-card--banner" aria-labelledby="institution-heading">
             <span class="pui-row__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'classrooms'} only %}</span>
-            <div style="flex: 1; min-width: 200px">
-                <h2 id="institution-heading" style="margin: 0; font-size: 15px; font-weight: 700">{{ institution_memberships[0].institutionName }}</h2>
-                <p style="margin: 0; font-size: 14px; color: var(--pui-muted)">
+            <div class="pui-grow">
+                <h2 id="institution-heading" class="pui-title-sm">{{ institution_memberships[0].institutionName }}</h2>
+                <p class="pui-muted-copy">
                     {{ institution_memberships[0].roleLabel }}
                     {% if institution_memberships[0].classroomNames is not empty %} · {{ institution_memberships[0].classroomNames|join(', ') }}{% endif %}
                 </p>
