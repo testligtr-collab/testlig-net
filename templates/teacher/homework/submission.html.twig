@@ -18,7 +18,7 @@
             <h1 id="hw-heading" class="hw-wrap">{{ detail.studentDisplayName }}</h1>
             <p class="hw-sub">
                 <span class="hw-badge hw-badge--submitted">Gönderildi</span>
-                {{ detail.classroomName }} · {{ detail.submittedAtLocal }} <span class="hw-muted">(Europe/Istanbul)</span>
+                {{ detail.classroomName }} · {{ detail.submittedAtLocal }} 
             </p>
         </div>
     </header>
@@ -39,7 +39,7 @@
             <article class="hw-card" aria-labelledby="hw-body-heading">
                 <h2 id="hw-body-heading">Öğrencinin yanıtı</h2>
                 <div class="hw-prose hw-readonly" data-testid="hw-submission-body" tabindex="0" role="region" aria-labelledby="hw-body-heading">{{ detail.body }}</div>
-                <p class="hw-hint">Salt okunur. Gönderilen yanıt değiştirilemez.</p>
+                <p class="hw-hint">Gönderilen yanıt değiştirilemez.</p>
             </article>
 
             {% if detail.hasPdfAttachment %}
@@ -65,7 +65,7 @@
                         <p class="hw-muted">Geri bildirim yazılmadı.</p>
                     {% endif %}
                     {% if detail.evaluatedAtLocal %}
-                        <p class="hw-hint">Kaydedilme: {{ detail.evaluatedAtLocal }} (Europe/Istanbul)</p>
+                        <p class="hw-hint">Kaydedilme: {{ detail.evaluatedAtLocal }}</p>
                     {% endif %}
                 {% else %}
                     <p class="hw-muted">Henüz değerlendirilmedi.</p>

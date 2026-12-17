@@ -67,9 +67,13 @@ final class InstitutionWorkspaceController extends AbstractController
             return $this->render('institution/choose.html.twig', ['options' => $decision->options]);
         }
 
+        $institution = $selected->getInstitution();
+        $previewClassrooms = \array_slice($this->query->classrooms($institution, 1), 0, 5);
+
         return $this->render('institution/overview.html.twig', $this->frame($decision, 'overview', [
             'overview' => $this->query->overview($selected, \count($decision->options) > 1),
-            'todo' => $this->query->todo($selected->getInstitution()),
+            'todo' => $this->query->todo($institution),
+            'preview_classrooms' => $previewClassrooms,
         ]));
     }
 

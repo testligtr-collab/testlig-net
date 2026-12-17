@@ -3,111 +3,125 @@
 {% block title %}Öğrenci Paneli — Testlig{% endblock %}
 
 {% block student_content %}
-<section class="student-dashboard">
-    <header class="student-dashboard__header portal-hello pnl-hero">
-        <span class="portal-initials" aria-hidden="true">{{ user.firstName|slice(0, 1)|upper }}</span>
-        <div class="pnl-hero__text">
-            <p class="portal-role">Öğrenci</p>
-            <h1 class="panel-greeting">Merhaba, {{ user.firstName }}</h1>
-            <p class="student-grade">{{ profile.gradeLevel.value }}. sınıf</p>
-            <p class="muted">Yayımlanan ders ve testlerden devam edebilirsin.</p>
-        </div>
-    </header>
-
-    <section class="student-section" aria-labelledby="continue-heading">
-        <h2 id="continue-heading">Kaldığın yerden devam et</h2>
-        {% if continue_test %}
-            <a class="student-catalog-card" href="{{ path('app_student_test_solve', {code: continue_test.code}) }}">
-                <span class="student-catalog-card__title">{{ continue_test.title }}</span>
-                <span class="student-catalog-card__meta muted">{{ continue_test.subject }}{% if continue_test.institutionName %} · {{ continue_test.institutionName }}{% if continue_test.classroomName %} · {{ continue_test.classroomName }}{% endif %}{% endif %}</span>
-                <span class="student-test-state">{{ continue_test.stateLabel }}</span>
-                <span class="student-test-state">Devam et</span>
-            </a>
-        {% else %}
-            <div class="empty-state" role="status">
-                <p>Şu anda devam eden bir testin yok.</p>
-                <p class="muted">
-                    <a href="{{ path('app_student_courses') }}">Dersler</a>
-                    ·
-                    <a href="{{ path('app_student_tests') }}">Testler</a>
-                </p>
+<div class="pui-page">
+    <section class="pui-grid-3">
+        <div class="pui-card pui-card--pad pui-span-2">
+            <div class="pui-actions" style="margin-bottom: 12px">
+                <span class="pui-pill">{{ 'now'|date('l, d F') }}</span>
+                <span class="pui-pill pui-pill--soft">{{ profile.gradeLevel.value }}. sınıf</span>
             </div>
-        {% endif %}
+            <h1 style="margin: 0 0 8px; font-family: var(--pnl-font-display, 'Space Grotesk', sans-serif); font-size: 30px; font-weight: 700">Merhaba, {{ user.firstName }}</h1>
+            {% if pending_homework is not empty %}
+                <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #3A4466">
+                    Bekleyen {{ pending_homework_total }} ödevin var.
+                    {% if pending_homework[0].dueAtLocal is defined %}
+                        En yakını <strong>{{ pending_homework[0].dueAtLocal }}</strong>’de teslim.
+                    {% endif %}
+                </p>
+            {% else %}
+                <p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5; color: #3A4466">Yayımlanan ders ve testlerden devam edebilirsin.</p>
+            {% endif %}
+            <div class="pui-actions">
+                <a class="pui-btn pui-btn--primary" href="{{ path('app_student_homeworks') }}">Ödevlerime git</a>
+                <a class="pui-btn pui-btn--ghost" href="{{ path('app_student_tests') }}">Test çöz</a>
+            </div>
+        </div>
+        <div class="pui-card pui-card--pad" style="display: flex; flex-direction: column; gap: 14px">
+            <span style="font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #6B7591">Kaldığın yerden devam et</span>
+            {% if continue_test %}
+                <div style="display: flex; flex-direction: column; gap: 4px">
+                    <span style="font-size: 17px; font-weight: 700">{{ continue_test.title }}</span>
+                    <span style="font-size: 14px; color: var(--pui-muted)">{{ continue_test.subject }}{% if continue_test.stateLabel %} · {{ continue_test.stateLabel }}{% endif %}</span>
+                </div>
+                <a class="pui-btn pui-btn--solid" style="margin-top: auto" href="{{ path('app_student_test_solve', {code: continue_test.code}) }}">Teste devam et</a>
+            {% else %}
+                <p style="margin: 0; color: var(--pui-muted); font-size: 14px">Şu anda devam eden bir testin yok.</p>
+                <a class="pui-btn pui-btn--ghost" style="margin-top: auto" href="{{ path('app_student_tests') }}">Testlere git</a>
+            {% endif %}
+        </div>
     </section>
 
-    {% if pending_homework is not empty %}
-        <section class="student-section" aria-labelledby="homework-heading" data-section="pending-homework">
-            <h2 id="homework-heading">Bekleyen ödevlerin</h2>
-            <ul class="pnl-list">
-                {% for row in pending_homework %}
-                    {% include 'panel/_list_row.html.twig' with {
-                        title: row.title,
-                        href: path('app_student_homework_show', {id: row.assignmentId}),
-                        meta: row.classroomName ~ ' · Son teslim ' ~ row.dueAtLocal,
-                        badge: {state: row.statusKey == 'draft' ? 'draft' : 'neutral', label: row.statusLabel},
-                    } only %}
-                {% endfor %}
-            </ul>
-            <p class="pnl-section-more">
-                <a href="{{ path('app_student_homeworks') }}">Tüm ödevlerim{% if pending_homework_total > pending_homework|length %} ({{ pending_homework_total }}){% endif %}</a>
-            </p>
+    {% if pending_homework is not empty or last_result %}
+        <section class="pui-grid-3">
+            {% if pending_homework is not empty %}
+                <div class="pui-card pui-span-2" data-section="pending-homework">
+                    <div class="pui-section-head">
+                        <h2>Bekleyen ödevlerin</h2>
+                        <span class="pui-count">{{ pending_homework_total }}</span>
+                        <a href="{{ path('app_student_homeworks') }}">Tüm ödevlerim</a>
+                    </div>
+                    {% for row in pending_homework %}
+                        <a class="pui-row" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">
+                            <span class="pui-row__icon" aria-hidden="true">
+                                {% include 'components/admin_icon.html.twig' with {icon: 'learning_contents'} only %}
+                            </span>
+                            <span class="pui-row__body">
+                                <span class="pui-row__title">{{ row.title }}</span>
+                                <span class="pui-row__meta">{{ row.classroomName }}{% if row.dueAtLocal %} · Son teslim {{ row.dueAtLocal }}{% endif %}</span>
+                            </span>
+                            {% if row.dueAtLocal %}
+                                <span class="pui-pill pui-pill--warn">{{ row.dueAtLocal }}</span>
+                            {% endif %}
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% if last_result %}
+                <div class="pui-card pui-card--pad" data-section="last-result" style="display: flex; flex-direction: column; gap: 14px">
+                    <h2 style="margin: 0; font-size: 17px; font-weight: 700">Son test sonucun</h2>
+                    <div style="display: flex; flex-direction: column; gap: 4px">
+                        <span style="font-size: 15px; font-weight: 700">{{ last_result.title }}</span>
+                        <span style="font-size: 14px; color: var(--pui-muted)">
+                            {{ last_result.subject }}
+                            {% if last_result.correct is not null %} · {{ last_result.correct }} doğru{% endif %}
+                            {% if last_result.completedAt %} · {{ last_result.completedAt }}{% endif %}
+                        </span>
+                        {% if last_result.percentage %}
+                            <span class="pui-pill pui-pill--ok" style="align-self: flex-start; margin-top: 8px">{{ last_result.percentage }}</span>
+                        {% endif %}
+                    </div>
+                    {% if last_result.code %}
+                        <a class="pui-btn pui-btn--ghost" style="margin-top: auto" href="{{ path('app_student_test_result', {code: last_result.code}) }}">Sonucu gör</a>
+                    {% endif %}
+                </div>
+            {% endif %}
         </section>
     {% endif %}
 
-    {% if last_result %}
-        <section class="student-section" aria-labelledby="last-result-heading" data-section="last-result">
-            <h2 id="last-result-heading">Son test sonucun</h2>
-            <article class="student-catalog-card">
-                <span class="student-catalog-card__title">{{ last_result.title }}</span>
-                <span class="student-catalog-card__meta muted">{{ last_result.subject }}{% if last_result.institutionName %} · {{ last_result.institutionName }}{% endif %}{% if last_result.completedAt %} · {{ last_result.completedAt }}{% endif %}</span>
-                {% if last_result.correct is not null %}
-                    <span class="student-catalog-card__meta">Doğru {{ last_result.correct }} · Yanlış {{ last_result.incorrect }} · Boş {{ last_result.unanswered }}</span>
-                    <span class="student-catalog-card__meta">{{ last_result.earned }} / {{ last_result.total }} · {{ last_result.percentage }}</span>
-                    <a href="{{ path('app_student_test_result', {code: last_result.code}) }}">Sonucu görüntüle</a>
-                {% else %}
-                    <span class="student-test-state">{{ last_result.stateLabel }}</span>
-                {% endif %}
-            </article>
-        </section>
-    {% endif %}
-
-    <section class="student-section" aria-labelledby="quick-heading">
-        <h2 id="quick-heading">Hızlı erişim</h2>
-        <ul class="student-quick-links">
+    <section>
+        <div class="pui-section-head" style="padding-left: 0">
+            <h2>Hızlı erişim</h2>
+        </div>
+        <div class="pui-grid-4">
             {% for link in quickLinks %}
                 {% if not link.soon and link.href %}
-                    <li>
-                        <a class="student-quick-card" href="{{ link.href }}">
-                            {% set icon = link.label == 'Dersler' ? 'courses' : (link.label == 'Testler' ? 'tests' : (link.label == 'Test geçmişim' ? 'history' : 'default')) %}
-                            {% include 'components/portal_icon.html.twig' with { icon: icon } only %}
-                            <span class="student-quick-card__label">{{ link.label }}</span>
-                        </a>
-                    </li>
+                    <a class="pui-quick" href="{{ link.href }}" style="background: {{ loop.index0 == 0 ? '#3550E6' : (loop.index0 == 1 ? '#6741D9' : (loop.index0 == 2 ? '#0B7285' : '#C2410C')) }}">
+                        <span class="pui-quick__icon" aria-hidden="true">
+                            {% set icon = link.label starts with 'Ders' ? 'catalog' : (link.label starts with 'Test' ? 'tests' : (link.label starts with 'Soru' ? 'questions' : 'clock')) %}
+                            {% include 'components/admin_icon.html.twig' with {icon: icon} only %}
+                        </span>
+                        <span>
+                            <span class="pui-quick__title">{{ link.label }}</span>
+                            {% if link.hint|default('') %}<span class="pui-quick__meta" style="display:block">{{ link.hint }}</span>{% endif %}
+                        </span>
+                    </a>
                 {% endif %}
             {% endfor %}
-        </ul>
-        {% for link in quickLinks %}
-            {% if link.soon or link.href is null %}
-                <p class="student-soon">{{ link.label }} · <span class="student-badge">Yakında</span></p>
-            {% endif %}
-        {% endfor %}
+        </div>
     </section>
 
-    <p class="student-dashboard__actions">
-        <a href="{{ path('app_student_profile') }}">Profil bilgilerini düzenle</a>
-    </p>
     {% if institution_memberships is not empty %}
-        <section class="student-section" aria-labelledby="institution-heading">
-            <h2 id="institution-heading">Kurum ve sınıf</h2>
-            <ul class="pnl-list">
-                {% for membership in institution_memberships %}
-                    {% include 'panel/_list_row.html.twig' with {
-                        title: membership.institutionName,
-                        meta: membership.roleLabel ~ ' · ' ~ membership.statusLabel ~ (membership.classroomNames is not empty ? ' · ' ~ membership.classroomNames|join(', ') : ''),
-                    } only %}
-                {% endfor %}
-            </ul>
+        <section class="pui-card pui-card--pad" aria-labelledby="institution-heading" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+            <span class="pui-row__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'classrooms'} only %}</span>
+            <div style="flex: 1; min-width: 200px">
+                <h2 id="institution-heading" style="margin: 0; font-size: 15px; font-weight: 700">{{ institution_memberships[0].institutionName }}</h2>
+                <p style="margin: 0; font-size: 14px; color: var(--pui-muted)">
+                    {{ institution_memberships[0].roleLabel }}
+                    {% if institution_memberships[0].classroomNames is not empty %} · {{ institution_memberships[0].classroomNames|join(', ') }}{% endif %}
+                </p>
+            </div>
+            <a class="pui-btn pui-btn--ghost" href="{{ path('app_student_profile') }}">Profilimi düzenle</a>
         </section>
     {% endif %}
-</section>
+</div>
 {% endblock %}

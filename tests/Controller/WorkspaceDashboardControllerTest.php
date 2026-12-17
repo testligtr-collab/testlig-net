@@ -75,32 +75,31 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertResponseHeaderSame('Referrer-Policy', 'no-referrer');
         $csp = $client->getResponse()->headers->get('Content-Security-Policy') ?? '';
         self::assertStringContainsString("default-src 'self'", $csp);
-        self::assertSelectorTextContains('h1', 'Çalışma alanı');
+        self::assertSelectorTextContains('h1', 'Merhaba');
         self::assertSelectorNotExists('#review-queue');
         self::assertSelectorExists('a[href="/calisma-alani"]');
         self::assertSelectorNotExists('a[href="/yonetim"]');
         self::assertStringNotContainsString('Yayımla', (string) $client->getResponse()->getContent());
         self::assertStringNotContainsString('ws-teacher-home@example.com', (string) $client->getResponse()->getContent());
-        self::assertSelectorExists('[data-metric="drafts"]');
-        self::assertSelectorExists('[data-metric="classrooms"]');
-        self::assertSelectorTextContains('[data-metric="drafts"]', '0');
-        self::assertSelectorTextContains('[data-metric="classrooms"]', '0');
+        self::assertSelectorExists('.pui-shell');
+        self::assertSelectorExists('a[href="/yonetim/icerikler"]');
+        self::assertSelectorExists('a[href="/ogretmen/siniflarim"]');
+        self::assertSelectorExists('.pui-bottom-nav');
 
         $client->request('GET', '/yonetim');
         self::assertResponseStatusCodeSame(403);
 
         $client->request('GET', '/yonetim/icerikler');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.aui-crumb', 'Çalışma alanı');
-        self::assertSelectorExists('.panel-nav-group--education a[href="/ogretmen/profil"]');
-        self::assertSelectorNotExists('#nav-group-learning');
-        self::assertSelectorNotExists('a[href="/ogretmen/siniflarim"]');
-        self::assertSelectorExists('nav.bottom-nav');
+        self::assertSelectorExists('.pui-shell');
+        self::assertSelectorExists('a[href="/ogretmen/profil"]');
+        self::assertSelectorExists('a[href="/ogretmen/siniflarim"]');
+        self::assertSelectorExists('.pui-bottom-nav');
         $client->request('GET', '/yonetim/sorular');
-        self::assertSelectorTextContains('.aui-crumb', 'Çalışma alanı');
-        self::assertSelectorTextContains('.aui-crumb', 'Soru Havuzu');
+        self::assertSelectorExists('.pui-shell');
+        self::assertSelectorExists('a[href="/yonetim/sorular"][aria-current="page"]');
         $client->request('GET', '/yonetim/testler');
-        self::assertSelectorTextContains('.aui-crumb', 'Testler');
+        self::assertSelectorExists('a[href="/yonetim/testler"][aria-current="page"]');
     }
 
     public function testAdminRootRemainsYonetim(): void

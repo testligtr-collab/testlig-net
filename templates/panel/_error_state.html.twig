@@ -1,0 +1,14 @@
+{#
+  In-panel 404 / 403 card.
+  Optional: title, description, action_href, action_label
+#}
+<div class="pui-error-card" role="status">
+    <span class="pui-empty__icon pui-empty__icon--muted" aria-hidden="true">
+        {% include 'components/admin_icon.html.twig' with {icon: 'default'} only %}
+    </span>
+    <h2>{{ title|default('Bu sayfaya ulaşılamıyor') }}</h2>
+    <p>{{ description|default('Sayfa kaldırılmış ya da hesabının bu sayfayı görme izni yok. Menü ve hesabın yerinde, panele dönebilirsin.') }}</p>
+    {% if action_href|default('') != '' %}
+        <a class="pui-btn pui-btn--ghost" href="{{ action_href }}">{{ action_label|default('Panelime dön') }}</a>
+    {% endif %}
+</div>

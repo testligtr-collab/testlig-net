@@ -10,7 +10,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 /**
  * Presentation-only navigation for the student, parent, teacher and institution shells.
  *
- * Links mirror the existing role headers; route access is still enforced by each controller.
+ * Links mirror the existing role routes; route access is still enforced by each controller.
  * The role id always comes from a layout template, never from request input. Icon ids are
  * fixed here and still pass through the allowlist in components/admin_icon.html.twig.
  */
@@ -25,7 +25,10 @@ final class PanelNavBuilder
      *     sidebar_id: string,
      *     brand_route: string,
      *     notifications: bool,
+     *     search: bool,
+     *     search_placeholder: string,
      *     primary: list<string>,
+     *     groups: list<array{label: ?string, items: list<string>}>,
      *     items: list<array{id: string, label: string, route: string, icon: string, routes?: list<string>, prefixes?: list<string>}>
      * }>
      */
@@ -38,16 +41,24 @@ final class PanelNavBuilder
             'sidebar_id' => 'student-sidebar',
             'brand_route' => 'app_student_dashboard',
             'notifications' => true,
-            'primary' => ['dashboard', 'courses', 'tests', 'homeworks', 'qna'],
+            'search' => false,
+            'search_placeholder' => '',
+            'primary' => ['dashboard', 'courses', 'tests', 'homeworks'],
+            'groups' => [
+                ['label' => null, 'items' => ['dashboard']],
+                ['label' => 'Öğren', 'items' => ['courses', 'tests', 'homeworks', 'qna']],
+                ['label' => 'Ben', 'items' => ['history', 'notifications', 'support', 'profile']],
+            ],
             'items' => [
-                ['id' => 'dashboard', 'label' => 'Panel', 'route' => 'app_student_dashboard', 'icon' => 'dashboard', 'routes' => ['app_student_dashboard']],
-                ['id' => 'courses', 'label' => 'Dersler', 'route' => 'app_student_courses', 'icon' => 'catalog', 'routes' => ['app_student_courses', 'app_student_course_subject', 'app_student_course_unit', 'app_student_course_topic']],
-                ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_student_tests', 'icon' => 'tests', 'routes' => ['app_student_tests', 'app_student_test_show', 'app_student_test_solve', 'app_student_test_result']],
+                ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_student_dashboard', 'icon' => 'dashboard', 'routes' => ['app_student_dashboard']],
+                ['id' => 'courses', 'label' => 'Derslerim', 'route' => 'app_student_courses', 'icon' => 'catalog', 'routes' => ['app_student_courses', 'app_student_course_subject', 'app_student_course_unit', 'app_student_course_topic']],
+                ['id' => 'tests', 'label' => 'Testlerim', 'route' => 'app_student_tests', 'icon' => 'tests', 'routes' => ['app_student_tests', 'app_student_test_show', 'app_student_test_solve', 'app_student_test_result']],
                 ['id' => 'homeworks', 'label' => 'Ödevlerim', 'route' => 'app_student_homeworks', 'icon' => 'learning_contents', 'routes' => ['app_student_homeworks', 'app_student_homework_show', 'app_student_homework_draft', 'app_student_homework_submit']],
                 ['id' => 'qna', 'label' => 'Soru-Cevap', 'route' => 'app_student_qna_index', 'icon' => 'questions', 'routes' => ['app_student_qna_index', 'app_student_qna_new', 'app_student_qna_show']],
                 ['id' => 'history', 'label' => 'Geçmişim', 'route' => 'app_student_test_history', 'icon' => 'clock', 'routes' => ['app_student_test_history']],
+                ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'default', 'prefixes' => ['app_notifications']],
+                ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support', 'icon' => 'default', 'prefixes' => ['app_support', 'app_feedback']],
                 ['id' => 'profile', 'label' => 'Profil', 'route' => 'app_student_profile', 'icon' => 'users', 'routes' => ['app_student_profile', 'app_student_onboarding']],
-                ['id' => 'account', 'label' => 'Hesabım', 'route' => 'app_account', 'icon' => 'account', 'routes' => ['app_account', 'app_account_change_password']],
             ],
         ],
         'parent' => [
@@ -58,12 +69,20 @@ final class PanelNavBuilder
             'sidebar_id' => 'parent-sidebar',
             'brand_route' => 'app_parent_dashboard',
             'notifications' => true,
-            'primary' => ['dashboard', 'tests', 'children', 'account'],
+            'search' => false,
+            'search_placeholder' => '',
+            'primary' => ['dashboard', 'children', 'tests', 'notifications'],
+            'groups' => [
+                ['label' => null, 'items' => ['dashboard']],
+                ['label' => 'Çocuklarım', 'items' => ['children', 'tests']],
+                ['label' => 'Hesap', 'items' => ['notifications', 'support']],
+            ],
             'items' => [
-                ['id' => 'dashboard', 'label' => 'Panel', 'route' => 'app_parent_dashboard', 'icon' => 'dashboard', 'routes' => ['app_parent_dashboard']],
-                ['id' => 'children', 'label' => 'Çocuklarım', 'route' => 'app_parent_children', 'icon' => 'users', 'routes' => ['app_parent_children', 'app_parent_child']],
+                ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_parent_dashboard', 'icon' => 'dashboard', 'routes' => ['app_parent_dashboard']],
+                ['id' => 'children', 'label' => 'Çocuklarım', 'route' => 'app_parent_children', 'icon' => 'users', 'routes' => ['app_parent_children', 'app_parent_child', 'app_parent_link']],
                 ['id' => 'tests', 'label' => 'Test sonuçları', 'route' => 'app_parent_tests', 'icon' => 'tests', 'routes' => ['app_parent_tests']],
-                ['id' => 'account', 'label' => 'Hesabım', 'route' => 'app_account', 'icon' => 'account', 'routes' => ['app_account', 'app_account_change_password']],
+                ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'default', 'prefixes' => ['app_notifications']],
+                ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support', 'icon' => 'default', 'prefixes' => ['app_support', 'app_feedback']],
             ],
         ],
         'teacher' => [
@@ -74,17 +93,25 @@ final class PanelNavBuilder
             'sidebar_id' => 'teacher-sidebar',
             'brand_route' => 'app_workspace_dashboard',
             'notifications' => true,
-            'primary' => ['workspace', 'classrooms', 'homeworks', 'contents', 'questions'],
+            'search' => true,
+            'search_placeholder' => 'İçerik, soru, test ara…',
+            'primary' => ['dashboard', 'classrooms', 'homeworks', 'contents'],
+            'groups' => [
+                ['label' => null, 'items' => ['dashboard']],
+                ['label' => 'Sınıf', 'items' => ['classrooms', 'homeworks']],
+                ['label' => 'Üretim', 'items' => ['contents', 'questions', 'tests']],
+                ['label' => 'Hesap', 'items' => ['profile', 'notifications', 'support']],
+            ],
             'items' => [
-                ['id' => 'workspace', 'label' => 'Çalışma alanı', 'route' => 'app_workspace_dashboard', 'icon' => 'dashboard', 'routes' => ['app_workspace_dashboard']],
-                ['id' => 'contents', 'label' => 'İçerikler', 'route' => 'app_admin_learning_contents', 'icon' => 'learning_contents', 'prefixes' => ['app_admin_learning_content']],
-                ['id' => 'questions', 'label' => 'Sorular', 'route' => 'app_admin_questions', 'icon' => 'questions', 'prefixes' => ['app_admin_question']],
-                ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_admin_tests', 'icon' => 'tests', 'prefixes' => ['app_admin_test']],
+                ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_workspace_dashboard', 'icon' => 'dashboard', 'routes' => ['app_workspace_dashboard']],
                 ['id' => 'classrooms', 'label' => 'Sınıflarım', 'route' => 'app_teacher_classrooms', 'icon' => 'classrooms', 'prefixes' => ['app_teacher_classroom', 'app_teacher_test']],
-                ['id' => 'homeworks', 'label' => 'Ödevlerim', 'route' => 'app_teacher_homeworks', 'icon' => 'calendar', 'prefixes' => ['app_teacher_homework']],
+                ['id' => 'homeworks', 'label' => 'Ödevler', 'route' => 'app_teacher_homeworks', 'icon' => 'calendar', 'prefixes' => ['app_teacher_homework']],
+                ['id' => 'contents', 'label' => 'İçeriklerim', 'route' => 'app_admin_learning_contents', 'icon' => 'learning_contents', 'prefixes' => ['app_admin_learning_content']],
+                ['id' => 'questions', 'label' => 'Soru havuzu', 'route' => 'app_admin_questions', 'icon' => 'questions', 'prefixes' => ['app_admin_question']],
+                ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_admin_tests', 'icon' => 'tests', 'prefixes' => ['app_admin_test']],
                 ['id' => 'profile', 'label' => 'Mesleki profil', 'route' => 'app_teacher_profile', 'icon' => 'users', 'routes' => ['app_teacher_profile']],
-                ['id' => 'account', 'label' => 'Hesabım', 'route' => 'app_account', 'icon' => 'account', 'routes' => ['app_account', 'app_account_change_password']],
-                ['id' => 'home', 'label' => 'Ana sayfa', 'route' => 'app_home', 'icon' => 'globe'],
+                ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'default', 'prefixes' => ['app_notifications']],
+                ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support', 'icon' => 'default', 'prefixes' => ['app_support', 'app_feedback']],
             ],
         ],
         'institution' => [
@@ -94,16 +121,25 @@ final class PanelNavBuilder
             'drawer_id' => 'institution-mobile-nav',
             'sidebar_id' => 'institution-sidebar',
             'brand_route' => 'app_institution_overview',
-            'notifications' => false,
-            'primary' => ['overview', 'teachers', 'students', 'classrooms', 'tests'],
+            'notifications' => true,
+            'search' => true,
+            'search_placeholder' => 'Öğrenci, öğretmen, sınıf ara…',
+            'primary' => ['overview', 'teachers', 'students', 'classrooms'],
+            'groups' => [
+                ['label' => null, 'items' => ['overview']],
+                ['label' => 'Okul', 'items' => ['classrooms', 'teachers', 'students', 'years']],
+                ['label' => 'Ölçme', 'items' => ['tests']],
+                ['label' => 'Hesap', 'items' => ['notifications', 'support']],
+            ],
             'items' => [
                 ['id' => 'overview', 'label' => 'Genel bakış', 'route' => 'app_institution_overview', 'icon' => 'dashboard'],
                 ['id' => 'classrooms', 'label' => 'Sınıflar', 'route' => 'app_institution_classrooms', 'icon' => 'classrooms'],
                 ['id' => 'teachers', 'label' => 'Öğretmenler', 'route' => 'app_institution_teachers', 'icon' => 'users'],
                 ['id' => 'students', 'label' => 'Öğrenciler', 'route' => 'app_institution_students', 'icon' => 'users'],
+                ['id' => 'years', 'label' => 'Eğitim dönemleri', 'route' => 'app_institution_academic_years', 'icon' => 'calendar'],
                 ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_institution_tests', 'icon' => 'tests'],
-                ['id' => 'account', 'label' => 'Hesabım', 'route' => 'app_account', 'icon' => 'account'],
-                ['id' => 'home', 'label' => 'Ana sayfa', 'route' => 'app_home', 'icon' => 'globe'],
+                ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'default', 'prefixes' => ['app_notifications']],
+                ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support', 'icon' => 'default', 'prefixes' => ['app_support', 'app_feedback']],
             ],
         ],
     ];
@@ -128,7 +164,11 @@ final class PanelNavBuilder
      *     notifications: bool,
      *     notifications_href: string,
      *     notifications_current: bool,
+     *     search: bool,
+     *     search_placeholder: string,
+     *     account_href: string,
      *     items: list<array{id: string, label: string, href: string, current: bool, icon: string}>,
+     *     groups: list<array{label: ?string, items: list<array{id: string, label: string, href: string, current: bool, icon: string}>}>,
      *     primary: list<array{id: string, label: string, href: string, current: bool, icon: string}>,
      *     more: list<array{id: string, label: string, href: string, current: bool, icon: string}>
      * }
@@ -153,13 +193,34 @@ final class PanelNavBuilder
             ];
         }
 
+        $groups = [];
+        foreach ($config['groups'] as $group) {
+            $groupItems = [];
+            foreach ($group['items'] as $id) {
+                if (isset($items[$id])) {
+                    $groupItems[] = $items[$id];
+                }
+            }
+            if ([] !== $groupItems) {
+                $groups[] = [
+                    'label' => $group['label'],
+                    'items' => $groupItems,
+                ];
+            }
+        }
+
         $primary = [];
         foreach ($config['primary'] as $id) {
             if (isset($items[$id])) {
                 $primary[] = $items[$id];
             }
         }
-        $more = array_values(array_filter($items, static fn (array $item): bool => !\in_array($item['id'], $config['primary'], true)));
+        $more = array_values(array_filter(
+            $items,
+            static fn (array $item): bool => !\in_array($item['id'], $config['primary'], true),
+        ));
+
+        $notificationsCurrent = str_starts_with($route, 'app_notifications');
 
         return [
             'role' => $role,
@@ -171,8 +232,12 @@ final class PanelNavBuilder
             'brand_href' => $this->urlGenerator->generate($config['brand_route']),
             'notifications' => $config['notifications'],
             'notifications_href' => $this->urlGenerator->generate('app_notifications'),
-            'notifications_current' => str_starts_with($route, 'app_notifications'),
+            'notifications_current' => $notificationsCurrent,
+            'search' => $config['search'],
+            'search_placeholder' => $config['search_placeholder'],
+            'account_href' => $this->urlGenerator->generate('app_account'),
             'items' => array_values($items),
+            'groups' => $groups,
             'primary' => $primary,
             'more' => $more,
         ];

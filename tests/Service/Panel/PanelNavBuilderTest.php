@@ -12,30 +12,34 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 final class PanelNavBuilderTest extends TestCase
 {
-    public function testStudentKeepsHeaderLabelsAndMarksTheCurrentRoute(): void
+    public function testStudentGroupsAndMarksTheCurrentRoute(): void
     {
         $nav = $this->builder('app_student_test_solve')->build('student');
 
         self::assertSame(
-            ['Panel', 'Dersler', 'Testler', 'Ödevlerim', 'Soru-Cevap', 'Geçmişim', 'Profil', 'Hesabım'],
+            ['Panelim', 'Derslerim', 'Testlerim', 'Ödevlerim', 'Soru-Cevap', 'Geçmişim', 'Bildirimler', 'Destek', 'Profil'],
             array_column($nav['items'], 'label'),
         );
         self::assertSame(['tests'], $this->currentIds($nav['items']));
-        self::assertSame(['Panel', 'Dersler', 'Testler', 'Ödevlerim', 'Soru-Cevap'], array_column($nav['primary'], 'label'));
-        self::assertSame(['Geçmişim', 'Profil', 'Hesabım'], array_column($nav['more'], 'label'));
+        self::assertSame(['Panelim', 'Derslerim', 'Testlerim', 'Ödevlerim'], array_column($nav['primary'], 'label'));
+        self::assertSame(
+            ['Öğren', 'Ben'],
+            array_values(array_filter(array_column($nav['groups'], 'label'))),
+        );
         self::assertSame('student-mobile-nav', $nav['drawer_id']);
         self::assertSame('/r/app_student_dashboard', $nav['brand_href']);
         self::assertTrue($nav['notifications']);
-        self::assertNotContains('Çocuklarım', array_column($nav['items'], 'label'));
-        self::assertNotContains('Ödemeler', array_column($nav['items'], 'label'));
+        self::assertFalse($nav['search']);
+        self::assertNotContains('Hesabım', array_column($nav['items'], 'label'));
+        self::assertNotContains('Ana sayfa', array_column($nav['items'], 'label'));
     }
 
     public function testParentPrimaryTabsFollowTheMobileOrder(): void
     {
         $nav = $this->builder('app_parent_child')->build('parent');
 
-        self::assertSame(['Panel', 'Çocuklarım', 'Test sonuçları', 'Hesabım'], array_column($nav['items'], 'label'));
-        self::assertSame(['Panel', 'Test sonuçları', 'Çocuklarım', 'Hesabım'], array_column($nav['primary'], 'label'));
+        self::assertSame(['Panelim', 'Çocuklarım', 'Test sonuçları', 'Bildirimler', 'Destek'], array_column($nav['items'], 'label'));
+        self::assertSame(['Panelim', 'Çocuklarım', 'Test sonuçları', 'Bildirimler'], array_column($nav['primary'], 'label'));
         self::assertSame(['children'], $this->currentIds($nav['items']));
         self::assertSame('parent-mobile-nav', $nav['drawer_id']);
     }
@@ -45,12 +49,13 @@ final class PanelNavBuilderTest extends TestCase
         $nav = $this->builder('app_teacher_homework_show')->build('teacher');
 
         self::assertSame(
-            ['Çalışma alanı', 'İçerikler', 'Sorular', 'Testler', 'Sınıflarım', 'Ödevlerim', 'Mesleki profil', 'Hesabım', 'Ana sayfa'],
+            ['Panelim', 'Sınıflarım', 'Ödevler', 'İçeriklerim', 'Soru havuzu', 'Testler', 'Mesleki profil', 'Bildirimler', 'Destek'],
             array_column($nav['items'], 'label'),
         );
         self::assertSame(['homeworks'], $this->currentIds($nav['items']));
-        self::assertSame(['Çalışma alanı', 'Sınıflarım', 'Ödevlerim', 'İçerikler', 'Sorular'], array_column($nav['primary'], 'label'));
+        self::assertSame(['Panelim', 'Sınıflarım', 'Ödevler', 'İçeriklerim'], array_column($nav['primary'], 'label'));
         self::assertSame('/r/app_workspace_dashboard', $nav['brand_href']);
+        self::assertTrue($nav['search']);
         self::assertSame('teacher-mobile-nav', $nav['drawer_id']);
     }
 
@@ -59,16 +64,20 @@ final class PanelNavBuilderTest extends TestCase
         $nav = $this->builder('app_institution_teacher_invite')->build('institution', 'teachers');
 
         self::assertSame(['teachers'], $this->currentIds($nav['items']));
-        self::assertSame(['Genel bakış', 'Öğretmenler', 'Öğrenciler', 'Sınıflar', 'Testler'], array_column($nav['primary'], 'label'));
-        self::assertSame(['Hesabım', 'Ana sayfa'], array_column($nav['more'], 'label'));
-        self::assertFalse($nav['notifications']);
+        self::assertSame(['Genel bakış', 'Öğretmenler', 'Öğrenciler', 'Sınıflar'], array_column($nav['primary'], 'label'));
+        self::assertContains('Eğitim dönemleri', array_column($nav['items'], 'label'));
+        self::assertContains('Bildirimler', array_column($nav['items'], 'label'));
+        self::assertTrue($nav['notifications']);
+        self::assertTrue($nav['search']);
+        self::assertNotContains('Hesabım', array_column($nav['items'], 'label'));
+        self::assertNotContains('Ana sayfa', array_column($nav['items'], 'label'));
     }
 
-    public function testNotificationRoutesDoNotMarkANavItem(): void
+    public function testNotificationRoutesMarkNotificationsItem(): void
     {
         $nav = $this->builder('app_notifications')->build('student');
 
-        self::assertSame([], $this->currentIds($nav['items']));
+        self::assertSame(['notifications'], $this->currentIds($nav['items']));
         self::assertTrue($nav['notifications_current']);
     }
 

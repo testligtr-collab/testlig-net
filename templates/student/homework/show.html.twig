@@ -38,7 +38,7 @@
                 {% if detail.submitted %}
                     <div class="shw-readonly shw-wrap">{{ detail.body|nl2br }}</div>
                     {% if detail.submittedAtLocal %}
-                        <p class="shw-hint">Gönderim: {{ detail.submittedAtLocal }} (Europe/Istanbul)</p>
+                        <p class="shw-hint">Gönderim: {{ detail.submittedAtLocal }}</p>
                     {% endif %}
                 {% elseif detail.writable %}
                     <form id="shw-draft-form" method="post" action="{{ path('app_student_homework_draft', {id: detail.assignmentId}) }}" class="shw-form">
@@ -149,7 +149,7 @@
                     </div>
                     <div>
                         <dt>Son teslim</dt>
-                        <dd>{{ detail.dueAtLocal }} <span class="shw-hint">(Europe/Istanbul)</span></dd>
+                        <dd>{{ detail.dueAtLocal }} </dd>
                     </div>
                     <div>
                         <dt>Durum</dt>

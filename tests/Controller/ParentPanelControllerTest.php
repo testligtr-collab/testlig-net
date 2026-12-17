@@ -97,7 +97,7 @@ final class ParentPanelControllerTest extends WebTestCase
         self::assertSelectorExists('button.nav-toggle');
         self::assertSelectorExists('#parent-mobile-nav');
         self::assertSelectorExists('a[aria-current="page"]');
-        foreach (['Panel', 'Çocuklarım', 'Test sonuçları', 'Hesabım'] as $label) {
+        foreach (['Panelim', 'Çocuklarım', 'Test sonuçları', 'Hesabım'] as $label) {
             self::assertStringContainsString($label, $html);
         }
         self::assertSelectorExists('form[action="/cikis"] input[name="_csrf_token"]');

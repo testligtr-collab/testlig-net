@@ -1232,6 +1232,18 @@ a.aui-table__title:hover {
     }
 }
 
+@media (max-width: 900px) {
+    .admin-settings-page .aui-tabs {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 8px;
+    }
+
+    .admin-settings-page .aui-tabs__link {
+        flex: 1 1 auto;
+    }
+}
+
 @media (max-width: 640px) {
     .admin-settings-page .aui-tabs {
         flex-wrap: wrap;
