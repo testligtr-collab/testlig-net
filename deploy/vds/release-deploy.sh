@@ -446,7 +446,7 @@ else
     log "ols_stop_status=${stop_status}"
     log "ols_stop_output=$(safe_output "$stop_output")"
     wait_for_ols_stop
-    recycle_site_lsphp
+    recycle_site_lsphp || log "lsphp_recycle=failed (continuing to start OLS)"
     set +e
     start_output="$("$LSWSCTRL" start 2>&1)"
     start_status=$?

@@ -274,7 +274,7 @@ if [ "$need_hard_recycle" -eq 1 ]; then
   printf 'lswsctrl_stop_output='
   safe_output "$stop_output"
   sleep "$pause_seconds"
-  recycle_site_lsphp
+  recycle_site_lsphp || printf 'lsphp_recycle=failed\n'
 
   set +e
   start_output="$("$lswsctrl" start 2>&1)"
