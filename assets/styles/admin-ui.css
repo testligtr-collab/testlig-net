@@ -2715,6 +2715,25 @@ a.aui-table__title:hover {
     gap: 8px;
 }
 
+.aui-choice--storage {
+    flex-wrap: wrap;
+    align-items: center;
+    cursor: default;
+}
+
+.aui-choice__pick {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    flex: 1 1 280px;
+    min-width: 0;
+    cursor: pointer;
+}
+
+.aui-choice--storage .aui-btn {
+    margin-left: auto;
+}
+
 .aui-choice__state {
     display: none;
     font-size: 12px;

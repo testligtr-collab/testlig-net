@@ -82,12 +82,18 @@ test('admin UI kit: paket listesi, paket ayrıntısı ve platform ayarları temi
     await shot(page, info, 'superadmin', 'admin-ui-kit-paket-detay', viewport.name);
     await fullPageShot(page, info, `superadmin-admin-ui-kit-paket-detay-full-${viewport.name}.png`);
 
-    // 3) Platform ayarları (üç sekme)
-    for (const tab of ['bakim', 'duyuru', 'ozellikler'] as const) {
+    // 3) Platform ayarları (dört sekme)
+    for (const tab of ['bakim', 'duyuru', 'ozellikler', 'depolama'] as const) {
       await page.goto(`/yonetim/bolum/ayarlar?sekme=${tab}`);
       await expect(page.getByRole('heading', { level: 1, name: 'Platform ayarları' })).toBeVisible();
       await expect(page.locator(`#aui-tab-${tab}`)).toHaveAttribute('aria-current', 'page');
       await expect(page.locator('.aui-tabs a[aria-current="page"]')).toHaveCount(1);
+      if (tab === 'depolama') {
+        await expect(page.getByRole('heading', { name: 'Yeni dosyalar nereye kaydedilsin?' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Kayıtlı dosyalar' })).toBeVisible();
+        await expect(page.locator('input[type="password"]')).toHaveCount(0);
+        await expect(page.getByRole('button', { name: 'Bağlantıyı test et' })).toHaveCount(3);
+      }
       await assertPlainText(page, `ayarlar ${tab} ${viewport.name}`);
       await assertNoHorizontalOverflow(page, `ayarlar ${tab} ${viewport.name}`);
       await assertLayout(page);

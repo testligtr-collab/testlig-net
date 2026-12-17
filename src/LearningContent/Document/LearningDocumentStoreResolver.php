@@ -7,6 +7,7 @@ namespace App\LearningContent\Document;
 use App\Entity\LearningDocumentAsset;
 use App\Enum\LearningDocumentStorageProvider;
 use App\Exception\LearningContentException;
+use App\PlatformSettings\UploadStorageProviderChoice;
 
 /**
  * The upload setting chooses the provider of a new PDF only.
@@ -21,12 +22,13 @@ final class LearningDocumentStoreResolver
         private readonly R2Configuration $r2Configuration,
         private readonly BunnyStorageConfiguration $bunnyConfiguration,
         private readonly string $uploadProvider,
+        private readonly ?UploadStorageProviderChoice $choice = null,
     ) {
     }
 
     public function forUpload(): LearningDocumentUploadTarget
     {
-        $provider = strtolower(trim($this->uploadProvider));
+        $provider = null !== $this->choice ? $this->choice->forDocuments() : strtolower(trim($this->uploadProvider));
         if ('local' === $provider || '' === $provider) {
             return new LearningDocumentUploadTarget($this->local, LearningDocumentStorageProvider::Local);
         }

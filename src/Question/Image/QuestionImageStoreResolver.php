@@ -7,6 +7,7 @@ namespace App\Question\Image;
 use App\Enum\StoredMediaStorageProvider;
 use App\Exception\QuestionException;
 use App\LearningContent\Document\BunnyStorageConfiguration;
+use App\PlatformSettings\UploadStorageProviderChoice;
 
 final class QuestionImageStoreResolver
 {
@@ -15,6 +16,7 @@ final class QuestionImageStoreResolver
         private readonly BunnyQuestionImageClient $bunny,
         private readonly BunnyStorageConfiguration $configuration,
         private readonly string $uploadProvider,
+        private readonly ?UploadStorageProviderChoice $choice = null,
     ) {
     }
 
@@ -25,7 +27,7 @@ final class QuestionImageStoreResolver
 
     public function provider(): StoredMediaStorageProvider
     {
-        $provider = strtolower(trim($this->uploadProvider));
+        $provider = null !== $this->choice ? $this->choice->forQuestionImages() : strtolower(trim($this->uploadProvider));
         if ('' === $provider || 'local' === $provider) {
             return StoredMediaStorageProvider::Local;
         }

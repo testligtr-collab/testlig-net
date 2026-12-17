@@ -30,6 +30,7 @@ final class PlatformSettingsSnapshot
         public readonly ?\DateTimeImmutable $updatedAt,
         public readonly bool $hasRecord,
         public readonly array $featureFlags = [],
+        public readonly ?string $uploadStorageProvider = null,
     ) {
     }
 
@@ -59,6 +60,7 @@ final class PlatformSettingsSnapshot
             self::utc($row['updated_at'] ?? null),
             true,
             self::parseFeatureFlags($row['feature_flags'] ?? null),
+            self::parseUploadProvider($row['upload_storage_provider'] ?? null),
         );
     }
 
@@ -80,6 +82,7 @@ final class PlatformSettingsSnapshot
             'updated_at' => $this->updatedAt?->getTimestamp(),
             'has_record' => $this->hasRecord,
             'feature_flags' => $this->featureFlags,
+            'upload_storage_provider' => $this->uploadStorageProvider,
         ];
     }
 
@@ -106,6 +109,7 @@ final class PlatformSettingsSnapshot
             $ts($data['updated_at'] ?? null),
             (bool) ($data['has_record'] ?? false),
             self::parseFeatureFlags($data['feature_flags'] ?? null),
+            self::parseUploadProvider($data['upload_storage_provider'] ?? null),
         );
     }
 
@@ -144,6 +148,16 @@ final class PlatformSettingsSnapshot
         }
 
         return $flags;
+    }
+
+    public static function parseUploadProvider(mixed $raw): ?string
+    {
+        if (!\is_string($raw)) {
+            return null;
+        }
+        $provider = strtolower(trim($raw));
+
+        return \in_array($provider, ['local', 'bunny', 'r2'], true) ? $provider : null;
     }
 
     public function effectiveMaintenanceMessage(): string

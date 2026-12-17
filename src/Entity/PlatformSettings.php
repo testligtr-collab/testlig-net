@@ -71,6 +71,10 @@ class PlatformSettings
     #[ORM\Column(name: 'feature_flags', type: Types::JSON, nullable: true)]
     private ?array $featureFlags = null;
 
+    /** Null keeps the environment upload provider until a SuperAdmin saves a tested choice. */
+    #[ORM\Column(name: 'upload_storage_provider', length: 16, nullable: true)]
+    private ?string $uploadStorageProvider = null;
+
     #[ORM\Column(type: Types::INTEGER, options: ['unsigned' => true, 'default' => 0])]
     private int $version = 0;
 
@@ -152,6 +156,11 @@ class PlatformSettings
     public function getFeatureFlags(): ?array
     {
         return $this->featureFlags;
+    }
+
+    public function getUploadStorageProvider(): ?string
+    {
+        return $this->uploadStorageProvider;
     }
 
     public function getVersion(): int

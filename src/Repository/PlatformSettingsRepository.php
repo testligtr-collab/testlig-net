@@ -20,7 +20,7 @@ use Symfony\Component\Uid\Uuid;
 class PlatformSettingsRepository extends ServiceEntityRepository
 {
     private const COLUMNS = 'id, maintenance_enabled, maintenance_message, banner_enabled, banner_text, banner_tone,
-        banner_link_page_id, banner_starts_at, banner_ends_at, feature_flags, version, updated_at';
+        banner_link_page_id, banner_starts_at, banner_ends_at, feature_flags, upload_storage_provider, version, updated_at';
 
     public function __construct(ManagerRegistry $registry)
     {
@@ -62,10 +62,10 @@ class PlatformSettingsRepository extends ServiceEntityRepository
         $this->getEntityManager()->getConnection()->executeStatement(
             'INSERT INTO platform_settings
                 (id, settings_key, maintenance_enabled, maintenance_message, banner_enabled, banner_text, banner_tone,
-                 banner_link_page_id, banner_starts_at, banner_ends_at, feature_flags, version, updated_by_id, created_at, updated_at)
+                 banner_link_page_id, banner_starts_at, banner_ends_at, feature_flags, upload_storage_provider, version, updated_by_id, created_at, updated_at)
              VALUES
                 (:id, :settings_key, :maintenance_enabled, :maintenance_message, :banner_enabled, :banner_text, :banner_tone,
-                 :banner_link_page_id, :banner_starts_at, :banner_ends_at, :feature_flags, 1, :actor_id, :now, :now)',
+                 :banner_link_page_id, :banner_starts_at, :banner_ends_at, :feature_flags, :upload_storage_provider, 1, :actor_id, :now, :now)',
             $this->params($values) + [
                 'id' => $id->toBinary(),
                 'settings_key' => PlatformSettings::DEFAULT_KEY,
@@ -98,6 +98,7 @@ class PlatformSettingsRepository extends ServiceEntityRepository
                  banner_starts_at = :banner_starts_at,
                  banner_ends_at = :banner_ends_at,
                  feature_flags = :feature_flags,
+                 upload_storage_provider = :upload_storage_provider,
                  updated_by_id = :actor_id,
                  updated_at = :now,
                  version = version + 1
@@ -149,6 +150,7 @@ class PlatformSettingsRepository extends ServiceEntityRepository
             'banner_starts_at' => $values['banner_starts_at'],
             'banner_ends_at' => $values['banner_ends_at'],
             'feature_flags' => json_encode($values['feature_flags'] ?? [], \JSON_THROW_ON_ERROR),
+            'upload_storage_provider' => $values['upload_storage_provider'] ?? null,
         ];
     }
 
@@ -167,6 +169,7 @@ class PlatformSettingsRepository extends ServiceEntityRepository
             'banner_starts_at' => Types::DATETIME_IMMUTABLE,
             'banner_ends_at' => Types::DATETIME_IMMUTABLE,
             'feature_flags' => ParameterType::STRING,
+            'upload_storage_provider' => ParameterType::STRING,
         ];
     }
 }

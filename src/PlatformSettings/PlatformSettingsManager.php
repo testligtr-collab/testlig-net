@@ -17,7 +17,9 @@ use App\Exception\PlatformSettingsException;
 use App\FeatureFlag\FeatureFlag;
 use App\Repository\PlatformSettingsRepository;
 use App\Repository\SitePageRepository;
+use App\Repository\StorageConnectionProbeRepository;
 use App\Security\AdminAuthorization;
+use App\Service\Admin\StorageConnectionTester;
 use App\Service\FreshUserLoader;
 use App\Service\SecurityAuditRecorder;
 use App\Time\UtcInstant;
@@ -37,8 +39,8 @@ use Symfony\Component\Uid\Uuid;
  * names, the version and the resulting maintenance on/off state. Feature flag changes add only the
  * flag keys that switched on or off.
  *
- * @phpstan-type Values array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>}
- * @phpstan-type Submitted array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>|null}
+ * @phpstan-type Values array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>, upload_storage_provider: ?string}
+ * @phpstan-type Submitted array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>|null, upload_storage_provider: ?string}
  */
 final class PlatformSettingsManager
 {
@@ -55,6 +57,7 @@ final class PlatformSettingsManager
         'banner_starts_at',
         'banner_ends_at',
         'feature_flags',
+        'upload_storage_provider',
     ];
 
     public const DISPLAY_ZONE = 'Europe/Istanbul';
@@ -68,6 +71,9 @@ final class PlatformSettingsManager
         private readonly FreshUserLoader $freshUsers,
         private readonly SecurityAuditRecorder $auditRecorder,
         private readonly ClockInterface $clock,
+        private readonly UploadStorageProviderChoice $uploadChoice,
+        private readonly StorageConnectionProbeRepository $probes,
+        private readonly StorageConnectionTester $storageTester,
     ) {
     }
 
@@ -75,7 +81,8 @@ final class PlatformSettingsManager
      * @param array<array-key, mixed> $input maintenance_enabled, maintenance_confirm, maintenance_message,
      *                                       banner_enabled, banner_text, banner_tone, banner_link_page_id,
      *                                       banner_starts_at, banner_ends_at (local Europe/Istanbul, Y-m-d\TH:i),
-     *                                       feature_flags (list of ENABLED flag keys; null keeps the stored states)
+     *                                       feature_flags (list of ENABLED flag keys; null keeps the stored states),
+     *                                       upload_storage_provider (local|bunny|r2; absent keeps the stored choice)
      */
     public function save(Uuid $actorId, int $expectedVersion, array $input): PlatformSettingsSaveResult
     {
@@ -117,6 +124,13 @@ final class PlatformSettingsManager
 
                 // A submission without the feature switches keeps the stored states untouched.
                 $values = array_merge($normalized, ['feature_flags' => $normalized['feature_flags'] ?? $stored['feature_flags']]);
+                $requestedProvider = $normalized['upload_storage_provider'];
+                if (null === $requestedProvider) {
+                    $values['upload_storage_provider'] = $stored['upload_storage_provider'];
+                } else {
+                    $this->assertProviderSelectable($requestedProvider);
+                    $values['upload_storage_provider'] = $requestedProvider;
+                }
 
                 if (null === $existing) {
                     try {
@@ -243,7 +257,40 @@ final class PlatformSettingsManager
             'banner_starts_at' => $starts,
             'banner_ends_at' => $ends,
             'feature_flags' => $this->featureFlagsInput($input['feature_flags'] ?? null),
+            'upload_storage_provider' => $this->providerInput($input),
         ];
+    }
+
+    /**
+     * @param array<array-key, mixed> $input
+     */
+    private function providerInput(array $input): ?string
+    {
+        if (!\array_key_exists('upload_storage_provider', $input) || null === $input['upload_storage_provider']) {
+            return null;
+        }
+        if (!\is_string($input['upload_storage_provider'])) {
+            throw PlatformSettingsException::invalid('Depolama seçimi geçersiz.');
+        }
+        $provider = PlatformSettingsSnapshot::parseUploadProvider($input['upload_storage_provider']);
+        if (null === $provider) {
+            throw PlatformSettingsException::invalid('Depolama seçimi geçersiz.');
+        }
+
+        return $provider;
+    }
+
+    private function assertProviderSelectable(string $provider): void
+    {
+        if ($provider === $this->uploadChoice->forDocuments()) {
+            return;
+        }
+        if (!$this->storageTester->isConfigured($provider)) {
+            throw PlatformSettingsException::invalid('Bu depolama henüz kurulu değil. Sunucu ayarı tamamlanmadan seçilemez.');
+        }
+        if (!$this->probes->succeeded($provider)) {
+            throw PlatformSettingsException::invalid('Bu depolamayı seçmeden önce bağlantı testinin geçmesi gerekir.');
+        }
     }
 
     /**
@@ -359,6 +406,7 @@ final class PlatformSettingsManager
             'banner_starts_at' => $snapshot->bannerStartsAt,
             'banner_ends_at' => $snapshot->bannerEndsAt,
             'feature_flags' => $this->flagStatesOf($snapshot),
+            'upload_storage_provider' => $snapshot->uploadStorageProvider,
         ];
     }
 
