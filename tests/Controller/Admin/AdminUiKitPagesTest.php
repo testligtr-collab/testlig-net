@@ -160,11 +160,12 @@ final class AdminUiKitPagesTest extends WebTestCase
 
         self::assertSelectorExists('nav.aui-tabs[aria-label="Ayar bölümleri"] a[aria-current="page"]');
         self::assertSame('Bakım modu', trim($crawler->filter('nav.aui-tabs a[aria-current="page"]')->text()));
-        self::assertCount(3, $crawler->filter('nav.aui-tabs a.aui-tabs__link'));
+        self::assertCount(4, $crawler->filter('nav.aui-tabs a.aui-tabs__link'));
         self::assertCount(1, $crawler->filter('.aui-split__main[method="post"]'));
-        self::assertCount(3, $crawler->filter('[data-admin-tabs-target="panel"]'));
+        self::assertCount(4, $crawler->filter('[data-admin-tabs-target="panel"]'));
         self::assertSelectorExists('#ayar-duyuru[hidden]');
         self::assertSelectorExists('#ayar-ozellikler[hidden]');
+        self::assertSelectorExists('#ayar-depolama[hidden]');
         self::assertSelectorNotExists('#ayar-bakim[hidden]');
         self::assertSelectorExists('details.aui-tech:not([open]) [data-testid="platform-settings-version"]');
         self::assertSelectorNotExists('.aui-btn--create');

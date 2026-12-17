@@ -9,6 +9,7 @@ final class PlatformSettingsException extends \RuntimeException
     public const REASON_UNAUTHORIZED = 'unauthorized';
     public const REASON_CONFLICT = 'conflict';
     public const REASON_INVALID = 'invalid';
+    public const REASON_RATE_LIMITED = 'rate_limited';
 
     private function __construct(
         private readonly string $reason,
@@ -36,6 +37,14 @@ final class PlatformSettingsException extends \RuntimeException
     public static function invalid(string $message): self
     {
         return new self(self::REASON_INVALID, $message);
+    }
+
+    public static function rateLimited(): self
+    {
+        return new self(
+            self::REASON_RATE_LIMITED,
+            'Bağlantı testi dakikada en fazla 3 kez yapılabilir. Biraz sonra tekrar deneyin.',
+        );
     }
 
     public function reason(): string

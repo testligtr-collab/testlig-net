@@ -11,9 +11,13 @@ use App\FeatureFlag\FeatureFlag;
 use App\PlatformSettings\PlatformSettingsManager;
 use App\PlatformSettings\PlatformSettingsProvider;
 use App\PlatformSettings\PlatformSettingsSnapshot;
+use App\PlatformSettings\UploadStorageProviderChoice;
 use App\Repository\SitePageRepository;
+use App\Repository\StorageConnectionProbeRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
+use App\Service\Admin\StorageConnectionTester;
+use App\Service\Admin\StorageInventoryQuery;
 use App\Time\UtcInstant;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,7 +33,8 @@ final class AdminPlatformSettingsController extends AdminBaseController
 {
     private const CSRF_SAVE_ID = 'admin_platform_settings_save';
     private const CSRF_RESET_ID = 'admin_platform_settings_reset';
-    private const TABS = ['bakim', 'duyuru', 'ozellikler'];
+    private const CSRF_TEST_ID = 'admin_storage_connection_test';
+    private const TABS = ['bakim', 'duyuru', 'ozellikler', 'depolama'];
     private const TAB_SESSION_KEY = 'admin_platform_settings_tab';
 
     public function __construct(
@@ -37,6 +42,10 @@ final class AdminPlatformSettingsController extends AdminBaseController
         private readonly PlatformSettingsProvider $provider,
         private readonly PlatformSettingsManager $manager,
         private readonly SitePageRepository $pages,
+        private readonly UploadStorageProviderChoice $uploadChoice,
+        private readonly StorageConnectionTester $storageTester,
+        private readonly StorageConnectionProbeRepository $probes,
+        private readonly StorageInventoryQuery $inventory,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -83,6 +92,7 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'banner_ends_at' => $payload['banner_ends_at'] ?? null,
             // Only a submission that carries the feature section changes the flags.
             'feature_flags' => isset($payload['features_submitted']) ? (\is_array($payload['features'] ?? null) ? $payload['features'] : []) : null,
+            'upload_storage_provider' => isset($payload['storage_submitted']) ? ($payload['upload_storage_provider'] ?? '') : null,
         ];
 
         try {
@@ -132,6 +142,40 @@ final class AdminPlatformSettingsController extends AdminBaseController
         } catch (PlatformSettingsException $e) {
             return $this->renderManagerError($e, null, 'bakim');
         }
+    }
+
+    #[Route('/depolama/test', name: 'app_admin_storage_connection_test', methods: ['POST'], priority: 20)]
+    public function testStorage(Request $request): Response
+    {
+        $payload = $request->request->all();
+        $this->requireCsrfTokenPresent($payload);
+        if (!$this->isCsrfTokenValid(self::CSRF_TEST_ID, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
+        }
+
+        $provider = $request->request->getString('provider');
+        try {
+            $ok = $this->storageTester->test($this->requireActorId(), $provider);
+            $this->addFlash(
+                $ok ? 'success' : 'error',
+                $ok ? 'Bağlantı testi geçti.' : 'Bağlantı testi geçmedi. Ayar eksikse önce sunucu ayarını tamamlayın.',
+            );
+        } catch (PlatformSettingsException $e) {
+            if (PlatformSettingsException::REASON_UNAUTHORIZED === $e->reason()) {
+                throw $this->createAccessDeniedException($e->getMessage());
+            }
+            if (PlatformSettingsException::REASON_RATE_LIMITED === $e->reason()) {
+                return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_TOO_MANY_REQUESTS, 'error', null, 'depolama');
+            }
+
+            return $this->renderIndex($this->provider->getFresh(), $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY, 'error', null, 'depolama');
+        }
+
+        if ($request->hasSession()) {
+            $request->getSession()->set(self::TAB_SESSION_KEY, 'depolama');
+        }
+
+        return $this->redirectNoStore();
     }
 
     private function redirectNoStore(): Response
@@ -255,9 +299,49 @@ final class AdminPlatformSettingsController extends AdminBaseController
             'active_tab' => $this->normalizeTab($activeTab),
             'csrf_save_id' => self::CSRF_SAVE_ID,
             'csrf_reset_id' => self::CSRF_RESET_ID,
+            'csrf_test_id' => self::CSRF_TEST_ID,
+            'storage' => $this->storageView($snapshot),
             'updated_at_local' => null !== $snapshot->updatedAt
                 ? UtcInstant::formatForUser($snapshot->updatedAt, PlatformSettingsManager::DISPLAY_ZONE, 'd.m.Y H:i')
                 : null,
         ], new Response(status: $status));
+    }
+
+    /**
+     * @return array{active: string, providers: list<array<string, mixed>>, files: list<array<string, mixed>>}
+     */
+    private function storageView(PlatformSettingsSnapshot $snapshot): array
+    {
+        $active = $this->uploadChoice->forDocuments();
+        $probes = $this->probes->all();
+        $providers = [];
+        foreach ([
+            'local' => ['label' => 'Sunucu diski', 'description' => 'Dosyalar sitenin kendi sunucusunda durur. Kurulum gerektirmez, alan sınırlıdır.'],
+            'bunny' => ['label' => 'Bunny.net', 'description' => 'Dosyalar Bunny depolama alanında durur. Büyük dosyalar ve video için önerilir.'],
+            'r2' => ['label' => 'Cloudflare R2', 'description' => 'Dosyalar Cloudflare R2 deposunda durur.'],
+        ] as $code => $copy) {
+            $configured = $this->storageTester->isConfigured($code);
+            $probe = $probes[$code] ?? null;
+            $selectable = $code === $active || ($configured && true === ($probe['succeeded'] ?? false));
+            $providers[] = [
+                'code' => $code,
+                'label' => $copy['label'],
+                'description' => $copy['description'],
+                'configured' => $configured,
+                'active' => $code === $active,
+                'selectable' => $selectable,
+                'selected' => ($snapshot->uploadStorageProvider ?? $active) === $code,
+                'probe_ok' => $probe['succeeded'] ?? null,
+                'probe_at' => isset($probe['tested_at'])
+                    ? UtcInstant::formatForUser($probe['tested_at'], PlatformSettingsManager::DISPLAY_ZONE, 'd.m.Y H:i')
+                    : null,
+            ];
+        }
+
+        return [
+            'active' => $active,
+            'providers' => $providers,
+            'files' => $this->inventory->rows(),
+        ];
     }
 }

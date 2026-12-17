@@ -85,9 +85,15 @@ services:
         arguments:
             $tempDirectory: '%kernel.project_dir%/var/learning-document-private'
 
+    App\PlatformSettings\UploadStorageProviderChoice:
+        arguments:
+            $documentEnvProvider: '%env(LEARNING_DOCUMENT_UPLOAD_PROVIDER)%'
+            $questionEnvProvider: '%env(QUESTION_IMAGE_UPLOAD_PROVIDER)%'
+
     App\LearningContent\Document\LearningDocumentStoreResolver:
         arguments:
             $uploadProvider: '%env(LEARNING_DOCUMENT_UPLOAD_PROVIDER)%'
+            $choice: '@App\PlatformSettings\UploadStorageProviderChoice'
 
     App\Question\Image\LocalQuestionImageStore:
         arguments:
@@ -177,6 +183,7 @@ services:
         arguments:
             $local: '@App\Question\Image\LocalQuestionImageStore'
             $uploadProvider: '%env(QUESTION_IMAGE_UPLOAD_PROVIDER)%'
+            $choice: '@App\PlatformSettings\UploadStorageProviderChoice'
 
     App\Service\LearningDocumentManager:
         arguments:

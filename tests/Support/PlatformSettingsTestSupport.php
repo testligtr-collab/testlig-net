@@ -155,8 +155,11 @@ trait PlatformSettingsTestSupport
                 $conn->executeStatement('DELETE FROM platform_settings');
             }
             $this->invalidatePlatformCache();
+            if ($schema->tablesExist(['storage_connection_probes'])) {
+                $conn->executeStatement('DELETE FROM storage_connection_probes');
+            }
             if ($schema->tablesExist(['security_audit_events'])) {
-                $conn->executeStatement("DELETE FROM security_audit_events WHERE action = 'platform_settings_updated'");
+                $conn->executeStatement("DELETE FROM security_audit_events WHERE action IN ('platform_settings_updated', 'storage_connection_tested')");
             }
             if ($schema->tablesExist(['site_pages'])) {
                 $conn->executeStatement("DELETE FROM site_pages WHERE slug LIKE 'ps-%'");

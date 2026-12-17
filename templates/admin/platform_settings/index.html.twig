@@ -33,7 +33,8 @@
         items: [
             { id: 'bakim', label: 'Bakım modu', href: settings_path ~ '?sekme=bakim', current: active_tab == 'bakim', panel: 'ayar-bakim' },
             { id: 'duyuru', label: 'Duyuru şeridi', href: settings_path ~ '?sekme=duyuru', current: active_tab == 'duyuru', panel: 'ayar-duyuru' },
-            { id: 'ozellikler', label: 'Özellikler', href: settings_path ~ '?sekme=ozellikler', current: active_tab == 'ozellikler', panel: 'ayar-ozellikler' }
+            { id: 'ozellikler', label: 'Özellikler', href: settings_path ~ '?sekme=ozellikler', current: active_tab == 'ozellikler', panel: 'ayar-ozellikler' },
+            { id: 'depolama', label: 'Depolama', href: settings_path ~ '?sekme=depolama', current: active_tab == 'depolama', panel: 'ayar-depolama' }
         ]
     } only %}
 
@@ -42,6 +43,7 @@
             <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
             <input type="hidden" name="expected_version" value="{{ snapshot.version }}">
             <input type="hidden" name="active_tab" value="{{ active_tab }}" data-admin-tabs-target="field">
+            <input type="hidden" name="storage_submitted" value="1">
 
             <div id="ayar-bakim" data-admin-tabs-target="panel"{% if active_tab != 'bakim' %} hidden{% endif %}>
                 {% embed 'admin/_ui/form_section.html.twig' with {
@@ -189,6 +191,71 @@
                 {% endembed %}
             </div>
 
+            <div id="ayar-depolama" data-admin-tabs-target="panel"{% if active_tab != 'depolama' %} hidden{% endif %}>
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Yeni dosyalar nereye kaydedilsin?',
+                    heading_id: 'storage-heading',
+                    description: 'Değiştirdiğinde yalnızca bundan sonra yüklenen dosyalar yeni yere gider. Eski dosyalar olduğu yerde kalır ve açılmaya devam eder.',
+                    testid: 'platform-storage-card'
+                } %}
+                    {% block content %}
+                        <div class="aui-choice-stack">
+                            {% for provider in storage.providers %}
+                                <div class="aui-choice aui-choice--storage">
+                                    <label class="aui-choice__pick">
+                                        <input class="aui-choice__input" type="radio" name="upload_storage_provider" value="{{ provider.code }}"{% if provider.selected %} checked{% endif %}{% if not provider.selectable %} disabled{% endif %} data-testid="platform-storage-{{ provider.code }}">
+                                        <span class="aui-choice__body">
+                                            <span class="aui-choice__title">{{ provider.label }}
+                                                {% if provider.active %}
+                                                    {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: 'Kullanımda', variant: 'success' } only %}
+                                                {% endif %}
+                                                {% include 'admin/_ui/status_chip.html.twig' with {
+                                                    code: '',
+                                                    label: provider.configured ? 'Kurulu' : 'Eksik',
+                                                    variant: provider.configured ? 'info' : 'warning'
+                                                } only %}
+                                            </span>
+                                            <span class="aui-choice__desc">{{ provider.description }}</span>
+                                            {% if provider.probe_at %}
+                                                <span class="aui-choice__meta">Son test: {{ provider.probe_at }} · {{ provider.probe_ok ? 'Çalışıyor' : 'Geçmedi' }}</span>
+                                            {% elseif not provider.configured %}
+                                                <span class="aui-choice__meta">Sunucu ayarı eksik.</span>
+                                            {% endif %}
+                                        </span>
+                                    </label>
+                                    <button type="submit" form="platform-storage-test-{{ provider.code }}" class="aui-btn aui-btn--secondary aui-btn--small" data-testid="platform-storage-test-{{ provider.code }}">Bağlantıyı test et</button>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/table_card.html.twig' with {
+                    title: 'Kayıtlı dosyalar',
+                    heading_id: 'storage-files-heading',
+                    testid: 'platform-storage-files'
+                } %}
+                    {% block table %}
+                        <thead>
+                            <tr>
+                                <th scope="col">Tür</th>
+                                <th scope="col">Adet</th>
+                                <th scope="col">Boyut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in storage.files %}
+                                <tr>
+                                    <th scope="row">{{ row.label }}</th>
+                                    <td>{% if row.note %}{{ row.note }}{% else %}{{ row.count }} dosya{% endif %}</td>
+                                    <td>{% if row.size is null %}—{% else %}{{ row.size }}{% endif %}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
             {% include 'admin/_ui/form_actions.html.twig' with {
                 actions: [
                     { kind: 'secondary', label: 'Vazgeç', href: settings_path },
@@ -196,6 +263,13 @@
                 ]
             } only %}
         </form>
+
+        {% for provider in storage.providers %}
+            <form id="platform-storage-test-{{ provider.code }}" method="post" action="{{ path('app_admin_storage_connection_test') }}" hidden>
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_test_id) }}">
+                <input type="hidden" name="provider" value="{{ provider.code }}">
+            </form>
+        {% endfor %}
 
         <aside class="aui-split__side" aria-label="Yan bilgiler">
             {% embed 'admin/_ui/side_card.html.twig' with { title: 'Şu anki durum', heading_id: 'platform-status-heading' } %}
@@ -250,6 +324,24 @@
                             <input type="hidden" name="expected_version" value="{{ snapshot.version }}">
                             <button type="submit" class="aui-btn aui-btn--danger" data-testid="platform-settings-reset">Varsayılana dön</button>
                         </form>
+                    {% endblock %}
+                {% endembed %}
+            {% endif %}
+
+            {% if active_tab == 'depolama' %}
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Anahtarlar neden burada yok?', heading_id: 'storage-keys-heading' } %}
+                    {% block content %}
+                        <p class="aui-help">Bunny ve R2 anahtarları güvenlik için panelde gösterilmez ve buradan girilmez. Sunucudaki ayar dosyasında durur. Bu ekran yalnızca bağlantının kurulu olup olmadığını gösterir ve test eder.</p>
+                    {% endblock %}
+                {% endembed %}
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Bunny’yi açmak için', heading_id: 'storage-bunny-heading' } %}
+                    {% block content %}
+                        <ol class="aui-help">
+                            <li>Bunny hesabında bir depolama alanı aç.</li>
+                            <li>Alan adını ve erişim bilgisini sunucu ayar dosyasına ekle.</li>
+                            <li>Bu sayfada “Bağlantıyı test et”e bas.</li>
+                            <li>Test geçince Bunny’yi seçip kaydet.</li>
+                        </ol>
                     {% endblock %}
                 {% endembed %}
             {% endif %}
