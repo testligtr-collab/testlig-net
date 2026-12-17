@@ -85,7 +85,25 @@ final class AdminUiPresentationTest extends TestCase
         self::assertStringNotContainsString('storageKey', $joined);
         self::assertStringNotContainsString('ciphertext', $joined);
         self::assertStringNotContainsString('DATABASE_URL', $joined);
-        self::assertStringNotContainsString('password', strtolower($joined));
+
+        $settingsPath = $root.'/templates/admin/platform_settings/index.html.twig';
+        $settings = (string) file_get_contents($settingsPath);
+        self::assertSame(5, substr_count($settings, "kind: 'password'"));
+        self::assertSame(5, preg_match_all("/kind: 'password',(.*?)\\} only %\\}/s", $settings, $passwordFields));
+        foreach ($passwordFields[1] as $passwordField) {
+            self::assertMatchesRegularExpression("/value: ''/", $passwordField);
+            self::assertDoesNotMatchRegularExpression("/value: '[^']+'/", $passwordField);
+        }
+
+        $withoutCredentialSecrets = str_replace($settings, '', $joined);
+        self::assertStringNotContainsString('password', strtolower($withoutCredentialSecrets));
+        $settingsWithoutWriteOnlyInputs = preg_replace(
+            "/kind: 'password'|name: 'current_password'|autocomplete: '(?:new|current)-password'|'[^']*-password'/",
+            '',
+            $settings,
+        );
+        self::assertIsString($settingsWithoutWriteOnlyInputs);
+        self::assertStringNotContainsString('password', strtolower($settingsWithoutWriteOnlyInputs));
 
         $dashboard = (string) file_get_contents($root.'/templates/admin/dashboard.html.twig');
         $shell = (string) file_get_contents($root.'/src/Service/Admin/AdminShellMetrics.php');
