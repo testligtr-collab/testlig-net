@@ -48,6 +48,10 @@ final class ReleaseDeployScriptTest extends TestCase
         self::assertStringContainsString('ols_restart=skipped', $deployScript);
         self::assertStringNotContainsString('lswsctrl stop >/dev/null', $deployScript);
         self::assertStringContainsString('recycle_site_lsphp', $deployScript);
+        self::assertStringContainsString('each_matching_site_lsphp', $deployScript);
+        self::assertStringContainsString('log_lsphp_inventory', $deployScript);
+        self::assertStringContainsString('lsphp_seen pid=', $deployScript);
+        self::assertStringContainsString('lsphp_recycle=no_match', $deployScript);
         self::assertStringContainsString('lsphp_recycle=done', $deployScript);
         self::assertStringContainsString('local release SHA still mismatched after OLS recycle; rolled back', $deployScript);
         self::assertStringNotContainsString('WARNING local_release_mismatch', $deployScript);
@@ -285,6 +289,8 @@ final class ReleaseDeployScriptTest extends TestCase
         self::assertTrue($process->isSuccessful(), $process->getOutput().' / '.$process->getErrorOutput());
         self::assertStringContainsString('ols_restart_output=[OK] Send SIGUSR1 to fixture', $process->getOutput());
         self::assertStringContainsString('ols_stop_status=0', $process->getOutput());
+        self::assertStringContainsString('lsphp_seen_logged=', $process->getOutput());
+        self::assertStringContainsString('lsphp_recycle=no_match', $process->getOutput());
         self::assertStringContainsString('lsphp_recycle=done', $process->getOutput());
         self::assertStringContainsString('ols_start_status=0', $process->getOutput());
         self::assertStringContainsString('local_release_observed='.$sha, $process->getOutput());
@@ -307,6 +313,8 @@ final class ReleaseDeployScriptTest extends TestCase
 
         self::assertTrue($process->isSuccessful(), $process->getOutput().' / '.$process->getErrorOutput());
         self::assertStringContainsString('ols_stop_status=0', $process->getOutput());
+        self::assertStringContainsString('lsphp_seen_logged=', $process->getOutput());
+        self::assertStringContainsString('lsphp_recycle=no_match', $process->getOutput());
         self::assertStringContainsString('lsphp_recycle=done', $process->getOutput());
         self::assertStringContainsString('local_release_observed='.$sha, $process->getOutput());
         self::assertStringNotContainsString('WARNING local_release_mismatch', $process->getOutput());
@@ -328,6 +336,8 @@ final class ReleaseDeployScriptTest extends TestCase
         $process->run();
 
         self::assertFalse($process->isSuccessful());
+        self::assertStringContainsString('lsphp_seen_logged=', $process->getOutput());
+        self::assertStringContainsString('lsphp_recycle=no_match', $process->getOutput());
         self::assertStringContainsString('lsphp_recycle=done', $process->getOutput());
         self::assertStringContainsString('local_release_mismatch after lsphp recycle; rolling back', $process->getOutput());
         self::assertStringContainsString('rollback -> '.$previous, $process->getOutput());

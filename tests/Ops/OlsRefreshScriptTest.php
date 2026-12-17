@@ -35,6 +35,10 @@ final class OlsRefreshScriptTest extends TestCase
         self::assertSame(1, substr_count($script, '"$lswsctrl" stop'));
         self::assertSame(1, substr_count($script, '"$lswsctrl" start'));
         self::assertStringContainsString('recycle_site_lsphp', $script);
+        self::assertStringContainsString('each_matching_site_lsphp', $script);
+        self::assertStringContainsString('log_lsphp_inventory', $script);
+        self::assertStringContainsString('lsphp_seen pid=', $script);
+        self::assertStringContainsString('lsphp_recycle=no_match', $script);
         self::assertStringContainsString('lsphp_recycle=', $script);
         self::assertStringContainsString('need_hard_recycle', $script);
         self::assertStringContainsString('observed_release_after=', $script);
@@ -120,6 +124,7 @@ final class OlsRefreshScriptTest extends TestCase
         self::assertSame(0, $result['exit'], $result['output']);
         self::assertStringContainsString('lswsctrl_restart_status=2', $result['output']);
         self::assertStringContainsString('lswsctrl_stop_status=0', $result['output']);
+        self::assertStringContainsString('lsphp_recycle=no_match', $result['output']);
         self::assertStringContainsString('lsphp_recycle=done', $result['output']);
         self::assertStringContainsString('lswsctrl_start_status=0', $result['output']);
         self::assertStringContainsString('observed_release_after='.self::SHA, $result['output']);
@@ -138,6 +143,7 @@ final class OlsRefreshScriptTest extends TestCase
 
         self::assertSame(0, $result['exit'], $result['output']);
         self::assertStringContainsString('lswsctrl_stop_status=3', $result['output']);
+        self::assertStringContainsString('lsphp_recycle=no_match', $result['output']);
         self::assertStringContainsString('lsphp_recycle=done', $result['output']);
         self::assertStringContainsString('lswsctrl_start_status=0', $result['output']);
         self::assertStringContainsString('release_identity_unchanged=yes', $result['output']);
@@ -181,6 +187,7 @@ final class OlsRefreshScriptTest extends TestCase
         ]);
         self::assertNotSame(0, $staleResult['exit']);
         self::assertStringContainsString('restart_observed_release=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', $staleResult['output']);
+        self::assertStringContainsString('lsphp_recycle=no_match', $staleResult['output']);
         self::assertStringContainsString('lsphp_recycle=done', $staleResult['output']);
         self::assertStringContainsString('observed_release_after=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', $staleResult['output']);
         self::assertStringContainsString('stop_reason=release_not_served', $staleResult['output']);
@@ -190,6 +197,7 @@ final class OlsRefreshScriptTest extends TestCase
         $missing = $this->prepared();
         $missingResult = $this->runRefresh($missing, self::SHA, ['TESTLIG_OLS_REFRESH_OBSERVED_SHA' => 'missing']);
         self::assertNotSame(0, $missingResult['exit']);
+        self::assertStringContainsString('lsphp_recycle=no_match', $missingResult['output']);
         self::assertStringContainsString('lsphp_recycle=done', $missingResult['output']);
         self::assertStringContainsString('observed_release_after=', $missingResult['output']);
         self::assertStringContainsString('stop_reason=release_not_served', $missingResult['output']);

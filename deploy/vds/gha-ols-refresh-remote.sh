@@ -107,10 +107,73 @@ if ! command -v curl >/dev/null 2>&1 || ! command -v readlink >/dev/null 2>&1; t
   fail command_missing
 fi
 
+# Single match helper: prints matching PIDs (one per line). Match logic lives only here.
+each_matching_site_lsphp() {
+  local expected_uid="$1"
+  local pid_dir pid comm status_line uid_field cwd_real cmdline
+  shopt -s nullglob
+  for pid_dir in /proc/[0-9]*; do
+    pid="$(basename "$pid_dir")"
+    [ -r "$pid_dir/comm" ] || continue
+    comm="$(tr -d '\0\r\n' <"$pid_dir/comm" 2>/dev/null || true)"
+    [ "$comm" = "lsphp" ] || continue
+    [ -r "$pid_dir/status" ] || continue
+    status_line="$(grep -E '^Uid:' "$pid_dir/status" 2>/dev/null || true)"
+    uid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
+    [ "$uid_field" = "$expected_uid" ] || continue
+    cwd_real="$(readlink -f "$pid_dir/cwd" 2>/dev/null || true)"
+    cmdline="$(tr '\0' ' ' <"$pid_dir/cmdline" 2>/dev/null || true)"
+    case "$cwd_real" in
+      "$site"/releases/*|"$site"/app|"$site"/app/*) ;;
+      *)
+        case "$cmdline" in
+          *"$site"*) ;;
+          *) continue ;;
+        esac
+        ;;
+    esac
+    printf '%s\n' "$pid"
+  done
+}
+
+# Inventory every lsphp (any uid) before recycle so unmatched cases are diagnosable.
+log_lsphp_inventory() {
+  local seen=0 pid_dir pid comm status_line uid_field ppid_field cwd_real cmdline cmd_trim
+  shopt -s nullglob
+  for pid_dir in /proc/[0-9]*; do
+    pid="$(basename "$pid_dir")"
+    [ -r "$pid_dir/comm" ] || continue
+    comm="$(tr -d '\0\r\n' <"$pid_dir/comm" 2>/dev/null || true)"
+    [ "$comm" = "lsphp" ] || continue
+    uid_field="?"
+    ppid_field="?"
+    if [ -r "$pid_dir/status" ]; then
+      status_line="$(grep -E '^Uid:' "$pid_dir/status" 2>/dev/null || true)"
+      uid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
+      [ -n "$uid_field" ] || uid_field="?"
+      status_line="$(grep -E '^PPid:' "$pid_dir/status" 2>/dev/null || true)"
+      ppid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
+      [ -n "$ppid_field" ] || ppid_field="?"
+    fi
+    cwd_real="$(readlink -f "$pid_dir/cwd" 2>/dev/null || true)"
+    [ -n "$cwd_real" ] || cwd_real="-"
+    cmdline="$(tr '\0' ' ' <"$pid_dir/cmdline" 2>/dev/null || true)"
+    cmdline="$(printf '%s' "$cmdline" | tr -d '\r\n')"
+    cmd_trim="${cmdline:0:120}"
+    printf 'lsphp_seen pid=%s uid=%s ppid=%s cwd=%s cmd=%s\n' "$pid" "$uid_field" "$ppid_field" "$cwd_real" "$cmd_trim"
+    seen=$((seen + 1))
+    if [ "$seen" -ge 30 ]; then
+      break
+    fi
+  done
+  printf 'lsphp_seen_logged=%s\n' "$seen"
+}
+
 recycle_site_lsphp() {
   local app_user="${APP_USER:-testl3865}"
-  local uid="" pid_dir pid comm status_line uid_field cwd_real cmdline
+  local uid="" pid
   local matched=0 term_ok=0 term_fail=0 kill_ok=0 kill_fail=0
+  local -a pids=()
   if [ -n "${TESTLIG_OLS_REFRESH_LSWS_LOG:-}" ]; then
     printf 'lsphp-recycle\n' >>"$TESTLIG_OLS_REFRESH_LSWS_LOG"
   fi
@@ -118,7 +181,9 @@ recycle_site_lsphp() {
     # Isolated PHPUnit fixtures use TESTLIG_OLS_REFRESH_ROOT and have no APP_USER account.
     if [ -n "$root" ]; then
       printf 'lsphp_recycle_uid=fixture\n'
+      printf 'lsphp_seen_logged=0\n'
       printf 'lsphp_recycle_matched=0\n'
+      printf 'lsphp_recycle=no_match\n'
       printf 'lsphp_recycle_term_ok=0\n'
       printf 'lsphp_recycle_term_fail=0\n'
       printf 'lsphp_recycle_kill_ok=0\n'
@@ -130,58 +195,28 @@ recycle_site_lsphp() {
     return 1
   fi
   printf 'lsphp_recycle_uid=%s\n' "$uid"
-  shopt -s nullglob
-  for pid_dir in /proc/[0-9]*; do
-    pid="$(basename "$pid_dir")"
-    [ -r "$pid_dir/comm" ] || continue
-    comm="$(tr -d '\0\r\n' <"$pid_dir/comm" 2>/dev/null || true)"
-    [ "$comm" = "lsphp" ] || continue
-    [ -r "$pid_dir/status" ] || continue
-    status_line="$(grep -E '^Uid:' "$pid_dir/status" 2>/dev/null || true)"
-    uid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
-    [ "$uid_field" = "$uid" ] || continue
-    cwd_real="$(readlink -f "$pid_dir/cwd" 2>/dev/null || true)"
-    cmdline="$(tr '\0' ' ' <"$pid_dir/cmdline" 2>/dev/null || true)"
-    case "$cwd_real" in
-      "$site"/releases/*|"$site"/app|"$site"/app/*) ;;
-      *)
-        case "$cmdline" in
-          *"$site"*) ;;
-          *) continue ;;
-        esac
-        ;;
-    esac
-    matched=$((matched + 1))
+  log_lsphp_inventory
+  while IFS= read -r pid || [ -n "${pid:-}" ]; do
+    [ -n "${pid:-}" ] || continue
+    pids+=("$pid")
+  done < <(each_matching_site_lsphp "$uid")
+  matched=${#pids[@]}
+  printf 'lsphp_recycle_matched=%s\n' "$matched"
+  if [ "$matched" -eq 0 ]; then
+    printf 'lsphp_recycle=no_match\n'
+  fi
+  for pid in "${pids[@]}"; do
     if kill -TERM "$pid" 2>/dev/null; then
       term_ok=$((term_ok + 1))
     else
       term_fail=$((term_fail + 1))
     fi
   done
-  printf 'lsphp_recycle_matched=%s\n' "$matched"
   printf 'lsphp_recycle_term_ok=%s\n' "$term_ok"
   printf 'lsphp_recycle_term_fail=%s\n' "$term_fail"
   sleep "$pause_seconds"
-  for pid_dir in /proc/[0-9]*; do
-    pid="$(basename "$pid_dir")"
-    [ -r "$pid_dir/comm" ] || continue
-    comm="$(tr -d '\0\r\n' <"$pid_dir/comm" 2>/dev/null || true)"
-    [ "$comm" = "lsphp" ] || continue
-    [ -r "$pid_dir/status" ] || continue
-    status_line="$(grep -E '^Uid:' "$pid_dir/status" 2>/dev/null || true)"
-    uid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
-    [ "$uid_field" = "$uid" ] || continue
-    cwd_real="$(readlink -f "$pid_dir/cwd" 2>/dev/null || true)"
-    cmdline="$(tr '\0' ' ' <"$pid_dir/cmdline" 2>/dev/null || true)"
-    case "$cwd_real" in
-      "$site"/releases/*|"$site"/app|"$site"/app/*) ;;
-      *)
-        case "$cmdline" in
-          *"$site"*) ;;
-          *) continue ;;
-        esac
-        ;;
-    esac
+  for pid in "${pids[@]}"; do
+    [ -d "/proc/${pid}" ] || continue
     if kill -KILL "$pid" 2>/dev/null; then
       kill_ok=$((kill_ok + 1))
     else
