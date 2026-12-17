@@ -9,7 +9,7 @@ use App\PlatformSettings\PlatformSettingsProvider;
 /**
  * Single read API for feature flags (controllers' gate, Twig, and a future mobile API).
  * Reads the shared platform settings snapshot; the provider already fails open, so a
- * database or cache failure leaves every module available.
+ * database or cache failure leaves public modules available and keeps bot protection off.
  */
 final class FeatureFlags
 {

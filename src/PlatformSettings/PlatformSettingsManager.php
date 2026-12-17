@@ -23,6 +23,7 @@ use App\Service\Admin\StorageConnectionTester;
 use App\Service\FreshUserLoader;
 use App\Service\SecurityAuditRecorder;
 use App\Time\UtcInstant;
+use App\Turnstile\TurnstilePolicy;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -74,6 +75,7 @@ final class PlatformSettingsManager
         private readonly UploadStorageProviderChoice $uploadChoice,
         private readonly StorageConnectionProbeRepository $probes,
         private readonly StorageConnectionTester $storageTester,
+        private readonly TurnstilePolicy $turnstile,
     ) {
     }
 
@@ -124,6 +126,9 @@ final class PlatformSettingsManager
 
                 // A submission without the feature switches keeps the stored states untouched.
                 $values = array_merge($normalized, ['feature_flags' => $normalized['feature_flags'] ?? $stored['feature_flags']]);
+                if (($values['feature_flags'][FeatureFlag::BotProtection->value] ?? false) && !$this->turnstile->keysReady()) {
+                    throw PlatformSettingsException::invalid('Robot doğrulamasını açmak için anahtarları kaydet ve testi geç.');
+                }
                 $requestedProvider = $normalized['upload_storage_provider'];
                 if (null === $requestedProvider) {
                     $values['upload_storage_provider'] = $stored['upload_storage_provider'];
@@ -476,8 +481,8 @@ final class PlatformSettingsManager
         $enabled = [];
         $disabled = [];
         foreach (FeatureFlag::cases() as $flag) {
-            $was = $before['feature_flags'][$flag->value] ?? true;
-            $is = $after['feature_flags'][$flag->value] ?? true;
+            $was = $before['feature_flags'][$flag->value] ?? $flag->defaultEnabled();
+            $is = $after['feature_flags'][$flag->value] ?? $flag->defaultEnabled();
             if ($was !== $is) {
                 if ($is) {
                     $enabled[] = $flag->value;

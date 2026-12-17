@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Güvenlik doğrulaması — Testlig{% endblock %}
+
+{% block body %}
+<section class="page">
+    <h1>Güvenlik doğrulaması</h1>
+    <p class="flash flash-error" role="alert">{{ message }}</p>
+    <p><a href="{{ path('app_home') }}">Ana sayfaya dön</a></p>
+</section>
+{% endblock %}

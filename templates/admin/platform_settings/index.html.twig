@@ -34,7 +34,8 @@
             { id: 'bakim', label: 'Bakım modu', href: settings_path ~ '?sekme=bakim', current: active_tab == 'bakim', panel: 'ayar-bakim' },
             { id: 'duyuru', label: 'Duyuru şeridi', href: settings_path ~ '?sekme=duyuru', current: active_tab == 'duyuru', panel: 'ayar-duyuru' },
             { id: 'ozellikler', label: 'Özellikler', href: settings_path ~ '?sekme=ozellikler', current: active_tab == 'ozellikler', panel: 'ayar-ozellikler' },
-            { id: 'depolama', label: 'Depolama', href: settings_path ~ '?sekme=depolama', current: active_tab == 'depolama', panel: 'ayar-depolama' }
+            { id: 'depolama', label: 'Depolama', href: settings_path ~ '?sekme=depolama', current: active_tab == 'depolama', panel: 'ayar-depolama' },
+            { id: 'guvenlik', label: 'Güvenlik', href: settings_path ~ '?sekme=guvenlik', current: active_tab == 'guvenlik', panel: 'ayar-guvenlik' }
         ]
     } only %}
 
@@ -364,6 +365,68 @@
                 {% endembed %}
             </div>
 
+            <div id="ayar-guvenlik" data-admin-tabs-target="panel"{% if active_tab != 'guvenlik' %} hidden{% endif %}>
+                {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Robot doğrulaması (Cloudflare Turnstile)',
+                    heading_id: 'turnstile-heading',
+                    description: 'Site anahtarı görünür. Gizli anahtar yalnızca yazılır ve kayıtlı değer gösterilmez. Robot doğrulaması, anahtarlar kaydedilip test geçmeden açılamaz.',
+                    testid: 'platform-turnstile-card'
+                } %}
+                    {% block content %}
+                        {% include 'admin/_ui/field.html.twig' with {
+                            id: 'turnstile-site-key',
+                            name: 'site_key',
+                            label: 'Site anahtarı',
+                            value: turnstile.site_key,
+                            attrs: { form: 'turnstile-credential-save', 'data-testid': 'turnstile-site-key', autocomplete: 'off', maxlength: '256' }
+                        } only %}
+                        <p class="aui-help" data-testid="turnstile-secret-status">Gizli anahtar: {{ turnstile.secret_label }}</p>
+                        {% include 'admin/_ui/field.html.twig' with {
+                            kind: 'password',
+                            id: 'turnstile-secret-key',
+                            name: 'secret_key',
+                            label: turnstile.secret_saved ? 'Gizli anahtar (değiştirmek için yaz)' : 'Gizli anahtar',
+                            value: '',
+                            help: 'Kayıtlı gizli anahtar bu alana yazılmaz. Boş bırakırsan eski değer korunur.',
+                            attrs: { form: 'turnstile-credential-save', 'data-testid': 'turnstile-secret-key', autocomplete: 'new-password', maxlength: '256' }
+                        } only %}
+                        {% include 'admin/_ui/field.html.twig' with {
+                            kind: 'password',
+                            id: 'turnstile-save-password',
+                            name: 'current_password',
+                            label: 'Mevcut parolan',
+                            value: '',
+                            help: 'Anahtarları kaydetmek için kendi parolanı gir.',
+                            attrs: { form: 'turnstile-credential-save', 'data-testid': 'turnstile-save-password', autocomplete: 'current-password' }
+                        } only %}
+                        <div class="aui-form-actions">
+                            <button class="aui-btn aui-btn--primary" type="submit" form="turnstile-credential-save" data-testid="turnstile-save">Anahtarları kaydet</button>
+                            <button class="aui-btn aui-btn--secondary" type="submit" form="turnstile-credential-test" data-testid="turnstile-test"{% if not turnstile.saved %} disabled{% endif %}>Test et</button>
+                        </div>
+                        <p class="aui-help" data-testid="turnstile-ready">{% if turnstile.ready %}Anahtarlar kayıtlı ve test geçti.{% else %}Robot doğrulaması için anahtar kaydı ve başarılı test gerekli.{% endif %}</p>
+                        {% if turnstile.saved %}
+                            {% include 'admin/_ui/choice_card.html.twig' with {
+                                kind: 'checkbox',
+                                name: 'confirm_remove',
+                                value: '1',
+                                checked: false,
+                                title: 'Robot doğrulaması anahtarlarını kaldırmayı onaylıyorum',
+                                attrs: { form: 'turnstile-credential-remove', 'data-testid': 'turnstile-confirm-remove' }
+                            } only %}
+                            {% include 'admin/_ui/field.html.twig' with {
+                                kind: 'password',
+                                id: 'turnstile-remove-password',
+                                name: 'current_password',
+                                label: 'Kaldırmak için mevcut parolan',
+                                value: '',
+                                attrs: { form: 'turnstile-credential-remove', 'data-testid': 'turnstile-remove-password', autocomplete: 'current-password' }
+                            } only %}
+                            <button class="aui-btn aui-btn--danger" type="submit" form="turnstile-credential-remove" data-testid="turnstile-remove">Anahtarları kaldır</button>
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+            </div>
+
             {% include 'admin/_ui/form_actions.html.twig' with {
                 actions: [
                     { kind: 'secondary', label: 'Vazgeç', href: settings_path },
@@ -389,6 +452,16 @@
                 <input type="hidden" name="provider" value="{{ code }}">
             </form>
         {% endfor %}
+
+        <form id="turnstile-credential-save" method="post" action="{{ path('app_admin_turnstile_credential_save') }}" hidden>
+            <input type="hidden" name="_token" value="{{ csrf_token(csrf_turnstile_save_id) }}">
+        </form>
+        <form id="turnstile-credential-test" method="post" action="{{ path('app_admin_turnstile_credential_test') }}" hidden>
+            <input type="hidden" name="_token" value="{{ csrf_token(csrf_turnstile_test_id) }}">
+        </form>
+        <form id="turnstile-credential-remove" method="post" action="{{ path('app_admin_turnstile_credential_remove') }}" hidden>
+            <input type="hidden" name="_token" value="{{ csrf_token(csrf_turnstile_remove_id) }}">
+        </form>
 
         <aside class="aui-split__side" aria-label="Yan bilgiler">
             {% embed 'admin/_ui/side_card.html.twig' with { title: 'Şu anki durum', heading_id: 'platform-status-heading' } %}

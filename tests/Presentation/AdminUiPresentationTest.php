@@ -88,8 +88,8 @@ final class AdminUiPresentationTest extends TestCase
 
         $settingsPath = $root.'/templates/admin/platform_settings/index.html.twig';
         $settings = (string) file_get_contents($settingsPath);
-        self::assertSame(5, substr_count($settings, "kind: 'password'"));
-        self::assertSame(5, preg_match_all("/kind: 'password',(.*?)\\} only %\\}/s", $settings, $passwordFields));
+        self::assertSame(8, substr_count($settings, "kind: 'password'"));
+        self::assertSame(8, preg_match_all("/kind: 'password',(.*?)\\} only %\\}/s", $settings, $passwordFields));
         foreach ($passwordFields[1] as $passwordField) {
             self::assertMatchesRegularExpression("/value: ''/", $passwordField);
             self::assertDoesNotMatchRegularExpression("/value: '[^']+'/", $passwordField);

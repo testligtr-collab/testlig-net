@@ -35,6 +35,8 @@ final class AdminSystemControllerTest extends WebTestCase
         self::assertSelectorTextContains('.admin-system-page__facts', 'Veritabanı');
         self::assertSelectorTextContains('.admin-system-page__facts', 'Önbellek');
         self::assertSelectorTextContains('.admin-system-page__facts', 'Veritabanı yapısı');
+        self::assertSelectorTextContains('.admin-system-page__facts', 'Robot doğrulaması');
+        self::assertSelectorTextContains('.admin-system-page__facts', 'Kapalı');
         self::assertSelectorExists('.aui-chip');
         self::assertSelectorNotExists('#admin-system-webhook-heading');
         self::assertSelectorTextNotContains('body', 'Ödeme bildirim kuyruğu');
@@ -145,6 +147,8 @@ final class AdminSystemControllerTest extends WebTestCase
         self::assertStringContainsString("'Kullanılamıyor': 'danger'", $template);
         self::assertStringContainsString("'Güncel': 'success'", $template);
         self::assertStringContainsString("'Güncel değil': 'warning'", $template);
+        self::assertStringContainsString("'Kapalı': 'warning'", $template);
+        self::assertStringContainsString("'Ulaşılamıyor': 'danger'", $template);
         self::assertStringContainsString('variant: status_variant[system.migrationStatus]', $template);
         self::assertStringNotContainsString('|raw', $template);
     }

@@ -12,7 +12,9 @@
         'Uyarı': 'warning',
         'Kullanılamıyor': 'danger',
         'Güncel': 'success',
-        'Güncel değil': 'warning'
+        'Güncel değil': 'warning',
+        'Kapalı': 'warning',
+        'Ulaşılamıyor': 'danger'
     } %}
     <div class="aui-page admin-system-page">
         <header class="aui-page-header">
@@ -58,6 +60,16 @@
                                         code: system.redisStatus,
                                         label: system.redisStatus,
                                         variant: status_variant[system.redisStatus]|default('danger')
+                                    } only %}
+                                </dd>
+                            </div>
+                            <div class="aui-kv__item">
+                                <dt>Robot doğrulaması</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: system.turnstileStatus,
+                                        label: system.turnstileStatus,
+                                        variant: status_variant[system.turnstileStatus]|default('danger')
                                     } only %}
                                 </dd>
                             </div>

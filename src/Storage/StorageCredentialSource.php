@@ -180,8 +180,26 @@ final class StorageCredentialSource
     }
 
     /**
-     * Current decryptable panel secret, or null when the field is absent or unreadable.
+     * @return array{site_key: string, secret_key: string, reentry: bool, saved: bool}
      */
+    public function turnstile(): array
+    {
+        $panel = $this->panelFields('turnstile');
+        if (null === $panel) {
+            return ['site_key' => '', 'secret_key' => '', 'reentry' => false, 'saved' => false];
+        }
+        if ($panel['reentry']) {
+            return ['site_key' => '', 'secret_key' => '', 'reentry' => true, 'saved' => true];
+        }
+
+        return [
+            'site_key' => $panel['fields']['site_key'] ?? '',
+            'secret_key' => $panel['fields']['secret_key'] ?? '',
+            'reentry' => false,
+            'saved' => true,
+        ];
+    }
+
     public function panelSecret(string $provider, string $field): ?string
     {
         foreach ($this->rowsFor($provider) as $row) {

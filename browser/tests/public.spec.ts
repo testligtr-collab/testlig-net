@@ -31,6 +31,7 @@ test('public pages, menus, index policy and layout', async ({ page }, info) => {
       }
       await assertLayout(page);
       await assertClean(page);
+      expect(await page.locator('script[src*="challenges.cloudflare.com"]').count()).toBe(0);
       const inline = await page.locator('script:not([src]):not([nonce]), style:not([nonce])').count();
       expect(inline).toBe(0);
       if (viewport.width < 1024) {

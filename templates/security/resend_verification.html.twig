@@ -18,6 +18,7 @@
             {{ form_errors(resendForm.email) }}
         </div>
         {{ form_rest(resendForm) }}
+        {% include 'components/turnstile_widget.html.twig' with { action: 'resend_verification' } only %}
         <button class="btn" type="submit" {% if mailAvailable is defined and not mailAvailable %}disabled{% endif %}>Gönder</button>
     {{ form_end(resendForm) }}
 </section>

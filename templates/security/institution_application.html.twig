@@ -31,6 +31,7 @@
             </div>
             {{ form_errors(form.acknowledgePendingReview) }}
             {{ form_rest(form) }}
+            {% include 'components/turnstile_widget.html.twig' with { action: 'institution_application' } only %}
             <button class="btn btn--primary" type="submit">Başvuruyu gönder</button>
         {{ form_end(form) }}
     {% endif %}

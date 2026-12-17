@@ -64,6 +64,7 @@
                     {% endif %}
                 </div>
 
+                {% include 'components/turnstile_widget.html.twig' with { action: 'qna_question' } only %}
                 <div class="shw-actions">
                     <button type="submit" class="btn shw-btn shw-btn--primary">Soruyu gönder</button>
                     <a class="btn shw-btn shw-btn--ghost" href="{{ path('app_student_qna_index') }}">Vazgeç</a>

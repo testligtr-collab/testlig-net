@@ -168,7 +168,7 @@ trait PlatformSettingsTestSupport
                 $cache->delete(\App\Storage\StorageCredentialSource::CACHE_KEY);
             }
             if ($schema->tablesExist(['security_audit_events'])) {
-                $conn->executeStatement("DELETE FROM security_audit_events WHERE action IN ('platform_settings_updated', 'storage_connection_tested', 'storage_credentials_changed')");
+                $conn->executeStatement("DELETE FROM security_audit_events WHERE action IN ('platform_settings_updated', 'storage_connection_tested', 'storage_credentials_changed', 'turnstile_credentials_changed')");
             }
             if ($schema->tablesExist(['site_pages'])) {
                 $conn->executeStatement("DELETE FROM site_pages WHERE slug LIKE 'ps-%'");

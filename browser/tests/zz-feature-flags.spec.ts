@@ -11,6 +11,9 @@ async function openEveryFlag(page: Page): Promise<void> {
   let changed = false;
   for (let index = 0; index < count; index += 1) {
     const box = boxes.nth(index);
+    if ((await box.getAttribute('value')) === 'bot_protection') {
+      continue;
+    }
     if (!(await box.isChecked())) {
       await box.check();
       changed = true;

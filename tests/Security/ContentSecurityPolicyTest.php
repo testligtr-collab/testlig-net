@@ -25,6 +25,13 @@ final class ContentSecurityPolicyTest extends TestCase
         self::assertStringNotContainsString('unsafe-eval', $header);
         self::assertStringNotContainsString('*', $header);
         self::assertStringNotContainsString('upgrade-insecure-requests', $header);
+        self::assertStringNotContainsString('challenges.cloudflare.com', $header);
+
+        $turnstile = ContentSecurityPolicy::header(str_repeat('ef', 16), false, true);
+        self::assertStringContainsString('script-src \'self\'', $turnstile);
+        self::assertStringContainsString('https://challenges.cloudflare.com', $turnstile);
+        self::assertStringContainsString('frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://challenges.cloudflare.com', $turnstile);
+        self::assertStringContainsString('connect-src \'self\' https://challenges.cloudflare.com', $turnstile);
 
         $production = ContentSecurityPolicy::header(str_repeat('cd', 16), true);
         self::assertStringContainsString('upgrade-insecure-requests', $production);

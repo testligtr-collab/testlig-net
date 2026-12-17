@@ -71,6 +71,7 @@
             {% endif %}
         </div>
 
+        {% include 'components/turnstile_widget.html.twig' with { action: 'feedback' } only %}
         <div class="support-page__actions">
             <button type="submit" class="btn btn--primary">Geri bildirimi gönder</button>
             <a class="btn btn--ghost" href="{{ path('app_feedback_index') }}">Vazgeç</a>

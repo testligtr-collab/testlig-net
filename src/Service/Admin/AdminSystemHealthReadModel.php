@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Service\Admin;
 
 use App\Dto\AdminSystemHealthView;
+use App\FeatureFlag\FeatureFlag;
+use App\FeatureFlag\FeatureFlags;
 use App\Security\AdminAuthorization;
 use App\Service\HealthChecker;
 use App\Service\PaymentOperationsReadModel;
+use App\Turnstile\TurnstileOutageStore;
 use Doctrine\Migrations\DependencyFactory;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Uid\Uuid;
@@ -29,6 +32,8 @@ final class AdminSystemHealthReadModel
         private readonly PaymentOperationsReadModel $paymentOps,
         private readonly DependencyFactory $migrations,
         private readonly LoggerInterface $logger,
+        private readonly FeatureFlags $featureFlags,
+        private readonly TurnstileOutageStore $turnstileOutages,
     ) {
     }
 
@@ -72,7 +77,20 @@ final class AdminSystemHealthReadModel
             migrationStatus: $migration,
             utcNote: 'Tüm kalıcı zaman damgaları UTC saklanır; gösterim kullanıcı saat dilimine çevrilir.',
             webhookQueueSummary: $webhookSummary,
+            turnstileStatus: $this->turnstileStatus(),
         );
+    }
+
+    private function turnstileStatus(): string
+    {
+        if (!$this->featureFlags->isEnabled(FeatureFlag::BotProtection)) {
+            return 'Kapalı';
+        }
+        if ($this->turnstileOutages->isUnavailable()) {
+            return 'Ulaşılamıyor';
+        }
+
+        return self::OK;
     }
 
     private function resolveMigrationStatus(): string
