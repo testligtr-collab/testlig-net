@@ -266,6 +266,7 @@ final class SecurityAuditListLabels
         'contact_support_updated' => 'İletişim ve destek ayarları güncellendi',
         'platform_settings_updated' => 'Platform ayarları güncellendi',
         'storage_connection_tested' => 'Depolama bağlantısı test edildi',
+        'storage_credentials_changed' => 'Depolama bağlantı bilgileri değiştirildi',
         'site_page_created' => 'Site sayfası taslağı oluşturuldu',
         'site_page_updated' => 'Site sayfası güncellendi',
         'site_page_published' => 'Site sayfası yayımlandı',

@@ -91,7 +91,9 @@ test('admin UI kit: paket listesi, paket ayrıntısı ve platform ayarları temi
       if (tab === 'depolama') {
         await expect(page.getByRole('heading', { name: 'Yeni dosyalar nereye kaydedilsin?' })).toBeVisible();
         await expect(page.getByRole('heading', { name: 'Kayıtlı dosyalar' })).toBeVisible();
-        await expect(page.locator('input[type="password"]')).toHaveCount(0);
+        await expect(page.getByRole('heading', { name: 'Bunny.net bağlantı bilgileri' })).toBeVisible();
+        await expect(page.locator('input[name="access_key"]')).toHaveValue('');
+        await expect(page.locator('input[name="secret_access_key"]')).toHaveValue('');
         await expect(page.getByRole('button', { name: 'Bağlantıyı test et' })).toHaveCount(3);
       }
       await assertPlainText(page, `ayarlar ${tab} ${viewport.name}`);

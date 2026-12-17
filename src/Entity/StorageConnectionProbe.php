@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Last SuperAdmin connection-test result for one upload provider.
- * The row stores only success and time. Secrets stay in the environment.
+ * The row stores only success and time. Secrets are not stored here.
  */
 #[ORM\Entity]
 #[ORM\Table(name: 'storage_connection_probes')]
