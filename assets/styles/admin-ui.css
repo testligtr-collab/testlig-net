@@ -1233,6 +1233,11 @@ a.aui-table__title:hover {
 }
 
 @media (max-width: 640px) {
+    .admin-settings-page .aui-tabs {
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+
     .aui-kv,
     .aui-form-row {
         grid-template-columns: minmax(0, 1fr);

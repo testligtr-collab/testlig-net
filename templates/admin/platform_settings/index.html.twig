@@ -10,7 +10,7 @@
 {% set settings_path = path('app_admin_platform_settings') %}
 {% set closed_features = feature_flags|filter(flag => not snapshot.isFeatureEnabled(flag))|length %}
 <div
-    class="aui-page"
+    class="aui-page admin-settings-page"
     data-controller="admin-tabs platform-settings"
     data-action="input->platform-settings#update change->platform-settings#update"
 >
@@ -496,7 +496,7 @@
                         {% endif %}
                     </dl>
                     {% if not snapshot.hasRecord %}
-                        <p class="aui-help">Henüz kaydedilmiş ayar yok: site normal çalışıyor, duyuru şeridi gösterilmiyor ve tüm özellikler açık.</p>
+                        <p class="aui-help">Henüz kaydedilmiş ayar yok: site normal çalışıyor, duyuru şeridi gösterilmiyor, herkese açık özellikler açık ve robot doğrulaması kapalı.</p>
                     {% endif %}
                 {% endblock %}
             {% endembed %}
