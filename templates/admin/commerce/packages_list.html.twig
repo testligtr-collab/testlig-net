@@ -12,7 +12,8 @@
 <div class="aui-page">
     {% include 'admin/_ui/page_header.html.twig' with {
         title: 'Paketler',
-        description: 'Öğrenci, veli ve kurumlara satılan paketleri ve durumlarını buradan görürsün.'
+        description: 'Öğrenci, veli ve kurumlara satılan paketleri ve durumlarını buradan görürsün.',
+        actions: is_granted('ADMIN_COMMERCE_MANAGE') ? [{ kind: 'create', label: '+ Yeni paket', href: path('app_admin_package_new') }] : []
     } only %}
 
     {% include 'admin/_ui/stat_row.html.twig' with {

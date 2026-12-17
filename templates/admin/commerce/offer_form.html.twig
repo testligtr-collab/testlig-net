@@ -1,0 +1,92 @@
+{% extends 'admin/layout.html.twig' %}
+{% set page_title = editing ? 'Teklifi düzenle' : 'Yeni teklif' %}
+{% block title %}{{ page_title }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        trail: [
+            { label: 'Paketler', href: path('app_admin_packages') },
+            { label: package.name, href: path('app_admin_package_detail', {id: package.id}) }
+        ],
+        current_label: editing ? 'Düzenle' : 'Yeni teklif'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+<div class="aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        title: page_title,
+        description: 'Fiyat kuruş olarak tam sayıdır. Satışa açılan teklifin fiyatı sonradan değişmez.',
+        back_href: editing ? path('app_admin_offer_detail', {id: offer_id}) : path('app_admin_package_detail', {id: package.id}),
+        back_label: editing ? 'Teklife dön' : 'Pakete dön'
+    } only %}
+
+    {% if error %}
+        <div class="aui-notice aui-notice--error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% embed 'admin/_ui/form_section.html.twig' with { title: 'Teklif bilgileri', heading_id: 'offer-form-heading' } %}
+        {% block content %}
+            <form class="aui-stack" method="post" action="{{ editing ? path('app_admin_offer_edit', {id: offer_id}) : path('app_admin_offer_new', {id: package.id}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
+                <input type="hidden" name="package_version_id" value="{{ values.package_version_id }}">
+                {% if not editing %}
+                    <div class="aui-field">
+                        <label class="aui-label" for="offer-code">Teklif kodu</label>
+                        <input class="aui-control" id="offer-code" name="code" value="{{ values.code }}" required maxlength="64" autocomplete="off">
+                    </div>
+                {% else %}
+                    <input type="hidden" name="code" value="{{ values.code }}">
+                {% endif %}
+                <div class="aui-field">
+                    <label class="aui-label" for="offer-name">Teklif adı</label>
+                    <input class="aui-control" id="offer-name" name="name" value="{{ values.name }}" required maxlength="200" autocomplete="off">
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="offer-description">Açıklama</label>
+                    <textarea class="aui-control" id="offer-description" name="description" maxlength="4000" rows="3">{{ values.description }}</textarea>
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="offer-price">Fiyat (kuruş)</label>
+                    <input class="aui-control" id="offer-price" name="price_amount_minor" value="{{ values.price_amount_minor }}" required inputmode="numeric" autocomplete="off">
+                    <p class="aui-help">Tam sayı kuruş. Örnek: 12345 = 123,45 TL. Vergi hariçtir.</p>
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="offer-tax">Vergi (binde)</label>
+                    <input class="aui-control" id="offer-tax" name="tax_rate_basis_points" value="{{ values.tax_rate_basis_points }}" required inputmode="numeric" autocomplete="off">
+                    <p class="aui-help">2000 = %20. Tam sayı.</p>
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="offer-billing">Faturalama</label>
+                    <select class="aui-control" id="offer-billing" name="billing_type">
+                        <option value="one_time"{% if values.billing_type == 'one_time' %} selected{% endif %}>Tek sefer</option>
+                        <option value="recurring"{% if values.billing_type == 'recurring' %} selected{% endif %}>Yinelenen</option>
+                    </select>
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="offer-interval">Yenileme süresi</label>
+                    <select class="aui-control" id="offer-interval" name="billing_interval">
+                        <option value=""{% if values.billing_interval == '' %} selected{% endif %}>Yok</option>
+                        <option value="monthly"{% if values.billing_interval == 'monthly' %} selected{% endif %}>Aylık</option>
+                        <option value="yearly"{% if values.billing_interval == 'yearly' %} selected{% endif %}>Yıllık</option>
+                    </select>
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="offer-from">Başlangıç</label>
+                    <input class="aui-control" id="offer-from" type="date" name="valid_from" value="{{ values.valid_from }}">
+                </div>
+                <div class="aui-field">
+                    <label class="aui-label" for="offer-until">Bitiş</label>
+                    <input class="aui-control" id="offer-until" type="date" name="valid_until" value="{{ values.valid_until }}">
+                    <p class="aui-help">Boş bırakılırsa süre sınırı uygulanmaz.</p>
+                </div>
+                <div class="aui-form-actions aui-form-actions--inline">
+                    <button type="submit" class="aui-btn aui-btn--primary">{{ editing ? 'Kaydet' : 'Taslağı kaydet' }}</button>
+                    <a class="aui-btn aui-btn--secondary" href="{{ editing ? path('app_admin_offer_detail', {id: offer_id}) : path('app_admin_package_detail', {id: package.id}) }}">Vazgeç</a>
+                </div>
+            </form>
+        {% endblock %}
+    {% endembed %}
+</div>
+{% endblock %}

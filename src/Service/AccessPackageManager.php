@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace App\Service;
 
 use App\Dto\SecurityAuditContext;
+use App\Entity\AccessLicense;
 use App\Entity\AccessPackage;
 use App\Entity\Assessment;
 use App\Entity\AssessmentAccessPolicy;
+use App\Entity\CommerceOrderItem;
+use App\Entity\CommerceSubscription;
+use App\Entity\CommercialOffer;
 use App\Entity\LearningContent;
 use App\Entity\LearningContentAccessPolicy;
 use App\Entity\User;
@@ -111,6 +115,7 @@ final class AccessPackageManager
                         'target_type' => $package->getTargetType()->value,
                         'status' => $package->getStatus()->value,
                         'seat_limit' => $package->getDefaultSeatLimit(),
+                        'changed_fields' => ['code', 'name', 'description', 'target_type', 'default_validity_days', 'default_seat_limit'],
                     ],
                     captureRequestHashes: false,
                 ), false);
@@ -171,6 +176,19 @@ final class AccessPackageManager
                 }
 
                 $now = $this->utcNow();
+                $changedFields = [];
+                if ($locked->getName() !== $names['name']) {
+                    $changedFields[] = 'name';
+                }
+                if ($locked->getDescription() !== $description) {
+                    $changedFields[] = 'description';
+                }
+                if ($locked->getDefaultValidityDays() !== $defaultValidityDays) {
+                    $changedFields[] = 'default_validity_days';
+                }
+                if ($locked->getDefaultSeatLimit() !== $defaultSeatLimit) {
+                    $changedFields[] = 'default_seat_limit';
+                }
                 $locked->updateDraftFields(
                     $names['name'],
                     $names['normalizedName'],
@@ -192,6 +210,7 @@ final class AccessPackageManager
                         'code' => $locked->getCode(),
                         'status' => $locked->getStatus()->value,
                         'seat_limit' => $locked->getDefaultSeatLimit(),
+                        'changed_fields' => $changedFields,
                     ],
                     captureRequestHashes: false,
                 ), false);
@@ -244,6 +263,7 @@ final class AccessPackageManager
                         'package_id' => $locked->getId()->toRfc4122(),
                         'code' => $locked->getCode(),
                         'status' => $locked->getStatus()->value,
+                        'changed_fields' => ['status'],
                     ],
                     captureRequestHashes: false,
                 ), false);
@@ -296,6 +316,7 @@ final class AccessPackageManager
                         'package_id' => $locked->getId()->toRfc4122(),
                         'code' => $locked->getCode(),
                         'status' => $locked->getStatus()->value,
+                        'changed_fields' => ['status'],
                     ],
                     captureRequestHashes: false,
                 ), false);
@@ -303,6 +324,61 @@ final class AccessPackageManager
                 $this->entityManager->flush();
 
                 return $locked;
+            });
+        } catch (AccessEntitlementException $e) {
+            throw $e;
+        } catch (UniqueConstraintViolationException|DeadlockException|LockWaitTimeoutException) {
+            throw AccessEntitlementException::conflict();
+        }
+    }
+
+    /**
+     * Hard-delete is limited to an unsold draft. Any order, offer, license, or subscription blocks it.
+     */
+    public function deleteUnsoldDraft(AccessPackage $package, User $actor, string $reasonCode): void
+    {
+        $reasonCode = $this->normalizeReasonCode($reasonCode);
+        $packageId = $package->getId();
+        $actorId = $actor->getId();
+
+        try {
+            $this->entityManager->wrapInTransaction(function () use ($packageId, $actorId, $reasonCode): void {
+                $locked = $this->findFreshPackage($packageId, LockMode::PESSIMISTIC_WRITE);
+                if (!$locked instanceof AccessPackage) {
+                    throw AccessEntitlementException::notFound();
+                }
+                $users = $this->freshEntities->findFreshLockedUsers([$actorId], LockMode::PESSIMISTIC_READ);
+                $freshActor = $users[$actorId->toRfc4122()] ?? null;
+                if (!$freshActor instanceof User) {
+                    throw AccessEntitlementException::userNotFound();
+                }
+                $this->authorization->assertCanActivatePackages($freshActor);
+
+                if (AccessPackageStatus::Draft !== $locked->getStatus()) {
+                    throw AccessEntitlementException::invalidTransition();
+                }
+                if ($this->packageHasSaleOrDependent($locked)) {
+                    throw AccessEntitlementException::conflict();
+                }
+
+                $this->auditRecorder->record(new SecurityAuditContext(
+                    action: SecurityAuditAction::AccessPackageDeleted,
+                    actorType: SecurityAuditActorType::User,
+                    outcome: SecurityAuditOutcome::Success,
+                    actorUser: $freshActor,
+                    metadata: [
+                        'source' => 'access_package_manager',
+                        'reason_code' => $reasonCode,
+                        'package_id' => $locked->getId()->toRfc4122(),
+                        'code' => $locked->getCode(),
+                        'status' => $locked->getStatus()->value,
+                        'changed_fields' => ['status'],
+                    ],
+                    captureRequestHashes: false,
+                ), false);
+
+                $this->packages->remove($locked, false);
+                $this->entityManager->flush();
             });
         } catch (AccessEntitlementException $e) {
             throw $e;
@@ -447,6 +523,24 @@ final class AccessPackageManager
         } catch (UniqueConstraintViolationException|DeadlockException|LockWaitTimeoutException) {
             throw AccessEntitlementException::conflict();
         }
+    }
+
+    private function packageHasSaleOrDependent(AccessPackage $package): bool
+    {
+        foreach ([CommerceOrderItem::class, CommercialOffer::class, AccessLicense::class, CommerceSubscription::class] as $class) {
+            $count = (int) $this->entityManager->createQueryBuilder()
+                ->select('COUNT(dep.id)')
+                ->from($class, 'dep')
+                ->andWhere('dep.package = :package')
+                ->setParameter('package', $package)
+                ->getQuery()
+                ->getSingleScalarResult();
+            if ($count > 0) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function findFreshPackage(Uuid $id, LockMode $lockMode): ?AccessPackage

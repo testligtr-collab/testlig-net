@@ -15,18 +15,37 @@
 {% set general_items = [
     { label: 'Paket', value: offer.package_name ~ ' (' ~ offer.package_code ~ ') · Sürüm ' ~ offer.version_number, href: path('app_admin_package_detail', {id: offer.package_id}) },
     { label: 'Fiyat', value: offer.price_amount_minor|money_try(offer.currency) },
+    { label: 'Fiyat (kuruş)', value: offer.price_amount_minor },
     { label: 'Faturalama', value: billing_labels[offer.billing_type]|default(offer.billing_type) ~ (offer.billing_interval ? ' / ' ~ offer.billing_interval : '') },
     { label: 'Kimler için', value: target_labels[offer.target_type]|default(offer.target_type) },
-    { label: 'Sipariş sayısı', value: offer.order_count }
+    { label: 'Sipariş sayısı', value: offer.order_count },
+    { label: 'Başlangıç', value: offer.valid_from ? offer.valid_from|date('Y-m-d') : 'Süre sınırı yok' },
+    { label: 'Bitiş', value: offer.valid_until ? offer.valid_until|date('Y-m-d') : 'Süre sınırı yok' }
 ] %}
+{% set can_manage = is_granted('ADMIN_COMMERCE_MANAGE') %}
+{% set header_actions = [] %}
+{% if can_manage and offer.status == 'draft' %}
+    {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Düzenle', href: path('app_admin_offer_edit', {id: offer.id}) }]) %}
+{% endif %}
+{% if can_manage and offer.status != 'retired' %}
+    {% set header_actions = header_actions|merge([{ kind: 'danger', label: 'Satışı durdur', href: path('app_admin_offer_retire_confirm', {id: offer.id}) }]) %}
+{% endif %}
 <div class="aui-page">
     {% include 'admin/_ui/page_header.html.twig' with {
         title: offer.name,
         description: 'Teklifin paket, fiyat ve faturalama bilgilerini buradan görürsün.',
         back_href: path('app_admin_offers'),
         back_label: 'Tekliflere dön',
-        status: { code: offer.status, label: admin_commerce_status(offer.status).label, variant: admin_commerce_status(offer.status).variant }
+        status: { code: offer.status, label: admin_commerce_status(offer.status).label, variant: admin_commerce_status(offer.status).variant },
+        actions: header_actions
     } only %}
+
+    {% if can_manage and offer.status == 'draft' %}
+        <form method="post" action="{{ path('app_admin_offer_activate', {id: offer.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_offer_activate_' ~ offer.id) }}">
+            <button type="submit" class="aui-btn aui-btn--primary">Satışa aç</button>
+        </form>
+    {% endif %}
 
     {% embed 'admin/_ui/form_section.html.twig' with { title: 'Genel bilgiler', heading_id: 'offer-general-heading' } %}
         {% block content %}

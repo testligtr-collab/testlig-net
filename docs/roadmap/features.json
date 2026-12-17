@@ -748,9 +748,12 @@
       "source": "src/Controller/PaymentWebhookController.php",
       "depends_on": [],
       "evidence": [
-        "src/Controller/PaymentWebhookController.php"
+        "src/Controller/PaymentWebhookController.php",
+        "2026-12-17 kod (Görev 49 Faz 3): Süper yönetici paket ve teklif oluşturur, düzenler, satışa açar ve durdurur. Satışı olan paket silinmez; satışı olmayan taslak onayla silinir. Yazma ADMIN_COMMERCE_MANAGE ile yalnız aktif doğrulanmış süper yöneticidedir. Sipariş satırı fiyatı sipariş anında unit_price_amount_minor olarak saklanır ve sonradan yazılmaz. Ödeme ve sipariş akışı değişmedi. Canlı kabul ve production kabulü ayrıdır."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/285"
+      ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
     },
@@ -1557,7 +1560,8 @@
         "2026-12-16 PR #281 CI run 49775635459 kırmızı: Quality composer audit Symfony 7.4.27 yamaları istedi (advisory 2026-12-16); Browser Chromium sistem bağımlılığı packages.microsoft.com 403. composer.lock Symfony 7.4 yama sürümlerine çekildi; yerel composer audit temiz. Playwright deps betiği 403 fetch için bir kez yeniden dener. CI yeşili, merge ve production kabulü ayrı kanıt; X10 partial kalır.",
         "2026-12-16 PR #281 merge SHA 70bb8a426e57da4d6742d85bb935893bd61ad2c7. Canlı doğrulama 16.12.2026: x-testlig-release 70bb8a4, Claude doğruladı. Production görsel kabulü ayrıdır; X10 partial kalır.",
         "2026-12-16 PR #282 merge SHA 76a2887ff321bbe6f03eb48de006290a582e890a. Canlı doğrulama 16.12.2026: 76a2887, Claude doğruladı. Production görsel kabulü ayrıdır; X10 partial kalır.",
-        "2026-12-16 kod (Görev 52, feature/x10-admin-ui-cleanup): Yönetim şablonlarında kalan teknik görünen metinler sade Türkçeye alındı; sürüm ve kimlik kodları kapalı Teknik bilgiler alanına taşındı. origin/main admin.css 2734 satırdı. Şablonda veya betikte sınıfı olmayan kurallar silindi; kullanılan sayfa kuralları admin-remainder.css içinde kaldı ve yalnız yönetim kabuğu bu dosyayı admin-ui.css öncesinde yükler. Rota, yetki, CSRF, sorgu ve iş kuralı değişmedi. X10 partial kalır; CI, merge ve production kabulü ayrı kanıt."
+        "2026-12-16 kod (Görev 52, feature/x10-admin-ui-cleanup): Yönetim şablonlarında kalan teknik görünen metinler sade Türkçeye alındı; sürüm ve kimlik kodları kapalı Teknik bilgiler alanına taşındı. origin/main admin.css 2734 satırdı. Şablonda veya betikte sınıfı olmayan kurallar silindi; kullanılan sayfa kuralları admin-remainder.css içinde kaldı ve yalnız yönetim kabuğu bu dosyayı admin-ui.css öncesinde yükler. Rota, yetki, CSRF, sorgu ve iş kuralı değişmedi. X10 partial kalır; CI, merge ve production kabulü ayrı kanıt.",
+        "2026-12-17 kod (Görev 49 Faz 3): Paket listesinde süper yöneticiye + Yeni paket, detayda Düzenle ve Satışı durdur görünür. Admin paketleri görür, yazamaz. Ekran görüntüsü, CI ve canlı kabul ayrıdır; X10 partial kalır."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/150",
@@ -1636,7 +1640,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/280",
         "https://github.com/testligtr-collab/testlig-net/pull/281",
         "https://github.com/testligtr-collab/testlig-net/pull/282",
-        "https://github.com/testligtr-collab/testlig-net/pull/284"
+        "https://github.com/testligtr-collab/testlig-net/pull/284",
+        "https://github.com/testligtr-collab/testlig-net/pull/285"
       ],
       "acceptance": "Süper yönetici izinli bölümlerin hepsine gerçek adresten ulaşır. Yönetici bölüm girişine giremez ve çalışan ekranlarını kullanır. Öğretmen çalışma alanı bu düzene dönüşmez. Masaüstü, 390 ve 768 ekran görüntüleri production kabulü değildir. Test önizlemesi ekran görüntüsü production kabulü değildir. Öğrenme içerikleri ekran görüntüsü production kabulü değildir ve içerik ürününü tamamlamaz. Ödev ve projeler menü girişi salt okunur özet ekranına bağlandı (PR #220); X10 tamamlanmış sayılmaz.",
       "scope_decision": null

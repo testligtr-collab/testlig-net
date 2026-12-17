@@ -142,6 +142,7 @@ enum SecurityAuditAction: string
     case AccessPackageUpdated = 'access_package_updated';
     case AccessPackageActivated = 'access_package_activated';
     case AccessPackageRetired = 'access_package_retired';
+    case AccessPackageDeleted = 'access_package_deleted';
     case AccessPackageVersionCreated = 'access_package_version_created';
     case AccessPackageVersionUpdated = 'access_package_version_updated';
     case AccessPackageVersionActivated = 'access_package_version_activated';
