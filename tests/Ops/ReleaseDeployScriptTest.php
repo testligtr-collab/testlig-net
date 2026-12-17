@@ -47,7 +47,14 @@ final class ReleaseDeployScriptTest extends TestCase
         self::assertStringContainsString('"$LSWSCTRL" restart', $deployScript);
         self::assertStringContainsString('ols_restart=skipped', $deployScript);
         self::assertStringNotContainsString('lswsctrl stop >/dev/null', $deployScript);
-        self::assertStringContainsString('WARNING local_release_mismatch', $deployScript);
+        self::assertStringContainsString('recycle_site_lsphp', $deployScript);
+        self::assertStringContainsString('each_matching_site_lsphp', $deployScript);
+        self::assertStringContainsString('log_lsphp_inventory', $deployScript);
+        self::assertStringContainsString('lsphp_seen pid=', $deployScript);
+        self::assertStringContainsString('lsphp_recycle=no_match', $deployScript);
+        self::assertStringContainsString('lsphp_recycle=done', $deployScript);
+        self::assertStringContainsString('local release SHA still mismatched after OLS recycle; rolled back', $deployScript);
+        self::assertStringNotContainsString('WARNING local_release_mismatch', $deployScript);
         self::assertStringContainsString('local_release_observed=', $deployScript);
         self::assertLessThan(strpos($deployScript, 'health check'), strpos($deployScript, 'ols_restart_status='));
         self::assertStringContainsString('External revision (served release over HTTPS)', $deployYml);
@@ -282,14 +289,41 @@ final class ReleaseDeployScriptTest extends TestCase
         self::assertTrue($process->isSuccessful(), $process->getOutput().' / '.$process->getErrorOutput());
         self::assertStringContainsString('ols_restart_output=[OK] Send SIGUSR1 to fixture', $process->getOutput());
         self::assertStringContainsString('ols_stop_status=0', $process->getOutput());
+        self::assertStringContainsString('lsphp_seen_logged=', $process->getOutput());
+        self::assertStringContainsString('lsphp_recycle=no_match', $process->getOutput());
+        self::assertStringContainsString('lsphp_recycle=done', $process->getOutput());
         self::assertStringContainsString('ols_start_status=0', $process->getOutput());
         self::assertStringContainsString('local_release_observed='.$sha, $process->getOutput());
         self::assertStringNotContainsString('WARNING local_release_mismatch', $process->getOutput());
-        self::assertSame("restart\nstop\nstatus\nstart\n", (string) file_get_contents($lswsLog));
+        self::assertSame("restart\nstop\nstatus\nlsphp-recycle\nstart\n", (string) file_get_contents($lswsLog));
         self::assertNotSame($previous, realpath($siteRoot.'/app'));
     }
 
-    public function testPersistentStaleReleaseWarnsAndDoesNotFailDeploy(): void
+    public function testStaleReleaseClearsAfterLsphpRecycle(): void
+    {
+        if ('\\' === \DIRECTORY_SEPARATOR) {
+            self::markTestSkipped('POSIX bash + symlinks required for release-deploy test');
+        }
+
+        [$siteRoot, $tarball, $env, $previous, $lswsLog] = $this->olsDeployFixture('stale-until-recycle');
+        $sha = str_repeat('d', 40);
+        $process = new Process(['bash', \dirname(__DIR__, 2).'/deploy/vds/release-deploy.sh', $sha, $tarball], null, $env);
+        $process->setTimeout(30);
+        $process->run();
+
+        self::assertTrue($process->isSuccessful(), $process->getOutput().' / '.$process->getErrorOutput());
+        self::assertStringContainsString('ols_stop_status=0', $process->getOutput());
+        self::assertStringContainsString('lsphp_seen_logged=', $process->getOutput());
+        self::assertStringContainsString('lsphp_recycle=no_match', $process->getOutput());
+        self::assertStringContainsString('lsphp_recycle=done', $process->getOutput());
+        self::assertStringContainsString('local_release_observed='.$sha, $process->getOutput());
+        self::assertStringNotContainsString('WARNING local_release_mismatch', $process->getOutput());
+        self::assertSame("restart\nstop\nstatus\nlsphp-recycle\nstart\n", (string) file_get_contents($lswsLog));
+        self::assertNotSame($previous, realpath($siteRoot.'/app'));
+        self::assertSame($sha, trim((string) file_get_contents($siteRoot.'/shared/CURRENT_REVISION')));
+    }
+
+    public function testPersistentStaleReleaseFailsAndRollsBack(): void
     {
         if ('\\' === \DIRECTORY_SEPARATOR) {
             self::markTestSkipped('POSIX bash + symlinks required for release-deploy test');
@@ -301,13 +335,18 @@ final class ReleaseDeployScriptTest extends TestCase
         $process->setTimeout(30);
         $process->run();
 
-        self::assertTrue($process->isSuccessful(), $process->getOutput().' / '.$process->getErrorOutput());
-        self::assertStringContainsString('WARNING local_release_mismatch', $process->getOutput());
-        self::assertStringContainsString('[deploy] OK release=', $process->getOutput());
-        self::assertStringNotContainsString('rollback ->', $process->getOutput());
-        self::assertSame("restart\nstop\nstatus\nstart\n", (string) file_get_contents($lswsLog));
-        self::assertNotSame($previous, realpath($siteRoot.'/app'));
-        self::assertSame($sha, trim((string) file_get_contents($siteRoot.'/shared/CURRENT_REVISION')));
+        self::assertFalse($process->isSuccessful());
+        self::assertStringContainsString('lsphp_seen_logged=', $process->getOutput());
+        self::assertStringContainsString('lsphp_recycle=no_match', $process->getOutput());
+        self::assertStringContainsString('lsphp_recycle=done', $process->getOutput());
+        self::assertStringContainsString('local_release_mismatch after lsphp recycle; rolling back', $process->getOutput());
+        self::assertStringContainsString('rollback -> '.$previous, $process->getOutput());
+        self::assertStringContainsString('local release SHA still mismatched after OLS recycle; rolled back', $process->getErrorOutput());
+        self::assertStringNotContainsString('[deploy] OK release=', $process->getOutput());
+        self::assertStringNotContainsString('WARNING local_release_mismatch', $process->getOutput());
+        self::assertSame("restart\nstop\nstatus\nlsphp-recycle\nstart\n", (string) file_get_contents($lswsLog));
+        self::assertSame($previous, realpath($siteRoot.'/app'));
+        self::assertFileDoesNotExist($siteRoot.'/shared/CURRENT_REVISION');
     }
 
     public function testHealthFailureAfterRestartStillRollsBack(): void
@@ -441,6 +480,8 @@ observed='ffffffffffffffffffffffffffffffffffffffff'
 if [[ "__RELEASE_MODE__" == "match" ]]; then
   observed="$(tr -d '[:space:]' < "$TESTLIG_RELEASE_SITE_ROOT/app/REVISION")"
 elif [[ "__RELEASE_MODE__" == "stale-until-start" ]] && grep -qx start "$TESTLIG_LSWS_LOG" 2>/dev/null; then
+  observed="$(tr -d '[:space:]' < "$TESTLIG_RELEASE_SITE_ROOT/app/REVISION")"
+elif [[ "__RELEASE_MODE__" == "stale-until-recycle" ]] && grep -qx lsphp-recycle "$TESTLIG_LSWS_LOG" 2>/dev/null; then
   observed="$(tr -d '[:space:]' < "$TESTLIG_RELEASE_SITE_ROOT/app/REVISION")"
 fi
 if [[ "$dump_headers" == 1 ]]; then

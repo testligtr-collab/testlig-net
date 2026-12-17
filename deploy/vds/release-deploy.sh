@@ -120,6 +120,123 @@ wait_for_ols_stop() {
   return 0
 }
 
+# Detached LSAPI workers can survive lswsctrl stop/start and keep serving a resolved old
+# release path (X-Testlig-Release stays on the previous SHA). Recycle only APP_USER lsphp
+# processes whose cwd or cmdline is under this site root.
+#
+# Single match helper: prints matching PIDs (one per line). Match logic lives only here.
+each_matching_site_lsphp() {
+  local expected_uid="$1"
+  local pid_dir pid comm status_line uid_field cwd_real cmdline
+  shopt -s nullglob
+  for pid_dir in /proc/[0-9]*; do
+    pid="${pid_dir##*/}"
+    [[ -r "${pid_dir}/comm" ]] || continue
+    comm="$(tr -d '\0\r\n' <"${pid_dir}/comm" 2>/dev/null || true)"
+    [[ "$comm" == "lsphp" ]] || continue
+    [[ -r "${pid_dir}/status" ]] || continue
+    status_line="$(grep -E '^Uid:' "${pid_dir}/status" 2>/dev/null || true)"
+    uid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
+    [[ "$uid_field" == "$expected_uid" ]] || continue
+    cwd_real="$(readlink -f "${pid_dir}/cwd" 2>/dev/null || true)"
+    cmdline="$(tr '\0' ' ' <"${pid_dir}/cmdline" 2>/dev/null || true)"
+    case "$cwd_real" in
+      "${SITE_ROOT}/releases"/*|"${SITE_ROOT}/app"|"${SITE_ROOT}/app"/*) ;;
+      *)
+        case "$cmdline" in
+          *"${SITE_ROOT}"*) ;;
+          *) continue ;;
+        esac
+        ;;
+    esac
+    printf '%s\n' "$pid"
+  done
+}
+
+# Inventory every lsphp (any uid) before recycle so unmatched cases are diagnosable.
+log_lsphp_inventory() {
+  local seen=0 pid_dir pid comm status_line uid_field ppid_field cwd_real cmdline cmd_trim
+  shopt -s nullglob
+  for pid_dir in /proc/[0-9]*; do
+    pid="${pid_dir##*/}"
+    [[ -r "${pid_dir}/comm" ]] || continue
+    comm="$(tr -d '\0\r\n' <"${pid_dir}/comm" 2>/dev/null || true)"
+    [[ "$comm" == "lsphp" ]] || continue
+    uid_field="?"
+    ppid_field="?"
+    if [[ -r "${pid_dir}/status" ]]; then
+      status_line="$(grep -E '^Uid:' "${pid_dir}/status" 2>/dev/null || true)"
+      uid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
+      [[ -n "$uid_field" ]] || uid_field="?"
+      status_line="$(grep -E '^PPid:' "${pid_dir}/status" 2>/dev/null || true)"
+      ppid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
+      [[ -n "$ppid_field" ]] || ppid_field="?"
+    fi
+    cwd_real="$(readlink -f "${pid_dir}/cwd" 2>/dev/null || true)"
+    [[ -n "$cwd_real" ]] || cwd_real="-"
+    cmdline="$(tr '\0' ' ' <"${pid_dir}/cmdline" 2>/dev/null || true)"
+    cmdline="$(printf '%s' "$cmdline" | tr -d '\r\n')"
+    cmd_trim="${cmdline:0:120}"
+    log "lsphp_seen pid=${pid} uid=${uid_field} ppid=${ppid_field} cwd=${cwd_real} cmd=${cmd_trim}"
+    seen=$((seen + 1))
+    if (( seen >= 30 )); then
+      break
+    fi
+  done
+  log "lsphp_seen_logged=${seen}"
+}
+
+recycle_site_lsphp() {
+  local uid="" pid
+  local matched=0 term_ok=0 term_fail=0 kill_ok=0 kill_fail=0
+  local -a pids=()
+  # Isolated PHPUnit fixtures record that recycle ran without needing real /proc workers.
+  if [[ -n "${TESTLIG_LSWS_LOG:-}" ]]; then
+    printf 'lsphp-recycle\n' >>"$TESTLIG_LSWS_LOG"
+  fi
+  if ! uid="$(id -u "$APP_USER" 2>/dev/null)"; then
+    log "lsphp_recycle=uid_lookup_failed"
+    return 1
+  fi
+  if ! printf '%s' "$uid" | grep -Eq '^[0-9]+$'; then
+    log "lsphp_recycle=uid_lookup_failed"
+    return 1
+  fi
+  log "lsphp_recycle_uid=${uid}"
+  log_lsphp_inventory
+  while IFS= read -r pid || [[ -n "${pid:-}" ]]; do
+    [[ -n "${pid:-}" ]] || continue
+    pids+=("$pid")
+  done < <(each_matching_site_lsphp "$uid")
+  matched=${#pids[@]}
+  log "lsphp_recycle_matched=${matched}"
+  if [[ "$matched" -eq 0 ]]; then
+    log "lsphp_recycle=no_match"
+  fi
+  for pid in "${pids[@]}"; do
+    if kill -TERM "$pid" 2>/dev/null; then
+      term_ok=$((term_ok + 1))
+    else
+      term_fail=$((term_fail + 1))
+    fi
+  done
+  log "lsphp_recycle_term_ok=${term_ok}"
+  log "lsphp_recycle_term_fail=${term_fail}"
+  sleep 1
+  for pid in "${pids[@]}"; do
+    [[ -d "/proc/${pid}" ]] || continue
+    if kill -KILL "$pid" 2>/dev/null; then
+      kill_ok=$((kill_ok + 1))
+    else
+      kill_fail=$((kill_fail + 1))
+    fi
+  done
+  log "lsphp_recycle_kill_ok=${kill_ok}"
+  log "lsphp_recycle_kill_fail=${kill_fail}"
+  log "lsphp_recycle=done"
+  return 0
+}
+
 [[ -f "$TARBALL" ]] || die "tarball missing: $TARBALL"
 [[ -x "$PHP_BIN" ]] || die "PHP binary missing: $PHP_BIN"
 [[ -d "$SHARED_DIR" ]] || die "shared dir missing: $SHARED_DIR"
@@ -309,7 +426,8 @@ touch "$APP_LINK/public/.htaccess" 2>/dev/null || true
 if [[ ! -x "$LSWSCTRL" ]]; then
   log "ols_restart=skipped"
 else
-  # Soft restart (SIGUSR1). A stale served SHA falls back once to stop, wait, start.
+  # Soft restart (SIGUSR1). Stale served SHA falls back once to stop, recycle detached
+  # site lsphp workers, start, then re-check. Persistent mismatch fails the deploy.
   set +e
   restart_output="$("$LSWSCTRL" restart 2>&1)"
   restart_status=$?
@@ -328,6 +446,7 @@ else
     log "ols_stop_status=${stop_status}"
     log "ols_stop_output=$(safe_output "$stop_output")"
     wait_for_ols_stop
+    recycle_site_lsphp || log "lsphp_recycle=failed (continuing to start OLS)"
     set +e
     start_output="$("$LSWSCTRL" start 2>&1)"
     start_status=$?
@@ -339,8 +458,9 @@ else
       log_local_release
     else
       log_local_release
-      # Release is already activated. Do not fail or roll back; External revision still checks.
-      log "WARNING local_release_mismatch"
+      log "local_release_mismatch after lsphp recycle; rolling back"
+      rollback
+      die "local release SHA still mismatched after OLS recycle; rolled back"
     fi
   fi
 fi

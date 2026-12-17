@@ -34,6 +34,13 @@ final class OlsRefreshScriptTest extends TestCase
         self::assertSame(1, substr_count($script, '"$lswsctrl" restart'));
         self::assertSame(1, substr_count($script, '"$lswsctrl" stop'));
         self::assertSame(1, substr_count($script, '"$lswsctrl" start'));
+        self::assertStringContainsString('recycle_site_lsphp', $script);
+        self::assertStringContainsString('each_matching_site_lsphp', $script);
+        self::assertStringContainsString('log_lsphp_inventory', $script);
+        self::assertStringContainsString('lsphp_seen pid=', $script);
+        self::assertStringContainsString('lsphp_recycle=no_match', $script);
+        self::assertStringContainsString('lsphp_recycle=', $script);
+        self::assertStringContainsString('need_hard_recycle', $script);
         self::assertStringContainsString('observed_release_after=', $script);
         self::assertStringContainsString('stop_reason=release_not_served', $script);
         self::assertStringContainsString('--resolve', $script);
@@ -117,10 +124,12 @@ final class OlsRefreshScriptTest extends TestCase
         self::assertSame(0, $result['exit'], $result['output']);
         self::assertStringContainsString('lswsctrl_restart_status=2', $result['output']);
         self::assertStringContainsString('lswsctrl_stop_status=0', $result['output']);
+        self::assertStringContainsString('lsphp_recycle=no_match', $result['output']);
+        self::assertStringContainsString('lsphp_recycle=done', $result['output']);
         self::assertStringContainsString('lswsctrl_start_status=0', $result['output']);
         self::assertStringContainsString('observed_release_after='.self::SHA, $result['output']);
         self::assertStringContainsString('result=refreshed', $result['output']);
-        self::assertSame("restart\nstop\nstart\n", (string) file_get_contents($root.'/lsws.log'));
+        self::assertSame("restart\nstop\nlsphp-recycle\nstart\n", (string) file_get_contents($root.'/lsws.log'));
     }
 
     public function testStopFailureStillStartsOnce(): void
@@ -134,10 +143,12 @@ final class OlsRefreshScriptTest extends TestCase
 
         self::assertSame(0, $result['exit'], $result['output']);
         self::assertStringContainsString('lswsctrl_stop_status=3', $result['output']);
+        self::assertStringContainsString('lsphp_recycle=no_match', $result['output']);
+        self::assertStringContainsString('lsphp_recycle=done', $result['output']);
         self::assertStringContainsString('lswsctrl_start_status=0', $result['output']);
         self::assertStringContainsString('release_identity_unchanged=yes', $result['output']);
         self::assertStringContainsString('result=refreshed', $result['output']);
-        self::assertSame("restart\nstop\nstart\n", (string) file_get_contents($root.'/lsws.log'));
+        self::assertSame("restart\nstop\nlsphp-recycle\nstart\n", (string) file_get_contents($root.'/lsws.log'));
     }
 
     public function testStartOrHealthFailureIsNotSuccess(): void
@@ -151,7 +162,7 @@ final class OlsRefreshScriptTest extends TestCase
         self::assertStringContainsString('lswsctrl_start_status=4', $startResult['output']);
         self::assertStringContainsString('stop_reason=start_failed', $startResult['output']);
         self::assertStringNotContainsString('result=refreshed', $startResult['output']);
-        self::assertSame("restart\nstop\nstart\n", (string) file_get_contents($start.'/lsws.log'));
+        self::assertSame("restart\nstop\nlsphp-recycle\nstart\n", (string) file_get_contents($start.'/lsws.log'));
 
         $health = $this->prepared();
         $healthResult = $this->runRefresh($health, self::SHA, ['TESTLIG_OLS_REFRESH_CURL_CODE' => '500']);
@@ -175,18 +186,23 @@ final class OlsRefreshScriptTest extends TestCase
             'TESTLIG_OLS_REFRESH_OBSERVED_SHA' => 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
         ]);
         self::assertNotSame(0, $staleResult['exit']);
+        self::assertStringContainsString('restart_observed_release=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', $staleResult['output']);
+        self::assertStringContainsString('lsphp_recycle=no_match', $staleResult['output']);
+        self::assertStringContainsString('lsphp_recycle=done', $staleResult['output']);
         self::assertStringContainsString('observed_release_after=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', $staleResult['output']);
         self::assertStringContainsString('stop_reason=release_not_served', $staleResult['output']);
         self::assertStringNotContainsString('result=refreshed', $staleResult['output']);
-        self::assertSame("restart\n", (string) file_get_contents($stale.'/lsws.log'));
+        self::assertSame("restart\nstop\nlsphp-recycle\nstart\n", (string) file_get_contents($stale.'/lsws.log'));
 
         $missing = $this->prepared();
         $missingResult = $this->runRefresh($missing, self::SHA, ['TESTLIG_OLS_REFRESH_OBSERVED_SHA' => 'missing']);
         self::assertNotSame(0, $missingResult['exit']);
+        self::assertStringContainsString('lsphp_recycle=no_match', $missingResult['output']);
+        self::assertStringContainsString('lsphp_recycle=done', $missingResult['output']);
         self::assertStringContainsString('observed_release_after=', $missingResult['output']);
         self::assertStringContainsString('stop_reason=release_not_served', $missingResult['output']);
         self::assertStringNotContainsString('result=refreshed', $missingResult['output']);
-        self::assertSame("restart\n", (string) file_get_contents($missing.'/lsws.log'));
+        self::assertSame("restart\nstop\nlsphp-recycle\nstart\n", (string) file_get_contents($missing.'/lsws.log'));
     }
 
     public function testRefreshKeepsTheSameReleaseIdentity(): void
@@ -264,18 +280,10 @@ BASH);
         $this->write($root.'/bin/curl', <<<'BASH'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >> "$TESTLIG_OLS_REFRESH_CURL_LOG"
-seen=0
-if [ -f "$TESTLIG_OLS_REFRESH_CURL_COUNT" ]; then
-  seen="$(tr -d '\r\n' < "$TESTLIG_OLS_REFRESH_CURL_COUNT")"
-fi
-printf '%s\n' "$((seen + 1))" > "$TESTLIG_OLS_REFRESH_CURL_COUNT"
-code="${TESTLIG_OLS_REFRESH_CURL_CODE:-200}"
-if [ "$seen" != 0 ] && [ -n "${TESTLIG_OLS_REFRESH_HOME_CODE:-}" ]; then
-  code="$TESTLIG_OLS_REFRESH_HOME_CODE"
-fi
 body="${TESTLIG_OLS_REFRESH_CURL_BODY:-{\"status\":\"ok\"}}"
 out=""
 headers=""
+url=""
 prev=""
 for arg in "$@"; do
   if [ "$prev" = "-o" ]; then
@@ -284,8 +292,29 @@ for arg in "$@"; do
   if [ "$prev" = "-D" ]; then
     headers="$arg"
   fi
+  case "$arg" in
+    http*) url="$arg" ;;
+  esac
   prev="$arg"
 done
+home_seen=0
+if [ -f "$TESTLIG_OLS_REFRESH_CURL_COUNT" ]; then
+  home_seen="$(tr -d '\r\n' < "$TESTLIG_OLS_REFRESH_CURL_COUNT")"
+fi
+code="200"
+case "$url" in
+  *health*)
+    code="${TESTLIG_OLS_REFRESH_CURL_CODE:-200}"
+    ;;
+  *)
+    if [ -n "$headers" ]; then
+      printf '%s\n' "$((home_seen + 1))" > "$TESTLIG_OLS_REFRESH_CURL_COUNT"
+      if [ "$home_seen" != 0 ] && [ -n "${TESTLIG_OLS_REFRESH_HOME_CODE:-}" ]; then
+        code="$TESTLIG_OLS_REFRESH_HOME_CODE"
+      fi
+    fi
+    ;;
+esac
 if [ -n "$out" ] && [ "$out" != /dev/null ]; then
   printf '%s' "$body" > "$out"
 fi
