@@ -78,6 +78,16 @@ body[data-panel-role] {
     margin: 0;
 }
 
+/* workspace.css uses width: min(72rem, calc(100% - 2rem)); that fights the shell and
+   lets wide tables expand document scrollWidth on /kurum. Keep page flush to pui-content. */
+body[data-panel-role] .workspace-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: 0;
+    box-sizing: border-box;
+}
+
 @media (max-width: 767.98px) {
     .pui-content {
         padding: 20px 16px calc(var(--pnl-bottom-h, 64px) + 24px + env(safe-area-inset-bottom, 0px));
@@ -953,8 +963,11 @@ body[data-panel-role] {
 }
 
 .pui-table-wrap {
-    overflow-x: auto;
+    display: block;
+    width: 100%;
     max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
     -webkit-overflow-scrolling: touch;
 }
 
@@ -1132,9 +1145,12 @@ body[data-panel-role] {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
+    max-width: 100%;
     color: var(--pui-ink);
     font-weight: 700;
     text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
 .pui-table-foot {
