@@ -906,6 +906,14 @@ body[data-panel-role] .pui-content > .workspace-page {
     background: var(--pui-accent);
 }
 
+.pui-quick,
+.pui-quick:hover,
+.pui-quick:focus-visible,
+.pui-quick .pui-quick__title,
+.pui-quick .pui-quick__meta {
+    color: #fff;
+}
+
 .pui-quick--blue {
     background: #3550E6;
 }
@@ -1086,8 +1094,9 @@ body[data-panel-role] .pui-content > .workspace-page {
     height: 72px;
     background: var(--pui-accent);
     color: #fff;
-    font-family: var(--pnl-font-display, 'Space Grotesk', sans-serif);
+    font-family: var(--pnl-font-sans, "Inter", system-ui, sans-serif);
     font-size: 26px;
+    font-weight: 700;
 }
 
 .pui-stat {
@@ -1259,9 +1268,15 @@ body[data-panel-role] .pui-page {
     gap: 20px;
 }
 
-.is-admin-panel .pui-page a:not(.pui-btn):not(.pui-view-tab),
-body[data-panel-role] .pui-page a:not(.pui-btn):not(.pui-view-tab) {
+.is-admin-panel .pui-page a:not(.pui-btn):not(.pui-view-tab):not(.pui-quick),
+body[data-panel-role] .pui-page a:not(.pui-btn):not(.pui-view-tab):not(.pui-quick) {
     color: inherit;
+}
+
+[data-section="teacher"] {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .is-admin-panel .pui-stat,
@@ -1314,7 +1329,7 @@ body[data-panel-role] .pui-card {
 }
 
 .pui-section-gap {
-    margin-top: 0;
+    margin-top: 0; /* teacher block uses [data-section="teacher"] gap */
 }
 
 .pui-view-tabs {
