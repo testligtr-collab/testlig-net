@@ -1056,7 +1056,8 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
   await expect(page.locator('[data-testid="admin-pending-work"]')).toBeVisible();
   await expect(page.locator('[data-testid="admin-integrations"]')).toBeVisible();
   const sidebarBg = await page.locator('#panel-sidebar').evaluate((node) => getComputedStyle(node).backgroundColor);
-  expect(sidebarBg).toBe('rgb(14, 22, 48)');
+  // Tabler T1 / örnek menü: #14213F
+  expect(sidebarBg).toBe('rgb(20, 33, 63)');
 
   if (width >= 1024) {
     await expect(page.locator('#nav-group-overview')).toBeVisible();

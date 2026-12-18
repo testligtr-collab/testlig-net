@@ -3,33 +3,40 @@
   action: gönderilecek adres; fields: [{kind: search|text|date|select, id, name, label, value, placeholder?, options?: [{value, label}], blank_label?}]
   clear_href: "Temizle" bağlantısı (yalnız filtre etkinse çizilir, active=true).
 #}
-<form method="get" class="aui-filter{{ form_class|default('') != '' ? ' ' ~ form_class : '' }}" action="{{ action }}" aria-label="{{ aria_label|default('Filtrele') }}">
+<form method="get" class="card-body border-bottom py-3 aui-filter{{ form_class|default('') != '' ? ' ' ~ form_class : '' }}" action="{{ action }}" aria-label="{{ aria_label|default('Filtrele') }}">
     {% for hidden_name, hidden_value in hidden|default({}) %}
         <input type="hidden" name="{{ hidden_name }}" value="{{ hidden_value }}">
     {% endfor %}
-    {% for field in fields %}
-        <div class="aui-field aui-filter__field{{ field.kind in ['search', 'text'] ? ' aui-filter__field--grow' : '' }}">
-            <label class="aui-label" for="{{ field.id }}">{{ field.label }}</label>
-            {% if field.kind == 'select' %}
-                <select class="aui-control" id="{{ field.id }}" name="{{ field.name }}">
-                    <option value="">{{ field.blank_label|default('Hepsi') }}</option>
-                    {% for option in field.options %}
-                        <option value="{{ option.value }}"{% if option.value == field.value %} selected{% endif %}>{{ option.label }}</option>
-                    {% endfor %}
-                </select>
-            {% elseif field.kind == 'date' %}
-                <input class="aui-control" id="{{ field.id }}" type="date" name="{{ field.name }}" value="{{ field.value|default('') }}">
-            {% elseif field.kind == 'text' %}
-                <input class="aui-control" id="{{ field.id }}" type="text" name="{{ field.name }}" value="{{ field.value|default('') }}" placeholder="{{ field.placeholder|default('') }}"{% if field.maxlength|default('') != '' %} maxlength="{{ field.maxlength }}"{% endif %} autocomplete="off">
-            {% else %}
-                <input class="aui-control" id="{{ field.id }}" type="search" name="{{ field.name }}" value="{{ field.value|default('') }}" placeholder="{{ field.placeholder|default('') }}"{% if field.maxlength|default('') != '' %} maxlength="{{ field.maxlength }}"{% endif %} autocomplete="off">
+    <div class="d-flex flex-wrap gap-2 align-items-end">
+        {% for field in fields %}
+            <div class="aui-field aui-filter__field{{ field.kind in ['search', 'text'] ? ' aui-filter__field--grow' : '' }}"{% if field.kind in ['search', 'text'] %} style="flex:1;min-width:240px"{% endif %}>
+                <label class="form-label aui-label" for="{{ field.id }}">{{ field.label }}</label>
+                {% if field.kind == 'select' %}
+                    <select class="form-select aui-control" id="{{ field.id }}" name="{{ field.name }}" style="width:auto">
+                        <option value="">{{ field.blank_label|default('Hepsi') }}</option>
+                        {% for option in field.options %}
+                            <option value="{{ option.value }}"{% if option.value == field.value %} selected{% endif %}>{{ option.label }}</option>
+                        {% endfor %}
+                    </select>
+                {% elseif field.kind == 'date' %}
+                    <input class="form-control aui-control" id="{{ field.id }}" type="date" name="{{ field.name }}" value="{{ field.value|default('') }}">
+                {% elseif field.kind == 'text' %}
+                    <input class="form-control aui-control" id="{{ field.id }}" type="text" name="{{ field.name }}" value="{{ field.value|default('') }}" placeholder="{{ field.placeholder|default('') }}"{% if field.maxlength|default('') != '' %} maxlength="{{ field.maxlength }}"{% endif %} autocomplete="off">
+                {% else %}
+                    <div class="input-icon">
+                        <span class="input-icon-addon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                        </span>
+                        <input class="form-control aui-control" id="{{ field.id }}" type="search" name="{{ field.name }}" value="{{ field.value|default('') }}" placeholder="{{ field.placeholder|default('') }}"{% if field.maxlength|default('') != '' %} maxlength="{{ field.maxlength }}"{% endif %} autocomplete="off">
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div class="aui-filter__actions d-flex gap-2">
+            <button type="submit" class="btn btn-ghost-secondary aui-btn aui-btn--soft">{{ submit_label|default('Filtrele') }}</button>
+            {% if active|default(false) and clear_href|default('') != '' %}
+                <a class="btn btn-ghost-secondary aui-link-strong" href="{{ clear_href }}">{{ clear_label|default('Temizle') }}</a>
             {% endif %}
         </div>
-    {% endfor %}
-    <div class="aui-filter__actions">
-        <button type="submit" class="aui-btn aui-btn--soft">{{ submit_label|default('Filtrele') }}</button>
-        {% if active|default(false) and clear_href|default('') != '' %}
-            <a class="aui-link-strong" href="{{ clear_href }}">{{ clear_label|default('Temizle') }}</a>
-        {% endif %}
     </div>
 </form>

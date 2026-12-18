@@ -14,7 +14,10 @@
 /composer.phar
 /public/bundles/
 /public/assets/
-/assets/vendor/
+/assets/vendor/*
+# Tabler admin shell (vendored CSS/JS; AssetMapper paths).
+!/assets/vendor/tabler/
+!/assets/vendor/tabler/**
 
 # --- Keys (future JWT etc.; do not commit) ---
 /config/jwt/

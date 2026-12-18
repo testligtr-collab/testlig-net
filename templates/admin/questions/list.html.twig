@@ -20,7 +20,16 @@
         {% set grade_options = grade_options|merge([{ value: g ~ '', label: g ~ '. sınıf' }]) %}
     {% endfor %}
     {% set difficulty_options = [{ value: 'kolay', label: 'Kolay' }, { value: 'orta', label: 'Orta' }, { value: 'zor', label: 'Zor' }] %}
+    {% set difficulty_badge = { 'Kolay': 'bg-teal-lt', 'Orta': 'bg-azure-lt', 'Zor': 'bg-red-lt' } %}
     {% set filters_active = admin_filters_active(filters|default({})) %}
+    {% set current_status = filters.status|default('') %}
+    {% set tab_items = [
+        { id: 'all', label: 'Tümü', href: path('app_admin_questions'), current: current_status == '', count: counts.total, summary: 'total' },
+        { id: 'published', label: 'Yayında', href: path('app_admin_questions', { status: 'published' }), current: current_status == 'published', count: counts.published, summary: 'published' },
+        { id: 'in_review', label: 'İncelemede', href: path('app_admin_questions', { status: 'in_review' }), current: current_status == 'in_review', count: counts.in_review, summary: 'in_review' },
+        { id: 'draft', label: 'Taslak', href: path('app_admin_questions', { status: 'draft' }), current: current_status == 'draft', count: counts.draft, summary: 'draft' },
+        { id: 'archived', label: 'Arşivlenmiş', href: path('app_admin_questions', { status: 'archived' }), current: current_status == 'archived', count: counts.archived, summary: 'archived' }
+    ] %}
     {% set header_actions = [] %}
     {% if can_author %}
         {% set header_actions = [
@@ -28,8 +37,9 @@
             { kind: 'create', label: 'Yeni soru', href: path('app_admin_question_new') }
         ] %}
     {% endif %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'Soru Havuzu',
             description: 'Platform sorularını buradan bul ve yönet.',
             actions: header_actions
@@ -40,106 +50,121 @@
             body: 'Sayaçlar seçili filtreden bağımsızdır ve yalnız sizin görebileceğiniz soruları sayar. Soru yayını, teste eklenme ve öğrenciye sunulma ayrı kurallardır.'
         } only %}
 
-        {% include 'admin/_ui/stat_row.html.twig' with {
-            aria_label: 'Soru özeti',
-            items: [
-                { label: 'Görünen', value: counts.total, tone: 'info', attrs: { 'data-question-summary': 'total' } },
-                { label: 'Taslak', value: counts.draft, tone: 'warning', attrs: { 'data-question-summary': 'draft' } },
-                { label: 'İncelemede', value: counts.in_review, tone: 'create', attrs: { 'data-question-summary': 'in_review' } },
-                { label: 'Yayında', value: counts.published, tone: 'success', attrs: { 'data-question-summary': 'published' } },
-                { label: 'Arşivlenmiş', value: counts.archived, tone: 'neutral', attrs: { 'data-question-summary': 'archived' } }
-            ]
-        } only %}
+        {# Keep data-question-summary hooks for Playwright while counts live on tabs. #}
+        <span class="visually-hidden" data-question-summary="total">{{ counts.total }}</span>
+        <span class="visually-hidden" data-question-summary="draft">{{ counts.draft }}</span>
+        <span class="visually-hidden" data-question-summary="in_review">{{ counts.in_review }}</span>
+        <span class="visually-hidden" data-question-summary="published">{{ counts.published }}</span>
+        <span class="visually-hidden" data-question-summary="archived">{{ counts.archived }}</span>
 
-        {% include 'admin/_ui/filter_bar.html.twig' with {
-            action: path('app_admin_questions'),
-            aria_label: 'Soruları filtrele',
-            active: filters_active,
-            clear_href: path('app_admin_questions'),
-            clear_label: 'Filtreleri temizle',
-            fields: [
-                { kind: 'search', id: 'question-filter-q', name: 'q', label: 'Soru veya teknik kod', value: filters.q|default(''), placeholder: 'Soru metni veya teknik kod', maxlength: 100 },
-                { kind: 'select', id: 'question-filter-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Tümü', options: status_options },
-                { kind: 'select', id: 'question-filter-subject', name: 'subject_id', label: 'Ders', value: filters.subject_id|default(''), blank_label: 'Tümü', options: subject_options },
-                { kind: 'select', id: 'question-filter-grade', name: 'grade', label: 'Sınıf', value: filters.grade|default(''), blank_label: 'Tümü', options: grade_options },
-                { kind: 'select', id: 'question-filter-difficulty', name: 'difficulty', label: 'Zorluk', value: filters.difficulty|default(''), blank_label: 'Tümü', options: difficulty_options }
-            ]
-        } only %}
+        <div class="card">
+            <div class="card-header" style="border-bottom:0;padding-bottom:0">
+                {% include 'admin/_ui/tabs.html.twig' with {
+                    aria_label: 'Soru durumları',
+                    items: tab_items
+                } only %}
+            </div>
 
-        {% if counts.total == 0 %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Soru yok',
-                body: can_author ? 'Henüz görebildiğiniz bir soru yok. Sağ üstteki düğmeyle ilk soruyu ekleyin.' : 'Henüz görebildiğiniz bir soru yok.',
-                count_label: '0 kayıt'
+            {% include 'admin/_ui/filter_bar.html.twig' with {
+                action: path('app_admin_questions'),
+                aria_label: 'Soruları filtrele',
+                active: filters_active,
+                clear_href: path('app_admin_questions'),
+                clear_label: 'Süzgeçleri temizle',
+                hidden: current_status != '' ? { status: current_status } : {},
+                fields: [
+                    { kind: 'search', id: 'question-filter-q', name: 'q', label: 'Soru veya teknik kod', value: filters.q|default(''), placeholder: 'Soru metninde ara…', maxlength: 100 },
+                    { kind: 'select', id: 'question-filter-grade', name: 'grade', label: 'Sınıf', value: filters.grade|default(''), blank_label: 'Tüm sınıflar', options: grade_options },
+                    { kind: 'select', id: 'question-filter-subject', name: 'subject_id', label: 'Ders', value: filters.subject_id|default(''), blank_label: 'Tüm dersler', options: subject_options },
+                    { kind: 'select', id: 'question-filter-difficulty', name: 'difficulty', label: 'Zorluk', value: filters.difficulty|default(''), blank_label: 'Tüm zorluklar', options: difficulty_options }
+                ]
             } only %}
-        {% elseif rows is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Sonuç yok',
-                body: 'Bu filtreye uyan soru yok. Filtreleri temizleyip yeniden dene.',
-                count_label: '0 kayıt'
-            } only %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Soru listesi',
-                heading_id: 'question-list-heading',
-                count_label: rows|length ~ ' kayıt',
-                table_class: ' aui-table--wide aui-qb-table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Soru</th>
-                            <th scope="col">Ders ve sınıf</th>
-                            <th scope="col">Zorluk</th>
-                            <th scope="col">Tür</th>
-                            <th scope="col">Sürüm</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Kullanıldığı testler</th>
-                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in rows %}
+
+            {% if counts.total == 0 %}
+                <div class="card-body">
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: 'Soru yok',
+                        body: can_author ? 'Henüz görebildiğiniz bir soru yok. Sağ üstteki düğmeyle ilk soruyu ekleyin.' : 'Henüz görebildiğiniz bir soru yok.',
+                        count_label: '0 kayıt'
+                    } only %}
+                </div>
+            {% elseif rows is empty %}
+                <div class="card-body">
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: 'Sonuç yok',
+                        body: 'Bu filtreye uyan soru yok. Filtreleri temizleyip yeniden dene.',
+                        count_label: '0 kayıt'
+                    } only %}
+                </div>
+            {% else %}
+                <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Soru listesi tablosu">
+                    <table class="table card-table table-vcenter table-hover aui-table aui-table--wide aui-qb-table">
+                        <thead>
                             <tr>
-                                <td class="aui-qb__identity" id="question-{{ row.id }}">
-                                    <span class="aui-table__title aui-qb__name">{{ row.summary }}</span>
-                                    <details class="aui-tech aui-tech--inline">
-                                        <summary>Teknik bilgiler</summary>
-                                        <dl class="aui-kv aui-kv--tight">
-                                            <div class="aui-kv__item"><dt>Teknik kod</dt><dd><code>{{ row.code }}</code></dd></div>
-                                            <div class="aui-kv__item"><dt>Kısa ref</dt><dd><code>{{ row.id|slice(0, 8) }}</code></dd></div>
-                                            <div class="aui-kv__item"><dt>Kapsam</dt><dd>Platform</dd></div>
-                                        </dl>
-                                    </details>
-                                </td>
-                                <td class="aui-qb__relation aui-nowrap">{{ row.subject }} · {{ row.grade }}</td>
-                                <td class="aui-qb__difficulty aui-nowrap">{{ row.difficulty }}</td>
-                                <td class="aui-qb__type aui-nowrap">{{ row.type }}</td>
-                                <td class="aui-qb__revision aui-nowrap">Sürüm #{{ row.revision }}</td>
-                                <td class="aui-qb__status aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status } only %}</td>
-                                <td class="aui-qb__usage">
-                                    {% if not can_view_tests %}
-                                        <p class="aui-usage__empty">Kullanım bilgisine erişiminiz yok</p>
-                                    {% elseif row.usages is empty %}
-                                        <p class="aui-usage__empty">Henüz kullanılmadı</p>
-                                    {% else %}
-                                        <details class="aui-usage">
-                                            <summary role="button">{{ row.usages|first.title }}{% if row.usages|length > 1 %} +{{ row.usages|length - 1 }}{% endif %}</summary>
-                                            {% include 'admin/questions/_usages.html.twig' with { usages: row.usages, can_view_tests: true } only %}
-                                        </details>
-                                    {% endif %}
-                                </td>
-                                <td class="aui-table__end aui-qb__action"><a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_question_show', {id: row.id}) }}" aria-describedby="question-{{ row.id }}">İncele</a></td>
+                                <th scope="col">Soru</th>
+                                <th scope="col">Sınıf</th>
+                                <th scope="col">Ders</th>
+                                <th scope="col">Zorluk</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Kullanıldığı testler</th>
+                                <th scope="col" class="aui-table__end"><span class="visually-hidden">İşlem</span></th>
                             </tr>
-                        {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% if capped %}
-                        <p class="aui-card-note">Listede en yeni 100 kayıt görünüyor.</p>
-                    {% endif %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+                        </thead>
+                        <tbody>
+                            {% for row in rows %}
+                                <tr>
+                                    <td class="aui-qb__identity" id="question-{{ row.id }}">
+                                        <a class="text-reset aui-table__title aui-qb__name" href="{{ path('app_admin_question_show', {id: row.id}) }}" style="font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ row.summary }}</a>
+                                        <div class="text-secondary" style="font-size:12px;margin-top:2px">{{ row.code }}</div>
+                                        <details class="aui-tech aui-tech--inline">
+                                            <summary>Teknik bilgiler</summary>
+                                            <dl class="aui-kv aui-kv--tight">
+                                                <div class="aui-kv__item"><dt>Teknik kod</dt><dd><code>{{ row.code }}</code></dd></div>
+                                                <div class="aui-kv__item"><dt>Kısa ref</dt><dd><code>{{ row.id|slice(0, 8) }}</code></dd></div>
+                                                <div class="aui-kv__item"><dt>Tür</dt><dd>{{ row.type }}</dd></div>
+                                                <div class="aui-kv__item"><dt>Sürüm</dt><dd>#{{ row.revision }}</dd></div>
+                                                <div class="aui-kv__item"><dt>Kapsam</dt><dd>Platform</dd></div>
+                                            </dl>
+                                        </details>
+                                    </td>
+                                    <td class="aui-nowrap">{{ row.grade }}</td>
+                                    <td class="aui-nowrap aui-qb__relation">{{ row.subject }}</td>
+                                    <td class="aui-qb__difficulty aui-nowrap">
+                                        <span class="badge {{ difficulty_badge[row.difficulty]|default('bg-secondary-lt') }}">{{ row.difficulty }}</span>
+                                    </td>
+                                    <td class="aui-qb__status aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status } only %}</td>
+                                    <td class="aui-qb__usage">
+                                        {% if not can_view_tests %}
+                                            <p class="aui-usage__empty text-secondary m-0">Kullanım bilgisine erişiminiz yok</p>
+                                        {% elseif row.usages is empty %}
+                                            <p class="aui-usage__empty text-secondary m-0">Henüz kullanılmadı</p>
+                                        {% else %}
+                                            <details class="aui-usage">
+                                                <summary role="button">{{ row.usages|first.title }}{% if row.usages|length > 1 %} +{{ row.usages|length - 1 }}{% endif %}</summary>
+                                                {% include 'admin/questions/_usages.html.twig' with { usages: row.usages, can_view_tests: true } only %}
+                                            </details>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end aui-table__end aui-qb__action">
+                                        <div class="btn-list flex-nowrap justify-content-end">
+                                            <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_question_show', {id: row.id}) }}" aria-describedby="question-{{ row.id }}">İncele</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer d-flex align-items-center">
+                    <p class="m-0 text-secondary">
+                        {% if capped %}
+                            Listede en yeni 100 kayıt görünüyor.
+                        {% else %}
+                            {{ counts.total }} sorudan <b>1–{{ rows|length }}</b> gösteriliyor
+                        {% endif %}
+                    </p>
+                </div>
+            {% endif %}
+        </div>
     </div>
 {% endblock %}

@@ -5,7 +5,14 @@
   Sayfa başına en fazla bir "create" düğmesi kullanılır (page_header bunu uygular).
 #}
 {% set aui_kind = kind|default('secondary') %}
-{% set aui_classes = 'aui-btn aui-btn--' ~ aui_kind ~ (small|default(false) ? ' aui-btn--small' : '') %}
+{% set btn_map = {
+    create: 'btn btn-primary',
+    primary: 'btn btn-primary',
+    secondary: 'btn',
+    soft: 'btn btn-ghost-secondary',
+    danger: 'btn btn-ghost-danger',
+} %}
+{% set aui_classes = (btn_map[aui_kind]|default('btn')) ~ (small|default(false) ? ' btn-sm' : '') ~ ' aui-btn aui-btn--' ~ aui_kind %}
 {% if href|default('') != '' %}
     <a class="{{ aui_classes }}" href="{{ href }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ label }}</a>
 {% else %}

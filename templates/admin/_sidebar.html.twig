@@ -1,10 +1,11 @@
-<aside id="panel-sidebar" class="panel-sidebar" aria-label="{{ workspace_shell|default(false) ? 'Çalışma alanı menüsü' : 'Yönetim menüsü' }}">
-    <div class="admin-sidebar__brand">
+<aside id="panel-sidebar" class="panel-sidebar tl-side" aria-label="{{ workspace_shell|default(false) ? 'Çalışma alanı menüsü' : 'Yönetim menüsü' }}">
+    <div class="admin-sidebar__brand tl-brand">
         {% if workspace_shell|default(false) %}
             {% include 'components/brand.html.twig' with { href: path('app_workspace_dashboard') } only %}
             <p class="admin-sidebar__context">Çalışma alanı</p>
         {% else %}
-            {% include 'components/brand.html.twig' with { href: path('app_home'), subtitle: 'Yönetim paneli' } only %}
+            <span class="avatar avatar-sm" style="background:#C2410C;color:#fff;font-weight:700" aria-hidden="true">T</span>
+            <b>Testlig</b>
         {% endif %}
     </div>
     <nav class="panel-sidebar__nav" aria-label="Yönetim bölümleri">
@@ -15,7 +16,7 @@
                     <div role="group" aria-labelledby="nav-group-{{ section.id }}">
                         {% for item in section['items'] %}
                             <a
-                                class="panel-nav-link"
+                                class="panel-nav-link tl-link{{ item.current ? ' is-active' : '' }}"
                                 href="{{ item.href }}"
                                 data-action="click->panel-shell#closeMenu"
                                 {% if item.current %}aria-current="page"{% endif %}
@@ -30,7 +31,7 @@
                 <div class="panel-nav-group panel-nav-group--overview panel-nav-group--tone-panel" id="nav-group-overview">
                     {% for item in section['items'] %}
                         <a
-                            class="panel-nav-link panel-nav-link--flat"
+                            class="panel-nav-link panel-nav-link--flat tl-link{{ item.current ? ' is-active' : '' }}"
                             href="{{ item.href }}"
                             data-admin-nav-target="link"
                             data-action="click->panel-shell#closeMenu"
@@ -50,7 +51,7 @@
                 >
                     <button
                         type="button"
-                        class="panel-nav-group__toggle"
+                        class="panel-nav-group__toggle tl-group"
                         aria-expanded="{{ section.open|default(false) ? 'true' : 'false' }}"
                         aria-controls="nav-panel-{{ section.id }}"
                         data-admin-nav-target="toggle"
@@ -61,14 +62,14 @@
                     </button>
                     <div
                         id="nav-panel-{{ section.id }}"
-                        class="panel-nav-group__panel"
+                        class="panel-nav-group__panel tl-sub"
                         role="group"
                         aria-labelledby="nav-group-{{ section.id }}"
                         {% if not section.open|default(false) %}hidden{% endif %}
                     >
                         {% for item in section['items'] %}
                             <a
-                                class="panel-nav-link{{ item.id in ['qna_moderation', 'qna_publications', 'qna_expert_assignments'] ? ' panel-nav-link--sub' : '' }}"
+                                class="panel-nav-link tl-link{{ item.current ? ' is-active' : '' }}{{ item.id in ['qna_moderation', 'qna_publications', 'qna_expert_assignments'] ? ' panel-nav-link--sub' : '' }}"
                                 href="{{ item.href }}"
                                 data-admin-nav-target="link"
                                 data-action="click->panel-shell#closeMenu"
@@ -103,6 +104,14 @@
                 </div>
             </div>
         </div>
+    {% else %}
+        <div class="admin-sidebar__user-card tl-user">
+            <span class="avatar avatar-sm" style="background:#3B5BDB;color:#fff" aria-hidden="true">{{ avatar_initials }}</span>
+            <div style="display:flex;flex-direction:column;min-width:0">
+                <span class="admin-sidebar__name">{{ display_name }}</span>
+                <span class="panel-role">{{ panel_role_label }}</span>
+            </div>
+        </div>
     {% endif %}
     <div class="admin-sidebar__foot">
         {% if not workspace_shell|default(false) %}
@@ -110,14 +119,14 @@
                 <a class="admin-sidebar__roadmap" href="{{ item.href }}" data-action="click->panel-shell#closeMenu">Yol haritası</a>
             {% endfor %}
         {% else %}
-            <a class="panel-nav-link" href="{{ path('app_home') }}" data-action="click->panel-shell#closeMenu">
+            <a class="panel-nav-link tl-link" href="{{ path('app_home') }}" data-action="click->panel-shell#closeMenu">
                 {% include 'components/admin_icon.html.twig' with { icon: 'default' } only %}
                 <span>Ana sayfa</span>
             </a>
         {% endif %}
         <button
             type="button"
-            class="btn btn--ghost admin-sidebar__collapse"
+            class="btn btn-ghost-secondary btn-icon admin-sidebar__collapse"
             data-action="panel-shell#toggle"
             data-panel-shell-target="toggle"
             aria-pressed="false"

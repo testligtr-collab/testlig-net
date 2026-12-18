@@ -1,0 +1,432 @@
+/*
+ * Tabler admin shell (SA/Admin only). Loaded only from templates/admin/layout.html.twig
+ * when workspace_shell is false. Do not import into panel/public surfaces.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap");
+
+:root {
+    --tblr-font-sans-serif: Inter, system-ui, sans-serif;
+    --tblr-primary: #3B5BDB;
+    --tblr-primary-rgb: 59, 91, 219;
+    --tblr-body-bg: #F5F7FB;
+    --tl-menu: #14213F;
+    --tl-menu-text: #E6EAF5;
+    --tl-menu-muted: #8F9AC0;
+    --tl-menu-icon: #C3CAE0;
+    --tl-menu-active: #F97316;
+    --tl-menu-active-pill: rgba(255, 255, 255, 0.12);
+}
+
+body.is-admin-panel:not(.is-workspace) {
+    margin: 0;
+    background: var(--tblr-body-bg);
+    font-family: var(--tblr-font-sans-serif);
+    color: #1d273b;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-shell {
+    display: flex;
+    min-height: 100vh;
+    background: var(--tblr-body-bg);
+    grid-template-columns: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-shell::before {
+    content: none;
+    display: none;
+}
+
+/* ---------- Sol menü (örnek + Tabler sablon .tl-*) ---------- */
+
+body.is-admin-panel:not(.is-workspace) .tl-side,
+body.is-admin-panel:not(.is-workspace) .panel-sidebar {
+    width: 256px;
+    min-width: 256px;
+    max-width: 256px;
+    flex: none;
+    background: var(--tl-menu);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px 16px;
+    box-sizing: border-box;
+    border-right: 0;
+    gap: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-brand,
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px 22px;
+    max-height: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-brand b,
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand .brand__name {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand .brand__sub {
+    display: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-sidebar__nav {
+    order: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #2A3660 var(--tl-menu);
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group + .panel-nav-group {
+    margin-top: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    height: auto;
+    padding: 0 14px;
+    border-radius: 10px;
+    color: var(--tl-menu-text);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    position: relative;
+    background: transparent;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link:hover,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link .admin-icon,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link .admin-icon {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    color: var(--tl-menu-icon);
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link.is-active,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"] {
+    background: var(--tl-menu-active-pill);
+    color: #fff;
+    font-weight: 700;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link.is-active::before,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--tl-menu-active);
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link.is-active .admin-icon,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"] .admin-icon {
+    color: var(--tl-menu-active);
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-group,
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    padding: 0 14px;
+    margin-top: 14px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: var(--tl-menu-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    grid-template-columns: none;
+    gap: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group--overview + .panel-nav-group .panel-nav-group__toggle,
+body.is-admin-panel:not(.is-workspace) .panel-nav-group--overview ~ .panel-nav-group:nth-of-type(2) .panel-nav-group__toggle {
+    margin-top: 14px;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-group:hover,
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle:hover {
+    color: var(--tl-menu-icon);
+    background: transparent;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group.is-open > .panel-nav-group__toggle {
+    color: var(--tl-menu-muted);
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__chevron {
+    width: 10px;
+    height: 10px;
+    border-right: 1.75px solid currentColor;
+    border-bottom: 1.75px solid currentColor;
+    transform: rotate(45deg);
+    margin: 0 2px 4px 0;
+    transition: transform 0.15s ease;
+    opacity: 0.9;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group.is-open .panel-nav-group__chevron {
+    transform: rotate(-135deg);
+    margin: 4px 2px 0 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-sub,
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 0 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel[hidden] {
+    display: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-badge {
+    margin-left: auto;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--tl-menu-active);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-user,
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__user-card {
+    order: 3;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    flex: 0 0 auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand,
+body.is-admin-panel:not(.is-workspace) .tl-brand {
+    order: 1;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__user-card .admin-sidebar__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__user-card .panel-role {
+    font-size: 12px;
+    color: #A9B3D1;
+    margin: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__foot {
+    order: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 12px;
+    border: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__roadmap {
+    color: var(--tl-menu-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__roadmap:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__collapse {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    color: var(--tl-menu-icon);
+    background: transparent;
+}
+
+/* ---------- Ana alan + üst çubuk ---------- */
+
+body.is-admin-panel:not(.is-workspace) .panel-main {
+    flex: 999 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--tblr-body-bg);
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 0 24px;
+    background: #fff;
+    border-bottom: 1px solid #E6E8EF;
+    flex-wrap: wrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-topbar-tools,
+body.is-admin-panel:not(.is-workspace) .tl-topbar-tools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-menu-search,
+body.is-admin-panel:not(.is-workspace) .tl-menu-search {
+    flex: 1 1 240px;
+    max-width: 420px;
+    position: relative;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-menu-search__input,
+body.is-admin-panel:not(.is-workspace) .tl-menu-search .form-control {
+    min-height: 40px;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px 0 40px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl,
+body.is-admin-panel:not(.is-workspace) .panel-content > .aui-page,
+body.is-admin-panel:not(.is-workspace) .panel-content > .page-body {
+    width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl.aui-page,
+body.is-admin-panel:not(.is-workspace) .panel-content > .aui-page {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 24px;
+    box-sizing: border-box;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qe-option .q-fallback-label:not(.visually-hidden) {
+    display: block;
+    width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qe-option .q-surface {
+    margin-bottom: 0.5rem;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-flash {
+    max-width: 1320px;
+    margin: 0 auto 16px;
+    padding-inline: 24px;
+    box-sizing: border-box;
+}
+
+/* aui page header → Tabler page-header look when legacy wrappers remain */
+body.is-admin-panel:not(.is-workspace) .aui-page-header {
+    margin-bottom: 20px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page-title {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Mobile drawer */
+@media (max-width: 1023.98px) {
+    body.is-admin-panel:not(.is-workspace) .panel-shell {
+        display: block;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-side,
+    body.is-admin-panel:not(.is-workspace) .panel-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1040;
+        height: 100%;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .tl-side,
+    body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .panel-sidebar {
+        transform: translateX(0);
+    }
+}

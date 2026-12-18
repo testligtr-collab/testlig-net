@@ -112,7 +112,7 @@ test('admin UI kit: Genel bakış ve Kişiler sayfaları temiz görünür', asyn
   expect(stuck).not.toBeNull();
   expect(Math.abs(stuck!.y)).toBeLessThanOrEqual(1);
   const column = await page.evaluate(() => getComputedStyle(document.querySelector('.panel-shell')!, '::before').backgroundColor);
-  expect(column).toBe('rgb(14, 22, 48)');
+  expect(column).toBe('rgb(20, 33, 63)');
   await page.evaluate(() => window.scrollTo(0, 0));
   await fullPageShot(page, info, 'superadmin-admin-ui-people-menu-uzun-sayfa-1440.png');
   await page.locator('#panel-sidebar').screenshot({ path: path.join('artifacts', 'screenshots', 'superadmin-admin-ui-people-menu-marka-1440.png') });

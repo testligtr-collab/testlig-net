@@ -3,27 +3,31 @@
   title, description zorunlu. back_href/back_label: "← … dön" bağlantısı.
   status: {code, label?, variant?} sağ yanda durum etiketi.
   actions: düğme listesi (button.html.twig parametreleri); en fazla bir kind=create çizilir, sona konur.
+  pretitle: isteğe bağlı üst yol/etiket (Tabler page-pretitle).
 #}
 {% set aui_actions = actions|default([]) %}
 {% set aui_creates = aui_actions|filter(a => (a.kind|default('')) == 'create') %}
 {% set aui_others = aui_actions|filter(a => (a.kind|default('')) != 'create') %}
-<header class="aui-page-header">
+<div class="page-header d-print-none aui-page-header" style="margin-bottom:20px">
     {% if back_href|default('') != '' %}
-        <a class="aui-back{% if back_class|default('') != '' %} {{ back_class }}{% endif %}" href="{{ back_href }}">{{ back_label }}</a>
+        <a class="aui-back link-secondary d-inline-block mb-2{% if back_class|default('') != '' %} {{ back_class }}{% endif %}" href="{{ back_href }}">{{ back_label }}</a>
     {% endif %}
-    <div class="aui-page-header__row">
-        <div class="aui-page-header__text">
-            <div class="aui-page-header__title">
+    <div class="row align-items-center g-2 aui-page-header__row">
+        <div class="col aui-page-header__text">
+            {% if pretitle|default('') != '' %}
+                <div class="page-pretitle">{{ pretitle }}</div>
+            {% endif %}
+            <div class="aui-page-header__title d-flex flex-wrap align-items-center gap-2">
                 {% set title_tag = title_tag|default('h1') %}
-                <{{ title_tag }} class="aui-page-title"{% if heading_testid|default('') != '' %} data-testid="{{ heading_testid }}"{% endif %}>{{ title }}</{{ title_tag }}>
+                <{{ title_tag }} class="page-title aui-page-title"{% if heading_testid|default('') != '' %} data-testid="{{ heading_testid }}"{% endif %} style="font-size:26px">{{ title }}</{{ title_tag }}>
                 {% if status|default(null) is not null %}
                     {% include 'admin/_ui/status_chip.html.twig' with status only %}
                 {% endif %}
             </div>
-            <p class="aui-page-lead">{{ description }}</p>
+            <div class="text-secondary mt-1 aui-page-lead">{{ description }}</div>
         </div>
         {% if aui_others is not empty or aui_creates is not empty %}
-            <div class="aui-page-header__actions">
+            <div class="col-auto d-flex gap-2 aui-page-header__actions">
                 {% for action in aui_others %}
                     {% include 'admin/_ui/button.html.twig' with action only %}
                 {% endfor %}
@@ -33,4 +37,4 @@
             </div>
         {% endif %}
     </div>
-</header>
+</div>
