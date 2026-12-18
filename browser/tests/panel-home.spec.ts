@@ -50,8 +50,10 @@ test('teacher home puts own classroom work above content and hides unauthorized 
   await expect(teacher.locator(`a[href="${data.paths.evaluateSubmissionWait}"]`)).toHaveCount(1);
   await expect(teacher.locator(`a[href="${data.paths.evaluateSubmissionReviewed}"]`)).toHaveCount(0);
   await expect(teacher.locator(`a[href="${data.paths.evaluateSubmissionRework}"]`)).toHaveCount(0);
-  await expect(teacher.getByRole('link', { name: '+ Ödev ver' })).toHaveAttribute('href', '/ogretmen/odevler/yeni');
+  await expect(teacher.getByRole('link', { name: '+ Ödev ver' })).toHaveCount(0);
+  await expect(page.locator('.pui-page-head__actions a.pui-btn--solid[href="/ogretmen/odevler/yeni"]')).toHaveCount(1);
   await expect(teacher.getByRole('link', { name: 'Hepsini gör' })).toHaveAttribute('href', '/ogretmen/odevler');
+  await expect(page.getByRole('navigation', { name: 'Çalışma alanı görünümü' })).toHaveCount(0);
   const summary = page.getByRole('heading', { level: 2, name: 'Bugün' });
   if (await summary.count() > 0) {
     const teacherBox = await teacher.boundingBox();
@@ -168,6 +170,27 @@ test('institution home shows a real to-do card', async ({ browser }, info) => {
   const todo = page.locator('[data-section="todo"]');
   await expect(todo.getByRole('heading', { level: 2, name: 'Yapılacaklar' })).toBeVisible();
   await expect(todo).toContainText(/Bekleyen kurulum işi yok\.|\d+ sınıfta öğretmen yok|\d+ öğretmen daveti bekliyor/);
+  await assertClean(page);
+  await session.close();
+});
+
+test('superadmin workspace keeps admin shell and loads panel-ui styles', async ({ browser }, info) => {
+  const data = manifest();
+  const session = await openAs(browser, data.users.superadmin);
+  const page = session.page;
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const response = await page.goto('/calisma-alani');
+  expect(response?.status()).toBe(200);
+  await expect(page.locator('.panel-shell')).toBeVisible();
+  await expect(page.locator('.pui-page')).toBeVisible();
+  await expect(page.locator('.pui-shell')).toHaveCount(0);
+  const hrefs = await page.locator('link[rel="stylesheet"]').evaluateAll((nodes) =>
+    nodes.map((node) => (node as HTMLLinkElement).href),
+  );
+  expect(hrefs.some((href) => href.includes('panel-ui'))).toBe(true);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await assertLayout(page);
+  await shot(page, info, 'superadmin', 'calisma-alani', '1440');
   await assertClean(page);
   await session.close();
 });
