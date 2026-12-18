@@ -1795,9 +1795,11 @@
       "source": "src/Turnstile/TurnstilePolicy.php",
       "depends_on": [],
       "evidence": [
-        "2026-12-17 kod: bot_protection bayrağı varsayılan kapalıdır. Açıkken kayıt, başvuru, parola sıfırlama, doğrulama yenileme, destek, geri bildirim ve öğrenci soru formları Turnstile ister. Giriş yalnız aynı kullanıcı adı veya IP için 15 dakikada 3 başarısız denemeden sonra istenir. Anahtarlar Görev 58 şifreli saklamasında provider=turnstile durur. Cloudflare hesabı yazılmadı. Bayrak kapalıyken Cloudflare betiği yüklenmez. Production kabulü ve canlı anahtar girişi yoktur. PR https://github.com/testligtr-collab/testlig-net/pull/288"
+        "2026-12-17 kod: bot_protection bayrağı varsayılan kapalıdır. Açıkken kayıt, başvuru, parola sıfırlama, doğrulama yenileme, destek, geri bildirim ve öğrenci soru formları Turnstile ister. Giriş yalnız aynı kullanıcı adı veya IP için 15 dakikada 3 başarısız denemeden sonra istenir. Anahtarlar Görev 58 şifreli saklamasında provider=turnstile durur. Cloudflare hesabı yazılmadı. Bayrak kapalıyken Cloudflare betiği yüklenmez. Production kabulü ve canlı anahtar girişi yoktur. PR https://github.com/testligtr-collab/testlig-net/pull/288",
+        "2026-12-18 kod (Görev 65): gizlilik ve çerez sayfalarına Turnstile maddesi; privacy-data-inventory + release-readiness + legal-review açık karar. UniqueClientIp ile limiter IP çakışması azaltıldı. Hukuki onay ve production bayrak açılışı ayrı. Panel şablonlarına dokunulmadı. PR https://github.com/testligtr-collab/testlig-net/pull/295"
       ],
       "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/295",
         "https://github.com/testligtr-collab/testlig-net/pull/288"
       ],
       "acceptance": "Süper yönetici Turnstile anahtarlarını panelden kaydedip test eder; bayrak ancak o zaman açılır. Kapalıyken formlar eski gibi çalışır. Açıkken token’sız veya geçersiz gönderim reddedilir; Cloudflare kesintisinde form geçirilmez. Production kabulü ayrıdır.",

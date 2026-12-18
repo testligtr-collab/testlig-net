@@ -11,6 +11,7 @@ declare(strict_types=1);
 use App\Kernel;
 use App\Repository\UserRepository;
 use App\Service\ParentStudentLinkCodeManager;
+use App\Tests\Support\UniqueClientIp;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\Uid\Uuid;
 
@@ -50,7 +51,7 @@ if (null === $parent) {
 }
 
 try {
-    $manager->redeem($parent, $plainCode, '203.0.113.'.random_int(1, 200));
+    $manager->redeem($parent, $plainCode, UniqueClientIp::next());
     file_put_contents($resultPath, json_encode(['ok' => true], \JSON_THROW_ON_ERROR));
     exit(0);
 } catch (Throwable $e) {

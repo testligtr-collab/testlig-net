@@ -10,6 +10,7 @@ use App\Repository\UserRepository;
 use App\Storage\StorageCredentialCipher;
 use App\Storage\StorageCredentialSource;
 use App\Tests\Support\PlatformSettingsTestSupport;
+use App\Tests\Support\UniqueClientIp;
 use App\Turnstile\TurnstileHttpClient;
 use App\Turnstile\TurnstileOutageStore;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -127,7 +128,7 @@ final class TurnstileProtectionHttpTest extends WebTestCase
             'action' => 'login',
             'hostname' => 'localhost',
         ], \JSON_THROW_ON_ERROR)));
-        $client->setServerParameter('REMOTE_ADDR', '203.0.113.'.random_int(50, 200));
+        $client->setServerParameter('REMOTE_ADDR', UniqueClientIp::next());
 
         $client->request('GET', '/giris');
         self::assertSelectorNotExists('[data-testid="turnstile-widget"]');
@@ -198,8 +199,7 @@ final class TurnstileProtectionHttpTest extends WebTestCase
 
     private function submitRegistration(KernelBrowser $client, string $email, ?string $token = null): void
     {
-        // Wide benchmark range so suite-wide registration_ip limiter windows never collide.
-        $client->setServerParameter('REMOTE_ADDR', '198.18.'.random_int(0, 255).'.'.random_int(1, 254));
+        $client->setServerParameter('REMOTE_ADDR', UniqueClientIp::next());
         $crawler = $client->request('GET', '/kayit/ogrenci');
         $form = $crawler->selectButton('Kayıt ol')->form([
             'registration_form[firstName]' => 'Ayşe',
