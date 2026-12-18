@@ -91,12 +91,16 @@ body[data-panel-role],
 }
 
 /* workspace.css / portal.css `width: min(72rem, …)` expands document scrollWidth
-   inside the panel shell. Override with higher specificity. */
+   inside the panel shell. Override with higher specificity.
+   Student/parent layouts wrap pages in `.student-page`, so match descendants too. */
 body[data-panel-role].is-workspace .workspace-page,
 body[data-panel-role] .pnl-content > .workspace-page,
 body[data-panel-role] .pui-content > .workspace-page,
+body[data-panel-role] .pui-content > .student-page,
 body[data-panel-role] .pui-content > .pui-page.shw-page,
-body[data-panel-role] .pui-content > .pui-page.sqna-page {
+body[data-panel-role] .pui-content > .pui-page.sqna-page,
+body[data-panel-role] .pui-content .student-page > .pui-page.shw-page,
+body[data-panel-role] .pui-content .student-page > .pui-page.sqna-page {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -529,6 +533,10 @@ body[data-panel-role] .pui-content > .pui-page.sqna-page {
     margin: 0;
     font-size: 14px;
     color: var(--pui-muted);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .pui-body-copy {
@@ -1663,9 +1671,15 @@ body[data-panel-role] .pui-card {
 .pui-page.shw-page textarea,
 .pui-page.shw-page input[type="file"],
 .pui-page.shw-page .pui-field,
-.pui-page.shw-page .pui-actions {
+.pui-page.shw-page .pui-actions,
+.pui-page.shw-page .pui-muted-copy,
+.pui-page.shw-page [data-testid="shw-pdf-name"],
+.pui-page.shw-page .pui-body-copy,
+.pui-page.shw-page .pui-field-help {
     max-width: 100%;
     min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 .pui-page.shw-page .pui-field:has(input[type="checkbox"]) {
@@ -1682,7 +1696,8 @@ body[data-panel-role] .pui-card {
 .pui-grid-3 > *,
 .pui-span-2,
 .pui-card,
-.pui-body-copy {
+.pui-body-copy,
+.pui-muted-copy {
     min-width: 0;
     max-width: 100%;
 }
