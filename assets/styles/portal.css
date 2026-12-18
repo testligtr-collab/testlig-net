@@ -343,9 +343,10 @@ body.is-student-surface {
     --shw-draft-soft: #fff1e0;
     --shw-draft: #b86500;
     box-sizing: border-box;
-    width: min(72rem, 100%);
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
-    margin: 0 auto;
+    margin: 0;
     padding: 1.25rem 0 2rem;
     overflow-x: clip;
 }

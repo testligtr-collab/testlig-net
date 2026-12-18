@@ -5,34 +5,34 @@
 {% block flashes %}{% endblock %}
 
 {% block student_content %}
-    <section class="page page--wide support-page" data-testid="support-page">
+    <div class="support-page" data-testid="support-page">
         {{ block('support_content') }}
-    </section>
+    </div>
 {% endblock %}
 
 {% block parent_content %}
-    <section class="page page--wide support-page" data-testid="support-page">
+    <div class="support-page" data-testid="support-page">
         {{ block('support_content') }}
-    </section>
+    </div>
 {% endblock %}
 
 {% block teacher_content %}
-    <section class="page page--wide support-page" data-testid="support-page">
+    <div class="support-page" data-testid="support-page">
         {{ block('support_content') }}
-    </section>
+    </div>
 {% endblock %}
 
 {% block institution_content %}
-    <section class="page page--wide support-page" data-testid="support-page">
+    <div class="support-page" data-testid="support-page">
         {{ block('support_content') }}
-    </section>
+    </div>
 {% endblock %}
 
 {% block support_frame %}
-    <section class="page page--wide support-page" data-testid="support-page">
+    <div class="support-page" data-testid="support-page">
         {% include 'panel/_flashes.html.twig' with { flash_testids: flash_testids } only %}
         {{ block('support_content') }}
-    </section>
+    </div>
 {% endblock %}
 
 {% block support_content %}{% endblock %}

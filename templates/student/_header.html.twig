@@ -10,7 +10,7 @@
 
         <nav class="site-nav" aria-label="Öğrenci menüsü">
             <a href="{{ path('app_student_dashboard') }}" {% if route == 'app_student_dashboard' %}aria-current="page"{% endif %}>Panel</a>
-            <a href="{{ path('app_student_courses') }}" {% if route in courses %}aria-current="page"{% endif %}>Dersler</a>
+            <a href="{{ path('app_student_courses') }}" {% if route in courses %}aria-current="page"{% endif %}>Derslerim</a>
             <a href="{{ path('app_student_tests') }}" {% if route in tests %}aria-current="page"{% endif %}>Testler</a>
             <a href="{{ path('app_student_homeworks') }}" {% if route in homeworks %}aria-current="page"{% endif %}>Ödevlerim</a>
             <a href="{{ path('app_student_qna_index') }}" {% if route in qnas %}aria-current="page"{% endif %}>Soru-Cevap</a>
@@ -54,7 +54,7 @@
     >
         <nav aria-label="Mobil öğrenci menüsü">
             <a href="{{ path('app_student_dashboard') }}" {% if route == 'app_student_dashboard' %}aria-current="page"{% endif %}>Panel</a>
-            <a href="{{ path('app_student_courses') }}" {% if route in courses %}aria-current="page"{% endif %}>Dersler</a>
+            <a href="{{ path('app_student_courses') }}" {% if route in courses %}aria-current="page"{% endif %}>Derslerim</a>
             <a href="{{ path('app_student_tests') }}" {% if route in tests %}aria-current="page"{% endif %}>Testler</a>
             <a href="{{ path('app_student_homeworks') }}" {% if route in homeworks %}aria-current="page"{% endif %}>Ödevlerim</a>
             <a href="{{ path('app_student_qna_index') }}" {% if route in qnas %}aria-current="page"{% endif %}>Soru-Cevap</a>

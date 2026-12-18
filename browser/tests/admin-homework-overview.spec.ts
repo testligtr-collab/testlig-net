@@ -133,7 +133,7 @@ test.describe('Admin homework overview', () => {
     await watch(studentPage);
     await login(studentPage, data.users.evaluateStudentDraft);
     await gotoOk(studentPage, data.paths.studentHomeworkList);
-    const studentItem = studentPage.locator('.shw-item', { hasText: uniqueTitle });
+    const studentItem = studentPage.locator('.pui-table .shw-item', { hasText: uniqueTitle });
     await expect(studentItem).toBeVisible();
     await studentItem.getByRole('link').click();
     await expect(studentPage.getByRole('heading', { level: 1, name: uniqueTitle })).toBeVisible();

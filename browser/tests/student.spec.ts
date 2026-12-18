@@ -109,9 +109,10 @@ test('student lesson, blocked video host, and one test attempt', async ({ page, 
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto('/ogrenci/testler/gecmisim');
-    await expect(page.getByText(data.paths.testTitle)).toBeVisible();
-    await expect(page.getByText('%0')).toBeVisible();
-    await expect(page.getByText('Tarayici dersi')).toBeVisible();
+    // Desktop table + mobile cards both stay in the DOM; assert the visible title once.
+    await expect(page.getByText(data.paths.testTitle).locator('visible=true').first()).toBeVisible();
+    await expect(page.getByText('%0').locator('visible=true').first()).toBeVisible();
+    await expect(page.getByText('Tarayici dersi').locator('visible=true').first()).toBeVisible();
     await assertLayout(page);
     await shot(page, info, 'student', 'gecmis', viewport.name);
   }

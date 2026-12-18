@@ -3,19 +3,28 @@
 {% block title %}Bağlan — Veli — Testlig{% endblock %}
 
 {% block parent_content %}
-<section class="student-form-card">
-    <h1>Merhaba, {{ parent_name }}</h1>
-    <p class="muted">Öğrencinin oluşturduğu bağlantı kodunu gir. E-posta veya ad ile arama yapılmaz.</p>
-    <form method="post" action="{{ path('app_parent_link') }}">
-        <input type="hidden" name="_token" value="{{ csrf_token('parent_link_redeem') }}">
-        <div class="form-row">
-            <label for="parent-link-code">Bağlantı kodu</label>
-            <input id="parent-link-code" name="code" class="form-control" autocomplete="off" required>
-        </div>
-        <button type="submit" class="btn btn--cta">Bağlantı kodunu gir</button>
-    </form>
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Merhaba, ' ~ parent_name,
+        description: 'Öğrencinin oluşturduğu bağlantı kodunu gir. E-posta veya ad ile arama yapılmaz.',
+    } only %}
+
+    <section class="pui-card pui-card--pad">
+        <form method="post" action="{{ path('app_parent_link') }}" class="pui-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('parent_link_redeem') }}">
+            <div class="pui-field">
+                <label for="parent-link-code">Bağlantı kodu</label>
+                <input id="parent-link-code" name="code" autocomplete="off" required>
+                <p class="pui-field-help">Kod 15 dakika geçerlidir ve yalnız bir kez kullanılır.</p>
+            </div>
+            <div class="pui-form__actions">
+                <button type="submit" class="pui-btn pui-btn--solid">Bağlantı kodunu gir</button>
+            </div>
+        </form>
+    </section>
+
     {% if has_children %}
-        <p><a href="{{ path('app_parent_dashboard') }}">Panele dön</a></p>
+        <a class="pui-back" href="{{ path('app_parent_dashboard') }}">← Panele dön</a>
     {% endif %}
-</section>
+</div>
 {% endblock %}

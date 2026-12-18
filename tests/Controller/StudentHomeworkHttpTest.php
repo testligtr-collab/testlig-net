@@ -62,7 +62,7 @@ final class StudentHomeworkHttpTest extends WebTestCase
         self::assertStringContainsString($s['ctx']['classroom']->getName(), $html);
         self::assertStringContainsString('12 Kasım 2026 • 18.30', $html);
         self::assertStringContainsString('Teslim edilmedi', $html);
-        self::assertSame(1, $crawler->filter('a[href="/ogrenci/odevler/'.$id.'"]')->count());
+        self::assertSame(1, $crawler->filter('.pui-table a[href="/ogrenci/odevler/'.$id.'"]')->count());
         self::assertGreaterThanOrEqual(1, $crawler->filter('a[href="/ogrenci/odevler"]')->count(), 'student menu entry');
 
         $crawler = $client->request('GET', '/ogrenci/odevler/'.$id);
@@ -152,7 +152,7 @@ final class StudentHomeworkHttpTest extends WebTestCase
         // The list now shows the submitted state.
         $crawler = $client->request('GET', '/ogrenci/odevler');
         self::assertStringContainsString('Gönderildi', (string) $client->getResponse()->getContent());
-        self::assertStringContainsString('Teslimimi gör', trim($crawler->filter('a[href="'.$detail.'"]')->text()));
+        self::assertStringContainsString('Teslimimi gör', trim($crawler->filter('.pui-table a[href="'.$detail.'"]')->text()));
     }
 
     public function testCsrfIsRequiredAndWritesNothing(): void

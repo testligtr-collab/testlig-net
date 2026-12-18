@@ -3,21 +3,60 @@
 {% block title %}Çocuklarım — Veli — Testlig{% endblock %}
 
 {% block parent_content %}
-<section class="student-form-card">
-    <h1>Çocuklarım</h1>
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Çocuklarım',
+        description: 'Bağlı çocuklarını görüntüle veya yeni bağlantı ekle.',
+        primary_href: path('app_parent_link'),
+        primary_label: 'Bağlantı kodu gir',
+    } only %}
+
     {% if children is empty %}
-        <p class="muted">Bağlı çocuk yok.</p>
-        <p><a class="btn btn--cta" href="{{ path('app_parent_link') }}">Bağlantı kodunu gir</a></p>
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Bağlı çocuk yok',
+            description: 'Öğrencinin profilinden oluşturduğu bağlantı kodunu girmen yeterli.',
+            action_href: path('app_parent_link'),
+            action_label: 'Bağlantı kodunu gir',
+            icon: 'users',
+        } only %}
     {% else %}
-        <ul>
-            {% for child in children %}
-                <li>
-                    <a href="{{ path('app_parent_child', {reference: child.reference}) }}" {% if app.request.attributes.get('reference') == child.reference %}aria-current="page"{% endif %}>
-                        {{ child.displayName }} — {{ child.gradeLabel }}
-                    </a>
-                </li>
-            {% endfor %}
-        </ul>
+        <section class="pui-card">
+            <div class="pui-table-wrap pui-table-wrap--desktop">
+                <table class="pui-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Çocuk</th>
+                            <th scope="col">Sınıf</th>
+                            <th scope="col" class="pui-table__right"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for child in children %}
+                            <tr>
+                                <th scope="row">
+                                    <a class="pui-table__link" href="{{ path('app_parent_child', {reference: child.reference}) }}">{{ child.displayName }}</a>
+                                </th>
+                                <td>{{ child.gradeLabel }}</td>
+                                <td class="pui-table__right">
+                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_parent_child', {reference: child.reference}) }}">Aç</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <ul class="pui-list-cards pui-list-cards--mobile">
+                {% for child in children %}
+                    <li class="pui-list-card">
+                        <a class="pui-list-card__title" href="{{ path('app_parent_child', {reference: child.reference}) }}">{{ child.displayName }}</a>
+                        <p class="pui-list-card__meta">{{ child.gradeLabel }}</p>
+                        <div class="pui-list-card__side">
+                            <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_parent_child', {reference: child.reference}) }}">Aç</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
     {% endif %}
-</section>
+</div>
 {% endblock %}

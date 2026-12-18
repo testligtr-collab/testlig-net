@@ -1,0 +1,24 @@
+{#
+  Shared page head for Faz 2 panels.
+  Required: title
+  Optional: description, primary_href, primary_label, primary_warn (orange create),
+            secondary_href, secondary_label
+#}
+<div class="pui-page-head">
+    <div class="pui-page-head__text">
+        <h1>{{ title }}</h1>
+        {% if description|default('') != '' %}
+            <p>{{ description }}</p>
+        {% endif %}
+    </div>
+    {% if primary_href|default('') != '' or secondary_href|default('') != '' %}
+        <div class="pui-page-head__actions">
+            {% if secondary_href|default('') != '' %}
+                <a class="pui-btn pui-btn--ghost" href="{{ secondary_href }}">{{ secondary_label }}</a>
+            {% endif %}
+            {% if primary_href|default('') != '' %}
+                <a class="pui-btn {{ primary_warn|default(false) ? 'pui-btn--warn' : 'pui-btn--solid' }}" href="{{ primary_href }}">{{ primary_label }}</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
