@@ -542,10 +542,6 @@ body[data-panel-role] .pui-content > .workspace-page {
     justify-content: space-between;
 }
 
-.pui-list-cards--stack {
-    display: flex;
-}
-
 .pui-stack {
     display: flex;
     flex-direction: column;
@@ -1573,6 +1569,10 @@ body[data-panel-role] .pui-card {
     flex-direction: column;
 }
 
+.pui-list-cards.pui-list-cards--stack {
+    display: flex;
+}
+
 .pui-list-card {
     display: flex;
     flex-direction: column;
@@ -1646,6 +1646,22 @@ body[data-panel-role] .pui-card {
     font-size: clamp(1.35rem, 1.5vw + 1rem, 1.75rem);
     font-weight: 700;
     overflow-wrap: anywhere;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+.pui-page.shw-page,
+.pui-page.sqna-page {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.pui-grid-3 > *,
+.pui-span-2,
+.pui-card,
+.pui-body-copy {
+    min-width: 0;
+    max-width: 100%;
 }
 
 .pui-form {

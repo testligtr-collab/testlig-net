@@ -42,7 +42,7 @@
                         <span class="pui-pill pui-pill--soft">{{ notification.type.label() }}</span>
                         <h2 class="pui-list-card__title">
                             {% if row.target %}
-                                <a class="pui-list-card__title" href="{{ row.target }}">{{ notification.title }}</a>
+                                <a href="{{ row.target }}">{{ notification.title }}</a>
                             {% else %}
                                 {{ notification.title }}
                             {% endif %}

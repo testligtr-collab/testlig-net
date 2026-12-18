@@ -46,7 +46,7 @@
                                 {% set testCta = 'Teste başla' %}
                             {% endif %}
                             <tr>
-                                <th scope="row">{{ test.title }}</th>
+                                <th scope="row"><a class="pui-table__link" href="{{ testHref }}">{{ test.title }}</a></th>
                                 <td>{{ test.subject }}{% if test.institution|default(null) %} · {{ test.institution }}{% endif %}</td>
                                 <td>{{ test.question_count }} soru · {{ test.duration_label }}</td>
                                 <td>
