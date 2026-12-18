@@ -26,6 +26,7 @@ final class UtcPresentationExtension extends AbstractExtension
     {
         return [
             new TwigFilter('utc_present', $this->format(...)),
+            new TwigFilter('locale_day', $this->formatLocaleDay(...)),
         ];
     }
 
@@ -41,6 +42,35 @@ final class UtcPresentationExtension extends AbstractExtension
         $tz = $timezone ?? $this->resolveTimezone();
 
         return UtcInstant::formatForUser($value, $tz, $format);
+    }
+
+    /**
+     * Long weekday + day + month in Turkish (e.g. "Cuma, 18 Aralık").
+     *
+     * @param \DateTimeInterface|string|null $value Date, "now", or null (= now)
+     */
+    public function formatLocaleDay(
+        \DateTimeInterface|string|null $value = null,
+        string $locale = 'tr_TR',
+        ?string $timezone = null,
+    ): string {
+        if ($value instanceof \DateTimeInterface) {
+            $instant = \DateTimeImmutable::createFromInterface($value);
+        } else {
+            $instant = new \DateTimeImmutable('now' === $value || null === $value ? 'now' : $value);
+        }
+        $tzName = $timezone ?? $this->resolveTimezone();
+        $formatter = new \IntlDateFormatter(
+            $locale,
+            \IntlDateFormatter::NONE,
+            \IntlDateFormatter::NONE,
+            $tzName,
+            \IntlDateFormatter::GREGORIAN,
+            'EEEE, d MMMM',
+        );
+        $formatted = $formatter->format($instant);
+
+        return false !== $formatted ? $formatted : $instant->format('d.m.Y');
     }
 
     private function resolveTimezone(): string

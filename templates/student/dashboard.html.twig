@@ -8,7 +8,7 @@
     <section class="pui-grid-3">
         <div class="pui-card pui-card--pad pui-span-2">
             <div class="pui-actions pui-actions--tight">
-                <span class="pui-pill">{{ 'now'|date('l, d F') }}</span>
+                <span class="pui-pill">{{ 'now'|locale_day }}</span>
                 <span class="pui-pill pui-pill--soft">{{ profile.gradeLevel.value }}. sınıf</span>
             </div>
             <div class="pui-page-head__text">
@@ -48,52 +48,58 @@
         </section>
     </section>
 
-    {% if pending_homework is not empty or last_result %}
-        <section class="pui-grid-3">
-            {% if pending_homework is not empty %}
-                <div class="pui-card pui-span-2" data-section="pending-homework">
-                    <div class="pui-section-head">
-                        <h2>Bekleyen ödevlerin</h2>
-                        <span class="pui-count">{{ pending_homework_total }}</span>
-                        <a href="{{ path('app_student_homeworks') }}">Tüm ödevlerim</a>
-                    </div>
-                    {% for row in pending_homework %}
-                        <a class="pui-row" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">
-                            <span class="pui-row__icon" aria-hidden="true">
-                                {% include 'components/admin_icon.html.twig' with {icon: 'learning_contents'} only %}
-                            </span>
-                            <span class="pui-row__body">
-                                <span class="pui-row__title">{{ row.title }}</span>
-                                <span class="pui-row__meta">{{ row.classroomName }}{% if row.dueAtLocal %} · Son teslim {{ row.dueAtLocal }}{% endif %}</span>
-                            </span>
-                            {% if row.dueAtLocal %}
-                                <span class="pui-pill pui-pill--warn">{{ row.dueAtLocal }}</span>
-                            {% endif %}
-                        </a>
-                    {% endfor %}
-                </div>
-            {% endif %}
-            {% if last_result %}
-                <div class="pui-card pui-card--pad pui-card--stack" data-section="last-result">
-                    <h2 class="pui-title-sm">Son test sonucun</h2>
-                    <div class="pui-stack pui-stack--tight">
-                        <span class="pui-copy">{{ last_result.title }}</span>
-                        <span class="pui-copy--muted">
-                            {{ last_result.subject }}
-                            {% if last_result.correct is not null %} · {{ last_result.correct }} doğru{% endif %}
-                            {% if last_result.completedAt %} · {{ last_result.completedAt }}{% endif %}
+    <section class="pui-grid-3">
+        <div class="pui-card pui-span-2" data-section="pending-homework">
+            <div class="pui-section-head">
+                <h2>Bekleyen ödevlerin</h2>
+                <span class="pui-count">{{ pending_homework_total }}</span>
+                <a href="{{ path('app_student_homeworks') }}">Tüm ödevlerim</a>
+            </div>
+            {% if pending_homework is empty %}
+                {% include 'panel/_empty_state.html.twig' with {
+                    title: 'Bekleyen ödev yok',
+                    description: 'Öğretmenin ödev verdiğinde burada görünür.',
+                } only %}
+            {% else %}
+                {% for row in pending_homework %}
+                    <a class="pui-row" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">
+                        <span class="pui-row__icon" aria-hidden="true">
+                            {% include 'components/admin_icon.html.twig' with {icon: 'learning_contents'} only %}
                         </span>
-                        {% if last_result.percentage %}
-                            <span class="pui-pill pui-pill--ok pui-pill--start">{{ last_result.percentage }}</span>
+                        <span class="pui-row__body">
+                            <span class="pui-row__title">{{ row.title }}</span>
+                            <span class="pui-row__meta">{{ row.classroomName }}{% if row.dueAtLocal %} · Son teslim {{ row.dueAtLocal }}{% endif %}</span>
+                        </span>
+                        {% if row.dueAtLocal %}
+                            <span class="pui-pill pui-pill--warn">{{ row.dueAtLocal }}</span>
                         {% endif %}
-                    </div>
-                    {% if last_result.code %}
-                        <a class="pui-btn pui-btn--ghost pui-btn--footer" href="{{ path('app_student_test_result', {code: last_result.code}) }}">Sonucu gör</a>
+                    </a>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <div class="pui-card pui-card--pad pui-card--stack" data-section="last-result">
+            <h2 class="pui-title-sm">Son test sonucun</h2>
+            {% if last_result %}
+                <div class="pui-stack pui-stack--tight">
+                    <span class="pui-copy">{{ last_result.title }}</span>
+                    <span class="pui-copy--muted">
+                        {{ last_result.subject }}
+                        {% if last_result.correct is not null %} · {{ last_result.correct }} doğru{% endif %}
+                        {% if last_result.completedAt %} · {{ last_result.completedAt }}{% endif %}
+                    </span>
+                    {% if last_result.percentage %}
+                        <span class="pui-pill pui-pill--ok pui-pill--start">{{ last_result.percentage }}</span>
                     {% endif %}
                 </div>
+                {% if last_result.code %}
+                    <a class="pui-btn pui-btn--ghost pui-btn--footer" href="{{ path('app_student_test_result', {code: last_result.code}) }}">Sonucu gör</a>
+                {% endif %}
+            {% else %}
+                <p class="pui-muted-copy">Henüz tamamlanmış bir test sonucun yok.</p>
+                <a class="pui-btn pui-btn--ghost pui-btn--footer" href="{{ path('app_student_tests') }}">Testlere git</a>
             {% endif %}
-        </section>
-    {% endif %}
+        </div>
+    </section>
 
     <section>
         <div class="pui-section-head pui-section-head--flush">

@@ -36,11 +36,15 @@ body.is-student-surface {
 }
 
 .is-student-surface .student-page {
-    width: min(72rem, calc(100% - 2rem));
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
 }
 
 .is-parent-surface .student-page {
-    width: min(40rem, calc(100% - 2rem));
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
 }
 
 .is-student-surface .portal-hello {

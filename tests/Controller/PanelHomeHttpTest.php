@@ -110,18 +110,22 @@ final class PanelHomeHttpTest extends WebTestCase
         self::assertCount(1, $section->filter('a[href="'.$href.'"]'));
         self::assertStringContainsString('Açık ödev', $section->text());
         self::assertStringNotContainsString('Yabancı ödev', (string) $client->getResponse()->getContent());
-        self::assertCount(0, $crawler->filter('[data-section="last-result"]'), 'no finished test, no result card');
+        $result = $crawler->filter('[data-section="last-result"]');
+        self::assertCount(1, $result, 'result card always shown');
+        self::assertStringContainsString('Henüz tamamlanmış bir test sonucun yok.', $result->text(), 'no finished test, empty result card');
 
         $client = $this->clientFor($second->getEmail());
         $crawler = $client->request('GET', '/ogrenci');
         self::assertResponseIsSuccessful();
-        self::assertCount(0, $crawler->filter('[data-section="pending-homework"]'), 'submitted homework is not pending');
+        self::assertCount(0, $crawler->filter('[data-section="pending-homework"] a[href="'.$href.'"]'), 'submitted homework is not pending');
+        self::assertStringContainsString('Bekleyen ödev yok', $crawler->filter('[data-section="pending-homework"]')->text());
 
         $this->frozenUtc = self::AFTER_DUE_UTC;
         $client = $this->clientFor($first->getEmail());
         $crawler = $client->request('GET', '/ogrenci');
         self::assertResponseIsSuccessful();
-        self::assertCount(0, $crawler->filter('[data-section="pending-homework"]'), 'closed homework is not pending');
+        self::assertCount(0, $crawler->filter('[data-section="pending-homework"] a[href="'.$href.'"]'), 'closed homework is not pending');
+        self::assertStringContainsString('Bekleyen ödev yok', $crawler->filter('[data-section="pending-homework"]')->text());
     }
 
     public function testInstitutionOverviewShowsOnlyItsOwnSetupWork(): void
