@@ -438,10 +438,99 @@ body.is-admin-panel:not(.is-workspace) .card,
 body.is-admin-panel:not(.is-workspace) .table-responsive,
 body.is-admin-panel:not(.is-workspace) .aui-table-scroll,
 body.is-admin-panel:not(.is-workspace) .aui-filter,
-body.is-admin-panel:not(.is-workspace) .aui-stat-row,
 body.is-admin-panel:not(.is-workspace) .aui-page-header {
     min-width: 0;
     max-width: 100%;
+}
+
+/* Legacy aui-stat-row used CSS grid; keep Bootstrap row/cols so cards stay 4 equal columns. */
+body.is-admin-panel:not(.is-workspace) .aui-stat-row.row,
+body.is-admin-panel:not(.is-workspace) .row.aui-stat-row,
+body.is-admin-panel:not(.is-workspace) .aui-stat-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    grid-template-columns: none !important;
+    gap: 0 !important;
+    --tblr-gutter-x: 1rem;
+    --tblr-gutter-y: 1rem;
+    margin-left: calc(-0.5 * var(--tblr-gutter-x));
+    margin-right: calc(-0.5 * var(--tblr-gutter-x));
+    min-width: 0;
+    max-width: none;
+    width: calc(100% + var(--tblr-gutter-x));
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat-row > [class*="col-"] {
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    padding-left: calc(var(--tblr-gutter-x) * 0.5);
+    padding-right: calc(var(--tblr-gutter-x) * 0.5);
+}
+
+@media (min-width: 576px) {
+    body.is-admin-panel:not(.is-workspace) .aui-stat-row > .col-sm-6 {
+        width: 50%;
+    }
+}
+
+@media (min-width: 992px) {
+    body.is-admin-panel:not(.is-workspace) .aui-stat-row > .col-lg-3 {
+        width: 25%;
+    }
+}
+
+body.is-admin-panel:not(.is-workspace) .card.aui-stat,
+body.is-admin-panel:not(.is-workspace) .aui-stat.card {
+    display: block !important;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 !important;
+    background: var(--tblr-bg-surface, #fff);
+    border: var(--tblr-border-width, 1px) solid var(--tblr-border-color, #e6e8ef);
+    border-radius: var(--tblr-border-radius, 8px);
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat .card-body {
+    padding: 1rem 1.25rem;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat .row {
+    --tblr-gutter-x: 0.75rem;
+    margin-left: 0;
+    margin-right: 0;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat .col,
+body.is-admin-panel:not(.is-workspace) .aui-stat .aui-stat__text {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat .avatar,
+body.is-admin-panel:not(.is-workspace) .aui-stat__icon.avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat__value {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat__label {
+    font-size: 13px;
+    color: var(--tblr-secondary, #6c7a91);
+    overflow-wrap: anywhere;
 }
 
 /* Tabler paints 1rem scrollbar gutters on every element; keep them from inflating layout. */

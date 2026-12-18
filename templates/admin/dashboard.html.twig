@@ -11,30 +11,6 @@
     {% set review = workspace ? workspace.reviewContents : 0 %}
     {% set draft = workspace ? workspace.draftContents : 0 %}
     {% set content_total = published + review + draft %}
-    {% set section_blurbs = {
-        people: 'Kullanıcılar, başvurular ve roller.',
-        campus: 'Kurumlar, kampüsler, yıllar ve sınıflar.',
-        learning: 'Müfredat, içerik, soru ve testler.',
-        media: 'Doküman, video ve depolama.',
-        qna: 'Gelen sorular, moderasyon ve vitrin.',
-        support: 'Destek talepleri ve iletişim ayarları.',
-        site: 'Haber, sayfa ve site ayarları.',
-        sales: 'Paketler, teklifler ve lisanslar.',
-        finance: 'Ödemeler, ödeme bildirimleri ve uzlaştırma.',
-        system: 'Sistem durumu, raporlar ve denetim.'
-    } %}
-    {% set section_icons = {
-        people: 'users',
-        campus: 'institutions',
-        learning: 'catalog',
-        media: 'media_page',
-        qna: 'questions',
-        support: 'account',
-        site: 'default',
-        sales: 'payments',
-        finance: 'payments',
-        system: 'system'
-    } %}
     {% set metric_tones = { users: 'info', institutions: 'success', questions: 'warning', tests: 'neutral', lessons: 'info', review: 'warning' } %}
     {% set header_actions = [] %}
     {% if overview.can_create_news %}
@@ -62,7 +38,7 @@
                     attrs: { 'data-overview-metric': card.key }
                 }]) %}
             {% endfor %}
-            {% include 'admin/_ui/stat_row.html.twig' with { aria_label: 'Yetkili kayıt sayıları', items: metric_items } only %}
+            {% include 'admin/_ui/stat_row.html.twig' with { aria_label: 'Yetkili kayıt sayıları', items: metric_items, row_class: ' mb-3' } only %}
         {% endif %}
 
         <div class="row row-deck row-cards mb-3">
@@ -164,34 +140,6 @@
                 </div>
             {% endif %}
         </div>
-
-        {% set sections = nav_sections|default([])|filter(section => section.id != 'overview') %}
-        {% set featured_ids = ['learning', 'people', 'campus', 'site', 'media', 'qna'] %}
-        {% if sections is not empty %}
-            <section class="card mb-3" id="admin-nav-shortcuts" aria-labelledby="nav-shortcuts-heading">
-                <div class="card-header">
-                    <h3 class="card-title" id="nav-shortcuts-heading">Bölümler</h3>
-                    <span class="badge bg-secondary-lt">{{ sections|length }} bölüm</span>
-                </div>
-                <div class="card-body">
-                    <div class="aui-section-grid aui-section-grid--featured">
-                        {% for id in featured_ids %}
-                            {% for section in sections|filter(section => section.id == id) %}
-                                {% include 'admin/_overview_section.html.twig' with { section: section, section_icons: section_icons, section_blurbs: section_blurbs } only %}
-                            {% endfor %}
-                        {% endfor %}
-                    </div>
-                    <details class="aui-all-sections mt-3">
-                        <summary class="text-secondary">Tüm bölümleri göster <span aria-hidden="true">→</span></summary>
-                        <div class="aui-section-grid mt-2">
-                            {% for section in sections|filter(section => section.id not in featured_ids) %}
-                                {% include 'admin/_overview_section.html.twig' with { section: section, section_icons: section_icons, section_blurbs: section_blurbs } only %}
-                            {% endfor %}
-                        </div>
-                    </details>
-                </div>
-            </section>
-        {% endif %}
 
         <p class="text-secondary" style="font-size:12px">
             Planlı bölümler <a href="{{ path('app_admin_roadmap') }}">Yol haritası</a> sayfasında.

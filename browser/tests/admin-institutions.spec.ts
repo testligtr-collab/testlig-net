@@ -145,24 +145,22 @@ test('superadmin institution list, create and detail follow the reference', asyn
     expect(actions).not.toContain('activate');
     const columns = await page.locator('[data-testid="institution-detail-grid"]').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
     expect(columns, viewport.name).toBe(viewport.width >= 1024 ? 2 : 1);
-    await expect(page.locator('.aui-stat-row .aui-stat__icon')).toHaveCount(4);
-    const metricColumns = await page.locator('.aui-stat-row').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
+    await expect(page.locator('.aui-stat-row .aui-stat__icon, .aui-stat-row .avatar')).toHaveCount(4);
+    const metricCards = page.locator('.aui-stat-row .aui-stat');
+    await expect(metricCards).toHaveCount(4);
+    const metricBoxes = await metricCards.evaluateAll((nodes) => nodes.map((node) => {
+      const box = node.getBoundingClientRect();
+      return { width: box.width, right: box.right, top: box.top };
+    }));
+    expect(Math.max(...metricBoxes.map((b) => b.right)), viewport.name).toBeLessThanOrEqual(viewport.width);
     if (viewport.width >= 1024) {
-      expect(metricColumns, viewport.name).toBe(4);
-    } else {
-      expect(metricColumns, viewport.name).toBeGreaterThanOrEqual(1);
-      expect(metricColumns, viewport.name).toBeLessThanOrEqual(4);
-    }
-    const statEdges = await page.locator('.aui-stat-row .aui-stat').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().right));
-    expect(Math.max(...statEdges), viewport.name).toBeLessThanOrEqual(viewport.width);
-    if (viewport.width >= 1024) {
+      expect(Math.min(...metricBoxes.map((b) => b.width)), viewport.name).toBeGreaterThan(160);
+      expect(Math.max(...metricBoxes.map((b) => b.top)) - Math.min(...metricBoxes.map((b) => b.top)), viewport.name).toBeLessThan(8);
       const header = await page.locator('.aui-page-header__text').boundingBox();
       const actions = await page.locator('.aui-page-header__actions').boundingBox();
       expect(header).not.toBeNull();
       expect(actions).not.toBeNull();
       expect(actions!.x).toBeGreaterThan(header!.x + header!.width - 8);
-      const divider = await page.locator('.aui-stat-row .aui-stat').nth(1).evaluate((node) => getComputedStyle(node).borderLeftWidth);
-      expect(Number.parseFloat(divider)).toBeGreaterThan(0);
     }
     const wrap = await page.locator('.aui-lead-card__name').evaluate((node) => getComputedStyle(node).overflowWrap);
     expect(['anywhere', 'break-word']).toContain(wrap);
