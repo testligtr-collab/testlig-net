@@ -118,13 +118,16 @@
                                         <span class="badge {{ difficulty_badge[row.difficulty]|default('bg-secondary-lt') }}">{{ row.difficulty }}</span>
                                     </td>
                                     <td class="aui-qb__status aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status } only %}</td>
-                                    <td class="aui-qb__usage aui-nowrap">
+                                    <td class="aui-qb__usage">
                                         {% if not can_view_tests %}
-                                            <span class="badge bg-secondary-lt">—</span>
+                                            <p class="aui-usage__empty text-secondary m-0">Kullanım bilgisine erişiminiz yok</p>
                                         {% elseif row.usages is empty %}
-                                            <span class="badge bg-secondary-lt">0 test</span>
+                                            <p class="aui-usage__empty text-secondary m-0">Henüz kullanılmadı</p>
                                         {% else %}
-                                            <span class="badge bg-azure-lt">{{ row.usages|length }} test</span>
+                                            <details class="aui-usage">
+                                                <summary role="button">{{ row.usages|first.title }}{% if row.usages|length > 1 %} +{{ row.usages|length - 1 }}{% endif %}</summary>
+                                                {% include 'admin/questions/_usages.html.twig' with { usages: row.usages, can_view_tests: true } only %}
+                                            </details>
                                         {% endif %}
                                     </td>
                                     <td class="text-end aui-table__end aui-qb__action">

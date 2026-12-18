@@ -53,7 +53,7 @@ test('admin UI kit: Genel bakış ve Kişiler sayfaları temiz görünür', asyn
   await login(page, data.users.superadmin);
 
   const screens = [
-    { key: 'genel-bakis', url: '/yonetim', heading: /^(Günaydın|İyi günler|İyi akşamlar)/ },
+    { key: 'genel-bakis', url: '/yonetim', heading: 'Panel' },
     { key: 'kullanicilar', url: '/yonetim/kullanicilar', heading: 'Kullanıcılar' },
     { key: 'kullanici-detay', url: data.paths.userDetail, heading: 'Kullanıcı detayı' },
     { key: 'ogretmenler', url: data.paths.teachers, heading: 'Öğretmenler' },

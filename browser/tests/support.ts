@@ -174,6 +174,8 @@ export async function assertClean(page: Page): Promise<void> {
 export async function assertLayout(page: Page): Promise<void> {
   const size = page.viewportSize();
   expect(size).not.toBeNull();
+  // Measure at rest: focus()/fill() may scroll the page so header controls sit above the viewport.
+  await page.evaluate(() => window.scrollTo(0, 0));
   const overflow = await page.evaluate(() => ({
     scroll: Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth ?? 0),
     width: document.documentElement.clientWidth,

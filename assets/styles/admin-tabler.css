@@ -61,7 +61,7 @@ body.is-admin-panel:not(.is-workspace) .panel-shell:not(.is-collapsed) .panel-si
     color: #fff;
     display: flex;
     flex-direction: column;
-    padding: 16px 12px 12px;
+    padding: 12px 10px 10px;
     box-sizing: border-box;
     border-right: 0;
     gap: 0;
@@ -81,7 +81,7 @@ body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 0 8px 14px;
+    padding: 0 8px 8px;
     max-height: none;
     flex: 0 0 auto;
 }
@@ -139,22 +139,22 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-group + .panel-nav-group {
     margin-top: 0;
 }
 
-/* Dense enough that one open accordion fits 1440×768 nav clientHeight (admin-menu-v2). */
+/* Dense enough that one open accordion fits 1280×720 / 1440×768 nav clientHeight (admin-menu-v2). */
 body.is-admin-panel:not(.is-workspace) .tl-link,
 body.is-admin-panel:not(.is-workspace) .panel-nav-link,
 body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat,
 body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel .panel-nav-link {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 32px !important;
+    gap: 8px;
+    min-height: 28px !important;
     height: auto;
-    padding: 0 10px !important;
-    border-radius: 10px;
+    padding: 0 8px !important;
+    border-radius: 8px;
     color: var(--tl-menu-text);
     font-size: 0.875rem;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 13px;
     text-decoration: none;
     position: relative;
     background: transparent;
@@ -204,15 +204,15 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    min-height: 28px !important;
+    min-height: 24px !important;
     height: auto;
-    padding: 0 10px;
-    margin-top: 4px;
+    padding: 0 8px;
+    margin-top: 2px;
     background: none;
     border: 0;
     border-radius: 0;
     color: var(--tl-menu-muted);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -224,7 +224,7 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
 
 body.is-admin-panel:not(.is-workspace) .panel-nav-group--overview + .panel-nav-group .panel-nav-group__toggle,
 body.is-admin-panel:not(.is-workspace) .panel-nav-group--overview ~ .panel-nav-group:nth-of-type(2) .panel-nav-group__toggle {
-    margin-top: 8px;
+    margin-top: 4px;
 }
 
 body.is-admin-panel:not(.is-workspace) .tl-group:hover,
@@ -437,6 +437,12 @@ body.is-admin-panel:not(.is-workspace) .panel-content > .aui-page {
     box-sizing: border-box;
 }
 
+/* Reading column (test preview / result) stays 780px; do not inherit the 1320 shell cap. */
+body.is-admin-panel:not(.is-workspace) .panel-content > .aui-page.aui-narrow,
+body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl.aui-page.aui-narrow {
+    max-width: 780px;
+}
+
 /* Tabler .row negative gutters must not widen the document past the viewport. */
 body.is-admin-panel:not(.is-workspace) .aui-page-header > .row,
 body.is-admin-panel:not(.is-workspace) .page-header > .row {
@@ -619,7 +625,7 @@ body.is-admin-panel:not(.is-workspace) .aui-page-title {
     body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat,
     body.is-admin-panel:not(.is-workspace) .tl-group,
     body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
-        min-height: 44px;
+        min-height: 44px !important;
     }
 }
 
@@ -846,7 +852,9 @@ body.is-admin-panel:not(.is-workspace) .aui-chip.badge {
     height: 26px;
     padding: 0 10px;
     white-space: nowrap;
-    line-height: 1;
+    /* Pixel line-height: unitless `1` makes oneLine() treat line as 1px and fail. */
+    line-height: 16px;
+    font-size: 12px;
     font-weight: 600;
     vertical-align: middle;
 }
@@ -885,11 +893,58 @@ body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv dd.datagrid-content {
     margin: 0;
 }
 
-/* Topbar: single avatar + name/role, no overflow. */
+/* Topbar: wrap when breadcrumb + search fight for space; keep tools in viewport. */
 body.is-admin-panel:not(.is-workspace) .panel-topbar {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     min-width: 0;
     overflow: visible;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar__meta {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar__meta .breadcrumb,
+body.is-admin-panel:not(.is-workspace) .panel-topbar__meta nav {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-blog,
+body.is-admin-panel:not(.is-workspace) .aui-blog-form,
+body.is-admin-panel:not(.is-workspace) .aui-blog-show,
+body.is-admin-panel:not(.is-workspace) .aui-blog-preview {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-split,
+body.is-admin-panel:not(.is-workspace) .aui-blog .table-responsive,
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-table-scroll {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Tabler nav-tabs stay nowrap by default; long blog status labels must wrap. */
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-item {
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-link {
+    white-space: normal;
 }
 
 body.is-admin-panel:not(.is-workspace) .tl-topbar-tools {

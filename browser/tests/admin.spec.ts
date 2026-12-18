@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, expectAdminPanelRole, installVideoAbort, login, manifest, openAdminNavGroup, shot, VIEWPORTS, watch } from './support';
+import { assertClean, assertLayout, expectAdminPanelRole, installVideoAbort, login, manifest, openAdminNavGroup, openMobile, shot, VIEWPORTS, watch } from './support';
 
 const NEWS_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -561,6 +561,9 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
       expect(statWidths.length).toBe(4);
       if (viewport.width >= 768) {
         expect(Math.min(...statWidths)).toBeGreaterThan(140);
+      }
+      if (viewport.width < 1024) {
+        await openMobile(saPage);
       }
       await openAdminNavGroup(saPage, 'media');
       const mediaNav = saPage.locator('#nav-group-media');
