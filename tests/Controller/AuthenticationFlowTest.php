@@ -312,7 +312,7 @@ final class AuthenticationFlowTest extends WebTestCase
 
         $client->request('GET', '/yonetim/icerikler/yeni');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('nav', 'Öğrenme içerikleri');
+        self::assertSelectorTextContains('nav', 'İçeriklerim');
     }
 
     private function loginAs(KernelBrowser $client, string $email): void

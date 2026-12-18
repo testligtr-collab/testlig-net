@@ -1,106 +1,180 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Çalışma alanı — Testlig{% endblock %}
+{% block title %}Panelim — Testlig{% endblock %}
 
 {% block panel_content %}
-    <nav class="admin-breadcrumb" aria-label="Konum">
-        <span>Çalışma alanı</span>
-    </nav>
-    <header class="workspace-header">
-        <p class="workspace-initials" aria-hidden="true">{{ avatar_initials }}</p>
-        <div>
-            <h1 class="panel-greeting">Çalışma alanı</h1>
-            <p class="muted">Merhaba, {{ display_name }}</p>
-            <p class="panel-role">{{ panel_role_label }}</p>
-            <p>{{ home.intro }}</p>
+<div class="pui-page">
+    <div class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Merhaba{% if greeting_name %}, {{ greeting_name }}{% endif %}</h1>
+            <p>
+                {% if teacher and teacher.pendingCount > 0 %}
+                    {{ teacher.pendingCount }} teslim değerlendirmeni bekliyor. Sınıfların ve içeriklerin tek ekranda.
+                {% else %}
+                    {{ home.intro }}
+                {% endif %}
+            </p>
         </div>
-    </header>
+        <div class="pui-page-head__actions">
+            {% if home.actions is not empty and view in ['hepsi', 'uretim'] %}
+                {% for action in home.actions|slice(0, 1) %}
+                    <a class="pui-btn pui-btn--ghost" href="{{ action.href }}">{{ action.label }}</a>
+                {% endfor %}
+            {% endif %}
+            {% if can_assign_homework %}
+                <a class="pui-btn pui-btn--solid" href="{{ path('app_teacher_homework_new') }}">Ödev ver</a>
+            {% endif %}
+        </div>
+    </div>
 
     {% if tabs is not empty %}
-        <nav class="ws-tabs" aria-label="Çalışma alanı görünümü">
-            <ul>
-                {% for tab in tabs %}
-                    <li>
-                        <a class="ws-tab" href="{{ tab.href }}" data-view="{{ tab.key }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
-                    </li>
-                {% endfor %}
-            </ul>
+        <nav class="pui-actions ws-tabs" aria-label="Çalışma alanı görünümü">
+            {% for tab in tabs %}
+                <a class="pui-btn {% if tab.active %}pui-btn--solid{% else %}pui-btn--ghost{% endif %}" href="{{ tab.href }}" data-view="{{ tab.key }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
+            {% endfor %}
         </nav>
     {% endif %}
 
     {% if teacher %}
-        <section class="admin-section ws-teacher" aria-labelledby="ws-teacher-heading" data-section="teacher">
-            <div class="ws-section-head">
-                <h2 id="ws-teacher-heading">Sınıflarım</h2>
-                {% if can_assign_homework %}
-                    <a class="btn btn--create" href="{{ path('app_teacher_homework_new') }}">+ Ödev ver</a>
+        <div data-section="teacher">
+        <section class="pui-grid-4">
+            <div class="pui-stat" data-teacher-metric="students">
+                <span class="pui-stat__icon pui-stat__icon--violet" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
+                <div>
+                    <span class="pui-stat__label">Öğrencilerim</span>
+                    <span class="pui-stat__value workspace-metric__value">{{ teacher.studentCount }}</span>
+                    <span class="pui-stat__hint">{{ teacher.classrooms|length }} sınıfta</span>
+                </div>
+            </div>
+            <div class="pui-stat" data-teacher-metric="pending">
+                <span class="pui-stat__icon pui-stat__icon--warn" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'calendar'} only %}</span>
+                <div>
+                    <span class="pui-stat__label">Değerlendirme bekleyen</span>
+                    <span class="pui-stat__value workspace-metric__value">{{ teacher.pendingCount }}</span>
+                    <span class="pui-stat__hint">Teslim edilmiş, henüz değerlendirilmemiş</span>
+                </div>
+            </div>
+            <div class="pui-stat" data-teacher-metric="homework">
+                <span class="pui-stat__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'clock'} only %}</span>
+                <div>
+                    <span class="pui-stat__label">Aktif ödev</span>
+                    <span class="pui-stat__value workspace-metric__value">{{ teacher.activeHomeworkCount }}</span>
+                    <span class="pui-stat__hint">Teslim tarihi geçmemiş</span>
+                </div>
+            </div>
+            {% set drafts_card = cards|filter(c => c.key == 'drafts')|first %}
+            <div class="pui-stat" data-metric="drafts">
+                <span class="pui-stat__icon pui-stat__icon--ok" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'learning_contents'} only %}</span>
+                <div>
+                    <span class="pui-stat__label">{{ drafts_card ? drafts_card.label : 'Taslak içeriklerim' }}</span>
+                    <span class="pui-stat__value workspace-metric__value">{{ drafts_card ? drafts_card.value : 0 }}</span>
+                    <span class="pui-stat__hint">{{ drafts_card ? drafts_card.hint : 'Sahibi olduğunuz taslaklar.' }}</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="pui-grid-3">
+            <div class="pui-card pui-span-2">
+                <div class="pui-section-head">
+                    <h2>Değerlendirme bekleyenler</h2>
+                    <span class="pui-count">{{ teacher.pendingCount }}</span>
+                    {% if can_assign_homework %}
+                        <a class="btn--create" href="{{ path('app_teacher_homework_new') }}">+ Ödev ver</a>
+                    {% endif %}
+                    <a href="{{ path('app_teacher_homeworks') }}">Hepsini gör</a>
+                </div>
+                {% if teacher.pending is empty %}
+                    {% include 'panel/_empty_state.html.twig' with {
+                        title: 'Değerlendirme bekleyen teslim yok',
+                        description: 'Öğrenciler teslim ettikçe burada görünür.',
+                    } only %}
+                {% else %}
+                    {% for row in teacher.pending %}
+                        {% set parts = row.studentDisplayName|split(' ') %}
+                        {% set initials = (parts|first|slice(0, 1) ~ (parts|length > 1 ? parts|last|slice(0, 1) : ''))|upper %}
+                        <div class="pui-row">
+                            <span class="pui-avatar" aria-hidden="true">{{ initials }}</span>
+                            <span class="pui-row__body">
+                                <span class="pui-row__title">{{ row.studentDisplayName }}</span>
+                                <span class="pui-row__meta">{{ row.title }} · {{ row.classroomName }} · {{ row.submittedAtLocal }}</span>
+                            </span>
+                            <a class="pui-btn pui-btn--ghost" href="{{ path('app_teacher_homework_submission_show', {id: row.submissionId}) }}">Değerlendir</a>
+                        </div>
+                    {% endfor %}
                 {% endif %}
             </div>
-            <div class="workspace-metrics workspace-metrics--home">
-                <div class="workspace-metric" data-teacher-metric="students">
-                    <h3>Öğrenci</h3>
-                    <p class="workspace-metric__value">{{ teacher.studentCount }}</p>
-                    <p class="workspace-metric__hint">Açık sınıflarınızdaki aktif öğrenciler.</p>
+            <div class="pui-card" data-metric="classrooms">
+                <div class="pui-section-head">
+                    <h2>Sınıflarım</h2>
+                    <span class="pui-stat__value pui-count">{{ teacher.classrooms|length }}</span>
+                    <a href="{{ path('app_teacher_classrooms') }}">Tümü</a>
                 </div>
-                <div class="workspace-metric" data-teacher-metric="pending">
-                    <h3>Değerlendirme bekleyen</h3>
-                    <p class="workspace-metric__value">{{ teacher.pendingCount }}</p>
-                    <p class="workspace-metric__hint">Teslim edilmiş, henüz değerlendirilmemiş ödevler.</p>
-                </div>
-                <div class="workspace-metric" data-teacher-metric="homework">
-                    <h3>Aktif ödev</h3>
-                    <p class="workspace-metric__value">{{ teacher.activeHomeworkCount }}</p>
-                    <p class="workspace-metric__hint">Teslim tarihi geçmemiş, verdiğiniz ödevler.</p>
-                </div>
-            </div>
-
-            <ul class="ws-classrooms">
                 {% for classroom in teacher.classrooms %}
-                    <li class="ws-classroom" data-classroom-card>
-                        <h3>{{ classroom.label(teacher.withInstitution) }}</h3>
-                        <p>
-                            <span data-classroom-students>{{ classroom.studentCount }} öğrenci</span>
-                            <span aria-hidden="true">·</span>
-                            <span data-classroom-homework>{{ classroom.activeHomeworkCount }} aktif ödev</span>
-                        </p>
-                    </li>
+                    <a class="pui-row" href="{{ path('app_teacher_classrooms') }}" data-classroom-card>
+                        <span class="pui-mini-mark pui-mini-mark--accent" aria-hidden="true">{{ classroom.name|slice(0, 3) }}</span>
+                        <span class="pui-row__body">
+                            <span class="pui-row__title">{{ classroom.label(teacher.withInstitution) }}</span>
+                            <span class="pui-row__meta" data-classroom-students>{{ classroom.studentCount }} öğrenci · <span data-classroom-homework>{{ classroom.activeHomeworkCount }} aktif ödev</span></span>
+                        </span>
+                    </a>
                 {% endfor %}
-            </ul>
-
-            <h3 id="ws-pending-heading">Değerlendirme bekleyenler</h3>
-            {% if teacher.pending is empty %}
-                <p class="muted">Değerlendirme bekleyen teslim yok.</p>
-            {% else %}
-                <ul class="workspace-list ws-pending" aria-labelledby="ws-pending-heading">
-                    {% for row in teacher.pending %}
-                        <li>
-                            <a href="{{ path('app_teacher_homework_submission_show', {id: row.submissionId}) }}">{{ row.studentDisplayName }} — {{ row.title }}</a>
-                            <span>{{ row.classroomName }}</span>
-                            <time>{{ row.submittedAtLocal }}</time>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-            <p class="ws-more"><a href="{{ path('app_teacher_homeworks') }}">Hepsini gör</a></p>
+            </div>
+        </section>
+        </div>
+    {% elseif cards is not empty %}
+        <section class="pui-grid-4" aria-labelledby="workspace-summary-heading">
+            <h2 id="workspace-summary-heading" class="sr-only">Bugün</h2>
+            {% for card in cards %}
+                {% if card.href %}
+                    <a class="pui-stat" href="{{ card.href }}" data-metric="{{ card.key }}">
+                        <div>
+                            <span class="pui-stat__label">{{ card.label }}</span>
+                            <span class="pui-stat__value workspace-metric__value">{{ card.value }}</span>
+                            <span class="pui-stat__hint">{{ card.hint }}</span>
+                        </div>
+                    </a>
+                {% else %}
+                    <div class="pui-stat" data-metric="{{ card.key }}">
+                        <div>
+                            <span class="pui-stat__label">{{ card.label }}</span>
+                            <span class="pui-stat__value workspace-metric__value">{{ card.value }}</span>
+                            <span class="pui-stat__hint">{{ card.hint }}</span>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
         </section>
     {% endif %}
 
-    {% if cards is not empty %}
-        <section class="admin-section" aria-labelledby="workspace-summary-heading">
-            <h2 id="workspace-summary-heading">Bugün</h2>
-            <div class="workspace-metrics workspace-metrics--home admin-metric-grid">
-                {% for card in cards %}
-                    {% if card.href %}
-                        <a class="workspace-metric admin-metric admin-metric--link" href="{{ card.href }}" data-metric="{{ card.key }}">
-                            <h3>{{ card.label }}</h3>
-                            <p class="workspace-metric__value">{{ card.value }}</p>
-                            <p class="workspace-metric__hint">{{ card.hint }}</p>
-                        </a>
-                    {% else %}
-                        <div class="workspace-metric admin-metric" data-metric="{{ card.key }}">
-                            <h3>{{ card.label }}</h3>
-                            <p class="workspace-metric__value">{{ card.value }}</p>
-                            <p class="workspace-metric__hint">{{ card.hint }}</p>
+    {% if home.showContent and home.flow is not empty and view in ['hepsi', 'uretim', 'inceleme'] %}
+        <section aria-labelledby="workspace-flow-heading">
+            <div class="pui-section-head pui-section-head--flush">
+                <h2 id="workspace-flow-heading">İçeriklerim</h2>
+                <a href="{{ path('app_admin_learning_contents') }}">Tüm içerikler</a>
+            </div>
+            <div class="pui-grid-3">
+                {% for column in home.flow %}
+                    {% if view != 'inceleme' or column.key == 'in_review' %}
+                        <div class="pui-card pui-card--pad" data-flow="{{ column.key }}"{% if column.key == 'in_review' and home.canReview %} id="review-queue"{% endif %}>
+                            <div class="pui-actions pui-actions--flow">
+                                {% if column.key == 'draft' %}
+                                    <span class="pui-pill pui-pill--soft">Taslak</span>
+                                {% elseif column.key == 'in_review' %}
+                                    <span class="pui-pill pui-pill--warn">İncelemede</span>
+                                {% else %}
+                                    <span class="pui-pill pui-pill--ok">Yayında</span>
+                                {% endif %}
+                                <span class="pui-flow-count" data-flow-count>{{ column.count }}</span>
+                            </div>
+                            {% if column.items is empty %}
+                                <p class="pui-muted-copy">Güncel içerik yok</p>
+                            {% else %}
+                                <ul class="pui-flow-list">
+                                    {% for item in column.items|slice(0, 3) %}
+                                        {% include 'admin/_workspace_item.html.twig' with { item: item } only %}
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
                         </div>
                     {% endif %}
                 {% endfor %}
@@ -108,77 +182,28 @@
         </section>
     {% endif %}
 
-    {% if home.actions is not empty and view in ['hepsi', 'uretim'] %}
-        <section class="admin-section" aria-labelledby="workspace-actions-heading">
-            <h2 id="workspace-actions-heading">Hızlı işlemler</h2>
-            <div class="workspace-actions">
-                {% for action in home.actions %}
-                    <a class="btn btn--cta" href="{{ action.href }}">{{ action.label }}</a>
-                {% endfor %}
-            </div>
-        </section>
-    {% endif %}
-
-    {% if home.showContent and home.flow is not empty and view in ['hepsi', 'uretim', 'inceleme'] %}
-        <section class="admin-section" aria-labelledby="workspace-flow-heading">
-            <h2 id="workspace-flow-heading">İçerik akışı</h2>
-            <div class="ws-flow{% if view == 'inceleme' %} ws-flow--single{% endif %}">
-                {% for column in home.flow %}
-                    {% if view != 'inceleme' or column.key == 'in_review' %}
-                        <section class="ws-flow__column" data-flow="{{ column.key }}"{% if column.key == 'in_review' and home.canReview %} id="review-queue"{% endif %} aria-labelledby="ws-flow-{{ column.key }}">
-                            <h3 id="ws-flow-{{ column.key }}">
-                                <a href="{{ column.href }}">{{ column.label }}</a>
-                                <span class="ws-count" data-flow-count>{{ column.count }}</span>
-                            </h3>
-                            <p class="workspace-metric__hint">{{ column.scopeHint }}</p>
-                            {% if column.items is empty %}
-                                <p class="muted">Kayıt yok.</p>
-                            {% else %}
-                                <ul class="workspace-list">
-                                    {% for item in column.items %}
-                                        {% include 'admin/_workspace_item.html.twig' with { item: item } only %}
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        </section>
-                    {% endif %}
-                {% endfor %}
-            </div>
-        </section>
-    {% endif %}
-
     {% if qna_rows is not null %}
-        <section class="admin-section" aria-labelledby="workspace-qna-heading" data-section="qna">
-            <h2 id="workspace-qna-heading">Yanıt bekleyen sorular</h2>
+        <section class="pui-card" aria-labelledby="workspace-qna-heading" data-section="qna">
+            <div class="pui-section-head">
+                <h2 id="workspace-qna-heading">Yanıt bekleyen sorular</h2>
+                <a href="{{ path('app_workspace_qna_index') }}">Tüm soruları gör</a>
+            </div>
             {% if qna_rows is empty %}
-                <p class="muted">Kapsamınızda yanıt bekleyen soru yok.</p>
+                {% include 'panel/_empty_state.html.twig' with {
+                    title: 'Yanıt bekleyen soru yok',
+                    description: 'Kapsamınızdaki öğrenci soruları burada görünür.',
+                } only %}
             {% else %}
-                <ul class="workspace-list">
-                    {% for row in qna_rows %}
-                        <li>
-                            <a href="{{ path('app_workspace_qna_show', {id: row.id}) }}">{{ row.excerpt }}</a>
-                            <span>{{ row.contextLabel }}</span>
-                            <time>{{ row.createdAtLocal }}</time>
-                        </li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-            <p class="ws-more"><a href="{{ path('app_workspace_qna_index') }}">Tüm soruları gör</a></p>
-        </section>
-    {% endif %}
-
-    {% if home.showContent and view in ['hepsi', 'uretim'] %}
-        <section class="admin-section" aria-labelledby="workspace-recent-heading">
-            <h2 id="workspace-recent-heading">Son güncellediğim içerikler</h2>
-            {% if home.recent is empty %}
-                {% include 'components/empty_state.html.twig' with { title: 'Güncel içerik yok', body: 'Sahibi olduğunuz güncellenmiş bir içerik yok.' } %}
-            {% else %}
-                <ul class="workspace-list">
-                    {% for item in home.recent %}
-                        {% include 'admin/_workspace_item.html.twig' with { item: item } only %}
-                    {% endfor %}
-                </ul>
+                {% for row in qna_rows %}
+                    <a class="pui-row" href="{{ path('app_workspace_qna_show', {id: row.id}) }}">
+                        <span class="pui-row__body">
+                            <span class="pui-row__title">{{ row.excerpt }}</span>
+                            <span class="pui-row__meta">{{ row.contextLabel }} · {{ row.createdAtLocal }}</span>
+                        </span>
+                    </a>
+                {% endfor %}
             {% endif %}
         </section>
     {% endif %}
+</div>
 {% endblock %}

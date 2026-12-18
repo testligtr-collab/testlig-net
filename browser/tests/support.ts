@@ -178,7 +178,7 @@ export async function assertLayout(page: Page): Promise<void> {
     scroll: Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth ?? 0),
     width: document.documentElement.clientWidth,
     outside: Array.from(document.querySelectorAll('main a, main button, header a, header button')).filter((node) => {
-      if (!(node instanceof HTMLElement) || node.closest('.bottom-nav, .table-scroll, .admin-table-wrap, .aui-table-scroll, .panel-sidebar')) {
+      if (!(node instanceof HTMLElement) || node.closest('.bottom-nav, .table-scroll, .admin-table-wrap, .aui-table-scroll, .panel-sidebar, .pui-table-wrap, .pnl-bottom-nav')) {
         return false;
       }
       const box = node.getBoundingClientRect();

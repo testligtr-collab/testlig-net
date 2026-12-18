@@ -1,8 +1,8 @@
 {# @var pnl array from panel_nav() #}
-<header class="pnl-topbar">
+<header class="pnl-topbar pui-topbar">
     <button
         type="button"
-        class="pnl-rail-toggle"
+        class="pnl-rail-toggle pui-rail-toggle"
         data-panel-shell-target="menuButton"
         data-action="panel-shell#menu"
         aria-expanded="false"
@@ -14,34 +14,48 @@
         <span class="sr-only">Kenar menüsünü genişlet</span>
     </button>
 
-    <div class="pnl-topbar__brand">
-        {% include 'components/brand.html.twig' with {href: pnl.brand_href} only %}
+    <div class="pnl-topbar__brand pui-topbar__brand">
+        <a class="pui-brand" href="{{ pnl.brand_href }}">
+            <span class="pui-brand__mark" aria-hidden="true">T</span>
+            <span class="pui-brand__name">Testlig</span>
+        </a>
     </div>
 
-    <div class="pnl-topbar__context">
-        {% if panel_context|default('') %}
-            <p class="pnl-topbar__title">{{ panel_context }}</p>
-            <p class="pnl-topbar__role">{{ panel_context_role|default(pnl.role_label) }}</p>
+    <nav class="pui-breadcrumb" aria-label="Konum">
+        {% set crumbs = panel_breadcrumb_items|default([]) %}
+        {% if crumbs is empty %}
+            {% set current_item = pnl.items|filter(i => i.current)|first %}
+            <span>{{ current_item ? current_item.label : (panel_context|default(pnl.role_label)) }}</span>
         {% else %}
-            <p class="pnl-topbar__title">{{ pnl.role_label }}</p>
+            {% for crumb in crumbs %}
+                {% if not loop.last and crumb.href|default('') %}
+                    <a href="{{ crumb.href }}">{{ crumb.label }}</a>
+                    <span aria-hidden="true" class="pui-breadcrumb__sep">/</span>
+                {% else %}
+                    <span>{{ crumb.label }}</span>
+                {% endif %}
+            {% endfor %}
         {% endif %}
-    </div>
+    </nav>
 
-    <div class="pnl-topbar__actions">
+    <div class="pnl-topbar__actions pui-topbar__actions">
+        {% if pnl.search %}
+            <label class="pui-search">
+                <span class="sr-only">Ara</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                <input type="search" placeholder="{{ pnl.search_placeholder }}" autocomplete="off">
+            </label>
+        {% endif %}
         {% if pnl.notifications %}
             <a
-                class="pnl-icon-btn notification-bell"
+                class="pnl-icon-btn pui-icon-btn notification-bell"
                 href="{{ pnl.notifications_href }}"
-                aria-label="Bildirimler{% if notification_count > 0 %}: {{ notification_count }} okunmamış{% endif %}"
+                aria-label="Bildirimler{% if notification_count > 0 %}, {{ notification_count }} okunmamış{% endif %}"
                 {% if pnl.notifications_current %}aria-current="page"{% endif %}
             >
-                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.35-1.65h-4.7A2.5 2.5 0 0 0 12 22Zm7-5.5-1.5-1.7V10a5.5 5.5 0 0 0-4.25-5.35V4a1.25 1.25 0 0 0-2.5 0v.65A5.5 5.5 0 0 0 6.5 10v4.8L5 16.5V18h14v-1.5Z"/></svg>
-                {% if notification_count > 0 %}<span class="notification-badge">{{ notification_count > 99 ? '99+' : notification_count }}</span>{% endif %}
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 21h4"></path></svg>
+                {% if notification_count > 0 %}<span class="notification-badge pui-badge">{{ notification_count > 99 ? '99+' : notification_count }}</span>{% endif %}
             </a>
         {% endif %}
-        <form method="post" action="{{ path('app_logout') }}" class="logout-form pnl-logout">
-            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
-            <button type="submit" class="btn btn--ghost">Çıkış</button>
-        </form>
     </div>
 </header>

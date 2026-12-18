@@ -417,7 +417,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
         $teacher->request('GET', '/calisma-alani');
         self::assertResponseIsSuccessful();
-        self::assertSelectorExists('.panel-nav-group--education');
+        self::assertSelectorExists('#teacher-sidebar');
+        self::assertSelectorExists('a[href="/yonetim/icerikler"]');
         self::assertSelectorNotExists('#nav-group-media');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/simulasyonlar"]');
 

@@ -13,7 +13,7 @@ test('student lesson, blocked video host, and one test attempt', async ({ page, 
   expect(home?.headers()['x-robots-tag'] ?? '').toContain('noindex');
   await expect(page.getByRole('link', { name: 'Çocuklarım' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Ödemeler' })).toHaveCount(0);
-  await expect(page.locator('a[aria-current="page"]', { hasText: 'Panel' }).first()).toBeVisible();
+  await expect(page.locator('a[aria-current="page"]', { hasText: 'Panelim' }).first()).toBeVisible();
 
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);

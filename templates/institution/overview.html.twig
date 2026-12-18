@@ -3,56 +3,138 @@
 {% block title %}Kurum — Testlig{% endblock %}
 
 {% block institution_content %}
-<section class="pnl-hero">
-    <div class="pnl-hero__text">
-        <p class="pnl-page-header__eyebrow">{{ role_label }} · {{ overview.statusLabel }}</p>
-        <h1 class="pnl-page-header__title">{{ overview.institutionName }}</h1>
-        <p class="muted">{{ overview.typeLabel }} · Oluşturulma {{ overview.createdAtLabel }}</p>
+{% set todo_count = (todo.classroomsWithoutTeacher > 0 ? 1 : 0) + (todo.pendingTeacherInvites > 0 ? 1 : 0) %}
+<div class="pui-page">
+    <div class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>{{ overview.institutionName }}</h1>
+            <p>
+                {{ overview.typeLabel }} · {{ overview.statusLabel }}
+                {% if overview.createdAtLabel %} · Oluşturulma {{ overview.createdAtLabel }}{% endif %}
+            </p>
+        </div>
+        <div class="pui-page-head__actions">
+            <a class="pui-btn pui-btn--ghost" href="{{ path('app_institution_teachers') }}">Öğretmen davet et</a>
+            <a class="pui-btn pui-btn--solid" href="{{ path('app_institution_classroom_new') }}">Yeni sınıf</a>
+        </div>
     </div>
-</section>
-{% if overview.canSwitch %}
-    <section class="student-form-card" aria-labelledby="institution-switch-title">
-        <h2 id="institution-switch-title">Kurum değiştir</h2>
-        {% for option in options %}
-            <form method="post" action="{{ path('app_institution_context') }}">
-                <input type="hidden" name="_token" value="{{ csrf_token('institution_context') }}">
-                <input type="hidden" name="reference" value="{{ option.reference }}">
-                <button type="submit" class="btn">{{ option.institutionName }} · {{ option.roleLabel }}</button>
-            </form>
-        {% endfor %}
+
+    {% if overview.canSwitch %}
+        <section class="pui-card pui-card--pad" aria-labelledby="institution-switch-title">
+            <h2 id="institution-switch-title" class="pui-switch-title">Kurum değiştir</h2>
+            <div class="pui-actions">
+                {% for option in options %}
+                    <form method="post" action="{{ path('app_institution_context') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('institution_context') }}">
+                        <input type="hidden" name="reference" value="{{ option.reference }}">
+                        <button type="submit" class="pui-btn pui-btn--ghost">{{ option.institutionName }} · {{ option.roleLabel }}</button>
+                    </form>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <section class="pui-grid-4">
+        <div class="pui-stat">
+            <span class="pui-stat__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
+            <div>
+                <span class="pui-stat__label">Öğrenci</span>
+                <span class="pui-stat__value">{{ overview.activeStudentCount }}</span>
+            </div>
+        </div>
+        <div class="pui-stat">
+            <span class="pui-stat__icon pui-stat__icon--violet" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
+            <div>
+                <span class="pui-stat__label">Öğretmen</span>
+                <span class="pui-stat__value">{{ overview.activeTeacherCount }}</span>
+            </div>
+        </div>
+        <div class="pui-stat">
+            <span class="pui-stat__icon pui-stat__icon--orange" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'classrooms'} only %}</span>
+            <div>
+                <span class="pui-stat__label">Aktif sınıf</span>
+                <span class="pui-stat__value">{{ overview.classroomCount }}</span>
+            </div>
+        </div>
+        <div class="pui-stat">
+            <span class="pui-stat__icon pui-stat__icon--warn" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'calendar'} only %}</span>
+            <div>
+                <span class="pui-stat__label">Bekleyen davet</span>
+                <span class="pui-stat__value">{{ todo.pendingTeacherInvites }}</span>
+            </div>
+        </div>
     </section>
-{% endif %}
-<section aria-labelledby="institution-todo-title" data-section="todo">
-    <h2 id="institution-todo-title">Yapılacaklar</h2>
-    {% if todo.isEmpty %}
-        <p class="muted">Bekleyen kurulum işi yok.</p>
-    {% else %}
-        <ul class="pnl-list">
+
+    <section class="pui-card" data-section="todo" aria-labelledby="institution-todo-title">
+        <div class="pui-section-head">
+            <h2 id="institution-todo-title">Yapılacaklar</h2>
+            {% if todo_count > 0 %}<span class="pui-count">{{ todo_count }}</span>{% endif %}
+        </div>
+        {% if todo.isEmpty %}
+            {% include 'panel/_empty_state.html.twig' with {
+                title: 'Bekleyen kurulum işi yok.',
+                description: 'Sınıf ve davet durumları güncel.',
+            } only %}
+        {% else %}
             {% if todo.classroomsWithoutTeacher > 0 %}
-                {% include 'panel/_list_row.html.twig' with {
-                    title: todo.classroomsWithoutTeacher ~ ' sınıfta öğretmen yok',
-                    href: path('app_institution_classrooms'),
-                    meta: 'Aktif öğretmen ataması olmayan aktif sınıflar.',
-                } only %}
+                <div class="pui-row">
+                    <span class="pui-row__icon pui-row__icon--warn" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'classrooms'} only %}</span>
+                    <span class="pui-row__body">
+                        <span class="pui-row__title">{{ todo.classroomsWithoutTeacher }} sınıfta öğretmen yok</span>
+                        <span class="pui-row__meta">Aktif öğretmen ataması olmayan aktif sınıflar.</span>
+                    </span>
+                    <a class="pui-btn pui-btn--ghost" href="{{ path('app_institution_classrooms') }}">Öğretmen ata</a>
+                </div>
             {% endif %}
             {% if todo.pendingTeacherInvites > 0 %}
-                {% include 'panel/_list_row.html.twig' with {
-                    title: todo.pendingTeacherInvites ~ ' öğretmen daveti bekliyor',
-                    href: path('app_institution_teachers'),
-                    meta: 'Kabul edilmemiş, süresi dolmamış davetler.',
-                } only %}
+                <div class="pui-row">
+                    <span class="pui-row__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
+                    <span class="pui-row__body">
+                        <span class="pui-row__title">{{ todo.pendingTeacherInvites }} öğretmen daveti bekliyor</span>
+                        <span class="pui-row__meta">Kabul edilmemiş, süresi dolmamış davetler.</span>
+                    </span>
+                    <a class="pui-btn pui-btn--ghost" href="{{ path('app_institution_teachers') }}">Davetleri gör</a>
+                </div>
             {% endif %}
-        </ul>
-    {% endif %}
-</section>
-<section aria-labelledby="institution-summary-title">
-    <h2 id="institution-summary-title">Özet</h2>
-    <div class="pnl-stat-grid">
-        {% include 'panel/_stat_card.html.twig' with {label: 'Aktif öğretmen', value: overview.activeTeacherCount} only %}
-        {% include 'panel/_stat_card.html.twig' with {label: 'Aktif öğrenci', value: overview.activeStudentCount} only %}
-        {% include 'panel/_stat_card.html.twig' with {label: 'Sınıf', value: overview.classroomCount} only %}
-        {% include 'panel/_stat_card.html.twig' with {label: 'Yayımlanmış kurum testi', value: overview.publishedTestCount} only %}
-        {% include 'panel/_stat_card.html.twig' with {label: 'Devam eden teslimat', value: overview.activeDeliveryCount} only %}
-    </div>
-</section>
+        {% endif %}
+    </section>
+
+    <section class="pui-card" aria-labelledby="institution-classrooms-title">
+        <div class="pui-section-head">
+            <h2 id="institution-classrooms-title">Sınıflar</h2>
+            <span class="pui-count">{{ overview.classroomCount }}</span>
+            <a href="{{ path('app_institution_classrooms') }}">Tüm sınıflar</a>
+        </div>
+        {% if preview_classrooms is empty %}
+            {% include 'panel/_empty_state.html.twig' with {
+                title: 'Henüz sınıf yok',
+                description: 'İlk sınıfı ekleyerek öğretmen ve öğrenci davetlerine başlayabilirsin.',
+                action_href: path('app_institution_classroom_new'),
+                action_label: 'Yeni sınıf',
+            } only %}
+        {% else %}
+            {% for row in preview_classrooms %}
+                <a class="pui-row" href="{{ path('app_institution_classroom', {reference: row.reference}) }}">
+                    <span class="pui-mini-mark" aria-hidden="true">{{ row.sectionCode ?: row.name|slice(0, 3) }}</span>
+                    <span class="pui-row__body">
+                        <span class="pui-row__title">{{ row.name }}</span>
+                        <span class="pui-row__meta">
+                            {{ row.gradeLabel }}
+                            · {% if row.teacherCount > 0 %}{{ row.teacherCount }} öğretmen{% else %}Öğretmen atanmadı{% endif %}
+                            · {{ row.studentCount }} öğrenci
+                        </span>
+                    </span>
+                    {% if row.teacherCount < 1 %}
+                        <span class="pui-pill pui-pill--warn">Öğretmen yok</span>
+                    {% else %}
+                        <span class="pui-pill pui-pill--ok">{{ row.statusLabel }}</span>
+                    {% endif %}
+                </a>
+            {% endfor %}
+            {% if overview.classroomCount > preview_classrooms|length %}
+                <p class="pui-table-foot">{{ overview.classroomCount }} sınıftan {{ preview_classrooms|length }}’i gösteriliyor</p>
+            {% endif %}
+        {% endif %}
+    </section>
+</div>
 {% endblock %}

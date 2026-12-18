@@ -21,10 +21,13 @@
         {% block content %}
             <form method="post" action="{{ action }}" class="aui-stack">
                 <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
-                <label class="aui-label">
-                    <input type="checkbox" name="confirm" value="1" required>
-                    Onaylıyorum
-                </label>
+                {% include 'admin/_ui/choice_card.html.twig' with {
+                    kind: 'checkbox',
+                    name: 'confirm',
+                    value: '1',
+                    title: 'Onaylıyorum',
+                    attrs: {required: 'required'},
+                } only %}
                 <div class="aui-form-actions aui-form-actions--inline">
                     <button type="submit" class="aui-btn aui-btn--danger">{{ submit_label }}</button>
                     <a class="aui-btn aui-btn--secondary" href="{{ back_href }}">Vazgeç</a>

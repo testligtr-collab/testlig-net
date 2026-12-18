@@ -60,29 +60,28 @@ final class StudentDashboardController extends AbstractController
             'last_result' => $this->history->latestCompletedFor($user),
             'quickLinks' => [
                 [
-                    'label' => 'Dersler',
+                    'label' => 'Derslerim',
                     'href' => $this->generateUrl('app_student_courses'),
+                    'hint' => 'Konu anlatımları ve PDF’ler',
                     'soon' => false,
                 ],
                 [
-                    'label' => 'Testler',
+                    'label' => 'Testlerim',
                     'href' => $this->generateUrl('app_student_tests'),
+                    'hint' => 'Sınıfına açık testler',
                     'soon' => false,
                 ],
                 [
                     'label' => 'Soru-Cevap',
                     'href' => $this->generateUrl('app_student_qna_index'),
+                    'hint' => 'Takıldığın yeri sor',
                     'soon' => false,
                 ],
                 [
-                    'label' => 'Test geçmişim',
+                    'label' => 'Geçmişim',
                     'href' => $this->generateUrl('app_student_test_history'),
+                    'hint' => 'Çözdüğün testler',
                     'soon' => false,
-                ],
-                [
-                    'label' => 'Öğrenme araçları',
-                    'href' => null,
-                    'soon' => true,
                 ],
             ],
             'institution_memberships' => $this->institutions->accountMemberships($user),

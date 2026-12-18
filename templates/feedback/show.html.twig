@@ -10,7 +10,7 @@
         <h1 class="support-page__title" data-testid="feedback-subject">{{ feedback.subject }}</h1>
         <p class="support-page__meta">
             <span class="support-status feedback-status--{{ feedback.userFacingStatus.userKey() }}" data-testid="feedback-status">{{ feedback.userFacingStatus.userLabel() }}</span>
-            <span class="muted">Gönderim: {{ feedback.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }} (Europe/Istanbul)</span>
+            <span class="muted">Gönderim: {{ feedback.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</span>
         </p>
     </header>
 

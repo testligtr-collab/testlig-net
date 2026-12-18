@@ -97,7 +97,7 @@ test('moderator and expert see only the workspace views their role opens', async
   await checkHome(expert.page, info, 'expert-home', '/calisma-alani');
   const expertTabs = expert.page.getByRole('navigation', { name: 'Çalışma alanı görünümü' });
   await expect(expertTabs.getByRole('link', { name: 'Soru-cevap' })).toBeVisible();
-  await expect(expert.page.locator('[data-metric="qna_pending"] .workspace-metric__value')).toHaveText(/^\d+$/);
+  await expect(expert.page.locator('[data-metric="qna_pending"] .pui-stat__value')).toHaveText(/^\d+$/);
   await expertTabs.getByRole('link', { name: 'Soru-cevap' }).click();
   await expect(expert.page).toHaveURL(/\?gorunum=soru-cevap$/);
   await expect(expert.page.getByRole('heading', { level: 2, name: 'Yanıt bekleyen sorular' })).toBeVisible();
@@ -115,19 +115,20 @@ test('parent switches children with the keyboard and foreign references stay clo
   const selector = page.getByRole('navigation', { name: 'Çocuk seçimi' });
   const pills = selector.getByRole('link');
   await expect(pills).toHaveCount(2);
-  expect((await pills.allInnerTexts()).map((name) => name.trim()).sort()).toEqual([data.paths.parentChildOne, data.paths.parentChildTwo].sort());
+  expect((await selector.locator('.pui-child-pill__name').allInnerTexts()).map((name) => name.trim()).sort()).toEqual([data.paths.parentChildOne, data.paths.parentChildTwo].sort());
   const current = selector.locator('a[aria-current="page"]');
   await expect(current).toHaveCount(1);
-  await expect(page.locator('[data-child-card] h2')).toHaveText((await current.innerText()).trim());
+  const currentName = (await current.locator('.pui-child-pill__name').innerText()).trim();
+  await expect(page.locator('[data-child-card] h2')).toHaveText(currentName);
 
-  const next = selector.locator('a:not([aria-current])');
-  const nextName = (await next.innerText()).trim();
+  const next = selector.locator('a:not([aria-current="page"])');
+  const nextName = (await next.locator('.pui-child-pill__name').innerText()).trim();
   await current.focus();
   await page.keyboard.press('Tab');
   await expect(next).toBeFocused();
   await page.keyboard.press('Enter');
   await page.waitForURL(/\/veli\?cocuk=[0-9a-f]{20}$/);
-  await expect(selector.locator('a[aria-current="page"]')).toHaveText(nextName);
+  await expect(selector.locator('a[aria-current="page"] .pui-child-pill__name')).toHaveText(nextName);
   await expect(page.locator('[data-child-card] h2')).toHaveText(nextName);
   await expect(page.locator('[data-child-card]')).toHaveCount(1);
 

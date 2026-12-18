@@ -7,7 +7,7 @@ test('teacher workspace editors run without a publish button', async ({ page }, 
   const data = manifest();
   await login(page, data.users.teacher);
   await expect(page).toHaveURL(/\/calisma-alani$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Çalışma alanı' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Merhaba');
   await expect(page.getByRole('link', { name: 'Ödemeler' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Özet', exact: true })).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -25,20 +25,20 @@ test('teacher workspace editors run without a publish button', async ({ page }, 
     expect(workspace?.headers()['x-content-type-options'] ?? '').toBe('nosniff');
     expect(workspace?.headers()['content-security-policy'] ?? '').toContain("default-src 'self'");
     expect(workspace?.headers()['referrer-policy'] ?? '').toBe('no-referrer');
-    await expect(page.locator('.workspace-header .panel-role')).toHaveText('Öğretmen');
-    await expect(page.getByRole('heading', { level: 1, name: 'Çalışma alanı' })).toBeVisible();
+    await expect(page.locator('.panel-role').first()).toHaveText('Öğretmen');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Merhaba');
     await expect(page.getByRole('link', { name: 'Ödemeler' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);
     await expect(page.locator('#review-queue')).toHaveCount(0);
-    await expect(page.locator('[data-metric="drafts"] .workspace-metric__value')).toHaveText('1');
+    await expect(page.locator('[data-metric="drafts"] .pui-stat__value')).toHaveText('1');
     // Sinif A plus the student-less homework classroom used for the zero-recipient assign screen.
-    await expect(page.locator('[data-metric="classrooms"] .workspace-metric__value')).toHaveText('2');
+    await expect(page.locator('[data-metric="classrooms"] .pui-stat__value')).toHaveText('2');
     await expect(page.getByText(data.paths.foreignTitle)).toHaveCount(0);
     await expect(page.getByText(data.paths.endedClassroom)).toHaveCount(0);
     await assertLayout(page);
     await shot(page, info, 'teacher', 'calisma-alani', viewport.name);
     if (viewport.width === 360) {
-      const toggle = page.getByRole('button', { name: 'Menü', exact: true });
+      const toggle = page.getByRole('button', { name: 'Menüyü aç veya kapat' });
       await toggle.click();
       await expect(toggle).toHaveAttribute('aria-expanded', 'true');
       await page.keyboard.press('Escape');
@@ -97,7 +97,7 @@ test('teacher workspace editors run without a publish button', async ({ page }, 
   await expect(page.getByText('correctStableKey')).toHaveCount(0);
 
   await page.goto('/yonetim/icerikler');
-  await expect(page.getByRole('link', { name: 'Çalışma alanı' }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Panelim' }).first()).toBeVisible();
   await shot(page, info, 'teacher', 'icerikler', '1280');
   await page.goto('/yonetim/sorular');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

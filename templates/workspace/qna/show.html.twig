@@ -31,7 +31,7 @@
     <section class="admin-section" aria-labelledby="ws-qna-question-heading">
         <h2 id="ws-qna-question-heading">Öğrenci sorusu</h2>
         <div class="ws-qna-readonly ws-qna-wrap">{{ detail.questionText|nl2br }}</div>
-        <p class="muted">Gönderim: {{ detail.createdAtLocal }} (Europe/Istanbul)</p>
+        <p class="muted">Gönderim: {{ detail.createdAtLocal }}</p>
     </section>
 
     <section class="admin-section" aria-labelledby="ws-qna-answer-heading">
@@ -62,7 +62,7 @@
         {% elseif detail.answerText is not null %}
             <div class="ws-qna-readonly ws-qna-wrap">{{ detail.answerText|nl2br }}</div>
             {% if detail.answeredAtLocal %}
-                <p class="muted">Yanıtlandı: {{ detail.answeredAtLocal }} (Europe/Istanbul)</p>
+                <p class="muted">Yanıtlandı: {{ detail.answeredAtLocal }}</p>
             {% endif %}
         {% else %}
             <p class="muted">Yanıt kaydı bulunamadı.</p>

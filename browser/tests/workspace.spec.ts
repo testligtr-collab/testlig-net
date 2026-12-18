@@ -40,7 +40,7 @@ test('expert workspace can start content but not publish', async ({ browser }, i
   await session.page.setViewportSize({ width: 1280, height: 900 });
   await session.page.goto('/calisma-alani');
   await expect(session.page.getByRole('link', { name: 'Yeni içerik' })).toBeVisible();
-  await expect(session.page.locator('.workspace-header .panel-role')).toHaveText('Uzman Öğretmen');
+  await expect(session.page.locator('.panel-role').first()).toHaveText('Uzman Öğretmen');
   await expect(session.page.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);
   await assertLayout(session.page);
   await shot(session.page, info, 'expert', 'calisma-alani', '1280');
@@ -54,11 +54,11 @@ test('empty teacher workspace shows zeros and no other draft', async ({ browser 
   await session.page.setViewportSize({ width: 1280, height: 900 });
   await session.page.emulateMedia({ reducedMotion: 'reduce' });
   await session.page.goto('/calisma-alani');
-  await expect(session.page.locator('[data-metric="drafts"] .workspace-metric__value')).toHaveText('0');
-  await expect(session.page.locator('[data-metric="classrooms"] .workspace-metric__value')).toHaveText('0');
+  await expect(session.page.locator('[data-metric="drafts"] .pui-stat__value')).toHaveText('0');
+  await expect(session.page.locator('[data-metric="classrooms"] .pui-stat__value')).toHaveText('0');
   await expect(session.page.locator('#review-queue')).toHaveCount(0);
   await expect(session.page.getByText(data.paths.foreignTitle)).toHaveCount(0);
-  await expect(session.page.getByText('Güncel içerik yok')).toBeVisible();
+  await expect(session.page.locator('[data-flow="draft"]')).toContainText('Güncel içerik yok');
   await assertLayout(session.page);
   await shot(session.page, info, 'teacher-empty', 'calisma-alani', '1280');
   await assertClean(session.page);

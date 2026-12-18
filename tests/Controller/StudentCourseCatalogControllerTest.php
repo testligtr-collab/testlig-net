@@ -101,7 +101,7 @@ final class StudentCourseCatalogControllerTest extends WebTestCase
         $client = static::createClient();
         $this->login($client, 'catalog-dash@example.com');
         $client->request('GET', '/ogrenci');
-        $link = $client->getCrawler()->selectLink('Dersler')->link();
+        $link = $client->getCrawler()->selectLink('Derslerim')->link();
         $client->click($link);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Dersler');

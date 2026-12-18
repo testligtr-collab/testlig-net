@@ -49,10 +49,24 @@ final class ParentDashboardController extends AbstractController
             }
         }
 
+        $scored = 0;
+        $scoreSum = 0.0;
+        foreach ($selected->recentTests as $summary) {
+            if (!$summary->showScores || null === $summary->percentage) {
+                continue;
+            }
+            $raw = rtrim($summary->percentage, '%');
+            if (is_numeric($raw)) {
+                $scoreSum += (float) $raw;
+                ++$scored;
+            }
+        }
+
         return $this->render('parent/dashboard.html.twig', [
             'parent_name' => $parent->getFirstName(),
             'children' => $children,
             'selected' => $selected,
+            'selected_average' => $scored > 0 ? (int) round($scoreSum / $scored) : null,
         ]);
     }
 

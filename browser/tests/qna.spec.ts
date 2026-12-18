@@ -131,7 +131,7 @@ test('Q&A real end-to-end flow: SuperAdmin assigns subject, student asks, expert
   await watch(expertPage);
   await login(expertPage, data.users.expert);
   await expertPage.setViewportSize({ width: 1280, height: 900 });
-  await expertPage.locator('#panel-sidebar').getByRole('link', { name: 'Soru-Cevap' }).click();
+  await expertPage.goto('/calisma-alani/soru-cevap');
   await expect(expertPage).toHaveURL(/\/calisma-alani\/soru-cevap$/);
   await expect(expertPage.getByText('Kapsamınızda görüntülenecek soru yok')).toBeVisible();
   expect((await expertPage.request.get('/yonetim/bolum/soru-cevap/uzman-atamalari')).status()).toBe(403);

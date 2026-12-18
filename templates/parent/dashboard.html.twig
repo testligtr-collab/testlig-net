@@ -3,48 +3,118 @@
 {% block title %}Panel — Veli — Testlig{% endblock %}
 
 {% block parent_content %}
-<section class="portal-hello pnl-hero">
-    <div class="pnl-hero__text">
-        <p class="portal-role">Veli</p>
-        <h1>Merhaba, {{ parent_name }}</h1>
-        <p class="muted">Bağlı çocuklarının özeti. Başka bir öğrencinin bilgisi burada görünmez.</p>
-    </div>
-    <div class="pnl-hero__actions">
-        <a class="btn btn--cta" href="{{ path('app_parent_link') }}">Bağlantı kodunu gir</a>
-    </div>
-</section>
-{% if children|length > 1 %}
-    <nav class="pnl-pills" aria-label="Çocuk seçimi" data-child-selector>
-        <ul>
-            {% for child in children %}
-                <li>
-                    <a href="{{ path('app_parent_dashboard', {cocuk: child.reference}) }}"{% if child.reference == selected.reference %} aria-current="page"{% endif %}>{{ child.displayName }}</a>
-                </li>
-            {% endfor %}
-        </ul>
-    </nav>
-{% endif %}
-<div class="student-card-grid">
-    {% set child = selected %}
-    <article class="student-form-card parent-child-card" data-child-card>
-        <h2>{{ child.displayName }}</h2>
-        <p class="pnl-page-header__eyebrow">{{ child.gradeLabel }}</p>
-        {% if child.subjectNames is not empty %}
-            <ul>
-                {% for name in child.subjectNames %}
-                    <li>{{ name }}</li>
+{% set child = selected %}
+{% set name_parts = child.displayName|split(' ') %}
+{% set initials = (name_parts|first|slice(0, 1) ~ (name_parts|length > 1 ? name_parts|last|slice(0, 1) : ''))|upper %}
+<div class="pui-page">
+    <div class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Merhaba, {{ parent_name }}</h1>
+            <p>Çocuklarının son durumunu buradan takip edersin.</p>
+        </div>
+        {% if children|length > 1 %}
+            <nav class="pui-child-pills" aria-label="Çocuk seçimi">
+                {% for option in children %}
+                    <a
+                        class="pui-child-pill{% if option.reference == child.reference %} is-current{% endif %}"
+                        href="{{ path('app_parent_dashboard', {cocuk: option.reference}) }}"
+                        {% if option.reference == child.reference %}aria-current="page"{% endif %}
+                    >
+                        <span class="pui-child-pill__avatar" aria-hidden="true">{{ option.displayName|slice(0, 1)|upper }}</span>
+                        <span class="pui-child-pill__name">{{ option.displayName }}</span>
+                    </a>
                 {% endfor %}
-            </ul>
+            </nav>
         {% endif %}
-        {% for summary in child.recentTests %}
-            {% include 'parent/_summary.html.twig' with {summary: summary} %}
+    </div>
+
+    <section class="pui-grid-3">
+        <div class="pui-card pui-card--pad pui-span-2 pui-card--hero" data-child-card>
+            <span class="pui-avatar pui-avatar--lg" aria-hidden="true">{{ initials }}</span>
+            <div class="pui-stack--grow">
+                <h2 class="pui-title-md">{{ child.displayName }}</h2>
+                <span class="pui-copy--body">{{ child.gradeLabel }}</span>
+                {% if child.subjectNames is not empty %}
+                    <div class="pui-actions pui-actions--pad-top">
+                        {% for name in child.subjectNames %}
+                            <span class="pui-pill pui-pill--soft">{{ name }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+            <a class="pui-btn pui-btn--solid" href="{{ path('app_parent_child', {reference: child.reference}) }}">{{ name_parts|first }}’in sayfası</a>
+        </div>
+        <div class="pui-split-stack">
+            <div class="pui-card pui-card--pad pui-card--metric">
+                <span class="pui-copy--label">Son testler</span>
+                <span class="pui-metric-value">{{ child.recentTests|length }}</span>
+            </div>
+            <div class="pui-card pui-card--pad pui-card--metric">
+                <span class="pui-copy--label">Ortalama başarı</span>
+                <span class="pui-metric-value pui-metric-value--accent">
+                    {% if selected_average is not null %}%{{ selected_average }}{% else %}—{% endif %}
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <section class="pui-card">
+        <div class="pui-section-head">
+            <h2>Son test sonuçları</h2>
+            <a href="{{ path('app_parent_tests', {cocuk: child.reference}) }}">Tüm sonuçlar</a>
+        </div>
+        {% if child.recentTests is empty %}
+            {% include 'panel/_empty_state.html.twig' with {
+                title: 'Henüz test yok',
+                description: 'Çocuğun tamamladığı testler burada görünür.',
+            } only %}
         {% else %}
-            <p class="muted">Henüz test yok.</p>
-        {% endfor %}
-        <p class="parent-child-card__actions">
-            <a class="btn btn--ghost" href="{{ path('app_parent_child', {reference: child.reference}) }}">Ayrıntı</a>
-            <a class="btn btn--ghost" href="{{ path('app_parent_tests', {cocuk: child.reference}) }}">Test sonuçları</a>
-        </p>
-    </article>
+            <div class="pui-table-wrap">
+                <table class="pui-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Test</th>
+                            <th scope="col">Ders</th>
+                            <th scope="col">Tarih</th>
+                            <th scope="col">Doğru</th>
+                            <th scope="col" class="pui-table__right">Başarı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for summary in child.recentTests %}
+                            <tr>
+                                <th scope="row">{{ summary.title }}</th>
+                                <td>{{ summary.subjectName }}</td>
+                                <td>{{ summary.whenLabel ?: summary.statusLabel }}</td>
+                                <td>
+                                    {% if summary.showScores and summary.correctCount is not null %}
+                                        {{ summary.correctCount }}{% if summary.incorrectCount is not null or summary.blankCount is not null %} / {{ (summary.correctCount + (summary.incorrectCount|default(0)) + (summary.blankCount|default(0))) }}{% endif %}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td class="pui-table__right">
+                                    {% if summary.showScores and summary.percentage %}
+                                        <span class="pui-pill pui-pill--ok">{{ summary.percentage }}</span>
+                                    {% else %}
+                                        <span class="pui-pill pui-pill--soft">{{ summary.statusLabel }}</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="pui-card pui-card--pad pui-card--banner">
+        <span class="pui-row__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
+        <div class="pui-grow pui-grow--wide">
+            <span class="pui-title-block">Başka bir çocuğunu ekle</span>
+            <span class="pui-copy-block">Çocuğunun profilindeki bağlantı kodunu girmen yeterli.</span>
+        </div>
+        <a class="pui-btn pui-btn--ghost" href="{{ path('app_parent_link') }}">Bağlantı kodu gir</a>
+    </section>
 </div>
 {% endblock %}

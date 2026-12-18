@@ -43,7 +43,7 @@
             <dl class="hw-summary">
                 <div><dt>Sınıf</dt><dd>{{ definition.classroom.name }}</dd></div>
                 <div><dt>Akademik yıl</dt><dd>{{ definition.academicYear.name }}</dd></div>
-                <div><dt>Son teslim</dt><dd>{{ definition.dueAt|utc_present('d.m.Y H:i', 'Europe/Istanbul') }} <span class="hw-muted">(Europe/Istanbul)</span></dd></div>
+                <div><dt>Son teslim</dt><dd>{{ definition.dueAt|utc_present('d.m.Y H:i', 'Europe/Istanbul') }} </dd></div>
                 <div><dt>Uygun alıcı</dt><dd data-testid="hw-eligible-count">{{ eligible_count }}</dd></div>
             </dl>
             <p class="hw-note">Atama sırasında alıcılar sabitlenir. Atanan ödevin metni değiştirilemez. Alıcı sayısı atama anında yeniden hesaplanır.</p>
@@ -78,7 +78,7 @@
                 <div><dt>Sınıf</dt><dd>{{ definition.classroom.name }}</dd></div>
                 <div><dt>Kurum</dt><dd>{{ definition.institution.name }}</dd></div>
                 <div><dt>Akademik yıl</dt><dd>{{ definition.academicYear.name }}</dd></div>
-                <div><dt>Son teslim</dt><dd>{{ due_at|utc_present('d.m.Y H:i', 'Europe/Istanbul') }} <span class="hw-muted">(Europe/Istanbul)</span></dd></div>
+                <div><dt>Son teslim</dt><dd>{{ due_at|utc_present('d.m.Y H:i', 'Europe/Istanbul') }} </dd></div>
                 <div><dt>Durum</dt><dd>{{ assignment ? 'Atandı' : 'Taslak' }}</dd></div>
                 {% if assignment %}
                     <div><dt>Atama zamanı</dt><dd>{{ assignment.assignedAt|utc_present('d.m.Y H:i', 'Europe/Istanbul') }}</dd></div>

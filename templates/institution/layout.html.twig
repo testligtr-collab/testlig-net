@@ -1,9 +1,9 @@
 {% extends 'panel/_shell.html.twig' %}
 
 {% set panel_role = 'institution' %}
-{% set panel_current = nav|default(null) %}
-{% set panel_context = institution_name|default('') %}
-{% set panel_context_role = role_label|default('') %}
+{% set panel_current = nav|default(panel_current|default(null)) %}
+{% set panel_context = institution_name|default(panel_context|default('')) %}
+{% set panel_context_role = role_label|default(panel_context_role|default('')) %}
 
 {% block body_class %}is-workspace{% endblock %}
 

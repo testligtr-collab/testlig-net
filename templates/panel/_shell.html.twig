@@ -6,9 +6,12 @@
     panel_current  optional nav item id chosen by the controller (institution `nav`)
     panel_context  optional topbar title (institution name)
     panel_context_role optional topbar subtitle (institution role label)
+    panel_breadcrumb_items optional list of {label, href?} for topbar breadcrumb
 #}
 {% set pnl = panel_nav(panel_role, panel_current|default(null)) %}
 {% set notification_count = pnl.notifications and app.user ? notification_unread_count(app.user) : 0 %}
+{% set panel_user_name = app.user ? ((app.user.firstName ~ ' ' ~ app.user.lastName)|trim) : '' %}
+{% set panel_user_initials = app.user ? ((app.user.firstName|default('')|slice(0, 1) ~ app.user.lastName|default('')|slice(0, 1))|upper) : 'T' %}
 
 {% block body_attributes %} data-panel-role="{{ panel_role }}"{% endblock %}
 
@@ -21,28 +24,29 @@
     {{ parent() }}
     {% block panel_stylesheets %}{% endblock %}
     <link rel="stylesheet" href="{{ mapped_asset('styles/panels.css') }}">
+    <link rel="stylesheet" href="{{ mapped_asset('styles/panel-ui.css') }}">
 {% endblock %}
 
 {% block body %}
 <div
-    class="pnl-shell"
+    class="pnl-shell pui-shell"
     data-controller="panel-shell mobile-nav"
     data-panel-shell-rail-query-value="(min-width: 768px) and (max-width: 1199.98px)"
     data-mobile-nav-desktop-query-value="(min-width: 768px)"
 >
     {% include 'panel/_sidebar.html.twig' %}
 
-    <div class="pnl-main">
+    <div class="pnl-main pui-main">
         {% include 'panel/_topbar.html.twig' %}
-        <button type="button" class="pnl-backdrop" data-action="panel-shell#closeMenu" tabindex="-1"><span class="sr-only">Menüyü kapat</span></button>
+        <button type="button" class="pnl-backdrop pui-backdrop" data-action="panel-shell#closeMenu" tabindex="-1"><span class="sr-only">Menüyü kapat</span></button>
 
-        <div class="pnl-content">
+        <div class="pnl-content pui-content">
             {% include 'panel/_flashes.html.twig' with { flash_testids: flash_testids|default({}) } only %}
             {% block panel_content %}{% endblock %}
         </div>
 
-        <footer class="pnl-footer">
-            <p>Testlig</p>
+        <footer class="pnl-footer pui-footer">
+            <span>© Testlig</span>
             <nav aria-label="Yasal">
                 {% include 'legal/_links.html.twig' %}
             </nav>

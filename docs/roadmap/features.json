@@ -1568,9 +1568,11 @@
         "2026-12-16 PR #282 merge SHA 76a2887ff321bbe6f03eb48de006290a582e890a. Canlı doğrulama 16.12.2026: 76a2887, Claude doğruladı. Production görsel kabulü ayrıdır; X10 partial kalır.",
         "2026-12-16 kod (Görev 52, feature/x10-admin-ui-cleanup): Yönetim şablonlarında kalan teknik görünen metinler sade Türkçeye alındı; sürüm ve kimlik kodları kapalı Teknik bilgiler alanına taşındı. origin/main admin.css 2734 satırdı. Şablonda veya betikte sınıfı olmayan kurallar silindi; kullanılan sayfa kuralları admin-remainder.css içinde kaldı ve yalnız yönetim kabuğu bu dosyayı admin-ui.css öncesinde yükler. Rota, yetki, CSRF, sorgu ve iş kuralı değişmedi. X10 partial kalır; CI, merge ve production kabulü ayrı kanıt.",
         "2026-12-17 kod (Görev 49 Faz 3): Paket listesinde süper yöneticiye + Yeni paket, detayda Düzenle ve Satışı durdur görünür. Admin paketleri görür, yazamaz. Ekran görüntüsü, CI ve canlı kabul ayrıdır; X10 partial kalır.",
-        "2026-12-17 kod (Görev 49 Faz 4): Platform ayarlarına Depolama sekmesi eklendi. Adres /yonetim/bolum/ayarlar aynıdır. Yalnız aktif doğrulanmış Süper Yönetici görür. Anahtar alanı yoktur. Ekran görüntüsü, CI ve canlı kabul ayrıdır; X10 partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/286"
+        "2026-12-17 kod (Görev 49 Faz 4): Platform ayarlarına Depolama sekmesi eklendi. Adres /yonetim/bolum/ayarlar aynıdır. Yalnız aktif doğrulanmış Süper Yönetici görür. Anahtar alanı yoktur. Ekran görüntüsü, CI ve canlı kabul ayrıdır; X10 partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/286",
+        "2026-12-18 kod (Görev 61 Faz 1, feature/x10-panel-ui-faz1): Kullanıcı panelleri ortak kabuk + 4 ana sayfa. PanelNavBuilder gruplu menü (Bildirimler/Destek her rolde; öğretmen Panelim=/calisma-alani; kurum eğitim dönemleri). panel-ui.css (pui-*) rol renkleri; workspace_shell öğretmen kabuğuna bağlandı; kurum sahibinin Hesabım/bildirim/destek kurum kabuğunda kalır. Öğrenci “Yakında” kartı kalktı. Boş/404 kart bileşenleri. Rota/yetki/CSRF değişmedi. Yerel PanelNavBuilderTest 6/6. X10 partial kalır; CI/ekran/production kabulü ayrı kanıt. PR https://github.com/testligtr-collab/testlig-net/pull/290"
       ],
       "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/290",
         "https://github.com/testligtr-collab/testlig-net/pull/150",
         "https://github.com/testligtr-collab/testlig-net/pull/152",
         "https://github.com/testligtr-collab/testlig-net/pull/153",
