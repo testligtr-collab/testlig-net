@@ -3,19 +3,37 @@
 {% block title %}{{ child.displayName }} — Veli — Testlig{% endblock %}
 
 {% block parent_content %}
-<section class="student-form-card">
-    <h1>{{ child.displayName }}</h1>
-    <p>{{ child.gradeLabel }}</p>
-    {% if child.subjectNames is empty %}
-        <p class="muted">Bu sınıf için yayımlanmış ders yok.</p>
-    {% else %}
-        <h2>Dersler</h2>
-        <ul>
-            {% for name in child.subjectNames %}
-                <li>{{ name }}</li>
-            {% endfor %}
-        </ul>
-    {% endif %}
-    <p><a href="{{ path('app_parent_tests', {cocuk: child.reference}) }}">Test sonuçları</a></p>
-</section>
+<div class="pui-page">
+    <a class="pui-back" href="{{ path('app_parent_children') }}">← Çocuklarıma dön</a>
+
+    <section class="pui-card pui-card--pad pui-detail-summary">
+        {% set name_parts = child.displayName|split(' ') %}
+        {% set initials = (name_parts|first|slice(0, 1) ~ (name_parts|length > 1 ? name_parts|last|slice(0, 1) : ''))|upper %}
+        <span class="pui-avatar pui-avatar--lg" aria-hidden="true">{{ initials }}</span>
+        <div class="pui-detail-summary__text">
+            <h1>{{ child.displayName }}</h1>
+            <p class="pui-muted-copy">{{ child.gradeLabel }}</p>
+            <div class="pui-actions">
+                <a class="pui-btn pui-btn--solid" href="{{ path('app_parent_tests', {cocuk: child.reference}) }}">Test sonuçları</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="pui-card pui-card--pad">
+        <div class="pui-section-head pui-section-head--flush">
+            <h2>Dersler</h2>
+        </div>
+        {% if child.subjectNames is empty %}
+            <p class="pui-muted-copy">Bu sınıf için yayımlanmış ders yok.</p>
+        {% else %}
+            <ul class="pui-catalog-grid">
+                {% for name in child.subjectNames %}
+                    <li class="pui-catalog-card">
+                        <span class="pui-catalog-card__title">{{ name }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+</div>
 {% endblock %}
