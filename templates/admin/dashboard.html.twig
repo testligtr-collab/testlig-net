@@ -23,7 +23,7 @@
     <div class="container-xl aui-page" data-testid="admin-overview-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Genel bakış',
-            title: panel_day_greeting ~ (display_name|default('') ? ', ' ~ display_name : ''),
+            title: 'Panel',
             description: 'Bugün bekleyen işler ve platformun genel durumu.',
             actions: header_actions
         } only %}

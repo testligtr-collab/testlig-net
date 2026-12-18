@@ -61,7 +61,7 @@ body.is-admin-panel:not(.is-workspace) .panel-shell:not(.is-collapsed) .panel-si
     color: #fff;
     display: flex;
     flex-direction: column;
-    padding: 20px 14px 16px;
+    padding: 16px 12px 12px;
     box-sizing: border-box;
     border-right: 0;
     gap: 0;
@@ -70,6 +70,10 @@ body.is-admin-panel:not(.is-workspace) .panel-shell:not(.is-collapsed) .panel-si
     grid-column: auto;
     grid-row: auto;
     align-self: stretch;
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    height: 100vh;
 }
 
 body.is-admin-panel:not(.is-workspace) .tl-brand,
@@ -135,17 +139,20 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-group + .panel-nav-group {
     margin-top: 0;
 }
 
+/* Dense enough that one open accordion fits 1440×768 nav clientHeight (admin-menu-v2). */
 body.is-admin-panel:not(.is-workspace) .tl-link,
 body.is-admin-panel:not(.is-workspace) .panel-nav-link,
-body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat {
+body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat,
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel .panel-nav-link {
     display: flex;
     align-items: center;
-    gap: 12px;
-    min-height: 40px;
+    gap: 10px;
+    min-height: 32px !important;
     height: auto;
-    padding: 0 12px;
+    padding: 0 10px !important;
     border-radius: 10px;
     color: var(--tl-menu-text);
+    font-size: 0.875rem;
     font-weight: 600;
     font-size: 14px;
     text-decoration: none;
@@ -197,10 +204,10 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    min-height: 36px;
+    min-height: 28px !important;
     height: auto;
-    padding: 0 12px;
-    margin-top: 8px;
+    padding: 0 10px;
+    margin-top: 4px;
     background: none;
     border: 0;
     border-radius: 0;
@@ -282,8 +289,8 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-badge {
 
 body.is-admin-panel:not(.is-workspace) .tl-user,
 body.is-admin-panel:not(.is-workspace) .admin-sidebar__user-card {
-    order: 3;
-    margin-top: auto;
+    order: 4;
+    margin-top: 0;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -313,7 +320,8 @@ body.is-admin-panel:not(.is-workspace) .admin-sidebar__user-card .panel-role {
 }
 
 body.is-admin-panel:not(.is-workspace) .admin-sidebar__foot {
-    order: 4;
+    order: 3;
+    margin-top: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -819,3 +827,135 @@ body.is-admin-panel:not(.is-workspace) .aui-w-97 { width: 97%; }
 body.is-admin-panel:not(.is-workspace) .aui-w-98 { width: 98%; }
 body.is-admin-panel:not(.is-workspace) .aui-w-99 { width: 99%; }
 body.is-admin-panel:not(.is-workspace) .aui-w-100 { width: 100%; }
+
+/* Pagination / status chip / news form — Browser contract after Tabler _ui swap. */
+body.is-admin-panel:not(.is-workspace) .aui-pagination__links .page-link.aui-btn,
+body.is-admin-panel:not(.is-workspace) .aui-pagination__links .aui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 12px;
+}
+
+body.is-admin-panel:not(.is-workspace) .badge.aui-chip,
+body.is-admin-panel:not(.is-workspace) .aui-chip.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    padding: 0 10px;
+    white-space: nowrap;
+    line-height: 1;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-news-form,
+body.is-admin-panel:not(.is-workspace) .aui-news-form .aui-split__main,
+body.is-admin-panel:not(.is-workspace) .aui-news-form .aui-field,
+body.is-admin-panel:not(.is-workspace) .aui-news-form .aui-control,
+body.is-admin-panel:not(.is-workspace) .aui-news-form .form-control,
+body.is-admin-panel:not(.is-workspace) .aui-news-form textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem 1.25rem;
+}
+
+body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv .aui-kv__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv dt.datagrid-title {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--tblr-secondary, #6c7a91);
+}
+
+body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv dd.datagrid-content {
+    margin: 0;
+}
+
+/* Topbar: single avatar + name/role, no overflow. */
+body.is-admin-panel:not(.is-workspace) .panel-topbar {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow: visible;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-topbar-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-topbar-avatar {
+    flex: 0 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-topbar-avatar .avatar {
+    flex: 0 0 auto;
+}
+
+/* Question image slots: compact pick control; hide 250×250 empty frame. */
+body.is-admin-panel:not(.is-workspace) .aui-qimg {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__frame {
+    display: none;
+    width: 48px;
+    height: 48px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg[data-image-state="selected"] .aui-qimg__frame,
+body.is-admin-panel:not(.is-workspace) .aui-qimg[data-image-state="kept"] .aui-qimg__frame {
+    display: block;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__frame p {
+    display: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__pick {
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__caption {
+    display: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qe-option .aui-qimg {
+    flex: 0 0 auto;
+    margin-left: auto;
+}

@@ -9,16 +9,16 @@
     <ul class="pagination m-0 ms-auto aui-pagination__links">
         <li class="page-item{{ result.page <= 1 ? ' disabled' : '' }}">
             {% if result.page > 1 %}
-                <a class="page-link" href="{{ path(route, aui_params|merge({ page: result.page - 1, page_size: result.pageSize })) }}">Önceki</a>
+                <a class="page-link aui-btn aui-btn--secondary aui-btn--small" href="{{ path(route, aui_params|merge({ page: result.page - 1, page_size: result.pageSize })) }}">Önceki</a>
             {% else %}
-                <span class="page-link">Önceki</span>
+                <span class="page-link aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Önceki</span>
             {% endif %}
         </li>
         <li class="page-item{{ result.page >= aui_pages ? ' disabled' : '' }}">
             {% if result.page < aui_pages %}
-                <a class="page-link" href="{{ path(route, aui_params|merge({ page: result.page + 1, page_size: result.pageSize })) }}">Sonraki</a>
+                <a class="page-link aui-btn aui-btn--secondary aui-btn--small" href="{{ path(route, aui_params|merge({ page: result.page + 1, page_size: result.pageSize })) }}">Sonraki</a>
             {% else %}
-                <span class="page-link">Sonraki</span>
+                <span class="page-link aui-btn aui-btn--secondary aui-btn--small is-disabled" aria-disabled="true">Sonraki</span>
             {% endif %}
         </li>
     </ul>

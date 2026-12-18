@@ -1,11 +1,12 @@
-{# Ad-değer ızgarası. items: [{label, value, href?, testid?}] #}
-<div class="datagrid aui-kv"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
+{# Ad-değer ızgarası. items: [{label, value, href?, testid?}]
+   dt/dd korunur — ödeme detayı vb. Playwright sözleşmesi. #}
+<dl class="datagrid aui-kv"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
     {% for item in items %}
         <div class="datagrid-item aui-kv__item">
-            <div class="datagrid-title">{{ item.label }}</div>
-            <div class="datagrid-content"{% if item.testid|default('') != '' %} data-testid="{{ item.testid }}"{% endif %}>
+            <dt class="datagrid-title">{{ item.label }}</dt>
+            <dd class="datagrid-content"{% if item.testid|default('') != '' %} data-testid="{{ item.testid }}"{% endif %}>
                 {% if item.href|default('') != '' %}<a href="{{ item.href }}">{{ item.value }}</a>{% else %}{{ item.value }}{% endif %}
-            </div>
+            </dd>
         </div>
     {% endfor %}
-</div>
+</dl>

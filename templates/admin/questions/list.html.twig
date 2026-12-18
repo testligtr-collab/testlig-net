@@ -45,11 +45,6 @@
             actions: header_actions
         } only %}
 
-        {% include 'admin/_ui/notice.html.twig' with {
-            tone: 'info',
-            body: 'Sayaçlar seçili filtreden bağımsızdır ve yalnız sizin görebileceğiniz soruları sayar. Soru yayını, teste eklenme ve öğrenciye sunulma ayrı kurallardır.'
-        } only %}
-
         {# Keep data-question-summary hooks for Playwright while counts live on tabs. #}
         <span class="visually-hidden" data-question-summary="total">{{ counts.total }}</span>
         <span class="visually-hidden" data-question-summary="draft">{{ counts.draft }}</span>
@@ -116,16 +111,6 @@
                                     <td class="aui-qb__identity" id="question-{{ row.id }}">
                                         <a class="text-reset aui-table__title aui-qb__name" href="{{ path('app_admin_question_show', {id: row.id}) }}">{{ row.summary }}</a>
                                         <div class="text-secondary aui-qb__code">{{ row.code }}</div>
-                                        <details class="aui-tech aui-tech--inline">
-                                            <summary>Teknik bilgiler</summary>
-                                            <dl class="aui-kv aui-kv--tight">
-                                                <div class="aui-kv__item"><dt>Teknik kod</dt><dd><code>{{ row.code }}</code></dd></div>
-                                                <div class="aui-kv__item"><dt>Kısa ref</dt><dd><code>{{ row.id|slice(0, 8) }}</code></dd></div>
-                                                <div class="aui-kv__item"><dt>Tür</dt><dd>{{ row.type }}</dd></div>
-                                                <div class="aui-kv__item"><dt>Sürüm</dt><dd>#{{ row.revision }}</dd></div>
-                                                <div class="aui-kv__item"><dt>Kapsam</dt><dd>Platform</dd></div>
-                                            </dl>
-                                        </details>
                                     </td>
                                     <td class="aui-nowrap">{{ row.grade }}</td>
                                     <td class="aui-nowrap aui-qb__relation">{{ row.subject }}</td>
@@ -133,21 +118,23 @@
                                         <span class="badge {{ difficulty_badge[row.difficulty]|default('bg-secondary-lt') }}">{{ row.difficulty }}</span>
                                     </td>
                                     <td class="aui-qb__status aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status } only %}</td>
-                                    <td class="aui-qb__usage">
+                                    <td class="aui-qb__usage aui-nowrap">
                                         {% if not can_view_tests %}
-                                            <p class="aui-usage__empty text-secondary m-0">Kullanım bilgisine erişiminiz yok</p>
+                                            <span class="badge bg-secondary-lt">—</span>
                                         {% elseif row.usages is empty %}
-                                            <p class="aui-usage__empty text-secondary m-0">Henüz kullanılmadı</p>
+                                            <span class="badge bg-secondary-lt">0 test</span>
                                         {% else %}
-                                            <details class="aui-usage">
-                                                <summary role="button">{{ row.usages|first.title }}{% if row.usages|length > 1 %} +{{ row.usages|length - 1 }}{% endif %}</summary>
-                                                {% include 'admin/questions/_usages.html.twig' with { usages: row.usages, can_view_tests: true } only %}
-                                            </details>
+                                            <span class="badge bg-azure-lt">{{ row.usages|length }} test</span>
                                         {% endif %}
                                     </td>
                                     <td class="text-end aui-table__end aui-qb__action">
                                         <div class="btn-list flex-nowrap justify-content-end">
-                                            <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_question_show', {id: row.id}) }}" aria-describedby="question-{{ row.id }}">İncele</a>
+                                            {% if can_author %}
+                                                <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_question_edit', {id: row.id}) }}" aria-describedby="question-{{ row.id }}">Düzenle</a>
+                                            {% else %}
+                                                <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_question_show', {id: row.id}) }}" aria-describedby="question-{{ row.id }}">İncele</a>
+                                            {% endif %}
+                                            <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_question_show', {id: row.id}) }}" aria-label="Soru ayrıntısı">⋯</a>
                                         </div>
                                     </td>
                                 </tr>

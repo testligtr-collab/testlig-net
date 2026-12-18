@@ -29,8 +29,6 @@
             pretitle: 'Soru havuzu / ' ~ (question ? 'Düzenle' : 'Yeni'),
             title: question ? 'Soruyu düzenle' : 'Yeni soru',
             description: 'Kaydedince yeni bir taslak sürüm oluşur; yayımlanmış sürüm yerinde değişmez.',
-            back_href: path('app_admin_questions'),
-            back_label: 'Soru Havuzuna dön',
             actions: [{ kind: 'primary', type: 'submit', label: 'Taslak kaydet', attrs: { form: 'question-editor' } }]
         } only %}
         {# Header submit shares #question-editor via form=; body also keeps a submit for keyboard/AT. #}
