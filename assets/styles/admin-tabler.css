@@ -686,8 +686,11 @@ body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow {
     max-width: 100%;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-filter select.aui-control {
-    width: auto;
+body.is-admin-panel:not(.is-workspace) .aui-filter select.aui-control,
+body.is-admin-panel:not(.is-workspace) .aui-filter .form-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-timeline__at,
@@ -929,9 +932,24 @@ body.is-admin-panel:not(.is-workspace) .aui-blog-preview {
 
 body.is-admin-panel:not(.is-workspace) .aui-blog .aui-split,
 body.is-admin-panel:not(.is-workspace) .aui-blog .table-responsive,
-body.is-admin-panel:not(.is-workspace) .aui-blog .aui-table-scroll {
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-table-scroll,
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-filter,
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-filter__field,
+body.is-admin-panel:not(.is-workspace) .aui-blog .card {
     max-width: 100%;
     min-width: 0;
+}
+
+/* Long <select> option labels must not expand the blog filter past the column. */
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-filter__field {
+    overflow: hidden;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-pages__action-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
 }
 
 /* Tabler nav-tabs stay nowrap by default; long blog status labels must wrap. */
@@ -1029,7 +1047,11 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg__pick {
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-qimg__caption {
-    display: none;
+    display: block;
+    margin: 0;
+    font-size: 12px;
+    color: var(--tblr-secondary, #6c7a91);
+    width: 100%;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-qe-option .aui-qimg {
