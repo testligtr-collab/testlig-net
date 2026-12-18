@@ -3,49 +3,93 @@
 {% block title %}Testler — Testlig{% endblock %}
 
 {% block student_content %}
-<section class="student-catalog">
-    <nav class="student-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_student_dashboard') }}">Panel</a>
-        <span aria-hidden="true">/</span>
-        <span>Testler</span>
-    </nav>
-    <h1>Testler</h1>
-    <p class="muted">{{ gradeLevel.value }}. sınıf için yayımlanmış testler</p>
-    <p><a href="{{ path('app_student_test_history') }}">Test geçmişim</a></p>
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Testler',
+        description: gradeLevel.value ~ '. sınıf için yayımlanmış testler',
+        secondary_href: path('app_student_test_history'),
+        secondary_label: 'Test geçmişim',
+    } only %}
 
     {% if tests is empty %}
-        <div class="empty-state" role="status">
-            <p>Sınıfın için henüz yayımlanmış test bulunmuyor.</p>
-        </div>
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Henüz test yok',
+            description: 'Sınıfın için yayımlanmış test bulunmuyor.',
+            icon: 'tests',
+        } only %}
     {% else %}
-        <ul class="student-catalog-grid">
-            {% for test in tests %}
-                {% if test.state == 'done' %}
-                    {% set testHref = path('app_student_test_result', {code: test.code}) %}
-                    {% set testCta = 'Sonucu gör' %}
-                {% elseif test.state == 'resume' %}
-                    {% set testHref = path('app_student_test_solve', {code: test.code}) %}
-                    {% set testCta = 'Devam et' %}
-                {% elseif test.state == 'soon' or test.state == 'expired' %}
-                    {% set testHref = path('app_student_test_show', {code: test.code}) %}
-                    {% set testCta = test.status_label|default('Kapalı') %}
-                {% else %}
-                    {% set testHref = path('app_student_test_show', {code: test.code}) %}
-                    {% set testCta = 'Teste başla' %}
-                {% endif %}
-                <li>
-                    <a class="student-catalog-card" href="{{ testHref }}">
-                        <span class="student-catalog-card__title">{{ test.title }}</span>
-                        <span class="student-catalog-card__meta muted">{{ test.subject }}{% if test.institution|default(null) %} · {{ test.institution }}{% if test.classroom|default(null) %} · {{ test.classroom }}{% endif %}{% endif %}</span>
-                        <span class="student-catalog-card__meta">{{ test.question_count }} soru · {{ test.duration_label }}</span>
-                        {% if test.status_label|default(null) %}
-                            <span class="student-test-state">{{ test.status_label }}</span>
-                        {% endif %}
-                        <span class="student-test-state">{{ testCta }}</span>
-                    </a>
-                </li>
-            {% endfor %}
-        </ul>
+        <section class="pui-card">
+            <div class="pui-table-wrap pui-table-wrap--desktop">
+                <table class="pui-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Test</th>
+                            <th scope="col">Ders</th>
+                            <th scope="col">Süre</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col" class="pui-table__right"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for test in tests %}
+                            {% if test.state == 'done' %}
+                                {% set testHref = path('app_student_test_result', {code: test.code}) %}
+                                {% set testCta = 'Sonucu gör' %}
+                            {% elseif test.state == 'resume' %}
+                                {% set testHref = path('app_student_test_solve', {code: test.code}) %}
+                                {% set testCta = 'Devam et' %}
+                            {% elseif test.state == 'soon' or test.state == 'expired' %}
+                                {% set testHref = path('app_student_test_show', {code: test.code}) %}
+                                {% set testCta = test.status_label|default('Kapalı') %}
+                            {% else %}
+                                {% set testHref = path('app_student_test_show', {code: test.code}) %}
+                                {% set testCta = 'Teste başla' %}
+                            {% endif %}
+                            <tr>
+                                <th scope="row"><a class="pui-table__link" href="{{ testHref }}">{{ test.title }}</a></th>
+                                <td>{{ test.subject }}{% if test.institution|default(null) %} · {{ test.institution }}{% endif %}</td>
+                                <td>{{ test.question_count }} soru · {{ test.duration_label }}</td>
+                                <td>
+                                    {% if test.status_label|default(null) %}
+                                        <span class="pui-pill pui-pill--soft">{{ test.status_label }}</span>
+                                    {% else %}
+                                        <span class="pui-pill pui-pill--soft">{{ testCta }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="pui-table__right">
+                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ testHref }}">Aç</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <ul class="pui-list-cards pui-list-cards--mobile">
+                {% for test in tests %}
+                    {% if test.state == 'done' %}
+                        {% set testHref = path('app_student_test_result', {code: test.code}) %}
+                        {% set testCta = 'Sonucu gör' %}
+                    {% elseif test.state == 'resume' %}
+                        {% set testHref = path('app_student_test_solve', {code: test.code}) %}
+                        {% set testCta = 'Devam et' %}
+                    {% elseif test.state == 'soon' or test.state == 'expired' %}
+                        {% set testHref = path('app_student_test_show', {code: test.code}) %}
+                        {% set testCta = test.status_label|default('Kapalı') %}
+                    {% else %}
+                        {% set testHref = path('app_student_test_show', {code: test.code}) %}
+                        {% set testCta = 'Teste başla' %}
+                    {% endif %}
+                    <li class="pui-list-card">
+                        <a class="pui-list-card__title" href="{{ testHref }}">{{ test.title }}</a>
+                        <p class="pui-list-card__meta">{{ test.subject }} · {{ test.question_count }} soru · {{ test.duration_label }}</p>
+                        <div class="pui-list-card__side">
+                            <span class="pui-pill pui-pill--soft">{{ test.status_label|default(testCta) }}</span>
+                            <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ testHref }}">Aç</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
     {% endif %}
-</section>
+</div>
 {% endblock %}

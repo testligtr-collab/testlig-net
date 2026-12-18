@@ -3,42 +3,42 @@
 {% block title %}{{ test.title }} — Testlig{% endblock %}
 
 {% block student_content %}
-<section class="student-catalog student-form-card">
-    <nav class="student-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_student_dashboard') }}">Panel</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_student_tests') }}">Testler</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ test.title }}</span>
-    </nav>
-    <h1>{{ test.title }}</h1>
-    {% if test.instructions %}
-        <p class="student-test-instructions">{{ test.instructions }}</p>
-    {% endif %}
-    <ul class="student-test-facts">
-        {% if test.subject|default('') %}
-            <li>{{ test.subject }}</li>
-        {% endif %}
-        <li>{{ test.question_count }} soru</li>
-        <li>{{ test.duration_label }}</li>
-        <li>Toplam {{ test.total_points }} puan</li>
-        {% if test.institution|default(null) %}
-            <li>{{ test.institution }}{% if test.classroom|default(null) %} · {{ test.classroom }}{% endif %}</li>
-            <li>{{ test.window|default('') }}</li>
-            <li>{{ test.status_label|default('') }}</li>
-            <li>1 deneme</li>
-        {% endif %}
-    </ul>
+<div class="pui-page">
+    <a class="pui-back" href="{{ path('app_student_tests') }}">← Testlere dön</a>
 
-    {% if test.state == 'done' %}
-        <a class="btn btn--cta" href="{{ path('app_student_test_result', {code: test.code}) }}">Sonucu gör</a>
-    {% elseif test.state == 'resume' %}
-        <a class="btn btn--cta" href="{{ path('app_student_test_solve', {code: test.code}) }}">Devam et</a>
-    {% elseif test.can_start|default(true) %}
-        <form id="student-test-start" method="post" action="{{ path('app_student_test_start', {code: test.code}) }}">
-            <input type="hidden" name="_token" value="{{ csrf_token('student_test') }}">
-            <button class="btn btn--cta" type="submit">Teste başla</button>
-        </form>
-    {% endif %}
-</section>
+    <section class="pui-card pui-card--pad pui-detail-summary">
+        <div class="pui-detail-summary__text">
+            <h1>{{ test.title }}</h1>
+            {% if test.instructions %}
+                <p class="pui-muted-copy">{{ test.instructions }}</p>
+            {% endif %}
+            <div class="pui-actions pui-actions--tight">
+                {% if test.subject|default('') %}
+                    <span class="pui-pill pui-pill--soft">{{ test.subject }}</span>
+                {% endif %}
+                <span class="pui-pill pui-pill--soft">{{ test.question_count }} soru</span>
+                <span class="pui-pill pui-pill--soft">{{ test.duration_label }}</span>
+                <span class="pui-pill pui-pill--soft">Toplam {{ test.total_points }} puan</span>
+                {% if test.status_label|default('') %}
+                    <span class="pui-pill pui-pill--soft">{{ test.status_label }}</span>
+                {% endif %}
+            </div>
+            {% if test.institution|default(null) %}
+                <p class="pui-muted-copy">{{ test.institution }}{% if test.classroom|default(null) %} · {{ test.classroom }}{% endif %}{% if test.window|default('') %} · {{ test.window }}{% endif %} · 1 deneme</p>
+            {% endif %}
+            <div class="pui-actions">
+                {% if test.state == 'done' %}
+                    <a class="pui-btn pui-btn--solid" href="{{ path('app_student_test_result', {code: test.code}) }}">Sonucu gör</a>
+                {% elseif test.state == 'resume' %}
+                    <a class="pui-btn pui-btn--solid" href="{{ path('app_student_test_solve', {code: test.code}) }}">Devam et</a>
+                {% elseif test.can_start|default(true) %}
+                    <form id="student-test-start" method="post" action="{{ path('app_student_test_start', {code: test.code}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('student_test') }}">
+                        <button class="pui-btn pui-btn--solid" type="submit">Teste başla</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+</div>
 {% endblock %}

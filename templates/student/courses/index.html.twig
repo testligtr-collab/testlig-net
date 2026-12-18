@@ -3,33 +3,32 @@
 {% block title %}Dersler — Testlig{% endblock %}
 
 {% block student_content %}
-<section class="student-catalog">
-    <nav class="student-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_student_dashboard') }}">Panel</a>
-        <span aria-hidden="true">/</span>
-        <span>Dersler</span>
-    </nav>
-    <h1>Dersler</h1>
-    <p class="muted">{{ gradeLevel.value }}. sınıf için yayımlanmış dersler</p>
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Dersler',
+        description: gradeLevel.value ~ '. sınıf için yayımlanmış dersler',
+    } only %}
 
     {% if subjects is empty %}
-        <div class="empty-state" role="status">
-            <p>Sınıfın için henüz yayımlanmış ders bulunmuyor.</p>
-        </div>
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Henüz ders yok',
+            description: 'Sınıfın için yayımlanmış ders bulunmuyor.',
+            icon: 'catalog',
+        } only %}
     {% else %}
-        <ul class="student-catalog-grid">
+        <ul class="pui-catalog-grid">
             {% for subject in subjects %}
                 <li>
-                    <a class="student-catalog-card" href="{{ path('app_student_course_subject', {subjectSlug: subject.slug}) }}">
-                        <span class="student-catalog-card__title">{{ subject.name }}</span>
+                    <a class="pui-catalog-card" href="{{ path('app_student_course_subject', {subjectSlug: subject.slug}) }}">
+                        <span class="pui-catalog-card__title">{{ subject.name }}</span>
                         {% if subject.description %}
-                            <span class="student-catalog-card__meta muted">{{ subject.description|length > 120 ? subject.description|slice(0, 120) ~ '…' : subject.description }}</span>
+                            <span class="pui-catalog-card__meta">{{ subject.description|length > 120 ? subject.description|slice(0, 120) ~ '…' : subject.description }}</span>
                         {% endif %}
-                        <span class="student-catalog-card__action">Derse git</span>
+                        <span class="pui-catalog-card__action">Derse git</span>
                     </a>
                 </li>
             {% endfor %}
         </ul>
     {% endif %}
-</section>
+</div>
 {% endblock %}

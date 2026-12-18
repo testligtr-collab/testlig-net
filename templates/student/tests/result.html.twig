@@ -3,64 +3,65 @@
 {% block title %}Sonuç — Testlig{% endblock %}
 
 {% block student_content %}
-<section class="student-catalog">
-    <nav class="student-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_student_tests') }}">Testler</a>
-        <span aria-hidden="true">/</span>
-        <span>Sonuç</span>
-    </nav>
+<div class="pui-page">
+    <a class="pui-back" href="{{ path('app_student_tests') }}">← Testlere dön</a>
+
     {% if result is null %}
-        <h1>Sonuç</h1>
-        <p role="status">Sonuç gösterilemiyor.</p>
+        {% include 'panel/_pui_page_head.html.twig' with {
+            title: 'Sonuç',
+            description: 'Sonuç gösterilemiyor.',
+        } only %}
     {% else %}
-        <h1>{{ result.title }}</h1>
-        {% if result.subject %}
-            <p>{{ result.subject }}</p>
-        {% endif %}
-        <p class="student-score">{{ result.earned }} / {{ result.total }}</p>
-        <p class="student-score__note">Yüzde: {{ result.percentage }}</p>
-        <ul class="student-metrics">
-            <li>
-                <span>Doğru</span>
-                <strong>{{ result.correct }}</strong>
-            </li>
-            <li>
-                <span>Yanlış</span>
-                <strong>{{ result.incorrect }}</strong>
-            </li>
-            <li>
-                <span>Boş</span>
-                <strong>{{ result.unanswered }}</strong>
-            </li>
-        </ul>
-        <ol class="student-test-review">
-            {% for question in result.questions %}
-                <li class="student-review-item">
-                    <h2>Soru {{ question.position }}</h2>
-                    {% if question.stem_blocks|default([]) is not empty %}
-                        {% include 'components/question_blocks.html.twig' with { blocks: question.stem_blocks } only %}
-                    {% else %}
-                        {% for line in question.stem %}
-                            <p>{{ line }}</p>
-                        {% endfor %}
-                    {% endif %}
-                    <p>Cevabın: {% if question.student_answer %}{{ question.student_answer }}{% else %}Boş{% endif %}</p>
-                    <p>Doğru cevap: {{ question.correct_answer }}</p>
-                    <p>{{ question.label }}</p>
-                    {% if question.explanation %}
-                        <div class="student-test-explanation">
-                            {% if question.explanation_blocks|default([]) is not empty %}
-                                {% include 'components/question_blocks.html.twig' with { blocks: question.explanation_blocks } only %}
-                            {% else %}
-                                {% for line in question.explanation %}
-                                    <p>{{ line }}</p>
-                                {% endfor %}
-                            {% endif %}
-                        </div>
-                    {% endif %}
-                </li>
-            {% endfor %}
-        </ol>
+        <section class="pui-card pui-card--pad pui-detail-summary">
+            <div class="pui-detail-summary__text">
+                <h1>{{ result.title }}</h1>
+                {% if result.subject %}
+                    <p class="pui-muted-copy">{{ result.subject }}</p>
+                {% endif %}
+                <p class="pui-metric-value">{{ result.earned }} / {{ result.total }}</p>
+                <p class="pui-muted-copy">Başarı: {{ result.percentage }}</p>
+                <h2 class="sr-only">Özet</h2>
+                <div class="pui-actions pui-actions--tight" aria-label="Sonuç özeti">
+                    <span class="pui-pill pui-pill--ok">Doğru {{ result.correct }}</span>
+                    <span class="pui-pill pui-pill--soft">Yanlış {{ result.incorrect }}</span>
+                    <span class="pui-pill pui-pill--soft">Boş {{ result.unanswered }}</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="pui-section-head pui-section-head--flush">
+                <h2>Soru inceleme</h2>
+            </div>
+            <div class="pui-stack">
+                {% for question in result.questions %}
+                    <article class="pui-card pui-card--pad student-review-item">
+                        <h3 class="pui-title-sm">Soru {{ question.position }}</h3>
+                        {% if question.stem_blocks|default([]) is not empty %}
+                            {% include 'components/question_blocks.html.twig' with { blocks: question.stem_blocks } only %}
+                        {% else %}
+                            {% for line in question.stem %}
+                                <p>{{ line }}</p>
+                            {% endfor %}
+                        {% endif %}
+                        <p class="pui-copy">Cevabın: {% if question.student_answer %}{{ question.student_answer }}{% else %}Boş{% endif %}</p>
+                        <p class="pui-copy">Doğru cevap: {{ question.correct_answer }}</p>
+                        <p class="pui-pill pui-pill--soft">{{ question.label }}</p>
+                        {% if question.explanation %}
+                            <div class="student-test-explanation">
+                                {% if question.explanation_blocks|default([]) is not empty %}
+                                    {% include 'components/question_blocks.html.twig' with { blocks: question.explanation_blocks } only %}
+                                {% else %}
+                                    {% for line in question.explanation %}
+                                        <p>{{ line }}</p>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
     {% endif %}
-</section>
+</div>
 {% endblock %}

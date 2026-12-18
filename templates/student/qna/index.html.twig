@@ -3,51 +3,66 @@
 {% block title %}Soru-Cevap — Testlig{% endblock %}
 
 {% block student_content %}
-<section class="shw-page sqna-page">
-    <header class="shw-head sqna-head">
-        <div class="sqna-head__text">
-            <h1>Soru-Cevap</h1>
-            <p class="shw-sub">Erişebildiğin konularla ilgili metin sorularını ve uzman yanıtlarını burada takip edebilirsin.</p>
-        </div>
-        {% if has_eligible_topics %}
-            <div class="sqna-head__actions">
-                <a class="btn shw-btn shw-btn--primary" href="{{ path('app_student_qna_new') }}">Yeni soru sor</a>
-            </div>
-        {% endif %}
-    </header>
+<div class="pui-page sqna-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Soru-Cevap',
+        description: 'Erişebildiğin konularla ilgili metin sorularını ve uzman yanıtlarını burada takip edebilirsin.',
+        primary_href: has_eligible_topics ? path('app_student_qna_new') : '',
+        primary_label: 'Yeni soru sor',
+    } only %}
 
     {% if rows is empty %}
-        <div class="shw-card shw-empty" role="status">
-            <p>Henüz gönderdiğin bir soru yok.</p>
-            {% if has_eligible_topics %}
-                <p class="sqna-empty-cta">
-                    <a class="btn shw-btn shw-btn--primary" href="{{ path('app_student_qna_new') }}">İlk sorunu sor</a>
-                </p>
-            {% else %}
-                <p class="shw-hint">
-                    <a class="shw-link" href="{{ path('app_student_courses') }}">Derslere git →</a>
-                </p>
-            {% endif %}
-        </div>
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Henüz gönderdiğin bir soru yok',
+            description: has_eligible_topics ? 'Takıldığın bir konuyu sor; uzman yanıtı burada görünür.' : 'Önce bir ders konusu aç; sonra soru sorabilirsin.',
+            action_href: has_eligible_topics ? path('app_student_qna_new') : path('app_student_courses'),
+            action_label: has_eligible_topics ? 'İlk sorunu sor' : 'Derslere git',
+            icon: 'questions',
+        } only %}
     {% else %}
-        <ul class="shw-list">
-            {% for row in rows %}
-                <li class="shw-card shw-item">
-                    <div class="shw-item__main">
-                        <h2 class="shw-item__title shw-wrap">{{ row.contextLabel }}</h2>
-                        <p class="shw-wrap sqna-excerpt">{{ row.excerpt }}</p>
-                        <p class="shw-item__meta">
-                            <span class="shw-due">Gönderim: {{ row.createdAtLocal }}</span>
-                        </p>
-                    </div>
-                    <div class="shw-item__side">
-                        <span class="shw-pill sqna-pill--{{ row.statusKey }}">{{ row.statusLabel }}</span>
-                        <a class="shw-link" href="{{ path('app_student_qna_show', {id: row.id}) }}">{{ row.actionLabel }} →</a>
-                    </div>
-                </li>
-            {% endfor %}
-        </ul>
+        <section class="pui-card">
+            <div class="pui-table-wrap pui-table-wrap--desktop">
+                <table class="pui-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Konu</th>
+                            <th scope="col">Özet</th>
+                            <th scope="col">Gönderim</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col" class="pui-table__right"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                <th scope="row">
+                                    <a class="pui-table__link" href="{{ path('app_student_qna_show', {id: row.id}) }}">{{ row.contextLabel }}</a>
+                                </th>
+                                <td>{{ row.excerpt }}</td>
+                                <td>{{ row.createdAtLocal }}</td>
+                                <td><span class="pui-pill pui-pill--soft">{{ row.statusLabel }}</span></td>
+                                <td class="pui-table__right">
+                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_student_qna_show', {id: row.id}) }}">Aç</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <ul class="pui-list-cards pui-list-cards--mobile">
+                {% for row in rows %}
+                    <li class="pui-list-card">
+                        <a class="pui-list-card__title" href="{{ path('app_student_qna_show', {id: row.id}) }}">{{ row.contextLabel }}</a>
+                        <p class="pui-list-card__meta">{{ row.excerpt }}</p>
+                        <p class="pui-list-card__meta">Gönderim: {{ row.createdAtLocal }}</p>
+                        <div class="pui-list-card__side">
+                            <span class="pui-pill pui-pill--soft">{{ row.statusLabel }}</span>
+                            <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_student_qna_show', {id: row.id}) }}">Aç</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
     {% endif %}
-
-    </section>
+</div>
 {% endblock %}

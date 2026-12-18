@@ -3,44 +3,41 @@
 {% block title %}{{ unit.name }} — {{ subject.name }} — Testlig{% endblock %}
 
 {% block student_content %}
-<section class="student-catalog">
-    <nav class="student-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_student_dashboard') }}">Panel</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_student_courses') }}">Dersler</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_student_course_subject', {subjectSlug: subject.slug}) }}">{{ subject.name }}</a>
-        <span aria-hidden="true">/</span>
-        <span>{{ unit.name }}</span>
-    </nav>
-    <h1>{{ unit.name }}</h1>
-    {% if unit.description %}
-        <p class="muted">{{ unit.description }}</p>
-    {% endif %}
+<div class="pui-page">
+    <a class="pui-back" href="{{ path('app_student_course_subject', {subjectSlug: subject.slug}) }}">← {{ subject.name }}</a>
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: unit.name,
+        description: unit.description|default(''),
+    } only %}
 
-    <h2 class="student-section-title">Konular</h2>
-    {% if topics is empty %}
-        <div class="empty-state" role="status">
-            <p>Bu ünitede henüz yayımlanmış konu yok.</p>
+    <section>
+        <div class="pui-section-head pui-section-head--flush">
+            <h2>Konular</h2>
         </div>
-    {% else %}
-        <ul class="student-topic-list">
-            {% for topic in topics %}
-                <li>
-                    <a class="student-topic-item student-topic-item--link" href="{{ path('app_student_course_topic', {subjectSlug: subject.slug, unitSlug: unit.slug, topicSlug: topic.slug}) }}">
-                        <div>
-                            <p class="student-topic-item__name">{{ topic.name }}</p>
+        {% if topics is empty %}
+            {% include 'panel/_empty_state.html.twig' with {
+                title: 'Henüz konu yok',
+                description: 'Bu ünitede yayımlanmış konu bulunmuyor.',
+                icon: 'catalog',
+            } only %}
+        {% else %}
+            <ul class="pui-catalog-grid">
+                {% for topic in topics %}
+                    <li>
+                        <a class="pui-catalog-card" href="{{ path('app_student_course_topic', {subjectSlug: subject.slug, unitSlug: unit.slug, topicSlug: topic.slug}) }}">
+                            <span class="pui-catalog-card__title">{{ topic.name }}</span>
                             {% if topic.summary %}
-                                <p class="muted">{{ topic.summary|length > 200 ? topic.summary|slice(0, 200) ~ '…' : topic.summary }}</p>
+                                <span class="pui-catalog-card__meta">{{ topic.summary|length > 160 ? topic.summary|slice(0, 160) ~ '…' : topic.summary }}</span>
                             {% endif %}
-                        </div>
-                        {% if topic.estimatedMinutes %}
-                            <span class="student-badge">{{ topic.estimatedMinutes }} dk</span>
-                        {% endif %}
-                    </a>
-                </li>
-            {% endfor %}
-        </ul>
-    {% endif %}
-</section>
+                            {% if topic.estimatedMinutes %}
+                                <span class="pui-pill pui-pill--soft">{{ topic.estimatedMinutes }} dk</span>
+                            {% endif %}
+                            <span class="pui-catalog-card__action">Konuya git</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+</div>
 {% endblock %}

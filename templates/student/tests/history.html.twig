@@ -3,40 +3,93 @@
 {% block title %}Test geçmişim — Testlig{% endblock %}
 
 {% block student_content %}
-<section class="student-catalog">
-    <nav class="student-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_student_dashboard') }}">Panel</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_student_tests') }}">Testler</a>
-        <span aria-hidden="true">/</span>
-        <span>Test geçmişim</span>
-    </nav>
-    <h1>Test geçmişim</h1>
+<div class="pui-page">
+    <a class="pui-back" href="{{ path('app_student_tests') }}">← Testlere dön</a>
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Test geçmişim',
+        description: 'Tamamladığın ve yarım bıraktığın testler.',
+    } only %}
 
     {% if tests is empty %}
-        <div class="empty-state" role="status">
-            <p>Henüz tamamladığın veya yarım bıraktığın bir test yok.</p>
-        </div>
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Henüz test geçmişin yok',
+            description: 'Tamamladığın veya yarım bıraktığın bir test burada görünür.',
+            action_href: path('app_student_tests'),
+            action_label: 'Testlere git',
+            icon: 'clock',
+        } only %}
     {% else %}
-        <ul class="student-catalog-grid">
-            {% for test in tests %}
-                <li class="student-catalog-card">
-                    <span class="student-catalog-card__title">{{ test.title }}</span>
-                    <span class="student-catalog-card__meta muted">{{ test.subject }}{% if test.institutionName %} · {{ test.institutionName }}{% endif %}</span>
-                    <span class="student-test-state">{{ test.stateLabel }}</span>
-                    {% if test.completedAt %}
-                        <span class="student-catalog-card__meta">{{ test.completedAt }}</span>
-                    {% endif %}
-                    {% if test.state == 'done' and test.correct is not null %}
-                        <span class="student-catalog-card__meta">Doğru {{ test.correct }} · Yanlış {{ test.incorrect }} · Boş {{ test.unanswered }}</span>
-                        <span class="student-catalog-card__meta">{{ test.earned }} / {{ test.total }} · {{ test.percentage }}</span>
-                        <a href="{{ path('app_student_test_result', {code: test.code}) }}">Sonucu görüntüle</a>
+        <section class="pui-card">
+            <div class="pui-table-wrap pui-table-wrap--desktop">
+                <table class="pui-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Test</th>
+                            <th scope="col">Ders</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Sonuç</th>
+                            <th scope="col" class="pui-table__right"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for test in tests %}
+                            {% if test.state == 'done' %}
+                                {% set testHref = path('app_student_test_result', {code: test.code}) %}
+                            {% elseif test.state == 'resume' %}
+                                {% set testHref = path('app_student_test_solve', {code: test.code}) %}
+                            {% else %}
+                                {% set testHref = path('app_student_test_show', {code: test.code}) %}
+                            {% endif %}
+                            <tr>
+                                <th scope="row">
+                                    <a class="pui-table__link" href="{{ testHref }}">{{ test.title }}</a>
+                                    {% if test.completedAt %}
+                                        <p class="pui-list-card__meta">{{ test.completedAt }}</p>
+                                    {% endif %}
+                                </th>
+                                <td>{{ test.subject }}{% if test.institutionName %} · {{ test.institutionName }}{% endif %}</td>
+                                <td><span class="pui-pill pui-pill--soft">{{ test.stateLabel }}</span></td>
+                                <td>
+                                    {% if test.state == 'done' and test.correct is not null %}
+                                        Doğru {{ test.correct }} · {{ test.percentage }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td class="pui-table__right">
+                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ testHref }}">Aç</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <ul class="pui-list-cards pui-list-cards--mobile">
+                {% for test in tests %}
+                    {% if test.state == 'done' %}
+                        {% set testHref = path('app_student_test_result', {code: test.code}) %}
                     {% elseif test.state == 'resume' %}
-                        <a href="{{ path('app_student_test_solve', {code: test.code}) }}">Çözüme dön</a>
+                        {% set testHref = path('app_student_test_solve', {code: test.code}) %}
+                    {% else %}
+                        {% set testHref = path('app_student_test_show', {code: test.code}) %}
                     {% endif %}
-                </li>
-            {% endfor %}
-        </ul>
+                    <li class="pui-list-card">
+                        <a class="pui-list-card__title" href="{{ testHref }}">{{ test.title }}</a>
+                        <p class="pui-list-card__meta">{{ test.subject }}{% if test.institutionName %} · {{ test.institutionName }}{% endif %}</p>
+                        {% if test.completedAt %}
+                            <p class="pui-list-card__meta">{{ test.completedAt }}</p>
+                        {% endif %}
+                        {% if test.state == 'done' and test.correct is not null %}
+                            <p class="pui-list-card__meta">Doğru {{ test.correct }} · {{ test.earned }} / {{ test.total }} · {{ test.percentage }}</p>
+                        {% endif %}
+                        <div class="pui-list-card__side">
+                            <span class="pui-pill pui-pill--soft">{{ test.stateLabel }}</span>
+                            <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ testHref }}">Aç</a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
     {% endif %}
-</section>
+</div>
 {% endblock %}
