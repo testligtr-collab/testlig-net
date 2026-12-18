@@ -17,7 +17,7 @@ final class UniqueClientIp
     public static function next(): string
     {
         ++self::$counter;
-        $pid = \getmypid() ?: 1;
+        $pid = getmypid() ?: 1;
         // 198.18.0.0/15 → 131072 host addresses.
         $host = (($pid * 4099) + self::$counter) % 0x20000;
         $second = 18 + intdiv($host, 0x10000);
