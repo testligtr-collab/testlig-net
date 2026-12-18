@@ -8,7 +8,7 @@
 {% set aui_actions = actions|default([]) %}
 {% set aui_creates = aui_actions|filter(a => (a.kind|default('')) == 'create') %}
 {% set aui_others = aui_actions|filter(a => (a.kind|default('')) != 'create') %}
-<div class="page-header d-print-none aui-page-header" style="margin-bottom:20px">
+<div class="page-header d-print-none aui-page-header">
     {% if back_href|default('') != '' %}
         <a class="aui-back link-secondary d-inline-block mb-2{% if back_class|default('') != '' %} {{ back_class }}{% endif %}" href="{{ back_href }}">{{ back_label }}</a>
     {% endif %}
@@ -19,7 +19,7 @@
             {% endif %}
             <div class="aui-page-header__title d-flex flex-wrap align-items-center gap-2">
                 {% set title_tag = title_tag|default('h1') %}
-                <{{ title_tag }} class="page-title aui-page-title"{% if heading_testid|default('') != '' %} data-testid="{{ heading_testid }}"{% endif %} style="font-size:26px">{{ title }}</{{ title_tag }}>
+                <{{ title_tag }} class="page-title aui-page-title"{% if heading_testid|default('') != '' %} data-testid="{{ heading_testid }}"{% endif %}>{{ title }}</{{ title_tag }}>
                 {% if status|default(null) is not null %}
                     {% include 'admin/_ui/status_chip.html.twig' with status only %}
                 {% endif %}

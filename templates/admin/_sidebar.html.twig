@@ -4,8 +4,7 @@
             {% include 'components/brand.html.twig' with { href: path('app_workspace_dashboard') } only %}
             <p class="admin-sidebar__context">Çalışma alanı</p>
         {% else %}
-            <span class="avatar avatar-sm" style="background:#C2410C;color:#fff;font-weight:700" aria-hidden="true">T</span>
-            <b>Testlig</b>
+            {% include 'components/brand.html.twig' with { href: path('app_admin_dashboard'), subtitle: 'Yönetim paneli' } only %}
         {% endif %}
     </div>
     <nav class="panel-sidebar__nav" aria-label="Yönetim bölümleri">
@@ -106,8 +105,8 @@
         </div>
     {% else %}
         <div class="admin-sidebar__user-card tl-user">
-            <span class="avatar avatar-sm" style="background:#3B5BDB;color:#fff" aria-hidden="true">{{ avatar_initials }}</span>
-            <div style="display:flex;flex-direction:column;min-width:0">
+            <span class="avatar avatar-sm tl-avatar-primary" aria-hidden="true">{{ avatar_initials }}</span>
+            <div class="tl-user-copy">
                 <span class="admin-sidebar__name">{{ display_name }}</span>
                 <span class="panel-role">{{ panel_role_label }}</span>
             </div>

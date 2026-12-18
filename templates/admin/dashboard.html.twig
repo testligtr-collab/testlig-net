@@ -55,10 +55,10 @@
                     {% else %}
                         <div class="list-group list-group-flush">
                             {% for todo in pending %}
-                                <a href="{{ todo.href }}" class="list-group-item list-group-item-action d-flex align-items-center" style="min-height:52px">
+                                <a href="{{ todo.href }}" class="list-group-item list-group-item-action d-flex align-items-center tl-pending-link">
                                     <span class="flex-fill">
                                         <strong>{{ todo.title }}</strong>
-                                        <span class="d-block text-secondary" style="font-size:13px">{{ todo.subtitle }}</span>
+                                        <span class="d-block text-secondary tl-fs-13">{{ todo.subtitle }}</span>
                                     </span>
                                     <span class="badge bg-{{ todo.soft == 'amber' ? 'orange' : (todo.soft == 'violet' ? 'purple' : (todo.soft == 'teal' ? 'azure' : 'yellow')) }}-lt">İncele</span>
                                 </a>
@@ -72,10 +72,10 @@
                     <div class="card-header">
                         <h3 class="card-title" id="integrations-heading">Entegrasyonlar ve API</h3>
                     </div>
-                    <div class="card-body" style="padding-top:6px;padding-bottom:6px">
-                        <p class="text-secondary mb-2" style="font-size:13px">Üç ayrı iş hattı; her biri kendi yol haritası kaydıyla ilerler.</p>
+                    <div class="card-body tl-integrations-body">
+                        <p class="text-secondary mb-2 tl-fs-13">Üç ayrı iş hattı; her biri kendi yol haritası kaydıyla ilerler.</p>
                         {% for row in overview.integrations|default([]) %}
-                            <div class="d-flex align-items-center py-2"{% if not loop.last %} style="border-bottom:1px solid #EEF0F5"{% endif %}>
+                            <div class="d-flex align-items-center py-2 tl-integrations-row">
                                 <span class="flex-fill">{{ row.label }}</span>
                                 {% include 'admin/_ui/status_chip.html.twig' with { label: row.state, variant: row.tone == 'partial' ? 'warning' : 'neutral' } only %}
                             </div>
@@ -96,9 +96,10 @@
                             {% for row in [{ label: 'Yayında', value: published, bar: 'bg-primary', pct: content_total > 0 ? ((published * 100) / content_total)|round(0, 'floor') : 0 }, { label: 'İncelemede', value: review, bar: 'bg-yellow', pct: content_total > 0 ? ((review * 100) / content_total)|round(0, 'floor') : 0 }, { label: 'Taslak', value: draft, bar: 'bg-secondary', pct: content_total > 0 ? ((draft * 100) / content_total)|round(0, 'floor') : 0 }] %}
                                 <div class="col-md-4">
                                     <div class="text-secondary">{{ row.label }}</div>
-                                    <div style="font-size:24px;font-weight:700">{{ row.value }}</div>
+                                    <div class="tl-content-metric">{{ row.value }}</div>
                                     <div class="progress progress-sm mt-2">
-                                        <div class="progress-bar {{ row.bar }}" style="width:{{ row.pct }}%"></div>
+                                        {% set pct = row.pct < 0 ? 0 : (row.pct > 100 ? 100 : row.pct) %}
+                                        <div class="progress-bar {{ row.bar }} aui-w-{{ pct }}" role="progressbar" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
                             {% endfor %}
@@ -141,7 +142,7 @@
             {% endif %}
         </div>
 
-        <p class="text-secondary" style="font-size:12px">
+        <p class="text-secondary tl-roadmap-note">
             Planlı bölümler <a href="{{ path('app_admin_roadmap') }}">Yol haritası</a> sayfasında.
         </p>
     </div>

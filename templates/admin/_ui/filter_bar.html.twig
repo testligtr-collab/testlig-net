@@ -9,10 +9,10 @@
     {% endfor %}
     <div class="d-flex flex-wrap gap-2 align-items-end">
         {% for field in fields %}
-            <div class="aui-field aui-filter__field{{ field.kind in ['search', 'text'] ? ' aui-filter__field--grow' : '' }}"{% if field.kind in ['search', 'text'] %} style="flex:1;min-width:240px"{% endif %}>
+            <div class="aui-field aui-filter__field{{ field.kind in ['search', 'text'] ? ' aui-filter__field--grow' : '' }}">
                 <label class="form-label aui-label" for="{{ field.id }}">{{ field.label }}</label>
                 {% if field.kind == 'select' %}
-                    <select class="form-select aui-control" id="{{ field.id }}" name="{{ field.name }}" style="width:auto">
+                    <select class="form-select aui-control" id="{{ field.id }}" name="{{ field.name }}">
                         <option value="">{{ field.blank_label|default('Hepsi') }}</option>
                         {% for option in field.options %}
                             <option value="{{ option.value }}"{% if option.value == field.value %} selected{% endif %}>{{ option.label }}</option>

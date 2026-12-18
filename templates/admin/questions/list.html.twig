@@ -58,7 +58,7 @@
         <span class="visually-hidden" data-question-summary="archived">{{ counts.archived }}</span>
 
         <div class="card">
-            <div class="card-header" style="border-bottom:0;padding-bottom:0">
+            <div class="card-header aui-qb-tabs-header">
                 {% include 'admin/_ui/tabs.html.twig' with {
                     aria_label: 'Soru durumları',
                     items: tab_items
@@ -114,8 +114,8 @@
                             {% for row in rows %}
                                 <tr>
                                     <td class="aui-qb__identity" id="question-{{ row.id }}">
-                                        <a class="text-reset aui-table__title aui-qb__name" href="{{ path('app_admin_question_show', {id: row.id}) }}" style="font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ row.summary }}</a>
-                                        <div class="text-secondary" style="font-size:12px;margin-top:2px">{{ row.code }}</div>
+                                        <a class="text-reset aui-table__title aui-qb__name" href="{{ path('app_admin_question_show', {id: row.id}) }}">{{ row.summary }}</a>
+                                        <div class="text-secondary aui-qb__code">{{ row.code }}</div>
                                         <details class="aui-tech aui-tech--inline">
                                             <summary>Teknik bilgiler</summary>
                                             <dl class="aui-kv aui-kv--tight">

@@ -14,7 +14,7 @@
                 <span class="avatar text-white {{ tone_bg[tone|default('info')]|default('bg-primary') }} aui-stat__icon aui-stat__icon--{{ tone|default('info') }}" aria-hidden="true"></span>
             </div>
             <div class="col aui-stat__text">
-                <div class="font-weight-medium aui-stat__value" style="font-size:22px;font-weight:700"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ value }}</div>
+                <div class="font-weight-medium aui-stat__value"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ value }}</div>
                 <div class="text-secondary aui-stat__label">{{ label }}</div>
             </div>
         </div>

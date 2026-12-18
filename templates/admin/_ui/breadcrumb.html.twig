@@ -2,7 +2,7 @@
   Sayfa yolu YALNIZ üst çubukta gösterilir (sayfa içinde ikinci bir yol yazılmaz).
 #}
 {% set aui_sections = sections|default([])|filter(s => (s['items']|filter(i => i.current)|length) > 0) %}
-<nav class="aui-crumb page-pretitle d-flex align-items-center flex-wrap gap-1" aria-label="Konum" style="margin:0">
+<nav class="aui-crumb page-pretitle d-flex align-items-center flex-wrap gap-1" aria-label="Konum">
     {% if workspace|default(false) %}<a href="{{ path('app_workspace_dashboard') }}">Çalışma alanı</a>{% else %}<a href="{{ path('app_admin_dashboard') }}">Yönetim</a>{% endif %}
     {% set aui_first_label = trail|default([]) is not empty ? (trail|default([])|first).label : current_label %}
 {% if aui_sections is not empty and (aui_sections|first).id != 'overview' and (aui_sections|first).label != aui_first_label %}

@@ -5,7 +5,7 @@
             <div class="aui-timeline__text">
                 <div class="fw-semibold aui-timeline__title">{{ event.title }}</div>
                 {% if event.detail|default('') != '' %}<div class="text-secondary aui-timeline__detail">{{ event.detail }}</div>{% endif %}
-                <div class="text-secondary" style="font-size:12px"><span class="aui-timeline__at">{{ event.at }}</span></div>
+                <div class="text-secondary aui-timeline__at-wrap"><span class="aui-timeline__at">{{ event.at }}</span></div>
             </div>
         </div>
     {% endfor %}
