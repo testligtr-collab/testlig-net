@@ -113,51 +113,24 @@
                 action_label: 'Yeni sınıf',
             } only %}
         {% else %}
-            <div class="pui-table-wrap">
-                <table class="pui-table">
-                    <thead>
-                        <tr>
-                            <th scope="col">Sınıf</th>
-                            <th scope="col">Kademe</th>
-                            <th scope="col">Öğretmen</th>
-                            <th scope="col" class="pui-table__right">Öğrenci</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col" class="pui-table__right"><span class="sr-only">İşlem</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in preview_classrooms %}
-                            <tr>
-                                <th scope="row">
-                                    <a class="pui-table__link" href="{{ path('app_institution_classroom', {reference: row.reference}) }}">
-                                        <span class="pui-mini-mark">{{ row.sectionCode ?: row.name|slice(0, 3) }}</span>
-                                        {{ row.name }}
-                                    </a>
-                                </th>
-                                <td>{{ row.gradeLabel }}</td>
-                                <td>
-                                    {% if row.teacherCount > 0 %}
-                                        {{ row.teacherCount }} öğretmen
-                                    {% else %}
-                                        <span class="pui-text-accent">Atanmadı</span>
-                                    {% endif %}
-                                </td>
-                                <td class="pui-table__right pui-table__strong">{{ row.studentCount }}</td>
-                                <td>
-                                    {% if row.teacherCount < 1 %}
-                                        <span class="pui-pill pui-pill--warn">Öğretmen yok</span>
-                                    {% else %}
-                                        <span class="pui-pill pui-pill--ok">{{ row.statusLabel }}</span>
-                                    {% endif %}
-                                </td>
-                                <td class="pui-table__right">
-                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_institution_classroom', {reference: row.reference}) }}">Aç</a>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
+            {% for row in preview_classrooms %}
+                <a class="pui-row" href="{{ path('app_institution_classroom', {reference: row.reference}) }}">
+                    <span class="pui-mini-mark" aria-hidden="true">{{ row.sectionCode ?: row.name|slice(0, 3) }}</span>
+                    <span class="pui-row__body">
+                        <span class="pui-row__title">{{ row.name }}</span>
+                        <span class="pui-row__meta">
+                            {{ row.gradeLabel }}
+                            · {% if row.teacherCount > 0 %}{{ row.teacherCount }} öğretmen{% else %}Öğretmen atanmadı{% endif %}
+                            · {{ row.studentCount }} öğrenci
+                        </span>
+                    </span>
+                    {% if row.teacherCount < 1 %}
+                        <span class="pui-pill pui-pill--warn">Öğretmen yok</span>
+                    {% else %}
+                        <span class="pui-pill pui-pill--ok">{{ row.statusLabel }}</span>
+                    {% endif %}
+                </a>
+            {% endfor %}
             {% if overview.classroomCount > preview_classrooms|length %}
                 <p class="pui-table-foot">{{ overview.classroomCount }} sınıftan {{ preview_classrooms|length }}’i gösteriliyor</p>
             {% endif %}

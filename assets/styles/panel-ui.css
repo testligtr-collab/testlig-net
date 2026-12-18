@@ -78,13 +78,15 @@ body[data-panel-role] {
     margin: 0;
 }
 
-/* workspace.css uses width: min(72rem, calc(100% - 2rem)); that fights the shell and
-   lets wide tables expand document scrollWidth on /kurum. Keep page flush to pui-content. */
-body[data-panel-role] .workspace-page {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    margin-inline: 0;
+/* workspace.css `.is-workspace .workspace-page { width: min(72rem, calc(100% - 2rem)) }`
+   expands document scrollWidth inside the panel shell. Override with higher specificity. */
+body[data-panel-role].is-workspace .workspace-page,
+body[data-panel-role] .pnl-content > .workspace-page,
+body[data-panel-role] .pui-content > .workspace-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: 0 !important;
     box-sizing: border-box;
 }
 
