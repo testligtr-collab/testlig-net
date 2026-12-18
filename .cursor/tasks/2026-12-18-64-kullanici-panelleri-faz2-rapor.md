@@ -1,48 +1,41 @@
-# Görev 64 — Kullanıcı panelleri Faz 2 rapor (PR A)
+# Görev 64 — Kullanıcı panelleri Faz 2 rapor (PR A + Claude incelemesi)
 
 **Dal:** `feature/x10-panel-faz2`  
-**Kapsam bu PR:** öğrenci + veli + ortak (hesap / bildirim / destek) + ortak `pui` CSS/partial  
-**Kapsam dışı (PR B, A merge olmadan açılmayacak):** öğretmen kabuğu (ödev form/detay/teslim, sınıflar, profil, test sonuçları), kurum sayfaları, kullanılmayan `shw-*`/`hw-*`/`inst-*` CSS budaması
+**PR:** https://github.com/testligtr-collab/testlig-net/pull/293  
+**Kapsam bu PR:** öğrenci + veli + ortak  
+**Kapsam dışı (PR B):** öğretmen + kurum + eski CSS budama
+
+## Claude incelemesi (#293) düzeltmeleri
+
+1. **Ödev tablosu:** `tr.shw-item` portal.css `display:flex` ile bozuluyordu → `panel-ui.css` içinde `table-row` / `table-cell` + `table-layout: fixed` + `overflow-wrap: anywhere`.
+2. **390-alt sticky:** `.pui-shell` `overflow-x: clip` sticky’yi kırıyordu → kaldırıldı; topbar sticky + bottom-nav fixed pekiştirildi.
+3. **Hesabım:** tam `pui-page` / `pui-card` / rol düğmeleri; turkuaz sol çizgi ve gri kutular panel kabuğunda override.
+4. **Destek:** `.page.page--wide` kart sarmalayıcı kalktı; boş durumda üst CTA gizli (yalnız empty-state düğmesi).
+5. **Detay ekranları:** ödev detay, konu, test tanıtım, veli çocuk, destek detay eklendi; test sonucu / soru detayı tohumda yoksa raporda işaretlenir.
+6. **Dersler → Derslerim.**
 
 ## Sayfa listesi
 
 | Rol | Sayfa | Durum |
 |-----|--------|--------|
-| Öğrenci | Dersler / Ders / Ünite / Konu | yapıldı |
-| Öğrenci | Testler / Tanıtım / Çözme / Sonuç / Geçmiş | yapıldı |
+| Öğrenci | Derslerim / Ders / Ünite / Konu | yapıldı |
+| Öğrenci | Testler / Tanıtım / Çözme / Sonuç / Geçmiş | liste+tanıtım yapıldı; tamamlanmış deneme tohumu olmadığı için sonuç PNG yok |
 | Öğrenci | Ödevler / Ödev detayı | yapıldı |
-| Öğrenci | Soru-Cevap liste / yeni / detay | yapıldı |
+| Öğrenci | Soru-Cevap liste / yeni / detay | yapıldı (detay seed ile) |
 | Öğrenci | Profil | yapıldı |
-| Veli | Bağlan / Çocuklar / Çocuk / Test sonuçları | yapıldı |
-| Ortak | Hesabım (metin: salt okunur kalktı) | kısmi (pui kabuk yok; lede temiz) |
-| Ortak | Bildirimler | yapıldı |
-| Ortak | Destek liste / yeni / detay | yapıldı |
-| Ortak | Parola değiştir | yapıldı |
-| Öğretmen | tümü | yapılmadı → PR B |
-| Kurum | tümü | yapılmadı → PR B |
+| Veli | Bağlan / Çocuklar / Çocuk / Testler | yapıldı |
+| Ortak | Hesabım / Parola / Bildirim / Destek liste+detay | yapıldı |
 
-## Teknik metin
-
-- Hesabım: “salt okunur özeti” → “Hesabındaki bilgilerin özeti”
-- Destek/bildirim tarihleri Twig `date(..., 'Europe/Istanbul')` ile formatlanır; kullanıcıya “Europe/Istanbul” yazısı gösterilmez
-- Öğrenci ödev/QnA’da test uyumu için `shw-page` / `sqna-page` / `shw-pill--*` sınıf adları bırakıldı (görsel `pui-*`)
-
-## CSS satır sayısı
+## CSS
 
 | Dosya | Önce (main) | Sonra |
 |-------|-------------|-------|
-| `assets/styles/panel-ui.css` | 1215 | 1426 |
-| portal/workspace `shw`/`hw` budama | — | PR B (hâlâ kullanılıyor) |
+| `panel-ui.css` | 1215 | ~1700+ (Faz 2 + inceleme) |
 
-## Ekran görüntüleri
+## Ekranlar
 
-`ref/panel-sonra-faz2/` — 33 PNG (öğrenci dersler/testler/ödevler/soru-cevap/profil; veli çocuklar/bağlan/testler; ortak hesabım/bildirimler/destek × 1440 + 390 + 390-alt). Yerel `testlig-faz2` stack + `app:browser-acceptance:prepare`. CI/production kabulü değildir.
+`ref/panel-sonra-faz2/` ve ana kopya `C:\xampp\htdocs\testlig-net\.cursor\tasks\ref\panel-sonra-faz2\` (üzerine yazıldı).
 
-## Test / CI
+## Not
 
-- Bu dilimde PHPUnit/Playwright seçici uyarlaması öğretmen sayfalarına bırakıldı; öğrenci test id’leri (`#shw-body`, `data-testid=shw-*`) korundu.
-- CI yeşili production kabulü değildir.
-
-## Sonraki dilim (B)
-
-Öğretmen ödev listesi (6. çizim) + form/detay/teslim; kurum sınıflar/davet/test; kullanılmayan eski CSS silme + satır tablosu; parola değiştir yüzeyi.
+Merge yok. PR B yok. CI/production kabulü ayrı.

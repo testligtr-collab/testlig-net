@@ -66,7 +66,7 @@ body[data-panel-role],
 .pui-shell {
     background: var(--pui-bg);
     color: var(--pui-ink);
-    overflow-x: clip;
+    /* Do not set overflow here: overflow-x clip makes overflow-y compute to auto and breaks sticky topbar. */
 }
 
 .pui-main {
@@ -81,7 +81,7 @@ body[data-panel-role],
     margin: 0 auto;
     padding: 28px 32px 56px;
     min-width: 0;
-    overflow-x: clip;
+    overflow-x: auto;
 }
 
 .pui-content > .student-page,
@@ -306,6 +306,9 @@ body[data-panel-role] .pui-content > .workspace-page {
 /* Topbar */
 
 .pui-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -313,6 +316,14 @@ body[data-panel-role] .pui-content > .workspace-page {
     padding: 14px 32px;
     background: var(--pui-surface);
     border-bottom: 1px solid var(--pui-line);
+}
+
+.pui-bottom-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
 }
 
 .pui-breadcrumb {
@@ -741,6 +752,17 @@ body[data-panel-role] .pui-content > .workspace-page {
     padding: 24px;
 }
 
+.pui-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    min-width: 0;
+}
+
+.pui-grid-2--single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .pui-grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1004,9 +1026,16 @@ body[data-panel-role] .pui-content > .workspace-page {
 
 .pui-table {
     width: 100%;
+    table-layout: fixed;
     border-collapse: separate;
     border-spacing: 0;
     font-size: 14px;
+}
+
+.pui-table thead th,
+.pui-table tbody td,
+.pui-table tbody th {
+    display: table-cell;
 }
 
 .pui-table thead th {
@@ -1026,6 +1055,28 @@ body[data-panel-role] .pui-content > .workspace-page {
     vertical-align: middle;
     font-weight: 400;
     text-align: left;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-width: 0;
+}
+
+/* Homework/list rows keep .shw-item for tests; portal.css makes .shw-item flex and breaks <tr>. */
+.pui-table tr,
+.pui-table tr.shw-item {
+    display: table-row;
+}
+
+.pui-table thead th:nth-child(1),
+.pui-table tbody th:first-child {
+    width: 36%;
+}
+
+.pui-table thead th:nth-child(2) { width: 16%; }
+.pui-table thead th:nth-child(3) { width: 18%; }
+.pui-table thead th:nth-child(4) { width: 16%; }
+.pui-table thead th:nth-child(5),
+.pui-table td.pui-table__right {
+    width: 14%;
 }
 
 .pui-child-pills {
@@ -1226,7 +1277,59 @@ body[data-panel-role] .pui-content > .workspace-page {
     }
 }
 
+/* Hesabım: neutralize legacy teal account-summary look inside panel shell */
+body[data-panel-role] .pui-page.account-summary-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+}
+
+body[data-panel-role] .pui-page.account-summary-page .account-summary__card {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid var(--pui-line);
+    border-radius: var(--pui-radius);
+    box-shadow: none;
+    background: var(--pui-surface);
+}
+
+body[data-panel-role] .pui-page.account-summary-page .account-summary__card h2 {
+    border-left: 0;
+    padding-left: 0;
+    margin: 0 0 12px;
+    color: var(--pui-ink);
+}
+
+body[data-panel-role] .pui-page.account-summary-page .account-summary__value {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    color: var(--pui-ink);
+    font-weight: 600;
+}
+
+body[data-panel-role] .pui-page.account-summary-page .account-summary__action.pui-btn {
+    border-color: var(--pui-line);
+    color: var(--pui-ink);
+    background: var(--pui-surface);
+}
+
+body[data-panel-role] .pui-page.account-summary-page .account-summary__action.pui-btn--solid {
+    background: var(--pui-accent-strong);
+    border-color: var(--pui-accent-strong);
+    color: #fff;
+}
+
+body[data-panel-role] .pui-page.account-summary-page .account-summary__membership {
+    background: var(--pui-accent-soft);
+    border: 1px solid var(--pui-line);
+    border-radius: var(--pui-radius-sm);
+    padding: 12px 14px;
+}
+
 @media (max-width: 899.98px) {
+    .pui-grid-2,
     .pui-grid-3,
     .pui-grid-4 {
         grid-template-columns: 1fr;

@@ -7,7 +7,7 @@
     {% include 'panel/_pui_page_head.html.twig' with {
         title: 'Destek taleplerim',
         description: 'Yalnız kendi gönderdiğin talepler listelenir. Yanıt geldiğinde durumunda görünür.',
-        primary_href: path('app_support_new'),
+        primary_href: page.rows is empty ? '' : path('app_support_new'),
         primary_label: 'Yeni destek talebi',
     } only %}
 

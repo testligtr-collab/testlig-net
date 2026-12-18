@@ -1,11 +1,11 @@
 {% extends 'student/layout.html.twig' %}
 
-{% block title %}Dersler — Testlig{% endblock %}
+{% block title %}Derslerim — Testlig{% endblock %}
 
 {% block student_content %}
 <div class="pui-page">
     {% include 'panel/_pui_page_head.html.twig' with {
-        title: 'Dersler',
+        title: 'Derslerim',
         description: gradeLevel.value ~ '. sınıf için yayımlanmış dersler',
     } only %}
 
