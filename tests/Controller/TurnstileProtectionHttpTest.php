@@ -198,7 +198,8 @@ final class TurnstileProtectionHttpTest extends WebTestCase
 
     private function submitRegistration(KernelBrowser $client, string $email, ?string $token = null): void
     {
-        $client->setServerParameter('REMOTE_ADDR', '198.51.100.'.random_int(10, 200));
+        // Wide benchmark range so suite-wide registration_ip limiter windows never collide.
+        $client->setServerParameter('REMOTE_ADDR', '198.18.'.random_int(0, 255).'.'.random_int(1, 254));
         $crawler = $client->request('GET', '/kayit/ogrenci');
         $form = $crawler->selectButton('Kayıt ol')->form([
             'registration_form[firstName]' => 'Ayşe',
