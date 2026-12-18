@@ -22,6 +22,9 @@
     <h2>Güvenlik kayıtları</h2>
     <p>Giriş, kayıt, e-posta doğrulama, parola sıfırlama, davet ve bazı yönetim işlemleri güvenlik kaydı bırakabilir. E-posta doğrulama ve parola sıfırlama bağlantıları e-posta ile gider. Bu iletilerin sağlayıcısı ve o sağlayıcının sözleşmedeki rolü bu sayfada yer almaz.</p>
 
+    <h2>Robot doğrulaması (Cloudflare Turnstile)</h2>
+    <p>Robot doğrulaması açıkken kayıt, giriş (aynı hesap veya IP için kısa sürede birkaç başarısız denemeden sonra), parola sıfırlama ve başvuru formlarında Cloudflare Turnstile çalışabilir. Bu durumda Cloudflare, bot olup olmadığını anlamak için tarayıcıdan gelen teknik sinyalleri ve bağlantının IP adresini işleyebilir. Amaç güvenlik ve kötüye kullanımı azaltmaktır; pazarlama veya profil çıkarma için kullanılmaz. Bu doğrulama Cloudflare altyapısında yapılır ve verinin yurt dışında işlenmesi mümkün olabilir. Robot doğrulaması kapalıyken Cloudflare betiği yüklenmez ve bu aktarım oluşmaz. Hukuki dayanak ve saklama süreleri veri sorumlusunun ayrı kararına bağlıdır.</p>
+
     <h2>Bu sürümde olmayanlar</h2>
     <p>Ödeme, reklam, analitik ve pazarlama çerezi bu sürümde etkin değildir. Ücretli abonelik ve ödeme hükümleri de bu sayfanın konusu değildir.</p>
 {% endblock %}

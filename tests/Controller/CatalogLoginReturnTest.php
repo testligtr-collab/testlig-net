@@ -17,6 +17,7 @@ use App\Security\CatalogLoginReturn;
 use App\Service\CatalogWriteService;
 use App\Service\StudentProfileManager;
 use App\Service\UserFactory;
+use App\Tests\Support\UniqueClientIp;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -29,8 +30,6 @@ final class CatalogLoginReturnTest extends WebTestCase
     private const PASSWORD = 'Guclu-Parola-123!';
 
     private const NOTICE = '[data-login-resume]';
-
-    private static int $clientCounter = 10;
 
     /** @var array{subject: string, unit: string, topic: string, draftUnit: string, unitId: string, unitName: string, topicName: string} */
     private array $catalog;
@@ -273,7 +272,7 @@ final class CatalogLoginReturnTest extends WebTestCase
         self::ensureKernelShutdown();
 
         // Own client address: these tests log in often and must not use up the shared 127.0.0.1 login throttle.
-        return static::createClient([], ['REMOTE_ADDR' => '198.51.100.'.(++self::$clientCounter)]);
+        return static::createClient([], ['REMOTE_ADDR' => UniqueClientIp::next()]);
     }
 
     private function createStudent(string $email, GradeLevel $grade): void
