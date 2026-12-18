@@ -27,7 +27,6 @@
     {{ parent() }}
     {% if not workspace_shell|default(false) %}
         <link rel="stylesheet" href="{{ mapped_asset('vendor/tabler/tabler.min.css') }}">
-        <link rel="stylesheet" href="{{ mapped_asset('styles/admin-tabler.css') }}">
         {# Keep aui bridge while remaining admin pages migrate via _ui components. #}
         <link rel="stylesheet" href="{{ mapped_asset('styles/admin.css') }}">
         <link rel="stylesheet" href="{{ mapped_asset('styles/admin-remainder.css') }}">
@@ -35,6 +34,8 @@
         {# /calisma-alani (workspace_dashboard) uses pui-* when SA/Admin stay on the admin shell. #}
         <link rel="stylesheet" href="{{ mapped_asset('styles/workspace.css') }}">
         <link rel="stylesheet" href="{{ mapped_asset('styles/panel-ui.css') }}">
+        {# Tabler shell last so flex layout / .tl-* menu win over legacy aui grid shell. #}
+        <link rel="stylesheet" href="{{ mapped_asset('styles/admin-tabler.css') }}">
     {% endif %}
 {% endblock %}
 

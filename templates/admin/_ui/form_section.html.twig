@@ -3,7 +3,7 @@
 #}
 <section class="card aui-card aui-form-section" aria-labelledby="{{ heading_id }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
     <div class="card-header aui-form-section__head">
-        <h3 class="card-title aui-card__title" id="{{ heading_id }}">{{ title }}</h3>
+        <h2 class="card-title aui-card__title" id="{{ heading_id }}">{{ title }}</h2>
         {% if description|default('') != '' %}
             <p class="text-secondary m-0 aui-form-section__desc">{{ description }}</p>
         {% endif %}

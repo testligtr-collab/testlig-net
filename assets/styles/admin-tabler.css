@@ -23,24 +23,37 @@ body.is-admin-panel:not(.is-workspace) {
     background: var(--tblr-body-bg);
     font-family: var(--tblr-font-sans-serif);
     color: #1d273b;
+    overflow-x: clip;
+    max-width: 100%;
 }
 
 body.is-admin-panel:not(.is-workspace) .panel-shell {
     display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     min-height: 100vh;
     background: var(--tblr-body-bg);
     grid-template-columns: none;
+    overflow-x: clip;
+    box-sizing: border-box;
 }
 
+/* Legacy aui grid shell painted a ::before column; keep it dead under flex. */
 body.is-admin-panel:not(.is-workspace) .panel-shell::before {
-    content: none;
-    display: none;
+    content: none !important;
+    display: none !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
 }
 
 /* ---------- Sol menü (örnek + Tabler sablon .tl-*) ---------- */
 
 body.is-admin-panel:not(.is-workspace) .tl-side,
-body.is-admin-panel:not(.is-workspace) .panel-sidebar {
+body.is-admin-panel:not(.is-workspace) .panel-shell .panel-sidebar,
+body.is-admin-panel:not(.is-workspace) .panel-shell:not(.is-collapsed) .panel-sidebar {
     width: 256px;
     min-width: 256px;
     max-width: 256px;
@@ -55,6 +68,9 @@ body.is-admin-panel:not(.is-workspace) .panel-sidebar {
     gap: 0;
     overflow-x: hidden;
     overflow-y: hidden;
+    grid-column: auto;
+    grid-row: auto;
+    align-self: stretch;
 }
 
 body.is-admin-panel:not(.is-workspace) .tl-brand,
@@ -62,8 +78,9 @@ body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 0 8px 22px;
+    padding: 0 8px 14px;
     max-height: none;
+    flex: 0 0 auto;
 }
 
 body.is-admin-panel:not(.is-workspace) .tl-brand b,
@@ -107,14 +124,14 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-link,
 body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat {
     display: flex;
     align-items: center;
-    gap: 14px;
-    min-height: 44px;
+    gap: 12px;
+    min-height: 40px;
     height: auto;
-    padding: 0 14px;
+    padding: 0 12px;
     border-radius: 10px;
     color: var(--tl-menu-text);
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
     text-decoration: none;
     position: relative;
     background: transparent;
@@ -164,15 +181,15 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    min-height: 44px;
+    min-height: 36px;
     height: auto;
-    padding: 0 14px;
-    margin-top: 14px;
+    padding: 0 12px;
+    margin-top: 8px;
     background: none;
     border: 0;
     border-radius: 0;
     color: var(--tl-menu-muted);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -184,7 +201,7 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
 
 body.is-admin-panel:not(.is-workspace) .panel-nav-group--overview + .panel-nav-group .panel-nav-group__toggle,
 body.is-admin-panel:not(.is-workspace) .panel-nav-group--overview ~ .panel-nav-group:nth-of-type(2) .panel-nav-group__toggle {
-    margin-top: 14px;
+    margin-top: 8px;
 }
 
 body.is-admin-panel:not(.is-workspace) .tl-group:hover,
@@ -220,16 +237,17 @@ body.is-admin-panel:not(.is-workspace) .panel-nav-group.is-open .panel-nav-group
     margin: 4px 2px 0 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-sub,
-body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel {
+body.is-admin-panel:not(.is-workspace) .tl-sub:not([hidden]),
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel:not([hidden]) {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     padding: 2px 0 0;
 }
 
+body.is-admin-panel:not(.is-workspace) .tl-sub[hidden],
 body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel[hidden] {
-    display: none;
+    display: none !important;
 }
 
 body.is-admin-panel:not(.is-workspace) .panel-nav-badge {
@@ -253,7 +271,7 @@ body.is-admin-panel:not(.is-workspace) .admin-sidebar__user-card {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px;
+    padding: 8px 10px;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.06);
     color: #fff;
@@ -284,8 +302,9 @@ body.is-admin-panel:not(.is-workspace) .admin-sidebar__foot {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-top: 12px;
+    padding-top: 8px;
     border: 0;
+    flex: 0 0 auto;
 }
 
 body.is-admin-panel:not(.is-workspace) .admin-sidebar__roadmap {
@@ -312,11 +331,16 @@ body.is-admin-panel:not(.is-workspace) .admin-sidebar__collapse {
 /* ---------- Ana alan + üst çubuk ---------- */
 
 body.is-admin-panel:not(.is-workspace) .panel-main {
-    flex: 999 1 560px;
-    min-width: 0;
+    flex: 1 1 0;
+    min-width: 0 !important;
+    max-width: 100%;
+    width: auto;
     display: flex;
     flex-direction: column;
     background: var(--tblr-body-bg);
+    overflow-x: clip;
+    grid-column: auto;
+    grid-row: auto;
 }
 
 body.is-admin-panel:not(.is-workspace) .panel-topbar {
@@ -360,27 +384,74 @@ body.is-admin-panel:not(.is-workspace) .tl-menu-search .form-control {
     min-height: 40px;
 }
 
-body.is-admin-panel:not(.is-workspace) .panel-content {
+body.is-admin-panel:not(.is-workspace) .panel-content,
+body.is-admin-panel:not(.is-workspace) .panel-content:has(.aui-page) {
     width: 100%;
-    max-width: none;
+    max-width: 100%;
     margin: 0;
-    padding: 24px 0 40px;
+    padding: 24px 24px 40px;
     background: transparent;
     box-sizing: border-box;
+    overflow-x: clip;
+    min-width: 0;
 }
 
 body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl,
 body.is-admin-panel:not(.is-workspace) .panel-content > .aui-page,
 body.is-admin-panel:not(.is-workspace) .panel-content > .page-body {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl.aui-page,
 body.is-admin-panel:not(.is-workspace) .panel-content > .aui-page {
     max-width: 1320px;
     margin-inline: auto;
-    padding-inline: 24px;
+    padding-inline: 0;
     box-sizing: border-box;
+}
+
+/* Tabler .row negative gutters must not widen the document past the viewport. */
+body.is-admin-panel:not(.is-workspace) .aui-page-header > .row,
+body.is-admin-panel:not(.is-workspace) .page-header > .row {
+    --tblr-gutter-x: 0;
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-content.page-body,
+body.is-admin-panel:not(.is-workspace) .page-body {
+    margin-top: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar.navbar {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .card,
+body.is-admin-panel:not(.is-workspace) .table-responsive,
+body.is-admin-panel:not(.is-workspace) .aui-table-scroll,
+body.is-admin-panel:not(.is-workspace) .aui-filter,
+body.is-admin-panel:not(.is-workspace) .aui-stat-row,
+body.is-admin-panel:not(.is-workspace) .aui-page-header {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Tabler paints 1rem scrollbar gutters on every element; keep them from inflating layout. */
+body.is-admin-panel:not(.is-workspace) * {
+    scrollbar-width: thin;
+}
+
+body.is-admin-panel:not(.is-workspace) *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-qe-option .q-fallback-label:not(.visually-hidden) {
@@ -409,7 +480,7 @@ body.is-admin-panel:not(.is-workspace) .aui-page-title {
     font-weight: 700;
 }
 
-/* Mobile drawer */
+/* Mobile drawer — keep 44px tap targets when the menu is a full-height drawer. */
 @media (max-width: 1023.98px) {
     body.is-admin-panel:not(.is-workspace) .panel-shell {
         display: block;
@@ -428,5 +499,13 @@ body.is-admin-panel:not(.is-workspace) .aui-page-title {
     body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .tl-side,
     body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .panel-sidebar {
         transform: translateX(0);
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-link,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-link,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat,
+    body.is-admin-panel:not(.is-workspace) .tl-group,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
+        min-height: 44px;
     }
 }
