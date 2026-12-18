@@ -31,7 +31,7 @@
             description: 'Kaydedince yeni bir taslak sürüm oluşur; yayımlanmış sürüm yerinde değişmez.',
             actions: [{ kind: 'primary', type: 'submit', label: 'Taslak kaydet', attrs: { form: 'question-editor' } }]
         } only %}
-        {# Header submit shares #question-editor via form=; body also keeps a submit for keyboard/AT. #}
+        {# Single visible submit: header button targets #question-editor via form=. #}
 
         {% if errors.summary|default('') %}
             {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: errors.summary } only %}
@@ -146,7 +146,6 @@
                                 </div>
                             </div>
                             <div class="form-hint mt-2">Çözüm isteğe bağlıdır; öğrenci testi bitirince görür.</div>
-                            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Taslak kaydet' }] } only %}
                         </div>
                     </section>
                 </form>

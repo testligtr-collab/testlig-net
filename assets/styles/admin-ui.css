@@ -474,6 +474,22 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
+    flex: 1 1 auto;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Bootstrap/Tabler .col-auto must not push header actions past the viewport. */
+.aui-page-header > .row,
+.page-header.aui-page-header > .row {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.aui-page-header__actions.col-auto {
+    width: auto;
+    max-width: 100%;
 }
 
 .aui-back {
@@ -1277,7 +1293,9 @@ a.aui-table__title:hover {
 
 .aui-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
+    max-width: 100%;
     overflow-x: auto;
     border-bottom: 1px solid var(--aui-line);
 }
@@ -4783,6 +4801,26 @@ a.aui-table__title:hover {
     min-width: 0;
     max-width: 100%;
     overflow-x: clip;
+}
+
+.aui-page.aui-blog .aui-split,
+.aui-page.aui-blog .card,
+.aui-page.aui-blog .card-header,
+.aui-page.aui-blog .aui-filter,
+.aui-page.aui-blog-show .aui-split,
+.aui-page.aui-blog-form .aui-split {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.aui-page.aui-blog .aui-blog-table td,
+.aui-page.aui-blog .aui-blog-table th,
+.aui-page.aui-blog .aui-blog-categories__list,
+.aui-page.aui-blog-show .aui-blog-show-summary,
+.aui-page.aui-blog-show .aui-blog-show-body__text,
+.aui-page.aui-blog-show .aui-page-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 .aui-blog-show-summary p,
 .aui-blog-show-body__text,
