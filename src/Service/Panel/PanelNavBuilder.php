@@ -197,7 +197,7 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Sınıf', 'items' => ['classrooms', 'homeworks']],
-                    ['label' => 'Üretim', 'items' => ['contents', 'questions', 'tests']],
+                    ['label' => 'Üretim', 'items' => ['contents', 'questions', 'tests', 'qna']],
                     ['label' => 'Hesap', 'items' => ['profile', 'notifications', 'support']],
                 ],
                 'items' => [
@@ -207,6 +207,7 @@ final class PanelNavBuilder
                     ['id' => 'contents', 'label' => 'İçeriklerim', 'route' => 'app_admin_learning_contents', 'icon' => 'learning_contents', 'prefixes' => ['app_admin_learning_content']],
                     ['id' => 'questions', 'label' => 'Soru havuzu', 'route' => 'app_admin_questions', 'icon' => 'questions', 'prefixes' => ['app_admin_question']],
                     ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_admin_tests', 'icon' => 'tests', 'prefixes' => ['app_admin_test']],
+                    ['id' => 'qna', 'label' => 'Soru-Cevap', 'route' => 'app_workspace_qna_index', 'icon' => 'questions', 'prefixes' => ['app_workspace_qna']],
                     ['id' => 'profile', 'label' => 'Mesleki profil', 'route' => 'app_teacher_profile', 'icon' => 'users', 'routes' => ['app_teacher_profile']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'default', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'default', 'prefixes' => ['app_support', 'app_feedback']],

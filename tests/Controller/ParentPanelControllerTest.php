@@ -179,15 +179,15 @@ final class ParentPanelControllerTest extends WebTestCase
         $pills = $crawler->filter('nav[aria-label="Çocuk seçimi"] a');
         self::assertCount(2, $pills);
         self::assertCount(1, $crawler->filter('nav[aria-label="Çocuk seçimi"] a[aria-current="page"]'));
-        $current = trim($crawler->filter('nav[aria-label="Çocuk seçimi"] a[aria-current="page"]')->text());
+        $current = trim($crawler->filter('nav[aria-label="Çocuk seçimi"] a[aria-current="page"] .pui-child-pill__name')->text());
         self::assertSame($current, trim($crawler->filter('[data-child-card] h2')->text()));
         self::assertCount(1, $crawler->filter('[data-child-card]'), 'only the selected child is expanded');
 
         $crawler = $client->request('GET', '/veli?cocuk='.$own['Bora Kaya']);
         self::assertResponseIsSuccessful();
-        self::assertSame('Bora Kaya', trim($crawler->filter('nav[aria-label="Çocuk seçimi"] a[aria-current="page"]')->text()));
+        self::assertSame('Bora Kaya', trim($crawler->filter('nav[aria-label="Çocuk seçimi"] a[aria-current="page"] .pui-child-pill__name')->text()));
         self::assertSame('Bora Kaya', trim($crawler->filter('[data-child-card] h2')->text()));
-        self::assertSame('/veli?cocuk='.$own['Ada Yılmaz'], $crawler->filter('nav[aria-label="Çocuk seçimi"] a:not([aria-current])')->attr('href'));
+        self::assertSame('/veli?cocuk='.$own['Ada Yılmaz'], $crawler->filter('nav[aria-label="Çocuk seçimi"] a:not([aria-current="page"])')->attr('href'));
         self::assertStringNotContainsString('Cem Usta', (string) $client->getResponse()->getContent());
 
         foreach ([$foreign['Cem Usta'], strtoupper($own['Ada Yılmaz']), 'abc', ''] as $reference) {

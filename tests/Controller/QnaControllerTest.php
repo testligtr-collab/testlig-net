@@ -170,7 +170,7 @@ final class QnaControllerTest extends WebTestCase
         $expertClient->request('GET', '/calisma-alani/soru-cevap');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
-        self::assertSelectorExists('#panel-sidebar a[href="/calisma-alani/soru-cevap"][aria-current="page"]');
+        self::assertSelectorExists('#teacher-sidebar a[href="/calisma-alani/soru-cevap"][aria-current="page"]');
         self::assertSelectorTextContains('body', 'Kapsamınızda görüntülenecek soru yok');
         self::assertStringNotContainsString('uzunkelimesarmalama', (string) $expertClient->getResponse()->getContent());
 

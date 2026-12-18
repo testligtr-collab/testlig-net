@@ -50,8 +50,8 @@ test('teacher home puts own classroom work above content and hides unauthorized 
   await expect(teacher.locator(`a[href="${data.paths.evaluateSubmissionWait}"]`)).toHaveCount(1);
   await expect(teacher.locator(`a[href="${data.paths.evaluateSubmissionReviewed}"]`)).toHaveCount(0);
   await expect(teacher.locator(`a[href="${data.paths.evaluateSubmissionRework}"]`)).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Ödev ver', exact: true })).toHaveAttribute('href', '/ogretmen/odevler/yeni');
-  await expect(teacher.getByRole('link', { name: 'Tüm teslimler' })).toHaveAttribute('href', '/ogretmen/odevler');
+  await expect(teacher.getByRole('link', { name: '+ Ödev ver' })).toHaveAttribute('href', '/ogretmen/odevler/yeni');
+  await expect(teacher.getByRole('link', { name: 'Hepsini gör' })).toHaveAttribute('href', '/ogretmen/odevler');
   const summary = page.getByRole('heading', { level: 2, name: 'Bugün' });
   if (await summary.count() > 0) {
     const teacherBox = await teacher.boundingBox();
