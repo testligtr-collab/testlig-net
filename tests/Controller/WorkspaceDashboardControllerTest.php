@@ -113,6 +113,24 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertSelectorNotExists('a[href="/calisma-alani"]');
     }
 
+    public function testSuperAdminWorkspaceUsesAdminShellWithPanelUiStyles(): void
+    {
+        $email = 'ws-sa-pui-'.bin2hex(random_bytes(3)).'@example.com';
+        $user = $this->createPrivileged($email, UserRole::SuperAdmin);
+        $client = static::createClient();
+        $client->loginUser($user);
+        $client->request('GET', '/calisma-alani');
+        self::assertResponseIsSuccessful();
+        $html = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('styles/panel-ui', $html);
+        self::assertStringContainsString('styles/workspace', $html);
+        self::assertSelectorExists('.panel-shell');
+        self::assertSelectorExists('.pui-page');
+        self::assertSelectorExists('.pui-page-head');
+        self::assertSelectorNotExists('.pui-shell');
+        self::assertSelectorTextContains('h1', 'Merhaba');
+    }
+
     public function testOwnerScopeReviewQueueAndQueryBudget(): void
     {
         [$subjectId, $outcomeId] = $this->seedCurriculum('wsown');

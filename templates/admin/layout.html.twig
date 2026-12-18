@@ -29,6 +29,9 @@
         <link rel="stylesheet" href="{{ mapped_asset('styles/admin.css') }}">
         <link rel="stylesheet" href="{{ mapped_asset('styles/admin-remainder.css') }}">
         <link rel="stylesheet" href="{{ mapped_asset('styles/admin-ui.css') }}">
+        {# /calisma-alani (workspace_dashboard) uses pui-* and leftover workspace-metric classes when SA/Admin stay on the admin shell. #}
+        <link rel="stylesheet" href="{{ mapped_asset('styles/workspace.css') }}">
+        <link rel="stylesheet" href="{{ mapped_asset('styles/panel-ui.css') }}">
     {% endif %}
 {% endblock %}
 
