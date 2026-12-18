@@ -97,7 +97,7 @@ test('teacher workspace editors run without a publish button', async ({ page }, 
   await expect(page.getByText('correctStableKey')).toHaveCount(0);
 
   await page.goto('/yonetim/icerikler');
-  await expect(page.getByRole('link', { name: 'Çalışma alanı' }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Panelim' }).first()).toBeVisible();
   await shot(page, info, 'teacher', 'icerikler', '1280');
   await page.goto('/yonetim/sorular');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

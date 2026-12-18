@@ -1,0 +1,46 @@
+/* Standalone error pages — no webpack; keep CSP-safe (no inline style). */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F4F6FA;
+    color: #0E1630;
+    font-family: system-ui, sans-serif;
+}
+
+.card {
+    max-width: 420px;
+    margin: 24px;
+    padding: 36px 24px;
+    background: #fff;
+    border: 1px solid #E3E8F2;
+    border-radius: 18px;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #5B6584;
+}
+
+a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #D5DCEB;
+    border-radius: 11px;
+    color: #0E1630;
+    font-weight: 600;
+    text-decoration: none;
+}

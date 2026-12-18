@@ -203,7 +203,7 @@ final class PanelNavBuilder
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_workspace_dashboard', 'icon' => 'dashboard', 'routes' => ['app_workspace_dashboard']],
                     ['id' => 'classrooms', 'label' => 'Sınıflarım', 'route' => 'app_teacher_classrooms', 'icon' => 'classrooms', 'prefixes' => ['app_teacher_classroom', 'app_teacher_test']],
-                    ['id' => 'homeworks', 'label' => 'Ödevler', 'route' => 'app_teacher_homeworks', 'icon' => 'calendar', 'prefixes' => ['app_teacher_homework']],
+                    ['id' => 'homeworks', 'label' => 'Ödevlerim', 'route' => 'app_teacher_homeworks', 'icon' => 'calendar', 'prefixes' => ['app_teacher_homework']],
                     ['id' => 'contents', 'label' => 'İçeriklerim', 'route' => 'app_admin_learning_contents', 'icon' => 'learning_contents', 'prefixes' => ['app_admin_learning_content']],
                     ['id' => 'questions', 'label' => 'Soru havuzu', 'route' => 'app_admin_questions', 'icon' => 'questions', 'prefixes' => ['app_admin_question']],
                     ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_admin_tests', 'icon' => 'tests', 'prefixes' => ['app_admin_test']],

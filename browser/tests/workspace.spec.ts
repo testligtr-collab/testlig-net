@@ -58,7 +58,7 @@ test('empty teacher workspace shows zeros and no other draft', async ({ browser 
   await expect(session.page.locator('[data-metric="classrooms"] .pui-stat__value')).toHaveText('0');
   await expect(session.page.locator('#review-queue')).toHaveCount(0);
   await expect(session.page.getByText(data.paths.foreignTitle)).toHaveCount(0);
-  await expect(session.page.getByText('Güncel içerik yok')).toBeVisible();
+  await expect(session.page.locator('[data-flow="draft"]')).toContainText('Güncel içerik yok');
   await assertLayout(session.page);
   await shot(session.page, info, 'teacher-empty', 'calisma-alani', '1280');
   await assertClean(session.page);

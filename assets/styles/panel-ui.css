@@ -54,10 +54,12 @@ body[data-panel-role] {
 .pui-shell {
     background: var(--pui-bg);
     color: var(--pui-ink);
+    overflow-x: clip;
 }
 
 .pui-main {
     min-width: 0;
+    max-width: 100%;
 }
 
 .pui-content {
@@ -66,6 +68,8 @@ body[data-panel-role] {
     box-sizing: border-box;
     margin: 0 auto;
     padding: 28px 32px 56px;
+    min-width: 0;
+    overflow-x: clip;
 }
 
 .pui-content > .student-page,
@@ -408,6 +412,8 @@ body[data-panel-role] {
     display: flex;
     flex-direction: column;
     gap: 28px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .pui-page-head {
@@ -415,6 +421,7 @@ body[data-panel-role] {
     flex-wrap: wrap;
     align-items: flex-end;
     gap: 16px;
+    min-width: 0;
 }
 
 .pui-page-head__text {
@@ -433,6 +440,7 @@ body[data-panel-role] {
     font-weight: 700;
     letter-spacing: -0.01em;
     color: var(--pui-ink);
+    overflow-wrap: anywhere;
 }
 
 .pui-page-head p,
@@ -446,6 +454,8 @@ body[data-panel-role] {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .pui-actions {
@@ -690,6 +700,8 @@ body[data-panel-role] {
     background: var(--pui-surface);
     border: 1px solid var(--pui-line);
     border-radius: var(--pui-radius);
+    min-width: 0;
+    max-width: 100%;
 }
 
 .pui-card--pad {
@@ -700,12 +712,14 @@ body[data-panel-role] {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+    min-width: 0;
 }
 
 .pui-grid-4 {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
+    min-width: 0;
 }
 
 .pui-span-2 {
@@ -940,6 +954,8 @@ body[data-panel-role] {
 
 .pui-table-wrap {
     overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
 }
 
 .pui-table {
