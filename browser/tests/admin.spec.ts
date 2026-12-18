@@ -21,7 +21,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   expect(dashboard?.headers()['cache-control'] ?? '').toContain('no-store');
   expect(dashboard?.headers()['x-robots-tag'] ?? '').toContain('noindex');
   await expectAdminPanelRole(adminPage, 'Yönetici');
-  await expect(adminPage.locator('#panel-sidebar').getByRole('link', { name: 'Genel bakış', exact: true })).toBeVisible();
+  await expect(adminPage.locator('#panel-sidebar').getByRole('link', { name: 'Panel', exact: true })).toBeVisible();
   await openAdminNavGroup(adminPage, 'system');
   await expect(adminPage.locator('#nav-group-system').getByRole('link', { name: 'Sistem durumu', exact: true })).toBeVisible();
   await openAdminNavGroup(adminPage, 'people');
@@ -42,7 +42,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   for (const label of ['Ödemeler', 'Webhook', 'Uzlaştırma', 'Denetim']) {
     await expect(adminPage.getByRole('link', { name: label })).toHaveCount(0);
   }
-  await expect(adminPage.locator('a.panel-nav-link[aria-current="page"]')).toHaveText('Genel bakış');
+  await expect(adminPage.locator('a.panel-nav-link[aria-current="page"]')).toHaveText('Panel');
   for (const viewport of [...VIEWPORTS, { name: '390', width: 390, height: 844 }, { name: '1440', width: 1440, height: 900 }, { name: '1920', width: 1920, height: 1080 }]) {
     await adminPage.setViewportSize(viewport);
     await adminPage.goto('/yonetim');
@@ -496,8 +496,8 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });
   await saPage.goto('/yonetim');
-  // Flat Genel bakış + accordion group titles stay visible; item labels checked after opening the group.
-  for (const label of ['Genel bakış', 'Kişiler', 'Kurumlar', 'Eğitim içeriği', 'Medya', 'Soru-Cevap', 'Destek', 'Site ve yayın', 'Satış', 'Finans', 'Sistem']) {
+  // Flat Panel + accordion group titles stay visible; item labels checked after opening the group.
+  for (const label of ['Panel', 'Kişiler', 'Kurumlar', 'Eğitim içeriği', 'Medya', 'Soru-Cevap', 'Destek', 'Site ve yayın', 'Satış', 'Finans', 'Sistem']) {
     const node = saPage.locator('#panel-sidebar').getByText(label, { exact: true }).first();
     await node.scrollIntoViewIfNeeded();
     await expect(node).toBeVisible();

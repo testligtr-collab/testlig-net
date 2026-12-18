@@ -104,7 +104,7 @@ final class AdminNavBuilder
 
         $items = [];
         if ($canShell) {
-            $items[] = $this->item('dashboard', 'Genel bakış', 'app_admin_dashboard', $currentPath, null, true);
+            $items[] = $this->item('dashboard', 'Panel', 'app_admin_dashboard', $currentPath, null, true, 'home');
             $items[] = $this->item('roadmap', 'Yol haritası', 'app_admin_roadmap', $currentPath, '/yonetim/yol-haritasi');
         } elseif ($workspaceShell) {
             $items[] = $this->item('dashboard', 'Çalışma alanı', 'app_workspace_dashboard', $currentPath);
@@ -127,7 +127,7 @@ final class AdminNavBuilder
                 $currentPath,
                 '/yonetim/ogretmen-basvurulari',
                 false,
-                null,
+                'users',
                 $teacherPending > 0 ? $teacherPending : null,
             );
             $items[] = $this->item(
@@ -137,7 +137,7 @@ final class AdminNavBuilder
                 $currentPath,
                 '/yonetim/kurum-basvurulari',
                 false,
-                null,
+                'institutions',
                 $institutionPending > 0 ? $institutionPending : null,
             );
         }
@@ -180,7 +180,7 @@ final class AdminNavBuilder
             $items[] = $this->item('qna', 'Soru-Cevap', 'app_workspace_qna_index', $currentPath, '/calisma-alani/soru-cevap', false, 'questions');
         }
         if ($this->adminAuthorization->canManageNews($actor)) {
-            $items[] = $this->item('news', 'Haberler', 'app_admin_news', $currentPath, '/yonetim/haberler');
+            $items[] = $this->item('news', 'Haberler', 'app_admin_news', $currentPath, '/yonetim/haberler', false, 'media_page');
             $items[] = $this->item('blog', 'Blog', 'app_admin_blog', $currentPath, '/yonetim/blog', false, 'media_page');
         }
         if ($classroomCount > 0) {
@@ -191,16 +191,16 @@ final class AdminNavBuilder
         }
 
         if ($this->adminAuthorization->canViewCommerce($actor)) {
-            $items[] = $this->item('packages', 'Paketler', 'app_admin_packages', $currentPath, '/yonetim/paketler', false, 'payments');
-            $items[] = $this->item('offers', 'Teklifler', 'app_admin_offers', $currentPath, '/yonetim/teklifler', false, 'payments');
-            $items[] = $this->item('orders', 'Siparişler', 'app_admin_orders', $currentPath, '/yonetim/siparisler', false, 'payments');
-            $items[] = $this->item('subscriptions', 'Abonelikler', 'app_admin_subscriptions', $currentPath, '/yonetim/abonelikler', false, 'payments');
-            $items[] = $this->item('licenses', 'Lisanslar', 'app_admin_licenses', $currentPath, '/yonetim/lisanslar', false, 'payments');
+            $items[] = $this->item('packages', 'Paketler', 'app_admin_packages', $currentPath, '/yonetim/paketler', false, 'package');
+            $items[] = $this->item('offers', 'Teklifler', 'app_admin_offers', $currentPath, '/yonetim/teklifler', false, 'package');
+            $items[] = $this->item('orders', 'Siparişler', 'app_admin_orders', $currentPath, '/yonetim/siparisler', false, 'orders');
+            $items[] = $this->item('subscriptions', 'Abonelikler', 'app_admin_subscriptions', $currentPath, '/yonetim/abonelikler', false, 'package');
+            $items[] = $this->item('licenses', 'Lisanslar', 'app_admin_licenses', $currentPath, '/yonetim/lisanslar', false, 'package');
         }
         if ($isSa) {
-            $items[] = $this->item('payments', 'Ödemeler', 'app_admin_payments', $currentPath, '/yonetim/odemeler');
-            $items[] = $this->item('webhooks', 'Webhook', 'app_admin_webhooks', $currentPath, '/yonetim/webhook');
-            $items[] = $this->item('reconciliations', 'Uzlaştırma', 'app_admin_reconciliations', $currentPath, '/yonetim/uzlastirma');
+            $items[] = $this->item('payments', 'Ödemeler', 'app_admin_payments', $currentPath, '/yonetim/odemeler', false, 'payments');
+            $items[] = $this->item('webhooks', 'Webhook', 'app_admin_webhooks', $currentPath, '/yonetim/webhook', false, 'webhooks');
+            $items[] = $this->item('reconciliations', 'Uzlaştırma', 'app_admin_reconciliations', $currentPath, '/yonetim/uzlastirma', false, 'reconciliations');
         }
         if ($canAudit) {
             $items[] = $this->item('audit', 'Denetim kayıtları', 'app_admin_audit', $currentPath);
@@ -217,27 +217,27 @@ final class AdminNavBuilder
             $items[] = $this->item('documents', 'Dokümanlar', 'app_admin_documents_inventory', $currentPath, null, false, 'media_pdf');
             $items[] = $this->item('videos', 'Videolar', 'app_admin_videos_inventory', $currentPath, null, false, 'media_play');
             $items[] = $this->item('storage', 'Depolama', 'app_admin_media_inventory', $currentPath, null, false, 'media_cloud');
-            $items[] = $this->item('simulations', 'Simülasyonlar', 'app_admin_simulations', $currentPath, null, false, 'questions');
+            $items[] = $this->item('simulations', 'Simülasyonlar', 'app_admin_simulations', $currentPath, null, false, 'flask');
             $items[] = $this->item('qna', 'Gelen sorular', 'app_admin_qna', $currentPath, null, false, 'questions');
             if ($this->adminAuthorization->canManageQnaModeration($actor)) {
-                $items[] = $this->item('qna_moderation', 'Moderasyon', 'app_admin_qna_moderation', $currentPath, '/yonetim/bolum/soru-cevap/moderasyon', false, 'questions');
+                $items[] = $this->item('qna_moderation', 'Moderasyon', 'app_admin_qna_moderation', $currentPath, '/yonetim/bolum/soru-cevap/moderasyon', false, 'filter');
             }
             if ($this->adminAuthorization->canManageQnaPublications($actor)) {
-                $items[] = $this->item('qna_publications', 'Vitrin yayınları', 'app_admin_qna_publications', $currentPath, '/yonetim/bolum/soru-cevap/vitrin', false, 'questions');
+                $items[] = $this->item('qna_publications', 'Vitrin yayınları', 'app_admin_qna_publications', $currentPath, '/yonetim/bolum/soru-cevap/vitrin', false, 'globe');
             }
             if ($this->adminAuthorization->canManageQnaExpertAssignments($actor)) {
-                $items[] = $this->item('qna_expert_assignments', 'Uzman atamaları', 'app_admin_qna_expert_assignments', $currentPath, '/yonetim/bolum/soru-cevap/uzman-atamalari', false, 'questions');
+                $items[] = $this->item('qna_expert_assignments', 'Uzman atamaları', 'app_admin_qna_expert_assignments', $currentPath, '/yonetim/bolum/soru-cevap/uzman-atamalari', false, 'users');
             }
             // feedback: AdminFeedbackController alone uses ADMIN_SECTION_ENTRY; no matching
             // AdminAuthorization method exists — item intentionally omitted.
-            $items[] = $this->item('home_sections', 'Ana sayfa bölümleri', 'app_admin_home_sections', $currentPath, '/yonetim/bolum/ana-sayfa', false, 'dashboard');
-            $items[] = $this->item('menu_footer', 'Menü ve footer', 'app_admin_menu_footer', $currentPath, '/yonetim/bolum/menu-footer', false, 'catalog');
+            $items[] = $this->item('home_sections', 'Ana sayfa bölümleri', 'app_admin_home_sections', $currentPath, '/yonetim/bolum/ana-sayfa', false, 'home');
+            $items[] = $this->item('menu_footer', 'Menü ve footer', 'app_admin_menu_footer', $currentPath, '/yonetim/bolum/menu-footer', false, 'nodes');
             $items[] = $this->item('pages', 'Sayfalar', 'app_admin_pages', $currentPath, '/yonetim/bolum/sayfalar', false, 'media_page');
-            $items[] = $this->item('hero_slider', 'Hero / Vitrin', 'app_admin_hero_slider', $currentPath, '/yonetim/bolum/vitrin', false, 'media_page');
-            $items[] = $this->item('seo', 'SEO', 'app_admin_seo', $currentPath, '/yonetim/bolum/seo', false, 'catalog');
-            $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'account');
-            $items[] = $this->item('notifications', 'Bildirimler', 'app_admin_notifications_overview', $currentPath, '/yonetim/bolum/bildirimler', false, 'account');
-            $items[] = $this->item('contact_support', 'İletişim ayarları', 'app_admin_contact_support', $currentPath, '/yonetim/bolum/iletisim', false, 'catalog');
+            $items[] = $this->item('hero_slider', 'Hero / Vitrin', 'app_admin_hero_slider', $currentPath, '/yonetim/bolum/vitrin', false, 'media_play');
+            $items[] = $this->item('seo', 'SEO', 'app_admin_seo', $currentPath, '/yonetim/bolum/seo', false, 'globe');
+            $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'support');
+            $items[] = $this->item('notifications', 'Bildirimler', 'app_admin_notifications_overview', $currentPath, '/yonetim/bolum/bildirimler', false, 'bell');
+            $items[] = $this->item('contact_support', 'İletişim ayarları', 'app_admin_contact_support', $currentPath, '/yonetim/bolum/iletisim', false, 'support');
         }
 
         $items[] = $this->item('account', 'Hesabım', 'app_account', $currentPath);

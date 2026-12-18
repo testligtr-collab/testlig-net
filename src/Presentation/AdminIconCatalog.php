@@ -15,6 +15,7 @@ final class AdminIconCatalog
      * @var list<string>
      */
     private const ALLOWED = [
+        'home',
         'dashboard',
         'system',
         'users',
@@ -35,6 +36,14 @@ final class AdminIconCatalog
         'media_play',
         'media_cloud',
         'archive',
+        'bell',
+        'support',
+        'globe',
+        'filter',
+        'nodes',
+        'flask',
+        'package',
+        'orders',
         self::DEFAULT,
     ];
 
