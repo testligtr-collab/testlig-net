@@ -14,6 +14,7 @@ use App\Repository\TeacherApplicationRepository;
 use App\Repository\UserRepository;
 use App\Service\UserAccountLifecycle;
 use App\Service\UserFactory;
+use App\Tests\Support\UniqueClientIp;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\MailerAssertionsTrait;
@@ -23,8 +24,6 @@ use Symfony\Component\Mime\Email;
 final class RegistrationControllerTest extends WebTestCase
 {
     use MailerAssertionsTrait;
-
-    private static int $ipCounter = 10;
 
     public function testRegisterChooserShowsFourOptions(): void
     {
@@ -42,7 +41,7 @@ final class RegistrationControllerTest extends WebTestCase
     public function testIpRateLimitBlocksFurtherRegistrationWithoutCreatingAccount(): void
     {
         $client = static::createClient();
-        $client->setServerParameter('REMOTE_ADDR', '198.51.100.77');
+        $client->setServerParameter('REMOTE_ADDR', UniqueClientIp::next());
 
         for ($i = 0; $i < 5; ++$i) {
             $crawler = $client->request('GET', '/kayit/ogrenci');
@@ -464,8 +463,7 @@ final class RegistrationControllerTest extends WebTestCase
     private function newClient(): KernelBrowser
     {
         $client = static::createClient();
-        $client->setServerParameter('REMOTE_ADDR', \sprintf('203.0.113.%d', self::$ipCounter % 200));
-        ++self::$ipCounter;
+        $client->setServerParameter('REMOTE_ADDR', UniqueClientIp::next());
 
         return $client;
     }

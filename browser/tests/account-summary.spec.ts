@@ -27,7 +27,7 @@ test('account summary layout for roles, membership, workspace, and long wrap', a
     await sa.setViewportSize(viewport);
     await sa.goto(accountPath);
     await expect(sa.getByRole('heading', { level: 1, name: 'Hesabım' })).toBeVisible();
-    await expect(sa.getByText('salt okunur özeti')).toBeVisible();
+    await expect(sa.getByText('Hesabındaki bilgilerin özeti')).toBeVisible();
     await expect(sa.locator('.account-summary-page')).toBeVisible();
     await expect(sa.getByRole('heading', { level: 2, name: 'Kimlik' })).toBeVisible();
     await expect(sa.getByRole('heading', { level: 2, name: 'Çalışma alanı' })).toBeVisible();

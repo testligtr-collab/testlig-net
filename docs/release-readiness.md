@@ -87,4 +87,4 @@ Yeni ürün alanı, yeni soru tipi, ödev, ödeme, reklam, yeni rol, production 
 ## Canlı yayın öncesi güvenlik
 
 - Süper Yönetici girişinde iki aşamalı doğrulama — canlı yayından ÖNCE açılacak (kullanıcı kararı 17.12: geliştirme sırasında kapalı).
-- Turnstile: `bot_protection` bayrağı açılmalı + gizlilik metnine Cloudflare (IP/tarayıcı bilgisi, yurt dışı aktarım) maddesi eklenmeli.
+- Turnstile: `bot_protection` bayrağı açılmalı. Gizlilik ve çerez sayfalarına Cloudflare (IP/tarayıcı sinyali, güvenlik amacı, yurt dışı aktarım; kapalıyken betik yok) maddesi eklendi; hukuki onay bekliyor (`docs/legal-review-checklist.md`).

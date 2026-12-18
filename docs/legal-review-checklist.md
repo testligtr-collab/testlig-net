@@ -22,6 +22,7 @@ Resmî başlıklar:
 - Kurumun veri sorumlusu mu yoksa veri işleyen mi olduğu
 - E-posta, barındırma ve video sağlayıcılarının sözleşmesel rolü
 - Robot doğrulaması açılmadan önce Cloudflare Turnstile için KVKK aydınlatması: form gönderiminde IP ve tarayıcı bilgisinin Cloudflare’e gitmesi ve yurt dışı aktarımın hukuki dayanağı
+- **Açık karar (bekliyor):** Turnstile açıkken Cloudflare’e giden IP/tarayıcı sinyallerinin hukuki şartı, yurt dışı aktarım aracı/ülke ve saklama süresi — public metin eklendi; veri sorumlusu onayı olmadan `bot_protection` canlıda açılmamalı
 - Reklam veya analitik açılmadan önce rıza ve çocuk güvenliği tasarımı
 - Ödeme açılmadan önce tüketici ve mesafeli sözleşme metinleri
 - Metin sürümü, yürürlük tarihi, mevcut kullanıcı geçişi ve kabul kanıtının nasıl saklanacağı

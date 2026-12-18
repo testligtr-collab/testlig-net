@@ -16,6 +16,7 @@ use App\Service\RateLimitKeyHasher;
 use App\Service\SecurityAuditRecorder;
 use App\Service\UserAccountLifecycle;
 use App\Service\UserFactory;
+use App\Tests\Support\UniqueClientIp;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Clock\ClockInterface;
@@ -39,8 +40,6 @@ final class PasswordResetFlowTest extends WebTestCase
     use MailerAssertionsTrait;
 
     private const GENERIC = 'Eğer bu e-posta ile kullanılabilir bir hesap varsa, parola yenileme bağlantısı gönderildi.';
-
-    private static int $ipCounter = 10;
 
     protected function setUp(): void
     {
@@ -197,7 +196,7 @@ final class PasswordResetFlowTest extends WebTestCase
     public function testIpRateLimitApplies(): void
     {
         $client = static::createClient();
-        $client->setServerParameter('REMOTE_ADDR', '198.51.100.200');
+        $client->setServerParameter('REMOTE_ADDR', UniqueClientIp::next());
         for ($i = 0; $i < 5; ++$i) {
             $crawler = $client->request('GET', '/sifremi-unuttum');
             $client->submit($crawler->selectButton('Bağlantı gönder')->form([
@@ -215,7 +214,7 @@ final class PasswordResetFlowTest extends WebTestCase
     public function testEmailKeyRateLimitApplies(): void
     {
         $client = static::createClient();
-        $client->setServerParameter('REMOTE_ADDR', '198.51.100.201');
+        $client->setServerParameter('REMOTE_ADDR', UniqueClientIp::next());
         for ($i = 0; $i < 3; ++$i) {
             $crawler = $client->request('GET', '/sifremi-unuttum');
             $client->submit($crawler->selectButton('Bağlantı gönder')->form([
@@ -441,16 +440,9 @@ final class PasswordResetFlowTest extends WebTestCase
     private function newClient(): KernelBrowser
     {
         $client = static::createClient();
-        $client->setServerParameter('REMOTE_ADDR', $this->uniqueIp());
+        $client->setServerParameter('REMOTE_ADDR', UniqueClientIp::next());
 
         return $client;
-    }
-
-    private function uniqueIp(): string
-    {
-        ++self::$ipCounter;
-
-        return \sprintf('198.51.100.%d', self::$ipCounter % 200);
     }
 
     private function generateTokenForEmail(KernelBrowser $client, string $email, int $lifetime = 3600): string

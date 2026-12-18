@@ -4,7 +4,7 @@
   Optional: description, action_href, action_label, heading_level (default 2), icon
 #}
 {% set level = heading_level|default(2) %}
-<div class="pui-empty pnl-empty" role="status">
+<div class="pui-empty pnl-empty" role="status"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
     {% if icon|default('') != '' %}
         <span class="pui-empty__icon" aria-hidden="true">
             {% include 'components/admin_icon.html.twig' with {icon: icon} only %}

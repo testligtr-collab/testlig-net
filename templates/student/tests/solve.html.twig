@@ -3,83 +3,87 @@
 {% block title %}Soru {{ test.position }} — {{ test.title }}{% endblock %}
 
 {% block student_content %}
-<section class="student-solve">
-    <nav class="student-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_student_tests') }}">Testler</a>
-        <span aria-hidden="true">/</span>
-        <a href="{{ path('app_student_test_show', {code: test.code}) }}">{{ test.title }}</a>
-    </nav>
-    <header class="student-solve__head">
-        <h1>{{ test.title }}</h1>
-        <p class="student-progress">Soru {{ test.position }} / {{ test.count }}</p>
-        {% if test.deadline %}
-            <p id="test-deadline" class="student-timer" data-controller="test-deadline" data-deadline="{{ test.deadline_iso }}">Süre bitişi: {{ test.deadline }}</p>
+<div class="pui-page">
+    <a class="pui-back" href="{{ path('app_student_test_show', {code: test.code}) }}">← {{ test.title }}</a>
+
+    <section class="student-solve">
+        <header class="student-solve__head pui-page-head">
+            <div class="pui-page-head__text">
+                <h1>{{ test.title }}</h1>
+                <p class="pui-muted-copy">Soru {{ test.position }} / {{ test.count }}</p>
+                {% if test.deadline %}
+                    <p id="test-deadline" class="student-timer pui-pill pui-pill--warn" data-controller="test-deadline" data-deadline="{{ test.deadline_iso }}">Süre bitişi: {{ test.deadline }}</p>
+                {% endif %}
+            </div>
+        </header>
+        {% if saved %}
+            <p class="student-test-saved pui-pill pui-pill--ok" role="status">Kaydedildi</p>
         {% endif %}
-    </header>
-    {% if saved %}
-        <p class="student-test-saved" role="status">Kaydedildi</p>
-    {% endif %}
 
-    <ol class="student-test-progress" aria-label="Sorular">
-        {% for item in test.progress %}
-            <li>
-                <a href="{{ path('app_student_test_solve', {code: test.code, s: item.position}) }}"
-                   {% if item.current %}aria-current="page"{% endif %}>
-                    {{ item.position }}
-                    <span class="visually-hidden">{% if item.answered %}cevaplandı{% else %}boş{% endif %}</span>
-                </a>
-            </li>
-        {% endfor %}
-    </ol>
-
-    <article class="student-test-question">
-        {% if test.stem_blocks|default([]) is not empty %}
-            {% include 'components/question_blocks.html.twig' with { blocks: test.stem_blocks } only %}
-        {% else %}
-            {% for line in test.stem %}
-                <p>{{ line }}</p>
+        <ol class="student-test-progress" aria-label="Sorular">
+            {% for item in test.progress %}
+                <li>
+                    <a href="{{ path('app_student_test_solve', {code: test.code, s: item.position}) }}"
+                       {% if item.current %}aria-current="page"{% endif %}>
+                        {{ item.position }}
+                        <span class="visually-hidden">{% if item.answered %}cevaplandı{% else %}boş{% endif %}</span>
+                    </a>
+                </li>
             {% endfor %}
-        {% endif %}
-        <form id="student-test-answer" method="post" action="{{ path('app_student_test_answer', {code: test.code}) }}">
-            <input type="hidden" name="_token" value="{{ csrf_token('student_test') }}">
-            <input type="hidden" name="position" value="{{ test.position }}">
-            <input type="hidden" name="expected_version" value="{{ test.expected_version }}">
-            <fieldset>
-                <legend class="visually-hidden">Seçenekler</legend>
-                {% for option in test.options %}
-                    <label class="student-test-option">
-                        <input type="radio" name="choice" value="{{ option.index }}" {% if option.selected %}checked{% endif %} required>
-                        <span>
-                            {% if option.blocks|default([]) is not empty %}
-                                {% include 'components/question_blocks.html.twig' with { blocks: option.blocks } only %}
-                            {% else %}
-                                {{ option.text }}
-                            {% endif %}
-                        </span>
-                    </label>
+        </ol>
+
+        <article class="student-test-question pui-card pui-card--pad">
+            {% if test.stem_blocks|default([]) is not empty %}
+                {% include 'components/question_blocks.html.twig' with { blocks: test.stem_blocks } only %}
+            {% else %}
+                {% for line in test.stem %}
+                    <p>{{ line }}</p>
                 {% endfor %}
-            </fieldset>
-            <button class="btn btn--ghost" type="submit">Kaydet</button>
+            {% endif %}
+            <form id="student-test-answer" class="pui-form" method="post" action="{{ path('app_student_test_answer', {code: test.code}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('student_test') }}">
+                <input type="hidden" name="position" value="{{ test.position }}">
+                <input type="hidden" name="expected_version" value="{{ test.expected_version }}">
+                <fieldset>
+                    <legend class="visually-hidden">Seçenekler</legend>
+                    {% for option in test.options %}
+                        <label class="student-test-option">
+                            <input type="radio" name="choice" value="{{ option.index }}" {% if option.selected %}checked{% endif %} required>
+                            <span>
+                                {% if option.blocks|default([]) is not empty %}
+                                    {% include 'components/question_blocks.html.twig' with { blocks: option.blocks } only %}
+                                {% else %}
+                                    {{ option.text }}
+                                {% endif %}
+                            </span>
+                        </label>
+                    {% endfor %}
+                </fieldset>
+                <div class="pui-form__actions">
+                    <button class="pui-btn pui-btn--ghost" type="submit">Kaydet</button>
+                </div>
+            </form>
+        </article>
+
+        <nav class="student-test-nav pui-actions" aria-label="Soru gezintisi">
+            {% if test.position > 1 %}
+                <a class="pui-btn pui-btn--ghost" href="{{ path('app_student_test_solve', {code: test.code, s: test.position - 1}) }}">Önceki</a>
+            {% endif %}
+            {% if test.position < test.count %}
+                <a class="pui-btn pui-btn--ghost" href="{{ path('app_student_test_solve', {code: test.code, s: test.position + 1}) }}">Sonraki</a>
+            {% endif %}
+        </nav>
+
+        <form id="student-test-finish" class="student-finish pui-card pui-card--pad pui-form" method="post" action="{{ path('app_student_test_finish', {code: test.code}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('student_test') }}">
+            <label class="student-finish__confirm pui-field">
+                <input type="checkbox" name="confirm" value="1" required>
+                <span>Testi bitirmek istiyorum</span>
+            </label>
+            <div class="pui-form__actions">
+                <button class="pui-btn pui-btn--solid" type="submit">Testi bitir</button>
+            </div>
         </form>
-    </article>
-
-    <nav class="student-test-nav" aria-label="Soru gezintisi">
-        {% if test.position > 1 %}
-            <a class="btn btn--ghost" href="{{ path('app_student_test_solve', {code: test.code, s: test.position - 1}) }}">Önceki</a>
-        {% endif %}
-        {% if test.position < test.count %}
-            <a class="btn btn--ghost" href="{{ path('app_student_test_solve', {code: test.code, s: test.position + 1}) }}">Sonraki</a>
-        {% endif %}
-    </nav>
-
-    <form id="student-test-finish" class="student-finish" method="post" action="{{ path('app_student_test_finish', {code: test.code}) }}">
-        <input type="hidden" name="_token" value="{{ csrf_token('student_test') }}">
-        <label class="student-finish__confirm">
-            <input type="checkbox" name="confirm" value="1" required>
-            Testi bitirmek istiyorum
-        </label>
-        <button class="btn btn--cta" type="submit">Testi bitir</button>
-    </form>
-</section>
+    </section>
+</div>
 {% endblock %}
-

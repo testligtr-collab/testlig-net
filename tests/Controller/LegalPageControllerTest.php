@@ -56,4 +56,29 @@ final class LegalPageControllerTest extends WebTestCase
             self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
         }
     }
+
+    public function testPrivacyPageDescribesTurnstileWhenEnabled(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/gizlilik');
+        self::assertResponseIsSuccessful();
+        $html = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('Robot doğrulaması (Cloudflare Turnstile)', $html);
+        self::assertStringContainsString('tarayıcıdan gelen teknik sinyalleri', $html);
+        self::assertStringContainsString('IP adresini', $html);
+        self::assertStringContainsString('yurt dışında', $html);
+        self::assertStringContainsString('kapalıyken Cloudflare betiği yüklenmez', $html);
+        self::assertStringNotContainsString('consent', strtolower($html));
+    }
+
+    public function testCookiesPageDescribesTurnstileScriptBoundary(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/cerez-politikasi');
+        self::assertResponseIsSuccessful();
+        $html = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('Robot doğrulaması (Cloudflare Turnstile)', $html);
+        self::assertStringContainsString('Kapalıyken bu betik yüklenmez', $html);
+        self::assertStringNotContainsString('consent', strtolower($html));
+    }
 }

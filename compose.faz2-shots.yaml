@@ -1,0 +1,27 @@
+# Temporary overlay for Faz 2 screenshots — isolated project/ports.
+# Usage: docker compose -p testlig-faz2 -f compose.yaml -f compose.faz2-shots.yaml up -d
+# Tear down: docker compose -p testlig-faz2 -f compose.yaml -f compose.faz2-shots.yaml down
+# (Do NOT use down -v.)
+
+services:
+  app:
+    container_name: testlig_faz2_app
+    environment:
+      APP_ENV: test
+      LOCK_DSN: redis://redis:6379
+      DEFAULT_URI: http://localhost:18080
+  web:
+    container_name: testlig_faz2_web
+    ports: !override
+      - "18080:80"
+  database:
+    container_name: testlig_faz2_database
+    ports: !override
+      - "13306:3306"
+  redis:
+    container_name: testlig_faz2_redis
+  mailpit:
+    container_name: testlig_faz2_mailpit
+    ports: !override
+      - "18025:8025"
+      - "11025:1025"

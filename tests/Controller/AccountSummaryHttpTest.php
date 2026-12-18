@@ -80,7 +80,7 @@ final class AccountSummaryHttpTest extends WebTestCase
             self::assertResponseIsSuccessful($email);
             self::assertSelectorExists('.account-summary-page');
             self::assertSelectorTextContains('#account-summary-heading', 'Hesabım');
-            self::assertSelectorTextContains('.account-summary__lede', 'salt okunur özeti');
+            self::assertSelectorTextContains('.account-summary__lede', 'Hesabındaki bilgilerin özeti');
             self::assertSelectorTextContains('.account-summary__field:nth-child(1) .account-summary__value', $first);
             self::assertSelectorTextContains('.account-summary__field:nth-child(2) .account-summary__value', $last);
             self::assertSelectorTextContains('.account-summary__value--wrap', $email);

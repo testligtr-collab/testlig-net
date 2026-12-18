@@ -3,18 +3,16 @@
 {% block title %}Profilim — Öğrenci — Testlig{% endblock %}
 
 {% block student_content %}
-<section class="student-form-card">
-    <nav class="student-breadcrumb" aria-label="Konum">
-        <a href="{{ path('app_student_dashboard') }}">Panel</a>
-        <span aria-hidden="true">/</span>
-        <span>Profil</span>
-    </nav>
-    <h1>Profilim</h1>
-    <p class="muted">Sınıf ve öğrenme bilgilerini buradan güncelleyebilirsin. E-posta ve parola için <a href="{{ path('app_account') }}">Hesabım</a> sayfasını kullan.</p>
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Profilim',
+        description: 'Sınıf ve öğrenme bilgilerini buradan güncelleyebilirsin. E-posta ve parola için Hesabım sayfasını kullan.',
+    } only %}
+
     {% if institution_memberships is not empty %}
-        <section aria-labelledby="institution-heading">
-            <h2 id="institution-heading">Kurum ve sınıf</h2>
-            <ul>
+        <section class="pui-card pui-card--pad" aria-labelledby="institution-heading">
+            <h2 id="institution-heading" class="pui-title-sm">Kurum ve sınıf</h2>
+            <ul class="pui-stack">
                 {% for membership in institution_memberships %}
                     <li>{{ membership.institutionName }} · {{ membership.roleLabel }} · {{ membership.statusLabel }}{% if membership.classroomNames is not empty %} · {{ membership.classroomNames|join(', ') }}{% endif %}</li>
                 {% endfor %}
@@ -22,77 +20,84 @@
         </section>
     {% endif %}
 
-    {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'student-setup__form'}}) }}
-        {{ form_errors(form) }}
+    <section class="pui-card pui-card--pad">
+        {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'pui-form'}}) }}
+            {{ form_errors(form) }}
 
-        <div class="form-row">
-            {{ form_label(form.gradeLevel) }}
-            {{ form_widget(form.gradeLevel) }}
-            {{ form_errors(form.gradeLevel) }}
-        </div>
+            <div class="pui-field">
+                {{ form_label(form.gradeLevel) }}
+                {{ form_widget(form.gradeLevel) }}
+                {{ form_errors(form.gradeLevel) }}
+            </div>
 
-        <div class="form-row">
-            {{ form_label(form.schoolName) }}
-            {{ form_widget(form.schoolName) }}
-            {{ form_errors(form.schoolName) }}
-        </div>
+            <div class="pui-field">
+                {{ form_label(form.schoolName) }}
+                {{ form_widget(form.schoolName) }}
+                {{ form_errors(form.schoolName) }}
+            </div>
 
-        <div class="form-row">
-            {{ form_label(form.city) }}
-            {{ form_widget(form.city) }}
-            {{ form_errors(form.city) }}
-        </div>
+            <div class="pui-field">
+                {{ form_label(form.city) }}
+                {{ form_widget(form.city) }}
+                {{ form_errors(form.city) }}
+            </div>
 
-        <div class="form-row">
-            {{ form_label(form.learningGoal) }}
-            {{ form_widget(form.learningGoal) }}
-            {{ form_errors(form.learningGoal) }}
-        </div>
+            <div class="pui-field">
+                {{ form_label(form.learningGoal) }}
+                {{ form_widget(form.learningGoal) }}
+                {{ form_errors(form.learningGoal) }}
+            </div>
 
-        <button type="submit" class="btn btn--cta">Kaydet</button>
-    {{ form_end(form) }}
-</section>
+            <div class="pui-form__actions">
+                <button type="submit" class="pui-btn pui-btn--solid">Kaydet</button>
+                <a class="pui-btn pui-btn--ghost" href="{{ path('app_account') }}">Hesabım</a>
+            </div>
+        {{ form_end(form) }}
+    </section>
 
-<section class="student-form-card" id="velilerim">
-    <h2>Velilerim</h2>
-    <p class="muted">Bağlantı kodu 15 dakika geçerlidir ve yalnız bir kez kullanılabilir. Kodu veliye uygulama dışında ilet. E-posta gösterilmez.</p>
-    <input type="hidden" id="parent-link-revoke-token" value="{{ csrf_token('student_parent_link_revoke') }}">
+    <section class="pui-card pui-card--pad" id="velilerim">
+        <h2 class="pui-title-sm">Velilerim</h2>
+        <p class="pui-muted-copy">Bağlantı kodu 15 dakika geçerlidir ve yalnız bir kez kullanılabilir. Kodu veliye uygulama dışında ilet. E-posta gösterilmez.</p>
+        <input type="hidden" id="parent-link-revoke-token" value="{{ csrf_token('student_parent_link_revoke') }}">
 
-    {% if issued_parent_code %}
-        <div class="form-row">
-            <label for="parent-link-code">Bağlantı kodu</label>
-            <input id="parent-link-code" class="form-control" readonly value="{{ issued_parent_code }}">
-            <p class="muted">Kodu şimdi seçip kopyala. Bu kod bir daha gösterilmez.</p>
-        </div>
-    {% elseif open_parent_code %}
-        <p>Açık bir bağlantı kodun var. Son kullanma: {{ open_parent_code.expiresLabel }}.</p>
-        <form method="post" action="{{ path('app_student_parent_code_revoke') }}">
-            <input type="hidden" name="_token" value="{{ csrf_token('student_parent_code_revoke') }}">
-            <button type="submit" class="btn btn--ghost">Kodu iptal et</button>
+        {% if issued_parent_code %}
+            <div class="pui-field">
+                <label for="parent-link-code">Bağlantı kodu</label>
+                <input id="parent-link-code" readonly value="{{ issued_parent_code }}">
+                <p class="pui-field-help">Kodu şimdi seçip kopyala. Bu kod bir daha gösterilmez.</p>
+            </div>
+        {% elseif open_parent_code %}
+            <p class="pui-muted-copy">Açık bir bağlantı kodun var. Son kullanma: {{ open_parent_code.expiresLabel }}.</p>
+            <form method="post" action="{{ path('app_student_parent_code_revoke') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('student_parent_code_revoke') }}">
+                <button type="submit" class="pui-btn pui-btn--ghost">Kodu iptal et</button>
+            </form>
+        {% endif %}
+
+        <form class="pui-form__actions" method="post" action="{{ path('app_student_parent_code_issue') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('student_parent_code_issue') }}">
+            <button type="submit" class="pui-btn pui-btn--solid">Yeni bağlantı kodu oluştur</button>
         </form>
-    {% endif %}
 
-    <form method="post" action="{{ path('app_student_parent_code_issue') }}">
-        <input type="hidden" name="_token" value="{{ csrf_token('student_parent_code_issue') }}">
-        <button type="submit" class="btn btn--cta">Yeni bağlantı kodu oluştur</button>
-    </form>
-
-    {% if parent_links is empty %}
-        <p class="muted">Bağlı veli yok.</p>
-    {% else %}
-        <ul>
-            {% for link in parent_links %}
-                <li>
-                    <span>{{ link.displayName }}</span>
-                    <span class="muted">{{ link.sinceLabel }}</span>
-                    <form method="post" action="{{ path('app_student_parent_link_revoke') }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('student_parent_link_revoke') }}">
-                        <input type="hidden" name="reference" value="{{ link.reference }}">
-                        <button type="submit" class="btn btn--ghost">Bağlantıyı kaldır</button>
-                    </form>
-                </li>
-            {% endfor %}
-        </ul>
-    {% endif %}
-</section>
+        {% if parent_links is empty %}
+            <p class="pui-muted-copy">Henüz bağlı veli yok.</p>
+        {% else %}
+            <ul class="pui-list-cards">
+                {% for link in parent_links %}
+                    <li class="pui-list-card">
+                        <span class="pui-list-card__title">{{ link.displayName }}</span>
+                        <p class="pui-list-card__meta">{{ link.sinceLabel }}</p>
+                        <div class="pui-list-card__side">
+                            <form method="post" action="{{ path('app_student_parent_link_revoke') }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('student_parent_link_revoke') }}">
+                                <input type="hidden" name="reference" value="{{ link.reference }}">
+                                <button type="submit" class="pui-btn pui-btn--ghost pui-btn--compact">Bağlantıyı kaldır</button>
+                            </form>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+</div>
 {% endblock %}
