@@ -1575,6 +1575,7 @@
         "2026-12-18 kod (Görev 63 panel ince ayar, feature/x10-panel-ince-ayar): Öğrenci tarih çipi tr_TR (locale_day); hızlı erişim başlıkları #fff; Panelim iki satır (karşılama+devam / ödevler+son test, boş durum kartı); öğretmen sayaç–bölüm 20px gap; veli içerik tam genişlik (40rem kaldırıldı) + avatar Inter 700. panel-sonra üzerine yazıldı. X10 partial; CI/merge/production ayrı. PR https://github.com/testligtr-collab/testlig-net/pull/292"
       ],
       "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/292",
         "https://github.com/testligtr-collab/testlig-net/pull/291",
         "https://github.com/testligtr-collab/testlig-net/pull/290",
         "https://github.com/testligtr-collab/testlig-net/pull/150",
