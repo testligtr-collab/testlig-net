@@ -55,7 +55,7 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await expect(page.locator('.aui-table-scroll').first()).toHaveAttribute('tabindex', '0');
     await expect.poll(async () => published.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
     expect(await oneLine(published.locator('.aui-qb__status .aui-chip'))).toBeTruthy();
-    expect(await oneLine(published.locator('.aui-qb__action a'))).toBeTruthy();
+    expect(await oneLine(published.locator('.aui-qb__action a').first())).toBeTruthy();
     expect(await oneLine(published.locator('.aui-qb__relation'))).toBeTruthy();
     const statusBox = await published.locator('.aui-qb__status .aui-chip').boundingBox();
     const actionBox = await published.locator('.aui-qb__action a').first().boundingBox();

@@ -18,6 +18,7 @@
 }
 
 body.is-admin-panel:not(.is-workspace) {
+    --aui-menu: #14213F;
     margin: 0;
     background: var(--tblr-body-bg);
     font-family: var(--tblr-font-sans-serif);
@@ -680,8 +681,9 @@ body.is-admin-panel:not(.is-workspace) .aui-crumb.page-pretitle {
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow {
-    flex: 1;
-    min-width: 240px;
+    flex: 1 1 12rem;
+    min-width: 0;
+    max-width: 100%;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-filter select.aui-control {
@@ -933,10 +935,12 @@ body.is-admin-panel:not(.is-workspace) .aui-blog .aui-table-scroll {
 }
 
 /* Tabler nav-tabs stay nowrap by default; long blog status labels must wrap. */
-body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs {
-    flex-wrap: wrap;
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs,
+body.is-admin-panel:not(.is-workspace) .nav.nav-tabs.aui-tabs {
+    flex-wrap: wrap !important;
     row-gap: 4px;
     max-width: 100%;
+    overflow-x: visible;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-item {
@@ -945,6 +949,24 @@ body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-item {
 
 body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-link {
     white-space: normal;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page-header__row.row,
+body.is-admin-panel:not(.is-workspace) .aui-page-header > .row {
+    flex-wrap: wrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page-header__actions {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    max-width: 100%;
+    justify-content: flex-start;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow {
+    flex: 1 1 12rem;
+    min-width: 0;
+    max-width: 100%;
 }
 
 body.is-admin-panel:not(.is-workspace) .tl-topbar-tools {

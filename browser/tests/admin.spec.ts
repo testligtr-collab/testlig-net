@@ -71,7 +71,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await expect(adminPage.locator('.aui-stat-row .aui-stat')).toHaveCount(4);
   await adminPage.setViewportSize({ width: 640, height: 800 });
   await adminPage.goto('/yonetim');
-  const zoomMenu = adminPage.getByRole('button', { name: 'Menü', exact: true });
+  const zoomMenu = adminPage.getByRole('button', { name: 'Menüyü aç veya kapat' });
   await expect(zoomMenu).toBeVisible();
   const zoomBox = await zoomMenu.boundingBox();
   expect(zoomBox).not.toBeNull();
@@ -1028,7 +1028,7 @@ async function shotFull(page: Page, info: TestInfo, name: string): Promise<void>
 }
 
 async function closeDrawer(page: import('@playwright/test').Page): Promise<void> {
-  const menu = page.getByRole('button', { name: 'Menü', exact: true });
+  const menu = page.getByRole('button', { name: 'Menüyü aç veya kapat' });
   if (!(await menu.isVisible())) {
     return;
   }

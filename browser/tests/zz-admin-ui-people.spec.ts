@@ -111,7 +111,8 @@ test('admin UI kit: Genel bakış ve Kişiler sayfaları temiz görünür', asyn
   const stuck = await page.locator('#panel-sidebar').boundingBox();
   expect(stuck).not.toBeNull();
   expect(Math.abs(stuck!.y)).toBeLessThanOrEqual(1);
-  const column = await page.evaluate(() => getComputedStyle(document.querySelector('.panel-shell')!, '::before').backgroundColor);
+  // Tabler shell paints #panel-sidebar; legacy aui ::before column is disabled.
+  const column = await page.evaluate(() => getComputedStyle(document.querySelector('#panel-sidebar')!).backgroundColor);
   expect(column).toBe('rgb(20, 33, 63)');
   await page.evaluate(() => window.scrollTo(0, 0));
   await fullPageShot(page, info, 'superadmin-admin-ui-people-menu-uzun-sayfa-1440.png');
