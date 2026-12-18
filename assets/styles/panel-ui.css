@@ -90,11 +90,13 @@ body[data-panel-role],
     margin: 0;
 }
 
-/* workspace.css `.is-workspace .workspace-page { width: min(72rem, calc(100% - 2rem)) }`
-   expands document scrollWidth inside the panel shell. Override with higher specificity. */
+/* workspace.css / portal.css `width: min(72rem, …)` expands document scrollWidth
+   inside the panel shell. Override with higher specificity. */
 body[data-panel-role].is-workspace .workspace-page,
 body[data-panel-role] .pnl-content > .workspace-page,
-body[data-panel-role] .pui-content > .workspace-page {
+body[data-panel-role] .pui-content > .workspace-page,
+body[data-panel-role] .pui-content > .pui-page.shw-page,
+body[data-panel-role] .pui-content > .pui-page.sqna-page {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -1652,8 +1654,29 @@ body[data-panel-role] .pui-card {
 
 .pui-page.shw-page,
 .pui-page.sqna-page {
+    width: 100%;
     max-width: 100%;
+    min-width: 0;
     overflow-x: hidden;
+}
+
+.pui-page.shw-page textarea,
+.pui-page.shw-page input[type="file"],
+.pui-page.shw-page .pui-field,
+.pui-page.shw-page .pui-actions {
+    max-width: 100%;
+    min-width: 0;
+}
+
+.pui-page.shw-page .pui-field:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.pui-page.shw-page .pui-field:has(input[type="checkbox"]) > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .pui-grid-3 > *,
