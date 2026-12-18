@@ -36,7 +36,7 @@
                         {% for ticket in page.rows %}
                             <tr data-testid="support-row" data-status="{{ ticket.status.value }}">
                                 <th scope="row">
-                                    <a class="pui-table__link" href="{{ path('app_support_show', {id: ticket.id.toRfc4122()}) }}">{{ ticket.subject }}</a>
+                                    <a class="pui-table__link support-list__subject" href="{{ path('app_support_show', {id: ticket.id.toRfc4122()}) }}">{{ ticket.subject }}</a>
                                 </th>
                                 <td>
                                     <span class="pui-pill pui-pill--soft" data-testid="support-row-status">{{ ticket.status.label() }}</span>
@@ -53,7 +53,7 @@
             <ul class="pui-list-cards pui-list-cards--mobile">
                 {% for ticket in page.rows %}
                     <li class="pui-list-card" data-status="{{ ticket.status.value }}">
-                        <a class="pui-list-card__title" href="{{ path('app_support_show', {id: ticket.id.toRfc4122()}) }}">{{ ticket.subject }}</a>
+                        <a class="pui-list-card__title support-list__subject" href="{{ path('app_support_show', {id: ticket.id.toRfc4122()}) }}">{{ ticket.subject }}</a>
                         <p class="pui-list-card__meta">{{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</p>
                         <div class="pui-list-card__side">
                             <span class="pui-pill pui-pill--soft">{{ ticket.status.label() }}</span>

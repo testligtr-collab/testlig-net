@@ -4,7 +4,7 @@
 
 {% block student_content %}
 <div class="pui-page">
-    <a class="pui-back" href="{{ path('app_student_course_unit', {subjectSlug: subject.slug, unitSlug: unit.slug}) }}">← {{ unit.name }}</a>
+    <a class="pui-back" href="{{ path('app_student_course_unit', {subjectSlug: subject.slug, unitSlug: unit.slug}) }}">← {{ subject.name }} · {{ unit.name }}</a>
     {% include 'panel/_pui_page_head.html.twig' with {
         title: topic.name,
         description: topic.summary|default(''),
