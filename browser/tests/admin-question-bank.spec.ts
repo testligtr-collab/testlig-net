@@ -58,7 +58,7 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     expect(await oneLine(published.locator('.aui-qb__action a'))).toBeTruthy();
     expect(await oneLine(published.locator('.aui-qb__relation'))).toBeTruthy();
     const statusBox = await published.locator('.aui-qb__status .aui-chip').boundingBox();
-    const actionBox = await published.locator('.aui-qb__action a').boundingBox();
+    const actionBox = await published.locator('.aui-qb__action a').first().boundingBox();
     expect(statusBox && actionBox).toBeTruthy();
     const mid = (box: { y: number; height: number }) => box.y + box.height / 2;
     expect(Math.abs(mid(statusBox!) - mid(actionBox!))).toBeLessThan(8);
@@ -68,14 +68,11 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await assertLayout(page);
     await capture(page, info, `admin-sorular-${viewport.name}.png`);
     if (viewport.name === '1440') {
-      const summary = row.locator('summary');
-      await summary.focus();
-      expect(await summary.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
-      await summary.click();
-      const code = row.locator('code').first();
+      // Tabler T1: satırda yalnız soru kökü + küçük gri kod; Teknik bilgiler kutusu kalktı.
+      const code = row.locator('.aui-qb__code');
+      await expect(code).toBeVisible();
       const box = await code.boundingBox();
       expect(box).toBeTruthy();
-      expect(box!.width).toBeGreaterThan(box!.height);
       expect(box!.width).toBeGreaterThan(40);
       await capture(page, info, 'admin-sorular-teknik-1440.png');
     }
