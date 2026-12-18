@@ -125,9 +125,10 @@
         <div class="panel-content page-body">
             {% for label, messages in app.flashes %}
                 {% for message in messages %}
-                    {% set flash_tone = label == 'success' ? 'success' : (label == 'error' ? 'danger' : (label == 'warning' ? 'warning' : 'info')) %}
+                    {% set flash_tone = label == 'success' ? 'success' : (label == 'error' ? 'error' : (label == 'warning' ? 'warning' : 'info')) %}
+                    {% set alert_tone = flash_tone == 'error' ? 'danger' : flash_tone %}
                     <div class="container-xl">
-                        <div class="alert alert-{{ flash_tone }} admin-flash aui-notice aui-notice--{{ label == 'error' ? 'error' : flash_tone }}" role="{{ label == 'error' ? 'alert' : 'status' }}"{% if label == 'error' %} tabindex="-1"{% endif %}>{{ message }}</div>
+                        <div class="alert alert-{{ alert_tone }} admin-flash admin-flash--{{ flash_tone }} aui-notice aui-notice--{{ flash_tone }}" role="{{ label == 'error' ? 'alert' : 'status' }}"{% if label == 'error' %} tabindex="-1"{% endif %}>{{ message }}</div>
                     </div>
                 {% endfor %}
             {% endfor %}
