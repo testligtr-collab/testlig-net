@@ -421,7 +421,9 @@ body[data-panel-role] {
         flex-direction: column;
         grid-row: 1;
         grid-column: 1;
-        height: 100vh;
+        align-self: stretch;
+        height: auto;
+        min-height: 100%;
         background: var(--pnl-surface);
         border-right: 1px solid var(--pnl-line);
     }

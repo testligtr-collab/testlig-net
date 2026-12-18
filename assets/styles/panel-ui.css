@@ -32,7 +32,8 @@ body[data-panel-role="institution"] {
     --pui-accent-ink: #9A330A;
 }
 
-body[data-panel-role] {
+body[data-panel-role],
+.is-admin-panel {
     --pui-ink: #0E1630;
     --pui-muted: #5B6584;
     --pui-line: #E3E8F2;
@@ -49,6 +50,17 @@ body[data-panel-role] {
     --pnl-ink-muted: var(--pui-muted);
     --pnl-line: var(--pui-line);
     --pnl-sidebar-w: 256px;
+}
+
+/* Admin shell has no data-panel-role; keep workspace dashboard accents. */
+.is-admin-panel:not([data-panel-role]) {
+    --pui-accent: #3550E6;
+    --pui-accent-strong: #2238B8;
+    --pui-accent-soft: #E8ECFF;
+    --pui-accent-ink: #2238B8;
+    --pnl-accent: var(--pui-accent);
+    --pnl-accent-strong: var(--pui-accent-strong);
+    --pnl-accent-soft: var(--pui-accent-soft);
 }
 
 .pui-shell {
@@ -1232,5 +1244,146 @@ body[data-panel-role] .pui-content > .workspace-page {
     .pui-sidebar {
         display: flex;
         flex-direction: column;
+        align-self: stretch;
+        height: auto;
+        min-height: 100%;
     }
+}
+
+/* Workspace dashboard (teacher shell + admin shell) */
+
+.is-admin-panel .pui-page,
+body[data-panel-role] .pui-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.is-admin-panel .pui-page a:not(.pui-btn):not(.pui-view-tab),
+body[data-panel-role] .pui-page a:not(.pui-btn):not(.pui-view-tab) {
+    color: inherit;
+}
+
+.is-admin-panel .pui-stat,
+body[data-panel-role] .pui-stat {
+    background: var(--pui-surface);
+    border: 1px solid var(--pui-line);
+    border-radius: var(--pui-radius);
+    align-items: flex-start;
+    text-align: left;
+    min-height: 112px;
+    box-sizing: border-box;
+    color: var(--pui-ink);
+    text-decoration: none;
+}
+
+.is-admin-panel .pui-btn,
+body[data-panel-role] .pui-btn {
+    border-radius: var(--pui-radius-sm);
+    min-height: var(--pui-tap);
+    text-decoration: none;
+}
+
+.is-admin-panel .pui-btn--solid,
+body[data-panel-role] .pui-btn--solid {
+    background: var(--pui-ink);
+    color: #fff;
+    border: 0;
+}
+
+.is-admin-panel .pui-btn--ghost,
+body[data-panel-role] .pui-btn--ghost {
+    background: #fff;
+    color: var(--pui-ink);
+    border: 1px solid #D5DCEB;
+}
+
+.is-admin-panel .pui-card,
+body[data-panel-role] .pui-card {
+    background: var(--pui-surface);
+    border: 1px solid var(--pui-line);
+    border-radius: var(--pui-radius);
+}
+
+.pui-stat__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    text-align: left;
+}
+
+.pui-section-gap {
+    margin-top: 0;
+}
+
+.pui-view-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.pui-view-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid #D5DCEB;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--pui-ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pui-view-tab.is-active,
+.pui-view-tab[aria-current="page"] {
+    background: var(--pui-ink);
+    border-color: var(--pui-ink);
+    color: #fff;
+}
+
+.pui-flow-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--pui-ink);
+}
+
+.pui-flow-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--pui-line);
+    border-radius: var(--pui-radius-sm);
+    background: #FBFCFE;
+    min-width: 0;
+}
+
+.pui-flow-item__title {
+    color: var(--pui-ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.pui-flow-item__title:hover,
+.pui-flow-item__title:focus-visible {
+    color: var(--pui-accent-strong);
+}
+
+.pui-flow-item__meta {
+    font-size: 12px;
+    color: var(--pui-muted);
+}
+
+.pui-flow-item__late {
+    font-size: 12px;
+    font-weight: 700;
+    color: #9B1C1C;
 }

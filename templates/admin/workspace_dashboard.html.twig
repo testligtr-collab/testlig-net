@@ -24,23 +24,22 @@
             {% if can_assign_homework %}
                 <a class="pui-btn pui-btn--solid" href="{{ path('app_teacher_homework_new') }}">Ödev ver</a>
             {% endif %}
+            {% if tabs is not empty and not teacher %}
+                <nav class="pui-view-tabs ws-tabs" aria-label="Çalışma alanı görünümü">
+                    {% for tab in tabs %}
+                        <a class="pui-view-tab {% if tab.active %}is-active{% endif %}" href="{{ tab.href }}" data-view="{{ tab.key }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
+                    {% endfor %}
+                </nav>
+            {% endif %}
         </div>
     </div>
-
-    {% if tabs is not empty %}
-        <nav class="pui-actions ws-tabs" aria-label="Çalışma alanı görünümü">
-            {% for tab in tabs %}
-                <a class="pui-btn {% if tab.active %}pui-btn--solid{% else %}pui-btn--ghost{% endif %}" href="{{ tab.href }}" data-view="{{ tab.key }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
-            {% endfor %}
-        </nav>
-    {% endif %}
 
     {% if teacher %}
         <div data-section="teacher">
         <section class="pui-grid-4">
             <div class="pui-stat" data-teacher-metric="students">
                 <span class="pui-stat__icon pui-stat__icon--violet" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
-                <div>
+                <div class="pui-stat__text">
                     <span class="pui-stat__label">Öğrencilerim</span>
                     <span class="pui-stat__value workspace-metric__value">{{ teacher.studentCount }}</span>
                     <span class="pui-stat__hint">{{ teacher.classrooms|length }} sınıfta</span>
@@ -48,7 +47,7 @@
             </div>
             <div class="pui-stat" data-teacher-metric="pending">
                 <span class="pui-stat__icon pui-stat__icon--warn" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'calendar'} only %}</span>
-                <div>
+                <div class="pui-stat__text">
                     <span class="pui-stat__label">Değerlendirme bekleyen</span>
                     <span class="pui-stat__value workspace-metric__value">{{ teacher.pendingCount }}</span>
                     <span class="pui-stat__hint">Teslim edilmiş, henüz değerlendirilmemiş</span>
@@ -56,7 +55,7 @@
             </div>
             <div class="pui-stat" data-teacher-metric="homework">
                 <span class="pui-stat__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'clock'} only %}</span>
-                <div>
+                <div class="pui-stat__text">
                     <span class="pui-stat__label">Aktif ödev</span>
                     <span class="pui-stat__value workspace-metric__value">{{ teacher.activeHomeworkCount }}</span>
                     <span class="pui-stat__hint">Teslim tarihi geçmemiş</span>
@@ -65,7 +64,7 @@
             {% set drafts_card = cards|filter(c => c.key == 'drafts')|first %}
             <div class="pui-stat" data-metric="drafts">
                 <span class="pui-stat__icon pui-stat__icon--ok" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'learning_contents'} only %}</span>
-                <div>
+                <div class="pui-stat__text">
                     <span class="pui-stat__label">{{ drafts_card ? drafts_card.label : 'Taslak içeriklerim' }}</span>
                     <span class="pui-stat__value workspace-metric__value">{{ drafts_card ? drafts_card.value : 0 }}</span>
                     <span class="pui-stat__hint">{{ drafts_card ? drafts_card.hint : 'Sahibi olduğunuz taslaklar.' }}</span>
@@ -73,14 +72,11 @@
             </div>
         </section>
 
-        <section class="pui-grid-3">
+        <section class="pui-grid-3 pui-section-gap">
             <div class="pui-card pui-span-2">
                 <div class="pui-section-head">
                     <h2>Değerlendirme bekleyenler</h2>
                     <span class="pui-count">{{ teacher.pendingCount }}</span>
-                    {% if can_assign_homework %}
-                        <a class="btn--create" href="{{ path('app_teacher_homework_new') }}">+ Ödev ver</a>
-                    {% endif %}
                     <a href="{{ path('app_teacher_homeworks') }}">Hepsini gör</a>
                 </div>
                 {% if teacher.pending is empty %}
@@ -106,12 +102,16 @@
             <div class="pui-card" data-metric="classrooms">
                 <div class="pui-section-head">
                     <h2>Sınıflarım</h2>
-                    <span class="pui-stat__value pui-count">{{ teacher.classrooms|length }}</span>
+                    <span class="pui-count">{{ teacher.classrooms|length }}</span>
                     <a href="{{ path('app_teacher_classrooms') }}">Tümü</a>
                 </div>
                 {% for classroom in teacher.classrooms %}
+                    {% set mark_parts = classroom.name|split(' ')|filter(p => p|trim != '') %}
+                    {% set mark = classroom.name|length <= 4
+                        ? classroom.name
+                        : (mark_parts|map(p => p|slice(0, 1))|join|upper|slice(0, 2)) %}
                     <a class="pui-row" href="{{ path('app_teacher_classrooms') }}" data-classroom-card>
-                        <span class="pui-mini-mark pui-mini-mark--accent" aria-hidden="true">{{ classroom.name|slice(0, 3) }}</span>
+                        <span class="pui-mini-mark pui-mini-mark--accent" aria-hidden="true">{{ mark }}</span>
                         <span class="pui-row__body">
                             <span class="pui-row__title">{{ classroom.label(teacher.withInstitution) }}</span>
                             <span class="pui-row__meta" data-classroom-students>{{ classroom.studentCount }} öğrenci · <span data-classroom-homework>{{ classroom.activeHomeworkCount }} aktif ödev</span></span>
@@ -125,9 +125,19 @@
         <section class="pui-grid-4" aria-labelledby="workspace-summary-heading">
             <h2 id="workspace-summary-heading" class="sr-only">Bugün</h2>
             {% for card in cards %}
+                {% set icon = card.key == 'drafts' ? 'learning_contents'
+                    : (card.key == 'review' ? 'search'
+                    : (card.key == 'published_week' ? 'globe'
+                    : (card.key == 'questions' ? 'questions'
+                    : (card.key == 'tests' ? 'tests'
+                    : (card.key == 'classrooms' ? 'classrooms' : 'dashboard'))))) %}
+                {% set icon_mod = card.key == 'review' ? 'pui-stat__icon--warn'
+                    : (card.key == 'published_week' ? 'pui-stat__icon--ok'
+                    : (card.key == 'drafts' ? 'pui-stat__icon--violet' : '')) %}
                 {% if card.href %}
                     <a class="pui-stat" href="{{ card.href }}" data-metric="{{ card.key }}">
-                        <div>
+                        <span class="pui-stat__icon {{ icon_mod }}" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: icon} only %}</span>
+                        <div class="pui-stat__text">
                             <span class="pui-stat__label">{{ card.label }}</span>
                             <span class="pui-stat__value workspace-metric__value">{{ card.value }}</span>
                             <span class="pui-stat__hint">{{ card.hint }}</span>
@@ -135,7 +145,8 @@
                     </a>
                 {% else %}
                     <div class="pui-stat" data-metric="{{ card.key }}">
-                        <div>
+                        <span class="pui-stat__icon {{ icon_mod }}" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: icon} only %}</span>
+                        <div class="pui-stat__text">
                             <span class="pui-stat__label">{{ card.label }}</span>
                             <span class="pui-stat__value workspace-metric__value">{{ card.value }}</span>
                             <span class="pui-stat__hint">{{ card.hint }}</span>
@@ -157,13 +168,15 @@
                     {% if view != 'inceleme' or column.key == 'in_review' %}
                         <div class="pui-card pui-card--pad" data-flow="{{ column.key }}"{% if column.key == 'in_review' and home.canReview %} id="review-queue"{% endif %}>
                             <div class="pui-actions pui-actions--flow">
-                                {% if column.key == 'draft' %}
-                                    <span class="pui-pill pui-pill--soft">Taslak</span>
-                                {% elseif column.key == 'in_review' %}
-                                    <span class="pui-pill pui-pill--warn">İncelemede</span>
-                                {% else %}
-                                    <span class="pui-pill pui-pill--ok">Yayında</span>
-                                {% endif %}
+                                <h3 class="pui-flow-title">
+                                    {% if column.key == 'draft' %}
+                                        Taslak
+                                    {% elseif column.key == 'in_review' %}
+                                        İncelemede
+                                    {% else %}
+                                        Yayında
+                                    {% endif %}
+                                </h3>
                                 <span class="pui-flow-count" data-flow-count>{{ column.count }}</span>
                             </div>
                             {% if column.items is empty %}
