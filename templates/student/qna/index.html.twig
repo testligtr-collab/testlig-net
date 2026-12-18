@@ -13,7 +13,7 @@
 
     {% if rows is empty %}
         {% include 'panel/_empty_state.html.twig' with {
-            title: 'Henüz gönderdiğin bir soru yok',
+            title: 'Henüz gönderdiğin bir soru yok.',
             description: has_eligible_topics ? 'Takıldığın bir konuyu sor; uzman yanıtı burada görünür.' : 'Önce bir ders konusu aç; sonra soru sorabilirsin.',
             action_href: has_eligible_topics ? path('app_student_qna_new') : path('app_student_courses'),
             action_label: has_eligible_topics ? 'İlk sorunu sor' : 'Derslere git',

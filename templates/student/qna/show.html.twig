@@ -21,7 +21,7 @@
     {% endfor %}
 
     <div class="pui-grid-3">
-        <div class="pui-span-2" style="display:flex;flex-direction:column;gap:16px">
+        <div class="pui-span-2 pui-stack">
             {% if detail.moderated %}
                 <article class="pui-card pui-card--pad" aria-labelledby="sqna-moderation-heading">
                     <h2 id="sqna-moderation-heading">Moderasyon durumu</h2>
@@ -31,14 +31,14 @@
             {% else %}
                 <article class="pui-card pui-card--pad">
                     <h2>Sorun</h2>
-                    <div class="pui-muted-copy" style="color:var(--pui-ink)" data-testid="sqna-question-body">{{ detail.questionText|nl2br }}</div>
+                    <div class="pui-body-copy" data-testid="sqna-question-body">{{ detail.questionText|nl2br }}</div>
                     <p class="pui-field-help">Gönderim: {{ detail.createdAtLocal }}</p>
                 </article>
 
                 <article class="pui-card pui-card--pad" aria-labelledby="sqna-answer-heading">
                     <h2 id="sqna-answer-heading">Uzman yanıtı</h2>
                     {% if detail.answered and detail.answerText is not null %}
-                        <div class="pui-muted-copy" style="color:var(--pui-ink)" data-testid="sqna-answer-body">{{ detail.answerText|nl2br }}</div>
+                        <div class="pui-body-copy" data-testid="sqna-answer-body">{{ detail.answerText|nl2br }}</div>
                         {% if detail.answeredAtLocal %}
                             <p class="pui-field-help">Yanıtlandı: {{ detail.answeredAtLocal }}</p>
                         {% endif %}

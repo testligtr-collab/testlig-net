@@ -12,15 +12,15 @@
     {% if subjects is empty %}
         {% include 'panel/_empty_state.html.twig' with {
             title: 'Henüz ders yok',
-            description: 'Sınıfın için yayımlanmış ders bulunmuyor.',
+            description: 'Sınıfın için henüz yayımlanmış ders bulunmuyor.',
             icon: 'catalog',
         } only %}
     {% else %}
         <ul class="pui-catalog-grid">
             {% for subject in subjects %}
                 <li>
-                    <a class="pui-catalog-card" href="{{ path('app_student_course_subject', {subjectSlug: subject.slug}) }}">
-                        <span class="pui-catalog-card__title">{{ subject.name }}</span>
+                    <a class="pui-catalog-card student-catalog-card" href="{{ path('app_student_course_subject', {subjectSlug: subject.slug}) }}">
+                        <span class="pui-catalog-card__title student-catalog-card__title">{{ subject.name }}</span>
                         {% if subject.description %}
                             <span class="pui-catalog-card__meta">{{ subject.description|length > 120 ? subject.description|slice(0, 120) ~ '…' : subject.description }}</span>
                         {% endif %}

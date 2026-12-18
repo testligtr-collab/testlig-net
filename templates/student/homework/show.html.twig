@@ -28,13 +28,13 @@
         <div class="pui-span-2 pui-stack">
             <article class="pui-card pui-card--pad">
                 <h2>Ödevin</h2>
-                <div class="pui-muted-copy" style="color:var(--pui-ink);overflow-wrap:anywhere">{{ detail.description|nl2br }}</div>
+                <div class="pui-body-copy">{{ detail.description|nl2br }}</div>
             </article>
 
             <article class="pui-card pui-card--pad">
                 <h2>Yanıtın</h2>
                 {% if detail.submitted %}
-                    <div class="pui-muted-copy" style="color:var(--pui-ink)">{{ detail.body|nl2br }}</div>
+                    <div class="pui-body-copy">{{ detail.body|nl2br }}</div>
                     {% if detail.submittedAtLocal %}
                         <p class="pui-field-help">Gönderim: {{ detail.submittedAtLocal }}</p>
                     {% endif %}
@@ -56,7 +56,7 @@
                         {% if errors.body|default(false) %}
                             <p id="shw-body-error" class="pui-field-error">{{ errors.body }}</p>
                         {% endif %}
-                        <div class="pui-actions" id="shw-body-help" style="justify-content:space-between">
+                        <div class="pui-actions pui-actions--between" id="shw-body-help">
                             <span class="pui-field-help">En fazla {{ body_max|number_format(0, ',', '.') }} karakter</span>
                             <span data-homework-submit-target="counter" id="shw-body-counter" class="pui-field-help">0 / {{ body_max }}</span>
                         </div>
@@ -84,7 +84,7 @@
                     </form>
                 {% else %}
                     {% if detail.body != '' %}
-                        <div class="pui-muted-copy" style="color:var(--pui-ink)">{{ detail.body|nl2br }}</div>
+                        <div class="pui-body-copy">{{ detail.body|nl2br }}</div>
                     {% else %}
                         <p class="pui-field-help">Henüz yanıt yok.</p>
                     {% endif %}
@@ -127,7 +127,7 @@
                             <span class="pui-pill pui-pill--soft">{{ detail.evaluationLabelTr }}</span>
                         </p>
                         {% if detail.feedback %}
-                            <div class="pui-muted-copy" style="color:var(--pui-ink)">{{ detail.feedback|nl2br }}</div>
+                            <div class="pui-body-copy">{{ detail.feedback|nl2br }}</div>
                         {% endif %}
                         <p class="pui-field-help">Bu değerlendirme yeniden teslim hakkı vermez.</p>
                     {% else %}

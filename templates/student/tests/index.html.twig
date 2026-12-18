@@ -46,7 +46,7 @@
                                 {% set testCta = 'Teste başla' %}
                             {% endif %}
                             <tr>
-                                <th scope="row"><a class="pui-table__link" href="{{ testHref }}">{{ test.title }}</a></th>
+                                <th scope="row">{{ test.title }}</th>
                                 <td>{{ test.subject }}{% if test.institution|default(null) %} · {{ test.institution }}{% endif %}</td>
                                 <td>{{ test.question_count }} soru · {{ test.duration_label }}</td>
                                 <td>
@@ -57,7 +57,7 @@
                                     {% endif %}
                                 </td>
                                 <td class="pui-table__right">
-                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ testHref }}">Aç</a>
+                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ testHref }}">{{ testCta }}</a>
                                 </td>
                             </tr>
                         {% endfor %}
@@ -79,13 +79,16 @@
                         {% set testHref = path('app_student_test_show', {code: test.code}) %}
                         {% set testCta = 'Teste başla' %}
                     {% endif %}
-                    <li class="pui-list-card">
-                        <a class="pui-list-card__title" href="{{ testHref }}">{{ test.title }}</a>
-                        <p class="pui-list-card__meta">{{ test.subject }} · {{ test.question_count }} soru · {{ test.duration_label }}</p>
-                        <div class="pui-list-card__side">
-                            <span class="pui-pill pui-pill--soft">{{ test.status_label|default(testCta) }}</span>
-                            <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ testHref }}">Aç</a>
-                        </div>
+                    <li>
+                        <a class="pui-list-card student-catalog-card" href="{{ testHref }}">
+                            <span class="pui-list-card__title student-catalog-card__title">{{ test.title }}</span>
+                            <p class="pui-list-card__meta">{{ test.subject }}{% if test.institution|default(null) %} · {{ test.institution }}{% if test.classroom|default(null) %} · {{ test.classroom }}{% endif %}{% endif %}</p>
+                            <p class="pui-list-card__meta">{{ test.question_count }} soru · {{ test.duration_label }}</p>
+                            <div class="pui-list-card__side">
+                                <span class="pui-pill pui-pill--soft">{{ test.status_label|default(testCta) }}</span>
+                                <span class="pui-catalog-card__action">{{ testCta }}</span>
+                            </div>
+                        </a>
                     </li>
                 {% endfor %}
             </ul>

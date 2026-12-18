@@ -36,6 +36,10 @@
 
 `ref/panel-sonra-faz2/` ve ana kopya `C:\xampp\htdocs\testlig-net\.cursor\tasks\ref\panel-sonra-faz2\` (üzerine yazıldı).
 
+## CI uyumu (Claude sonrası)
+
+Inline `style=` kaldırıldı (`pui-body-copy` / `pui-actions--between` / `pui-list-cards--stack`). Destek: `support-empty`, `yazmayın`, `support-row` yalnız masaüstü. Ödev/QnA boş metin noktaları; `actionLabel`; katalog hook sınıfları; Playwright Hesabım lede + admin-homework `.pui-table .shw-item`.
+
 ## Not
 
 Merge yok. PR B yok. CI/production kabulü ayrı.

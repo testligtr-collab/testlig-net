@@ -18,6 +18,7 @@
             action_href: path('app_support_new'),
             action_label: 'Yeni destek talebi',
             icon: 'support',
+            testid: 'support-empty',
         } only %}
     {% else %}
         <section class="pui-card" data-testid="support-list">
@@ -51,11 +52,11 @@
             </div>
             <ul class="pui-list-cards pui-list-cards--mobile">
                 {% for ticket in page.rows %}
-                    <li class="pui-list-card" data-testid="support-row" data-status="{{ ticket.status.value }}">
+                    <li class="pui-list-card" data-status="{{ ticket.status.value }}">
                         <a class="pui-list-card__title" href="{{ path('app_support_show', {id: ticket.id.toRfc4122()}) }}">{{ ticket.subject }}</a>
                         <p class="pui-list-card__meta">{{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</p>
                         <div class="pui-list-card__side">
-                            <span class="pui-pill pui-pill--soft" data-testid="support-row-status">{{ ticket.status.label() }}</span>
+                            <span class="pui-pill pui-pill--soft">{{ ticket.status.label() }}</span>
                             <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_support_show', {id: ticket.id.toRfc4122()}) }}">Aç</a>
                         </div>
                     </li>

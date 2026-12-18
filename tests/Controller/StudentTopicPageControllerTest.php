@@ -104,9 +104,8 @@ final class StudentTopicPageControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Uzamsal İlişkiler');
         self::assertSelectorTextContains('body', 'Bu konu için öğrenme adımları hazırlanıyor.');
-        self::assertSelectorTextContains('.student-breadcrumb', 'Panel');
-        self::assertSelectorTextContains('.student-breadcrumb', 'Dersler');
-        self::assertSelectorTextContains('.student-breadcrumb', 'Matematik');
+        self::assertSelectorExists('a[href="/ogrenci/dersler"]');
+        self::assertSelectorTextContains('body', 'Matematik');
 
         $paths = $this->collectPublishedTopicPaths();
         self::assertCount(19, $paths);

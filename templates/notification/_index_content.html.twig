@@ -35,7 +35,7 @@
         } only %}
     {% else %}
         <section class="pui-card">
-            <ul class="pui-list-cards" style="display:flex">
+            <ul class="pui-list-cards pui-list-cards--stack">
                 {% for row in rows %}
                     {% set notification = row.notification %}
                     <li class="pui-list-card {{ notification.read ? 'is-read' : 'is-unread' }}" data-testid="notification-row" data-type="{{ notification.type.value }}">

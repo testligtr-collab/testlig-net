@@ -529,6 +529,23 @@ body[data-panel-role] .pui-content > .workspace-page {
     color: var(--pui-muted);
 }
 
+.pui-body-copy {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--pui-ink);
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.pui-actions--between {
+    justify-content: space-between;
+}
+
+.pui-list-cards--stack {
+    display: flex;
+}
+
 .pui-stack {
     display: flex;
     flex-direction: column;

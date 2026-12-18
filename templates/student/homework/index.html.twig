@@ -11,7 +11,7 @@
 
     {% if rows is empty %}
         {% include 'panel/_empty_state.html.twig' with {
-            title: 'Şu an görüntülenecek ödevin yok',
+            title: 'Şu an görüntülenecek ödevin yok.',
             description: 'Öğretmenin ödev verdiğinde burada görünür.',
             icon: 'learning_contents',
         } only %}
@@ -31,9 +31,7 @@
                     <tbody>
                         {% for row in rows %}
                             <tr class="shw-item">
-                                <th scope="row">
-                                    <a class="pui-table__link" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">{{ row.title }}</a>
-                                </th>
+                                <th scope="row">{{ row.title }}</th>
                                 <td>{{ row.classroomName }}</td>
                                 <td>
                                     {{ row.dueAtLocal }}
@@ -41,7 +39,7 @@
                                 </td>
                                 <td><span class="pui-pill pui-pill--soft shw-pill shw-pill--{{ row.statusKey }}">{{ row.statusLabel }}</span></td>
                                 <td class="pui-table__right">
-                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">Aç</a>
+                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">{{ row.actionLabel }}</a>
                                 </td>
                             </tr>
                         {% endfor %}
@@ -50,8 +48,8 @@
             </div>
             <ul class="pui-list-cards pui-list-cards--mobile">
                 {% for row in rows %}
-                    <li class="pui-list-card shw-item">
-                        <a class="pui-list-card__title" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">{{ row.title }}</a>
+                    <li class="pui-list-card">
+                        <span class="pui-list-card__title">{{ row.title }}</span>
                         <p class="pui-list-card__meta">{{ row.classroomName }} · Son teslim {{ row.dueAtLocal }}</p>
                         {% if row.duePassed %}
                             <p class="shw-due-note pui-list-card__meta">Teslim süresi sona erdi</p>
@@ -61,7 +59,7 @@
                         {% endif %}
                         <div class="pui-list-card__side">
                             <span class="pui-pill pui-pill--soft shw-pill shw-pill--{{ row.statusKey }}">{{ row.statusLabel }}</span>
-                            <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">Aç</a>
+                            <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">{{ row.actionLabel }}</a>
                         </div>
                     </li>
                 {% endfor %}

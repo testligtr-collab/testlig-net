@@ -16,8 +16,8 @@
         </div>
         {% if lessons is empty %}
             {% include 'panel/_empty_state.html.twig' with {
-                title: 'Öğrenme adımları hazırlanıyor',
-                description: 'Bu konu için içerik yakında eklenecek.',
+                title: 'Bu konu için öğrenme adımları hazırlanıyor.',
+                description: 'İçerik yayımlanınca burada görünür.',
                 icon: 'learning_contents',
             } only %}
         {% else %}
@@ -44,11 +44,11 @@
             <div class="pui-section-head pui-section-head--flush">
                 <h2>Kendini dene</h2>
             </div>
-            <ul class="pui-catalog-grid">
+            <ul class="pui-catalog-grid student-topic-practice-tests">
                 {% for test in practiceTests %}
                     <li>
-                        <a class="pui-catalog-card" href="{{ path('app_student_test_show', {code: test.code}) }}">
-                            <span class="pui-catalog-card__title">{{ test.title }}</span>
+                        <a class="pui-catalog-card student-catalog-card" href="{{ path('app_student_test_show', {code: test.code}) }}">
+                            <span class="pui-catalog-card__title student-catalog-card__title">{{ test.title }}</span>
                             <span class="pui-catalog-card__meta">{{ test.questionCount }} soru · {{ test.durationLabel }}</span>
                             <span class="pui-catalog-card__action">Kendini dene</span>
                         </a>
