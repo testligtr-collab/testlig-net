@@ -438,7 +438,7 @@ body[data-panel-role] .pui-content > .workspace-page {
 
 .pui-page-head__text {
     flex: 1;
-    min-width: 240px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
