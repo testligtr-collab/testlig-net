@@ -121,8 +121,8 @@ wait_for_ols_stop() {
 }
 
 # Detached LSAPI workers can survive lswsctrl stop/start and keep serving a resolved old
-# release path (X-Testlig-Release stays on the previous SHA). Recycle only APP_USER lsphp
-# processes whose cwd or cmdline is under this site root.
+# release path (X-Testlig-Release stays on the previous SHA). Recycle only lsphp
+# processes running as APP_USER (that uid serves only this vhost).
 #
 # Single match helper: prints matching PIDs (one per line). Match logic lives only here.
 each_matching_site_lsphp() {
@@ -138,17 +138,9 @@ each_matching_site_lsphp() {
     status_line="$(grep -E '^Uid:' "${pid_dir}/status" 2>/dev/null || true)"
     uid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
     [[ "$uid_field" == "$expected_uid" ]] || continue
-    cwd_real="$(readlink -f "${pid_dir}/cwd" 2>/dev/null || true)"
-    cmdline="$(tr '\0' ' ' <"${pid_dir}/cmdline" 2>/dev/null || true)"
-    case "$cwd_real" in
-      "${SITE_ROOT}/releases"/*|"${SITE_ROOT}/app"|"${SITE_ROOT}/app"/*) ;;
-      *)
-        case "$cmdline" in
-          *"${SITE_ROOT}"*) ;;
-          *) continue ;;
-        esac
-        ;;
-    esac
+    # Detached LSAPI workers run with cwd=/usr/local/lsws/lsphpXX/bin and argv "lsphp"
+    # (observed in deploy logs), so cwd/cmdline never name the site. APP_USER's uid is
+    # dedicated to this vhost; uid + comm is the match.
     printf '%s\n' "$pid"
   done
 }

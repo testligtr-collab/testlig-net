@@ -121,17 +121,9 @@ each_matching_site_lsphp() {
     status_line="$(grep -E '^Uid:' "$pid_dir/status" 2>/dev/null || true)"
     uid_field="$(printf '%s' "$status_line" | awk '{print $2}')"
     [ "$uid_field" = "$expected_uid" ] || continue
-    cwd_real="$(readlink -f "$pid_dir/cwd" 2>/dev/null || true)"
-    cmdline="$(tr '\0' ' ' <"$pid_dir/cmdline" 2>/dev/null || true)"
-    case "$cwd_real" in
-      "$site"/releases/*|"$site"/app|"$site"/app/*) ;;
-      *)
-        case "$cmdline" in
-          *"$site"*) ;;
-          *) continue ;;
-        esac
-        ;;
-    esac
+    # Detached LSAPI workers run with cwd=/usr/local/lsws/lsphpXX/bin and argv "lsphp"
+    # (observed in deploy logs), so cwd/cmdline never name the site. APP_USER's uid is
+    # dedicated to this vhost; uid + comm is the match.
     printf '%s\n' "$pid"
   done
 }
