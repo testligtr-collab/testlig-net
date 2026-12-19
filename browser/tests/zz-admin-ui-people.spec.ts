@@ -30,6 +30,11 @@ async function assertCleanPage(page: Page, label: string): Promise<void> {
   expect(overflow.scroll, `${label}: horizontal overflow`).toBeLessThanOrEqual(overflow.client + 1);
   const text = await page.locator('.panel-content').innerText();
   for (const word of FORBIDDEN_VISIBLE_TEXT) {
+    // Fixture slugs like br_pay_live_5034 must not trip the HTTP 503 page check.
+    if (word === '503') {
+      expect(text, `${label}: forbidden visible text "${word}"`).not.toMatch(/\b503\b/);
+      continue;
+    }
     expect(text, `${label}: forbidden visible text "${word}"`).not.toContain(word);
   }
   await expect(page.locator('.panel-content .aui-crumb')).toHaveCount(0);
