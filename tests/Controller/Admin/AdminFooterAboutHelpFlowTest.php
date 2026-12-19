@@ -57,6 +57,8 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
 
         $crawler = $anon->request('GET', '/dersler');
         $this->assertClientSuccessful($anon);
+        self::assertGreaterThan(0, $crawler->filter('[data-testid="footer-about-placeholder"]')->count());
+        self::assertGreaterThan(0, $crawler->filter('[data-testid="footer-help-placeholder"]')->count());
         self::assertSame(0, $crawler->filter('[data-testid="footer-about-link"]')->count());
         self::assertSame(0, $crawler->filter('[data-testid="footer-help-link"]')->count());
         self::assertNotContains('Hakkımızda', $this->texts($crawler, 'footer a'));
@@ -137,14 +139,12 @@ final class AdminFooterAboutHelpFlowTest extends WebTestCase
         $this->assertClientSuccessful($anon);
         $this->assertClientSelectorTextContains($anon, 'h1', 'Sentetik Yardım Sayfası');
 
-        // Catalog/blog shells have no Yakında slots; explore #253 placement may still appear there.
+        // The shared footer shows the same Yakında slots on the catalog shell.
         $crawler = $anon->request('GET', '/dersler');
         $this->assertClientSuccessful($anon);
-        self::assertSame(0, $crawler->filter('[data-testid="footer-about-link"]')->count());
-        self::assertSame(0, $crawler->filter('[data-testid="footer-help-link"]')->count());
-        self::assertNotContains('Hakkımızda', $this->texts($crawler, 'footer a'));
-        self::assertNotContains('Yardım', $this->texts($crawler, 'footer a'));
-        self::assertGreaterThan(0, $crawler->filter('footer a[href="'.$aboutPath.'"]')->count());
+        self::assertSame($aboutPath, (string) $crawler->filter('[data-testid="footer-about-link"]')->attr('href'));
+        self::assertSame($helpPath, (string) $crawler->filter('[data-testid="footer-help-link"]')->attr('href'));
+        self::assertSame(1, $crawler->filter('footer a[href="'.$aboutPath.'"]')->count());
 
         // Title change must not replace the fixed footer labels.
         $this->renamePage($sa, $about->getId(), 'Yeni Hakkımızda Başlığı');

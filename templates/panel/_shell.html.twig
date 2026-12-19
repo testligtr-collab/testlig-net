@@ -13,6 +13,7 @@
 {% set panel_user_name = app.user ? ((app.user.firstName ~ ' ' ~ app.user.lastName)|trim) : '' %}
 {% set panel_user_initials = app.user ? ((app.user.firstName|default('')|slice(0, 1) ~ app.user.lastName|default('')|slice(0, 1))|upper) : 'T' %}
 
+{% block body_class %}is-panel{% endblock %}
 {% block body_attributes %} data-panel-role="{{ panel_role }}"{% endblock %}
 
 {% block site_chrome %}{% endblock %}

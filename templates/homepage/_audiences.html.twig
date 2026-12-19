@@ -1,30 +1,54 @@
-<section id="ogretmenler" class="hp-section hp-section--audiences" aria-labelledby="audiences-title">
+<section id="ogretmenler" class="hp-section hp-roles" aria-labelledby="audiences-title">
     <div class="container">
-        <h2 id="audiences-title" class="hp-section__title hp-section__title--center">Birlikte daha güçlü.</h2>
-        <div class="hp-duo">
-            {% for audience in view.audiences %}
-                <article class="hp-audience hp-audience--{{ audience.variant }}">
-                    <div>
-                        <h3>{{ audience.title }}</h3>
-                        <ul class="hp-checks">
-                            {% for item in audience.items %}
-                                <li>{{ item }}</li>
-                            {% endfor %}
-                        </ul>
-                        {% if feature_enabled('registration') %}
-                            <a class="btn btn--cta" href="{{ path('app_register_flow', {flow: audience.registerFlow}) }}">{{ audience.actionLabel }}</a>
-                        {% endif %}
-                    </div>
-                    <img
-                        src="{{ audience.image }}"
-                        alt="{{ audience.imageAlt }}"
-                        width="{{ audience.imageWidth }}"
-                        height="{{ audience.imageHeight }}"
-                        loading="lazy"
-                        decoding="async"
-                    >
-                </article>
-            {% endfor %}
+        <header class="hp-section__head">
+            <h2 id="audiences-title" class="hp-section__title hp-section__title--center">Herkes için özel Testlig</h2>
+            <p class="hp-section__lead hp-section__lead--center">Öğrenciden okula, her kullanıcı rolü için ayrı bir öğrenme ve takip deneyimi.</p>
+        </header>
+        <div class="hp-roles__grid">
+            <article class="hp-role hp-role--student">
+                <div class="hp-role__photo">
+                    <img src="/images/homepage/v3/rol-ogrenci.webp" alt="Birlikte çalışan öğrenciler" width="560" height="560" loading="lazy" decoding="async">
+                </div>
+                <span class="hp-role__badge">Öğrenci</span>
+                <h3>Kendi hızında öğren</h3>
+                <p>Konu anlatımı, testler ve çalışma ipuçlarıyla her gün biraz ilerle.</p>
+                {% if feature_enabled('registration') %}
+                    <a class="btn hp-role__cta" href="{{ path('app_register_flow', {flow: 'ogrenci'}) }}">Keşfet</a>
+                {% endif %}
+            </article>
+            <article class="hp-role hp-role--teacher">
+                <div class="hp-role__photo">
+                    <img src="/images/homepage/v3/rol-ogretmen.webp" alt="Sınıfını yöneten öğretmen" width="560" height="560" loading="lazy" decoding="async">
+                </div>
+                <span class="hp-role__badge">Öğretmen</span>
+                <h3>Sınıfını yönet ve ödevlendir</h3>
+                <p>Sınıfını aç, ödev ver, kimin nerede zorlandığını gör.</p>
+                {% if feature_enabled('registration') %}
+                    <a class="btn hp-role__cta" href="{{ path('app_register_flow', {flow: 'ogretmen'}) }}">Keşfet</a>
+                {% endif %}
+            </article>
+            <article class="hp-role hp-role--parent" id="veliler">
+                <div class="hp-role__photo">
+                    <img src="/images/homepage/v3/rol-veli.webp" alt="Çocuğunun gelişimini izleyen veliler" width="560" height="560" loading="lazy" decoding="async">
+                </div>
+                <span class="hp-role__badge">Veli</span>
+                <h3>Gelişimi adım adım izle</h3>
+                <p>Çocuğunun hangi konularda desteğe ihtiyacı olduğunu gör.</p>
+                {% if feature_enabled('registration') %}
+                    <a class="btn hp-role__cta" href="{{ path('app_register_flow', {flow: 'veli'}) }}">Keşfet</a>
+                {% endif %}
+            </article>
+            <article class="hp-role hp-role--institution">
+                <div class="hp-role__photo">
+                    <img src="/images/homepage/v3/rol-kurum.webp" alt="Okul ve kurum yönetimi" width="560" height="560" loading="lazy" decoding="async">
+                </div>
+                <span class="hp-role__badge">Kurum</span>
+                <h3>Okulunu tek panelden yönet</h3>
+                <p>Öğretmen ve sınıflarını tek panelden yönet.</p>
+                {% if feature_enabled('registration') %}
+                    <a class="btn hp-role__cta" href="{{ path('app_register_flow', {flow: 'kurum'}) }}">Keşfet</a>
+                {% endif %}
+            </article>
         </div>
     </div>
 </section>

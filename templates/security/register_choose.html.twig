@@ -2,19 +2,35 @@
 
 {% block title %}Kayıt ol — Testlig{% endblock %}
 
-{% block body %}
-<section class="page page--wide">
-    <h1>Nasıl devam etmek istersiniz?</h1>
-    <p class="muted">Testlig hesabı e-posta ile oluşturulur. Öğretmen ve kurum yollarında erişim, başvurunuz incelenmeden açılmaz.</p>
+{% block body_class %}public-v3{% endblock %}
 
-    <div class="register-choices" role="list">
+{% block body %}
+<section class="page page--wide reg-choose">
+    <header class="reg-choose__head">
+        <h1>Testlig'e hoş geldin!</h1>
+        <p>Başlamak için sana uygun rolü seç. Öğretmen ve kurum yollarında erişim, başvurunuz incelenmeden açılmaz.</p>
+    </header>
+
+    <div class="register-choices reg-roles" role="list">
         {% for choice in flows %}
-            <a class="register-choice" role="listitem" href="{{ path('app_register_flow', {flow: choice.value}) }}">
-                <span class="register-choice__title">{{ choice.title }}</span>
-                <span class="register-choice__summary">{{ choice.summary }}</span>
-            </a>
+            {% set role = choice.value == 'ogrenci' ? 'student' : (choice.value == 'ogretmen' ? 'teacher' : (choice.value == 'veli' ? 'parent' : 'institution')) %}
+            {% set image = choice.value == 'ogrenci' ? 'rol-ogrenci' : (choice.value == 'ogretmen' ? 'rol-ogretmen' : (choice.value == 'veli' ? 'rol-veli' : 'rol-kurum')) %}
+            <article class="register-choice reg-role reg-role--{{ role }}" role="listitem">
+                <div class="reg-role__photo">
+                    <img src="/images/homepage/v3/{{ image }}.webp" alt="{{ choice.title }}" width="560" height="560" loading="lazy" decoding="async">
+                </div>
+                <h2 class="register-choice__title">{{ choice.title }}</h2>
+                <p class="register-choice__summary">{{ choice.summary }}</p>
+                <a class="btn reg-role__cta" href="{{ path('app_register_flow', {flow: choice.value}) }}">Kayıt ol</a>
+            </article>
         {% endfor %}
     </div>
+
+    <ul class="reg-trust">
+        <li>Güvenli bağlantı</li>
+        <li>Verilerin korunur</li>
+        <li>Kolay giriş</li>
+    </ul>
 
     <p class="muted">Zaten hesabınız var mı? <a href="{{ path('app_login') }}">Giriş yapın</a></p>
 </section>

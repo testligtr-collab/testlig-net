@@ -1,13 +1,13 @@
 <header class="site-header hp-topbar" data-controller="mobile-nav">
     <div class="site-header__inner hp-topbar__inner">
-        {% include 'components/brand.html.twig' %}
+        {% include 'components/brand.html.twig' with { variant: 'public' } %}
 
         <nav class="site-nav hp-topbar__nav" aria-label="Ana menü">
             {% include 'components/public_nav_links.html.twig' %}
         </nav>
 
         <div class="site-header__actions hp-topbar__actions">
-            {% include 'components/public_auth_actions.html.twig' %}
+            {% include 'components/public_auth_actions.html.twig' with { login_label: 'Giriş yap', register_label: 'Ücretsiz başla' } %}
         </div>
 
         <button
@@ -36,7 +36,7 @@
             {% include 'components/public_nav_links.html.twig' %}
         </nav>
         <div class="mobile-drawer__actions">
-            {% include 'components/public_auth_actions.html.twig' with { stacked: true } %}
+            {% include 'components/public_auth_actions.html.twig' with { stacked: true, login_label: 'Giriş yap', register_label: 'Ücretsiz başla' } %}
         </div>
     </div>
 </header>

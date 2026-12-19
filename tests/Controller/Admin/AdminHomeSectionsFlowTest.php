@@ -24,7 +24,7 @@ use Symfony\Component\DomCrawler\Crawler;
 
 final class AdminHomeSectionsFlowTest extends WebTestCase
 {
-    private const DEFAULT_SECTION_IDS = ['siniflar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'her-ekran', 'haberler'];
+    private const DEFAULT_SECTION_IDS = ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler'];
 
     protected function setUp(): void
     {
@@ -231,7 +231,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         }
 
         // SuperAdmin 1 saves a valid change: move 'haberler' before 'her-ekran' and hide 'seviyeler'.
-        $reordered = ['hero', 'siniflar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'haberler', 'her-ekran', 'seviyeler', 'closing'];
+        $reordered = ['hero', 'siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'haberler', 'her-ekran', 'seviyeler', 'closing'];
         $updatedVisibility = array_merge($baseVisibility, ['seviyeler' => '0']);
 
         self::getClient($saOneClient);
@@ -249,7 +249,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertSelectorTextSame('[data-testid="home-sections-version"]', '1');
 
         $this->assertLayoutRowCount(1);
-        $this->assertAuditRecorded($saOne, 1, ['seviyeler'], 9);
+        $this->assertAuditRecorded($saOne, 1, ['seviyeler'], 11);
 
         // Step 3: Separate anonymous browser context immediately sees the updated order and hidden section absent.
         $anonUpdated = $this->browser();
@@ -257,7 +257,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringNotContainsString('no-store', (string) $anonUpdated->getResponse()->headers->get('Cache-Control'));
         self::assertSame(
-            ['siniflar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'haberler', 'her-ekran'],
+            ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'haberler', 'her-ekran'],
             $this->sectionIds($anonUpdatedCrawler),
         );
         self::assertSame(0, $anonUpdatedCrawler->filter('#seviyeler')->count());
@@ -285,7 +285,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         $anonStillUpdated = $anonUpdated->request('GET', '/');
         self::assertResponseIsSuccessful();
         self::assertSame(
-            ['siniflar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'haberler', 'her-ekran'],
+            ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'haberler', 'her-ekran'],
             $this->sectionIds($anonStillUpdated),
         );
 
@@ -297,7 +297,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringNotContainsString('artik-kaldirilmis-bolum', (string) $anonResilientClient->getResponse()->getContent());
         self::assertSame(
-            ['siniflar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'haberler', 'her-ekran'],
+            ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'haberler', 'her-ekran'],
             $this->sectionIds($anonResilient),
         );
 

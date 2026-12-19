@@ -74,7 +74,8 @@ final class PublicNavigationHttpTest extends WebTestCase
         }
 
         foreach (['.site-header__actions', '.mobile-drawer__actions'] as $actions) {
-            self::assertSame(['Giriş Yap', 'Kayıt Ol'], $this->texts($crawler, $actions.' a'), $path.' '.$actions);
+            $expectedActions = ['Giriş yap', 'Ücretsiz başla'];
+            self::assertSame($expectedActions, $this->texts($crawler, $actions.' a'), $path.' '.$actions);
             self::assertSame(['/giris', '/kayit'], $this->attrs($crawler, $actions.' a'), $path.' '.$actions);
             self::assertCount(0, $crawler->filter($actions.' form'), $path.' anonymous must not see logout');
         }

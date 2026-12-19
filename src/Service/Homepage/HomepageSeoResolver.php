@@ -30,8 +30,8 @@ final class HomepageSeoResolver
     public const SOCIAL_TITLE_MAX_LENGTH = 95;
     public const SOCIAL_DESCRIPTION_MAX_LENGTH = 300;
 
-    public const DEFAULT_TITLE = 'Testlig — Öğrenmek için ihtiyacın olan her şey burada';
-    public const DEFAULT_DESCRIPTION = 'Dersler, etkinlikler, testler ve sana özel öneriler tek bir öğrenme alanında. Testlig ile öğrenmeye başla.';
+    public const DEFAULT_TITLE = 'Testlig — Her gün biraz daha iyi';
+    public const DEFAULT_DESCRIPTION = 'İlkokul ve ortaokul için konu anlatımları, testler ve gelişim analizi. Testlig ile öğrenmeye başla.';
 
     public function __construct(
         private readonly HomepageSeoSettingsRepository $settings,

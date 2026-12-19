@@ -89,10 +89,12 @@ test('anonymous visitor gets the same working menu in every public shell at 390 
           await expect(desktopNav.locator('a[aria-current="page"]')).toHaveCount(0);
         }
         const actions = page.locator('.site-header__actions');
-        await expect(actions.getByRole('link', { name: 'Giriş Yap' })).toHaveAttribute('href', '/giris');
-        await expect(actions.getByRole('link', { name: 'Kayıt Ol' })).toHaveAttribute('href', '/kayit');
-        await expect(actions.getByRole('link', { name: 'Giriş Yap' })).toBeVisible();
-        await expect(actions.getByRole('link', { name: 'Kayıt Ol' })).toBeVisible();
+        const registerLabel = 'Ücretsiz başla';
+        const loginLabel = 'Giriş yap';
+        await expect(actions.getByRole('link', { name: loginLabel })).toHaveAttribute('href', '/giris');
+        await expect(actions.getByRole('link', { name: registerLabel })).toHaveAttribute('href', '/kayit');
+        await expect(actions.getByRole('link', { name: loginLabel })).toBeVisible();
+        await expect(actions.getByRole('link', { name: registerLabel })).toBeVisible();
         await expect(actions.locator('form')).toHaveCount(0);
       } else {
         await expect(desktopNav).toBeHidden();
@@ -113,8 +115,8 @@ test('anonymous visitor gets the same working menu in every public shell at 390 
           await expect(mobileNav.locator('a[aria-current="page"]')).toHaveAttribute('href', shell.current);
         }
         const actions = drawer.locator('.mobile-drawer__actions');
-        await expect(actions.getByRole('link', { name: 'Giriş Yap' })).toBeVisible();
-        await expect(actions.getByRole('link', { name: 'Kayıt Ol' })).toBeVisible();
+        await expect(actions.getByRole('link', { name: 'Giriş yap' })).toBeVisible();
+        await expect(actions.getByRole('link', { name: 'Ücretsiz başla' })).toBeVisible();
         await recordOverflow(page, record, `${viewport.name} ${shell.path} (menu open)`);
 
         // Keyboard: items are reachable and Escape closes with focus restored.

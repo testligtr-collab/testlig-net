@@ -44,7 +44,7 @@ final class AdminSeoFlowTest extends WebTestCase
         $anon->request('GET', '/');
         self::assertResponseIsSuccessful();
         $this->assertHomepageSeo($anon, HomepageSeoResolver::DEFAULT_TITLE, HomepageSeoResolver::DEFAULT_DESCRIPTION, HomepageSeoResolver::DEFAULT_TITLE, HomepageSeoResolver::DEFAULT_DESCRIPTION, 'hero-world-clean');
-        self::assertSelectorTextContains('section.hp-hero h1', 'Öğrenmek için');
+        self::assertSelectorTextContains('section.hp-hero h1', 'Her gün');
         $catalogOgTitle = $this->catalogOgTitle($anon);
         $this->assertSeoRowCount(0);
 
@@ -176,7 +176,7 @@ final class AdminSeoFlowTest extends WebTestCase
         $anon->request('GET', '/');
         self::assertResponseIsSuccessful();
         $this->assertHomepageSeo($anon, 'Özel arama başlığı', 'Özel meta açıklaması', 'Özel arama başlığı', 'Özel meta açıklaması', 'hero-students');
-        self::assertSelectorTextContains('section.hp-hero h1', 'Öğrenmek için');
+        self::assertSelectorTextContains('section.hp-hero h1', 'Her gün');
         self::assertSame($catalogOgTitle, $this->catalogOgTitle($anon));
 
         // A no-op save keeps the version; invalid forms never write partially.
@@ -273,7 +273,7 @@ final class AdminSeoFlowTest extends WebTestCase
         self::assertStringContainsString('<title>Testlig &quot;Özel&quot; &amp; Daha</title>', $html);
         self::assertStringContainsString('property="og:title" content="Testlig &quot;Özel&quot; &amp; Daha"', $html);
         self::assertStringContainsString('name="description" content="Açıklama &amp; &quot;tırnak&quot; denemesi"', $html);
-        self::assertSelectorTextContains('section.hp-hero h1', 'Öğrenmek için');
+        self::assertSelectorTextContains('section.hp-hero h1', 'Her gün');
         $this->assertAuditCount(3);
 
         // Step 5: Reset requires CSRF and the current version; afterwards the

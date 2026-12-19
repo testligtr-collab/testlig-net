@@ -73,22 +73,14 @@ final class AdminMenuFooterFlowTest extends WebTestCase
             self::assertGreaterThan(0, $crawler->filter('footer a[href="/gizlilik"]')->count(), $path);
         }
 
-        // Verify shell-specific default labels are preserved untouched when no config row exists.
+        // One footer on every visitor shell. Brand column has no links; existing links stay.
+        $unifiedFooter = ['testlig.', 'Ana Sayfa', 'Sınıflar', 'İçerik dünyası', 'Haberler', 'Blog', 'Gizlilik', 'Kullanım Koşulları', 'Çerez Politikası', 'Çocuk ve Veli Bilgilendirmesi', 'Öğretmenler', 'Kurumlar', 'Her ekranda', 'Ücretsiz Başla', 'Giriş Yap', 'İletişim'];
         $homeCrawler = $anon->request('GET', '/');
-        self::assertSame(
-            ['Ana Sayfa', 'Ücretsiz Başla', 'Giriş Yap', 'Sınıflar', 'İçerik dünyası', 'Haberler', 'Blog', 'Öğretmenler', 'Kurumlar', 'Her ekranda', 'Gizlilik', 'Kullanım Koşulları', 'Çerez Politikası', 'Çocuk ve Veli Bilgilendirmesi', 'İletişim'],
-            $this->texts($homeCrawler, 'footer a'),
-        );
+        self::assertSame($unifiedFooter, $this->texts($homeCrawler, 'footer a'));
         $catalogCrawler = $anon->request('GET', '/dersler');
-        self::assertSame(
-            ['Ana Sayfa', 'Dersleri keşfet', 'Haberler', 'Blog', 'Giriş yap', 'Ücretsiz hesap oluştur', 'Gizlilik', 'Kullanım Koşulları', 'Çerez Politikası', 'Çocuk ve Veli Bilgilendirmesi'],
-            $this->texts($catalogCrawler, 'footer a'),
-        );
+        self::assertSame($unifiedFooter, $this->texts($catalogCrawler, 'footer a'));
         $publicCrawler = $anon->request('GET', '/haberler');
-        self::assertSame(
-            ['Ana Sayfa', 'Sınıflar', 'Haberler', 'Blog', 'Okullar için', 'Öğretmenler ve veliler', 'Giriş Yap', 'Kayıt Ol', 'Gizlilik', 'Kullanım Koşulları', 'Çerez Politikası', 'Çocuk ve Veli Bilgilendirmesi'],
-            $this->texts($publicCrawler, 'footer a'),
-        );
+        self::assertSame($unifiedFooter, $this->texts($publicCrawler, 'footer a'));
 
         $this->assertMenuFooterRowCount(0);
         $this->assertHomeSectionsRowCount(0);

@@ -65,10 +65,10 @@ final class HomepageView
         $anyReady = [] !== array_filter($gradeBooks, static fn (array $book): bool => $book['ready']);
 
         return new self(
-            heroTitleHtml: 'Öğrenmek için<br>ihtiyacın olan<br>her şey burada.',
-            heroLead: 'Dersler, etkinlikler, testler ve sana özel öneriler tek bir öğrenme alanında.',
-            heroImage: '/images/homepage/hero-world.png',
-            heroImageAlt: 'Fen, matematik, Türkçe ve atölye alanlarından oluşan renkli öğrenme dünyası',
+            heroTitleHtml: 'Her gün<br><span class="hp-hero__accent">biraz daha iyi.</span>',
+            heroLead: 'İlkokul ve ortaokul öğrencileri için MEB müfredatıyla uyumlu, eğlenceli ve akıllı eğitim platformu. Konu anlatımları, testler ve gelişim analizleriyle öğrenmeyi kalıcı hale getir.',
+            heroImage: '/images/homepage/v3/hero.webp',
+            heroImageAlt: 'Masada birlikte ders çalışan iki öğrenci',
             heroBenefits: [
                 'Zengin içerik',
                 'Kişiye özel öneriler',
@@ -215,8 +215,8 @@ final class HomepageView
                 'Öğrenci, öğretmen ve veli',
                 'Her ekrana uygun tasarım',
             ],
-            closingTitle: 'Testlig’le öğrenmeye bugün başla.',
-            closingLead: 'Daha parlak bir gelecek, seninle mümkün.',
+            closingTitle: 'Öğrenme yolculuğuna bugün başla.',
+            closingLead: 'Konu anlatımı, test ve gelişim takibiyle her gün biraz daha iyiye git.',
             newsTitle: 'Haberler ve öğrenme rehberleri',
             newsBody: 'Platform duyuruları ve eğitim rehberleri burada yer alacak.',
             gradeSelectionNote: $anyReady

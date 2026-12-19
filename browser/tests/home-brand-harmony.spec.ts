@@ -49,12 +49,12 @@ test('homepage brand tokens, full grids and Yakında card badges stay honest', a
 
     const titleFont = await page.locator('#hp-hero-title').evaluate((node) => getComputedStyle(node).fontFamily.toLowerCase());
     expect(titleFont.includes('georgia') || titleFont.includes('times')).toBe(false);
-    expect(titleFont.includes('space grotesk') || titleFont.includes('inter')).toBe(true);
+    expect(titleFont.includes('nunito')).toBe(true);
 
     const cta = page.locator('.hp-hero a.btn--cta').first();
     await expect(cta).toBeVisible();
     const ctaBg = await cta.evaluate((node) => getComputedStyle(node).backgroundColor);
-    expect(ctaBg.replace(/\s+/g, '')).toBe('rgb(53,80,230)');
+    expect(ctaBg.replace(/\s+/g, '')).toBe('rgb(249,115,22)');
 
     await expect(page.locator('#seviyeler article.hp-vcard')).toHaveCount(3);
     await expect(page.locator('#vitrin article.hp-vcard')).toHaveCount(6);
@@ -76,8 +76,8 @@ test('homepage brand tokens, full grids and Yakında card badges stay honest', a
     await expect(page.locator('#grade-panel-1')).toContainText('ders');
     await expect(page.locator('#grade-panel-1')).toContainText('ünite');
 
-    await expect(page.getByRole('link', { name: 'Öğretmen başvurusu yap' })).toHaveAttribute('href', '/kayit/ogretmen');
-    await expect(page.getByRole('link', { name: 'Veli hesabı oluştur' })).toHaveAttribute('href', '/kayit/veli');
+    await expect(page.locator('#ogretmenler a[href="/kayit/ogretmen"]')).toHaveText('Keşfet');
+    await expect(page.locator('#ogretmenler a[href="/kayit/veli"]')).toHaveText('Keşfet');
     await expect(page.getByRole('link', { name: 'Kurum başvurusu yap' })).toHaveAttribute('href', '/kayit/kurum');
 
     await metrics(page, `home-brand-${viewport.name}`);

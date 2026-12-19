@@ -28,12 +28,12 @@ final class HomepageSectionLayoutResolverTest extends TestCase
         self::assertSame(0, $resolved->version);
         self::assertSame([], $resolved->ignoredStoredKeys);
         self::assertSame([], $resolved->completedMissingKeys);
-        self::assertCount(10, $resolved->sections);
-        self::assertCount(10, $resolved->visibleSections);
+        self::assertCount(12, $resolved->sections);
+        self::assertCount(12, $resolved->visibleSections);
 
         $keys = array_map(static fn ($item): string => $item->key, $resolved->sections);
         self::assertSame(
-            ['hero', 'siniflar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'her-ekran', 'haberler', 'closing'],
+            ['hero', 'siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler', 'closing'],
             $keys,
         );
     }
@@ -77,11 +77,11 @@ final class HomepageSectionLayoutResolverTest extends TestCase
 
         $resolved = $resolver->resolveStored($oldStored, 3, true, new \DateTimeImmutable('2026-12-01 10:00:00'), $extendedCatalog);
 
-        self::assertSame(['yeni-vitrin-alani'], $resolved->completedMissingKeys);
+        self::assertSame(['adimlar', 'neden', 'yeni-vitrin-alani'], $resolved->completedMissingKeys);
         self::assertSame([], $resolved->ignoredStoredKeys);
         $keys = array_map(static fn ($item): string => $item->key, $resolved->sections);
         self::assertSame(
-            ['hero', 'haberler', 'siniflar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'her-ekran', 'yeni-vitrin-alani', 'closing'],
+            ['hero', 'haberler', 'siniflar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'her-ekran', 'adimlar', 'neden', 'yeni-vitrin-alani', 'closing'],
             $keys,
         );
 
@@ -113,7 +113,7 @@ final class HomepageSectionLayoutResolverTest extends TestCase
         self::assertSame('hero', $keys[0]);
         self::assertSame('closing', $keys[\count($keys) - 1]);
         self::assertNotContains('eski-kaldirilmis-bolum', $keys);
-        self::assertCount(10, $keys);
+        self::assertCount(12, $keys);
 
         $visibleByKey = [];
         foreach ($resolved->sections as $item) {

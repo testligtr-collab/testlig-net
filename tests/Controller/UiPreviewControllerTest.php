@@ -59,7 +59,7 @@ final class UiPreviewControllerTest extends WebTestCase
         $client->request('GET', '/onizleme/anasayfa-yeni');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Öğrenmek için');
+        self::assertSelectorTextContains('h1', 'Her gün');
         self::assertSelectorTextContains('body', 'İlkokul');
         self::assertSelectorTextContains('body', 'Yakında');
         self::assertSelectorExists('section.hp-hero');

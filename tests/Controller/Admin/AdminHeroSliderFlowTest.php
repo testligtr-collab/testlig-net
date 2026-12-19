@@ -47,10 +47,10 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         self::assertStringNotContainsString('no-store', (string) $anon->getResponse()->headers->get('Cache-Control'));
         self::assertSelectorExists('section.hp-hero');
         self::assertSelectorNotExists('.hp-hero--slides');
-        self::assertSelectorTextContains('section.hp-hero h1', 'Öğrenmek için');
-        self::assertSelectorExists('section.hp-hero img[src="/images/homepage/hero-world.png"]');
+        self::assertSelectorTextContains('section.hp-hero h1', 'Her gün');
+        self::assertSelectorExists('section.hp-hero img[src="/images/homepage/v3/hero.webp"]');
         self::assertSelectorExists('section.hp-hero a[href="/kayit"]');
-        self::assertSelectorExists('section.hp-hero a[href="#icerikler"]');
+        self::assertSelectorExists('section.hp-hero a[href="#adimlar"]');
         self::assertSame(0, $crawler->filter('.hp-hero__controls')->count());
         $this->assertHeroRowCount(0);
 
@@ -132,7 +132,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         $saOneClient->request('GET', '/yonetim/bolum/vitrin/gorunum');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
-        self::assertSelectorTextContains('[data-testid="preview-hero"]', 'Öğrenmek için');
+        self::assertSelectorTextContains('[data-testid="preview-hero"]', 'Her gün');
         $this->assertHeroRowCount(0);
 
         $saOneCsrf = (string) $saOneCrawler->filter('form.aui-hero-slider-form input[name="_token"]')->attr('value');
@@ -186,7 +186,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         $anon->request('GET', '/');
         self::assertResponseIsSuccessful();
         self::assertSelectorNotExists('.hp-hero--slides');
-        self::assertSelectorTextContains('section.hp-hero h1', 'Öğrenmek için');
+        self::assertSelectorTextContains('section.hp-hero h1', 'Her gün');
 
         // Step 3: Two SuperAdmins hold the version-0 form; the first save wins, the stale one gets 409.
         $saTwoClient = $this->browser();
@@ -353,9 +353,9 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         $anonCrawler = $anon->request('GET', '/');
         self::assertResponseIsSuccessful();
         self::assertSelectorNotExists('.hp-hero--slides');
-        self::assertSelectorTextContains('section.hp-hero h1', 'Öğrenmek için');
+        self::assertSelectorTextContains('section.hp-hero h1', 'Her gün');
         self::assertSelectorExists('section.hp-hero a[href="/kayit"]');
-        self::assertSelectorExists('section.hp-hero a[href="#icerikler"]');
+        self::assertSelectorExists('section.hp-hero a[href="#adimlar"]');
         self::assertSelectorExists('#siniflar');
 
         // The management screen is back to the code-default state.
@@ -395,7 +395,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         $anon->request('GET', '/');
         self::assertResponseIsSuccessful();
         self::assertSelectorNotExists('.hp-hero--slides');
-        self::assertSelectorTextContains('section.hp-hero h1', 'Öğrenmek için');
+        self::assertSelectorTextContains('section.hp-hero h1', 'Her gün');
 
         $client = $this->browser();
         $this->submitLogin($client, $sa->getEmail());
@@ -435,7 +435,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         $csrf = (string) $crawler->filter('form.aui-home-sections-form input[name="_token"]')->attr('value');
         $version = (string) $crawler->filter('form.aui-home-sections-form input[name="expected_version"]')->attr('value');
 
-        $keys = ['hero', 'siniflar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'her-ekran', 'haberler', 'closing'];
+        $keys = ['hero', 'siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler', 'closing'];
         $visibility = [];
         foreach ($keys as $key) {
             $visibility[$key] = \in_array($key, $hide, true) ? '0' : '1';
