@@ -768,6 +768,7 @@ test('superadmin videos inventory page', async ({ browser }, info) => {
   await expect(page.locator('.admin-stage')).toHaveCount(0);
   // Student topic lesson keeps YouTube only; Vimeo lives on a separate inventory-only content.
   await expect(page.getByText('Gösterilecek platform videosu yok')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Liste' }).click();
   await expect(page.locator('.aui-videos-table')).toContainText('Toplama anlatimi');
   await expect(page.locator('.aui-videos-table')).toContainText('Envanter Vimeo Ornek');
   await expect(page.locator('.aui-videos-table')).toContainText('YouTube');
@@ -788,6 +789,7 @@ test('superadmin videos inventory page', async ({ browser }, info) => {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/bolum/videolar');
     await expect(page.getByRole('heading', { level: 1, name: 'Videolar' })).toBeVisible();
+    await page.getByRole('link', { name: 'Liste' }).click();
     await expect(page.locator('.aui-videos-table')).toContainText('Toplama anlatimi');
     await expect(page.locator('.aui-videos-table')).toContainText('Envanter Vimeo Ornek');
     await expect(page.locator('.aui-videos-table')).toContainText('YouTube');

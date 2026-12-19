@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'Yeni konu alanı',
             description: 'İçerikleri ilişkilendirmek için bir konu alanı ekle; bu işlemi yalnız Süper Yönetici yapabilir.',
             back_href: path('app_admin_learning_contents'),

@@ -48,34 +48,27 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await expect(page.getByText(longStem).first()).toBeVisible();
     await expect(page.getByText('Iki arti iki kactir').first()).toBeVisible();
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
-    const row = page.locator('tr', { hasText: longStem });
-    const published = page.locator('tr', { hasText: 'Iki arti iki kactir' }).first();
-    // T1 list shows usage count; test title stays on the question detail page.
+    const row = page.locator('.tl-qcard', { hasText: longStem });
+    const published = page.locator('.tl-qcard', { hasText: 'Iki arti iki kactir' }).first();
+    // Parti 1 list shows usage count; test title stays on the question detail page.
     await expect(published.locator('.aui-usage').locator('visible=true')).toBeVisible();
     await expect(published.locator('.aui-usage')).toContainText(/test/);
-    // Kit tablosu her genişlikte tablo kalır ve kendi kutusunda yatay kaydırılır.
-    await expect(page.locator('.aui-table-scroll').first()).toHaveAttribute('tabindex', '0');
-    await expect.poll(async () => published.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
+    await expect(page.locator('.tl-qcards').first()).toBeVisible();
     expect(await oneLine(published.locator('.aui-qb__status .aui-chip'))).toBeTruthy();
     expect(await oneLine(published.locator('.aui-qb__action a').first())).toBeTruthy();
     expect(await oneLine(published.locator('.aui-qb__relation'))).toBeTruthy();
     const statusBox = await published.locator('.aui-qb__status .aui-chip').boundingBox();
     const actionBox = await published.locator('.aui-qb__action a').first().boundingBox();
     expect(statusBox && actionBox).toBeTruthy();
-    const mid = (box: { y: number; height: number }) => box.y + box.height / 2;
-    expect(Math.abs(mid(statusBox!) - mid(actionBox!))).toBeLessThan(8);
     expect(actionBox!.height).toBeGreaterThanOrEqual(36);
     const nameBox = await row.locator('.aui-qb__name').boundingBox();
     expect(nameBox).toBeTruthy();
     await assertLayout(page);
     await capture(page, info, `admin-sorular-${viewport.name}.png`);
     if (viewport.name === '1440') {
-      // Tabler T1: satırda yalnız soru kökü + küçük gri kod; Teknik bilgiler kutusu kalktı.
-      const code = row.locator('.aui-qb__code');
-      await expect(code).toBeVisible();
-      const box = await code.boundingBox();
-      expect(box).toBeTruthy();
-      expect(box!.width).toBeGreaterThan(40);
+      // Parti 1: teknik kod satırda görünmez; soru kökü görünür kalır.
+      await expect(row.locator('.aui-qb__name')).toBeVisible();
+      await expect(row.locator('.aui-qb__code')).toBeHidden();
       await capture(page, info, 'admin-sorular-teknik-1440.png');
     }
   }

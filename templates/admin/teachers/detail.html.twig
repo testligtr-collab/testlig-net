@@ -29,7 +29,7 @@
         'ROLE_TEACHER': 'teacher',
         'ROLE_EXPERT_TEACHER': 'teacher',
         'ROLE_HEAD_TEACHER': 'teacher',
-        'ROLE_INSTITUTION_MANAGER': 'admin',
+        'ROLE_INSTITUTION_MANAGER': 'institution',
         'ROLE_MODERATOR': 'moderator',
         'ROLE_ADMIN': 'admin',
         'ROLE_SUPER_ADMIN': 'admin'
@@ -63,7 +63,7 @@
                     {% include 'admin/_ui/status_chip.html.twig' with { code: teacher.status.value, variant: teacher.status.value == 'suspended' ? 'danger' : null } only %}
                     <span class="badge bg-secondary-lt aui-tag">{{ teacher.emailVerified ? 'Doğrulandı' : 'Doğrulanmadı' }}</span>
                     {% for role in teacher.globalRoles %}
-                        <span class="badge bg-teal-lt aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
+                        <span class="badge bg-green-lt aui-role-badge aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
                     {% endfor %}
                 </div>
             </div>

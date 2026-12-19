@@ -21,6 +21,7 @@ use App\Form\CatalogUnitFormType;
 use App\Presentation\ContentWorkflowReason;
 use App\Presentation\PlacementPosition;
 use App\Repository\CatalogSubjectRepository;
+use App\Repository\CatalogTopicAssessmentRepository;
 use App\Repository\CatalogTopicLessonRepository;
 use App\Repository\CatalogTopicRepository;
 use App\Repository\CatalogUnitRepository;
@@ -48,6 +49,7 @@ final class AdminCatalogController extends AdminBaseController
         private readonly SubjectRepository $canonicalSubjects,
         private readonly CatalogTopicLessonManager $placements,
         private readonly CatalogTopicLessonRepository $placementRepo,
+        private readonly CatalogTopicAssessmentRepository $assessmentPlacements,
         private readonly LearningContentRepository $learningContents,
         private readonly ContentWorkflowReason $workflowReason,
     ) {
@@ -56,10 +58,119 @@ final class AdminCatalogController extends AdminBaseController
 
     #[Route('/yonetim/mufredat', name: 'app_admin_catalog', methods: ['GET'])]
     #[IsGranted(AdminPermission::ADMIN_CATALOG_VIEW)]
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $subjects = $this->subjects->findAllOrdered();
+        $tree = [];
+        $selected = null;
+        $wantSubject = $request->query->getString('ders');
+        $wantUnit = $request->query->getString('unite');
+        $wantTopic = $request->query->getString('konu');
+        $search = mb_strtolower(trim($request->query->getString('q')));
+
+        foreach ($subjects as $subject) {
+            $units = [];
+            $topicCount = 0;
+            foreach ($this->units->findBySubjectOrdered($subject) as $unit) {
+                $topics = $this->topics->findByUnitOrdered($unit);
+                $topicCount += \count($topics);
+                $units[] = [
+                    'unit' => $unit,
+                    'topics' => $topics,
+                ];
+                if ('' !== $wantUnit && $unit->getId()->toRfc4122() === $wantUnit) {
+                    $selected = [
+                        'kind' => 'unit',
+                        'subject' => $subject,
+                        'unit' => $unit,
+                        'topic' => null,
+                        'topics' => $topics,
+                        'topic_count' => \count($topics),
+                        'unit_count' => 1,
+                    ];
+                }
+                if ('' !== $wantTopic) {
+                    foreach ($topics as $topic) {
+                        if ($topic->getId()->toRfc4122() === $wantTopic) {
+                            $selected = [
+                                'kind' => 'topic',
+                                'subject' => $subject,
+                                'unit' => $unit,
+                                'topic' => $topic,
+                                'topics' => [$topic],
+                                'topic_count' => 1,
+                                'unit_count' => 1,
+                            ];
+                        }
+                    }
+                }
+            }
+            $grade = $subject->getGradeLevel()->value;
+            $tree[$grade][] = [
+                'subject' => $subject,
+                'units' => $units,
+                'unit_count' => \count($units),
+                'topic_count' => $topicCount,
+            ];
+            if (null === $selected && '' !== $wantSubject && $subject->getId()->toRfc4122() === $wantSubject) {
+                $allTopics = [];
+                foreach ($units as $unitRow) {
+                    foreach ($unitRow['topics'] as $topic) {
+                        $allTopics[] = $topic;
+                    }
+                }
+                $selected = [
+                    'kind' => 'subject',
+                    'subject' => $subject,
+                    'unit' => null,
+                    'topic' => null,
+                    'topics' => $allTopics,
+                    'topic_count' => $topicCount,
+                    'unit_count' => \count($units),
+                ];
+            }
+        }
+        ksort($tree, \SORT_NUMERIC);
+
+        if (null === $selected && [] !== $subjects) {
+            $firstGrade = array_key_first($tree);
+            $first = $tree[$firstGrade][0] ?? null;
+            if (null !== $first) {
+                $allTopics = [];
+                foreach ($first['units'] as $unitRow) {
+                    foreach ($unitRow['topics'] as $topic) {
+                        $allTopics[] = $topic;
+                    }
+                }
+                $selected = [
+                    'kind' => 'subject',
+                    'subject' => $first['subject'],
+                    'unit' => null,
+                    'topic' => null,
+                    'topics' => $allTopics,
+                    'topic_count' => $first['topic_count'],
+                    'unit_count' => $first['unit_count'],
+                ];
+            }
+        }
+
+        if (\is_array($selected)) {
+            $contentCount = 0;
+            $testCount = 0;
+            foreach ($selected['topics'] as $topic) {
+                $contentCount += \count($this->placementRepo->findOrderedByTopic($topic));
+                $testCount += \count($this->assessmentPlacements->findOrderedByTopic($topic));
+            }
+            $selected['content_count'] = $contentCount;
+            $selected['test_count'] = $testCount;
+        }
+
         return $this->renderAdmin('admin/catalog/index.html.twig', [
-            'subjects' => $this->subjects->findAllOrdered(),
+            'subjects' => $subjects,
+            'tree' => $tree,
+            'selected' => $selected,
+            'search' => $request->query->getString('q'),
+            'search_normalized' => $search,
             'can_manage' => $this->isGranted(AdminPermission::ADMIN_CATALOG_MANAGE),
         ]);
     }

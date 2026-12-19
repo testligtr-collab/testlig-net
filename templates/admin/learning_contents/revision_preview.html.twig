@@ -15,8 +15,9 @@
 
 {% block panel_content %}
     {% set header_actions = can_manage ? [{ kind: 'secondary', label: 'Düzenle', href: path('app_admin_learning_content_revision', {id: content.id.toRfc4122}) }] : [] %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: content.title,
             description: 'Yönetici önizlemesi; öğrencinin göreceği yüz değildir.',
             back_href: path('app_admin_learning_content', {id: content.id.toRfc4122}),
@@ -26,7 +27,7 @@
 
         {% include 'admin/_ui/notice.html.twig' with { tone: 'info', body: 'Metin olduğu gibi gösterilir; ham HTML ve JSON çalıştırılmaz.' } only %}
 
-        <article class="aui-card aui-prose-card" aria-label="Sürüm gövdesi" data-testid="learning-content-preview">
+        <article class="card aui-card aui-prose-card" aria-label="Sürüm gövdesi" data-testid="learning-content-preview">
             <div class="aui-prose">
                 {% include 'admin/learning_contents/_preview_blocks.html.twig' with { preview_blocks: preview_blocks, content: content } only %}
             </div>

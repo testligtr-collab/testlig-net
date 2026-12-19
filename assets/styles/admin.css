@@ -123,19 +123,6 @@ body.is-admin-panel {
     font-size: 1rem;
 }
 
-.is-admin-panel .admin-topbar-initials {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 999px;
-    background: var(--tl-brand-soft);
-    color: var(--tl-brand-strong);
-    font-size: 0.75rem;
-    font-weight: 700;
-}
-
 .is-admin-panel .panel-sidebar {
     height: 100vh;
     max-height: 100vh;
@@ -430,17 +417,7 @@ body.is-admin-panel {
     color: var(--tl-brand-strong);
 }
 
-.is-admin-panel .admin-metric--link {
-    text-decoration: none;
-    color: inherit;
-}
-
-.is-admin-panel .admin-metric--link:hover,
-.is-admin-panel .admin-metric--link:focus-visible {
-    border-color: var(--tl-brand);
-}
-
-.is-admin-panel .admin-metric:not(.admin-metric--link) {
+.is-admin-panel .admin-metric {
     cursor: default;
 }
 
@@ -477,8 +454,7 @@ body.is-admin-panel {
 }
 
 .is-admin-panel .admin-status,
-.is-admin-panel .chip,
-.is-admin-panel .ws-badge {
+.is-admin-panel .chip {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -493,8 +469,7 @@ body.is-admin-panel {
 }
 
 .is-admin-panel .admin-status__dot,
-.is-admin-panel .chip::before,
-.is-admin-panel .ws-badge::before {
+.is-admin-panel .chip::before {
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 999px;
@@ -502,8 +477,7 @@ body.is-admin-panel {
     flex: 0 0 auto;
 }
 
-.is-admin-panel .chip::before,
-.is-admin-panel .ws-badge::before {
+.is-admin-panel .chip::before {
     content: "";
 }
 
@@ -588,13 +562,6 @@ body.is-admin-panel {
         padding-block: 0.35rem;
     }
 
-    .is-admin-panel .panel-topbar > .admin-topbar-initials {
-        justify-self: end;
-    }
-
-    
-
-    
 }
 
 @media (min-width: 1280px) {
@@ -649,11 +616,6 @@ body.is-admin-panel {
     margin: 0;
 }
 
-.is-admin-panel .admin-topbar-initials {
-    width: 2.75rem;
-    height: 2.75rem;
-}
-
 .is-admin-panel a:focus-visible,
 .is-admin-panel button:focus-visible,
 .is-admin-panel input:focus-visible {
@@ -678,7 +640,6 @@ body.is-admin-panel {
 @media (prefers-reduced-motion: reduce) {
     .is-admin-panel .panel-sidebar,
 .is-admin-panel .admin-nav-backdrop,
-.is-admin-panel .admin-metric--link,
 .is-admin-panel .btn {
         transition: none;
     }

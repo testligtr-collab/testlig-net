@@ -4,7 +4,7 @@
             {% include 'components/brand.html.twig' with { href: path('app_workspace_dashboard') } only %}
             <p class="admin-sidebar__context">Çalışma alanı</p>
         {% else %}
-            {% include 'components/brand.html.twig' with { href: path('app_admin_dashboard'), subtitle: 'Yönetim paneli' } only %}
+            {% include 'admin/_brand.html.twig' with { href: path('app_admin_dashboard') } only %}
         {% endif %}
     </div>
     <nav class="panel-sidebar__nav" aria-label="Yönetim bölümleri">

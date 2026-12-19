@@ -28,8 +28,9 @@
             { label: 'Kaynak sürüm', value: unit.sourceVersion }
         ]) %}
     {% endif %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: unit.name,
             description: 'Ünitenin bilgilerini ve konularını yönet.',
             back_href: path('app_admin_catalog_subject', {id: subject.id.toRfc4122}),
@@ -42,12 +43,12 @@
             <div class="aui-split__main">
                 {% embed 'admin/_ui/form_section.html.twig' with { title: 'Ünite bilgileri', heading_id: 'catalog-unit-facts' } %}
                     {% block content %}
-                        <dl class="aui-kv">
-                            <div class="aui-kv__item"><dt>Ders</dt><dd><a href="{{ path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) }}">{{ subject.name }}</a></dd></div>
-                            <div class="aui-kv__item"><dt>Durum</dt><dd>{{ unit.status.labelTr }}</dd></div>
-                            <div class="aui-kv__item"><dt>Sıra</dt><dd>{{ unit.position }}</dd></div>
+                        <dl class="datagrid aui-kv">
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Ders</dt><dd class="datagrid-content"><a href="{{ path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) }}">{{ subject.name }}</a></dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Durum</dt><dd class="datagrid-content">{{ unit.status.labelTr }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sıra</dt><dd class="datagrid-content">{{ unit.position }}</dd></div>
                             {% if unit.sourceCode and unit.sourceUrl %}
-                                <div class="aui-kv__item"><dt>Kaynak</dt><dd><a href="{{ unit.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a></dd></div>
+                                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kaynak</dt><dd class="datagrid-content"><a href="{{ unit.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a></dd></div>
                             {% endif %}
                         </dl>
                         {% include 'admin/_ui/tech_details.html.twig' with { items: tech_items } only %}
@@ -90,7 +91,7 @@
                                         <td class="aui-table__end">
                                             {% if can_manage %}
                                                 <div class="aui-actions">
-                                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_catalog_topic_edit', {id: t.id.toRfc4122}) }}" aria-describedby="catalog-topic-{{ t.id.toRfc4122 }}">Düzenle</a>
+                                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_catalog_topic_edit', {id: t.id.toRfc4122}) }}" aria-describedby="catalog-topic-{{ t.id.toRfc4122 }}">Düzenle</a>
                                                     {% if t.status.value == 'draft' %}
                                                         <form method="post" action="{{ path('app_admin_catalog_topic_publish', {id: t.id.toRfc4122}) }}" class="aui-action__form-inline" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Konuyu yayımlamak istediğinize emin misiniz?">
                                                             <input type="hidden" name="_token" value="{{ csrf_token('catalog_publish_' ~ t.id.toRfc4122) }}">

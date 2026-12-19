@@ -8,9 +8,9 @@
 {% set btn_map = {
     create: 'btn btn-primary',
     primary: 'btn btn-primary',
-    secondary: 'btn',
+    secondary: 'btn btn-outline-secondary',
     soft: 'btn btn-ghost-secondary',
-    danger: 'btn btn-ghost-danger',
+    danger: 'btn btn-outline-danger',
 } %}
 {% set aui_classes = (btn_map[aui_kind]|default('btn')) ~ (small|default(false) ? ' btn-sm' : '') ~ ' aui-btn aui-btn--' ~ aui_kind %}
 {% if href|default('') != '' %}

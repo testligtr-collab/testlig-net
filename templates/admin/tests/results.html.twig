@@ -14,8 +14,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: title,
             description: 'Öğrencilerin çözdüğü sabit test sürümündeki denemeler listelenir.',
             back_href: path('app_admin_test_show', {id: assessment_id}),

@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-sim">
+    <div class="container-xl aui-page aui-sim">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'Yeni simülasyon taslağı',
             description: 'Taslak platform simülasyonu olarak kaydedilir; inceleme ve yayın ayrı adımlardır.',
             back_href: path('app_admin_simulations'),

@@ -14,8 +14,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-narrow aui-tp">
+    <div class="container-xl aui-page aui-narrow aui-tp">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: title,
             description: 'Güncel test sürümünün önizlemesidir. Doğru cevaplar ve çözümler gösterilmez.',
             back_href: path('app_admin_test_show', {id: assessment_id}),
@@ -24,7 +25,7 @@
 
         {% include 'admin/_ui/notice.html.twig' with { tone: 'info', title: 'Test önizlemesi', body: revision_label } only %}
 
-        <ul class="aui-card aui-tp__metrics" aria-label="Test özeti">
+        <ul class="card aui-card aui-tp__metrics" aria-label="Test özeti">
             <li class="aui-tp__metric"><span>Ders</span><strong>{{ subject_name }}</strong></li>
             <li class="aui-tp__metric"><span>Sınıf</span><strong>{{ grade_label }}</strong></li>
             <li class="aui-tp__metric"><span>Soru sayısı</span><strong data-testid="test-preview-count">{{ question_count }}</strong></li>
@@ -32,9 +33,9 @@
             <li class="aui-tp__metric"><span>Süre</span><strong data-testid="test-preview-duration">{{ duration_label }}</strong></li>
         </ul>
 
-        <section class="aui-card aui-form-section" aria-labelledby="preview-instructions">
-            <div class="aui-form-section__head">
-                <h2 class="aui-card__title" id="preview-instructions">Yönerge</h2>
+        <section class="card aui-card aui-form-section" aria-labelledby="preview-instructions">
+            <div class="card-header aui-form-section__head">
+                <h2 class="card-title aui-card__title" id="preview-instructions">Yönerge</h2>
             </div>
             <div class="aui-form-section__body">
                 {% if instructions %}
@@ -52,7 +53,7 @@
             {% else %}
                 <ol class="aui-tp__questions">
                     {% for row in rows %}
-                        <li class="aui-card aui-tp__question">
+                        <li class="card aui-card aui-tp__question">
                             <div class="aui-tp__question-head">
                                 <h3>Soru {{ loop.index }}</h3>
                                 <p>{{ row.points }} puan</p>

@@ -224,7 +224,7 @@
                                             {% endif %}
                                         </span>
                                     </label>
-                                    <button type="submit" form="platform-storage-test-{{ provider.code }}" class="aui-btn aui-btn--secondary aui-btn--small" data-testid="platform-storage-test-{{ provider.code }}">Bağlantıyı test et</button>
+                                    <button type="submit" form="platform-storage-test-{{ provider.code }}" class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" data-testid="platform-storage-test-{{ provider.code }}">Bağlantıyı test et</button>
                                 </div>
                             {% endfor %}
                         </div>
@@ -312,7 +312,7 @@
                                     value: '',
                                     attrs: { form: 'storage-credential-save-' ~ code, 'data-testid': 'platform-storage-' ~ code ~ '-password', autocomplete: 'current-password' }
                                 } only %}
-                                <button type="submit" form="storage-credential-save-{{ code }}" class="aui-btn aui-btn--primary" data-testid="platform-storage-{{ code }}-save">Bağlantı bilgilerini kaydet</button>
+                                <button type="submit" form="storage-credential-save-{{ code }}" class="btn btn-primary aui-btn aui-btn--primary" data-testid="platform-storage-{{ code }}-save">Bağlantı bilgilerini kaydet</button>
                             </div>
                             {% if card.saved %}
                                 <div class="aui-form">
@@ -332,7 +332,7 @@
                                         value: '',
                                         attrs: { form: 'storage-credential-remove-' ~ code, 'data-testid': 'platform-storage-' ~ code ~ '-remove-password', autocomplete: 'current-password' }
                                     } only %}
-                                    <button type="submit" form="storage-credential-remove-{{ code }}" class="aui-btn aui-btn--danger" data-testid="platform-storage-{{ code }}-remove">Bağlantı bilgilerini kaldır</button>
+                                    <button type="submit" form="storage-credential-remove-{{ code }}" class="btn btn-outline-danger aui-btn aui-btn--danger" data-testid="platform-storage-{{ code }}-remove">Bağlantı bilgilerini kaldır</button>
                                 </div>
                             {% endif %}
                         {% endblock %}

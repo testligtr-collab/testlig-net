@@ -110,6 +110,7 @@ final class AdminQuestionController extends AdminBaseController
             }
             $lines = $this->plainLines($revision->getStemContent());
             $questionId = $question->getId()->toRfc4122();
+            $outcome = $this->primaryOutcome($revision);
             $rows[] = [
                 'id' => $questionId,
                 'code' => $question->getCode(),
@@ -121,6 +122,7 @@ final class AdminQuestionController extends AdminBaseController
                 'status' => $question->getStatus()->value,
                 'revision' => $question->getCurrentRevisionNumber(),
                 'usages' => $usages[$questionId] ?? [],
+                'outcome_code' => $outcome['code'],
             ];
         }
 
@@ -128,8 +130,20 @@ final class AdminQuestionController extends AdminBaseController
         $totalRows = \count($rows);
         $totalPages = max(1, (int) ceil($totalRows / $pageSize));
         $page = min(AdminPagination::normalizePage($request->query->getInt('page', 1)), $totalPages);
+        $pagedRows = \array_slice($rows, AdminPagination::offset($page, $pageSize), $pageSize);
+        $questionsById = [];
+        foreach ($questions as $question) {
+            $questionsById[$question->getId()->toRfc4122()] = $question;
+        }
+        foreach ($pagedRows as $index => $row) {
+            $question = $questionsById[$row['id']] ?? null;
+            $revision = $question instanceof Question ? ($revisions[$row['id']] ?? null) : null;
+            $pagedRows[$index]['correct_label'] = $question instanceof Question && $revision instanceof QuestionRevision
+                ? $this->listCorrectLabel($question, $revision)
+                : '';
+        }
         $paged = new AdminPagedResult(
-            \array_slice($rows, AdminPagination::offset($page, $pageSize), $pageSize),
+            $pagedRows,
             $page,
             $pageSize,
             $totalRows,
@@ -140,6 +154,7 @@ final class AdminQuestionController extends AdminBaseController
             'pager' => $paged,
             'counts' => $this->questions->countPlatformVisibleByStatus($actor, $seeAll),
             'subjects' => $subjects,
+            'filter_tree' => $this->questionFilterTree($actor, $seeAll, $subjects),
             'filters' => [
                 'q' => $filters['text'],
                 'status' => $filters['status'] instanceof QuestionStatus ? $filters['status']->value : '',
@@ -337,6 +352,14 @@ final class AdminQuestionController extends AdminBaseController
             ));
             $this->addFlash('success', 'Taslak kaydedildi.');
 
+            if ($request->request->getBoolean('save_and_new')) {
+                return $this->redirectToRoute('app_admin_question_new', [
+                    'grade' => $parsed['grade']->value,
+                    'subject_id' => $subject->getId()->toRfc4122(),
+                    'outcome_id' => $outcome->getId()->toRfc4122(),
+                ]);
+            }
+
             return $this->redirectToRoute('app_admin_question_show', ['id' => $question->getId()->toRfc4122()]);
         } catch (QuestionException $e) {
             return $this->renderQuestionError($request, null, $e);
@@ -376,6 +399,25 @@ final class AdminQuestionController extends AdminBaseController
             $this->addFlash('success', 'Taslak kaydedildi.');
         } catch (QuestionException $e) {
             return $this->renderQuestionError($request, $question, $e);
+        }
+
+        if ($request->request->getBoolean('save_and_new')) {
+            $params = [
+                'grade' => $question->getGradeLevel()->value,
+                'subject_id' => $question->getSubject()->getId()->toRfc4122(),
+            ];
+            $revision = $this->revisions->findForQuestionNumber($question, $question->getCurrentRevisionNumber())
+                ?? $this->revisions->findLatestForQuestion($question);
+            if ($revision instanceof QuestionRevision) {
+                foreach ($this->alignments->findByRevision($revision) as $alignment) {
+                    if ($alignment->isPrimary()) {
+                        $params['outcome_id'] = $alignment->getLearningOutcome()->getId()->toRfc4122();
+                        break;
+                    }
+                }
+            }
+
+            return $this->redirectToRoute('app_admin_question_new', $params);
         }
 
         return $this->redirectToRoute('app_admin_question_show', ['id' => $question->getId()->toRfc4122()]);
@@ -428,6 +470,15 @@ final class AdminQuestionController extends AdminBaseController
             $values = $this->postedValues($request, $values);
         }
         $outcomeChoices = null !== $subject ? $this->activeOutcomes($subject, $grade) : [];
+        if (!$question instanceof Question && !$request->isMethod('POST')) {
+            $wantedOutcome = strtolower($request->query->getString('outcome_id'));
+            foreach ($outcomeChoices as $choice) {
+                if ($choice->getId()->toRfc4122() === $wantedOutcome) {
+                    $values['outcome_id'] = $wantedOutcome;
+                    break;
+                }
+            }
+        }
 
         $actor = $this->requireActorUser();
         $canViewTests = $this->adminAuthorization->canViewTestBank($actor);
@@ -713,6 +764,65 @@ final class AdminQuestionController extends AdminBaseController
             'option_keys' => $optionKeys,
             'kept_slots' => $keptSlots,
         ];
+    }
+
+    /**
+     * @param list<Subject> $subjects
+     *
+     * @return list<array{grade: int, total: int, subjects: list<array{id: string, name: string, total: int}>}>
+     */
+    private function questionFilterTree(User $actor, bool $seeAll, array $subjects): array
+    {
+        $names = [];
+        foreach ($subjects as $subject) {
+            $names[$subject->getId()->toRfc4122()] = $subject->getName();
+        }
+        $grades = [];
+        for ($grade = 1; $grade <= 12; ++$grade) {
+            $grades[$grade] = ['grade' => $grade, 'total' => 0, 'subjects' => []];
+        }
+        foreach ($this->questions->countPlatformVisibleByGradeSubject($actor, $seeAll) as $row) {
+            $grade = $row['grade'];
+            if (!isset($grades[$grade])) {
+                continue;
+            }
+            $grades[$grade]['total'] += $row['total'];
+            $grades[$grade]['subjects'][] = [
+                'id' => $row['subject_id'],
+                'name' => $names[$row['subject_id']] ?? 'Ders',
+                'total' => $row['total'],
+            ];
+        }
+        foreach ($grades as $grade => $node) {
+            usort($node['subjects'], static fn (array $left, array $right): int => strcasecmp($left['name'], $right['name']));
+            $grades[$grade] = $node;
+        }
+
+        return array_values($grades);
+    }
+
+    private function listCorrectLabel(Question $question, QuestionRevision $revision): string
+    {
+        if (!$this->isGranted(QuestionPermission::ANSWER_KEY_VIEW, $question)) {
+            return '';
+        }
+        $optionRows = $this->options->findByRevision($revision);
+        $position = $this->correctPosition($revision, $optionRows);
+        if (null === $position) {
+            return '';
+        }
+        foreach ($optionRows as $option) {
+            if ($option->getPosition() !== $position) {
+                continue;
+            }
+            $lines = $this->plainLines($option->getContent());
+            $text = $lines[0] ?? '';
+            $letter = \chr(64 + $position);
+
+            return '' === $text ? $letter : $letter.') '.$text;
+        }
+
+        return '';
     }
 
     /**

@@ -34,8 +34,9 @@
     {% if can_manage %}
         {% set header_actions = header_actions|merge([{ kind: 'create', label: 'Yeni içerik', href: path('app_admin_learning_content_new') }]) %}
     {% endif %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'Öğrenme İçerikleri',
             description: 'Ders anlatımlarını ve diğer öğrenme içeriklerini buradan bul ve yönet.',
             actions: header_actions
@@ -110,11 +111,11 @@
                                     <span class="aui-table__title aui-lc__name">{{ row.title }}</span>
                                     <details class="aui-tech aui-tech--inline">
                                         <summary>Teknik bilgiler</summary>
-                                        <dl class="aui-kv aui-kv--tight">
-                                            <div class="aui-kv__item"><dt>Teknik kod</dt><dd><code>{{ row.code }}</code></dd></div>
-                                            <div class="aui-kv__item"><dt>Kısa ref</dt><dd><code>{{ row.id.toRfc4122|slice(0, 8) }}</code></dd></div>
-                                            <div class="aui-kv__item"><dt>Kapsam</dt><dd>{{ row.scope.value|workflow_label('scope') }}</dd></div>
-                                            <div class="aui-kv__item"><dt>Erişim</dt><dd>{% if row.accessClass %}{{ row.accessClass|workflow_label('access') }}{% else %}Yapılandırılmamış{% endif %}</dd></div>
+                                        <dl class="datagrid aui-kv aui-kv--tight">
+                                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Teknik kod</dt><dd class="datagrid-content"><code>{{ row.code }}</code></dd></div>
+                                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kısa ref</dt><dd class="datagrid-content"><code>{{ row.id.toRfc4122|slice(0, 8) }}</code></dd></div>
+                                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kapsam</dt><dd class="datagrid-content">{{ row.scope.value|workflow_label('scope') }}</dd></div>
+                                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Erişim</dt><dd class="datagrid-content">{% if row.accessClass %}{{ row.accessClass|workflow_label('access') }}{% else %}Yapılandırılmamış{% endif %}</dd></div>
                                         </dl>
                                     </details>
                                 </td>
@@ -124,7 +125,9 @@
                                 <td class="aui-lc__status">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, label: status_label } only %}</td>
                                 <td class="aui-lc__updated">{{ row.updatedAt|date('d.m.Y') }}</td>
                                 {% if show_author %}<td class="aui-lc__author">{{ row.authorName }}</td>{% endif %}
-                                <td class="aui-table__end aui-lc__action"><a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_learning_content', { id: row.id.toRfc4122 }) }}" aria-describedby="learning-content-{{ row.id.toRfc4122 }}">{{ action_label }}</a></td>
+                                <td class="text-end aui-table__end aui-lc__action">
+                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_learning_content', { id: row.id.toRfc4122 }) }}" aria-describedby="learning-content-{{ row.id.toRfc4122 }}">{{ action_label }}</a>
+                                </td>
                             </tr>
                         {% endfor %}
                     </tbody>

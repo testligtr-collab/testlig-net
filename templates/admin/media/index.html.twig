@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-media">
+    <div class="container-xl aui-page aui-media">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Medya',
             title: 'Medya ve depolama',
             description: 'Platform kapsamındaki kayıtlı medya varlıklarını buradan gör. Liste, depolama sunucusuna istek atmadan kayıt bilgisinden gelir.'
         } only %}
@@ -74,10 +75,10 @@
                             <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
                             <div class="aui-pagination__links">
                                 {% if page > 1 %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_media_inventory', {page: page - 1}) }}">Önceki</a>
+                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_media_inventory', {page: page - 1}) }}">Önceki</a>
                                 {% endif %}
                                 {% if page < last_page %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_media_inventory', {page: page + 1}) }}">Sonraki</a>
+                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_media_inventory', {page: page + 1}) }}">Sonraki</a>
                                 {% endif %}
                             </div>
                         </nav>

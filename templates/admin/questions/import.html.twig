@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'CSV ile içe aktar',
             description: 'Tek doğru seçenekli taslak soruları CSV dosyasıyla ekle; dosya önce önizlenir.',
             back_href: path('app_admin_questions'),
@@ -39,7 +40,7 @@
                     <input type="hidden" name="_token" value="{{ csrf_token('question_csv_import') }}">
                     <div class="aui-field">
                         <label class="aui-label" for="question-csv">CSV dosyası</label>
-                        <input class="aui-control aui-control--file" id="question-csv" name="csv" type="file" accept=".csv,text/csv" required>
+                        <input class="form-control aui-control aui-control--file" id="question-csv" name="csv" type="file" accept=".csv,text/csv" required>
                     </div>
                     {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Önizle' }] } only %}
                 </form>

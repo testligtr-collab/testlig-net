@@ -31,7 +31,7 @@
         'ROLE_TEACHER': 'teacher',
         'ROLE_EXPERT_TEACHER': 'teacher',
         'ROLE_HEAD_TEACHER': 'teacher',
-        'ROLE_INSTITUTION_MANAGER': 'admin',
+        'ROLE_INSTITUTION_MANAGER': 'institution',
         'ROLE_MODERATOR': 'moderator',
         'ROLE_ADMIN': 'admin',
         'ROLE_SUPER_ADMIN': 'admin'
@@ -135,7 +135,7 @@
                                     <td>
                                         <span class="aui-tags d-flex flex-wrap gap-1">
                                             {% for role in row.globalRoles %}
-                                                <span class="badge bg-teal-lt aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
+                                                <span class="badge bg-green-lt aui-role-badge aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
                                             {% endfor %}
                                         </span>
                                     </td>

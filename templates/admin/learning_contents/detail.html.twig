@@ -74,8 +74,9 @@
         { label: 'Teknik kod', value: content.code },
         { label: 'Kısa ref', value: content.id.toRfc4122|slice(0, 8) }
     ]) %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: content.title,
             description: 'İçeriğin önizlemesini, yayın durumunu ve erişimini buradan yönet.',
             back_href: path('app_admin_learning_contents'),
@@ -83,27 +84,27 @@
             actions: header_actions
         } only %}
 
-        <section class="aui-card aui-statusline" aria-label="İçerik durumu">
-            <dl class="aui-kv aui-kv--tight aui-statusline__list">
-                <div class="aui-kv__item">
-                    <dt>Durum</dt>
-                    <dd>{% include 'admin/_ui/status_chip.html.twig' with { code: content.status.value, label: status_label } only %}</dd>
+        <section class="card aui-card aui-statusline" aria-label="İçerik durumu">
+            <dl class="datagrid aui-kv aui-kv--tight aui-statusline__list">
+                <div class="datagrid-item aui-kv__item">
+                    <dt class="datagrid-title">Durum</dt>
+                    <dd class="datagrid-content">{% include 'admin/_ui/status_chip.html.twig' with { code: content.status.value, label: status_label } only %}</dd>
                 </div>
                 {% if content.currentRevision %}
-                    <div class="aui-kv__item">
-                        <dt>Sürüm</dt>
-                        <dd>Sürüm #{{ content.currentRevision.revisionNumber }}{% if content.currentRevision.sealed %} · Mühürlü{% else %} · Taslak{% endif %}</dd>
+                    <div class="datagrid-item aui-kv__item">
+                        <dt class="datagrid-title">Sürüm</dt>
+                        <dd class="datagrid-content">Sürüm #{{ content.currentRevision.revisionNumber }}{% if content.currentRevision.sealed %} · Mühürlü{% else %} · Taslak{% endif %}</dd>
                     </div>
                     {% if content.publishedRevisionNumber and content.publishedRevisionNumber != content.currentRevision.revisionNumber %}
-                        <div class="aui-kv__item">
-                            <dt>Yayımlı sürüm</dt>
-                            <dd>Yayın #{{ content.publishedRevisionNumber }}</dd>
+                        <div class="datagrid-item aui-kv__item">
+                            <dt class="datagrid-title">Yayımlı sürüm</dt>
+                            <dd class="datagrid-content">Yayın #{{ content.publishedRevisionNumber }}</dd>
                         </div>
                     {% endif %}
                 {% else %}
-                    <div class="aui-kv__item">
-                        <dt>Sürüm</dt>
-                        <dd>Sürüm yok</dd>
+                    <div class="datagrid-item aui-kv__item">
+                        <dt class="datagrid-title">Sürüm</dt>
+                        <dd class="datagrid-content">Sürüm yok</dd>
                     </div>
                 {% endif %}
             </dl>
@@ -111,18 +112,18 @@
 
         <div class="aui-split aui-split--content">
             <div class="aui-split__main">
-                <section class="aui-card aui-prose-card" aria-labelledby="preview-heading" data-testid="learning-content-preview">
-                    <div class="aui-card__head">
-                        <h2 class="aui-card__title" id="preview-heading">İçerik önizlemesi</h2>
+                <section class="card aui-card aui-prose-card" aria-labelledby="preview-heading" data-testid="learning-content-preview">
+                    <div class="card-header aui-card__head">
+                        <h2 class="card-title aui-card__title" id="preview-heading">İçerik önizlemesi</h2>
                     </div>
                     <div class="aui-prose">
                         {% include 'admin/learning_contents/_preview_blocks.html.twig' with { preview_blocks: preview_blocks, content: content } only %}
                     </div>
                 </section>
 
-                <section class="aui-card aui-form-section" aria-labelledby="workflow-heading">
-                    <div class="aui-form-section__head">
-                        <h2 class="aui-card__title" id="workflow-heading">{{ workflow.next.label }}</h2>
+                <section class="card aui-card aui-form-section" aria-labelledby="workflow-heading">
+                    <div class="card-header aui-form-section__head">
+                        <h2 class="card-title aui-card__title" id="workflow-heading">{{ workflow.next.label }}</h2>
                         <p class="aui-form-section__desc">{{ workflow.next.hint }}</p>
                     </div>
                     <div class="aui-form-section__body">
@@ -141,7 +142,7 @@
                                 <input type="hidden" name="note" value="{{ reason_submit }}">
                                 <div class="aui-field">
                                     <label class="aui-label" for="lc-submit-note">İşlem notu (opsiyonel)</label>
-                                    <textarea class="aui-control aui-control--area" id="lc-submit-note" name="operator_note" maxlength="500" rows="2"></textarea>
+                                    <textarea class="form-control aui-control aui-control--area" id="lc-submit-note" name="operator_note" maxlength="500" rows="2"></textarea>
                                 </div>
                                 {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'İncelemeye gönder' }] } only %}
                             </form>
@@ -151,7 +152,7 @@
                                 <input type="hidden" name="note" value="{{ reason_publish }}">
                                 <div class="aui-field">
                                     <label class="aui-label" for="lc-publish-note">İşlem notu (opsiyonel)</label>
-                                    <textarea class="aui-control aui-control--area" id="lc-publish-note" name="operator_note" maxlength="500" rows="2"></textarea>
+                                    <textarea class="form-control aui-control aui-control--area" id="lc-publish-note" name="operator_note" maxlength="500" rows="2"></textarea>
                                 </div>
                                 {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Yayımla' }] } only %}
                             </form>
@@ -233,7 +234,7 @@
 
         {% include 'admin/_ui/tech_details.html.twig' with { items: tech_items } only %}
 
-        <details class="aui-card aui-fold aui-fold--card"{% if workflow.next.kind in ['set_policy', 'create_placement', 'publish_placement'] %} open{% endif %}>
+        <details class="card aui-card aui-fold aui-fold--card"{% if workflow.next.kind in ['set_policy', 'create_placement', 'publish_placement'] %} open{% endif %}>
             <summary role="button">Yönetim işlemleri</summary>
             <div class="aui-fold__body">
                 {% if can_return_draft and content.status.value == 'in_review' %}
@@ -242,9 +243,9 @@
                         <input type="hidden" name="note" value="{{ reason_return }}">
                         <div class="aui-field">
                             <label class="aui-label" for="lc-return-note">İşlem notu (opsiyonel)</label>
-                            <textarea class="aui-control aui-control--area" id="lc-return-note" name="operator_note" maxlength="500" rows="2"></textarea>
+                            <textarea class="form-control aui-control aui-control--area" id="lc-return-note" name="operator_note" maxlength="500" rows="2"></textarea>
                         </div>
-                        <div><button type="submit" class="aui-btn aui-btn--secondary">Taslağa döndür</button></div>
+                        <div><button type="submit" class="btn btn-outline-secondary aui-btn aui-btn--secondary">Taslağa döndür</button></div>
                     </form>
                 {% endif %}
                 {% if can_archive %}
@@ -253,9 +254,9 @@
                         <input type="hidden" name="note" value="{{ reason_archive }}">
                         <div class="aui-field">
                             <label class="aui-label" for="lc-archive-note">İşlem notu (opsiyonel)</label>
-                            <textarea class="aui-control aui-control--area" id="lc-archive-note" name="operator_note" maxlength="500" rows="2"></textarea>
+                            <textarea class="form-control aui-control aui-control--area" id="lc-archive-note" name="operator_note" maxlength="500" rows="2"></textarea>
                         </div>
-                        <div><button type="submit" class="aui-btn aui-btn--secondary">Arşivle</button></div>
+                        <div><button type="submit" class="btn btn-outline-secondary aui-btn aui-btn--secondary">Arşivle</button></div>
                     </form>
                 {% endif %}
 
@@ -267,7 +268,7 @@
                             <input type="hidden" name="_token" value="{{ csrf_token('learning_content_policy_' ~ content.id.toRfc4122) }}">
                             <div class="aui-field">
                                 <label class="aui-label" for="access_class">Politika</label>
-                                <select class="aui-control" name="access_class" id="access_class">
+                                <select class="form-control aui-control" name="access_class" id="access_class">
                                     <option value="entitlement_required" {% if policy and policy.accessClass.value == 'entitlement_required' %}selected{% endif %}>Yetki gerekli</option>
                                     <option value="free" {% if policy and policy.accessClass.value == 'free' %}selected{% endif %}>Ücretsiz</option>
                                 </select>
@@ -276,7 +277,7 @@
                                 <input class="aui-choice__input" type="checkbox" name="confirm_free" value="1">
                                 <span class="aui-choice__body"><span class="aui-choice__title">Bu içerik ücretsiz erişime açılacak</span></span>
                             </label>
-                            <div><button type="submit" class="aui-btn aui-btn--primary">Politikayı kaydet</button></div>
+                            <div><button type="submit" class="btn btn-primary aui-btn aui-btn--primary">Politikayı kaydet</button></div>
                         </form>
                     </section>
                 {% endif %}
@@ -288,7 +289,7 @@
                         <p class="aui-card-hint">Henüz yerleşim yok.</p>
                     {% else %}
                         <div class="aui-table-scroll" tabindex="0" role="region" aria-label="Katalog yerleşimleri tablosu">
-                            <table class="aui-table aui-table--wide">
+                            <table class="table card-table table-vcenter aui-table aui-table--wide">
                                 <thead>
                                     <tr>
                                         <th scope="col">Konu</th>
@@ -350,7 +351,7 @@
                                 <input type="hidden" name="note" value="{{ reason_placement_create }}">
                                 <div class="aui-field">
                                     <label class="aui-label" for="placement-topic">Katalog konusu</label>
-                                    <select class="aui-control" name="catalog_topic_id" id="placement-topic" required>
+                                    <select class="form-control aui-control" name="catalog_topic_id" id="placement-topic" required>
                                         <option value="">Seçin</option>
                                         {% for t in bindable_topics %}
                                             <option value="{{ t.id.toRfc4122 }}" data-next-position="{{ suggested_positions[t.id.toRfc4122]|default(0) }}">{{ t.unit.subject.name }} / {{ t.unit.name }} / {{ t.name }}</option>
@@ -359,20 +360,20 @@
                                 </div>
                                 <div class="aui-field">
                                     <label class="aui-label" for="placement-display-title">Görünen başlık</label>
-                                    <input class="aui-control" type="text" name="display_title" id="placement-display-title" required minlength="2" maxlength="200" value="{{ content.title }}">
+                                    <input class="form-control aui-control" type="text" name="display_title" id="placement-display-title" required minlength="2" maxlength="200" value="{{ content.title }}">
                                     <p class="aui-help">Kısa adres başlıktan otomatik üretilir.</p>
                                 </div>
                                 <div class="aui-field">
                                     <label class="aui-label" for="placement-summary">Özet</label>
-                                    <textarea class="aui-control aui-control--area" name="summary" id="placement-summary" maxlength="3000" rows="3">{{ content.summary }}</textarea>
+                                    <textarea class="form-control aui-control aui-control--area" name="summary" id="placement-summary" maxlength="3000" rows="3">{{ content.summary }}</textarea>
                                 </div>
                                 <div class="aui-field">
                                     <label class="aui-label" for="placement-position">Sıra</label>
-                                    <input class="aui-control" type="number" name="position" id="placement-position" required value="0" min="0" step="1">
+                                    <input class="form-control aui-control" type="number" name="position" id="placement-position" required value="0" min="0" step="1">
                                 </div>
                                 <div class="aui-field">
                                     <label class="aui-label" for="placement-note">İşlem notu (opsiyonel)</label>
-                                    <textarea class="aui-control aui-control--area" name="operator_note" id="placement-note" maxlength="500" rows="2"></textarea>
+                                    <textarea class="form-control aui-control aui-control--area" name="operator_note" id="placement-note" maxlength="500" rows="2"></textarea>
                                 </div>
                                 {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Taslak yerleşim oluştur' }] } only %}
                             </form>

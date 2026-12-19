@@ -12,8 +12,9 @@
 
 {% block panel_content %}
     {% set header_actions = can_create_subject ? [{ kind: 'secondary', label: 'Konu alanı ekle', href: path('app_admin_learning_content_subject_new') }] : [] %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'Yeni öğrenme içeriği',
             description: 'Temel bilgileri girerek taslak oluştur; bu form yayın veya ücretsiz erişim vermez.',
             back_href: path('app_admin_learning_contents'),

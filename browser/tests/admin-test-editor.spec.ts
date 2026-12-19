@@ -27,10 +27,12 @@ test('admin test create and edit screens stay in the list layout', async ({ page
     await expect(page.getByText('Kaydetme taslak sürüm oluşturur. Yayın ayrı işlemdir.')).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Sınıflandırma' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Test bilgileri' })).toBeVisible();
+    await page.getByRole('button', { name: 'Soruları seç' }).click();
     await expect(page.getByLabel('Kazanım kodu')).toBeVisible();
     await expect(page.getByLabel('Zorluk')).toBeVisible();
     await expect(page.getByLabel('Soru kodu')).toBeVisible();
     await expect(page.getByLabel('Metin')).toBeVisible();
+    await page.getByRole('button', { name: 'Bilgiler' }).click();
     await expect(page.getByRole('button', { name: 'Taslak kaydet' })).toBeVisible();
     await expect(page.locator('#test-grade')).toHaveValue('1');
     await expect(page.locator('#test-subject')).toHaveValue('');
@@ -110,6 +112,7 @@ test('admin test create and edit screens stay in the list layout', async ({ page
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(`/yonetim/testler/yeni?grade=1&subject_id=${subjectId}`);
+    await page.getByRole('button', { name: 'Bilgiler' }).click();
     await page.locator('#test-title').fill('Hatali taslak');
     await page.locator('#test-instructions').fill('Korunan yonerge');
     await page.locator('#test-duration').fill('25');

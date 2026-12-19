@@ -11,10 +11,12 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-videos">
+    <div class="container-xl aui-page aui-videos" data-controller="media-view">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Medya',
             title: 'Videolar',
-            description: 'Platform ders içeriğine bağlı YouTube ve Vimeo kayıtlarını buradan gör.'
+            description: 'Konu anlatım videoları. Bir video içeriğe bağlıdır ve öğrenci ders sayfasında görünür.',
+            actions: [{ kind: 'secondary', label: 'Bağlantı ile ekle', href: path('app_admin_learning_contents') }]
         } only %}
 
         {% if rows is empty %}
@@ -24,46 +26,102 @@
                 count_label: '0 kayıt'
             } only %}
         {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Video kayıtları',
-                heading_id: 'videos-list-heading',
-                count_label: total ~ ' kayıt',
-                table_class: ' aui-videos-table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">İçerik</th>
-                            <th scope="col">Sağlayıcı</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+            <div class="card tl-video-drop mb-3">
+                <div class="card-body">
+                    <strong>Videoları buraya bırak</strong>
+                    <p class="text-secondary mb-2">Bu envanter dosya kabul etmez. Video, ders içeriğine YouTube veya Vimeo bağlantısı olarak eklenir.</p>
+                    <a href="{{ path('app_admin_learning_contents') }}">Bağlantı ile ekle</a>
+                </div>
+            </div>
+
+            <div class="tl-media-toolbar">
+                <span class="badge bg-secondary-lt aui-chip aui-chip--neutral aui-chip--count">{{ total }} kayıt</span>
+                <label class="visually-hidden" for="video-filter-q">Video ara</label>
+                <input class="form-control tl-video-search" id="video-filter-q" type="search" placeholder="Video ara…" data-media-view-target="query" data-action="input->media-view#filter">
+                <div class="btn-group" role="group" aria-label="Görünüm">
+                    <a class="btn btn-outline-secondary btn-sm" href="#video-izgara" data-action="media-view#grid" aria-label="Izgara">▦</a>
+                    <a class="btn btn-outline-secondary btn-sm" href="#videos-list-heading" data-action="media-view#list" aria-label="Liste">☰</a>
+                </div>
+            </div>
+
+            <div class="tl-video-layout">
+                <div>
+                    <div class="tl-video-grid" id="video-izgara" data-media-view-target="grid">
                         {% for row in rows %}
-                            <tr>
-                                <td data-label="İçerik">
-                                    <a class="aui-videos__open" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">{{ row.content_title }}</a>
-                                </td>
-                                <td data-label="Sağlayıcı"><span class="admin-result-field__value">{{ row.provider_label }}</span></td>
-                            </tr>
+                            <a class="card tl-video-card" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}" aria-label="Video kartını aç" data-video-title="{{ row.content_title }}" data-title="{{ row.content_title }}" data-provider="{{ row.provider_label }}" data-href="{{ path('app_admin_learning_content', {id: row.content_id}) }}" data-action="click->media-view#open">
+                                <div class="tl-video-card__thumb tl-video-card__thumb--{{ loop.index0 % 4 }}">
+                                    <span class="tl-video-card__play" aria-hidden="true">▶</span>
+                                </div>
+                                <div class="card-body">
+                                    <strong>{{ row.content_title }}</strong>
+                                    <small class="d-block text-secondary">{{ row.provider_label }}</small>
+                                </div>
+                            </a>
                         {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% if last_page > 1 %}
-                        <nav class="aui-pagination" aria-label="Video listesi sayfaları">
-                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
-                            <div class="aui-pagination__links">
-                                {% if page > 1 %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_videos_inventory', {page: page - 1}) }}">Önceki</a>
-                                {% endif %}
-                                {% if page < last_page %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_videos_inventory', {page: page + 1}) }}">Sonraki</a>
-                                {% endif %}
-                            </div>
-                        </nav>
-                    {% endif %}
-                {% endblock %}
-            {% endembed %}
+                    </div>
+
+                    <div data-media-view-target="list" hidden>
+                    {% embed 'admin/_ui/table_card.html.twig' with {
+                        title: 'Video kayıtları',
+                        heading_id: 'videos-list-heading',
+                        count_label: total ~ ' kayıt',
+                        table_class: ' aui-videos-table'
+                    } %}
+                        {% block table %}
+                            <thead>
+                                <tr>
+                                    <th scope="col">İçerik</th>
+                                    <th scope="col">Sağlayıcı</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in rows %}
+                                    <tr data-video-title="{{ row.content_title }}">
+                                        <td data-label="İçerik">
+                                            <a class="aui-videos__open" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">{{ row.content_title }}</a>
+                                        </td>
+                                        <td data-label="Sağlayıcı"><span class="admin-result-field__value">{{ row.provider_label }}</span></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        {% endblock %}
+                        {% block footer %}
+                            {% if last_page > 1 %}
+                                <nav class="aui-pagination" aria-label="Video listesi sayfaları">
+                                    <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                                    <div class="aui-pagination__links">
+                                        {% if page > 1 %}
+                                            <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_videos_inventory', {page: page - 1}) }}">Önceki</a>
+                                        {% endif %}
+                                        {% if page < last_page %}
+                                            <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_videos_inventory', {page: page + 1}) }}">Sonraki</a>
+                                        {% endif %}
+                                    </div>
+                                </nav>
+                            {% endif %}
+                        {% endblock %}
+                    {% endembed %}
+                    </div>
+                </div>
+
+                <aside class="card tl-video-panel" data-media-view-target="panel" hidden aria-label="Video ayarı">
+                    <div class="card-header">
+                        <h2 class="card-title">Başlık</h2>
+                        <div class="card-actions">
+                            <a href="#video-izgara" data-action="media-view#closePanel">Kapat</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2"><strong data-media-view-target="title"></strong></p>
+                        <p class="text-secondary">Bağlı içerik</p>
+                        <p data-media-view-target="provider"></p>
+                        <p class="text-secondary mb-0">Durum ve konu, ders içeriği kaydında durur. Bu envanterden kayıt değişmez.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a class="btn btn-primary" data-media-view-target="open" href="{{ path('app_admin_videos_inventory') }}">İçeriği aç</a>
+                    </div>
+                </aside>
+            </div>
         {% endif %}
     </div>
 {% endblock %}
