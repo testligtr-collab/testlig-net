@@ -130,7 +130,7 @@ final class AdminCatalogController extends AdminBaseController
                 ];
             }
         }
-        ksort($tree, SORT_NUMERIC);
+        ksort($tree, \SORT_NUMERIC);
 
         if (null === $selected && [] !== $subjects) {
             $firstGrade = array_key_first($tree);

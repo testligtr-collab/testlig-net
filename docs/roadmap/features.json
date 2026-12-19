@@ -1592,6 +1592,7 @@
         "2026-12-19 kod (Görev 71 inceleme): Soru havuzu satır kartına geçti; iç kod ve UUID listede görünmez, kazanım kodu yalnız noktalı kodsa durur, doğru cevap rozeti yetkiye bağlıdır. Test adım 2 sağda sepet, sınıflandırma adım 1'dedir. Video ızgarası varsayılan, liste ayrı açılır; dosya yükleme ve silme bu envanterde yoktur. Sol menü yapışkan tam yüksekliktedir. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır."
       ],
       "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/300",
         "https://github.com/testligtr-collab/testlig-net/pull/298",
         "https://github.com/testligtr-collab/testlig-net/pull/296",
         "https://github.com/testligtr-collab/testlig-net/pull/293",
