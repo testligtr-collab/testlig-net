@@ -41,9 +41,6 @@
 
 {% block javascripts %}
     {{ parent() }}
-    {% if not workspace_shell|default(false) %}
-        <script src="{{ mapped_asset('vendor/tabler/tabler.min.js') }}" defer></script>
-    {% endif %}
 {% endblock %}
 
 {% block body %}
@@ -52,8 +49,9 @@
 {% else %}
 <div
     class="panel-shell"
-    data-controller="panel-shell admin-nav"
+    data-controller="panel-shell admin-nav tabler-boot"
     data-panel-shell-collapsed-class="is-collapsed"
+    data-tabler-boot-src-value="{{ mapped_asset('vendor/tabler/tabler.min.js') }}"
 >
     {% include 'admin/_sidebar.html.twig' %}
 

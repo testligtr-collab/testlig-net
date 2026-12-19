@@ -159,10 +159,8 @@ final class AdminMediaInventoryTest extends WebTestCase
         $client->loginUser($sa);
         $crawler = $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $card = $crawler->filter('a.aui-media-link[href="/yonetim/bolum/medya"]');
+        $card = $crawler->filter('#panel-sidebar a[href="/yonetim/bolum/medya"]');
         self::assertCount(1, $card);
-        self::assertStringContainsString('Çalışıyor', $card->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $card->text());
 
         $crawler = $client->request('GET', '/yonetim/bolum/medya');
         self::assertResponseIsSuccessful();

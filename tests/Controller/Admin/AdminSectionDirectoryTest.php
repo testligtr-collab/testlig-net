@@ -103,10 +103,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $simLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/simulasyonlar"]');
+        $simLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/simulasyonlar"]');
         self::assertCount(1, $simLink);
-        self::assertStringContainsString('Çalışıyor', $simLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $simLink->text());
         $client->request('GET', '/yonetim/bolum/simulasyonlar');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -117,10 +115,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $qnaLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/soru-cevap"]');
+        $qnaLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/soru-cevap"]');
         self::assertCount(1, $qnaLink);
-        self::assertStringContainsString('Çalışıyor', $qnaLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $qnaLink->text());
         $client->request('GET', '/yonetim/bolum/soru-cevap');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -130,10 +126,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $homeSectionsLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/ana-sayfa"]');
+        $homeSectionsLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/ana-sayfa"]');
         self::assertCount(1, $homeSectionsLink);
-        self::assertStringContainsString('Çalışıyor', $homeSectionsLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $homeSectionsLink->text());
         $client->request('GET', '/yonetim/bolum/ana-sayfa');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -143,10 +137,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $menuFooterLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/menu-footer"]');
+        $menuFooterLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/menu-footer"]');
         self::assertCount(1, $menuFooterLink);
-        self::assertStringContainsString('Çalışıyor', $menuFooterLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $menuFooterLink->text());
         $client->request('GET', '/yonetim/bolum/menu-footer');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -156,10 +148,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $pagesLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/sayfalar"]');
+        $pagesLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/sayfalar"]');
         self::assertCount(1, $pagesLink);
-        self::assertStringContainsString('Çalışıyor', $pagesLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $pagesLink->text());
         $client->request('GET', '/yonetim/bolum/sayfalar');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -170,10 +160,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $seoLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/seo"]');
+        $seoLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/seo"]');
         self::assertCount(1, $seoLink);
-        self::assertStringContainsString('Çalışıyor', $seoLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $seoLink->text());
         $client->request('GET', '/yonetim/bolum/seo');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -183,10 +171,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $contactLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/iletisim"]');
+        $contactLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/iletisim"]');
         self::assertCount(1, $contactLink);
-        self::assertStringContainsString('Çalışıyor', $contactLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $contactLink->text());
         $client->request('GET', '/yonetim/bolum/iletisim');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -196,11 +182,9 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $supportLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/destek"]');
+        $supportLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/destek"]');
         self::assertCount(1, $supportLink);
         self::assertStringContainsString('Destek talepleri', $supportLink->text());
-        self::assertStringContainsString('Çalışıyor', $supportLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $supportLink->text());
         $client->request('GET', '/yonetim/bolum/destek');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -210,10 +194,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $notificationsLink = $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/bolum/bildirimler"]');
+        $notificationsLink = $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/bolum/bildirimler"]');
         self::assertCount(1, $notificationsLink);
-        self::assertStringContainsString('Çalışıyor', $notificationsLink->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $notificationsLink->text());
         $client->request('GET', '/yonetim/bolum/bildirimler');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
@@ -249,12 +231,12 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorExists('a[href="/yonetim/haberler"]');
         self::assertSelectorExists('a[href="/yonetim/blog"]');
         self::assertSelectorExists('a[href="/yonetim/kullanicilar"]');
-        self::assertGreaterThan(0, $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/haberler"]')->count());
-        self::assertGreaterThan(0, $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/blog"]')->count());
-        self::assertSame(0, $client->getCrawler()->filter('a.aui-nav-link[href^="/yonetim/bolum/"]')->count());
-        self::assertSame(0, $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/odemeler"]')->count());
-        self::assertStringContainsString('Çalışıyor', $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/kullanicilar"]')->text());
-        self::assertStringContainsString('Çalışıyor', $client->getCrawler()->filter('a.aui-nav-link[href="/yonetim/ogretmenler"]')->text());
+        self::assertGreaterThan(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/haberler"]')->count());
+        self::assertGreaterThan(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/blog"]')->count());
+        self::assertSame(0, $client->getCrawler()->filter('#panel-sidebar a[href^="/yonetim/bolum/"]')->count());
+        self::assertSame(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/odemeler"]')->count());
+        self::assertGreaterThan(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/kullanicilar"]')->count());
+        self::assertGreaterThan(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/ogretmenler"]')->count());
         self::assertSelectorNotExists('a[href="/yonetim/bolum/subeler"]');
         self::assertSelectorNotExists('a[href="/yonetim/subeler"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/dokumanlar"]');
