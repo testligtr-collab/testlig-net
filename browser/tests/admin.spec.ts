@@ -377,9 +377,11 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     expect(listResponse?.status()).toBe(200);
     await expect(saPage.getByRole('heading', { level: 1, name: 'Öğretmenler' })).toBeVisible();
     await expect(saPage.locator('[data-teacher-summary="total"]')).not.toHaveText('0');
-    await expect(saPage.locator('[data-testid="teacher-name"]').filter({ hasText: 'Uzunad' })).toBeVisible();
     await expect(saPage.getByText('Belirtilmemiş').first()).toBeVisible();
     await expect(saPage.getByText('Onaysız')).toHaveCount(0);
+    await saPage.locator('#teacher-filter-q').fill('browser-detail-');
+    await saPage.getByRole('button', { name: 'Filtrele' }).click();
+    await expect(saPage.locator('[data-testid="teacher-name"]').filter({ hasText: 'Uzunad' })).toBeVisible();
     const listOverflow = await saPage.evaluate(() => {
       const page = document.querySelector('[data-testid="teacher-dir-page"]');
       const view = document.documentElement.clientWidth;

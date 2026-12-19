@@ -294,7 +294,8 @@ test('superadmin sees Yönetim paneli on the public header, account page and pan
   await adminPage.goto('/');
   await expect(adminPage.locator('.site-header__actions').getByRole('link', { name: 'Yönetim paneli' })).toHaveAttribute('href', '/yonetim');
   await adminPage.goto('/hesabim');
-  await expect(adminPage.getByRole('link', { name: 'Yönetim paneli' })).toHaveAttribute('href', '/yonetim');
+  await expect(adminPage.locator('.site-header__actions').getByRole('link', { name: 'Yönetim paneli' })).toHaveAttribute('href', '/yonetim');
+  await expect(adminPage.getByLabel('Hesap bağlantıları').getByRole('link', { name: 'Yönetim paneli' })).toHaveAttribute('href', '/yonetim');
   await adminContext.close();
 
   const studentContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
