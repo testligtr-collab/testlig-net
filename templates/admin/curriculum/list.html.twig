@@ -218,10 +218,7 @@
                                     <td class="aui-curriculum-program__version" data-label="Sürüm">{{ row.version }}</td>
                                     <td class="aui-curriculum-program__status" data-label="Durum">{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status_labels[row.status.value], variant: status_variants[row.status.value] } only %}</td>
                                     <td class="text-end aui-table__end aui-curriculum-program__action" data-label="İşlem">
-                                        <div class="btn-list flex-nowrap justify-content-end">
-                                            <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_curriculum_show', { id: row.id }) }}" aria-describedby="curriculum-program-{{ row.id }}">İncele</a>
-                                            <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_curriculum_show', { id: row.id }) }}" aria-label="Program ayrıntısı">⋯</a>
-                                        </div>
+                                        <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_curriculum_show', { id: row.id }) }}" aria-describedby="curriculum-program-{{ row.id }}">İncele</a>
                                     </td>
                                 </tr>
                             {% endfor %}

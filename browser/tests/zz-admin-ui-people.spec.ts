@@ -84,31 +84,23 @@ test('admin UI kit: Genel bakış ve Kişiler sayfaları temiz görünür', asyn
   // Faz 1 incelemesi: sabit menü, marka bloğu, daralt düğmesi.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/yonetim/kullanicilar');
-  const brandName = page.locator('.admin-sidebar__brand .brand__name');
-  const brandSub = page.locator('.admin-sidebar__brand .brand__sub');
-  await expect(brandName).toHaveText('Testlig');
-  await expect(brandSub).toHaveText('Yönetim paneli');
+  const brandName = page.locator('.admin-sidebar__brand .admin-brand__name');
+  await expect(brandName).toContainText('testlig');
   const brand = await page.evaluate(() => {
-    const mark = document.querySelector('.admin-sidebar__brand .brand__mark')?.getBoundingClientRect();
-    const name = document.querySelector('.admin-sidebar__brand .brand__name')?.getBoundingClientRect();
-    const sub = document.querySelector('.admin-sidebar__brand .brand__sub')?.getBoundingClientRect();
-    const nameEl = document.querySelector('.admin-sidebar__brand .brand__name');
-    const subEl = document.querySelector('.admin-sidebar__brand .brand__sub');
+    const mark = document.querySelector('.admin-sidebar__brand .admin-brand__mark')?.getBoundingClientRect();
+    const name = document.querySelector('.admin-sidebar__brand .admin-brand__name')?.getBoundingClientRect();
+    const nameEl = document.querySelector('.admin-sidebar__brand .admin-brand__name');
+    const dot = document.querySelector('.admin-sidebar__brand .admin-brand__dot');
     return {
       markRight: mark?.right ?? 0,
       nameLeft: name?.left ?? 0,
-      subLeft: sub?.left ?? 0,
-      nameBottom: name?.bottom ?? 0,
-      subTop: sub?.top ?? 0,
       nameColor: nameEl ? getComputedStyle(nameEl).color : '',
-      subColor: subEl ? getComputedStyle(subEl).color : '',
+      dotColor: dot ? getComputedStyle(dot).color : '',
     };
   });
   expect(brand.nameLeft).toBeGreaterThanOrEqual(brand.markRight);
-  expect(Math.abs(brand.nameLeft - brand.subLeft)).toBeLessThanOrEqual(1);
-  expect(brand.subTop).toBeGreaterThanOrEqual(brand.nameBottom - 1);
   expect(brand.nameColor).toBe('rgb(255, 255, 255)');
-  expect(brand.subColor).toBe('rgb(140, 151, 181)');
+  expect(brand.dotColor).toBe('rgb(249, 115, 22)');
   const collapse = page.locator('.admin-sidebar__collapse');
   await expect(collapse).toHaveAttribute('aria-label', /Kenar çubuğunu/);
   await expect(collapse.locator('svg')).toBeVisible();

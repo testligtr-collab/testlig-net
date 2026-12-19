@@ -625,6 +625,15 @@ body.is-admin-panel:not(.is-workspace) .aui-btn--create:hover {
     color: #fff;
 }
 
+body.is-admin-panel:not(.is-workspace) .btn-primary:disabled,
+body.is-admin-panel:not(.is-workspace) .btn-primary.disabled,
+body.is-admin-panel:not(.is-workspace) .aui-btn--primary:disabled {
+    background: #E5E7EB;
+    border-color: #E5E7EB;
+    color: #6B7280;
+    cursor: not-allowed;
+}
+
 body.is-admin-panel:not(.is-workspace) .aui-role-badge.aui-tag--student {
     background: #FFEDD5;
     color: #C2410C;

@@ -126,10 +126,7 @@
                                 <td class="aui-lc__updated">{{ row.updatedAt|date('d.m.Y') }}</td>
                                 {% if show_author %}<td class="aui-lc__author">{{ row.authorName }}</td>{% endif %}
                                 <td class="text-end aui-table__end aui-lc__action">
-                                    <div class="btn-list flex-nowrap justify-content-end">
-                                        <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_learning_content', { id: row.id.toRfc4122 }) }}" aria-describedby="learning-content-{{ row.id.toRfc4122 }}">{{ action_label }}</a>
-                                        <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_learning_content', { id: row.id.toRfc4122 }) }}" aria-label="İçerik ayrıntısı">⋯</a>
-                                    </div>
+                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_learning_content', { id: row.id.toRfc4122 }) }}" aria-describedby="learning-content-{{ row.id.toRfc4122 }}">{{ action_label }}</a>
                                 </td>
                             </tr>
                         {% endfor %}

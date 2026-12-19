@@ -50,7 +50,12 @@
             back_label: 'Listeye dön'
         } only %}
 
-        <form id="test-search" method="get" action="{{ path(route_name, route_params) }}" aria-label="Yayımlanmış soru ara"></form>
+        <form id="test-search" method="get" action="{{ path(route_name, route_params) }}" aria-label="Yayımlanmış soru ara">
+            {% if assessment %}
+                <input type="hidden" name="grade" value="{{ assessment.gradeLevel.value }}">
+                <input type="hidden" name="subject_id" value="{{ subject ? subject.id.toRfc4122 : '' }}">
+            {% endif %}
+        </form>
 
         <ol class="tl-steps" aria-label="Test adımları">
             <li data-test-wizard-target="step" data-step="1"><button type="button" class="btn btn-link p-0" data-action="test-wizard#go" data-test-wizard-step-param="1"><span>1</span> Bilgiler</button></li>
@@ -144,8 +149,6 @@
                                     <div class="aui-kv__item"><dt>Ders</dt><dd>{{ subject ? subject.name : '—' }}</dd></div>
                                 </dl>
                                 <p class="aui-help">Ders ve sınıf bu taslakta değiştirilemez.</p>
-                                <input type="hidden" name="grade" value="{{ assessment.gradeLevel.value }}" form="test-search">
-                                <input type="hidden" name="subject_id" value="{{ subject ? subject.id.toRfc4122 : '' }}" form="test-search">
                                 {% if assessment.code %}
                                     {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Teknik kod', value: assessment.code }], button_role: true } only %}
                                 {% endif %}

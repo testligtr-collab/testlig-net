@@ -102,10 +102,7 @@
                                 <td class="aui-test__status aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status } only %}</td>
                                 <td class="aui-test__count aui-table__num">{{ row.questions }}</td>
                                 <td class="text-end aui-table__end aui-test__action">
-                                    <div class="btn-list flex-nowrap justify-content-end">
-                                        <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_test_show', {id: row.id}) }}" aria-describedby="test-{{ row.id }}">İncele</a>
-                                        <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_test_show', {id: row.id}) }}" aria-label="Test ayrıntısı">⋯</a>
-                                    </div>
+                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_test_show', {id: row.id}) }}" aria-describedby="test-{{ row.id }}">İncele</a>
                                 </td>
                             </tr>
                         {% endfor %}
