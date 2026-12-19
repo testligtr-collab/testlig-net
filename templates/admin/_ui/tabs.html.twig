@@ -1,10 +1,17 @@
 {#
   Sekmeler: gerçek bağlantılar; geçerli sekme aria-current="page".
-  items: [{id, label, href, current, panel?}]  panel: açılıp kapanan bölümün kimliği (JS ile anında geçiş, JS yoksa bağlantı sayfayı yeniler).
-  Sarmalayıcı öğede data-controller="admin-tabs" bulunmalı; bölümler data-admin-tabs-target="panel" taşır.
+  items: [{id, label, href, current, panel?, count?}]
 #}
-<nav class="aui-tabs" aria-label="{{ aria_label }}">
+<ul class="nav nav-tabs card-header-tabs aui-tabs" role="tablist" aria-label="{{ aria_label }}">
     {% for item in items %}
-        <a class="aui-tabs__link" id="aui-tab-{{ item.id }}" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}{% if item.panel|default('') != '' %} data-tab-panel="{{ item.panel }}" data-tab-id="{{ item.id }}" data-admin-tabs-target="link" data-action="click->admin-tabs#select"{% endif %}>{{ item.label }}</a>
+        <li class="nav-item">
+            <a
+                class="nav-link aui-tabs__link{{ item.current ? ' active' : '' }}"
+                id="aui-tab-{{ item.id }}"
+                href="{{ item.href }}"
+                {% if item.current %}aria-current="page"{% endif %}
+                {% if item.panel|default('') != '' %}data-tab-panel="{{ item.panel }}" data-tab-id="{{ item.id }}" data-admin-tabs-target="link" data-action="click->admin-tabs#select"{% endif %}
+            >{{ item.label }}{% if item.count is defined %}<span class="badge {{ item.current ? 'bg-primary text-white' : 'bg-secondary-lt' }} ms-2">{{ item.count }}</span>{% endif %}</a>
+        </li>
     {% endfor %}
-</nav>
+</ul>

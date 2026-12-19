@@ -13,7 +13,9 @@ async function assertNoHorizontalOverflow(page: Page, selector: string): Promise
     return {
       ok: root instanceof HTMLElement,
       docOverflow: document.documentElement.scrollWidth - view,
-      rootOverflow: root instanceof HTMLElement ? root.scrollWidth - view : -1,
+      // Compare the root to its own box (not the viewport): a content column narrower
+      // than the viewport must still not grow a horizontal scrollport of its own.
+      rootOverflow: root instanceof HTMLElement ? root.scrollWidth - root.clientWidth : -1,
     };
   }, selector);
   expect(metrics.ok, `${selector} missing`).toBe(true);

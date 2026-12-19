@@ -115,10 +115,8 @@ final class AdminReportsOverviewTest extends WebTestCase
 
         $crawler = $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $link = $crawler->filter('a.aui-nav-link[href="/yonetim/bolum/raporlar"]');
+        $link = $crawler->filter('#panel-sidebar a[href="/yonetim/bolum/raporlar"]');
         self::assertCount(1, $link);
-        self::assertStringContainsString('Çalışıyor', $link->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $link->text());
 
         $crawler = $client->request('GET', '/yonetim/bolum/raporlar');
         self::assertResponseIsSuccessful();

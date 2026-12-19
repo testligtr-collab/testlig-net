@@ -1,14 +1,27 @@
 {% set name = icon|default('default') %}
-{% set allowed = ['dashboard', 'system', 'users', 'institutions', 'calendar', 'catalog', 'learning_contents', 'questions', 'tests', 'classrooms', 'payments', 'webhooks', 'reconciliations', 'audit', 'account', 'media_page', 'media_pdf', 'media_play', 'media_cloud', 'search', 'filter', 'clock', 'ban', 'globe', 'refresh', 'nodes', 'archive', 'bell', 'support', 'default'] %}
+{% set allowed = ['home', 'dashboard', 'system', 'users', 'institutions', 'calendar', 'catalog', 'learning_contents', 'questions', 'tests', 'classrooms', 'payments', 'webhooks', 'reconciliations', 'audit', 'account', 'media_page', 'media_pdf', 'media_play', 'media_cloud', 'search', 'filter', 'clock', 'ban', 'globe', 'refresh', 'nodes', 'archive', 'bell', 'support', 'flask', 'package', 'orders', 'default'] %}
 {% if name not in allowed %}
     {% set name = 'default' %}
 {% endif %}
 <svg class="admin-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    {% if name == 'dashboard' %}
+    {% if name == 'home' %}
+        <path d="M4.5 11.2 12 4.5l7.5 6.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7 10.5V19h10v-8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 19v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    {% elseif name == 'dashboard' %}
         <rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <rect x="13" y="4" width="7" height="4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <rect x="13" y="10" width="7" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    {% elseif name == 'flask' %}
+        <path d="M10 3.5h4M11 3.5v6.2L7.2 17a2.6 2.6 0 0 0 2.2 3.9h5.2a2.6 2.6 0 0 0 2.2-3.9L13 9.7V3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.2 14.5h5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    {% elseif name == 'package' %}
+        <path d="M12 3.5 19 7v10l-7 3.5L5 17V7l7-3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M12 12.2 19 7M12 12.2 5 7M12 12.2V20.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    {% elseif name == 'orders' %}
+        <path d="M7 5.5h10.5A1.5 1.5 0 0 1 19 7v12.5H7.5A1.5 1.5 0 0 1 6 18V7A1.5 1.5 0 0 1 7.5 5.5H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M9 9.5h6M9 13h6M9 16.5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
     {% elseif name == 'system' %}
         <path d="M4 12h3l2-5 3 10 2-5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     {% elseif name == 'users' %}

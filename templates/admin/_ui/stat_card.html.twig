@@ -1,8 +1,22 @@
 {# Tek sayı kartı. label, value; tone: info | success | neutral | warning | danger | create #}
-<div class="aui-stat">
-    <span class="aui-stat__icon aui-stat__icon--{{ tone|default('info') }}" aria-hidden="true"><span class="aui-stat__mark"></span></span>
-    <div class="aui-stat__text">
-        <span class="aui-stat__label">{{ label }}</span>
-        <span class="aui-stat__value"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ value }}</span>
+{% set tone_bg = {
+    info: 'bg-primary',
+    success: 'bg-green',
+    neutral: 'bg-secondary',
+    warning: 'bg-orange',
+    danger: 'bg-red',
+    create: 'bg-orange',
+} %}
+<div class="card card-sm aui-stat">
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <span class="avatar text-white {{ tone_bg[tone|default('info')]|default('bg-primary') }} aui-stat__icon aui-stat__icon--{{ tone|default('info') }}" aria-hidden="true"></span>
+            </div>
+            <div class="col aui-stat__text">
+                <div class="font-weight-medium aui-stat__value"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ value }}</div>
+                <div class="text-secondary aui-stat__label">{{ label }}</div>
+            </div>
+        </div>
     </div>
 </div>

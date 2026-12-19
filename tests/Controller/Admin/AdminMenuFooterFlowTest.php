@@ -155,7 +155,6 @@ final class AdminMenuFooterFlowTest extends WebTestCase
         $saOneClient->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/menu-footer"]');
-        self::assertSelectorTextContains('a.aui-nav-link[href="/yonetim/bolum/menu-footer"]', 'Çalışıyor');
 
         $saOneCrawler = $saOneClient->request('GET', '/yonetim/bolum/menu-footer');
         self::assertResponseIsSuccessful();

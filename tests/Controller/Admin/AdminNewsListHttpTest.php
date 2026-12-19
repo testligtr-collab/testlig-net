@@ -93,7 +93,7 @@ final class AdminNewsListHttpTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Arşivlenmiş');
         self::assertSelectorTextContains('body', 'Uzun haber basligi');
         self::assertSelectorTextContains('body', 'Uzun kategori adi');
-        self::assertSelectorExists('.aui-chip__dot');
+        self::assertSelectorExists('.aui-chip');
         self::assertSelectorTextContains('a[href="/yonetim/haberler/'.$draft->getId()->toRfc4122().'"]', 'İncele');
         self::assertStringNotContainsString('Uzun ozet metni listeye basilmaz.', (string) $client->getResponse()->getContent());
         self::assertStringNotContainsString('news_list_admin@example.com', (string) $client->getResponse()->getContent());

@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, expectAdminPanelRole, installVideoAbort, login, manifest, openAdminNavGroup, shot, VIEWPORTS, watch } from './support';
+import { assertClean, assertLayout, expectAdminPanelRole, installVideoAbort, login, manifest, openAdminNavGroup, openMobile, shot, VIEWPORTS, watch } from './support';
 
 const NEWS_VIEWPORTS = [
   { name: '390', width: 390, height: 844 },
@@ -21,7 +21,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   expect(dashboard?.headers()['cache-control'] ?? '').toContain('no-store');
   expect(dashboard?.headers()['x-robots-tag'] ?? '').toContain('noindex');
   await expectAdminPanelRole(adminPage, 'Yönetici');
-  await expect(adminPage.locator('#panel-sidebar').getByRole('link', { name: 'Genel bakış', exact: true })).toBeVisible();
+  await expect(adminPage.locator('#panel-sidebar').getByRole('link', { name: 'Panel', exact: true })).toBeVisible();
   await openAdminNavGroup(adminPage, 'system');
   await expect(adminPage.locator('#nav-group-system').getByRole('link', { name: 'Sistem durumu', exact: true })).toBeVisible();
   await openAdminNavGroup(adminPage, 'people');
@@ -42,7 +42,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   for (const label of ['Ödemeler', 'Webhook', 'Uzlaştırma', 'Denetim']) {
     await expect(adminPage.getByRole('link', { name: label })).toHaveCount(0);
   }
-  await expect(adminPage.locator('a.panel-nav-link[aria-current="page"]')).toHaveText('Genel bakış');
+  await expect(adminPage.locator('a.panel-nav-link[aria-current="page"]')).toHaveText('Panel');
   for (const viewport of [...VIEWPORTS, { name: '390', width: 390, height: 844 }, { name: '1440', width: 1440, height: 900 }, { name: '1920', width: 1920, height: 1080 }]) {
     await adminPage.setViewportSize(viewport);
     await adminPage.goto('/yonetim');
@@ -64,22 +64,21 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   }
   await adminPage.setViewportSize({ width: 1440, height: 900 });
   await adminPage.goto('/yonetim');
-  await openOverviewCards(adminPage);
-  await expect(adminPage.locator('a[href^="/yonetim/bolum/"]')).toHaveCount(0);
-  await expect(adminPage.locator('a[href="/yonetim/odemeler"]')).toHaveCount(0);
-  await expect(adminPage.locator('a[href="/yonetim/denetim"]')).toHaveCount(0);
-  await expect(adminPage.locator('a[href="/yonetim/rol-yetkileri"]')).toHaveCount(0);
-  await expect(adminPage.locator('a.aui-nav-link[href="/yonetim/kullanicilar"]')).toContainText('Çalışıyor');
+  await expect(adminPage.locator('#admin-nav-shortcuts, article.aui-section-card')).toHaveCount(0);
+  await expect(adminPage.locator('#panel-sidebar a[href="/yonetim/odemeler"]')).toHaveCount(0);
+  await expect(adminPage.locator('#panel-sidebar a[href="/yonetim/denetim"]')).toHaveCount(0);
+  await expect(adminPage.locator('#panel-sidebar a[href="/yonetim/rol-yetkileri"]')).toHaveCount(0);
+  await expect(adminPage.locator('.aui-stat-row .aui-stat')).toHaveCount(4);
   await adminPage.setViewportSize({ width: 640, height: 800 });
   await adminPage.goto('/yonetim');
-  const zoomMenu = adminPage.getByRole('button', { name: 'Menü', exact: true });
+  const zoomMenu = adminPage.getByRole('button', { name: 'Menüyü aç veya kapat' });
   await expect(zoomMenu).toBeVisible();
   const zoomBox = await zoomMenu.boundingBox();
   expect(zoomBox).not.toBeNull();
   expect(zoomBox!.width).toBeGreaterThanOrEqual(44);
   expect(zoomBox!.height).toBeGreaterThanOrEqual(44);
   await expect(adminPage.locator('h1.aui-page-title')).toBeVisible();
-  await expect(adminPage.locator('h1.aui-page-title')).toHaveText(/^(Günaydın|İyi günler|İyi akşamlar)/);
+  await expect(adminPage.locator('h1.aui-page-title')).toHaveText('Panel');
   await expect(adminPage.getByRole('heading', { level: 1 })).toHaveCount(1);
   await adminPage.setViewportSize({ width: 1280, height: 900 });
   for (const [path, name] of [
@@ -496,8 +495,8 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   }
   await saPage.setViewportSize({ width: 1280, height: 900 });
   await saPage.goto('/yonetim');
-  // Flat Genel bakış + accordion group titles stay visible; item labels checked after opening the group.
-  for (const label of ['Genel bakış', 'Kişiler', 'Kurumlar', 'Eğitim içeriği', 'Medya', 'Soru-Cevap', 'Destek', 'Site ve yayın', 'Satış', 'Finans', 'Sistem']) {
+  // Flat Panel + accordion group titles stay visible; item labels checked after opening the group.
+  for (const label of ['Panel', 'Kişiler', 'Kurumlar', 'Eğitim içeriği', 'Medya', 'Soru-Cevap', 'Destek', 'Site ve yayın', 'Satış', 'Finans', 'Sistem']) {
     const node = saPage.locator('#panel-sidebar').getByText(label, { exact: true }).first();
     await node.scrollIntoViewIfNeeded();
     await expect(node).toBeVisible();
@@ -515,56 +514,25 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   for (const label of ['Webhook kuyruğu', 'Uzlaştırma']) {
     await expect(saPage.locator('#nav-group-finance').getByText(label, { exact: true })).toBeVisible();
   }
-  await saPage.locator('.aui-all-sections > summary').click();
-  await expect(saPage.locator('.aui-all-sections')).toHaveJSProperty('open', true);
-  const learningCard = saPage.locator('article[aria-labelledby="nav-shortcut-learning"]');
-  await learningCard.locator('summary').click();
-  await expect(learningCard.getByRole('link', { name: 'Soru havuzu' })).toBeVisible();
-  await expect(learningCard.getByRole('link', { name: 'Ödevler' })).toBeVisible();
-  await expect(learningCard).toContainText('Çalışıyor');
-  await expect(learningCard).not.toContainText('Geliştirme aşamasında');
-  await expect(learningCard.locator('a.aui-media-link')).toHaveCount(0);
-  const mediaCard = saPage.locator('article[aria-labelledby="nav-shortcut-media"]');
-  const mediaDetails = mediaCard.locator('details');
-  await mediaCard.locator('summary').focus();
-  await saPage.keyboard.press('Enter');
-  await expect(mediaDetails).toHaveJSProperty('open', true);
-  await expect(mediaCard.locator('a.aui-media-link')).toHaveCount(3);
-  await expect(mediaCard.locator('a button, a a')).toHaveCount(0);
-  const mediaHrefs = await mediaCard.locator('a.aui-media-link').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
-  expect(mediaHrefs).toEqual(['/yonetim/bolum/dokumanlar', '/yonetim/bolum/videolar', '/yonetim/bolum/medya']);
-  const documents = mediaCard.locator('a[href="/yonetim/bolum/dokumanlar"]');
-  await expect(documents).toContainText('Dokümanlar');
-  await expect(documents).toContainText('PDF ve eğitim materyalleri.');
-  await expect(documents).toContainText('Çalışıyor');
-  await expect(documents).not.toContainText('Geliştirme aşamasında');
-  const videosCard = mediaCard.locator('a[href="/yonetim/bolum/videolar"]');
-  await expect(videosCard).toContainText('Ders ve anlatım videoları.');
-  await expect(videosCard).toContainText('Çalışıyor');
-  await expect(videosCard).not.toContainText('Geliştirme aşamasında');
-  const storageCard = mediaCard.locator('a[href="/yonetim/bolum/medya"]');
-  await expect(storageCard).toContainText('Dosyalar ve depolama alanı.');
-  await expect(storageCard).toContainText('Çalışıyor');
-  await expect(storageCard).not.toContainText('Geliştirme aşamasında');
-  const insightsCard = saPage.locator('article[aria-labelledby="nav-shortcut-system"]');
-  await insightsCard.locator('summary').click();
-  await expect(insightsCard.getByRole('link', { name: /Raporlar/ })).toContainText('Çalışıyor');
-  await mediaCard.locator('summary').focus();
-  await saPage.keyboard.press('Enter');
-  await expect(mediaDetails).toHaveJSProperty('open', false);
-  await mediaCard.locator('summary').click();
-  await expect(mediaDetails).toHaveJSProperty('open', true);
-  await mediaCard.locator('summary').click();
-  await expect(mediaDetails).toHaveJSProperty('open', false);
+  // Genel bakış no longer duplicates the sidebar as "Bölümler" cards (Tabler T1 design).
+  await expect(saPage.locator('#admin-nav-shortcuts, article.aui-section-card, .aui-all-sections')).toHaveCount(0);
+  await openAdminNavGroup(saPage, 'learning');
+  await expect(saPage.locator('#nav-group-learning').getByRole('link', { name: 'Soru havuzu' })).toBeVisible();
+  await expect(saPage.locator('#nav-group-learning').getByRole('link', { name: 'Ödevler' })).toBeVisible();
+  await openAdminNavGroup(saPage, 'media');
   const media = saPage.locator('#nav-group-media');
   const mediaToggle = media.locator('[data-admin-nav-target="toggle"]');
-  await mediaToggle.focus();
-  await saPage.keyboard.press('Enter');
   await expect(mediaToggle).toHaveAttribute('aria-expanded', 'true');
   await expect(media).toHaveClass(/is-open/);
+  for (const href of ['/yonetim/bolum/dokumanlar', '/yonetim/bolum/videolar', '/yonetim/bolum/medya']) {
+    await expect(media.locator(`a[href="${href}"]`)).toBeVisible();
+  }
+  await mediaToggle.focus();
   await saPage.keyboard.press('Enter');
   await expect(mediaToggle).toHaveAttribute('aria-expanded', 'false');
   await expect(media).not.toHaveClass(/is-open/);
+  await openAdminNavGroup(saPage, 'system');
+  await expect(saPage.locator('#nav-group-system').getByRole('link', { name: /Raporlar/ })).toBeVisible();
   for (const viewport of NEWS_VIEWPORTS) {
     await saPage.setViewportSize(viewport);
     await saPage.goto('/yonetim/bolum/simulasyonlar');
@@ -584,72 +552,29 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     await assertOverviewChrome(saPage, viewport.width);
     await shot(saPage, info, 'superadmin', viewport.width === 1920 ? 'dashboard' : 'ozet', viewport.name);
     if ([390, 768, 1440].includes(viewport.width)) {
-      const openMedia = saPage.locator('article[aria-labelledby="nav-shortcut-media"]');
-      await openMedia.locator('summary').click();
-      await expect(openMedia.locator('details')).toHaveJSProperty('open', true);
-      await openMedia.scrollIntoViewIfNeeded();
+      await expect(saPage.locator('#admin-nav-shortcuts, article.aui-section-card')).toHaveCount(0);
       const overflow = await saPage.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
       expect(overflow).toBe(false);
-      const collided = await openMedia.locator('a.aui-media-link').evaluateAll((nodes) => nodes.some((node) => node.scrollWidth > node.clientWidth + 1));
-      expect(collided).toBe(false);
-      await saPage.mouse.move(0, 0);
-      const surfaces = await openMedia.locator('a.aui-media-link').evaluateAll((nodes) => nodes.map((node) => {
-        const style = getComputedStyle(node);
-        return { background: style.backgroundColor, border: style.borderTopColor };
-      }));
-      expect(surfaces).toEqual([
-        { background: 'rgb(246, 249, 254)', border: 'rgb(197, 216, 246)' },
-        { background: 'rgb(248, 247, 253)', border: 'rgb(217, 206, 246)' },
-        { background: 'rgb(243, 252, 251)', border: 'rgb(185, 227, 223)' },
-      ]);
-      const hovered: { background: string; border: string }[] = [];
-      for (const link of await openMedia.locator('a.aui-media-link').all()) {
-        await link.hover();
-        hovered.push(await link.evaluate((node) => {
-          const style = getComputedStyle(node);
-          return { background: style.backgroundColor, border: style.borderTopColor };
-        }));
-      }
-      expect(hovered).toEqual([
-        { background: 'rgb(234, 242, 255)', border: 'rgb(168, 196, 242)' },
-        { background: 'rgb(241, 235, 253)', border: 'rgb(196, 176, 239)' },
-        { background: 'rgb(230, 247, 245)', border: 'rgb(143, 212, 206)' },
-      ]);
-      await saPage.mouse.move(0, 0);
-      await shot(saPage, info, 'superadmin', 'medya', viewport.name);
-      await openOverviewCards(saPage);
-      // Overview is not a card; featured strip then remaining ADMIN_GROUPS (sales/finance/support/system).
-      const expectedCardLabels = [
-        'nav-shortcut-learning',
-        'nav-shortcut-people',
-        'nav-shortcut-campus',
-        'nav-shortcut-site',
-        'nav-shortcut-media',
-        'nav-shortcut-qna',
-        'nav-shortcut-sales',
-        'nav-shortcut-finance',
-        'nav-shortcut-support',
-        'nav-shortcut-system',
-      ] as const;
-      const cardLabels = await saPage.locator('article.aui-section-card').evaluateAll((nodes) =>
-        nodes.map((node) => node.getAttribute('aria-labelledby')),
+      const statWidths = await saPage.locator('.aui-stat-row .aui-stat').evaluateAll((nodes) =>
+        nodes.map((node) => node.getBoundingClientRect().width),
       );
-      expect(cardLabels).toEqual([...expectedCardLabels]);
-      const pageOverflow = await saPage.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
-      expect(pageOverflow).toBe(false);
-      const peopleCard = saPage.locator('article[aria-labelledby="nav-shortcut-people"]');
-      await peopleCard.locator('summary').click();
-      await expect(peopleCard.locator('details')).toHaveJSProperty('open', false);
-      await peopleCard.locator('summary').focus();
-      await saPage.keyboard.press('Enter');
-      await expect(peopleCard.locator('details')).toHaveJSProperty('open', true);
-      await saPage.keyboard.press('Tab');
-      const peopleLink = peopleCard.locator('a.aui-nav-link').first();
-      await expect(peopleLink).toBeFocused();
-      const focusStyle = await peopleLink.evaluate((node) => getComputedStyle(node).outlineStyle);
-      expect(focusStyle).toBe('solid');
-      const hrefs = await saPage.locator('article.aui-section-card a.aui-nav-link, article.aui-section-card a.aui-media-link').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
-      // Planlı Operasyon yalnız Yol haritası sayfasında; directory kartında yok.
+      expect(statWidths.length).toBe(4);
+      if (viewport.width >= 768) {
+        expect(Math.min(...statWidths)).toBeGreaterThan(140);
+      }
+      if (viewport.width < 1024) {
+        await openMobile(saPage);
+      }
+      await openAdminNavGroup(saPage, 'media');
+      const mediaNav = saPage.locator('#nav-group-media');
+      await mediaNav.scrollIntoViewIfNeeded();
+      for (const href of ['/yonetim/bolum/dokumanlar', '/yonetim/bolum/videolar', '/yonetim/bolum/medya']) {
+        await expect(mediaNav.locator(`a[href="${href}"]`)).toBeVisible();
+      }
+      await shot(saPage, info, 'superadmin', 'medya', viewport.name);
+      const hrefs = await saPage.locator('#panel-sidebar a[data-admin-nav-target="link"]').evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('href')),
+      );
       expect(hrefs).toEqual(expect.arrayContaining([
         '/yonetim/sorular',
         '/yonetim/kullanicilar',
@@ -662,18 +587,18 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
         '/yonetim/bolum/raporlar',
       ]));
       expect(hrefs).not.toEqual(expect.arrayContaining(['/yonetim/bolum/operasyon']));
-      await saPage.mouse.move(0, 0);
       if (viewport.width === 1440) {
         await shotFull(saPage, info, 'superadmin-gruplar-1440.png');
       }
       if (viewport.width === 768 || viewport.width === 390) {
-        await peopleCard.scrollIntoViewIfNeeded();
+        await openAdminNavGroup(saPage, 'people');
+        await saPage.locator('#nav-group-people').scrollIntoViewIfNeeded();
         await shot(saPage, info, 'superadmin', 'kisiler', String(viewport.width));
-        const campusCard = saPage.locator('article[aria-labelledby="nav-shortcut-campus"]');
-        await campusCard.scrollIntoViewIfNeeded();
+        await openAdminNavGroup(saPage, 'campus');
+        await saPage.locator('#nav-group-campus').scrollIntoViewIfNeeded();
         await shot(saPage, info, 'superadmin', 'kampus', String(viewport.width));
-        const siteCard = saPage.locator('article[aria-labelledby="nav-shortcut-site"]');
-        await siteCard.scrollIntoViewIfNeeded();
+        await openAdminNavGroup(saPage, 'site');
+        await saPage.locator('#nav-group-site').scrollIntoViewIfNeeded();
         await shot(saPage, info, 'superadmin', 'site', String(viewport.width));
       }
     }
@@ -1052,11 +977,12 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
   expect(chrome!.sideOverflow).toBe('hidden');
   await expect(page.locator('.admin-search, .admin-icon-btn')).toHaveCount(0);
   await expect(page.locator('h1.aui-page-title')).toBeVisible();
-  await expect(page.locator('h1.aui-page-title')).toHaveText(/^(Günaydın|İyi günler|İyi akşamlar)/);
+  await expect(page.locator('h1.aui-page-title')).toHaveText('Panel');
   await expect(page.locator('[data-testid="admin-pending-work"]')).toBeVisible();
   await expect(page.locator('[data-testid="admin-integrations"]')).toBeVisible();
   const sidebarBg = await page.locator('#panel-sidebar').evaluate((node) => getComputedStyle(node).backgroundColor);
-  expect(sidebarBg).toBe('rgb(14, 22, 48)');
+  // Tabler T1 / örnek menü: #14213F
+  expect(sidebarBg).toBe('rgb(20, 33, 63)');
 
   if (width >= 1024) {
     await expect(page.locator('#nav-group-overview')).toBeVisible();
@@ -1078,62 +1004,19 @@ async function assertOverviewChrome(page: import('@playwright/test').Page, width
     expect(foot!.y + foot!.height).toBeLessThanOrEqual(side!.y + side!.height + 1);
   }
   if (width >= 1280) {
-    const tops = await page.locator('.aui-stat-row .aui-stat').evaluateAll((nodes) =>
-      nodes.map((node) => node.getBoundingClientRect().top),
+    const stats = await page.locator('.aui-stat-row .aui-stat').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const box = node.getBoundingClientRect();
+        return { top: box.top, width: box.width };
+      }),
     );
-    expect(tops).toHaveLength(4);
-    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(8);
-    const compact = await page.locator('.aui-section-grid--featured .aui-section-card').evaluateAll((nodes) =>
-      nodes.map((node) => node.getBoundingClientRect().height),
-    );
-    expect(compact.length).toBeGreaterThan(0);
-    expect(Math.max(...compact)).toBeLessThan(160);
+    expect(stats).toHaveLength(4);
+    expect(Math.max(...stats.map((s) => s.top)) - Math.min(...stats.map((s) => s.top))).toBeLessThan(8);
+    expect(Math.min(...stats.map((s) => s.width))).toBeGreaterThan(160);
+    await expect(page.locator('#admin-nav-shortcuts, article.aui-section-card')).toHaveCount(0);
     const font = await page.locator('h1').evaluate((node) => getComputedStyle(node).fontFamily);
     expect(font.toLowerCase()).not.toContain('georgia');
     expect(font.toLowerCase()).not.toContain('times');
-  }
-}
-
-async function openOverviewCards(page: Page): Promise<void> {
-  const all = page.locator('.aui-all-sections');
-  if ((await all.getAttribute('open')) === null) {
-    await page.locator('.aui-all-sections > summary').click();
-  }
-  await expect(all).toHaveJSProperty('open', true);
-  const cards = page.locator('article.aui-section-card');
-  const count = await cards.count();
-  expect(count).toBeGreaterThan(0);
-  for (let index = 0; index < count; index += 1) {
-    const card = cards.nth(index);
-    const details = card.locator('details');
-    if ((await details.getAttribute('open')) === null) {
-      await card.locator('summary.aui-section-card__head').click();
-    }
-    await expect(details).toHaveJSProperty('open', true);
-    const links = card.locator('a.aui-nav-link, a.aui-media-link');
-    expect(await links.count()).toBeGreaterThan(0);
-    const collided = await links.evaluateAll((nodes) => nodes.some((node) => {
-      if (!(node instanceof HTMLElement) || node.scrollWidth > node.clientWidth + 1) {
-        return true;
-      }
-      if (!node.classList.contains('aui-nav-link')) {
-        return false;
-      }
-      const copy = node.querySelector('.aui-nav-link__copy, .aui-media-link__copy');
-      const icon = node.querySelector('.aui-nav-link__icon, .aui-media-link__icon');
-      const arrow = node.querySelector('.aui-nav-link__arrow, .aui-media-link__arrow');
-      if (!(copy instanceof HTMLElement) || !(icon instanceof HTMLElement) || !(arrow instanceof HTMLElement)) {
-        return true;
-      }
-      const copyBox = copy.getBoundingClientRect();
-      const iconBox = icon.getBoundingClientRect();
-      const arrowBox = arrow.getBoundingClientRect();
-      if (copyBox.left < iconBox.right - 1 || copyBox.right > arrowBox.left + 1) {
-        return true;
-      }
-      return Array.from(node.querySelectorAll('.aui-nav-link__title, .aui-nav-link__blurb, .aui-nav-link__stage, .aui-media-link__title, .aui-media-link__blurb, .aui-media-link__stage')).some((text) => text instanceof HTMLElement && text.scrollWidth > text.clientWidth + 1);
-    }));
-    expect(collided).toBe(false);
   }
 }
 
@@ -1145,7 +1028,7 @@ async function shotFull(page: Page, info: TestInfo, name: string): Promise<void>
 }
 
 async function closeDrawer(page: import('@playwright/test').Page): Promise<void> {
-  const menu = page.getByRole('button', { name: 'Menü', exact: true });
+  const menu = page.getByRole('button', { name: 'Menüyü aç veya kapat' });
   if (!(await menu.isVisible())) {
     return;
   }

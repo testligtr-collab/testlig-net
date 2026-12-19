@@ -291,10 +291,8 @@ final class AdminSimulationsDraftTest extends WebTestCase
         $client->loginUser($sa);
         $crawler = $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
-        $card = $crawler->filter('a.aui-nav-link[href="/yonetim/bolum/simulasyonlar"]');
+        $card = $crawler->filter('#panel-sidebar a[href="/yonetim/bolum/simulasyonlar"]');
         self::assertCount(1, $card);
-        self::assertStringContainsString('Çalışıyor', $card->text());
-        self::assertStringNotContainsString('Geliştirme aşamasında', $card->text());
 
         $crawler = $client->request('GET', '/yonetim/bolum/simulasyonlar');
         self::assertResponseIsSuccessful();

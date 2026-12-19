@@ -1,20 +1,19 @@
 {#
-  Symfony form alanı: etiket + alan + hata (+ yardım). row: FormView; label, help, attr (ek öznitelikler) isteğe bağlı.
-  Alan kimliği, adı ve CSRF Symfony'den gelir; hata iletisi alanın altında bir kez çizilir.
+  Symfony form alanı: etiket + alan + hata (+ yardım). row: FormView.
 #}
 {% set aui_errors = row.vars.errors %}
 {% set aui_has_error = aui_errors|length > 0 %}
-{% set aui_attr = { class: 'aui-control' }|merge(attr|default({})) %}
+{% set aui_attr = { class: 'form-control aui-control' ~ (aui_has_error ? ' is-invalid' : '') }|merge(attr|default({})) %}
 {% if aui_has_error %}
     {% set aui_attr = aui_attr|merge({ 'aria-invalid': 'true', 'aria-describedby': row.vars.id ~ '-error' }) %}
 {% endif %}
-<div class="aui-field{{ aui_has_error ? ' aui-field--error' : '' }}">
-    {{ form_label(row, label|default(null), { label_attr: { class: 'aui-label' } }) }}
+<div class="mb-3 aui-field{{ aui_has_error ? ' aui-field--error' : '' }}">
+    {{ form_label(row, label|default(null), { label_attr: { class: 'form-label aui-label' } }) }}
     {{ form_widget(row, { attr: aui_attr }) }}
     {% for error in aui_errors %}
-        <p class="aui-error"{% if loop.first %} id="{{ row.vars.id }}-error"{% endif %}>{{ error.message }}</p>
+        <div class="invalid-feedback d-block aui-error"{% if loop.first %} id="{{ row.vars.id }}-error"{% endif %}>{{ error.message }}</div>
     {% endfor %}
     {% if help|default('') != '' %}
-        <p class="aui-help">{{ help }}</p>
+        <div class="form-hint aui-help">{{ help }}</div>
     {% endif %}
 </div>

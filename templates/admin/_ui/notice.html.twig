@@ -1,10 +1,11 @@
 {#
-  Bilgi kutusu. tone: info (mavi) | warning (sarı, "Bilmen gereken") | error (kırmızı, role="alert") | success.
+  Bilgi kutusu. tone: info | warning | error | success.
   title isteğe bağlı, body zorunlu.
 #}
 {% set aui_tone = tone|default('info') %}
+{% set alert_map = { info: 'alert-info', warning: 'alert-warning', error: 'alert-danger', success: 'alert-success' } %}
 {% set aui_role = role|default(aui_tone == 'error' ? 'alert' : null) %}
-<div class="aui-notice aui-notice--{{ aui_tone }}"{% if aui_role is not null %} role="{{ aui_role }}"{% endif %}{% if aui_role == 'alert' %} tabindex="-1"{% endif %}{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
-    {% if title|default('') != '' %}<p class="aui-notice__title">{{ title }}</p>{% endif %}
-    <p class="aui-notice__body">{{ body }}</p>
+<div class="alert {{ alert_map[aui_tone]|default('alert-info') }} aui-notice aui-notice--{{ aui_tone }}"{% if aui_role is not null %} role="{{ aui_role }}"{% endif %}{% if aui_role == 'alert' %} tabindex="-1"{% endif %}{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
+    {% if title|default('') != '' %}<h4 class="alert-title aui-notice__title">{{ title }}</h4>{% endif %}
+    <div class="text-secondary aui-notice__body">{{ body }}</div>
 </div>

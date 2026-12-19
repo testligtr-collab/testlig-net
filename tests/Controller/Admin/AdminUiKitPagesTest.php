@@ -69,7 +69,8 @@ final class AdminUiKitPagesTest extends WebTestCase
         self::assertSelectorNotExists('.panel-content .admin-breadcrumb');
         self::assertSelectorNotExists('.panel-content .aui-crumb');
 
-        self::assertSelectorExists('.panel-topbar input#admin-nav-search[placeholder="Menüde ara…"][data-admin-nav-target="search"]');
+        self::assertSelectorExists('.panel-topbar input#admin-nav-search[data-admin-nav-target="search"]');
+        self::assertStringContainsString('Menüde ara', (string) $client->getCrawler()->filter('#admin-nav-search')->attr('placeholder'));
         self::assertSelectorNotExists('#panel-sidebar #admin-nav-search');
         self::assertSelectorExists('.panel-shell[data-controller~="admin-nav"]');
         self::assertSelectorExists('.panel-topbar .admin-topbar-avatar');
@@ -158,9 +159,9 @@ final class AdminUiKitPagesTest extends WebTestCase
         $crawler = $client->request('GET', '/yonetim/bolum/ayarlar');
         self::assertResponseIsSuccessful();
 
-        self::assertSelectorExists('nav.aui-tabs[aria-label="Ayar bölümleri"] a[aria-current="page"]');
-        self::assertSame('Bakım modu', trim($crawler->filter('nav.aui-tabs a[aria-current="page"]')->text()));
-        self::assertCount(5, $crawler->filter('nav.aui-tabs a.aui-tabs__link'));
+        self::assertSelectorExists('.aui-tabs[aria-label="Ayar bölümleri"] a[aria-current="page"]');
+        self::assertSame('Bakım modu', trim($crawler->filter('.aui-tabs a[aria-current="page"]')->text()));
+        self::assertCount(5, $crawler->filter('.aui-tabs a.aui-tabs__link'));
         self::assertCount(1, $crawler->filter('.aui-split__main[method="post"]'));
         self::assertCount(5, $crawler->filter('[data-admin-tabs-target="panel"]'));
         self::assertSelectorExists('#ayar-duyuru[hidden]');
@@ -172,7 +173,7 @@ final class AdminUiKitPagesTest extends WebTestCase
         $this->assertNoForbiddenText($this->visibleHtml($crawler->filter('.panel-content')->html()));
 
         $crawler = $client->request('GET', '/yonetim/bolum/ayarlar?sekme=ozellikler');
-        self::assertSame('Özellikler', trim($crawler->filter('nav.aui-tabs a[aria-current="page"]')->text()));
+        self::assertSame('Özellikler', trim($crawler->filter('.aui-tabs a[aria-current="page"]')->text()));
         self::assertSelectorNotExists('#ayar-ozellikler[hidden]');
         self::assertSelectorExists('#ayar-bakim[hidden]');
 
@@ -187,7 +188,7 @@ final class AdminUiKitPagesTest extends WebTestCase
         $client->submit($form);
         self::assertResponseRedirects('/yonetim/bolum/ayarlar');
         $crawler = $client->followRedirect();
-        self::assertSame('Özellikler', trim($crawler->filter('nav.aui-tabs a[aria-current="page"]')->text()));
+        self::assertSame('Özellikler', trim($crawler->filter('.aui-tabs a[aria-current="page"]')->text()));
         self::assertSelectorNotExists('[data-testid="platform-feature-news"][checked]');
     }
 
@@ -203,7 +204,7 @@ final class AdminUiKitPagesTest extends WebTestCase
         ]);
         self::assertStringContainsString('aria-invalid="true"', $field);
         self::assertStringContainsString('aria-describedby="f-name-help f-name-error"', $field);
-        self::assertStringContainsString('class="aui-error" id="f-name-error"', $field);
+        self::assertStringContainsString('aui-error" id="f-name-error"', $field);
         self::assertStringContainsString('aui-field--error', $field);
 
         $clean = $twig->render('admin/_ui/field.html.twig', ['id' => 'f-ok', 'name' => 'ok', 'label' => 'Tamam']);
@@ -221,7 +222,7 @@ final class AdminUiKitPagesTest extends WebTestCase
             ],
         ]);
         self::assertSame(1, substr_count($tabs, 'aria-current="page"'));
-        self::assertStringContainsString('<a class="aui-tabs__link"', $tabs);
+        self::assertStringContainsString('aui-tabs__link', $tabs);
 
         $chip = $twig->render('admin/_ui/status_chip.html.twig', ['code' => 'published']);
         self::assertStringContainsString('Yayında', $chip);

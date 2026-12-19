@@ -71,7 +71,8 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertResponseHeaderSame('X-Robots-Tag', 'noindex, nofollow');
         self::assertSelectorExists('h1.aui-page-title');
-        self::assertSelectorTextContains('#nav-shortcuts-heading', 'Bölümler');
+        self::assertSelectorNotExists('#admin-nav-shortcuts');
+        self::assertSelectorNotExists('article.aui-section-card');
         self::assertSelectorTextContains('body', 'Genel Bakış');
         self::assertStringNotContainsString('Sistem çalışıyor', (string) $client->getResponse()->getContent());
         self::assertSelectorNotExists('.admin-search');
@@ -88,8 +89,8 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Aktif kullanıcı');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim"][aria-current="page"]');
         self::assertSelectorNotExists('#panel-sidebar a[href="/yonetim/sistem"][aria-current="page"]');
-        self::assertSelectorExists('#admin-nav-shortcuts a[href="/yonetim/kullanicilar"]');
-        self::assertSelectorNotExists('#admin-nav-shortcuts a[href="/yonetim/odemeler"]');
+        self::assertSelectorExists('#panel-sidebar a[href="/yonetim/kullanicilar"]');
+        self::assertSelectorNotExists('#panel-sidebar a[href="/yonetim/odemeler"]');
         self::assertSelectorExists('a[href="/yonetim/kullanicilar"]');
         self::assertSelectorExists('#nav-group-sales');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/paketler"]');
@@ -151,11 +152,11 @@ final class AdminSecurityMatrixTest extends WebTestCase
         self::assertSelectorExists('a[href="/yonetim/odemeler"]');
         self::assertSelectorExists('a[href="/yonetim/denetim"]');
         self::assertSelectorExists('a[href="/yonetim/uzlastirma"]');
-        self::assertSelectorExists('#admin-nav-shortcuts a[href="/yonetim/uzlastirma"]');
-        self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Çalışıyor');
-        self::assertSelectorTextContains('article[aria-labelledby="nav-shortcut-learning"]', 'Ödevler');
-        self::assertSelectorExists('article[aria-labelledby="nav-shortcut-learning"] a[href="/yonetim/bolum/odevler"]');
-        self::assertSelectorExists('.aui-roadmap-note a[href="/yonetim/yol-haritasi"]');
+        self::assertSelectorExists('#panel-sidebar a[href="/yonetim/uzlastirma"]');
+        self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/odevler"]');
+        self::assertSelectorExists('a[href="/yonetim/yol-haritasi"]');
+        self::assertSelectorNotExists('#admin-nav-shortcuts');
+        self::assertSelectorNotExists('article.aui-section-card');
         self::assertStringNotContainsString('Tamamlandı', (string) $client->getResponse()->getContent());
         self::assertSelectorNotExists('nav.bottom-nav');
 

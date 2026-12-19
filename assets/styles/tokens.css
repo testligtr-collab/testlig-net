@@ -156,12 +156,14 @@
     --aui-text: #0E1630;
     --aui-text-muted: #5B6584;
     --aui-text-faint: #7A84A3;
-    --aui-menu: #0E1630;
+    --aui-menu: #0F1A3D;
     --aui-menu-raised: #16203F;
     --aui-menu-line: #222C4D;
     --aui-menu-text: #C3CBE0;
     --aui-menu-text-strong: #E4E8F3;
-    --aui-menu-text-muted: #8C97B5;
+    --aui-menu-text-muted: #8B95B5;
+    --aui-menu-active: #F97316;
+    --aui-menu-active-pill: rgba(255, 255, 255, 0.12);
     --aui-primary: #3550E6;
     --aui-primary-hover: #2238B8;
     --aui-create: #C2410C;

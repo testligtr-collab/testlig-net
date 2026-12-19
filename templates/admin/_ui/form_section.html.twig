@@ -1,15 +1,14 @@
 {#
-  Form bölümü kartı. embed ile kullanılır; title, heading_id zorunlu; description isteğe bağlı (tek cümle).
-    {% embed 'admin/_ui/form_section.html.twig' with { title, heading_id, description } %}{% block content %}…{% endblock %}{% endembed %}
+  Form bölümü kartı. embed ile kullanılır; title, heading_id zorunlu; description isteğe bağlı.
 #}
-<section class="aui-card aui-form-section" aria-labelledby="{{ heading_id }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
-    <div class="aui-form-section__head">
-        <h2 class="aui-card__title" id="{{ heading_id }}">{{ title }}</h2>
+<section class="card aui-card aui-form-section" aria-labelledby="{{ heading_id }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>
+    <div class="card-header aui-form-section__head">
+        <h2 class="card-title aui-card__title" id="{{ heading_id }}">{{ title }}</h2>
         {% if description|default('') != '' %}
-            <p class="aui-form-section__desc">{{ description }}</p>
+            <p class="text-secondary m-0 aui-form-section__desc">{{ description }}</p>
         {% endif %}
     </div>
-    <div class="aui-form-section__body">
+    <div class="card-body aui-form-section__body">
         {% block content %}{% endblock %}
     </div>
 </section>

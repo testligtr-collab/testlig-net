@@ -50,15 +50,17 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
     const row = page.locator('tr', { hasText: longStem });
     const published = page.locator('tr', { hasText: 'Iki arti iki kactir' }).first();
-    await expect(published.locator('.aui-usage', { hasText: 'Toplama testi' }).locator('visible=true')).toBeVisible();
+    // T1 list shows usage count; test title stays on the question detail page.
+    await expect(published.locator('.aui-usage').locator('visible=true')).toBeVisible();
+    await expect(published.locator('.aui-usage')).toContainText(/test/);
     // Kit tablosu her genişlikte tablo kalır ve kendi kutusunda yatay kaydırılır.
     await expect(page.locator('.aui-table-scroll').first()).toHaveAttribute('tabindex', '0');
     await expect.poll(async () => published.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
     expect(await oneLine(published.locator('.aui-qb__status .aui-chip'))).toBeTruthy();
-    expect(await oneLine(published.locator('.aui-qb__action a'))).toBeTruthy();
+    expect(await oneLine(published.locator('.aui-qb__action a').first())).toBeTruthy();
     expect(await oneLine(published.locator('.aui-qb__relation'))).toBeTruthy();
     const statusBox = await published.locator('.aui-qb__status .aui-chip').boundingBox();
-    const actionBox = await published.locator('.aui-qb__action a').boundingBox();
+    const actionBox = await published.locator('.aui-qb__action a').first().boundingBox();
     expect(statusBox && actionBox).toBeTruthy();
     const mid = (box: { y: number; height: number }) => box.y + box.height / 2;
     expect(Math.abs(mid(statusBox!) - mid(actionBox!))).toBeLessThan(8);
@@ -68,14 +70,11 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await assertLayout(page);
     await capture(page, info, `admin-sorular-${viewport.name}.png`);
     if (viewport.name === '1440') {
-      const summary = row.locator('summary');
-      await summary.focus();
-      expect(await summary.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
-      await summary.click();
-      const code = row.locator('code').first();
+      // Tabler T1: satırda yalnız soru kökü + küçük gri kod; Teknik bilgiler kutusu kalktı.
+      const code = row.locator('.aui-qb__code');
+      await expect(code).toBeVisible();
       const box = await code.boundingBox();
       expect(box).toBeTruthy();
-      expect(box!.width).toBeGreaterThan(box!.height);
       expect(box!.width).toBeGreaterThan(40);
       await capture(page, info, 'admin-sorular-teknik-1440.png');
     }
@@ -162,6 +161,10 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
       const stem = page.locator('.aui-qe-stem .q-surface');
       await stem.focus();
       expect(await stem.evaluate((node) => getComputedStyle(node).outlineStyle)).not.toBe('none');
+      const stemField = page.locator('.aui-qe-stem');
+      await stemField.getByRole('button', { name: 'Sembol paneli' }).click();
+      await expect(stemField.locator('[data-editor-science]')).toBeVisible();
+      await expect(stemField.locator('[data-editor-panel]:not([hidden])')).toHaveCount(1);
       await page.getByRole('button', { name: 'Kesir' }).first().click();
       await expect(page.locator('.aui-qe-stem .q-chip')).toContainText('a/b');
       await page.getByRole('button', { name: 'Geri al' }).first().click();
@@ -173,8 +176,6 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
       await page.locator('[data-remove-option]').last().click();
       await expect(page.locator('.option-row')).toHaveCount(before);
       await expect(page.locator('#question-editor input[type="file"]')).toHaveCount(4);
-      const stemField = page.locator('.aui-qe-stem');
-      await expect(stemField.locator('[data-editor-panel]:not([hidden])')).toHaveCount(1);
       await stem.focus();
       await stem.evaluate((node) => {
         const range = document.createRange();
@@ -186,7 +187,9 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
       });
       await stemField.getByRole('tab', { name: 'Geometri' }).click();
       await expect(stemField.getByRole('tab', { name: 'Geometri' })).toHaveAttribute('aria-selected', 'true');
-      await expect(page.locator('.option-row').first().getByRole('tab', { name: 'Matematik' })).toHaveAttribute('aria-selected', 'true');
+      const firstOption = page.locator('.option-row').first();
+      await firstOption.getByRole('button', { name: 'Sembol paneli' }).click();
+      await expect(firstOption.getByRole('tab', { name: 'Matematik' })).toHaveAttribute('aria-selected', 'true');
       const caretKept = await stem.evaluate((node) => {
         const selection = window.getSelection();
         return Boolean(selection && selection.rangeCount > 0 && node.contains(selection.anchorNode));

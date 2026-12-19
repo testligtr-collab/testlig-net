@@ -6,4 +6,11 @@
 {% set aui_status = admin_status(code|default('')) %}
 {% set aui_variant = variant|default(aui_status.variant) %}
 {% if aui_variant == 'limited' %}{% set aui_variant = 'info' %}{% endif %}
-<span class="aui-chip aui-chip--{{ aui_variant }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}><span class="aui-chip__dot" aria-hidden="true"></span>{{ label|default(aui_status.label) }}</span>
+{% set badge_map = {
+    success: 'bg-green-lt',
+    warning: 'bg-yellow-lt',
+    danger: 'bg-red-lt',
+    neutral: 'bg-secondary-lt',
+    info: 'bg-azure-lt',
+} %}
+<span class="badge {{ badge_map[aui_variant]|default('bg-secondary-lt') }} aui-chip aui-chip--{{ aui_variant }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>{{ label|default(aui_status.label) }}</span>

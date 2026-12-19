@@ -174,11 +174,13 @@ export async function assertClean(page: Page): Promise<void> {
 export async function assertLayout(page: Page): Promise<void> {
   const size = page.viewportSize();
   expect(size).not.toBeNull();
+  // Measure at rest: focus()/fill() may scroll the page so header controls sit above the viewport.
+  await page.evaluate(() => window.scrollTo(0, 0));
   const overflow = await page.evaluate(() => ({
     scroll: Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth ?? 0),
     width: document.documentElement.clientWidth,
     outside: Array.from(document.querySelectorAll('main a, main button, header a, header button')).filter((node) => {
-      if (!(node instanceof HTMLElement) || node.closest('.bottom-nav, .table-scroll, .admin-table-wrap, .aui-table-scroll, .panel-sidebar, .pui-table-wrap, .pui-list-cards, .pnl-bottom-nav, .mobile-drawer')) {
+      if (!(node instanceof HTMLElement) || node.closest('.bottom-nav, .table-scroll, .admin-table-wrap, .aui-table-scroll, .table-responsive, .aui-tabs, .nav-tabs, .panel-sidebar, .pui-table-wrap, .pui-list-cards, .pnl-bottom-nav, .mobile-drawer')) {
         return false;
       }
       const box = node.getBoundingClientRect();

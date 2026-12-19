@@ -24,41 +24,41 @@
         {% set outcome_options = outcome_options|merge([{ value: outcome.id.toRfc4122, label: outcome.code ~ ' — ' ~ outcome.description }]) %}
     {% endfor %}
     {% set edit_action = question ? path('app_admin_question_edit', {id: question.id.toRfc4122}) : path('app_admin_question_new') %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Soru havuzu / ' ~ (question ? 'Düzenle' : 'Yeni'),
             title: question ? 'Soruyu düzenle' : 'Yeni soru',
             description: 'Kaydedince yeni bir taslak sürüm oluşur; yayımlanmış sürüm yerinde değişmez.',
-            back_href: path('app_admin_questions'),
-            back_label: 'Soru Havuzuna dön'
+            actions: [{ kind: 'primary', type: 'submit', label: 'Taslak kaydet', attrs: { form: 'question-editor' } }]
         } only %}
+        {# Single visible submit: header button targets #question-editor via form=. #}
 
         {% if errors.summary|default('') %}
             {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: errors.summary } only %}
         {% endif %}
 
-        <div class="aui-split aui-split--form">
-            <div class="aui-split__main">
-                <form method="post" id="question-editor" class="aui-stack" enctype="multipart/form-data" data-controller="question-options question-rich-editor" action="{{ edit_action }}">
+        <div class="row row-cards">
+            <div class="col-lg-8 d-flex flex-column gap-3">
+                <form method="post" id="question-editor" class="d-flex flex-column gap-3" enctype="multipart/form-data" data-controller="question-options question-rich-editor" action="{{ edit_action }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
                     <input type="hidden" name="expected_revision" value="{{ expected_revision }}">
                     <input type="hidden" name="grade" value="{{ grade }}">
                     <input type="hidden" name="subject_id" value="{{ subject_id }}">
                     <input type="hidden" name="image_slots" value="1">
 
-                    {% embed 'admin/_ui/form_section.html.twig' with {
-                        title: 'Soru metni',
-                        heading_id: 'question-stem-heading',
-                        description: 'Görsel, bulunduğu alanın sürümüne bağlanır; yeni dosya taslakta taranır ve hazır olana kadar öğrenciye sunulmaz.'
-                    } %}
-                        {% block content %}
+                    <section class="card" aria-labelledby="question-stem-heading">
+                        <div class="card-header">
+                            <h2 class="card-title" id="question-stem-heading">Soru kökü</h2>
+                        </div>
+                        <div class="card-body">
                             {% if errors.fields.stem|default('') %}
-                                <p class="aui-error" id="question-error-stem">{{ errors.fields.stem }}</p>
+                                <p class="invalid-feedback d-block" id="question-error-stem">{{ errors.fields.stem }}</p>
                             {% endif %}
                             <div class="aui-qe-stem">
                                 <div class="q-field aui-qe-field" data-editor-field data-initial-document="{{ values.stem_document|default('')|e('html_attr') }}">
                                     {% include 'admin/questions/_editor_tools.html.twig' with { label: 'Soru kökü araçları' } only %}
-                                    <div class="q-surface" contenteditable="true" role="textbox" aria-multiline="true" data-editor-surface aria-label="Soru kökü"></div>
-                                    <textarea id="question-stem" name="stem" rows="8" required class="q-fallback" aria-invalid="{{ errors.fields.stem|default('') ? 'true' : 'false' }}" {% if errors.fields.stem|default('') %}aria-describedby="question-error-stem"{% endif %}>{{ values.stem }}</textarea>
+                                    <div class="q-surface form-control" contenteditable="true" role="textbox" aria-multiline="true" data-editor-surface aria-label="Soru kökü"></div>
+                                    <textarea id="question-stem" name="stem" rows="8" required class="q-fallback form-control" aria-invalid="{{ errors.fields.stem|default('') ? 'true' : 'false' }}" {% if errors.fields.stem|default('') %}aria-describedby="question-error-stem"{% endif %}>{{ values.stem }}</textarea>
                                     <input type="hidden" name="stem_document" value="" data-editor-document>
                                     {% include 'admin/questions/_image_slot.html.twig' with {
                                         name: 'image_stem',
@@ -69,71 +69,71 @@
                                     } only %}
                                 </div>
                             </div>
-                        {% endblock %}
-                    {% endembed %}
+                            <div class="form-hint mt-2">Görsel, bulunduğu alanın sürümüne bağlanır; yeni dosya taslakta taranır ve hazır olana kadar öğrenciye sunulmaz.</div>
+                        </div>
+                    </section>
 
-                    {% embed 'admin/_ui/form_section.html.twig' with {
-                        title: 'Cevap seçenekleri',
-                        heading_id: 'question-options-heading',
-                        description: 'En az iki seçenek yaz ve doğru olanı işaretle.'
-                    } %}
-                        {% block content %}
+                    <section class="card" aria-labelledby="question-options-heading">
+                        <div class="card-header">
+                            <h2 class="card-title" id="question-options-heading">Seçenekler</h2>
+                            <div class="card-actions">
+                                <span class="text-secondary tl-fs-13">Doğru cevabı soldaki daireyle işaretle</span>
+                            </div>
+                        </div>
+                        <div class="card-body d-flex flex-column gap-2">
                             {% if errors.fields.options|default('') %}
-                                <p class="aui-error" id="question-error-options">{{ errors.fields.options }}</p>
+                                <p class="invalid-feedback d-block" id="question-error-options">{{ errors.fields.options }}</p>
                             {% endif %}
                             {% if errors.fields.correct|default('') %}
-                                <p class="aui-error" id="question-error-correct">{{ errors.fields.correct }}</p>
+                                <p class="invalid-feedback d-block" id="question-error-correct">{{ errors.fields.correct }}</p>
                             {% endif %}
-                            <div id="option-list" class="aui-qe-options">
+                            <div id="option-list" class="aui-qe-options d-flex flex-column gap-2">
                                 {% for text in values.options %}
                                     {% set option_key = values.option_keys[loop.index0]|default('opt_' ~ loop.index) %}
-                                    <div class="option-row aui-qe-option" data-editor-field data-initial-document="{{ values.option_documents[loop.index0]|default('')|e('html_attr') }}">
+                                    {% set is_correct = values.correct == loop.index %}
+                                    <div class="option-row aui-qe-option d-flex align-items-start gap-3 p-2 rounded{{ is_correct ? ' bg-green-lt is-correct' : '' }}" data-editor-field data-initial-document="{{ values.option_documents[loop.index0]|default('')|e('html_attr') }}">
                                         <input type="hidden" name="option_keys[]" value="{{ option_key }}">
-                                        <div class="aui-qe-option__head">
-                                            <span class="aui-qletter admin-question-option__letter" aria-hidden="true">{{ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[loop.index0:1] }}</span>
-                                            <div class="aui-qe-option__actions">
-                                                <label class="aui-qe-correct">
-                                                    <input type="radio" name="correct" value="{{ loop.index }}" {{ values.correct == loop.index ? 'checked' : '' }} required>
-                                                    Doğru cevap
-                                                </label>
-                                                <button class="aui-btn aui-btn--secondary" type="button" data-remove-option>Kaldır</button>
-                                            </div>
-                                        </div>
-                                        {% include 'admin/questions/_editor_tools.html.twig' with { label: 'Seçenek araçları' } only %}
-                                        <div class="q-surface" contenteditable="true" role="textbox" aria-multiline="true" data-editor-surface aria-label="Seçenek {{ loop.index }}"></div>
-                                        <label class="q-fallback-label">Seçenek
-                                            <textarea name="options[]" rows="3" required class="q-fallback">{{ text }}</textarea>
+                                        <label class="form-check m-0 mt-2" title="Doğru cevap">
+                                            <input class="form-check-input" type="radio" name="correct" value="{{ loop.index }}" {{ is_correct ? 'checked' : '' }} required aria-label="{{ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[loop.index0:1] }} şıkkı doğru cevap">
                                         </label>
-                                        <input type="hidden" name="options_document[]" value="" data-editor-document>
-                                        {% include 'admin/questions/_image_slot.html.twig' with {
-                                            name: 'image_option[]',
-                                            slot: option_key,
-                                            label: 'Seçenek görseli',
-                                            kept: option_key in values.kept_slots|default([]),
-                                            error: ''
-                                        } only %}
+                                        <span class="avatar avatar-sm {{ is_correct ? 'bg-green text-white' : 'bg-secondary-lt' }} aui-qletter admin-question-option__letter" aria-hidden="true">{{ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[loop.index0:1] }}</span>
+                                        <div class="flex-fill min-w-0">
+                                            {% include 'admin/questions/_editor_tools.html.twig' with { label: 'Seçenek araçları' } only %}
+                                            <div class="q-surface form-control" contenteditable="true" role="textbox" aria-multiline="true" data-editor-surface aria-label="Seçenek {{ loop.index }}"></div>
+                                            <label class="q-fallback-label visually-hidden">Seçenek
+                                                <textarea name="options[]" rows="3" required class="q-fallback form-control">{{ text }}</textarea>
+                                            </label>
+                                            <input type="hidden" name="options_document[]" value="" data-editor-document>
+                                            {% include 'admin/questions/_image_slot.html.twig' with {
+                                                name: 'image_option[]',
+                                                slot: option_key,
+                                                label: 'Seçenek görseli',
+                                                kept: option_key in values.kept_slots|default([]),
+                                                error: ''
+                                            } only %}
+                                        </div>
+                                        <button class="btn btn-ghost-secondary btn-sm" type="button" data-remove-option>Kaldır</button>
                                     </div>
                                 {% endfor %}
                             </div>
-                            <div><button class="aui-btn aui-btn--secondary" type="button" id="add-option">Seçenek ekle</button></div>
-                        {% endblock %}
-                    {% endembed %}
+                            <button class="btn btn-ghost-primary align-self-start mt-1" type="button" id="add-option">Seçenek ekle</button>
+                        </div>
+                    </section>
 
-                    {% embed 'admin/_ui/form_section.html.twig' with {
-                        title: 'Çözüm',
-                        heading_id: 'question-solution-heading',
-                        description: 'Çözüm isteğe bağlıdır; öğrenci testi bitirince görür.'
-                    } %}
-                        {% block content %}
+                    <section class="card" aria-labelledby="question-solution-heading">
+                        <div class="card-header">
+                            <h2 class="card-title" id="question-solution-heading">Çözüm</h2>
+                        </div>
+                        <div class="card-body">
                             {% if errors.fields.explanation|default('') %}
-                                <p class="aui-error" id="question-error-explanation">{{ errors.fields.explanation }}</p>
+                                <p class="invalid-feedback d-block" id="question-error-explanation">{{ errors.fields.explanation }}</p>
                             {% endif %}
                             <div class="aui-qe-solution">
                                 <div class="q-field aui-qe-field" data-editor-field data-initial-document="{{ values.explanation_document|default('')|e('html_attr') }}">
                                     {% include 'admin/questions/_editor_tools.html.twig' with { label: 'Çözüm araçları' } only %}
-                                    <div class="q-surface" contenteditable="true" role="textbox" aria-multiline="true" data-editor-surface aria-label="Çözüm"></div>
+                                    <div class="q-surface form-control" contenteditable="true" role="textbox" aria-multiline="true" data-editor-surface aria-label="Çözüm"></div>
                                     <label class="q-fallback-label" for="question-explanation">Çözüm metni
-                                        <textarea id="question-explanation" name="explanation" rows="6" class="q-fallback" aria-invalid="{{ errors.fields.explanation|default('') ? 'true' : 'false' }}" {% if errors.fields.explanation|default('') %}aria-describedby="question-error-explanation"{% endif %}>{{ values.explanation }}</textarea>
+                                        <textarea id="question-explanation" name="explanation" rows="6" class="q-fallback form-control" aria-invalid="{{ errors.fields.explanation|default('') ? 'true' : 'false' }}" {% if errors.fields.explanation|default('') %}aria-describedby="question-error-explanation"{% endif %}>{{ values.explanation }}</textarea>
                                     </label>
                                     <input type="hidden" name="explanation_document" value="" data-editor-document>
                                     {% include 'admin/questions/_image_slot.html.twig' with {
@@ -145,62 +145,80 @@
                                     } only %}
                                 </div>
                             </div>
-                            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Taslak kaydet' }] } only %}
-                        {% endblock %}
-                    {% endembed %}
+                            <div class="form-hint mt-2">Çözüm isteğe bağlıdır; öğrenci testi bitirince görür.</div>
+                        </div>
+                    </section>
                 </form>
 
                 {% if can_submit %}
-                    {% embed 'admin/_ui/form_section.html.twig' with {
-                        title: 'İncelemeye gönder',
-                        heading_id: 'question-submit-heading',
-                        description: 'Bu eylem kayıtlı sürümü gönderir; kaydedilmemiş metin dahil değildir.'
-                    } %}
-                        {% block content %}
-                            <form method="post" action="{{ path('app_admin_question_submit', {id: question.id.toRfc4122}) }}" class="aui-stack" data-warn-unsaved="1">
+                    <section class="card" aria-labelledby="question-submit-heading">
+                        <div class="card-header">
+                            <h3 class="card-title" id="question-submit-heading">İncelemeye gönder</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-secondary">Bu eylem kayıtlı sürümü gönderir; kaydedilmemiş metin dahil değildir.</p>
+                            <form method="post" action="{{ path('app_admin_question_submit', {id: question.id.toRfc4122}) }}" class="d-flex flex-column gap-2" data-warn-unsaved="1">
                                 <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
                                 <input type="hidden" name="expected_revision" value="{{ expected_revision }}">
                                 {% include 'admin/_ui/field.html.twig' with { kind: 'textarea', id: 'question-submit-note', name: 'operator_note', label: 'İşlem notu', rows: 2, attrs: { maxlength: 500 } } only %}
                                 {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'secondary', type: 'submit', label: 'İncelemeye gönder' }] } only %}
                             </form>
-                        {% endblock %}
-                    {% endembed %}
+                        </div>
+                    </section>
                 {% endif %}
             </div>
 
-            <aside class="aui-split__side" aria-label="Sınıf, ders ve kazanım">
-                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kazanımları getir', heading_id: 'question-lookup-heading' } %}
+            <aside class="col-lg-4 d-flex flex-column gap-3" aria-label="Yayın ve sınıflandırma">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın', heading_id: 'question-publication-heading' } %}
                     {% block content %}
-                        <form method="get" class="aui-stack" action="{{ edit_action }}">
-                            {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'question-grade', name: 'grade', label: 'Sınıf', value: grade ~ '', options: grade_options, error: errors.fields.grade|default('') } only %}
-                            {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'question-subject', name: 'subject_id', label: 'Ders', value: subject_id, options: subject_options, error: errors.fields.subject_id|default('') } only %}
-                            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'secondary', type: 'submit', label: 'Kazanımları getir' }] } only %}
-                        </form>
+                        {% set publish_status = question ? admin_status(question.status.value) : admin_status('draft') %}
+                        <dl class="aui-kv aui-kv--stack">
+                            <div class="aui-kv__item"><dt>Durum</dt><dd>{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: publish_status.label, variant: publish_status.variant } only %}</dd></div>
+                            <div class="aui-kv__item"><dt>Sürüm</dt><dd>Sürüm #{{ expected_revision }}</dd></div>
+                        </dl>
+                        <p class="form-hint m-0">Kaydetmek taslak sürüm oluşturur; yayın ayrı bir işlemdir.</p>
                     {% endblock %}
                 {% endembed %}
 
                 {% embed 'admin/_ui/side_card.html.twig' with { title: 'Sınıflandırma', heading_id: 'question-class-heading' } %}
                     {% block content %}
+                        <form method="get" class="d-flex flex-column gap-2 mb-3" action="{{ edit_action }}" aria-label="Kazanım süzgeci">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'question-grade', name: 'grade', label: 'Sınıf', value: grade ~ '', options: grade_options, error: errors.fields.grade|default('') } only %}
+                                </div>
+                                <div class="col-6">
+                                    {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'question-subject', name: 'subject_id', label: 'Ders', value: subject_id, options: subject_options, error: errors.fields.subject_id|default('') } only %}
+                                </div>
+                            </div>
+                            {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'secondary', type: 'submit', label: 'Kazanımları getir' }] } only %}
+                        </form>
                         {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'question-outcome', name: 'outcome_id', label: 'Kazanım', value: values.outcome_id, options: outcome_options, required: true, error: errors.fields.outcome_id|default(''), attrs: { form: 'question-editor' } } only %}
                         {% if errors.fields.difficulty|default('') %}
-                            <p class="aui-error" id="question-error-difficulty">{{ errors.fields.difficulty }}</p>
+                            <p class="invalid-feedback d-block" id="question-error-difficulty">{{ errors.fields.difficulty }}</p>
                         {% endif %}
-                        <fieldset class="aui-fieldset">
-                            <legend class="aui-label">Zorluk</legend>
-                            <div class="aui-choice-stack">
+                        <div class="mt-3">
+                            <div class="form-label">Zorluk</div>
+                            <div class="btn-group w-100" role="radiogroup" aria-label="Zorluk">
                                 {% for value, label in difficulties %}
-                                    <label class="aui-choice aui-choice--state">
-                                        <input class="aui-choice__input" type="radio" name="difficulty" value="{{ value }}" form="question-editor" {{ values.difficulty == value ? 'checked' : '' }} {% if loop.first %}required{% endif %}>
-                                        <span class="aui-choice__body">
-                                            <span class="aui-choice__title">{{ label }}</span>
-                                            <span class="aui-choice__state">Seçili</span>
-                                        </span>
+                                    <label class="btn aui-choice aui-choice--state" for="question-difficulty-{{ value }}">
+                                        <input type="radio" class="form-check-input aui-choice__input" name="difficulty" id="question-difficulty-{{ value }}" value="{{ value }}" form="question-editor" {{ values.difficulty == value ? 'checked' : '' }} {% if loop.first %}required{% endif %}>
+                                        {{ label }}
+                                        <span class="aui-choice__state">Seçili</span>
                                     </label>
                                 {% endfor %}
                             </div>
-                        </fieldset>
+                        </div>
                     {% endblock %}
                 {% endembed %}
+
+                {% if question %}
+                    {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kullanıldığı yerler', heading_id: 'question-usages-heading' } %}
+                        {% block content %}
+                            {% include 'admin/questions/_usages.html.twig' with { usages: usages|default([]), can_view_tests: can_view_tests|default(false) } only %}
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
             </aside>
         </div>
     </div>

@@ -1,0 +1,1070 @@
+/*
+ * Tabler admin shell (SA/Admin only). Loaded only from templates/admin/layout.html.twig
+ * when workspace_shell is false. Do not import into panel/public surfaces.
+ * Fonts come from tokens.css (self-hosted Inter / Space Grotesk) — no Google Fonts (CSP).
+ */
+
+:root {
+    --tblr-font-sans-serif: Inter, system-ui, sans-serif;
+    --tblr-primary: #3B5BDB;
+    --tblr-primary-rgb: 59, 91, 219;
+    --tblr-body-bg: #F5F7FB;
+    --tl-menu: #14213F;
+    --tl-menu-text: #E6EAF5;
+    --tl-menu-muted: #8F9AC0;
+    --tl-menu-icon: #C3CAE0;
+    --tl-menu-active: #F97316;
+    --tl-menu-active-pill: rgba(255, 255, 255, 0.12);
+}
+
+body.is-admin-panel:not(.is-workspace) {
+    --aui-menu: #14213F;
+    margin: 0;
+    background: var(--tblr-body-bg);
+    font-family: var(--tblr-font-sans-serif);
+    color: #1d273b;
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-shell {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    background: var(--tblr-body-bg);
+    grid-template-columns: none;
+    overflow-x: clip;
+    box-sizing: border-box;
+}
+
+/* Legacy aui grid shell painted a ::before column; keep it dead under flex. */
+body.is-admin-panel:not(.is-workspace) .panel-shell::before {
+    content: none !important;
+    display: none !important;
+    width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+/* ---------- Sol menü (örnek + Tabler sablon .tl-*) ---------- */
+
+body.is-admin-panel:not(.is-workspace) .tl-side,
+body.is-admin-panel:not(.is-workspace) .panel-shell .panel-sidebar,
+body.is-admin-panel:not(.is-workspace) .panel-shell:not(.is-collapsed) .panel-sidebar {
+    width: 256px;
+    min-width: 256px;
+    max-width: 256px;
+    flex: none;
+    background: var(--tl-menu);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 10px 10px;
+    box-sizing: border-box;
+    border-right: 0;
+    gap: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    grid-column: auto;
+    grid-row: auto;
+    align-self: stretch;
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    height: 100vh;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-brand,
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px 8px;
+    max-height: none;
+    flex: 0 0 auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand .brand__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand .brand__name {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #fff;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand .brand__sub {
+    color: #8C97B5;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-sidebar__nav {
+    order: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #2A3660 var(--tl-menu);
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group + .panel-nav-group {
+    margin-top: 0;
+}
+
+/* Dense enough that one open accordion fits 1280×720 / 1440×768 nav clientHeight (admin-menu-v2). */
+body.is-admin-panel:not(.is-workspace) .tl-link,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat,
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel .panel-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px !important;
+    height: auto;
+    padding: 0 8px !important;
+    border-radius: 8px;
+    color: var(--tl-menu-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    position: relative;
+    background: transparent;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link:hover,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link .admin-icon,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link .admin-icon {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    color: var(--tl-menu-icon);
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link.is-active,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"] {
+    background: var(--tl-menu-active-pill);
+    color: #fff;
+    font-weight: 700;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link.is-active::before,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--tl-menu-active);
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-link.is-active .admin-icon,
+body.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"] .admin-icon {
+    color: var(--tl-menu-active);
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-group,
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 24px !important;
+    height: auto;
+    padding: 0 8px;
+    margin-top: 2px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: var(--tl-menu-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    grid-template-columns: none;
+    gap: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group--overview + .panel-nav-group .panel-nav-group__toggle,
+body.is-admin-panel:not(.is-workspace) .panel-nav-group--overview ~ .panel-nav-group:nth-of-type(2) .panel-nav-group__toggle {
+    margin-top: 4px;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-group:hover,
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle:hover {
+    color: var(--tl-menu-icon);
+    background: transparent;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group.is-open > .panel-nav-group__toggle {
+    color: var(--tl-menu-muted);
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__chevron {
+    width: 10px;
+    height: 10px;
+    border-right: 1.75px solid currentColor;
+    border-bottom: 1.75px solid currentColor;
+    transform: rotate(45deg);
+    margin: 0 2px 4px 0;
+    transition: transform 0.15s ease;
+    opacity: 0.9;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-group.is-open .panel-nav-group__chevron {
+    transform: rotate(-135deg);
+    margin: 4px 2px 0 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-sub:not([hidden]),
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 2px 0 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-sub[hidden],
+body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel[hidden] {
+    display: none !important;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-nav-badge {
+    margin-left: auto;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--tl-menu-active);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-user,
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__user-card {
+    order: 4;
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    flex: 0 0 auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__brand,
+body.is-admin-panel:not(.is-workspace) .tl-brand {
+    order: 1;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__user-card .admin-sidebar__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__user-card .panel-role {
+    font-size: 12px;
+    color: #A9B3D1;
+    margin: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__foot {
+    order: 3;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border: 0;
+    flex: 0 0 auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__roadmap {
+    color: var(--tl-menu-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__roadmap:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__collapse {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    color: var(--tl-menu-icon);
+    background: transparent;
+}
+
+/* ---------- Ana alan + üst çubuk ---------- */
+
+body.is-admin-panel:not(.is-workspace) .panel-main {
+    flex: 1 1 0;
+    min-width: 0 !important;
+    max-width: 100%;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--tblr-body-bg);
+    overflow-x: clip;
+    grid-column: auto;
+    grid-row: auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 0 24px;
+    background: #fff;
+    border-bottom: 1px solid #E6E8EF;
+    flex-wrap: wrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-topbar-tools,
+body.is-admin-panel:not(.is-workspace) .tl-topbar-tools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-menu-search,
+body.is-admin-panel:not(.is-workspace) .tl-menu-search {
+    flex: 1 1 240px;
+    max-width: 420px;
+    position: relative;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-menu-search__input,
+body.is-admin-panel:not(.is-workspace) .tl-menu-search .form-control {
+    min-height: 40px;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-content,
+body.is-admin-panel:not(.is-workspace) .panel-content:has(.aui-page) {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 24px 24px 40px;
+    background: transparent;
+    box-sizing: border-box;
+    overflow-x: clip;
+    min-width: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl,
+body.is-admin-panel:not(.is-workspace) .panel-content > .aui-page,
+body.is-admin-panel:not(.is-workspace) .panel-content > .page-body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl.aui-page,
+body.is-admin-panel:not(.is-workspace) .panel-content > .aui-page {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 0;
+    box-sizing: border-box;
+}
+
+/* Reading column (test preview / result) stays 780px; do not inherit the 1320 shell cap. */
+body.is-admin-panel:not(.is-workspace) .panel-content > .aui-page.aui-narrow,
+body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl.aui-page.aui-narrow {
+    max-width: 780px;
+}
+
+/* Tabler .row negative gutters must not widen the document past the viewport. */
+body.is-admin-panel:not(.is-workspace) .aui-page-header > .row,
+body.is-admin-panel:not(.is-workspace) .page-header > .row {
+    --tblr-gutter-x: 0;
+    margin-left: 0;
+    margin-right: 0;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-content.page-body,
+body.is-admin-panel:not(.is-workspace) .page-body {
+    margin-top: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar.navbar {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .card,
+body.is-admin-panel:not(.is-workspace) .table-responsive,
+body.is-admin-panel:not(.is-workspace) .aui-table-scroll,
+body.is-admin-panel:not(.is-workspace) .aui-filter,
+body.is-admin-panel:not(.is-workspace) .aui-page-header {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Legacy aui-stat-row used CSS grid; keep Bootstrap row/cols so cards stay 4 equal columns. */
+body.is-admin-panel:not(.is-workspace) .aui-stat-row.row,
+body.is-admin-panel:not(.is-workspace) .row.aui-stat-row,
+body.is-admin-panel:not(.is-workspace) .aui-stat-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    grid-template-columns: none !important;
+    gap: 0 !important;
+    --tblr-gutter-x: 1rem;
+    --tblr-gutter-y: 1rem;
+    margin-left: calc(-0.5 * var(--tblr-gutter-x));
+    margin-right: calc(-0.5 * var(--tblr-gutter-x));
+    min-width: 0;
+    max-width: none;
+    width: calc(100% + var(--tblr-gutter-x));
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat-row > [class*="col-"] {
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    padding-left: calc(var(--tblr-gutter-x) * 0.5);
+    padding-right: calc(var(--tblr-gutter-x) * 0.5);
+}
+
+@media (min-width: 576px) {
+    body.is-admin-panel:not(.is-workspace) .aui-stat-row > .col-sm-6 {
+        width: 50%;
+    }
+}
+
+@media (min-width: 992px) {
+    body.is-admin-panel:not(.is-workspace) .aui-stat-row > .col-lg-3 {
+        width: 25%;
+    }
+}
+
+body.is-admin-panel:not(.is-workspace) .card.aui-stat,
+body.is-admin-panel:not(.is-workspace) .aui-stat.card {
+    display: block !important;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 !important;
+    background: var(--tblr-bg-surface, #fff);
+    border: var(--tblr-border-width, 1px) solid var(--tblr-border-color, #e6e8ef);
+    border-radius: var(--tblr-border-radius, 8px);
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat .card-body {
+    padding: 1rem 1.25rem;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat .row {
+    --tblr-gutter-x: 0.75rem;
+    margin-left: 0;
+    margin-right: 0;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat .col,
+body.is-admin-panel:not(.is-workspace) .aui-stat .aui-stat__text {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat .avatar,
+body.is-admin-panel:not(.is-workspace) .aui-stat__icon.avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat__value {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat__label {
+    font-size: 13px;
+    color: var(--tblr-secondary, #6c7a91);
+    overflow-wrap: anywhere;
+}
+
+/* Tabler paints 1rem scrollbar gutters on every element; keep them from inflating layout. */
+body.is-admin-panel:not(.is-workspace) * {
+    scrollbar-width: thin;
+}
+
+body.is-admin-panel:not(.is-workspace) *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qe-option .q-fallback-label:not(.visually-hidden) {
+    display: block;
+    width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qe-option .q-surface {
+    margin-bottom: 0.5rem;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-flash {
+    max-width: 1320px;
+    margin: 0 auto 16px;
+    padding-inline: 24px;
+    box-sizing: border-box;
+}
+
+/* aui page header → Tabler page-header look when legacy wrappers remain */
+body.is-admin-panel:not(.is-workspace) .aui-page-header {
+    margin-bottom: 20px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page-title {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Mobile drawer — keep 44px tap targets when the menu is a full-height drawer. */
+@media (max-width: 1023.98px) {
+    body.is-admin-panel:not(.is-workspace) .panel-shell {
+        display: block;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-side,
+    body.is-admin-panel:not(.is-workspace) .panel-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1040;
+        height: 100%;
+        transform: translateX(-105%);
+        transition: transform 0.2s ease;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .tl-side,
+    body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .panel-sidebar {
+        transform: translateX(0);
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-link,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-link,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat,
+    body.is-admin-panel:not(.is-workspace) .tl-group,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
+        min-height: 44px !important;
+    }
+}
+
+/* CSP-safe replacements for former inline style= attributes (style-src 'self'). */
+body.is-admin-panel:not(.is-workspace) .tl-avatar-primary {
+    background: #3B5BDB;
+    color: #fff;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-user-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-fs-12 {
+    font-size: 12px;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-fs-13 {
+    font-size: 13px;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-pending-link {
+    min-height: 52px;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-integrations-body {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-integrations-row {
+    border-bottom: 1px solid #EEF0F5;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-integrations-row:last-child {
+    border-bottom: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-content-metric {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-roadmap-note {
+    font-size: 12px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-crumb.page-pretitle {
+    margin: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow {
+    flex: 1 1 12rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-filter select.aui-control,
+body.is-admin-panel:not(.is-workspace) .aui-filter .form-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-timeline__at,
+body.is-admin-panel:not(.is-workspace) .aui-timeline__at-wrap {
+    font-size: 12px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qb__name {
+    font-weight: 600;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qb__code {
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qb-tabs-header {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .q-surface.form-control {
+    min-height: 6rem;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qe-option {
+    border: 1px solid #E6E8EF;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qe-option.bg-green-lt,
+body.is-admin-panel:not(.is-workspace) .aui-qe-option.is-correct {
+    border-color: #2FB344;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qletter.admin-question-option__letter {
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+/* Progress fill widths 0–100 (dynamic pct without style=). */
+body.is-admin-panel:not(.is-workspace) .aui-w-0 { width: 0%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-1 { width: 1%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-2 { width: 2%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-3 { width: 3%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-4 { width: 4%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-5 { width: 5%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-6 { width: 6%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-7 { width: 7%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-8 { width: 8%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-9 { width: 9%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-10 { width: 10%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-11 { width: 11%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-12 { width: 12%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-13 { width: 13%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-14 { width: 14%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-15 { width: 15%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-16 { width: 16%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-17 { width: 17%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-18 { width: 18%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-19 { width: 19%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-20 { width: 20%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-21 { width: 21%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-22 { width: 22%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-23 { width: 23%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-24 { width: 24%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-25 { width: 25%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-26 { width: 26%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-27 { width: 27%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-28 { width: 28%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-29 { width: 29%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-30 { width: 30%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-31 { width: 31%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-32 { width: 32%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-33 { width: 33%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-34 { width: 34%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-35 { width: 35%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-36 { width: 36%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-37 { width: 37%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-38 { width: 38%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-39 { width: 39%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-40 { width: 40%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-41 { width: 41%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-42 { width: 42%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-43 { width: 43%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-44 { width: 44%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-45 { width: 45%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-46 { width: 46%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-47 { width: 47%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-48 { width: 48%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-49 { width: 49%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-50 { width: 50%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-51 { width: 51%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-52 { width: 52%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-53 { width: 53%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-54 { width: 54%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-55 { width: 55%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-56 { width: 56%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-57 { width: 57%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-58 { width: 58%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-59 { width: 59%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-60 { width: 60%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-61 { width: 61%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-62 { width: 62%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-63 { width: 63%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-64 { width: 64%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-65 { width: 65%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-66 { width: 66%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-67 { width: 67%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-68 { width: 68%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-69 { width: 69%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-70 { width: 70%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-71 { width: 71%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-72 { width: 72%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-73 { width: 73%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-74 { width: 74%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-75 { width: 75%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-76 { width: 76%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-77 { width: 77%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-78 { width: 78%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-79 { width: 79%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-80 { width: 80%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-81 { width: 81%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-82 { width: 82%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-83 { width: 83%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-84 { width: 84%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-85 { width: 85%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-86 { width: 86%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-87 { width: 87%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-88 { width: 88%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-89 { width: 89%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-90 { width: 90%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-91 { width: 91%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-92 { width: 92%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-93 { width: 93%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-94 { width: 94%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-95 { width: 95%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-96 { width: 96%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-97 { width: 97%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-98 { width: 98%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-99 { width: 99%; }
+body.is-admin-panel:not(.is-workspace) .aui-w-100 { width: 100%; }
+
+/* Pagination / status chip / news form — Browser contract after Tabler _ui swap. */
+body.is-admin-panel:not(.is-workspace) .aui-pagination__links .page-link.aui-btn,
+body.is-admin-panel:not(.is-workspace) .aui-pagination__links .aui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 12px;
+}
+
+body.is-admin-panel:not(.is-workspace) .badge.aui-chip,
+body.is-admin-panel:not(.is-workspace) .aui-chip.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    padding: 0 10px;
+    white-space: nowrap;
+    /* Pixel line-height: unitless `1` makes oneLine() treat line as 1px and fail. */
+    line-height: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-news-form,
+body.is-admin-panel:not(.is-workspace) .aui-news-form .aui-split__main,
+body.is-admin-panel:not(.is-workspace) .aui-news-form .aui-field,
+body.is-admin-panel:not(.is-workspace) .aui-news-form .aui-control,
+body.is-admin-panel:not(.is-workspace) .aui-news-form .form-control,
+body.is-admin-panel:not(.is-workspace) .aui-news-form textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.75rem 1.25rem;
+}
+
+body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv .aui-kv__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv dt.datagrid-title {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--tblr-secondary, #6c7a91);
+}
+
+body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv dd.datagrid-content {
+    margin: 0;
+}
+
+/* Topbar: wrap when breadcrumb + search fight for space; keep tools in viewport. */
+body.is-admin-panel:not(.is-workspace) .panel-topbar {
+    flex-wrap: wrap;
+    min-width: 0;
+    overflow: visible;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar__meta {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-topbar__meta .breadcrumb,
+body.is-admin-panel:not(.is-workspace) .panel-topbar__meta nav {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-blog,
+body.is-admin-panel:not(.is-workspace) .aui-blog-form,
+body.is-admin-panel:not(.is-workspace) .aui-blog-show,
+body.is-admin-panel:not(.is-workspace) .aui-blog-preview {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-split,
+body.is-admin-panel:not(.is-workspace) .aui-blog .table-responsive,
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-table-scroll,
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-filter,
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-filter__field,
+body.is-admin-panel:not(.is-workspace) .aui-blog .card {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Long <select> option labels must not expand the blog filter past the column. */
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-filter__field {
+    overflow: hidden;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-blog .aui-pages__action-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+}
+
+/* Tabler nav-tabs stay nowrap by default; long blog status labels must wrap. */
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs,
+body.is-admin-panel:not(.is-workspace) .nav.nav-tabs.aui-tabs {
+    flex-wrap: wrap !important;
+    row-gap: 4px;
+    max-width: 100%;
+    overflow-x: visible;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-item {
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-link {
+    white-space: normal;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page-header__row.row,
+body.is-admin-panel:not(.is-workspace) .aui-page-header > .row {
+    flex-wrap: wrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page-header__actions {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    max-width: 100%;
+    justify-content: flex-start;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow {
+    flex: 1 1 12rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-topbar-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-topbar-avatar {
+    flex: 0 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-topbar-avatar .avatar {
+    flex: 0 0 auto;
+}
+
+/* Question image slots: compact pick control; hide 250×250 empty frame. */
+body.is-admin-panel:not(.is-workspace) .aui-qimg {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+/* Compact square preview (not the old 250×250 empty box); Browser asserts width≈height. */
+body.is-admin-panel:not(.is-workspace) .aui-qimg__frame {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__frame p {
+    display: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__pick {
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-choice--state .form-check-input {
+    margin-right: 6px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-choice--state .aui-choice__state {
+    display: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-choice--state:has(.aui-choice__input:checked) .aui-choice__state {
+    display: inline;
+    margin-left: 6px;
+    font-size: 11px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__caption {
+    display: block;
+    margin: 0;
+    font-size: 12px;
+    color: var(--tblr-secondary, #6c7a91);
+    width: 100%;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qe-option .aui-qimg {
+    flex: 0 0 auto;
+    margin-left: auto;
+}

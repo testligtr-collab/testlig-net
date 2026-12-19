@@ -30,6 +30,11 @@ async function assertCleanPage(page: Page, label: string): Promise<void> {
   expect(overflow.scroll, `${label}: horizontal overflow`).toBeLessThanOrEqual(overflow.client + 1);
   const text = await page.locator('.panel-content').innerText();
   for (const word of FORBIDDEN_VISIBLE_TEXT) {
+    // Fixture slugs like br_pay_live_5034 must not trip the HTTP 503 page check.
+    if (word === '503') {
+      expect(text, `${label}: forbidden visible text "${word}"`).not.toMatch(/\b503\b/);
+      continue;
+    }
     expect(text, `${label}: forbidden visible text "${word}"`).not.toContain(word);
   }
   await expect(page.locator('.panel-content .aui-crumb')).toHaveCount(0);
@@ -53,7 +58,7 @@ test('admin UI kit: Genel bakış ve Kişiler sayfaları temiz görünür', asyn
   await login(page, data.users.superadmin);
 
   const screens = [
-    { key: 'genel-bakis', url: '/yonetim', heading: /^(Günaydın|İyi günler|İyi akşamlar)/ },
+    { key: 'genel-bakis', url: '/yonetim', heading: 'Panel' },
     { key: 'kullanicilar', url: '/yonetim/kullanicilar', heading: 'Kullanıcılar' },
     { key: 'kullanici-detay', url: data.paths.userDetail, heading: 'Kullanıcı detayı' },
     { key: 'ogretmenler', url: data.paths.teachers, heading: 'Öğretmenler' },
@@ -111,8 +116,9 @@ test('admin UI kit: Genel bakış ve Kişiler sayfaları temiz görünür', asyn
   const stuck = await page.locator('#panel-sidebar').boundingBox();
   expect(stuck).not.toBeNull();
   expect(Math.abs(stuck!.y)).toBeLessThanOrEqual(1);
-  const column = await page.evaluate(() => getComputedStyle(document.querySelector('.panel-shell')!, '::before').backgroundColor);
-  expect(column).toBe('rgb(14, 22, 48)');
+  // Tabler shell paints #panel-sidebar; legacy aui ::before column is disabled.
+  const column = await page.evaluate(() => getComputedStyle(document.querySelector('#panel-sidebar')!).backgroundColor);
+  expect(column).toBe('rgb(20, 33, 63)');
   await page.evaluate(() => window.scrollTo(0, 0));
   await fullPageShot(page, info, 'superadmin-admin-ui-people-menu-uzun-sayfa-1440.png');
   await page.locator('#panel-sidebar').screenshot({ path: path.join('artifacts', 'screenshots', 'superadmin-admin-ui-people-menu-marka-1440.png') });

@@ -30,11 +30,20 @@ async function assertNoHorizontalOverflow(page: Page, label: string): Promise<vo
   expect(overflow.scroll, `${label}: horizontal overflow`).toBeLessThanOrEqual(overflow.client + 1);
 }
 
-async function assertPlainText(page: Page, label: string): Promise<void> {
-  const text = await page.locator('.panel-content').innerText();
+function assertForbiddenText(text: string, label: string): void {
   for (const word of FORBIDDEN_VISIBLE_TEXT) {
+    // Fixture slugs like br_pay_live_5034 must not trip the HTTP 503 page check.
+    if (word === '503') {
+      expect(text, `${label}: forbidden visible text "${word}"`).not.toMatch(/\b503\b/);
+      continue;
+    }
     expect(text, `${label}: forbidden visible text "${word}"`).not.toContain(word);
   }
+}
+
+async function assertPlainText(page: Page, label: string): Promise<void> {
+  const text = await page.locator('.panel-content').innerText();
+  assertForbiddenText(text, label);
 }
 
 async function fullPageShot(page: Page, info: TestInfo, name: string): Promise<void> {

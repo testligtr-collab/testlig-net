@@ -11,31 +11,7 @@
     {% set review = workspace ? workspace.reviewContents : 0 %}
     {% set draft = workspace ? workspace.draftContents : 0 %}
     {% set content_total = published + review + draft %}
-    {% set section_blurbs = {
-        people: 'Kullanıcılar, başvurular ve roller.',
-        campus: 'Kurumlar, kampüsler, yıllar ve sınıflar.',
-        learning: 'Müfredat, içerik, soru ve testler.',
-        media: 'Doküman, video ve depolama.',
-        qna: 'Gelen sorular, moderasyon ve vitrin.',
-        support: 'Destek talepleri ve iletişim ayarları.',
-        site: 'Haber, sayfa ve site ayarları.',
-        sales: 'Paketler, teklifler ve lisanslar.',
-        finance: 'Ödemeler, ödeme bildirimleri ve uzlaştırma.',
-        system: 'Sistem durumu, raporlar ve denetim.'
-    } %}
-    {% set section_icons = {
-        people: 'users',
-        campus: 'institutions',
-        learning: 'catalog',
-        media: 'media_page',
-        qna: 'questions',
-        support: 'account',
-        site: 'default',
-        sales: 'payments',
-        finance: 'payments',
-        system: 'system'
-    } %}
-    {% set metric_tones = { users: 'info', institutions: 'success', questions: 'warning', tests: 'neutral' } %}
+    {% set metric_tones = { users: 'info', institutions: 'success', questions: 'warning', tests: 'neutral', lessons: 'info', review: 'warning' } %}
     {% set header_actions = [] %}
     {% if overview.can_create_news %}
         {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Haber oluştur', href: path('app_admin_news_new') }]) %}
@@ -44,9 +20,10 @@
         {% set header_actions = header_actions|merge([{ kind: 'create', label: '+ Yeni içerik', href: path('app_admin_learning_content_new') }]) %}
     {% endif %}
 
-    <div class="aui-page" data-testid="admin-overview-page">
+    <div class="container-xl aui-page" data-testid="admin-overview-page">
         {% include 'admin/_ui/page_header.html.twig' with {
-            title: panel_day_greeting ~ (display_name|default('') ? ', ' ~ display_name : ''),
+            pretitle: 'Genel bakış',
+            title: 'Panel',
             description: 'Bugün bekleyen işler ve platformun genel durumu.',
             actions: header_actions
         } only %}
@@ -61,115 +38,116 @@
                     attrs: { 'data-overview-metric': card.key }
                 }]) %}
             {% endfor %}
-            {% include 'admin/_ui/stat_row.html.twig' with { aria_label: 'Yetkili kayıt sayıları', items: metric_items } only %}
+            {% include 'admin/_ui/stat_row.html.twig' with { aria_label: 'Yetkili kayıt sayıları', items: metric_items, row_class: ' mb-3' } only %}
         {% endif %}
 
-        <div class="aui-grid-2">
-            <section class="aui-card" aria-labelledby="pending-work-heading" data-testid="admin-pending-work">
-                <div class="aui-card__head"><h2 class="aui-card__title" id="pending-work-heading">Bekleyen işler</h2></div>
-                {% set pending = overview.pending_todos|default([]) %}
-                {% if pending is empty %}
-                    <p class="aui-card-note" role="status">Şu an inceleme bekleyen kayıt yok.</p>
-                {% else %}
-                    <ul class="aui-todo-list">
-                        {% for todo in pending %}
-                            <li class="aui-todo">
-                                <span class="aui-todo__text">
-                                    <strong>{{ todo.title }}</strong>
-                                    <span>{{ todo.subtitle }}</span>
-                                </span>
-                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ todo.href }}">İncele<span class="sr-only"> — {{ todo.title }}</span></a>
-                            </li>
+        <div class="row row-deck row-cards mb-3">
+            <div class="col-lg-8">
+                <section class="card" aria-labelledby="pending-work-heading" data-testid="admin-pending-work">
+                    <div class="card-header">
+                        <h3 class="card-title" id="pending-work-heading">Bekleyen işler</h3>
+                    </div>
+                    {% set pending = overview.pending_todos|default([]) %}
+                    {% if pending is empty %}
+                        <div class="card-body">
+                            <p class="text-secondary m-0" role="status">Şu an inceleme bekleyen kayıt yok.</p>
+                        </div>
+                    {% else %}
+                        <div class="list-group list-group-flush">
+                            {% for todo in pending %}
+                                <a href="{{ todo.href }}" class="list-group-item list-group-item-action d-flex align-items-center tl-pending-link">
+                                    <span class="flex-fill">
+                                        <strong>{{ todo.title }}</strong>
+                                        <span class="d-block text-secondary tl-fs-13">{{ todo.subtitle }}</span>
+                                    </span>
+                                    <span class="badge bg-{{ todo.soft == 'amber' ? 'orange' : (todo.soft == 'violet' ? 'purple' : (todo.soft == 'teal' ? 'azure' : 'yellow')) }}-lt" aria-label="{{ todo.count }} bekleyen">{{ todo.count }}</span>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </section>
+            </div>
+            <div class="col-lg-4">
+                <section class="card" aria-labelledby="integrations-heading" data-testid="admin-integrations">
+                    <div class="card-header">
+                        <h3 class="card-title" id="integrations-heading">Sistem durumu</h3>
+                    </div>
+                    <div class="card-body tl-integrations-body">
+                        {% for row in overview.integrations|default([]) %}
+                            <div class="d-flex align-items-center py-2 tl-integrations-row">
+                                <span class="flex-fill">{{ row.label }}</span>
+                                {% include 'admin/_ui/status_chip.html.twig' with {
+                                    label: row.state,
+                                    variant: row.tone == 'ok' ? 'success' : (row.tone == 'partial' ? 'warning' : 'neutral')
+                                } only %}
+                            </div>
+                        {% else %}
+                            <p class="text-secondary m-0 tl-fs-13">Gösterilecek sistem sinyali yok.</p>
                         {% endfor %}
-                    </ul>
-                {% endif %}
-            </section>
-            <section class="aui-card" aria-labelledby="integrations-heading" data-testid="admin-integrations">
-                <div class="aui-card__head"><h2 class="aui-card__title" id="integrations-heading">Entegrasyonlar ve API</h2></div>
-                <p class="aui-card-note">Üç ayrı iş hattı; her biri kendi yol haritası kaydıyla ilerler.</p>
-                <ul class="aui-todo-list">
-                    {% for row in overview.integrations|default([]) %}
-                        <li class="aui-todo">
-                            <span class="aui-todo__text"><strong>{{ row.label }}</strong></span>
-                            {% include 'admin/_ui/status_chip.html.twig' with { label: row.state, variant: row.tone == 'partial' ? 'warning' : 'neutral' } only %}
-                        </li>
-                    {% endfor %}
-                </ul>
-            </section>
+                    </div>
+                </section>
+            </div>
         </div>
 
-        {% set sections = nav_sections|default([])|filter(section => section.id != 'overview') %}
-        {% set featured_ids = ['learning', 'people', 'campus', 'site', 'media', 'qna'] %}
-        {% if sections is not empty %}
-            <section class="aui-section-hub" id="admin-nav-shortcuts" aria-labelledby="nav-shortcuts-heading">
-                <div class="aui-section-hub__head">
-                    <h2 class="aui-card__title" id="nav-shortcuts-heading">Bölümler</h2>
-                    <span class="aui-chip aui-chip--neutral aui-chip--count">{{ sections|length }} bölüm</span>
-                </div>
-                <div class="aui-section-grid aui-section-grid--featured">
-                    {% for id in featured_ids %}
-                        {% for section in sections|filter(section => section.id == id) %}
-                            {% include 'admin/_overview_section.html.twig' with { section: section, section_icons: section_icons, section_blurbs: section_blurbs } only %}
-                        {% endfor %}
-                    {% endfor %}
-                </div>
-                <details class="aui-all-sections">
-                    <summary>Tüm bölümleri göster <span aria-hidden="true">→</span></summary>
-                    <div class="aui-section-grid">
-                        {% for section in sections|filter(section => section.id not in featured_ids) %}
-                            {% include 'admin/_overview_section.html.twig' with { section: section, section_icons: section_icons, section_blurbs: section_blurbs } only %}
-                        {% endfor %}
+        <div class="row row-deck row-cards mb-3">
+            <div class="col-lg-8">
+                <section class="card" aria-labelledby="content-status-heading">
+                    <div class="card-header">
+                        <h3 class="card-title" id="content-status-heading">İçerik özeti</h3>
                     </div>
-                </details>
-            </section>
-        {% endif %}
-
-        <p class="aui-roadmap-note">
-            Planlı bölümler <a href="{{ path('app_admin_roadmap') }}">Yol haritası</a> sayfasında.
-        </p>
-
-        <div class="aui-grid-2">
-            <section class="aui-card" aria-labelledby="content-status-heading">
-                <div class="aui-card__head"><h2 class="aui-card__title" id="content-status-heading">İçerik özeti</h2></div>
-                <div class="aui-bars" role="img" aria-label="İçerik durumu: yayımlanmış {{ published }}, incelemede {{ review }}, taslak {{ draft }}">
-                    {% for row in [{ label: 'Yayında', value: published, tone: 'published' }, { label: 'İncelemede', value: review, tone: 'review' }, { label: 'Taslak', value: draft, tone: 'draft' }] %}
-                        <div class="aui-bar">
-                            <span>{{ row.label }}</span>
-                            <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                                <rect width="100" height="8" rx="4" class="aui-bar__track"></rect>
-                                <rect width="{{ content_total > 0 ? ((row.value * 100) / content_total)|round(0, 'floor') : 0 }}" height="8" rx="4" class="aui-bar__fill aui-bar__fill--{{ row.tone }}"></rect>
-                            </svg>
-                            <strong>{{ row.value }}</strong>
+                    <div class="card-body">
+                        <div class="row g-3" role="img" aria-label="İçerik durumu: yayımlanmış {{ published }}, incelemede {{ review }}, taslak {{ draft }}">
+                            {% for row in [{ label: 'Yayında', value: published, bar: 'bg-primary', pct: content_total > 0 ? ((published * 100) / content_total)|round(0, 'floor') : 0 }, { label: 'İncelemede', value: review, bar: 'bg-yellow', pct: content_total > 0 ? ((review * 100) / content_total)|round(0, 'floor') : 0 }, { label: 'Taslak', value: draft, bar: 'bg-secondary', pct: content_total > 0 ? ((draft * 100) / content_total)|round(0, 'floor') : 0 }] %}
+                                <div class="col-md-4">
+                                    <div class="text-secondary">{{ row.label }}</div>
+                                    <div class="tl-content-metric">{{ row.value }}</div>
+                                    <div class="progress progress-sm mt-2">
+                                        {% set pct = row.pct < 0 ? 0 : (row.pct > 100 ? 100 : row.pct) %}
+                                        <div class="progress-bar {{ row.bar }} aui-w-{{ pct }}" role="progressbar" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            {% endfor %}
                         </div>
-                    {% endfor %}
-                </div>
-                {% if shell_metrics is defined %}
-                    <div class="aui-mini-stats">
-                        {% for card in shell_metrics|filter(card => card.key in ['lessons', 'review']) %}
-                            <a class="aui-mini-stat" href="{{ card.href }}"><span>{{ card.label }}</span><strong data-overview-metric="{{ card.key }}">{{ card.value }}</strong></a>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-            </section>
-            {% if workspace and (workspace.canCreateContent or workspace.canCreateQuestion or workspace.canCreateTest) or overview.can_create_institution %}
-                <section class="aui-card" aria-labelledby="quick-actions-heading">
-                    <div class="aui-card__head"><h2 class="aui-card__title" id="quick-actions-heading">Hızlı işlemler</h2></div>
-                    <div class="aui-quick-links">
-                        {% if workspace and workspace.canCreateContent %}
-                            <a class="aui-quick-link" href="{{ path('app_admin_learning_content_new') }}"><span>İçerik ekle</span><span aria-hidden="true">›</span></a>
-                        {% endif %}
-                        {% if workspace and workspace.canCreateQuestion %}
-                            <a class="aui-quick-link" href="{{ path('app_admin_question_new') }}"><span>Yeni soru</span><span aria-hidden="true">›</span></a>
-                        {% endif %}
-                        {% if workspace and workspace.canCreateTest %}
-                            <a class="aui-quick-link" href="{{ path('app_admin_test_new') }}"><span>Yeni test</span><span aria-hidden="true">›</span></a>
-                        {% endif %}
-                        {% if overview.can_create_institution %}
-                            <a class="aui-quick-link" href="{{ path('app_admin_institution_new') }}"><span>Yeni kurum</span><span aria-hidden="true">›</span></a>
+                        {% if shell_metrics is defined %}
+                            <div class="d-flex flex-wrap gap-3 mt-3">
+                                {% for card in shell_metrics|filter(card => card.key in ['lessons', 'review']) %}
+                                    <a class="text-reset" href="{{ card.href }}">
+                                        <span class="text-secondary">{{ card.label }}</span>
+                                        <strong class="ms-1" data-overview-metric="{{ card.key }}">{{ card.value }}</strong>
+                                    </a>
+                                {% endfor %}
+                            </div>
                         {% endif %}
                     </div>
                 </section>
+            </div>
+            {% if workspace and (workspace.canCreateContent or workspace.canCreateQuestion or workspace.canCreateTest) or overview.can_create_institution %}
+                <div class="col-lg-4">
+                    <section class="card" aria-labelledby="quick-actions-heading">
+                        <div class="card-header">
+                            <h3 class="card-title" id="quick-actions-heading">Hızlı işlemler</h3>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            {% if workspace and workspace.canCreateContent %}
+                                <a class="list-group-item list-group-item-action" href="{{ path('app_admin_learning_content_new') }}">İçerik ekle</a>
+                            {% endif %}
+                            {% if workspace and workspace.canCreateQuestion %}
+                                <a class="list-group-item list-group-item-action" href="{{ path('app_admin_question_new') }}">Yeni soru</a>
+                            {% endif %}
+                            {% if workspace and workspace.canCreateTest %}
+                                <a class="list-group-item list-group-item-action" href="{{ path('app_admin_test_new') }}">Yeni test</a>
+                            {% endif %}
+                            {% if overview.can_create_institution %}
+                                <a class="list-group-item list-group-item-action" href="{{ path('app_admin_institution_new') }}">Yeni kurum</a>
+                            {% endif %}
+                        </div>
+                    </section>
+                </div>
             {% endif %}
         </div>
+
+        <p class="text-secondary tl-roadmap-note">
+            Planlı bölümler <a href="{{ path('app_admin_roadmap') }}">Yol haritası</a> sayfasında.
+        </p>
     </div>
 {% endblock %}
