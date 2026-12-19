@@ -379,11 +379,13 @@ test('M29-cms Menü ve Footer: SuperAdmin reorder/hide, anon desktop & mobile dr
     await anonPage.goto('/');
     expect(await anonPage.locator('main section[id]').evaluateAll((nodes) => nodes.map((n) => n.id))).toEqual([
       'siniflar',
+      'adimlar',
       'seviyeler',
       'vitrin',
       'icerikler',
       'ogretmenler',
       'kurumlar',
+      'neden',
       'her-ekran',
       'haberler',
     ]);
