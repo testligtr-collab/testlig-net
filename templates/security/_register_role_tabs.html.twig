@@ -1,0 +1,28 @@
+{% set tabs = [
+    { flow: 'ogrenci', label: 'Öğrenci', role: 'student' },
+    { flow: 'veli', label: 'Veli', role: 'parent' },
+    { flow: 'ogretmen', label: 'Öğretmen', role: 'teacher' },
+    { flow: 'kurum', label: 'Kurum', role: 'institution' }
+] %}
+<nav class="reg-role-tabs" aria-label="Kayıt rolleri">
+    {% for tab in tabs %}
+        <a
+            class="reg-role-tabs__item reg-role-tabs__item--{{ tab.role }}{% if current == tab.flow %} is-selected{% endif %}"
+            href="{{ path('app_register_flow', {flow: tab.flow}) }}"
+            {% if current == tab.flow %}aria-current="page"{% endif %}
+        >
+            <span class="reg-role-tabs__icon" aria-hidden="true">
+                {% if tab.role == 'student' %}
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V7l8-3 8 3v12"/><path d="M8 10h8M8 14h5"/></svg>
+                {% elseif tab.role == 'parent' %}
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M14 19c.4-1.8 1.6-2.8 3.2-2.8 1.5 0 2.6.8 3.1 2.3"/></svg>
+                {% elseif tab.role == 'teacher' %}
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3"/><path d="M5 19c1-3.2 3.2-5 7-5s6 1.8 7 5"/><path d="M16 4.5 19 3v4"/></svg>
+                {% else %}
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg>
+                {% endif %}
+            </span>
+            {{ tab.label }}
+        </a>
+    {% endfor %}
+</nav>

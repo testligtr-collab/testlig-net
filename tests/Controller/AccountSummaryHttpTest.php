@@ -85,6 +85,12 @@ final class AccountSummaryHttpTest extends WebTestCase
             self::assertSelectorTextContains('.account-summary__field:nth-child(2) .account-summary__value', $last);
             self::assertSelectorTextContains('.account-summary__value--wrap', $email);
             self::assertSelectorExists('a.account-summary__action[href="/hesabim/sifre-degistir"]');
+            if (UserRole::SuperAdmin === $role || UserRole::Admin === $role) {
+                self::assertSelectorTextContains('a.account-summary__action[href="/yonetim"]', 'Yönetim paneli');
+            } else {
+                self::assertSelectorNotExists('a.account-summary__action[href="/yonetim"]');
+                self::assertStringNotContainsString('Yönetim paneli', (string) $client->getResponse()->getContent());
+            }
             $html = (string) $client->getResponse()->getContent();
             self::assertStringNotContainsString(self::FOREIGN_EMAIL, $html);
             self::assertStringNotContainsString('Yabanci', $html);

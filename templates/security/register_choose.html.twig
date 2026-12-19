@@ -26,12 +26,6 @@
         {% endfor %}
     </div>
 
-    <ul class="reg-trust">
-        <li>Güvenli bağlantı</li>
-        <li>Verilerin korunur</li>
-        <li>Kolay giriş</li>
-    </ul>
-
-    <p class="muted">Zaten hesabınız var mı? <a href="{{ path('app_login') }}">Giriş yapın</a></p>
+    {% include 'security/_register_account_card.html.twig' %}
 </section>
 {% endblock %}

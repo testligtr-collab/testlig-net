@@ -72,13 +72,37 @@ test('homepage images load with a positive natural width', async ({ page }) => {
   expect(registerBroken).toEqual([]);
 });
 
-test('homepage and registration stay within 390 px without horizontal overflow', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ['/', '/kayit', '/kayit/ogrenci', '/giris']) {
-    const response = await page.goto(path);
-    expect(response?.status(), path).toBe(200);
-    await assertLayout(page);
-    expect(await overflow(page), path).toBeLessThanOrEqual(1);
+test('homepage and registration stay within 390, 768, 1024 and 1440 without horizontal overflow', async ({ page }) => {
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1024, height: 900 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport);
+    for (const path of ['/', '/kayit', '/kayit/ogrenci', '/kayit/ogretmen', '/giris']) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(200);
+      await assertLayout(page);
+      expect(await overflow(page), `${path} @ ${viewport.width}`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test('role card buttons share one baseline at 1440, 1024 and 768', async ({ page }) => {
+  for (const width of [1440, 1024, 768]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/kayit', '/']) {
+      await page.goto(path);
+      const buttons = path === '/kayit' ? page.locator('.reg-role__cta') : page.locator('#ogretmenler .hp-role__cta');
+      await expect(buttons).toHaveCount(4);
+      const bottoms = await buttons.evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().bottom)));
+      const columns = width >= 1024 ? 4 : 2;
+      for (let index = 0; index < bottoms.length; index += columns) {
+        const row = bottoms.slice(index, index + columns);
+        expect(Math.max(...row) - Math.min(...row), `${path} @ ${width} row ${index / columns}`).toBeLessThanOrEqual(2);
+      }
+    }
   }
 });
 

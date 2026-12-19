@@ -36,6 +36,23 @@ final class RegistrationControllerTest extends WebTestCase
         self::assertGreaterThanOrEqual(1, $crawler->filter('a[href="/kayit/veli"]')->count());
         self::assertGreaterThanOrEqual(1, $crawler->filter('a[href="/kayit/ogretmen"]')->count());
         self::assertGreaterThanOrEqual(1, $crawler->filter('a[href="/kayit/kurum"]')->count());
+        self::assertSelectorTextContains('.reg-account-card', 'Zaten hesabın var mı?');
+        self::assertSelectorExists('.reg-trust__icon');
+        self::assertSelectorTextContains('.reg-account-card a[href="/giris"]', 'Giriş yap');
+        self::assertStringNotContainsString('hesabınız', (string) $client->getResponse()->getContent());
+
+        $student = $client->request('GET', '/kayit/ogrenci');
+        self::assertResponseIsSuccessful();
+        self::assertCount(4, $student->filter('.reg-role-tabs a'));
+        self::assertSelectorExists('.reg-role-tabs a[aria-current="page"][href="/kayit/ogrenci"]');
+        self::assertSelectorNotExists('a[href="/basvuru/ogretmen"], a[href="/basvuru/kurum"]');
+        self::assertStringNotContainsString('Kayıt seçenekleri', (string) $client->getResponse()->getContent());
+
+        $teacher = $client->request('GET', '/kayit/ogretmen');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('.reg-account-card a[href="/basvuru/ogretmen"]');
+        self::assertSelectorTextContains('.reg-account-card', 'Hesabımla başvur');
+        self::assertGreaterThanOrEqual(1, $teacher->filter('button')->count());
     }
 
     public function testIpRateLimitBlocksFurtherRegistrationWithoutCreatingAccount(): void

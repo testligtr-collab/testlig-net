@@ -74,7 +74,7 @@ final class AdminMenuFooterFlowTest extends WebTestCase
         }
 
         // One footer on every visitor shell. Brand column has no links; existing links stay.
-        $unifiedFooter = ['testlig.', 'Ana Sayfa', 'Sınıflar', 'İçerik dünyası', 'Haberler', 'Blog', 'Gizlilik', 'Kullanım Koşulları', 'Çerez Politikası', 'Çocuk ve Veli Bilgilendirmesi', 'Öğretmenler', 'Kurumlar', 'Her ekranda', 'Ücretsiz Başla', 'Giriş Yap', 'İletişim'];
+        $unifiedFooter = ['testlig.', 'Ana Sayfa', 'Sınıflar', 'İçerik dünyası', 'Haberler', 'Blog', 'Öğretmenler', 'Kurumlar', 'Her ekranda', 'Gizlilik', 'Kullanım Koşulları', 'Çerez Politikası', 'Çocuk ve Veli Bilgilendirmesi', 'Öğrenci', 'Öğretmen', 'Veli', 'Kurum', 'Giriş yap', 'Ücretsiz başla', 'İletişim'];
         $homeCrawler = $anon->request('GET', '/');
         self::assertSame($unifiedFooter, $this->texts($homeCrawler, 'footer a'));
         $catalogCrawler = $anon->request('GET', '/dersler');

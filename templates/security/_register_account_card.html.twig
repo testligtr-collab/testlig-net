@@ -1,0 +1,40 @@
+{% set application = application|default(false) %}
+{% set application_href = application_href|default(null) %}
+<div class="reg-account-card{% if application %} reg-account-card--split{% endif %}">
+    <div class="reg-account-card__trust">
+        <ul class="reg-trust">
+            <li>
+                <span class="reg-trust__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                </span>
+                Güvenli bağlantı
+            </li>
+            <li>
+                <span class="reg-trust__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v6c0 4.2 2.8 7.4 7 8.5 4.2-1.1 7-4.3 7-8.5V6l-7-3z"/></svg>
+                </span>
+                Verilerin korunur
+            </li>
+            <li>
+                <span class="reg-trust__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 17H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4"/><path d="M14 12h7"/><path d="m18 9 3 3-3 3"/></svg>
+                </span>
+                Kolay giriş
+            </li>
+        </ul>
+    </div>
+    <div class="reg-account-card__actions">
+        <div class="reg-account-card__option">
+            <p class="reg-account-card__title">Zaten hesabın var mı?</p>
+            <p class="reg-account-card__lead">Kaldığın yerden devam et.</p>
+            <a class="btn reg-account-card__login" href="{{ path('app_login') }}">Giriş yap →</a>
+        </div>
+        {% if application and application_href %}
+            <div class="reg-account-card__option">
+                <p class="reg-account-card__title">Hesabın varsa başvuruyu hesabından yap</p>
+                <p class="reg-account-card__lead">Giriş yaptıktan sonra başvuruya dönersin.</p>
+                <a class="btn reg-account-card__login" href="{{ application_href }}">Hesabımla başvur →</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
