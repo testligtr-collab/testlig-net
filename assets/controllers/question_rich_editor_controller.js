@@ -87,6 +87,16 @@ export default class extends Controller {
         if (!button || !field.contains(button)) {
             return;
         }
+        if (button.hasAttribute('data-editor-symbols-toggle')) {
+            const science = field.querySelector('[data-editor-science]');
+            if (science) {
+                const open = science.hasAttribute('hidden');
+                science.toggleAttribute('hidden', !open);
+                button.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            event.preventDefault();
+            return;
+        }
         const surface = field.querySelector('[data-editor-surface]');
         if (!surface || button.hasAttribute('data-editor-tab')) {
             return;

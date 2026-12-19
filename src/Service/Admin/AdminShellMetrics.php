@@ -10,6 +10,8 @@ use App\Entity\CatalogSubject;
 use App\Entity\Institution;
 use App\Entity\InstitutionApplication;
 use App\Entity\LearningContent;
+use App\Entity\NewsArticle;
+use App\Entity\PaymentWebhookInboxEvent;
 use App\Entity\QnaQuestion;
 use App\Entity\Question;
 use App\Entity\TeacherApplication;
@@ -17,11 +19,16 @@ use App\Entity\User;
 use App\Enum\CatalogPublicationStatus;
 use App\Enum\InstitutionStatus;
 use App\Enum\LearningContentStatus;
+use App\Enum\NewsArticleStatus;
 use App\Enum\OnboardingApplicationStatus;
+use App\Enum\PaymentWebhookInboxStatus;
 use App\Enum\QnaQuestionStatus;
 use App\Enum\UserStatus;
+use App\FeatureFlag\FeatureFlag;
+use App\PlatformSettings\PlatformSettingsProvider;
 use App\Presentation\AdminIconCatalog;
 use App\Security\AdminAuthorization;
+use App\Turnstile\TurnstilePolicy;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
@@ -37,6 +44,8 @@ final class AdminShellMetrics
         private readonly EntityManagerInterface $entityManager,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly AdminIconCatalog $icons,
+        private readonly PlatformSettingsProvider $platformSettings,
+        private readonly TurnstilePolicy $turnstile,
     ) {
     }
 
@@ -86,10 +95,11 @@ final class AdminShellMetrics
      *     can_create_news: bool,
      *     published_contents: int,
      *     tasks: list<array{label: string, hint: string, href: string, icon: string}>,
-     *     pending_todos: list<array{title: string, subtitle: string, href: string, soft: string}>,
+     *     pending_todos: list<array{title: string, subtitle: string, href: string, soft: string, count: int}>,
      *     integrations: list<array{label: string, state: string, tone: string}>
      * }
-     * soft is a CSS suffix (violet|teal|green|amber), not a raw color
+     * soft is a CSS suffix (violet|teal|green|amber), not a raw color.
+     * integrations keeps the Twig key for Playwright hooks; rows are "Sistem durumu".
      */
     public function overview(User $actor, ?ContentWorkspaceSummaryView $workspace, array $cards, int $publishedContents): array
     {
@@ -139,7 +149,7 @@ final class AdminShellMetrics
     /**
      * @param array<string, int> $metricValues
      *
-     * @return list<array{title: string, subtitle: string, href: string, soft: string}>
+     * @return list<array{title: string, subtitle: string, href: string, soft: string, count: int}>
      */
     private function pendingTodos(User $actor, array $metricValues): array
     {
@@ -153,6 +163,7 @@ final class AdminShellMetrics
                     'subtitle' => $teacherPending.' başvuru inceleme bekliyor',
                     'href' => $this->urlGenerator->generate('app_admin_teacher_applications'),
                     'soft' => 'violet',
+                    'count' => $teacherPending,
                 ];
             }
             $institutionPending = $this->countEntityStatus(InstitutionApplication::class, OnboardingApplicationStatus::Pending);
@@ -162,6 +173,7 @@ final class AdminShellMetrics
                     'subtitle' => $institutionPending.' başvuru inceleme bekliyor',
                     'href' => $this->urlGenerator->generate('app_admin_institution_applications'),
                     'soft' => 'teal',
+                    'count' => $institutionPending,
                 ];
             }
         }
@@ -173,6 +185,7 @@ final class AdminShellMetrics
                 'subtitle' => $review.' içerik onay bekliyor',
                 'href' => $this->urlGenerator->generate('app_admin_learning_contents'),
                 'soft' => 'green',
+                'count' => $review,
             ];
         }
 
@@ -184,6 +197,7 @@ final class AdminShellMetrics
                     'subtitle' => $qnaPending.' soru yanıt bekliyor',
                     'href' => $this->urlGenerator->generate('app_admin_qna'),
                     'soft' => 'amber',
+                    'count' => $qnaPending,
                 ];
             }
         }
@@ -192,17 +206,116 @@ final class AdminShellMetrics
     }
 
     /**
-     * Roadmap-honest integration strip (no invented “live” statuses).
+     * Real platform signals only (Depolama / webhook / Turnstile / son yayın). Unknown rows omitted.
      *
      * @return list<array{label: string, state: string, tone: string}>
      */
     private function integrationRows(): array
     {
-        return [
-            ['label' => 'Admin içi JSON uçları', 'state' => 'Kısmen var', 'tone' => 'partial'],
-            ['label' => 'Dış entegrasyonlar (SMS, AI, SSO)', 'state' => 'Planlı', 'tone' => 'planned'],
-            ['label' => 'Mobil uygulama API’si', 'state' => 'Planlı', 'tone' => 'planned'],
+        $snapshot = $this->platformSettings->get();
+        $rows = [];
+
+        $provider = $snapshot->uploadStorageProvider;
+        if (null !== $provider && '' !== $provider) {
+            $label = match ($provider) {
+                'local' => 'Yerel disk',
+                'bunny' => 'Bunny',
+                'r2' => 'Cloudflare R2',
+                default => $provider,
+            };
+            $rows[] = ['label' => 'Depolama', 'state' => $label, 'tone' => 'partial'];
+        }
+
+        $due = $this->countWebhookDue();
+        $rows[] = [
+            'label' => 'Ödeme webhook',
+            'state' => 0 === $due ? 'Bekleyen yok' : $due.' bekliyor',
+            'tone' => $due > 0 ? 'partial' : 'ok',
         ];
+
+        $botOn = $snapshot->isFeatureEnabled(FeatureFlag::BotProtection);
+        if ($botOn) {
+            $rows[] = [
+                'label' => 'Robot doğrulaması',
+                'state' => $this->turnstile->keysReady() ? 'Açık' : 'Açık — anahtar eksik',
+                'tone' => $this->turnstile->keysReady() ? 'ok' : 'partial',
+            ];
+        } else {
+            $rows[] = ['label' => 'Robot doğrulaması', 'state' => 'Kapalı', 'tone' => 'planned'];
+        }
+
+        $lastPublish = $this->lastPublishedAt();
+        if (null !== $lastPublish) {
+            $rows[] = [
+                'label' => 'Son yayın',
+                'state' => $lastPublish->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('d.m.Y H:i'),
+                'tone' => 'ok',
+            ];
+        }
+
+        return $rows;
+    }
+
+    private function countWebhookDue(): int
+    {
+        $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+
+        return (int) $this->entityManager->createQueryBuilder()
+            ->select('COUNT(e.id)')
+            ->from(PaymentWebhookInboxEvent::class, 'e')
+            ->andWhere('e.processingStatus = :received OR (e.processingStatus = :retryPending AND e.nextRetryAt <= :now)')
+            ->setParameter('received', PaymentWebhookInboxStatus::Received)
+            ->setParameter('retryPending', PaymentWebhookInboxStatus::RetryPending)
+            ->setParameter('now', $now)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    private function lastPublishedAt(): ?\DateTimeImmutable
+    {
+        $contentAt = $this->entityManager->createQueryBuilder()
+            ->select('MAX(c.publishedAt)')
+            ->from(LearningContent::class, 'c')
+            ->andWhere('c.status = :status')
+            ->setParameter('status', LearningContentStatus::Published)
+            ->getQuery()
+            ->getSingleScalarResult();
+        $newsAt = $this->entityManager->createQueryBuilder()
+            ->select('MAX(n.publishedAt)')
+            ->from(NewsArticle::class, 'n')
+            ->andWhere('n.status = :status')
+            ->setParameter('status', NewsArticleStatus::Published)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        $candidates = [];
+        foreach ([$contentAt, $newsAt] as $raw) {
+            $parsed = $this->parsePublishedAt($raw);
+            if ($parsed instanceof \DateTimeImmutable) {
+                $candidates[] = $parsed;
+            }
+        }
+        if ([] === $candidates) {
+            return null;
+        }
+        usort($candidates, static fn (\DateTimeImmutable $a, \DateTimeImmutable $b): int => $b <=> $a);
+
+        return $candidates[0];
+    }
+
+    private function parsePublishedAt(mixed $raw): ?\DateTimeImmutable
+    {
+        if ($raw instanceof \DateTimeInterface) {
+            return \DateTimeImmutable::createFromInterface($raw);
+        }
+        if (!\is_string($raw) || '' === $raw) {
+            return null;
+        }
+        try {
+            return new \DateTimeImmutable($raw, new \DateTimeZone('UTC'));
+        } catch (\Exception) {
+            return null;
+        }
     }
 
     /**

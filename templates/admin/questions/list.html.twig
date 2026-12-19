@@ -92,10 +92,19 @@
                     } only %}
                 </div>
             {% else %}
+                <div class="card-body border-bottom py-2 aui-qb-bulk" hidden data-aui-bulk>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="text-secondary" data-aui-bulk-count>0 seçili</span>
+                        <button type="button" class="btn btn-sm btn-ghost-secondary" disabled>Toplu işlem yakında</button>
+                    </div>
+                </div>
                 <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Soru listesi tablosu">
                     <table class="table card-table table-vcenter table-hover aui-table aui-table--wide aui-qb-table">
                         <thead>
                             <tr>
+                                <th scope="col" class="w-1">
+                                    <input type="checkbox" class="form-check-input m-0" aria-label="Tümünü seç" data-aui-bulk-all disabled title="Toplu seçim yakında">
+                                </th>
                                 <th scope="col">Soru</th>
                                 <th scope="col">Sınıf</th>
                                 <th scope="col">Ders</th>
@@ -108,6 +117,9 @@
                         <tbody>
                             {% for row in rows %}
                                 <tr>
+                                    <td>
+                                        <input type="checkbox" class="form-check-input m-0" aria-label="Soruyu seç" value="{{ row.id }}" data-aui-bulk-row disabled title="Toplu seçim yakında">
+                                    </td>
                                     <td class="aui-qb__identity" id="question-{{ row.id }}">
                                         <a class="text-reset aui-table__title aui-qb__name" href="{{ path('app_admin_question_show', {id: row.id}) }}">{{ row.summary }}</a>
                                         <div class="text-secondary aui-qb__code">{{ row.code }}</div>
@@ -124,10 +136,7 @@
                                         {% elseif row.usages is empty %}
                                             <p class="aui-usage__empty text-secondary m-0">Henüz kullanılmadı</p>
                                         {% else %}
-                                            <details class="aui-usage">
-                                                <summary role="button">{{ row.usages|first.title }}{% if row.usages|length > 1 %} +{{ row.usages|length - 1 }}{% endif %}</summary>
-                                                {% include 'admin/questions/_usages.html.twig' with { usages: row.usages, can_view_tests: true } only %}
-                                            </details>
+                                            <span class="badge bg-secondary-lt aui-usage" title="{{ row.usages|map(u => u.title)|join(', ') }}">{{ row.usages|length }} test</span>
                                         {% endif %}
                                     </td>
                                     <td class="text-end aui-table__end aui-qb__action">
@@ -145,15 +154,22 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="card-footer d-flex align-items-center">
-                    <p class="m-0 text-secondary">
-                        {% if capped %}
-                            Listede en yeni 100 kayıt görünüyor.
-                        {% else %}
-                            {{ counts.total }} sorudan <b>1–{{ rows|length }}</b> gösteriliyor
-                        {% endif %}
-                    </p>
-                </div>
+                {% set page_query = {
+                    q: filters.q|default(''),
+                    status: filters.status|default(''),
+                    subject_id: filters.subject_id|default(''),
+                    grade: filters.grade|default(''),
+                    difficulty: filters.difficulty|default('')
+                }|filter(v => v != '') %}
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: pager,
+                    route: 'app_admin_questions',
+                    query: page_query,
+                    noun: 'soru'
+                } only %}
+                {% if capped %}
+                    <p class="px-3 pb-3 m-0 text-secondary tl-fs-13">Listede en yeni 100 kayıt vardır; süzgeçle daraltın.</p>
+                {% endif %}
             {% endif %}
         </div>
     </div>

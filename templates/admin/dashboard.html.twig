@@ -60,7 +60,7 @@
                                         <strong>{{ todo.title }}</strong>
                                         <span class="d-block text-secondary tl-fs-13">{{ todo.subtitle }}</span>
                                     </span>
-                                    <span class="badge bg-{{ todo.soft == 'amber' ? 'orange' : (todo.soft == 'violet' ? 'purple' : (todo.soft == 'teal' ? 'azure' : 'yellow')) }}-lt">İncele</span>
+                                    <span class="badge bg-{{ todo.soft == 'amber' ? 'orange' : (todo.soft == 'violet' ? 'purple' : (todo.soft == 'teal' ? 'azure' : 'yellow')) }}-lt" aria-label="{{ todo.count }} bekleyen">{{ todo.count }}</span>
                                 </a>
                             {% endfor %}
                         </div>
@@ -70,15 +70,19 @@
             <div class="col-lg-4">
                 <section class="card" aria-labelledby="integrations-heading" data-testid="admin-integrations">
                     <div class="card-header">
-                        <h3 class="card-title" id="integrations-heading">Entegrasyonlar ve API</h3>
+                        <h3 class="card-title" id="integrations-heading">Sistem durumu</h3>
                     </div>
                     <div class="card-body tl-integrations-body">
-                        <p class="text-secondary mb-2 tl-fs-13">Üç ayrı iş hattı; her biri kendi yol haritası kaydıyla ilerler.</p>
                         {% for row in overview.integrations|default([]) %}
                             <div class="d-flex align-items-center py-2 tl-integrations-row">
                                 <span class="flex-fill">{{ row.label }}</span>
-                                {% include 'admin/_ui/status_chip.html.twig' with { label: row.state, variant: row.tone == 'partial' ? 'warning' : 'neutral' } only %}
+                                {% include 'admin/_ui/status_chip.html.twig' with {
+                                    label: row.state,
+                                    variant: row.tone == 'ok' ? 'success' : (row.tone == 'partial' ? 'warning' : 'neutral')
+                                } only %}
                             </div>
+                        {% else %}
+                            <p class="text-secondary m-0 tl-fs-13">Gösterilecek sistem sinyali yok.</p>
                         {% endfor %}
                     </div>
                 </section>

@@ -28,7 +28,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorExists('a[href="/yonetim/yol-haritasi"]');
         self::assertSelectorExists('[data-testid="admin-pending-work"]');
         self::assertSelectorExists('[data-testid="admin-integrations"]');
-        self::assertSelectorTextContains('[data-testid="admin-integrations"]', 'Mobil uygulama API');
+        self::assertSelectorTextContains('[data-testid="admin-integrations"]', 'Sistem durumu');
+        self::assertSelectorTextContains('[data-testid="admin-integrations"]', 'Robot doğrulaması');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/sorular"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/odevler"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/dokumanlar"]');

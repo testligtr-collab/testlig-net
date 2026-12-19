@@ -168,10 +168,21 @@
                 {% endif %}
             </div>
 
-            <aside class="col-lg-4 d-flex flex-column gap-3" aria-label="Sınıf, ders ve kazanım">
-                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kazanımları getir', heading_id: 'question-lookup-heading' } %}
+            <aside class="col-lg-4 d-flex flex-column gap-3" aria-label="Yayın ve sınıflandırma">
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın', heading_id: 'question-publication-heading' } %}
                     {% block content %}
-                        <form method="get" class="d-flex flex-column gap-2" action="{{ edit_action }}">
+                        {% set publish_status = question ? admin_status(question.status.value) : admin_status('draft') %}
+                        <dl class="aui-kv aui-kv--stack">
+                            <div class="aui-kv__item"><dt>Durum</dt><dd>{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: publish_status.label, variant: publish_status.variant } only %}</dd></div>
+                            <div class="aui-kv__item"><dt>Sürüm</dt><dd>Sürüm #{{ expected_revision }}</dd></div>
+                        </dl>
+                        <p class="form-hint m-0">Kaydetmek taslak sürüm oluşturur; yayın ayrı bir işlemdir.</p>
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Sınıflandırma', heading_id: 'question-class-heading' } %}
+                    {% block content %}
+                        <form method="get" class="d-flex flex-column gap-2 mb-3" action="{{ edit_action }}" aria-label="Kazanım süzgeci">
                             <div class="row g-2">
                                 <div class="col-6">
                                     {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'question-grade', name: 'grade', label: 'Sınıf', value: grade ~ '', options: grade_options, error: errors.fields.grade|default('') } only %}
@@ -182,11 +193,6 @@
                             </div>
                             {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'secondary', type: 'submit', label: 'Kazanımları getir' }] } only %}
                         </form>
-                    {% endblock %}
-                {% endembed %}
-
-                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Sınıflandırma', heading_id: 'question-class-heading' } %}
-                    {% block content %}
                         {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'question-outcome', name: 'outcome_id', label: 'Kazanım', value: values.outcome_id, options: outcome_options, required: true, error: errors.fields.outcome_id|default(''), attrs: { form: 'question-editor' } } only %}
                         {% if errors.fields.difficulty|default('') %}
                             <p class="invalid-feedback d-block" id="question-error-difficulty">{{ errors.fields.difficulty }}</p>
@@ -205,6 +211,14 @@
                         </div>
                     {% endblock %}
                 {% endembed %}
+
+                {% if question %}
+                    {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kullanıldığı yerler', heading_id: 'question-usages-heading' } %}
+                        {% block content %}
+                            {% include 'admin/questions/_usages.html.twig' with { usages: usages|default([]), can_view_tests: can_view_tests|default(false) } only %}
+                        {% endblock %}
+                    {% endembed %}
+                {% endif %}
             </aside>
         </div>
     </div>

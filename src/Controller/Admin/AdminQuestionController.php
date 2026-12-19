@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Dto\AdminPagedResult;
 use App\Entity\CurriculumLearningOutcome;
 use App\Entity\Question;
 use App\Entity\QuestionRevision;
@@ -44,6 +45,7 @@ use App\Security\AdminPermission;
 use App\Security\QuestionPermission;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\Admin\AdminNavBuilder;
+use App\Service\Admin\AdminPagination;
 use App\Service\Admin\QuestionSingleChoiceForm;
 use App\Service\QuestionManager;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -122,8 +124,20 @@ final class AdminQuestionController extends AdminBaseController
             ];
         }
 
+        $pageSize = 20;
+        $totalRows = \count($rows);
+        $totalPages = max(1, (int) ceil($totalRows / $pageSize));
+        $page = min(AdminPagination::normalizePage($request->query->getInt('page', 1)), $totalPages);
+        $paged = new AdminPagedResult(
+            \array_slice($rows, AdminPagination::offset($page, $pageSize), $pageSize),
+            $page,
+            $pageSize,
+            $totalRows,
+        );
+
         return $this->renderAdmin('admin/questions/list.html.twig', [
-            'rows' => $rows,
+            'rows' => $paged->items,
+            'pager' => $paged,
             'counts' => $this->questions->countPlatformVisibleByStatus($actor, $seeAll),
             'subjects' => $subjects,
             'filters' => [
@@ -135,7 +149,7 @@ final class AdminQuestionController extends AdminBaseController
             ],
             'can_author' => $this->adminAuthorization->canAuthorQuestions($actor),
             'can_view_tests' => $canViewTests,
-            'capped' => 100 === \count($rows),
+            'capped' => 100 === $totalRows,
         ]);
     }
 
@@ -415,6 +429,13 @@ final class AdminQuestionController extends AdminBaseController
         }
         $outcomeChoices = null !== $subject ? $this->activeOutcomes($subject, $grade) : [];
 
+        $actor = $this->requireActorUser();
+        $canViewTests = $this->adminAuthorization->canViewTestBank($actor);
+        $usages = [];
+        if ($question instanceof Question && $canViewTests) {
+            $usages = $this->testUsage->forQuestions([$question])[$question->getId()->toRfc4122()] ?? [];
+        }
+
         return $this->renderAdmin('admin/questions/form.html.twig', [
             'question' => $question,
             'subjects' => $subjects,
@@ -433,6 +454,8 @@ final class AdminQuestionController extends AdminBaseController
                 && QuestionStatus::Draft === $question->getStatus()
                 && $this->isGranted(QuestionPermission::MANAGE, $question),
             'expected_revision' => $question?->getCurrentRevisionNumber() ?? 0,
+            'usages' => $usages,
+            'can_view_tests' => $canViewTests,
         ], '' !== $errors['summary'] ? new Response('', 422) : null);
     }
 
