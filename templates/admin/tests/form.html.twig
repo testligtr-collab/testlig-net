@@ -40,8 +40,10 @@
     {% else %}
         {% set duration_text = 'Belirtilmedi' %}
     {% endif %}
-    <div class="aui-page">
+    {% set wizard_step = (subject or filters.q or filters.code or filters.outcome or filters.difficulty or page > 1 or assessment) ? 2 : 1 %}
+    <div class="container-xl aui-page" data-controller="test-wizard" data-test-wizard-index-value="{{ wizard_step }}">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: assessment ? 'Testi düzenle' : 'Yeni test',
             description: 'Kaydetme taslak sürüm oluşturur. Yayın ayrı işlemdir.',
             back_href: path('app_admin_tests'),
@@ -50,29 +52,64 @@
 
         <form id="test-search" method="get" action="{{ path(route_name, route_params) }}" aria-label="Yayımlanmış soru ara"></form>
 
-        <div class="aui-te-layout">
-            <aside class="aui-te-side" aria-label="Sınıflandırma ve özet">
-                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Sınıflandırma', heading_id: 'test-class-heading' } %}
-                    {% block content %}
-                        {% if assessment %}
-                            <dl class="aui-kv aui-kv--stack">
-                                <div class="aui-kv__item"><dt>Sınıf</dt><dd>{{ assessment.gradeLevel.value }}. sınıf</dd></div>
-                                <div class="aui-kv__item"><dt>Ders</dt><dd>{{ subject ? subject.name : '—' }}</dd></div>
-                            </dl>
-                            <p class="aui-help">Ders ve sınıf bu taslakta değiştirilemez.</p>
-                            <input type="hidden" name="grade" value="{{ assessment.gradeLevel.value }}" form="test-search">
-                            <input type="hidden" name="subject_id" value="{{ subject ? subject.id.toRfc4122 : '' }}" form="test-search">
-                            {% if assessment.code %}
-                                {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Teknik kod', value: assessment.code }], button_role: true } only %}
-                            {% endif %}
-                        {% else %}
-                            {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'test-grade', name: 'grade', label: 'Sınıf', value: grade ? grade.value ~ '' : grade_raw, options: grade_options, attrs: { form: 'test-search' } } only %}
-                            {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'test-subject', name: 'subject_id', label: 'Ders', value: subject ? subject.id.toRfc4122 : '', options: subject_options, attrs: { form: 'test-search' } } only %}
-                            <p class="aui-help">Sınıf ve ders, soru listesini belirler. Değişiklik soruları listeleyince uygulanır.</p>
-                        {% endif %}
-                    {% endblock %}
-                {% endembed %}
+        <ol class="tl-steps" aria-label="Test adımları">
+            <li data-test-wizard-target="step" data-step="1"><button type="button" class="btn btn-link p-0" data-action="test-wizard#go" data-test-wizard-step-param="1"><span>1</span> Bilgiler</button></li>
+            <li data-test-wizard-target="step" data-step="2"><button type="button" class="btn btn-link p-0" data-action="test-wizard#go" data-test-wizard-step-param="2"><span>2</span> Soruları seç</button></li>
+            <li data-test-wizard-target="step" data-step="3"><button type="button" class="btn btn-link p-0" data-action="test-wizard#go" data-test-wizard-step-param="3"><span>3</span> Ayarlar ve yayın</button></li>
+        </ol>
 
+        {% set selected_ids = selected|map(row => row.question_id) %}
+        <form id="test-editor" method="post" class="aui-stack" action="{{ path(route_name, route_params) }}">
+        <div class="aui-te-layout">
+            <aside class="aui-te-side" aria-label="Test özeti">
+                <div data-test-wizard-target="side" data-step="2"{% if wizard_step != 2 %} hidden{% endif %}>
+                    <section class="card aui-card aui-form-section tl-test-pick__basket" aria-labelledby="test-selected-heading">
+                        <div class="aui-form-section__head aui-form-section__head--split">
+                            <h2 class="card-title aui-card__title" id="test-selected-heading">Testin</h2>
+                            <span class="aui-chip aui-chip--neutral aui-chip--count">{{ selected|length }} soru seçili</span>
+                        </div>
+                        <div class="aui-form-section__body">
+                            {% if values.title != '' %}
+                                <p class="mb-2"><strong>{{ values.title }}</strong></p>
+                            {% endif %}
+                            {% if selected is empty %}
+                                <p class="aui-help">Henüz soru seçilmedi.</p>
+                            {% else %}
+                                <ol class="aui-te-items">
+                                    {% for row in selected %}
+                                        <li class="aui-te-item">
+                                            <p class="aui-te-item__stem">{{ row.position }}. {{ row.stem }}</p>
+                                            {% if row.difficulty|default('') %}
+                                                <span class="badge bg-secondary-lt">{{ difficulty_labels[row.difficulty]|default(row.difficulty) }}</span>
+                                            {% endif %}
+                                            {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Soru kodu', value: row.code }], button_role: true } only %}
+                                            <input type="hidden" name="items[{{ loop.index0 }}][question_id]" value="{{ row.question_id }}">
+                                            <div class="aui-te-item__controls">
+                                                {% include 'admin/_ui/field.html.twig' with { kind: 'number', id: 'test-item-position-' ~ loop.index0, name: 'items[' ~ loop.index0 ~ '][position]', label: 'Sıra', value: row.position, attrs: { min: 1, required: 'required' } } only %}
+                                                {% include 'admin/_ui/field.html.twig' with { kind: 'text', id: 'test-item-points-' ~ loop.index0, name: 'items[' ~ loop.index0 ~ '][points]', label: 'Puan', value: row.points, attrs: { required: 'required', inputmode: 'decimal' } } only %}
+                                                <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit" name="move_up_{{ loop.index0 }}" value="1" aria-describedby="test-move-note">Yukarı</button>
+                                                <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit" name="move_down_{{ loop.index0 }}" value="1" aria-describedby="test-move-note">Aşağı</button>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ol>
+                                {% set kolay = selected|filter(row => row.difficulty|default('') in ['easy', 'very_easy'])|length %}
+                                {% set orta = selected|filter(row => row.difficulty|default('') == 'medium')|length %}
+                                {% set zor = selected|filter(row => row.difficulty|default('') in ['hard', 'very_hard'])|length %}
+                                <dl class="datagrid mt-3">
+                                    <div class="datagrid-item"><dt class="datagrid-title">Toplam soru</dt><dd class="datagrid-content">{{ selected|length }}</dd></div>
+                                    <div class="datagrid-item"><dt class="datagrid-title">Süre</dt><dd class="datagrid-content">{{ duration_text }}</dd></div>
+                                </dl>
+                                {% if kolay + orta + zor > 0 %}
+                                    <p class="text-secondary mb-1">Zorluk dağılımı</p>
+                                    <p class="mb-0">Kolay {{ kolay }} · Orta {{ orta }} · Zor {{ zor }}</p>
+                                {% endif %}
+                            {% endif %}
+                            <p class="aui-help" id="test-move-note">Yukarı ve Aşağı formu gönderir ve taslak sürüm kaydeder.</p>
+                        </div>
+                    </section>
+                </div>
+                <div data-test-wizard-target="side" data-step="1"{% if wizard_step == 2 %} hidden{% endif %}>
                 {% embed 'admin/_ui/side_card.html.twig' with { title: 'Özet', heading_id: 'test-summary-heading' } %}
                     {% block content %}
                         <dl class="aui-kv aui-kv--stack" data-testid="test-editor-facts">
@@ -82,13 +119,12 @@
                             <div class="aui-kv__item"><dt>Seçili soru</dt><dd>{{ selected|length }}</dd></div>
                             <div class="aui-kv__item"><dt>Süre</dt><dd>{{ duration_text }}</dd></div>
                         </dl>
-                        <p class="aui-help" id="test-move-note">Yukarı ve Aşağı formu gönderir ve taslak sürüm kaydeder.</p>
                     {% endblock %}
                 {% endembed %}
+                </div>
             </aside>
 
             <div class="aui-te-main">
-                <form id="test-editor" method="post" class="aui-stack" action="{{ path(route_name, route_params) }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('test_editor') }}">
                     <input type="hidden" name="expected_revision" value="{{ revision ? revision.revisionNumber : 0 }}">
                     <input type="hidden" name="grade" value="{{ grade ? grade.value : grade_raw }}">
@@ -99,6 +135,27 @@
                     <input type="hidden" name="search_difficulty" value="{{ filters.difficulty }}">
                     <input type="hidden" name="search_page" value="{{ page }}">
 
+                    <div data-test-wizard-target="panel" data-step="1"{% if wizard_step != 1 %} hidden{% endif %}>
+                    {% embed 'admin/_ui/form_section.html.twig' with { title: 'Sınıflandırma', heading_id: 'test-class-heading' } %}
+                        {% block content %}
+                            {% if assessment %}
+                                <dl class="aui-kv aui-kv--stack">
+                                    <div class="aui-kv__item"><dt>Sınıf</dt><dd>{{ assessment.gradeLevel.value }}. sınıf</dd></div>
+                                    <div class="aui-kv__item"><dt>Ders</dt><dd>{{ subject ? subject.name : '—' }}</dd></div>
+                                </dl>
+                                <p class="aui-help">Ders ve sınıf bu taslakta değiştirilemez.</p>
+                                <input type="hidden" name="grade" value="{{ assessment.gradeLevel.value }}" form="test-search">
+                                <input type="hidden" name="subject_id" value="{{ subject ? subject.id.toRfc4122 : '' }}" form="test-search">
+                                {% if assessment.code %}
+                                    {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Teknik kod', value: assessment.code }], button_role: true } only %}
+                                {% endif %}
+                            {% else %}
+                                {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'test-grade', name: 'grade', label: 'Sınıf', value: grade ? grade.value ~ '' : grade_raw, options: grade_options, attrs: { form: 'test-search' } } only %}
+                                {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'test-subject', name: 'subject_id', label: 'Ders', value: subject ? subject.id.toRfc4122 : '', options: subject_options, attrs: { form: 'test-search' } } only %}
+                                <p class="aui-help">Sınıf ve ders, soru listesini belirler. Değişiklik soruları listeleyince uygulanır.</p>
+                            {% endif %}
+                        {% endblock %}
+                    {% endembed %}
                     {% embed 'admin/_ui/form_section.html.twig' with { title: 'Test bilgileri', heading_id: 'test-info-heading' } %}
                         {% block content %}
                             {% include 'admin/_ui/field.html.twig' with { kind: 'text', id: 'test-title', name: 'title', label: 'Başlık', value: values.title, required: true, attrs: { maxlength: 200 } } only %}
@@ -106,35 +163,9 @@
                             {% include 'admin/_ui/field.html.twig' with { kind: 'text', id: 'test-duration', name: 'duration_minutes', label: 'Süre (dakika, isteğe bağlı)', value: values.duration, attrs: { inputmode: 'numeric', maxlength: 4 } } only %}
                         {% endblock %}
                     {% endembed %}
+                    </div>
 
-                    <section class="aui-card aui-form-section" aria-labelledby="test-selected-heading">
-                        <div class="aui-form-section__head aui-form-section__head--split">
-                            <h2 class="aui-card__title" id="test-selected-heading">Seçilen sorular</h2>
-                            <span class="aui-chip aui-chip--neutral aui-chip--count">{{ selected|length }} soru seçili</span>
-                        </div>
-                        <div class="aui-form-section__body">
-                            {% if selected is empty %}
-                                <p class="aui-help">Henüz soru seçilmedi.</p>
-                            {% else %}
-                                <ol class="aui-te-items">
-                                    {% for row in selected %}
-                                        <li class="aui-te-item">
-                                            <p class="aui-te-item__stem">{{ row.stem }}</p>
-                                            {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Soru kodu', value: row.code }], button_role: true } only %}
-                                            <input type="hidden" name="items[{{ loop.index0 }}][question_id]" value="{{ row.question_id }}">
-                                            <div class="aui-te-item__controls">
-                                                {% include 'admin/_ui/field.html.twig' with { kind: 'number', id: 'test-item-position-' ~ loop.index0, name: 'items[' ~ loop.index0 ~ '][position]', label: 'Sıra', value: row.position, attrs: { min: 1, required: 'required' } } only %}
-                                                {% include 'admin/_ui/field.html.twig' with { kind: 'text', id: 'test-item-points-' ~ loop.index0, name: 'items[' ~ loop.index0 ~ '][points]', label: 'Puan', value: row.points, attrs: { required: 'required', inputmode: 'decimal' } } only %}
-                                                <button class="aui-btn aui-btn--secondary" type="submit" name="move_up_{{ loop.index0 }}" value="1" aria-describedby="test-move-note">Yukarı</button>
-                                                <button class="aui-btn aui-btn--secondary" type="submit" name="move_down_{{ loop.index0 }}" value="1" aria-describedby="test-move-note">Aşağı</button>
-                                            </div>
-                                        </li>
-                                    {% endfor %}
-                                </ol>
-                            {% endif %}
-                        </div>
-                    </section>
-
+                    <div data-test-wizard-target="panel" data-step="2"{% if wizard_step != 2 %} hidden{% endif %}>
                     {% embed 'admin/_ui/form_section.html.twig' with { title: 'Soru havuzundan seç', heading_id: 'test-pool-heading', description: 'Yayımlanmış soruları filtreleyip teste ekle.' } %}
                         {% block content %}
                             <div class="aui-te-filters">
@@ -154,12 +185,22 @@
                             {% else %}
                                 <ul class="aui-te-picks">
                                     {% for row in picker %}
-                                        <li class="aui-te-pick">
-                                            <label class="aui-choice" for="test-add-{{ loop.index0 }}">
-                                                <input class="aui-choice__input" id="test-add-{{ loop.index0 }}" type="checkbox" name="add_ids[]" value="{{ row.id }}">
-                                                <span class="aui-choice__body"><span class="aui-choice__title">{{ row.stem }}</span></span>
-                                            </label>
-                                            {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Soru kodu', value: row.code }], button_role: true } only %}
+                                        {% set already = row.id|lower in selected_ids %}
+                                        <li class="aui-te-pick tl-test-pick-row">
+                                            <div class="tl-test-pick-row__body">
+                                                <span class="aui-choice__title">{{ row.stem }}</span>
+                                                {% if row.difficulty|default('') %}
+                                                    <span class="badge bg-secondary-lt">{{ difficulty_labels[row.difficulty]|default(row.difficulty) }}</span>
+                                                {% endif %}
+                                            </div>
+                                            {% if already %}
+                                                <span class="badge bg-green-lt">Testte</span>
+                                            {% else %}
+                                                <label class="btn btn-sm btn-primary mb-0" for="test-add-{{ loop.index0 }}">
+                                                    <input class="visually-hidden" id="test-add-{{ loop.index0 }}" type="checkbox" name="add_ids[]" value="{{ row.id }}">
+                                                    Ekle
+                                                </label>
+                                            {% endif %}
                                         </li>
                                     {% endfor %}
                                 </ul>
@@ -169,16 +210,26 @@
                                     <p class="aui-pagination__meta">Sayfa {{ page }}</p>
                                     <div class="aui-pagination__links">
                                         {% if page > 1 %}
-                                            <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path(route_name, route_params|merge(pager)|merge({page: page - 1})) }}">Önceki</a>
+                                            <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path(route_name, route_params|merge(pager)|merge({page: page - 1})) }}">Önceki</a>
                                         {% endif %}
                                         {% if picker|length == 10 %}
-                                            <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path(route_name, route_params|merge(pager)|merge({page: page + 1})) }}">Sonraki</a>
+                                            <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path(route_name, route_params|merge(pager)|merge({page: page + 1})) }}">Sonraki</a>
                                         {% endif %}
                                     </div>
                                 </nav>
                             {% endif %}
                         {% endblock %}
                     {% endembed %}
+                    </div>
+
+                    <div data-test-wizard-target="panel" data-step="3"{% if wizard_step != 3 %} hidden{% endif %}>
+                        <section class="card">
+                            <div class="card-header"><h2 class="card-title">Ayarlar ve yayın</h2></div>
+                            <div class="card-body">
+                                <p class="mb-0 text-secondary">Süre test bilgilerinde durur. Taslak kaydı yayından ayrıdır; yayın test detayından yapılır.</p>
+                            </div>
+                        </section>
+                    </div>
 
                     {% include 'admin/_ui/form_actions.html.twig' with {
                         actions: [
@@ -186,8 +237,8 @@
                             { kind: 'secondary', label: 'Vazgeç', href: path('app_admin_tests') }
                         ]
                     } only %}
-                </form>
             </div>
         </div>
+        </form>
     </div>
 {% endblock %}

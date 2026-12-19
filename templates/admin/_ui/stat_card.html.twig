@@ -27,7 +27,7 @@
                 </span>
             </div>
             <div class="col aui-stat__text">
-                <div class="font-weight-medium aui-stat__value"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ value }}</div>
+                <div class="font-weight-medium aui-stat__value"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}{% if attrs['data-compact']|default('') == '1' %} title="{{ value }}"{% endif %}{% for aui_key, aui_value in attrs|default({}) %} {{ aui_key }}="{{ aui_value }}"{% endfor %}>{{ value }}</div>
                 <div class="text-secondary aui-stat__label">{{ label }}</div>
             </div>
         </div>

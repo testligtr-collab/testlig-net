@@ -94,7 +94,7 @@
                                         lines: [row.email]
                                     } only %}
                                 </td>
-                                <td data-label="Rol"><span class="aui-tag aui-tag--{{ row.role.value == 'student' ? 'student' : (row.role.value == 'teacher' ? 'teacher' : 'admin') }}">{{ role_labels[row.role.value]|default(row.role.value) }}</span></td>
+                                <td data-label="Rol"><span class="aui-tag aui-role-badge aui-tag--{{ row.role.value == 'student' ? 'student' : (row.role.value == 'teacher' ? 'teacher' : (row.role.value == 'parent' ? 'parent' : 'institution')) }}">{{ role_labels[row.role.value]|default(row.role.value) }}</span></td>
                                 <td data-label="Durum">{% include 'admin/institutions/_status.html.twig' with { code: row.status.value } only %}</td>
                                 <td data-label="Katılım">{% if row.joinedAt %}{% include 'admin/institutions/_date.html.twig' with { at: row.joinedAt, stack: true } only %}{% else %}—{% endif %}</td>
                                 <td data-label="Askı">{% if row.suspendedAt %}{% include 'admin/institutions/_date.html.twig' with { at: row.suspendedAt, stack: true } only %}{% else %}—{% endif %}</td>

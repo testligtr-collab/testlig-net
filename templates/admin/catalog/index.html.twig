@@ -7,28 +7,24 @@
 {% endblock %}
 
 {% block panel_content %}
-    {% set published_count = subjects|filter(s => s.status.value == 'published')|length %}
-    {% set draft_count = subjects|filter(s => s.status.value == 'draft')|length %}
-    {% set header_actions = can_manage ? [{ kind: 'create', label: 'Yeni ders', href: path('app_admin_catalog_subject_new') }] : [] %}
-    <div class="aui-page">
+    {% set header_actions = [] %}
+    {% if can_manage %}
+        {% if selected and selected.kind == 'unit' and selected.unit %}
+            {% set header_actions = [{ kind: 'create', label: 'Konu ekle', href: path('app_admin_catalog_topic_new', {id: selected.unit.id.toRfc4122}) }] %}
+        {% elseif selected and selected.subject %}
+            {% set header_actions = [{ kind: 'create', label: 'Ünite ekle', href: path('app_admin_catalog_unit_new', {id: selected.subject.id.toRfc4122}) }] %}
+        {% else %}
+            {% set header_actions = [{ kind: 'create', label: 'Yeni ders', href: path('app_admin_catalog_subject_new') }] %}
+        {% endif %}
+    {% endif %}
+    <div class="container-xl aui-page tl-catalog" data-controller="catalog-tree">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'Müfredat kataloğu',
-            description: 'Öğrencinin gördüğü ders, ünite ve konu zincirini buradan yönet.',
+            description: 'Sınıf, ders, ünite ve konu. Soldan seç, sağda düzenle.',
             actions: header_actions
         } only %}
-
-        <div class="aui-notice aui-notice--info">
-            <p class="aui-notice__body">Öğrenci, yayımlanmış dersin yayımlanmış ünitesindeki yayımlanmış konuyu görür. Operasyonel sınıf adı, örneğin 5-A, bu katalog değildir. Program sürümü ve kazanım <a href="{{ path('app_admin_curriculum') }}">Müfredat Yönetimi</a> ekranındadır; iki kayıt birbirinin yerine geçmez ve katalog yayını programın yayınını değiştirmez.</p>
-        </div>
-
-        {% include 'admin/_ui/stat_row.html.twig' with {
-            aria_label: 'Ders özeti',
-            items: [
-                { label: 'Toplam ders', value: subjects|length, tone: 'info' },
-                { label: 'Yayında', value: published_count, tone: 'success' },
-                { label: 'Taslak', value: draft_count, tone: 'warning' }
-            ]
-        } only %}
+        <p class="text-secondary">Program sürümü ve kazanım <a href="{{ path('app_admin_curriculum') }}">Müfredat Yönetimi</a> ekranındadır.</p>
 
         {% if subjects is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {
@@ -37,34 +33,106 @@
                 count_label: '0 kayıt'
             } only %}
         {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Dersler',
-                heading_id: 'catalog-subject-list-heading',
-                count_label: subjects|length ~ ' kayıt'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Ders</th>
-                            <th scope="col">Sınıf</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Sıra</th>
-                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for s in subjects %}
-                            <tr>
-                                <td id="catalog-subject-{{ s.id.toRfc4122 }}"><span class="aui-table__title">{{ s.name }}</span></td>
-                                <td>{{ s.gradeLevel.value }}. sınıf</td>
-                                <td>{% include 'admin/_ui/status_chip.html.twig' with { code: s.status.value, label: s.status.labelTr } only %}</td>
-                                <td class="aui-table__num">{{ s.position }}</td>
-                                <td class="aui-table__end"><a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_catalog_subject', {id: s.id.toRfc4122}) }}" aria-describedby="catalog-subject-{{ s.id.toRfc4122 }}">Detay</a></td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                {% endblock %}
-            {% endembed %}
+            <div class="tl-catalog__layout">
+                <aside class="card tl-catalog__tree" aria-label="Müfredat ağacı">
+                    <div class="card-body">
+                        <label class="visually-hidden" for="catalog-tree-q">Konu ara</label>
+                        <input class="form-control" id="catalog-tree-q" type="search" placeholder="Konu ara…" data-catalog-tree-target="query" data-action="input->catalog-tree#filter" value="{{ search }}">
+                        <nav class="tl-tree mt-3">
+                            {% for grade, rows in tree %}
+                                <details class="tl-tree__grade" open data-catalog-tree-target="node" data-label="{{ grade }}. sınıf">
+                                    <summary>{{ grade }}. sınıf</summary>
+                                    {% for row in rows %}
+                                        {% set subject = row.subject %}
+                                        {% set subject_open = selected and selected.subject and selected.subject.id.toRfc4122 == subject.id.toRfc4122 %}
+                                        <details class="tl-tree__subject" {% if subject_open %}open{% endif %} data-catalog-tree-target="node" data-label="{{ subject.name }}">
+                                            <summary>
+                                                <a href="{{ path('app_admin_catalog', { ders: subject.id.toRfc4122 }) }}" class="{{ subject_open and selected.kind == 'subject' ? 'is-current' : '' }}">{{ subject.name }}</a>
+                                                <span class="tl-tree__count">{{ row.unit_count }} ünite</span>
+                                            </summary>
+                                            {% for unit_row in row.units %}
+                                                {% set unit = unit_row.unit %}
+                                                {% set unit_open = selected and selected.unit and selected.unit.id.toRfc4122 == unit.id.toRfc4122 %}
+                                                <details class="tl-tree__unit" {% if unit_open or subject_open %}open{% endif %} data-catalog-tree-target="node" data-label="{{ unit.name }}">
+                                                    <summary>
+                                                        <a href="{{ path('app_admin_catalog', { unite: unit.id.toRfc4122 }) }}" class="{{ unit_open and selected.kind == 'unit' ? 'is-current' : '' }}">{{ unit.name }}</a>
+                                                        <span class="tl-tree__count">{{ unit_row.topics|length }} konu</span>
+                                                    </summary>
+                                                    <ul class="tl-tree__topics">
+                                                        {% for topic in unit_row.topics %}
+                                                            <li data-catalog-tree-target="node" data-label="{{ topic.name }}">
+                                                                <a href="{{ path('app_admin_catalog', { konu: topic.id.toRfc4122 }) }}" class="{{ selected and selected.topic and selected.topic.id.toRfc4122 == topic.id.toRfc4122 ? 'is-current' : '' }}">{{ topic.name }}</a>
+                                                            </li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                </details>
+                                            {% endfor %}
+                                        </details>
+                                    {% endfor %}
+                                </details>
+                            {% endfor %}
+                        </nav>
+                    </div>
+                </aside>
+
+                <section class="tl-catalog__main">
+                    {% if selected %}
+                        {% set subject = selected.subject %}
+                        {% set title = selected.kind == 'topic' ? selected.topic.name : (selected.kind == 'unit' ? selected.unit.name : subject.name) %}
+                        {% set status = selected.kind == 'topic' ? selected.topic.status : (selected.kind == 'unit' ? selected.unit.status : subject.status) %}
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <div class="page-pretitle mb-1">
+                                        {{ subject.gradeLevel.value }}. sınıf › {{ subject.name }}
+                                        {% if selected.unit %} › {{ selected.unit.name }}{% endif %}
+                                    </div>
+                                    <h2 class="card-title">{{ title }}</h2>
+                                </div>
+                                <div class="card-actions">
+                                    {% include 'admin/_ui/status_chip.html.twig' with { code: status.value, label: status.labelTr } only %}
+                                    {% if selected.kind == 'subject' %}
+                                        <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) }}">Detay</a>
+                                    {% elseif selected.kind == 'unit' %}
+                                        <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_catalog_unit', {id: selected.unit.id.toRfc4122}) }}">Detay</a>
+                                    {% else %}
+                                        <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_catalog_topic', {id: selected.topic.id.toRfc4122}) }}">Detay</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="tl-stat-grid">
+                                    <div class="tl-stat"><span>Konu</span><strong>{{ selected.topic_count }}</strong></div>
+                                    <div class="tl-stat"><span>Ünite</span><strong>{{ selected.unit_count }}</strong></div>
+                                    <div class="tl-stat"><span>İçerik</span><strong>{{ selected.content_count|default(0) }}</strong></div>
+                                    <div class="tl-stat"><span>Test</span><strong>{{ selected.test_count|default(0) }}</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h2 class="card-title">Konular</h2>
+                            </div>
+                            {% if selected.topics is empty %}
+                                <div class="card-body text-secondary">Bu seçimde konu yok.</div>
+                            {% else %}
+                                <div class="list-group list-group-flush">
+                                    {% for topic in selected.topics %}
+                                        <a class="list-group-item list-group-item-action tl-topic-row" href="{{ path('app_admin_catalog_topic', {id: topic.id.toRfc4122}) }}">
+                                            <span>
+                                                <strong>{{ topic.name }}</strong>
+                                                <small class="d-block text-secondary">{{ topic.status.labelTr }}</small>
+                                            </span>
+                                            <span class="btn btn-sm btn-ghost-secondary">Aç</span>
+                                        </a>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </section>
+            </div>
         {% endif %}
     </div>
 {% endblock %}

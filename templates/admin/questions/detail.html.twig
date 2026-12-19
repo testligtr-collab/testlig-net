@@ -23,8 +23,9 @@
         archive: { route: 'app_admin_question_archive', title: 'Arşivle', confirm: 'Arşivleme geri alınamaz. Devam edilsin mi?' }
     } %}
     {% set flow = flow_forms[progress.next.kind]|default(null) %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: heading,
             description: 'Soru metnini, kullanıldığı testleri ve yayın durumunu buradan yönet.',
             back_href: path('app_admin_questions'),
@@ -32,19 +33,19 @@
             actions: header_actions
         } only %}
 
-        <section class="aui-card aui-statusline" aria-label="Soru durumu">
-            <dl class="aui-kv aui-kv--tight aui-statusline__list">
-                <div class="aui-kv__item">
-                    <dt>Durum</dt>
-                    <dd>{% include 'admin/_ui/status_chip.html.twig' with { code: question.status.value } only %}</dd>
+        <section class="card aui-card aui-statusline" aria-label="Soru durumu">
+            <dl class="datagrid aui-kv aui-kv--tight aui-statusline__list">
+                <div class="datagrid-item aui-kv__item">
+                    <dt class="datagrid-title">Durum</dt>
+                    <dd class="datagrid-content">{% include 'admin/_ui/status_chip.html.twig' with { code: question.status.value } only %}</dd>
                 </div>
-                <div class="aui-kv__item">
-                    <dt>Sürüm</dt>
-                    <dd>Sürüm #{{ revision_number }}</dd>
+                <div class="datagrid-item aui-kv__item">
+                    <dt class="datagrid-title">Sürüm</dt>
+                    <dd class="datagrid-content">Sürüm #{{ revision_number }}</dd>
                 </div>
-                <div class="aui-kv__item">
-                    <dt>Tür</dt>
-                    <dd>{{ type_label }}</dd>
+                <div class="datagrid-item aui-kv__item">
+                    <dt class="datagrid-title">Tür</dt>
+                    <dd class="datagrid-content">{{ type_label }}</dd>
                 </div>
             </dl>
         </section>
@@ -55,9 +56,9 @@
 
         <div class="aui-split aui-split--content">
             <div class="aui-split__main">
-                <section class="aui-card aui-qprev" aria-labelledby="question-preview-heading" data-testid="question-preview">
-                    <div class="aui-card__head">
-                        <h2 class="aui-card__title" id="question-preview-heading">Soru</h2>
+                <section class="card aui-card aui-qprev" aria-labelledby="question-preview-heading" data-testid="question-preview">
+                    <div class="card-header aui-card__head">
+                        <h2 class="card-title aui-card__title" id="question-preview-heading">Soru</h2>
                     </div>
                     <div class="aui-qprev__body aui-qdoc">
                         {% if stem_blocks|default([]) is not empty %}
@@ -114,12 +115,12 @@
 
                 {% embed 'admin/_ui/side_card.html.twig' with { title: 'Ders ve kazanım', heading_id: 'question-relations-heading' } %}
                     {% block content %}
-                        <dl class="aui-kv aui-kv--stack">
-                            <div class="aui-kv__item"><dt>Ders</dt><dd>{{ subject_name }}</dd></div>
-                            <div class="aui-kv__item"><dt>Sınıf</dt><dd>{{ grade_label }}</dd></div>
-                            <div class="aui-kv__item"><dt>Program</dt><dd>{{ program_name ?: 'Bu sürümde program veya kazanım bağlantısı yok.' }}</dd></div>
+                        <dl class="datagrid aui-kv aui-kv--stack">
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Ders</dt><dd class="datagrid-content">{{ subject_name }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sınıf</dt><dd class="datagrid-content">{{ grade_label }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Program</dt><dd class="datagrid-content">{{ program_name ?: 'Bu sürümde program veya kazanım bağlantısı yok.' }}</dd></div>
                             {% if outcome_code %}
-                                <div class="aui-kv__item"><dt>Kazanım</dt><dd><strong>{{ outcome_code }}</strong> {{ outcome_text }}</dd></div>
+                                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kazanım</dt><dd class="datagrid-content"><strong>{{ outcome_code }}</strong> {{ outcome_text }}</dd></div>
                             {% endif %}
                         </dl>
                     {% endblock %}
@@ -127,12 +128,12 @@
 
                 {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın', heading_id: 'question-publication-heading' } %}
                     {% block content %}
-                        <dl class="aui-kv aui-kv--stack">
-                            <div class="aui-kv__item"><dt>Durum</dt><dd>{{ status.label }}</dd></div>
-                            <div class="aui-kv__item"><dt>Sürüm</dt><dd>Sürüm #{{ revision_number }}</dd></div>
-                            <div class="aui-kv__item"><dt>Zorluk</dt><dd>{{ difficulty_label }}</dd></div>
+                        <dl class="datagrid aui-kv aui-kv--stack">
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Durum</dt><dd class="datagrid-content">{{ status.label }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sürüm</dt><dd class="datagrid-content">Sürüm #{{ revision_number }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Zorluk</dt><dd class="datagrid-content">{{ difficulty_label }}</dd></div>
                             {% if published_label %}
-                                <div class="aui-kv__item"><dt>Yayın zamanı</dt><dd>{{ published_label }}</dd></div>
+                                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Yayın zamanı</dt><dd class="datagrid-content">{{ published_label }}</dd></div>
                             {% endif %}
                         </dl>
                         <p class="aui-help">Soru yayını, teste eklenme ve öğrenciye sunulma ayrı kurallardır.</p>
@@ -155,14 +156,18 @@
                 {% endif %}
 
                 {% if flow %}
-                    <section class="aui-card aui-side-card" aria-labelledby="question-flow-heading">
-                        <h2 class="aui-card__title aui-side-card__title" id="question-flow-heading">{{ flow.title }}</h2>
+                    <section class="card aui-card aui-side-card" aria-labelledby="question-flow-heading">
+                        <div class="card-header">
+                            <h2 class="card-title aui-card__title aui-side-card__title" id="question-flow-heading">{{ flow.title }}</h2>
+                        </div>
+                        <div class="card-body">
                         <form method="post" action="{{ path(flow.route, {id: question.id.toRfc4122}) }}" class="aui-stack"{% if flow.confirm != '' %} data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="{{ flow.confirm }}"{% endif %} data-warn-unsaved="1">
                             <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
                             <input type="hidden" name="expected_revision" value="{{ revision_number }}">
                             {% include 'admin/_ui/field.html.twig' with { kind: 'textarea', id: 'question-flow-note', name: 'operator_note', label: 'İşlem notu', rows: 2, attrs: { maxlength: 500 } } only %}
                             {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: flow.title }] } only %}
                         </form>
+                        </div>
                     </section>
                 {% endif %}
 

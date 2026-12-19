@@ -11,10 +11,11 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-docs">
+    <div class="container-xl aui-page aui-docs" data-controller="document-preview">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Medya',
             title: 'Dokümanlar',
-            description: 'Platform ders içeriğine bağlı PDF kayıtlarını buradan gör.'
+            description: 'Ders içeriğine bağlı PDF kayıtları. Satıra tıklayınca sağda özet açılır.'
         } only %}
 
         {% if rows is empty %}
@@ -24,65 +25,90 @@
                 count_label: '0 kayıt'
             } only %}
         {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Doküman kayıtları',
-                heading_id: 'documents-list-heading',
-                count_label: total ~ ' kayıt',
-                table_class: ' aui-docs-table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">İçerik</th>
-                            <th scope="col">Tür</th>
-                            <th scope="col">Boyut</th>
-                            <th scope="col">Durum</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in rows %}
-                            <tr>
-                                <td data-label="İçerik">
-                                    <span class="admin-result-field__label sr-only">İçerik</span>
-                                    <a class="aui-docs__open" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">{{ row.content_title }}</a>
-                                </td>
-                                <td data-label="Tür">
-                                    <span class="admin-result-field__label sr-only">Tür</span>
-                                    <span class="admin-result-field__value">{{ row.kind_label }}</span>
-                                </td>
-                                <td data-label="Boyut" class="aui-nowrap">
-                                    <span class="admin-result-field__label sr-only">Boyut</span>
-                                    <span class="admin-result-field__value">{{ row.byte_size_label }}</span>
-                                </td>
-                                <td data-label="Durum" class="aui-nowrap">
-                                    <span class="admin-result-field__label sr-only">Durum</span>
-                                    <span class="admin-status sr-only">{{ row.status_label }}</span>
-                                    {% include 'admin/_ui/status_chip.html.twig' with {
-                                        code: '',
-                                        label: row.status_label,
-                                        variant: row.status_tone == 'success' ? 'success' : (row.status_tone == 'warning' ? 'warning' : 'neutral')
-                                    } only %}
-                                </td>
-                            </tr>
+            {% set status_tabs = [] %}
+            {% for row in rows %}
+                {% if row.status_label not in status_tabs %}
+                    {% set status_tabs = status_tabs|merge([row.status_label]) %}
+                {% endif %}
+            {% endfor %}
+            <div class="tl-docs-layout">
+                <div>
+                    <div class="tl-doc-tabs" role="tablist" aria-label="Doküman durumları">
+                        <a class="btn btn-sm btn-outline-secondary is-current" href="#documents-list-heading" data-action="document-preview#filter" data-document-preview-status-param="">Tümü {{ total }}</a>
+                        {% for status in status_tabs %}
+                            <a class="btn btn-sm btn-outline-secondary" href="#documents-list-heading" data-action="document-preview#filter" data-document-preview-status-param="{{ status }}">{{ status }}</a>
                         {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% if last_page > 1 %}
-                        <nav class="aui-pagination" aria-label="Doküman listesi sayfaları">
-                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
-                            <div class="aui-pagination__links">
-                                {% if page > 1 %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_documents_inventory', {page: page - 1}) }}">Önceki</a>
-                                {% endif %}
-                                {% if page < last_page %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_documents_inventory', {page: page + 1}) }}">Sonraki</a>
-                                {% endif %}
-                            </div>
-                        </nav>
-                    {% endif %}
-                {% endblock %}
-            {% endembed %}
+                    </div>
+                    {% embed 'admin/_ui/table_card.html.twig' with {
+                        title: 'Doküman kayıtları',
+                        heading_id: 'documents-list-heading',
+                        count_label: total ~ ' kayıt',
+                        table_class: ' aui-docs-table'
+                    } %}
+                        {% block table %}
+                            <thead>
+                                <tr>
+                                    <th scope="col">Doküman</th>
+                                    <th scope="col">Tür</th>
+                                    <th scope="col">Boyut</th>
+                                    <th scope="col">Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in rows %}
+                                    <tr data-document-preview-target="row" data-action="click->document-preview#show" data-title="{{ row.content_title }}" data-kind="{{ row.kind_label }}" data-size="{{ row.byte_size_label }}" data-status="{{ row.status_label }}" data-href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">
+                                        <td data-label="İçerik">
+                                            <span class="admin-result-field__label sr-only">İçerik</span>
+                                            <a class="aui-docs__open" href="{{ path('app_admin_learning_content', {id: row.content_id}) }}">{{ row.content_title }}</a>
+                                        </td>
+                                        <td data-label="Tür">
+                                            <span class="admin-result-field__label sr-only">Tür</span>
+                                            <span class="admin-result-field__value">{{ row.kind_label }}</span>
+                                        </td>
+                                        <td data-label="Boyut" class="aui-nowrap">
+                                            <span class="admin-result-field__label sr-only">Boyut</span>
+                                            <span class="admin-result-field__value">{{ row.byte_size_label }}</span>
+                                        </td>
+                                        <td data-label="Durum" class="aui-nowrap">
+                                            <span class="admin-result-field__label sr-only">Durum</span>
+                                            <span class="admin-status sr-only">{{ row.status_label }}</span>
+                                            {% include 'admin/_ui/status_chip.html.twig' with {
+                                                code: '',
+                                                label: row.status_label,
+                                                variant: row.status_tone == 'success' ? 'success' : (row.status_tone == 'warning' ? 'warning' : 'neutral')
+                                            } only %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        {% endblock %}
+                        {% block footer %}
+                            {% if last_page > 1 %}
+                                <nav class="aui-pagination" aria-label="Doküman listesi sayfaları">
+                                    <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                                    <div class="aui-pagination__links">
+                                        {% if page > 1 %}
+                                            <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_documents_inventory', {page: page - 1}) }}">Önceki</a>
+                                        {% endif %}
+                                        {% if page < last_page %}
+                                            <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_documents_inventory', {page: page + 1}) }}">Sonraki</a>
+                                        {% endif %}
+                                    </div>
+                                </nav>
+                            {% endif %}
+                        {% endblock %}
+                    {% endembed %}
+                </div>
+                <aside class="card tl-docs-preview" aria-label="Önizleme">
+                    <div class="card-header"><h2 class="card-title">Önizleme</h2></div>
+                    <div class="card-body">
+                        <div class="tl-docs-preview__sheet" aria-hidden="true"></div>
+                        <p class="mt-3 mb-1"><strong data-document-preview-target="title">Bir doküman seç.</strong></p>
+                        <p class="text-secondary" data-document-preview-target="meta"></p>
+                        <a class="btn btn-primary" data-document-preview-target="open" href="{{ path('app_admin_documents_inventory') }}">İçeriği aç</a>
+                    </div>
+                </aside>
+            </div>
         {% endif %}
     </div>
 {% endblock %}

@@ -34,8 +34,9 @@
             { label: 'Eşlenen ders kimliği', value: subject.canonicalSubject.id.toRfc4122 }
         ]) %}
     {% endif %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: subject.name,
             description: 'Dersin bilgilerini, müfredat eşlemesini ve ünitelerini yönet.',
             back_href: path('app_admin_catalog'),
@@ -48,12 +49,12 @@
             <div class="aui-split__main">
                 {% embed 'admin/_ui/form_section.html.twig' with { title: 'Ders bilgileri', heading_id: 'catalog-subject-facts' } %}
                     {% block content %}
-                        <dl class="aui-kv">
-                            <div class="aui-kv__item"><dt>Sınıf</dt><dd>{{ subject.gradeLevel.value }}. sınıf</dd></div>
-                            <div class="aui-kv__item"><dt>Durum</dt><dd>{{ subject.status.labelTr }}</dd></div>
-                            <div class="aui-kv__item"><dt>Sıra</dt><dd>{{ subject.position }}</dd></div>
+                        <dl class="datagrid aui-kv">
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sınıf</dt><dd class="datagrid-content">{{ subject.gradeLevel.value }}. sınıf</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Durum</dt><dd class="datagrid-content">{{ subject.status.labelTr }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sıra</dt><dd class="datagrid-content">{{ subject.position }}</dd></div>
                             {% if subject.sourceCode and subject.sourceUrl %}
-                                <div class="aui-kv__item"><dt>Kaynak</dt><dd><a href="{{ subject.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a></dd></div>
+                                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kaynak</dt><dd class="datagrid-content"><a href="{{ subject.sourceUrl }}" rel="noopener noreferrer" target="_blank">Resmî program</a></dd></div>
                             {% endif %}
                         </dl>
                         {% include 'admin/_ui/tech_details.html.twig' with { items: tech_items } only %}
@@ -87,7 +88,7 @@
                                         <td id="catalog-unit-{{ u.id.toRfc4122 }}"><span class="aui-table__title">{{ u.name }}</span></td>
                                         <td>{% include 'admin/_ui/status_chip.html.twig' with { code: u.status.value, label: u.status.labelTr } only %}</td>
                                         <td class="aui-table__num">{{ u.position }}</td>
-                                        <td class="aui-table__end"><a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_catalog_unit', {id: u.id.toRfc4122}) }}" aria-describedby="catalog-unit-{{ u.id.toRfc4122 }}">Detay</a></td>
+                                        <td class="aui-table__end"><a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_catalog_unit', {id: u.id.toRfc4122}) }}" aria-describedby="catalog-unit-{{ u.id.toRfc4122 }}">Detay</a></td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
@@ -112,7 +113,7 @@
                                 <input type="hidden" name="_token" value="{{ csrf_token('catalog_canonical_map_' ~ subject.id.toRfc4122) }}">
                                 <div class="aui-field">
                                     <label class="aui-label" for="catalog-canonical-select">Aktif konu alanı</label>
-                                    <select class="aui-control" id="catalog-canonical-select" name="canonical_subject_id">
+                                    <select class="form-control aui-control" id="catalog-canonical-select" name="canonical_subject_id">
                                         <option value="">— Eşlemeyi kaldır —</option>
                                         {% for cs in canonical_subjects %}
                                             <option value="{{ cs.id.toRfc4122 }}"

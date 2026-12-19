@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'Yeni program',
             description: 'Önce dersi seç ya da oluştur, sonra programın taslak sürümünü ekle.',
             back_href: path('app_admin_curriculum'),
@@ -52,9 +53,9 @@
                 {{ form_end(subject_form) }}
 
                 {% for subject in subject_cards %}
-                    <article class="aui-card aui-form-section aui-curriculum-subject" aria-labelledby="curriculum-subject-{{ subject.id }}">
-                        <div class="aui-form-section__head">
-                            <h2 class="aui-card__title" id="curriculum-subject-{{ subject.id }}">{{ subject.name }}</h2>
+                    <article class="card aui-card aui-form-section aui-curriculum-subject" aria-labelledby="curriculum-subject-{{ subject.id }}">
+                        <div class="card-header aui-form-section__head">
+                            <h2 class="card-title aui-card__title" id="curriculum-subject-{{ subject.id }}">{{ subject.name }}</h2>
                             <p class="aui-form-section__desc">Kendi durumu: {{ subject.status.value == 'active' ? 'Aktif' : (subject.status.value == 'archived' ? 'Arşiv' : 'Pasif') }}. Pasif ders öğrenciyi kapatır. Arşiv geri açılmaz.</p>
                         </div>
                         <div class="aui-form-section__body">
@@ -64,12 +65,12 @@
                                     <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_subject_rename', { subject: subject.id }) }}">
                                         <div class="aui-field">
                                             <label class="aui-label" for="subject-name-{{ subject.id }}">Ders adı</label>
-                                            <input class="aui-control" id="subject-name-{{ subject.id }}" name="admin_curriculum_rename_subject[title]" value="{{ subject.name }}" maxlength="160">
+                                            <input class="form-control aui-control" id="subject-name-{{ subject.id }}" name="admin_curriculum_rename_subject[title]" value="{{ subject.name }}" maxlength="160">
                                         </div>
                                         <input type="hidden" name="admin_curriculum_rename_subject[reasonCode]" value="curriculum_correction">
                                         <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_rename_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Ad değişikliğini onaylıyorum</span></span></label>
                                         <input type="hidden" name="admin_curriculum_rename_subject[_token]" value="{{ csrf_token('admin_curriculum_rename_' ~ subject.id) }}">
-                                        <div><button class="aui-btn aui-btn--secondary" type="submit">Ders adını kaydet</button></div>
+                                        <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Ders adını kaydet</button></div>
                                     </form>
                                     {% if can_availability and subject.status.value == 'active' %}
                                         <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_subject_access', { subject: subject.id, mode: 'pasif' }) }}">
@@ -77,14 +78,14 @@
                                             <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_passive_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Dersi pasif yapmayı onaylıyorum</span></span></label>
                                             <input type="hidden" name="admin_curriculum_passive_subject[reasonCode]" value="curriculum_passive">
                                             <input type="hidden" name="admin_curriculum_passive_subject[_token]" value="{{ csrf_token('admin_curriculum_pasif_' ~ subject.id) }}">
-                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Dersi pasif yap</button></div>
+                                            <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Dersi pasif yap</button></div>
                                         </form>
                                     {% elseif can_availability %}
                                         <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_subject_access', { subject: subject.id, mode: 'aktif' }) }}">
                                             <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_active_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Dersi yeniden aktif etmeyi onaylıyorum</span></span></label>
                                             <input type="hidden" name="admin_curriculum_active_subject[reasonCode]" value="curriculum_activate">
                                             <input type="hidden" name="admin_curriculum_active_subject[_token]" value="{{ csrf_token('admin_curriculum_aktif_' ~ subject.id) }}">
-                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Dersi yeniden aktif yap</button></div>
+                                            <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Dersi yeniden aktif yap</button></div>
                                         </form>
                                     {% endif %}
                                     {% if can_archive and subject.status.value != 'archived' %}
@@ -92,7 +93,7 @@
                                             <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_archive_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Dersi arşivlemeyi onaylıyorum. Arşiv geri açılmaz.</span></span></label>
                                             <input type="hidden" name="admin_curriculum_archive_subject[reasonCode]" value="curriculum_archive">
                                             <input type="hidden" name="admin_curriculum_archive_subject[_token]" value="{{ csrf_token('admin_curriculum_archive_subject_' ~ subject.id) }}">
-                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Dersi arşivle</button></div>
+                                            <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Dersi arşivle</button></div>
                                         </form>
                                     {% endif %}
                                     {% if can_archive and subject.status.value == 'active' %}
@@ -101,15 +102,15 @@
                                             <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_delete_subject[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Kalıcı silmeyi onaylıyorum</span></span></label>
                                             <input type="hidden" name="admin_curriculum_delete_subject[reasonCode]" value="curriculum_delete">
                                             <input type="hidden" name="admin_curriculum_delete_subject[_token]" value="{{ csrf_token('admin_curriculum_delete_subject_' ~ subject.id) }}">
-                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Dersi sil</button></div>
+                                            <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Dersi sil</button></div>
                                         </form>
                                     {% endif %}
                                 </div>
                             </details>
                             <details class="aui-tech">
                                 <summary>Teknik bilgiler</summary>
-                                <dl class="aui-kv aui-kv--tight">
-                                    <div class="aui-kv__item"><dt>Teknik kod</dt><dd><code>{{ subject.code }}</code></dd></div>
+                                <dl class="datagrid aui-kv aui-kv--tight">
+                                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Teknik kod</dt><dd class="datagrid-content"><code>{{ subject.code }}</code></dd></div>
                                 </dl>
                                 <p class="aui-help">Kod değişmez. Bu kod resmî kazanım kodu değildir.</p>
                             </details>

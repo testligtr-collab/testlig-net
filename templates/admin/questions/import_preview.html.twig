@@ -16,8 +16,9 @@
 {% block panel_content %}
     {% set row_variants = { create: 'success', skip: 'neutral', conflict: 'warning', error: 'danger' } %}
     {% set row_labels = { create: 'Oluşturulacak', skip: 'Atlanacak', conflict: 'Çakışma', error: 'Hatalı' } %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'İçe aktarma önizlemesi',
             description: 'Dosyadaki satırlar aşağıda listelenir; onaylarsan sorular taslak olarak oluşturulur.',
             back_href: path('app_admin_question_import'),

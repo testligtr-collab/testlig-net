@@ -39,8 +39,9 @@
         archive: { route: 'app_admin_test_archive', button: 'Arşivle', kind: 'danger' }
     } %}
     {% set flow = flow_forms[progress.next.kind]|default(null) %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: revision.title,
             description: 'Testin içeriğini, yayın durumunu ve öğrenci erişimini buradan yönet.',
             back_href: path('app_admin_tests'),
@@ -49,22 +50,22 @@
             actions: header_actions
         } only %}
 
-        <section class="aui-card aui-statusline" aria-label="Test özeti">
-            <dl class="aui-kv aui-kv--tight aui-statusline__list">
-                <div class="aui-kv__item"><dt>Test türü</dt><dd>{{ type_label }}</dd></div>
-                <div class="aui-kv__item"><dt>Ders</dt><dd>{{ subject_name }}</dd></div>
-                <div class="aui-kv__item"><dt>Sınıf</dt><dd>{{ grade_label }}</dd></div>
-                <div class="aui-kv__item"><dt>Soru sayısı</dt><dd data-testid="test-detail-count">{{ question_count }}</dd></div>
-                <div class="aui-kv__item"><dt>Toplam puan</dt><dd data-testid="test-detail-points">{{ total_points }}</dd></div>
-                <div class="aui-kv__item"><dt>Süre</dt><dd data-testid="test-detail-duration">{{ duration_label }}</dd></div>
+        <section class="card aui-card aui-statusline" aria-label="Test özeti">
+            <dl class="datagrid aui-kv aui-kv--tight aui-statusline__list">
+                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Test türü</dt><dd class="datagrid-content">{{ type_label }}</dd></div>
+                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Ders</dt><dd class="datagrid-content">{{ subject_name }}</dd></div>
+                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sınıf</dt><dd class="datagrid-content">{{ grade_label }}</dd></div>
+                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Soru sayısı</dt><dd class="datagrid-content" data-testid="test-detail-count">{{ question_count }}</dd></div>
+                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Toplam puan</dt><dd class="datagrid-content" data-testid="test-detail-points">{{ total_points }}</dd></div>
+                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Süre</dt><dd class="datagrid-content" data-testid="test-detail-duration">{{ duration_label }}</dd></div>
             </dl>
         </section>
 
         <div class="aui-split aui-split--content">
             <div class="aui-split__main">
-                <section class="aui-card aui-form-section" aria-labelledby="test-content-heading">
-                    <div class="aui-form-section__head">
-                        <h2 class="aui-card__title" id="test-content-heading">Test içeriği</h2>
+                <section class="card aui-card aui-form-section" aria-labelledby="test-content-heading">
+                    <div class="card-header aui-form-section__head">
+                        <h2 class="card-title aui-card__title" id="test-content-heading">Test içeriği</h2>
                     </div>
                     <div class="aui-form-section__body">
                         <h3 class="aui-subtitle">Yönerge</h3>
@@ -214,7 +215,7 @@
                                                 <input type="hidden" name="note" value="{{ reason_placement_create }}">
                                                 <div class="aui-field">
                                                     <label class="aui-label" for="placement-topic">Katalog konusu</label>
-                                                    <select class="aui-control" name="catalog_topic_id" id="placement-topic" required>
+                                                    <select class="form-control aui-control" name="catalog_topic_id" id="placement-topic" required>
                                                         <option value="">Seçin</option>
                                                         {% for t in bindable_topics %}
                                                             <option value="{{ t.id.toRfc4122 }}" data-next-position="{{ suggested_positions[t.id.toRfc4122]|default(0) }}">{{ t.unit.subject.name }} / {{ t.unit.name }} / {{ t.name }}</option>

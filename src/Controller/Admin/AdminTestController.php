@@ -668,6 +668,7 @@ final class AdminTestController extends AdminBaseController
                     'id' => $question->getId()->toRfc4122(),
                     'code' => $question->getCode(),
                     'stem' => $questionRevision instanceof QuestionRevision ? ($this->plainLines($questionRevision->getStemContent())[0] ?? '') : '',
+                    'difficulty' => $questionRevision instanceof QuestionRevision ? $questionRevision->getDifficulty()->value : '',
                 ];
             }
         }
@@ -870,7 +871,7 @@ final class AdminTestController extends AdminBaseController
     }
 
     /**
-     * @return list<array{position: int, code: string, points: string, stem: string, question_id: string}>
+     * @return list<array{position: int, code: string, points: string, stem: string, question_id: string, difficulty: string}>
      */
     private function itemRows(AssessmentRevision $revision): array
     {
@@ -883,6 +884,7 @@ final class AdminTestController extends AdminBaseController
                 'points' => $item->getPoints(),
                 'stem' => $lines[0] ?? '',
                 'question_id' => $item->getQuestion()->getId()->toRfc4122(),
+                'difficulty' => $item->getQuestionRevision()->getDifficulty()->value,
             ];
         }
 
@@ -1251,7 +1253,7 @@ final class AdminTestController extends AdminBaseController
     }
 
     /**
-     * @return array{position: string, code: string, points: string, stem: string, question_id: string}|null
+     * @return array{position: string, code: string, points: string, stem: string, question_id: string, difficulty: string}|null
      */
     private function selectableRow(string $questionId, ?GradeLevel $grade, ?Subject $subject, string $position, string $points): ?array
     {
@@ -1277,6 +1279,7 @@ final class AdminTestController extends AdminBaseController
             'points' => $this->pointsRaw($points),
             'stem' => $this->plainLines($revision->getStemContent())[0] ?? '',
             'question_id' => $question->getId()->toRfc4122(),
+            'difficulty' => $revision->getDifficulty()->value,
         ];
     }
 

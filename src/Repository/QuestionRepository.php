@@ -111,6 +111,44 @@ class QuestionRepository extends ServiceEntityRepository
     }
 
     /**
+     * Visible platform question counts by grade and subject, without the list cap.
+     *
+     * @return list<array{grade: int, subject_id: string, total: int}>
+     */
+    public function countPlatformVisibleByGradeSubject(User $actor, bool $seeAll): array
+    {
+        $rows = $this->platformVisibleQuery($actor, $seeAll)
+            ->select('q.gradeLevel AS grade', 'IDENTITY(q.subject) AS subjectId', 'COUNT(q.id) AS total')
+            ->groupBy('q.gradeLevel')
+            ->addGroupBy('q.subject')
+            ->getQuery()
+            ->getArrayResult();
+        $counts = [];
+        foreach ($rows as $row) {
+            $grade = $row['grade'] ?? null;
+            $gradeValue = $grade instanceof GradeLevel ? $grade->value : (int) $grade;
+            $subjectId = $row['subjectId'] ?? '';
+            if ($subjectId instanceof Uuid) {
+                $subjectId = $subjectId->toRfc4122();
+            } elseif (\is_string($subjectId) && 16 === \strlen($subjectId)) {
+                $subjectId = Uuid::fromBinary($subjectId)->toRfc4122();
+            } elseif (!\is_string($subjectId)) {
+                continue;
+            }
+            if ($gradeValue < 1 || '' === $subjectId) {
+                continue;
+            }
+            $counts[] = [
+                'grade' => $gradeValue,
+                'subject_id' => strtolower($subjectId),
+                'total' => (int) ($row['total'] ?? 0),
+            ];
+        }
+
+        return $counts;
+    }
+
+    /**
      * Newest visible platform questions. Subject is joined so the list does not query it per row.
      *
      * @param list<QuestionDifficulty>|null $difficulties

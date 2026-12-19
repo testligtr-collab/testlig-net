@@ -14,8 +14,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: content.title,
             description: 'Sürümün bloklarını düzenle, kaydet ve önizle.',
             back_href: path('app_admin_learning_content', {id: content.id.toRfc4122}),
@@ -101,7 +102,7 @@
                                 {% if block.type == 'heading' %}
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-level">Seviye</label>
-                                        <select class="aui-control" id="block-{{ bi }}-level" name="blocks[{{ bi }}][level]">
+                                        <select class="form-control aui-control" id="block-{{ bi }}-level" name="blocks[{{ bi }}][level]">
                                             {% for level in 1..3 %}
                                                 <option value="{{ level }}" {% if block.level == level %}selected{% endif %}>H{{ level }}</option>
                                             {% endfor %}
@@ -109,27 +110,27 @@
                                     </div>
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-text">Metin</label>
-                                        <input class="aui-control" type="text" id="block-{{ bi }}-text" name="blocks[{{ bi }}][text]" value="{{ block.text }}" required>
+                                        <input class="form-control aui-control" type="text" id="block-{{ bi }}-text" name="blocks[{{ bi }}][text]" value="{{ block.text }}" required>
                                     </div>
                                 {% elseif block.type == 'paragraph' or block.type == 'quote' %}
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-text">Metin</label>
-                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-text" name="blocks[{{ bi }}][text]" rows="8" required>{{ block.text }}</textarea>
+                                        <textarea class="form-control aui-control aui-control--area" id="block-{{ bi }}-text" name="blocks[{{ bi }}][text]" rows="8" required>{{ block.text }}</textarea>
                                     </div>
                                 {% elseif block.type == 'list' %}
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-items">Maddeler (satır başına bir)</label>
-                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-items" name="blocks[{{ bi }}][items]" rows="8" required>{{ block.items_text }}</textarea>
+                                        <textarea class="form-control aui-control aui-control--area" id="block-{{ bi }}-items" name="blocks[{{ bi }}][items]" rows="8" required>{{ block.items_text }}</textarea>
                                     </div>
                                 {% elseif block.type == 'math' %}
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-latex">LaTeX</label>
-                                        <input class="aui-control" type="text" id="block-{{ bi }}-latex" name="blocks[{{ bi }}][latex]" value="{{ block.latex }}" required>
+                                        <input class="form-control aui-control" type="text" id="block-{{ bi }}-latex" name="blocks[{{ bi }}][latex]" value="{{ block.latex }}" required>
                                     </div>
                                 {% elseif block.type == 'callout' %}
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-variant">Tür</label>
-                                        <select class="aui-control" id="block-{{ bi }}-variant" name="blocks[{{ bi }}][variant]">
+                                        <select class="form-control aui-control" id="block-{{ bi }}-variant" name="blocks[{{ bi }}][variant]">
                                             {% for variant in ['info', 'warning', 'tip', 'note'] %}
                                                 <option value="{{ variant }}" {% if block.variant == variant %}selected{% endif %}>{{ variant|workflow_label('callout') }}</option>
                                             {% endfor %}
@@ -137,21 +138,21 @@
                                     </div>
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-callout">Metin</label>
-                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-callout" name="blocks[{{ bi }}][callout_text]" rows="6" required>{{ block.callout_text }}</textarea>
+                                        <textarea class="form-control aui-control aui-control--area" id="block-{{ bi }}-callout" name="blocks[{{ bi }}][callout_text]" rows="6" required>{{ block.callout_text }}</textarea>
                                     </div>
                                 {% elseif block.type == 'video' %}
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-video-title">Başlık</label>
-                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-video-title" name="blocks[{{ bi }}][video_title]" rows="2">{{ block.video_title }}</textarea>
+                                        <textarea class="form-control aui-control aui-control--area" id="block-{{ bi }}-video-title" name="blocks[{{ bi }}][video_title]" rows="2">{{ block.video_title }}</textarea>
                                     </div>
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-video-description">Açıklama</label>
-                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-video-description" name="blocks[{{ bi }}][video_description]" rows="4">{{ block.video_description }}</textarea>
+                                        <textarea class="form-control aui-control aui-control--area" id="block-{{ bi }}-video-description" name="blocks[{{ bi }}][video_description]" rows="4">{{ block.video_description }}</textarea>
                                     </div>
                                 {% elseif block.type == 'document' %}
                                     <div class="aui-field">
                                         <label class="aui-label" for="block-{{ bi }}-document">Görünen bağlantı metni</label>
-                                        <textarea class="aui-control aui-control--area" id="block-{{ bi }}-document" name="blocks[{{ bi }}][document_label]" rows="2" required>{{ block.document_label }}</textarea>
+                                        <textarea class="form-control aui-control aui-control--area" id="block-{{ bi }}-document" name="blocks[{{ bi }}][document_label]" rows="2" required>{{ block.document_label }}</textarea>
                                     </div>
                                 {% endif %}
                             </fieldset>
@@ -212,7 +213,7 @@
                             <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
                             <div class="aui-field">
                                 <label class="aui-label" for="block-add-type">Tür</label>
-                                <select class="aui-control" id="block-add-type" name="block_type" required>
+                                <select class="form-control aui-control" id="block-add-type" name="block_type" required>
                                     {% for label, value in type_choices %}
                                         <option value="{{ value }}">{{ label }}</option>
                                     {% endfor %}
@@ -235,15 +236,15 @@
                             <input type="hidden" name="expected_content_hash" value="{{ revision.contentHash }}">
                             <div class="aui-field">
                                 <label class="aui-label" for="video-url">Video adresi</label>
-                                <input class="aui-control" type="url" id="video-url" name="video_url" required placeholder="https://">
+                                <input class="form-control aui-control" type="url" id="video-url" name="video_url" required placeholder="https://">
                             </div>
                             <div class="aui-field">
                                 <label class="aui-label" for="video-title">Başlık</label>
-                                <textarea class="aui-control aui-control--area" id="video-title" name="title" rows="2"></textarea>
+                                <textarea class="form-control aui-control aui-control--area" id="video-title" name="title" rows="2"></textarea>
                             </div>
                             <div class="aui-field">
                                 <label class="aui-label" for="video-description">Açıklama</label>
-                                <textarea class="aui-control aui-control--area" id="video-description" name="description" rows="4"></textarea>
+                                <textarea class="form-control aui-control aui-control--area" id="video-description" name="description" rows="4"></textarea>
                             </div>
                             {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Video ekle' }] } only %}
                         </form>
@@ -261,7 +262,7 @@
                         <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
                         <div class="aui-field">
                             <label class="aui-label" for="pdf-file">PDF dosyası</label>
-                            <input class="aui-control aui-control--file" type="file" name="pdf" accept="application/pdf,.pdf" required id="pdf-file">
+                            <input class="form-control aui-control aui-control--file" type="file" name="pdf" accept="application/pdf,.pdf" required id="pdf-file">
                         </div>
                         <p id="pdf-file-meta" class="aui-help" role="status"></p>
                         {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'PDF yükle' }] } only %}
@@ -290,7 +291,7 @@
                                             <input type="hidden" name="handle" value="{{ card.handle }}">
                                             <div class="aui-field">
                                                 <label class="aui-label" for="pdf-label-{{ loop.index }}">Görünen bağlantı metni</label>
-                                                <textarea class="aui-control aui-control--area" id="pdf-label-{{ loop.index }}" name="label" rows="2" required></textarea>
+                                                <textarea class="form-control aui-control aui-control--area" id="pdf-label-{{ loop.index }}" name="label" rows="2" required></textarea>
                                             </div>
                                             <div>{% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', label: 'Sürüme ekle' } only %}</div>
                                         </form>

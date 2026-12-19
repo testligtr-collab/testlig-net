@@ -3,14 +3,11 @@
 {% elseif usages is empty %}
     <p class="aui-usage__empty">Henüz kullanılmadı</p>
 {% else %}
-    <ul class="aui-usage__list">
+    <ul class="list-group list-group-flush aui-usage__list">
         {% for usage in usages %}
-            <li>
+            <li class="list-group-item px-0">
                 <a class="aui-link-strong" href="{{ path('app_admin_test_show', {id: usage.assessment_id}) }}">{{ usage.title }}</a>
-                <span>Test sürümü #{{ usage.assessment_revision }}</span>
-                <span>Soru sürümü #{{ usage.question_revision }}</span>
-                <span>Konum {{ usage.position }}</span>
-                <span>{{ usage.current ? 'Güncel sürüm' : 'Eski sürüm' }}</span>
+                <div class="text-secondary">Test sürümü #{{ usage.assessment_revision }} · Soru sürümü #{{ usage.question_revision }} · Konum {{ usage.position }} · {{ usage.current ? 'Güncel sürüm' : 'Eski sürüm' }}</div>
             </li>
         {% endfor %}
     </ul>

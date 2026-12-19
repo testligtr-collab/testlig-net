@@ -14,17 +14,18 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-narrow">
+    <div class="container-xl aui-page aui-narrow">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'Önizleme',
             description: 'Bu görünüm cevap anahtarını göstermez.',
             back_href: path('app_admin_question_show', {id: question.id.toRfc4122}),
             back_label: 'Soruya dön'
         } only %}
 
-        <section class="aui-card aui-qprev" aria-labelledby="question-preview-heading" data-testid="question-preview">
-            <div class="aui-card__head">
-                <h2 class="aui-card__title" id="question-preview-heading">Soru</h2>
+        <section class="card aui-card aui-qprev" aria-labelledby="question-preview-heading" data-testid="question-preview">
+            <div class="card-header aui-card__head">
+                <h2 class="card-title aui-card__title" id="question-preview-heading">Soru</h2>
             </div>
             <div class="aui-qprev__body aui-qdoc">
                 {% if stem_blocks|default([]) is not empty %}

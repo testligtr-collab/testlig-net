@@ -16,8 +16,9 @@
 
 {% block panel_content %}
     {% set header_actions = can_manage ? [{ kind: 'secondary', label: 'Düzenle', href: path('app_admin_catalog_topic_edit', {id: topic.id.toRfc4122}) }] : [] %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: topic.name,
             description: 'Konunun bilgilerini ve öğrenme içeriği yerleşimlerini yönet.',
             back_href: path('app_admin_catalog_unit', {id: unit.id.toRfc4122}),
@@ -28,12 +29,12 @@
 
         {% embed 'admin/_ui/form_section.html.twig' with { title: 'Konu bilgileri', heading_id: 'catalog-topic-facts' } %}
             {% block content %}
-                <dl class="aui-kv">
-                    <div class="aui-kv__item"><dt>Durum</dt><dd>{{ topic.status.labelTr }}</dd></div>
-                    <div class="aui-kv__item"><dt>Sıra</dt><dd>{{ topic.position }}</dd></div>
-                    <div class="aui-kv__item">
-                        <dt>Müfredat dersi</dt>
-                        <dd>
+                <dl class="datagrid aui-kv">
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Durum</dt><dd class="datagrid-content">{{ topic.status.labelTr }}</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sıra</dt><dd class="datagrid-content">{{ topic.position }}</dd></div>
+                    <div class="datagrid-item aui-kv__item">
+                        <dt class="datagrid-title">Müfredat dersi</dt>
+                        <dd class="datagrid-content">
                             {% if subject.canonicalSubject %}
                                 {{ subject.canonicalSubject.name }}
                             {% else %}
@@ -127,7 +128,7 @@
                             <input type="hidden" name="note" value="{{ reason_placement_create }}">
                             <div class="aui-field">
                                 <label class="aui-label" for="topic-placement-content">Yayımlanmış içerik</label>
-                                <select class="aui-control" name="learning_content_id" id="topic-placement-content" required>
+                                <select class="form-control aui-control" name="learning_content_id" id="topic-placement-content" required>
                                     <option value="">Seçin</option>
                                     {% for c in published_contents %}
                                         <option value="{{ c.id.toRfc4122 }}" data-title="{{ c.title }}" data-summary="{{ c.summary }}">{{ c.title }} ({{ c.code }})</option>
@@ -136,20 +137,20 @@
                             </div>
                             <div class="aui-field">
                                 <label class="aui-label" for="topic-placement-title">Görünen başlık</label>
-                                <input class="aui-control" type="text" name="display_title" id="topic-placement-title" required minlength="2" maxlength="200">
+                                <input class="form-control aui-control" type="text" name="display_title" id="topic-placement-title" required minlength="2" maxlength="200">
                                 <p class="aui-help">Kısa adres başlıktan otomatik üretilir. Sıra, bu konudaki sonraki boş değerdir.</p>
                             </div>
                             <div class="aui-field">
                                 <label class="aui-label" for="topic-placement-summary">Özet</label>
-                                <textarea class="aui-control aui-control--area" name="summary" id="topic-placement-summary" maxlength="3000" rows="3"></textarea>
+                                <textarea class="form-control aui-control aui-control--area" name="summary" id="topic-placement-summary" maxlength="3000" rows="3"></textarea>
                             </div>
                             <div class="aui-field">
                                 <label class="aui-label" for="topic-placement-position">Sıra</label>
-                                <input class="aui-control" type="number" name="position" id="topic-placement-position" required value="{{ suggested_position }}" min="0" step="1">
+                                <input class="form-control aui-control" type="number" name="position" id="topic-placement-position" required value="{{ suggested_position }}" min="0" step="1">
                             </div>
                             <div class="aui-field">
                                 <label class="aui-label" for="topic-placement-note">İşlem notu (opsiyonel)</label>
-                                <textarea class="aui-control aui-control--area" name="operator_note" id="topic-placement-note" maxlength="500" rows="2"></textarea>
+                                <textarea class="form-control aui-control aui-control--area" name="operator_note" id="topic-placement-note" maxlength="500" rows="2"></textarea>
                             </div>
                             {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'primary', type: 'submit', label: 'Taslak yerleşim oluştur' }] } only %}
                         </form>

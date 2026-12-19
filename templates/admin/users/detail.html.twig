@@ -29,7 +29,7 @@
         'ROLE_TEACHER': 'teacher',
         'ROLE_EXPERT_TEACHER': 'teacher',
         'ROLE_HEAD_TEACHER': 'teacher',
-        'ROLE_INSTITUTION_MANAGER': 'admin',
+        'ROLE_INSTITUTION_MANAGER': 'institution',
         'ROLE_MODERATOR': 'moderator',
         'ROLE_ADMIN': 'admin',
         'ROLE_SUPER_ADMIN': 'admin'
@@ -61,7 +61,7 @@
                 <div class="aui-tags d-flex flex-wrap gap-1" data-testid="user-detail-pills">
                     {% include 'admin/_ui/status_chip.html.twig' with { code: user.status.value, variant: status_variant } only %}
                     {% for role in user.globalRoles %}
-                        <span class="badge bg-azure-lt aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
+                        <span class="badge aui-role-badge aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
                     {% endfor %}
                 </div>
             </div>

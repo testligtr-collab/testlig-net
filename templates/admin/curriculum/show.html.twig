@@ -17,7 +17,7 @@
     {% set node_variants = { 'active': 'success', 'inactive': 'warning', 'archived': 'neutral' } %}
     {% set closed_by_parent = program.status.value != 'published' %}
     {% set invalid_name = invalid_form ? invalid_form.vars.name : '' %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% if invalid_form and invalid_form.vars.errors|length > 0 %}
             <div class="aui-notice aui-notice--error" role="alert" tabindex="-1">
                 {% for error in invalid_form.vars.errors %}
@@ -30,6 +30,7 @@
         {% endif %}
 
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: program.name,
             description: 'Programın özetini, ünite, konu ve kazanım ağacını ve yayın işlemlerini yönet.',
             back_href: path('app_admin_curriculum', { sinif: program.gradeLevel.value }),
@@ -37,25 +38,25 @@
             status: { code: '', label: program_labels[program.status.value], variant: program_variants[program.status.value] }
         } only %}
 
-        <section class="aui-card aui-form-section" aria-labelledby="curriculum-node">
-            <div class="aui-form-section__head">
-                <h2 class="aui-card__title" id="curriculum-node">Program özeti</h2>
+        <section class="card aui-card aui-form-section" aria-labelledby="curriculum-node">
+            <div class="card-header aui-form-section__head">
+                <h2 class="card-title aui-card__title" id="curriculum-node">Program özeti</h2>
                 <p class="aui-form-section__desc">{{ program.subject.name }} · {{ program.gradeLevel.value }}. sınıf</p>
             </div>
             <div class="aui-form-section__body">
-                <dl class="aui-kv">
-                    <div class="aui-kv__item"><dt>Ders</dt><dd>{{ program.subject.name }}</dd></div>
-                    <div class="aui-kv__item"><dt>Sınıf</dt><dd>{{ program.gradeLevel.value }}. sınıf</dd></div>
-                    <div class="aui-kv__item"><dt>Sürüm</dt><dd>{{ program.version }}</dd></div>
-                    <div class="aui-kv__item"><dt>Yayın</dt><dd>{{ program_labels[program.status.value] }}</dd></div>
-                    <div class="aui-kv__item"><dt>Öğrenci erişimi</dt><dd>{{ program.studentAccess.value == 'active' ? 'Aktif' : 'Pasif' }}</dd></div>
+                <dl class="datagrid aui-kv">
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Ders</dt><dd class="datagrid-content">{{ program.subject.name }}</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sınıf</dt><dd class="datagrid-content">{{ program.gradeLevel.value }}. sınıf</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sürüm</dt><dd class="datagrid-content">{{ program.version }}</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Yayın</dt><dd class="datagrid-content">{{ program_labels[program.status.value] }}</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Öğrenci erişimi</dt><dd class="datagrid-content">{{ program.studentAccess.value == 'active' ? 'Aktif' : 'Pasif' }}</dd></div>
                 </dl>
                 <p class="aui-help">{{ access_note }}</p>
                 <p class="aui-help">Pasif yapmak öğrenciyi kapatır ve geri alınır. Yayın ile alt kayıtların kendi durumu değişmez. Arşiv ayrıdır ve geri açılmaz. Emekliye ayırma da geri açılmaz.</p>
                 <details class="aui-tech">
                     <summary>Teknik bilgiler</summary>
-                    <dl class="aui-kv aui-kv--tight">
-                        <div class="aui-kv__item"><dt>Teknik kod</dt><dd><code>{{ program.code }}</code></dd></div>
+                    <dl class="datagrid aui-kv aui-kv--tight">
+                        <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Teknik kod</dt><dd class="datagrid-content"><code>{{ program.code }}</code></dd></div>
                     </dl>
                     <p class="aui-help">Bu kod resmî kazanım kodu değildir. Kod, ders, sınıf düzeyi ve sürüm yerinde değişmez.</p>
                 </details>
@@ -68,7 +69,7 @@
                                 <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_passive_program[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Programı pasif yapmayı onaylıyorum. Yayın ve alt kayıtların kendi durumu değişmez.</span></span></label>
                                 <input type="hidden" name="admin_curriculum_passive_program[reasonCode]" value="curriculum_passive">
                                 <input type="hidden" name="admin_curriculum_passive_program[_token]" value="{{ csrf_token('admin_curriculum_pasif_' ~ program.id) }}">
-                                <div><button class="aui-btn aui-btn--secondary" type="submit">Programı pasif yap</button></div>
+                                <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Programı pasif yap</button></div>
                             </form>
                         {% elseif can_availability %}
                             <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_program_access', { id: program.id, mode: 'aktif' }) }}">
@@ -76,16 +77,16 @@
                                 <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_active_program[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Programı yeniden aktif etmeyi onaylıyorum</span></span></label>
                                 <input type="hidden" name="admin_curriculum_active_program[reasonCode]" value="curriculum_activate">
                                 <input type="hidden" name="admin_curriculum_active_program[_token]" value="{{ csrf_token('admin_curriculum_aktif_' ~ program.id) }}">
-                                <div><button class="aui-btn aui-btn--secondary" type="submit">Programı yeniden aktif yap</button></div>
+                                <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Programı yeniden aktif yap</button></div>
                             </form>
                         {% endif %}
                         {% if can_manage %}
                             <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_rename', { id: program.id }) }}">
-                                <div class="aui-field"><label class="aui-label" for="curriculum-program-name">Program adı</label><input class="aui-control" id="curriculum-program-name" name="admin_curriculum_rename_program[title]" value="{{ program.name }}" maxlength="160"></div>
+                                <div class="aui-field"><label class="aui-label" for="curriculum-program-name">Program adı</label><input class="form-control aui-control" id="curriculum-program-name" name="admin_curriculum_rename_program[title]" value="{{ program.name }}" maxlength="160"></div>
                                 <input type="hidden" name="admin_curriculum_rename_program[reasonCode]" value="curriculum_correction">
                                 <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_rename_program[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Ad değişikliğini onaylıyorum</span></span></label>
                                 <input type="hidden" name="admin_curriculum_rename_program[_token]" value="{{ csrf_token('admin_curriculum_rename_' ~ program.id) }}">
-                                <div><button class="aui-btn aui-btn--primary" type="submit">Program adını kaydet</button></div>
+                                <div><button class="btn btn-primary aui-btn aui-btn--primary" type="submit">Program adını kaydet</button></div>
                                 <p class="aui-help">Kod, ders, sınıf düzeyi ve sürüm değişmez.</p>
                             </form>
                         {% endif %}
@@ -123,11 +124,11 @@
                             <summary role="button">İşlemler</summary>
                             {% if can_manage and unit.status.value != 'archived' %}
                                 <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_rename_node', { id: program.id, kind: 'unite', node: unit.id }) }}">
-                                    <label class="aui-field"><span class="aui-label">Ünite adı</span><input class="aui-control" name="admin_curriculum_rename_unite[title]" value="{{ unit.title }}" maxlength="160"></label>
+                                    <label class="aui-field"><span class="aui-label">Ünite adı</span><input class="form-control aui-control" name="admin_curriculum_rename_unite[title]" value="{{ unit.title }}" maxlength="160"></label>
                                     <input type="hidden" name="admin_curriculum_rename_unite[reasonCode]" value="curriculum_correction">
                                     <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_rename_unite[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Ad değişikliğini onaylıyorum</span></span></label>
                                     <input type="hidden" name="admin_curriculum_rename_unite[_token]" value="{{ csrf_token('admin_curriculum_rename_' ~ unit.id) }}">
-                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Ünite adını kaydet</button></div>
+                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Ünite adını kaydet</button></div>
                                 </form>
                             {% endif %}
                             {% if can_availability and unit.status.value == 'active' %}
@@ -136,7 +137,7 @@
                                     <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_passive_unite[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Pasif yapmayı onaylıyorum</span></span></label>
                                     <input type="hidden" name="admin_curriculum_passive_unite[reasonCode]" value="curriculum_passive">
                                     <input type="hidden" name="admin_curriculum_passive_unite[_token]" value="{{ csrf_token('admin_curriculum_pasif_' ~ unit.id) }}">
-                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Üniteyi pasif yap</button></div>
+                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Üniteyi pasif yap</button></div>
                                 </form>
                             {% elseif can_availability and unit.status.value == 'inactive' %}
                                 <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_availability', { id: program.id, kind: 'unite', node: unit.id, mode: 'aktif' }) }}">
@@ -144,7 +145,7 @@
                                     <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_active_unite[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Yeniden aktif etmeyi onaylıyorum</span></span></label>
                                     <input type="hidden" name="admin_curriculum_active_unite[reasonCode]" value="curriculum_activate">
                                     <input type="hidden" name="admin_curriculum_active_unite[_token]" value="{{ csrf_token('admin_curriculum_aktif_' ~ unit.id) }}">
-                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Üniteyi yeniden aktif yap</button></div>
+                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Üniteyi yeniden aktif yap</button></div>
                                 </form>
                             {% endif %}
                             {% if can_archive and unit.status.value == 'active' and program.status.value == 'draft' %}
@@ -153,7 +154,7 @@
                                     <input type="hidden" name="admin_curriculum_archive_unite[reasonCode]" value="curriculum_archive">
                                     <input type="hidden" name="admin_curriculum_archive_unite[confirm]" value="1">
                                     <input type="hidden" name="admin_curriculum_archive_unite[_token]" value="{{ csrf_token('admin_curriculum_archive_' ~ unit.id) }}">
-                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Üniteyi arşivle</button></div>
+                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Üniteyi arşivle</button></div>
                                 </form>
                             {% endif %}
                             {% if can_archive and program.status.value == 'draft' and unit.status.value == 'active' and unit_topics is empty %}
@@ -162,7 +163,7 @@
                                     <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_delete_unite[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Kalıcı silmeyi onaylıyorum</span></span></label>
                                     <input type="hidden" name="admin_curriculum_delete_unite[reasonCode]" value="curriculum_delete">
                                     <input type="hidden" name="admin_curriculum_delete_unite[_token]" value="{{ csrf_token('admin_curriculum_delete_' ~ unit.id) }}">
-                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Üniteyi sil</button></div>
+                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Üniteyi sil</button></div>
                                 </form>
                             {% elseif unit_topics is not empty %}
                                 <p class="aui-help">Alt kayıt olduğu için bu ünite silinemez.</p>
@@ -189,11 +190,11 @@
                                     <summary role="button">İşlemler</summary>
                                     {% if can_manage and topic.status.value != 'archived' %}
                                         <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_rename_node', { id: program.id, kind: 'konu', node: topic.id }) }}">
-                                            <label class="aui-field"><span class="aui-label">Konu adı</span><input class="aui-control" name="admin_curriculum_rename_konu[title]" value="{{ topic.title }}" maxlength="160"></label>
+                                            <label class="aui-field"><span class="aui-label">Konu adı</span><input class="form-control aui-control" name="admin_curriculum_rename_konu[title]" value="{{ topic.title }}" maxlength="160"></label>
                                             <input type="hidden" name="admin_curriculum_rename_konu[reasonCode]" value="curriculum_correction">
                                             <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_rename_konu[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Ad değişikliğini onaylıyorum</span></span></label>
                                             <input type="hidden" name="admin_curriculum_rename_konu[_token]" value="{{ csrf_token('admin_curriculum_rename_' ~ topic.id) }}">
-                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Konu adını kaydet</button></div>
+                                            <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Konu adını kaydet</button></div>
                                         </form>
                                     {% endif %}
                                     {% if can_availability and topic.status.value == 'active' %}
@@ -201,14 +202,14 @@
                                             <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_passive_konu[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Pasif yapmayı onaylıyorum</span></span></label>
                                             <input type="hidden" name="admin_curriculum_passive_konu[reasonCode]" value="curriculum_passive">
                                             <input type="hidden" name="admin_curriculum_passive_konu[_token]" value="{{ csrf_token('admin_curriculum_pasif_' ~ topic.id) }}">
-                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Konuyu pasif yap</button></div>
+                                            <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Konuyu pasif yap</button></div>
                                         </form>
                                     {% elseif can_availability and topic.status.value == 'inactive' %}
                                         <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_availability', { id: program.id, kind: 'konu', node: topic.id, mode: 'aktif' }) }}">
                                             <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_active_konu[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Yeniden aktif etmeyi onaylıyorum</span></span></label>
                                             <input type="hidden" name="admin_curriculum_active_konu[reasonCode]" value="curriculum_activate">
                                             <input type="hidden" name="admin_curriculum_active_konu[_token]" value="{{ csrf_token('admin_curriculum_aktif_' ~ topic.id) }}">
-                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Konuyu yeniden aktif yap</button></div>
+                                            <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Konuyu yeniden aktif yap</button></div>
                                         </form>
                                     {% endif %}
                                     {% if can_archive and topic.status.value == 'active' and program.status.value == 'draft' %}
@@ -216,7 +217,7 @@
                                             <input type="hidden" name="admin_curriculum_archive_konu[reasonCode]" value="curriculum_archive">
                                             <input type="hidden" name="admin_curriculum_archive_konu[confirm]" value="1">
                                             <input type="hidden" name="admin_curriculum_archive_konu[_token]" value="{{ csrf_token('admin_curriculum_archive_' ~ topic.id) }}">
-                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Konuyu arşivle</button></div>
+                                            <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Konuyu arşivle</button></div>
                                         </form>
                                     {% endif %}
                                     {% if child_topics[topic.id.toRfc4122]|default(false) or topic_outcomes is not empty %}
@@ -226,7 +227,7 @@
                                             <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_delete_konu[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Kalıcı silmeyi onaylıyorum</span></span></label>
                                             <input type="hidden" name="admin_curriculum_delete_konu[reasonCode]" value="curriculum_delete">
                                             <input type="hidden" name="admin_curriculum_delete_konu[_token]" value="{{ csrf_token('admin_curriculum_delete_' ~ topic.id) }}">
-                                            <div><button class="aui-btn aui-btn--secondary" type="submit">Konuyu sil</button></div>
+                                            <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Konuyu sil</button></div>
                                         </form>
                                     {% endif %}
                                     <details class="aui-tech"><summary>Teknik bilgiler</summary><p class="aui-help">Teknik kod: <code>{{ topic.code }}</code>. Bu kod resmî kazanım kodu değildir.</p></details>
@@ -249,11 +250,11 @@
                                             <summary role="button">İşlemler</summary>
                                             {% if can_manage and outcome.status.value != 'archived' %}
                                                 <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_rename_node', { id: program.id, kind: 'kazanim', node: outcome.id }) }}">
-                                                    <label class="aui-field"><span class="aui-label">Kazanım metni</span><input class="aui-control" name="admin_curriculum_rename_kazanim[title]" value="{{ outcome.description }}" maxlength="500"></label>
+                                                    <label class="aui-field"><span class="aui-label">Kazanım metni</span><input class="form-control aui-control" name="admin_curriculum_rename_kazanim[title]" value="{{ outcome.description }}" maxlength="500"></label>
                                                     <input type="hidden" name="admin_curriculum_rename_kazanim[reasonCode]" value="curriculum_correction">
                                                     <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_rename_kazanim[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Metin değişikliğini onaylıyorum</span></span></label>
                                                     <input type="hidden" name="admin_curriculum_rename_kazanim[_token]" value="{{ csrf_token('admin_curriculum_rename_' ~ outcome.id) }}">
-                                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Kazanım metnini kaydet</button></div>
+                                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Kazanım metnini kaydet</button></div>
                                                 </form>
                                             {% endif %}
                                             {% if can_availability and outcome.status.value == 'active' %}
@@ -261,14 +262,14 @@
                                                     <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_passive_kazanim[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Pasif yapmayı onaylıyorum</span></span></label>
                                                     <input type="hidden" name="admin_curriculum_passive_kazanim[reasonCode]" value="curriculum_passive">
                                                     <input type="hidden" name="admin_curriculum_passive_kazanim[_token]" value="{{ csrf_token('admin_curriculum_pasif_' ~ outcome.id) }}">
-                                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Kazanımı pasif yap</button></div>
+                                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Kazanımı pasif yap</button></div>
                                                 </form>
                                             {% elseif can_availability and outcome.status.value == 'inactive' %}
                                                 <form method="post" class="aui-stack aui-fold__form" action="{{ path('app_admin_curriculum_availability', { id: program.id, kind: 'kazanim', node: outcome.id, mode: 'aktif' }) }}">
                                                     <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_active_kazanim[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Yeniden aktif etmeyi onaylıyorum</span></span></label>
                                                     <input type="hidden" name="admin_curriculum_active_kazanim[reasonCode]" value="curriculum_activate">
                                                     <input type="hidden" name="admin_curriculum_active_kazanim[_token]" value="{{ csrf_token('admin_curriculum_aktif_' ~ outcome.id) }}">
-                                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Kazanımı yeniden aktif yap</button></div>
+                                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Kazanımı yeniden aktif yap</button></div>
                                                 </form>
                                             {% endif %}
                                             {% if can_archive and outcome.status.value == 'active' and program.status.value == 'draft' %}
@@ -276,7 +277,7 @@
                                                     <input type="hidden" name="admin_curriculum_archive_kazanim[reasonCode]" value="curriculum_archive">
                                                     <input type="hidden" name="admin_curriculum_archive_kazanim[confirm]" value="1">
                                                     <input type="hidden" name="admin_curriculum_archive_kazanim[_token]" value="{{ csrf_token('admin_curriculum_archive_' ~ outcome.id) }}">
-                                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Kazanımı arşivle</button></div>
+                                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Kazanımı arşivle</button></div>
                                                 </form>
                                             {% endif %}
                                             {% if linked_outcomes[outcome.id.toRfc4122]|default(false) %}
@@ -286,7 +287,7 @@
                                                     <label class="aui-choice"><input class="aui-choice__input" type="checkbox" name="admin_curriculum_delete_kazanim[confirm]" value="1"><span class="aui-choice__body"><span class="aui-choice__title">Kalıcı silmeyi onaylıyorum</span></span></label>
                                                     <input type="hidden" name="admin_curriculum_delete_kazanim[reasonCode]" value="curriculum_delete">
                                                     <input type="hidden" name="admin_curriculum_delete_kazanim[_token]" value="{{ csrf_token('admin_curriculum_delete_' ~ outcome.id) }}">
-                                                    <div><button class="aui-btn aui-btn--secondary" type="submit">Kazanımı sil</button></div>
+                                                    <div><button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Kazanımı sil</button></div>
                                                 </form>
                                             {% endif %}
                                             <details class="aui-tech"><summary>Teknik bilgiler</summary><p class="aui-help">Teknik kod: <code>{{ outcome.code }}</code>. Bu kod resmî kazanım kodu değildir.</p></details>
@@ -313,6 +314,8 @@
                             {% if catalog_subjects is empty %}
                                 <p class="aui-card-hint">Bu sınıf düzeyinde öğrenci kataloğu kaydı yok.</p>
                             {% else %}
+                                <details class="aui-fold"{% if catalog_subjects|length <= 6 %} open{% endif %}>
+                                <summary role="button">Katalog dersleri ({{ catalog_subjects|length }})</summary>
                                 <ul class="aui-relations">
                                     {% for subject in catalog_subjects %}
                                         {% set catalog_labels = { 'draft': 'Katalog taslağı', 'published': 'Katalog yayında', 'archived': 'Katalog arşivi' } %}
@@ -330,6 +333,7 @@
                                         </li>
                                     {% endfor %}
                                 </ul>
+                                </details>
                             {% endif %}
                         {% else %}
                             <p class="aui-help">Öğrenci kataloğunu görmek için katalog izni gerekir. Bu programın yayın durumu katalog kaydını yayınlamaz.</p>
@@ -369,7 +373,7 @@
                                         {% endfor %}
                                     </div>
                                 {% endif %}
-                                <div><button class="aui-btn aui-btn--primary" type="submit">Kaydet</button></div>
+                                <div><button class="btn btn-primary aui-btn aui-btn--primary" type="submit">Kaydet</button></div>
                             {{ form_end(active) }}
                         </details>
                     {% endfor %}
@@ -396,7 +400,7 @@
                                         {% include 'admin/_ui/form_row.html.twig' with { row: field } only %}
                                     {% endif %}
                                 {% endfor %}
-                                <div><button class="aui-btn aui-btn--primary" type="submit">Programı yayınla</button></div>
+                                <div><button class="btn btn-primary aui-btn aui-btn--primary" type="submit">Programı yayınla</button></div>
                             {{ form_end(active) }}
                         {% endif %}
                         {% if can_archive and program.status.value == 'published' %}
@@ -408,7 +412,7 @@
                                         {% include 'admin/_ui/form_row.html.twig' with { row: field } only %}
                                     {% endif %}
                                 {% endfor %}
-                                <div><button class="aui-btn aui-btn--danger" type="submit">Programı emekliye ayır</button></div>
+                                <div><button class="btn btn-outline-danger aui-btn aui-btn--danger" type="submit">Programı emekliye ayır</button></div>
                             {{ form_end(active) }}
                         {% endif %}
                         {% if can_archive and program.status.value == 'draft' and units is empty and course_count == 0 and alignment_count == 0 %}
@@ -420,7 +424,7 @@
                                         {% include 'admin/_ui/form_row.html.twig' with { row: field } only %}
                                     {% endif %}
                                 {% endfor %}
-                                <div><button class="aui-btn aui-btn--danger" type="submit">Programı sil</button></div>
+                                <div><button class="btn btn-outline-danger aui-btn aui-btn--danger" type="submit">Programı sil</button></div>
                             {{ form_end(active) }}
                         {% endif %}
                     </details>

@@ -8,8 +8,9 @@
 
 {% block panel_content %}
     {% set status_variants = { assigned: 'info', draft: 'warning' } %}
-    <div class="aui-page" data-testid="admin-homework-overview">
+    <div class="container-xl aui-page" data-testid="admin-homework-overview">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: 'Ödev ve projeler',
             description: 'Sınıflara atanmış ödevlerin kurum, sınıf, durum ve teslim özetini buradan izle.'
         } only %}
@@ -65,10 +66,10 @@
                             <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
                             <div class="aui-pagination__links">
                                 {% if page > 1 %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page - 1}) }}">Önceki</a>
+                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page - 1}) }}">Önceki</a>
                                 {% endif %}
                                 {% if page < last_page %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page + 1}) }}">Sonraki</a>
+                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page + 1}) }}">Sonraki</a>
                                 {% endif %}
                             </div>
                         </nav>

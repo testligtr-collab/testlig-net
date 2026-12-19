@@ -29,7 +29,7 @@
         'ROLE_TEACHER': 'teacher',
         'ROLE_EXPERT_TEACHER': 'teacher',
         'ROLE_HEAD_TEACHER': 'teacher',
-        'ROLE_INSTITUTION_MANAGER': 'admin',
+        'ROLE_INSTITUTION_MANAGER': 'institution',
         'ROLE_MODERATOR': 'moderator',
         'ROLE_ADMIN': 'admin',
         'ROLE_SUPER_ADMIN': 'admin'
@@ -61,7 +61,7 @@
                     {% include 'admin/teacher_applications/_status.html.twig' with { code: row.status.value } only %}
                     {% include 'admin/_ui/status_chip.html.twig' with { code: row.accountStatus.value, variant: row.accountStatus.value == 'suspended' ? 'danger' : null } only %}
                     {% for role in row.globalRoles %}
-                        <span class="badge bg-azure-lt aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
+                        <span class="badge aui-role-badge aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
                     {% endfor %}
                 </div>
             </div>

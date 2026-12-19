@@ -15,8 +15,9 @@
 
 {% block panel_content %}
     {% set has_source = topic is defined and topic and topic.sourceCode %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: title,
             description: 'Konunun adını, özetini, sırasını ve tahmini süresini belirle.',
             back_href: path('app_admin_catalog_unit', {id: unit.id.toRfc4122}),

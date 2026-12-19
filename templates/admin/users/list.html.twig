@@ -26,12 +26,12 @@
         'ROLE_SUPER_ADMIN': 'Süper Yönetici'
     } %}
     {% set role_badges = {
-        'ROLE_STUDENT': 'bg-azure-lt',
-        'ROLE_PARENT': 'bg-purple-lt',
-        'ROLE_TEACHER': 'bg-teal-lt',
-        'ROLE_EXPERT_TEACHER': 'bg-teal-lt',
-        'ROLE_HEAD_TEACHER': 'bg-teal-lt',
-        'ROLE_INSTITUTION_MANAGER': 'bg-blue-lt',
+        'ROLE_STUDENT': 'bg-orange-lt',
+        'ROLE_PARENT': 'bg-azure-lt',
+        'ROLE_TEACHER': 'bg-green-lt',
+        'ROLE_EXPERT_TEACHER': 'bg-green-lt',
+        'ROLE_HEAD_TEACHER': 'bg-green-lt',
+        'ROLE_INSTITUTION_MANAGER': 'bg-purple-lt',
         'ROLE_MODERATOR': 'bg-yellow-lt',
         'ROLE_ADMIN': 'bg-blue-lt',
         'ROLE_SUPER_ADMIN': 'bg-blue-lt'
@@ -42,7 +42,7 @@
         'ROLE_TEACHER': 'teacher',
         'ROLE_EXPERT_TEACHER': 'teacher',
         'ROLE_HEAD_TEACHER': 'teacher',
-        'ROLE_INSTITUTION_MANAGER': 'admin',
+        'ROLE_INSTITUTION_MANAGER': 'institution',
         'ROLE_MODERATOR': 'moderator',
         'ROLE_ADMIN': 'admin',
         'ROLE_SUPER_ADMIN': 'admin'
@@ -156,7 +156,7 @@
                                     <td>
                                         <span class="aui-tags d-flex flex-wrap gap-1">
                                             {% for role in row.globalRoles %}
-                                                <span class="badge {{ role_badges[role]|default('bg-secondary-lt') }} aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
+                                                <span class="badge aui-role-badge {{ role_badges[role]|default('bg-secondary-lt') }} aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
                                             {% endfor %}
                                         </span>
                                     </td>

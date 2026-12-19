@@ -15,26 +15,27 @@
 
 {% block panel_content %}
     {# admin-test-results--detail: formül kaydırma betiğinin (formula_scroll.js) kök bağlantısıdır. #}
-    <div class="aui-page aui-narrow aui-result admin-test-results--detail">
+    <div class="container-xl aui-page aui-narrow aui-result admin-test-results--detail">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
             title: detail.title,
             description: detail.studentName ~ ' · ' ~ detail.statusLabel,
             back_href: path('app_admin_test_results', {id: assessment_id, q: search, page: page}),
             back_label: 'Sonuç listesine dön'
         } only %}
 
-        <section class="aui-card aui-statusline" aria-label="Deneme özeti">
-            <dl class="aui-kv aui-kv--tight aui-statusline__list">
-                <div class="aui-kv__item"><dt>Başlangıç</dt><dd>{{ detail.startedAt }}</dd></div>
-                <div class="aui-kv__item"><dt>Bitiş</dt><dd>{{ detail.completedAt|default('—') }}</dd></div>
+        <section class="card aui-card aui-statusline" aria-label="Deneme özeti">
+            <dl class="datagrid aui-kv aui-kv--tight aui-statusline__list">
+                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Başlangıç</dt><dd class="datagrid-content">{{ detail.startedAt }}</dd></div>
+                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Bitiş</dt><dd class="datagrid-content">{{ detail.completedAt|default('—') }}</dd></div>
                 {% if detail.revealed %}
-                    <div class="aui-kv__item"><dt>Puan</dt><dd>{{ detail.earned }} / {{ detail.total }}</dd></div>
-                    <div class="aui-kv__item"><dt>Yüzde</dt><dd>{{ detail.percentage }}</dd></div>
-                    <div class="aui-kv__item"><dt>Doğru, yanlış, boş</dt><dd>{{ detail.correct }} / {{ detail.incorrect }} / {{ detail.unanswered }}</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Puan</dt><dd class="datagrid-content">{{ detail.earned }} / {{ detail.total }}</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Yüzde</dt><dd class="datagrid-content">{{ detail.percentage }}</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Doğru, yanlış, boş</dt><dd class="datagrid-content">{{ detail.correct }} / {{ detail.incorrect }} / {{ detail.unanswered }}</dd></div>
                 {% else %}
-                    <div class="aui-kv__item"><dt>Puan</dt><dd>—</dd></div>
-                    <div class="aui-kv__item"><dt>Yüzde</dt><dd>—</dd></div>
-                    <div class="aui-kv__item"><dt>Doğru, yanlış, boş</dt><dd>— / — / —</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Puan</dt><dd class="datagrid-content">—</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Yüzde</dt><dd class="datagrid-content">—</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Doğru, yanlış, boş</dt><dd class="datagrid-content">— / — / —</dd></div>
                 {% endif %}
             </dl>
         </section>
@@ -42,7 +43,7 @@
         {% if detail.revealed %}
             <ol class="aui-result__questions">
                 {% for question in detail.questions %}
-                    <li class="aui-card aui-result__question">
+                    <li class="card aui-card aui-result__question">
                         <div class="aui-result__question-head">
                             <h2>Soru {{ question.position }}</h2>
                             <p>{{ question.points }} puan</p>

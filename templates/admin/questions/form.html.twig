@@ -24,12 +24,15 @@
         {% set outcome_options = outcome_options|merge([{ value: outcome.id.toRfc4122, label: outcome.code ~ ' — ' ~ outcome.description }]) %}
     {% endfor %}
     {% set edit_action = question ? path('app_admin_question_edit', {id: question.id.toRfc4122}) : path('app_admin_question_new') %}
-    <div class="container-xl aui-page">
+    <div class="container-xl aui-page tl-qedit" data-controller="question-live-preview">
         {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Soru havuzu / ' ~ (question ? 'Düzenle' : 'Yeni'),
+            pretitle: 'Eğitim içeriği · soru havuzu',
             title: question ? 'Soruyu düzenle' : 'Yeni soru',
-            description: 'Kaydedince yeni bir taslak sürüm oluşur; yayımlanmış sürüm yerinde değişmez.',
-            actions: [{ kind: 'primary', type: 'submit', label: 'Taslak kaydet', attrs: { form: 'question-editor' } }]
+            description: 'Yazdıkça sağda öğrencinin göreceği hâli izle.',
+            actions: [
+                { kind: 'secondary', type: 'submit', label: 'Kaydet ve yeni soru', attrs: { form: 'question-editor', name: 'save_and_new', value: '1' } },
+                { kind: 'primary', type: 'submit', label: 'Taslak kaydet', attrs: { form: 'question-editor' } }
+            ]
         } only %}
         {# Single visible submit: header button targets #question-editor via form=. #}
 
@@ -48,7 +51,7 @@
 
                     <section class="card" aria-labelledby="question-stem-heading">
                         <div class="card-header">
-                            <h2 class="card-title" id="question-stem-heading">Soru kökü</h2>
+                            <h2 class="card-title" id="question-stem-heading">Soru</h2>
                         </div>
                         <div class="card-body">
                             {% if errors.fields.stem|default('') %}
@@ -150,36 +153,6 @@
                     </section>
                 </form>
 
-                {% if can_submit %}
-                    <section class="card" aria-labelledby="question-submit-heading">
-                        <div class="card-header">
-                            <h3 class="card-title" id="question-submit-heading">İncelemeye gönder</h3>
-                        </div>
-                        <div class="card-body">
-                            <p class="text-secondary">Bu eylem kayıtlı sürümü gönderir; kaydedilmemiş metin dahil değildir.</p>
-                            <form method="post" action="{{ path('app_admin_question_submit', {id: question.id.toRfc4122}) }}" class="d-flex flex-column gap-2" data-warn-unsaved="1">
-                                <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
-                                <input type="hidden" name="expected_revision" value="{{ expected_revision }}">
-                                {% include 'admin/_ui/field.html.twig' with { kind: 'textarea', id: 'question-submit-note', name: 'operator_note', label: 'İşlem notu', rows: 2, attrs: { maxlength: 500 } } only %}
-                                {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'secondary', type: 'submit', label: 'İncelemeye gönder' }] } only %}
-                            </form>
-                        </div>
-                    </section>
-                {% endif %}
-            </div>
-
-            <aside class="col-lg-4 d-flex flex-column gap-3" aria-label="Yayın ve sınıflandırma">
-                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın', heading_id: 'question-publication-heading' } %}
-                    {% block content %}
-                        {% set publish_status = question ? admin_status(question.status.value) : admin_status('draft') %}
-                        <dl class="aui-kv aui-kv--stack">
-                            <div class="aui-kv__item"><dt>Durum</dt><dd>{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: publish_status.label, variant: publish_status.variant } only %}</dd></div>
-                            <div class="aui-kv__item"><dt>Sürüm</dt><dd>Sürüm #{{ expected_revision }}</dd></div>
-                        </dl>
-                        <p class="form-hint m-0">Kaydetmek taslak sürüm oluşturur; yayın ayrı bir işlemdir.</p>
-                    {% endblock %}
-                {% endembed %}
-
                 {% embed 'admin/_ui/side_card.html.twig' with { title: 'Sınıflandırma', heading_id: 'question-class-heading' } %}
                     {% block content %}
                         <form method="get" class="d-flex flex-column gap-2 mb-3" action="{{ edit_action }}" aria-label="Kazanım süzgeci">
@@ -209,6 +182,49 @@
                                 {% endfor %}
                             </div>
                         </div>
+                    {% endblock %}
+                {% endembed %}
+
+                {% if can_submit %}
+                    <section class="card" aria-labelledby="question-submit-heading">
+                        <div class="card-header">
+                            <h3 class="card-title" id="question-submit-heading">İncelemeye gönder</h3>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-secondary">Bu eylem kayıtlı sürümü gönderir; kaydedilmemiş metin dahil değildir.</p>
+                            <form method="post" action="{{ path('app_admin_question_submit', {id: question.id.toRfc4122}) }}" class="d-flex flex-column gap-2" data-warn-unsaved="1">
+                                <input type="hidden" name="_token" value="{{ csrf_token('question_editor') }}">
+                                <input type="hidden" name="expected_revision" value="{{ expected_revision }}">
+                                {% include 'admin/_ui/field.html.twig' with { kind: 'textarea', id: 'question-submit-note', name: 'operator_note', label: 'İşlem notu', rows: 2, attrs: { maxlength: 500 } } only %}
+                                {% include 'admin/_ui/form_actions.html.twig' with { actions: [{ kind: 'secondary', type: 'submit', label: 'İncelemeye gönder' }] } only %}
+                            </form>
+                        </div>
+                    </section>
+                {% endif %}
+            </div>
+
+            <aside class="col-lg-4 d-flex flex-column gap-3 tl-qedit__side" aria-label="Öğrenci önizlemesi">
+                <section class="card tl-phone-card" aria-labelledby="question-live-heading">
+                    <div class="card-header">
+                        <h2 class="card-title" id="question-live-heading">Öğrenci önizlemesi</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="tl-phone" data-question-live-preview-target="phone">
+                            <p class="tl-phone__stem" data-question-live-preview-target="stem">Soru metni</p>
+                            <ol class="tl-phone__options" data-question-live-preview-target="options"></ol>
+                            <p class="tl-phone__solution text-secondary" data-question-live-preview-target="solution"></p>
+                        </div>
+                    </div>
+                </section>
+
+                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın', heading_id: 'question-publication-heading' } %}
+                    {% block content %}
+                        {% set publish_status = question ? admin_status(question.status.value) : admin_status('draft') %}
+                        <dl class="datagrid aui-kv aui-kv--stack">
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Durum</dt><dd class="datagrid-content">{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: publish_status.label, variant: publish_status.variant } only %}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sürüm</dt><dd class="datagrid-content">Sürüm #{{ expected_revision }}</dd></div>
+                        </dl>
+                        <p class="form-hint m-0">Kaydetmek taslak sürüm oluşturur; yayın ayrı bir işlemdir.</p>
                     {% endblock %}
                 {% endembed %}
 
