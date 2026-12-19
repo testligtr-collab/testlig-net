@@ -51,8 +51,14 @@
         subject: filters.subject|default('')
     } %}
     {% set filtering = admin_filters_active(filters|default({})) %}
-    <div class="aui-page" data-testid="teacher-dir-page">
+    {% set current_status = teacher_filters.status %}
+    {% set tab_items = [
+        { id: 'all', label: 'Tümü', href: path('app_admin_teachers', teacher_filters|merge({ status: '' })), current: current_status == '', count: summary.total },
+        { id: 'active', label: 'Aktif', href: path('app_admin_teachers', teacher_filters|merge({ status: 'active' })), current: current_status == 'active', count: summary.active }
+    ] %}
+    <div class="container-xl aui-page" data-testid="teacher-dir-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kişiler',
             title: 'Öğretmenler',
             description: 'Öğretmen, uzman öğretmen ve zümre başkanı hesaplarını tek listede görürsün; rol ve hesap durumu kullanıcı ayrıntısında değişir.',
             actions: applications_href ? [{ kind: 'secondary', label: 'Öğretmen başvuruları', href: applications_href }] : []
@@ -61,98 +67,104 @@
         {% include 'admin/_ui/stat_row.html.twig' with {
             aria_label: 'Öğretmen özeti',
             items: [
-                { label: 'Toplam öğretmen', value: summary.total, tone: 'info', attrs: { 'data-teacher-summary': 'total' } },
-                { label: 'Aktif hesap', value: summary.active, tone: 'success', attrs: { 'data-teacher-summary': 'active' } },
-                { label: 'E-postası doğrulanmış', value: summary.verified, tone: 'neutral', attrs: { 'data-teacher-summary': 'verified' } },
-                { label: 'Mesleki profili olan', value: summary.withProfile, tone: 'warning', attrs: { 'data-teacher-summary': 'withProfile' } }
+                { label: 'Toplam öğretmen', value: summary.total, tone: 'info', icon: 'users', attrs: { 'data-teacher-summary': 'total' } },
+                { label: 'Aktif hesap', value: summary.active, tone: 'success', icon: 'users', attrs: { 'data-teacher-summary': 'active' } },
+                { label: 'E-postası doğrulanmış', value: summary.verified, tone: 'neutral', icon: 'users', attrs: { 'data-teacher-summary': 'verified' } },
+                { label: 'Mesleki profili olan', value: summary.withProfile, tone: 'warning', icon: 'clipboard', attrs: { 'data-teacher-summary': 'withProfile' } }
             ]
         } only %}
 
-        {% include 'admin/_ui/filter_bar.html.twig' with {
-            action: path('app_admin_teachers'),
-            aria_label: 'Öğretmenleri filtrele',
-            active: filtering,
-            clear_href: path('app_admin_teachers'),
-            clear_label: 'Filtreleri temizle',
-            fields: [
-                { kind: 'search', id: 'teacher-filter-q', name: 'q', label: 'Ara', value: teacher_filters.q, placeholder: 'Ad veya e-posta ile ara' },
-                { kind: 'select', id: 'teacher-filter-status', name: 'status', label: 'Hesap durumu', value: teacher_filters.status, blank_label: 'Hepsi', options: [
-                    { value: 'pending_verification', label: status_labels.pending_verification },
-                    { value: 'active', label: status_labels.active },
-                    { value: 'suspended', label: status_labels.suspended },
-                    { value: 'archived', label: status_labels.archived }
-                ] },
-                { kind: 'select', id: 'teacher-filter-role', name: 'role', label: 'Öğretmen rolü', value: teacher_filters.role, blank_label: 'Hepsi', options: role_options },
-                { kind: 'select', id: 'teacher-filter-subject', name: 'subject', label: 'Branş', value: teacher_filters.subject, blank_label: 'Hepsi', options: subject_options }
-            ]
-        } only %}
-
-        {% if result.items is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Kayıt yok',
-                body: (filtering or result.totalCount > 0) ? 'Filtrelere uygun öğretmen bulunamadı.' : 'Henüz öğretmen hesabı yok.'
+        <div class="card">
+            <div class="card-header">
+                {% include 'admin/_ui/tabs.html.twig' with { aria_label: 'Öğretmen durumları', items: tab_items } only %}
+            </div>
+            {% include 'admin/_ui/filter_bar.html.twig' with {
+                action: path('app_admin_teachers'),
+                aria_label: 'Öğretmenleri filtrele',
+                active: filtering,
+                clear_href: path('app_admin_teachers'),
+                clear_label: 'Filtreleri temizle',
+                fields: [
+                    { kind: 'search', id: 'teacher-filter-q', name: 'q', label: 'Ara', value: teacher_filters.q, placeholder: 'Ad veya e-posta ile ara' },
+                    { kind: 'select', id: 'teacher-filter-status', name: 'status', label: 'Hesap durumu', value: teacher_filters.status, blank_label: 'Hepsi', options: [
+                        { value: 'pending_verification', label: status_labels.pending_verification },
+                        { value: 'active', label: status_labels.active },
+                        { value: 'suspended', label: status_labels.suspended },
+                        { value: 'archived', label: status_labels.archived }
+                    ] },
+                    { kind: 'select', id: 'teacher-filter-role', name: 'role', label: 'Öğretmen rolü', value: teacher_filters.role, blank_label: 'Hepsi', options: role_options },
+                    { kind: 'select', id: 'teacher-filter-subject', name: 'subject', label: 'Branş', value: teacher_filters.subject, blank_label: 'Hepsi', options: subject_options }
+                ]
             } only %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Öğretmen listesi',
-                heading_id: 'teacher-list-heading',
-                count_label: result.totalCount ~ ' öğretmen',
-                count_testid: 'teacher-list-count'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Öğretmen</th>
-                            <th scope="col">Rol</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Branş ve sınıf</th>
-                            <th scope="col">Okul</th>
-                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in result.items %}
-                            <tr>
-                                <td>
-                                    {% include 'admin/_ui/person.html.twig' with {
-                                        initials: row.initials(),
-                                        tone: row.avatarTone(),
-                                        name: row.displayName(),
-                                        lines: [row.email],
-                                        testid: 'teacher-name'
-                                    } only %}
-                                </td>
-                                <td>
-                                    <span class="aui-tags">
-                                        {% for role in row.globalRoles %}
-                                            <span class="aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
-                                        {% endfor %}
-                                    </span>
-                                </td>
-                                <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, variant: row.status.value == 'suspended' ? 'danger' : null } only %}</td>
-                                <td>
-                                    <span class="aui-date-stack">
-                                        <span>{{ row.subjectLabel }}</span>
-                                        <span>{{ row.gradeLabel }}</span>
-                                    </span>
-                                </td>
-                                <td>{{ row.schoolLabel }}</td>
-                                <td class="aui-table__end">
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_teacher', { id: row.id }) }}">Detay<span class="sr-only"> — {{ row.displayName() }}</span></a>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% include 'admin/_ui/pagination.html.twig' with {
-                        result: result,
-                        route: 'app_admin_teachers',
-                        query: teacher_filters,
-                        noun: 'öğretmen'
+
+            {% if result.items is empty %}
+                <div class="card-body">
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: 'Kayıt yok',
+                        body: (filtering or result.totalCount > 0) ? 'Filtrelere uygun öğretmen bulunamadı.' : 'Henüz öğretmen hesabı yok.'
                     } only %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+                </div>
+            {% else %}
+                <div class="card-body border-bottom py-2 d-flex justify-content-end">
+                    <span class="badge bg-secondary-lt" data-testid="teacher-list-count">{{ result.totalCount }} öğretmen</span>
+                </div>
+                <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Öğretmen listesi tablosu">
+                    <table class="table card-table table-vcenter aui-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Öğretmen</th>
+                                <th scope="col">Rol</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Branş ve sınıf</th>
+                                <th scope="col">Okul</th>
+                                <th scope="col" class="aui-table__end"><span class="visually-hidden">İşlem</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in result.items %}
+                                <tr>
+                                    <td>
+                                        {% include 'admin/_ui/person.html.twig' with {
+                                            initials: row.initials(),
+                                            tone: row.avatarTone(),
+                                            name: row.displayName(),
+                                            lines: [row.email],
+                                            testid: 'teacher-name'
+                                        } only %}
+                                    </td>
+                                    <td>
+                                        <span class="aui-tags d-flex flex-wrap gap-1">
+                                            {% for role in row.globalRoles %}
+                                                <span class="badge bg-teal-lt aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
+                                            {% endfor %}
+                                        </span>
+                                    </td>
+                                    <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, variant: row.status.value == 'suspended' ? 'danger' : null } only %}</td>
+                                    <td>
+                                        <span class="aui-date-stack">
+                                            <span>{{ row.subjectLabel }}</span>
+                                            <span class="text-secondary">{{ row.gradeLabel }}</span>
+                                        </span>
+                                    </td>
+                                    <td>{{ row.schoolLabel }}</td>
+                                    <td class="text-end aui-table__end">
+                                        <div class="btn-list flex-nowrap justify-content-end">
+                                            <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_teacher', { id: row.id }) }}">Detay<span class="visually-hidden"> — {{ row.displayName() }}</span></a>
+                                            <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_teacher', { id: row.id }) }}" aria-label="Öğretmen ayrıntısı">⋯</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: result,
+                    route: 'app_admin_teachers',
+                    query: teacher_filters,
+                    noun: 'öğretmen'
+                } only %}
+            {% endif %}
+        </div>
     </div>
 {% endblock %}

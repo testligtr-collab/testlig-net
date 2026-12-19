@@ -13,61 +13,64 @@
         'suspended': 'Askıda',
         'archived': 'Arşiv'
     } %}
-    <div class="aui-page" data-testid="module-permission-page">
+    <div class="container-xl aui-page" data-testid="module-permission-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kişiler',
             title: 'Rol ve modül izinleri',
             description: 'Moderatörlerin içerik, soru ve test yetkilerini buradan yönetirsin.'
         } only %}
 
-        <section class="aui-role-grid" aria-label="Mevcut roller">
+        <section class="aui-role-grid mb-3" aria-label="Mevcut roller">
             {% for role in role_scopes %}
-                <article class="aui-card aui-role-card aui-role-card--{{ role.key }}">
-                    <h2 class="aui-role-card__title">{{ role.label }}</h2>
-                    <p class="aui-role-card__text"><strong>{{ role.lead }}</strong> {{ role.detail }}</p>
+                <article class="card aui-card aui-role-card aui-role-card--{{ role.key }}">
+                    <div class="card-body">
+                        <h2 class="card-title aui-role-card__title">{{ role.label }}</h2>
+                        <p class="text-secondary m-0 aui-role-card__text"><strong>{{ role.lead }}</strong> {{ role.detail }}</p>
+                    </div>
                 </article>
             {% endfor %}
         </section>
 
-        <section class="aui-card" aria-labelledby="module-permission-list-heading">
-            <div class="aui-card__head">
-                <h2 class="aui-card__title" id="module-permission-list-heading">Moderatör hesapları</h2>
-                <span class="aui-chip aui-chip--neutral aui-chip--count">{{ result.totalCount }} hesap</span>
+        <section class="card aui-card" aria-labelledby="module-permission-list-heading">
+            <div class="card-header aui-card__head">
+                <h2 class="card-title aui-card__title" id="module-permission-list-heading">Moderatör hesapları</h2>
+                <span class="badge bg-secondary-lt aui-chip aui-chip--neutral aui-chip--count">{{ result.totalCount }} hesap</span>
             </div>
-            <div class="aui-card-pad">
-                <p class="aui-text-muted aui-card-hint">İzinlerini düzenlemek istediğin hesabı bul.</p>
-                <form class="aui-inline-search" method="get" action="{{ path('app_admin_module_permissions') }}" aria-label="Moderatör hesaplarında ara">
+            <div class="card-body border-bottom">
+                <p class="text-secondary aui-text-muted aui-card-hint">İzinlerini düzenlemek istediğin hesabı bul.</p>
+                <form class="d-flex flex-wrap gap-2 align-items-end aui-inline-search" method="get" action="{{ path('app_admin_module_permissions') }}" aria-label="Moderatör hesaplarında ara">
                     <div class="aui-field aui-filter__field--grow">
-                        <label class="aui-label" for="module-permission-filter-q">Hesap ara</label>
-                        <input class="aui-control" id="module-permission-filter-q" type="search" name="q" value="{{ filters.q|default('') }}" placeholder="Ad, soyad veya e-posta ile ara" autocomplete="off">
+                        <label class="form-label aui-label" for="module-permission-filter-q">Hesap ara</label>
+                        <input class="form-control aui-control" id="module-permission-filter-q" type="search" name="q" value="{{ filters.q|default('') }}" placeholder="Ad, soyad veya e-posta ile ara" autocomplete="off">
                     </div>
-                    <div class="aui-filter__actions">
-                        <button class="aui-btn aui-btn--soft" type="submit">Ara</button>
-                        <a class="aui-link-strong" href="{{ path('app_admin_module_permissions') }}">Temizle</a>
+                    <div class="aui-filter__actions d-flex gap-2">
+                        <button class="btn btn-ghost-secondary aui-btn aui-btn--soft" type="submit">Ara</button>
+                        <a class="btn btn-ghost-secondary aui-link-strong" href="{{ path('app_admin_module_permissions') }}">Temizle</a>
                     </div>
                 </form>
             </div>
 
             {% if result.items is empty %}
-                <div class="aui-inline-empty">
+                <div class="card-body aui-inline-empty">
                     {% if filters.q|default('') %}
                         <h3>Kayıt yok</h3>
                         <p>Filtrelere uygun hesap bulunamadı.</p>
                     {% else %}
                         <h3>Henüz moderatör hesabı yok</h3>
                         <p>Mevcut bir kullanıcıya moderatör rolü verildiğinde burada görünür.</p>
-                        <a class="aui-btn aui-btn--secondary" href="{{ path('app_admin_users') }}">Kullanıcılara git</a>
+                        <a class="btn aui-btn aui-btn--secondary" href="{{ path('app_admin_users') }}">Kullanıcılara git</a>
                     {% endif %}
                 </div>
             {% else %}
-                <div class="aui-table-scroll" tabindex="0" role="region" aria-label="Moderatör hesapları tablosu">
-                    <table class="aui-table">
+                <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Moderatör hesapları tablosu">
+                    <table class="table card-table table-vcenter aui-table">
                         <thead>
                             <tr>
                                 <th scope="col">Hesap</th>
                                 <th scope="col">Rol</th>
                                 <th scope="col">Durum</th>
                                 <th scope="col">Doğrudan izin</th>
-                                <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                                <th scope="col" class="aui-table__end"><span class="visually-hidden">İşlem</span></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -76,14 +79,17 @@
                                     <td>
                                         <span class="aui-person__text">
                                             <span class="aui-person__name" data-testid="module-account-name">{{ row.fullName }}</span>
-                                            <span class="aui-person__sub">{{ row.email }}</span>
+                                            <span class="aui-person__sub d-block text-secondary">{{ row.email }}</span>
                                         </span>
                                     </td>
-                                    <td>{{ row.roleLabel }}</td>
-                                    <td>{{ status_labels[row.status]|default('Belirtilmemiş') }}</td>
+                                    <td><span class="badge bg-yellow-lt">{{ row.roleLabel }}</span></td>
+                                    <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status, label: status_labels[row.status]|default('Belirtilmemiş') } only %}</td>
                                     <td>{{ row.directGrantCount }}</td>
-                                    <td class="aui-table__end">
-                                        <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_module_permission', { id: row.id }) }}">İzinler<span class="sr-only"> — {{ row.fullName }}</span></a>
+                                    <td class="text-end aui-table__end">
+                                        <div class="btn-list flex-nowrap justify-content-end">
+                                            <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_module_permission', { id: row.id }) }}">İzinler<span class="visually-hidden"> — {{ row.fullName }}</span></a>
+                                            <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_module_permission', { id: row.id }) }}" aria-label="İzin ayrıntısı">⋯</a>
+                                        </div>
                                     </td>
                                 </tr>
                             {% endfor %}

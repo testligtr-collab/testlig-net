@@ -1,8 +1,16 @@
 {#
   Kişi/ad hücresi: avatar + ad + alt satırlar. initials, name zorunlu; tone (blue|green|violet|amber|teal|rose), lines: [metin], href: ada bağlantı.
 #}
-<span class="aui-person">
-    <span class="aui-avatar aui-avatar--{{ tone|default('blue') }}" aria-hidden="true">{{ initials }}</span>
+{% set avatar_tone = {
+    blue: 'bg-blue-lt',
+    green: 'bg-green-lt',
+    violet: 'bg-purple-lt',
+    amber: 'bg-yellow-lt',
+    teal: 'bg-teal-lt',
+    rose: 'bg-pink-lt',
+} %}
+<span class="aui-person d-flex align-items-center gap-2">
+    <span class="avatar avatar-sm {{ avatar_tone[tone|default('blue')]|default('bg-blue-lt') }} aui-avatar aui-avatar--{{ tone|default('blue') }}" aria-hidden="true">{{ initials }}</span>
     <span class="aui-person__text">
         {% if href|default('') != '' %}
             <a class="aui-table__title aui-person__name" href="{{ href }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>{{ name }}</a>
@@ -10,7 +18,7 @@
             <span class="aui-person__name"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>{{ name }}</span>
         {% endif %}
         {% for line in lines|default([]) %}
-            <span class="aui-person__sub">{{ line }}</span>
+            <span class="aui-person__sub d-block text-secondary">{{ line }}</span>
         {% endfor %}
     </span>
 </span>

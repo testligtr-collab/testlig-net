@@ -1,19 +1,25 @@
-{# Görsel alanı. admin-question-image-box yalnız betik (Stimulus) bağlantısıdır; görünüm aui-qimg sınıflarından gelir. #}
+{# Görsel alanı. admin-question-image-box yalnız betik (Stimulus) bağlantısıdır. Boşken önizleme gizlidir. #}
 <div class="aui-qimg admin-question-image-box" data-image-state="{{ error ? 'error' : (kept ? 'kept' : 'empty') }}">
-    <div class="aui-qimg__frame" data-image-preview>
-        <p>250 × 250 önizleme. Görsel oranını korur.</p>
+    <div class="aui-qimg__toolbar">
+        <span class="aui-qimg__pick btn btn-ghost-secondary btn-icon" title="Görsel ekle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="10" r="1.5"></circle><path d="M21 16l-5.2-5.2L7 19"></path></svg>
+            <span class="visually-hidden">Görsel ekle</span>
+            <input type="file" name="{{ name }}" accept="image/jpeg,image/png,image/webp" data-image-file aria-label="{{ label }}"{% if error %} aria-invalid="true" aria-describedby="question-error-image"{% endif %}>
+        </span>
+        <p class="aui-qimg__caption">{{ label }}</p>
+        <span class="aui-qimg__name" data-image-name data-empty-name="{{ kept ? 'Kayıtlı görsel duruyor' : 'Dosya seçilmedi' }}">{{ kept ? 'Kayıtlı görsel duruyor' : 'Dosya seçilmedi' }}</span>
     </div>
     {% if error %}
         <p class="aui-error" id="question-error-image">{{ error }}</p>
     {% endif %}
-    <div class="aui-qimg__file">
-        <span class="aui-qimg__pick">
-            <span>Görsel seç</span>
-            <input type="file" name="{{ name }}" accept="image/jpeg,image/png,image/webp" data-image-file aria-label="{{ label }}"{% if error %} aria-invalid="true" aria-describedby="question-error-image"{% endif %}>
-        </span>
-        <span class="aui-qimg__name" data-image-name data-empty-name="{{ kept ? 'Kayıtlı görsel duruyor' : 'Dosya seçilmedi' }}">{{ kept ? 'Kayıtlı görsel duruyor' : 'Dosya seçilmedi' }}</span>
+    <div class="aui-qimg__preview"{% if not kept %} hidden{% endif %}>
+        <div class="aui-qimg__frame" data-image-preview>
+            {% if kept %}
+                <p>Kayıtlı görsel duruyor</p>
+            {% endif %}
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-image-clear{% if not kept %} hidden{% endif %}>Kaldır</button>
     </div>
-    <p class="aui-qimg__caption">{{ label }}</p>
     {% if kept %}
         <label class="aui-qimg__keep">
             <input type="checkbox" name="keep_slot[]" value="{{ slot }}" checked>

@@ -143,8 +143,8 @@
 }
 
 .is-admin-panel:not(.is-workspace) .admin-topbar-avatar {
-    background: var(--aui-primary);
-    color: #fff;
+    background: transparent;
+    color: inherit;
 }
 
 @media (min-width: 1024px) {

@@ -222,9 +222,18 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await expect(solution.getByText('Çözüm görseli')).toBeVisible();
     await expect(solution.locator('input[name="image_explanation"]')).toBeVisible();
     const solutionFrame = solution.locator('[data-image-preview]');
+    await expect(solutionFrame).toBeHidden();
+    await solution.locator('input[name="image_explanation"]').setInputFiles({
+      name: 'cozum-onizleme.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'),
+    });
+    await expect(solution.locator('[data-image-preview] img')).toBeVisible();
     const solutionBox = await solutionFrame.boundingBox();
     expect(solutionBox).toBeTruthy();
     expect(Math.abs(solutionBox!.width - solutionBox!.height)).toBeLessThan(8);
+    expect(solutionBox!.width).toBeLessThanOrEqual(160);
+    await expect(solution.getByRole('button', { name: 'Kaldır' })).toBeVisible();
     if (viewport.width < 1024) {
       const solutionFile = await solution.locator('input[name="image_explanation"]').boundingBox();
       expect(solutionFile).toBeTruthy();

@@ -79,7 +79,7 @@ final class AdminInstitutionController extends AdminBaseController
             'type' => $request->query->getString('type'),
             'status' => $request->query->getString('status'),
             'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::DEFAULT_PAGE_SIZE),
+            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
 
         try {
@@ -286,7 +286,7 @@ final class AdminInstitutionController extends AdminBaseController
             'role' => $request->query->getString('role'),
             'status' => $request->query->getString('status'),
             'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::DEFAULT_PAGE_SIZE),
+            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
 
         try {

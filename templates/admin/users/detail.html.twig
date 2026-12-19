@@ -41,8 +41,9 @@
     {% set created_month = user.createdAt|utc_present('n') %}
     {% set status_variant = user.status.value == 'suspended' ? 'danger' : null %}
     {% set header_actions = audit_href ? [{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }] : [] %}
-    <div class="aui-page" data-testid="user-detail-page">
+    <div class="container-xl aui-page" data-testid="user-detail-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kişiler',
             title: 'Kullanıcı detayı',
             description: 'Hesap bilgilerini, rollerini ve durumunu yönet.',
             back_href: path('app_admin_users'),
@@ -50,16 +51,17 @@
             actions: header_actions
         } only %}
 
-        <section class="aui-card aui-lead-card" aria-label="Hesap özeti">
-            <span class="aui-avatar aui-avatar--lg aui-avatar--{{ user.avatarTone() }}" aria-hidden="true" data-testid="user-detail-avatar">{{ user.initials() }}</span>
+        <section class="card aui-card aui-lead-card mb-3" aria-label="Hesap özeti">
+            <div class="card-body d-flex flex-wrap align-items-start gap-3">
+            <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ user.avatarTone() }}" aria-hidden="true" data-testid="user-detail-avatar">{{ user.initials() }}</span>
             <div class="aui-lead-card__text">
                 <h2 class="aui-lead-card__name" data-testid="user-detail-name">{{ user.displayName() }}</h2>
-                <p class="aui-lead-card__meta" data-testid="user-detail-email">{{ user.email }}</p>
-                <p class="aui-lead-card__meta">Ref {{ user.shortRef }}</p>
-                <div class="aui-tags" data-testid="user-detail-pills">
+                <p class="aui-lead-card__meta text-secondary" data-testid="user-detail-email">{{ user.email }}</p>
+                <p class="aui-lead-card__meta text-secondary">Ref {{ user.shortRef }}</p>
+                <div class="aui-tags d-flex flex-wrap gap-1" data-testid="user-detail-pills">
                     {% include 'admin/_ui/status_chip.html.twig' with { code: user.status.value, variant: status_variant } only %}
                     {% for role in user.globalRoles %}
-                        <span class="aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
+                        <span class="badge bg-azure-lt aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
                     {% endfor %}
                 </div>
             </div>
@@ -70,6 +72,7 @@
                     { testid: 'user-detail-date', label: 'Kayıt tarihi', value: user.createdAt|utc_present('j') ~ ' ' ~ month_labels[created_month]|default(created_month) ~ ' ' ~ user.createdAt|utc_present('Y') ~ ' · ' ~ user.createdAt|utc_present('H:i') }
                 ]
             } only %}
+            </div>
         </section>
 
         {% if user.isProtectedSuperAdmin %}
@@ -116,7 +119,7 @@
                                     <span class="aui-choice__body"><span class="aui-choice__title">{{ roles_form.confirm.vars.label }}</span></span>
                                 </label>
                                 <div class="aui-form-actions aui-form-actions--inline">
-                                    <button type="submit" class="aui-btn aui-btn--primary">Rolleri kaydet</button>
+                                    <button type="submit" class="btn btn-primary aui-btn aui-btn--primary">Rolleri kaydet</button>
                                 </div>
                                 {{ form_rest(roles_form) }}
                             {{ form_end(roles_form, { render_rest: false }) }}
@@ -159,7 +162,7 @@
                                     <span class="aui-choice__body"><span class="aui-choice__title">{{ status_form.confirm.vars.label }}</span></span>
                                 </label>
                                 <div class="aui-form-actions aui-form-actions--inline">
-                                    <button type="submit" class="aui-btn aui-btn--primary">Durumu kaydet</button>
+                                    <button type="submit" class="btn btn-primary aui-btn aui-btn--primary">Durumu kaydet</button>
                                 </div>
                                 {{ form_rest(status_form) }}
                             {{ form_end(status_form, { render_rest: false }) }}

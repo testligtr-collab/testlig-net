@@ -12,8 +12,9 @@
 
 {% block panel_content %}
     {% set owner_errors = form.ownerUserId.vars.errors %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kurumlar',
             title: 'Yeni kurum',
             description: 'Kurum bilgilerini ve ilk sahip hesabını belirle.',
             back_href: path('app_admin_institutions'),
@@ -38,7 +39,7 @@
                         >
                             <label class="aui-label" for="institution-owner-search">İlk sahip hesabı</label>
                             <input
-                                class="aui-control"
+                                class="form-control aui-control"
                                 id="institution-owner-search"
                                 type="search"
                                 placeholder="Ad veya e-posta ile kullanıcı ara"

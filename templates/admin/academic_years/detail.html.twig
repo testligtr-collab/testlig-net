@@ -13,18 +13,19 @@
 {% block panel_content %}
     {% set status_labels = { 'planned': 'Planlandı', 'active': 'Aktif', 'closed': 'Kapandı' } %}
     {% set institution_labels = { 'pending': 'Beklemede', 'active': 'Aktif', 'suspended': 'Askıda', 'archived': 'Arşiv' } %}
-    <div class="aui-page" data-testid="academic-year-detail-page">
+    <div class="container-xl aui-page" data-testid="academic-year-detail-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kurumlar',
             title: 'Akademik yıl detayı',
             description: 'Kurum bağlantısını, tarih aralığını ve aktiflik durumunu gör.',
             back_href: path('app_admin_academic_years'),
             back_label: 'Listeye dön'
         } only %}
 
-        <section class="aui-card aui-lead-card" aria-labelledby="year-profile-name">
-            <div class="aui-lead-card__text">
+        <section class="card aui-card aui-lead-card mb-3" aria-labelledby="year-profile-name">
+            <div class="card-body aui-lead-card__text">
                 <h2 class="aui-lead-card__name" id="year-profile-name">{{ year.name }}</h2>
-                <p class="aui-lead-card__meta">{{ year.institutionName }}</p>
+                <p class="aui-lead-card__meta text-secondary">{{ year.institutionName }}</p>
                 <div class="aui-tags">
                     {% include 'admin/institutions/_status.html.twig' with { code: year.status.value } only %}
                 </div>

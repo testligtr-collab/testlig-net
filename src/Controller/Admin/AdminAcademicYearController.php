@@ -60,7 +60,7 @@ final class AdminAcademicYearController extends AdminBaseController
             'institution' => $request->query->getString('institution'),
             'status' => $request->query->getString('status'),
             'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::DEFAULT_PAGE_SIZE),
+            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
         $actorId = $this->requireActorId();
 

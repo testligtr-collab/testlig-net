@@ -29,8 +29,15 @@
     } %}
     {% set filters_active = admin_filters_active(filter_query) %}
     {% set header_actions = can_create ? [{ kind: 'create', label: '+ Yeni şube / kampüs', href: path('app_admin_branch_new') }] : [] %}
-    <div class="aui-page">
+    {% set current_status = filter_query.status %}
+    {% set tab_items = [
+        { id: 'all', label: 'Tümü', href: path('app_admin_branches', filter_query|merge({ status: '' })), current: current_status == '', count: summary.total },
+        { id: 'active', label: 'Aktif', href: path('app_admin_branches', filter_query|merge({ status: 'active' })), current: current_status == 'active', count: summary.active },
+        { id: 'pending', label: 'Beklemede', href: path('app_admin_branches', filter_query|merge({ status: 'pending' })), current: current_status == 'pending', count: summary.pending }
+    ] %}
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kurumlar',
             title: 'Şube ve kampüsler',
             description: 'Kurumlara bağlı şube ve kampüs kayıtlarını yönetin.',
             actions: header_actions
@@ -39,93 +46,96 @@
         {% include 'admin/_ui/stat_row.html.twig' with {
             aria_label: 'Şube özeti. Sayaçlar seçili filtreden bağımsızdır.',
             items: [
-                { label: 'Toplam kayıt', value: summary.total, tone: 'info', attrs: { 'data-branch-summary': 'total' } },
-                { label: 'Aktif', value: summary.active, tone: 'success', attrs: { 'data-branch-summary': 'active' } },
-                { label: 'Beklemede', value: summary.pending, tone: 'warning', attrs: { 'data-branch-summary': 'pending' } },
-                { label: 'Bağlı kurum', value: summary.linkedInstitutions, tone: 'neutral', attrs: { 'data-branch-summary': 'institutions' } }
+                { label: 'Toplam kayıt', value: summary.total, tone: 'info', icon: 'building', attrs: { 'data-branch-summary': 'total' } },
+                { label: 'Aktif', value: summary.active, tone: 'success', icon: 'building', attrs: { 'data-branch-summary': 'active' } },
+                { label: 'Beklemede', value: summary.pending, tone: 'warning', icon: 'building', attrs: { 'data-branch-summary': 'pending' } },
+                { label: 'Bağlı kurum', value: summary.linkedInstitutions, tone: 'neutral', icon: 'building', attrs: { 'data-branch-summary': 'institutions' } }
             ]
         } only %}
 
-        {% include 'admin/_ui/filter_bar.html.twig' with {
-            action: path('app_admin_branches'),
-            aria_label: 'Şube ve kampüsleri filtrele',
-            active: filters_active,
-            clear_href: path('app_admin_branches'),
-            fields: [
-                { kind: 'search', id: 'branch-filter-q', name: 'q', label: 'Ara', value: filter_query.q, placeholder: 'Ad veya kod ile ara', maxlength: 100 },
-                { kind: 'select', id: 'branch-filter-institution', name: 'institution', label: 'Kurum', value: filter_query.institution, blank_label: 'Tüm kurumlar', options: institution_options },
-                { kind: 'select', id: 'branch-filter-kind', name: 'kind', label: 'Tür', value: filter_query.kind, blank_label: 'Tüm türler', options: kind_options },
-                { kind: 'select', id: 'branch-filter-status', name: 'status', label: 'Durum', value: filter_query.status, blank_label: 'Tüm durumlar', options: status_options }
-            ]
-        } only %}
+        <div class="card">
+            <div class="card-header">
+                {% include 'admin/_ui/tabs.html.twig' with { aria_label: 'Şube durumları', items: tab_items } only %}
+            </div>
+            {% include 'admin/_ui/filter_bar.html.twig' with {
+                action: path('app_admin_branches'),
+                aria_label: 'Şube ve kampüsleri filtrele',
+                active: filters_active,
+                clear_href: path('app_admin_branches'),
+                fields: [
+                    { kind: 'search', id: 'branch-filter-q', name: 'q', label: 'Ara', value: filter_query.q, placeholder: 'Ad veya kod ile ara', maxlength: 100 },
+                    { kind: 'select', id: 'branch-filter-institution', name: 'institution', label: 'Kurum', value: filter_query.institution, blank_label: 'Tüm kurumlar', options: institution_options },
+                    { kind: 'select', id: 'branch-filter-kind', name: 'kind', label: 'Tür', value: filter_query.kind, blank_label: 'Tüm türler', options: kind_options },
+                    { kind: 'select', id: 'branch-filter-status', name: 'status', label: 'Durum', value: filter_query.status, blank_label: 'Tüm durumlar', options: status_options }
+                ]
+            } only %}
 
-        {% if result.items is empty %}
-            {% if filters_active %}
-                {% include 'admin/_ui/empty_state.html.twig' with {
-                    title: 'Sonuç yok',
-                    body: 'Filtrelere uygun kayıt bulunamadı. Filtreleri temizleyip yeniden dene.',
-                    count_label: '0 kayıt'
-                } only %}
+            {% if result.items is empty %}
+                <div class="card-body">
+                    {% if filters_active %}
+                        {% include 'admin/_ui/empty_state.html.twig' with {
+                            title: 'Sonuç yok',
+                            body: 'Filtrelere uygun kayıt bulunamadı. Filtreleri temizleyip yeniden dene.',
+                            count_label: '0 kayıt'
+                        } only %}
+                    {% else %}
+                        {% include 'admin/_ui/empty_state.html.twig' with {
+                            title: 'Kayıt yok',
+                            body: can_create ? 'Henüz şube veya kampüs yok. Sağ üstteki düğmeyle ilk kaydı ekle.' : 'Henüz şube veya kampüs yok.',
+                            count_label: '0 kayıt'
+                        } only %}
+                    {% endif %}
+                </div>
             {% else %}
-                {% include 'admin/_ui/empty_state.html.twig' with {
-                    title: 'Kayıt yok',
-                    body: can_create ? 'Henüz şube veya kampüs yok. Sağ üstteki düğmeyle ilk kaydı ekle.' : 'Henüz şube veya kampüs yok.',
-                    count_label: '0 kayıt'
+                <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Şube ve kampüs kayıtları tablosu">
+                    <table class="table card-table table-vcenter aui-table aui-table--wide">
+                        <thead>
+                            <tr>
+                                <th scope="col">Şube / kampüs</th>
+                                <th scope="col">Bağlı kurum</th>
+                                <th scope="col">Tür</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col" class="aui-table__end"><span class="visually-hidden">İşlem</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in result.items %}
+                                <tr>
+                                    <td id="branch-row-{{ row.id }}" data-label="Şube / kampüs">
+                                        {% include 'admin/_ui/person.html.twig' with {
+                                            initials: row.name|slice(0, 2)|upper,
+                                            tone: row.kind.value == 'campus' ? 'violet' : 'blue',
+                                            name: row.name,
+                                            lines: [row.code]
+                                        } only %}
+                                    </td>
+                                    <td data-label="Bağlı kurum">{{ row.institutionName }}</td>
+                                    <td data-label="Tür"><span class="badge {{ row.kind.value == 'campus' ? 'bg-purple-lt' : 'bg-azure-lt' }} aui-tag{{ row.kind.value == 'campus' ? ' aui-tag--parent' : ' aui-tag--student' }}">{{ kind_labels[row.kind.value]|default(row.kind.value) }}</span></td>
+                                    <td data-label="Durum">
+                                        {% include 'admin/institutions/_status.html.twig' with { code: row.status.value } only %}
+                                        {% if not row.accessOpen %}
+                                            <span class="d-block text-secondary aui-table__sub">{{ row.accessNote }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end aui-table__end" data-label="İşlem">
+                                        <div class="btn-list flex-nowrap justify-content-end">
+                                            <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_branch_detail', { id: row.id }) }}" aria-describedby="branch-row-{{ row.id }}">İncele</a>
+                                            <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_branch_detail', { id: row.id }) }}" aria-label="Şube ayrıntısı">⋯</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: result,
+                    route: 'app_admin_branches',
+                    query: filter_query,
+                    noun: 'kayıt'
                 } only %}
             {% endif %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Şube ve kampüs kayıtları',
-                heading_id: 'branch-list-heading',
-                count_label: result.totalCount ~ ' kayıt',
-                table_class: ' aui-table--wide'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Şube / kampüs</th>
-                            <th scope="col">Bağlı kurum</th>
-                            <th scope="col">Tür</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in result.items %}
-                            <tr>
-                                <td id="branch-row-{{ row.id }}" data-label="Şube / kampüs">
-                                    {% include 'admin/_ui/person.html.twig' with {
-                                        initials: row.name|slice(0, 2)|upper,
-                                        tone: row.kind.value == 'campus' ? 'violet' : 'blue',
-                                        name: row.name,
-                                        lines: [row.code]
-                                    } only %}
-                                </td>
-                                <td data-label="Bağlı kurum">{{ row.institutionName }}</td>
-                                <td data-label="Tür"><span class="aui-tag{{ row.kind.value == 'campus' ? ' aui-tag--parent' : ' aui-tag--student' }}">{{ kind_labels[row.kind.value]|default(row.kind.value) }}</span></td>
-                                <td data-label="Durum">
-                                    {% include 'admin/institutions/_status.html.twig' with { code: row.status.value } only %}
-                                    {% if not row.accessOpen %}
-                                        <span class="aui-table__sub">{{ row.accessNote }}</span>
-                                    {% endif %}
-                                </td>
-                                <td class="aui-table__end" data-label="İşlem">
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_branch_detail', { id: row.id }) }}" aria-describedby="branch-row-{{ row.id }}">İncele</a>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% include 'admin/_ui/pagination.html.twig' with {
-                        result: result,
-                        route: 'app_admin_branches',
-                        query: filter_query,
-                        noun: 'kayıt'
-                    } only %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+        </div>
 
         {% include 'admin/_ui/notice.html.twig' with {
             tone: 'info',

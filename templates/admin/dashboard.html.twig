@@ -12,6 +12,7 @@
     {% set draft = workspace ? workspace.draftContents : 0 %}
     {% set content_total = published + review + draft %}
     {% set metric_tones = { users: 'info', institutions: 'success', questions: 'warning', tests: 'neutral', lessons: 'info', review: 'warning' } %}
+    {% set metric_icons = { users: 'users', institutions: 'building', questions: 'question', tests: 'clipboard' } %}
     {% set header_actions = [] %}
     {% if overview.can_create_news %}
         {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Haber oluştur', href: path('app_admin_news_new') }]) %}
@@ -35,6 +36,7 @@
                     label: card.label,
                     value: card.value,
                     tone: metric_tones[card.key]|default('info'),
+                    icon: metric_icons[card.key]|default('chart'),
                     attrs: { 'data-overview-metric': card.key }
                 }]) %}
             {% endfor %}

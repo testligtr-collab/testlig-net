@@ -124,9 +124,14 @@ export default class extends Controller {
         const frame = copy.querySelector('[data-image-preview]');
         if (frame) {
             frame.replaceChildren();
-            const note = document.createElement('p');
-            note.textContent = '250 × 250 önizleme. Görsel oranını korur.';
-            frame.appendChild(note);
+        }
+        const preview = copy.querySelector('.aui-qimg__preview');
+        if (preview instanceof HTMLElement) {
+            preview.hidden = true;
+        }
+        const clear = copy.querySelector('[data-image-clear]');
+        if (clear instanceof HTMLElement) {
+            clear.hidden = true;
         }
         this.list.appendChild(copy);
         this.element.dispatchEvent(new CustomEvent('question-editor:bind', { detail: { field: copy } }));

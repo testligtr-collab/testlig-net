@@ -64,7 +64,7 @@ final class AdminTeacherApplicationQuery
     public function search(array $raw): AdminTeacherApplicationList
     {
         $filters = $this->filters($raw);
-        $pageSize = AdminPagination::normalizePageSize($this->positiveInt($raw['page_size'] ?? null, AdminPagination::DEFAULT_PAGE_SIZE));
+        $pageSize = AdminPagination::normalizePageSize($this->positiveInt($raw['page_size'] ?? null, AdminPagination::LIST_PAGE_SIZE));
         $count = $this->countMatching($filters['q'], $filters['status']);
         $totalPages = max(1, (int) ceil($count / $pageSize));
         $page = min(AdminPagination::normalizePage($this->positiveInt($raw['page'] ?? null, 1)), $totalPages);
