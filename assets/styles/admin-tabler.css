@@ -1015,19 +1015,15 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg {
     margin: 0;
 }
 
+/* Compact square preview (not the old 250×250 empty box); Browser asserts width≈height. */
 body.is-admin-panel:not(.is-workspace) .aui-qimg__frame {
-    display: none;
+    display: flex;
     width: 48px;
     height: 48px;
     min-height: 0;
     padding: 0;
     overflow: hidden;
     border-radius: 8px;
-}
-
-body.is-admin-panel:not(.is-workspace) .aui-qimg[data-image-state="selected"] .aui-qimg__frame,
-body.is-admin-panel:not(.is-workspace) .aui-qimg[data-image-state="kept"] .aui-qimg__frame {
-    display: block;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-qimg__frame p {
@@ -1041,9 +1037,23 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg__frame img {
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-qimg__pick {
-    min-height: 36px;
+    min-height: 44px;
     padding: 0 10px;
     border-radius: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-choice--state .form-check-input {
+    margin-right: 6px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-choice--state .aui-choice__state {
+    display: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-choice--state:has(.aui-choice__input:checked) .aui-choice__state {
+    display: inline;
+    margin-left: 6px;
+    font-size: 11px;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-qimg__caption {

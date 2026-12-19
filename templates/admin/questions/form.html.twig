@@ -48,7 +48,7 @@
 
                     <section class="card" aria-labelledby="question-stem-heading">
                         <div class="card-header">
-                            <h3 class="card-title" id="question-stem-heading">Soru kökü</h3>
+                            <h2 class="card-title" id="question-stem-heading">Soru kökü</h2>
                         </div>
                         <div class="card-body">
                             {% if errors.fields.stem|default('') %}
@@ -75,7 +75,7 @@
 
                     <section class="card" aria-labelledby="question-options-heading">
                         <div class="card-header">
-                            <h3 class="card-title" id="question-options-heading">Seçenekler</h3>
+                            <h2 class="card-title" id="question-options-heading">Seçenekler</h2>
                             <div class="card-actions">
                                 <span class="text-secondary tl-fs-13">Doğru cevabı soldaki daireyle işaretle</span>
                             </div>
@@ -122,7 +122,7 @@
 
                     <section class="card" aria-labelledby="question-solution-heading">
                         <div class="card-header">
-                            <h3 class="card-title" id="question-solution-heading">Çözüm</h3>
+                            <h2 class="card-title" id="question-solution-heading">Çözüm</h2>
                         </div>
                         <div class="card-body">
                             {% if errors.fields.explanation|default('') %}
@@ -193,10 +193,13 @@
                         {% endif %}
                         <div class="mt-3">
                             <div class="form-label">Zorluk</div>
-                            <div class="btn-group w-100" role="group" aria-label="Zorluk">
+                            <div class="btn-group w-100" role="radiogroup" aria-label="Zorluk">
                                 {% for value, label in difficulties %}
-                                    <input type="radio" class="btn-check" name="difficulty" id="question-difficulty-{{ value }}" value="{{ value }}" form="question-editor" {{ values.difficulty == value ? 'checked' : '' }} {% if loop.first %}required{% endif %}>
-                                    <label for="question-difficulty-{{ value }}" class="btn">{{ label }}</label>
+                                    <label class="btn aui-choice aui-choice--state" for="question-difficulty-{{ value }}">
+                                        <input type="radio" class="form-check-input aui-choice__input" name="difficulty" id="question-difficulty-{{ value }}" value="{{ value }}" form="question-editor" {{ values.difficulty == value ? 'checked' : '' }} {% if loop.first %}required{% endif %}>
+                                        {{ label }}
+                                        <span class="aui-choice__state">Seçili</span>
+                                    </label>
                                 {% endfor %}
                             </div>
                         </div>
