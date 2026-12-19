@@ -27,8 +27,8 @@ final class HomepageSharedContractTest extends WebTestCase
         $preview = new Crawler($previewHtml);
 
         foreach ([$homeHtml, $previewHtml] as $html) {
-            self::assertStringContainsString('Öğrenmek için', $html);
-            self::assertStringContainsString('/images/homepage/hero-world.png', $html);
+            self::assertStringContainsString('Her gün', $html);
+            self::assertStringContainsString('/images/homepage/v3/hero.webp', $html);
             self::assertStringContainsString('hp-hero', $html);
             self::assertStringContainsString('homepage-v2', $html);
             self::assertStringNotContainsString('Bugünkü öğrenme özeti', $html);
@@ -38,7 +38,7 @@ final class HomepageSharedContractTest extends WebTestCase
             self::assertStringContainsString('Örnek arayüz — veriler temsilidir.', $html);
         }
 
-        $expectedSectionIds = ['siniflar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'her-ekran', 'haberler'];
+        $expectedSectionIds = ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler'];
         foreach ([$home, $preview] as $crawler) {
             $sectionIds = $crawler->filter('section[id]')->each(
                 static fn (Crawler $node): string => (string) $node->attr('id'),

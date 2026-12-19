@@ -2,74 +2,120 @@
 
 {% block title %}{{ flow.title }} — Kayıt — Testlig{% endblock %}
 
+{% block body_class %}public-v3{% endblock %}
+
 {% block body %}
-<section class="page">
-    <p class="eyebrow"><a href="{{ path('app_register') }}">← Kayıt seçenekleri</a></p>
-    <h1>{{ flow.title }}</h1>
+{% set role = flow.value == 'ogrenci' ? 'student' : (flow.value == 'ogretmen' ? 'teacher' : (flow.value == 'veli' ? 'parent' : 'institution')) %}
+{% set image = flow.value == 'ogrenci' ? 'rol-ogrenci' : (flow.value == 'ogretmen' ? 'rol-ogretmen' : (flow.value == 'veli' ? 'rol-veli' : 'rol-kurum')) %}
+{% set benefits = {
+    ogrenci: [
+        'MEB müfredatına uygun içerikler ile okul derslerine paralel çalışırsın.',
+        'Anında sonuç analizi sayesinde eksik olduğun konuları hemen görürsün.',
+        'Öğretmen ödev takibi ile sınıfındaki tüm ödevlere tek yerden ulaşırsın.',
+        'Gelişim raporları ile düzenli ilerlemeni her gün takip edersin.'
+    ],
+    veli: [
+        'Çocuğunun test özetini kendi hesabından izlersin.',
+        'Hangi konularda desteğe ihtiyaç olduğunu görürsün.',
+        'Çocuk bağlantısı kayıt sırasında kurulmaz; sonra eklersin.',
+        'Veli telefonu öğrenci hesabına yazılmaz.'
+    ],
+    ogretmen: [
+        'Önce e-posta doğrulamalı bir hesap oluşturursun.',
+        'Giriş yaptıktan sonra öğretmen başvurunu gönderirsin.',
+        'Başvuru incelenene kadar öğretmen erişimi açılmaz.',
+        'Onaydan sonra sınıf ve ödev araçlarını kullanırsın.'
+    ],
+    kurum: [
+        'Önce e-posta doğrulamalı bir hesap oluşturursun.',
+        'Giriş yaptıktan sonra kurum başvurunu gönderirsin.',
+        'Başvuru incelenene kadar kurum erişimi açılmaz.',
+        'Onaydan sonra öğretmen ve sınıfları yönetirsin.'
+    ]
+} %}
+<section class="page reg-page reg-page--{{ role }}">
+    <div class="reg-layout">
+        <div class="reg-form-card">
+            <p class="eyebrow"><a href="{{ path('app_register') }}">← Kayıt seçenekleri</a></p>
+            <h1>{{ flow.title }}</h1>
 
-    {% if flow.requiresApplicationFollowUp %}
-        <p class="muted">Önce e-posta doğrulamalı bir hesap oluşturursunuz. Doğrulayıp giriş yaptıktan sonra başvurunuzu gönderirsiniz. Başvuru inceleme tamamlanana kadar özel erişim açılmaz.</p>
-    {% elseif flow.value == 'veli' %}
-        <p class="muted">Veli hesabı e-posta ile oluşur. Çocuk bağlantısı bu adımda kurulmaz; veli telefonu öğrenci hesabına yazılmaz.</p>
-    {% else %}
-        <p class="muted">Öğrenci hesabı e-posta ile oluşur. Kayıt sonrası e-posta doğrulaması gerekir.</p>
-    {% endif %}
-
-    {% if rateLimitMessage is defined and rateLimitMessage %}
-        <p class="flash-error" role="alert">{{ rateLimitMessage }}</p>
-    {% endif %}
-
-    {{ form_start(registrationForm, {attr: {novalidate: 'novalidate'}}) }}
-        {{ form_errors(registrationForm) }}
-        <div class="form-row">
-            {{ form_label(registrationForm.firstName) }}
-            {{ form_widget(registrationForm.firstName) }}
-            {{ form_errors(registrationForm.firstName) }}
-        </div>
-        <div class="form-row">
-            {{ form_label(registrationForm.lastName) }}
-            {{ form_widget(registrationForm.lastName) }}
-            {{ form_errors(registrationForm.lastName) }}
-        </div>
-        <div class="form-row">
-            {{ form_label(registrationForm.email) }}
-            {{ form_widget(registrationForm.email) }}
-            {{ form_errors(registrationForm.email) }}
-        </div>
-        <div class="form-row">
-            {{ form_label(registrationForm.plainPassword.first) }}
-            {{ form_widget(registrationForm.plainPassword.first) }}
-            <p class="form-help">{{ registrationForm.plainPassword.first.vars.help }}</p>
-            {{ form_errors(registrationForm.plainPassword.first) }}
-        </div>
-        <div class="form-row">
-            {{ form_label(registrationForm.plainPassword.second) }}
-            {{ form_widget(registrationForm.plainPassword.second) }}
-            {{ form_errors(registrationForm.plainPassword.second) }}
-            {{ form_errors(registrationForm.plainPassword) }}
-        </div>
-        <div class="form-row checkbox-row">
-            {{ form_widget(registrationForm.agreeTerms) }}
-            {{ form_label(registrationForm.agreeTerms) }}
-        </div>
-        {{ form_errors(registrationForm.agreeTerms) }}
-        {{ form_rest(registrationForm) }}
-        {% include 'components/turnstile_widget.html.twig' with { action: 'register' } only %}
-        <button class="btn btn--primary" type="submit">
-            {% if flow.requiresApplicationFollowUp %}Hesap oluştur{% else %}Kayıt ol{% endif %}
-        </button>
-    {{ form_end(registrationForm) }}
-
-    <p class="muted">Zaten hesabınız var mı? <a href="{{ path('app_login') }}">Giriş yapın</a>
-        {% if flow.requiresApplicationFollowUp %}
-            · Doğrulanmış hesabınızla
-            {% if flow.value == 'ogretmen' %}
-                <a href="{{ path('app_teacher_application') }}">öğretmen başvurusuna</a>
+            {% if flow.requiresApplicationFollowUp %}
+                <p class="muted">Önce e-posta doğrulamalı bir hesap oluşturursunuz. Doğrulayıp giriş yaptıktan sonra başvurunuzu gönderirsiniz. Başvuru inceleme tamamlanana kadar özel erişim açılmaz.</p>
+            {% elseif flow.value == 'veli' %}
+                <p class="muted">Veli hesabı e-posta ile oluşur. Çocuk bağlantısı bu adımda kurulmaz; veli telefonu öğrenci hesabına yazılmaz.</p>
             {% else %}
-                <a href="{{ path('app_institution_application') }}">kurum başvurusuna</a>
+                <p class="muted">Öğrenci hesabı e-posta ile oluşur. Kayıt sonrası e-posta doğrulaması gerekir.</p>
             {% endif %}
-            gidin
-        {% endif %}
-    </p>
+
+            {% if rateLimitMessage is defined and rateLimitMessage %}
+                <p class="flash-error" role="alert">{{ rateLimitMessage }}</p>
+            {% endif %}
+
+            {{ form_start(registrationForm, {attr: {novalidate: 'novalidate', class: 'reg-form'}}) }}
+                {{ form_errors(registrationForm) }}
+                <div class="reg-form__names">
+                    <div class="form-row">
+                        {{ form_label(registrationForm.firstName) }}
+                        {{ form_widget(registrationForm.firstName) }}
+                        {{ form_errors(registrationForm.firstName) }}
+                    </div>
+                    <div class="form-row">
+                        {{ form_label(registrationForm.lastName) }}
+                        {{ form_widget(registrationForm.lastName) }}
+                        {{ form_errors(registrationForm.lastName) }}
+                    </div>
+                </div>
+                <div class="form-row">
+                    {{ form_label(registrationForm.email) }}
+                    {{ form_widget(registrationForm.email) }}
+                    {{ form_errors(registrationForm.email) }}
+                </div>
+                <div class="form-row">
+                    {{ form_label(registrationForm.plainPassword.first) }}
+                    {{ form_widget(registrationForm.plainPassword.first) }}
+                    <p class="form-help">{{ registrationForm.plainPassword.first.vars.help }}</p>
+                    {{ form_errors(registrationForm.plainPassword.first) }}
+                </div>
+                <div class="form-row">
+                    {{ form_label(registrationForm.plainPassword.second) }}
+                    {{ form_widget(registrationForm.plainPassword.second) }}
+                    {{ form_errors(registrationForm.plainPassword.second) }}
+                    {{ form_errors(registrationForm.plainPassword) }}
+                </div>
+                <div class="form-row checkbox-row">
+                    {{ form_widget(registrationForm.agreeTerms) }}
+                    {{ form_label(registrationForm.agreeTerms) }}
+                </div>
+                {{ form_errors(registrationForm.agreeTerms) }}
+                {{ form_rest(registrationForm) }}
+                {% include 'components/turnstile_widget.html.twig' with { action: 'register' } only %}
+                <button class="btn btn--cta" type="submit">
+                    {% if flow.requiresApplicationFollowUp %}Hesap oluştur{% else %}Kayıt ol{% endif %}
+                </button>
+            {{ form_end(registrationForm) }}
+
+            <p class="muted">Zaten hesabınız var mı? <a href="{{ path('app_login') }}">Giriş yapın</a>
+                {% if flow.requiresApplicationFollowUp %}
+                    · Doğrulanmış hesabınızla
+                    {% if flow.value == 'ogretmen' %}
+                        <a href="{{ path('app_teacher_application') }}">öğretmen başvurusuna</a>
+                    {% else %}
+                        <a href="{{ path('app_institution_application') }}">kurum başvurusuna</a>
+                    {% endif %}
+                    gidin
+                {% endif %}
+            </p>
+        </div>
+
+        <aside class="reg-side">
+            <img src="/images/homepage/v3/{{ image }}.webp" alt="{{ flow.title }} için Testlig görseli" width="560" height="560" loading="lazy" decoding="async">
+            <h2>Neler kazanırsın?</h2>
+            <ul>
+                {% for item in benefits[flow.value] %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </aside>
+    </div>
 </section>
 {% endblock %}

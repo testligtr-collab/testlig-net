@@ -6,7 +6,7 @@ const VIEWPORTS = [
   { name: '1280', width: 1280, height: 900 },
 ] as const;
 
-const DEFAULT_TITLE = 'Testlig — Öğrenmek için ihtiyacın olan her şey burada';
+const DEFAULT_TITLE = 'Testlig — Her gün biraz daha iyi';
 const CUSTOM_TITLE = 'Ozel arama basligi burada yer alir';
 const CUSTOM_DESCRIPTION = 'Ozel meta aciklamasi: dersler ve testler tek alanda.';
 const SOCIAL_TITLE = 'Paylasim icin ozel baslik burada';
@@ -112,7 +112,7 @@ test('M28-seo Ana sayfa SEO: default -> save -> visitor metadata -> invalid -> r
       expect(meta.ogImage).toContain('/images/homepage-preview/hero-world-clean.png');
       expect(meta.ogImageCount).toBe(1);
       expect(meta.twitterCard).toBe('summary_large_image');
-      expect(meta.heroH1).toContain('Öğrenmek için');
+      expect(meta.heroH1).toContain('Her gün');
 
       const imageResponse = await anonPage.request.get(String(meta.ogImage));
       expect(imageResponse.status(), 'default social image must be publicly reachable').toBe(200);
@@ -170,7 +170,7 @@ test('M28-seo Ana sayfa SEO: default -> save -> visitor metadata -> invalid -> r
       expect(meta.ogTitle).toBe(CUSTOM_TITLE);
       expect(meta.ogDescription).toBe(CUSTOM_DESCRIPTION);
       expect(meta.ogImage).toContain('/images/homepage-preview/hero-students.png');
-      expect(meta.heroH1).toContain('Öğrenmek için');
+      expect(meta.heroH1).toContain('Her gün');
 
       const imageResponse = await anonPage.request.get(String(meta.ogImage));
       expect(imageResponse.status(), 'saved social image must be publicly reachable').toBe(200);
@@ -225,7 +225,7 @@ test('M28-seo Ana sayfa SEO: default -> save -> visitor metadata -> invalid -> r
     expect(restoredMeta.title).toBe(DEFAULT_TITLE);
     expect(restoredMeta.ogTitle).toBe(DEFAULT_TITLE);
     expect(restoredMeta.ogImage).toContain('/images/homepage-preview/hero-world-clean.png');
-    expect(restoredMeta.heroH1).toContain('Öğrenmek için');
+    expect(restoredMeta.heroH1).toContain('Her gün');
     await assertLayout(anonPage);
     await shot(anonPage, info, 'anon', 'home-seo-restored', '1280');
 

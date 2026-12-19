@@ -1,46 +1,60 @@
-{% set footer_cols = public_footer_columns('public') %}
-<footer class="site-footer">
-    <div class="container site-footer__grid">
-        {% if footer_cols.platform is not empty %}
-            <div>
-                <h2>Platform</h2>
-                <ul>
-                    {% for item in footer_cols.platform %}
-                        {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? path(item.route) ~ '#' ~ item.fragment : path(item.route)) %}
+{# One visitor footer for homepage, catalog and general public shells. #}
+{% set footer_cols = public_footer_columns('homepage') %}
+{% set in_page_home = public_footer_in_page_homepage() %}
+{% set yakinda = public_footer_yakinda() %}
+<footer class="site-footer hp-footer">
+    <div class="container hp-footer__grid">
+        <div class="hp-footer__brand">
+            {% include 'components/brand.html.twig' with { variant: 'public' } %}
+            <p class="hp-footer__tagline">Türkiye'deki ilkokul ve ortaokul öğrencileri (1–8. sınıf, LGS) için konu anlatımı, test, ödev ve gelişim takibi platformu.</p>
+        </div>
+        <div>
+            <h2>Platform</h2>
+            <ul>
+                {% for item in footer_cols.testlig %}
+                    {% if item.key == 'footer_home' %}
+                        {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route)) %}
                         <li><a href="{{ item_href }}">{{ item.label }}</a></li>
-                    {% endfor %}
-                </ul>
-            </div>
-        {% endif %}
-        {% if footer_cols.institutions is not empty %}
-            <div>
-                <h2>Kurumlar</h2>
-                <ul>
-                    {% for item in footer_cols.institutions %}
-                        {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? path(item.route) ~ '#' ~ item.fragment : path(item.route)) %}
-                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
-                    {% endfor %}
-                </ul>
-            </div>
-        {% endif %}
-        {% if footer_cols.support is not empty %}
-            <div>
-                <h2>Destek</h2>
-                <ul>
-                    {% for item in footer_cols.support %}
-                        {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? path(item.route) ~ '#' ~ item.fragment : path(item.route)) %}
-                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
-                    {% endfor %}
-                </ul>
-            </div>
-        {% endif %}
+                    {% endif %}
+                {% endfor %}
+                {% for item in footer_cols.explore %}
+                    {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route)) %}
+                    <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
         <div>
             <h2>Yasal</h2>
             {% include 'legal/_links.html.twig' %}
         </div>
+        <div>
+            <h2>Roller</h2>
+            <ul>
+                {% for item in footer_cols.guidance %}
+                    {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route)) %}
+                    <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                {% endfor %}
+                {% for item in footer_cols.testlig %}
+                    {% if item.key != 'footer_home' %}
+                        {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route)) %}
+                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                    {% endif %}
+                {% endfor %}
+                {% if yakinda.about_url %}
+                    <li><a href="{{ yakinda.about_url }}" data-testid="footer-about-link">Hakkımızda</a></li>
+                {% else %}
+                    <li><span class="hp-footer__muted" data-testid="footer-about-placeholder">Hakkımızda · Hazırlanıyor</span></li>
+                {% endif %}
+                <li><a href="{{ path('app_contact') }}" data-testid="footer-contact-link">İletişim</a></li>
+                {% if yakinda.help_url %}
+                    <li><a href="{{ yakinda.help_url }}" data-testid="footer-help-link">Yardım</a></li>
+                {% else %}
+                    <li><span class="hp-footer__muted" data-testid="footer-help-placeholder">Yardım · Hazırlanıyor</span></li>
+                {% endif %}
+            </ul>
+        </div>
     </div>
     <div class="container site-footer__meta">
-        <p class="u-m0">© {{ 'now'|date('Y') }} Testlig. Tüm hakları saklıdır.</p>
-        <p class="muted u-m0">Sosyal bağlantılar yakında eklenecek.</p>
+        <p class="hp-footer__copy">© {{ 'now'|date('Y') }} Testlig</p>
     </div>
 </footer>

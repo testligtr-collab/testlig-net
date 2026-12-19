@@ -257,8 +257,8 @@ test('M29-cms footer Hakkımızda/Yardım: empty -> assign -> visitor -> unpubli
       await expect(anonPage).toHaveURL(new RegExp(`/sayfalar/${HELP_SLUG}$`));
 
       await anonPage.goto('/dersler');
-      await expect(anonPage.getByTestId('footer-about-link')).toHaveCount(0);
-      await expect(anonPage.getByTestId('footer-help-link')).toHaveCount(0);
+      await expect(anonPage.getByTestId('footer-about-link')).toHaveAttribute('href', `/sayfalar/${ABOUT_SLUG}`);
+      await expect(anonPage.getByTestId('footer-help-link')).toHaveAttribute('href', `/sayfalar/${HELP_SLUG}`);
     }
     await shot(anonPage, info, 'anonymous', 'footer-yakinda-linked', '1280');
 

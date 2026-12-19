@@ -13,8 +13,8 @@
         <button type="submit" class="btn btn--primary{{ stack }}">Çıkış</button>
     </form>
 {% else %}
-    <a class="btn btn--ghost{{ stack }}" href="{{ path('app_login') }}">Giriş Yap</a>
+    <a class="btn btn--ghost{{ stack }}" href="{{ path('app_login') }}">{{ login_label|default('Giriş yap') }}</a>
     {% if feature_enabled('registration') %}
-        <a class="btn btn--cta{{ stack }}" href="{{ path('app_register') }}">Kayıt Ol</a>
+        <a class="btn btn--cta{{ stack }}" href="{{ path('app_register') }}">{{ register_label|default('Ücretsiz başla') }}</a>
     {% endif %}
 {% endif %}

@@ -31,6 +31,11 @@ async function assertCleanPage(page: Page, label: string): Promise<void> {
   // Kısa referanslar (8 onaltılı karakter) rastgele "503" gibi diziler içerebilir; metin denetiminden çıkar.
   const text = (await page.locator('.panel-content').innerText()).replace(/\b[0-9a-f]{8}\b/gi, '');
   for (const word of FORBIDDEN_VISIBLE_TEXT) {
+    // Kayıt kimlikleri 503 dizisini içerebilir; HTTP 503 sayfası ayrı bir sözcük olarak görünür.
+    if (word === '503') {
+      expect(text, `${label}: forbidden visible text "${word}"`).not.toMatch(/\b503\b/);
+      continue;
+    }
     expect(text, `${label}: forbidden visible text "${word}"`).not.toContain(word);
   }
   await expect(page.locator('.panel-content .aui-crumb')).toHaveCount(0);

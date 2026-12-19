@@ -17,8 +17,8 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $homeHtml = (string) $client->getResponse()->getContent();
 
-        self::assertStringContainsString('Öğrenmek için', $homeHtml);
-        self::assertStringContainsString('/images/homepage/hero-world.png', $homeHtml);
+        self::assertStringContainsString('Her gün', $homeHtml);
+        self::assertStringContainsString('/images/homepage/v3/hero.webp', $homeHtml);
         self::assertStringContainsString('hp-hero', $homeHtml);
         self::assertStringContainsString('Sınıfını seç, içerikleri keşfet.', $homeHtml);
         self::assertStringContainsString('Öğrenmenin pek çok yolu var.', $homeHtml);
@@ -31,14 +31,13 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $previewHtml = (string) $client->getResponse()->getContent();
 
-        self::assertStringContainsString('Öğrenmek için', $previewHtml);
-        self::assertStringContainsString('ihtiyacın olan', $previewHtml);
-        self::assertStringContainsString('her şey burada.', $previewHtml);
+        self::assertStringContainsString('Her gün', $previewHtml);
+        self::assertStringContainsString('biraz daha iyi.', $previewHtml);
         self::assertStringContainsString(
-            'Dersler, etkinlikler, testler ve sana özel öneriler tek bir öğrenme alanında.',
+            'İlkokul ve ortaokul öğrencileri için MEB müfredatıyla uyumlu',
             $previewHtml,
         );
-        self::assertStringContainsString('/images/homepage/hero-world.png', $previewHtml);
+        self::assertStringContainsString('/images/homepage/v3/hero.webp', $previewHtml);
         self::assertStringContainsString('hp-hero', $previewHtml);
         self::assertStringNotContainsString('Bugünkü öğrenme özeti', $previewHtml);
         self::assertStringNotContainsString('class="hero"', $previewHtml);
@@ -46,8 +45,8 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         $previewCrawler = new Crawler($previewHtml);
         $hero = $previewCrawler->filter('section.hp-hero');
         self::assertCount(1, $hero);
-        self::assertGreaterThan(0, $hero->filter('a:contains("Ücretsiz Başla")')->count());
-        self::assertGreaterThan(0, $hero->filter('a[href="#icerikler"]:contains("İçerikleri Keşfet")')->count());
+        self::assertGreaterThan(0, $hero->filter('a:contains("Ücretsiz başla")')->count());
+        self::assertGreaterThan(0, $hero->filter('a[href="#adimlar"]:contains("Nasıl çalışır?")')->count());
         self::assertSame(0, $hero->filter('form')->count());
         self::assertSame(0, $hero->filter('input[type="password"]')->count());
         self::assertSame(0, $hero->filter('[class*="carousel"], [class*="slider"]')->count());
@@ -64,7 +63,9 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         self::assertSelectorTextContains('#seviyeler', 'Her seviyede yeni bir keşif.');
         self::assertSelectorTextContains('#vitrin', 'Öğrenmenin pek çok yolu var.');
         self::assertSelectorTextContains('#icerikler', 'İzlemekle kalma, öğrenmenin içine gir.');
-        self::assertSelectorTextContains('#ogretmenler', 'Birlikte daha güçlü.');
+        self::assertSelectorTextContains('#ogretmenler', 'Herkes için özel Testlig');
+        self::assertSelectorTextContains('#adimlar', '4 adımda başarıya ulaş');
+        self::assertSelectorTextContains('#neden', 'Neden Testlig?');
         self::assertSelectorTextContains('#kurumlar', 'Okullar için güçlü ve kolay yönetim.');
         self::assertSelectorTextContains('#her-ekran', 'Evde, okulda, her ekranda.');
         self::assertSelectorTextContains('#haberler', 'Haberler ve öğrenme rehberleri');
@@ -125,10 +126,10 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         );
         self::assertSame($sectionIds, array_values(array_unique($sectionIds)));
         self::assertSame(
-            ['siniflar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'her-ekran', 'haberler'],
+            ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler'],
             $sectionIds,
         );
-        foreach (['siniflar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'her-ekran', 'haberler'] as $id) {
+        foreach (['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler'] as $id) {
             self::assertSame(1, $crawler->filter('#'.$id)->count());
         }
     }

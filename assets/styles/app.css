@@ -2625,27 +2625,6 @@ a:hover {
     }
 }
 
-@media (max-width: 640px) {
-.homepage-v2 .hp-books {
-        flex-wrap: wrap;
-        border: 0;
-        box-shadow: none;
-        gap: 0.7rem;
-    }
-
-    .homepage-v2 .hp-book,
-    .homepage-v2 .hp-book:nth-child(4),
-    .homepage-v2 .hp-book:last-child {
-        flex: 0 0 calc(25% - 0.55rem);
-        max-width: none;
-        height: 5rem;
-        font-size: 1.4rem;
-    }
-
-    .homepage-v2 .hp-book:last-child {
-        font-size: 1.05rem;
-    }
-}
 
 @media (prefers-reduced-motion: reduce) {
 .homepage-v2 .hp-vcard,
@@ -3651,14 +3630,6 @@ ul.admin-metric-grid {
 .u-inline-block { display: inline-block; }
 textarea.revision-text { field-sizing: content; }
 
-.homepage-v2 #tab-1 { --hp-book-color: #ef77b5; }
-.homepage-v2 #tab-2 { --hp-book-color: #edba2d; }
-.homepage-v2 #tab-3 { --hp-book-color: #22bfa5; }
-.homepage-v2 #tab-4 { --hp-book-color: #2595ff; }
-.homepage-v2 #tab-5 { --hp-book-color: #9870e7; }
-.homepage-v2 #tab-6 { --hp-book-color: #ff9147; }
-.homepage-v2 #tab-7 { --hp-book-color: #21aaa3; }
-.homepage-v2 #tab-8 { --hp-book-color: #7553d5; }
 .hp-grade-type__symbol--mint { color: #21b49a; }
 .hp-grade-type__symbol--gold { color: #f5ac17; }
 

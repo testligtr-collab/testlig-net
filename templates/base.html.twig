@@ -9,12 +9,13 @@
         {% block stylesheets %}
             <link rel="stylesheet" href="{{ mapped_asset('styles/tokens.css') }}">
             <link rel="stylesheet" href="{{ mapped_asset('styles/app.css') }}">
+            <link rel="stylesheet" href="{{ mapped_asset('styles/public-v3.css') }}">
         {% endblock %}
         {% block javascripts %}
             {% block importmap %}{{ importmap('app', { nonce: csp_nonce() }) }}{% endblock %}
         {% endblock %}
     </head>
-    <body class="{% block body_class %}{% endblock %}"{% block body_attributes %}{% endblock %}>
+    <body class="{% block body_class %}public-v3{% endblock %}"{% block body_attributes %}{% endblock %}>
         <a class="skip-link" href="#main-content">İçeriğe geç</a>
 
         {% block platform_notices %}

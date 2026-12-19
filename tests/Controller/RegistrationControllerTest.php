@@ -31,7 +31,7 @@ final class RegistrationControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/kayit');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Nasıl devam etmek istersiniz');
+        self::assertSelectorTextContains('h1', 'Testlig\'e hoş geldin!');
         self::assertGreaterThanOrEqual(1, $crawler->filter('a[href="/kayit/ogrenci"]')->count());
         self::assertGreaterThanOrEqual(1, $crawler->filter('a[href="/kayit/veli"]')->count());
         self::assertGreaterThanOrEqual(1, $crawler->filter('a[href="/kayit/ogretmen"]')->count());

@@ -93,15 +93,13 @@ final class HomepageGradeCatalogTest extends WebTestCase
             self::assertStringContainsString('İçerikler hazırlanıyor', $panel->text());
             self::assertStringContainsString('hazırlanıyor', (string) $crawler->filter('#tab-'.$grade)->attr('aria-label'));
 
-            // Design layout: intro column with a small "Yakında" chip and four white preview cards, none clickable.
+            // Empty grade: pale selection plus one dashed preparation box, no preview cards.
             self::assertSame($grade.'. Sınıf'.(8 === $grade ? ' · LGS' : ''), trim($panel->filter('.hp-grade-panel__intro h3')->text()), 'grade '.$grade);
             self::assertSame('Merak et, öğren, kendini geliştir!', trim($panel->filter('.hp-grade-panel__tagline')->text()));
-            self::assertSame('Yakında', trim($panel->filter('.hp-grade-panel__intro .hp-chip--soon')->text()));
-            self::assertCount(4, $panel->filter('.hp-grade-stats .hp-grade-type'), 'grade '.$grade);
-            self::assertSame(
-                ['Konu Anlatımları', 'Etkileşimli Çalışmalar', 'Testler', 'Deneme Sınavları'],
-                $panel->filter('.hp-grade-type h3')->each(static fn (Crawler $node): string => trim($node->text())),
-            );
+            self::assertSame('Hazırlanıyor', trim($panel->filter('.hp-grade-panel__intro .hp-chip--soon')->text()));
+            self::assertCount(1, $panel->filter('.hp-grade-soon'), 'grade '.$grade);
+            self::assertCount(0, $panel->filter('.hp-grade-stats .hp-grade-type'), 'grade '.$grade);
+            self::assertStringContainsString('Yayımlandığında burada ders, ünite ve konu sayıları görünecek.', $panel->text());
             self::assertCount(0, $panel->filter('a, button, [href], [role="link"], [role="button"], .hp-grade-stats [tabindex]'), 'grade '.$grade);
             self::assertCount(0, $panel->filter('[data-testid="grade-detail"]'), 'preview panel is not the real grade detail');
         }
@@ -113,7 +111,8 @@ final class HomepageGradeCatalogTest extends WebTestCase
         self::assertStringNotContainsString('Hgc Taslak', $html);
         self::assertStringNotContainsString('Hgc Arsiv', $html);
         self::assertStringNotContainsString('Hgc Uniteleri', $html);
-        self::assertStringContainsString('Yayımlanmış dersi olan sınıflar', $crawler->filter('#siniflar .hp-note')->text());
+        self::assertSelectorNotExists('#siniflar .hp-note');
+        self::assertStringContainsString('Hazırlanıyor', (string) $client->getResponse()->getContent());
 
         // Visitor path: homepage CTA -> grade catalog -> Matematik -> unit.
         $client->request('GET', '/dersler/1');
@@ -182,7 +181,8 @@ final class HomepageGradeCatalogTest extends WebTestCase
             self::assertSame('false', $crawler->filter('#grade-panel-'.$grade)->attr('data-grade-ready'));
             self::assertCount(0, $crawler->filter('#grade-panel-'.$grade.' a, #grade-panel-'.$grade.' button'));
         }
-        self::assertStringContainsString('Henüz yayımlanmış ders yok', $crawler->filter('#siniflar .hp-note')->text());
+        self::assertSelectorNotExists('#siniflar .hp-note');
+        self::assertGreaterThan(0, $crawler->filter('#siniflar .hp-book--soon')->count());
         self::assertSame(1, $crawler->filter('#grade-panel-1:not([hidden])')->count());
         self::assertSame(7, $crawler->filter('#siniflar [role="tabpanel"][hidden]')->count());
 

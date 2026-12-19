@@ -8,11 +8,13 @@ const HOME_SECTION_VIEWPORTS = [
 
 const DEFAULT_SECTION_IDS = [
   'siniflar',
+  'adimlar',
   'seviyeler',
   'vitrin',
   'icerikler',
   'ogretmenler',
   'kurumlar',
+  'neden',
   'her-ekran',
   'haberler',
 ];
@@ -295,7 +297,7 @@ test('M29-cms Ana Sayfa Bölümleri: SuperAdmin reorder/hide, anon visibility, u
     await expect(saOnePage.getByTestId('home-sections-version')).toHaveText('1');
 
     // 3. Separate anonymous context visits / at 390 and 1280: sees new order, hidden section absent, working CTAs.
-    const expectedAfterHide = ['siniflar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'haberler', 'her-ekran'];
+    const expectedAfterHide = ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'haberler', 'her-ekran'];
     for (const vp of HOME_SECTION_VIEWPORTS) {
       await anonPage.setViewportSize({ width: vp.width, height: vp.height });
       await anonPage.goto('/');

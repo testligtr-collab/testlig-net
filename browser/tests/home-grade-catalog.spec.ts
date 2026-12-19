@@ -67,7 +67,8 @@ test('anonymous visitor selects 1. sınıf, follows the catalog CTA and reaches 
 
     await expect(page.getByRole('tablist', { name: 'Sınıf seçimi' })).toBeVisible();
     await expect(page.getByRole('tab')).toHaveCount(8);
-    await expect(page.locator('#siniflar .hp-note')).not.toContainText('örnek gösterim');
+    await expect(page.locator('#siniflar')).not.toContainText('örnek gösterim');
+    await expect(page.locator('#siniflar .hp-note')).toHaveCount(0);
 
     // Grade without published content: preparation state, no catalog CTA, not colour-only.
     await selectGrade(page, 4);

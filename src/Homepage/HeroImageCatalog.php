@@ -16,6 +16,7 @@ final class HeroImageCatalog
     public const KEY_WORLD_CLEAN = 'hero-world-clean';
     public const KEY_WORLD = 'hero-world';
     public const KEY_STUDENTS = 'hero-students';
+    public const KEY_TESTLIG_TEAM = 'hero-testlig-ekip';
 
     /**
      * @var list<HeroImageDefinition>|null
@@ -55,6 +56,14 @@ final class HeroImageCatalog
                 alt: 'Dizüstü bilgisayarla birlikte ders çalışan iki öğrenci illüstrasyonu',
                 width: 580,
                 height: 264,
+            ),
+            new HeroImageDefinition(
+                key: self::KEY_TESTLIG_TEAM,
+                label: 'Testlig öğrenim ekibi',
+                path: '/images/homepage/v3/hero.webp',
+                alt: 'Masada birlikte ders çalışan iki öğrenci',
+                width: 1600,
+                height: 900,
             ),
         ];
 

@@ -1,3 +1,12 @@
+{% set steps_visible = true %}
+{% if homepage_sections is defined %}
+    {% set steps_visible = false %}
+    {% for section in homepage_sections %}
+        {% if section.key == 'adimlar' %}
+            {% set steps_visible = true %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
 {% if hero_slides is defined and hero_slides is not empty %}
     {% include 'homepage/_hero_slider.html.twig' %}
 {% else %}
@@ -12,22 +21,19 @@
             <p class="hp-hero__lead">{{ view.heroLead }}</p>
             <div class="btn-group hp-hero__actions">
                 {% if feature_enabled('registration') %}
-                    {% include 'components/button.html.twig' with { label: 'Ücretsiz Başla', href: path('app_register'), variant: 'cta' } %}
+                    {% include 'components/button.html.twig' with { label: 'Ücretsiz başla', href: path('app_register'), variant: 'cta' } %}
                 {% endif %}
-                {% include 'components/button.html.twig' with { label: 'İçerikleri Keşfet', href: '#icerikler', variant: 'ghost' } %}
+                {% if steps_visible %}
+                    {% include 'components/button.html.twig' with { label: 'Nasıl çalışır?', href: '#adimlar', variant: 'ghost' } %}
+                {% endif %}
             </div>
-            <ul class="hp-hero__benefits">
-                {% for benefit in view.heroBenefits %}
-                    <li>{{ benefit }}</li>
-                {% endfor %}
-            </ul>
         </div>
         <div class="hp-hero__media">
             <img
                 src="{{ view.heroImage }}"
                 alt="{{ view.heroImageAlt }}"
-                width="530"
-                height="312"
+                width="1600"
+                height="900"
                 decoding="async"
                 fetchpriority="high"
             >
