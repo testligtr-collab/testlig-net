@@ -21,35 +21,52 @@
                     {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route)) %}
                     <li><a href="{{ item_href }}">{{ item.label }}</a></li>
                 {% endfor %}
+                {% for item in footer_cols.guidance %}
+                    {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route)) %}
+                    <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                {% endfor %}
             </ul>
         </div>
         <div>
             <h2>Yasal</h2>
             {% include 'legal/_links.html.twig' %}
         </div>
+        {% if feature_enabled('registration') %}
+            <div>
+                <h2>Roller</h2>
+                <ul>
+                    <li><a href="{{ path('app_register_flow', {flow: 'ogrenci'}) }}">Öğrenci</a></li>
+                    <li><a href="{{ path('app_register_flow', {flow: 'ogretmen'}) }}">Öğretmen</a></li>
+                    <li><a href="{{ path('app_register_flow', {flow: 'veli'}) }}">Veli</a></li>
+                    <li><a href="{{ path('app_register_flow', {flow: 'kurum'}) }}">Kurum</a></li>
+                </ul>
+            </div>
+        {% endif %}
         <div>
-            <h2>Roller</h2>
+            <h2>Destek / Hesap</h2>
             <ul>
-                {% for item in footer_cols.guidance %}
-                    {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route)) %}
-                    <li><a href="{{ item_href }}">{{ item.label }}</a></li>
-                {% endfor %}
                 {% for item in footer_cols.testlig %}
-                    {% if item.key != 'footer_home' %}
-                        {% set item_href = item.url is not null ? item.url : (item.fragment is not null ? (in_page_home ? '#' ~ item.fragment : path(item.route) ~ '#' ~ item.fragment) : path(item.route)) %}
-                        <li><a href="{{ item_href }}">{{ item.label }}</a></li>
+                    {% if item.key == 'footer_login' %}
+                        {% set item_href = item.url is not null ? item.url : path(item.route) %}
+                        <li><a href="{{ item_href }}">Giriş yap</a></li>
                     {% endif %}
                 {% endfor %}
-                {% if yakinda.about_url %}
-                    <li><a href="{{ yakinda.about_url }}" data-testid="footer-about-link">Hakkımızda</a></li>
-                {% else %}
-                    <li><span class="hp-footer__muted" data-testid="footer-about-placeholder">Hakkımızda · Hazırlanıyor</span></li>
-                {% endif %}
+                {% for item in footer_cols.testlig %}
+                    {% if item.key == 'footer_register' %}
+                        {% set item_href = item.url is not null ? item.url : path(item.route) %}
+                        <li><a href="{{ item_href }}">Ücretsiz başla</a></li>
+                    {% endif %}
+                {% endfor %}
                 <li><a href="{{ path('app_contact') }}" data-testid="footer-contact-link">İletişim</a></li>
                 {% if yakinda.help_url %}
                     <li><a href="{{ yakinda.help_url }}" data-testid="footer-help-link">Yardım</a></li>
                 {% else %}
                     <li><span class="hp-footer__muted" data-testid="footer-help-placeholder">Yardım · Hazırlanıyor</span></li>
+                {% endif %}
+                {% if yakinda.about_url %}
+                    <li><a href="{{ yakinda.about_url }}" data-testid="footer-about-link">Hakkımızda</a></li>
+                {% else %}
+                    <li><span class="hp-footer__muted" data-testid="footer-about-placeholder">Hakkımızda · Hazırlanıyor</span></li>
                 {% endif %}
             </ul>
         </div>

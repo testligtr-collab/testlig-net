@@ -33,6 +33,9 @@
             </div>
         </div>
         <div class="pui-user-card__actions">
+            {% if is_granted('ADMIN_SHELL_ACCESS') %}
+                <a href="{{ path('app_admin_dashboard') }}">Yönetim paneli</a>
+            {% endif %}
             <a href="{{ pnl.account_href }}">Hesabım</a>
             <form method="post" action="{{ path('app_logout') }}" class="logout-form">
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">

@@ -4,15 +4,22 @@
 
         <div data-controller="grade-books">
             <div class="hp-shelf">
+                <div class="hp-shelf__scroll">
+                <div class="hp-shelf__groups" aria-hidden="true">
+                    <span class="hp-shelf__group hp-shelf__group--ilkokul">İlkokul</span>
+                    <span class="hp-shelf__group hp-shelf__group--ortaokul">Ortaokul</span>
+                    <span class="hp-shelf__group hp-shelf__group--lgs">LGS</span>
+                </div>
                 <div
                     class="hp-books"
                     role="tablist"
                     aria-label="Sınıf seçimi"
                 >
                     {% for book in view.gradeBooks %}
+                        {% set stage = book.grade <= 4 ? 'ilkokul' : (book.grade <= 7 ? 'ortaokul' : 'lgs') %}
                         <button
                             type="button"
-                            class="hp-book{% if not book.ready %} hp-book--soon{% endif %}"
+                            class="hp-book hp-book--{{ stage }}{% if not book.ready %} hp-book--soon{% endif %}"
                             id="{{ book.id }}"
                             role="tab"
                             aria-selected="{{ book.selected ? 'true' : 'false' }}"
@@ -27,6 +34,7 @@
                             <span class="hp-book__caption">{% if book.ready %}{{ book.grade == 8 ? 'LGS' : 'Sınıf' }}{% else %}Hazırlanıyor{% endif %}</span>
                         </button>
                     {% endfor %}
+                </div>
                 </div>
                 <div class="hp-shelf__board" aria-hidden="true"></div>
             </div>
@@ -48,16 +56,13 @@
                         {% if book.ready %}
                             <p class="hp-grade-panel__note">Yayımlanmış dersleri ders kataloğunda inceleyebilirsin. Ders içeriği öğrenci hesabıyla açılır.</p>
                             <a class="btn btn--cta" href="{{ path('app_public_catalog_grade', {grade: book.grade}) }}">{{ book.grade }}. sınıf derslerini gör</a>
-                        {% else %}
-                            <span class="hp-chip hp-chip--soon" role="status">Hazırlanıyor</span>
-                            <p class="hp-grade-panel__note">İçerikler hazırlanıyor; bu sınıfın dersleri henüz yayımlanmadı.</p>
                         {% endif %}
                     </div>
                     {% if book.ready %}
                         <div class="hp-grade-detail" data-testid="grade-detail">
                             <ul class="hp-grade-stats" aria-label="{{ book.grade }}. sınıf yayımlanmış içerik özeti">
                                 {% for stat in book.stats %}
-                                    <li class="hp-grade-type">
+                                    <li class="hp-grade-type hp-grade-type--{{ stat.icon }}">
                                         <span class="hp-grade-type__icon" aria-hidden="true">
                                             {% include 'components/admin_icon.html.twig' with { icon: stat.icon } only %}
                                         </span>
@@ -69,7 +74,7 @@
                         </div>
                     {% else %}
                         <div class="hp-grade-soon">
-                            <span class="hp-chip hp-chip--soon">Hazırlanıyor</span>
+                            <span class="hp-chip hp-chip--soon" role="status">Hazırlanıyor</span>
                             <p>İçerikler hazırlanıyor</p>
                             <p>Yayımlandığında burada ders, ünite ve konu sayıları görünecek.</p>
                         </div>

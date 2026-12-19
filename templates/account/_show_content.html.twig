@@ -96,6 +96,9 @@
     {% endif %}
 
     <nav class="pui-actions account-summary__actions account-summary__actions--footer" aria-label="Hesap bağlantıları">
+        {% if is_granted('ADMIN_SHELL_ACCESS') %}
+            <a class="pui-btn pui-btn--solid account-summary__action account-summary__action--primary" href="{{ path('app_admin_dashboard') }}">Yönetim paneli</a>
+        {% endif %}
         {% if teacher_classrooms_href %}
             <a class="pui-btn pui-btn--solid account-summary__action account-summary__action--primary" href="{{ teacher_classrooms_href }}">Sınıflarım</a>
         {% endif %}

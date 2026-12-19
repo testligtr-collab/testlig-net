@@ -36,7 +36,7 @@
 <section class="page reg-page reg-page--{{ role }}">
     <div class="reg-layout">
         <div class="reg-form-card">
-            <p class="eyebrow"><a href="{{ path('app_register') }}">← Kayıt seçenekleri</a></p>
+            {% include 'security/_register_role_tabs.html.twig' with { current: flow.value } only %}
             <h1>{{ flow.title }}</h1>
 
             {% if flow.requiresApplicationFollowUp %}
@@ -94,17 +94,6 @@
                 </button>
             {{ form_end(registrationForm) }}
 
-            <p class="muted">Zaten hesabınız var mı? <a href="{{ path('app_login') }}">Giriş yapın</a>
-                {% if flow.requiresApplicationFollowUp %}
-                    · Doğrulanmış hesabınızla
-                    {% if flow.value == 'ogretmen' %}
-                        <a href="{{ path('app_teacher_application') }}">öğretmen başvurusuna</a>
-                    {% else %}
-                        <a href="{{ path('app_institution_application') }}">kurum başvurusuna</a>
-                    {% endif %}
-                    gidin
-                {% endif %}
-            </p>
         </div>
 
         <aside class="reg-side">
@@ -117,5 +106,9 @@
             </ul>
         </aside>
     </div>
+    {% include 'security/_register_account_card.html.twig' with {
+        application: flow.requiresApplicationFollowUp,
+        application_href: flow.value == 'ogretmen' ? path('app_teacher_application') : (flow.value == 'kurum' ? path('app_institution_application') : null)
+    } %}
 </section>
 {% endblock %}

@@ -96,8 +96,9 @@ final class HomepageGradeCatalogTest extends WebTestCase
             // Empty grade: pale selection plus one dashed preparation box, no preview cards.
             self::assertSame($grade.'. Sınıf'.(8 === $grade ? ' · LGS' : ''), trim($panel->filter('.hp-grade-panel__intro h3')->text()), 'grade '.$grade);
             self::assertSame('Merak et, öğren, kendini geliştir!', trim($panel->filter('.hp-grade-panel__tagline')->text()));
-            self::assertSame('Hazırlanıyor', trim($panel->filter('.hp-grade-panel__intro .hp-chip--soon')->text()));
+            self::assertCount(0, $panel->filter('.hp-grade-panel__intro .hp-chip--soon'), 'grade '.$grade);
             self::assertCount(1, $panel->filter('.hp-grade-soon'), 'grade '.$grade);
+            self::assertSame('Hazırlanıyor', trim($panel->filter('.hp-grade-soon [role="status"]')->text()), 'grade '.$grade);
             self::assertCount(0, $panel->filter('.hp-grade-stats .hp-grade-type'), 'grade '.$grade);
             self::assertStringContainsString('Yayımlandığında burada ders, ünite ve konu sayıları görünecek.', $panel->text());
             self::assertCount(0, $panel->filter('a, button, [href], [role="link"], [role="button"], .hp-grade-stats [tabindex]'), 'grade '.$grade);

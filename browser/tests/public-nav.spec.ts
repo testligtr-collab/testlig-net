@@ -255,6 +255,7 @@ test('signed-in visitor keeps Hesabım and CSRF logout in the shared header at 1
     await page.goto(path);
     const actions = page.locator('.site-header__actions');
     await expect(actions.getByRole('link', { name: 'Hesabım' })).toHaveAttribute('href', '/hesabim');
+    await expect(actions.getByRole('link', { name: 'Yönetim paneli' })).toHaveCount(0);
     await expect(actions.getByRole('button', { name: 'Çıkış' })).toBeVisible();
     await expect(actions.locator('a[href="/giris"], a[href="/kayit"]')).toHaveCount(0);
     const token = await actions.locator('form.logout-form input[name="_csrf_token"]').inputValue();
@@ -270,6 +271,7 @@ test('signed-in visitor keeps Hesabım and CSRF logout in the shared header at 1
   await page.goto('/dersler');
   const { drawer } = await openDrawer(page);
   await expect(drawer.getByRole('link', { name: 'Hesabım' })).toBeVisible();
+  await expect(drawer.getByRole('link', { name: 'Yönetim paneli' })).toHaveCount(0);
   await expect(drawer.getByRole('link', { name: 'Giriş Yap' })).toHaveCount(0);
   await shot(page, info, 'public-nav', 'dersler-signed-in-menu-open', '390');
   await drawer.getByRole('button', { name: 'Çıkış' }).click();
@@ -279,4 +281,30 @@ test('signed-in visitor keeps Hesabım and CSRF logout in the shared header at 1
   const privatePage = await page.goto('/hesabim');
   expect(privatePage?.url() ?? page.url()).toContain('/giris');
   await desktop.close();
+});
+
+test('superadmin sees Yönetim paneli on the public header, account page and panel menu; student does not', async ({ browser }) => {
+  const data = manifest();
+
+  const adminContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const adminPage = await adminContext.newPage();
+  installVideoAbort(adminPage);
+  await watch(adminPage);
+  await login(adminPage, data.users.superadmin);
+  await adminPage.goto('/');
+  await expect(adminPage.locator('.site-header__actions').getByRole('link', { name: 'Yönetim paneli' })).toHaveAttribute('href', '/yonetim');
+  await adminPage.goto('/hesabim');
+  await expect(adminPage.getByRole('link', { name: 'Yönetim paneli' })).toHaveAttribute('href', '/yonetim');
+  await adminContext.close();
+
+  const studentContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const studentPage = await studentContext.newPage();
+  installVideoAbort(studentPage);
+  await watch(studentPage);
+  await login(studentPage, data.users.student);
+  await studentPage.goto('/ogrenci');
+  await expect(studentPage.getByRole('link', { name: 'Yönetim paneli' })).toHaveCount(0);
+  await studentPage.goto('/hesabim');
+  await expect(studentPage.getByRole('link', { name: 'Yönetim paneli' })).toHaveCount(0);
+  await studentContext.close();
 });
