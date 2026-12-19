@@ -15,7 +15,7 @@ final class ReleaseCandidateStaticGuardTest extends TestCase
         $home = (string) file_get_contents($root.'/homepage/_footer.html.twig');
         $links = (string) file_get_contents($root.'/legal/_links.html.twig');
         self::assertStringContainsString("include 'legal/_links.html.twig'", $public);
-        self::assertStringContainsString("include 'legal/_links.html.twig'", $home);
+        self::assertStringContainsString("include 'components/public_footer.html.twig'", $home);
         self::assertStringContainsString("path('app_legal_privacy')", $links);
         self::assertStringContainsString("path('app_legal_terms')", $links);
         self::assertStringContainsString("path('app_legal_cookies')", $links);

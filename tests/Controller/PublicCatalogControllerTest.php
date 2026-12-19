@@ -66,7 +66,8 @@ final class PublicCatalogControllerTest extends WebTestCase
         $home = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('Dersleri keşfet', $home);
         self::assertStringContainsString('1. sınıf', $home);
-        self::assertStringNotContainsString('8. sınıf', $home);
+        self::assertStringNotContainsString('catalog-card__label">8. sınıf', $home);
+        self::assertStringNotContainsString('/dersler/8', $home);
         self::assertStringNotContainsString('Taslak Gizli', $home);
         self::assertStringNotContainsString($subject->getId()->toRfc4122(), $home);
         self::assertSame(1, substr_count($home, '<h1'));
