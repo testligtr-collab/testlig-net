@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page">
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kurumlar',
             title: 'Yeni akademik yıl',
             description: 'Yılı mevcut bir kuruma bağla.',
             back_href: path('app_admin_academic_years'),

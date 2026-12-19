@@ -25,6 +25,17 @@
         'ROLE_ADMIN': 'Yönetici',
         'ROLE_SUPER_ADMIN': 'Süper Yönetici'
     } %}
+    {% set role_badges = {
+        'ROLE_STUDENT': 'bg-azure-lt',
+        'ROLE_PARENT': 'bg-purple-lt',
+        'ROLE_TEACHER': 'bg-teal-lt',
+        'ROLE_EXPERT_TEACHER': 'bg-teal-lt',
+        'ROLE_HEAD_TEACHER': 'bg-teal-lt',
+        'ROLE_INSTITUTION_MANAGER': 'bg-blue-lt',
+        'ROLE_MODERATOR': 'bg-yellow-lt',
+        'ROLE_ADMIN': 'bg-blue-lt',
+        'ROLE_SUPER_ADMIN': 'bg-blue-lt'
+    } %}
     {% set role_tones = {
         'ROLE_STUDENT': 'student',
         'ROLE_PARENT': 'parent',
@@ -50,8 +61,17 @@
         role: filters.role|default(''),
         verified: filters.verified|default('')
     } %}
-    <div class="aui-page">
+    {% set current_status = user_filters.status %}
+    {% set tab_query = user_filters %}
+    {% set tab_items = [
+        { id: 'all', label: 'Tümü', href: path('app_admin_users', tab_query|merge({ status: '' })), current: current_status == '', count: summary.total },
+        { id: 'active', label: 'Aktif', href: path('app_admin_users', tab_query|merge({ status: 'active' })), current: current_status == 'active', count: summary.active },
+        { id: 'pending', label: 'Doğrulama bekliyor', href: path('app_admin_users', tab_query|merge({ status: 'pending_verification' })), current: current_status == 'pending_verification', count: summary.pendingVerification },
+        { id: 'suspended', label: 'Askıda', href: path('app_admin_users', tab_query|merge({ status: 'suspended' })), current: current_status == 'suspended', count: summary.suspended }
+    ] %}
+    <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kişiler',
             title: 'Kullanıcılar',
             description: 'Kullanıcı hesaplarını ve erişim durumlarını yönet.'
         } only %}
@@ -59,103 +79,113 @@
         {% include 'admin/_ui/stat_row.html.twig' with {
             aria_label: 'Kullanıcı özeti',
             items: [
-                { label: 'Toplam kullanıcı', value: summary.total, tone: 'info', attrs: { 'data-user-summary': 'total' } },
-                { label: 'Aktif', value: summary.active, tone: 'success', attrs: { 'data-user-summary': 'active' } },
-                { label: 'Doğrulama bekliyor', value: summary.pendingVerification, tone: 'warning', attrs: { 'data-user-summary': 'pending' } },
-                { label: 'Askıda', value: summary.suspended, tone: 'danger', attrs: { 'data-user-summary': 'suspended' } }
+                { label: 'Toplam kullanıcı', value: summary.total, tone: 'info', icon: 'users', attrs: { 'data-user-summary': 'total' } },
+                { label: 'Aktif', value: summary.active, tone: 'success', icon: 'users', attrs: { 'data-user-summary': 'active' } },
+                { label: 'Doğrulama bekliyor', value: summary.pendingVerification, tone: 'warning', icon: 'users', attrs: { 'data-user-summary': 'pending' } },
+                { label: 'Askıda', value: summary.suspended, tone: 'danger', icon: 'users', attrs: { 'data-user-summary': 'suspended' } }
             ]
         } only %}
 
-        {% include 'admin/_ui/filter_bar.html.twig' with {
-            action: path('app_admin_users'),
-            aria_label: 'Kullanıcıları filtrele',
-            active: admin_filters_active(filters|default({})),
-            clear_href: path('app_admin_users'),
-            clear_label: 'Filtreleri temizle',
-            fields: [
-                { kind: 'search', id: 'user-filter-q', name: 'q', label: 'Ara', value: user_filters.q, placeholder: 'Ad veya e-posta ile ara' },
-                { kind: 'select', id: 'user-filter-status', name: 'status', label: 'Durum', value: user_filters.status, blank_label: 'Hepsi', options: [
-                    { value: 'pending_verification', label: status_labels.pending_verification },
-                    { value: 'active', label: status_labels.active },
-                    { value: 'suspended', label: status_labels.suspended },
-                    { value: 'archived', label: status_labels.archived }
-                ] },
-                { kind: 'select', id: 'user-filter-role', name: 'role', label: 'Rol', value: user_filters.role, blank_label: 'Hepsi', options: role_options },
-                { kind: 'select', id: 'user-filter-verified', name: 'verified', label: 'Doğrulama', value: user_filters.verified, blank_label: 'Hepsi', options: [
-                    { value: '1', label: 'Doğrulanmış' },
-                    { value: '0', label: 'Doğrulanmamış' }
-                ] }
-            ]
-        } only %}
+        <div class="card">
+            <div class="card-header">
+                {% include 'admin/_ui/tabs.html.twig' with {
+                    aria_label: 'Kullanıcı durumları',
+                    items: tab_items
+                } only %}
+            </div>
 
-        {% if result.items is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Kayıt yok',
-                body: 'Filtrelere uygun kullanıcı bulunamadı.',
-                count_label: '0 kullanıcı',
-                count_testid: 'user-list-count'
+            {% include 'admin/_ui/filter_bar.html.twig' with {
+                action: path('app_admin_users'),
+                aria_label: 'Kullanıcıları filtrele',
+                active: admin_filters_active(filters|default({})),
+                clear_href: path('app_admin_users'),
+                clear_label: 'Filtreleri temizle',
+                fields: [
+                    { kind: 'search', id: 'user-filter-q', name: 'q', label: 'Ara', value: user_filters.q, placeholder: 'Ad veya e-posta ile ara' },
+                    { kind: 'select', id: 'user-filter-status', name: 'status', label: 'Durum', value: user_filters.status, blank_label: 'Hepsi', options: [
+                        { value: 'pending_verification', label: status_labels.pending_verification },
+                        { value: 'active', label: status_labels.active },
+                        { value: 'suspended', label: status_labels.suspended },
+                        { value: 'archived', label: status_labels.archived }
+                    ] },
+                    { kind: 'select', id: 'user-filter-role', name: 'role', label: 'Rol', value: user_filters.role, blank_label: 'Hepsi', options: role_options },
+                    { kind: 'select', id: 'user-filter-verified', name: 'verified', label: 'Doğrulama', value: user_filters.verified, blank_label: 'Hepsi', options: [
+                        { value: '1', label: 'Doğrulanmış' },
+                        { value: '0', label: 'Doğrulanmamış' }
+                    ] }
+                ]
             } only %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Kullanıcı listesi',
-                heading_id: 'user-list-heading',
-                count_label: result.totalCount ~ ' kullanıcı',
-                count_testid: 'user-list-count'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Kullanıcı</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Roller</th>
-                            <th scope="col">Doğrulama</th>
-                            <th scope="col">Kayıt tarihi</th>
-                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in result.items %}
-                            <tr>
-                                <td>
-                                    {% include 'admin/_ui/person.html.twig' with {
-                                        initials: row.initials(),
-                                        tone: row.avatarTone(),
-                                        name: row.displayName(),
-                                        lines: [row.email, 'Ref ' ~ row.shortRef]
-                                    } only %}
-                                </td>
-                                <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, variant: row.status.value == 'suspended' ? 'danger' : null } only %}</td>
-                                <td>
-                                    <span class="aui-tags">
-                                        {% for role in row.globalRoles %}
-                                            <span class="aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
-                                        {% endfor %}
-                                    </span>
-                                </td>
-                                <td>{{ row.emailVerified ? 'Doğrulanmış' : 'Bekliyor' }}</td>
-                                <td>
-                                    {% set created_month = row.createdAt|utc_present('n') %}
-                                    <span class="aui-date-stack">
-                                        <span>{{ row.createdAt|utc_present('j') }} {{ month_labels[created_month]|default(created_month) }} {{ row.createdAt|utc_present('Y') }}</span>
-                                        <span>{{ row.createdAt|utc_present('H:i') }}</span>
-                                    </span>
-                                </td>
-                                <td class="aui-table__end">
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" data-testid="user-detail-link" href="{{ path('app_admin_user_detail', { id: row.id }) }}">Detay<span class="sr-only"> — {{ row.displayName() }}</span></a>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% include 'admin/_ui/pagination.html.twig' with {
-                        result: result,
-                        route: 'app_admin_users',
-                        query: user_filters,
-                        noun: 'kullanıcı'
+
+            {% if result.items is empty %}
+                <div class="card-body">
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: 'Kayıt yok',
+                        body: 'Filtrelere uygun kullanıcı bulunamadı.',
+                        count_label: '0 kullanıcı',
+                        count_testid: 'user-list-count'
                     } only %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+                </div>
+            {% else %}
+                <div class="card-body border-bottom py-2 d-flex justify-content-end">
+                    <span class="badge bg-secondary-lt aui-chip aui-chip--neutral aui-chip--count" data-testid="user-list-count">{{ result.totalCount }} kullanıcı</span>
+                </div>
+                <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Kullanıcı listesi tablosu">
+                    <table class="table card-table table-vcenter aui-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Kullanıcı</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col">Roller</th>
+                                <th scope="col">Doğrulama</th>
+                                <th scope="col">Kayıt tarihi</th>
+                                <th scope="col" class="aui-table__end"><span class="visually-hidden">İşlem</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in result.items %}
+                                <tr>
+                                    <td>
+                                        {% include 'admin/_ui/person.html.twig' with {
+                                            initials: row.initials(),
+                                            tone: row.avatarTone(),
+                                            name: row.displayName(),
+                                            lines: [row.email, 'Ref ' ~ row.shortRef]
+                                        } only %}
+                                    </td>
+                                    <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, variant: row.status.value == 'suspended' ? 'danger' : null } only %}</td>
+                                    <td>
+                                        <span class="aui-tags d-flex flex-wrap gap-1">
+                                            {% for role in row.globalRoles %}
+                                                <span class="badge {{ role_badges[role]|default('bg-secondary-lt') }} aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
+                                            {% endfor %}
+                                        </span>
+                                    </td>
+                                    <td>{{ row.emailVerified ? 'Doğrulanmış' : 'Bekliyor' }}</td>
+                                    <td>
+                                        {% set created_month = row.createdAt|utc_present('n') %}
+                                        <span class="aui-date-stack">
+                                            <span>{{ row.createdAt|utc_present('j') }} {{ month_labels[created_month]|default(created_month) }} {{ row.createdAt|utc_present('Y') }}</span>
+                                            <span class="text-secondary">{{ row.createdAt|utc_present('H:i') }}</span>
+                                        </span>
+                                    </td>
+                                    <td class="text-end aui-table__end">
+                                        <div class="btn-list flex-nowrap justify-content-end">
+                                            <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" data-testid="user-detail-link" href="{{ path('app_admin_user_detail', { id: row.id }) }}">Detay<span class="visually-hidden"> — {{ row.displayName() }}</span></a>
+                                            <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_user_detail', { id: row.id }) }}" aria-label="Kullanıcı ayrıntısı">⋯</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: result,
+                    route: 'app_admin_users',
+                    query: user_filters,
+                    noun: 'kullanıcı'
+                } only %}
+            {% endif %}
+        </div>
     </div>
 {% endblock %}

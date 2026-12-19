@@ -549,6 +549,18 @@ body.is-admin-panel:not(.is-workspace) .aui-stat__icon.avatar {
     width: 2.5rem;
     height: 2.5rem;
     flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat__icon svg {
+    display: block;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-lead-card.card {
+    display: block;
+    padding: 0;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-stat__value {
@@ -606,18 +618,21 @@ body.is-admin-panel:not(.is-workspace) .aui-page-title {
         display: block;
     }
 
-    body.is-admin-panel:not(.is-workspace) .tl-side,
-    body.is-admin-panel:not(.is-workspace) .panel-sidebar {
+    body.is-admin-panel:not(.is-workspace) .panel-shell .tl-side,
+    body.is-admin-panel:not(.is-workspace) .panel-shell .panel-sidebar,
+    body.is-admin-panel:not(.is-workspace) .panel-shell:not(.is-collapsed) .panel-sidebar {
         position: fixed;
         inset: 0 auto 0 0;
         z-index: 1040;
         height: 100%;
+        min-height: 100%;
         transform: translateX(-105%);
         transition: transform 0.2s ease;
     }
 
     body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .tl-side,
-    body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .panel-sidebar {
+    body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .panel-sidebar,
+    body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open:not(.is-collapsed) .panel-sidebar {
         transform: translateX(0);
     }
 
@@ -997,29 +1012,78 @@ body.is-admin-panel:not(.is-workspace) .tl-topbar-tools {
 }
 
 body.is-admin-panel:not(.is-workspace) .admin-topbar-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
     flex: 0 0 auto;
-    max-width: 100%;
-    overflow: hidden;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 4px 8px;
+    overflow: visible;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
 body.is-admin-panel:not(.is-workspace) .admin-topbar-avatar .avatar {
     flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
 }
 
-/* Question image slots: compact pick control; hide 250×250 empty frame. */
+body.is-admin-panel:not(.is-workspace) .admin-topbar-avatar .fw-semibold {
+    color: #1d273b;
+    font-size: 13px;
+}
+
+body.is-admin-panel:not(.is-workspace) .admin-topbar-avatar .text-secondary {
+    color: #6c7a91;
+}
+
+/* Question image slots: hide empty preview; compact icon pick; preview max 160px. */
 body.is-admin-panel:not(.is-workspace) .aui-qimg {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 8px 0 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin: 0;
+    width: 100%;
 }
 
-/* Compact square preview (not the old 250×250 empty box); Browser asserts width≈height. */
+body.is-admin-panel:not(.is-workspace) .aui-qimg__preview {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__preview[hidden],
+body.is-admin-panel:not(.is-workspace) .aui-qimg [data-image-clear][hidden] {
+    display: none;
+}
+
 body.is-admin-panel:not(.is-workspace) .aui-qimg__frame {
     display: flex;
-    width: 48px;
-    height: 48px;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 160px;
+    max-width: 160px;
+    max-height: 160px;
     min-height: 0;
     padding: 0;
     overflow: hidden;
@@ -1027,19 +1091,30 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg__frame {
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-qimg__frame p {
-    display: none;
+    margin: 0;
+    padding: 8px;
+    font-size: 12px;
+    text-align: center;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-qimg__frame img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-qimg__pick {
+    position: relative;
+    min-width: 44px;
     min-height: 44px;
-    padding: 0 10px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
     border-radius: 8px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qimg__name {
+    flex: 1 1 8rem;
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-choice--state .form-check-input {
@@ -1067,4 +1142,28 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg__caption {
 body.is-admin-panel:not(.is-workspace) .aui-qe-option .aui-qimg {
     flex: 0 0 auto;
     margin-left: auto;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-table__end .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0;
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+@media (min-width: 1200px) {
+    body.is-admin-panel:not(.is-workspace) .aui-filter > .d-flex {
+        flex-wrap: nowrap !important;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-filter__field,
+    body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow {
+        flex: 1 1 8rem;
+        min-width: 0;
+    }
 }

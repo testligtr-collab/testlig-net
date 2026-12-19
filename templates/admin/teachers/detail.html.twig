@@ -42,8 +42,9 @@
     {% set header_actions = [] %}
     {% if user_href %}{% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Kullanıcı detayı', href: user_href }]) %}{% endif %}
     {% if audit_href %}{% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }]) %}{% endif %}
-    <div class="aui-page" data-testid="teacher-dir-page">
+    <div class="container-xl aui-page" data-testid="teacher-dir-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kişiler',
             title: 'Öğretmen detayı',
             description: 'Öğretmenin hesabını, kayıtlı mesleki profilini ve kurum bağlantılarını görürsün.',
             back_href: path('app_admin_teachers'),
@@ -51,17 +52,18 @@
             actions: header_actions
         } only %}
 
-        <section class="aui-card aui-lead-card" aria-label="Hesap özeti">
-            <span class="aui-avatar aui-avatar--lg aui-avatar--{{ teacher.avatarTone() }}" aria-hidden="true">{{ teacher.initials() }}</span>
+        <section class="card aui-card aui-lead-card mb-3" aria-label="Hesap özeti">
+            <div class="card-body d-flex flex-wrap align-items-start gap-3">
+            <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ teacher.avatarTone() }}" aria-hidden="true">{{ teacher.initials() }}</span>
             <div class="aui-lead-card__text">
                 <h2 class="aui-lead-card__name" data-testid="user-detail-name">{{ teacher.displayName() }}</h2>
-                <p class="aui-lead-card__meta" data-testid="user-detail-email">{{ teacher.email }}</p>
-                <p class="aui-lead-card__meta">Ref {{ teacher.shortRef }}</p>
-                <div class="aui-tags">
+                <p class="aui-lead-card__meta text-secondary" data-testid="user-detail-email">{{ teacher.email }}</p>
+                <p class="aui-lead-card__meta text-secondary">Ref {{ teacher.shortRef }}</p>
+                <div class="aui-tags d-flex flex-wrap gap-1">
                     {% include 'admin/_ui/status_chip.html.twig' with { code: teacher.status.value, variant: teacher.status.value == 'suspended' ? 'danger' : null } only %}
-                    <span class="aui-tag">{{ teacher.emailVerified ? 'Doğrulandı' : 'Doğrulanmadı' }}</span>
+                    <span class="badge bg-secondary-lt aui-tag">{{ teacher.emailVerified ? 'Doğrulandı' : 'Doğrulanmadı' }}</span>
                     {% for role in teacher.globalRoles %}
-                        <span class="aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
+                        <span class="badge bg-teal-lt aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
                     {% endfor %}
                 </div>
             </div>
@@ -71,6 +73,7 @@
                     { label: 'E-posta doğrulama', value: teacher.emailVerified ? 'Doğrulandı' : 'Doğrulanmadı' }
                 ]
             } only %}
+            </div>
         </section>
 
         {% embed 'admin/_ui/form_section.html.twig' with {

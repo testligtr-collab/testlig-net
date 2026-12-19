@@ -12,22 +12,25 @@
 
 {% block panel_content %}
     {% set status_labels = { 'active': 'Aktif', 'archived': 'Arşiv' } %}
-    <div class="aui-page" data-testid="classroom-detail-page">
+    <div class="container-xl aui-page" data-testid="classroom-detail-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kurumlar',
             title: 'Sınıf detayı',
             description: 'Sınıf bilgilerini, öğretmen atamalarını ve durumunu yönet.',
             back_href: path('app_admin_classrooms'),
             back_label: 'Listeye dön'
         } only %}
 
-        <section class="aui-card aui-lead-card" aria-labelledby="classroom-profile-name">
-            <span class="aui-avatar aui-avatar--lg aui-avatar--{{ classroom.status.value == 'active' ? 'blue' : 'violet' }}" aria-hidden="true">{{ classroom.name|slice(0, 2)|upper }}</span>
+        <section class="card aui-card aui-lead-card mb-3" aria-labelledby="classroom-profile-name">
+            <div class="card-body d-flex flex-wrap align-items-center gap-3">
+            <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ classroom.status.value == 'active' ? 'blue' : 'violet' }}" aria-hidden="true">{{ classroom.name|slice(0, 2)|upper }}</span>
             <div class="aui-lead-card__text">
                 <h2 class="aui-lead-card__name" id="classroom-profile-name">{{ classroom.name }}</h2>
-                <p class="aui-lead-card__meta">{{ classroom.institutionName }} · {{ classroom.academicYearName }}</p>
+                <p class="aui-lead-card__meta text-secondary">{{ classroom.institutionName }} · {{ classroom.academicYearName }}</p>
                 <div class="aui-tags">
                     {% include 'admin/institutions/_status.html.twig' with { code: classroom.status.value } only %}
                 </div>
+            </div>
             </div>
         </section>
 
@@ -39,16 +42,16 @@
                     description: 'Sınıf adı ile müfredat sınıf düzeyi farklı bilgilerdir; öğrenci adları listelenmez.'
                 } %}
                     {% block content %}
-                        <dl class="aui-kv">
-                            <div class="aui-kv__item"><dt>Sınıf adı</dt><dd>{{ classroom.name }}</dd></div>
-                            <div class="aui-kv__item"><dt>Müfredat sınıf düzeyi</dt><dd>{{ classroom.gradeLabel }}</dd></div>
-                            <div class="aui-kv__item"><dt>Şube kodu</dt><dd>{{ classroom.sectionCode ?? 'Kod yok' }}</dd></div>
-                            <div class="aui-kv__item"><dt>Kontenjan</dt><dd>{{ classroom.capacity ?? 'Belirtilmemiş' }}</dd></div>
-                            <div class="aui-kv__item"><dt>Durum</dt><dd>{{ status_labels[classroom.status.value]|default(classroom.status.value) }}</dd></div>
-                            <div class="aui-kv__item"><dt>Kurum</dt><dd><a href="{{ path('app_admin_institution_detail', { id: classroom.institutionId }) }}">{{ classroom.institutionName }}</a></dd></div>
-                            <div class="aui-kv__item"><dt>Akademik yıl</dt><dd><a href="{{ path('app_admin_academic_year_detail', { id: classroom.academicYearId }) }}">{{ classroom.academicYearName }}</a></dd></div>
-                            <div class="aui-kv__item"><dt>Aktif öğrenci</dt><dd data-classroom-students="active">{{ classroom.activeStudentCount }}</dd></div>
-                            <div class="aui-kv__item"><dt>Sonlanmış öğrenci kaydı</dt><dd>{{ classroom.endedStudentCount }}</dd></div>
+                        <dl class="datagrid aui-kv">
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sınıf adı</dt><dd class="datagrid-content">{{ classroom.name }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Müfredat sınıf düzeyi</dt><dd class="datagrid-content">{{ classroom.gradeLabel }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Şube kodu</dt><dd class="datagrid-content">{{ classroom.sectionCode ?? 'Kod yok' }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kontenjan</dt><dd class="datagrid-content">{{ classroom.capacity ?? 'Belirtilmemiş' }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Durum</dt><dd class="datagrid-content">{{ status_labels[classroom.status.value]|default(classroom.status.value) }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kurum</dt><dd class="datagrid-content"><a href="{{ path('app_admin_institution_detail', { id: classroom.institutionId }) }}">{{ classroom.institutionName }}</a></dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Akademik yıl</dt><dd class="datagrid-content"><a href="{{ path('app_admin_academic_year_detail', { id: classroom.academicYearId }) }}">{{ classroom.academicYearName }}</a></dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Aktif öğrenci</dt><dd class="datagrid-content" data-classroom-students="active">{{ classroom.activeStudentCount }}</dd></div>
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sonlanmış öğrenci kaydı</dt><dd class="datagrid-content">{{ classroom.endedStudentCount }}</dd></div>
                         </dl>
                     {% endblock %}
                 {% endembed %}

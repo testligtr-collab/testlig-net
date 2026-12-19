@@ -37,8 +37,9 @@
     {% endfor %}
     {% set filter_query = { q: filters.q|default(''), role: filters.role|default(''), status: filters.status|default('') } %}
     {% set filters_active = admin_filters_active(filter_query) %}
-    <div class="aui-page" data-testid="institution-members-page">
+    <div class="container-xl aui-page" data-testid="institution-members-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kurumlar',
             title: 'Üyeler',
             description: institution_name ~ ' kurumunun üyelerini, rollerini ve durumlarını yönet.',
             back_href: path('app_admin_institution_detail', { id: institution_id }),

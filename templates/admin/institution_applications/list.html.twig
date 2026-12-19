@@ -20,8 +20,16 @@
     ] %}
     {% set app_filters = { q: filters.q|default(''), status: filters.status|default('') } %}
     {% set filtering = admin_filters_active(filters|default({})) %}
-    <div class="aui-page" data-testid="institution-app-page">
+    {% set current_status = app_filters.status %}
+    {% set tab_items = [
+        { id: 'all', label: 'Tümü', href: path('app_admin_institution_applications', app_filters|merge({ status: '' })), current: current_status == '', count: summary.total },
+        { id: 'pending', label: 'Bekliyor', href: path('app_admin_institution_applications', app_filters|merge({ status: 'pending' })), current: current_status == 'pending', count: summary.pending },
+        { id: 'approved', label: 'Onaylandı', href: path('app_admin_institution_applications', app_filters|merge({ status: 'approved' })), current: current_status == 'approved', count: summary.approved },
+        { id: 'rejected', label: 'Reddedildi', href: path('app_admin_institution_applications', app_filters|merge({ status: 'rejected' })), current: current_status == 'rejected', count: summary.rejected }
+    ] %}
+    <div class="container-xl aui-page" data-testid="institution-app-page">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kişiler',
             title: 'Kurum başvuruları',
             description: 'Başvuru onayı kurum, üyelik veya rol vermez.'
         } only %}
@@ -29,90 +37,94 @@
         {% include 'admin/_ui/stat_row.html.twig' with {
             aria_label: 'Başvuru özeti',
             items: [
-                { label: 'Toplam', value: summary.total, tone: 'info', attrs: { 'data-institution-app-summary': 'total' } },
-                { label: 'Bekliyor', value: summary.pending, tone: 'warning', attrs: { 'data-institution-app-summary': 'pending' } },
-                { label: 'Onaylandı', value: summary.approved, tone: 'success', attrs: { 'data-institution-app-summary': 'approved' } },
-                { label: 'Reddedildi', value: summary.rejected, tone: 'danger', attrs: { 'data-institution-app-summary': 'rejected' } },
-                { label: 'Geri çekildi', value: summary.withdrawn, tone: 'neutral', attrs: { 'data-institution-app-summary': 'withdrawn' } },
-                { label: 'Yerine yenisi geldi', value: summary.superseded, tone: 'neutral', attrs: { 'data-institution-app-summary': 'superseded' } }
+                { label: 'Toplam', value: summary.total, tone: 'info', icon: 'building', attrs: { 'data-institution-app-summary': 'total' } },
+                { label: 'Bekliyor', value: summary.pending, tone: 'warning', icon: 'building', attrs: { 'data-institution-app-summary': 'pending' } },
+                { label: 'Onaylandı', value: summary.approved, tone: 'success', icon: 'building', attrs: { 'data-institution-app-summary': 'approved' } },
+                { label: 'Reddedildi', value: summary.rejected, tone: 'danger', icon: 'building', attrs: { 'data-institution-app-summary': 'rejected' } }
             ]
         } only %}
 
-        {% include 'admin/_ui/filter_bar.html.twig' with {
-            action: path('app_admin_institution_applications'),
-            aria_label: 'Başvuruları filtrele',
-            active: filtering,
-            clear_href: path('app_admin_institution_applications'),
-            clear_label: 'Filtreleri temizle',
-            fields: [
-                { kind: 'search', id: 'institution-app-filter-q', name: 'q', label: 'Ara', value: app_filters.q, placeholder: 'Kurum, ad veya e-posta ile ara' },
-                { kind: 'select', id: 'institution-app-filter-status', name: 'status', label: 'Durum', value: app_filters.status, blank_label: 'Hepsi', options: status_options }
-            ]
-        } only %}
-
-        {% if result.items is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: filtering ? 'Sonuç yok' : 'Kayıt yok',
-                body: filtering ? 'Filtrelere uygun başvuru bulunamadı.' : 'Henüz kurum başvurusu yok.'
+        <div class="card">
+            <div class="card-header">
+                {% include 'admin/_ui/tabs.html.twig' with { aria_label: 'Başvuru durumları', items: tab_items } only %}
+            </div>
+            {% include 'admin/_ui/filter_bar.html.twig' with {
+                action: path('app_admin_institution_applications'),
+                aria_label: 'Başvuruları filtrele',
+                active: filtering,
+                clear_href: path('app_admin_institution_applications'),
+                clear_label: 'Filtreleri temizle',
+                fields: [
+                    { kind: 'search', id: 'institution-app-filter-q', name: 'q', label: 'Ara', value: app_filters.q, placeholder: 'Kurum, ad veya e-posta ile ara' },
+                    { kind: 'select', id: 'institution-app-filter-status', name: 'status', label: 'Durum', value: app_filters.status, blank_label: 'Hepsi', options: status_options }
+                ]
             } only %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Başvuru listesi',
-                heading_id: 'institution-app-list-heading',
-                count_label: result.totalCount ~ ' başvuru',
-                count_testid: 'institution-app-list-count'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Kurum</th>
-                            <th scope="col">Başvuran</th>
-                            <th scope="col">Başvuru</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in result.items %}
-                            {% set submitted_month = row.submittedAt|utc_present('n') %}
-                            <tr>
-                                <td>
-                                    {% include 'admin/_ui/person.html.twig' with {
-                                        initials: row.institutionInitial(),
-                                        tone: row.avatarTone(),
-                                        name: row.proposedName,
-                                        lines: [include('admin/institution_applications/_type.html.twig', { type: row.proposedType.value }, false)|trim]
-                                    } only %}
-                                </td>
-                                <td>
-                                    <span class="aui-person__text">
-                                        <span class="aui-person__name">{{ row.displayName() }}</span>
-                                        <span class="aui-person__sub">{{ row.email }}</span>
-                                    </span>
-                                </td>
-                                <td>
-                                    <span class="aui-date-stack">
-                                        <span>{{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }}</span>
-                                        <span>{{ row.submittedAt|utc_present('H:i') }}</span>
-                                    </span>
-                                </td>
-                                <td>{% include 'admin/institution_applications/_status.html.twig' with { code: row.status.value } only %}</td>
-                                <td class="aui-table__end">
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_institution_application', { id: row.id }) }}">İncele<span class="sr-only"> — {{ row.proposedName }}</span></a>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% include 'admin/_ui/pagination.html.twig' with {
-                        result: result,
-                        route: 'app_admin_institution_applications',
-                        query: app_filters,
-                        noun: 'başvuru'
+
+            {% if result.items is empty %}
+                <div class="card-body">
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: filtering ? 'Sonuç yok' : 'Kayıt yok',
+                        body: filtering ? 'Filtrelere uygun başvuru bulunamadı.' : 'Henüz kurum başvurusu yok.'
                     } only %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+                </div>
+            {% else %}
+                <div class="card-body border-bottom py-2 d-flex justify-content-end">
+                    <span class="badge bg-secondary-lt" data-testid="institution-app-list-count">{{ result.totalCount }} başvuru</span>
+                </div>
+                <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Başvuru listesi tablosu">
+                    <table class="table card-table table-vcenter aui-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Kurum</th>
+                                <th scope="col">Başvuran</th>
+                                <th scope="col">Başvuru</th>
+                                <th scope="col">Durum</th>
+                                <th scope="col" class="aui-table__end"><span class="visually-hidden">İşlem</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in result.items %}
+                                {% set submitted_month = row.submittedAt|utc_present('n') %}
+                                <tr>
+                                    <td>
+                                        {% include 'admin/_ui/person.html.twig' with {
+                                            initials: row.institutionInitial(),
+                                            tone: row.avatarTone(),
+                                            name: row.proposedName,
+                                            lines: [include('admin/institution_applications/_type.html.twig', { type: row.proposedType.value }, false)|trim]
+                                        } only %}
+                                    </td>
+                                    <td>
+                                        <span class="aui-person__text">
+                                            <span class="aui-person__name">{{ row.displayName() }}</span>
+                                            <span class="aui-person__sub d-block text-secondary">{{ row.email }}</span>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="aui-date-stack">
+                                            <span>{{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }}</span>
+                                            <span class="text-secondary">{{ row.submittedAt|utc_present('H:i') }}</span>
+                                        </span>
+                                    </td>
+                                    <td>{% include 'admin/institution_applications/_status.html.twig' with { code: row.status.value } only %}</td>
+                                    <td class="text-end aui-table__end">
+                                        <div class="btn-list flex-nowrap justify-content-end">
+                                            <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_institution_application', { id: row.id }) }}">İncele<span class="visually-hidden"> — {{ row.proposedName }}</span></a>
+                                            <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_institution_application', { id: row.id }) }}" aria-label="Başvuru ayrıntısı">⋯</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: result,
+                    route: 'app_admin_institution_applications',
+                    query: app_filters,
+                    noun: 'başvuru'
+                } only %}
+            {% endif %}
+        </div>
     </div>
 {% endblock %}

@@ -12,4 +12,4 @@
     'withdrawn': 'neutral',
     'superseded': 'neutral'
 } %}
-<span class="aui-chip aui-chip--{{ variants[code]|default('neutral') }}"><span class="aui-chip__dot" aria-hidden="true"></span>{{ labels[code]|default(code) }}</span>
+{% include 'admin/_ui/status_chip.html.twig' with { code: code, label: labels[code]|default(code), variant: variants[code]|default('neutral') } only %}

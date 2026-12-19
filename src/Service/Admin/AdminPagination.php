@@ -10,6 +10,7 @@ namespace App\Service\Admin;
 final class AdminPagination
 {
     public const DEFAULT_PAGE_SIZE = 25;
+    public const LIST_PAGE_SIZE = 20;
     public const MAX_PAGE_SIZE = 100;
 
     public static function normalizePage(int $page): int

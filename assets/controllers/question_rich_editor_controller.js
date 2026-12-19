@@ -25,8 +25,21 @@ export default class extends Controller {
                 return;
             }
             this.previewBound.add(file);
-            const frame = file.closest('.admin-question-image-box')?.querySelector('[data-image-preview]');
+            const box = file.closest('.admin-question-image-box');
+            const frame = box?.querySelector('[data-image-preview]');
             file.addEventListener('change', () => this.previewFile(file, frame));
+            const clear = box?.querySelector('[data-image-clear]');
+            if (clear && !this.previewBound.has(clear)) {
+                this.previewBound.add(clear);
+                clear.addEventListener('click', () => {
+                    file.value = '';
+                    const keep = box?.querySelector('input[name="keep_slot[]"]');
+                    if (keep instanceof HTMLInputElement) {
+                        keep.checked = false;
+                    }
+                    this.previewFile(file, frame);
+                });
+            }
         });
     }
 
@@ -170,13 +183,27 @@ export default class extends Controller {
         if (name) {
             name.textContent = file ? file.name : (name.getAttribute('data-empty-name') || 'Dosya seçilmedi');
         }
+        const keep = box?.querySelector('input[name="keep_slot[]"]');
+        const kept = keep instanceof HTMLInputElement && keep.checked;
         if (box) {
-            box.dataset.imageState = file ? 'selected' : (name?.getAttribute('data-empty-name') === 'Kayıtlı görsel duruyor' ? 'kept' : 'empty');
+            box.dataset.imageState = file ? 'selected' : (kept ? 'kept' : 'empty');
+        }
+        const preview = box?.querySelector('.aui-qimg__preview');
+        const clear = box?.querySelector('[data-image-clear]');
+        const showPreview = Boolean(file) || kept;
+        if (preview instanceof HTMLElement) {
+            preview.hidden = !showPreview;
+        }
+        if (clear instanceof HTMLElement) {
+            clear.hidden = !showPreview;
         }
         if (!file) {
-            const note = document.createElement('p');
-            note.textContent = '250 × 250 önizleme. Görsel oranını korur.';
-            frame.appendChild(note);
+            frame.replaceChildren();
+            if (kept) {
+                const note = document.createElement('p');
+                note.textContent = 'Kayıtlı görsel duruyor';
+                frame.appendChild(note);
+            }
             return;
         }
         const reader = new FileReader();
