@@ -50,7 +50,7 @@
             back_label: 'Listeye dön'
         } only %}
 
-        <form id="test-search" method="get" action="{{ path(route_name, route_params) }}" aria-label="Yayımlanmış soru ara">
+        <form id="test-search" method="get" action="{{ path(route_name, route_params) }}" aria-label="Yayımlanmış soruları listele">
             {% if assessment %}
                 <input type="hidden" name="grade" value="{{ assessment.gradeLevel.value }}">
                 <input type="hidden" name="subject_id" value="{{ subject ? subject.id.toRfc4122 : '' }}">
@@ -116,9 +116,9 @@
                                     <p class="text-secondary mb-1">Zorluk dağılımı</p>
                                     {% set dagilim = kolay + orta + zor %}
                                     <div class="tl-difficulty-bar" role="img" aria-label="Kolay {{ kolay }}, Orta {{ orta }}, Zor {{ zor }}">
-                                        {% if kolay > 0 %}<span class="tl-difficulty-bar__easy" style="flex-basis: {{ (kolay / dagilim * 100)|round }}%; width: {{ (kolay / dagilim * 100)|round }}%"></span>{% endif %}
-                                        {% if orta > 0 %}<span class="tl-difficulty-bar__medium" style="flex-basis: {{ (orta / dagilim * 100)|round }}%; width: {{ (orta / dagilim * 100)|round }}%"></span>{% endif %}
-                                        {% if zor > 0 %}<span class="tl-difficulty-bar__hard" style="flex-basis: {{ (zor / dagilim * 100)|round }}%; width: {{ (zor / dagilim * 100)|round }}%"></span>{% endif %}
+                                        {% if kolay > 0 %}<span class="tl-difficulty-bar__easy tl-width-{{ (kolay / dagilim * 100)|round }}"></span>{% endif %}
+                                        {% if orta > 0 %}<span class="tl-difficulty-bar__medium tl-width-{{ (orta / dagilim * 100)|round }}"></span>{% endif %}
+                                        {% if zor > 0 %}<span class="tl-difficulty-bar__hard tl-width-{{ (zor / dagilim * 100)|round }}"></span>{% endif %}
                                     </div>
                                     <p class="tl-difficulty-legend mb-0">
                                         <span><i class="tl-difficulty-bar__easy"></i>Kolay {{ kolay }}</span>

@@ -24,7 +24,7 @@
 
         <section class="card aui-card aui-lead-card mb-3" aria-labelledby="year-profile-name">
             <div class="card-body aui-lead-card__text">
-                <h2 class="aui-lead-card__name" id="year-profile-name">{{ year.name }}</h2>
+                <p class="aui-lead-card__name" id="year-profile-name" title="{{ year.name }}">{{ year.name }}</p>
                 <p class="aui-lead-card__meta text-secondary">{{ year.institutionName }}</p>
                 <div class="aui-tags">
                     {% include 'admin/institutions/_status.html.twig' with { code: year.status.value } only %}

@@ -2389,3 +2389,120 @@ body.is-admin-panel .tl-basket-row__remove {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* Percentage widths without inline styles, which the style-src policy blocks. */
+body.is-admin-panel .tl-width-0 { width: 0%; flex-basis: 0%; }
+body.is-admin-panel .tl-width-1 { width: 1%; flex-basis: 1%; }
+body.is-admin-panel .tl-width-2 { width: 2%; flex-basis: 2%; }
+body.is-admin-panel .tl-width-3 { width: 3%; flex-basis: 3%; }
+body.is-admin-panel .tl-width-4 { width: 4%; flex-basis: 4%; }
+body.is-admin-panel .tl-width-5 { width: 5%; flex-basis: 5%; }
+body.is-admin-panel .tl-width-6 { width: 6%; flex-basis: 6%; }
+body.is-admin-panel .tl-width-7 { width: 7%; flex-basis: 7%; }
+body.is-admin-panel .tl-width-8 { width: 8%; flex-basis: 8%; }
+body.is-admin-panel .tl-width-9 { width: 9%; flex-basis: 9%; }
+body.is-admin-panel .tl-width-10 { width: 10%; flex-basis: 10%; }
+body.is-admin-panel .tl-width-11 { width: 11%; flex-basis: 11%; }
+body.is-admin-panel .tl-width-12 { width: 12%; flex-basis: 12%; }
+body.is-admin-panel .tl-width-13 { width: 13%; flex-basis: 13%; }
+body.is-admin-panel .tl-width-14 { width: 14%; flex-basis: 14%; }
+body.is-admin-panel .tl-width-15 { width: 15%; flex-basis: 15%; }
+body.is-admin-panel .tl-width-16 { width: 16%; flex-basis: 16%; }
+body.is-admin-panel .tl-width-17 { width: 17%; flex-basis: 17%; }
+body.is-admin-panel .tl-width-18 { width: 18%; flex-basis: 18%; }
+body.is-admin-panel .tl-width-19 { width: 19%; flex-basis: 19%; }
+body.is-admin-panel .tl-width-20 { width: 20%; flex-basis: 20%; }
+body.is-admin-panel .tl-width-21 { width: 21%; flex-basis: 21%; }
+body.is-admin-panel .tl-width-22 { width: 22%; flex-basis: 22%; }
+body.is-admin-panel .tl-width-23 { width: 23%; flex-basis: 23%; }
+body.is-admin-panel .tl-width-24 { width: 24%; flex-basis: 24%; }
+body.is-admin-panel .tl-width-25 { width: 25%; flex-basis: 25%; }
+body.is-admin-panel .tl-width-26 { width: 26%; flex-basis: 26%; }
+body.is-admin-panel .tl-width-27 { width: 27%; flex-basis: 27%; }
+body.is-admin-panel .tl-width-28 { width: 28%; flex-basis: 28%; }
+body.is-admin-panel .tl-width-29 { width: 29%; flex-basis: 29%; }
+body.is-admin-panel .tl-width-30 { width: 30%; flex-basis: 30%; }
+body.is-admin-panel .tl-width-31 { width: 31%; flex-basis: 31%; }
+body.is-admin-panel .tl-width-32 { width: 32%; flex-basis: 32%; }
+body.is-admin-panel .tl-width-33 { width: 33%; flex-basis: 33%; }
+body.is-admin-panel .tl-width-34 { width: 34%; flex-basis: 34%; }
+body.is-admin-panel .tl-width-35 { width: 35%; flex-basis: 35%; }
+body.is-admin-panel .tl-width-36 { width: 36%; flex-basis: 36%; }
+body.is-admin-panel .tl-width-37 { width: 37%; flex-basis: 37%; }
+body.is-admin-panel .tl-width-38 { width: 38%; flex-basis: 38%; }
+body.is-admin-panel .tl-width-39 { width: 39%; flex-basis: 39%; }
+body.is-admin-panel .tl-width-40 { width: 40%; flex-basis: 40%; }
+body.is-admin-panel .tl-width-41 { width: 41%; flex-basis: 41%; }
+body.is-admin-panel .tl-width-42 { width: 42%; flex-basis: 42%; }
+body.is-admin-panel .tl-width-43 { width: 43%; flex-basis: 43%; }
+body.is-admin-panel .tl-width-44 { width: 44%; flex-basis: 44%; }
+body.is-admin-panel .tl-width-45 { width: 45%; flex-basis: 45%; }
+body.is-admin-panel .tl-width-46 { width: 46%; flex-basis: 46%; }
+body.is-admin-panel .tl-width-47 { width: 47%; flex-basis: 47%; }
+body.is-admin-panel .tl-width-48 { width: 48%; flex-basis: 48%; }
+body.is-admin-panel .tl-width-49 { width: 49%; flex-basis: 49%; }
+body.is-admin-panel .tl-width-50 { width: 50%; flex-basis: 50%; }
+body.is-admin-panel .tl-width-51 { width: 51%; flex-basis: 51%; }
+body.is-admin-panel .tl-width-52 { width: 52%; flex-basis: 52%; }
+body.is-admin-panel .tl-width-53 { width: 53%; flex-basis: 53%; }
+body.is-admin-panel .tl-width-54 { width: 54%; flex-basis: 54%; }
+body.is-admin-panel .tl-width-55 { width: 55%; flex-basis: 55%; }
+body.is-admin-panel .tl-width-56 { width: 56%; flex-basis: 56%; }
+body.is-admin-panel .tl-width-57 { width: 57%; flex-basis: 57%; }
+body.is-admin-panel .tl-width-58 { width: 58%; flex-basis: 58%; }
+body.is-admin-panel .tl-width-59 { width: 59%; flex-basis: 59%; }
+body.is-admin-panel .tl-width-60 { width: 60%; flex-basis: 60%; }
+body.is-admin-panel .tl-width-61 { width: 61%; flex-basis: 61%; }
+body.is-admin-panel .tl-width-62 { width: 62%; flex-basis: 62%; }
+body.is-admin-panel .tl-width-63 { width: 63%; flex-basis: 63%; }
+body.is-admin-panel .tl-width-64 { width: 64%; flex-basis: 64%; }
+body.is-admin-panel .tl-width-65 { width: 65%; flex-basis: 65%; }
+body.is-admin-panel .tl-width-66 { width: 66%; flex-basis: 66%; }
+body.is-admin-panel .tl-width-67 { width: 67%; flex-basis: 67%; }
+body.is-admin-panel .tl-width-68 { width: 68%; flex-basis: 68%; }
+body.is-admin-panel .tl-width-69 { width: 69%; flex-basis: 69%; }
+body.is-admin-panel .tl-width-70 { width: 70%; flex-basis: 70%; }
+body.is-admin-panel .tl-width-71 { width: 71%; flex-basis: 71%; }
+body.is-admin-panel .tl-width-72 { width: 72%; flex-basis: 72%; }
+body.is-admin-panel .tl-width-73 { width: 73%; flex-basis: 73%; }
+body.is-admin-panel .tl-width-74 { width: 74%; flex-basis: 74%; }
+body.is-admin-panel .tl-width-75 { width: 75%; flex-basis: 75%; }
+body.is-admin-panel .tl-width-76 { width: 76%; flex-basis: 76%; }
+body.is-admin-panel .tl-width-77 { width: 77%; flex-basis: 77%; }
+body.is-admin-panel .tl-width-78 { width: 78%; flex-basis: 78%; }
+body.is-admin-panel .tl-width-79 { width: 79%; flex-basis: 79%; }
+body.is-admin-panel .tl-width-80 { width: 80%; flex-basis: 80%; }
+body.is-admin-panel .tl-width-81 { width: 81%; flex-basis: 81%; }
+body.is-admin-panel .tl-width-82 { width: 82%; flex-basis: 82%; }
+body.is-admin-panel .tl-width-83 { width: 83%; flex-basis: 83%; }
+body.is-admin-panel .tl-width-84 { width: 84%; flex-basis: 84%; }
+body.is-admin-panel .tl-width-85 { width: 85%; flex-basis: 85%; }
+body.is-admin-panel .tl-width-86 { width: 86%; flex-basis: 86%; }
+body.is-admin-panel .tl-width-87 { width: 87%; flex-basis: 87%; }
+body.is-admin-panel .tl-width-88 { width: 88%; flex-basis: 88%; }
+body.is-admin-panel .tl-width-89 { width: 89%; flex-basis: 89%; }
+body.is-admin-panel .tl-width-90 { width: 90%; flex-basis: 90%; }
+body.is-admin-panel .tl-width-91 { width: 91%; flex-basis: 91%; }
+body.is-admin-panel .tl-width-92 { width: 92%; flex-basis: 92%; }
+body.is-admin-panel .tl-width-93 { width: 93%; flex-basis: 93%; }
+body.is-admin-panel .tl-width-94 { width: 94%; flex-basis: 94%; }
+body.is-admin-panel .tl-width-95 { width: 95%; flex-basis: 95%; }
+body.is-admin-panel .tl-width-96 { width: 96%; flex-basis: 96%; }
+body.is-admin-panel .tl-width-97 { width: 97%; flex-basis: 97%; }
+body.is-admin-panel .tl-width-98 { width: 98%; flex-basis: 98%; }
+body.is-admin-panel .tl-width-99 { width: 99%; flex-basis: 99%; }
+body.is-admin-panel .tl-width-100 { width: 100%; flex-basis: 100%; }
+
+body.is-admin-panel .tl-users-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+body.is-admin-panel .tl-users-table .aui-person {
+    max-width: 100%;
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-users-table td {
+    overflow: hidden;
+}

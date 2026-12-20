@@ -184,7 +184,7 @@
                                 <div class="tl-subject-bar">
                                     <div class="tl-subject-bar__label"><span>{{ subject.name }}</span><span>%{{ subject.percent }}</span></div>
                                     <div class="tl-subject-bar__track" role="img" aria-label="{{ subject.name }} yüzde {{ subject.percent }}">
-                                        <span class="tl-subject-bar__fill tl-subject-bar__fill--{{ loop.index0 % 4 }}" style="width: {{ min(100, max(0, subject.percent)) }}%"></span>
+                                        <span class="tl-subject-bar__fill tl-subject-bar__fill--{{ loop.index0 % 4 }} tl-width-{{ min(100, max(0, subject.percent))|round }}"></span>
                                     </div>
                                 </div>
                             {% endfor %}

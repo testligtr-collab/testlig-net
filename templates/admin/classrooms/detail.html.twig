@@ -81,7 +81,7 @@
                                             </td>
                                             <td>
                                                 {% if student.activity is not null %}
-                                                    <span class="tl-activity-bar" role="img" aria-label="Etkinlik yüzde {{ student.activity }}"><span style="width: {{ student.activity }}%"></span></span>
+                                                    <span class="tl-activity-bar" role="img" aria-label="Etkinlik yüzde {{ student.activity }}"><span class="tl-width-{{ min(100, max(0, student.activity))|round }}"></span></span>
                                                 {% else %}—{% endif %}
                                             </td>
                                             <td>{{ student.success is not null ? '%' ~ student.success : '—' }}</td>
