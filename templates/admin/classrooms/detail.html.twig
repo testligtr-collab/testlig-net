@@ -33,7 +33,7 @@
             description: subtitle,
             back_href: path('app_admin_classrooms'),
             back_label: 'Listeye dön',
-            actions: (revise_form or archive_form) ? [{ kind: 'secondary', label: 'Düzenle', href: '#classroom-edit' }] : []
+            actions: (revise_form or archive_form) ? [{ kind: 'secondary', label: 'Düzenle', href: '#classroom-edit-content' }] : []
         } only %}
 
         <div class="tl-person-counters mb-3" aria-label="Sınıf sayaçları">
@@ -202,7 +202,7 @@
 
         <details class="card tl-edit-panel mt-3" id="classroom-edit"{% if revise_form and revise_form.vars.errors|length > 0 %} open{% endif %}>
             <summary class="card-header">Sınıfı düzenle</summary>
-            <div class="card-body aui-grid-2">
+            <div class="card-body aui-grid-2" id="classroom-edit-content">
                 {% if revise_form %}
                     {% embed 'admin/_ui/form_section.html.twig' with {
                         title: 'Temel bilgiler',

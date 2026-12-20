@@ -49,7 +49,7 @@
     {% if profile.school %}{% set subtitle_parts = subtitle_parts|merge([profile.school]) %}{% endif %}
     {% set header_actions = audit_href ? [{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }] : [] %}
     {% if roles_form or status_form %}
-        {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Düzenle', href: '#user-detail-edit' }]) %}
+        {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Düzenle', href: '#user-detail-edit-content' }]) %}
     {% endif %}
     {% set forms_invalid = (roles_form and roles_form.vars.submitted and not roles_form.vars.valid) or (status_form and status_form.vars.submitted and not status_form.vars.valid) %}
     {% set counters = [
@@ -149,7 +149,7 @@
                     <div class="card-header d-flex align-items-center justify-content-between gap-2">
                         <h2 class="card-title" id="user-role-summary-heading">Rol ve durum</h2>
                         {% if roles_form or status_form %}
-                            <a class="aui-link-strong" href="#user-detail-edit">Yetkiyi düzenle</a>
+                            <a class="aui-link-strong" href="#user-detail-edit-content">Yetkiyi düzenle</a>
                         {% endif %}
                     </div>
                     <div class="card-body">
@@ -215,7 +215,7 @@
                 {% if roles_form or status_form %}
                     <details class="card tl-edit-panel" id="user-detail-edit"{% if forms_invalid %} open{% endif %}>
                         <summary class="card-header">Rol ve durumu düzenle</summary>
-                        <div class="card-body">
+                        <div class="card-body" id="user-detail-edit-content">
                             <div class="aui-grid-2" data-testid="user-detail-forms">
                                 {% if roles_form %}
                                     {% embed 'admin/_ui/form_section.html.twig' with {
