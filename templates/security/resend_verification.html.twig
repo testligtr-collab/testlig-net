@@ -1,25 +1,39 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Doğrulama e-postasını yeniden gönder — Testlig{% endblock %}
+{% block title %}Doğrulama e-postanı yeniden gönder — Testlig{% endblock %}
+
+{% block body_class %}public-v3{% endblock %}
 
 {% block body %}
-<section class="page">
-    <h1>Doğrulama e-postasını yeniden gönder</h1>
-    {% if mailAvailable is defined and not mailAvailable %}
-        <p class="flash flash-error" role="alert">E-posta gönderimi şu an yapılandırılmamış. Doğrulama bağlantısı gönderilemez.</p>
-    {% else %}
-        <p class="muted">E-posta adresinizi girin. Hesap bulunursa ve doğrulama bekliyorsa yeni bir bağlantı gönderilir.</p>
-    {% endif %}
+<section class="page login-page">
+    <div class="login-card auth-card">
+        {% include 'security/_auth_icon.html.twig' with { name: 'mail' } only %}
+        <h1>Doğrulama e-postanı yeniden gönder</h1>
+        {% if mailAvailable is defined and not mailAvailable %}
+            <div class="auth-alert" role="alert">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v5"/>
+                    <path d="M12 16.5h.01"/>
+                </svg>
+                <span>E-posta gönderimi şu an yapılandırılmamış. Doğrulama bağlantısı gönderilemez.</span>
+            </div>
+        {% else %}
+            <p class="auth-lead">E-posta adresini gir. Hesap bulunursa ve doğrulama bekliyorsa yeni bir bağlantı gönderilir.</p>
+        {% endif %}
 
-    {{ form_start(resendForm, {attr: {novalidate: 'novalidate'}}) }}
-        <div class="form-row">
-            {{ form_label(resendForm.email) }}
-            {{ form_widget(resendForm.email) }}
-            {{ form_errors(resendForm.email) }}
-        </div>
-        {{ form_rest(resendForm) }}
-        {% include 'components/turnstile_widget.html.twig' with { action: 'resend_verification' } only %}
-        <button class="btn" type="submit" {% if mailAvailable is defined and not mailAvailable %}disabled{% endif %}>Gönder</button>
-    {{ form_end(resendForm) }}
+        {{ form_start(resendForm, {attr: {novalidate: 'novalidate', class: 'auth-form'}}) }}
+            <div class="form-row">
+                {{ form_label(resendForm.email) }}
+                {{ form_widget(resendForm.email) }}
+                {{ form_errors(resendForm.email) }}
+            </div>
+            {{ form_rest(resendForm) }}
+            {% include 'components/turnstile_widget.html.twig' with { action: 'resend_verification' } only %}
+            <button class="btn btn--cta auth-submit" type="submit" {% if mailAvailable is defined and not mailAvailable %}disabled{% endif %}>Gönder</button>
+        {{ form_end(resendForm) }}
+
+        {% include 'security/_auth_back.html.twig' %}
+    </div>
 </section>
 {% endblock %}

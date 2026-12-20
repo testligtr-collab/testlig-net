@@ -1,5 +1,6 @@
 {% set application = application|default(false) %}
 {% set application_href = application_href|default(null) %}
+{% set register = register|default(false) %}
 <div class="reg-account-card{% if application %} reg-account-card--split{% endif %}">
     <div class="reg-account-card__trust">
         <ul class="reg-trust">
@@ -25,9 +26,15 @@
     </div>
     <div class="reg-account-card__actions">
         <div class="reg-account-card__option">
-            <p class="reg-account-card__title">Zaten hesabın var mı?</p>
-            <p class="reg-account-card__lead">Kaldığın yerden devam et.</p>
-            <a class="btn reg-account-card__login" href="{{ path('app_login') }}">Giriş yap →</a>
+            {% if register %}
+                <p class="reg-account-card__title">Hesabın yok mu?</p>
+                <p class="reg-account-card__lead">Öğrenci, veli, öğretmen ya da kurum olarak ücretsiz katıl</p>
+                <a class="btn reg-account-card__login" href="{{ path('app_register') }}">Ücretsiz kayıt ol →</a>
+            {% else %}
+                <p class="reg-account-card__title">Zaten hesabın var mı?</p>
+                <p class="reg-account-card__lead">Kaldığın yerden devam et.</p>
+                <a class="btn reg-account-card__login" href="{{ path('app_login') }}">Giriş yap →</a>
+            {% endif %}
         </div>
         {% if application and application_href %}
             <div class="reg-account-card__option">

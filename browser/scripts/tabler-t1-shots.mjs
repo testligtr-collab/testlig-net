@@ -32,7 +32,7 @@ function writeBoth(name, buf) {
 async function login(page, email) {
   await page.goto('/giris', { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await page.getByLabel('E-posta').fill(email);
-  await page.getByLabel('Parola').fill(data.password);
+  await page.getByLabel('Parola', { exact: true }).fill(data.password);
   await page.locator('form').first().evaluate((form) => form.requestSubmit());
   await page.waitForURL((url) => !url.pathname.endsWith('/giris'), { timeout: 90_000 });
 }

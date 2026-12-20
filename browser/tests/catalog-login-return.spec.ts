@@ -42,20 +42,20 @@ for (const size of SIZES) {
     await assertLayout(page);
     await expect(page.locator('[data-login-resume]')).toBeVisible();
     await expect(page.getByLabel('E-posta')).toBeVisible();
-    await expect(page.getByLabel('Parola')).toBeVisible();
+    await expect(page.getByLabel('Parola', { exact: true })).toBeVisible();
     await shot(page, info, 'catalog-return', 'giris', size.name);
 
     if (size.name === '390') {
       // A wrong password keeps the form usable and the remembered unit.
       await page.getByLabel('E-posta').fill(data.users.student);
-      await page.getByLabel('Parola').fill('yanlis-parola-123');
+      await page.getByLabel('Parola', { exact: true }).fill('yanlis-parola-123');
       await page.getByRole('button', { name: 'Giriş yap' }).click();
       await expect(page.getByRole('alert')).toBeVisible();
       await expect(page.locator('[data-login-resume]')).toBeVisible();
     }
 
     await page.getByLabel('E-posta').fill(data.users.student);
-    await page.getByLabel('Parola').fill(data.password);
+    await page.getByLabel('Parola', { exact: true }).fill(data.password);
     await page.getByRole('button', { name: 'Giriş yap' }).click();
 
     await expect(page).toHaveURL(unitPath);
@@ -73,7 +73,7 @@ test('topic CTA returns the student to the topic after login', async ({ page }, 
   await page.locator('.catalog-list').getByRole('link', { name: 'Giriş yap' }).first().click();
   await expect(page.locator('[data-login-resume]')).toBeVisible();
   await page.getByLabel('E-posta').fill(data.users.student);
-  await page.getByLabel('Parola').fill(data.password);
+  await page.getByLabel('Parola', { exact: true }).fill(data.password);
   await page.getByRole('button', { name: 'Giriş yap' }).click();
   await expect(page).toHaveURL(data.paths.topic);
   await assertLayout(page);
@@ -86,7 +86,7 @@ test('direct login still lands on the student panel', async ({ page }) => {
   await page.goto('/giris');
   await expect(page.locator('[data-login-resume]')).toHaveCount(0);
   await page.getByLabel('E-posta').fill(data.users.student);
-  await page.getByLabel('Parola').fill(data.password);
+  await page.getByLabel('Parola', { exact: true }).fill(data.password);
   await page.getByRole('button', { name: 'Giriş yap' }).click();
   await expect(page).toHaveURL(/\/ogrenci$/);
 });

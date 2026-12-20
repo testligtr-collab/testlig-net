@@ -220,7 +220,7 @@ export async function login(page: Page, email: string): Promise<{ placeholder: s
     await route.continue();
   });
   await page.getByLabel('E-posta').fill(email);
-  await page.getByLabel('Parola').fill(data.password);
+  await page.getByLabel('Parola', { exact: true }).fill(data.password);
   await page.getByRole('button', { name: 'Giriş yap' }).click();
   await page.waitForURL((url) => !url.pathname.endsWith('/giris'));
   return { placeholder, postedToken };

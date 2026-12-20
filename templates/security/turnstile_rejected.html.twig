@@ -2,10 +2,23 @@
 
 {% block title %}Güvenlik doğrulaması — Testlig{% endblock %}
 
+{% block body_class %}public-v3{% endblock %}
+
 {% block body %}
-<section class="page">
-    <h1>Güvenlik doğrulaması</h1>
-    <p class="flash flash-error" role="alert">{{ message }}</p>
-    <p><a href="{{ path('app_home') }}">Ana sayfaya dön</a></p>
+<section class="page login-page">
+    <div class="login-card auth-card">
+        {% include 'security/_auth_icon.html.twig' with { name: 'shield' } only %}
+        <h1>Güvenlik doğrulaması</h1>
+        <div class="auth-alert" role="alert">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v5"/>
+                <path d="M12 16.5h.01"/>
+            </svg>
+            <span>{{ message }}</span>
+        </div>
+        <p class="auth-foot"><a href="{{ path('app_home') }}">Ana sayfaya dön</a></p>
+        {% include 'security/_auth_back.html.twig' %}
+    </div>
 </section>
 {% endblock %}

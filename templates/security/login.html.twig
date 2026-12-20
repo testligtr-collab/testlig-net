@@ -6,16 +6,23 @@
 
 {% block body %}
 <section class="page login-page">
-    <div class="login-card">
-        {% include 'components/brand.html.twig' with { variant: 'public' } %}
+    <div class="login-card auth-card">
         <h1>Giriş yap</h1>
+        <p class="auth-lead">Tekrar hoş geldin! Kaldığın yerden devam et.</p>
 
         {% if resume_catalog|default(false) %}
-            <p class="muted" data-login-resume>Derse devam etmek için giriş yap.</p>
+            <p class="auth-note" data-login-resume>Derse devam etmek için giriş yap.</p>
         {% endif %}
 
         {% if error %}
-            <div class="flash flash-error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            <div class="auth-alert" role="alert">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 8v5"/>
+                    <path d="M12 16.5h.01"/>
+                </svg>
+                <span>{{ error.messageKey|trans(error.messageData, 'security') }}</span>
+            </div>
         {% endif %}
 
         <form method="post" action="{{ path('app_login') }}" novalidate>
@@ -24,19 +31,36 @@
                 <input id="username" type="email" name="_username" value="{{ last_username }}" required autocomplete="username">
             </div>
             <div class="form-row">
-                <label for="password">Parola</label>
-                <input id="password" type="password" name="_password" required autocomplete="current-password">
+                <div class="auth-label-row">
+                    <label for="password">Parola</label>
+                    <a class="auth-forgot" href="{{ path('app_forgot_password_request') }}">Şifremi unuttum</a>
+                </div>
+                <div class="auth-password" data-controller="password-visibility">
+                    <input id="password" class="auth-password__input" type="password" name="_password" required autocomplete="current-password" data-password-visibility-target="input">
+                    <button class="auth-password__toggle" type="button" data-password-visibility-target="button" data-action="password-visibility#toggle" aria-controls="password" aria-label="Parolayı göster" aria-pressed="false">
+                        <svg class="auth-password__icon auth-password__icon--show" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <svg class="auth-password__icon auth-password__icon--hide" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" hidden>
+                            <path d="M3 3l18 18"/>
+                            <path d="M10.6 10.6A3 3 0 0 0 12 15a3 3 0 0 0 2.4-1.2"/>
+                            <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a18.4 18.4 0 0 1-3.2 3.8"/>
+                            <path d="M6.1 6.1A18.2 18.2 0 0 0 2 12s3.5 7 10 7a10.6 10.6 0 0 0 4.2-.8"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
             <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
             {% include 'components/turnstile_widget.html.twig' with { action: 'login' } only %}
-            <button class="btn btn--cta" type="submit">Giriş yap</button>
+            <button class="btn btn--cta auth-submit" type="submit">Giriş yap</button>
         </form>
-
-        {% if feature_enabled('registration') %}
-            <p class="muted">Hesabınız yok mu? <a href="{{ path('app_register') }}">Kayıt olun</a></p>
-        {% endif %}
-        <p class="muted"><a href="{{ path('app_forgot_password_request') }}">Şifremi unuttum</a></p>
-        <p class="muted">Doğrulama e-postası gelmedi mi? <a href="{{ path('app_resend_verification') }}">Yeniden gönder</a></p>
     </div>
+
+    {% if feature_enabled('registration') %}
+        {% include 'security/_register_account_card.html.twig' with { register: true } only %}
+    {% endif %}
+
+    <p class="auth-foot">Doğrulama e-postası gelmedi mi? <a href="{{ path('app_resend_verification') }}">Yeniden gönder</a></p>
 </section>
 {% endblock %}
