@@ -40,7 +40,9 @@
             <p class="tl-application-note">{{ reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) }}</p>
         {% endif %}
 
-        <p class="text-secondary small">Başvuru onayı kurum, üyelik veya rol vermez.</p>
+        {% if show_policy_note|default(true) %}
+            <p class="text-secondary small">Başvuru onayı kurum, üyelik veya rol vermez.</p>
+        {% endif %}
 
         {% if application.createdInstitution %}
             <div class="tl-application-note" id="institution-app-created-heading">

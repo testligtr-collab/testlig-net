@@ -44,7 +44,9 @@
             <p class="tl-application-note">{{ reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) }}</p>
         {% endif %}
 
-        <p class="text-secondary small">Başvuru onayı öğretmen rolü vermez.</p>
+        {% if show_policy_note|default(true) %}
+            <p class="text-secondary small">Başvuru onayı öğretmen rolü vermez.</p>
+        {% endif %}
 
         {% if application.status.value == 'pending' %}
             <form method="post" action="{{ path('app_admin_teacher_application_approve', { id: application.id }) }}" id="teacher-approve-{{ application.id }}" hidden>
