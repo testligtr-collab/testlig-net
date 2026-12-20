@@ -56,7 +56,7 @@
             <p class="text-secondary mb-0">Seçilen ders veya görünürlük filtresiyle eşleşen platform sorusu bulunamadı.</p>
         </div>
     {% else %}
-        <ul class="list-unstyled mb-0 tl-queue__list">
+        <ul class="list-unstyled mb-0 tl-queue__list aui-qna-mod-table">
             {% for row in page.rows %}
                 <li data-qna-moderation-row data-visibility="{{ row.visibilityKey }}">
                     <a
@@ -86,7 +86,7 @@
         <span class="badge bg-secondary-lt">{{ page.filteredTotal }} kayıt</span>
         <span class="text-secondary small">J/K sonraki/önceki</span>
         {% if page.lastPage > 1 %}
-            <nav class="d-flex gap-2" aria-label="Moderasyon sayfaları">
+            <nav class="aui-pagination d-flex gap-2" aria-label="Moderasyon sayfaları">
                 <span class="text-secondary small">Sayfa {{ page.page }} / {{ page.lastPage }}</span>
                 {% if page.page > 1 %}
                     <a class="btn btn-sm btn-ghost-secondary" href="{{ path('app_admin_qna_moderation', queue_query|merge({page: page.page - 1})) }}">Önceki</a>
