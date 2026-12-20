@@ -1599,6 +1599,7 @@
         "2026-12-20 kod (Görev 73, feature/x10-admin-design-p2): Admin Parti 1 rötuşları ve Parti 2 kişiler ve kurumlar ekranları admin-v2 kart diline alındı. Ara inceleme düzeltmeleri: sayfa başlığı eylemleri sağa yaslı, uzun başlık ve adlar kısaltılır, kullanıcı detayında dört sayaç ile dolu rol ve durum kartı, kullanıcı ve kurum süzgeçleri tek satır, başvuru onay ve ret düğmeleri aynı satırda. Rota, yetki, CSRF ve form alan adları aynıdır. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır."
       ],
       "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/303",
         "https://github.com/testligtr-collab/testlig-net/pull/300",
         "https://github.com/testligtr-collab/testlig-net/pull/298",
         "https://github.com/testligtr-collab/testlig-net/pull/296",
