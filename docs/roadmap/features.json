@@ -18,12 +18,13 @@
         "2026-12-10: Kayıt POST IP rate-limit (registration_ip 5/15dk; test ortamı fixed 5/15dk). Aşımda 429 + form yeniden; hesap oluşmaz. Test: RegistrationControllerTest::testIpRateLimitBlocksFurtherRegistrationWithoutCreatingAccount. Production kabulü değildir.",
         "2026-12-19 (Görev 70): /kayit, /kayit/{flow} ve /giris yalnız görünüm olarak yenilendi. Form alanları, doğrulama, CSRF, Turnstile, rate limit, rota adları, RegistrationFlow ve e-posta doğrulama değişmedi. Öğretmen ve kurum başvuru metinleri korundu. Durum present kalır; main merge, deploy ve production kabulü ayrıdır. Draft PR https://github.com/testligtr-collab/testlig-net/pull/299",
         "2026-12-19 (Görev 72): /kayit ve /kayit/{flow} görünümü güncellendi. Rol kartı düğmeleri hizalandı, güven maddelerine ikon eklendi, alt kart ve dört sekmeli rol şeridi geldi. Öğretmen ve kurum formunda Hesabımla başvur /basvuru rotasına gider; girişsiz istek /giris'e düşer. Form alanları, doğrulama, CSRF, Turnstile ve rota adları değişmedi. Durum present kalır; main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/301",
-        "2026-12-20 (Görev 72b): /giris ve küçük hesap sayfaları public-v3 kart görünümüne alındı. Form action, alan adları, CSRF, Turnstile, autocomplete, rota ve controller değişmedi. Durum present kalır; main merge, deploy ve production kabulü ayrıdır."
+        "2026-12-20 (Görev 72b): /giris ve küçük hesap sayfaları public-v3 kart görünümüne alındı. Form action, alan adları, CSRF, Turnstile, autocomplete, rota ve controller değişmedi. Durum present kalır; main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/302"
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/263",
         "https://github.com/testligtr-collab/testlig-net/pull/299",
-        "https://github.com/testligtr-collab/testlig-net/pull/301"
+        "https://github.com/testligtr-collab/testlig-net/pull/301",
+        "https://github.com/testligtr-collab/testlig-net/pull/302"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
       "scope_decision": null
