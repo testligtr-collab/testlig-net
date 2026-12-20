@@ -70,7 +70,7 @@ final class AdminInstitutionApplicationPresentationTest extends WebTestCase
         self::assertStringContainsString('IapvAda Okulu', $list);
         self::assertStringContainsString('Okul', $list);
         self::assertStringContainsString('Kurs merkezi', $list);
-        self::assertStringContainsString('İncele', $list);
+        self::assertStringContainsString('tl-queue__item', $list);
 
         $client->request('GET', '/yonetim/kurum-basvurulari?q='.rawurlencode('IapvAda Okulu'));
         self::assertResponseIsSuccessful();
@@ -100,7 +100,7 @@ final class AdminInstitutionApplicationPresentationTest extends WebTestCase
         self::assertStringContainsString('IapvBora', $html);
         self::assertStringNotContainsString('IapvAda Okulu', $html);
         self::assertStringContainsString('Reddedildi', $html);
-        self::assertCount(1, $client->getCrawler()->filter('table.aui-table tbody tr'));
+        self::assertCount(1, $client->getCrawler()->filter('.tl-queue__item'));
 
         $client->request('GET', '/yonetim/kurum-basvurulari/'.$this->pendingB);
         self::assertResponseIsSuccessful();
@@ -119,7 +119,7 @@ final class AdminInstitutionApplicationPresentationTest extends WebTestCase
         $this->login($client, 'iapv-sa@example.com');
         $client->request('GET', '/yonetim/kurum-basvurulari?q=Iapvsoyad&page_size=1');
         self::assertResponseIsSuccessful();
-        self::assertCount(1, $client->getCrawler()->filter('table.aui-table tbody tr'));
+        self::assertCount(1, $client->getCrawler()->filter('.tl-queue__item'));
         self::assertStringContainsString('Sonraki', (string) $client->getResponse()->getContent());
         self::assertSame('2 başvuru', trim($client->getCrawler()->filter('[data-testid="institution-app-list-count"]')->text()));
     }

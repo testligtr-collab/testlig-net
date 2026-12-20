@@ -8,7 +8,7 @@
         current_label: 'Üyeler',
         trail: [
             { label: 'Kurumlar', href: path('app_admin_institutions') },
-            { label: institution_short_ref, href: path('app_admin_institution_detail', { id: institution_id }) }
+            { label: institution_name, href: path('app_admin_institution_detail', { id: institution_id }) }
         ]
     } only %}
 {% endblock %}
@@ -37,7 +37,7 @@
     {% endfor %}
     {% set filter_query = { q: filters.q|default(''), role: filters.role|default(''), status: filters.status|default('') } %}
     {% set filters_active = admin_filters_active(filter_query) %}
-    <div class="container-xl aui-page" data-testid="institution-members-page">
+    <div class="container-xl aui-page tl-member-cards" data-testid="institution-members-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kurumlar',
             title: 'Üyeler',

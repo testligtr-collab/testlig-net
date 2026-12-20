@@ -35,7 +35,7 @@
         { id: 'active', label: 'Aktif', href: path('app_admin_branches', filter_query|merge({ status: 'active' })), current: current_status == 'active', count: summary.active },
         { id: 'pending', label: 'Beklemede', href: path('app_admin_branches', filter_query|merge({ status: 'pending' })), current: current_status == 'pending', count: summary.pending }
     ] %}
-    <div class="container-xl aui-page">
+    <div class="container-xl aui-page tl-people-cards">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kurumlar',
             title: 'Şube ve kampüsler',

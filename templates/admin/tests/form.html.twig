@@ -50,7 +50,7 @@
             back_label: 'Listeye dön'
         } only %}
 
-        <form id="test-search" method="get" action="{{ path(route_name, route_params) }}" aria-label="Yayımlanmış soru ara">
+        <form id="test-search" method="get" action="{{ path(route_name, route_params) }}" aria-label="Yayımlanmış soruları listele">
             {% if assessment %}
                 <input type="hidden" name="grade" value="{{ assessment.gradeLevel.value }}">
                 <input type="hidden" name="subject_id" value="{{ subject ? subject.id.toRfc4122 : '' }}">
@@ -82,19 +82,26 @@
                             {% else %}
                                 <ol class="aui-te-items">
                                     {% for row in selected %}
-                                        <li class="aui-te-item">
-                                            <p class="aui-te-item__stem">{{ row.position }}. {{ row.stem }}</p>
-                                            {% if row.difficulty|default('') %}
-                                                <span class="badge bg-secondary-lt">{{ difficulty_labels[row.difficulty]|default(row.difficulty) }}</span>
-                                            {% endif %}
-                                            {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Soru kodu', value: row.code }], button_role: true } only %}
-                                            <input type="hidden" name="items[{{ loop.index0 }}][question_id]" value="{{ row.question_id }}">
-                                            <div class="aui-te-item__controls">
-                                                {% include 'admin/_ui/field.html.twig' with { kind: 'number', id: 'test-item-position-' ~ loop.index0, name: 'items[' ~ loop.index0 ~ '][position]', label: 'Sıra', value: row.position, attrs: { min: 1, required: 'required' } } only %}
-                                                {% include 'admin/_ui/field.html.twig' with { kind: 'text', id: 'test-item-points-' ~ loop.index0, name: 'items[' ~ loop.index0 ~ '][points]', label: 'Puan', value: row.points, attrs: { required: 'required', inputmode: 'decimal' } } only %}
-                                                <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit" name="move_up_{{ loop.index0 }}" value="1" aria-describedby="test-move-note">Yukarı</button>
-                                                <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit" name="move_down_{{ loop.index0 }}" value="1" aria-describedby="test-move-note">Aşağı</button>
+                                        <li class="aui-te-item tl-basket-row">
+                                            <div class="tl-basket-row__line">
+                                                <span class="tl-basket-row__position">{{ row.position }}</span>
+                                                <p class="aui-te-item__stem">{{ row.stem }}</p>
+                                                {% if row.difficulty|default('') %}
+                                                    <span class="badge bg-secondary-lt">{{ difficulty_labels[row.difficulty]|default(row.difficulty) }}</span>
+                                                {% endif %}
+                                                <button class="btn btn-ghost-secondary btn-sm tl-basket-row__remove" type="submit" data-action="test-wizard#remove" aria-label="Soruyu testten çıkar" title="Soruyu testten çıkar">✕</button>
                                             </div>
+                                            <input type="hidden" name="items[{{ loop.index0 }}][question_id]" value="{{ row.question_id }}">
+                                            <details class="tl-basket-row__edit">
+                                                <summary>Düzenle</summary>
+                                                {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Soru kodu', value: row.code }], button_role: true } only %}
+                                                <div class="aui-te-item__controls">
+                                                    {% include 'admin/_ui/field.html.twig' with { kind: 'number', id: 'test-item-position-' ~ loop.index0, name: 'items[' ~ loop.index0 ~ '][position]', label: 'Sıra', value: row.position, attrs: { min: 1, required: 'required' } } only %}
+                                                    {% include 'admin/_ui/field.html.twig' with { kind: 'text', id: 'test-item-points-' ~ loop.index0, name: 'items[' ~ loop.index0 ~ '][points]', label: 'Puan', value: row.points, attrs: { required: 'required', inputmode: 'decimal' } } only %}
+                                                    <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit" name="move_up_{{ loop.index0 }}" value="1" aria-describedby="test-move-note">Yukarı</button>
+                                                    <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit" name="move_down_{{ loop.index0 }}" value="1" aria-describedby="test-move-note">Aşağı</button>
+                                                </div>
+                                            </details>
                                         </li>
                                     {% endfor %}
                                 </ol>
@@ -107,7 +114,17 @@
                                 </dl>
                                 {% if kolay + orta + zor > 0 %}
                                     <p class="text-secondary mb-1">Zorluk dağılımı</p>
-                                    <p class="mb-0">Kolay {{ kolay }} · Orta {{ orta }} · Zor {{ zor }}</p>
+                                    {% set dagilim = kolay + orta + zor %}
+                                    <div class="tl-difficulty-bar" role="img" aria-label="Kolay {{ kolay }}, Orta {{ orta }}, Zor {{ zor }}">
+                                        {% if kolay > 0 %}<span class="tl-difficulty-bar__easy tl-width-{{ (kolay / dagilim * 100)|round }}"></span>{% endif %}
+                                        {% if orta > 0 %}<span class="tl-difficulty-bar__medium tl-width-{{ (orta / dagilim * 100)|round }}"></span>{% endif %}
+                                        {% if zor > 0 %}<span class="tl-difficulty-bar__hard tl-width-{{ (zor / dagilim * 100)|round }}"></span>{% endif %}
+                                    </div>
+                                    <p class="tl-difficulty-legend mb-0">
+                                        <span><i class="tl-difficulty-bar__easy"></i>Kolay {{ kolay }}</span>
+                                        <span><i class="tl-difficulty-bar__medium"></i>Orta {{ orta }}</span>
+                                        <span><i class="tl-difficulty-bar__hard"></i>Zor {{ zor }}</span>
+                                    </p>
                                 {% endif %}
                             {% endif %}
                             <p class="aui-help" id="test-move-note">Yukarı ve Aşağı formu gönderir ve taslak sürüm kaydeder.</p>
@@ -171,13 +188,13 @@
                     <div data-test-wizard-target="panel" data-step="2"{% if wizard_step != 2 %} hidden{% endif %}>
                     {% embed 'admin/_ui/form_section.html.twig' with { title: 'Soru havuzundan seç', heading_id: 'test-pool-heading', description: 'Yayımlanmış soruları filtreleyip teste ekle.' } %}
                         {% block content %}
-                            <div class="aui-te-filters">
-                                {% include 'admin/_ui/field.html.twig' with { kind: 'text', id: 'test-outcome', name: 'outcome', label: 'Kazanım kodu', value: filters.outcome, attrs: { form: 'test-search', maxlength: 64 } } only %}
+                            <div class="aui-te-filters tl-test-search">
+                                <input type="hidden" id="test-outcome" name="outcome" value="{{ filters.outcome }}" form="test-search">
+                                <input type="hidden" id="test-code" name="code" value="{{ filters.code }}" form="test-search">
+                                {% include 'admin/_ui/field.html.twig' with { kind: 'search', id: 'test-q', name: 'q', label: 'Soru ara', value: filters.q, attrs: { form: 'test-search', maxlength: 200, placeholder: 'Soru metninde ara' } } only %}
                                 {% include 'admin/_ui/field.html.twig' with { kind: 'select', id: 'test-difficulty', name: 'difficulty', label: 'Zorluk', value: filters.difficulty, options: difficulty_options, attrs: { form: 'test-search' } } only %}
-                                {% include 'admin/_ui/field.html.twig' with { kind: 'text', id: 'test-code', name: 'code', label: 'Soru kodu', value: filters.code, attrs: { form: 'test-search', maxlength: 32 } } only %}
-                                {% include 'admin/_ui/field.html.twig' with { kind: 'search', id: 'test-q', name: 'q', label: 'Metin', value: filters.q, attrs: { form: 'test-search', maxlength: 200 } } only %}
                                 <div class="aui-te-filters__actions">
-                                    <button class="aui-btn aui-btn--soft" type="submit" form="test-search">Soruları listele</button>
+                                    <button class="aui-btn aui-btn--soft" type="submit" form="test-search">Ara</button>
                                 </div>
                             </div>
 

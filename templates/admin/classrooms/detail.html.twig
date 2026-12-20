@@ -1,47 +1,190 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Sınıf detayı — Testlig{% endblock %}
+{% block title %}{{ classroom.name }} — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
-        current_label: 'Ref ' ~ classroom.shortRef,
-        trail: [{ label: 'Sınıflar', href: path('app_admin_classrooms') }]
+        current_label: classroom.name,
+        trail: [
+            { label: 'Kurumlar', href: path('app_admin_institutions') },
+            { label: classroom.institutionName, href: path('app_admin_institution_detail', { id: classroom.institutionId }) },
+            { label: 'Sınıflar', href: path('app_admin_classrooms') }
+        ]
     } only %}
 {% endblock %}
 
 {% block panel_content %}
     {% set status_labels = { 'active': 'Aktif', 'archived': 'Arşiv' } %}
+    {% set month_labels = {
+        '1': 'Oca', '2': 'Şub', '3': 'Mar', '4': 'Nis', '5': 'May', '6': 'Haz',
+        '7': 'Tem', '8': 'Ağu', '9': 'Eyl', '10': 'Eki', '11': 'Kas', '12': 'Ara'
+    } %}
+    {% set teacher_names = classroom.teachers|map(t => t.name) %}
+    {% set subtitle = classroom.academicYearName ~ ' · ' ~ classroom.activeStudentCount ~ ' öğrenci' ~ (teacher_names is not empty ? ' · Sınıf öğretmeni: ' ~ teacher_names|join(', ') : '') %}
+    {% set counters = [{ label: 'Öğrenci', value: classroom.activeStudentCount, testid: 'active' }] %}
+    {% if overview.averageSuccess is not null %}{% set counters = counters|merge([{ label: 'Ortalama başarı', value: '%' ~ overview.averageSuccess }]) %}{% endif %}
+    {% if overview.homeworkRate is not null %}{% set counters = counters|merge([{ label: 'Ödev teslim oranı', value: '%' ~ overview.homeworkRate }]) %}{% endif %}
+    {% if overview.activeThisWeek is not null %}{% set counters = counters|merge([{ label: 'Bu hafta aktif', value: overview.activeThisWeek }]) %}{% endif %}
     <div class="container-xl aui-page" data-testid="classroom-detail-page">
         {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kurumlar',
-            title: 'Sınıf detayı',
-            description: 'Sınıf bilgilerini, öğretmen atamalarını ve durumunu yönet.',
+            pretitle: 'Kurumlar › ' ~ classroom.institutionName ~ ' › Sınıflar',
+            title: classroom.name,
+            description: subtitle,
             back_href: path('app_admin_classrooms'),
-            back_label: 'Listeye dön'
+            back_label: 'Listeye dön',
+            actions: (revise_form or archive_form) ? [{ kind: 'secondary', label: 'Düzenle', href: '#classroom-edit-content' }] : []
         } only %}
 
-        <section class="card aui-card aui-lead-card mb-3" aria-labelledby="classroom-profile-name">
-            <div class="card-body d-flex flex-wrap align-items-center gap-3">
-            <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ classroom.status.value == 'active' ? 'blue' : 'violet' }}" aria-hidden="true">{{ classroom.name|slice(0, 2)|upper }}</span>
-            <div class="aui-lead-card__text">
-                <h2 class="aui-lead-card__name" id="classroom-profile-name">{{ classroom.name }}</h2>
-                <p class="aui-lead-card__meta text-secondary">{{ classroom.institutionName }} · {{ classroom.academicYearName }}</p>
-                <div class="aui-tags">
-                    {% include 'admin/institutions/_status.html.twig' with { code: classroom.status.value } only %}
-                </div>
-            </div>
-            </div>
-        </section>
+        <div class="tl-person-counters mb-3" aria-label="Sınıf sayaçları">
+            {% for counter in counters %}
+                <div class="card"><div class="card-body">
+                    <div class="text-secondary">{{ counter.label }}</div>
+                    <div class="tl-person-counters__value"{% if counter.testid|default('') %} data-classroom-students="{{ counter.testid }}"{% endif %}>{{ counter.value }}</div>
+                </div></div>
+            {% endfor %}
+        </div>
 
-        <div class="aui-split" data-testid="classroom-detail-grid">
-            <div class="aui-split__main">
-                {% embed 'admin/_ui/form_section.html.twig' with {
-                    title: 'Sınıf bilgileri',
-                    heading_id: 'classroom-facts',
-                    description: 'Sınıf adı ile müfredat sınıf düzeyi farklı bilgilerdir; öğrenci adları listelenmez.'
-                } %}
-                    {% block content %}
+        <div class="tl-class-layout" data-testid="classroom-detail-grid">
+            <section class="card aui-card tl-class-tabs" aria-label="Sınıf içeriği">
+                <input class="tl-class-tabs__input" type="radio" name="classroom-tab" id="classroom-tab-students" checked>
+                <input class="tl-class-tabs__input" type="radio" name="classroom-tab" id="classroom-tab-teachers">
+                <input class="tl-class-tabs__input" type="radio" name="classroom-tab" id="classroom-tab-homework">
+                <input class="tl-class-tabs__input" type="radio" name="classroom-tab" id="classroom-tab-tests">
+                <div class="card-header tl-class-tabs__nav">
+                    <label for="classroom-tab-students">Öğrenciler</label>
+                    <label for="classroom-tab-teachers">Öğretmenler</label>
+                    <label for="classroom-tab-homework">Ödevler</label>
+                    <label for="classroom-tab-tests">Testler</label>
+                </div>
+
+                <div class="tl-class-tabs__panel tl-class-tabs__panel--students">
+                    {% if overview.students is empty %}
+                        <div class="card-body"><p class="aui-card-hint mb-0">Bu sınıfta aktif öğrenci yok.</p></div>
+                    {% else %}
+                        <div class="table-responsive">
+                            <table class="table card-table table-vcenter">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Öğrenci</th>
+                                        <th scope="col">Etkinlik</th>
+                                        <th scope="col">Başarı</th>
+                                        <th scope="col">Ödev</th>
+                                        <th scope="col" class="text-end"><span class="visually-hidden">İşlem</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for student in overview.students %}
+                                        <tr>
+                                            <td>
+                                                {% include 'admin/_ui/person.html.twig' with { initials: student.initials, tone: 'blue', name: student.name, lines: [] } only %}
+                                            </td>
+                                            <td>
+                                                {% if student.activity is not null %}
+                                                    <span class="tl-activity-bar" role="img" aria-label="Etkinlik yüzde {{ student.activity }}"><span class="tl-width-{{ min(100, max(0, student.activity))|round }}"></span></span>
+                                                {% else %}—{% endif %}
+                                            </td>
+                                            <td>{{ student.success is not null ? '%' ~ student.success : '—' }}</td>
+                                            <td>
+                                                {% if student.homework %}
+                                                    <span class="badge {{ student.homework == 'Tamam' ? 'bg-green-lt' : 'bg-yellow-lt' }}">{{ student.homework }}</span>
+                                                {% else %}—{% endif %}
+                                            </td>
+                                            <td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_user_detail', { id: student.id }) }}">Profil<span class="visually-hidden"> — {{ student.name }}</span></a></td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="tl-class-tabs__panel tl-class-tabs__panel--teachers" id="classroom-teachers">
+                    <div class="card-body">
+                        {% if classroom.teachers is empty %}
+                            <p class="aui-card-hint mb-0">Öğretmen atanmamış</p>
+                        {% else %}
+                            <ul class="aui-relations">
+                                {% for teacher in classroom.teachers %}
+                                    <li><strong>{{ teacher.name }}</strong><span>{{ teacher.roleLabel }}</span></li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        <p class="aui-card-hint">Sonlanmış atama sayısı {{ classroom.endedTeacherCount }}.</p>
+                    </div>
+                </div>
+
+                <div class="tl-class-tabs__panel tl-class-tabs__panel--homework">
+                    {% if overview.homework is empty %}
+                        <div class="card-body"><p class="aui-card-hint mb-0">Bu sınıfa verilmiş ödev yok.</p></div>
+                    {% else %}
+                        <div class="table-responsive">
+                            <table class="table card-table table-vcenter">
+                                <thead><tr><th scope="col">Ödev</th><th scope="col">Son tarih</th><th scope="col">Teslim</th></tr></thead>
+                                <tbody>
+                                    {% for item in overview.homework %}
+                                        {% set due_month = item.dueAt|utc_present('n') %}
+                                        <tr>
+                                            <td>{{ item.title }}</td>
+                                            <td>{{ item.dueAt|utc_present('j') }} {{ month_labels[due_month]|default(due_month) }} {{ item.dueAt|utc_present('Y') }}</td>
+                                            <td>{{ item.submitted }} / {{ item.recipients }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="tl-class-tabs__panel tl-class-tabs__panel--tests">
+                    {% if overview.tests is empty %}
+                        <div class="card-body"><p class="aui-card-hint mb-0">Bu sınıfın öğrencilerinin çözdüğü test yok.</p></div>
+                    {% else %}
+                        <div class="table-responsive">
+                            <table class="table card-table table-vcenter">
+                                <thead><tr><th scope="col">Test</th><th scope="col">Deneme</th></tr></thead>
+                                <tbody>
+                                    {% for item in overview.tests %}
+                                        <tr><td>{{ item.title }}</td><td>{{ item.attempts }}</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <aside class="tl-class-layout__side">
+                <section class="card aui-card" aria-labelledby="classroom-teacher-card">
+                    <div class="card-header"><h2 class="card-title" id="classroom-teacher-card">Öğretmenler</h2></div>
+                    <div class="card-body">
+                        {% if classroom.teachers is empty %}
+                            <p class="aui-card-hint mb-0">Öğretmen atanmamış</p>
+                        {% else %}
+                            <ul class="list-unstyled mb-0 tl-teacher-list">
+                                {% for teacher in classroom.teachers %}
+                                    <li>
+                                        <span class="avatar avatar-sm aui-avatar" aria-hidden="true">{{ teacher.name|slice(0, 1)|upper }}</span>
+                                        <span><strong title="{{ teacher.name }}">{{ teacher.name }}</strong><small class="d-block text-secondary">{{ teacher.roleLabel }}</small></span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                </section>
+
+                {% if overview.attention is not empty %}
+                    <section class="card tl-attention" aria-labelledby="classroom-attention">
+                        <div class="card-body">
+                            <h2 class="card-title" id="classroom-attention">Dikkat</h2>
+                            {% for note in overview.attention %}<p class="mb-1">{{ note }}</p>{% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+
+                <section class="card aui-card" aria-labelledby="classroom-facts">
+                    <div class="card-header"><h2 class="card-title" id="classroom-facts">Sınıf bilgileri</h2></div>
+                    <div class="card-body">
                         <dl class="datagrid aui-kv">
                             <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sınıf adı</dt><dd class="datagrid-content">{{ classroom.name }}</dd></div>
                             <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Müfredat sınıf düzeyi</dt><dd class="datagrid-content">{{ classroom.gradeLabel }}</dd></div>
@@ -50,32 +193,16 @@
                             <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Durum</dt><dd class="datagrid-content">{{ status_labels[classroom.status.value]|default(classroom.status.value) }}</dd></div>
                             <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kurum</dt><dd class="datagrid-content"><a href="{{ path('app_admin_institution_detail', { id: classroom.institutionId }) }}">{{ classroom.institutionName }}</a></dd></div>
                             <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Akademik yıl</dt><dd class="datagrid-content"><a href="{{ path('app_admin_academic_year_detail', { id: classroom.academicYearId }) }}">{{ classroom.academicYearName }}</a></dd></div>
-                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Aktif öğrenci</dt><dd class="datagrid-content" data-classroom-students="active">{{ classroom.activeStudentCount }}</dd></div>
                             <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sonlanmış öğrenci kaydı</dt><dd class="datagrid-content">{{ classroom.endedStudentCount }}</dd></div>
                         </dl>
-                    {% endblock %}
-                {% endembed %}
+                    </div>
+                </section>
+            </aside>
+        </div>
 
-                {% embed 'admin/_ui/form_section.html.twig' with {
-                    title: 'Öğretmen atamaları',
-                    heading_id: 'classroom-teachers',
-                    description: 'Sonlanmış atama sayısı ' ~ classroom.endedTeacherCount ~ '; sonlanmış atamalar aktif öğretmen sayılmaz ve adları gösterilmez.'
-                } %}
-                    {% block content %}
-                        {% if classroom.teachers is empty %}
-                            <p class="aui-card-hint">Öğretmen atanmamış</p>
-                        {% else %}
-                            <ul class="aui-relations">
-                                {% for teacher in classroom.teachers %}
-                                    <li><strong>{{ teacher.name }}</strong><span>{{ teacher.roleLabel }}</span></li>
-                                {% endfor %}
-                            </ul>
-                        {% endif %}
-                    {% endblock %}
-                {% endembed %}
-            </div>
-
-            <div class="aui-split__side">
+        <details class="card tl-edit-panel mt-3" id="classroom-edit"{% if revise_form and revise_form.vars.errors|length > 0 %} open{% endif %}>
+            <summary class="card-header">Sınıfı düzenle</summary>
+            <div class="card-body aui-grid-2" id="classroom-edit-content">
                 {% if revise_form %}
                     {% embed 'admin/_ui/form_section.html.twig' with {
                         title: 'Temel bilgiler',
@@ -134,6 +261,6 @@
                     {% endembed %}
                 {% endif %}
             </div>
-        </div>
+        </details>
     </div>
 {% endblock %}

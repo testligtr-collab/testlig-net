@@ -135,12 +135,12 @@ test('superadmin classroom list, create, detail and error follow the reference',
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto(data.paths.classroom);
-    await expect(page.getByRole('heading', { level: 1, name: 'Sınıf detayı' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Sınıf bilgileri' })).toBeVisible();
     await expect(page.locator('section[aria-labelledby="classroom-facts"]')).toContainText('Sinif A');
     await expect(page.locator('section[aria-labelledby="classroom-facts"]')).toContainText('Tarayici Okulu');
-    await expect(page.locator('section[aria-labelledby="classroom-teachers"]')).toContainText('Deneme Ogretmen');
-    await expect(page.locator('section[aria-labelledby="classroom-teachers"]')).toContainText('Yardımcı öğretmen');
+    await expect(page.locator('section[aria-labelledby="classroom-teacher-card"]')).toContainText('Deneme Ogretmen');
+    await expect(page.locator('section[aria-labelledby="classroom-teacher-card"]')).toContainText('Yardımcı öğretmen');
     await expect(page.locator('[data-classroom-students="active"]')).toHaveText('1');
     await expect(page.getByText('browser-student@example.test')).toHaveCount(0);
     const columns = await page.locator('[data-testid="classroom-detail-grid"]').evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').filter(Boolean).length);
@@ -154,7 +154,7 @@ test('superadmin classroom list, create, detail and error follow the reference',
     await page.goto(data.paths.classroomLong);
     await expect(page.locator('section[aria-labelledby="classroom-facts"]')).toContainText('Cok Uzun Adli Besinci Sinif Subesi');
     await expect(page.locator('section[aria-labelledby="classroom-facts"]')).toContainText('Uzun Adli Tarayici Egitim Kurumu');
-    await expect(page.locator('section[aria-labelledby="classroom-teachers"]')).toContainText('Öğretmen atanmamış');
+    await expect(page.locator('section[aria-labelledby="classroom-teacher-card"]')).toContainText('Öğretmen atanmamış');
     await expect(page.locator('[data-classroom-students="active"]')).toHaveText('0');
     await assertLayout(page);
     await capture(page, info, `admin-sinif-detay-bos-${viewport.name}.png`);

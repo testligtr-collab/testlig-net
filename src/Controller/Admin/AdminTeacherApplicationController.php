@@ -39,6 +39,7 @@ final class AdminTeacherApplicationController extends AdminBaseController
         private readonly TeacherApplicationRoleGrant $roleGrant,
         private readonly ActiveVerifiedUserPolicy $activeVerifiedUserPolicy,
         private readonly AdminTeacherApplicationQuery $applicationQuery,
+        private readonly \Doctrine\ORM\EntityManagerInterface $teacherProfiles,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -53,6 +54,14 @@ final class AdminTeacherApplicationController extends AdminBaseController
         return $this->renderAdmin('admin/teacher_applications/list.html.twig', [
             'summary' => $this->applicationQuery->summary(),
             'result' => $list->result,
+            'selected_application' => [] !== $list->result->items ? $this->applications->find($list->result->items[0]->id) : null,
+            'selected_row' => $list->result->items[0] ?? null,
+            'teacher_profile' => $this->profileFor([] !== $list->result->items ? $this->applications->find($list->result->items[0]->id) : null),
+            'posted_reason' => '',
+            'reason_invalid' => false,
+            'reason_error' => '',
+            'reject_reasons' => TeacherApplicationRejectReason::choices(),
+            'legacy_reason_label' => TeacherApplicationRejectReason::LEGACY_LABEL,
             'filters' => $list->filters,
         ]);
     }
@@ -88,6 +97,9 @@ final class AdminTeacherApplicationController extends AdminBaseController
         return $this->renderAdmin('admin/teacher_applications/detail.html.twig', [
             'application' => $application,
             'row' => AdminTeacherApplicationRow::fromApplication($application),
+            'queue' => $this->applicationQuery->search(['status' => $request->query->getString('status', $application->getStatus()->value), 'page_size' => 50]),
+            'queue_summary' => $this->applicationQuery->summary(),
+            'teacher_profile' => $this->profileFor($application),
             'posted_reason' => $postedReason,
             'reason_invalid' => [] !== $reasonErrors,
             'reason_error' => $reasonError,
@@ -215,6 +227,16 @@ final class AdminTeacherApplicationController extends AdminBaseController
         $this->addFlash('error', $exception->getMessage());
 
         return $this->redirectToRoute('app_admin_teacher_application', ['id' => $id]);
+    }
+
+    private function profileFor(?TeacherApplication $application): ?\App\Entity\TeacherProfessionalProfile
+    {
+        if (null === $application) {
+            return null;
+        }
+        $profile = $this->teacherProfiles->getRepository(\App\Entity\TeacherProfessionalProfile::class)->findOneBy(['user' => $application->getUser()]);
+
+        return $profile instanceof \App\Entity\TeacherProfessionalProfile ? $profile : null;
     }
 
     private function roleGrantFailure(Uuid $id, InvalidUserTransitionException $exception): Response

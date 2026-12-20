@@ -129,9 +129,10 @@ final class AdminUserQuery
             ->getQuery()
             ->getResult();
 
+        $affiliations = $this->affiliationsFor($rows);
         $items = [];
         foreach ($rows as $user) {
-            $items[] = $this->toListItem($user);
+            $items[] = $this->toListItem($user, $affiliations[$user->getId()->toRfc4122()] ?? '');
         }
 
         return new AdminPagedResult($items, $page, $pageSize, $total);
@@ -146,10 +147,22 @@ final class AdminUserQuery
             ->addSelect('SUM(CASE WHEN u.status = :active THEN 1 ELSE 0 END) AS activeCount')
             ->addSelect('SUM(CASE WHEN u.status = :pending THEN 1 ELSE 0 END) AS pendingCount')
             ->addSelect('SUM(CASE WHEN u.status = :suspended THEN 1 ELSE 0 END) AS suspendedCount')
+            ->addSelect('SUM(CASE WHEN u.status = :archived THEN 1 ELSE 0 END) AS archivedCount')
+            ->addSelect('SUM(CASE WHEN u.globalRoles LIKE :studentRole THEN 1 ELSE 0 END) AS studentCount')
+            ->addSelect('SUM(CASE WHEN u.globalRoles LIKE :parentRole THEN 1 ELSE 0 END) AS parentCount')
+            ->addSelect('SUM(CASE WHEN u.globalRoles LIKE :teacherRole OR u.globalRoles LIKE :expertRole OR u.globalRoles LIKE :headRole THEN 1 ELSE 0 END) AS teacherCount')
+            ->addSelect('SUM(CASE WHEN u.createdAt >= :weekStart THEN 1 ELSE 0 END) AS weekCount')
             ->from(User::class, 'u')
             ->setParameter('active', UserStatus::Active)
             ->setParameter('pending', UserStatus::PendingVerification)
             ->setParameter('suspended', UserStatus::Suspended)
+            ->setParameter('archived', UserStatus::Archived)
+            ->setParameter('studentRole', '%"'.UserRole::Student->value.'"%')
+            ->setParameter('parentRole', '%"'.UserRole::Parent->value.'"%')
+            ->setParameter('teacherRole', '%"'.UserRole::Teacher->value.'"%')
+            ->setParameter('expertRole', '%"'.UserRole::ExpertTeacher->value.'"%')
+            ->setParameter('headRole', '%"'.UserRole::HeadTeacher->value.'"%')
+            ->setParameter('weekStart', new \DateTimeImmutable('-7 days'))
             ->getQuery()
             ->getSingleResult();
         if (!\is_array($result)) {
@@ -161,6 +174,11 @@ final class AdminUserQuery
             $this->countValue($result['activeCount'] ?? 0),
             $this->countValue($result['pendingCount'] ?? 0),
             $this->countValue($result['suspendedCount'] ?? 0),
+            $this->countValue($result['studentCount'] ?? 0),
+            $this->countValue($result['parentCount'] ?? 0),
+            $this->countValue($result['teacherCount'] ?? 0),
+            $this->countValue($result['weekCount'] ?? 0),
+            $this->countValue($result['archivedCount'] ?? 0),
         );
     }
 
@@ -215,7 +233,7 @@ final class AdminUserQuery
         });
     }
 
-    private function toListItem(User $user): AdminUserListItemView
+    private function toListItem(User $user, string $affiliation = ''): AdminUserListItemView
     {
         return new AdminUserListItemView(
             id: $user->getId(),
@@ -227,7 +245,95 @@ final class AdminUserQuery
             globalRoles: $user->getRoles(),
             emailVerified: null !== $user->getEmailVerifiedAt(),
             createdAt: $user->getCreatedAt(),
+            lastLoginAt: $user->getLastLoginAt(),
+            affiliation: $affiliation,
         );
+    }
+
+    /**
+     * @param list<User> $users
+     *
+     * @return array<string, string>
+     */
+    private function affiliationsFor(array $users): array
+    {
+        if ([] === $users) {
+            return [];
+        }
+        $ids = array_map(static fn (User $user): Uuid => $user->getId(), $users);
+        $labels = [];
+
+        $memberships = $this->em->createQueryBuilder()
+            ->select('IDENTITY(m.user) AS userId', 'i.name AS institutionName', 'm.role AS role')
+            ->from(\App\Entity\InstitutionMembership::class, 'm')
+            ->join('m.institution', 'i')
+            ->andWhere('m.user IN (:ids)')
+            ->andWhere('m.status = :activeMembership')
+            ->setParameter('ids', array_map(static fn (Uuid $id): string => $id->toBinary(), $ids), \Doctrine\DBAL\ArrayParameterType::STRING)
+            ->setParameter('activeMembership', \App\Enum\InstitutionMembershipStatus::Active)
+            ->getQuery()
+            ->getArrayResult();
+        foreach ($memberships as $membership) {
+            $key = $this->uuidKey($membership['userId']);
+            $labels[$key][] = (string) $membership['institutionName'];
+        }
+
+        $enrollments = $this->em->createQueryBuilder()
+            ->select('IDENTITY(m.user) AS userId', 'c.name AS classroomName')
+            ->from(\App\Entity\ClassroomStudentEnrollment::class, 'e')
+            ->join('e.studentMembership', 'm')
+            ->join('e.classroom', 'c')
+            ->andWhere('m.user IN (:ids)')
+            ->andWhere('e.status = :activeEnrollment')
+            ->setParameter('ids', array_map(static fn (Uuid $id): string => $id->toBinary(), $ids), \Doctrine\DBAL\ArrayParameterType::STRING)
+            ->setParameter('activeEnrollment', \App\Enum\StudentEnrollmentStatus::Active)
+            ->getQuery()
+            ->getArrayResult();
+        foreach ($enrollments as $enrollment) {
+            $key = $this->uuidKey($enrollment['userId']);
+            array_unshift($labels[$key], (string) $enrollment['classroomName']);
+        }
+
+        $children = $this->em->createQueryBuilder()
+            ->select('IDENTITY(l.parent) AS parentId', 'COUNT(l.id) AS childCount')
+            ->from(\App\Entity\ParentStudentLink::class, 'l')
+            ->andWhere('l.parent IN (:ids)')
+            ->andWhere('l.status = :activeLink')
+            ->setParameter('ids', array_map(static fn (Uuid $id): string => $id->toBinary(), $ids), \Doctrine\DBAL\ArrayParameterType::STRING)
+            ->setParameter('activeLink', \App\Enum\ParentStudentLinkStatus::Verified)
+            ->groupBy('l.parent')
+            ->getQuery()
+            ->getArrayResult();
+        foreach ($children as $child) {
+            $key = $this->uuidKey($child['parentId']);
+            $count = (int) $child['childCount'];
+            if ($count > 0) {
+                $labels[$key][] = $count.' çocuk';
+            }
+        }
+
+        $result = [];
+        foreach ($labels as $key => $parts) {
+            $result[$key] = implode(' · ', array_values(array_unique($parts)));
+        }
+
+        return $result;
+    }
+
+    private function uuidKey(mixed $id): string
+    {
+        if ($id instanceof Uuid) {
+            return $id->toRfc4122();
+        }
+        $value = (string) $id;
+        if (16 === \strlen($value)) {
+            return Uuid::fromBinary($value)->toRfc4122();
+        }
+        if (32 === \strlen($value) && ctype_xdigit($value)) {
+            return Uuid::fromString($value)->toRfc4122();
+        }
+
+        return $value;
     }
 
     /**

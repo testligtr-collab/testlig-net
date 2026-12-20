@@ -23,6 +23,8 @@ final class AdminUserListItemView
         public readonly array $globalRoles,
         public readonly bool $emailVerified,
         public readonly \DateTimeImmutable $createdAt,
+        public readonly ?\DateTimeImmutable $lastLoginAt = null,
+        public readonly string $affiliation = '',
     ) {
     }
 

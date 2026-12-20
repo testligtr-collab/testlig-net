@@ -5,7 +5,7 @@
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
-        current_label: 'Ref ' ~ branch.shortRef,
+        current_label: branch.name,
         trail: [{ label: 'Şube ve kampüsler', href: path('app_admin_branches') }]
     } only %}
 {% endblock %}
@@ -13,10 +13,10 @@
 {% block panel_content %}
     {% set kind_labels = { 'branch': 'Şube', 'campus': 'Kampüs' } %}
     {% set status_labels = { 'pending': 'Beklemede', 'active': 'Aktif', 'suspended': 'Askıda', 'archived': 'Arşiv' } %}
-    <div class="container-xl aui-page" data-testid="branch-detail-page">
+    <div class="container-xl aui-page tl-people-cards" data-testid="branch-detail-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kurumlar',
-            title: 'Şube detayı',
+            title: branch.name,
             description: 'Kayıt bilgilerini, bağlı kurumu ve durumu yönet.',
             back_href: path('app_admin_branches'),
             back_label: 'Listeye dön'
@@ -26,7 +26,7 @@
             <div class="card-body d-flex flex-wrap align-items-center gap-3">
             <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ branch.kind.value == 'campus' ? 'violet' : 'blue' }}" aria-hidden="true">{{ branch.name|slice(0, 2)|upper }}</span>
             <div class="aui-lead-card__text">
-                <h2 class="aui-lead-card__name" id="branch-profile-name">{{ branch.name }}</h2>
+                <p class="aui-lead-card__name" id="branch-profile-name" title="{{ branch.name }}">{{ branch.name }}</p>
                 <p class="aui-lead-card__meta text-secondary">Kod {{ branch.code }} · {{ branch.institutionName }}</p>
                 <div class="aui-tags d-flex flex-wrap gap-1">
                     <span class="badge {{ branch.kind.value == 'campus' ? 'bg-purple-lt' : 'bg-azure-lt' }} aui-tag{{ branch.kind.value == 'campus' ? ' aui-tag--parent' : ' aui-tag--student' }}">{{ kind_labels[branch.kind.value]|default(branch.kind.value) }}</span>

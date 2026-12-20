@@ -54,7 +54,7 @@ final class AdminUserListPresentationTest extends WebTestCase
         $client->request('GET', '/yonetim/kullanicilar');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Kullanıcılar');
-        self::assertSelectorTextContains('body', 'Kullanıcı hesaplarını ve erişim durumlarını yönet.');
+        self::assertSelectorTextContains('body', 'Tüm hesaplar. Bir kişiye tıkla, profilini aç.');
         $open = $this->summary($client);
         $this->assertSummaryMatchesDatabase($open);
 
@@ -64,7 +64,7 @@ final class AdminUserListPresentationTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="user-list-count"]', '1 kullanıcı');
         self::assertSelectorTextContains('body', 'user_list_view_pending@example.com');
         self::assertSelectorTextContains('body', 'Doğrulama bekliyor');
-        self::assertSelectorTextContains('body', 'Bekliyor');
+        self::assertSelectorExists('#user-filter-verified option[value="0"]');
         self::assertSelectorExists('[data-testid="user-detail-link"]');
 
         $client->request('GET', '/yonetim/kullanicilar', ['q' => $longEmail, 'status' => 'active', 'role' => UserRole::Parent->value, 'verified' => '1']);
@@ -78,9 +78,9 @@ final class AdminUserListPresentationTest extends WebTestCase
         self::assertSelectorTextContains('body', $longEmail);
         self::assertSelectorTextContains('body', 'Öğretmen');
         self::assertSelectorTextContains('body', 'Veli');
-        self::assertSelectorTextContains('body', 'Ref ');
+        self::assertSelectorTextContains('body', 'Bağlı olduğu yer');
+        self::assertSelectorTextContains('body', 'Son giriş');
         self::assertSelectorExists('td .aui-person');
-        self::assertSelectorExists('td .aui-date-stack');
         self::assertSelectorExists('a.aui-link-strong[href="/yonetim/kullanicilar"]');
         $detail = $client->getCrawler()->filter('[data-testid="user-detail-link"]')->attr('href');
         self::assertIsString($detail);

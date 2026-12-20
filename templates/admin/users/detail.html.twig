@@ -1,11 +1,11 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Kullanıcı detayı — Testlig{% endblock %}
+{% block title %}{{ user.displayName() }} — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
-        current_label: user.shortRef,
+        current_label: user.displayName(),
         trail: [{ label: 'Kullanıcılar', href: path('app_admin_users') }]
     } only %}
 {% endblock %}
@@ -40,40 +40,34 @@
     } %}
     {% set created_month = user.createdAt|utc_present('n') %}
     {% set status_variant = user.status.value == 'suspended' ? 'danger' : null %}
+    {% set visible_roles = user.globalRoles|filter(role => role != 'ROLE_USER' or user.globalRoles|length == 1) %}
+    {% set subtitle_parts = [] %}
+    {% for role in visible_roles %}
+        {% set subtitle_parts = subtitle_parts|merge([role_labels[role]|default(role)]) %}
+    {% endfor %}
+    {% if profile.classroom %}{% set subtitle_parts = subtitle_parts|merge([profile.classroom]) %}{% endif %}
+    {% if profile.school %}{% set subtitle_parts = subtitle_parts|merge([profile.school]) %}{% endif %}
     {% set header_actions = audit_href ? [{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }] : [] %}
+    {% if roles_form or status_form %}
+        {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Düzenle', href: '#user-detail-edit-content' }]) %}
+    {% endif %}
+    {% set forms_invalid = (roles_form and roles_form.vars.submitted and not roles_form.vars.valid) or (status_form and status_form.vars.submitted and not status_form.vars.valid) %}
+    {% set counters = [
+        { label: 'Çözülen test', value: profile.completedTests is not null ? profile.completedTests : '—' },
+        { label: 'Ortalama başarı', value: profile.averageSuccess is not null ? '%' ~ profile.averageSuccess : '—' },
+        { label: 'Bekleyen ödev', value: profile.pendingHomework is not null ? profile.pendingHomework : '—' },
+        { label: 'Giriş sayısı', value: '—' }
+    ] %}
+
     <div class="container-xl aui-page" data-testid="user-detail-page">
         {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kişiler',
-            title: 'Kullanıcı detayı',
-            description: 'Hesap bilgilerini, rollerini ve durumunu yönet.',
+            pretitle: 'Kişiler › Kullanıcılar',
+            title: user.displayName(),
+            description: subtitle_parts|join(' · '),
             back_href: path('app_admin_users'),
             back_label: 'Listeye dön',
             actions: header_actions
         } only %}
-
-        <section class="card aui-card aui-lead-card mb-3" aria-label="Hesap özeti">
-            <div class="card-body d-flex flex-wrap align-items-start gap-3">
-            <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ user.avatarTone() }}" aria-hidden="true" data-testid="user-detail-avatar">{{ user.initials() }}</span>
-            <div class="aui-lead-card__text">
-                <h2 class="aui-lead-card__name" data-testid="user-detail-name">{{ user.displayName() }}</h2>
-                <p class="aui-lead-card__meta text-secondary" data-testid="user-detail-email">{{ user.email }}</p>
-                <p class="aui-lead-card__meta text-secondary">Ref {{ user.shortRef }}</p>
-                <div class="aui-tags d-flex flex-wrap gap-1" data-testid="user-detail-pills">
-                    {% include 'admin/_ui/status_chip.html.twig' with { code: user.status.value, variant: status_variant } only %}
-                    {% for role in user.globalRoles %}
-                        <span class="badge aui-role-badge aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
-                    {% endfor %}
-                </div>
-            </div>
-            {% include 'admin/_ui/kv_grid.html.twig' with {
-                testid: 'user-detail-meta',
-                items: [
-                    { label: 'E-posta doğrulaması', value: user.emailVerified ? 'Doğrulanmış' : 'Doğrulanmamış' },
-                    { testid: 'user-detail-date', label: 'Kayıt tarihi', value: user.createdAt|utc_present('j') ~ ' ' ~ month_labels[created_month]|default(created_month) ~ ' ' ~ user.createdAt|utc_present('Y') ~ ' · ' ~ user.createdAt|utc_present('H:i') }
-                ]
-            } only %}
-            </div>
-        </section>
 
         {% if user.isProtectedSuperAdmin %}
             {% include 'admin/_ui/notice.html.twig' with { tone: 'warning', title: 'Bilmen gereken', body: 'Süper yönetici hesabı uygulama üzerinden yönetilemez.', role: 'status' } only %}
@@ -81,95 +75,239 @@
             {% include 'admin/_ui/notice.html.twig' with { tone: 'warning', title: 'Bilmen gereken', body: 'Kendi hesabınız üzerinde rol/durum değişikliği yapılamaz.', role: 'status' } only %}
         {% endif %}
 
-        {% if roles_form or status_form %}
-            <div class="aui-grid-2" data-testid="user-detail-forms">
-                {% if roles_form %}
-                    {% embed 'admin/_ui/form_section.html.twig' with {
-                        title: 'Rolleri güncelle',
-                        heading_id: 'roles-heading',
-                        description: 'Kullanıcının global rollerini seçin.'
-                    } %}
-                        {% block content %}
-                            {{ form_start(roles_form, { attr: { class: 'aui-stack', novalidate: 'novalidate' } }) }}
-                                {% if roles_form.vars.submitted and not roles_form.vars.valid %}
-                                    <div class="aui-notice aui-notice--error" role="alert" tabindex="-1">
-                                        <div class="aui-error-list">
-                                            {{ form_errors(roles_form) }}
-                                            {{ form_errors(roles_form.roles) }}
-                                            {{ form_errors(roles_form.reasonCode) }}
-                                            {{ form_errors(roles_form.confirm) }}
-                                        </div>
-                                    </div>
-                                {% endif %}
-                                <div class="aui-choice-grid">
-                                    {% for child in roles_form.roles %}
-                                        <label class="aui-choice">
-                                            {{ form_widget(child, { attr: { class: 'aui-choice__input' } }) }}
-                                            <span class="aui-choice__body"><span class="aui-choice__title">{{ child.vars.label }}</span></span>
-                                        </label>
-                                    {% endfor %}
-                                </div>
-                                {% do roles_form.roles.setRendered %}
-                                <div class="aui-field">
-                                    {{ form_label(roles_form.reasonCode, null, { label_attr: { class: 'aui-label' } }) }}
-                                    {{ form_widget(roles_form.reasonCode, { attr: { class: 'aui-control' } }) }}
-                                </div>
-                                <label class="aui-choice">
-                                    {{ form_widget(roles_form.confirm, { attr: { class: 'aui-choice__input' } }) }}
-                                    <span class="aui-choice__body"><span class="aui-choice__title">{{ roles_form.confirm.vars.label }}</span></span>
-                                </label>
-                                <div class="aui-form-actions aui-form-actions--inline">
-                                    <button type="submit" class="btn btn-primary aui-btn aui-btn--primary">Rolleri kaydet</button>
-                                </div>
-                                {{ form_rest(roles_form) }}
-                            {{ form_end(roles_form, { render_rest: false }) }}
-                        {% endblock %}
-                    {% endembed %}
-                {% endif %}
+        <div class="tl-person-layout">
+            <div class="tl-person-layout__side">
+                <section class="card aui-card tl-profile-card" aria-label="Hesap özeti">
+                    <div class="card-body">
+                        <div class="tl-profile-card__head">
+                            <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ user.avatarTone() }}" aria-hidden="true" data-testid="user-detail-avatar">{{ user.initials() }}</span>
+                            <h2 class="aui-lead-card__name" data-testid="user-detail-name" title="{{ user.displayName() }}">{{ user.displayName() }}</h2>
+                            <p class="aui-lead-card__meta text-secondary" data-testid="user-detail-email" title="{{ user.email }}">{{ user.email }}</p>
+                            <div class="aui-tags d-flex flex-wrap gap-1 justify-content-center" data-testid="user-detail-pills">
+                                {% for role in user.globalRoles %}
+                                    <span class="badge aui-role-badge aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
+                                {% endfor %}
+                                {% include 'admin/_ui/status_chip.html.twig' with { code: user.status.value, variant: status_variant } only %}
+                            </div>
+                        </div>
+                        <dl class="datagrid aui-kv tl-profile-grid" data-testid="user-detail-meta">
+                            {% if profile.classroom %}
+                                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sınıf</dt><dd class="datagrid-content">{{ profile.classroom }}</dd></div>
+                            {% endif %}
+                            {% if profile.school %}
+                                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Okul</dt><dd class="datagrid-content">{{ profile.school }}</dd></div>
+                            {% endif %}
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kayıt</dt><dd class="datagrid-content" data-testid="user-detail-date">{{ user.createdAt|utc_present('j') }} {{ month_labels[created_month]|default(created_month) }} {{ user.createdAt|utc_present('Y') }} · {{ user.createdAt|utc_present('H:i') }}</dd></div>
+                            {% if profile.lastLoginAt %}
+                                {% set login_month = profile.lastLoginAt|utc_present('n') %}
+                                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Son giriş</dt><dd class="datagrid-content">{{ profile.lastLoginAt|utc_present('j') }} {{ month_labels[login_month]|default(login_month) }} {{ profile.lastLoginAt|utc_present('Y') }} · {{ profile.lastLoginAt|utc_present('H:i') }}</dd></div>
+                            {% endif %}
+                            {% if profile.parent %}
+                                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Veli</dt><dd class="datagrid-content">{{ profile.parent }}</dd></div>
+                            {% endif %}
+                            {% if profile.license %}
+                                <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Lisans</dt><dd class="datagrid-content">{{ profile.license }}</dd></div>
+                            {% endif %}
+                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">E-posta doğrulaması</dt><dd class="datagrid-content">{{ user.emailVerified ? 'Doğrulanmış' : 'Doğrulanmamış' }}</dd></div>
+                        </dl>
+                    </div>
+                </section>
 
-                {% if status_form %}
-                    {% embed 'admin/_ui/form_section.html.twig' with {
-                        title: 'Durumu güncelle',
-                        heading_id: 'status-heading',
-                        description: 'Hesabın erişim durumunu düzenleyin.'
-                    } %}
-                        {% block content %}
-                            {{ form_start(status_form, { attr: { class: 'aui-stack', novalidate: 'novalidate' } }) }}
-                                {% if status_form.vars.submitted and not status_form.vars.valid %}
-                                    <div class="aui-notice aui-notice--error" role="alert" tabindex="-1">
-                                        <div class="aui-error-list">
-                                            {{ form_errors(status_form) }}
-                                            {{ form_errors(status_form.action) }}
-                                            {{ form_errors(status_form.reasonCode) }}
-                                            {{ form_errors(status_form.confirm) }}
-                                        </div>
-                                    </div>
-                                {% endif %}
-                                <p class="aui-inline-status">
-                                    <span class="aui-text-muted">Mevcut durum</span>
-                                    {% include 'admin/_ui/status_chip.html.twig' with { code: user.status.value, variant: status_variant } only %}
-                                </p>
-                                <div class="aui-field">
-                                    {{ form_label(status_form.action, null, { label_attr: { class: 'aui-label' } }) }}
-                                    {{ form_widget(status_form.action, { attr: { class: 'aui-control' } }) }}
-                                </div>
-                                <div class="aui-field">
-                                    {{ form_label(status_form.reasonCode, null, { label_attr: { class: 'aui-label' } }) }}
-                                    {{ form_widget(status_form.reasonCode, { attr: { class: 'aui-control' } }) }}
-                                </div>
-                                <label class="aui-choice">
-                                    {{ form_widget(status_form.confirm, { attr: { class: 'aui-choice__input' } }) }}
-                                    <span class="aui-choice__body"><span class="aui-choice__title">{{ status_form.confirm.vars.label }}</span></span>
-                                </label>
-                                <div class="aui-form-actions aui-form-actions--inline">
-                                    <button type="submit" class="btn btn-primary aui-btn aui-btn--primary">Durumu kaydet</button>
-                                </div>
-                                {{ form_rest(status_form) }}
-                            {{ form_end(status_form, { render_rest: false }) }}
-                        {% endblock %}
-                    {% endembed %}
+                {% if profile.connections is not empty %}
+                    <section class="card aui-card tl-connections" aria-labelledby="user-connections-heading">
+                        <div class="card-header"><h2 class="card-title" id="user-connections-heading">Bağlantılar</h2></div>
+                        <ul class="list-group list-group-flush">
+                            {% for connection in profile.connections %}
+                                <li class="list-group-item">
+                                    {% if connection.id %}
+                                        <a class="tl-connection" href="{{ path('app_admin_user_detail', { id: connection.id }) }}">
+                                    {% else %}
+                                        <span class="tl-connection">
+                                    {% endif %}
+                                        <span class="avatar avatar-sm aui-avatar" aria-hidden="true">{{ connection.initials }}</span>
+                                        <span class="tl-connection__text"><strong>{{ connection.name }}</strong><small class="text-secondary">{{ connection.role }}</small></span>
+                                        {% if connection.id %}<span aria-hidden="true">›</span>{% endif %}
+                                    {% if connection.id %}</a>{% else %}</span>{% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </section>
                 {% endif %}
             </div>
-        {% endif %}
+
+            <div class="tl-person-layout__main">
+                <div class="tl-person-counters" aria-label="Etkinlik sayaçları">
+                    {% for counter in counters %}
+                        <div class="card"><div class="card-body">
+                            <div class="text-secondary">{{ counter.label }}</div>
+                            <div class="tl-person-counters__value">{{ counter.value }}</div>
+                        </div></div>
+                    {% endfor %}
+                </div>
+
+                <section class="card aui-card tl-role-summary" aria-labelledby="user-role-summary-heading">
+                    <div class="card-header d-flex align-items-center justify-content-between gap-2">
+                        <h2 class="card-title" id="user-role-summary-heading">Rol ve durum</h2>
+                        {% if roles_form or status_form %}
+                            <a class="aui-link-strong" href="#user-detail-edit-content">Yetkiyi düzenle</a>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <dl class="tl-role-summary__grid">
+                            <div>
+                                <dt>Roller</dt>
+                                <dd class="aui-tags d-flex flex-wrap gap-1">
+                                    {% for role in visible_roles %}
+                                        <span class="badge aui-role-badge aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
+                                    {% else %}
+                                        <span class="text-secondary">—</span>
+                                    {% endfor %}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Durum</dt>
+                                <dd>{% include 'admin/_ui/status_chip.html.twig' with { code: user.status.value, variant: status_variant } only %}</dd>
+                            </div>
+                            <div>
+                                <dt>E-posta doğrulaması</dt>
+                                <dd>{{ user.emailVerified ? 'Doğrulanmış' : 'Doğrulanmamış' }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </section>
+
+                {% if profile.subjects is not empty %}
+                    <section class="card aui-card" aria-labelledby="user-subjects-heading">
+                        <div class="card-header"><h2 class="card-title" id="user-subjects-heading">Ders bazında başarı</h2></div>
+                        <div class="card-body tl-subject-bars">
+                            {% for subject in profile.subjects %}
+                                <div class="tl-subject-bar">
+                                    <div class="tl-subject-bar__label"><span>{{ subject.name }}</span><span>%{{ subject.percent }}</span></div>
+                                    <div class="tl-subject-bar__track" role="img" aria-label="{{ subject.name }} yüzde {{ subject.percent }}">
+                                        <span class="tl-subject-bar__fill tl-subject-bar__fill--{{ loop.index0 % 4 }} tl-width-{{ min(100, max(0, subject.percent))|round }}"></span>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+
+                <section class="card aui-card" aria-labelledby="user-activity-heading">
+                    <div class="card-header"><h2 class="card-title" id="user-activity-heading">Son etkinlikler</h2></div>
+                    {% if profile.activities is not empty %}
+                        <ul class="list-group list-group-flush tl-activity">
+                            {% for activity in profile.activities %}
+                                {% set activity_month = activity.at|utc_present('n') %}
+                                <li class="list-group-item">
+                                    <span class="tl-activity__text">
+                                        <strong>{{ activity.title }}</strong>
+                                        {% if activity.detail %}<small class="text-secondary">{{ activity.detail }}</small>{% endif %}
+                                    </span>
+                                    <span class="text-secondary">{{ activity.at|utc_present('j') }} {{ month_labels[activity_month]|default(activity_month) }} {{ activity.at|utc_present('H:i') }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="card-body text-secondary">Henüz etkinlik yok</div>
+                    {% endif %}
+                </section>
+
+                {% if roles_form or status_form %}
+                    <details class="card tl-edit-panel" id="user-detail-edit"{% if forms_invalid %} open{% endif %}>
+                        <summary class="card-header">Rol ve durumu düzenle</summary>
+                        <div class="card-body" id="user-detail-edit-content">
+                            <div class="aui-grid-2" data-testid="user-detail-forms">
+                                {% if roles_form %}
+                                    {% embed 'admin/_ui/form_section.html.twig' with {
+                                        title: 'Rolleri güncelle',
+                                        heading_id: 'roles-heading',
+                                        description: 'Kullanıcının global rollerini seçin.'
+                                    } %}
+                                        {% block content %}
+                                            {{ form_start(roles_form, { attr: { class: 'aui-stack', novalidate: 'novalidate' } }) }}
+                                                {% if roles_form.vars.submitted and not roles_form.vars.valid %}
+                                                    <div class="aui-notice aui-notice--error" role="alert" tabindex="-1">
+                                                        <div class="aui-error-list">
+                                                            {{ form_errors(roles_form) }}
+                                                            {{ form_errors(roles_form.roles) }}
+                                                            {{ form_errors(roles_form.reasonCode) }}
+                                                            {{ form_errors(roles_form.confirm) }}
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                                <div class="aui-choice-grid">
+                                                    {% for child in roles_form.roles %}
+                                                        <label class="aui-choice">
+                                                            {{ form_widget(child, { attr: { class: 'aui-choice__input' } }) }}
+                                                            <span class="aui-choice__body"><span class="aui-choice__title">{{ child.vars.label }}</span></span>
+                                                        </label>
+                                                    {% endfor %}
+                                                </div>
+                                                {% do roles_form.roles.setRendered %}
+                                                <div class="aui-field">
+                                                    {{ form_label(roles_form.reasonCode, null, { label_attr: { class: 'aui-label' } }) }}
+                                                    {{ form_widget(roles_form.reasonCode, { attr: { class: 'aui-control' } }) }}
+                                                </div>
+                                                <label class="aui-choice">
+                                                    {{ form_widget(roles_form.confirm, { attr: { class: 'aui-choice__input' } }) }}
+                                                    <span class="aui-choice__body"><span class="aui-choice__title">{{ roles_form.confirm.vars.label }}</span></span>
+                                                </label>
+                                                <div class="aui-form-actions aui-form-actions--inline">
+                                                    <button type="submit" class="btn btn-primary aui-btn aui-btn--primary">Rolleri kaydet</button>
+                                                </div>
+                                                {{ form_rest(roles_form) }}
+                                            {{ form_end(roles_form, { render_rest: false }) }}
+                                        {% endblock %}
+                                    {% endembed %}
+                                {% endif %}
+
+                                {% if status_form %}
+                                    {% embed 'admin/_ui/form_section.html.twig' with {
+                                        title: 'Durumu güncelle',
+                                        heading_id: 'status-heading',
+                                        description: 'Hesabın erişim durumunu düzenleyin.'
+                                    } %}
+                                        {% block content %}
+                                            {{ form_start(status_form, { attr: { class: 'aui-stack', novalidate: 'novalidate' } }) }}
+                                                {% if status_form.vars.submitted and not status_form.vars.valid %}
+                                                    <div class="aui-notice aui-notice--error" role="alert" tabindex="-1">
+                                                        <div class="aui-error-list">
+                                                            {{ form_errors(status_form) }}
+                                                            {{ form_errors(status_form.action) }}
+                                                            {{ form_errors(status_form.reasonCode) }}
+                                                            {{ form_errors(status_form.confirm) }}
+                                                        </div>
+                                                    </div>
+                                                {% endif %}
+                                                <p class="aui-inline-status">
+                                                    <span class="aui-text-muted">Mevcut durum</span>
+                                                    {% include 'admin/_ui/status_chip.html.twig' with { code: user.status.value, variant: status_variant } only %}
+                                                </p>
+                                                <div class="aui-field">
+                                                    {{ form_label(status_form.action, null, { label_attr: { class: 'aui-label' } }) }}
+                                                    {{ form_widget(status_form.action, { attr: { class: 'aui-control' } }) }}
+                                                </div>
+                                                <div class="aui-field">
+                                                    {{ form_label(status_form.reasonCode, null, { label_attr: { class: 'aui-label' } }) }}
+                                                    {{ form_widget(status_form.reasonCode, { attr: { class: 'aui-control' } }) }}
+                                                </div>
+                                                <label class="aui-choice">
+                                                    {{ form_widget(status_form.confirm, { attr: { class: 'aui-choice__input' } }) }}
+                                                    <span class="aui-choice__body"><span class="aui-choice__title">{{ status_form.confirm.vars.label }}</span></span>
+                                                </label>
+                                                <div class="aui-form-actions aui-form-actions--inline">
+                                                    <button type="submit" class="btn btn-primary aui-btn aui-btn--primary">Durumu kaydet</button>
+                                                </div>
+                                                {{ form_rest(status_form) }}
+                                            {{ form_end(status_form, { render_rest: false }) }}
+                                        {% endblock %}
+                                    {% endembed %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </details>
+                {% endif %}
+            </div>
+        </div>
     </div>
 {% endblock %}

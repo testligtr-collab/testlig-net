@@ -73,31 +73,47 @@
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kişiler',
             title: 'Kullanıcılar',
-            description: 'Kullanıcı hesaplarını ve erişim durumlarını yönet.'
+            description: 'Tüm hesaplar. Bir kişiye tıkla, profilini aç.'
         } only %}
 
+        <span class="visually-hidden" data-user-summary="total">{{ summary.total }}</span>
+        <span class="visually-hidden" data-user-summary="active">{{ summary.active }}</span>
+        <span class="visually-hidden" data-user-summary="pending">{{ summary.pendingVerification }}</span>
+        <span class="visually-hidden" data-user-summary="suspended">{{ summary.suspended }}</span>
+
         {% include 'admin/_ui/stat_row.html.twig' with {
-            aria_label: 'Kullanıcı özeti',
+            aria_label: 'Kullanıcı rolleri',
             items: [
-                { label: 'Toplam kullanıcı', value: summary.total, tone: 'info', icon: 'users', attrs: { 'data-user-summary': 'total' } },
-                { label: 'Aktif', value: summary.active, tone: 'success', icon: 'users', attrs: { 'data-user-summary': 'active' } },
-                { label: 'Doğrulama bekliyor', value: summary.pendingVerification, tone: 'warning', icon: 'users', attrs: { 'data-user-summary': 'pending' } },
-                { label: 'Askıda', value: summary.suspended, tone: 'danger', icon: 'users', attrs: { 'data-user-summary': 'suspended' } }
+                { label: 'Öğrenci', value: summary.students, tone: 'warning', icon: 'users' },
+                { label: 'Veli', value: summary.parents, tone: 'info', icon: 'users' },
+                { label: 'Öğretmen', value: summary.teachers, tone: 'success', icon: 'users' },
+                { label: 'Bu hafta yeni', value: summary.newThisWeek, tone: 'neutral', icon: 'users' }
             ]
         } only %}
+
+        {% set current_role = user_filters.role %}
+        {% set role_tab_query = user_filters|merge({ status: user_filters.status }) %}
+        {% set role_tabs = [
+            { id: 'all', label: 'Tümü', href: path('app_admin_users', role_tab_query|merge({ role: '' })), current: current_role == '', count: summary.total },
+            { id: 'student', label: 'Öğrenci', href: path('app_admin_users', role_tab_query|merge({ role: 'ROLE_STUDENT' })), current: current_role == 'ROLE_STUDENT', count: summary.students },
+            { id: 'parent', label: 'Veli', href: path('app_admin_users', role_tab_query|merge({ role: 'ROLE_PARENT' })), current: current_role == 'ROLE_PARENT', count: summary.parents },
+            { id: 'teacher', label: 'Öğretmen', href: path('app_admin_users', role_tab_query|merge({ role: 'ROLE_TEACHER' })), current: current_role == 'ROLE_TEACHER', count: summary.teachers },
+            { id: 'archived', label: 'Askıda', href: path('app_admin_users', role_tab_query|merge({ status: 'suspended', role: '' })), current: current_status == 'suspended', count: summary.suspended }
+        ] %}
 
         <div class="card">
             <div class="card-header">
                 {% include 'admin/_ui/tabs.html.twig' with {
-                    aria_label: 'Kullanıcı durumları',
-                    items: tab_items
+                    aria_label: 'Kullanıcı rolleri',
+                    items: role_tabs
                 } only %}
             </div>
 
             {% include 'admin/_ui/filter_bar.html.twig' with {
                 action: path('app_admin_users'),
                 aria_label: 'Kullanıcıları filtrele',
-                active: admin_filters_active(filters|default({})),
+                compact: true,
+                active: admin_filters_active(user_filters),
                 clear_href: path('app_admin_users'),
                 clear_label: 'Filtreleri temizle',
                 fields: [
@@ -130,14 +146,14 @@
                     <span class="badge bg-secondary-lt aui-chip aui-chip--neutral aui-chip--count" data-testid="user-list-count">{{ result.totalCount }} kullanıcı</span>
                 </div>
                 <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Kullanıcı listesi tablosu">
-                    <table class="table card-table table-vcenter aui-table">
+                    <table class="table card-table table-vcenter aui-table tl-users-table">
                         <thead>
                             <tr>
-                                <th scope="col">Kullanıcı</th>
+                                <th scope="col">Kişi</th>
+                                <th scope="col">Rol</th>
+                                <th scope="col">Bağlı olduğu yer</th>
                                 <th scope="col">Durum</th>
-                                <th scope="col">Roller</th>
-                                <th scope="col">Doğrulama</th>
-                                <th scope="col">Kayıt tarihi</th>
+                                <th scope="col">Son giriş</th>
                                 <th scope="col" class="aui-table__end"><span class="visually-hidden">İşlem</span></th>
                             </tr>
                         </thead>
@@ -149,28 +165,33 @@
                                             initials: row.initials(),
                                             tone: row.avatarTone(),
                                             name: row.displayName(),
-                                            lines: [row.email, 'Ref ' ~ row.shortRef]
+                                            lines: [row.email]
                                         } only %}
                                     </td>
-                                    <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, variant: row.status.value == 'suspended' ? 'danger' : null } only %}</td>
                                     <td>
                                         <span class="aui-tags d-flex flex-wrap gap-1">
-                                            {% for role in row.globalRoles %}
+                                            {% set visible_roles = row.globalRoles|filter(role => role != 'ROLE_USER' or row.globalRoles|length == 1) %}
+                                            {% for role in visible_roles %}
                                                 <span class="badge aui-role-badge {{ role_badges[role]|default('bg-secondary-lt') }} aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default(role) }}</span>
                                             {% endfor %}
                                         </span>
                                     </td>
-                                    <td>{{ row.emailVerified ? 'Doğrulanmış' : 'Bekliyor' }}</td>
+                                    <td title="{{ row.affiliation|default('') }}">{{ row.affiliation|default('') ?: '—' }}</td>
+                                    <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, variant: row.status.value == 'suspended' ? 'danger' : null } only %}</td>
                                     <td>
-                                        {% set created_month = row.createdAt|utc_present('n') %}
-                                        <span class="aui-date-stack">
-                                            <span>{{ row.createdAt|utc_present('j') }} {{ month_labels[created_month]|default(created_month) }} {{ row.createdAt|utc_present('Y') }}</span>
-                                            <span class="text-secondary">{{ row.createdAt|utc_present('H:i') }}</span>
-                                        </span>
+                                        {% if row.lastLoginAt %}
+                                            {% set login_month = row.lastLoginAt|utc_present('n') %}
+                                            <span class="aui-date-stack">
+                                                <span>{{ row.lastLoginAt|utc_present('j') }} {{ month_labels[login_month]|default(login_month) }} {{ row.lastLoginAt|utc_present('Y') }}</span>
+                                                <span class="text-secondary">{{ row.lastLoginAt|utc_present('H:i') }}</span>
+                                            </span>
+                                        {% else %}
+                                            —
+                                        {% endif %}
                                     </td>
                                     <td class="text-end aui-table__end">
                                         <div class="btn-list flex-nowrap justify-content-end">
-                                            <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" data-testid="user-detail-link" href="{{ path('app_admin_user_detail', { id: row.id }) }}">Detay<span class="visually-hidden"> — {{ row.displayName() }}</span></a>
+                                            <a class="btn btn-sm btn-ghost-secondary tl-user-open" data-testid="user-detail-link" href="{{ path('app_admin_user_detail', { id: row.id }) }}">Aç<span class="visually-hidden"> — {{ row.displayName() }}</span></a>
                                             <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_user_detail', { id: row.id }) }}" aria-label="Kullanıcı ayrıntısı">⋯</a>
                                         </div>
                                     </td>

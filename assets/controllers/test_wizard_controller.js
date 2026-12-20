@@ -17,6 +17,16 @@ export default class extends Controller {
         });
     }
 
+    remove(event) {
+        const row = event.currentTarget.closest('.tl-basket-row');
+        if (!row) {
+            return;
+        }
+        row.querySelectorAll('input').forEach((input) => {
+            input.disabled = true;
+        });
+    }
+
     go(event) {
         const next = Number(event.params.step || 1);
         this.show(next);

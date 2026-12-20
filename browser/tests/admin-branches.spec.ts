@@ -111,7 +111,7 @@ test('superadmin branch list, create, detail and error follow the reference', as
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto(data.paths.branch);
-    await expect(page.getByRole('heading', { level: 1, name: 'Şube detayı' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Merkez Sube' })).toBeVisible();
     await expect(page.getByText('MRK-01').first()).toBeVisible();
     await expect(page.locator('section[aria-labelledby="branch-facts"]')).toContainText('Tarayici Okulu');

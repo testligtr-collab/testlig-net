@@ -19,7 +19,7 @@
             {% endif %}
             <div class="aui-page-header__title d-flex flex-wrap align-items-center gap-2">
                 {% set title_tag = title_tag|default('h1') %}
-                <{{ title_tag }} class="page-title aui-page-title"{% if heading_testid|default('') != '' %} data-testid="{{ heading_testid }}"{% endif %}>{{ title }}</{{ title_tag }}>
+                <{{ title_tag }} class="page-title aui-page-title" title="{{ title }}"{% if heading_testid|default('') != '' %} data-testid="{{ heading_testid }}"{% endif %}>{{ title }}</{{ title_tag }}>
                 {% if status|default(null) is not null %}
                     {% include 'admin/_ui/status_chip.html.twig' with status only %}
                 {% endif %}

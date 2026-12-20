@@ -28,7 +28,7 @@
         { id: 'all', label: 'Tümü', href: path('app_admin_academic_years', filter_query|merge({ status: '' })), current: current_status == '', count: summary.total },
         { id: 'active', label: 'Aktif', href: path('app_admin_academic_years', filter_query|merge({ status: 'active' })), current: current_status == 'active', count: summary.active }
     ] %}
-    <div class="container-xl aui-page">
+    <div class="container-xl aui-page tl-people-cards">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kurumlar',
             title: 'Akademik yıllar',

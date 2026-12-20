@@ -53,6 +53,14 @@ final class AdminInstitutionApplicationController extends AdminBaseController
         return $this->renderAdmin('admin/institution_applications/list.html.twig', [
             'summary' => $this->applicationQuery->summary(),
             'result' => $list->result,
+            'selected_application' => [] !== $list->result->items ? $this->applications->find($list->result->items[0]->id) : null,
+            'selected_row' => $list->result->items[0] ?? null,
+            'posted_reason' => '',
+            'reason_invalid' => false,
+            'reason_error' => '',
+            'reject_reasons' => InstitutionApplicationRejectReason::choices(),
+            'legacy_reason_label' => InstitutionApplicationRejectReason::LEGACY_LABEL,
+            'institution_href' => null,
             'filters' => $list->filters,
         ]);
     }
@@ -93,6 +101,8 @@ final class AdminInstitutionApplicationController extends AdminBaseController
         return $this->renderAdmin('admin/institution_applications/detail.html.twig', [
             'application' => $application,
             'row' => AdminInstitutionApplicationRow::fromApplication($application),
+            'queue' => $this->applicationQuery->search(['status' => $request->query->getString('status', $application->getStatus()->value), 'page_size' => 50]),
+            'queue_summary' => $this->applicationQuery->summary(),
             'posted_reason' => $postedReason,
             'reason_invalid' => [] !== $reasonErrors,
             'reason_error' => $reasonError,

@@ -1,0 +1,97 @@
+{% set month_labels = {
+    '1': 'Oca', '2': 'Şub', '3': 'Mar', '4': 'Nis', '5': 'May', '6': 'Haz',
+    '7': 'Tem', '8': 'Ağu', '9': 'Eyl', '10': 'Eki', '11': 'Kas', '12': 'Ara'
+} %}
+{% set institution_status_labels = {
+    'pending': 'Beklemede',
+    'active': 'Aktif',
+    'suspended': 'Askıda',
+    'archived': 'Arşiv'
+} %}
+{% set submitted_month = row.submittedAt|utc_present('n') %}
+{% set decided_month = row.decidedAt ? row.decidedAt|utc_present('n') : null %}
+<section class="card tl-application-detail" aria-label="Başvuru detayı">
+    <div class="card-header d-flex flex-wrap align-items-center gap-3">
+        <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ row.avatarTone() }}" aria-hidden="true">{{ row.institutionInitial() }}</span>
+        <div class="flex-fill">
+            <h2 class="card-title mb-0" data-testid="application-institution-name" title="{{ row.proposedName }}">{{ row.proposedName }}</h2>
+            <p class="text-secondary mb-0">
+                Kurum başvurusu · {{ include('admin/institution_applications/_type.html.twig', { type: row.proposedType.value }, false)|trim }}
+                · {{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }}
+            </p>
+        </div>
+        {% include 'admin/institution_applications/_status.html.twig' with { code: row.status.value } only %}
+    </div>
+    <div class="card-body">
+        <dl class="datagrid tl-application-grid">
+            <div class="datagrid-item"><dt class="datagrid-title">Başvuran</dt><dd class="datagrid-content" title="{{ row.displayName() }}">{{ row.displayName() }}</dd></div>
+            <div class="datagrid-item"><dt class="datagrid-title">E-posta</dt><dd class="datagrid-content">{{ row.email }}{% if row.emailVerified %} <span class="text-success">✓ doğrulandı</span>{% endif %}</dd></div>
+            <div class="datagrid-item"><dt class="datagrid-title">Kurum adı</dt><dd class="datagrid-content" title="{{ row.proposedName }}">{{ row.proposedName }}</dd></div>
+            <div class="datagrid-item"><dt class="datagrid-title">Kurum türü</dt><dd class="datagrid-content">{{ include('admin/institution_applications/_type.html.twig', { type: row.proposedType.value }, false)|trim }}</dd></div>
+            <div class="datagrid-item"><dt class="datagrid-title">Hesap durumu</dt><dd class="datagrid-content">{% include 'admin/_ui/status_chip.html.twig' with { code: row.accountStatus.value, variant: row.accountStatus.value == 'suspended' ? 'danger' : null } only %}</dd></div>
+            <div class="datagrid-item"><dt class="datagrid-title">Başvuru tarihi</dt><dd class="datagrid-content">{{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }} · {{ row.submittedAt|utc_present('H:i') }}</dd></div>
+            {% if row.decidedAt %}
+                <div class="datagrid-item"><dt class="datagrid-title">Karar tarihi</dt><dd class="datagrid-content">{{ row.decidedAt|utc_present('j') }} {{ month_labels[decided_month]|default(decided_month) }} {{ row.decidedAt|utc_present('Y') }} · {{ row.decidedAt|utc_present('H:i') }}</dd></div>
+            {% endif %}
+        </dl>
+
+        {% if row.decisionReasonCode %}
+            <h3 class="tl-application-label">Karar gerekçesi</h3>
+            <p class="tl-application-note">{{ reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) }}</p>
+        {% endif %}
+
+        {% if show_policy_note is not defined or show_policy_note %}
+            <p class="text-secondary small">Başvuru onayı kurum, üyelik veya rol vermez.</p>
+        {% endif %}
+
+        {% if application.createdInstitution %}
+            <div class="tl-application-note" id="institution-app-created-heading">
+                <strong>Bu başvurudan kurum oluşturuldu.</strong> {{ application.createdInstitution.name }}
+                · {{ institution_status_labels[application.createdInstitution.status.value]|default(legacy_reason_label) }}
+                {% if institution_href %}
+                    <a class="ms-2" href="{{ institution_href }}">Kurum detayına git</a>
+                {% endif %}
+            </div>
+        {% elseif application.status.value == 'approved' %}
+            <form class="aui-stack mt-3" method="post" action="{{ path('app_admin_institution_application_create', { id: application.id }) }}" id="institution-app-create-heading">
+                <input type="hidden" name="_token" value="{{ csrf_token('institution_application_create_institution') }}">
+                <p class="text-secondary mb-1">Bu işlem onay bekleyen bir kurum oluşturur ve başvuranı kurum sahibi yapar.</p>
+                <label class="aui-choice">
+                    <input class="aui-choice__input" type="checkbox" name="confirm" value="1">
+                    <span class="aui-choice__body"><span class="aui-choice__title">Kurum oluşturmayı onaylıyorum</span></span>
+                </label>
+                <div class="aui-form-actions aui-form-actions--inline">
+                    <button class="aui-btn aui-btn--primary" type="submit">Kurum oluştur</button>
+                </div>
+            </form>
+        {% endif %}
+
+        {% if application.status.value == 'pending' %}
+            <form method="post" action="{{ path('app_admin_institution_application_approve', { id: application.id }) }}" id="institution-approve-{{ application.id }}" hidden>
+                <input type="hidden" name="_token" value="{{ csrf_token('institution_application_approve') }}">
+            </form>
+            <form class="aui-stack tl-application-decision" method="post" action="{{ path('app_admin_institution_application_reject', { id: application.id }) }}" id="institution-reject-{{ application.id }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('institution_application_reject') }}">
+                {% if reason_invalid %}
+                    <div class="aui-notice aui-notice--error" role="alert" tabindex="-1"><p class="aui-notice__body">{{ reason_error }}</p></div>
+                {% endif %}
+                <div class="aui-field{{ reason_invalid ? ' aui-field--error' : '' }}">
+                    <label class="aui-label" for="institution-application-reason">Ret nedeni</label>
+                    <select class="aui-control" id="institution-application-reason" name="reason_code" {% if reason_invalid %}aria-invalid="true"{% endif %}>
+                        <option value="" {% if posted_reason == '' %}selected{% endif %}>Ret nedeni seçin</option>
+                        {% for code, label in reject_reasons %}
+                            <option value="{{ code }}" {% if posted_reason == code %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                        {% if posted_reason != '' and posted_reason not in reject_reasons|keys %}
+                            <option value="{{ posted_reason }}" selected>{{ legacy_reason_label }}</option>
+                        {% endif %}
+                    </select>
+                </div>
+                <div class="tl-application-buttons">
+                    <button class="btn btn-success tl-application-approve" type="submit" form="institution-approve-{{ application.id }}">✓ Onayla</button>
+                    <button class="btn btn-outline-danger ms-auto" type="submit">Reddet</button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+</section>

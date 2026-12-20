@@ -1,189 +1,52 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Kurum başvurusu — Testlig{% endblock %}
+{% block title %}{{ row.proposedName }} — Başvurular — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
-        current_label: row.shortRef,
+        current_label: row.proposedName,
         trail: [{ label: 'Kurum başvuruları', href: path('app_admin_institution_applications') }]
     } only %}
 {% endblock %}
 
 {% block panel_content %}
-    {% set role_labels = {
-        'ROLE_USER': 'Kullanıcı',
-        'ROLE_STUDENT': 'Öğrenci',
-        'ROLE_PARENT': 'Veli',
-        'ROLE_TEACHER': 'Öğretmen',
-        'ROLE_EXPERT_TEACHER': 'Uzman öğretmen',
-        'ROLE_HEAD_TEACHER': 'Zümre başkanı',
-        'ROLE_INSTITUTION_MANAGER': 'Kurum yöneticisi',
-        'ROLE_MODERATOR': 'Moderatör',
-        'ROLE_ADMIN': 'Yönetici',
-        'ROLE_SUPER_ADMIN': 'Süper Yönetici'
-    } %}
-    {% set role_tones = {
-        'ROLE_STUDENT': 'student',
-        'ROLE_PARENT': 'parent',
-        'ROLE_TEACHER': 'teacher',
-        'ROLE_EXPERT_TEACHER': 'teacher',
-        'ROLE_HEAD_TEACHER': 'teacher',
-        'ROLE_INSTITUTION_MANAGER': 'institution',
-        'ROLE_MODERATOR': 'moderator',
-        'ROLE_ADMIN': 'admin',
-        'ROLE_SUPER_ADMIN': 'admin'
-    } %}
-    {% set month_labels = {
-        '1': 'Oca', '2': 'Şub', '3': 'Mar', '4': 'Nis', '5': 'May', '6': 'Haz',
-        '7': 'Tem', '8': 'Ağu', '9': 'Eyl', '10': 'Eki', '11': 'Kas', '12': 'Ara'
-    } %}
-    {% set institution_status_labels = {
-        'pending': 'Beklemede',
-        'active': 'Aktif',
-        'suspended': 'Askıda',
-        'archived': 'Arşiv'
-    } %}
-    {% set submitted_month = row.submittedAt|utc_present('n') %}
-    {% set decided_month = row.decidedAt ? row.decidedAt|utc_present('n') : null %}
+    {% set queue_status = app.request.query.get('status') ?: row.status.value %}
     <div class="container-xl aui-page" data-testid="institution-app-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kişiler',
-            title: 'Kurum başvurusu',
-            description: 'Başvuru onayı kurum, üyelik veya rol vermez.',
-            back_href: path('app_admin_institution_applications'),
+            title: 'Başvurular',
+            description: 'Öğretmen ve kurum başvuruları. Soldan seç, sağda incele, tek tıkla karar ver.',
+            back_href: path('app_admin_institution_applications', { status: queue_status }),
             back_label: 'Listeye dön',
-            actions: audit_href ? [{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }] : []
+            actions: audit_href ? [{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }, { kind: 'secondary', label: 'Öğretmen başvuruları', href: path('app_admin_teacher_applications') }] : [{ kind: 'secondary', label: 'Öğretmen başvuruları', href: path('app_admin_teacher_applications') }]
         } only %}
 
-        <section class="card aui-card aui-lead-card mb-3" aria-label="Başvuran">
-            <div class="card-body d-flex flex-wrap align-items-start gap-3">
-            <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ row.avatarTone() }}" aria-hidden="true">{{ row.initials() }}</span>
-            <div class="aui-lead-card__text">
-                <h2 class="aui-lead-card__name">{{ row.displayName() }}</h2>
-                <p class="aui-lead-card__meta text-secondary">{{ row.email }}</p>
-                <p class="aui-lead-card__meta text-secondary">Ref {{ row.shortRef }}</p>
-                <div class="aui-tags d-flex flex-wrap gap-1">
-                    {% include 'admin/institution_applications/_status.html.twig' with { code: row.status.value } only %}
-                    {% include 'admin/_ui/status_chip.html.twig' with { code: row.accountStatus.value, variant: row.accountStatus.value == 'suspended' ? 'danger' : null } only %}
-                    {% for role in row.globalRoles %}
-                        <span class="badge aui-role-badge aui-tag aui-tag--{{ role_tones[role]|default('user') }}">{{ role_labels[role]|default('Diğer / eski kayıt') }}</span>
-                    {% endfor %}
-                </div>
-            </div>
-            {% include 'admin/_ui/kv_grid.html.twig' with {
-                items: [
-                    { label: 'E-posta doğrulaması', value: row.emailVerified ? 'Doğrulanmış' : 'Doğrulanmamış' },
-                    { label: 'Başvuru tarihi', value: row.submittedAt|utc_present('j') ~ ' ' ~ month_labels[submitted_month]|default(submitted_month) ~ ' ' ~ row.submittedAt|utc_present('Y') ~ ' · ' ~ row.submittedAt|utc_present('H:i') }
-                ]
+        <div class="tl-queue-layout tl-queue-layout--detail">
+            {% include 'admin/_ui/application_queue.html.twig' with {
+                kind: 'institution',
+                items: queue.result.items,
+                summary: queue_summary,
+                status: queue_status,
+                list_route: 'app_admin_institution_applications',
+                detail_route: 'app_admin_institution_application',
+                selected_id: row.id.toRfc4122,
+                count: null,
+                count_testid: ''
             } only %}
-            </div>
-        </section>
-
-        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Başvuru kaydı', heading_id: 'institution-app-facts-heading' } %}
-            {% block content %}
-                {% set decided_text = row.decidedAt
-                    ? row.decidedAt|utc_present('j') ~ ' ' ~ month_labels[decided_month]|default(decided_month) ~ ' ' ~ row.decidedAt|utc_present('Y') ~ ' · ' ~ row.decidedAt|utc_present('H:i')
-                    : 'Kayıtlı karar tarihi yok' %}
-                {% set reason_text = row.decisionReasonCode ? reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) : 'Kayıtlı gerekçe yok' %}
-                {% include 'admin/_ui/kv_grid.html.twig' with {
-                    items: [
-                        { label: 'Kurum adı', value: row.proposedName, testid: 'application-institution-name' },
-                        { label: 'Kurum türü', value: include('admin/institution_applications/_type.html.twig', { type: row.proposedType.value }, false)|trim },
-                        { label: 'Karar tarihi', value: decided_text },
-                        { label: 'Karar gerekçesi', value: reason_text }
-                    ]
+            <div class="tl-queue-layout__detail">
+                <p class="tl-queue-back"><a href="{{ path('app_admin_institution_applications', { status: queue_status }) }}">← Listeye dön</a></p>
+                {% include 'admin/institution_applications/_detail_panel.html.twig' with {
+                    application: application,
+                    row: row,
+                    posted_reason: posted_reason,
+                    reason_invalid: reason_invalid,
+                    reason_error: reason_error,
+                    reject_reasons: reject_reasons,
+                    legacy_reason_label: legacy_reason_label,
+                    institution_href: institution_href
                 } only %}
-            {% endblock %}
-        {% endembed %}
-
-        {% if application.createdInstitution %}
-            {% embed 'admin/_ui/form_section.html.twig' with {
-                title: 'Oluşturulan kurum',
-                heading_id: 'institution-app-created-heading',
-                description: 'Bu başvurudan kurum oluşturuldu.'
-            } %}
-                {% block content %}
-                    {% include 'admin/_ui/kv_grid.html.twig' with {
-                        items: [
-                            { label: 'Kurum', value: application.createdInstitution.name },
-                            { label: 'Kurum durumu', value: institution_status_labels[application.createdInstitution.status.value]|default(legacy_reason_label) }
-                        ]
-                    } only %}
-                    {% if institution_href %}
-                        <div class="aui-form-actions aui-form-actions--inline">
-                            <a class="aui-btn aui-btn--secondary" href="{{ institution_href }}">Kurum detayına git</a>
-                        </div>
-                    {% endif %}
-                {% endblock %}
-            {% endembed %}
-        {% elseif application.status.value == 'approved' %}
-            {% embed 'admin/_ui/form_section.html.twig' with {
-                title: 'Kurum oluştur',
-                heading_id: 'institution-app-create-heading',
-                description: 'Bu işlem onay bekleyen bir kurum oluşturur ve başvuranı kurum sahibi yapar.'
-            } %}
-                {% block content %}
-                    <form class="aui-stack" method="post" action="{{ path('app_admin_institution_application_create', { id: application.id }) }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('institution_application_create_institution') }}">
-                        <label class="aui-choice">
-                            <input class="aui-choice__input" type="checkbox" name="confirm" value="1">
-                            <span class="aui-choice__body"><span class="aui-choice__title">Kurum oluşturmayı onaylıyorum</span></span>
-                        </label>
-                        <div class="aui-form-actions aui-form-actions--inline">
-                            <button class="aui-btn aui-btn--primary" type="submit">Kurum oluştur</button>
-                        </div>
-                    </form>
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
-
-        {% if application.status.value == 'pending' %}
-            <div class="aui-grid-2">
-                {% embed 'admin/_ui/form_section.html.twig' with {
-                    title: 'Başvuruyu onayla',
-                    heading_id: 'institution-app-approve-heading',
-                    description: 'Onay yalnız bu başvurunun durumunu değiştirir.'
-                } %}
-                    {% block content %}
-                        <form class="aui-stack" method="post" action="{{ path('app_admin_institution_application_approve', { id: application.id }) }}">
-                            <input type="hidden" name="_token" value="{{ csrf_token('institution_application_approve') }}">
-                            <div class="aui-form-actions aui-form-actions--inline">
-                                <button class="aui-btn aui-btn--primary" type="submit">Onayla</button>
-                            </div>
-                        </form>
-                    {% endblock %}
-                {% endembed %}
-                {% embed 'admin/_ui/form_section.html.twig' with {
-                    title: 'Başvuruyu reddet',
-                    heading_id: 'institution-app-reject-heading',
-                    description: 'Ret nedenini listeden seç.'
-                } %}
-                    {% block content %}
-                        <form class="aui-stack" method="post" action="{{ path('app_admin_institution_application_reject', { id: application.id }) }}">
-                            <input type="hidden" name="_token" value="{{ csrf_token('institution_application_reject') }}">
-                            {% if reason_invalid %}
-                                <div class="aui-notice aui-notice--error" role="alert" tabindex="-1"><p class="aui-notice__body">{{ reason_error }}</p></div>
-                            {% endif %}
-                            <div class="aui-field{{ reason_invalid ? ' aui-field--error' : '' }}">
-                                <label class="aui-label" for="institution-application-reason">Ret nedeni</label>
-                                <select class="aui-control" id="institution-application-reason" name="reason_code" {% if reason_invalid %}aria-invalid="true"{% endif %}>
-                                    <option value="" {% if posted_reason == '' %}selected{% endif %}>Ret nedeni seçin</option>
-                                    {% for code, label in reject_reasons %}
-                                        <option value="{{ code }}" {% if posted_reason == code %}selected{% endif %}>{{ label }}</option>
-                                    {% endfor %}
-                                    {% if posted_reason != '' and posted_reason not in reject_reasons|keys %}
-                                        <option value="{{ posted_reason }}" selected>{{ legacy_reason_label }}</option>
-                                    {% endif %}
-                                </select>
-                            </div>
-                            <div class="aui-form-actions aui-form-actions--inline">
-                                <button class="aui-btn aui-btn--danger" type="submit">Reddet</button>
-                            </div>
-                        </form>
-                    {% endblock %}
-                {% endembed %}
             </div>
-        {% endif %}
+        </div>
     </div>
 {% endblock %}
