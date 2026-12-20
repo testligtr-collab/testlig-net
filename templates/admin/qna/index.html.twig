@@ -21,8 +21,9 @@
     {% if can_manage_expert_assignments|default(false) %}
         {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Uzman ders atamaları', href: path('app_admin_qna_expert_assignments') }]) %}
     {% endif %}
-    <div class="aui-page aui-qna">
+    <div class="container-xl aui-page aui-qna tl-p3-cards">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Soru-Cevap',
             title: 'Soru-cevap',
             description: 'Platform sorularının durum ve konu özetini buradan izle; öğrenci kimliği, soru metni ve uzman yanıtı bu listede açılmaz.',
             actions: header_actions

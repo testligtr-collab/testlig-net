@@ -1,0 +1,103 @@
+<div class="card tl-mod-detail">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-start gap-2">
+        <div class="min-w-0">
+            <div class="text-secondary small">{{ detail.gradeValue }}. sınıf · {{ detail.canonicalSubjectName }} ({{ detail.subjectName }}) · {{ detail.unitName }} · {{ detail.scopeLabel }}</div>
+            <h2 class="card-title mb-0">{{ detail.topicName }}</h2>
+        </div>
+        <div class="aui-tags d-flex flex-wrap gap-1">
+            <span data-testid="mod-visibility-badge">
+                {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: detail.visibilityLabel, variant: detail.visibilityVariant } only %}
+            </span>
+            <span data-testid="mod-answer-status-badge">
+                {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: detail.answerStatusLabel, variant: detail.answerStatusVariant } only %}
+            </span>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if error_message is not null %}
+            {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: error_message } only %}
+        {% endif %}
+
+        <section aria-labelledby="mod-question-heading">
+            <h3 id="mod-question-heading" class="tl-application-label mt-0">Öğrenci sorusu</h3>
+            <div class="tl-mod-detail__question aui-qna-wrap" data-testid="mod-question-body">{{ detail.questionText|nl2br }}</div>
+            <p class="text-secondary small">Gönderim: {{ detail.createdAtLocal }}</p>
+        </section>
+
+        <section class="tl-mod-answer" aria-labelledby="mod-answer-heading">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <h3 id="mod-answer-heading" class="h4 mb-0">Uzman yanıtı</h3>
+                {% if detail.hasAnswer %}
+                    <span class="badge bg-green-lt">Uzman</span>
+                {% endif %}
+            </div>
+            {% if detail.hasAnswer and detail.answerText is not null %}
+                <div class="aui-qna-wrap" data-testid="mod-answer-body">{{ detail.answerText|nl2br }}</div>
+                {% if detail.answeredAtLocal %}
+                    <p class="text-secondary small mb-0 mt-2">Yanıtlandı: {{ detail.answeredAtLocal }}</p>
+                {% endif %}
+            {% else %}
+                <p class="text-secondary mb-0" role="status">Henüz uzman yanıtı kaydedilmedi.</p>
+            {% endif %}
+        </section>
+
+        <dl class="tl-mod-meta">
+            <div><dt>Görünürlük</dt><dd>{{ detail.visibilityLabel }}</dd></div>
+            <div><dt>Yanıt durumu</dt><dd>{{ detail.answerStatusLabel }}</dd></div>
+            <div><dt>Platform dersi</dt><dd>{{ detail.canonicalSubjectName }}</dd></div>
+            <div><dt>Konu bağlamı</dt><dd>{{ detail.gradeValue }}. sınıf · {{ detail.subjectName }} · {{ detail.unitName }} · {{ detail.topicName }}</dd></div>
+            {% if detail.moderatedAtLocal %}
+                <div><dt>Son moderasyon</dt><dd>{{ detail.moderatedAtLocal }}</dd></div>
+            {% endif %}
+        </dl>
+        {% if detail.moderationReason is not null %}
+            <div class="tl-application-note mb-3" data-testid="mod-last-reason">
+                <h3 class="aui-qna-mod-reason__title">Son moderasyon gerekçesi</h3>
+                <p class="mb-0">{{ detail.moderationReason }}</p>
+            </div>
+        {% endif %}
+
+        <section class="tl-mod-action" aria-labelledby="mod-action-heading">
+            <h3 id="mod-action-heading" class="h4">{{ detail.hidden ? 'Soruyu geri aç' : 'Soruyu gizle' }}</h3>
+            {% if detail.hidden %}
+                <p class="text-secondary">Soruyu geri açtığınızda önceki yanıt durumu korunur. Önceden yanıtlandıysa mevcut yanıt aynen görünür; bekliyorsa yalnızca atanmış uzmanların kuyruğuna döner.</p>
+            {% else %}
+                <p class="text-secondary">Soruyu gizlediğinizde uzman kuyruğundan kalkar; atanmış uzmanlar soruyu açamaz ve yanıt yazamaz. Soru, varsa yanıt ve ders atamaları korunur.</p>
+            {% endif %}
+
+            <form
+                method="post"
+                action="{{ detail.hidden ? path('app_admin_qna_moderation_unhide', {id: detail.id}) : path('app_admin_qna_moderation_hide', {id: detail.id}) }}"
+                class="aui-qna-moderation-form aui-stack"
+                novalidate
+            >
+                <input type="hidden" name="_token" value="{{ csrf_token(detail.hidden ? csrf_unhide_id : csrf_hide_id) }}">
+                <input type="hidden" name="expected_visibility" value="{{ detail.visibilityKey }}">
+                <input type="hidden" name="expected_version" value="{{ detail.moderationVersion }}">
+
+                <div class="aui-field">
+                    <label class="aui-label" for="qna-mod-reason">Moderasyon gerekçesi</label>
+                    <textarea
+                        class="form-control aui-control"
+                        id="qna-mod-reason"
+                        name="moderation_reason"
+                        rows="3"
+                        maxlength="{{ reason_max }}"
+                        aria-describedby="qna-mod-reason-help"
+                        {% if error_message is not null %}aria-invalid="true"{% endif %}
+                    >{{ reason_input }}</textarea>
+                    <p id="qna-mod-reason-help" class="aui-help">Zorunlu: en az {{ reason_min }}, en fazla {{ reason_max }} karakter. Yalnız yetkili yönetim bağlamında görüntülenir; öğrenci veya uzmana iletilmez.</p>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 tl-mod-action__buttons">
+                    <button type="submit" class="btn {{ detail.hidden ? 'btn-primary' : 'btn-outline-danger' }}">
+                        {{ detail.hidden ? 'Soruyu geri aç' : 'Soruyu gizle' }}
+                    </button>
+                    {% if detail.hasAnswer and not detail.hidden and is_granted('ADMIN_QNA_PUBLICATIONS_MANAGE') %}
+                        <a class="btn btn-outline-secondary" href="{{ path('app_admin_qna_publications_new', {soru: detail.id}) }}">Vitrine ekle</a>
+                    {% endif %}
+                </div>
+            </form>
+        </section>
+    </div>
+</div>

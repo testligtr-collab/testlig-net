@@ -29,8 +29,14 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-blog-form">
+    <div
+        class="container-xl aui-page aui-blog-form tl-p3-cards"
+        data-controller="content-editor-preview"
+        data-content-editor-preview-base-path-value="blog"
+        data-content-editor-preview-host-value="{{ app.request.host }}"
+    >
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Site ve yayın · Blog',
             title: page_title,
             description: is_edit
                 ? 'Yazı alanlarını güncelleyin. URL adresi (/blog/' ~ post.slug ~ ') sabit kalır.'
@@ -43,11 +49,14 @@
             {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: error_message } only %}
         {% endif %}
 
-        <div class="aui-split aui-split--form">
+        <div class="aui-split aui-split--form tl-editor-layout">
             <div class="aui-split__main">
-                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Blog içeriği', heading_id: 'blog-form-fields-heading' } %}
-                    {% block content %}
-                        <form class="aui-blog-post-form aui-stack" method="post" action="{{ form_action }}" novalidate>
+                <section class="card aui-card tl-editor-card" aria-labelledby="blog-form-fields-heading">
+                    <div class="card-header">
+                        <h2 id="blog-form-fields-heading" class="card-title">Blog içeriği</h2>
+                    </div>
+                    <div class="card-body">
+                        <form class="aui-blog-post-form tl-editor" method="post" action="{{ form_action }}" novalidate>
                             <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
                             {% if is_edit %}
                                 <input type="hidden" name="expected_version" value="{{ post.version }}">
@@ -56,21 +65,30 @@
                                 <input type="hidden" name="create_token" value="{{ create_token|default('') }}">
                             {% endif %}
 
-                            <div class="aui-field">
-                                <label class="aui-label" for="blog-title">Başlık</label>
-                                <input class="aui-control" id="blog-title" type="text" name="title" value="{{ title_value }}" required maxlength="{{ title_max }}" autocomplete="off" aria-describedby="blog-title-help">
+                            <div class="aui-field tl-editor__title">
+                                <label class="aui-label tl-editor__label" for="blog-title">Başlık</label>
+                                <input class="aui-control tl-editor__title-input" id="blog-title" type="text" name="title" value="{{ title_value }}" required maxlength="{{ title_max }}" autocomplete="off" aria-describedby="blog-title-help" placeholder="Başlık" data-content-editor-preview-target="titleInput" data-action="input->content-editor-preview#update">
                                 <p id="blog-title-help" class="aui-help">{{ title_min }}–{{ title_max }} karakter. Düz metin.</p>
                             </div>
 
-                            <div class="aui-field">
-                                <label class="aui-label" for="blog-summary">Kısa özet</label>
-                                <input class="aui-control" id="blog-summary" type="text" name="summary" value="{{ summary_value }}" required maxlength="{{ summary_max }}" autocomplete="off" aria-describedby="blog-summary-help">
+                            <div class="aui-field tl-editor__subtitle">
+                                <label class="aui-label tl-editor__label" for="blog-summary">Kısa özet</label>
+                                <input class="aui-control tl-editor__subtitle-input" id="blog-summary" type="text" name="summary" value="{{ summary_value }}" required maxlength="{{ summary_max }}" autocomplete="off" aria-describedby="blog-summary-help" placeholder="Kısa özet" data-content-editor-preview-target="summaryInput" data-action="input->content-editor-preview#update">
                                 <p id="blog-summary-help" class="aui-help">{{ summary_min }}–{{ summary_max }} karakter. Liste ve kart özetlerinde görünür.</p>
                             </div>
 
-                            <div class="aui-field">
+                            <div class="tl-editor__writing">
+                                {% include 'admin/_ui/content_editor_toolbar.html.twig' %}
+                                <div class="aui-field">
+                                    <label class="aui-label tl-editor__label" for="blog-body">Yazı metni</label>
+                                    <textarea class="aui-control tl-editor__body" id="blog-body" name="body" required maxlength="{{ body_max }}" rows="14" aria-describedby="blog-body-help" placeholder="Yazmaya devam et…" data-content-editor-preview-target="body">{{ body_value }}</textarea>
+                                    <p id="blog-body-help" class="aui-help">{{ body_min }}–{{ body_max }} karakter. Düz metin; HTML etiketleri kabul edilmez.</p>
+                                </div>
+                            </div>
+
+                            <div class="aui-field tl-editor__category">
                                 <label class="aui-label" for="blog-category">Kategori</label>
-                                <select class="aui-control" id="blog-category" name="category_id" aria-describedby="blog-category-help">
+                                <select class="form-select aui-control" id="blog-category" name="category_id" aria-describedby="blog-category-help">
                                     <option value=""{% if category_id == '' %} selected{% endif %}>Kategori yok</option>
                                     {% for category in categories %}
                                         <option value="{{ category.id.toRfc4122 }}"{% if category_id == category.id.toRfc4122 %} selected{% endif %}>{{ category.name }}</option>
@@ -79,35 +97,32 @@
                                 <p id="blog-category-help" class="aui-help">Yayımlamada blog kategorisi gerekir. Kategoriler ana Blog ekranından eklenir.</p>
                             </div>
 
-                            <div class="aui-field">
-                                <label class="aui-label" for="blog-body">Yazı metni</label>
-                                <textarea class="aui-control" id="blog-body" name="body" required maxlength="{{ body_max }}" rows="12" aria-describedby="blog-body-help">{{ body_value }}</textarea>
-                                <p id="blog-body-help" class="aui-help">{{ body_min }}–{{ body_max }} karakter. Düz metin; HTML etiketleri kabul edilmez.</p>
-                            </div>
-
                             <div class="aui-form-actions aui-form-actions--inline">
-                                <button type="submit" class="aui-btn aui-btn--primary">{{ submit_label }}</button>
-                                <a class="aui-btn aui-btn--secondary" href="{{ back_href }}">İptal</a>
+                                <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+                                <a class="btn btn-outline-secondary" href="{{ back_href }}">İptal</a>
                             </div>
                         </form>
-                    {% endblock %}
-                {% endembed %}
+                    </div>
+                </section>
             </div>
 
-            <aside class="aui-split__side">
-                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın kuralları', heading_id: 'blog-form-help-heading' } %}
-                    {% block content %}
-                        <ul class="aui-list">
-                            <li><strong>Taslak olarak başlar</strong> Kaydetme işlemi yazıyı otomatik yayımlamaz.</li>
-                            <li><strong>Çift yetkili yayın</strong> Yazıyı oluşturan veya son düzenleyen yetkili kendi yazısını yayımlayamaz.</li>
-                            <li><strong>Sabit URL</strong> Başlık güncellense bile yazının <code>/blog/...</code> adresi değişmez.</li>
-                            <li><strong>Düz metin</strong> Başlık, kısa özet ve yazı metninde HTML etiketleri kabul edilmez.</li>
-                            {% if is_edit %}
-                                <li><strong>Mevcut durum</strong> {{ post.status.labelTr }}</li>
-                            {% endif %}
-                        </ul>
-                    {% endblock %}
-                {% endembed %}
+            <aside class="aui-split__side tl-editor-side">
+                {% include 'admin/_ui/content_editor_side.html.twig' with {
+                    status_label: is_edit ? post.status.labelTr : 'Taslak',
+                    published_at: is_edit and post.publishedAt ? post.publishedAt|date('d.m.Y H:i', 'Europe/Istanbul') : '',
+                    detail_href: is_edit ? path('app_admin_blog_show', {id: post.id.toRfc4122}) : '',
+                    public_path: 'blog',
+                    slug: is_edit ? post.slug : '',
+                    title_value: title_value,
+                    summary_value: summary_value,
+                    host: app.request.host,
+                    help: [
+                        'Kaydetme işlemi yazıyı otomatik yayımlamaz.',
+                        'Yazıyı oluşturan veya son düzenleyen yetkili kendi yazısını yayımlayamaz.',
+                        'Başlık güncellense bile yazının /blog/… adresi değişmez.',
+                        'Başlık, kısa özet ve yazı metninde HTML etiketleri kabul edilmez.'
+                    ]
+                } only %}
             </aside>
         </div>
     </div>

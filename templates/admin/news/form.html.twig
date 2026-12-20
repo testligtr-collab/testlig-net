@@ -29,18 +29,27 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-news-form">
+    <div
+        class="container-xl aui-page aui-news-form tl-p3-cards"
+        data-controller="content-editor-preview"
+        data-content-editor-preview-base-path-value="haberler"
+        data-content-editor-preview-host-value="{{ app.request.host }}"
+    >
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Site ve yayın · Haberler',
             title: page_title,
             description: is_edit ? 'Taslak alanlarını güncelleyin. HTML etiketleri kabul edilmez.' : 'Kayıt taslak olarak kalır. HTML etiketleri kabul edilmez.',
             back_href: back_href,
             back_label: back_label
         } only %}
 
-        <div class="aui-split aui-split--form">
+        <div class="aui-split aui-split--form tl-editor-layout">
             <div class="aui-split__main">
-                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Haber içeriği', heading_id: 'news-form-fields-heading' } %}
-                    {% block content %}
+                <section class="card aui-card tl-editor-card" aria-labelledby="news-form-fields-heading">
+                    <div class="card-header">
+                        <h2 id="news-form-fields-heading" class="card-title">Haber içeriği</h2>
+                    </div>
+                    <div class="card-body">
                         {% include 'admin/news/_fields.html.twig' with {
                             action: form_action,
                             token_id: token_id,
@@ -52,22 +61,25 @@
                             cancel_href: back_href,
                             cancel_label: 'İptal'
                         } %}
-                    {% endblock %}
-                {% endembed %}
+                    </div>
+                </section>
             </div>
-            <aside class="aui-split__side aui-news-form-aside">
-                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Kısa yardım', heading_id: 'news-form-help-heading' } %}
-                    {% block content %}
-                        <ul class="aui-list">
-                            <li><strong>Taslak kalır</strong> Bu form yayına almaz. Yayın ve inceleme ayrı adımlardır.</li>
-                            <li><strong>Düz metin</strong> Başlık, özet ve gövde HTML etiketleri kabul etmez.</li>
-                            <li><strong>Kategori</strong> İsteğe bağlıdır. Yeni kategori bu formdan eklenmez; listeden seçilir.</li>
-                            {% if is_edit %}
-                                <li><strong>Durum</strong> {{ article.status.labelTr }}</li>
-                            {% endif %}
-                        </ul>
-                    {% endblock %}
-                {% endembed %}
+            <aside class="aui-split__side aui-news-form-aside tl-editor-side">
+                {% include 'admin/_ui/content_editor_side.html.twig' with {
+                    status_label: is_edit ? article.status.labelTr : 'Taslak',
+                    published_at: is_edit and article.publishedAt ? article.publishedAt|date('d.m.Y H:i', 'Europe/Istanbul') : '',
+                    detail_href: is_edit ? path('app_admin_news_show', {id: article.id.toRfc4122}) : '',
+                    public_path: 'haberler',
+                    slug: is_edit ? article.slug : '',
+                    title_value: title_value,
+                    summary_value: summary_value,
+                    host: app.request.host,
+                    help: [
+                        'Bu form yayına almaz. Yayın ve inceleme ayrı adımlardır.',
+                        'Başlık, özet ve gövde HTML etiketleri kabul etmez.',
+                        'Kategori isteğe bağlıdır. Yeni kategori bu formdan eklenmez; listeden seçilir.'
+                    ]
+                } only %}
             </aside>
         </div>
     </div>

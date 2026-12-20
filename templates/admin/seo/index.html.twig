@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-seo">
+    <div class="container-xl aui-page aui-seo tl-p3-cards tl-seo-layout">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Site ve yayın',
             title: 'SEO',
             description: 'Ana sayfanın arama sonucu ve sosyal paylaşım bilgilerini tek kayıt işlemiyle yönet.',
             actions: [{ kind: 'secondary', label: 'Ana sayfayı aç', href: path('app_home') }]

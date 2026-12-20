@@ -12,15 +12,14 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-qna-mod">
+    <div class="container-xl aui-page aui-qna-mod">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Soru-Cevap',
             title: 'Soru-cevap moderasyonu',
-            description: 'Platform sorularını ders ve görünürlüğe göre incele; gerekçeyle gizle veya geri aç.',
-            back_href: path('app_admin_qna'),
-            back_label: 'Soru-cevap özetine dön'
+            description: 'Platform sorularını ders ve görünürlüğe göre incele; gerekçeyle gizle veya geri aç.'
         } only %}
 
-        <div data-testid="admin-qna-moderation-metrics">
+        <div class="visually-hidden" data-testid="admin-qna-moderation-metrics">
             {% include 'admin/_ui/stat_row.html.twig' with {
                 aria_label: 'Görünürlük özeti',
                 items: [
@@ -31,115 +30,21 @@
             } only %}
         </div>
 
-        {% include 'admin/_ui/tabs.html.twig' with {
-            aria_label: 'Görünürlük hızlı filtresi',
-            items: [
-                { id: 'all', label: 'Tümü (' ~ page.totalAll ~ ')', href: path('app_admin_qna_moderation', active_subject != '' ? {ders: active_subject} : {}), current: active_visibility == '' },
-                { id: 'visible', label: 'Görünür (' ~ page.visibleCount ~ ')', href: path('app_admin_qna_moderation', active_subject != '' ? {gorunurluk: 'gorunur', ders: active_subject} : {gorunurluk: 'gorunur'}), current: active_visibility == 'gorunur' },
-                { id: 'hidden', label: 'Gizli (' ~ page.hiddenCount ~ ')', href: path('app_admin_qna_moderation', active_subject != '' ? {gorunurluk: 'gizli', ders: active_subject} : {gorunurluk: 'gizli'}), current: active_visibility == 'gizli' }
-            ]
-        } only %}
+        <div class="tl-queue-layout tl-queue-layout--list">
+            {% include 'admin/qna/_moderation_queue.html.twig' %}
 
-        {% include 'admin/_ui/filter_bar.html.twig' with {
-            action: path('app_admin_qna_moderation'),
-            aria_label: 'Moderasyon filtreleri',
-            active: has_active_filters,
-            clear_href: path('app_admin_qna_moderation'),
-            fields: [
-                {
-                    kind: 'select',
-                    id: 'qna-mod-filter-visibility',
-                    name: 'gorunurluk',
-                    label: 'Görünürlük',
-                    value: active_visibility,
-                    blank_label: 'Tümü',
-                    options: [
-                        { value: 'gorunur', label: 'Görünür' },
-                        { value: 'gizli', label: 'Gizli' }
-                    ]
-                },
-                {
-                    kind: 'select',
-                    id: 'qna-mod-filter-subject',
-                    name: 'ders',
-                    label: 'Platform dersi',
-                    value: active_subject,
-                    blank_label: 'Tüm dersler',
-                    options: page.subjectOptions|map(s => { value: s.id, label: s.label })
-                }
-            ]
-        } only %}
-
-        {% if page.rows is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Gösterilecek soru-cevap kaydı yok',
-                body: 'Seçilen ders veya görünürlük filtresiyle eşleşen platform sorusu bulunamadı.',
-                count_label: '0 kayıt'
-            } only %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Soru listesi',
-                heading_id: 'qna-mod-list-heading',
-                count_label: page.filteredTotal ~ ' kayıt',
-                table_class: ' aui-qna-mod-table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Görünürlük</th>
-                            <th scope="col">Yanıt durumu</th>
-                            <th scope="col">Ders ve konu</th>
-                            <th scope="col">Soru özeti</th>
-                            <th scope="col">Oluşturuldu</th>
-                            <th scope="col">İşlem</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in page.rows %}
-                            <tr data-qna-moderation-row data-visibility="{{ row.visibilityKey }}">
-                                <td data-label="Görünürlük" class="aui-nowrap">
-                                    {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.visibilityLabel, variant: row.visibilityVariant } only %}
-                                </td>
-                                <td data-label="Yanıt durumu" class="aui-nowrap">
-                                    {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.answerStatusLabel, variant: row.answerStatusVariant } only %}
-                                </td>
-                                <td data-label="Ders ve konu">
-                                    <strong>{{ row.subjectName }}</strong>
-                                    <span class="aui-text-muted aui-qna-mod__sub">{{ row.contextLabel }}</span>
-                                </td>
-                                <td data-label="Soru özeti">{{ row.questionExcerpt }}</td>
-                                <td data-label="Oluşturuldu" class="aui-nowrap">{{ row.createdAtLocal }}</td>
-                                <td data-label="İşlem">
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small aui-qna-mod-open" href="{{ path('app_admin_qna_moderation_show', {id: row.id}) }}">İncele</a>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% if page.lastPage > 1 %}
-                        <nav class="aui-pagination" aria-label="Moderasyon sayfaları">
-                            <p class="aui-pagination__meta">Sayfa {{ page.page }} / {{ page.lastPage }}</p>
-                            <div class="aui-pagination__links">
-                                {% if page.page > 1 %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna_moderation', {
-                                        page: page.page - 1,
-                                        gorunurluk: active_visibility != '' ? active_visibility : null,
-                                        ders: active_subject != '' ? active_subject : null
-                                    }) }}">Önceki</a>
-                                {% endif %}
-                                {% if page.page < page.lastPage %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna_moderation', {
-                                        page: page.page + 1,
-                                        gorunurluk: active_visibility != '' ? active_visibility : null,
-                                        ders: active_subject != '' ? active_subject : null
-                                    }) }}">Sonraki</a>
-                                {% endif %}
-                            </div>
-                        </nav>
-                    {% endif %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+            <div class="tl-queue-layout__detail">
+                {% if detail %}
+                    {% include 'admin/qna/_moderation_detail.html.twig' %}
+                {% else %}
+                    <div class="card"><div class="card-body">
+                        {% include 'admin/_ui/empty_state.html.twig' with {
+                            title: 'Seçili soru yok',
+                            body: 'Soldan bir soru seç.'
+                        } only %}
+                    </div></div>
+                {% endif %}
+            </div>
+        </div>
     </div>
 {% endblock %}

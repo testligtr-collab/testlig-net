@@ -15,7 +15,7 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-qna-pub-detail">
+    <div class="container-xl aui-page aui-qna-pub-detail tl-p3-cards">
         {% include 'admin/_ui/page_header.html.twig' with {
             title: detail.publicTitle,
             description: detail.source.gradeValue ~ '. sınıf · ' ~ detail.source.canonicalSubjectName ~ ' · ' ~ detail.source.unitName ~ ' · ' ~ detail.source.topicName,

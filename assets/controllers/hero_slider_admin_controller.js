@@ -21,7 +21,94 @@ export default class extends Controller {
     };
 
     connect() {
+        this.draggedRow = null;
         this.refresh();
+        this.rowTargets.forEach((row) => this.updatePreview(row));
+    }
+
+    editSlide(event) {
+        const row = event.currentTarget.closest('[data-hero-slider-admin-target="row"]');
+        const title = row?.querySelector('[data-field="title"]');
+        if (title instanceof HTMLElement) {
+            title.focus();
+        }
+    }
+
+    previewChanged(event) {
+        const row = event.currentTarget.closest('[data-hero-slider-admin-target="row"]');
+        if (row instanceof HTMLElement) {
+            this.updatePreview(row);
+        }
+        this.markDirty();
+    }
+
+    updatePreview(row) {
+        const title = row.querySelector('[data-field="title"]');
+        const titleNode = row.querySelector('[data-hero-preview="title"]');
+        if (title instanceof HTMLInputElement && titleNode instanceof HTMLElement) {
+            titleNode.textContent = title.value.trim() !== '' ? title.value : 'Yeni slayt';
+        }
+        const target = row.querySelector('[data-field="button_target"]');
+        const label = row.querySelector('[data-field="button_label"]');
+        const buttonNode = row.querySelector('[data-hero-preview="button"]');
+        const targetNode = row.querySelector('[data-hero-preview="target"]');
+        if (target instanceof HTMLSelectElement) {
+            const option = target.selectedOptions[0];
+            const hasButton = target.value !== '';
+            if (buttonNode instanceof HTMLElement) {
+                buttonNode.hidden = !hasButton;
+                const custom = label instanceof HTMLInputElement ? label.value.trim() : '';
+                buttonNode.textContent = custom !== '' ? custom : (option?.textContent?.split(' (')[0]?.trim() || 'Düğme');
+            }
+            if (targetNode instanceof HTMLElement) {
+                targetNode.textContent = hasButton ? (option?.textContent?.split(' (')[0]?.trim() || target.value) : 'Düğme yok';
+            }
+        }
+    }
+
+    dragStart(event) {
+        const row = event.currentTarget;
+        if (!(row instanceof HTMLElement)) {
+            return;
+        }
+        if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, button')) {
+            event.preventDefault();
+            return;
+        }
+        this.draggedRow = row;
+        row.classList.add('is-dragging');
+        if (event.dataTransfer) {
+            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.setData('text/plain', 'slide');
+        }
+    }
+
+    dragOver(event) {
+        const target = event.currentTarget;
+        if (!(this.draggedRow instanceof HTMLElement) || !(target instanceof HTMLElement) || target === this.draggedRow || !this.hasListTarget) {
+            return;
+        }
+        event.preventDefault();
+        const rect = target.getBoundingClientRect();
+        const after = event.clientX > rect.left + rect.width / 2 || (Math.abs(event.clientY - (rect.top + rect.height / 2)) > rect.height / 2 && event.clientY > rect.top + rect.height / 2);
+        this.listTarget.insertBefore(this.draggedRow, after ? target.nextElementSibling : target);
+    }
+
+    drop(event) {
+        if (this.draggedRow instanceof HTMLElement) {
+            event.preventDefault();
+        }
+    }
+
+    dragEnd() {
+        if (this.draggedRow instanceof HTMLElement) {
+            this.draggedRow.classList.remove('is-dragging');
+            this.refresh();
+            this.markDirty();
+            const pos = this.draggedRow.querySelector('[data-hero-slider-admin-target="position"]')?.textContent?.trim() ?? '';
+            this.announce(`Slayt ${pos}. sıraya taşındı.`);
+        }
+        this.draggedRow = null;
     }
 
     addSlide() {
@@ -140,7 +227,7 @@ export default class extends Controller {
         this.rowTargets.forEach((row, index) => {
             const posNode = row.querySelector('[data-hero-slider-admin-target="position"]');
             if (posNode instanceof HTMLElement) {
-                posNode.textContent = String(index + 1);
+                posNode.textContent = `${index + 1}. slayt`;
             }
             row.querySelectorAll('[data-field]').forEach((field) => {
                 if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
@@ -164,6 +251,7 @@ export default class extends Controller {
         if (this.hasAddButtonTarget) {
             this.addButtonTarget.disabled = this.rowTargets.length >= this.maxSlidesValue;
         }
+        this.rowTargets.forEach((row) => this.updatePreview(row));
     }
 
     announce(message) {
