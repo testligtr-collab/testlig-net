@@ -42,10 +42,10 @@
     {% set header_actions = [] %}
     {% if user_href %}{% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Kullanıcı detayı', href: user_href }]) %}{% endif %}
     {% if audit_href %}{% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }]) %}{% endif %}
-    <div class="container-xl aui-page" data-testid="teacher-dir-page">
+    <div class="container-xl aui-page tl-people-cards" data-testid="teacher-dir-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kişiler',
-            title: 'Öğretmen detayı',
+            title: teacher.displayName(),
             description: 'Öğretmenin hesabını, kayıtlı mesleki profilini ve kurum bağlantılarını görürsün.',
             back_href: path('app_admin_teachers'),
             back_label: 'Listeye dön',
@@ -58,7 +58,6 @@
             <div class="aui-lead-card__text">
                 <h2 class="aui-lead-card__name" data-testid="user-detail-name">{{ teacher.displayName() }}</h2>
                 <p class="aui-lead-card__meta text-secondary" data-testid="user-detail-email">{{ teacher.email }}</p>
-                <p class="aui-lead-card__meta text-secondary">Ref {{ teacher.shortRef }}</p>
                 <div class="aui-tags d-flex flex-wrap gap-1">
                     {% include 'admin/_ui/status_chip.html.twig' with { code: teacher.status.value, variant: teacher.status.value == 'suspended' ? 'danger' : null } only %}
                     <span class="badge bg-secondary-lt aui-tag">{{ teacher.emailVerified ? 'Doğrulandı' : 'Doğrulanmadı' }}</span>

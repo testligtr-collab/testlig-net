@@ -135,7 +135,7 @@ test('superadmin classroom list, create, detail and error follow the reference',
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto(data.paths.classroom);
-    await expect(page.getByRole('heading', { level: 1, name: 'Sınıf detayı' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Sınıf bilgileri' })).toBeVisible();
     await expect(page.locator('section[aria-labelledby="classroom-facts"]')).toContainText('Sinif A');
     await expect(page.locator('section[aria-labelledby="classroom-facts"]')).toContainText('Tarayici Okulu');

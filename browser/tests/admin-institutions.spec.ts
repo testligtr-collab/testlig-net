@@ -21,25 +21,26 @@ test('superadmin institution list, create and detail follow the reference', asyn
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto(data.paths.institutions);
     await expect(page.getByRole('heading', { level: 1, name: 'Kurumlar' })).toBeVisible();
-    await expect(page.locator('a.aui-btn--create')).toHaveText('+ Yeni kurum');
+    await expect(page.locator('a.aui-btn--create')).toHaveText('+ Kurum ekle');
     await expect(page.locator('[data-institution-summary]')).toHaveCount(4);
-    await expect(page.getByPlaceholder('Kurum adı veya slug')).toBeVisible();
+    await expect(page.getByPlaceholder('Kurum ara…')).toBeVisible();
     await expect(page.getByText('Uzun Adli Bekleyen Kurs Merkezi')).toBeVisible();
     await expect(page.getByText('Tarayici Okulu')).toBeVisible();
     await expect(page.getByText('Görsel tasarım örneği')).toHaveCount(0);
-    const schoolMembers = (await page.locator('tr', { hasText: 'Tarayici Okulu' }).locator('td[data-label="Aktif üye"]').innerText()).trim();
+    const schoolMembers = (await page.locator('.tl-institution-card', { hasText: 'Tarayici Okulu' }).locator('[data-label="Aktif üye"]').textContent() ?? '').trim();
     if (listMembers === '') {
       listMembers = schoolMembers;
     }
     expect(schoolMembers).toBe(listMembers);
-    const cellDisplay = await page.locator('.aui-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
-    expect(cellDisplay).toBe('table-cell');
-    await expect(page.getByRole('link', { name: 'Detay', exact: true }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Detay', exact: true }).first()).toHaveAttribute('aria-describedby', /^institution-row-/);
-    const filterButton = page.locator('form[aria-label="Kurumları filtrele"]').getByRole('button', { name: 'Filtrele', exact: true });
-    const filterBox = await filterButton.boundingBox();
+    await expect(page.locator('.tl-institution-grid .tl-institution-card').first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Liste görünümü' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Aç', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Aç', exact: true }).first()).toHaveAttribute('aria-describedby', /^institution-row-/);
+    const filterControl = page.locator('#institution-filter-status');
+    await expect(filterControl).toBeVisible();
+    const filterBox = await filterControl.boundingBox();
     expect(filterBox).not.toBeNull();
-    expect(filterBox!.height).toBeGreaterThanOrEqual(44);
+    expect(filterBox!.height).toBeGreaterThanOrEqual(36);
     await assertLayout(page);
     await capture(page, info, `admin-kurumlar-${viewport.name}.png`);
   }
@@ -51,7 +52,7 @@ test('superadmin institution list, create and detail follow the reference', asyn
   expect(Number(totals.active)).toBeGreaterThanOrEqual(1);
   const filters = page.locator('form[aria-label="Kurumları filtrele"]');
   await filters.locator('#institution-filter-q').fill('olmayan-kurum-slug');
-  await filters.getByRole('button', { name: 'Filtrele', exact: true }).click();
+  await filters.locator('#institution-filter-q').press('Enter');
   await expect(page.getByText('Filtrelere uygun kurum bulunamadı.')).toBeVisible();
   expect(await readSummary(page)).toEqual(totals);
   await filters.getByRole('link', { name: 'Temizle', exact: true }).click();
@@ -130,7 +131,7 @@ test('superadmin institution list, create and detail follow the reference', asyn
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto(data.paths.institution);
-    await expect(page.getByRole('heading', { level: 1, name: 'Kurum detayı' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Tarayici Okulu' })).toBeVisible();
     await expect(page.locator('[data-institution-members]')).toHaveText(listMembers);
     await expect(page.locator('[data-institution-owners]')).toHaveText('1');

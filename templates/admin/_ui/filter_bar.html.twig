@@ -3,16 +3,17 @@
   action: gönderilecek adres; fields: [{kind: search|text|date|select, id, name, label, value, placeholder?, options?: [{value, label}], blank_label?}]
   clear_href: "Temizle" bağlantısı (yalnız filtre etkinse çizilir, active=true).
 #}
-<form method="get" class="card-body border-bottom py-3 aui-filter{{ form_class|default('') != '' ? ' ' ~ form_class : '' }}" action="{{ action }}" aria-label="{{ aria_label|default('Filtrele') }}">
+{% set compact = compact|default(false) %}
+<form method="get" class="card-body border-bottom py-3 aui-filter{{ compact ? ' aui-filter--compact' : '' }}{{ form_class|default('') != '' ? ' ' ~ form_class : '' }}" action="{{ action }}" aria-label="{{ aria_label|default('Filtrele') }}"{% if compact %} data-controller="filter-submit"{% endif %}>
     {% for hidden_name, hidden_value in hidden|default({}) %}
         <input type="hidden" name="{{ hidden_name }}" value="{{ hidden_value }}">
     {% endfor %}
     <div class="d-flex flex-wrap gap-2 align-items-end">
         {% for field in fields %}
             <div class="aui-field aui-filter__field{{ field.kind in ['search', 'text'] ? ' aui-filter__field--grow' : '' }}">
-                <label class="form-label aui-label" for="{{ field.id }}">{{ field.label }}</label>
+                <label class="form-label aui-label{{ compact ? ' visually-hidden' : '' }}" for="{{ field.id }}">{{ field.label }}</label>
                 {% if field.kind == 'select' %}
-                    <select class="form-select aui-control" id="{{ field.id }}" name="{{ field.name }}">
+                    <select class="form-select aui-control" id="{{ field.id }}" name="{{ field.name }}"{% if compact %} data-action="change->filter-submit#submit"{% endif %}>
                         <option value="">{{ field.blank_label|default('Hepsi') }}</option>
                         {% for option in field.options %}
                             <option value="{{ option.value }}"{% if option.value == field.value %} selected{% endif %}>{{ option.label }}</option>
@@ -32,10 +33,14 @@
                 {% endif %}
             </div>
         {% endfor %}
-        <div class="aui-filter__actions d-flex gap-2">
-            <button type="submit" class="btn btn-ghost-secondary aui-btn aui-btn--soft">{{ submit_label|default('Filtrele') }}</button>
+        <div class="aui-filter__actions d-flex gap-2 align-items-center">
+            {% if compact %}
+                <button type="submit" hidden tabindex="-1">{{ submit_label|default('Filtrele') }}</button>
+            {% else %}
+                <button type="submit" class="btn btn-ghost-secondary aui-btn aui-btn--soft">{{ submit_label|default('Filtrele') }}</button>
+            {% endif %}
             {% if active|default(false) and clear_href|default('') != '' %}
-                <a class="btn btn-ghost-secondary aui-link-strong" href="{{ clear_href }}">{{ clear_label|default('Temizle') }}</a>
+                <a class="{% if compact %}aui-link-strong tl-filter-clear{% else %}btn btn-ghost-secondary aui-link-strong{% endif %}" href="{{ clear_href }}">{{ clear_label|default('Temizle') }}</a>
             {% endif %}
         </div>
     </div>

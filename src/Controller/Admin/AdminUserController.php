@@ -36,6 +36,7 @@ final class AdminUserController extends AdminBaseController
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly AdminUserQuery $userQuery,
+        private readonly \App\Service\Admin\AdminPeopleOverviewQuery $peopleOverview,
         private readonly UserRepository $users,
         private readonly UserGlobalRoleManager $roleManager,
         private readonly UserStatusManager $statusManager,
@@ -241,6 +242,7 @@ final class AdminUserController extends AdminBaseController
 
         $response = $this->renderAdmin('admin/users/detail.html.twig', [
             'user' => $user,
+            'profile' => $this->peopleOverview->userProfile($user->id),
             'roles_form' => $rolesForm,
             'status_form' => $statusForm,
             'audit_href' => $this->isGranted(AdminPermission::ADMIN_AUDIT_VIEW)

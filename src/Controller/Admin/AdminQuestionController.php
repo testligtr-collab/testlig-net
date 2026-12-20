@@ -288,6 +288,8 @@ final class AdminQuestionController extends AdminBaseController
         $revision = $this->currentRevision($question);
         $options = $this->options->findByRevision($revision);
 
+        $canAnswer = $this->isGranted(QuestionPermission::ANSWER_KEY_VIEW, $question);
+
         return $this->renderAdmin('admin/questions/preview.html.twig', [
             'question' => $question,
             'stem_lines' => $this->plainLines($revision->getStemContent()),
@@ -296,6 +298,7 @@ final class AdminQuestionController extends AdminBaseController
             'explanation_blocks' => QuestionContentView::blocks($revision->getExplanationContent(), true),
             'option_lines' => $this->optionLines($options),
             'option_blocks' => $this->optionBlocks($options, true),
+            'correct_position' => $canAnswer ? $this->correctPosition($revision, $options) : null,
         ]);
     }
 

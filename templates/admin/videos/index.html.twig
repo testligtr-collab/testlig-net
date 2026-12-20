@@ -16,7 +16,7 @@
             pretitle: 'Medya',
             title: 'Videolar',
             description: 'Konu anlatım videoları. Bir video içeriğe bağlıdır ve öğrenci ders sayfasında görünür.',
-            actions: [{ kind: 'secondary', label: 'Bağlantı ile ekle', href: path('app_admin_learning_contents') }]
+            actions: [{ kind: 'secondary', label: 'Bağlantı ile ekle (YouTube/Vimeo)', href: path('app_admin_learning_contents') }]
         } only %}
 
         {% if rows is empty %}
@@ -26,14 +26,6 @@
                 count_label: '0 kayıt'
             } only %}
         {% else %}
-            <div class="card tl-video-drop mb-3">
-                <div class="card-body">
-                    <strong>Videoları buraya bırak</strong>
-                    <p class="text-secondary mb-2">Bu envanter dosya kabul etmez. Video, ders içeriğine YouTube veya Vimeo bağlantısı olarak eklenir.</p>
-                    <a href="{{ path('app_admin_learning_contents') }}">Bağlantı ile ekle</a>
-                </div>
-            </div>
-
             <div class="tl-media-toolbar">
                 <span class="badge bg-secondary-lt aui-chip aui-chip--neutral aui-chip--count">{{ total }} kayıt</span>
                 <label class="visually-hidden" for="video-filter-q">Video ara</label>

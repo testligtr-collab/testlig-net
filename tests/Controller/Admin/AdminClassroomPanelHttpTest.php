@@ -154,7 +154,7 @@ final class AdminClassroomPanelHttpTest extends WebTestCase
         $client->submit($form);
         self::assertResponseRedirects();
         $client->followRedirect();
-        self::assertSelectorTextContains('h1', 'Sınıf detayı');
+        self::assertSelectorTextContains('h1', 'Http Sinif');
         self::assertSelectorTextContains('body', 'Http Sinif');
         self::assertSelectorTextContains('body', 'Öğretmen atanmamış');
         self::assertSame($before + 1, $this->classroomCount());

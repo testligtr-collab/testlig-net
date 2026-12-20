@@ -40,7 +40,7 @@ final class AdminInstitutionPanelHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $before = $this->summary($client);
         self::assertSelectorExists('[data-institution-summary="total"]');
-        self::assertStringContainsString('Kurum adı veya slug', (string) $client->getResponse()->getContent());
+        self::assertStringContainsString('Kurum ara…', (string) $client->getResponse()->getContent());
         self::assertStringNotContainsString('Görsel tasarım örneği', (string) $client->getResponse()->getContent());
         self::assertStringNotContainsString('kısa kod', (string) $client->getResponse()->getContent());
 
@@ -412,12 +412,12 @@ final class AdminInstitutionPanelHttpTest extends WebTestCase
 
     private function rowMemberCount(KernelBrowser $client, string $name): string
     {
-        $row = $client->getCrawler()->filter('tr')->reduce(
+        $row = $client->getCrawler()->filter('.tl-institution-card, tr')->reduce(
             static fn (Crawler $node): bool => str_contains($node->text(), $name),
         );
         self::assertGreaterThan(0, $row->count());
 
-        return trim($row->filter('td[data-label="Aktif üye"]')->text());
+        return trim($row->filter('[data-label="Aktif üye"]')->text());
     }
 
     /**

@@ -44,6 +44,7 @@ final class AdminClassroomController extends AdminBaseController
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly AdminClassroomQuery $classroomQuery,
+        private readonly \App\Service\Admin\AdminPeopleOverviewQuery $peopleOverview,
         private readonly ClassroomRepository $classrooms,
         private readonly AcademicYearRepository $years,
         private readonly InstitutionRepository $institutions,
@@ -391,6 +392,7 @@ final class AdminClassroomController extends AdminBaseController
     ): Response {
         return $this->renderAdmin('admin/classrooms/detail.html.twig', [
             'classroom' => $classroom,
+            'overview' => $this->peopleOverview->classroomOverview(Uuid::fromString($classroom->id)),
             'revise_form' => $reviseForm,
             'archive_form' => $archiveForm,
         ], new Response(status: $status));

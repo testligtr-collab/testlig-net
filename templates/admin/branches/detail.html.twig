@@ -5,7 +5,7 @@
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
-        current_label: 'Ref ' ~ branch.shortRef,
+        current_label: branch.name,
         trail: [{ label: 'Şube ve kampüsler', href: path('app_admin_branches') }]
     } only %}
 {% endblock %}
@@ -13,10 +13,10 @@
 {% block panel_content %}
     {% set kind_labels = { 'branch': 'Şube', 'campus': 'Kampüs' } %}
     {% set status_labels = { 'pending': 'Beklemede', 'active': 'Aktif', 'suspended': 'Askıda', 'archived': 'Arşiv' } %}
-    <div class="container-xl aui-page" data-testid="branch-detail-page">
+    <div class="container-xl aui-page tl-people-cards" data-testid="branch-detail-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kurumlar',
-            title: 'Şube detayı',
+            title: branch.name,
             description: 'Kayıt bilgilerini, bağlı kurumu ve durumu yönet.',
             back_href: path('app_admin_branches'),
             back_label: 'Listeye dön'

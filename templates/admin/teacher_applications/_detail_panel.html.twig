@@ -1,0 +1,96 @@
+{% set month_labels = {
+    '1': 'Oca', '2': 'Şub', '3': 'Mar', '4': 'Nis', '5': 'May', '6': 'Haz',
+    '7': 'Tem', '8': 'Ağu', '9': 'Eyl', '10': 'Eki', '11': 'Kas', '12': 'Ara'
+} %}
+{% set submitted_month = row.submittedAt|utc_present('n') %}
+{% set decided_month = row.decidedAt ? row.decidedAt|utc_present('n') : null %}
+<section class="card tl-application-detail" aria-label="Başvuru detayı">
+    <div class="card-header d-flex flex-wrap align-items-center gap-3">
+        <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ row.avatarTone() }}" aria-hidden="true">{{ row.initials() }}</span>
+        <div class="flex-fill">
+            <h2 class="card-title mb-0" data-testid="application-name">{{ row.displayName() }}</h2>
+            <p class="text-secondary mb-0">
+                Öğretmen başvurusu
+                {% if teacher_profile|default(null) %} · {{ teacher_profile.subject.name }}{% endif %}
+                · {{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }}
+            </p>
+        </div>
+        {% include 'admin/teacher_applications/_status.html.twig' with { code: row.status.value } only %}
+    </div>
+    <div class="card-body">
+        <dl class="datagrid tl-application-grid">
+            <div class="datagrid-item"><dt class="datagrid-title">E-posta</dt><dd class="datagrid-content">{{ row.email }}{% if row.emailVerified %} <span class="text-success">✓ doğrulandı</span>{% endif %}</dd></div>
+            <div class="datagrid-item"><dt class="datagrid-title">Hesap durumu</dt><dd class="datagrid-content">{% include 'admin/_ui/status_chip.html.twig' with { code: row.accountStatus.value, variant: row.accountStatus.value == 'suspended' ? 'danger' : null } only %}</dd></div>
+            {% if teacher_profile|default(null) %}
+                <div class="datagrid-item"><dt class="datagrid-title">Branş</dt><dd class="datagrid-content">{{ teacher_profile.subject.name }}</dd></div>
+                {% if teacher_profile.schoolLocation %}
+                    <div class="datagrid-item">
+                        <dt class="datagrid-title">Okul</dt>
+                        <dd class="datagrid-content">{{ teacher_profile.schoolLocation.name }}{% if teacher_profile.schoolLocation.parent %}, {{ teacher_profile.schoolLocation.parent.name }}{% endif %}</dd>
+                    </div>
+                {% endif %}
+                {% if teacher_profile.gradeLevels is not empty %}
+                    <div class="datagrid-item"><dt class="datagrid-title">Sınıflar</dt><dd class="datagrid-content">{{ teacher_profile.gradeLevels|join(', ') }}</dd></div>
+                {% endif %}
+            {% endif %}
+            <div class="datagrid-item"><dt class="datagrid-title">Başvuru tarihi</dt><dd class="datagrid-content">{{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }} · {{ row.submittedAt|utc_present('H:i') }}</dd></div>
+            {% if row.decidedAt %}
+                <div class="datagrid-item"><dt class="datagrid-title">Karar tarihi</dt><dd class="datagrid-content">{{ row.decidedAt|utc_present('j') }} {{ month_labels[decided_month]|default(decided_month) }} {{ row.decidedAt|utc_present('Y') }} · {{ row.decidedAt|utc_present('H:i') }}</dd></div>
+            {% endif %}
+        </dl>
+
+        {% if row.decisionReasonCode %}
+            <h3 class="tl-application-label">Karar notu</h3>
+            <p class="tl-application-note">{{ reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) }}</p>
+        {% endif %}
+
+        <p class="text-secondary small">Başvuru onayı öğretmen rolü vermez.</p>
+
+        {% if application.status.value == 'pending' %}
+            <form method="post" action="{{ path('app_admin_teacher_application_approve', { id: application.id }) }}" id="teacher-approve-{{ application.id }}" hidden>
+                <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_approve') }}">
+            </form>
+            <form class="aui-stack tl-application-decision" method="post" action="{{ path('app_admin_teacher_application_reject', { id: application.id }) }}" id="teacher-reject-{{ application.id }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_reject') }}">
+                {% if reason_invalid %}
+                    <div class="aui-notice aui-notice--error" role="alert" tabindex="-1"><p class="aui-notice__body">{{ reason_error }}</p></div>
+                {% endif %}
+                <div class="aui-field{{ reason_invalid ? ' aui-field--error' : '' }}">
+                    <label class="aui-label" for="teacher-application-reason">Ret nedeni</label>
+                    <select class="aui-control" id="teacher-application-reason" name="reason_code" {% if reason_invalid %}aria-invalid="true"{% endif %}>
+                        <option value="" {% if posted_reason == '' %}selected{% endif %}>Ret nedeni seçin</option>
+                        {% for code, label in reject_reasons %}
+                            <option value="{{ code }}" {% if posted_reason == code %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                        {% if posted_reason != '' and posted_reason not in reject_reasons|keys %}
+                            <option value="{{ posted_reason }}" selected>{{ legacy_reason_label }}</option>
+                        {% endif %}
+                    </select>
+                </div>
+                <div class="tl-application-buttons">
+                    <button class="btn btn-success tl-application-approve" type="submit" form="teacher-approve-{{ application.id }}">✓ Onayla</button>
+                    <button class="btn btn-outline-danger ms-auto" type="submit">Reddet</button>
+                </div>
+            </form>
+        {% endif %}
+
+        {% if application.status.value == 'approved' %}
+            <div class="mt-3" id="teacher-app-grant-heading">
+                <h3 class="tl-application-label">Öğretmen rolü</h3>
+                {% if row.holdsTeacherRole() %}
+                    {% include 'admin/_ui/notice.html.twig' with { tone: 'success', body: 'Bu hesapta öğretmen rolü zaten var.', role: 'status' } only %}
+                {% endif %}
+                <form class="aui-stack" method="post" action="{{ path('app_admin_teacher_application_grant_role', { id: application.id }) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_grant_role') }}">
+                    <label class="aui-choice">
+                        <input class="aui-choice__input" type="checkbox" name="confirm" value="1">
+                        <span class="aui-choice__body"><span class="aui-choice__title">Öğretmen rolünü vermeyi onaylıyorum</span></span>
+                    </label>
+                    <div class="aui-form-actions aui-form-actions--inline">
+                        <button class="aui-btn aui-btn--primary" type="submit">Öğretmen rolü ver</button>
+                    </div>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+</section>

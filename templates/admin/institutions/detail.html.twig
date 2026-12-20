@@ -5,7 +5,7 @@
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
-        current_label: institution.shortRef,
+        current_label: institution.name,
         trail: [{ label: 'Kurumlar', href: path('app_admin_institutions') }]
     } only %}
 {% endblock %}
@@ -30,11 +30,11 @@
     {% if audit_href %}
         {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }]) %}
     {% endif %}
-    <div class="container-xl aui-page" data-testid="institution-detail-page">
+    <div class="container-xl aui-page tl-people-cards" data-testid="institution-detail-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kurumlar',
-            title: 'Kurum detayı',
-            description: 'Kurum bilgilerini ve mevcut durumunu incele.',
+            title: institution.name,
+            description: type_labels[institution.type.value]|default(institution.type.value) ~ ' · ' ~ institution.activeMemberCount ~ ' aktif üye',
             back_href: path('app_admin_institutions'),
             back_label: 'Listeye dön',
             actions: header_actions
@@ -45,7 +45,6 @@
             <span class="avatar avatar-lg bg-blue-lt aui-avatar aui-avatar--lg aui-avatar--blue" aria-hidden="true">{{ institution.name|slice(0, 2)|upper }}</span>
             <div class="aui-lead-card__text">
                 <h2 class="aui-lead-card__name" data-testid="institution-detail-name">{{ institution.name }}</h2>
-                <p class="aui-lead-card__meta text-secondary">Ref {{ institution.shortRef }} · {{ institution.slug }}</p>
                 <div class="aui-tags d-flex flex-wrap gap-1">
                     <span class="badge bg-azure-lt aui-tag aui-tag--student">{{ type_labels[institution.type.value]|default(institution.type.value) }}</span>
                     {% include 'admin/institutions/_status.html.twig' with { code: institution.status.value } only %}
@@ -73,8 +72,6 @@
                             items: [
                                 { label: 'Kurum adı', value: institution.name },
                                 { label: 'Tür', value: type_labels[institution.type.value]|default(institution.type.value) },
-                                { label: 'Kısa adres', value: institution.slug },
-                                { label: 'Kısa referans', value: institution.shortRef },
                                 { label: 'Oluşturulma', value: include('admin/institutions/_date.html.twig', { at: institution.createdAt }, false) },
                                 { label: 'Son güncelleme', value: include('admin/institutions/_date.html.twig', { at: institution.updatedAt }, false) }
                             ]

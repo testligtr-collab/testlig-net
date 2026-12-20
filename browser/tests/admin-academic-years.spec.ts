@@ -112,7 +112,7 @@ test('superadmin academic year list, create, detail and error follow the referen
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto(data.paths.academicYear);
-    await expect(page.getByRole('heading', { level: 1, name: 'Akademik yıl detayı' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('heading', { name: '2027-2028' })).toBeVisible();
     await expect(page.locator('section[aria-labelledby="year-facts"]')).toContainText('Tarayici Okulu');
     await expect(page.locator('[data-year-active]')).toContainText('2026-2027');

@@ -63,17 +63,17 @@ test('admin UI kit: Kurumlar, Şubeler, Akademik yıllar ve Sınıflar sayfalar�
   const screens = [
     { key: 'kurumlar', url: paths.institutions, heading: 'Kurumlar' },
     { key: 'kurum-yeni', url: paths.institutionNew, heading: 'Yeni kurum' },
-    { key: 'kurum-detay', url: paths.institution, heading: 'Kurum detayı' },
+    { key: 'kurum-detay', url: paths.institution, heading: /.+/ },
     { key: 'kurum-uyeler', url: `${paths.institution}/uyeler`, heading: 'Üyeler' },
     { key: 'subeler', url: paths.branches, heading: 'Şube ve kampüsler' },
     { key: 'sube-yeni', url: paths.branchNew, heading: 'Yeni şube / kampüs' },
-    { key: 'sube-detay', url: paths.branch, heading: 'Şube detayı' },
+    { key: 'sube-detay', url: paths.branch, heading: /.+/ },
     { key: 'akademik-yillar', url: paths.academicYears, heading: 'Akademik yıllar' },
     { key: 'akademik-yil-yeni', url: paths.academicYearNew, heading: 'Yeni akademik yıl' },
-    { key: 'akademik-yil-detay', url: paths.academicYear, heading: 'Akademik yıl detayı' },
+    { key: 'akademik-yil-detay', url: paths.academicYear, heading: /.+/ },
     { key: 'siniflar', url: paths.classrooms, heading: 'Sınıflar' },
     { key: 'sinif-yeni', url: paths.classroomNew, heading: 'Yeni sınıf' },
-    { key: 'sinif-detay', url: paths.classroom, heading: 'Sınıf detayı' },
+    { key: 'sinif-detay', url: paths.classroom, heading: /.+/ },
   ] as const;
 
   for (const viewport of VIEWPORTS) {

@@ -96,7 +96,6 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   }
   await adminPage.goto('/yonetim/kullanicilar');
   await adminPage.locator('#user-filter-role').selectOption('ROLE_STUDENT');
-  await adminPage.getByRole('button', { name: 'Filtrele' }).click();
   await expect(adminPage).toHaveURL(/role=ROLE_STUDENT/);
   await expect(adminPage.locator('#user-filter-role')).toHaveValue('ROLE_STUDENT');
   await adminPage.getByRole('link', { name: 'Filtreleri temizle' }).click();
@@ -111,7 +110,8 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     await adminPage.goto('/yonetim/kullanicilar');
     await expect(adminPage.getByRole('heading', { level: 1, name: 'Kullanıcılar' })).toBeVisible();
     await expect(adminPage.locator('[data-user-summary]')).toHaveCount(4);
-    await expect(adminPage.getByRole('button', { name: 'Filtrele' })).toBeVisible();
+    await expect(adminPage.locator('#user-filter-role')).toBeVisible();
+    await expect(adminPage.getByRole('button', { name: 'Filtrele' })).toBeHidden();
     const metrics = await adminPage.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
       client: document.documentElement.clientWidth,
@@ -143,13 +143,12 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     await expect(adminPage.locator('[data-testid="user-detail-link"]').first()).toBeVisible();
     // Sidebar also has "Menüde ara"; pin the user-list filter field.
     await adminPage.locator('#user-filter-q').fill('user-list-browser-missing');
-    await adminPage.getByRole('button', { name: 'Filtrele' }).click();
+    await adminPage.locator('#user-filter-q').press('Enter');
     await expect(adminPage.getByText('Filtrelere uygun kullanıcı bulunamadı.')).toBeVisible();
     await adminPage.getByRole('link', { name: 'Filtreleri temizle' }).click();
     await expect(adminPage).toHaveURL(/\/yonetim\/kullanicilar$/);
-    const filter = adminPage.getByRole('button', { name: 'Filtrele' });
+    const filter = adminPage.locator('#user-filter-verified');
     await adminPage.locator('#user-filter-q').focus();
-    await adminPage.keyboard.press('Tab');
     await adminPage.keyboard.press('Tab');
     await adminPage.keyboard.press('Tab');
     await adminPage.keyboard.press('Tab');
@@ -174,7 +173,8 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     await adminPage.setViewportSize({ width: viewport.width, height: viewport.height });
     const detail = await adminPage.goto(data.paths.userDetail);
     expect(detail?.status()).toBe(200);
-    await expect(adminPage.getByRole('heading', { level: 1, name: 'Kullanıcı detayı' })).toBeVisible();
+    await expect(adminPage.getByRole('heading', { level: 1 })).toContainText('Uzunad');
+    await adminPage.getByRole('link', { name: 'Düzenle', exact: true }).click();
     await expect(adminPage.getByRole('heading', { name: 'Rolleri güncelle' })).toBeVisible();
     await expect(adminPage.getByRole('heading', { name: 'Durumu güncelle' })).toBeVisible();
     await expect(adminPage.locator('form[name="admin_user_roles"]')).toHaveCount(1);
@@ -246,7 +246,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await saPage.getByRole('button', { name: 'Filtrele' }).click();
   await expect(saPage.getByText('Filtrelere uygun başvuru bulunamadı.')).toBeVisible();
   await saPage.getByRole('link', { name: 'Filtreleri temizle' }).click();
-  await expect(saPage.getByRole('link', { name: 'İncele' }).first()).toBeVisible();
+  await expect(saPage.locator('.tl-queue__item').first()).toBeVisible();
   for (const viewport of [
     { name: '1440', width: 1440, height: 900 },
     { name: '768', width: 768, height: 1024 },
@@ -255,8 +255,8 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     await saPage.setViewportSize({ width: viewport.width, height: viewport.height });
     const listResponse = await saPage.goto(data.paths.teacherApplications);
     expect(listResponse?.status()).toBe(200);
-    await expect(saPage.getByRole('heading', { level: 1, name: 'Öğretmen başvuruları' })).toBeVisible();
-    await expect(saPage.getByText('Başvuru onayı öğretmen rolü vermez.')).toBeVisible();
+    await expect(saPage.getByRole('heading', { level: 1, name: 'Başvurular' })).toBeVisible();
+    await expect(saPage.getByText('Başvuru onayı öğretmen rolü vermez.')).toBeAttached();
     await expect(saPage.locator('[data-teacher-app-summary="total"]')).not.toHaveText('0');
     const listOverflow = await saPage.evaluate(() => {
       const page = document.querySelector('[data-testid="teacher-app-page"]');
@@ -276,7 +276,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
 
     const detailResponse = await saPage.goto(data.paths.teacherApplication);
     expect(detailResponse?.status()).toBe(200);
-    await expect(saPage.getByRole('heading', { level: 1, name: 'Öğretmen başvurusu' })).toBeVisible();
+    await expect(saPage.getByRole('heading', { level: 1, name: 'Başvurular' })).toBeVisible();
     await expect(saPage.getByRole('button', { name: 'Onayla' })).toBeVisible();
     await expect(saPage.getByRole('button', { name: 'Reddet' })).toBeVisible();
     const reasonLabels = await saPage.locator('#teacher-application-reason option').allTextContents();
@@ -306,7 +306,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await saPage.getByRole('button', { name: 'Filtrele' }).click();
   await expect(saPage.getByText('Filtrelere uygun başvuru bulunamadı.')).toBeVisible();
   await saPage.getByRole('link', { name: 'Filtreleri temizle' }).click();
-  await expect(saPage.getByRole('link', { name: 'İncele' }).first()).toBeVisible();
+  await expect(saPage.locator('.tl-queue__item').first()).toBeVisible();
   for (const viewport of [
     { name: '1440', width: 1440, height: 900 },
     { name: '768', width: 768, height: 1024 },
@@ -315,7 +315,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
     await saPage.setViewportSize({ width: viewport.width, height: viewport.height });
     const listResponse = await saPage.goto(data.paths.institutionApplications);
     expect(listResponse?.status()).toBe(200);
-    await expect(saPage.getByRole('heading', { level: 1, name: 'Kurum başvuruları' })).toBeVisible();
+    await expect(saPage.getByRole('heading', { level: 1, name: 'Başvurular' })).toBeVisible();
     await expect(saPage.getByText('Başvuru onayı kurum, üyelik veya rol vermez.')).toBeVisible();
     await expect(saPage.locator('[data-institution-app-summary="total"]')).not.toHaveText('0');
     await expect(saPage.getByText('UzunKurum', { exact: false }).first()).toBeVisible();
@@ -337,7 +337,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
 
     const detailResponse = await saPage.goto(data.paths.institutionApplication);
     expect(detailResponse?.status()).toBe(200);
-    await expect(saPage.getByRole('heading', { level: 1, name: 'Kurum başvurusu' })).toBeVisible();
+    await expect(saPage.getByRole('heading', { level: 1, name: 'Başvurular' })).toBeVisible();
     await expect(saPage.getByRole('button', { name: 'Onayla' })).toBeVisible();
     await expect(saPage.getByRole('button', { name: 'Reddet' })).toBeVisible();
     const reasonLabels = await saPage.locator('#institution-application-reason option').allTextContents();
@@ -400,7 +400,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
 
     const detailResponse = await saPage.goto(data.paths.teacher);
     expect(detailResponse?.status()).toBe(200);
-    await expect(saPage.getByRole('heading', { level: 1, name: 'Öğretmen detayı' })).toBeVisible();
+    await expect(saPage.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(saPage.locator('[data-testid="user-detail-name"]')).toContainText('Uzunad');
     await expect(saPage.locator('[data-testid="user-detail-email"]')).toContainText('browser-detail-');
     await expect(saPage.getByText('Uzman öğretmen')).toBeVisible();

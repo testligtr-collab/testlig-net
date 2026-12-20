@@ -1,0 +1,44 @@
+{% set queue_status = status|default('pending') %}
+{% set queue_labels = { pending: 'Bekleyen', approved: 'Onaylanan', rejected: 'Reddedilen' } %}
+{% set month_labels = {
+    '1': 'Oca', '2': 'Şub', '3': 'Mar', '4': 'Nis', '5': 'May', '6': 'Haz',
+    '7': 'Tem', '8': 'Ağu', '9': 'Eyl', '10': 'Eki', '11': 'Kas', '12': 'Ara'
+} %}
+<aside class="card tl-queue" aria-label="Başvuru kuyruğu">
+    <div class="card-header tl-queue__tabs" role="tablist">
+        {% for code, label in queue_labels %}
+            <a class="tl-queue__tab{{ queue_status == code ? ' is-active' : '' }}" href="{{ path(list_route, { status: code }) }}"{% if queue_status == code %} aria-current="page"{% endif %}>
+                {{ label }}
+                <span class="badge {{ queue_status == code ? 'bg-orange' : 'bg-secondary-lt' }}">{{ attribute(summary, code) }}</span>
+            </a>
+        {% endfor %}
+    </div>
+    {% if items is empty %}
+        <div class="card-body"><p class="text-secondary mb-0">Bu durumda başvuru yok.</p></div>
+    {% else %}
+        <ul class="list-unstyled mb-0 tl-queue__list">
+            {% for item in items %}
+                {% set submitted_month = item.submittedAt|utc_present('n') %}
+                <li>
+                    <a class="tl-queue__item{{ selected_id is not null and selected_id == item.id.toRfc4122 ? ' is-selected' : '' }}" href="{{ path(detail_route, { id: item.id, status: queue_status }) }}"{% if selected_id is not null and selected_id == item.id.toRfc4122 %} aria-current="true"{% endif %}>
+                        <span class="avatar avatar-sm aui-avatar aui-avatar--{{ item.avatarTone() }}" aria-hidden="true">{{ kind == 'institution' ? item.institutionInitial() : item.initials() }}</span>
+                        <span class="tl-queue__text">
+                            <strong>{{ kind == 'institution' ? item.proposedName : item.displayName() }}</strong>
+                            <small class="text-secondary">
+                                {% if kind == 'institution' %}
+                                    Kurum · {{ item.displayName() }}
+                                {% else %}
+                                    Öğretmen · {{ item.email }}
+                                {% endif %}
+                            </small>
+                        </span>
+                        <small class="text-secondary tl-queue__date">{{ item.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }}</small>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {% if count is not null %}
+        <div class="card-footer"><span class="badge bg-secondary-lt" data-testid="{{ count_testid }}">{{ count }} başvuru</span></div>
+    {% endif %}
+</aside>

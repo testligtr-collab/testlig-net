@@ -14,6 +14,11 @@ final class AdminUserListSummary
         public readonly int $active,
         public readonly int $pendingVerification,
         public readonly int $suspended,
+        public readonly int $students = 0,
+        public readonly int $parents = 0,
+        public readonly int $teachers = 0,
+        public readonly int $newThisWeek = 0,
+        public readonly int $archived = 0,
     ) {
     }
 }

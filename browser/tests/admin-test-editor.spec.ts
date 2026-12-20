@@ -28,10 +28,10 @@ test('admin test create and edit screens stay in the list layout', async ({ page
     await expect(page.getByRole('heading', { level: 2, name: 'Sınıflandırma' })).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Test bilgileri' })).toBeVisible();
     await page.getByRole('button', { name: 'Soruları seç' }).click();
-    await expect(page.getByLabel('Kazanım kodu')).toBeVisible();
+    await expect(page.getByLabel('Soru ara')).toBeVisible();
     await expect(page.getByLabel('Zorluk')).toBeVisible();
-    await expect(page.getByLabel('Soru kodu')).toBeVisible();
-    await expect(page.getByLabel('Metin')).toBeVisible();
+    await expect(page.getByLabel('Kazanım kodu')).toHaveCount(0);
+    await expect(page.getByLabel('Soru kodu')).toHaveCount(0);
     await page.getByRole('button', { name: 'Bilgiler' }).click();
     await expect(page.getByRole('button', { name: 'Taslak kaydet' })).toBeVisible();
     await expect(page.locator('#test-grade')).toHaveValue('1');
@@ -63,6 +63,7 @@ test('admin test create and edit screens stay in the list layout', async ({ page
     await expect(page.getByText('Uzun test sorusu').first()).toBeVisible();
     await expect(page.getByText('1 soru seçili')).toBeVisible();
     await expect(page.getByText('formu gönderir')).toBeVisible();
+    await page.locator('.tl-basket-row__edit > summary').first().click();
     await expect(page.getByRole('button', { name: 'Yukarı' })).toBeVisible();
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
     if (viewport.width >= 1024) {

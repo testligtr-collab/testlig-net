@@ -18,7 +18,7 @@
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Eğitim içeriği',
             title: 'Önizleme',
-            description: 'Bu görünüm cevap anahtarını göstermez.',
+            description: 'Sorunun öğrenciye görünen hâli.',
             back_href: path('app_admin_question_show', {id: question.id.toRfc4122}),
             back_label: 'Soruya dön'
         } only %}
@@ -37,7 +37,7 @@
                 {% endif %}
                 <ol class="aui-qchoices">
                     {% for line in option_lines %}
-                        <li>
+                        <li{% if correct_position|default(null) == loop.index %} class="is-correct tl-preview-correct"{% endif %}>
                             <span class="aui-qletter" aria-hidden="true">{{ 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[loop.index0:1] }}</span>
                             <span class="aui-qchoices__text">
                                 {% if option_blocks[loop.index0]|default([]) is not empty %}

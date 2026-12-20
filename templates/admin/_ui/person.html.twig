@@ -13,12 +13,12 @@
     <span class="avatar avatar-sm {{ avatar_tone[tone|default('blue')]|default('bg-blue-lt') }} aui-avatar aui-avatar--{{ tone|default('blue') }}" aria-hidden="true">{{ initials }}</span>
     <span class="aui-person__text">
         {% if href|default('') != '' %}
-            <a class="aui-table__title aui-person__name" href="{{ href }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>{{ name }}</a>
+            <a class="aui-table__title aui-person__name" href="{{ href }}" title="{{ name }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>{{ name }}</a>
         {% else %}
-            <span class="aui-person__name"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>{{ name }}</span>
+            <span class="aui-person__name" title="{{ name }}"{% if testid|default('') != '' %} data-testid="{{ testid }}"{% endif %}>{{ name }}</span>
         {% endif %}
         {% for line in lines|default([]) %}
-            <span class="aui-person__sub d-block text-secondary">{{ line }}</span>
+            <span class="aui-person__sub d-block text-secondary" title="{{ line }}">{{ line }}</span>
         {% endfor %}
     </span>
 </span>

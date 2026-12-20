@@ -51,6 +51,7 @@ final class AdminInstitutionController extends AdminBaseController
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly AdminInstitutionQuery $institutionQuery,
+        private readonly \App\Service\Admin\AdminPeopleOverviewQuery $peopleOverview,
         private readonly AdminMembershipQuery $membershipQuery,
         private readonly InstitutionRepository $institutions,
         private readonly InstitutionMembershipRepository $memberships,
@@ -93,6 +94,7 @@ final class AdminInstitutionController extends AdminBaseController
 
         return $this->renderAdmin('admin/institutions/list.html.twig', [
             'result' => $result,
+            'institution_counts' => $this->peopleOverview->institutionCounts(array_map(static fn ($item) => $item->id, $result->items)),
             'summary' => $this->institutionQuery->summarize($this->requireActorId()),
             'filters' => $filters,
             'can_create' => $this->isGranted(AdminPermission::ADMIN_INSTITUTIONS_CREATE),

@@ -5,7 +5,7 @@
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
-        current_label: 'Ref ' ~ year.shortRef,
+        current_label: year.name,
         trail: [{ label: 'Akademik yıllar', href: path('app_admin_academic_years') }]
     } only %}
 {% endblock %}
@@ -13,10 +13,10 @@
 {% block panel_content %}
     {% set status_labels = { 'planned': 'Planlandı', 'active': 'Aktif', 'closed': 'Kapandı' } %}
     {% set institution_labels = { 'pending': 'Beklemede', 'active': 'Aktif', 'suspended': 'Askıda', 'archived': 'Arşiv' } %}
-    <div class="container-xl aui-page" data-testid="academic-year-detail-page">
+    <div class="container-xl aui-page tl-people-cards" data-testid="academic-year-detail-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kurumlar',
-            title: 'Akademik yıl detayı',
+            title: year.name,
             description: 'Kurum bağlantısını, tarih aralığını ve aktiflik durumunu gör.',
             back_href: path('app_admin_academic_years'),
             back_label: 'Listeye dön'

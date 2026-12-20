@@ -66,7 +66,7 @@ final class AdminTeacherApplicationPresentationTest extends WebTestCase
         self::assertSame((string) $this->countStatus(OnboardingApplicationStatus::Pending), trim($crawler->filter('[data-teacher-app-summary="pending"]')->text()));
         self::assertStringContainsString('Başvuru onayı öğretmen rolü vermez.', (string) $client->getResponse()->getContent());
         self::assertStringContainsString('TapvAda', (string) $client->getResponse()->getContent());
-        self::assertStringContainsString('İncele', (string) $client->getResponse()->getContent());
+        self::assertStringContainsString('tl-queue__item', (string) $client->getResponse()->getContent());
 
         $client->request('GET', '/yonetim/ogretmen-basvurulari?q=tapv-missing-zzzz');
         self::assertResponseIsSuccessful();
@@ -91,7 +91,7 @@ final class AdminTeacherApplicationPresentationTest extends WebTestCase
         self::assertStringContainsString('TapvBora', $html);
         self::assertStringNotContainsString('TapvAda', $html);
         self::assertStringContainsString('Reddedildi', $html);
-        self::assertCount(1, $client->getCrawler()->filter('table.aui-table tbody tr'));
+        self::assertCount(1, $client->getCrawler()->filter('.tl-queue__item'));
 
         $client->request('GET', '/yonetim/ogretmen-basvurulari/'.$this->pendingB);
         self::assertResponseIsSuccessful();
@@ -111,7 +111,7 @@ final class AdminTeacherApplicationPresentationTest extends WebTestCase
         $this->login($client, 'tapv-sa@example.com');
         $client->request('GET', '/yonetim/ogretmen-basvurulari?q=Tapvsoyad&page_size=1');
         self::assertResponseIsSuccessful();
-        self::assertCount(1, $client->getCrawler()->filter('table.aui-table tbody tr'));
+        self::assertCount(1, $client->getCrawler()->filter('.tl-queue__item'));
         self::assertStringContainsString('Sonraki', (string) $client->getResponse()->getContent());
         self::assertSame('2 başvuru', trim($client->getCrawler()->filter('[data-testid="teacher-app-list-count"]')->text()));
     }

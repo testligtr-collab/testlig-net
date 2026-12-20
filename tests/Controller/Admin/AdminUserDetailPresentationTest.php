@@ -42,8 +42,8 @@ final class AdminUserDetailPresentationTest extends WebTestCase
 
         $crawler = $client->request('GET', '/yonetim/kullanicilar/'.$id);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Kullanıcı detayı');
-        self::assertSelectorTextContains('body', 'Hesap bilgilerini, rollerini ve durumunu yönet.');
+        self::assertSelectorTextContains('h1', $first);
+        self::assertSelectorTextContains('[data-testid="user-detail-name"]', $last);
         self::assertSelectorTextContains('[data-testid="user-detail-name"]', $first);
         self::assertSelectorTextContains('[data-testid="user-detail-email"]', $email);
         self::assertSelectorTextContains('[data-testid="user-detail-avatar"]', 'US');
