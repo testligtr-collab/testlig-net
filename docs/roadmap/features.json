@@ -1602,6 +1602,7 @@
         "2026-12-20 kod (Görev 74, feature/x10-admin-design-p3): Admin Parti 3 soru-cevap moderasyonu kuyruk görünümüne, ana sayfa bölümleri sürüklenebilir kart ve anahtarlı görünürlük ile sağ önizlemeye, hero slaytları iki sütunlu görsel kartlara, haber, blog ve sayfa editörleri büyük başlık ve sağ yayın ile Google görünümü kartlarına alındı. Menü ve alt bilgi sürüklenebilir liste, SEO ve liste sayfaları aynı kart dilindedir. Mevcut moderasyon işlemleri gizleme ve geri açmadır; onay, ret, şikâyet, kapak görseli ve ana sayfada göster verisi olmadığı için gösterilmez. Rota, yetki, CSRF ve form alan adları aynıdır. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır."
       ],
       "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/304",
         "https://github.com/testligtr-collab/testlig-net/pull/303",
         "https://github.com/testligtr-collab/testlig-net/pull/300",
         "https://github.com/testligtr-collab/testlig-net/pull/298",
