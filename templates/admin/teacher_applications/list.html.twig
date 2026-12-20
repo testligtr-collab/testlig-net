@@ -51,7 +51,8 @@
                 detail_route: 'app_admin_teacher_application',
                 selected_id: selected_row ? selected_row.id.toRfc4122 : null,
                 count: result.totalCount,
-                count_testid: 'teacher-app-list-count'
+                count_testid: 'teacher-app-list-count',
+                filtering: filtering
             } only %}
 
             <div class="tl-queue-layout__detail">
@@ -69,8 +70,8 @@
                 {% else %}
                     <div class="card"><div class="card-body">
                         {% include 'admin/_ui/empty_state.html.twig' with {
-                            title: filtering ? 'Sonuç yok' : 'Kayıt yok',
-                            body: filtering ? 'Filtrelere uygun başvuru bulunamadı.' : 'Henüz öğretmen başvurusu yok.'
+                            title: filtering ? 'Seçili başvuru yok' : 'Kayıt yok',
+                            body: filtering ? 'Soldan bir başvuru seç.' : 'Henüz öğretmen başvurusu yok.'
                         } only %}
                     </div></div>
                 {% endif %}

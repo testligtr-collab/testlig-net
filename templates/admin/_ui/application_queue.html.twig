@@ -14,7 +14,7 @@
         {% endfor %}
     </div>
     {% if items is empty %}
-        <div class="card-body"><p class="text-secondary mb-0">Bu durumda başvuru yok.</p></div>
+        <div class="card-body"><p class="text-secondary mb-0">{{ filtering|default(false) ? 'Filtrelere uygun başvuru bulunamadı.' : 'Bu durumda başvuru yok.' }}</p></div>
     {% else %}
         <ul class="list-unstyled mb-0 tl-queue__list">
             {% for item in items %}
