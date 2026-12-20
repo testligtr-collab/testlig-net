@@ -17,7 +17,7 @@
             description: 'Öğretmen ve kurum başvuruları. Soldan seç, sağda incele, tek tıkla karar ver.',
             actions: [{ kind: 'secondary', label: 'Öğretmen başvuruları', href: path('app_admin_teacher_applications') }]
         } only %}
-        <p class="text-secondary">Kurum başvuruları. Başvuru onayı kurum, üyelik veya rol vermez.</p>
+        <p class="text-secondary">Kurum başvuruları.{% if not (selected_application and selected_row) %} Başvuru onayı kurum, üyelik veya rol vermez.{% endif %}</p>
 
         <span class="visually-hidden" data-institution-app-summary="total">{{ summary.total }}</span>
         <span class="visually-hidden" data-institution-app-summary="pending">{{ summary.pending }}</span>
