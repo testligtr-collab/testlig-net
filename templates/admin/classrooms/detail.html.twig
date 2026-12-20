@@ -165,7 +165,7 @@
                                 {% for teacher in classroom.teachers %}
                                     <li>
                                         <span class="avatar avatar-sm aui-avatar" aria-hidden="true">{{ teacher.name|slice(0, 1)|upper }}</span>
-                                        <span><strong>{{ teacher.name }}</strong><small class="d-block text-secondary">{{ teacher.roleLabel }}</small></span>
+                                        <span><strong title="{{ teacher.name }}">{{ teacher.name }}</strong><small class="d-block text-secondary">{{ teacher.roleLabel }}</small></span>
                                     </li>
                                 {% endfor %}
                             </ul>

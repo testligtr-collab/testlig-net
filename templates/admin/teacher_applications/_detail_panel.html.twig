@@ -8,7 +8,7 @@
     <div class="card-header d-flex flex-wrap align-items-center gap-3">
         <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ row.avatarTone() }}" aria-hidden="true">{{ row.initials() }}</span>
         <div class="flex-fill">
-            <h2 class="card-title mb-0" data-testid="application-name">{{ row.displayName() }}</h2>
+            <h2 class="card-title mb-0" data-testid="application-name" title="{{ row.displayName() }}">{{ row.displayName() }}</h2>
             <p class="text-secondary mb-0">
                 Öğretmen başvurusu
                 {% if teacher_profile|default(null) %} · {{ teacher_profile.subject.name }}{% endif %}

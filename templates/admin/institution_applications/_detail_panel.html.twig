@@ -14,7 +14,7 @@
     <div class="card-header d-flex flex-wrap align-items-center gap-3">
         <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ row.avatarTone() }}" aria-hidden="true">{{ row.institutionInitial() }}</span>
         <div class="flex-fill">
-            <h2 class="card-title mb-0" data-testid="application-institution-name">{{ row.proposedName }}</h2>
+            <h2 class="card-title mb-0" data-testid="application-institution-name" title="{{ row.proposedName }}">{{ row.proposedName }}</h2>
             <p class="text-secondary mb-0">
                 Kurum başvurusu · {{ include('admin/institution_applications/_type.html.twig', { type: row.proposedType.value }, false)|trim }}
                 · {{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }}
@@ -24,9 +24,9 @@
     </div>
     <div class="card-body">
         <dl class="datagrid tl-application-grid">
-            <div class="datagrid-item"><dt class="datagrid-title">Başvuran</dt><dd class="datagrid-content">{{ row.displayName() }}</dd></div>
+            <div class="datagrid-item"><dt class="datagrid-title">Başvuran</dt><dd class="datagrid-content" title="{{ row.displayName() }}">{{ row.displayName() }}</dd></div>
             <div class="datagrid-item"><dt class="datagrid-title">E-posta</dt><dd class="datagrid-content">{{ row.email }}{% if row.emailVerified %} <span class="text-success">✓ doğrulandı</span>{% endif %}</dd></div>
-            <div class="datagrid-item"><dt class="datagrid-title">Kurum adı</dt><dd class="datagrid-content">{{ row.proposedName }}</dd></div>
+            <div class="datagrid-item"><dt class="datagrid-title">Kurum adı</dt><dd class="datagrid-content" title="{{ row.proposedName }}">{{ row.proposedName }}</dd></div>
             <div class="datagrid-item"><dt class="datagrid-title">Kurum türü</dt><dd class="datagrid-content">{{ include('admin/institution_applications/_type.html.twig', { type: row.proposedType.value }, false)|trim }}</dd></div>
             <div class="datagrid-item"><dt class="datagrid-title">Hesap durumu</dt><dd class="datagrid-content">{% include 'admin/_ui/status_chip.html.twig' with { code: row.accountStatus.value, variant: row.accountStatus.value == 'suspended' ? 'danger' : null } only %}</dd></div>
             <div class="datagrid-item"><dt class="datagrid-title">Başvuru tarihi</dt><dd class="datagrid-content">{{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }} · {{ row.submittedAt|utc_present('H:i') }}</dd></div>

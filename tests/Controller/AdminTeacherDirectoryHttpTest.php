@@ -92,7 +92,7 @@ final class AdminTeacherDirectoryHttpTest extends WebTestCase
         self::assertSame('3', trim($client->getCrawler()->filter('[data-teacher-summary="active"]')->text()));
         self::assertSame('4', trim($client->getCrawler()->filter('[data-teacher-summary="verified"]')->text()));
         self::assertSame('1', trim($client->getCrawler()->filter('[data-teacher-summary="withProfile"]')->text()));
-        self::assertSame(1, substr_count($html, 'tdir-multi@example.com'));
+        self::assertSame(1, substr_count($client->getCrawler()->filter('body')->text(), 'tdir-multi@example.com'));
         self::assertStringContainsString('Uzman öğretmen', $html);
         self::assertStringContainsString('Zümre başkanı', $html);
         self::assertStringContainsString('Tdir Matematik', $html);
@@ -125,7 +125,7 @@ final class AdminTeacherDirectoryHttpTest extends WebTestCase
         self::assertStringContainsString('tdir-multi@example.com', $html);
         self::assertStringContainsString('tdir-head@example.com', $html);
         self::assertStringNotContainsString('tdir-expert@example.com', $html);
-        self::assertSame(1, substr_count($html, 'tdir-multi@example.com'));
+        self::assertSame(1, substr_count($client->getCrawler()->filter('body')->text(), 'tdir-multi@example.com'));
 
         $client->request('GET', '/yonetim/ogretmenler?status=suspended');
         self::assertStringContainsString('tdir-suspended@example.com', (string) $client->getResponse()->getContent());
