@@ -90,6 +90,25 @@ final class AuthenticationFlowTest extends WebTestCase
         self::assertSelectorNotExists('body:contains("doğrulanmayı bekleyen hesabınız")');
     }
 
+    public function testLoginPageKeepsAuthContractAndPublicCopy(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/giris');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Giriş yap');
+        self::assertSelectorTextContains('body', 'Tekrar hoş geldin! Kaldığın yerden devam et.');
+        self::assertSelectorNotExists('.login-card .brand');
+        self::assertSelectorExists('form[action="/giris"] input[name="_username"]');
+        self::assertSelectorExists('form[action="/giris"] input[name="_password"]');
+        self::assertSelectorExists('form[action="/giris"] input[name="_csrf_token"]');
+        self::assertSelectorExists('input[name="_username"][autocomplete="username"]');
+        self::assertSelectorExists('input[name="_password"][autocomplete="current-password"]');
+        self::assertSelectorExists('button[type="button"][aria-label="Parolayı göster"]');
+        self::assertSame('Giriş yap', $crawler->selectButton('Giriş yap')->text());
+        self::assertSelectorTextContains('body', 'Şifremi unuttum');
+        self::assertSelectorTextContains('body', 'Hesabın yok mu?');
+    }
+
     public function testAnonymousAccountRedirectsToLogin(): void
     {
         $client = static::createClient();

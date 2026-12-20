@@ -80,7 +80,7 @@ test('homepage and registration stay within 390, 768, 1024 and 1440 without hori
     { width: 1440, height: 900 },
   ]) {
     await page.setViewportSize(viewport);
-    for (const path of ['/', '/kayit', '/kayit/ogrenci', '/kayit/ogretmen', '/giris']) {
+    for (const path of ['/', '/kayit', '/kayit/ogrenci', '/kayit/ogretmen', '/giris', '/sifremi-unuttum', '/sifremi-unuttum/eposta-kontrol', '/kayit/dogrulama-yeniden', '/kayit/eposta-kontrol']) {
       const response = await page.goto(path);
       expect(response?.status(), path).toBe(200);
       await assertLayout(page);

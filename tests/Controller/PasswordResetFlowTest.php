@@ -53,7 +53,7 @@ final class PasswordResetFlowTest extends WebTestCase
         $client = $this->newClient();
         $client->request('GET', '/sifremi-unuttum');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Şifremi unuttum');
+        self::assertSelectorTextContains('h1', 'Şifreni mi unuttun?');
     }
 
     public function testActiveUserReceivesResetEmailAndGenericResponse(): void
@@ -239,7 +239,7 @@ final class PasswordResetFlowTest extends WebTestCase
         self::assertResponseRedirects('/sifre-yenile');
         $client->followRedirect();
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Yeni parola');
+        self::assertSelectorTextContains('h1', 'Yeni şifreni belirle');
         self::assertStringNotContainsString($token, $client->getRequest()->getUri());
     }
 
