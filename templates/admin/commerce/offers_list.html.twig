@@ -10,7 +10,7 @@
 {% set filtering = admin_filters_active(content_filters) %}
 {% set target_labels = { individual: 'Bireysel', institution: 'Kurum' } %}
 {% set billing_labels = { one_time: 'Tek sefer', recurring: 'Yinelenen' } %}
-<div class="aui-page">
+<div class="container-xl aui-page tl-p4 tl-p4-listpage">
     {% include 'admin/_ui/page_header.html.twig' with {
         title: 'Teklifler',
         description: 'Satışa sunulan teklifleri ve fiyatlarını buradan görürsün.'

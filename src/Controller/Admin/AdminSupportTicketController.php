@@ -143,6 +143,8 @@ final class AdminSupportTicketController extends AdminBaseController
             'reply_min' => SupportTicketText::REPLY_MIN,
             'reply_max' => SupportTicketText::REPLY_MAX,
             'csrf_reply_id' => self::CSRF_REPLY_ID,
+            'queue' => $this->tickets->adminPage(null, 1, AdminPagination::DEFAULT_PAGE_SIZE),
+            'counts' => $this->tickets->countByStatus(),
         ], new Response(status: $statusCode));
     }
 }

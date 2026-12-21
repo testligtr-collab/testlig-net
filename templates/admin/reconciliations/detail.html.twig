@@ -14,7 +14,7 @@
     {% set status = admin_reconciliation_status(run.status.value) %}
     {% set mode_label = admin_reconciliation_mode(run.mode.value) %}
     {% set environment_label = admin_reconciliation_environment(run.environment.value) %}
-    <div class="aui-page admin-reconciliation-detail">
+    <div class="container-xl aui-page admin-reconciliation-detail tl-p4 tl-p4-detail">
         {% include 'admin/_ui/page_header.html.twig' with {
             title: 'Uzlaştırma detayı',
             description: 'Koşu özetini ve eşleşmeyen fark kayıtlarını buradan görürsün.',
@@ -24,6 +24,22 @@
             status: { code: run.status.value, label: status.label, variant: status.variant }
         } only %}
         <span class="sr-only admin-reconciliation-detail__status">{{ status.label }}</span>
+
+        <section class="card tl-detail-timeline mb-3" aria-labelledby="reconciliation-timeline-heading">
+            <div class="card-header"><h2 class="card-title" id="reconciliation-timeline-heading">Ne oldu?</h2></div>
+            <ol class="tl-timeline list-unstyled mb-0">
+                <li class="tl-timeline__item is-done">
+                    <span class="tl-timeline__dot" aria-hidden="true"></span>
+                    <div class="tl-timeline__text"><strong>Uzlaştırma başladı</strong><span class="text-secondary">{{ mode_label }}</span></div>
+                    <time class="tl-timeline__time">{{ run.startedAt|utc_present }}</time>
+                </li>
+                <li class="tl-timeline__item">
+                    <span class="tl-timeline__dot" aria-hidden="true"></span>
+                    <div class="tl-timeline__text"><strong>Uzlaştırma sonucu</strong><span class="text-secondary">{{ status.label }} · {{ run.checkedCount }} kontrol · {{ run.discrepancyCount }} fark</span></div>
+                    {% if run.completedAt %}<time class="tl-timeline__time">{{ run.completedAt|utc_present }}</time>{% endif %}
+                </li>
+            </ol>
+        </section>
 
         <div class="aui-split">
             <div class="aui-split__main">

@@ -3693,25 +3693,6 @@ a.aui-table__title:hover {
     gap: 0.65rem;
     align-items: center;
 }
-.aui-home-sections-meta__list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: 0.75rem 1rem;
-    margin: 0.75rem 0 0;
-}
-.aui-home-sections-meta__list > div {
-    min-width: 0;
-}
-.aui-home-sections-meta__list dt {
-    color: #516274;
-    font-size: 0.85rem;
-    margin-bottom: 0.25rem;
-}
-.aui-home-sections-meta__list dd {
-    margin: 0;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-}
 .aui-home-sections-fixed__list {
     list-style: none;
     margin: 0.75rem 0 0;
@@ -3806,13 +3787,6 @@ a.aui-table__title:hover {
     max-width: 100%;
     overflow-wrap: anywhere;
     word-break: break-word;
-}
-.aui-home-section-row__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    flex-shrink: 0;
-    max-width: 100%;
 }
 .aui-home-section-row__desc,
 .aui-home-section-row__tech,
@@ -4369,12 +4343,6 @@ a.aui-table__title:hover {
     margin: 0 0 0.75rem;
     color: #16324f;
     font-size: 1.05rem;
-}
-.aui-page.aui-news .aui-news-list .admin-table-wrap {
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
 }
 .aui-page.aui-news .aui-news__title {
     min-width: 0;

@@ -35,7 +35,7 @@
 {% if can_manage and package.status == 'active' %}
     {% set header_actions = header_actions|merge([{ kind: 'danger', label: 'Satışı durdur', href: path('app_admin_package_retire_confirm', {id: package.id}) }]) %}
 {% endif %}
-<div class="aui-page">
+<div class="container-xl aui-page tl-p4 tl-p4-detail">
     {% include 'admin/_ui/page_header.html.twig' with {
         title: package.name,
         description: 'Paketin bilgilerini, tekliflerini ve sürümlerini buradan görürsün.',
@@ -59,6 +59,22 @@
             {% endif %}
         </div>
     {% endif %}
+
+    <section class="card tl-detail-timeline mb-3" aria-labelledby="package-timeline-heading">
+        <div class="card-header"><h2 class="card-title" id="package-timeline-heading">Ne oldu?</h2></div>
+        <ol class="tl-timeline list-unstyled mb-0">
+            <li class="tl-timeline__item is-done">
+                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                <div class="tl-timeline__text"><strong>Paket oluşturuldu</strong><span class="text-secondary">{{ package.name }}</span></div>
+                <time class="tl-timeline__time">{{ package.created_at|utc_present }}</time>
+            </li>
+            <li class="tl-timeline__item">
+                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                <div class="tl-timeline__text"><strong>Son değişiklik</strong><span class="text-secondary">{{ admin_commerce_status(package.status).label }}</span></div>
+                <time class="tl-timeline__time">{{ package.updated_at|utc_present }}</time>
+            </li>
+        </ol>
+    </section>
 
     <div class="aui-split">
         <div class="aui-split__main">

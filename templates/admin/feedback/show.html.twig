@@ -17,7 +17,7 @@
     {% set owner_status = admin_status(feedback.owner.status.value) %}
     {% set feedback_id = feedback.id.toRfc4122() %}
     {% set list_href = feedback.status.value == 'new' ? path('app_admin_feedback') : path('app_admin_feedback', {status: feedback.status.value}) %}
-    <div class="aui-page admin-support-detail-page admin-feedback-detail-page">
+    <div class="container-xl aui-page admin-support-detail-page admin-feedback-detail-page tl-p4 tl-p4-detail tl-feedback-detail">
         {% include 'admin/_ui/page_header.html.twig' with {
             title: feedback.subject,
             description: 'Geri bildirim · ' ~ feedback.type.label() ~ '. Gönderim: ' ~ feedback.createdAt|date('d.m.Y H:i', 'Europe/Istanbul'),

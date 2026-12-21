@@ -8,6 +8,7 @@ use App\Exception\CommerceException;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminPagination;
+use App\Service\Admin\AdminPaymentDetailPresentationQuery;
 use App\Service\Admin\AdminPaymentOperationsQuery;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,6 +21,7 @@ final class AdminPaymentController extends AdminBaseController
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly AdminPaymentOperationsQuery $paymentQuery,
+        private readonly AdminPaymentDetailPresentationQuery $paymentDetailPresentation,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -72,6 +74,7 @@ final class AdminPaymentController extends AdminBaseController
 
         return $this->renderAdmin('admin/payments/detail.html.twig', [
             'attempt' => $view,
+            'payment_related' => $this->paymentDetailPresentation->forAttempt($attemptId),
         ]);
     }
 }

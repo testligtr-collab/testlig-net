@@ -13,75 +13,203 @@
 {% block panel_content %}
     {% set status = admin_payment_status(attempt.status.value) %}
     {% set environment_label = admin_payment_environment(attempt.environment.value) %}
-    {% set timeline_items = [
-        { label: 'Oluşturulma', value: attempt.createdAt|utc_present },
-        { label: 'Yetkilendirme', value: attempt.authorizedAt|utc_present },
-        { label: 'Tahsil', value: attempt.capturedAt|utc_present }
-    ] %}
-    <div class="aui-page admin-payment-detail">
+    {% set related = payment_related|default({ packages: [], order_id: null, buyer_kind: null, webhooks: [], licenses: [], reconciliations: [] }) %}
+    {% set webhook_type_labels = {
+        authorized: 'Yetkilendirildi',
+        captured: 'Tahsil edildi',
+        failed: 'Başarısız',
+        cancelled: 'İptal',
+        refund_requested: 'İade istendi',
+        refund_succeeded: 'İade tamamlandı',
+        refund_failed: 'İade başarısız'
+    } %}
+    {% set webhook_status_labels = {
+        received: 'Alındı',
+        processing: 'İşleniyor',
+        retry_pending: 'Yeniden denenecek',
+        processed: 'İşlendi',
+        rejected: 'Reddedildi',
+        dead_letter: 'İşlenemedi'
+    } %}
+    {% set reconciliation_labels = {
+        matched: 'Eşleşti',
+        mismatch: 'Fark var',
+        missing: 'Eksik',
+        discrepancy: 'Fark var'
+    } %}
+    <div class="container-xl aui-page admin-payment-detail tl-p4 tl-payment-detail">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Finans · Ödemeler',
             title: 'Ödeme detayı',
-            description: 'Ödeme denemesinin özetini ve zaman çizelgesini buradan görürsün.',
+            description: attempt.createdAt|utc_present,
             back_href: path('app_admin_payments'),
             back_label: 'Ödemeler listesine dön',
             back_class: 'admin-payment-detail__back',
-            status: { code: attempt.status.value, label: status.label, variant: status.variant, testid: 'payment-detail-status' }
+            status: { code: attempt.status.value, label: status.label, variant: status.variant }
         } only %}
         <span class="sr-only admin-payment-detail__status">{{ status.label }}</span>
 
-        <div class="aui-split">
-            <div class="aui-split__main">
-                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Ödeme özeti', heading_id: 'payment-summary-heading' } %}
-                    {% block content %}
-                        <dl class="aui-kv">
-                            <div class="aui-kv__item">
-                                <dt>Durum</dt>
-                                <dd>{% include 'admin/_ui/status_chip.html.twig' with { code: attempt.status.value, label: status.label, variant: status.variant } only %}</dd>
+        <div class="tl-detail-layout">
+            <div class="tl-detail-layout__main">
+                <section class="card" aria-labelledby="payment-timeline-heading">
+                    <div class="card-header">
+                        <h2 class="card-title" id="payment-timeline-heading">Ne oldu?</h2>
+                        <span class="ms-auto">{% include 'admin/_ui/status_chip.html.twig' with { code: attempt.status.value, label: status.label, variant: status.variant } only %}</span>
+                    </div>
+                    <ol class="tl-timeline list-unstyled mb-0">
+                        <li class="tl-timeline__item is-done">
+                            <span class="tl-timeline__dot" aria-hidden="true"></span>
+                            <div class="tl-timeline__text">
+                                <strong>Ödeme başladı</strong>
+                                <span class="text-secondary">{{ attempt.providerCode }} · {{ environment_label }}</span>
                             </div>
-                            <div class="aui-kv__item">
-                                <dt>Sağlayıcı</dt>
-                                <dd><span class="admin-payment__provider">{{ attempt.providerCode }}</span></dd>
+                            <time class="tl-timeline__time">{{ attempt.createdAt|utc_present }}</time>
+                        </li>
+                        {% if attempt.authorizedAt is not null %}
+                            <li class="tl-timeline__item is-done">
+                                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                                <div class="tl-timeline__text">
+                                    <strong>Doğrulama</strong>
+                                    <span class="text-secondary">Banka onayı istendi</span>
+                                </div>
+                                <time class="tl-timeline__time">{{ attempt.authorizedAt|utc_present }}</time>
+                            </li>
+                        {% endif %}
+                        {% if attempt.capturedAt is not null %}
+                            <li class="tl-timeline__item is-success">
+                                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                                <div class="tl-timeline__text">
+                                    <strong>Ödeme onaylandı</strong>
+                                    <span class="text-secondary"><span class="admin-payment__amount">{{ attempt.amountMinor|money_try(attempt.currency) }}</span> tahsil edildi</span>
+                                </div>
+                                <time class="tl-timeline__time">{{ attempt.capturedAt|utc_present }}</time>
+                            </li>
+                        {% else %}
+                            <li class="tl-timeline__item is-done">
+                                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                                <div class="tl-timeline__text">
+                                    <strong>Tutar</strong>
+                                    <span class="text-secondary admin-payment__amount">{{ attempt.amountMinor|money_try(attempt.currency) }}</span>
+                                </div>
+                            </li>
+                        {% endif %}
+                        {% for license in related.licenses %}
+                            <li class="tl-timeline__item {{ license.status == 'completed' ? 'is-success' : '' }}">
+                                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                                <div class="tl-timeline__text">
+                                    <strong>Lisans</strong>
+                                    <span class="text-secondary">
+                                        {% if is_granted('ADMIN_COMMERCE_VIEW') %}
+                                            <a href="{{ path('app_admin_license_detail', {id: license.id}) }}">Lisans kaydı</a>
+                                        {% else %}
+                                            Lisans kaydı
+                                        {% endif %}
+                                        · {{ license.valid_until|utc_present }} tarihine kadar
+                                    </span>
+                                </div>
+                                <time class="tl-timeline__time">{{ (license.fulfilled_at ?? license.created_at)|utc_present }}</time>
+                            </li>
+                        {% endfor %}
+                        <li class="tl-timeline__item {{ attempt.failureCode|default('') != '' ? 'is-failed' : '' }}">
+                            <span class="tl-timeline__dot" aria-hidden="true"></span>
+                            <div class="tl-timeline__text">
+                                <strong>Hata kodu</strong>
+                                <span class="text-secondary"><code class="admin-payment-detail__failure">{{ attempt.failureCode|default('—') }}</code></span>
                             </div>
-                            <div class="aui-kv__item">
-                                <dt>Ortam</dt>
-                                <dd><span class="admin-payment__environment admin-payment__environment--{{ attempt.environment.value }}">{{ environment_label }}</span></dd>
-                            </div>
-                            <div class="aui-kv__item">
-                                <dt>Tutar</dt>
-                                <dd><span class="admin-payment__amount">{{ attempt.amountMinor|money_try(attempt.currency) }}</span></dd>
-                            </div>
-                        </dl>
-                    {% endblock %}
-                {% endembed %}
+                        </li>
+                    </ol>
+                </section>
 
-                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Sipariş', heading_id: 'payment-order-heading' } %}
-                    {% block content %}
-                        <dl class="aui-kv">
-                            <div class="aui-kv__item">
-                                <dt>Sipariş referansı</dt>
-                                <dd><code class="admin-payment__reference">{{ attempt.orderPublicReference }}</code></dd>
+                <section class="card mt-3" aria-labelledby="payment-provider-heading">
+                    <div class="card-header">
+                        <h2 class="card-title" id="payment-provider-heading">Sağlayıcı kayıtları</h2>
+                        <span class="text-secondary small ms-auto">teknik — destek için</span>
+                    </div>
+                    <div class="tl-provider-records">
+                        <div>
+                            <span class="badge bg-secondary-lt">Sağlayıcı</span>
+                            <span class="admin-payment__provider">{{ attempt.providerCode }}</span>
+                        </div>
+                        <div>
+                            <span class="badge bg-secondary-lt">Ortam</span>
+                            <span class="admin-payment__environment admin-payment__environment--{{ attempt.environment.value }}">{{ environment_label }}</span>
+                        </div>
+                        {% for event in related.webhooks %}
+                            <div>
+                                <span class="badge {{ event.status == 'processed' ? 'bg-green-lt' : 'bg-secondary-lt' }}">{{ webhook_status_labels[event.status]|default(event.status) }}</span>
+                                {% if is_granted('ADMIN_PAYMENT_OPS') %}
+                                    <a href="{{ path('app_admin_webhook_detail', {eventId: event.id}) }}">{{ webhook_type_labels[event.event_type]|default(event.event_type) }} · ödeme bildirimi</a>
+                                {% else %}
+                                    <span>{{ webhook_type_labels[event.event_type]|default(event.event_type) }} · ödeme bildirimi</span>
+                                {% endif %}
+                                <time class="text-secondary ms-auto">{{ event.received_at|utc_present }}</time>
                             </div>
-                        </dl>
-                    {% endblock %}
-                {% endembed %}
-
-                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Tarihler', heading_id: 'payment-timeline-heading' } %}
-                    {% block content %}
-                        {% include 'admin/_ui/kv_grid.html.twig' with { items: timeline_items } only %}
-                    {% endblock %}
-                {% endembed %}
-
-                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Hata', heading_id: 'payment-failure-heading' } %}
-                    {% block content %}
-                        <dl class="aui-kv">
-                            <div class="aui-kv__item">
-                                <dt>Hata kodu</dt>
-                                <dd><code class="admin-payment-detail__failure">{{ attempt.failureCode|default('—') }}</code></dd>
-                            </div>
-                        </dl>
-                    {% endblock %}
-                {% endembed %}
+                        {% endfor %}
+                    </div>
+                </section>
             </div>
+
+            <aside class="tl-detail-layout__side" aria-label="Ödeme bilgileri">
+                <section class="card" aria-labelledby="payment-summary-heading">
+                    <div class="card-body">
+                        <h2 class="visually-hidden" id="payment-summary-heading">Ödeme özeti</h2>
+                        <dl class="tl-datagrid mb-0">
+                            {% if related.packages is not empty %}
+                                <div>
+                                    <dt>Paket</dt>
+                                    <dd>{{ related.packages|join(', ') }}</dd>
+                                </div>
+                            {% endif %}
+                            <div>
+                                <dt>Tutar</dt>
+                                <dd>{{ attempt.amountMinor|money_try(attempt.currency) }}</dd>
+                            </div>
+                            <div id="payment-order-heading">
+                                <dt>Sipariş</dt>
+                                <dd>
+                                    {% if related.order_id and is_granted('ADMIN_COMMERCE_VIEW') %}
+                                        <a href="{{ path('app_admin_order_detail', {id: related.order_id}) }}"><code class="admin-payment__reference">{{ attempt.orderPublicReference }}</code></a>
+                                    {% else %}
+                                        <code class="admin-payment__reference">{{ attempt.orderPublicReference }}</code>
+                                    {% endif %}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Uzlaştırma</dt>
+                                <dd>
+                                    {% if related.reconciliations is empty %}
+                                        —
+                                    {% else %}
+                                        {% for item in related.reconciliations %}
+                                            <div>
+                                                <a href="{{ path('app_admin_reconciliation_detail', {runId: item.run_id}) }}">{{ reconciliation_labels[item.outcome]|default(item.outcome) }}</a>
+                                                <span class="text-secondary small">{{ item.checked_at|utc_present }}</span>
+                                            </div>
+                                        {% endfor %}
+                                    {% endif %}
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                </section>
+
+                {% if related.buyer_kind %}
+                    <section class="card mt-3" aria-labelledby="payment-people-heading">
+                        <div class="card-header">
+                            <h2 class="card-title" id="payment-people-heading">Kişiler</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="avatar avatar-sm bg-orange-lt">{{ related.buyer_kind|slice(0, 2)|upper }}</span>
+                                <div>
+                                    <div class="fw-semibold">{{ related.buyer_kind }}</div>
+                                    <div class="text-secondary small">Ödeyen</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                {% endif %}
+            </aside>
         </div>
     </div>
 {% endblock %}
