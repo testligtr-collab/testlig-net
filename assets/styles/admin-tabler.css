@@ -3318,6 +3318,136 @@ body.is-admin-panel .tl-seo-layout > section[data-testid="seo-preview"] .aui-seo
     grid-template-columns: minmax(0, 1fr);
 }
 
+/* Görev 74b: düzenleme alanları yalnız Düzenle ile açılır. Kapalı alanlar formda kalır ve odakla erişilebilir. */
+body.is-admin-panel .tl-home-row__body,
+body.is-admin-panel .tl-hero-card {
+    position: relative;
+}
+
+body.is-admin-panel .tl-edit-panel:not(.is-open):not(:focus-within) {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.is-admin-panel .tl-edit-error .tl-edit-panel {
+    position: static;
+    overflow: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.is-admin-panel .tl-home-row__edit.is-open,
+body.is-admin-panel .tl-home-row__edit:focus-within {
+    position: static;
+    margin-top: 6px;
+    overflow: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.is-admin-panel .tl-home-row .tl-home-row__title-line.aui-home-section-row__title-line {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 0;
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-home-row__subtitle {
+    min-width: 0;
+    color: #64748b;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+body.is-admin-panel .tl-home-row--fixed {
+    background: #f8fafc;
+}
+
+body.is-admin-panel .tl-home-row--fixed .tl-switch__input {
+    opacity: 0.55;
+}
+
+body.is-admin-panel .tl-edit-toggle {
+    white-space: nowrap;
+}
+
+body.is-admin-panel .tl-home-row__moves {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+body.is-admin-panel .tl-home-list .tl-home-row .tl-home-row__controls.aui-home-section-row__controls {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 0;
+    border-top: 0;
+}
+
+body.is-admin-panel .tl-mod-queue__filters.aui-filter--compact .aui-filter__actions {
+    display: flex !important;
+    flex: 0 0 auto;
+}
+
+body.is-admin-panel .tl-mod-queue__filters.aui-filter--compact button[type="submit"][hidden] {
+    display: inline-flex !important;
+    border: 1px solid #d9dee8;
+    border-radius: 6px;
+    background: #fff;
+    color: #334155;
+    min-height: 32px;
+    padding: 2px 10px;
+    font-size: 12px;
+}
+
+body.is-admin-panel .tl-mod-queue__filters .d-flex {
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+body.is-admin-panel .tl-hero-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 991.98px) {
+    body.is-admin-panel .tl-home-list .tl-home-row {
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    body.is-admin-panel .tl-home-list .tl-home-row .tl-home-row__controls {
+        grid-column: auto;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+        gap: 4px;
+    }
+
+    body.is-admin-panel .tl-home-row .tl-edit-toggle {
+        padding: 2px 6px;
+        font-size: 12px;
+    }
+
+    body.is-admin-panel .tl-home-row__moves .btn {
+        padding: 2px 3px;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    body.is-admin-panel .tl-mod-queue__filters .d-flex {
+        flex-wrap: wrap;
+    }
+}
+
 @media (max-width: 991.98px) {
     body.is-admin-panel .tl-home-layout,
     body.is-admin-panel .tl-seo-layout,
@@ -3343,12 +3473,17 @@ body.is-admin-panel .tl-seo-layout > section[data-testid="seo-preview"] .aui-seo
 
 @media (max-width: 575.98px) {
     body.is-admin-panel .tl-home-list .tl-home-row {
-        grid-template-columns: auto auto minmax(0, 1fr);
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
     }
 
-    body.is-admin-panel .tl-home-row__controls {
-        grid-column: 1 / -1;
-        justify-content: space-between;
+    body.is-admin-panel .tl-home-list .tl-home-row .tl-home-row__controls {
+        grid-column: auto;
+        justify-content: flex-end;
+    }
+
+    body.is-admin-panel .tl-home-row .aui-home-section-row__moves,
+    body.is-admin-panel .tl-home-row .aui-home-section-row__visibility {
+        width: auto;
     }
 
     body.is-admin-panel .aui-menu-footer.tl-p3-cards .aui-menu-footer-row {

@@ -10,7 +10,7 @@
     } only %}
 {% endblock %}
 
-{% macro slide_card(slide, index, image_options, target_options, total, template) %}
+{% macro slide_card(slide, index, image_options, target_options, total, template, edit_open = false) %}
     <li
         class="aui-hero-slider-row tl-hero-card"
         data-hero-slider-admin-target="row"
@@ -53,7 +53,7 @@
                 {% endif %}
             </span>
             <div class="tl-hero-card__actions">
-                <button type="button" class="btn btn-sm btn-outline-secondary" data-action="hero-slider-admin#editSlide">Düzenle</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary tl-edit-toggle" data-action="hero-slider-admin#editSlide" aria-expanded="{{ edit_open ? 'true' : 'false' }}">Düzenle</button>
                 <div class="aui-hero-slider-row__controls tl-hero-card__moves">
                     <button
                         type="button"
@@ -85,7 +85,7 @@
             </div>
         </div>
 
-        <div class="aui-hero-slider-row__fields tl-hero-card__fields" data-hero-fields>
+        <div class="aui-hero-slider-row__fields tl-hero-card__fields tl-edit-panel{{ edit_open or template ? ' is-open' : '' }}" data-hero-fields>
             <label class="aui-hero-slider-field">
                 <span>Başlık (zorunlu, en fazla 90 karakter)</span>
                 <input class="form-control" type="text" data-field="title" {% if not template %}name="slides[{{ index }}][title]"{% endif %} value="{{ slide.title|default('') }}" maxlength="90" autocomplete="off" data-action="input->hero-slider-admin#previewChanged">
@@ -129,7 +129,7 @@
 
 {% block panel_content %}
     <div
-        class="container-xl aui-page aui-hero-slider tl-p3-cards"
+        class="container-xl aui-page aui-hero-slider tl-p3-cards{{ error_message is not null ? ' tl-edit-error' : '' }}"
         data-controller="hero-slider-admin"
         data-hero-slider-admin-max-slides-value="{{ max_slides }}"
     >
@@ -185,7 +185,7 @@
 
             <ol class="aui-hero-slider-list tl-hero-grid" data-hero-slider-admin-target="list">
                 {% for slide in form_slides %}
-                    {{ hero.slide_card(slide, loop.index0, image_options, target_options, form_slides|length, false) }}
+                    {{ hero.slide_card(slide, loop.index0, image_options, target_options, form_slides|length, false, error_message is not null or app.request.query.get('duzenle') == (loop.index0 ~ '')) }}
                 {% endfor %}
             </ol>
 

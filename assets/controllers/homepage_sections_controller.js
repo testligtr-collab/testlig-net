@@ -42,6 +42,22 @@ export default class extends Controller {
         });
     }
 
+    toggleEdit(event) {
+        const button = event.currentTarget;
+        const row = button.closest('[data-homepage-sections-target="row"]');
+        const panel = row?.querySelector('.tl-edit-panel');
+        if (!(panel instanceof HTMLElement) || !(button instanceof HTMLElement)) {
+            return;
+        }
+        const open = !panel.classList.contains('is-open');
+        this.rowTargets.forEach((other) => {
+            other.querySelector('.tl-edit-panel')?.classList.remove('is-open');
+            other.querySelector('.tl-edit-toggle')?.setAttribute('aria-expanded', 'false');
+        });
+        panel.classList.toggle('is-open', open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
     switchChanged(event) {
         const input = event.currentTarget;
         if (!(input instanceof HTMLInputElement)) {

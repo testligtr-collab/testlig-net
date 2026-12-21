@@ -27,10 +27,24 @@ export default class extends Controller {
     }
 
     editSlide(event) {
-        const row = event.currentTarget.closest('[data-hero-slider-admin-target="row"]');
-        const title = row?.querySelector('[data-field="title"]');
-        if (title instanceof HTMLElement) {
-            title.focus();
+        const button = event.currentTarget;
+        const row = button.closest('[data-hero-slider-admin-target="row"]');
+        const panel = row?.querySelector('[data-hero-fields]');
+        if (!(panel instanceof HTMLElement) || !(button instanceof HTMLElement)) {
+            return;
+        }
+        const open = !panel.classList.contains('is-open');
+        this.rowTargets.forEach((other) => {
+            other.querySelector('[data-hero-fields]')?.classList.remove('is-open');
+            other.querySelector('.tl-edit-toggle')?.setAttribute('aria-expanded', 'false');
+        });
+        panel.classList.toggle('is-open', open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+            const title = row.querySelector('[data-field="title"]');
+            if (title instanceof HTMLElement) {
+                title.focus();
+            }
         }
     }
 
