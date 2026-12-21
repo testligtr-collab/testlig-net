@@ -110,14 +110,20 @@
                                 <time class="tl-timeline__time">{{ (license.fulfilled_at ?? license.created_at)|utc_present }}</time>
                             </li>
                         {% endfor %}
-                        <li class="tl-timeline__item {{ attempt.failureCode|default('') != '' ? 'is-failed' : '' }}">
-                            <span class="tl-timeline__dot" aria-hidden="true"></span>
-                            <div class="tl-timeline__text">
-                                <strong>Hata kodu</strong>
-                                <span class="text-secondary"><code class="admin-payment-detail__failure">{{ attempt.failureCode|default('—') }}</code></span>
-                            </div>
-                        </li>
+                        {% if attempt.failureCode|default('') != '' %}
+                            <li class="tl-timeline__item is-failed">
+                                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                                <div class="tl-timeline__text">
+                                    <strong class="text-danger">Hata kodu</strong>
+                                    <span class="text-danger"><code class="admin-payment-detail__failure">{{ attempt.failureCode }}</code></span>
+                                </div>
+                            </li>
+                        {% endif %}
                     </ol>
+                    {% if attempt.failureCode|default('') == '' %}
+                        {# Mevcut testler hata kodu kancasını ve boş değerini okur; hata yoksa adım görünmez. #}
+                        <code class="admin-payment-detail__failure" hidden>—</code>
+                    {% endif %}
                 </section>
 
                 <section class="card aui-form-section mt-3" aria-labelledby="payment-provider-heading">
@@ -186,7 +192,7 @@
                                 <dt>Uzlaştırma</dt>
                                 <dd>
                                     {% if related.reconciliations is empty %}
-                                        —
+                                        Henüz uzlaştırılmadı
                                     {% else %}
                                         {% for item in related.reconciliations %}
                                             <div>

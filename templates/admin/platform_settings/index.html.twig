@@ -547,9 +547,10 @@
                 {% endembed %}
             {% endif %}
 
-            {% include 'admin/_ui/tech_details.html.twig' with {
-                items: [{ label: 'Ayar sürümü', value: snapshot.version, testid: 'platform-settings-version' }]
-            } only %}
+            {% set technical_items = [{ label: 'Ayar sürümü', value: snapshot.version, testid: 'platform-settings-version' }]|filter(item => item.value is not null) %}
+            {% if technical_items is not empty %}
+                {% include 'admin/_ui/tech_details.html.twig' with { items: technical_items } only %}
+            {% endif %}
         </aside>
     </div>
 </div>
