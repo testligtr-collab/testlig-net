@@ -51,7 +51,7 @@
 
         <div class="tl-detail-layout">
             <div class="tl-detail-layout__main">
-                <section class="card" aria-labelledby="payment-timeline-heading">
+                <section class="card aui-form-section" aria-labelledby="payment-timeline-heading">
                     <div class="card-header">
                         <h2 class="card-title" id="payment-timeline-heading">Ne oldu?</h2>
                         <span class="ms-auto">{% include 'admin/_ui/status_chip.html.twig' with { code: attempt.status.value, label: status.label, variant: status.variant } only %}</span>
@@ -120,7 +120,7 @@
                     </ol>
                 </section>
 
-                <section class="card mt-3" aria-labelledby="payment-provider-heading">
+                <section class="card aui-form-section mt-3" aria-labelledby="payment-provider-heading">
                     <div class="card-header">
                         <h2 class="card-title" id="payment-provider-heading">Sağlayıcı kayıtları</h2>
                         <span class="text-secondary small ms-auto">teknik — destek için</span>
@@ -150,7 +150,7 @@
             </div>
 
             <aside class="tl-detail-layout__side" aria-label="Ödeme bilgileri">
-                <section class="card" aria-labelledby="payment-summary-heading">
+                <section class="card aui-form-section" aria-labelledby="payment-summary-heading">
                     <div class="card-body">
                         <h2 class="visually-hidden" id="payment-summary-heading">Ödeme özeti</h2>
                         <dl class="tl-datagrid mb-0">
@@ -175,6 +175,14 @@
                                 </dd>
                             </div>
                             <div>
+                                <dt>Yetkilendirme</dt>
+                                <dd>{{ attempt.authorizedAt|utc_present }}</dd>
+                            </div>
+                            <div>
+                                <dt>Tahsil</dt>
+                                <dd>{{ attempt.capturedAt|utc_present }}</dd>
+                            </div>
+                            <div>
                                 <dt>Uzlaştırma</dt>
                                 <dd>
                                     {% if related.reconciliations is empty %}
@@ -193,12 +201,12 @@
                     </div>
                 </section>
 
-                {% if related.buyer_kind %}
-                    <section class="card mt-3" aria-labelledby="payment-people-heading">
-                        <div class="card-header">
-                            <h2 class="card-title" id="payment-people-heading">Kişiler</h2>
-                        </div>
-                        <div class="card-body">
+                <section class="card aui-form-section mt-3" aria-labelledby="payment-people-heading">
+                    <div class="card-header">
+                        <h2 class="card-title" id="payment-people-heading">Kişiler</h2>
+                    </div>
+                    <div class="card-body">
+                        {% if related.buyer_kind %}
                             <div class="d-flex align-items-center gap-2">
                                 <span class="avatar avatar-sm bg-orange-lt">{{ related.buyer_kind|slice(0, 2)|upper }}</span>
                                 <div>
@@ -206,9 +214,11 @@
                                     <div class="text-secondary small">Ödeyen</div>
                                 </div>
                             </div>
-                        </div>
-                    </section>
-                {% endif %}
+                        {% else %}
+                            <p class="text-secondary mb-0">—</p>
+                        {% endif %}
+                    </div>
+                </section>
             </aside>
         </div>
     </div>
