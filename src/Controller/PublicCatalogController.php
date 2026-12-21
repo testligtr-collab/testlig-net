@@ -52,30 +52,43 @@ final class PublicCatalogController extends AbstractController
     ];
 
     /**
-     * Site içeriğinin tamamının kapalı olduğu yapay zekâ tarayıcıları.
+     * Eğitim ve içerik toplama yapan yapay zekâ tarayıcıları. Site içeriğinin tamamı bunlara kapalıdır.
      *
      * @var list<string>
      */
-    private const ROBOTS_AI_BOTS = [
+    private const AI_TRAINING_BOTS = [
         'GPTBot',
-        'ChatGPT-User',
-        'OAI-SearchBot',
-        'CCBot',
         'ClaudeBot',
         'anthropic-ai',
         'Claude-Web',
+        'CCBot',
         'Google-Extended',
-        'PerplexityBot',
-        'Bytespider',
-        'Amazonbot',
         'Applebot-Extended',
+        'Bytespider',
         'meta-externalagent',
         'FacebookBot',
+        'Amazonbot',
         'cohere-ai',
+        'cohere-training-data-crawler',
         'Diffbot',
         'Omgilibot',
         'ImagesiftBot',
         'YouBot',
+    ];
+
+    /**
+     * Yapay zekâ aramalarında ve alıntılarında siteyi gösteren tarayıcılar. Herkese açık sayfalar
+     * bunlara açık kalır; genel bloktaki özel yollar bu bloklarda da kapalıdır.
+     *
+     * @var list<string>
+     */
+    private const AI_SEARCH_BOTS = [
+        'OAI-SearchBot',
+        'ChatGPT-User',
+        'Claude-SearchBot',
+        'Claude-User',
+        'PerplexityBot',
+        'Perplexity-User',
     ];
 
     public function __construct(
@@ -223,12 +236,16 @@ final class PublicCatalogController extends AbstractController
     public function robots(): Response
     {
         $sitemap = $this->generateUrl('app_public_sitemap', [], UrlGeneratorInterface::ABSOLUTE_URL);
-        $body = "User-agent: *\nAllow: /\n";
+        $generalRules = "Allow: /\n";
         foreach (self::ROBOTS_DISALLOWED_PATHS as $path) {
-            $body .= 'Disallow: '.$path."\n";
+            $generalRules .= 'Disallow: '.$path."\n";
         }
-        foreach (self::ROBOTS_AI_BOTS as $bot) {
+        $body = "User-agent: *\n".$generalRules;
+        foreach (self::AI_TRAINING_BOTS as $bot) {
             $body .= "\nUser-agent: ".$bot."\nDisallow: /\n";
+        }
+        foreach (self::AI_SEARCH_BOTS as $bot) {
+            $body .= "\nUser-agent: ".$bot."\n".$generalRules;
         }
         $body .= "\nSitemap: ".$sitemap."\n";
         $response = new Response($body, Response::HTTP_OK, ['Content-Type' => 'text/plain; charset=UTF-8']);
