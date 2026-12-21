@@ -21,7 +21,7 @@
         {% set header_actions = header_actions|merge([{ kind: 'create', label: '+ Yeni içerik', href: path('app_admin_learning_content_new') }]) %}
     {% endif %}
 
-    <div class="container-xl aui-page" data-testid="admin-overview-page">
+    <div class="container-xl aui-page tl-p4 tl-p4-detail" data-testid="admin-overview-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Genel bakış',
             title: 'Panel',

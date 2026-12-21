@@ -24,7 +24,7 @@
     { label: 'Geçerlilik', value: (license.valid_from|utc_present) ~ ' → ' ~ (license.valid_until|utc_present) },
     { label: 'Koltuk', value: license.seat_limit is null ? '—' : ((license.active_seats ?? 0) ~ '/' ~ license.seat_limit) }
 ] %}
-<div class="aui-page">
+<div class="container-xl aui-page tl-p4 tl-p4-detail">
     {% include 'admin/_ui/page_header.html.twig' with {
         title: license.package_name,
         description: 'Lisansın sahipliğini, geçerliliğini ve koltuklarını buradan görürsün.',
@@ -32,6 +32,22 @@
         back_label: 'Lisanslara dön',
         status: { code: license.status, label: status_labels[license.status]|default(license.status) }
     } only %}
+
+    <section class="card tl-detail-timeline mb-3" aria-labelledby="lic-timeline-heading">
+        <div class="card-header"><h2 class="card-title" id="lic-timeline-heading">Ne oldu?</h2></div>
+        <ol class="tl-timeline list-unstyled mb-0">
+            <li class="tl-timeline__item is-done">
+                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                <div class="tl-timeline__text"><strong>Geçerlilik başladı</strong><span class="text-secondary">{{ license.package_name }}</span></div>
+                <time class="tl-timeline__time">{{ license.valid_from|utc_present }}</time>
+            </li>
+            <li class="tl-timeline__item">
+                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                <div class="tl-timeline__text"><strong>Geçerlilik sonu</strong><span class="text-secondary">{{ status_labels[license.status]|default(license.status) }}</span></div>
+                {% if license.valid_until %}<time class="tl-timeline__time">{{ license.valid_until|utc_present }}</time>{% endif %}
+            </li>
+        </ol>
+    </section>
 
     {% embed 'admin/_ui/form_section.html.twig' with { title: 'Genel bilgiler', heading_id: 'lic-general-heading' } %}
         {% block content %}

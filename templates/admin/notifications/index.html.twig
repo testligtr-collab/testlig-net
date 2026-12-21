@@ -25,7 +25,7 @@
     { label: 'Okunmamış', value: counts.unread, tone: 'warning', testid: 'admin-notification-unread' },
     { label: 'Okundu', value: counts.read, tone: 'success', testid: 'admin-notification-read' }
 ]|merge(type_stats) %}
-<div class="aui-page" data-testid="admin-notifications-overview">
+<div class="container-xl aui-page tl-p4 tl-p4-listpage" data-testid="admin-notifications-overview">
     {% include 'admin/_ui/page_header.html.twig' with {
         title: 'Bildirimler',
         description: 'Uygulama içi bildirimlerin tür ve okundu durumunu buradan izlersin.'

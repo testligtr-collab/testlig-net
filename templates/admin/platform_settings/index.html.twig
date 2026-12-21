@@ -10,7 +10,7 @@
 {% set settings_path = path('app_admin_platform_settings') %}
 {% set closed_features = feature_flags|filter(flag => not snapshot.isFeatureEnabled(flag))|length %}
 <div
-    class="aui-page admin-settings-page"
+    class="container-xl aui-page admin-settings-page tl-p4 tl-settings"
     data-controller="admin-tabs platform-settings"
     data-action="input->platform-settings#update change->platform-settings#update"
 >
@@ -427,12 +427,21 @@
                 {% endembed %}
             </div>
 
-            {% include 'admin/_ui/form_actions.html.twig' with {
-                actions: [
-                    { kind: 'secondary', label: 'Vazgeç', href: settings_path },
-                    { kind: 'primary', label: 'Ayarları kaydet', type: 'submit', testid: 'platform-settings-save' }
-                ]
-            } only %}
+            <div class="card tl-settings__footer mt-3">
+                <div class="card-body d-flex flex-wrap align-items-center gap-2">
+                    {% if updated_at_local is not null %}
+                        <span class="text-secondary small">Son değişiklik: {{ updated_at_local }}</span>
+                    {% endif %}
+                    <div class="ms-auto">
+                        {% include 'admin/_ui/form_actions.html.twig' with {
+                            actions: [
+                                { kind: 'secondary', label: 'Vazgeç', href: settings_path },
+                                { kind: 'primary', label: 'Ayarları kaydet', type: 'submit', testid: 'platform-settings-save' }
+                            ]
+                        } only %}
+                    </div>
+                </div>
+            </div>
         </form>
 
         {% for provider in storage.providers %}

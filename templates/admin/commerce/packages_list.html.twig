@@ -9,11 +9,13 @@
 {% set content_filters = { status: filters.status|default(''), q: filters.q|default('') } %}
 {% set filtering = admin_filters_active(content_filters) %}
 {% set target_labels = { individual: 'Bireysel', institution: 'Kurum' } %}
-<div class="aui-page">
+{% set can_manage = is_granted('ADMIN_COMMERCE_MANAGE') %}
+<div class="container-xl aui-page tl-p4 tl-packages">
     {% include 'admin/_ui/page_header.html.twig' with {
+        pretitle: 'Satış',
         title: 'Paketler',
         description: 'Öğrenci, veli ve kurumlara satılan paketleri ve durumlarını buradan görürsün.',
-        actions: is_granted('ADMIN_COMMERCE_MANAGE') ? [{ kind: 'create', label: '+ Yeni paket', href: path('app_admin_package_new') }] : []
+        actions: can_manage ? [{ kind: 'create', label: '+ Yeni paket', href: path('app_admin_package_new') }] : []
     } only %}
 
     {% include 'admin/_ui/stat_row.html.twig' with {
@@ -26,71 +28,111 @@
         ]
     } only %}
 
-    {% include 'admin/_ui/filter_bar.html.twig' with {
-        action: path('app_admin_packages'),
-        aria_label: 'Paketleri filtrele',
-        active: filtering,
-        clear_href: path('app_admin_packages'),
-        fields: [
-            { kind: 'search', id: 'pkg-q', name: 'q', label: 'Ara', value: filters.q|default(''), placeholder: 'Paket adı veya kodu' },
-            { kind: 'select', id: 'pkg-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Hepsi', options: [
-                { value: 'draft', label: 'Taslak' },
-                { value: 'active', label: 'Satışta' },
-                { value: 'retired', label: 'Satış durdu' }
-            ] }
-        ]
-    } only %}
-
-    {% if result.items is empty %}
-        {% include 'admin/_ui/empty_state.html.twig' with {
-            title: filtering ? 'Sonuç yok' : 'Paket yok',
-            body: filtering ? 'Bu filtrelere uyan paket bulunamadı. Filtreleri temizleyip tekrar bakabilirsin.' : 'Henüz hiç paket tanımlanmamış. Paket eklendiğinde burada listelenir.'
+    <div class="tl-p4-list tl-package-list">
+        {% include 'admin/_ui/filter_bar.html.twig' with {
+            action: path('app_admin_packages'),
+            aria_label: 'Paketleri filtrele',
+            compact: true,
+            active: filtering,
+            clear_href: path('app_admin_packages'),
+            fields: [
+                { kind: 'search', id: 'pkg-q', name: 'q', label: 'Ara', value: filters.q|default(''), placeholder: 'Paket adı veya kodu' },
+                { kind: 'select', id: 'pkg-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Hepsi', options: [
+                    { value: 'draft', label: 'Taslak' },
+                    { value: 'active', label: 'Satışta' },
+                    { value: 'retired', label: 'Satış durdu' }
+                ] }
+            ]
         } only %}
-    {% else %}
-        {% embed 'admin/_ui/table_card.html.twig' with {
-            title: 'Paket listesi',
-            heading_id: 'pkg-list-heading',
-            count_label: result.totalCount ~ ' paket'
-        } %}
-            {% block table %}
-                <thead>
-                    <tr>
-                        <th scope="col">Paket</th>
-                        <th scope="col">Kimler için</th>
-                        <th scope="col">Durum</th>
-                        <th scope="col">Yayındaki sürüm</th>
-                        <th scope="col">İçerik</th>
-                        <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for row in result.items %}
-                        {% set content_total = row.catalog_grant_count + row.assessment_grant_count + row.content_grant_count %}
-                        <tr>
-                            <th scope="row" class="aui-table__primary">
-                                <a class="aui-table__title" href="{{ path('app_admin_package_detail', {id: row.id}) }}">{{ row.name }}</a>
-                                <span class="aui-table__sub">{{ row.code }}</span>
-                            </th>
-                            <td>{{ target_labels[row.target_type]|default(row.target_type) }}</td>
-                            <td>{% include 'admin/commerce/_status_chip.html.twig' with { code: row.status } only %}</td>
-                            <td>{{ row.active_version_number is not null ? 'Sürüm ' ~ row.active_version_number : 'Yok' }}</td>
-                            <td>{{ content_total > 0 ? content_total ~ ' öğe' : 'Henüz yok' }}</td>
-                            <td class="aui-table__end">
-                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_package_detail', {id: row.id}) }}" aria-label="{{ row.name }} paketinin ayrıntıları">Ayrıntı</a>
-                            </td>
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            {% endblock %}
-            {% block footer %}
-                {% include 'admin/_ui/pagination.html.twig' with {
-                    result: result,
-                    route: 'app_admin_packages',
-                    query: content_filters,
-                    noun: 'paket'
+
+        {% if result.items is empty %}
+            <div class="card-body">
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: filtering ? 'Sonuç yok' : 'Paket yok',
+                    body: filtering ? 'Bu filtrelere uyan paket bulunamadı. Filtreleri temizleyip tekrar bakabilirsin.' : 'Henüz hiç paket tanımlanmamış. Paket eklendiğinde burada listelenir.'
                 } only %}
-            {% endblock %}
-        {% endembed %}
-    {% endif %}
+            </div>
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: 'Paket listesi',
+                heading_id: 'pkg-list-heading',
+                count_label: result.totalCount ~ ' paket',
+                table_class: ' tl-package-table'
+            } %}
+                {% block table %}
+                    <thead class="visually-hidden">
+                        <tr>
+                            <th scope="col">Paket</th>
+                            <th scope="col">Kimler için</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Yayındaki sürüm</th>
+                            <th scope="col">İçerik</th>
+                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="tl-package-grid">
+                        {% for row in result.items %}
+                            {% set content_total = row.catalog_grant_count + row.assessment_grant_count + row.content_grant_count %}
+                            <tr class="tl-package-card tl-package-card--tone-{{ loop.index0 % 4 }}">
+                                <td class="tl-package-card__cell">
+                                    <div class="tl-package-card__head">
+                                        <div class="tl-package-card__name">
+                                            <a class="tl-package-card__title aui-table__title" href="{{ path('app_admin_package_detail', {id: row.id}) }}">{{ row.name }}</a>
+                                            <span class="tl-package-card__sub">{{ row.description|default('') != '' ? row.description : target_labels[row.target_type]|default(row.target_type) }}{% if row.active_version_number is not null %} · Sürüm {{ row.active_version_number }}{% endif %}</span>
+                                        </div>
+                                        {% include 'admin/commerce/_status_chip.html.twig' with { code: row.status } only %}
+                                    </div>
+                                    <div class="tl-package-card__prices">
+                                        {% if row.offers is empty %}
+                                            <span class="text-secondary">Teklif yok</span>
+                                        {% else %}
+                                            {% for offer in row.offers %}
+                                                <div class="tl-package-card__price">
+                                                    <strong>{{ offer.price_amount_minor|money_try(offer.currency) }}</strong>
+                                                    <span class="text-secondary">/ {{ offer.billing_interval == 'monthly' ? 'ay' : (offer.billing_interval == 'yearly' ? 'yıl' : (offer.billing_type == 'one_time' ? 'tek sefer' : 'dönem')) }}</span>
+                                                    {% if row.offers|length > 1 %}<span class="tl-package-card__offer-name">{{ offer.name }}</span>{% endif %}
+                                                </div>
+                                            {% endfor %}
+                                        {% endif %}
+                                    </div>
+                                    <dl class="tl-package-card__facts">
+                                        <div>
+                                            <dt>Aktif abone</dt>
+                                            <dd>{{ row.active_subscriber_count }} aktif</dd>
+                                        </div>
+                                        <div>
+                                            <dt>İçerik</dt>
+                                            <dd>{{ content_total > 0 ? content_total ~ ' öğe' : 'Henüz yok' }}</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Paket kodu</dt>
+                                            <dd>{{ row.code }}</dd>
+                                        </div>
+                                    </dl>
+                                    <div class="tl-package-card__actions">
+                                        <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_package_detail', {id: row.id}) }}" aria-label="{{ row.name }} paketinin ayrıntıları">Ayrıntı</a>
+                                        {% if can_manage and row.status != 'retired' %}
+                                            <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_package_edit', {id: row.id}) }}">Düzenle</a>
+                                        {% endif %}
+                                        {% if can_manage and row.status == 'active' %}
+                                            <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_offer_new', {id: row.id}) }}">Teklif oluştur</a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% include 'admin/_ui/pagination.html.twig' with {
+                        result: result,
+                        route: 'app_admin_packages',
+                        query: content_filters,
+                        noun: 'paket'
+                    } only %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
 </div>
 {% endblock %}

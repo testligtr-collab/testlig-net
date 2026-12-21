@@ -23,7 +23,7 @@
     { label: 'Dönem', value: (subscription.current_period_start|utc_present) ~ ' → ' ~ (subscription.current_period_end|utc_present) },
     { label: 'İptal nedeni', value: subscription.cancellation_reason_code ?? '—' }
 ] %}
-<div class="aui-page">
+<div class="container-xl aui-page tl-p4 tl-p4-detail">
     {% include 'admin/_ui/page_header.html.twig' with {
         title: subscription.offer_name,
         description: 'Aboneliğin dönemini ve bağlı siparişlerini buradan görürsün.',
@@ -31,6 +31,22 @@
         back_label: 'Aboneliklere dön',
         status: { code: subscription.status, label: status_labels[subscription.status]|default(subscription.status) }
     } only %}
+
+    <section class="card tl-detail-timeline mb-3" aria-labelledby="sub-timeline-heading">
+        <div class="card-header"><h2 class="card-title" id="sub-timeline-heading">Ne oldu?</h2></div>
+        <ol class="tl-timeline list-unstyled mb-0">
+            <li class="tl-timeline__item is-done">
+                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                <div class="tl-timeline__text"><strong>Dönem başladı</strong><span class="text-secondary">{{ subscription.offer_name }}</span></div>
+                <time class="tl-timeline__time">{{ subscription.current_period_start|utc_present }}</time>
+            </li>
+            <li class="tl-timeline__item">
+                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                <div class="tl-timeline__text"><strong>Dönem sonu</strong><span class="text-secondary">{{ status_labels[subscription.status]|default(subscription.status) }}</span></div>
+                <time class="tl-timeline__time">{{ subscription.current_period_end|utc_present }}</time>
+            </li>
+        </ol>
+    </section>
 
     {% embed 'admin/_ui/form_section.html.twig' with { title: 'Genel bilgiler', heading_id: 'sub-general-heading' } %}
         {% block content %}

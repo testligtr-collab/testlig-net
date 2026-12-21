@@ -16,14 +16,14 @@
     {% if error_message is not null %}
         {% set reply_field_attrs = reply_field_attrs|merge({ 'aria-invalid': 'true' }) %}
     {% endif %}
-    <div class="aui-page admin-support-detail-page">
+    {% set total_all = counts.awaiting + counts.answered %}
+    <div class="container-xl aui-page admin-support-detail-page tl-p4 tl-support">
         {% include 'admin/_ui/page_header.html.twig' with {
-            title: ticket.subject,
-            description: 'Gönderim: ' ~ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') ~ '. Talebi inceler, gerekirse tek yanıt yazarsın.',
+            pretitle: 'Destek',
+            title: 'Destek talepleri',
+            description: 'Talepleri soldaki listeden seç, ortada yanıtla, sağda talep sahibini gör.',
             back_href: path('app_admin_support'),
-            back_label: 'Listeye dön',
-            heading_testid: 'admin-support-subject',
-            status: { code: ticket.status.value, label: ticket.status.label(), variant: ticket.status.badgeVariant(), testid: 'admin-support-status' }
+            back_label: 'Listeye dön'
         } only %}
 
         {% if error_message is not null %}
@@ -34,64 +34,124 @@
             } only %}
         {% endif %}
 
-        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Talep sahibi', heading_id: 'support-account-heading' } %}
-            {% block content %}
-                <dl class="aui-kv">
-                    <div class="aui-kv__item">
-                        <dt>E-posta</dt>
-                        <dd class="admin-support-page__wrap" data-testid="admin-support-owner-email">{{ ticket.owner.email }}</dd>
-                    </div>
-                    <div class="aui-kv__item">
-                        <dt>Hesap durumu</dt>
-                        <dd>
-                            {% include 'admin/_ui/status_chip.html.twig' with {
-                                code: ticket.owner.status.value,
-                                label: owner_status.label,
-                                variant: owner_status.variant
-                            } only %}
-                        </dd>
-                    </div>
-                </dl>
-            {% endblock %}
-        {% endembed %}
+        <div class="tl-inbox tl-inbox--detail">
+            <aside class="card tl-inbox__list" aria-label="Destek talepleri">
+                <nav class="tl-inbox__tabs" aria-label="Destek talebi durum filtresi" data-testid="admin-support-filters">
+                    <a class="tl-inbox__tab" href="{{ path('app_admin_support') }}">Tümü <span class="badge bg-secondary-lt">{{ total_all }}</span></a>
+                    <a class="tl-inbox__tab" href="{{ path('app_admin_support', {status: 'awaiting'}) }}" data-testid="admin-support-filter-awaiting">Yanıt bekliyor <span class="badge bg-yellow-lt">{{ counts.awaiting }}</span></a>
+                    <a class="tl-inbox__tab" href="{{ path('app_admin_support', {status: 'answered'}) }}" data-testid="admin-support-filter-answered">Yanıtlandı <span class="badge bg-green-lt">{{ counts.answered }}</span></a>
+                </nav>
+                <ul class="tl-inbox__items list-unstyled mb-0">
+                    {% for row in queue.rows %}
+                        {% set current = row.id.toRfc4122() == ticket.id.toRfc4122() %}
+                        <li>
+                            <a class="tl-inbox__item{{ current ? ' is-current' : '' }}" href="{{ path('app_admin_support_show', {id: row.id.toRfc4122()}) }}"{% if current %} aria-current="page"{% endif %}>
+                                <span class="tl-inbox__item-top">
+                                    <span class="tl-inbox__item-subject">{{ row.subject }}</span>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: row.status.value,
+                                        label: row.status.label(),
+                                        variant: row.status.badgeVariant()
+                                    } only %}
+                                </span>
+                                <span class="tl-inbox__item-meta">{{ row.owner.email }} · {{ row.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </aside>
 
-        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Talep metni', heading_id: 'support-body-heading' } %}
-            {% block content %}
-                <div class="aui-readonly" data-testid="admin-support-body">{{ ticket.body|nl2br }}</div>
-            {% endblock %}
-        {% endembed %}
-
-        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Yanıt', heading_id: 'support-reply-heading' } %}
-            {% block content %}
-                {% if ticket.replyBody is not null %}
-                    <div class="aui-readonly" data-testid="admin-support-reply">{{ ticket.replyBody|nl2br }}</div>
-                    {% if ticket.repliedAt %}
-                        <p class="aui-help">Yanıtlandı: {{ ticket.repliedAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</p>
+            <section class="card tl-inbox__conversation" aria-labelledby="support-conversation-heading">
+                <div class="card-header tl-inbox__conversation-head">
+                    <div>
+                        <h2 class="card-title mb-0" id="support-conversation-heading" data-testid="admin-support-subject">{{ ticket.subject }}</h2>
+                        <div class="text-secondary small">{{ ticket.owner.email }} · Gönderim: {{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</div>
+                    </div>
+                    <span class="ms-auto">
+                        {% include 'admin/_ui/status_chip.html.twig' with {
+                            code: ticket.status.value,
+                            label: ticket.status.label(),
+                            variant: ticket.status.badgeVariant(),
+                            testid: 'admin-support-status'
+                        } only %}
+                    </span>
+                </div>
+                <div class="card-body tl-inbox__messages">
+                    <div class="tl-bubble tl-bubble--incoming" id="support-body-heading">
+                        <div class="tl-bubble__meta">{{ ticket.owner.email }}</div>
+                        <div class="tl-bubble__body" data-testid="admin-support-body">{{ ticket.body|nl2br }}</div>
+                        <div class="tl-bubble__time">{{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</div>
+                    </div>
+                    {% if ticket.replyBody is not null %}
+                        <div class="tl-bubble tl-bubble--outgoing" id="support-reply-heading">
+                            <div class="tl-bubble__meta">Destek yanıtı</div>
+                            <div class="tl-bubble__body" data-testid="admin-support-reply">{{ ticket.replyBody|nl2br }}</div>
+                            {% if ticket.repliedAt %}
+                                <div class="tl-bubble__time">Yanıtlandı: {{ ticket.repliedAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</div>
+                            {% endif %}
+                        </div>
+                        <p class="text-secondary small mb-0">Bu talebe tek yanıt verilebilir; yanıt değiştirilemez.</p>
                     {% endif %}
-                    <p class="aui-help">Bu talebe tek yanıt verilebilir; yanıt değiştirilemez.</p>
-                {% else %}
-                    <form method="post" action="{{ path('app_admin_support_reply', {id: ticket.id.toRfc4122()}) }}" class="aui-form" novalidate data-testid="admin-support-reply-form">
-                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_reply_id) }}">
-                        <input type="hidden" name="expected_version" value="{{ ticket.version }}">
-                        <input type="hidden" name="expected_status" value="{{ ticket.status.value }}">
+                </div>
+                {% if ticket.replyBody is null %}
+                    <div class="card-footer tl-inbox__reply">
+                        <form method="post" action="{{ path('app_admin_support_reply', {id: ticket.id.toRfc4122()}) }}" class="aui-form" novalidate data-testid="admin-support-reply-form">
+                            <input type="hidden" name="_token" value="{{ csrf_token(csrf_reply_id) }}">
+                            <input type="hidden" name="expected_version" value="{{ ticket.version }}">
+                            <input type="hidden" name="expected_status" value="{{ ticket.status.value }}">
 
-                        {% include 'admin/_ui/field.html.twig' with {
-                            kind: 'textarea',
-                            id: 'admin-support-reply',
-                            name: 'reply_body',
-                            label: 'Yanıt metni',
-                            value: reply_input,
-                            rows: 6,
-                            help: 'En az ' ~ reply_min ~ ', en fazla ' ~ reply_max|number_format(0, ',', '.') ~ ' karakter. Düz metin olarak kaydedilir ve talep sahibine gösterilir. E-posta bildirimi gönderilmez.',
-                            attrs: reply_field_attrs
-                        } only %}
+                            {% include 'admin/_ui/field.html.twig' with {
+                                kind: 'textarea',
+                                id: 'admin-support-reply',
+                                name: 'reply_body',
+                                label: 'Yanıt metni',
+                                value: reply_input,
+                                rows: 4,
+                                help: 'En az ' ~ reply_min ~ ', en fazla ' ~ reply_max|number_format(0, ',', '.') ~ ' karakter. Düz metin olarak kaydedilir ve talep sahibine gösterilir. E-posta bildirimi gönderilmez.',
+                                attrs: reply_field_attrs
+                            } only %}
 
-                        {% include 'admin/_ui/form_actions.html.twig' with {
-                            actions: [{ kind: 'primary', label: 'Yanıtı kaydet', type: 'submit' }]
-                        } only %}
-                    </form>
+                            {% include 'admin/_ui/form_actions.html.twig' with {
+                                actions: [{ kind: 'primary', label: 'Yanıtı kaydet', type: 'submit' }]
+                            } only %}
+                        </form>
+                    </div>
                 {% endif %}
-            {% endblock %}
-        {% endembed %}
+            </section>
+
+            <aside class="tl-inbox__side" aria-label="Talep sahibi">
+                <section class="card" id="support-account-heading" aria-label="Talep sahibi">
+                    <div class="card-header">
+                        <h2 class="card-title">Talep sahibi</h2>
+                    </div>
+                    <div class="card-body">
+                        <dl class="tl-datagrid mb-0">
+                            <div>
+                                <dt>E-posta</dt>
+                                <dd class="admin-support-page__wrap" data-testid="admin-support-owner-email">{{ ticket.owner.email }}</dd>
+                            </div>
+                            <div>
+                                <dt>Hesap durumu</dt>
+                                <dd>
+                                    {% include 'admin/_ui/status_chip.html.twig' with {
+                                        code: ticket.owner.status.value,
+                                        label: owner_status.label,
+                                        variant: owner_status.variant
+                                    } only %}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Talep durumu</dt>
+                                <dd>{{ ticket.status.label() }}</dd>
+                            </div>
+                            <div>
+                                <dt>Oluşturuldu</dt>
+                                <dd>{{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </section>
+            </aside>
+        </div>
     </div>
 {% endblock %}

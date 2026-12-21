@@ -30,7 +30,7 @@
 {% if can_manage and offer.status != 'retired' %}
     {% set header_actions = header_actions|merge([{ kind: 'danger', label: 'Satışı durdur', href: path('app_admin_offer_retire_confirm', {id: offer.id}) }]) %}
 {% endif %}
-<div class="aui-page">
+<div class="container-xl aui-page tl-p4 tl-p4-detail">
     {% include 'admin/_ui/page_header.html.twig' with {
         title: offer.name,
         description: 'Teklifin paket, fiyat ve faturalama bilgilerini buradan görürsün.',
@@ -46,6 +46,20 @@
             <button type="submit" class="aui-btn aui-btn--primary">Satışa aç</button>
         </form>
     {% endif %}
+
+    <section class="card tl-detail-timeline mb-3" aria-labelledby="offer-timeline-heading">
+        <div class="card-header"><h2 class="card-title" id="offer-timeline-heading">Ne oldu?</h2></div>
+        <ol class="tl-timeline list-unstyled mb-0">
+            <li class="tl-timeline__item is-done">
+                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                <div class="tl-timeline__text"><strong>Teklif</strong><span class="text-secondary">{{ offer.price_amount_minor|money_try(offer.currency) }} · {{ offer.package_name }}</span></div>
+            </li>
+            <li class="tl-timeline__item">
+                <span class="tl-timeline__dot" aria-hidden="true"></span>
+                <div class="tl-timeline__text"><strong>Durum</strong><span class="text-secondary">{{ admin_commerce_status(offer.status).label }}</span></div>
+            </li>
+        </ol>
+    </section>
 
     {% embed 'admin/_ui/form_section.html.twig' with { title: 'Genel bilgiler', heading_id: 'offer-general-heading' } %}
         {% block content %}

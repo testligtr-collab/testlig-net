@@ -18,7 +18,7 @@
     } %}
     {% set filtering = admin_filters_active(content_filters) %}
     {% set recon_value = filters.needs_reconciliation is same as(true) ? '1' : (filters.needs_reconciliation is same as(false) ? '0' : '') %}
-    <div class="aui-page admin-payment-page">
+    <div class="container-xl aui-page admin-payment-page tl-p4 tl-p4-listpage">
         {% include 'admin/_ui/page_header.html.twig' with {
             title: 'Ödemeler',
             description: 'Ödeme denemelerini durum ve tutarlarıyla buradan görürsün.'

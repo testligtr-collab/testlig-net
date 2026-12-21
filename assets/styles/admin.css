@@ -498,8 +498,7 @@ body.is-admin-panel {
     color: #8a1f1f;
 }
 
-.is-admin-panel .admin-status--limited,
-.is-admin-panel .chip--accent {
+.is-admin-panel .admin-status--limited {
     background: var(--tl-brand-soft);
     color: #1f6499;
 }

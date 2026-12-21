@@ -81,16 +81,66 @@ final class AdminCommerceCatalogQuery
         $assessmentCounts = $this->grantCountsByVersionIds(AccessPackageAssessmentGrant::class, $versionIds);
         $contentCounts = $this->grantCountsByVersionIds(AccessPackageLearningContentGrant::class, $versionIds);
 
+        $offersByPackage = [];
+        $subscribersByPackage = [];
+        if ([] !== $packageIds) {
+            /** @var list<CommercialOffer> $offers */
+            $offers = $this->em->createQueryBuilder()
+                ->select('o')
+                ->from(CommercialOffer::class, 'o')
+                ->andWhere('o.package IN (:packageIds)')
+                ->setParameter('packageIds', $packageIds)
+                ->orderBy('o.priceAmountMinor', 'ASC')
+                ->getQuery()
+                ->getResult();
+            foreach ($offers as $offer) {
+                $offersByPackage[$offer->getPackage()->getId()->toRfc4122()][] = [
+                    'name' => $offer->getName(),
+                    'status' => $offer->getStatus()->value,
+                    'price_amount_minor' => $offer->getPriceAmountMinor(),
+                    'currency' => $offer->getCurrency(),
+                    'billing_interval' => $offer->getBillingInterval()?->value,
+                    'billing_type' => $offer->getBillingType()->value,
+                ];
+            }
+
+            /** @var list<array{packageId: mixed, total: mixed}> $subscriberRows */
+            $subscriberRows = $this->em->createQueryBuilder()
+                ->select('IDENTITY(s.package) AS packageId', 'COUNT(s.id) AS total')
+                ->from(CommerceSubscription::class, 's')
+                ->andWhere('s.package IN (:packageIds)')
+                ->andWhere('s.status = :active')
+                ->setParameter('packageIds', $packageIds)
+                ->setParameter('active', CommerceSubscriptionStatus::Active->value)
+                ->groupBy('s.package')
+                ->getQuery()
+                ->getArrayResult();
+            foreach ($subscriberRows as $subscriberRow) {
+                $packageId = $subscriberRow['packageId'];
+                if ($packageId instanceof Uuid) {
+                    $packageId = $packageId->toRfc4122();
+                } elseif (\is_string($packageId) && 16 === \strlen($packageId)) {
+                    $packageId = Uuid::fromBinary($packageId)->toRfc4122();
+                }
+                $subscribersByPackage[(string) $packageId] = (int) $subscriberRow['total'];
+            }
+        }
+
         /** @var list<array<string, mixed>> $items */
         $items = [];
         foreach ($rows as $package) {
             $packageKey = $package->getId()->toRfc4122();
             $activeVersion = $activeByPackage[$packageKey] ?? null;
             $versionKey = $activeVersion?->getId()->toRfc4122();
+            $packageOffers = $offersByPackage[$packageKey] ?? [];
+            $activeOffers = array_values(array_filter($packageOffers, static fn (array $offer): bool => 'active' === $offer['status']));
             $items[] = [
                 'id' => $packageKey,
                 'code' => $package->getCode(),
                 'name' => $package->getName(),
+                'description' => $package->getDescription(),
+                'offers' => [] !== $activeOffers ? $activeOffers : $packageOffers,
+                'active_subscriber_count' => $subscribersByPackage[$packageKey] ?? 0,
                 'target_type' => $package->getTargetType()->value,
                 'status' => $package->getStatus()->value,
                 'active_version_number' => $activeVersion?->getVersionNumber(),

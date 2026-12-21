@@ -14,7 +14,7 @@
     {% set status = admin_webhook_status(event.status.value) %}
     {% set environment_label = admin_webhook_environment(event.environment.value) %}
     {% set event_type_label = admin_webhook_event_type(event.eventType.value) %}
-    <div class="aui-page admin-webhook-detail">
+    <div class="container-xl aui-page admin-webhook-detail tl-p4 tl-p4-detail">
         {% include 'admin/_ui/page_header.html.twig' with {
             title: 'Ödeme bildirimi detayı',
             description: 'Bildirimin durumunu ve zamanını buradan görürsün.',
@@ -24,6 +24,21 @@
             status: { code: event.status.value, label: status.label, variant: status.variant }
         } only %}
         <span class="sr-only admin-webhook-detail__status">{{ status.label }}</span>
+
+        <section class="card tl-detail-timeline mb-3" aria-labelledby="webhook-timeline-heading">
+            <div class="card-header"><h2 class="card-title" id="webhook-timeline-heading">Ne oldu?</h2></div>
+            <ol class="tl-timeline list-unstyled mb-0">
+                <li class="tl-timeline__item is-done">
+                    <span class="tl-timeline__dot" aria-hidden="true"></span>
+                    <div class="tl-timeline__text"><strong>Bildirim alındı</strong><span class="text-secondary">{{ event_type_label }}</span></div>
+                    <time class="tl-timeline__time">{{ event.receivedAt|utc_present }}</time>
+                </li>
+                <li class="tl-timeline__item">
+                    <span class="tl-timeline__dot" aria-hidden="true"></span>
+                    <div class="tl-timeline__text"><strong>İşleme durumu</strong><span class="text-secondary">{{ status.label }} · {{ event.attemptCount }} deneme</span></div>
+                </li>
+            </ol>
+        </section>
 
         <div class="aui-split">
             <div class="aui-split__main">
