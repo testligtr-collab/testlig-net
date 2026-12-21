@@ -27,6 +27,57 @@ final class PublicCatalogController extends AbstractController
     private const STAGE_LABELS = ['ilkokul' => 'İlkokul', 'ortaokul' => 'Ortaokul', 'lise' => 'Lise'];
     private const SLUG_PATTERN = '[a-z0-9]+(?:-[a-z0-9]+)*';
 
+    /**
+     * Giriş gerektiren alanlar ve herkese açık olmayan uçlar. Önekler debug:router çıktısındaki
+     * rota kökleridir. Giriş, kayıt, şifre sıfırlama ve herkese açık katalog sayfaları açık kalır.
+     *
+     * @var list<string>
+     */
+    private const ROBOTS_DISALLOWED_PATHS = [
+        '/yonetim',
+        '/ogrenci',
+        '/ogretmen',
+        '/veli',
+        '/kurum',
+        '/calisma-alani',
+        '/hesabim',
+        '/bildirimler',
+        '/destek',
+        '/geri-bildirim',
+        '/basvuru',
+        '/davet',
+        '/webhook',
+        '/onizleme',
+        '/api',
+    ];
+
+    /**
+     * Site içeriğinin tamamının kapalı olduğu yapay zekâ tarayıcıları.
+     *
+     * @var list<string>
+     */
+    private const ROBOTS_AI_BOTS = [
+        'GPTBot',
+        'ChatGPT-User',
+        'OAI-SearchBot',
+        'CCBot',
+        'ClaudeBot',
+        'anthropic-ai',
+        'Claude-Web',
+        'Google-Extended',
+        'PerplexityBot',
+        'Bytespider',
+        'Amazonbot',
+        'Applebot-Extended',
+        'meta-externalagent',
+        'FacebookBot',
+        'cohere-ai',
+        'Diffbot',
+        'Omgilibot',
+        'ImagesiftBot',
+        'YouBot',
+    ];
+
     public function __construct(
         private readonly PublicCatalogQuery $catalog,
         private readonly BlogPostRepository $blogPosts,
@@ -172,7 +223,14 @@ final class PublicCatalogController extends AbstractController
     public function robots(): Response
     {
         $sitemap = $this->generateUrl('app_public_sitemap', [], UrlGeneratorInterface::ABSOLUTE_URL);
-        $body = "User-agent: *\nAllow: /\n\nSitemap: ".$sitemap."\n";
+        $body = "User-agent: *\nAllow: /\n";
+        foreach (self::ROBOTS_DISALLOWED_PATHS as $path) {
+            $body .= 'Disallow: '.$path."\n";
+        }
+        foreach (self::ROBOTS_AI_BOTS as $bot) {
+            $body .= "\nUser-agent: ".$bot."\nDisallow: /\n";
+        }
+        $body .= "\nSitemap: ".$sitemap."\n";
         $response = new Response($body, Response::HTTP_OK, ['Content-Type' => 'text/plain; charset=UTF-8']);
         $this->discoveryHeaders($response);
 

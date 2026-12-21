@@ -143,7 +143,24 @@ final class PublicCatalogControllerTest extends WebTestCase
 
         $client->request('GET', '/robots.txt');
         self::assertResponseIsSuccessful();
-        self::assertStringContainsString('Sitemap:', (string) $client->getResponse()->getContent());
+        self::assertStringContainsString('text/plain', (string) $client->getResponse()->headers->get('content-type'));
+        $robots = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('Sitemap:', $robots);
+        self::assertMatchesRegularExpression('/^User-agent: \*\nAllow: \/\n/m', $robots);
+        self::assertMatchesRegularExpression('/^Disallow: \/yonetim$/m', $robots);
+        self::assertMatchesRegularExpression('/^User-agent: GPTBot\nDisallow: \/$/m', $robots);
+        self::assertDoesNotMatchRegularExpression('/^Disallow: \/$/m', explode("\n\n", $robots)[0]);
+        $lines = array_values(array_filter(explode("\n", trim($robots)), static fn (string $line): bool => '' !== $line));
+        self::assertStringStartsWith('Sitemap: ', (string) end($lines));
+        foreach (['GPTBot', 'ChatGPT-User', 'OAI-SearchBot', 'CCBot', 'ClaudeBot', 'anthropic-ai', 'Claude-Web', 'Google-Extended', 'PerplexityBot', 'Bytespider', 'Amazonbot', 'Applebot-Extended', 'meta-externalagent', 'FacebookBot', 'cohere-ai', 'Diffbot', 'Omgilibot', 'ImagesiftBot', 'YouBot'] as $bot) {
+            self::assertMatchesRegularExpression('/^User-agent: '.preg_quote($bot, '/').'\nDisallow: \/$/m', $robots, $bot);
+        }
+        foreach (['/ogrenci', '/ogretmen', '/veli', '/kurum', '/hesabim', '/api'] as $privatePath) {
+            self::assertMatchesRegularExpression('/^Disallow: '.preg_quote($privatePath, '/').'$/m', $robots, $privatePath);
+        }
+        foreach (['/giris', '/kayit', '/dersler', '/haberler', '/soru-cevap', '/blog'] as $publicPath) {
+            self::assertDoesNotMatchRegularExpression('/^Disallow: '.preg_quote($publicPath, '/').'$/m', $robots, $publicPath);
+        }
 
         $client->request('GET', '/giris');
         self::assertStringContainsString('noindex', (string) $client->getResponse()->headers->get('x-robots-tag'));
