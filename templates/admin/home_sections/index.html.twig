@@ -11,69 +11,34 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-home-sections">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            title: 'Ana sayfa bölümleri',
-            description: 'Herkese açık ana sayfadaki kayıtlı bölümlerin sırasını ve güvenli görünürlüğünü tek kayıt işlemiyle yönetin.'
-        } only %}
+    <div
+        class="container-xl aui-page aui-home-sections tl-p3-cards"
+        data-controller="homepage-sections"
+        data-homepage-sections-defaults-value="{{ default_entries|json_encode|e('html_attr') }}"
+    >
+        <div class="tl-p3-header">
+            {% include 'admin/_ui/page_header.html.twig' with {
+                pretitle: 'Site ve yayın',
+                title: 'Ana sayfa bölümleri',
+                description: 'Bölümleri sürükleyerek sırala, anahtarla gizle. Sağda canlı küçük önizleme.'
+            } only %}
+            <div class="tl-p3-header__actions">
+                <span class="text-secondary small" data-homepage-sections-target="dirtyCount">Yayınlanmamış değişiklik: 0</span>
+                <button type="button" class="btn btn-outline-secondary" data-action="homepage-sections#undo" data-homepage-sections-target="undoButton" disabled>Geri al</button>
+                <button type="submit" form="home-sections-form" class="btn btn-primary">Düzeni kaydet</button>
+            </div>
+        </div>
 
         {% if error_message is not null %}
             <div class="aui-notice aui-notice--{{ error_tone }}" role="alert" tabindex="-1" data-testid="home-sections-error">{{ error_message }}</div>
         {% endif %}
 
-        <section class="aui-card aui-form-section aui-home-sections-meta" aria-labelledby="home-sections-status-heading">
-            <h2 id="home-sections-status-heading">Mevcut yayın düzeni</h2>
-            <dl class="aui-home-sections-meta__list">
-                <div>
-                    <dt>Yapılandırma durumu</dt>
-                    <dd>
-                        <span class="aui-chip aui-chip--{{ resolved.hasCustomLayout ? 'success' : 'neutral' }}" data-testid="home-sections-layout-state">
-                            <span class="aui-chip__dot" aria-hidden="true"></span><span>{{ resolved.hasCustomLayout ? 'Kaydedilmiş düzen etkin' : 'Varsayılan düzen etkin' }}</span>
-                        </span>
-                    </dd>
-                </div>
-                <div>
-                    <dt>Görünür bölüm sayısı</dt>
-                    <dd>{{ resolved.visibleSections|length }} / {{ resolved.sections|length }}</dd>
-                </div>
-                {% if updated_at_local is not null %}
-                    <div>
-                        <dt>Son güncelleme</dt>
-                        <dd>{{ updated_at_local }}</dd>
-                    </div>
-                {% endif %}
-            </dl>
-            {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Düzen numarası', value: resolved.version, testid: 'home-sections-version' }] } only %}
-        </section>
-
-        <section class="aui-card aui-form-section aui-home-sections-fixed" aria-labelledby="home-sections-fixed-heading">
-            <h2 id="home-sections-fixed-heading">Sabit tutulan alanlar ve bağlantı kuralları</h2>
-            <p class="aui-text-muted">Aşağıdaki sayfa kabuğu alanları sabittir; site içi çapa bağlantıları ve yasal erişim bozulmasın diye kilitli tutulur.</p>
-            <ul class="aui-home-sections-fixed__list">
-                {% for area in fixed_chrome_areas %}
-                    <li class="aui-home-sections-fixed__item">
-                        <div class="aui-home-sections-fixed__head">
-                            <strong>{{ area.label }}</strong>
-                            <span class="aui-chip aui-chip--info">
-                                <span class="aui-chip__dot" aria-hidden="true"></span><span>Sabit alan</span>
-                            </span>
-                        </div>
-                        <p class="aui-text-muted">{{ area.detail }}</p>
-                    </li>
-                {% endfor %}
-            </ul>
-        </section>
-
-        <section class="aui-card aui-form-section" aria-labelledby="home-sections-form-heading">
-            <h2 id="home-sections-form-heading">Bölüm sıralama ve görünürlük</h2>
-            <p class="aui-text-muted">Taşınabilir bölümleri yukarı veya aşağı düğmeleriyle sıralayın, izin verilen bölümlerin görünürlüğünü seçin ve ardından tek kaydetme düğmesiyle uygulayın.</p>
-
+        <div class="tl-home-layout">
             <form
+                id="home-sections-form"
                 method="post"
                 action="{{ path('app_admin_home_sections_save') }}"
-                class="aui-home-sections-form"
-                data-controller="homepage-sections"
-                data-homepage-sections-defaults-value="{{ default_entries|json_encode|e('html_attr') }}"
+                class="aui-home-sections-form card tl-home-list-card"
                 novalidate
             >
                 <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
@@ -81,37 +46,50 @@
 
                 <p class="sr-only" role="status" aria-live="polite" data-homepage-sections-target="liveStatus"></p>
 
-                <ol class="aui-home-sections-list" data-homepage-sections-target="list">
+                <div class="card-body py-2 d-flex flex-wrap align-items-center gap-2 border-bottom">
+                    <span class="aui-chip aui-chip--{{ resolved.hasCustomLayout ? 'success' : 'neutral' }} badge {{ resolved.hasCustomLayout ? 'bg-green-lt' : 'bg-secondary-lt' }}" data-testid="home-sections-layout-state">
+                        {{ resolved.hasCustomLayout ? 'Kaydedilmiş düzen etkin' : 'Varsayılan düzen etkin' }}
+                    </span>
+                    <span class="text-secondary small">Görünür bölüm: {{ resolved.visibleSections|length }} / {{ resolved.sections|length }}</span>
+                    {% if updated_at_local is not null %}
+                        <span class="text-secondary small">Son güncelleme: {{ updated_at_local }}</span>
+                    {% endif %}
+                    <span class="visually-hidden">{% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Düzen numarası', value: resolved.version, testid: 'home-sections-version' }] } only %}</span>
+                </div>
+
+                <ol class="aui-home-sections-list tl-home-list" data-homepage-sections-target="list">
                     {% for section in resolved.sections %}
                         <li
-                            class="aui-home-section-row{{ not section.canReorder ? ' aui-home-section-row--fixed' : '' }}"
+                            class="aui-home-section-row tl-home-row{{ not section.canReorder ? ' aui-home-section-row--fixed tl-home-row--fixed' : '' }}{{ section.canHide and not section.visible ? ' tl-home-row--hidden' : '' }}"
                             data-homepage-sections-target="row"
                             data-section-key="{{ section.key }}"
                             data-section-title="{{ section.title }}"
                             data-can-reorder="{{ section.canReorder ? '1' : '0' }}"
                             data-can-hide="{{ section.canHide ? '1' : '0' }}"
                             data-testid="home-section-row-{{ section.key }}"
+                            {% if section.canReorder %}draggable="true" data-action="dragstart->homepage-sections#dragStart dragover->homepage-sections#dragOver drop->homepage-sections#drop dragend->homepage-sections#dragEnd"{% endif %}
                         >
                             <input type="hidden" name="order[]" value="{{ section.key }}">
 
-                            <div class="aui-home-section-row__order" aria-hidden="true">
+                            <span class="tl-drag-handle" aria-hidden="true" title="{{ section.canReorder ? 'Sürükleyerek sırala' : 'Sabit konum' }}">
+                                <svg width="14" height="18" viewBox="0 0 14 18" fill="currentColor"><circle cx="4" cy="3" r="1.5"/><circle cx="10" cy="3" r="1.5"/><circle cx="4" cy="9" r="1.5"/><circle cx="10" cy="9" r="1.5"/><circle cx="4" cy="15" r="1.5"/><circle cx="10" cy="15" r="1.5"/></svg>
+                            </span>
+
+                            <div class="aui-home-section-row__order tl-home-row__order" aria-hidden="true">
                                 <span class="aui-home-section-row__num" data-homepage-sections-target="position">{{ section.position }}</span>
                             </div>
 
-                            <div class="aui-home-section-row__body">
+                            <div class="aui-home-section-row__body tl-home-row__body">
                                 <div class="aui-home-section-row__title-line">
                                     <h3 class="aui-home-section-row__title">{{ section.title }}</h3>
-                                    <span class="aui-home-section-row__badges">
-                                        <span class="aui-chip aui-chip--{{ section.canReorder ? 'neutral' : 'limited' }}">
-                                            <span class="aui-chip__dot" aria-hidden="true"></span><span>{{ section.canReorder ? 'Taşınabilir' : 'Sabit konum' }}</span>
-                                        </span>
-                                        <span class="aui-chip aui-chip--{{ section.canHide ? (section.visible ? 'success' : 'warning') : 'limited' }}">
-                                            <span class="aui-chip__dot" aria-hidden="true"></span><span>{{ section.canHide ? (section.visible ? 'Görünür' : 'Gizli') : 'Zorunlu görünür' }}</span>
-                                        </span>
-                                    </span>
+                                    {% if not section.canReorder %}
+                                        <span class="badge bg-secondary-lt">{{ section.key == 'hero' ? 'Sabit · ilk sırada' : 'Sabit · son sırada' }}</span>
+                                    {% endif %}
                                 </div>
-
                                 <p class="aui-home-section-row__desc">{{ section.description }}</p>
+                                {% if section.lockNote is not null %}
+                                    <p class="aui-home-section-row__lock">{{ section.lockNote }}</p>
+                                {% endif %}
                                 <details class="aui-tech aui-home-section-row__tech">
                                     <summary>Teknik bilgiler</summary>
                                     <p>
@@ -121,51 +99,64 @@
                                         {% endif %}
                                     </p>
                                 </details>
-
-                                {% if section.lockNote is not null %}
-                                    <p class="aui-home-section-row__lock">{{ section.lockNote }}</p>
-                                {% endif %}
                             </div>
 
-                            <div class="aui-home-section-row__controls">
-                                <div class="aui-home-section-row__visibility">
+                            <div class="aui-home-section-row__controls tl-home-row__controls">
+                                <div class="aui-home-section-row__visibility tl-switch">
                                     {% if section.canHide %}
-                                        <label for="visibility-{{ section.key }}">Görünürlük</label>
                                         <select
                                             id="visibility-{{ section.key }}"
                                             name="visibility[{{ section.key }}]"
-                                            class="aui-home-section-select"
+                                            class="aui-home-section-select tl-switch__select"
                                             data-homepage-sections-target="visibilitySelect"
+                                            data-action="change->homepage-sections#visibilityChanged"
+                                            aria-label="{{ section.title }} görünürlüğü"
                                         >
                                             <option value="1"{% if section.visible %} selected{% endif %}>Görünür</option>
                                             <option value="0"{% if not section.visible %} selected{% endif %}>Gizli</option>
                                         </select>
+                                        <input
+                                            type="checkbox"
+                                            class="form-check-input tl-switch__input"
+                                            role="switch"
+                                            data-homepage-sections-target="visibilitySwitch"
+                                            data-action="change->homepage-sections#switchChanged"
+                                            aria-label="{{ section.title }} görünür"
+                                            tabindex="-1"
+                                            {% if section.visible %}checked{% endif %}
+                                        >
+                                        <label for="visibility-{{ section.key }}" class="tl-switch__label">Düzenle</label>
                                     {% else %}
                                         <input type="hidden" name="visibility[{{ section.key }}]" value="1">
-                                        <span class="aui-home-section-fixed-label">Görünürlük kilitli (Her zaman görünür)</span>
+                                        <span class="form-check form-switch m-0">
+                                            <input class="form-check-input tl-switch__input" type="checkbox" role="switch" checked disabled aria-label="{{ section.title }} her zaman görünür">
+                                        </span>
+                                        <span class="aui-home-section-fixed-label tl-switch__label">Düzenle</span>
                                     {% endif %}
                                 </div>
 
-                                <div class="aui-home-section-row__moves">
+                                <div class="aui-home-section-row__moves tl-home-row__moves">
                                     {% if section.canReorder %}
                                         <button
                                             type="button"
-                                            class="aui-btn aui-btn--secondary aui-btn--small aui-home-section-btn"
+                                            class="btn btn-sm btn-ghost-secondary btn-icon aui-home-section-btn"
                                             data-homepage-sections-target="moveUp"
                                             data-action="homepage-sections#moveUp"
                                             aria-label="{{ section.title }} bölümünü yukarı taşı"
+                                            title="Yukarı taşı"
                                             {% if section.key == first_reorderable_key %}disabled{% endif %}
-                                        >Yukarı taşı</button>
+                                        ><span aria-hidden="true">↑</span><span class="visually-hidden">Yukarı taşı</span></button>
                                         <button
                                             type="button"
-                                            class="aui-btn aui-btn--secondary aui-btn--small aui-home-section-btn"
+                                            class="btn btn-sm btn-ghost-secondary btn-icon aui-home-section-btn"
                                             data-homepage-sections-target="moveDown"
                                             data-action="homepage-sections#moveDown"
                                             aria-label="{{ section.title }} bölümünü aşağı taşı"
+                                            title="Aşağı taşı"
                                             {% if section.key == last_reorderable_key %}disabled{% endif %}
-                                        >Aşağı taşı</button>
+                                        ><span aria-hidden="true">↓</span><span class="visually-hidden">Aşağı taşı</span></button>
                                     {% else %}
-                                        <span class="aui-home-section-fixed-label">{{ section.key == 'hero' ? 'Sabit ilk konum' : 'Sabit son konum' }}</span>
+                                        <span class="aui-home-section-fixed-label visually-hidden">{{ section.key == 'hero' ? 'Sabit ilk konum' : 'Sabit son konum' }}</span>
                                     {% endif %}
                                 </div>
                             </div>
@@ -173,12 +164,46 @@
                     {% endfor %}
                 </ol>
 
-                <div class="aui-home-sections-form__actions">
-                    <button type="submit" class="aui-btn aui-btn--primary">Düzeni kaydet</button>
-                    <button type="button" class="aui-btn aui-btn--secondary" data-action="homepage-sections#resetToDefault">Varsayılan sırayı forma yükle</button>
-                    <a class="aui-btn aui-btn--secondary" href="{{ path('app_admin_home_sections_preview') }}">Kaydedilmiş düzeni önizle</a>
+                <div class="card-footer aui-home-sections-form__actions d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-secondary" data-action="homepage-sections#resetToDefault">Varsayılan sırayı forma yükle</button>
+                    <a class="btn btn-outline-secondary" href="{{ path('app_admin_home_sections_preview') }}">Kaydedilmiş düzeni önizle</a>
                 </div>
             </form>
-        </section>
+
+            <aside class="card tl-home-preview" aria-labelledby="home-preview-heading">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h2 class="card-title mb-0" id="home-preview-heading">Önizleme</h2>
+                    <span class="d-none d-md-flex gap-1" aria-hidden="true">
+                        <span class="btn btn-sm btn-primary">Masaüstü</span>
+                        <span class="btn btn-sm btn-ghost-secondary">Telefon</span>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div class="tl-home-preview__frame" aria-hidden="true">
+                        <div class="tl-home-preview__bar"></div>
+                        <ol class="tl-home-preview__list list-unstyled" data-homepage-sections-target="preview"></ol>
+                    </div>
+                    <a class="btn btn-outline-secondary w-100 mt-3" href="{{ path('app_admin_home_sections_preview') }}">Tam sayfa önizle</a>
+                </div>
+            </aside>
+        </div>
+
+        <details class="card aui-home-sections-fixed mt-3" open>
+            <summary class="card-header"><span class="card-title">Sabit tutulan alanlar ve bağlantı kuralları</span></summary>
+            <div class="card-body">
+                <p class="aui-text-muted">Aşağıdaki sayfa kabuğu alanları sabittir; site içi çapa bağlantıları ve yasal erişim bozulmasın diye kilitli tutulur.</p>
+                <ul class="aui-home-sections-fixed__list">
+                    {% for area in fixed_chrome_areas %}
+                        <li class="aui-home-sections-fixed__item">
+                            <div class="aui-home-sections-fixed__head">
+                                <strong>{{ area.label }}</strong>
+                                <span class="aui-chip aui-chip--info badge bg-azure-lt">Sabit alan</span>
+                            </div>
+                            <p class="aui-text-muted">{{ area.detail }}</p>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </details>
     </div>
 {% endblock %}

@@ -29,8 +29,14 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-pages-form">
+    <div
+        class="container-xl aui-page aui-pages-form tl-p3-cards"
+        data-controller="content-editor-preview"
+        data-content-editor-preview-base-path-value="sayfalar"
+        data-content-editor-preview-host-value="{{ app.request.host }}"
+    >
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Site ve yayın · Sayfalar',
             title: page_title,
             description: is_edit
                 ? (slug_locked
@@ -45,11 +51,14 @@
             {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: error_message } only %}
         {% endif %}
 
-        <div class="aui-split aui-split--form">
+        <div class="aui-split aui-split--form tl-editor-layout">
             <div class="aui-split__main">
-                {% embed 'admin/_ui/form_section.html.twig' with { title: 'Sayfa içeriği', heading_id: 'page-form-fields-heading' } %}
-                    {% block content %}
-                        <form class="aui-pages-form aui-stack" method="post" action="{{ form_action }}" novalidate>
+                <section class="card aui-card tl-editor-card" aria-labelledby="page-form-fields-heading">
+                    <div class="card-header">
+                        <h2 id="page-form-fields-heading" class="card-title">Sayfa içeriği</h2>
+                    </div>
+                    <div class="card-body">
+                        <form class="aui-pages-form tl-editor" method="post" action="{{ form_action }}" novalidate>
                             <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
                             {% if is_edit %}
                                 <input type="hidden" name="expected_version" value="{{ page.version }}">
@@ -58,15 +67,30 @@
                                 <input type="hidden" name="create_token" value="{{ create_token|default('') }}">
                             {% endif %}
 
-                            <div class="aui-field">
-                                <label class="aui-label" for="page-title">Başlık</label>
-                                <input class="aui-control" id="page-title" type="text" name="title" value="{{ title_value }}" required maxlength="{{ title_max }}" autocomplete="off" aria-describedby="page-title-help">
+                            <div class="aui-field tl-editor__title">
+                                <label class="aui-label tl-editor__label" for="page-title">Başlık</label>
+                                <input class="aui-control tl-editor__title-input" id="page-title" type="text" name="title" value="{{ title_value }}" required maxlength="{{ title_max }}" autocomplete="off" aria-describedby="page-title-help" placeholder="Başlık" data-content-editor-preview-target="titleInput" data-action="input->content-editor-preview#update">
                                 <p id="page-title-help" class="aui-help">{{ title_min }}–{{ title_max }} karakter. Düz metin.</p>
+                            </div>
+
+                            <div class="aui-field tl-editor__subtitle">
+                                <label class="aui-label tl-editor__label" for="page-summary">Kısa özet</label>
+                                <input class="aui-control tl-editor__subtitle-input" id="page-summary" type="text" name="summary" value="{{ summary_value }}" required maxlength="{{ summary_max }}" autocomplete="off" aria-describedby="page-summary-help" placeholder="Kısa özet" data-content-editor-preview-target="summaryInput" data-action="input->content-editor-preview#update">
+                                <p id="page-summary-help" class="aui-help">{{ summary_min }}–{{ summary_max }} karakter. Sayfa başında özet olarak görünür.</p>
+                            </div>
+
+                            <div class="tl-editor__writing">
+                                {% include 'admin/_ui/content_editor_toolbar.html.twig' %}
+                                <div class="aui-field">
+                                    <label class="aui-label tl-editor__label" for="page-body">Sayfa metni</label>
+                                    <textarea class="aui-control tl-editor__body" id="page-body" name="body" required maxlength="{{ body_max }}" rows="14" aria-describedby="page-body-help" placeholder="Yazmaya devam et…" data-content-editor-preview-target="body">{{ body_value }}</textarea>
+                                    <p id="page-body-help" class="aui-help">{{ body_min }}–{{ body_max }} karakter. Düz metin; paragraf ve satır sonları korunur, HTML etiketleri kabul edilmez.</p>
+                                </div>
                             </div>
 
                             <div class="aui-field">
                                 <label class="aui-label" for="page-slug">Sayfa adresi</label>
-                                <input class="aui-control" id="page-slug" type="text" name="slug" value="{{ slug_value }}" {% if slug_locked %}disabled{% endif %} maxlength="{{ slug_max }}" autocomplete="off" aria-describedby="page-slug-help">
+                                <input class="form-control aui-control" id="page-slug" type="text" name="slug" value="{{ slug_value }}" {% if slug_locked %}disabled{% endif %} maxlength="{{ slug_max }}" autocomplete="off" aria-describedby="page-slug-help" data-content-editor-preview-target="slugInput" data-action="input->content-editor-preview#update">
                                 <p id="page-slug-help" class="aui-help">
                                     {% if slug_locked %}
                                         Adres ilk yayımdan sonra sabittir: <code>/sayfalar/{{ page.slug }}</code>
@@ -78,57 +102,50 @@
                                 </p>
                             </div>
 
-                            <div class="aui-field">
-                                <label class="aui-label" for="page-summary">Kısa özet</label>
-                                <input class="aui-control" id="page-summary" type="text" name="summary" value="{{ summary_value }}" required maxlength="{{ summary_max }}" autocomplete="off" aria-describedby="page-summary-help">
-                                <p id="page-summary-help" class="aui-help">{{ summary_min }}–{{ summary_max }} karakter. Sayfa başında özet olarak görünür.</p>
-                            </div>
-
-                            <div class="aui-field">
-                                <label class="aui-label" for="page-body">Sayfa metni</label>
-                                <textarea class="aui-control" id="page-body" name="body" required maxlength="{{ body_max }}" rows="12" aria-describedby="page-body-help">{{ body_value }}</textarea>
-                                <p id="page-body-help" class="aui-help">{{ body_min }}–{{ body_max }} karakter. Düz metin; paragraf ve satır sonları korunur, HTML etiketleri kabul edilmez.</p>
-                            </div>
-
-                            <fieldset class="aui-fieldset">
+                            <fieldset class="aui-fieldset tl-editor__seo">
                                 <legend class="aui-fieldset__legend">Arama görünümü (isteğe bağlı)</legend>
 
                                 <div class="aui-field">
                                     <label class="aui-label" for="page-seo-title">Arama başlığı</label>
-                                    <input class="aui-control" id="page-seo-title" type="text" name="seo_title" value="{{ seo_title_value }}" maxlength="{{ seo_title_max }}" autocomplete="off" aria-describedby="page-seo-title-help" data-testid="page-seo-title">
+                                    <input class="form-control aui-control" id="page-seo-title" type="text" name="seo_title" value="{{ seo_title_value }}" maxlength="{{ seo_title_max }}" autocomplete="off" aria-describedby="page-seo-title-help" data-testid="page-seo-title" data-content-editor-preview-target="seoTitle" data-action="input->content-editor-preview#update">
                                     <p id="page-seo-title-help" class="aui-help">En fazla {{ seo_title_max }} karakter, düz metin. Boş bırakılırsa sayfa başlığı kullanılır (“{{ title_value is not empty ? title_value : 'Sayfa başlığı' }} — Testlig”). Yalnızca tarayıcı sekmesi ve arama sonucu başlığı değişir; sayfadaki H1, adres ve menü etiketi aynı kalır. İki alan da temizlenirse sayfa varsayılan görünümüne döner.</p>
                                 </div>
 
                                 <div class="aui-field">
                                     <label class="aui-label" for="page-seo-description">Meta açıklaması</label>
-                                    <textarea class="aui-control" id="page-seo-description" name="seo_description" maxlength="{{ seo_description_max }}" rows="3" aria-describedby="page-seo-description-help" data-testid="page-seo-description">{{ seo_description_value }}</textarea>
+                                    <textarea class="form-control aui-control" id="page-seo-description" name="seo_description" maxlength="{{ seo_description_max }}" rows="3" aria-describedby="page-seo-description-help" data-testid="page-seo-description" data-content-editor-preview-target="seoDescription" data-action="input->content-editor-preview#update">{{ seo_description_value }}</textarea>
                                     <p id="page-seo-description-help" class="aui-help">En fazla {{ seo_description_max }} karakter, düz metin. Boş bırakılırsa kısa özet kullanılır. Bir alan boşken diğeri özel değer taşıyabilir.</p>
                                 </div>
                             </fieldset>
 
                             <div class="aui-form-actions aui-form-actions--inline">
-                                <button type="submit" class="aui-btn aui-btn--primary">{{ submit_label }}</button>
-                                <a class="aui-btn aui-btn--secondary" href="{{ back_href }}">İptal</a>
+                                <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+                                <a class="btn btn-outline-secondary" href="{{ back_href }}">İptal</a>
                             </div>
                         </form>
-                    {% endblock %}
-                {% endembed %}
+                    </div>
+                </section>
             </div>
 
-            <aside class="aui-split__side">
-                {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın kuralları', heading_id: 'page-form-help-heading' } %}
-                    {% block content %}
-                        <ul class="aui-list">
-                            <li><strong>Taslak olarak başlar</strong> Kaydetme işlemi sayfayı otomatik yayımlamaz.</li>
-                            <li><strong>Sabit adres</strong> Adres ilk yayıma kadar düzenlenebilir; ilk yayımdan sonra başlık değişse bile aynı kalır.</li>
-                            <li><strong>Yayındaki sayfa kilitli</strong> Yayındaki sayfayı düzenlemek için önce yayından kaldırın; ziyaretçi metni ancak yeniden yayımladığınızda değişir.</li>
-                            <li><strong>Düz metin</strong> Başlık, özet ve sayfa metninde HTML etiketleri kabul edilmez.</li>
-                            {% if is_edit %}
-                                <li><strong>Mevcut durum</strong> {{ page.status.labelTr }}</li>
-                            {% endif %}
-                        </ul>
-                    {% endblock %}
-                {% endembed %}
+            <aside class="aui-split__side tl-editor-side">
+                {% include 'admin/_ui/content_editor_side.html.twig' with {
+                    status_label: is_edit ? page.status.labelTr : 'Taslak',
+                    published_at: is_edit and page.publishedAt ? page.publishedAt|date('d.m.Y H:i', 'Europe/Istanbul') : '',
+                    detail_href: is_edit ? path('app_admin_pages_show', {id: page.id.toRfc4122}) : '',
+                    public_path: 'sayfalar',
+                    slug: is_edit ? page.slug : slug_value,
+                    title_value: title_value,
+                    summary_value: summary_value,
+                    seo_title: seo_title_value,
+                    seo_description: seo_description_value,
+                    host: app.request.host,
+                    help: [
+                        'Kaydetme işlemi sayfayı otomatik yayımlamaz.',
+                        'Adres ilk yayıma kadar düzenlenebilir; ilk yayımdan sonra başlık değişse bile aynı kalır.',
+                        'Yayındaki sayfayı düzenlemek için önce yayından kaldırın; ziyaretçi metni ancak yeniden yayımladığınızda değişir.',
+                        'Başlık, özet ve sayfa metninde HTML etiketleri kabul edilmez.'
+                    ]
+                } only %}
             </aside>
         </div>
     </div>

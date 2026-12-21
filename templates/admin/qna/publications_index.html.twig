@@ -12,8 +12,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-qna-pub">
+    <div class="container-xl aui-page aui-qna-pub tl-p3-cards tl-list-pattern">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Soru-Cevap',
             title: 'Soru-Cevap vitrin yayınları',
             description: 'Yanıtlanmış platform sorularından ziyaretçilere açık, anonimleştirilmiş editoryal yayınlar hazırla ve yönet.',
             actions: [

@@ -12,6 +12,7 @@ export default class extends Controller {
         'moveUp',
         'moveDown',
         'visibilitySelect',
+        'visibilitySwitch',
         'liveStatus',
         'pagePicker',
         'pageRowTemplate',
@@ -23,8 +24,98 @@ export default class extends Controller {
     };
 
     connect() {
+        this.element.classList.add('tl-switches-ready');
+        this.draggedRow = null;
         this.refreshAllGroups();
         this.refreshPickers();
+        this.syncSwitches();
+    }
+
+    switchChanged(event) {
+        const input = event.currentTarget;
+        if (!(input instanceof HTMLInputElement)) {
+            return;
+        }
+        const row = input.closest('[data-menu-footer-target="row"]');
+        const select = row?.querySelector('[data-menu-footer-target="visibilitySelect"]');
+        if (select instanceof HTMLSelectElement) {
+            select.value = input.checked ? '1' : '0';
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+    }
+
+    visibilityChanged() {
+        this.syncSwitches();
+        this.markDirty();
+    }
+
+    syncSwitches() {
+        this.rowTargets.forEach((row) => {
+            const select = row.querySelector('[data-menu-footer-target="visibilitySelect"]');
+            const toggle = row.querySelector('[data-menu-footer-target="visibilitySwitch"]');
+            if (select instanceof HTMLSelectElement) {
+                const visible = select.value === '1';
+                if (toggle instanceof HTMLInputElement) {
+                    toggle.checked = visible;
+                }
+                row.classList.toggle('tl-menu-row--hidden', !visible);
+            }
+        });
+    }
+
+    dragStart(event) {
+        const row = event.currentTarget;
+        if (!(row instanceof HTMLElement) || row.dataset.canReorder !== '1') {
+            event.preventDefault();
+            return;
+        }
+        if (event.target instanceof HTMLElement && event.target.closest('input, select, button, summary, a')) {
+            event.preventDefault();
+            return;
+        }
+        this.draggedRow = row;
+        row.classList.add('is-dragging');
+        if (event.dataTransfer) {
+            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.setData('text/plain', row.dataset.itemKey ?? '');
+        }
+    }
+
+    dragOver(event) {
+        const target = event.currentTarget;
+        if (!(this.draggedRow instanceof HTMLElement) || !(target instanceof HTMLElement) || target === this.draggedRow || target.dataset.canReorder !== '1') {
+            return;
+        }
+        const list = target.closest('[data-menu-footer-target="list"]');
+        if (!(list instanceof HTMLElement) || list !== this.draggedRow.closest('[data-menu-footer-target="list"]')) {
+            return;
+        }
+        event.preventDefault();
+        const rect = target.getBoundingClientRect();
+        const after = event.clientY > rect.top + rect.height / 2;
+        list.insertBefore(this.draggedRow, after ? target.nextElementSibling : target);
+    }
+
+    drop(event) {
+        if (this.draggedRow instanceof HTMLElement) {
+            event.preventDefault();
+        }
+    }
+
+    dragEnd() {
+        if (this.draggedRow instanceof HTMLElement) {
+            const row = this.draggedRow;
+            row.classList.remove('is-dragging');
+            const list = row.closest('[data-menu-footer-target="list"]');
+            if (list instanceof HTMLElement) {
+                this.refreshGroup(list);
+            }
+            const label = row.dataset.itemLabel ?? row.dataset.itemKey ?? 'Bağlantı';
+            const pos = row.querySelector('[data-menu-footer-target="position"]')?.textContent?.trim() ?? '';
+            this.announce(`${label} bağlantısı grup içinde ${pos}. sıraya taşındı.`);
+            this.markDirty();
+        }
+        this.draggedRow = null;
     }
 
     addPageItem(event) {
@@ -285,6 +376,7 @@ export default class extends Controller {
 
     refreshAllGroups() {
         this.listTargets.forEach((list) => this.refreshGroup(list));
+        this.syncSwitches();
     }
 
     refreshGroup(list) {

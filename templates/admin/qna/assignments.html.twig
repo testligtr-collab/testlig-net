@@ -12,8 +12,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-qna-assign">
+    <div class="container-xl aui-page aui-qna-assign tl-p3-cards">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Soru-Cevap',
             title: 'Uzman ders atamaları',
             description: 'Doğrulanmış uzman öğretmenleri platform derslerine ata; atama kalkınca mevcut soru ve yanıtlar korunur.',
             back_href: path('app_admin_qna'),

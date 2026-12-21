@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-pages">
+    <div class="container-xl aui-page aui-pages tl-p3-cards tl-list-pattern">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Site ve yayın',
             title: 'Sayfalar',
             description: 'Site sayfalarını taslak olarak oluştur, önizle ve yayımla; yasal sayfalar kodda sabittir.',
             actions: [{ kind: 'create', label: '+ Yeni sayfa', href: path('app_admin_pages_new') }]
@@ -84,8 +85,9 @@
                                 </td>
                                 <td data-label="İşlem">
                                     <div class="aui-pages__action-links">
-                                        <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_pages_show', {id: item.id.toRfc4122}) }}">İncele</a>
-                                        <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_pages_preview', {id: item.id.toRfc4122}) }}">Önizle</a>
+                                        <a class="btn btn-sm btn-ghost-secondary" href="{{ path('app_admin_pages_show', {id: item.id.toRfc4122}) }}">İncele</a>
+                                        <a class="btn btn-sm btn-ghost-secondary" href="{{ path('app_admin_pages_preview', {id: item.id.toRfc4122}) }}">Önizle</a>
+                                        <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_pages_show', {id: item.id.toRfc4122}) }}" aria-label="Sayfa ayrıntısı">⋯</a>
                                     </div>
                                 </td>
                             </tr>

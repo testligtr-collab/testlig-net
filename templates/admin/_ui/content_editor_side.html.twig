@@ -1,0 +1,39 @@
+{#
+  Editör yan kartları: Yayın ve Google'da görünüm.
+  status_label, detail_href, public_path, slug, help: isteğe bağlı.
+#}
+{% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın', heading_id: 'editor-publish-heading' } %}
+    {% block content %}
+        <dl class="tl-editor-publish">
+            <div>
+                <dt>Durum</dt>
+                <dd><span class="badge bg-secondary-lt">{{ status_label|default('Taslak') }}</span></dd>
+            </div>
+            {% if published_at|default('') != '' %}
+                <div>
+                    <dt>Yayın zamanı</dt>
+                    <dd>{{ published_at }}</dd>
+                </div>
+            {% endif %}
+        </dl>
+        {% if help|default([]) is not empty %}
+            <h2 class="h6 mt-3" id="editor-help-heading">Kısa yardım</h2>
+        {% endif %}
+        {% for line in help|default([]) %}
+            <p class="text-secondary small mb-2">{{ line }}</p>
+        {% endfor %}
+        {% if detail_href|default('') != '' %}
+            <a class="btn btn-outline-secondary btn-sm" href="{{ detail_href }}">Yayın işlemlerini aç</a>
+        {% endif %}
+    {% endblock %}
+{% endembed %}
+
+{% embed 'admin/_ui/side_card.html.twig' with { title: "Google'da görünüm", heading_id: 'editor-google-heading' } %}
+    {% block content %}
+        <div class="tl-google-preview" data-testid="editor-google-preview">
+            <div class="tl-google-preview__url" data-content-editor-preview-target="url" data-slug="{{ slug|default('') }}">{{ host|default('testlig.net') }} › {{ public_path }}{% if slug|default('') != '' %} › {{ slug }}{% endif %}</div>
+            <div class="tl-google-preview__title" data-content-editor-preview-target="title">{{ seo_title|default('') != '' ? seo_title : (title_value|default('') != '' ? title_value : 'Başlık') }} | Testlig</div>
+            <div class="tl-google-preview__desc" data-content-editor-preview-target="description">{{ seo_description|default('') != '' ? seo_description : (summary_value|default('') != '' ? summary_value : 'Açıklama burada görünür.') }}</div>
+        </div>
+    {% endblock %}
+{% endembed %}

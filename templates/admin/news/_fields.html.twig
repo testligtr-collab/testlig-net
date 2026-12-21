@@ -1,21 +1,30 @@
-<form class="aui-news-article-form aui-stack" method="post" action="{{ action }}" novalidate>
+<form id="news-editor-form" class="aui-news-article-form tl-editor" method="post" action="{{ action }}" novalidate>
     <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
 
-    <div class="aui-field">
-        <label class="aui-label" for="news-title">Başlık</label>
-        <input class="aui-control" id="news-title" type="text" name="title" value="{{ title_value }}" required maxlength="180" autocomplete="off" aria-describedby="news-title-help">
+    <div class="aui-field tl-editor__title">
+        <label class="aui-label tl-editor__label" for="news-title">Başlık</label>
+        <input class="aui-control tl-editor__title-input" id="news-title" type="text" name="title" value="{{ title_value }}" required maxlength="180" autocomplete="off" aria-describedby="news-title-help" placeholder="Başlık" data-content-editor-preview-target="titleInput" data-action="input->content-editor-preview#update">
         <p id="news-title-help" class="aui-help">3–180 karakter. Düz metin.</p>
     </div>
 
-    <div class="aui-field">
-        <label class="aui-label" for="news-summary">Özet</label>
-        <input class="aui-control" id="news-summary" type="text" name="summary" value="{{ summary_value }}" required maxlength="500" autocomplete="off" aria-describedby="news-summary-help">
+    <div class="aui-field tl-editor__subtitle">
+        <label class="aui-label tl-editor__label" for="news-summary">Özet</label>
+        <input class="aui-control tl-editor__subtitle-input" id="news-summary" type="text" name="summary" value="{{ summary_value }}" required maxlength="500" autocomplete="off" aria-describedby="news-summary-help" placeholder="Özet" data-content-editor-preview-target="summaryInput" data-action="input->content-editor-preview#update">
         <p id="news-summary-help" class="aui-help">10–500 karakter. Liste ve özetlerde görünür.</p>
     </div>
 
-    <div class="aui-field">
+    <div class="tl-editor__writing">
+        {% include 'admin/_ui/content_editor_toolbar.html.twig' %}
+        <div class="aui-field">
+            <label class="aui-label tl-editor__label" for="news-body">Metin</label>
+            <textarea class="aui-control tl-editor__body" id="news-body" name="body" required maxlength="20000" rows="14" aria-describedby="news-body-help" placeholder="Yazmaya devam et…" data-content-editor-preview-target="body">{{ body_value }}</textarea>
+            <p id="news-body-help" class="aui-help">20–20.000 karakter. Düz metin; HTML yok.</p>
+        </div>
+    </div>
+
+    <div class="aui-field tl-editor__category">
         <label class="aui-label" for="news-category">Kategori</label>
-        <select class="aui-control" id="news-category" name="category_id" aria-describedby="news-category-help">
+        <select class="form-select aui-control" id="news-category" name="category_id" aria-describedby="news-category-help">
             <option value=""{% if category_id == '' %} selected{% endif %}>Kategori yok</option>
             {% for category in categories %}
                 <option value="{{ category.id.toRfc4122 }}"{% if category_id == category.id.toRfc4122 %} selected{% endif %}>{{ category.name }}</option>
@@ -24,16 +33,10 @@
         <p id="news-category-help" class="aui-help">Yayımlamada kategori gerekir. Buradan yeni kategori eklenmez.</p>
     </div>
 
-    <div class="aui-field">
-        <label class="aui-label" for="news-body">Metin</label>
-        <textarea class="aui-control" id="news-body" name="body" required maxlength="20000" rows="12" aria-describedby="news-body-help">{{ body_value }}</textarea>
-        <p id="news-body-help" class="aui-help">20–20.000 karakter. Düz metin; HTML yok.</p>
-    </div>
-
     <div class="aui-form-actions aui-form-actions--inline">
-        <button type="submit" class="aui-btn aui-btn--primary">{{ submit_label }}</button>
+        <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
         {% if cancel_href is defined and cancel_href %}
-            <a class="aui-btn aui-btn--secondary" href="{{ cancel_href }}">{{ cancel_label|default('İptal') }}</a>
+            <a class="btn btn-outline-secondary" href="{{ cancel_href }}">{{ cancel_label|default('İptal') }}</a>
         {% endif %}
     </div>
 </form>

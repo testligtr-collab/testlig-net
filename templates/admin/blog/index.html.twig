@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-blog">
+    <div class="container-xl aui-page aui-blog tl-p3-cards tl-list-pattern">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Site ve yayın',
             title: 'Blog',
             description: 'Blog yazılarını, kategorilerini ve çift yetkili yayın akışını yönetin.',
             actions: [
@@ -100,8 +101,9 @@
                                         </td>
                                         <td data-label="İşlem">
                                             <div class="aui-pages__action-links">
-                                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_blog_show', {id: post.id.toRfc4122}) }}">İncele</a>
-                                                <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_blog_preview', {id: post.id.toRfc4122}) }}">Önizle</a>
+                                                <a class="btn btn-sm btn-ghost-secondary" href="{{ path('app_admin_blog_show', {id: post.id.toRfc4122}) }}">İncele</a>
+                                                <a class="btn btn-sm btn-ghost-secondary" href="{{ path('app_admin_blog_preview', {id: post.id.toRfc4122}) }}">Önizle</a>
+                                                <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_blog_show', {id: post.id.toRfc4122}) }}" aria-label="Yazı ayrıntısı">⋯</a>
                                             </div>
                                         </td>
                                     </tr>

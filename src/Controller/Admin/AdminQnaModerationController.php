@@ -62,11 +62,34 @@ final class AdminQnaModerationController extends AdminBaseController
         $pageNumber = AdminPagination::normalizePage($request->query->getInt('page', 1));
         $page = $this->moderationQuery->listPage($pageNumber, $visibilityFilter, $subjectFilter);
 
+        $selectedId = trim($request->query->getString('soru'));
+        $selectedOnPage = false;
+        foreach ($page->rows as $row) {
+            if ($row->id === $selectedId) {
+                $selectedOnPage = true;
+                break;
+            }
+        }
+        if (!$selectedOnPage) {
+            $selectedId = $page->rows[0]->id ?? '';
+        }
+        $selectedDetail = '' !== $selectedId && Uuid::isValid($selectedId)
+            ? $this->moderationQuery->detail(Uuid::fromString($selectedId))
+            : null;
+
         return $this->renderAdmin('admin/qna/moderation_index.html.twig', [
             'page' => $page,
             'active_visibility' => $visibilityParam,
             'active_subject' => $subjectParam,
             'has_active_filters' => '' !== $visibilityParam || '' !== $subjectParam,
+            'detail' => $selectedDetail,
+            'selected_id' => $selectedDetail?->id,
+            'error_message' => null,
+            'reason_input' => '',
+            'reason_min' => QnaText::MODERATION_REASON_MIN,
+            'reason_max' => QnaText::MODERATION_REASON_MAX,
+            'csrf_hide_id' => null !== $selectedDetail ? self::CSRF_HIDE_PREFIX.$selectedDetail->id : '',
+            'csrf_unhide_id' => null !== $selectedDetail ? self::CSRF_UNHIDE_PREFIX.$selectedDetail->id : '',
         ]);
     }
 
@@ -199,6 +222,11 @@ final class AdminQnaModerationController extends AdminBaseController
 
         return $this->renderAdmin('admin/qna/moderation_show.html.twig', [
             'detail' => $detail,
+            'page' => $this->moderationQuery->listPage(1, null, null),
+            'selected_id' => $detail->id,
+            'active_visibility' => '',
+            'active_subject' => '',
+            'has_active_filters' => false,
             'error_message' => $errorMessage,
             'reason_input' => $reasonInput,
             'reason_min' => QnaText::MODERATION_REASON_MIN,

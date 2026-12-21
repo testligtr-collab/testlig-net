@@ -1,0 +1,100 @@
+{% set queue_query = {} %}
+{% if active_visibility|default('') != '' %}
+    {% set queue_query = queue_query|merge({ gorunurluk: active_visibility }) %}
+{% endif %}
+{% if active_subject|default('') != '' %}
+    {% set queue_query = queue_query|merge({ ders: active_subject }) %}
+{% endif %}
+<aside class="card tl-queue tl-mod-queue" aria-label="Moderasyon kuyruğu" tabindex="0" data-controller="qna-moderation-queue" data-qna-moderation-queue-target="queue">
+    <div class="card-header tl-queue__tabs" role="tablist" aria-label="Görünürlük hızlı filtresi">
+        <a class="tl-queue__tab{{ active_visibility|default('') == '' ? ' is-active' : '' }}" href="{{ path('app_admin_qna_moderation', active_subject|default('') != '' ? {ders: active_subject} : {}) }}"{% if active_visibility|default('') == '' %} aria-current="page"{% endif %}>
+            Tümü <span class="badge {{ active_visibility|default('') == '' ? 'bg-orange' : 'bg-secondary-lt' }}">{{ page.totalAll }}</span>
+        </a>
+        <a class="tl-queue__tab{{ active_visibility|default('') == 'gorunur' ? ' is-active' : '' }}" href="{{ path('app_admin_qna_moderation', active_subject|default('') != '' ? {gorunurluk: 'gorunur', ders: active_subject} : {gorunurluk: 'gorunur'}) }}"{% if active_visibility|default('') == 'gorunur' %} aria-current="page"{% endif %}>
+            Görünür <span class="badge {{ active_visibility|default('') == 'gorunur' ? 'bg-orange' : 'bg-secondary-lt' }}">{{ page.visibleCount }}</span>
+        </a>
+        <a class="tl-queue__tab{{ active_visibility|default('') == 'gizli' ? ' is-active' : '' }}" href="{{ path('app_admin_qna_moderation', active_subject|default('') != '' ? {gorunurluk: 'gizli', ders: active_subject} : {gorunurluk: 'gizli'}) }}"{% if active_visibility|default('') == 'gizli' %} aria-current="page"{% endif %}>
+            Gizli <span class="badge {{ active_visibility|default('') == 'gizli' ? 'bg-orange' : 'bg-secondary-lt' }}">{{ page.hiddenCount }}</span>
+        </a>
+    </div>
+
+    {% include 'admin/_ui/filter_bar.html.twig' with {
+        action: path('app_admin_qna_moderation'),
+        aria_label: 'Moderasyon filtreleri',
+        compact: false,
+        form_class: 'tl-mod-queue__filters',
+        active: has_active_filters|default(false),
+        clear_href: path('app_admin_qna_moderation'),
+        fields: [
+            {
+                kind: 'select',
+                id: 'qna-mod-filter-visibility',
+                name: 'gorunurluk',
+                label: 'Görünürlük',
+                value: active_visibility|default(''),
+                blank_label: 'Tümü',
+                options: [
+                    { value: 'gorunur', label: 'Görünür' },
+                    { value: 'gizli', label: 'Gizli' }
+                ]
+            },
+            {
+                kind: 'select',
+                id: 'qna-mod-filter-subject',
+                name: 'ders',
+                label: 'Platform dersi',
+                value: active_subject|default(''),
+                blank_label: 'Tüm dersler',
+                options: page.subjectOptions|map(s => { value: s.id, label: s.label })
+            }
+        ]
+    } only %}
+
+    {% if page.rows is empty %}
+        <div class="card-body">
+            <p class="mb-1 fw-semibold">Gösterilecek soru-cevap kaydı yok</p>
+            <p class="text-secondary mb-0">Seçilen ders veya görünürlük filtresiyle eşleşen platform sorusu bulunamadı.</p>
+        </div>
+    {% else %}
+        <ul class="list-unstyled mb-0 tl-queue__list aui-qna-mod-table">
+            {% for row in page.rows %}
+                <li data-qna-moderation-row data-visibility="{{ row.visibilityKey }}">
+                    <a
+                        class="tl-queue__item tl-mod-queue__item{{ selected_id|default(null) == row.id ? ' is-selected' : '' }}"
+                        href="{{ path('app_admin_qna_moderation_show', {id: row.id}) }}"
+                        data-qna-moderation-queue-target="item"
+                        {% if selected_id|default(null) == row.id %}aria-current="true"{% endif %}
+                    >
+                        <span class="tl-queue__text">
+                            <small class="text-secondary">{{ row.contextLabel }}</small>
+                            <strong title="{{ row.questionExcerpt }}">{{ row.questionExcerpt }}</strong>
+                            <span class="tl-mod-queue__badges">
+                                <span class="badge bg-secondary-lt">{{ row.subjectName }}</span>
+                                <span class="badge {{ row.visibilityKey == 'hidden' ? 'bg-yellow-lt' : 'bg-green-lt' }}">{{ row.visibilityLabel }}</span>
+                                <span class="badge {{ row.answerStatusVariant == 'success' ? 'bg-green-lt' : 'bg-orange-lt' }}">{{ row.answerStatusLabel }}</span>
+                            </span>
+                        </span>
+                        <small class="text-secondary tl-queue__date">{{ row.createdAtLocal }}</small>
+                        <span class="visually-hidden aui-qna-mod-open">İncele</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span class="badge bg-secondary-lt">{{ page.filteredTotal }} kayıt</span>
+        <span class="text-secondary small">J/K sonraki/önceki</span>
+        {% if page.lastPage > 1 %}
+            <nav class="aui-pagination d-flex gap-2" aria-label="Moderasyon sayfaları">
+                <span class="text-secondary small">Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                {% if page.page > 1 %}
+                    <a class="btn btn-sm btn-ghost-secondary" href="{{ path('app_admin_qna_moderation', queue_query|merge({page: page.page - 1})) }}">Önceki</a>
+                {% endif %}
+                {% if page.page < page.lastPage %}
+                    <a class="btn btn-sm btn-ghost-secondary" href="{{ path('app_admin_qna_moderation', queue_query|merge({page: page.page + 1})) }}">Sonraki</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    </div>
+</aside>

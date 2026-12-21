@@ -11,8 +11,9 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="aui-page aui-news">
+    <div class="container-xl aui-page aui-news tl-p3-cards tl-list-pattern">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Site ve yayın',
             title: 'Haberler',
             description: 'Haber taslaklarını ve yayın durumlarını yönetin.',
             actions: [{ kind: 'create', label: 'Yeni haber', href: path('app_admin_news_new') }]
@@ -57,7 +58,9 @@
                                             {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status.label, variant: status.variant } only %}
                                         </td>
                                         <td data-label="İşlem" class="aui-news__action">
-                                            <a class="aui-news__open aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_news_show', {id: article.id.toRfc4122}) }}">İncele</a>
+                                            <div class="btn-list flex-nowrap justify-content-end">
+                                                <a class="btn btn-sm btn-ghost-secondary aui-news__open" href="{{ path('app_admin_news_show', {id: article.id.toRfc4122}) }}">İncele</a>
+                                            </div>
                                         </td>
                                     </tr>
                                 {% endfor %}
