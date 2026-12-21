@@ -759,6 +759,7 @@
         "2026-12-21 kod (Görev 75, feature/x10-admin-design-p4): Paket listesi renkli üst çizgili kart ızgarasıdır; kart açıklamayı, kayıtlı teklif fiyatını ve dönemini, aktif abone sayısını, durum rozetini ve mevcut Düzenle / Teklif oluştur bağlantılarını gösterir. Ödeme detayı mevcut tarihlerden Ne oldu? zaman çizelgesini, sağlayıcı kayıtlarını ve sağda paket, tutar, sipariş, uzlaştırma ve ödeyen bilgisini gösterir. Satış ve finans listeleri ile detayları aynı kart dilindedir. Tutar hesapları, durum geçişleri, webhook işleme ve iade akışı değişmedi. PHP değişikliği yalnız şablona salt okunur veri hazırlar. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır."
       ],
       "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/306",
         "https://github.com/testligtr-collab/testlig-net/pull/285"
       ],
       "acceptance": "Mevcut dar akış korunacak; production kabulü gerekiyorsa ayrı kanıtla kaydedilecek.",
@@ -1604,6 +1605,7 @@
         "2026-12-21 kod (Görev 75, feature/x10-admin-design-p4): Admin Parti 4 satış, finans, destek ve sistem ekranları admin-v2 kart diline alındı. Paketler kart ızgarasıdır. Ödeme ve diğer satış/finans detaylarında Ne oldu? zaman çizelgesi vardır. Destek talepleri masaüstünde solda sekmeli liste, ortada konuşma ve mevcut yanıt formu, sağda talep sahibi kartıdır; mobilde liste ve konuşma ayrı ekrandır. Platform ayarlarında sekme listesi soldadır ve seçim satırları anahtar görünümündedir. Gizli anahtar alanları maskeli kalır. Kullanılmayan eski admin CSS kuralları silindi. Yanıt akışı, CSRF, form alan adları, rota ve yetki aynıdır. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır."
       ],
       "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/306",
         "https://github.com/testligtr-collab/testlig-net/pull/304",
         "https://github.com/testligtr-collab/testlig-net/pull/303",
         "https://github.com/testligtr-collab/testlig-net/pull/300",
