@@ -143,7 +143,49 @@ final class PublicCatalogControllerTest extends WebTestCase
 
         $client->request('GET', '/robots.txt');
         self::assertResponseIsSuccessful();
-        self::assertStringContainsString('Sitemap:', (string) $client->getResponse()->getContent());
+        self::assertStringContainsString('text/plain', (string) $client->getResponse()->headers->get('content-type'));
+        $robots = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('Sitemap:', $robots);
+        self::assertMatchesRegularExpression('/^User-agent: \*\nAllow: \/\n/m', $robots);
+        self::assertMatchesRegularExpression('/^Disallow: \/yonetim$/m', $robots);
+        self::assertMatchesRegularExpression('/^User-agent: GPTBot\nDisallow: \/$/m', $robots);
+        $blocks = explode("\n\n", trim($robots));
+        self::assertDoesNotMatchRegularExpression('/^Disallow: \/$/m', $blocks[0]);
+        $searchBlock = null;
+        foreach ($blocks as $block) {
+            if (str_starts_with($block, "User-agent: OAI-SearchBot\n")) {
+                $searchBlock = $block;
+            }
+        }
+        self::assertNotNull($searchBlock, 'OAI-SearchBot bloğu yok');
+        self::assertDoesNotMatchRegularExpression('/^Disallow: \/$/m', $searchBlock);
+        self::assertMatchesRegularExpression('/^Allow: \/$/m', $searchBlock);
+        self::assertMatchesRegularExpression('/^Disallow: \/yonetim$/m', $searchBlock);
+        $lines = array_values(array_filter(explode("\n", trim($robots)), static fn (string $line): bool => '' !== $line));
+        self::assertStringStartsWith('Sitemap: ', (string) end($lines));
+        foreach (['GPTBot', 'ClaudeBot', 'anthropic-ai', 'Claude-Web', 'CCBot', 'Google-Extended', 'Applebot-Extended', 'Bytespider', 'meta-externalagent', 'FacebookBot', 'Amazonbot', 'cohere-ai', 'cohere-training-data-crawler', 'Diffbot', 'Omgilibot', 'ImagesiftBot', 'YouBot'] as $bot) {
+            self::assertMatchesRegularExpression('/^User-agent: '.preg_quote($bot, '/').'\nDisallow: \/$/m', $robots, $bot);
+        }
+        $generalRules = substr($blocks[0], \strlen("User-agent: *\n"));
+        foreach (['OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User'] as $bot) {
+            $found = false;
+            foreach ($blocks as $block) {
+                if (str_starts_with($block, 'User-agent: '.$bot."\n")) {
+                    $found = true;
+                    self::assertSame($generalRules, substr($block, \strlen('User-agent: '.$bot."\n")), $bot);
+                }
+            }
+            self::assertTrue($found, $bot.' bloğu yok');
+        }
+        foreach (['Googlebot', 'Bingbot'] as $bot) {
+            self::assertStringNotContainsString('User-agent: '.$bot."\n", $robots, $bot);
+        }
+        foreach (['/ogrenci', '/ogretmen', '/veli', '/kurum', '/hesabim', '/api'] as $privatePath) {
+            self::assertMatchesRegularExpression('/^Disallow: '.preg_quote($privatePath, '/').'$/m', $robots, $privatePath);
+        }
+        foreach (['/giris', '/kayit', '/dersler', '/haberler', '/soru-cevap', '/blog'] as $publicPath) {
+            self::assertDoesNotMatchRegularExpression('/^Disallow: '.preg_quote($publicPath, '/').'$/m', $robots, $publicPath);
+        }
 
         $client->request('GET', '/giris');
         self::assertStringContainsString('noindex', (string) $client->getResponse()->headers->get('x-robots-tag'));
