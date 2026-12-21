@@ -64,7 +64,7 @@
             <section class="card tl-inbox__conversation" aria-labelledby="support-conversation-heading">
                 <div class="card-header tl-inbox__conversation-head">
                     <div>
-                        <h1 class="card-title mb-0" id="support-conversation-heading" data-testid="admin-support-subject">{{ ticket.subject }}</h1>
+                        <h2 class="card-title mb-0" id="support-conversation-heading" data-testid="admin-support-subject">{{ ticket.subject }}</h2>
                         <div class="text-secondary small">{{ ticket.owner.email }} · Gönderim: {{ ticket.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</div>
                     </div>
                     <span class="ms-auto">

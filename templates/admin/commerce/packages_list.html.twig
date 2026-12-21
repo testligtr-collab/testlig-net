@@ -14,7 +14,7 @@
     {% include 'admin/_ui/page_header.html.twig' with {
         pretitle: 'Satış',
         title: 'Paketler',
-        description: 'Satılan üyelik paketleri. Fiyat değişikliği yeni siparişlerden itibaren geçerli olur.',
+        description: 'Öğrenci, veli ve kurumlara satılan paketleri ve durumlarını buradan görürsün.',
         actions: can_manage ? [{ kind: 'create', label: '+ Yeni paket', href: path('app_admin_package_new') }] : []
     } only %}
 
@@ -64,7 +64,7 @@
                         <li class="tl-package-card tl-package-card--tone-{{ loop.index0 % 4 }}">
                             <div class="tl-package-card__head">
                                 <div class="tl-package-card__name">
-                                    <a class="tl-package-card__title" href="{{ path('app_admin_package_detail', {id: row.id}) }}">{{ row.name }}</a>
+                                    <a class="tl-package-card__title aui-table__title" href="{{ path('app_admin_package_detail', {id: row.id}) }}">{{ row.name }}</a>
                                     <span class="tl-package-card__sub">{{ row.description|default('') != '' ? row.description : target_labels[row.target_type]|default(row.target_type) }}{% if row.active_version_number is not null %} · Sürüm {{ row.active_version_number }}{% endif %}</span>
                                 </div>
                                 {% include 'admin/commerce/_status_chip.html.twig' with { code: row.status } only %}
