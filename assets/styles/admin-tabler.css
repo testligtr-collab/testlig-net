@@ -3524,10 +3524,59 @@ body.is-admin-panel .tl-p4 .pui-card {
     background: #fff;
 }
 
+body.is-admin-panel .tl-package-list .aui-filter {
+    margin-bottom: 16px;
+    border: 1px solid #e6e8ee;
+    border-radius: 12px;
+    background: #fff;
+}
+
+body.is-admin-panel .tl-package-table {
+    display: block;
+    margin: 0;
+    border: 0;
+    background: transparent;
+}
+
+body.is-admin-panel .tl-package-list .aui-table-card {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.is-admin-panel .tl-package-list .aui-table-card > .card-header {
+    padding-left: 0;
+    padding-right: 0;
+    border-bottom: 0;
+    background: transparent;
+}
+
+body.is-admin-panel .tl-package-list .aui-table-scroll {
+    overflow: visible;
+}
+
 body.is-admin-panel .tl-package-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    padding: 0;
+}
+
+body.is-admin-panel .tl-package-table tbody.tl-package-grid > tr.tl-package-card {
+    display: block;
+    border-bottom: 1px solid #e6e8ee;
+    background: #fff;
+}
+
+body.is-admin-panel .tl-package-card__cell {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    white-space: normal;
 }
 
 body.is-admin-panel .tl-package-card {
