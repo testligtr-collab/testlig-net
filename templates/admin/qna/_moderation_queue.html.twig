@@ -21,7 +21,7 @@
     {% include 'admin/_ui/filter_bar.html.twig' with {
         action: path('app_admin_qna_moderation'),
         aria_label: 'Moderasyon filtreleri',
-        compact: false,
+        compact: true,
         form_class: 'tl-mod-queue__filters',
         active: has_active_filters|default(false),
         clear_href: path('app_admin_qna_moderation'),

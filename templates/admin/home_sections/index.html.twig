@@ -79,26 +79,34 @@
                                 <span class="aui-home-section-row__num" data-homepage-sections-target="position">{{ section.position }}</span>
                             </div>
 
+                            {% set edit_open = app.request.query.get('duzenle') == section.key or error_message is not null %}
                             <div class="aui-home-section-row__body tl-home-row__body">
-                                <div class="aui-home-section-row__title-line">
+                                <div class="aui-home-section-row__title-line tl-home-row__title-line">
                                     <h3 class="aui-home-section-row__title">{{ section.title }}</h3>
                                     {% if not section.canReorder %}
-                                        <span class="badge bg-secondary-lt">{{ section.key == 'hero' ? 'Sabit · ilk sırada' : 'Sabit · son sırada' }}</span>
+                                        <span class="tl-home-row__subtitle">{{ section.key == 'hero' ? 'Sabit · ilk sırada' : 'Sabit · son sırada' }}</span>
+                                    {% else %}
+                                        <span class="tl-home-row__subtitle">{{ section.key }}</span>
                                     {% endif %}
                                 </div>
-                                <p class="aui-home-section-row__desc">{{ section.description }}</p>
-                                {% if section.lockNote is not null %}
-                                    <p class="aui-home-section-row__lock">{{ section.lockNote }}</p>
-                                {% endif %}
-                                <details class="aui-tech aui-home-section-row__tech">
-                                    <summary>Teknik bilgiler</summary>
-                                    <p>
-                                        Kimlik: <code>{{ section.key }}</code>
-                                        {% if section.domId is not null %}
-                                            · Hedef: <code>#{{ section.domId }}</code>
-                                        {% endif %}
-                                    </p>
-                                </details>
+                                <div
+                                    id="home-section-edit-{{ section.key }}"
+                                    class="tl-edit-panel tl-home-row__edit{{ edit_open ? ' is-open' : '' }}"
+                                >
+                                    <p class="aui-home-section-row__desc">{{ section.description }}</p>
+                                    {% if section.lockNote is not null %}
+                                        <p class="aui-home-section-row__lock">{{ section.lockNote }}</p>
+                                    {% endif %}
+                                    <details class="aui-tech aui-home-section-row__tech">
+                                        <summary>Teknik bilgiler</summary>
+                                        <p>
+                                            Kimlik: <code>{{ section.key }}</code>
+                                            {% if section.domId is not null %}
+                                                · Hedef: <code>#{{ section.domId }}</code>
+                                            {% endif %}
+                                        </p>
+                                    </details>
+                                </div>
                             </div>
 
                             <div class="aui-home-section-row__controls tl-home-row__controls">
@@ -125,15 +133,23 @@
                                             tabindex="-1"
                                             {% if section.visible %}checked{% endif %}
                                         >
-                                        <label for="visibility-{{ section.key }}" class="tl-switch__label">Düzenle</label>
+                                        <label for="visibility-{{ section.key }}" class="tl-switch__label visually-hidden">Görünürlük</label>
                                     {% else %}
                                         <input type="hidden" name="visibility[{{ section.key }}]" value="1">
                                         <span class="form-check form-switch m-0">
                                             <input class="form-check-input tl-switch__input" type="checkbox" role="switch" checked disabled aria-label="{{ section.title }} her zaman görünür">
                                         </span>
-                                        <span class="aui-home-section-fixed-label tl-switch__label">Düzenle</span>
+                                        <span class="aui-home-section-fixed-label tl-switch__label visually-hidden">Görünürlük kilitli</span>
                                     {% endif %}
                                 </div>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-secondary tl-edit-toggle"
+                                    data-action="homepage-sections#toggleEdit"
+                                    aria-expanded="{{ edit_open ? 'true' : 'false' }}"
+                                    aria-controls="home-section-edit-{{ section.key }}"
+                                >Düzenle</button>
 
                                 <div class="aui-home-section-row__moves tl-home-row__moves">
                                     {% if section.canReorder %}
