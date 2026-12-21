@@ -3718,6 +3718,15 @@ body.is-admin-panel .tl-timeline__dot {
 body.is-admin-panel .tl-timeline__item.is-done .tl-timeline__dot { border-color: #4299e1; background: #e7f1fb; }
 body.is-admin-panel .tl-timeline__item.is-success .tl-timeline__dot { border-color: #2fb344; background: #e6f6e8; }
 body.is-admin-panel .tl-timeline__item.is-failed .tl-timeline__dot { border-color: #d63939; background: #fdecec; }
+body.is-admin-panel .tl-timeline__item.is-failed .admin-payment-detail__failure { color: #d63939; }
+body.is-admin-panel .admin-payment-detail .admin-payment-detail__failure[hidden] { display: none; }
+
+body.is-admin-panel .tl-settings .aui-split__side > details.aui-tech {
+    align-self: start;
+    border: 1px solid #e6e8ee;
+    border-radius: 12px;
+    background: #fff;
+}
 
 body.is-admin-panel .tl-timeline__text {
     display: flex;
@@ -3788,6 +3797,11 @@ body.is-admin-panel .tl-p4-listpage .aui-table thead th {
     font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
+}
+
+body.is-admin-panel .admin-feedback-page .aui-tabs__link[aria-current="page"] {
+    border-bottom-color: #f76707;
+    color: #c2410c;
 }
 
 body.is-admin-panel .tl-support-list > .aui-tabs {
