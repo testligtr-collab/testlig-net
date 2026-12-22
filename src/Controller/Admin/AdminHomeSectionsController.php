@@ -115,7 +115,7 @@ final class AdminHomeSectionsController extends AdminBaseController
 
         return $this->renderAdmin('admin/home_sections/preview.html.twig', [
             'resolved' => $resolved,
-            'view' => HomepageView::demo($this->catalog->gradesWithContent()),
+            'view' => HomepageView::demo($this->catalog->gradesWithContent(), true),
             'news_items' => $this->articles->findPublished(3),
             'homepage_sections' => $resolved->visibleSections,
             'hero_slides' => null !== $this->heroSlides ? $this->heroSlides->resolve()->slides : [],

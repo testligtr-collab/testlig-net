@@ -12,6 +12,7 @@
     </head>
     <body class="onboarding-page">
         <a class="skip-link" href="#main-content">İçeriğe geç</a>
+        {% include 'components/platform_notices.html.twig' %}
         <header class="onboarding-header">
             {% include 'components/brand.html.twig' with { variant: 'public' } %}
             <form method="post" action="{{ path('app_logout') }}" class="onboarding-logout">
@@ -20,6 +21,11 @@
             </form>
         </header>
         <main id="main-content" class="onboarding-main">
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="onboarding-alert flash flash-{{ label }}" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
             {% block body %}{% endblock %}
         </main>
     </body>

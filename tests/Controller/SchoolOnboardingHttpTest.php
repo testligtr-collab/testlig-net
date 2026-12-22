@@ -158,6 +158,12 @@ final class SchoolOnboardingHttpTest extends WebTestCase
         /** @var array<string, Location> $places */
         $places = $this->withEm(static fn (EntityManagerInterface $em): array => SchoolListFixtures::seed($em));
         $teacher = $this->user('g78b_teacher@example.com', UserRole::Teacher);
+        $this->withEm(static function (EntityManagerInterface $em): void {
+            if (0 === (int) $em->getConnection()->fetchOne("SELECT COUNT(*) FROM subjects WHERE status = 'active'")) {
+                $em->persist(\App\Entity\Subject::create('g78b-matematik', 'G78B Matematik', 'g78b matematik', 'g78b-matematik', new \DateTimeImmutable('2026-12-22 12:00:00')));
+                $em->flush();
+            }
+        });
         $client = $this->clientFor($teacher);
 
         $client->request('GET', '/calisma-alani');
@@ -284,6 +290,8 @@ final class SchoolOnboardingHttpTest extends WebTestCase
                 }
                 $connection->executeStatement("DELETE FROM users WHERE email LIKE 'g78b\\_%'");
             }
+            $connection->executeStatement("DELETE FROM teacher_professional_profile_subjects WHERE subject_id IN (SELECT id FROM subjects WHERE code = 'g78b-matematik') AND teacher_professional_profile_id NOT IN (SELECT id FROM teacher_professional_profiles)");
+            $connection->executeStatement("DELETE FROM subjects WHERE code = 'g78b-matematik' AND id NOT IN (SELECT subject_id FROM teacher_professional_profiles) AND id NOT IN (SELECT subject_id FROM teacher_professional_profile_subjects)");
             $connection->executeStatement("DELETE FROM locations WHERE level = 'school' AND name LIKE 'G78 %'");
             $connection->executeStatement("DELETE d FROM locations d WHERE d.level = 'district' AND d.name LIKE 'G78 %' AND NOT EXISTS (SELECT 1 FROM (SELECT parent_id FROM locations) c WHERE c.parent_id = d.id)");
             $connection->executeStatement("DELETE FROM locations WHERE level = 'province' AND name LIKE 'G78 %' AND NOT EXISTS (SELECT 1 FROM (SELECT parent_id FROM locations) c WHERE c.parent_id = locations.id)");

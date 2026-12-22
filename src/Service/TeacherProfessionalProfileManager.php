@@ -195,6 +195,12 @@ final class TeacherProfessionalProfileManager
         }
     }
 
+    public function markTeachingKind(TeacherProfessionalProfile $profile, TeachingKind $kind): void
+    {
+        $profile->applyTeachingDetails($kind, $profile->getExamTargets(), \DateTimeImmutable::createFromInterface($this->clock->now()));
+        $this->em->flush();
+    }
+
     public function findForUser(User $user): ?TeacherProfessionalProfile
     {
         return $this->profiles->findOneByUser($user);

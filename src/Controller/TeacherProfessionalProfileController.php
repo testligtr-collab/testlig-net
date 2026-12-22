@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Dto\TeacherProfessionalProfileRequest;
+use App\Entity\Subject;
 use App\Entity\TeacherProfessionalProfile;
 use App\Entity\User;
 use App\Enum\ExamTarget;
@@ -13,6 +15,7 @@ use App\Enum\TeachingKind;
 use App\Exception\TeacherProfessionalProfileException;
 use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\FeatureFlags;
+use App\Form\TeacherProfessionalProfileFormType;
 use App\Repository\LocationRepository;
 use App\Repository\SubjectRepository;
 use App\School\SchoolChoice;
@@ -58,6 +61,10 @@ final class TeacherProfessionalProfileController extends AbstractController
         $errors = [];
         $input = [];
         $status = Response::HTTP_OK;
+
+        if ($request->isMethod('POST') && $request->request->has('teacher_profile')) {
+            return $this->saveLegacyForm($request, $user, $activeSubjects, $profile);
+        }
 
         if ($request->isMethod('POST')) {
             if (!$this->isCsrfTokenValid(self::CSRF_ID, $request->request->getString('_token'))) {
@@ -177,6 +184,52 @@ final class TeacherProfessionalProfileController extends AbstractController
         $response->headers->set('Cache-Control', 'no-store, private');
 
         return $response;
+    }
+
+    /**
+     * Keeps the earlier teacher_profile form submission working: one subject, grades and the
+     * optional province, district and school chain, with the same validation and CSRF token.
+     *
+     * @param list<Subject> $activeSubjects
+     */
+    private function saveLegacyForm(Request $request, User $user, array $activeSubjects, ?TeacherProfessionalProfile $profile): Response
+    {
+        if ([] === $activeSubjects) {
+            $this->addFlash('error', TeacherProfessionalProfileException::catalogClosed()->getMessage());
+
+            return $this->redirectToRoute('app_teacher_profile');
+        }
+
+        $dto = $profile instanceof TeacherProfessionalProfile
+            ? TeacherProfessionalProfileRequest::fromProfile($profile, $activeSubjects)
+            : new TeacherProfessionalProfileRequest();
+        $form = $this->createForm(TeacherProfessionalProfileFormType::class, $dto, [
+            'subjects' => $activeSubjects,
+        ]);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                $saved = $this->profiles->save($user, $dto);
+                if (null === $saved->getTeachingKind()) {
+                    $grades = array_map(static fn (GradeLevel $grade): int => $grade->value, $saved->getGradeLevels());
+                    $kind = [] !== $grades && max($grades) <= 4 ? TeachingKind::Sinif : TeachingKind::Brans;
+                    $this->profiles->markTeachingKind($saved, $kind);
+                }
+                $this->addFlash('success', 'Mesleki profil kaydedildi.');
+            } catch (TeacherProfessionalProfileException $exception) {
+                if ($exception->getMessage() === TeacherProfessionalProfileException::unauthorized()->getMessage()) {
+                    throw $this->createAccessDeniedException($exception->getMessage());
+                }
+                $this->addFlash('error', $exception->getMessage());
+            }
+        } elseif ($form->isSubmitted()) {
+            foreach ($form->getErrors(true) as $error) {
+                $this->addFlash('error', $error->getMessage());
+            }
+        }
+
+        return $this->redirectToRoute('app_teacher_profile');
     }
 
     #[Route('/profil/konumlar', name: 'app_teacher_profile_locations', methods: ['GET'])]
