@@ -4203,20 +4203,46 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
     white-space: nowrap;
 }
 
+@media (max-width: 767.98px) {
+    body.is-admin-panel .aui-table-scroll:has(> .aui-table--scroll-mobile) {
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--scroll-mobile {
+        min-width: 720px;
+        table-layout: auto;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--scroll-mobile > tbody > tr > td,
+    body.is-admin-panel .aui-table-scroll > table.aui-table--scroll-mobile > thead th {
+        display: table-cell !important;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--scroll-mobile > tbody > tr > td:first-child,
+    body.is-admin-panel .aui-table-scroll > table.aui-table--scroll-mobile > thead th:first-child {
+        min-width: 180px;
+    }
+}
+
 @media (max-width: 1023.98px) {
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll:has(> .aui-table--stack) {
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll:has(> .aui-table--stack) {
         overflow-x: visible;
     }
 
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack,
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody {
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody {
         display: block !important;
         width: 100% !important;
         min-width: 0 !important;
         max-width: 100% !important;
     }
 
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > thead {
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > thead {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -4224,7 +4250,7 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         clip: rect(0 0 0 0);
     }
 
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr {
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr {
         display: block !important;
         margin: 12px;
         padding: 12px 14px;
@@ -4233,11 +4259,11 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         background: #fff;
     }
 
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td,
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__action-cell,
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__actor-cell,
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__outcome,
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__meta-cell {
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__action-cell,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__actor-cell,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__outcome,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__meta-cell {
         display: grid !important;
         grid-template-columns: minmax(88px, 28%) minmax(0, 1fr);
         gap: 12px;
@@ -4248,7 +4274,7 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         white-space: normal;
     }
 
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td[data-label]::before {
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td[data-label]::before {
         content: attr(data-label);
         color: #6b7280;
         font-size: 12px;
@@ -4257,7 +4283,7 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         line-height: 1.6;
     }
 
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td:first-child {
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td:first-child {
         display: block !important;
         padding-bottom: 8px;
         margin-bottom: 4px;
@@ -4265,7 +4291,7 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         font-weight: 600;
     }
 
-    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
         content: none;
     }
 
