@@ -22,6 +22,7 @@ use Symfony\Component\Uid\UuidV7;
 #[ORM\Table(name: 'school_suggestions')]
 #[ORM\Index(name: 'idx_school_suggestions_status', columns: ['status', 'created_at'])]
 #[ORM\Index(name: 'idx_school_suggestions_user', columns: ['suggested_by_user_id'])]
+#[ORM\Index(name: 'IDX_SCHOOL_SUGGESTIONS_PROVINCE', columns: ['province_location_id'])]
 #[ORM\Index(name: 'idx_school_suggestions_district', columns: ['district_location_id'])]
 #[ORM\Index(name: 'idx_school_suggestions_linked', columns: ['linked_location_id'])]
 class SchoolSuggestion
