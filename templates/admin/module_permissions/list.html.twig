@@ -63,7 +63,7 @@
                 </div>
             {% else %}
                 <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Moderatör hesapları tablosu">
-                    <table class="table card-table table-vcenter aui-table">
+                    <table class="table card-table table-vcenter aui-table aui-table--stack">
                         <thead>
                             <tr>
                                 <th scope="col">Hesap</th>
@@ -76,16 +76,16 @@
                         <tbody>
                             {% for row in result.items %}
                                 <tr>
-                                    <td>
+                                    <td data-label="Hesap">
                                         <span class="aui-person__text">
-                                            <span class="aui-person__name" data-testid="module-account-name">{{ row.fullName }}</span>
-                                            <span class="aui-person__sub d-block text-secondary">{{ row.email }}</span>
+                                            <span class="aui-person__name" data-testid="module-account-name" title="{{ row.fullName }}">{{ row.fullName }}</span>
+                                            <span class="aui-person__sub d-block text-secondary" title="{{ row.email }}">{{ row.email }}</span>
                                         </span>
                                     </td>
-                                    <td><span class="badge bg-yellow-lt">{{ row.roleLabel }}</span></td>
-                                    <td>{% include 'admin/_ui/status_chip.html.twig' with { code: row.status, label: status_labels[row.status]|default('Belirtilmemiş') } only %}</td>
-                                    <td>{{ row.directGrantCount }}</td>
-                                    <td class="text-end aui-table__end">
+                                    <td data-label="Rol"><span class="badge bg-yellow-lt">{{ row.roleLabel }}</span></td>
+                                    <td data-label="Durum">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status, label: status_labels[row.status]|default('Belirtilmemiş') } only %}</td>
+                                    <td data-label="Doğrudan izin">{{ row.directGrantCount }}</td>
+                                    <td class="text-end aui-table__end" data-label="İşlem">
                                         <div class="btn-list flex-nowrap justify-content-end">
                                             <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_module_permission', { id: row.id }) }}">İzinler<span class="visually-hidden"> — {{ row.fullName }}</span></a>
                                             <a class="btn btn-ghost-secondary btn-icon btn-sm" href="{{ path('app_admin_module_permission', { id: row.id }) }}" aria-label="İzin ayrıntısı">⋯</a>
