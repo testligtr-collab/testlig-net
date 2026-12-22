@@ -1123,6 +1123,7 @@ BASH);
             $this->root().'/deploy/vds/gha-ssh-close-master.sh',
             $this->root().'/deploy/vds/gha-ssh-target-diag.sh',
             $this->root().'/deploy/vds/gha-deploy-once.sh',
+            $this->root().'/deploy/vds/gha-ssh-connect-probe.sh',
             $this->root().'/deploy/vds/gha-learning-content-package-import-entry.sh',
             $this->root().'/deploy/vds/gha-learning-content-package-import-remote.sh',
             $this->root().'/deploy/vds/gha-question-package-import-entry.sh',
