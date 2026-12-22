@@ -4138,3 +4138,278 @@ body.is-admin-panel .tl-settings__footer .aui-form-actions {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Görev 77b: rol kartları, denetim tablosu, mobil kart listesi, ikincil düğme ve mavi temizliği */
+
+body.is-admin-panel .aui-role-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+body.is-admin-panel .aui-role-grid > .aui-role-card {
+    min-width: 0;
+}
+
+body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll .admin-audit-table {
+    width: 100% !important;
+    min-width: 900px !important;
+    max-width: none !important;
+    table-layout: fixed !important;
+}
+
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(1),
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__when-cell { width: 16%; min-width: 140px; }
+
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(2),
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__action-cell { width: 25%; min-width: 220px; }
+
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(3),
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__actor-cell { width: 12%; min-width: 110px; }
+
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(4),
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__outcome { width: 13%; min-width: 110px; }
+
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(5),
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__meta-cell { width: 34%; min-width: 300px; }
+
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table td {
+    overflow: hidden;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit__action,
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit__actor,
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit__meta li,
+body.is-admin-panel .aui-page.admin-audit-list .admin-meta-list code {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+body.is-admin-panel .aui-page.admin-audit-list .admin-meta-list code {
+    display: inline;
+}
+
+body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
+    white-space: nowrap;
+}
+
+@media (max-width: 1023.98px) {
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll:has(> .aui-table--stack) {
+        overflow-x: visible;
+    }
+
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr {
+        display: block !important;
+        margin: 12px;
+        padding: 12px 14px;
+        border: 1px solid #e6e8ee;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__action-cell,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__actor-cell,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__outcome,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__meta-cell {
+        display: grid !important;
+        grid-template-columns: minmax(88px, 28%) minmax(0, 1fr);
+        gap: 12px;
+        min-width: 0;
+        padding: 6px 0;
+        border: 0;
+        overflow: visible;
+        white-space: normal;
+    }
+
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td[data-label]::before {
+        content: attr(data-label);
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        line-height: 1.6;
+    }
+
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td:first-child {
+        display: block !important;
+        padding-bottom: 8px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid #edf0f5;
+        font-weight: 600;
+    }
+
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
+        content: none;
+    }
+
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit__action,
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit__actor,
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit__meta li {
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.is-admin-panel .aui-table-scroll:has(> .aui-table--stack) {
+        overflow-x: visible;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack,
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        table-layout: auto !important;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr {
+        display: block !important;
+        width: auto;
+        margin: 12px;
+        padding: 12px 14px;
+        border: 1px solid #e6e8ee;
+        border-radius: 12px;
+        background: #fff;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr > td,
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__action-cell,
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__actor-cell,
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__outcome,
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr > td.admin-audit__meta-cell {
+        display: grid !important;
+        grid-template-columns: minmax(88px, 34%) minmax(0, 1fr);
+        align-items: start;
+        gap: 12px;
+        width: auto;
+        min-width: 0;
+        padding: 6px 0;
+        border: 0;
+        overflow: visible;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr > td[data-label]::before {
+        content: attr(data-label);
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        line-height: 1.6;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr > td:first-child {
+        display: block !important;
+        padding: 0 0 8px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid #edf0f5;
+        font-weight: 600;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
+        content: none;
+    }
+
+    body.is-admin-panel .aui-table-scroll > table.aui-table--stack > tbody > tr > td.aui-table__end .btn-list {
+        justify-content: flex-start;
+    }
+
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit__action,
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit__actor,
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit__meta li {
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* İkincil yumuşak düğme: beyaz zemin, gri kenarlık, koyu metin; hover'da turuncu kenarlık */
+body.is-admin-panel:not(.is-workspace) .aui-btn--soft {
+    background: #fff;
+    border: 1px solid #d5dce8;
+    color: #1f2937;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-btn--soft:hover,
+body.is-admin-panel:not(.is-workspace) .aui-btn--soft:focus-visible {
+    background: #fff;
+    border-color: #f97316;
+    color: #1f2937;
+}
+
+/* Bağlantılar: koyu lacivert, hover turuncu */
+body.is-admin-panel:not(.is-workspace) .aui-page a:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge) {
+    color: #0f1a3d;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page a:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge):hover {
+    color: #c2410c;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page .aui-link-strong {
+    color: #0f1a3d;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page .aui-link-strong:hover {
+    color: #c2410c;
+}
+
+/* Kalan mavi rozetler nötr / marka renklerine */
+body.is-admin-panel:not(.is-workspace) .aui-page .aui-chip--info,
+body.is-admin-panel:not(.is-workspace) .aui-page .badge.bg-azure-lt:not(.aui-tag--type),
+body.is-admin-panel:not(.is-workspace) .aui-page .aui-tag--student:not(.aui-tag--type),
+body.is-admin-panel:not(.is-workspace) .aui-page .aui-role-badge.aui-tag--admin,
+body.is-admin-panel:not(.is-workspace) .aui-page .aui-role-badge.aui-tag--parent,
+body.is-admin-panel:not(.is-workspace) .aui-page .badge.bg-blue-lt.aui-tag {
+    background: #eef1f6;
+    color: #3a465c;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page .aui-avatar--blue {
+    background: #fff0e6;
+    color: #c2410c;
+}

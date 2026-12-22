@@ -46,7 +46,7 @@
             <div class="aui-lead-card__text">
                 <p class="aui-lead-card__name" data-testid="institution-detail-name" title="{{ institution.name }}">{{ institution.name }}</p>
                 <div class="aui-tags d-flex flex-wrap gap-1">
-                    <span class="badge bg-azure-lt aui-tag aui-tag--student">{{ type_labels[institution.type.value]|default(institution.type.value) }}</span>
+                    <span class="badge bg-azure-lt aui-tag aui-tag--student aui-tag--type">{{ type_labels[institution.type.value]|default(institution.type.value) }}</span>
                     {% include 'admin/institutions/_status.html.twig' with { code: institution.status.value } only %}
                 </div>
             </div>

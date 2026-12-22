@@ -61,7 +61,8 @@
         {% embed 'admin/_ui/table_card.html.twig' with {
             title: 'Son bildirimler',
             heading_id: 'notification-list-heading',
-            count_label: total ~ ' bildirim'
+            count_label: total ~ ' bildirim',
+            table_class: ' aui-table--stack'
         } %}
             {% block table %}
                 <thead>
@@ -75,10 +76,10 @@
                 <tbody>
                     {% for notification in rows %}
                         <tr data-testid="admin-notification-row">
-                            <td>{{ notification.type.label() }}</td>
-                            <td><time datetime="{{ notification.createdAt|date('c') }}">{{ notification.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</time></td>
-                            <td>{{ notification.read ? 'Evet' : 'Hayır' }}</td>
-                            <td>{{ notification.sourceType }}</td>
+                            <td data-label="Tür">{{ notification.type.label() }}</td>
+                            <td data-label="Oluşturulma"><time datetime="{{ notification.createdAt|date('c') }}">{{ notification.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</time></td>
+                            <td data-label="Okundu">{{ notification.read ? 'Evet' : 'Hayır' }}</td>
+                            <td data-label="Kaynak">{{ notification.sourceType }}</td>
                         </tr>
                     {% endfor %}
                 </tbody>
