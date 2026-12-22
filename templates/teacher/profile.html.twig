@@ -1,62 +1,111 @@
-{% extends 'teacher/layout.html.twig' %}
+{% extends 'onboarding/_layout.html.twig' %}
 
-{% block title %}Mesleki profil — Testlig{% endblock %}
+{% block title %}{{ first_login ? 'İlk giriş' : 'Mesleki profil' }} — Öğretmen — Testlig{% endblock %}
 
-{% block teacher_content %}
-<section class="workspace-card">
-    <h1>Mesleki profil</h1>
-    <p class="muted">Branşını, öğrettiğin sınıfları ve okulunu buradan kaydedersin. Ad, e-posta ve parola için <a href="{{ path('app_account') }}">Hesabım</a> sayfasını kullan.</p>
-    <p>Bu kayıt başvuru onayı, öğretmen rolü veya kurum üyeliği vermez.</p>
-    {% if profile %}
-        <p>Kayıtlı branş: {{ profile.subject.name }}</p>
+{% block body %}
+<section class="onboarding-card onboarding-card--teacher" data-testid="teacher-onboarding" data-controller="teacher-kind">
+    <div class="onboarding-progress onboarding-progress--teacher" aria-hidden="true">
+        <span class="is-done"></span><span class="is-done"></span><span></span>
+    </div>
+    {% if first_login %}
+        <p class="onboarding-step onboarding-step--teacher">ÖĞRETMEN · ADIM 2 / 3</p>
+        <h1>Hoş geldiniz {{ user.firstName }}</h1>
+        <p class="onboarding-lead">Okulunuzu ve neler okuttuğunuzu seçin; size uygun içerikleri öne çıkaralım.</p>
+    {% else %}
+        <p class="onboarding-step onboarding-step--teacher">ÖĞRETMEN · MESLEKİ PROFİL</p>
+        <h1>Mesleki profil</h1>
+        <p class="onboarding-lead">Okulunuzu, branşınızı ve okuttuğunuz sınıfları buradan güncellersiniz. Ad, e-posta ve parola için <a href="{{ path('app_account') }}">Hesabım</a> sayfasını kullanın.</p>
     {% endif %}
     {% if school_label %}
-        <p>Kayıtlı okul: {{ school_label }}</p>
+        <p class="onboarding-current">Kayıtlı okul: {{ school_label }}</p>
     {% endif %}
+
+    {% for message in errors %}
+        <div class="onboarding-alert" role="alert">{{ message }}</div>
+    {% endfor %}
+
     {% if not catalog_open %}
         <p>Seçilebilecek aktif branş yok. Profil kaydı kapalı.</p>
     {% else %}
-        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
-            {{ form_errors(form) }}
-            <div class="form-row">
-                {{ form_label(form.subject) }}
-                {{ form_widget(form.subject) }}
-                {{ form_errors(form.subject) }}
+    <form method="post" action="{{ path('app_teacher_profile') }}" class="onboarding-form" novalidate data-testid="teacher-onboarding-form">
+        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+
+        <fieldset class="onboarding-school">
+            <legend>Okulunuz</legend>
+            {% include 'school/_picker.html.twig' with { id_prefix: 'teacher' } %}
+        </fieldset>
+
+        <fieldset class="onboarding-kind">
+            <legend class="visually-hidden">Öğretmenlik türü</legend>
+            <div class="onboarding-kind__cards">
+                <label class="onboarding-kind__card">
+                    <input type="radio" name="teaching_kind" value="sinif"{% if teaching_kind == 'sinif' %} checked{% endif %} data-action="change->teacher-kind#change">
+                    <span><strong>Sınıf öğretmeni</strong><small>İlkokul · 1–4. sınıf</small></span>
+                </label>
+                <label class="onboarding-kind__card">
+                    <input type="radio" name="teaching_kind" value="brans"{% if teaching_kind != 'sinif' %} checked{% endif %} data-action="change->teacher-kind#change">
+                    <span><strong>Branş öğretmeni</strong><small>Ortaokul ve lise · 5–12. sınıf, LGS, TYT/AYT</small></span>
+                </label>
             </div>
-            <div class="form-row">
-                {{ form_label(form.gradeLevels) }}
-                {{ form_widget(form.gradeLevels) }}
-                {{ form_errors(form.gradeLevels) }}
+        </fieldset>
+
+        <fieldset class="onboarding-subjects" data-teacher-kind-target="branch"{% if teaching_kind == 'sinif' %} hidden{% endif %}>
+            <legend>Branşınız <span class="onboarding-hint">birden fazla seçebilirsiniz</span></legend>
+            <div class="onboarding-chips">
+                {% for subject in subjects %}
+                    <label class="onboarding-chip">
+                        <input type="checkbox" name="subjects[]" value="{{ subject.id.toRfc4122 }}"{% if subject.id.toRfc4122 in selected_subjects %} checked{% endif %}>
+                        <span>{{ subject.name }}</span>
+                    </label>
+                {% endfor %}
             </div>
-            {% if school_catalog_open %}
-                <div
-                    data-controller="location-cascade"
-                    data-location-cascade-url-value="{{ path('app_teacher_profile_locations') }}"
-                    data-location-cascade-province-value="{{ form.provinceId.vars.value|default('') }}"
-                    data-location-cascade-district-value="{{ form.districtId.vars.value|default('') }}"
-                    data-location-cascade-school-value="{{ form.schoolId.vars.value|default('') }}"
-                >
-                    <div class="form-row">
-                        <label for="teacher-province">İl</label>
-                        <select id="teacher-province" data-location-cascade-target="province" data-action="change->location-cascade#provinceChanged"></select>
-                    </div>
-                    <div class="form-row">
-                        <label for="teacher-district">İlçe</label>
-                        <select id="teacher-district" data-location-cascade-target="district" data-action="change->location-cascade#districtChanged"></select>
-                    </div>
-                    <div class="form-row">
-                        <label for="teacher-school">Okul</label>
-                        <select id="teacher-school" data-location-cascade-target="school" data-action="change->location-cascade#schoolChanged"></select>
-                    </div>
-                    {{ form_widget(form.provinceId, {attr: {'data-location-cascade-target': 'provinceId'}}) }}
-                    {{ form_widget(form.districtId, {attr: {'data-location-cascade-target': 'districtId'}}) }}
-                    {{ form_widget(form.schoolId, {attr: {'data-location-cascade-target': 'schoolId'}}) }}
-                </div>
-            {% else %}
-                <p>Seçilebilecek aktif okul yok. Branş ve sınıf kaydı okul seçimi olmadan sürer.</p>
+        </fieldset>
+
+        <fieldset class="onboarding-taught" data-teacher-kind-target="classGrades"{% if teaching_kind != 'sinif' %} hidden{% endif %}>
+            <legend>Okuttuğunuz sınıflar <span class="onboarding-hint">birden fazla seçebilirsiniz</span></legend>
+            <div class="onboarding-chips">
+                {% for grade in class_grades %}
+                    <label class="onboarding-chip">
+                        <input type="checkbox" name="grade_levels[]" value="{{ grade.value }}"{% if grade.value ~ '' in selected_grades and teaching_kind == 'sinif' %} checked{% endif %}{% if teaching_kind != 'sinif' %} disabled{% endif %}>
+                        <span>{{ grade.value }}. sınıf</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <fieldset class="onboarding-taught" data-teacher-kind-target="branchGrades"{% if teaching_kind == 'sinif' %} hidden{% endif %}>
+            <legend>Okuttuğunuz sınıflar <span class="onboarding-hint">birden fazla seçebilirsiniz</span></legend>
+            <div class="onboarding-chips">
+                {% for grade in branch_grades %}
+                    <label class="onboarding-chip">
+                        <input type="checkbox" name="grade_levels[]" value="{{ grade.value }}"{% if grade.value ~ '' in selected_grades and teaching_kind != 'sinif' %} checked{% endif %}{% if teaching_kind == 'sinif' %} disabled{% endif %}>
+                        <span>{{ grade.value }}. sınıf</span>
+                    </label>
+                {% endfor %}
+            </div>
+            <div class="onboarding-chips onboarding-chips--exams">
+                {% for target in exam_targets %}
+                    <label class="onboarding-chip">
+                        <input type="checkbox" name="exam_targets[]" value="{{ target.value }}"{% if target.value in selected_targets %} checked{% endif %}{% if teaching_kind == 'sinif' %} disabled{% endif %}>
+                        <span>{{ target.value|upper }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+            {% if not high_school_open %}
+                <p class="onboarding-note">Lise (9–12) ve TYT/AYT içerikleri yakında ekleniyor; seçiminizi kaydedilir, içerik gelince size haber veririz.</p>
             {% endif %}
-            <button class="btn" type="submit">Kaydet</button>
-        {{ form_end(form) }}
+        </fieldset>
+
+        <div class="onboarding-actions">
+            {% if first_login %}
+                <a class="onboarding-back" href="{{ path('app_home') }}">← Geri</a>
+            {% else %}
+                <a class="onboarding-back" href="{{ path('app_workspace_dashboard') }}">← Geri</a>
+            {% endif %}
+            <button type="submit" class="onboarding-submit">{{ first_login ? 'Devam et' : 'Kaydet' }} <span aria-hidden="true">→</span></button>
+        </div>
+    </form>
     {% endif %}
+    <p class="onboarding-footnote">Bu kayıt başvuru onayı, öğretmen rolü veya kurum üyeliği vermez.</p>
 </section>
 {% endblock %}

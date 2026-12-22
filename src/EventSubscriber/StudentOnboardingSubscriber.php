@@ -16,6 +16,8 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 /**
  * Keeps incomplete students on onboarding and completed students off the setup page.
+ * Students who completed the older setup with only a free-text school name are sent to the
+ * school selection once, until they choose a school from the list or suggest one.
  */
 final class StudentOnboardingSubscriber implements EventSubscriberInterface
 {
@@ -55,7 +57,7 @@ final class StudentOnboardingSubscriber implements EventSubscriberInterface
             return;
         }
 
-        $completed = $this->profiles->isOnboardingCompleted($user);
+        $completed = !$this->profiles->needsSchoolSelection($user);
 
         if (self::ONBOARDING_ROUTE === $route) {
             if ($completed) {

@@ -1,0 +1,106 @@
+{# School picker shared by student first login and teacher profile. Results come from /okullar/ara, at most 20 per page. #}
+{% set picker_mode = input.school_mode|default(suggestion ? 'suggestion' : 'list') %}
+<div
+    class="school-picker"
+    data-controller="school-picker"
+    data-school-picker-places-url-value="{{ path('app_school_places') }}"
+    data-school-picker-search-url-value="{{ path('app_school_search') }}"
+    data-school-picker-province-value="{{ province_id }}"
+    data-school-picker-district-value="{{ district_id }}"
+    data-school-picker-school-value="{{ school_id }}"
+    data-school-picker-school-name-value="{{ school_name }}"
+    data-testid="school-picker"
+>
+    <div class="school-picker__filters">
+        <div class="school-picker__field">
+            <label for="{{ id_prefix }}-province">İl</label>
+            <select id="{{ id_prefix }}-province" name="province" data-school-picker-target="province" data-action="change->school-picker#provinceChanged">
+                <option value="">İl seçin</option>
+                {% for province in provinces %}
+                    <option value="{{ province.id }}"{% if province.id == province_id %} selected{% endif %}>{{ province.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="school-picker__field">
+            <label for="{{ id_prefix }}-district">İlçe</label>
+            <select id="{{ id_prefix }}-district" name="district" data-school-picker-target="district" data-action="change->school-picker#districtChanged">
+                <option value="">İlçe seçin</option>
+                {% for district in districts|default([]) %}
+                    <option value="{{ district.id }}"{% if district.id == district_id %} selected{% endif %}>{{ district.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="school-picker__field">
+            <label for="{{ id_prefix }}-type">Tür</label>
+            <select id="{{ id_prefix }}-type" name="type" data-school-picker-target="type" data-action="change->school-picker#filterChanged">
+                <option value="">Tümü</option>
+                <option value="devlet"{% if school_type == 'devlet' %} selected{% endif %}>Devlet</option>
+                <option value="ozel"{% if school_type == 'ozel' %} selected{% endif %}>Özel</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="school-picker__field school-picker__school">
+        <label for="{{ id_prefix }}-search">Okul</label>
+        <div class="school-picker__search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="{{ id_prefix }}-search" type="search" autocomplete="off" placeholder="Okul adını yazarak ara" value="{{ input.school_query|default('') }}" name="school_query" data-school-picker-target="query" data-action="input->school-picker#queryChanged focus->school-picker#open">
+            <button type="submit" name="school_lookup" value="1" formmethod="get" class="school-picker__lookup">Ara</button>
+        </div>
+        <input type="hidden" name="school" value="{{ school_id }}" data-school-picker-target="school">
+        {% if school_name %}
+            <p class="school-picker__selected" data-school-picker-target="selected">Seçilen okul: <strong>{{ school_name }}</strong></p>
+        {% else %}
+            <p class="school-picker__selected" data-school-picker-target="selected" hidden></p>
+        {% endif %}
+
+        <div class="school-picker__results" data-school-picker-target="results" role="listbox" aria-label="Okul sonuçları"{% if results.schools|default([]) is empty %} hidden{% endif %}>
+            {% for row in results.schools|default([]) %}
+                <button type="button" class="school-picker__option" role="option" data-school-id="{{ row.id }}" data-school-name="{{ row.name }}" data-action="school-picker#choose" aria-selected="{{ row.id == school_id ? 'true' : 'false' }}">
+                    <span>{{ row.name }}</span>
+                    {% if row.typeLabel %}<span class="school-picker__badge school-picker__badge--{{ row.type }}">{{ row.typeLabel }}</span>{% endif %}
+                </button>
+            {% else %}
+                <p class="school-picker__empty" data-school-picker-target="empty">Okul bulunamadı.</p>
+            {% endfor %}
+            {% if results.hasMore|default(false) %}
+                <button type="button" class="school-picker__more" data-school-picker-target="more" data-action="school-picker#more">Daha fazla göster</button>
+            {% endif %}
+            <button type="button" class="school-picker__missing" data-action="school-picker#suggest" data-testid="school-missing">+ Okulum listede yok, ekle</button>
+        </div>
+        <noscript>
+            <p class="school-picker__hint">İl ve ilçeyi seçip “Ara” düğmesine bas; sonuçlardan okulunu işaretle.</p>
+            {% for row in results.schools|default([]) %}
+                <label class="school-picker__option"><input type="radio" name="school" value="{{ row.id }}"{% if row.id == school_id %} checked{% endif %}> {{ row.name }} {% if row.typeLabel %}<span class="school-picker__badge school-picker__badge--{{ row.type }}">{{ row.typeLabel }}</span>{% endif %}</label>
+            {% endfor %}
+        </noscript>
+    </div>
+
+    <input type="hidden" name="school_mode" value="{{ picker_mode == 'suggestion' ? 'suggestion' : 'list' }}" data-school-picker-target="mode">
+
+    <div class="school-picker__suggestion" data-school-picker-target="suggestion" data-testid="school-suggestion"{% if picker_mode != 'suggestion' %} hidden{% endif %}>
+        <p>Okulun listede yoksa <strong>“Okulum listede yok, ekle”</strong> de ve adını yaz. Biz kontrol edip listeye ekleriz; sen beklemeden devam edebilirsin.</p>
+        <div class="school-picker__suggestion-fields">
+            <div class="school-picker__field">
+                <label for="{{ id_prefix }}-suggestion-name">Okul adı</label>
+                <input id="{{ id_prefix }}-suggestion-name" name="suggestion_name" maxlength="150" value="{{ input.suggestion_name|default(suggestion ? suggestion.name : '') }}" autocomplete="organization">
+            </div>
+            <div class="school-picker__field">
+                <label for="{{ id_prefix }}-suggestion-type">Tür</label>
+                <select id="{{ id_prefix }}-suggestion-type" name="suggestion_type">
+                    {% set suggestion_type = input.suggestion_type|default(suggestion and suggestion.schoolType ? suggestion.schoolType.value : '') %}
+                    <option value="">Seçin</option>
+                    <option value="devlet"{% if suggestion_type == 'devlet' %} selected{% endif %}>Devlet</option>
+                    <option value="ozel"{% if suggestion_type == 'ozel' %} selected{% endif %}>Özel</option>
+                </select>
+            </div>
+        </div>
+        <button type="button" class="school-picker__back-to-list" data-action="school-picker#useList">Listeden seç</button>
+    </div>
+    {% if picker_mode != 'suggestion' %}
+        <div class="school-picker__note">
+            <p>Okulun listede yoksa <strong>“Okulum listede yok, ekle”</strong> de ve adını yaz. Biz kontrol edip listeye ekleriz; sen beklemeden devam edebilirsin.</p>
+            <noscript><button type="submit" name="school_mode" value="suggestion" formnovalidate class="school-picker__missing">+ Okulum listede yok, ekle</button></noscript>
+        </div>
+    {% endif %}
+</div>

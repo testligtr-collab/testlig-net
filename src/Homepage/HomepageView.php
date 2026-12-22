@@ -59,9 +59,9 @@ final class HomepageView
      * @param array<int, PublicCatalogGradeSummary> $gradeSummaries published catalog totals keyed by grade (1-12);
      *                                                              empty when nothing is published or for the static preview
      */
-    public static function demo(array $gradeSummaries = []): self
+    public static function demo(array $gradeSummaries = [], bool $highSchool = false): self
     {
-        $gradeBooks = self::gradeBooks($gradeSummaries);
+        $gradeBooks = self::gradeBooks($gradeSummaries, $highSchool);
         $anyReady = [] !== array_filter($gradeBooks, static fn (array $book): bool => $book['ready']);
 
         return new self(
@@ -76,7 +76,7 @@ final class HomepageView
                 'Güvenli öğrenme',
             ],
             gradeBooks: $gradeBooks,
-            levelCards: self::levelCards($gradeSummaries),
+            levelCards: self::levelCards($gradeSummaries, $highSchool),
             showcaseCards: [
                 [
                     'id' => 'dokumanlar',
@@ -236,7 +236,7 @@ final class HomepageView
      *
      * @return list<array{id: string, title: string, body: string, image: string, accent: string, tint: string, actionLabel: string, actionHref: string|null, status?: string, note?: string}>
      */
-    private static function levelCards(array $gradeSummaries): array
+    private static function levelCards(array $gradeSummaries, bool $highSchool): array
     {
         $definitions = [
             ['id' => 'ilkokul', 'stage' => 'ilkokul', 'title' => 'İlkokul', 'body' => '1–4. sınıflar · Merak ederek öğren, temel becerilerini geliştir.', 'image' => '/images/homepage/category-0.png', 'accent' => '#b8770a', 'tint' => '#fff0ce', 'label' => 'Sınıfları keşfet'],
@@ -246,6 +246,9 @@ final class HomepageView
 
         $cards = [];
         foreach ($definitions as $definition) {
+            if ('lise' === $definition['stage'] && !$highSchool) {
+                continue;
+            }
             $ready = [];
             foreach (GradeLevel::forStage($definition['stage']) as $grade) {
                 if (($gradeSummaries[$grade->value]->subjectCount ?? 0) > 0) {
@@ -286,9 +289,12 @@ final class HomepageView
      *
      * @return list<array{id: string, panelId: string, grade: int, label: string, color: string, selected: bool, subjectCount: int, unitCount: int, topicCount: int, stats: list<array{icon: string, count: int, label: string}>, ready: bool}>
      */
-    private static function gradeBooks(array $gradeSummaries): array
+    private static function gradeBooks(array $gradeSummaries, bool $highSchool): array
     {
         $colors = [1 => '#ef77b5', 2 => '#edba2d', 3 => '#22bfa5', 4 => '#2595ff', 5 => '#9870e7', 6 => '#ff9147', 7 => '#21aaa3', 8 => '#7553d5'];
+        if ($highSchool) {
+            $colors += [9 => '#7850c9', 10 => '#5b6ee1', 11 => '#3f8fd2', 12 => '#2f6f9f'];
+        }
         $selectedGrade = 1;
         foreach (array_keys($colors) as $grade) {
             if (isset($gradeSummaries[$grade]) && $gradeSummaries[$grade]->subjectCount > 0) {

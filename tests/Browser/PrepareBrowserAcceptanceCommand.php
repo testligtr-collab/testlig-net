@@ -1217,6 +1217,15 @@ final class PrepareBrowserAcceptanceCommand extends Command
 
             return Command::FAILURE;
         }
+        // Görev 78 PR B: existing browser users already chose a school, so they are not sent to first login.
+        $connection = $this->entityManager->getConnection();
+        $connection->executeStatement("UPDATE student_profiles SET school_location_id = (SELECT id FROM locations WHERE level = 'school' AND name = 'Tarayici Okulu' LIMIT 1) WHERE school_location_id IS NULL");
+        $connection->executeStatement("UPDATE teacher_professional_profiles SET teaching_kind = 'brans' WHERE teaching_kind IS NULL");
+        $this->account('browser-student-first@example.test', 'Elif', 'Yılmaz', UserRole::Student);
+        $this->account('browser-teacher-first@example.test', 'Ayşe', 'Hanım', UserRole::Teacher);
+        $manifest['users']['studentFirst'] = 'browser-student-first@example.test';
+        $manifest['users']['teacherFirst'] = 'browser-teacher-first@example.test';
+
         $encoded = json_encode($manifest, \JSON_PRETTY_PRINT | \JSON_UNESCAPED_UNICODE | \JSON_THROW_ON_ERROR);
         if (false === file_put_contents($path, $encoded)) {
             $output->writeln('Could not write the browser acceptance manifest.');

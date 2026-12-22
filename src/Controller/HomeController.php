@@ -37,7 +37,7 @@ final class HomeController extends AbstractController
         $hero = $this->heroSlideLayoutResolver->resolve();
 
         return $this->render('home/index.html.twig', [
-            'view' => HomepageView::demo($this->catalog->gradesWithContent()),
+            'view' => HomepageView::demo($this->catalog->gradesWithContent(), $this->featureFlags->isEnabled(FeatureFlag::HighSchool)),
             'news_items' => $this->featureFlags->isEnabled(FeatureFlag::News) ? $this->articles->findPublished(3) : [],
             'homepage_sections' => $resolved->visibleSections,
             'hero_slides' => array_map($this->withoutClosedButton(...), $hero->slides),

@@ -39,6 +39,11 @@ final class TeacherProfessionalProfileException extends \RuntimeException
         return new self('Geçerli bir il, ilçe ve okul seçin.');
     }
 
+    public static function invalidInput(string $message): self
+    {
+        return new self($message);
+    }
+
     public static function conflict(): self
     {
         return new self('Profil kaydedilemedi. Yazım yapılmadı.');

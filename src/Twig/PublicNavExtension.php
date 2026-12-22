@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
+use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\FeatureFlags;
 use App\Service\Navigation\MenuFooterLayoutResolver;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -69,7 +70,20 @@ final class PublicNavExtension extends AbstractExtension
      */
     private function visible(array $items): array
     {
-        return null === $this->featureFlags ? $items : $this->featureFlags->filterLinks($items);
+        if (null === $this->featureFlags) {
+            return $items;
+        }
+        $items = $this->featureFlags->filterLinks($items);
+        if ($this->featureFlags->isEnabled(FeatureFlag::HighSchool)) {
+            return $items;
+        }
+
+        return array_values(array_filter($items, static function (array $item): bool {
+            $url = \is_string($item['url'] ?? null) ? $item['url'] : '';
+            $label = mb_strtolower((string) ($item['label'] ?? ''), 'UTF-8');
+
+            return 1 !== preg_match('#/dersler/(9|10|11|12)(/|$|\?)|[?&]kademe=lise\b#', $url) && 'lise' !== $label;
+        }));
     }
 
     /**
