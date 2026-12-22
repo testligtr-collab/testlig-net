@@ -33,7 +33,7 @@ final class AdminSchoolListController extends AdminBaseController
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly AdminSchoolListService $schools,
-            private readonly SchoolSpreadsheet $spreadsheet,
+        private readonly SchoolSpreadsheet $spreadsheet,
     ) {
         parent::__construct($adminNavBuilder);
     }

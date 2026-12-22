@@ -62,7 +62,7 @@ final class SchoolSpreadsheet
      */
     private function readCsv(string $path): array
     {
-        $handle = fopen($path, 'rb');
+        $handle = fopen($path, 'r');
         if (false === $handle) {
             throw new \InvalidArgumentException('Dosya okunamadı.');
         }
@@ -166,7 +166,7 @@ final class SchoolSpreadsheet
                         $value = $v?->textContent ?? '';
                         if ('s' === $type) {
                             $value = $shared[(int) $value] ?? '';
-                        } elseif ('' === $type && \is_numeric($value) && str_contains($value, '.')) {
+                        } elseif ('' === $type && is_numeric($value) && str_contains($value, '.')) {
                             $value = rtrim(rtrim($value, '0'), '.');
                         }
                     }
@@ -238,7 +238,7 @@ final class SchoolSpreadsheet
 
     private function xml(string $content): \DOMDocument
     {
-        if (stripos($content, '<!DOCTYPE') !== false) {
+        if (false !== stripos($content, '<!DOCTYPE')) {
             throw new \InvalidArgumentException('Excel dosyası desteklenmeyen bir yapı içeriyor.');
         }
         $doc = new \DOMDocument();
