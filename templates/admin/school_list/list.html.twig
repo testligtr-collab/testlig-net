@@ -120,10 +120,10 @@
 
         <div class="admin-school-layout">
             <aside class="admin-school-side">
-                <nav class="card admin-school-tree" aria-label="İl ve ilçe ağacı" data-testid="school-tree">
+                <nav class="card admin-school-tree" aria-label="İl ve ilçe ağacı" data-testid="school-tree" data-controller="school-tree-search">
                     <div class="admin-school-tree__search">
                         <label class="visually-hidden" for="school-tree-search">İl veya ilçe ara</label>
-                        <input id="school-tree-search" type="search" class="form-control" placeholder="İl veya ilçe ara…" autocomplete="off" data-school-tree-search>
+                        <input id="school-tree-search" type="search" class="form-control" placeholder="İl veya ilçe ara…" autocomplete="off" data-school-tree-search data-school-tree-search-target="input" data-action="input->school-tree-search#filter">
                     </div>
                     <ul class="admin-school-tree__list">
                         <li>
@@ -133,7 +133,7 @@
                         </li>
                         {% for province in tree.provinces %}
                             {% set province_open = province.id == filters.province or province.districts|filter(d => d.id == filters.district)|length > 0 %}
-                            <li class="admin-school-tree__province" data-tree-name="{{ (province.name ~ ' ' ~ province.districts|map(d => d.name)|join(' '))|lower }}">
+                            <li class="admin-school-tree__province" data-school-tree-search-target="item" data-tree-name="{{ (province.name ~ ' ' ~ province.districts|map(d => d.name)|join(' '))|lower }}">
                                 <details{% if province_open %} open{% endif %}>
                                     <summary class="admin-school-tree__item">
                                         <span>{{ province.name }}</span><span class="admin-school-tree__count">{{ province.count|number_format(0, ',', '.') }}</span>
@@ -292,19 +292,4 @@
             </section>
         </div>
     </div>
-
-    <script nonce="{{ csp_nonce() }}">
-        (() => {
-            const input = document.querySelector('[data-school-tree-search]');
-            if (!input) { return; }
-            const items = document.querySelectorAll('.admin-school-tree__province');
-            const key = (value) => value.replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr');
-            input.addEventListener('input', () => {
-                const term = key(input.value.trim());
-                items.forEach((item) => {
-                    item.hidden = term !== '' && !key(item.dataset.treeName || '').includes(term);
-                });
-            });
-        })();
-    </script>
 {% endblock %}

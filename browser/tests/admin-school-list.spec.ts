@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { assertClean, assertLayout, installVideoAbort, login, manifest, watch } from './support';
+import { assertClean, assertLayout, installVideoAbort, login, manifest, openAdminNavGroup, openMobile, watch } from './support';
 
 const PATH = '/yonetim/okul-listesi';
 
@@ -25,7 +25,19 @@ test('Görev 78 school list: super admin page, suggestions, form and upload', as
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await page.goto(PATH);
     await expect(page.getByRole('heading', { level: 1, name: 'Okul listesi' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Okul listesi' }).first()).toBeVisible();
+    const menuLink = page.locator('a[href="/yonetim/okul-listesi"]').filter({ hasText: 'Okul listesi' }).first();
+    if (viewport.width < 500) {
+      await expect(menuLink).toBeAttached();
+      await openMobile(page);
+      await openAdminNavGroup(page, 'system');
+    }
+    await expect(menuLink).toBeVisible();
+    if (viewport.width < 500) {
+      const toggle = page.getByRole('button', { name: 'Menüyü aç veya kapat' });
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await expect(menuLink).toBeHidden();
+    }
     await expect(page.getByTestId('school-suggestions')).toContainText('Onay bekleyen okul önerileri');
     await expect(page.getByRole('button', { name: 'Onayla ve ekle' }).first()).toBeVisible();
     await expect(page.getByText('Var olanla birleştir').first()).toBeVisible();

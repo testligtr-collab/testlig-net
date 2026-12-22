@@ -386,7 +386,10 @@ final class AdminSchoolListHttpTest extends WebTestCase
             }
             $connection->executeStatement("DELETE FROM locations WHERE level = 'school' AND (name LIKE 'G78 %' OR meb_code IN ('751234', '990017') OR name IN ('Kadıköy Atatürk Ortaokulu', 'Doğa Koleji Göztepe'))");
             $connection->executeStatement("DELETE FROM school_suggestions WHERE name LIKE 'G78 %'");
-            $connection->executeStatement("DELETE d FROM locations d WHERE d.level = 'district' AND (d.name LIKE 'G78 %' OR d.parent_id IN (SELECT id FROM (SELECT id FROM locations WHERE level = 'province' AND name IN ('İstanbul')) x)) AND NOT EXISTS (SELECT 1 FROM locations c WHERE c.parent_id = d.id) AND d.name IN ('G78 Kadıköy', 'G78 Üsküdar', 'G78 Çankaya', 'G78 Konak', 'Kadıköy')");
+            $districtIds = $connection->fetchFirstColumn("SELECT d.id FROM locations d WHERE d.level = 'district' AND (d.name LIKE 'G78 %' OR d.parent_id IN (SELECT id FROM (SELECT id FROM locations WHERE level = 'province' AND name IN ('İstanbul')) x)) AND NOT EXISTS (SELECT 1 FROM locations c WHERE c.parent_id = d.id) AND d.name IN ('G78 Kadıköy', 'G78 Üsküdar', 'G78 Çankaya', 'G78 Konak', 'Kadıköy')");
+            if ([] !== $districtIds) {
+                $connection->executeStatement('DELETE FROM locations WHERE id IN (?)', [$districtIds], [ArrayParameterType::BINARY]);
+            }
             $connection->executeStatement("DELETE FROM locations WHERE level = 'province' AND name IN ('G78 İstanbul', 'G78 Ankara', 'G78 İzmir') AND NOT EXISTS (SELECT 1 FROM (SELECT parent_id FROM locations) c WHERE c.parent_id = locations.id)");
             $connection->executeStatement("DELETE FROM locations WHERE level = 'province' AND name = 'İstanbul' AND NOT EXISTS (SELECT 1 FROM (SELECT parent_id FROM locations) c WHERE c.parent_id = locations.id)");
         });
