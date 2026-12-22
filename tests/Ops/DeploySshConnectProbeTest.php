@@ -159,7 +159,7 @@ BASH);
         file_put_contents($summary, '');
 
         $script = $this->root().'/deploy/vds/gha-ssh-connect-probe.sh';
-        $command = sprintf(
+        $command = \sprintf(
             'export PATH=%s:"$PATH"; export GITHUB_STEP_SUMMARY=%s; bash %s',
             escapeshellarg($this->bashPath($bash, $root.'/bin')),
             escapeshellarg($this->bashPath($bash, $summary)),
