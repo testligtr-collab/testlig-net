@@ -192,6 +192,12 @@ jobs:
         timeout-minutes: 1
         run: bash workflow-src/deploy/vds/gha-ssh-target-diag.sh dns
 
+      - name: Probe SSH connectivity (no remote command)
+        # Connection check only: the remote side runs `true`. At most 4 attempts, waiting 30, 60 and 120 s.
+        # If all fail, the step fails and the upload below never starts. Upload and activation are not retried.
+        timeout-minutes: 6
+        run: bash workflow-src/deploy/vds/gha-ssh-connect-probe.sh
+
       - name: Upload bundle and activate release
         env:
           DEPLOY_SHA: ${{ steps.rev.outputs.sha }}
