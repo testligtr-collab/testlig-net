@@ -4264,18 +4264,21 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
     body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__actor-cell,
     body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__outcome,
     body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__meta-cell {
-        display: grid !important;
-        grid-template-columns: minmax(88px, 28%) minmax(0, 1fr);
-        gap: 12px;
+        display: block !important;
+        width: 100% !important;
         min-width: 0;
         padding: 6px 0;
         border: 0;
         overflow: visible;
         white-space: normal;
+        overflow-wrap: break-word;
+        word-break: normal;
     }
 
     body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td[data-label]::before {
         content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
         color: #6b7280;
         font-size: 12px;
         font-weight: 600;
@@ -4387,9 +4390,13 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
     body.is-admin-panel .aui-page.admin-audit-list .admin-audit__action,
     body.is-admin-panel .aui-page.admin-audit-list .admin-audit__actor,
     body.is-admin-panel .aui-page.admin-audit-list .admin-audit__meta li {
+        display: block;
+        width: 100%;
+        max-width: 100%;
         white-space: normal;
         overflow: visible;
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
+        word-break: normal;
     }
 }
 
