@@ -256,6 +256,9 @@ enum SecurityAuditAction: string
     case HomepageSeoUpdated = 'homepage_seo_updated';
     case ContactSupportUpdated = 'contact_support_updated';
     case PlatformSettingsUpdated = 'platform_settings_updated';
+    case SchoolListChanged = 'school_list_changed';
+    case SchoolSuggestionDecided = 'school_suggestion_decided';
+    case SchoolListImported = 'school_list_imported';
     case StorageConnectionTested = 'storage_connection_tested';
     case StorageCredentialsChanged = 'storage_credentials_changed';
     case TurnstileCredentialsChanged = 'turnstile_credentials_changed';

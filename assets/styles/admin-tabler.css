@@ -4462,3 +4462,355 @@ body.is-admin-panel:not(.is-workspace) .aui-page .aui-avatar--blue {
     background: #fff0e6;
     color: #c2410c;
 }
+
+/* Görev 78: Sistem → Okul listesi */
+body.is-admin-panel .admin-school-list .admin-school-suggestions {
+    margin-bottom: 16px;
+    border-color: #f6d7b8;
+    background: #fff8f1;
+}
+
+body.is-admin-panel .admin-school-suggestions__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px 6px;
+}
+
+body.is-admin-panel .admin-school-suggestions__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1f2a44;
+}
+
+body.is-admin-panel .admin-school-suggestions__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: #f97316;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+body.is-admin-panel .admin-school-suggestions__hint,
+body.is-admin-panel .admin-school-suggestions__more {
+    color: #7a6a5a;
+    font-size: 13px;
+}
+
+body.is-admin-panel .admin-school-suggestions__more {
+    margin: 0;
+    padding: 0 18px 12px;
+}
+
+body.is-admin-panel .admin-school-suggestions__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    padding: 8px 18px 16px;
+}
+
+body.is-admin-panel .admin-school-suggestion {
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #eadfd3;
+    border-radius: 10px;
+    background: #fff;
+}
+
+body.is-admin-panel .admin-school-suggestion__name {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2a44;
+    overflow-wrap: anywhere;
+}
+
+body.is-admin-panel .admin-school-suggestion__meta {
+    margin: 0 0 10px;
+    color: #6b7280;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+body.is-admin-panel .admin-school-suggestion__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+body.is-admin-panel .admin-school-suggestion__merge-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+    width: 100%;
+}
+
+body.is-admin-panel .admin-school-suggestion__merge summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+body.is-admin-panel .admin-school-suggestion__merge summary::-webkit-details-marker {
+    display: none;
+}
+
+body.is-admin-panel .admin-school-suggestion__reject {
+    color: #dc2626 !important;
+    text-decoration: none;
+}
+
+body.is-admin-panel .admin-school-import-result {
+    margin-bottom: 16px;
+}
+
+body.is-admin-panel .admin-school-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+body.is-admin-panel .admin-school-side {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+body.is-admin-panel .admin-school-tree__search {
+    padding: 12px;
+    border-bottom: 1px solid #eef0f4;
+}
+
+body.is-admin-panel .admin-school-tree__list,
+body.is-admin-panel .admin-school-tree__districts {
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    max-height: 560px;
+    overflow-y: auto;
+}
+
+body.is-admin-panel .admin-school-tree__districts {
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 0 14px;
+}
+
+body.is-admin-panel .admin-school-tree__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: #1f2a44;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+}
+
+body.is-admin-panel .admin-school-tree__item::-webkit-details-marker {
+    display: none;
+}
+
+body.is-admin-panel .admin-school-tree__item:hover {
+    background: #f5f6f9;
+    color: #1f2a44;
+}
+
+body.is-admin-panel .admin-school-tree__item.is-current {
+    background: #fff0e6;
+    color: #c2410c;
+    font-weight: 600;
+}
+
+body.is-admin-panel .admin-school-tree__item--district {
+    font-size: 13px;
+}
+
+body.is-admin-panel .admin-school-tree__count {
+    color: #8a93a6;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+body.is-admin-panel .admin-school-tree__empty {
+    margin: 0;
+    padding: 0 14px 14px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+body.is-admin-panel .admin-school-template {
+    padding: 14px 16px;
+}
+
+body.is-admin-panel .admin-school-template__title {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+body.is-admin-panel .admin-school-template p {
+    margin: 0 0 10px;
+    color: #6b7280;
+    font-size: 12.5px;
+}
+
+body.is-admin-panel .admin-school-template__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+body.is-admin-panel .admin-school-table {
+    min-width: 0;
+}
+
+body.is-admin-panel .admin-school-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eef0f4;
+}
+
+body.is-admin-panel .admin-school-filters .form-control {
+    flex: 1 1 220px;
+    width: auto;
+}
+
+body.is-admin-panel .admin-school-filters .form-select {
+    flex: 0 1 140px;
+    width: auto;
+}
+
+body.is-admin-panel .admin-school-filters__summary {
+    margin-left: auto;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+body.is-admin-panel .admin-school-table__name {
+    display: block;
+    color: #1f2a44;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.is-admin-panel .admin-school-table__name:hover {
+    color: #ea580c;
+}
+
+body.is-admin-panel .admin-school-table__sub {
+    display: block;
+    color: #8a93a6;
+    font-size: 12px;
+}
+
+body.is-admin-panel .admin-school-type--devlet {
+    background: #eef1f6 !important;
+    color: #3a465c !important;
+}
+
+body.is-admin-panel .admin-school-type--ozel {
+    background: #f3e8ff !important;
+    color: #7e22ce !important;
+}
+
+body.is-admin-panel .admin-school-status--active {
+    background: #e7f6ec !important;
+    color: #15803d !important;
+}
+
+body.is-admin-panel .admin-school-status--passive {
+    background: #f1f2f4 !important;
+    color: #6b7280 !important;
+}
+
+body.is-admin-panel .admin-school-match {
+    border: 1px solid #f3c9a6;
+    background: #fff7ef;
+    color: #c2410c;
+    opacity: 1;
+}
+
+body.is-admin-panel .admin-school-table__actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+}
+
+body.is-admin-panel .admin-school-table__actions .btn-link {
+    color: #3a465c;
+    text-decoration: none;
+}
+
+body.is-admin-panel .admin-school-pagination {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+body.is-admin-panel .admin-school-pagination__links {
+    display: inline-flex;
+    gap: 8px;
+}
+
+body.is-admin-panel .admin-school-pagination a {
+    color: #1f2a44;
+}
+
+body.is-admin-panel .admin-school-form__checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+@media (max-width: 1023.98px) {
+    body.is-admin-panel .admin-school-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .admin-school-tree__list {
+        max-height: 260px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.is-admin-panel .admin-school-filters .form-control,
+    body.is-admin-panel .admin-school-filters .form-select,
+    body.is-admin-panel .admin-school-filters .btn {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    body.is-admin-panel .admin-school-filters__summary {
+        margin-left: 0;
+    }
+
+    body.is-admin-panel .admin-school-list .aui-page-header__actions {
+        flex-wrap: wrap;
+    }
+
+    body.is-admin-panel .admin-school-table .admin-school-table__actions {
+        justify-content: flex-start;
+    }
+}

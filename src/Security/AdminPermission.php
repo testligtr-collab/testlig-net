@@ -52,6 +52,7 @@ final class AdminPermission
     public const ADMIN_MODULE_PERMISSIONS_MANAGE = 'ADMIN_MODULE_PERMISSIONS_MANAGE';
     public const ADMIN_ROADMAP_VIEW = 'ADMIN_ROADMAP_VIEW';
     public const ADMIN_PLATFORM_SETTINGS_MANAGE = 'ADMIN_PLATFORM_SETTINGS_MANAGE';
+    public const ADMIN_SCHOOL_LIST_MANAGE = 'ADMIN_SCHOOL_LIST_MANAGE';
 
     /**
      * @return list<string>
@@ -102,6 +103,7 @@ final class AdminPermission
             self::ADMIN_MODULE_PERMISSIONS_MANAGE,
             self::ADMIN_ROADMAP_VIEW,
             self::ADMIN_PLATFORM_SETTINGS_MANAGE,
+            self::ADMIN_SCHOOL_LIST_MANAGE,
         ];
     }
 }

@@ -1,0 +1,43 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Excel ile yükle — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'Excel ile yükle',
+        trail: [{ label: 'Okul listesi', href: path('app_admin_school_list') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page admin-school-list">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Sistem',
+            title: 'Excel ile yükle',
+            description: 'Okul listesini CSV veya Excel (.xlsx) dosyasıyla toplu ekleyin ya da güncelleyin.',
+            back_href: path('app_admin_school_list'),
+            back_label: '← Okul listesine dön',
+            actions: [
+                { kind: 'secondary', label: 'Excel şablonunu indir', href: path('app_admin_school_template', { format: 'xlsx' }) },
+                { kind: 'secondary', label: 'CSV şablonunu indir', href: path('app_admin_school_template', { format: 'csv' }) }
+            ]
+        } only %}
+
+        <form method="post" enctype="multipart/form-data" class="card admin-school-form" action="{{ path('app_admin_school_import') }}" data-testid="school-import-form">
+            <div class="card-body aui-stack">
+                <input type="hidden" name="_token" value="{{ csrf_token('school_list_import') }}">
+                <p>Dosyada şu sütunlar bulunmalı: <strong>{{ headers|join(', ') }}</strong>. MEB kodu listede varsa okul güncellenir, yoksa eklenir. Hatalı satırlar atlanır ve yüklemeden sonra satır numarasıyla listelenir.</p>
+                <div class="aui-field">
+                    <label class="aui-label" for="school-import-file">CSV veya Excel dosyası</label>
+                    <input class="form-control aui-control aui-control--file" id="school-import-file" name="file" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+                    <p class="text-secondary mt-1">En fazla 10 MB.</p>
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-end gap-2">
+                <a class="btn aui-btn aui-btn--secondary" href="{{ path('app_admin_school_list') }}">Vazgeç</a>
+                <button type="submit" class="btn btn-primary aui-btn aui-btn--primary">Yükle</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

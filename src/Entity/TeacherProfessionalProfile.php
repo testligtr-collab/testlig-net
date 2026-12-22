@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Enum\ExamTarget;
 use App\Enum\GradeLevel;
+use App\Enum\TeachingKind;
 use App\Exception\TeacherProfessionalProfileException;
 use App\Repository\TeacherProfessionalProfileRepository;
 use Doctrine\DBAL\Types\Types;
@@ -50,6 +52,17 @@ class TeacherProfessionalProfile
      */
     #[ORM\Column(name: 'grade_levels', type: Types::JSON)]
     private array $gradeLevels;
+
+    #[ORM\Column(name: 'teaching_kind', length: 16, nullable: true, enumType: TeachingKind::class)]
+    private ?TeachingKind $teachingKind = null;
+
+    /**
+     * Exam targets: lgs, tyt, ayt. Null when not chosen yet.
+     *
+     * @var list<string>|null
+     */
+    #[ORM\Column(name: 'exam_targets', type: Types::JSON, nullable: true)]
+    private ?array $examTargets = null;
 
     #[ORM\Column(name: 'created_at', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
@@ -129,6 +142,57 @@ class TeacherProfessionalProfile
         ksort($levels);
 
         return array_values($levels);
+    }
+
+    public function getTeachingKind(): ?TeachingKind
+    {
+        return $this->teachingKind;
+    }
+
+    /**
+     * @return list<ExamTarget>
+     */
+    public function getExamTargets(): array
+    {
+        $targets = [];
+        foreach ($this->examTargets ?? [] as $value) {
+            $target = \is_string($value) ? ExamTarget::tryFrom($value) : null;
+            if ($target instanceof ExamTarget) {
+                $targets[$target->value] = $target;
+            }
+        }
+
+        return array_values($targets);
+    }
+
+    /**
+     * @param list<ExamTarget> $examTargets
+     *
+     * @internal prefer TeacherProfessionalProfileManager
+     */
+    public function applyTeachingDetails(?TeachingKind $teachingKind, array $examTargets, \DateTimeImmutable $now): void
+    {
+        $values = [];
+        foreach (ExamTarget::cases() as $case) {
+            if (\in_array($case, $examTargets, true)) {
+                $values[] = $case->value;
+            }
+        }
+        $this->teachingKind = $teachingKind;
+        $this->examTargets = [] === $values ? null : $values;
+        $this->updatedAt = $now;
+    }
+
+    /**
+     * @internal prefer TeacherProfessionalProfileManager
+     */
+    public function linkSchoolLocation(?Location $schoolLocation, \DateTimeImmutable $now): void
+    {
+        if ($schoolLocation instanceof Location && \App\Enum\LocationLevel::School !== $schoolLocation->getLevel()) {
+            throw new \InvalidArgumentException('The selected location must be a school.');
+        }
+        $this->schoolLocation = $schoolLocation;
+        $this->updatedAt = $now;
     }
 
     public function getCreatedAt(): \DateTimeImmutable

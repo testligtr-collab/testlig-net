@@ -1,0 +1,310 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Okul listesi — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Okul listesi' } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set filter_query = {
+        q: filters.q,
+        type: filters.type,
+        stage: filters.stage,
+        status: filters.status,
+        province: filters.province,
+        district: filters.district
+    } %}
+    {% set selected_label = 'Tümü' %}
+    {% for province in tree.provinces %}
+        {% if province.id == filters.province and filters.district == '' %}{% set selected_label = province.name %}{% endif %}
+        {% for district in province.districts %}
+            {% if district.id == filters.district %}{% set selected_label = province.name ~ ' › ' ~ district.name %}{% endif %}
+        {% endfor %}
+    {% endfor %}
+
+    <div class="container-xl aui-page admin-school-list" data-testid="admin-school-list">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Sistem',
+            title: 'Okul listesi',
+            description: 'Türkiye’deki devlet ve özel okullar. Öğrenci ve öğretmenler üye olurken buradan seçer. Kurum (paket alan okul) ayrı bir kayıttır; buradan eşleştirilir.',
+            actions: [
+                { kind: 'secondary', label: 'Excel ile yükle', href: path('app_admin_school_import'), testid: 'school-import-link' },
+                { kind: 'create', label: '+ Okul ekle', href: path('app_admin_school_new', filters.district ? { district: filters.district } : {}), testid: 'school-add-link' }
+            ]
+        } only %}
+
+        {% if pending_count > 0 %}
+            <section class="card admin-school-suggestions" aria-labelledby="school-suggestions-heading" data-testid="school-suggestions">
+                <div class="admin-school-suggestions__head">
+                    <h2 id="school-suggestions-heading" class="admin-school-suggestions__title">Onay bekleyen okul önerileri</h2>
+                    <span class="admin-school-suggestions__count">{{ pending_count }}</span>
+                    <span class="admin-school-suggestions__hint">Öğrenci ve öğretmenlerin “Okulum listede yok” diye eklediği okullar</span>
+                </div>
+                <div class="admin-school-suggestions__grid">
+                    {% for item in pending %}
+                        {% set suggestion = item.suggestion %}
+                        {% set sid = suggestion.id.toRfc4122 %}
+                        {% set action = path('app_admin_school_suggestion_decide', { id: sid }) %}
+                        {% set token = csrf_token('school_suggestion_' ~ sid) %}
+                        <article class="admin-school-suggestion" data-testid="school-suggestion">
+                            <h3 class="admin-school-suggestion__name">{{ suggestion.name }}</h3>
+                            <p class="admin-school-suggestion__meta">
+                                {{ suggestion.province.name }} · {{ suggestion.district.name }} · öneren: {{ item.suggester }} · {{ suggestion.createdAt|date('d.m.Y H:i') }}
+                                {% if suggestion.schoolType %} · {{ suggestion.schoolType.label }}{% endif %}
+                            </p>
+                            <div class="admin-school-suggestion__actions">
+                                <form method="post" action="{{ action }}">
+                                    <input type="hidden" name="_token" value="{{ token }}">
+                                    <input type="hidden" name="decision" value="approve">
+                                    <button type="submit" class="btn btn-sm btn-primary aui-btn aui-btn--primary aui-btn--small">Onayla ve ekle</button>
+                                </form>
+                                {% set choices = merge_choices[sid]|default([]) %}
+                                {% if choices is not empty %}
+                                    <details class="admin-school-suggestion__merge">
+                                        <summary class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small">Var olanla birleştir</summary>
+                                        <form method="post" action="{{ action }}" class="admin-school-suggestion__merge-form">
+                                            <input type="hidden" name="_token" value="{{ token }}">
+                                            <input type="hidden" name="decision" value="merge">
+                                            <label class="visually-hidden" for="merge-{{ sid }}">Birleştirilecek okul</label>
+                                            <select id="merge-{{ sid }}" name="school" class="form-select form-select-sm" required>
+                                                <option value="">Okul seçin</option>
+                                                {% for choice in choices %}
+                                                    <option value="{{ choice.id }}">{{ choice.name }}</option>
+                                                {% endfor %}
+                                            </select>
+                                            <button type="submit" class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small">Birleştir</button>
+                                        </form>
+                                    </details>
+                                {% else %}
+                                    <button type="button" class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" disabled title="Bu ilçede birleştirilecek aktif okul yok">Var olanla birleştir</button>
+                                {% endif %}
+                                <form method="post" action="{{ action }}">
+                                    <input type="hidden" name="_token" value="{{ token }}">
+                                    <input type="hidden" name="decision" value="reject">
+                                    <button type="submit" class="btn btn-sm btn-link admin-school-suggestion__reject">Reddet</button>
+                                </form>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+                {% if pending_count > pending|length %}
+                    <p class="admin-school-suggestions__more">İlk {{ pending|length }} öneri gösteriliyor. Karar verilenlerin yerine sıradakiler gelir.</p>
+                {% endif %}
+            </section>
+        {% endif %}
+
+        {% if import_result %}
+            <section class="card admin-school-import-result" aria-labelledby="school-import-result-heading" data-testid="school-import-result">
+                <div class="card-body">
+                    <h2 id="school-import-result-heading" class="h3">Yükleme sonucu{% if import_result.file %} — {{ import_result.file }}{% endif %}</h2>
+                    <p>{{ import_result.inserted }} okul eklendi, {{ import_result.updated }} okul güncellendi, {{ import_result.error_count }} satır hatalı.</p>
+                    {% if import_result.errors is not empty %}
+                        <div class="table-responsive aui-table-scroll">
+                            <table class="table table-sm aui-table">
+                                <thead><tr><th scope="col">Satır</th><th scope="col">Hata</th></tr></thead>
+                                <tbody>
+                                    {% for error in import_result.errors %}
+                                        <tr><td>{{ error.row }}</td><td>{{ error.message }}</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% if import_result.error_count > import_result.errors|length %}
+                            <p class="text-secondary">İlk {{ import_result.errors|length }} hata gösteriliyor.</p>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </section>
+        {% endif %}
+
+        <div class="admin-school-layout">
+            <aside class="admin-school-side">
+                <nav class="card admin-school-tree" aria-label="İl ve ilçe ağacı" data-testid="school-tree">
+                    <div class="admin-school-tree__search">
+                        <label class="visually-hidden" for="school-tree-search">İl veya ilçe ara</label>
+                        <input id="school-tree-search" type="search" class="form-control" placeholder="İl veya ilçe ara…" autocomplete="off" data-school-tree-search>
+                    </div>
+                    <ul class="admin-school-tree__list">
+                        <li>
+                            <a class="admin-school-tree__item{{ filters.province == '' and filters.district == '' ? ' is-current' : '' }}" href="{{ path('app_admin_school_list', filter_query|merge({ province: '', district: '' })) }}"{% if filters.province == '' and filters.district == '' %} aria-current="true"{% endif %}>
+                                <span>Tümü</span><span class="admin-school-tree__count">{{ tree.total|number_format(0, ',', '.') }}</span>
+                            </a>
+                        </li>
+                        {% for province in tree.provinces %}
+                            {% set province_open = province.id == filters.province or province.districts|filter(d => d.id == filters.district)|length > 0 %}
+                            <li class="admin-school-tree__province" data-tree-name="{{ (province.name ~ ' ' ~ province.districts|map(d => d.name)|join(' '))|lower }}">
+                                <details{% if province_open %} open{% endif %}>
+                                    <summary class="admin-school-tree__item">
+                                        <span>{{ province.name }}</span><span class="admin-school-tree__count">{{ province.count|number_format(0, ',', '.') }}</span>
+                                    </summary>
+                                    <ul class="admin-school-tree__districts">
+                                        <li>
+                                            <a class="admin-school-tree__item admin-school-tree__item--district{{ province.id == filters.province and filters.district == '' ? ' is-current' : '' }}" href="{{ path('app_admin_school_list', filter_query|merge({ province: province.id, district: '' })) }}">
+                                                <span>Tüm ilçeler</span><span class="admin-school-tree__count">{{ province.count|number_format(0, ',', '.') }}</span>
+                                            </a>
+                                        </li>
+                                        {% for district in province.districts %}
+                                            <li>
+                                                <a class="admin-school-tree__item admin-school-tree__item--district{{ district.id == filters.district ? ' is-current' : '' }}" href="{{ path('app_admin_school_list', filter_query|merge({ province: province.id, district: district.id })) }}"{% if district.id == filters.district %} aria-current="true"{% endif %}>
+                                                    <span>{{ district.name }}{% if not district.active %} (pasif){% endif %}</span><span class="admin-school-tree__count">{{ district.count|number_format(0, ',', '.') }}</span>
+                                                </a>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </details>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    {% if tree.provinces is empty %}
+                        <p class="admin-school-tree__empty">Henüz il kaydı yok. Excel veya CSV yükleyerek il, ilçe ve okulları ekleyebilirsiniz.</p>
+                    {% endif %}
+                </nav>
+
+                <section class="card admin-school-template" aria-labelledby="school-template-heading">
+                    <h2 id="school-template-heading" class="admin-school-template__title">Excel şablonu</h2>
+                    <p>Sütunlar: {{ 'İl · İlçe · Okul adı · Tür (Devlet/Özel) · Kademe · MEB kodu' }}. Aynı MEB kodu varsa güncellenir, yoksa eklenir.</p>
+                    <div class="admin-school-template__links">
+                        <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_school_template', { format: 'xlsx' }) }}">Excel şablonunu indir</a>
+                        <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_school_template', { format: 'csv' }) }}">CSV şablonunu indir</a>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="card admin-school-table" aria-label="Okullar">
+                <form method="get" action="{{ path('app_admin_school_list') }}" class="admin-school-filters" role="search" aria-label="Okulları filtrele">
+                    {% if filters.province %}<input type="hidden" name="province" value="{{ filters.province }}">{% endif %}
+                    {% if filters.district %}<input type="hidden" name="district" value="{{ filters.district }}">{% endif %}
+                    <label class="visually-hidden" for="school-filter-q">Okul adı veya MEB kodu</label>
+                    <input id="school-filter-q" class="form-control" type="search" name="q" value="{{ filters.q }}" placeholder="Okul adı veya MEB kodu…" maxlength="100">
+                    <label class="visually-hidden" for="school-filter-type">Tür</label>
+                    <select id="school-filter-type" class="form-select" name="type">
+                        <option value="">Tür: Tümü</option>
+                        {% for type in types %}<option value="{{ type.value }}"{{ filters.type == type.value ? ' selected' : '' }}>{{ type.label }}</option>{% endfor %}
+                    </select>
+                    <label class="visually-hidden" for="school-filter-stage">Kademe</label>
+                    <select id="school-filter-stage" class="form-select" name="stage">
+                        <option value="">Kademe: Tümü</option>
+                        {% for stage in stages %}<option value="{{ stage.value }}"{{ filters.stage == stage.value ? ' selected' : '' }}>{{ stage.label }}</option>{% endfor %}
+                    </select>
+                    <label class="visually-hidden" for="school-filter-status">Durum</label>
+                    <select id="school-filter-status" class="form-select" name="status">
+                        <option value="">Durum: Tümü</option>
+                        <option value="active"{{ filters.status == 'active' ? ' selected' : '' }}>Aktif</option>
+                        <option value="passive"{{ filters.status == 'passive' ? ' selected' : '' }}>Pasif</option>
+                    </select>
+                    <button type="submit" class="btn aui-btn aui-btn--soft">Filtrele</button>
+                    <span class="admin-school-filters__summary">{{ selected_label }} · {{ result.total|number_format(0, ',', '.') }} okul</span>
+                </form>
+
+                {% if result.items is empty %}
+                    <div class="card-body">
+                        {% include 'admin/_ui/empty_state.html.twig' with {
+                            title: 'Okul yok',
+                            body: 'Bu seçime uygun okul bulunamadı. Filtreleri değiştirin veya Excel ile okul yükleyin.',
+                            count_label: '0 okul'
+                        } only %}
+                    </div>
+                {% else %}
+                    <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Okul listesi tablosu">
+                        <table class="table card-table table-vcenter aui-table admin-school-table__grid aui-table--stack">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Okul</th>
+                                    <th scope="col">Tür</th>
+                                    <th scope="col">Kademe</th>
+                                    <th scope="col" class="text-end">Üye</th>
+                                    <th scope="col">Kurum</th>
+                                    <th scope="col">Durum</th>
+                                    <th scope="col" class="aui-table__end"><span class="visually-hidden">İşlem</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in result.items %}
+                                    <tr data-testid="school-row">
+                                        <td data-label="Okul">
+                                            <a class="admin-school-table__name" href="{{ path('app_admin_school_edit', { id: row.id }) }}">{{ row.name }}</a>
+                                            <span class="admin-school-table__sub">{{ row.province }} · {{ row.district }}{% if row.meb_code %} · MEB kodu {{ row.meb_code }}{% endif %}</span>
+                                        </td>
+                                        <td data-label="Tür">
+                                            {% if row.type %}
+                                                <span class="badge aui-tag admin-school-type admin-school-type--{{ row.type.value }}">{{ row.type.label }}</span>
+                                            {% else %}
+                                                <span class="text-secondary">—</span>
+                                            {% endif %}
+                                        </td>
+                                        <td data-label="Kademe">
+                                            {% if row.stages is not empty %}
+                                                {{ row.stages|map(s => s.label)|join(' · ') }}
+                                            {% else %}
+                                                <span class="text-secondary">—</span>
+                                            {% endif %}
+                                        </td>
+                                        <td data-label="Üye" class="text-end">
+                                            <strong>{{ row.members }}</strong>
+                                            <span class="admin-school-table__sub">üye</span>
+                                        </td>
+                                        <td data-label="Kurum">
+                                            <button type="button" class="btn btn-sm admin-school-match" disabled title="Kurum ile okul listesi arasındaki bağlantı henüz tanımlı değil.">Kurumla eşleştir</button>
+                                        </td>
+                                        <td data-label="Durum">
+                                            {% if row.active %}
+                                                <span class="badge aui-tag admin-school-status admin-school-status--active">Aktif</span>
+                                            {% else %}
+                                                <span class="badge aui-tag admin-school-status admin-school-status--passive">Pasif</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-end aui-table__end" data-label="İşlem">
+                                            <div class="admin-school-table__actions">
+                                                <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_school_edit', { id: row.id }) }}">Düzenle</a>
+                                                <form method="post" action="{{ path('app_admin_school_status', { id: row.id }) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('school_list_status_' ~ row.id) }}">
+                                                    <input type="hidden" name="active" value="{{ row.active ? '0' : '1' }}">
+                                                    {% for key, value in filter_query %}<input type="hidden" name="return_{{ key }}" value="{{ value }}">{% endfor %}
+                                                    <input type="hidden" name="return_page" value="{{ result.page }}">
+                                                    <button type="submit" class="btn btn-sm btn-link">{{ row.active ? 'Pasif yap' : 'Etkinleştir' }}</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer admin-school-pagination">
+                        <span>{{ result.from }}–{{ result.to }} / {{ result.total|number_format(0, ',', '.') }}</span>
+                        <span class="admin-school-pagination__links">
+                            {% if result.page > 1 %}
+                                <a href="{{ path('app_admin_school_list', filter_query|merge({ page: result.page - 1 })) }}">‹ Önceki</a>
+                            {% else %}
+                                <span aria-disabled="true">‹ Önceki</span>
+                            {% endif %}
+                            <span class="visually-hidden">Sayfa {{ result.page }} / {{ result.pages }}</span>
+                            <span aria-hidden="true">·</span>
+                            {% if result.page < result.pages %}
+                                <a href="{{ path('app_admin_school_list', filter_query|merge({ page: result.page + 1 })) }}">Sonraki ›</a>
+                            {% else %}
+                                <span aria-disabled="true">Sonraki ›</span>
+                            {% endif %}
+                        </span>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+
+    <script nonce="{{ csp_nonce() }}">
+        (() => {
+            const input = document.querySelector('[data-school-tree-search]');
+            if (!input) { return; }
+            const items = document.querySelectorAll('.admin-school-tree__province');
+            const key = (value) => value.replace(/İ/g, 'i').replace(/I/g, 'ı').toLocaleLowerCase('tr');
+            input.addEventListener('input', () => {
+                const term = key(input.value.trim());
+                items.forEach((item) => {
+                    item.hidden = term !== '' && !key(item.dataset.treeName || '').includes(term);
+                });
+            });
+        })();
+    </script>
+{% endblock %}

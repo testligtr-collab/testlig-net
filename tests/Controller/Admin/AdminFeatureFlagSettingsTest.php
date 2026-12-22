@@ -56,7 +56,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         $this->submit($client, ['features' => ['registration', 'teacher_application', 'institution_application', 'public_qna']]);
         self::assertResponseRedirects(self::PATH);
         self::assertSame(
-            ['registration' => true, 'teacher_application' => true, 'institution_application' => true, 'public_qna' => true, 'news' => false, 'bot_protection' => false],
+            ['registration' => true, 'teacher_application' => true, 'institution_application' => true, 'public_qna' => true, 'news' => false, 'bot_protection' => false, 'high_school' => false],
             $this->storedFlags(),
         );
         self::assertSame(1, (int) $this->row()['version']);
@@ -111,7 +111,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         self::assertResponseRedirects(self::PATH);
         $stored = $this->storedFlags();
         self::assertSame(FeatureFlag::keys(), array_keys($stored));
-        self::assertSame(['registration' => true, 'teacher_application' => false, 'institution_application' => false, 'public_qna' => false, 'news' => true, 'bot_protection' => false], $stored);
+        self::assertSame(['registration' => true, 'teacher_application' => false, 'institution_application' => false, 'public_qna' => false, 'news' => true, 'bot_protection' => false, 'high_school' => false], $stored);
         self::assertStringNotContainsString('made_up_flag', (string) $this->row()['feature_flags']);
     }
 
@@ -156,6 +156,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         self::assertResponseStatusCodeSame(409);
         $expected = array_fill_keys($this->publicFlags(), true);
         $expected['bot_protection'] = false;
+        $expected['high_school'] = false;
         self::assertSame($expected, $this->storedFlags());
         self::assertSame(1, (int) $this->row()['version']);
     }
@@ -207,7 +208,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
     {
         return array_values(array_filter(
             FeatureFlag::keys(),
-            static fn (string $key): bool => 'bot_protection' !== $key,
+            static fn (string $key): bool => !\in_array($key, ['bot_protection', 'high_school'], true),
         ));
     }
 

@@ -266,6 +266,14 @@ final class AdminAuthorization
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
     }
 
+    /**
+     * School list (Sistem → Okul listesi): active verified SUPER_ADMIN only.
+     */
+    public function canManageSchoolList(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
     public function canManageQnaExpertAssignments(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);

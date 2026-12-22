@@ -1,0 +1,90 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ school ? 'Okulu düzenle' : 'Okul ekle' }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: school ? 'Okulu düzenle' : 'Okul ekle',
+        trail: [{ label: 'Okul listesi', href: path('app_admin_school_list') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page admin-school-list">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Sistem',
+            title: school ? 'Okulu düzenle' : 'Okul ekle',
+            description: 'Okul listesindeki kayıt ilçe, tür, kademe ve MEB koduyla tutulur.',
+            back_href: path('app_admin_school_list'),
+            back_label: '← Okul listesine dön'
+        } only %}
+
+        <form method="post" class="card admin-school-form" action="{{ school ? path('app_admin_school_update', { id: school.id.toRfc4122 }) : path('app_admin_school_create') }}" data-testid="school-form">
+            <div class="card-body aui-stack">
+                <input type="hidden" name="_token" value="{{ csrf_token('school_list_form') }}">
+
+                <div class="aui-field">
+                    <label class="aui-label" for="school-district">İl ve ilçe</label>
+                    <select id="school-district" name="district" class="form-select" required>
+                        <option value="">İlçe seçin</option>
+                        {% set current_province = '' %}
+                        {% for district in districts %}
+                            {% set province_name = district.parent.name %}
+                            {% if province_name != current_province %}
+                                {% if current_province != '' %}</optgroup>{% endif %}
+                                <optgroup label="{{ province_name }}">
+                                {% set current_province = province_name %}
+                            {% endif %}
+                            <option value="{{ district.id.toRfc4122 }}"{{ input.district == district.id.toRfc4122 ? ' selected' : '' }}>{{ district.name }}</option>
+                        {% endfor %}
+                        {% if current_province != '' %}</optgroup>{% endif %}
+                    </select>
+                    {% if districts is empty %}
+                        <p class="text-secondary mt-1">Henüz ilçe yok. Önce Excel veya CSV ile il ve ilçeleri yükleyin.</p>
+                    {% endif %}
+                </div>
+
+                <div class="aui-field">
+                    <label class="aui-label" for="school-name">Okul adı</label>
+                    <input id="school-name" name="name" class="form-control" type="text" maxlength="150" value="{{ input.name }}" required>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6 aui-field">
+                        <label class="aui-label" for="school-type">Tür</label>
+                        <select id="school-type" name="type" class="form-select">
+                            <option value="">Belirtilmedi</option>
+                            {% for type in types %}<option value="{{ type.value }}"{{ input.type == type.value ? ' selected' : '' }}>{{ type.label }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6 aui-field">
+                        <label class="aui-label" for="school-meb">MEB kodu</label>
+                        <input id="school-meb" name="meb_code" class="form-control" type="text" maxlength="32" value="{{ input.meb_code }}" inputmode="numeric">
+                    </div>
+                </div>
+
+                <fieldset class="aui-field">
+                    <legend class="aui-label">Kademe</legend>
+                    <div class="admin-school-form__checks">
+                        {% for stage in stages %}
+                            <label class="form-check">
+                                <input class="form-check-input" type="checkbox" name="stages[]" value="{{ stage.value }}"{{ stage.value in input.stages ? ' checked' : '' }}>
+                                <span class="form-check-label">{{ stage.label }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+                <label class="form-check">
+                    <input class="form-check-input" type="checkbox" name="active" value="1"{{ input.active ? ' checked' : '' }}>
+                    <span class="form-check-label">Aktif (öğrenci ve öğretmen seçiminde görünür)</span>
+                </label>
+            </div>
+            <div class="card-footer d-flex justify-content-end gap-2">
+                <a class="btn aui-btn aui-btn--secondary" href="{{ path('app_admin_school_list') }}">Vazgeç</a>
+                <button type="submit" class="btn btn-primary aui-btn aui-btn--primary">{{ school ? 'Kaydet' : 'Okulu ekle' }}</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

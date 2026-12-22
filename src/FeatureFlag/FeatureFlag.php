@@ -7,7 +7,7 @@ namespace App\FeatureFlag;
 /**
  * M32 feature flags: the code defines which public modules can be switched off, the single
  * platform_settings row only stores their on/off state. Public modules default to ON.
- * Bot protection defaults to OFF.
+ * Bot protection and high school (9–12, TYT/AYT) default to OFF.
  *
  * Adding a case here is the only code change needed to make a new module switchable; the
  * admin card, snapshot, audit metadata and the kernel.controller gate all iterate this enum.
@@ -20,6 +20,7 @@ enum FeatureFlag: string
     case PublicQna = 'public_qna';
     case News = 'news';
     case BotProtection = 'bot_protection';
+    case HighSchool = 'high_school';
 
     public function label(): string
     {
@@ -30,6 +31,7 @@ enum FeatureFlag: string
             self::PublicQna => 'Herkese açık Soru-Cevap',
             self::News => 'Haberler ve blog',
             self::BotProtection => 'Robot doğrulaması',
+            self::HighSchool => 'Lise (9–12, TYT/AYT)',
         };
     }
 
@@ -42,6 +44,7 @@ enum FeatureFlag: string
             self::PublicQna => 'Kapalıyken herkese açık Soru-Cevap sayfaları açılmaz ve bağlantıları gizlenir.',
             self::News => 'Kapalıyken haber ve blog sayfaları açılmaz; menüden, sayfa altından ve site haritasından kalkar.',
             self::BotProtection => 'Açıkken kayıt, başvuru, parola ve destek formları Cloudflare Turnstile ister. Varsayılan kapalıdır; anahtar kaydı ve test olmadan açılamaz.',
+            self::HighSchool => 'Kapalıyken öğrenci sınıf seçiminde 9–12. sınıflar "yakında" olarak görünür ve seçilemez; sınıf rafında, katalogda ve menüde lise görünmez. Öğretmen formunda lise ve TYT/AYT her zaman seçilebilir. Varsayılan kapalıdır.',
         };
     }
 
@@ -52,7 +55,7 @@ enum FeatureFlag: string
     {
         return match ($this) {
             self::Registration, self::TeacherApplication, self::InstitutionApplication => true,
-            self::PublicQna, self::News, self::BotProtection => false,
+            self::PublicQna, self::News, self::BotProtection, self::HighSchool => false,
         };
     }
 
@@ -65,6 +68,7 @@ enum FeatureFlag: string
             self::PublicQna => 'Soru-Cevap geçici olarak kapalı',
             self::News => 'Haberler geçici olarak kapalı',
             self::BotProtection => 'Robot doğrulaması kapalı',
+            self::HighSchool => 'Lise içerikleri yakında',
         };
     }
 
@@ -76,6 +80,7 @@ enum FeatureFlag: string
             self::InstitutionApplication => 'Şu anda yeni kurum başvurusu alınmıyor. Lütfen daha sonra tekrar deneyin.',
             self::PublicQna, self::News => 'Bu bölüm şu anda kullanılamıyor.',
             self::BotProtection => 'Robot doğrulaması şu anda kapalı.',
+            self::HighSchool => 'Lise (9–12) ve TYT/AYT içerikleri yakında eklenecek.',
         };
     }
 
@@ -93,13 +98,13 @@ enum FeatureFlag: string
             self::InstitutionApplication => ['app_institution_application'],
             self::PublicQna => ['app_public_qna_index', 'app_public_qna_show'],
             self::News => ['app_news_index', 'app_news_show', 'app_blog_index', 'app_blog_show'],
-            self::BotProtection => [],
+            self::BotProtection, self::HighSchool => [],
         };
     }
 
     public function defaultEnabled(): bool
     {
-        return self::BotProtection !== $this;
+        return !\in_array($this, [self::BotProtection, self::HighSchool], true);
     }
 
     public static function forRoute(?string $route): ?self
