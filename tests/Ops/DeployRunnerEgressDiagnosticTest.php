@@ -18,6 +18,7 @@ final class DeployRunnerEgressDiagnosticTest extends TestCase
 {
     private const DIAGNOSTIC_STEP = 'Record runner egress diagnostics (before first remote transfer)';
     private const DNS_STEP = 'Evaluate SSH target DNS (bounded, read-only)';
+    private const PROBE_STEP = 'Probe SSH connectivity (no remote command)';
     private const UPLOAD_STEP = 'Upload bundle and activate release';
 
     /** @var list<string> */
@@ -47,15 +48,17 @@ final class DeployRunnerEgressDiagnosticTest extends TestCase
         self::assertIsInt($index);
         self::assertSame('Configure SSH client', $names[$index - 1] ?? null);
         self::assertSame(self::DNS_STEP, $names[$index + 1] ?? null);
-        self::assertSame(self::UPLOAD_STEP, $names[$index + 2] ?? null);
+        self::assertSame(self::PROBE_STEP, $names[$index + 2] ?? null);
+        self::assertSame(self::UPLOAD_STEP, $names[$index + 3] ?? null);
 
-        // The ssh-agent and client-config steps never connect, so the upload step is the first remote transfer.
-        foreach (\array_slice($steps, 0, $index + 2) as $earlier) {
+        // The ssh-agent and client-config steps never connect. The probe before the upload only checks
+        // the connection with `true`; the upload step remains the only transfer and activation.
+        foreach (\array_slice($steps, 0, $index + 3) as $earlier) {
             $run = (string) ($earlier['run'] ?? '');
             self::assertStringNotContainsString('gha-deploy-once.sh', $run);
             self::assertDoesNotMatchRegularExpression('/^\s*(?:ssh|scp|rsync|sftp)\s/m', $run);
         }
-        $upload = $steps[$index + 2];
+        $upload = $steps[$index + 3];
         self::assertStringContainsString('gha-deploy-once.sh', (string) ($upload['run'] ?? ''));
         self::assertSame('${{ steps.rev.outputs.sha }}', $upload['env']['DEPLOY_SHA'] ?? null);
 

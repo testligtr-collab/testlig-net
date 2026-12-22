@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Connection probe before the single upload. Each attempt only runs `true` on the server:
-# it writes no file and changes no service. The upload and activation stay in gha-deploy-once.sh
+# it writes no file and changes no service. The upload and activation stay in the upload step
 # and are never retried. Logs only the attempt number and ok|timeout|other.
 # No address, hostname, or secret is printed; SSH error text is discarded.
 set -uo pipefail
