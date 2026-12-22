@@ -121,7 +121,6 @@ final class DeploySshConnectProbeTest extends TestCase
     private function runProbe(array $outcomes): array
     {
         $bash = $this->bashBinary();
-        self::assertNotNull($bash, 'bash is required to run the SSH connection probe');
 
         $root = str_replace('\\', '/', sys_get_temp_dir()).'/ssh-connect-probe-'.bin2hex(random_bytes(4));
         mkdir($root.'/bin', 0777, true);
@@ -215,7 +214,7 @@ BASH);
         return str_contains(implode('', $output), 'mnt') ? '/mnt/'.$suffix : '/'.$suffix;
     }
 
-    private function bashBinary(): ?string
+    private function bashBinary(): string
     {
         $git = 'C:\\Program Files\\Git\\bin\\bash.exe';
         if (is_file($git)) {
