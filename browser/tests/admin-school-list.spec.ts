@@ -31,7 +31,7 @@ test('Görev 78 school list: super admin page, suggestions, form and upload', as
     await expect(page.getByText('Var olanla birleştir').first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Reddet' }).first()).toBeVisible();
     await expect(page.getByTestId('school-tree')).toContainText('İstanbul');
-    await expect(page.getByText('Kadıköy Atatürk Ortaokulu').first()).toBeVisible();
+    await expect(page.locator('[data-testid="school-row"]', { hasText: 'Kadıköy Atatürk Ortaokulu' }).first()).toBeVisible();
     await expect(page.getByRole('button', { name: 'Kurumla eşleştir' }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Düzenle' }).first()).toBeVisible();
     await assertLayout(page);
@@ -57,7 +57,7 @@ test('Görev 78 school list: super admin page, suggestions, form and upload', as
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${PATH}?type=ozel`);
-  await expect(page.getByText('Doğa Koleji Göztepe').first()).toBeVisible();
+  await expect(page.locator('[data-testid="school-row"]', { hasText: 'Doğa Koleji Göztepe' }).first()).toBeVisible();
   await expect(page.locator('[data-testid="school-row"]', { hasText: 'Kadıköy Atatürk Ortaokulu' })).toHaveCount(0);
 
   const template = await page.request.get(`${PATH}/sablon?format=csv`);

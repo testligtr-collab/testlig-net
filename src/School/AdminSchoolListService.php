@@ -366,7 +366,7 @@ final class AdminSchoolListService
             throw new SchoolListException('Dosya boş.');
         }
 
-        $header = array_map(static fn (string $cell): string => SchoolNameKey::of($cell), array_shift($rows) ?? []);
+        $header = array_map(static fn (string $cell): string => SchoolNameKey::of($cell), array_shift($rows));
         $columns = [];
         foreach (SchoolSpreadsheet::HEADERS as $expected) {
             $index = array_search(SchoolNameKey::of($expected), $header, true);

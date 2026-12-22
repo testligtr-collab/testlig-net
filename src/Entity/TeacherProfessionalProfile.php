@@ -59,7 +59,7 @@ class TeacherProfessionalProfile
     /**
      * Exam targets: lgs, tyt, ayt. Null when not chosen yet.
      *
-     * @var list<string>|null
+     * @var list<mixed>|null
      */
     #[ORM\Column(name: 'exam_targets', type: Types::JSON, nullable: true)]
     private ?array $examTargets = null;

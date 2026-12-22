@@ -152,7 +152,12 @@ final class AdminSchoolListHttpTest extends WebTestCase
 
         $ids = $this->withEm(static function (EntityManagerInterface $em) use ($places, $student, $student2, $student3): array {
             $now = new \DateTimeImmutable();
-            $user = static fn (User $u): User => $em->find(User::class, $u->getId());
+            $user = static function (User $u) use ($em): User {
+                $found = $em->find(User::class, $u->getId());
+                self::assertInstanceOf(User::class, $found);
+
+                return $found;
+            };
             foreach ([$student, $student2, $student3] as $u) {
                 $profile = StudentProfile::createForStudent($user($u), GradeLevel::Grade6, $now);
                 $profile->applyProfileDetails(GradeLevel::Grade6, 'Eski serbest okul adı', null, null, $now, true);
@@ -160,6 +165,8 @@ final class AdminSchoolListHttpTest extends WebTestCase
             }
             $province = $em->find(Location::class, $places['G78 İstanbul']->getId());
             $district = $em->find(Location::class, $places['G78 Kadıköy']->getId());
+            self::assertInstanceOf(Location::class, $province);
+            self::assertInstanceOf(Location::class, $district);
             $approve = SchoolSuggestion::create($user($student), $province, $district, 'G78 Yeni Nesil Eğitim Kurumları', SchoolType::Ozel, $now);
             $merge = SchoolSuggestion::create($user($student2), $province, $district, 'G78 Kadıköy Bilim Ortaokulu', SchoolType::Devlet, $now);
             $reject = SchoolSuggestion::create($user($student3), $province, $district, 'G78 Atatürk Ortaokulu', null, $now);
@@ -235,10 +242,8 @@ final class AdminSchoolListHttpTest extends WebTestCase
             'G78 İzmir;G78 Konak;G78 Hatalı Kademe;Devlet;Üniversite;G78-350004',
         ]));
 
-        $crawler = $client->request('GET', self::PATH.'/yukle');
+        $client->request('GET', self::PATH.'/yukle');
         self::assertResponseIsSuccessful();
-        $form = $crawler->filter('[data-testid="school-import-form"]')->form();
-        $form['file']->upload($csv);
         $client->request('POST', self::PATH.'/yukle', ['_token' => 'invalid'], ['file' => new UploadedFile($csv, 'okullar.csv', 'text/csv', null, true)]);
         self::assertResponseStatusCodeSame(403);
 

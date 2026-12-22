@@ -136,9 +136,6 @@ final class SchoolSpreadsheet
             $doc = $this->xml($sheetXml);
             $rows = [];
             foreach ($doc->getElementsByTagNameNS('*', 'row') as $rowNode) {
-                if (!$rowNode instanceof \DOMElement) {
-                    continue;
-                }
                 $rowNumber = (int) $rowNode->getAttribute('r');
                 if ($rowNumber < 1) {
                     $rowNumber = \count($rows) + 1;
@@ -149,9 +146,6 @@ final class SchoolSpreadsheet
                 $cells = [];
                 $next = 0;
                 foreach ($rowNode->getElementsByTagNameNS('*', 'c') as $cell) {
-                    if (!$cell instanceof \DOMElement) {
-                        continue;
-                    }
                     $ref = $cell->getAttribute('r');
                     $index = '' !== $ref ? self::columnIndex($ref) : $next;
                     $next = $index + 1;
@@ -163,7 +157,7 @@ final class SchoolSpreadsheet
                         }
                     } else {
                         $v = $cell->getElementsByTagNameNS('*', 'v')->item(0);
-                        $value = $v?->textContent ?? '';
+                        $value = null === $v ? '' : $v->textContent;
                         if ('s' === $type) {
                             $value = $shared[(int) $value] ?? '';
                         } elseif ('' === $type && is_numeric($value) && str_contains($value, '.')) {
@@ -210,7 +204,7 @@ final class SchoolSpreadsheet
                     $rid = $sheet->getAttribute('r:id');
                 }
                 foreach ($this->xml($rels)->getElementsByTagNameNS('*', 'Relationship') as $rel) {
-                    if ($rel instanceof \DOMElement && $rel->getAttribute('Id') === $rid) {
+                    if ($rel->getAttribute('Id') === $rid) {
                         $target = ltrim($rel->getAttribute('Target'), '/');
 
                         return str_starts_with($target, 'xl/') ? $target : 'xl/'.$target;
@@ -228,7 +222,7 @@ final class SchoolSpreadsheet
         if (false === $stat) {
             return null;
         }
-        if (($stat['size'] ?? 0) > self::MAX_XML_BYTES) {
+        if ($stat['size'] > self::MAX_XML_BYTES) {
             throw new \InvalidArgumentException('Excel dosyasının içeriği çok büyük.');
         }
         $content = $zip->getFromName($name);

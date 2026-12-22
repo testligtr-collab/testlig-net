@@ -54,7 +54,7 @@ class Location
     /**
      * School stages: ilkokul, ortaokul, lise. Null when unknown.
      *
-     * @var list<string>|null
+     * @var list<mixed>|null
      */
     #[ORM\Column(type: Types::JSON, nullable: true)]
     private ?array $stages = null;

@@ -126,7 +126,7 @@ final class AdminSchoolListController extends AdminBaseController
         return $this->renderForm($school, [
             'district' => $school->getParent()?->getId()->toRfc4122() ?? '',
             'name' => $school->getName(),
-            'type' => $school->getSchoolType()?->value ?? '',
+            'type' => $school->getSchoolType()->value ?? '',
             'meb_code' => $school->getMebCode() ?? '',
             'stages' => array_map(static fn (SchoolStage $stage): string => $stage->value, $school->getStages()),
             'active' => $school->isActive(),
