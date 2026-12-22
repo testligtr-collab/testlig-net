@@ -22,6 +22,7 @@ use Symfony\Component\Uid\UuidV7;
 #[ORM\Entity(repositoryClass: StudentProfileRepository::class)]
 #[ORM\Table(name: 'student_profiles')]
 #[ORM\UniqueConstraint(name: 'uniq_student_profiles_user', columns: ['user_id'])]
+#[ORM\Index(name: 'idx_student_profiles_school', columns: ['school_location_id'])]
 #[ORM\HasLifecycleCallbacks]
 class StudentProfile
 {
@@ -42,6 +43,10 @@ class StudentProfile
 
     #[ORM\Column(name: 'school_name', length: self::SCHOOL_NAME_MAX, nullable: true)]
     private ?string $schoolName = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: 'school_location_id', referencedColumnName: 'id', nullable: true, onDelete: 'RESTRICT')]
+    private ?Location $schoolLocation = null;
 
     #[ORM\Column(length: self::CITY_MAX, nullable: true)]
     private ?string $city = null;
@@ -98,6 +103,25 @@ class StudentProfile
     public function getSchoolName(): ?string
     {
         return $this->schoolName;
+    }
+
+    public function getSchoolLocation(): ?Location
+    {
+        return $this->schoolLocation;
+    }
+
+    /**
+     * Links the profile to a school from the school list. The free-text school name stays unchanged.
+     *
+     * @internal prefer StudentProfileManager
+     */
+    public function linkSchoolLocation(?Location $schoolLocation, \DateTimeImmutable $now): void
+    {
+        if ($schoolLocation instanceof Location && \App\Enum\LocationLevel::School !== $schoolLocation->getLevel()) {
+            throw StudentProfileException::invalidInput('Seçilen kayıt bir okul olmalıdır.');
+        }
+        $this->schoolLocation = $schoolLocation;
+        $this->updatedAt = $now;
     }
 
     public function getCity(): ?string

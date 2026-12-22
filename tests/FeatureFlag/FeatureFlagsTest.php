@@ -26,13 +26,15 @@ final class FeatureFlagsTest extends TestCase
             self::assertSame($flag->defaultEnabled(), $defaults->isFeatureEnabled($flag), $flag->value);
         }
         self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::BotProtection));
+        self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::HighSchool));
+        self::assertSame('Lise (9–12, TYT/AYT)', FeatureFlag::HighSchool->label());
         self::assertSame([], $defaults->featureFlags);
     }
 
     public function testTheAgreedFlagsIncludeBotProtectionOffByDefault(): void
     {
         self::assertSame(
-            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news', 'bot_protection'],
+            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news', 'bot_protection', 'high_school'],
             FeatureFlag::keys(),
         );
         foreach (FeatureFlag::cases() as $flag) {
@@ -50,6 +52,10 @@ final class FeatureFlagsTest extends TestCase
         self::assertTrue($snapshot->isFeatureEnabled(FeatureFlag::Registration));
         self::assertTrue($snapshot->isFeatureEnabled(FeatureFlag::PublicQna), 'missing key means ON');
         self::assertFalse($snapshot->isFeatureEnabled(FeatureFlag::BotProtection), 'missing key means OFF');
+        self::assertFalse($snapshot->isFeatureEnabled(FeatureFlag::HighSchool), 'missing key means OFF');
+
+        $enabled = PlatformSettingsSnapshot::fromRow($this->row('{"high_school":true}'));
+        self::assertTrue($enabled->isFeatureEnabled(FeatureFlag::HighSchool));
     }
 
     public function testCorruptJsonUsesEachFlagDefault(): void

@@ -12,6 +12,7 @@ use App\Entity\HomeworkSubmission;
 use App\Entity\HomeworkSubmissionAttachment;
 use App\Entity\LearningDocumentAsset;
 use App\Entity\Location;
+use App\Entity\SchoolSuggestion;
 use App\Entity\Subject;
 use App\Entity\User;
 use App\Enum\AssessmentScope;
@@ -32,6 +33,8 @@ use App\Enum\QuestionScope;
 use App\Enum\QuestionType;
 use App\Enum\ResourceAccessClass;
 use App\Enum\ResultReleasePolicy;
+use App\Enum\SchoolStage;
+use App\Enum\SchoolType;
 use App\Enum\StoredMediaAssetKind;
 use App\Enum\StoredMediaAssetScope;
 use App\Enum\StoredMediaScanStatus;
@@ -921,6 +924,34 @@ final class PrepareBrowserAcceptanceCommand extends Command
         $this->entityManager->persist($district);
         $this->entityManager->persist($school);
         $this->entityManager->flush();
+
+        // Görev 78: school list sample with type, stage, MEB code and pending suggestions.
+        $schoolListProvince = Location::create(LocationLevel::Province, 'İstanbul', null, $profileNow);
+        $schoolListDistrict = Location::create(LocationLevel::District, 'Kadıköy', $schoolListProvince, $profileNow);
+        $this->entityManager->persist($schoolListProvince);
+        $this->entityManager->persist($schoolListDistrict);
+        foreach ([
+            ['Kadıköy Atatürk Ortaokulu', SchoolType::Devlet, [SchoolStage::Ortaokul], '751234', true],
+            ['Bilgi Koleji Kadıköy Kampüsü', SchoolType::Ozel, [SchoolStage::Ilkokul, SchoolStage::Ortaokul], '982211', true],
+            ['Fenerbahçe İlkokulu', SchoolType::Devlet, [SchoolStage::Ilkokul], '751908', true],
+            ['Moda Anadolu Lisesi', SchoolType::Devlet, [SchoolStage::Lise], '752044', true],
+            ['Doğa Koleji Göztepe', SchoolType::Ozel, [SchoolStage::Ilkokul, SchoolStage::Ortaokul, SchoolStage::Lise], '990017', true],
+            ['Kozyatağı Ortaokulu', SchoolType::Devlet, [SchoolStage::Ortaokul], '751377', false],
+        ] as [$schoolName, $schoolType, $schoolStages, $mebCode, $schoolActive]) {
+            $listSchool = Location::create(LocationLevel::School, $schoolName, $schoolListDistrict, $profileNow, $schoolActive);
+            $listSchool->updateSchoolDetails($schoolType, $mebCode, $schoolStages, $profileNow);
+            $this->entityManager->persist($listSchool);
+        }
+        $suggestionStudent = $this->users->findOneBy(['email' => 'browser-student@example.test']);
+        foreach ([
+            ['Yeni Nesil Eğitim Kurumları', SchoolType::Ozel],
+            ['Kadıköy Bilim Ortaokulu', SchoolType::Devlet],
+            ['Atatürk Ortaokulu', SchoolType::Devlet],
+        ] as [$suggestionName, $suggestionType]) {
+            $this->entityManager->persist(SchoolSuggestion::create($suggestionStudent, $schoolListProvince, $schoolListDistrict, $suggestionName, $suggestionType, $profileNow));
+        }
+        $this->entityManager->flush();
+
         $profileRequest = new TeacherProfessionalProfileRequest();
         $profileRequest->subject = $subject;
         $profileRequest->gradeLevels = [GradeLevel::Grade5, GradeLevel::Grade6];

@@ -68,7 +68,7 @@ final class AdminNavBuilderTest extends WebTestCase
             'sales' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses'],
             'finance' => ['payments', 'webhooks', 'reconciliations'],
             'support' => ['support', 'notifications', 'contact_support'],
-            'system' => ['system', 'platform_settings', 'reports', 'audit'],
+            'system' => ['system', 'school_list', 'platform_settings', 'reports', 'audit'],
         ];
 
         $seen = [];
