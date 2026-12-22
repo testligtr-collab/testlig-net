@@ -62,7 +62,7 @@ final class SchoolSearch
             $params['q'] = '%'.addcslashes($query, '%_\\').'%';
         }
 
-        $sql = 'SELECT LOWER(HEX(s.id)) AS hex, s.name, s.school_type, d.name AS district, p.name AS province'
+        $sql = 'SELECT s.id AS id, s.name, s.school_type, d.name AS district, p.name AS province'
             .' FROM locations s JOIN locations d ON d.id = s.parent_id JOIN locations p ON p.id = d.parent_id'
             .' WHERE '.implode(' AND ', $where)
             .' ORDER BY s.name ASC, s.id ASC'
@@ -76,7 +76,7 @@ final class SchoolSearch
         foreach ($rows as $row) {
             $rowType = \is_string($row['school_type']) ? SchoolType::tryFrom($row['school_type']) : null;
             $schools[] = [
-                'id' => Uuid::fromString((string) $row['hex'])->toRfc4122(),
+                'id' => self::uuidString($row['id']),
                 'name' => (string) $row['name'],
                 'type' => $rowType?->value,
                 'typeLabel' => $rowType?->label(),
@@ -94,7 +94,7 @@ final class SchoolSearch
             return null;
         }
         $hex = $this->connection->fetchOne(
-            "SELECT LOWER(HEX(s.id)) FROM locations s
+            "SELECT s.id FROM locations s
              JOIN locations d ON d.id = s.parent_id
              JOIN locations p ON p.id = d.parent_id
              WHERE s.id = :id AND s.level = 'school' AND d.level = 'district' AND p.level = 'province'
@@ -111,7 +111,7 @@ final class SchoolSearch
             return null;
         }
         $hex = $this->connection->fetchOne(
-            "SELECT LOWER(HEX(d.id)) FROM locations d
+            "SELECT d.id FROM locations d
              JOIN locations p ON p.id = d.parent_id
              WHERE d.id = :district AND p.id = :province AND d.level = 'district' AND p.level = 'province'
                AND d.active = 1 AND p.active = 1 AND p.parent_id IS NULL",
@@ -153,10 +153,26 @@ final class SchoolSearch
         return $rows;
     }
 
-    private function load(string $hex): ?Location
+    private function load(string $id): ?Location
     {
-        $location = $this->em->find(Location::class, Uuid::fromString($hex));
+        $location = $this->em->find(Location::class, Uuid::fromString(self::uuidString($id)));
 
         return $location instanceof Location ? $location : null;
+    }
+
+    /**
+     * Raw UUID columns come back as 16 bytes; a hexadecimal or dashed value is accepted as well.
+     */
+    private static function uuidString(mixed $value): string
+    {
+        $value = (string) $value;
+        if (16 === \strlen($value)) {
+            return Uuid::fromBinary($value)->toRfc4122();
+        }
+        if (32 === \strlen($value) && ctype_xdigit($value)) {
+            $value = substr($value, 0, 8).'-'.substr($value, 8, 4).'-'.substr($value, 12, 4).'-'.substr($value, 16, 4).'-'.substr($value, 20);
+        }
+
+        return Uuid::fromString($value)->toRfc4122();
     }
 }

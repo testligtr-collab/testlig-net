@@ -1221,6 +1221,23 @@ final class PrepareBrowserAcceptanceCommand extends Command
         $connection = $this->entityManager->getConnection();
         $connection->executeStatement("UPDATE student_profiles SET school_location_id = (SELECT id FROM locations WHERE level = 'school' AND name = 'Tarayici Okulu' LIMIT 1) WHERE school_location_id IS NULL");
         $connection->executeStatement("UPDATE teacher_professional_profiles SET teaching_kind = 'brans' WHERE teaching_kind IS NULL");
+        $connection->executeStatement("UPDATE teacher_professional_profiles SET school_location_id = (SELECT id FROM locations WHERE level = 'school' AND name = 'Tarayici Okulu' LIMIT 1) WHERE school_location_id IS NULL");
+        $connection->executeStatement(<<<'SQL'
+            INSERT INTO teacher_professional_profiles (id, user_id, subject_id, grade_levels, created_at, updated_at, school_location_id, teaching_kind)
+            SELECT UUID_TO_BIN(UUID()), u.id,
+                   (SELECT id FROM subjects WHERE status = 'active' ORDER BY name LIMIT 1),
+                   '[5]', NOW(), NOW(),
+                   (SELECT id FROM locations WHERE level = 'school' AND name = 'Tarayici Okulu' LIMIT 1),
+                   'brans'
+            FROM users u
+            WHERE (JSON_CONTAINS(u.global_roles, '"ROLE_TEACHER"')
+                OR JSON_CONTAINS(u.global_roles, '"ROLE_EXPERT_TEACHER"')
+                OR JSON_CONTAINS(u.global_roles, '"ROLE_HEAD_TEACHER"'))
+              AND u.email <> 'browser-teacher-first@example.test'
+              AND NOT EXISTS (SELECT 1 FROM teacher_professional_profiles tp WHERE tp.user_id = u.id)
+              AND EXISTS (SELECT 1 FROM subjects WHERE status = 'active')
+            SQL);
+        $connection->executeStatement('INSERT INTO teacher_professional_profile_subjects (teacher_professional_profile_id, subject_id) SELECT tp.id, tp.subject_id FROM teacher_professional_profiles tp WHERE NOT EXISTS (SELECT 1 FROM teacher_professional_profile_subjects s WHERE s.teacher_professional_profile_id = tp.id)');
         $this->account('browser-student-first@example.test', 'Elif', 'Yılmaz', UserRole::Student);
         $this->account('browser-teacher-first@example.test', 'Ayşe', 'Hanım', UserRole::Teacher);
         $manifest['users']['studentFirst'] = 'browser-student-first@example.test';

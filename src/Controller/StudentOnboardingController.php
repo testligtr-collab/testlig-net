@@ -71,7 +71,7 @@ final class StudentOnboardingController extends AbstractController
             ];
         }
 
-        $selectedGrade = $input['grade'] ?? ($currentGrade?->value);
+        $selectedGrade = $input['grade'] ?? $currentGrade?->value;
         $school = $existing?->getSchoolLocation();
         $suggestion = null === $school ? $this->schoolChoice->latestSuggestion($user) : null;
 
@@ -107,6 +107,7 @@ final class StudentOnboardingController extends AbstractController
         if (!$request->isMethod('POST') && \is_string($query['grade'] ?? null)) {
             $selectedGrade = $query['grade'];
         }
+
         return $this->render('student/onboarding.html.twig', [
             'user' => $user,
             'errors' => $errors,
