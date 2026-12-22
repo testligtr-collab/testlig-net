@@ -54,6 +54,7 @@ final class AdminSchoolListHttpTest extends WebTestCase
             self::assertResponseStatusCodeSame(403, $role->value);
         }
 
+        self::ensureKernelShutdown();
         $anon = static::createClient();
         $anon->request('GET', self::PATH);
         self::assertResponseRedirects('/giris');

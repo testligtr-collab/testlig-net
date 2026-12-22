@@ -31,6 +31,15 @@ final class SchoolSpreadsheet
         throw new \InvalidArgumentException('Yalnız .csv veya .xlsx dosyası yüklenebilir.');
     }
 
+    private static function csvCell(string $value): string
+    {
+        if (str_contains($value, ';') || str_contains($value, '"') || str_contains($value, "\n") || str_contains($value, "\r")) {
+            return '"'.str_replace('"', '""', $value).'"';
+        }
+
+        return $value;
+    }
+
     public function csvTemplate(): string
     {
         $handle = fopen('php://temp', 'w+');
@@ -38,9 +47,13 @@ final class SchoolSpreadsheet
             throw new \RuntimeException('Template could not be created.');
         }
         fwrite($handle, "\xEF\xBB\xBF");
-        fputcsv($handle, self::HEADERS, ';', '"', '\\');
-        fputcsv($handle, ['İstanbul', 'Kadıköy', 'Kadıköy Atatürk Ortaokulu', 'Devlet', 'Ortaokul', '751234'], ';', '"', '\\');
-        fputcsv($handle, ['İstanbul', 'Kadıköy', 'Doğa Koleji Göztepe', 'Özel', 'İlkokul · Ortaokul · Lise', '990017'], ';', '"', '\\');
+        foreach ([
+            self::HEADERS,
+            ['İstanbul', 'Kadıköy', 'Kadıköy Atatürk Ortaokulu', 'Devlet', 'Ortaokul', '751234'],
+            ['İstanbul', 'Kadıköy', 'Doğa Koleji Göztepe', 'Özel', 'İlkokul · Ortaokul · Lise', '990017'],
+        ] as $row) {
+            fwrite($handle, implode(';', array_map(self::csvCell(...), $row))."\n");
+        }
         rewind($handle);
         $content = (string) stream_get_contents($handle);
         fclose($handle);

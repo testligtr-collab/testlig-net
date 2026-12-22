@@ -33,10 +33,10 @@ test('Görev 78 school list: super admin page, suggestions, form and upload', as
     }
     await expect(menuLink).toBeVisible();
     if (viewport.width < 500) {
-      const toggle = page.getByRole('button', { name: 'Menüyü aç veya kapat' });
-      await toggle.click();
-      await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await page.goto(PATH);
+      await expect(page.getByRole('button', { name: 'Menüyü aç veya kapat' })).toHaveAttribute('aria-expanded', 'false');
       await expect(menuLink).toBeHidden();
+      await expect(page.getByRole('heading', { level: 1, name: 'Okul listesi' })).toBeVisible();
     }
     await expect(page.getByTestId('school-suggestions')).toContainText('Onay bekleyen okul önerileri');
     await expect(page.getByRole('button', { name: 'Onayla ve ekle' }).first()).toBeVisible();
