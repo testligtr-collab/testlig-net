@@ -1224,7 +1224,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
         $connection->executeStatement("UPDATE teacher_professional_profiles SET school_location_id = (SELECT id FROM locations WHERE level = 'school' AND name = 'Tarayici Okulu' LIMIT 1) WHERE school_location_id IS NULL");
         $connection->executeStatement(<<<'SQL'
             INSERT INTO teacher_professional_profiles (id, user_id, subject_id, grade_levels, created_at, updated_at, school_location_id, teaching_kind)
-            SELECT UUID_TO_BIN(UUID()), u.id,
+            SELECT UNHEX(REPLACE(UUID(), '-', '')), u.id,
                    (SELECT id FROM subjects WHERE status = 'active' ORDER BY name LIMIT 1),
                    '[5]', NOW(), NOW(),
                    (SELECT id FROM locations WHERE level = 'school' AND name = 'Tarayici Okulu' LIMIT 1),

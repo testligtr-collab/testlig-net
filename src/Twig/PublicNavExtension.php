@@ -80,7 +80,7 @@ final class PublicNavExtension extends AbstractExtension
 
         return array_values(array_filter($items, static function (array $item): bool {
             $url = \is_string($item['url'] ?? null) ? $item['url'] : '';
-            $label = mb_strtolower((string) ($item['label'] ?? ''), 'UTF-8');
+            $label = mb_strtolower($item['label'], 'UTF-8');
 
             return 1 !== preg_match('#/dersler/(9|10|11|12)(/|$|\?)|[?&]kademe=lise\b#', $url) && 'lise' !== $label;
         }));

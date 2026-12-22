@@ -141,9 +141,10 @@ final class TeacherProfessionalProfileController extends AbstractController
             }
         }
 
+        $savedKind = $profile?->getTeachingKind();
         $kind = \is_string($input['teaching_kind'] ?? null)
             ? $input['teaching_kind']
-            : ($profile?->getTeachingKind()?->value ?? TeachingKind::Brans->value);
+            : ($savedKind instanceof TeachingKind ? $savedKind->value : TeachingKind::Brans->value);
 
         $response = $this->render('teacher/profile.html.twig', [
             'user' => $user,
@@ -158,7 +159,7 @@ final class TeacherProfessionalProfileController extends AbstractController
             'teaching_kind' => $kind,
             'kinds' => TeachingKind::cases(),
             'exam_targets' => ExamTarget::cases(),
-            'class_grades' => array_values(array_filter(GradeLevel::cases(), static fn (GradeLevel $g): bool => $g->value <= 4)),
+            'class_grades' => array_filter(GradeLevel::cases(), static fn (GradeLevel $g): bool => $g->value <= 4),
             'branch_grades' => array_values(array_filter(GradeLevel::cases(), static fn (GradeLevel $g): bool => $g->value >= 5)),
             'high_school_open' => $this->featureFlags->isEnabled(FeatureFlag::HighSchool),
             'provinces' => $provinces,
