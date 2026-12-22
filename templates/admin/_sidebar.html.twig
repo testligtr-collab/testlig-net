@@ -5,6 +5,7 @@
             <p class="admin-sidebar__context">Çalışma alanı</p>
         {% else %}
             {% include 'admin/_brand.html.twig' with { href: path('app_admin_dashboard') } only %}
+            <button type="button" class="admin-sidebar__close" data-action="click->panel-shell#closeMenu" data-testid="admin-sidebar-close" aria-label="Menü penceresini kapat" aria-controls="panel-sidebar"><span aria-hidden="true">×</span></button>
         {% endif %}
     </div>
     <nav class="panel-sidebar__nav" aria-label="Yönetim bölümleri">

@@ -723,8 +723,40 @@ body.is-admin-panel:not(.is-workspace) .aui-page-title {
     font-weight: 700;
 }
 
+body.is-admin-panel:not(.is-workspace) .admin-sidebar__close {
+    display: none;
+}
+
 /* Mobile drawer — keep 44px tap targets when the menu is a full-height drawer. */
 @media (max-width: 1023.98px) {
+    body.is-admin-panel:not(.is-workspace) .admin-sidebar__close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 8px;
+        background: transparent;
+        color: #fff;
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .admin-sidebar__close:hover,
+    body.is-admin-panel:not(.is-workspace) .admin-sidebar__close:focus-visible {
+        background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* The open drawer is above the topbar, so the exposed backdrop stays clickable beside it. */
+    body.is-admin-panel:not(.is-workspace) .panel-shell.is-nav-open .admin-nav-backdrop {
+        z-index: 1035;
+    }
+
     body.is-admin-panel:not(.is-workspace) .panel-shell {
         display: block;
     }
