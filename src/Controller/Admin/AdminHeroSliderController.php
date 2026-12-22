@@ -134,7 +134,7 @@ final class AdminHeroSliderController extends AdminBaseController
 
         return $this->renderAdmin('admin/hero_slider/preview.html.twig', [
             'resolved' => $resolved,
-            'view' => HomepageView::demo([], true),
+            'view' => HomepageView::demo([]),
             'hero_slides' => $resolved->slides,
             'updated_at_local' => null !== $resolved->updatedAt
                 ? UtcInstant::formatForUser($resolved->updatedAt, 'Europe/Istanbul', 'd.m.Y H:i').' (Europe/Istanbul)'

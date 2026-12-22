@@ -56,9 +56,7 @@ test('homepage brand tokens, full grids and Yakında card badges stay honest', a
     const ctaBg = await cta.evaluate((node) => getComputedStyle(node).backgroundColor);
     expect(ctaBg.replace(/\s+/g, '')).toBe('rgb(249,115,22)');
 
-    // Görev 78: high_school is off by default, so the Lise card is hidden.
-    await expect(page.locator('#seviyeler article.hp-vcard')).toHaveCount(2);
-    await expect(page.locator('article#lise')).toHaveCount(0);
+    await expect(page.locator('#seviyeler article.hp-vcard')).toHaveCount(3);
     await expect(page.locator('#vitrin article.hp-vcard')).toHaveCount(6);
     await expect(page.getByTestId('levels-soon')).toHaveCount(0);
     await expect(page.getByTestId('showcase-soon')).toHaveCount(0);

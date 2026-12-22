@@ -246,12 +246,10 @@ final class HomepageView
 
         $cards = [];
         foreach ($definitions as $definition) {
-            if ('lise' === $definition['stage'] && !$highSchool) {
-                continue;
-            }
+            $closedHighSchool = 'lise' === $definition['stage'] && !$highSchool;
             $ready = [];
             foreach (GradeLevel::forStage($definition['stage']) as $grade) {
-                if (($gradeSummaries[$grade->value]->subjectCount ?? 0) > 0) {
+                if (!$closedHighSchool && ($gradeSummaries[$grade->value]->subjectCount ?? 0) > 0) {
                     $ready[] = $grade->value;
                 }
             }

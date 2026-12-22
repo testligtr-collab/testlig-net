@@ -482,7 +482,7 @@ final class InstitutionStudentInviteWriteTest extends WebTestCase
      */
     private function schoolPlacesForOnboarding(): array
     {
-        $ids = [];
+        $ids = ['province' => '', 'district' => ''];
         $this->withKernel(static function () use (&$ids): void {
             $em = static::getContainer()->get(EntityManagerInterface::class);
             self::assertInstanceOf(EntityManagerInterface::class, $em);

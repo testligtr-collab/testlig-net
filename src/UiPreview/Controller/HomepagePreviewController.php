@@ -15,7 +15,7 @@ final class HomepagePreviewController extends AbstractController
     public function __invoke(): Response
     {
         return $this->render('ui_preview/homepage_new.html.twig', [
-            'view' => HomepageView::demo([], true),
+            'view' => HomepageView::demo([]),
         ]);
     }
 }

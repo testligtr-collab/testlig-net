@@ -112,7 +112,7 @@ final class AdminMenuFooterController extends AdminBaseController
 
         return $this->renderAdmin('admin/menu_footer/preview.html.twig', [
             'resolved' => $resolved,
-            'homepage_view' => HomepageView::demo([], true),
+            'homepage_view' => HomepageView::demo([]),
             'updated_at_local' => null !== $resolved->updatedAt
                 ? UtcInstant::formatForUser($resolved->updatedAt, 'Europe/Istanbul', 'd.m.Y H:i').' (Europe/Istanbul)'
                 : null,

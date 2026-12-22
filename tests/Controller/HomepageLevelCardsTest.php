@@ -36,14 +36,12 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertResponseIsSuccessful();
 
         self::assertSame([], $crawler->filter('#seviyeler a')->each(static fn (Crawler $node): string => (string) $node->attr('href')));
-        // high_school is off by default, so the Lise card is hidden.
-        self::assertCount(2, $crawler->filter('#seviyeler article.hp-vcard'));
-        self::assertCount(2, $crawler->filter('#seviyeler article.hp-vcard--soon'));
-        self::assertCount(2, $crawler->filter('#seviyeler .hp-vcard__soon-badge'));
-        self::assertCount(0, $crawler->filter('article#lise'));
+        self::assertCount(3, $crawler->filter('#seviyeler article.hp-vcard'));
+        self::assertCount(3, $crawler->filter('#seviyeler article.hp-vcard--soon'));
+        self::assertCount(3, $crawler->filter('#seviyeler .hp-vcard__soon-badge'));
         self::assertCount(0, $crawler->filter('[data-testid="levels-soon"]'));
         self::assertCount(0, $crawler->filter('#universite-hazirlik'));
-        foreach (['ilkokul', 'ortaokul'] as $id) {
+        foreach (['ilkokul', 'ortaokul', 'lise'] as $id) {
             $card = $crawler->filter('article#'.$id);
             self::assertCount(1, $card, $id);
             self::assertCount(0, $card->filter('a'), $id);
@@ -79,10 +77,9 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertCount(0, $ilkokul->filter('.hp-chip'));
 
         self::assertCount(0, $crawler->filter('[data-testid="levels-soon"]'));
-        self::assertCount(2, $crawler->filter('#seviyeler article.hp-vcard'));
-        self::assertCount(0, $crawler->filter('article#lise'));
+        self::assertCount(3, $crawler->filter('#seviyeler article.hp-vcard'));
         self::assertCount(0, $crawler->filter('#ilkokul.hp-vcard--soon'));
-        foreach (['ortaokul'] as $id) {
+        foreach (['ortaokul', 'lise'] as $id) {
             $card = $crawler->filter('article#'.$id);
             self::assertCount(1, $card, $id);
             self::assertTrue($card->attr('class') && str_contains((string) $card->attr('class'), 'hp-vcard--soon'), $id);
@@ -118,7 +115,8 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertSame('/dersler?kademe=ilkokul', $crawler->filter('#ilkokul a.hp-vcard__action')->attr('href'));
         self::assertStringContainsString('Şu an yayımlanmış sınıflar: 1, 3.', $crawler->filter('#ilkokul')->text());
         self::assertSame('/dersler/6', $crawler->filter('#ortaokul a.hp-vcard__action')->attr('href'));
-        self::assertCount(0, $crawler->filter('article#lise'));
+        self::assertCount(0, $crawler->filter('#lise a'));
+        self::assertCount(1, $crawler->filter('article#lise.hp-vcard--soon'));
         self::assertCount(0, $crawler->filter('#universite-hazirlik'));
 
         $crawler = $client->request('GET', '/dersler?kademe=ilkokul');

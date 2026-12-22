@@ -207,7 +207,10 @@ final class SchoolOnboardingHttpTest extends WebTestCase
         $client = static::createClient();
         $client->request('GET', '/');
         self::assertResponseIsSuccessful();
-        self::assertSelectorNotExists('#lise');
+        // The Lise level card stays visible, faded and marked as coming soon.
+        self::assertSelectorExists('article#lise.hp-vcard--soon');
+        self::assertSelectorTextContains('article#lise .hp-vcard__soon-badge', 'Yakında');
+        self::assertSelectorNotExists('article#lise a');
         self::assertSelectorNotExists('[data-grade="9"]');
 
         $client->request('GET', '/dersler/9');

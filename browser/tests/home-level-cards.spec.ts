@@ -62,9 +62,7 @@ test('anonymous visitor follows the Ilkokul card to real 1. sınıf Matematik; o
     await assertClean(page);
     await showLevels(page);
 
-    // Görev 78: high_school is off by default, so the Lise card is hidden.
-    await expect(page.locator('#seviyeler article.hp-vcard')).toHaveCount(2);
-    await expect(page.locator('article#lise')).toHaveCount(0);
+    await expect(page.locator('#seviyeler article.hp-vcard')).toHaveCount(3);
     // The only link inside the level section is the Ilkokul target; nothing points at the unfiltered catalog.
     await expect(page.locator('#seviyeler a')).toHaveCount(1);
     await expect(page.locator('#seviyeler a[href="/dersler"]')).toHaveCount(0);
@@ -76,7 +74,7 @@ test('anonymous visitor follows the Ilkokul card to real 1. sınıf Matematik; o
     await expect(cta).toHaveAttribute('href', paths.publicGrade);
     await expect(ilkokul.getByTestId('level-note')).toHaveText('Şu an yayımlanmış sınıf: 1.');
 
-    for (const id of ['ortaokul']) {
+    for (const id of ['ortaokul', 'lise']) {
       const card = page.locator(`article#${id}`);
       await expect(card).toHaveCount(1);
       await expect(card).toHaveClass(/hp-vcard--soon/);

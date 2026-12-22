@@ -13,7 +13,7 @@ final class HomepageViewLevelCardsTest extends TestCase
 {
     public function testStaticPreviewHasThreeLevelsAndNoCatalogLinks(): void
     {
-        $cards = $this->cards(HomepageView::demo([], true));
+        $cards = $this->cards(HomepageView::demo());
 
         self::assertSame(['ilkokul', 'ortaokul', 'lise'], array_keys($cards));
         foreach ($cards as $id => $card) {
@@ -26,7 +26,7 @@ final class HomepageViewLevelCardsTest extends TestCase
 
     public function testSingleReadyGradeLinksStraightToThatGradeAndNamesIt(): void
     {
-        $cards = $this->cards(HomepageView::demo([1 => new PublicCatalogGradeSummary(1, 1, 1)], true));
+        $cards = $this->cards(HomepageView::demo([1 => new PublicCatalogGradeSummary(1, 1, 1)]));
 
         self::assertSame('/dersler/1', $cards['ilkokul']['actionHref']);
         self::assertSame('1. sınıf derslerini gör', $cards['ilkokul']['actionLabel']);
@@ -46,7 +46,7 @@ final class HomepageViewLevelCardsTest extends TestCase
             3 => new PublicCatalogGradeSummary(3, 2, 4),
             6 => new PublicCatalogGradeSummary(6, 1, 1),
             10 => new PublicCatalogGradeSummary(10, 1, 3),
-        ], true));
+        ]));
 
         self::assertSame('/dersler?kademe=ilkokul', $cards['ilkokul']['actionHref']);
         self::assertSame('Sınıfları keşfet', $cards['ilkokul']['actionLabel']);
@@ -64,7 +64,7 @@ final class HomepageViewLevelCardsTest extends TestCase
         $cards = $this->cards(HomepageView::demo([
             5 => new PublicCatalogGradeSummary(5, 0, 0),
             2 => new PublicCatalogGradeSummary(2, 0, 3),
-        ], true));
+        ]));
 
         foreach (['ilkokul', 'ortaokul', 'lise'] as $id) {
             self::assertNull($cards[$id]['actionHref'], $id);
@@ -72,11 +72,14 @@ final class HomepageViewLevelCardsTest extends TestCase
         }
     }
 
-    public function testHighSchoolLevelIsHiddenWhileTheFlagIsOff(): void
+    public function testHighSchoolLevelStaysVisibleAsComingSoonWhileTheFlagIsOff(): void
     {
         $cards = $this->cards(HomepageView::demo([10 => new PublicCatalogGradeSummary(10, 1, 3)]));
 
-        self::assertSame(['ilkokul', 'ortaokul'], array_keys($cards));
+        self::assertSame(['ilkokul', 'ortaokul', 'lise'], array_keys($cards));
+        self::assertNull($cards['lise']['actionHref']);
+        self::assertSame('İçerikler hazırlanıyor', $cards['lise']['status'] ?? null);
+        self::assertArrayNotHasKey('note', $cards['lise']);
     }
 
     public function testStageGradeMappingIsTheCatalogEnumMapping(): void
