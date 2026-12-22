@@ -4438,8 +4438,24 @@ body.is-admin-panel:not(.is-workspace) .aui-page .aui-tag--student:not(.aui-tag-
 body.is-admin-panel:not(.is-workspace) .aui-page .aui-role-badge.aui-tag--admin,
 body.is-admin-panel:not(.is-workspace) .aui-page .aui-role-badge.aui-tag--parent,
 body.is-admin-panel:not(.is-workspace) .aui-page .badge.bg-blue-lt.aui-tag {
-    background: #eef1f6;
-    color: #3a465c;
+    background: #eef1f6 !important;
+    color: #3a465c !important;
+}
+
+/* Mobil denetim kartında uzun metadata değeri kartın içinde kırılır */
+@media (max-width: 1023.98px) {
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit__meta,
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit__meta-cell,
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit__meta li,
+    body.is-admin-panel .aui-page.admin-audit-list .admin-meta-list code {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
 }
 
 body.is-admin-panel:not(.is-workspace) .aui-page .aui-avatar--blue {
