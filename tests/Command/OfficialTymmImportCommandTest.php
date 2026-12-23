@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Command;
 
-use App\Command\OfficialTymmImportCommand;
-use App\Repository\CurriculumProgramRepository;
-use App\Repository\SubjectRepository;
-use App\Service\CurriculumImport\OfficialTymmProgramYamlLoader;
-use PHPUnit\Framework\TestCase;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 
-final class OfficialTymmImportCommandTest extends TestCase
+final class OfficialTymmImportCommandTest extends KernelTestCase
 {
     public function testAllPlanCountsEveryProgramAndSkipsVerifiedGradeOneMathematics(): void
     {
@@ -21,11 +18,18 @@ final class OfficialTymmImportCommandTest extends TestCase
         $display = $tester->getDisplay();
 
         self::assertSame(Command::SUCCESS, $tester->getStatusCode(), $display);
-        self::assertStringContainsString('program: 47', $display);
-        self::assertStringContainsString('atlanan: 1', $display);
-        self::assertStringContainsString('ders: 12', $display);
-        self::assertStringContainsString('unite: 307', $display);
-        self::assertStringContainsString('kazanim: 2374', $display);
+        // Other tests may leave subjects such as "Fen Bilimleri" under their own codes in the
+        // shared test database; those programs then plan as conflicts instead of new.
+        $totals = [];
+        foreach (['program', 'mevcut', 'cakisma', 'atlanan'] as $label) {
+            $matches = [];
+            self::assertSame(1, preg_match('/^'.$label.': (\d+)$/m', $display, $matches), $label);
+            $totals[$label] = (int) ($matches[1] ?? -1);
+        }
+        self::assertSame(48, array_sum($totals));
+        self::assertSame(1, $totals['atlanan']);
+        self::assertStringContainsString('matematik/grade-1.yaml', $display);
+        self::assertMatchesRegularExpression('/turkce\/grade-5\.yaml\s+\S+\s+6\s+80\s+161/', $display);
         self::assertMatchesRegularExpression('/plan: [a-f0-9]{64}/', $display);
         self::assertStringContainsString('mod: dry-run', $display);
     }
@@ -35,7 +39,7 @@ final class OfficialTymmImportCommandTest extends TestCase
         $tester = $this->tester();
         $tester->execute(['--file' => 'fen_bilimleri/grade-5.yaml']);
         self::assertSame(Command::SUCCESS, $tester->getStatusCode());
-        self::assertStringContainsString('kazanim: 27', $tester->getDisplay());
+        self::assertMatchesRegularExpression('/fen_bilimleri\/grade-5\.yaml\s+fen_grade5_tymm\s+7\s+27\s+27/', $tester->getDisplay());
 
         $tester->execute(['--file' => '../../etc/passwd']);
         self::assertSame(Command::INVALID, $tester->getStatusCode());
@@ -45,20 +49,21 @@ final class OfficialTymmImportCommandTest extends TestCase
 
         $tester->execute(['--all' => true, '--file' => 'fen_bilimleri/grade-5.yaml']);
         self::assertSame(Command::INVALID, $tester->getStatusCode());
+
+        $tester->execute(['--file' => 'fen_bilimleri/grade-5.yaml', '--apply' => true]);
+        self::assertSame(Command::INVALID, $tester->getStatusCode());
+
+        $tester->execute(['--file' => 'fen_bilimleri/grade-5.yaml', '--apply' => true, '--plan' => str_repeat('0', 64)]);
+        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        self::assertStringContainsString('Plan', $tester->getDisplay());
     }
 
     private function tester(): CommandTester
     {
-        $subjects = $this->createStub(SubjectRepository::class);
-        $subjects->method('findOneByCode')->willReturn(null);
-        $programs = $this->createStub(CurriculumProgramRepository::class);
-        $programs->method('existsWithIdentity')->willReturn(false);
+        self::bootKernel();
+        $kernel = self::$kernel;
+        self::assertNotNull($kernel);
 
-        return new CommandTester(new OfficialTymmImportCommand(
-            new OfficialTymmProgramYamlLoader(),
-            $subjects,
-            $programs,
-            \dirname(__DIR__, 2),
-        ));
+        return new CommandTester((new Application($kernel))->find('app:curriculum:import-official-tymm'));
     }
 }

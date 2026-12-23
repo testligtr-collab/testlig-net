@@ -69,3 +69,22 @@ Kontrol: `matematik/grade-1.yaml`, PDF'den doğrulanmış `grade-1-matematik.yam
 `app:curriculum:import-official-tymm --all|--file=<ders>/grade-<N>.yaml` yalnız plan üretir. Oluşturulacak ders, program, ünite, konu ve kazanım sayılarını ve dosya parmak izini yazar. Veri tabanına yazmaz. `mat_grade1_tymm` "atlandı" olarak raporlanır.
 
 Taslak programlara import, tema–çıktı bağ tablosu ve yönetim görünümü sonraki dilimlerdedir (Görev 86 PR B/C). Scope kararındaki şart geçerlidir: program yılı, ders metinleri ve resmî kodlar kullanıcı tarafından doğrulanmadan import veya yayın yapılmaz. Bu dilim yalnız kaynak dosyalarını ve salt okunur planı ekler.
+
+### Taslak programlara import (Görev 86 PR B, 2026-12-24)
+
+`app:curriculum:import-official-tymm --all --apply --plan=<parmak izi>` yalnız planda "yeni" görünen programları yazar. Her program kendi transaction'ında `draft` olarak oluşturulur. Yayın yapılmaz; yayın mevcut yönetim akışıyla kullanıcı onayıyla yapılır.
+
+Program, eksik ders, ünite, konu, kazanım ve bağ yazımı şöyledir:
+- Eksik ders `SubjectManager` ile aktif oluşturulur. Aynı adlı ders başka kodla varsa durum `cakisma` olur ve o program alınmaz.
+- Her tema bir `CurriculumUnit` olur: kod `tema_<sıra>`, başlık tema adı.
+- Her temaya aynı adlı tek bir kök `CurriculumTopic` açılır. Kaynakta konu katmanı yok; konu başlığı uydurulmaz.
+- Kazanım (`CurriculumLearningOutcome`), ilk geçtiği temanın konusuna bağlanır.
+- Kazanımın bütün tema geçişleri `curriculum_outcome_theme_links` tablosuna yazılır. Her satırda resmî MEB kodu, tema içi sıra ve temaya özgü süreç bileşenleri (a, b, c…) bulunur.
+- Bileşik FK'ler bağ satırındaki ünite ve kazanımı aynı programda tutar. Ünite, kazanım ya da program silinirse bağ satırı da silinir.
+
+Diğer kurallar:
+- Mevcut programlara (her durumda) dokunulmaz; durumları `mevcut` olarak raporlanır. `mat_grade1_tymm` her zaman `atlandi` olur.
+- Plan parmak izi, dosya özetlerinden ve her programın durumundan üretilir. Dosya ya da veri tabanı durumu değişirse apply reddedilir.
+- İkinci apply hiçbir şey yazmaz.
+
+Production'da apply ayrı kullanıcı onayı ister. Bu dilim production'a veri yazmaz.
