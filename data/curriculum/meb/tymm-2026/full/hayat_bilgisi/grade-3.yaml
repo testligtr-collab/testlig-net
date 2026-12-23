@@ -1,0 +1,265 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: hayat_bilgisi
+subject_name: Hayat Bilgisi
+program:
+  code: hb_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 20
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: hb_hb_3_1_1
+  official_code: HB.3.1.1
+  description: Güçlü ve gelişime açık olduğu alanlara karar verebilme
+- position: 2
+  code: hb_hb_3_1_2
+  official_code: HB.3.1.2
+  description: Okuldaki hak ve sorumluluklarına uygun davranabilme
+- position: 3
+  code: hb_hb_3_1_3
+  official_code: HB.3.1.3
+  description: Çocuk haklarını tanıtmak için fikirlerini eyleme dönüştürebilme
+- position: 4
+  code: hb_hb_3_2_1
+  official_code: HB.3.2.1
+  description: Sağlığını korumaya yönelik davranışlarını düzenleyebilme
+- position: 5
+  code: hb_hb_3_2_2
+  official_code: HB.3.2.2
+  description: Güvenliğini tehdit eden bir durumla karşılaştığında yapılması gerekenleri sor gulayabilme
+- position: 6
+  code: hb_hb_3_2_3
+  official_code: HB.3.2.3
+  description: Trafik kurallarına uymanın önemine ilişkin özgün ürünler sentezleyebilme
+- position: 7
+  code: hb_hb_3_3_1
+  official_code: HB.3.3.1
+  description: Aile ve toplum arasındaki ilişkiyi çözümleyebilme
+- position: 8
+  code: hb_hb_3_3_2
+  official_code: HB.3.3.2
+  description: Yardıma ihtiyacı olan bireylerin yaşamını kolaylaştırmak için fikirlerini eyleme dönüştürebilme
+- position: 9
+  code: hb_hb_3_3_3
+  official_code: HB.3.3.3
+  description: Mesleklerin toplumsal yaşamdaki önemini yorumlayabilme
+- position: 10
+  code: hb_hb_3_4_1
+  official_code: HB.3.4.1
+  description: Yakın çevresindeki tarihî mekân ve doğal güzelliklerin korunmasının önemini fark edebilme
+- position: 11
+  code: hb_hb_3_4_2
+  official_code: HB.3.4.2
+  description: Ülkemizin yönetim şekli ile ilgili kaynaklardan bilgi toplayabilme
+- position: 12
+  code: hb_hb_3_4_3
+  official_code: HB.3.4.3
+  description: Mustafa Kemal Atatürk’ün kişilik özelliklerini çözümleyebilme
+- position: 13
+  code: hb_hb_3_4_4
+  official_code: HB.3.4.4
+  description: Millî birlik ve beraberliğimizin ülkemize katkılarını açıklayabilme
+- position: 14
+  code: hb_hb_3_5_1
+  official_code: HB.3.5.1
+  description: Doğadaki varlıkların insan yaşamı için önemini yorumlayabilme
+- position: 15
+  code: hb_hb_3_5_2
+  official_code: HB.3.5.2
+  description: Krokiyi kullanarak bulunduğu yerin konumunu algılayabilme
+- position: 16
+  code: hb_hb_3_5_3
+  official_code: HB.3.5.3
+  description: Afetlere yönelik yapılması gerekenleri sınıflandırabilme
+- position: 17
+  code: hb_hb_3_5_4
+  official_code: HB.3.5.4
+  description: Çevresel sürdürülebilirliğe yönelik kaynaklardan bilgi toplayabilme
+- position: 18
+  code: hb_hb_3_6_1
+  official_code: HB.3.6.1
+  description: Bilimsel gelişmelerin günlük yaşama etkisini yorumlayabilme
+- position: 19
+  code: hb_hb_3_6_2
+  official_code: HB.3.6.2
+  description: Teknolojik gelişmelerin günlük yaşama etkisini çözümleyebilme
+- position: 20
+  code: hb_hb_3_6_3
+  official_code: HB.3.6.3
+  description: Sanatçıların sanata katkılarına yönelik kaynaklardan bilgi toplayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: '1. Öğrenme Alanı: Ben Ve Okulum'
+  hours: 18
+  tymm_unit_id: 310
+  tymm_url: https://tymm.meb.gov.tr/x/unite/310
+  summary: null
+  content_framework:
+  - Güçlü ve Gelişime Açık Alanlar
+  - Okuldaki Hak ve Sorumluluklar
+  - Çocuk Hakları
+  outcomes:
+  - official_code: HB.3.1.1
+    components:
+    - a) Güçlü ve gelişime açık olduğu alanlara ilişkin karar vermeye yönelik amacını be lirler.
+    - b) Güçlü ve gelişime açık olduğu alanlara ilişkin karar vermeye yönelik bilgi toplar.
+    - c) Güçlü ve gelişime açık olduğu alanlara ilişkin karar vermeye yönelik seçenekler oluşturur.
+    - ç) Güçlü ve gelişime açık olduğu alanlara ilişkin karar vermeye yönelik seçenekler üzerinde mantıksal denetleme yapar.
+    - d) Güçlü ve gelişime açık olduğu alanlara ilişkin karar vermeye yönelik seçenekler arasından seçim yapar.
+    - e) Güçlü ve gelişime açık olduğu alanlara ilişkin verdiği karara yönelik yansıtma ya par.
+  - official_code: HB.3.1.2
+    components: []
+  - official_code: HB.3.1.3
+    components:
+    - a) Çocuk haklarını tanıtmak için plan yapar.
+    - b) Çocuk haklarını tanıtmak için yaptığı planı uygular.
+    - c) Çocuk haklarını tanıtmak için uyguladığı planı değerlendirir.
+- position: 2
+  theme_number: 2
+  title: '2. Öğrenme Alanı: Sağlığım Ve Güvenliğim'
+  hours: 18
+  tymm_unit_id: 311
+  tymm_url: https://tymm.meb.gov.tr/x/unite/311
+  summary: null
+  content_framework:
+  - Sağlığı Koruma
+  - Güvenliği Tehdit Eden Durumlar
+  - Trafik Kuralları
+  outcomes:
+  - official_code: HB.3.2.1
+    components: []
+  - official_code: HB.3.2.2
+    components:
+    - a) Güvenliğini tehdit eden durumları tanımlar.
+    - b) Güvenliğini tehdit eden bir durumla karşılaştığında yapılması gerekenler hakkında sorular sorar.
+    - c) Güvenliğini tehdit eden bir durumla karşılaştığında yapılması gerekenler hakkında bilgi toplar.
+    - ç) Güvenliğini tehdit eden bir durumla karşılaştığında yapılması gerekenler hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Güvenliğini tehdit eden bir durumla karşılaştığında yapılması gerekenler hakkında çıkarım yapar.
+  - official_code: HB.3.2.3
+    components:
+    - a) Trafik kurallarına uymanın önemini belirler.
+    - b) Trafik kurallarına uyma ile güvenliği arasında ilişki kurar.
+    - c) Trafik kurallarına uymanın önemine ilişkin özgün bir ürün oluşturur.
+- position: 3
+  theme_number: 3
+  title: '3. Öğrenme Alanı: Ailem Ve Toplum'
+  hours: 18
+  tymm_unit_id: 313
+  tymm_url: https://tymm.meb.gov.tr/x/unite/313
+  summary: null
+  content_framework:
+  - Aile ve Toplum
+  - Yardımlaşma
+  - Toplumsal Yaşamda Meslekler
+  outcomes:
+  - official_code: HB.3.3.1
+    components:
+    - a) Aile ve toplumun özelliklerini belirler.
+    - b) Aile ve toplum arasındaki ilişkiyi belirler.
+  - official_code: HB.3.3.2
+    components:
+    - a) Yardıma ihtiyacı olan bireylerin yaşamını kolaylaştırmak için plan yapar.
+    - b) Yardıma ihtiyacı olan bireylerin yaşamını kolaylaştırmak için yaptığı planı uygular.
+    - c) Yardıma ihtiyacı olan bireylerin yaşamını kolaylaştırmak için yaptığı planı değer lendirir.
+  - official_code: HB.3.3.3
+    components:
+    - a) Mesleklerin toplumsal yaşamdaki önemine ilişkin verilen örnekleri inceler.
+    - b) Mesleklerin toplumsal yaşamdaki önemine ilişkin verilen örnekleri bağlamdan kopmadan özgün örneklere dönüştürür.
+    - c) Mesleklerin toplumsal yaşamdaki önemine ilişkin oluşturduğu özgün örnekleri kendi cümleleri ile ifade eder.
+- position: 4
+  theme_number: 4
+  title: '4. Öğrenme Alanı: Yaşadığım Yer Ve Ülkem'
+  hours: 18
+  tymm_unit_id: 320
+  tymm_url: https://tymm.meb.gov.tr/x/unite/320
+  summary: null
+  content_framework:
+  - Tarihî Mekân ve Doğal Güzellikler
+  - Ülkemizin Yönetim Şekli
+  - Mustafa Kemal Atatürk’ün Başarıları ve Kişilik Özellikleri
+  - Millî Birlik ve Beraberlik
+  outcomes:
+  - official_code: HB.3.4.1
+    components: []
+  - official_code: HB.3.4.2
+    components:
+    - a) Ülkemizin yönetim şekli ile ilgili bilgi toplayacağı kaynakları belirler.
+    - b) Ülkemizin yönetim şekli ile ilgili belirlediği kaynaklardan bilgileri bulur.
+    - c) Ülkemizin yönetim şekli ile ilgili ulaştığı kaynakların uygunluğunu açıklar.
+    - ç) Ülkemizin yönetim şekli ile ilgili kaynaklardan ulaştığı bilgileri kaydeder.
+  - official_code: HB.3.4.3
+    components:
+    - a) Mustafa Kemal Atatürk’ün kişilik özelliklerini ve elde ettiği başarıları belirler.
+    - b) Mustafa Kemal Atatürk’ün kişilik özellikleri ile başarıları arasında ilişki kurar.
+  - official_code: HB.3.4.4
+    components: []
+- position: 5
+  theme_number: 5
+  title: '5. Öğrenme Alanı: Doğa Ve Çevre'
+  hours: 18
+  tymm_unit_id: 324
+  tymm_url: https://tymm.meb.gov.tr/x/unite/324
+  summary: null
+  content_framework:
+  - Doğadaki Varlıkların İnsan Yaşamındaki Önemi
+  - Kroki ve Konum
+  - Afet Öncesi, Afet Anı ve Afet Sonrasında Yapılması Gerekenler
+  - Çevresel Sürdürülebilirlik
+  outcomes:
+  - official_code: HB.3.5.1
+    components:
+    - a) Doğadaki varlıkların insan yaşamı için önemine ilişkin verilen örnekleri inceler.
+    - b) Doğadaki varlıkların insan yaşamı için önemine ilişkin verilen örnekleri bağlamdan kopmadan özgün örneklere dönüştürür.
+    - c) Doğadaki varlıkların insan yaşamı için önemine ilişkin oluşturduğu özgün örnekleri kendi cümleleri ile ifade eder.
+  - official_code: HB.3.5.2
+    components:
+    - a) Krokiyi kullanarak bulunduğu yerin konumunu belirler.
+    - b) Bulunduğu yerin konumsal görselleştirmesini yapar.
+    - c) Bulunduğu yerin konumsal özelliklerini özetler.
+  - official_code: HB.3.5.3
+    components:
+    - a) Afetlere yönelik yapılması gerekenlere ilişkin ölçütleri afet öncesi, afet anı ve afet sonrası olarak belirler.
+    - b) Afetlere yönelik yapılması gerekenleri afet öncesi, afet anı ve afet sonrası olarak ayrıştırır.
+    - c) Afetlere yönelik yapılması gerekenleri afet öncesi, afet anı ve afet sonrası olarak tasnif eder.
+    - ç) Afetlere yönelik yapılması gerekenleri afet öncesi, afet anı ve afet sonrası olarak etiketler.
+  - official_code: HB.3.5.4
+    components:
+    - a) Çevresel sürdürülebilirliğe yönelik bilgi toplayacağı kaynakları belirler.
+    - b) Çevresel sürdürülebilirliğe yönelik belirlediği kaynaklardan bilgileri bulur.
+    - c) Çevresel sürdürülebilirliğe yönelik ulaştığı kaynakların uygunluğunu açıklar.
+    - ç) Çevresel sürdürülebilirliğe yönelik kaynaklardan ulaştığı bilgileri kaydeder.
+- position: 6
+  theme_number: 6
+  title: '6. Öğrenme Alanı: Bilim, Teknoloji Ve Sanat'
+  hours: 13
+  tymm_unit_id: 328
+  tymm_url: https://tymm.meb.gov.tr/x/unite/328
+  summary: null
+  content_framework:
+  - Bilimsel Gelişmelerin Günlük Yaşama Etkisi
+  - Teknolojik Gelişmelerin Günlük Yaşama Etkisi
+  - Sanatçıların Sanata Katkıları
+  outcomes:
+  - official_code: HB.3.6.1
+    components:
+    - a) Bilimsel gelişmelerin günlük yaşama etkisine ilişkin verilen örnekleri inceler.
+    - b) Bilimsel gelişmelerin günlük yaşama etkisine ilişkin verilen örnekleri bağlamdan kopmadan özgün örneklere dönüştürür.
+    - c) Bilimsel gelişmelerin günlük yaşama etkisine ilişkin oluşturduğu özgün örnekleri kendi cümleleri ile ifade eder.
+  - official_code: HB.3.6.2
+    components:
+    - a) Teknolojik gelişmelerin günlük yaşama etkisini belirler.
+    - b) Teknolojik gelişmelerle günlük yaşam arasında ilişki kurar.
+  - official_code: HB.3.6.3
+    components:
+    - a) Sanatçıların sanata katkılarına yönelik bilgi toplayacağı kaynakları belirler.
+    - b) Sanatçıların sanata katkılarına yönelik belirlediği kaynaklardan bilgileri bulur.
+    - c) Sanatçıların sanata katkılarına yönelik ulaştığı kaynakların uygunluğunu açıklar.
+    - ç) Sanatçıların sanata katkılarına yönelik kaynaklardan ulaştığı bilgileri kaydeder.

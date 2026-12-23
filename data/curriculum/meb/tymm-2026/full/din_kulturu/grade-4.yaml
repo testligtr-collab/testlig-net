@@ -1,0 +1,309 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: din_kulturu
+subject_name: Din Kültürü ve Ahlak Bilgisi
+program:
+  code: dkab_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 24
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: dkab_dkab_4_1_1
+  official_code: DKAB.4.1.1
+  description: Günlük hayatta kullanılan dinî ifadeleri ayırt edebilme
+- position: 2
+  code: dkab_dkab_4_1_2
+  official_code: DKAB.4.1.2
+  description: İslam’ın temizliğe verdiği önemi müşahede edebilme
+- position: 3
+  code: dkab_dkab_4_1_3
+  official_code: DKAB.4.1.3
+  description: Allah’a (cc) şükrün önemini hayatına yansıtabilme
+- position: 4
+  code: dkab_dkab_4_1_4
+  official_code: DKAB.4.1.4
+  description: İslam’a göre helal ve sağlıklı beslenmenin önemi konusunda bilgi toplayabilme
+- position: 5
+  code: dkab_dkab_4_1_5
+  official_code: DKAB.4.1.5
+  description: Sübhaneke duasını ve bu duanın anlamını okuyarak yorumlayabilme
+- position: 6
+  code: dkab_dkab_4_2_1
+  official_code: DKAB.4.2.1
+  description: Allah’ın (cc) birliğini ve yüceliğini kavrayabilme
+- position: 7
+  code: dkab_dkab_4_2_2
+  official_code: DKAB.4.2.2
+  description: Allah’ın (cc) kullarına olan sevgisini gözleme dayalı tahmin edebilme
+- position: 8
+  code: dkab_dkab_4_2_3
+  official_code: DKAB.4.2.3
+  description: Dua etme ihtiyacı hakkında düşünebilme
+- position: 9
+  code: dkab_dkab_4_2_4
+  official_code: DKAB.4.2.4
+  description: Kelimeitevhit ve kelimeişehadet hakkında bilgi toplayabilme
+- position: 10
+  code: dkab_dkab_4_2_5
+  official_code: DKAB.4.2.5
+  description: Amentü duasını ve bu duanın anlamını okuyarak yorumlayabilme
+- position: 11
+  code: dkab_dkab_4_3_1
+  official_code: DKAB.4.3.1
+  description: Peygamberlerin çocuk sevgisiyle ilgili bilgi toplayabilme
+- position: 12
+  code: dkab_dkab_4_3_2
+  official_code: DKAB.4.3.2
+  description: Peygamberlerin toplumlarına olan sevgisini yapılandırabilme
+- position: 13
+  code: dkab_dkab_4_3_3
+  official_code: DKAB.4.3.3
+  description: Peygamberlerin çevre sevgisine ilişkin akıl yürütebilme
+- position: 14
+  code: dkab_dkab_4_3_4
+  official_code: DKAB.4.3.4
+  description: Peygamberlerin çalışmayı sevdiğine dair çıkarım yapabilme
+- position: 15
+  code: dkab_dkab_4_3_5
+  official_code: DKAB.4.3.5
+  description: Salli ve Barik dualarını ve bu duaların anlamlarını okuyarak yorumlayabilme
+- position: 16
+  code: dkab_dkab_4_4_1
+  official_code: DKAB.4.4.1
+  description: Adaletli davranmayı sorgulayabilme
+- position: 17
+  code: dkab_dkab_4_4_2
+  official_code: DKAB.4.4.2
+  description: Sabır değerinin önemini yapılandırabilme
+- position: 18
+  code: dkab_dkab_4_4_3
+  official_code: DKAB.4.4.3
+  description: Yardımseverliğin insan ilişkilerindeki rolünü ve önemini gözleme dayalı tahmin edebilme
+- position: 19
+  code: dkab_dkab_4_4_4
+  official_code: DKAB.4.4.4
+  description: Fatiha suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 20
+  code: dkab_dkab_4_5_1
+  official_code: DKAB.4.5.1
+  description: Kişisel hakları sentezleyebilme
+- position: 21
+  code: dkab_dkab_4_5_2
+  official_code: DKAB.4.5.2
+  description: Mahremiyet hakkını sorgulayabilme
+- position: 22
+  code: dkab_dkab_4_5_3
+  official_code: DKAB.4.5.3
+  description: Allah’a (cc) karşı sorumluluklarını çözümleyebilme
+- position: 23
+  code: dkab_dkab_4_5_4
+  official_code: DKAB.4.5.4
+  description: İnsanlara karşı sorumluluklarını özetleyebilme
+- position: 24
+  code: dkab_dkab_4_5_5
+  official_code: DKAB.4.5.5
+  description: Rabbena dualarını ve bu duaların anlamlarını okuyarak yorumlayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Günlük Hayat Ve Din
+  hours: 16
+  tymm_unit_id: 4
+  tymm_url: https://tymm.meb.gov.tr/x/unite/4
+  summary: 'Performans Görevi: Öğrencilerden İslam’a göre temizlik, şükür ve sağlık konulu bir günlük hazırlamaları istenebilir. Bu ürünün değerlendirilmesinde, ölçülmesi amaçlanan öğrenme çıktılarına uygun ölçütlerle hazırlanmış dereceli puanlama anahtarları veya dereceleme ölçekleri kullanılabilir. Öğrencilerin değerlendirme sürecine aktif katılımı öz, akran ya da grup değerlendirme formları kullanılarak sağlanabilir.'
+  content_framework:
+  - Günlük Hayatta Dinî İfadeler
+  - Allah Temiz Olmamı İster
+  - Allah Şükretmemi İster
+  - Allah Sağlıklı Beslenmemi İster
+  - 'Bir Dua Öğreniyorum: Sübhaneke Duası'
+  outcomes:
+  - official_code: DKAB.4.1.1
+    components:
+    - a) Günlük hayatta kullanılan dinî ifadeleri tespit eder.
+    - b) Günlük hayatta kullanılan dinî ifadelerin önemini araştırır.
+    - c) Günlük hayatta kullanılan dinî ifadeleri ilişkili olduğu alana göre etiketler.
+  - official_code: DKAB.4.1.2
+    components:
+    - a) İslam’ın temizliğe verdiği önemle ilgili merak ettiği konuları belirler.
+    - b) İslam’ın temizliğe verdiği önemle ilgili belirlediği konular hakkında soru sorar.
+    - c) İslam’ın temizliğe verdiği önemle ilgili konuları inceler.
+    - ç) İslam’ın temizliğe verdiği önemle ilgili incelediği konular hakkında çıkarım yapar.
+  - official_code: DKAB.4.1.3
+    components:
+    - a) Allah’a (cc) şükür ile ilgili tecrübelerini gözden geçirir.
+    - b) Allah’a (cc) şükür ile ilgili tecrübelerinden hareketle Allah’a (cc) şükrün önemi hakkında çıkarım yapar.
+    - c) Allah’a (cc) şükrün önemi hakkında yaptığı çıkarımları değerlendirir.
+  - official_code: DKAB.4.1.4
+    components:
+    - a) İslam’a göre helal ve sağlıklı beslenmenin önemi konusunu araştırır.
+    - b) İslam’a göre helal ve sağlıklı beslenmenin önemi konusunda bilgiler bulur.
+    - c) İslam’a göre helal ve sağlıklı beslenmenin önemi konusunda ulaştığı bilgileri öğretmen rehberliğinde doğrular.
+    - ç) İslam’a göre helal ve sağlıklı beslenmenin önemi konusunda ulaştığı bilgileri kaydeder.
+  - official_code: DKAB.4.1.5
+    components:
+    - a) Sübhaneke duasını ve bu duanın anlamını okur.
+    - b) Sübhaneke duasının anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Sübhaneke duasının anlamını değiştirmeyecek şekilde özetler.
+- position: 2
+  theme_number: 2
+  title: Allah Sevgisi
+  hours: 14
+  tymm_unit_id: 6
+  tymm_url: https://tymm.meb.gov.tr/x/unite/6
+  summary: null
+  content_framework:
+  - Allah’ı Tanıyorum
+  - Allah Bizi Seviyor
+  - Allah’a Dua Ediyorum
+  - Kelimeitevhit ve Kelimeişehadet
+  - 'Bir Dua Öğreniyorum: Amentü Duası'
+  outcomes:
+  - official_code: DKAB.4.2.1
+    components:
+    - a) Allah’ın (cc) birliğini ve yüceliğini içeren ayetleri inceler.
+    - b) Allah’ın (cc) birliğini ve yüceliğini hayatı için anlamlı hâle getirir.
+    - c) Allah’ın (cc) birliğini ve yüceliğini kendi cümleleri ile ifade eder.
+  - official_code: DKAB.4.2.2
+    components:
+    - a) Allah’ın (cc) kullarına olan sevgisini gözlemleriyle ilişkilendirir.
+    - b) Allah’ın (cc) kullarına olan sevgisi hakkında çıkarım yapar.
+    - c) Allah’ın (cc) kullarına olan sevgisi hakkında sonuç çıkarır.
+  - official_code: DKAB.4.2.3
+    components:
+    - a) Duanın insan için bir ihtiyaç olduğunu fark eder.
+    - b) Dua etmenin önemi hakkında sonuç çıkarır.
+    - c) İhtiyaçları ve duyguları çerçevesinde dua örneklerini günlük hayatında ifadelerine yansıtır.
+  - official_code: DKAB.4.2.4
+    components:
+    - a) Kelimeitevhit ve kelimeişehadet konusunu araştırır.
+    - b) Kelimeitevhit ve kelimeişehadet hakkında bilgi toplar.
+    - c) Kelimeitevhit ve kelimeişehadet hakkında ulaştığı bilgileri öğretmen rehberliğinde doğrular.
+    - d) Kelimeitevhit ve kelimeişehadet hakkında ulaştığı bilgileri kaydeder.
+  - official_code: DKAB.4.2.5
+    components:
+    - a) Amentü duasını ve bu duanın anlamını okur.
+    - b) Amentü duasının anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Amentü duasının anlamını değiştirmeyecek şekilde özetler.
+- position: 3
+  theme_number: 3
+  title: Peygamberlerin Sevgisi
+  hours: 14
+  tymm_unit_id: 7
+  tymm_url: https://tymm.meb.gov.tr/x/unite/7
+  summary: null
+  content_framework:
+  - Peygamberler Çocukları Sever
+  - Peygamberler Toplumlarını Sever
+  - Peygamberler Çevreyi Sever
+  - Peygamberler Çalışmayı Sever
+  - 'Bir Dua Öğreniyorum: Salli ve Barik Duaları'
+  outcomes:
+  - official_code: DKAB.4.3.1
+    components:
+    - a) Peygamberlerin çocuk sevgisi konusunu araştırır.
+    - b) Peygamberlerin çocuk sevgisi hakkında bilgi toplar.
+    - c) Peygamberlerin çocuk sevgisi hakkında ulaştığı bilgileri öğretmen rehberliğinde doğrular.
+    - ç) Peygamberlerin çocuk sevgisi hakkındaki bilgileri kaydeder.
+  - official_code: DKAB.4.3.2
+    components:
+    - a) Peygamberlerin hayatlarını inceleyerek topluma karşı davranışları ve rehber olmaları arasında ilişki kurar.
+    - b) Peygamberlerin toplumları için ettikleri dua örneklerinden yola çıkarak toplumlarına sevgiyle yaklaştıklarından hareketle uyumlu bir bakış açısı geliştirir.
+  - official_code: DKAB.4.3.3
+    components:
+    - a) Peygamberlerin çevreye yaklaşımlarını inceler.
+    - b) Peygamberlerin davranışlarıyla çevre sevgileri arasında ilişki kurar.
+    - c) Peygamberlerin çevre sevgisi hakkında çıkarım yapar.
+  - official_code: DKAB.4.3.4
+    components:
+    - a) Peygamberlerin çalışmayı sevdiğini farkeder.
+    - b) Peygamberlerin geçimlerini sağlamak için yaptıkları işleri listeler.
+    - c) Peygamberlerin mesleklerini karşılaştırır.
+    - ç) Peygamberlerin çalışmaya ve üretmeye istekli olduklarına dair önerme sunar.
+    - d) Peygamberlerin yaşantılarından hareketle emek vererek kazanç elde etmenin önemini değerlendirir.
+  - official_code: DKAB.4.3.5
+    components:
+    - a) Salli ve Barik dualarını ve bu duaların anlamlarını okur.
+    - b) Salli ve Barik dualarının anlamlarını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Salli ve Barik dualarının anlamlarını değiştirmeyecek şekilde özetler.
+- position: 4
+  theme_number: 4
+  title: Ahlaki Değerlerimiz
+  hours: 12
+  tymm_unit_id: 44
+  tymm_url: https://tymm.meb.gov.tr/x/unite/44
+  summary: null
+  content_framework:
+  - Adalet
+  - Sabır
+  - Yardımseverlik
+  - 'Bir Sure Öğreniyorum: Fatiha Suresi'
+  outcomes:
+  - official_code: DKAB.4.4.1
+    components:
+    - a) Adaleti kendi ifadeleri ile tanımlar.
+    - b) Adaletle ilgili sorular sorar.
+    - c) İslam’ın adalete verdiği önem hakkında bilgi toplar.
+    - ç) İslam’ın adalete verdiği önem hakkında topladığı bilgilerin doğruluğunu öğretmen rehberliğinde değerlendirir.
+    - d) İslam’ın adalete verdiği önem hakkında toplanan bilgiler üzerinde çıkarım yapar.
+  - official_code: DKAB.4.4.2
+    components:
+    - a) İnsan ilişkilerini inceleyerek sabır değerinin önemini içeren nedensel ilişkiler ortaya koyar.
+    - b) Sabır değerinin önemi hakkında ortaya koyduğu ilişkilerden hareketle uyumlu bir bakış açısı geliştirir.
+  - official_code: DKAB.4.4.3
+    components:
+    - a) Yardımseverliğe ilişkin ön gözlem ve tecrübesini ilişkilendirir.
+    - b) Yardımseverliğin önemine ilişkin çıkarım yapar.
+    - c) Yardımseverliğin insan ilişkilerindeki rolü ve önemine ilişkin sonuç çıkarır.
+  - official_code: DKAB.4.4.4
+    components:
+    - a) Fatiha suresini ve bu surenin anlamını okur.
+    - b) Fatiha suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Fatiha suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 5
+  theme_number: 5
+  title: Haklar Ve Sorumluluklar
+  hours: 12
+  tymm_unit_id: 50
+  tymm_url: https://tymm.meb.gov.tr/x/unite/50
+  summary: null
+  content_framework:
+  - Kişisel Haklar ve Haklara Saygı
+  - Mahremiyet
+  - Allah’a Karşı Sorumluluklarım
+  - İnsanlara Karşı Sorumluluklarım
+  - 'Bir Dua Öğreniyorum: Rabbena Duaları'
+  outcomes:
+  - official_code: DKAB.4.5.1
+    components:
+    - a) Kişisel hakları açıklar.
+    - b) Kişisel haklar arasında ilişki kurar.
+    - c) Kişisel hakları birleştirerek özgün bir bütün oluşturur.
+  - official_code: DKAB.4.5.2
+    components:
+    - a) Mahremiyet kavramını tanımlar.
+    - b) Mahremiyet hakkında sorular sorar.
+    - c) Mahremiyet hakkında bilgi toplar.
+    - ç) Mahremiyet hakkında topladığı bilgilerin doğruluğunu öğretmen rehberliğinde değerlendirir.
+    - d) Mahremiyet hakkında topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: DKAB.4.5.3
+    components:
+    - a) Allah’a (cc) karşı inanç ve ibadet sorumluluklarını sıralar.
+    - b) İnanç ve ibadetle ilgili sorumluluklar arasındaki ilişkileri inceler.
+  - official_code: DKAB.4.5.4
+    components:
+    - a) İnsanlara karşı sorumluluklarını çözümler.
+    - b) İnsanlara karşı sorumluluklarını sınıflandırır.
+    - c) İnsanlara karşı sorumluluklarını yorumlar.
+  - official_code: DKAB.4.5.5
+    components:
+    - a) Rabbena dualarını ve bu duaların anlamlarını okur.
+    - b) Rabbena dualarının anlamlarını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Rabbena dualarının anlamlarını değiştirmeyecek şekilde özetler.

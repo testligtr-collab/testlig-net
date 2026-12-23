@@ -1,0 +1,299 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: fen_bilimleri
+subject_name: Fen Bilimleri
+program:
+  code: fen_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 20
+expected_theme_count: 8
+outcomes:
+- position: 1
+  code: fen_fb_3_1_1
+  official_code: FB.3.1.1
+  description: Bilimsel bilgiye ulaşma yollarını sorgulayabilme
+- position: 2
+  code: fen_fb_3_1_2
+  official_code: FB.3.1.2
+  description: Bilim insanlarının özelliklerine ilişkin genelleme yapabilme
+- position: 3
+  code: fen_fb_3_2_1
+  official_code: FB.3.2.1
+  description: Canlıları; mikroskopla görülebilen canlılar, mantarlar, bitkiler ve hayvanlar olarak sınıflandırabilme
+- position: 4
+  code: fen_fb_3_2_2
+  official_code: FB.3.2.2
+  description: Canlıların çevrelerini farklı yollarla algılamaları konusunda bilimsel çıkarım yapabilme
+- position: 5
+  code: fen_fb_3_2_3
+  official_code: FB.3.2.3
+  description: Canlıların yaşam döngülerini açıklamada tümevarımsal akıl yürütebilme
+- position: 6
+  code: fen_fb_3_3_1
+  official_code: FB.3.3.1
+  description: Kayaçlar, madenler ve mineraller ile ilgili tümdengelimsel akıl yürütebilme
+- position: 7
+  code: fen_fb_3_3_2
+  official_code: FB.3.3.2
+  description: Fosil oluşumu ile ilgili sentez yapabilme
+- position: 8
+  code: fen_fb_3_4_1
+  official_code: FB.3.4.1
+  description: Çevresindeki maddeleri hâllerine göre sınıflandırabilme
+- position: 9
+  code: fen_fb_3_4_2
+  official_code: FB.3.4.2
+  description: Günlük yaşamda karşılaştığı karışımların ayrılmasında kullanılabilecek uygun yöntemleri kullanarak deney yapabilme
+- position: 10
+  code: fen_fb_3_4_3
+  official_code: FB.3.4.3
+  description: Atıkların ayrıştırılmasına ilişkin problem çözebilme
+- position: 11
+  code: fen_fb_3_5_1
+  official_code: FB.3.5.1
+  description: Varlıkların hareket durumlarını gözleme dayalı tahmin edebilme
+- position: 12
+  code: fen_fb_3_5_2
+  official_code: FB.3.5.2
+  description: Kuvvetin varlıklar üzerindeki etkilerini bilimsel gözleme dayalı tahmin edebilme
+- position: 13
+  code: fen_fb_3_6_1
+  official_code: FB.3.6.1
+  description: Bazı araç gerecin elektrikli olduğuna ilişkin bilimsel çıkarım yapabilme
+- position: 14
+  code: fen_fb_3_6_2
+  official_code: FB.3.6.2
+  description: Elektrikli araç gerecin güvenli kullanımı ile ilgili eleştirel düşünebilme
+- position: 15
+  code: fen_fb_3_6_3
+  official_code: FB.3.6.3
+  description: Elektriği tasarruflu kullanma konusunda bilimsel veriye dayalı tahmin edebilme
+- position: 16
+  code: fen_fb_3_7_1
+  official_code: FB.3.7.1
+  description: Toprak oluşumuna ve yapısına ilişkin bilimsel gözlem yapabilme
+- position: 17
+  code: fen_fb_3_7_2
+  official_code: FB.3.7.2
+  description: Bir bitkinin yetişmesi için gerekenlere ilişkin genelleme yapabilme
+- position: 18
+  code: fen_fb_3_8_1
+  official_code: FB.3.8.1
+  description: Canlıların yaşam alanlarının özelliklerini belirlemeye yönelik kanıt kullanabilme
+- position: 19
+  code: fen_fb_3_8_2
+  official_code: FB.3.8.2
+  description: Yaşam alanındaki canlı çeşitliliğini operasyonel olarak tanımlayabilme
+- position: 20
+  code: fen_fb_3_8_3
+  official_code: FB.3.8.3
+  description: Yaşam alanlarının korunması için yapılacakları sorgulayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Bilimsel Keşif Yolculuğu
+  hours: 9
+  tymm_unit_id: 327
+  tymm_url: https://tymm.meb.gov.tr/x/unite/327
+  summary: null
+  content_framework:
+  - Bilimsel Bilgiye Ulaşma Yolları
+  - Bilim İnsanlarının Özellikleri
+  outcomes:
+  - official_code: FB.3.1.1
+    components:
+    - a) Merak ettiği bilimsel bir konuyu tanımlar.
+    - b) İlgili konu hakkında sorular sorar.
+    - c) Sorularını cevaplamaya yönelik bilgi toplar.
+    - ç) Bilimsel bilgiye ulaşma yollarının uygunluğunu değerlendirir.
+    - d) Toplanan bilgiler üzerinden bilimsel bilgiye ulaşma yollarına ilişkin çıkarım yapar.
+  - official_code: FB.3.1.2
+    components:
+    - a) Bilim insanları hakkında bilgi toplar.
+    - b) Bilim insanlarının ortak özelliklerini belirler.
+    - c) Bilim insanlarının ortak olmayan özelliklerini belirler.
+    - ç) Örüntüler üzerinden bilim insanlarının özellikleri hakkında önermede bulunur.
+- position: 2
+  theme_number: 2
+  title: Canlılar Dünyasına Yolculuk
+  hours: 15
+  tymm_unit_id: 331
+  tymm_url: https://tymm.meb.gov.tr/x/unite/331
+  summary: null
+  content_framework:
+  - Canlıların Sınıflandırılması
+  - Duyu Organlarının İşlevleri
+  - Canlıların Yaşam Döngüleri
+  outcomes:
+  - official_code: FB.3.2.1
+    components:
+    - a) Canlıların benzer ve farklı niteliklerini belirler.
+    - b) Canlıları niteliklerine göre ayırır.
+    - c) Canlıları gruplandırır.
+    - ç) Canlıları etiketler.
+  - official_code: FB.3.2.2
+    components:
+    - a) Canlıların çevrelerini algılama biçimlerine ilişkin nitelikleri tanımlar.
+    - b) Duyu organlarının işlevleri ile ilgili veri toplayarak kaydeder.
+    - c) Canlıların çevrelerini farklı biçimlerde algılamalarına ilişkin verileri yorumlayarak değerlendirir.
+  - official_code: FB.3.2.3
+    components:
+    - a) Canlıların yaşam döngüleri ile ilgili örüntüleri bulur.
+    - b) Canlıların yaşam döngüleri ile ilgili genelleme yapar.
+- position: 3
+  theme_number: 3
+  title: Yer Bilimciler İş Başında
+  hours: 12
+  tymm_unit_id: 454
+  tymm_url: https://tymm.meb.gov.tr/x/unite/454
+  summary: null
+  content_framework:
+  - Kayaçlar, Madenler ve Mineraller Fosil Oluşumu
+  outcomes:
+  - official_code: FB.3.3.1
+    components:
+    - a) Kayaçlar, madenler ve mineralleri belirler.
+    - b) Kayaçlar, madenler ve mineraller arasında ilişki kurar.
+    - c) Kayaçlar, madenler ve mineraller arasında genelden genele veya genelden özele çıkarım yapar.
+  - official_code: FB.3.3.2
+    components:
+    - a) Fosil oluşumunu gösteren sürecin bütün ve parçalarını belirler.
+    - b) Süreci oluşturan aşamalar arasında ilişki kurar.
+    - c) Fosillerin oluşum sürecini oluşturan aşamaları uygun sırayla bir bütün hâline getirir.
+- position: 4
+  theme_number: 4
+  title: Maddeyi Tanıyalım, Karıştırıp Ayıralım
+  hours: 15
+  tymm_unit_id: 334
+  tymm_url: https://tymm.meb.gov.tr/x/unite/334
+  summary: null
+  content_framework:
+  - Maddenin Katı, Sıvı ve Gaz Hâli
+  - Karışımlar ve Karışımların Ayrılması
+  - Atıkların Ayrıştırılması
+  outcomes:
+  - official_code: FB.3.4.1
+    components:
+    - a) Çevresindeki maddelerin niteliklerini tanımlar.
+    - b) Çevresindeki maddeleri niteliklerine göre ayırır.
+    - c) Çevresindeki maddeleri hâllerine göre gruplandırır.
+    - ç) Maddeleri hâllerine göre katı, sıvı ve gaz olarak etiketler.
+  - official_code: FB.3.4.2
+    components:
+    - a) Karışımların ayrılmasında kullanılabilecek yöntemlerle ilgili deney tasarlar.
+    - b) Deneyle ilgili ölçme ve veri analizi yapar.
+  - official_code: FB.3.4.3
+    components:
+    - a) Atıkların ayrıştırılmasına ilişkin problemi yapılandırır.
+    - b) Atıkların ayrıştırılmasına ilişkin problemi özetler.
+    - c) Atıkların ayrıştırılmasına ilişkin çözüm önerilerini gözleme ya da veriye dayalı tahmin eder.
+    - ç) Atıkların ayrıştırılmasına ilişkin problemin çözümüne yönelik önermeler üzerinden akıl yürütür.
+    - d) Atıkların ayrıştırılmasına ilişkin problemin çözümüne yönelik yansıtmada/değerlendirmede bulunur.
+- position: 5
+  theme_number: 5
+  title: Hareketi Keşfediyorum
+  hours: 12
+  tymm_unit_id: 336
+  tymm_url: https://tymm.meb.gov.tr/x/unite/336
+  summary: null
+  content_framework:
+  - Varlıkların Hareketleri
+  - Kuvvet ve Etkileri
+  outcomes:
+  - official_code: FB.3.5.1
+    components:
+    - a) Varlıkların hareket durumlarına ilişkin ön gözlem ve/veya deneyimlerini ilişkilendirir.
+    - b) Varlıkların hareket durumlarına ilişkin çıkarım yapar.
+    - c) Varlıkların hareket durumlarının sonuçlarına ilişkin yargıda bulunur.
+  - official_code: FB.3.5.2
+    components:
+    - a) Varlıkların hareketinin ve şekil değiştirmesinin nedenine ilişkin ön bilgi ve deneyimleriyle önerme oluşturur.
+    - b) Varlıkların hareketinin ve şekil değiştirmesinin nedenine ilişkin gözleme dayalı olan önermeleri karşılaştırır.
+    - c) Kuvvetin varlıkların hareketine ve şekil değiştirmesine etkilerine ilişkin tahminlerini temellendirmek için gözlem verilerinden sonuç çıkarır.
+    - ç) Kuvvetin varlıkların hareketine ve şekil değiştirmesine etkileri ile ilgili gözlemlenmemiş duruma ilişkin tahminde bulunur.
+    - d) Kuvvetin varlıkların hareketine ve şekil değiştirmesine etkileri ile ilgili tahminlerinin geçerliliğini sorgular.
+- position: 6
+  theme_number: 6
+  title: Yaşamımızı Kolaylaştıran Elektrik
+  hours: 12
+  tymm_unit_id: 339
+  tymm_url: https://tymm.meb.gov.tr/x/unite/339
+  summary: null
+  content_framework:
+  - Elektrikli Araç Gereçler
+  - Elektrikli Araç Gereçlerin Güvenli Kullanımı
+  - Elektriğin Tasarruflu Kullanım
+  outcomes:
+  - official_code: FB.3.6.1
+    components:
+    - a) Farklı araç gerecin niteliklerini tanımlar.
+    - b) Elektrikli araç gereçle ilgili veri toplayarak kaydeder.
+    - c) Elektrikli araç gereçle ilgili verileri değerlendirir.
+  - official_code: FB.3.6.2
+    components:
+    - a) Elektrikli araç gerecin güvenli kullanımı ile ilgili verilen bir olay/konu/problem veya durumu sorgular.
+    - b) Elektrikli araç gerecin kullanımında güvenliğin sağlanabileceğine yönelik akıl yürütür.
+    - c) Akıl yürütmeyle ulaştığı çıkarımları yansıtır.
+  - official_code: FB.3.6.3
+    components:
+    - a) Elektriği tasarruflu kullanma konusunda verilere ve/veya ön bilgilere dayalı önerme oluşturur.
+    - b) Elektriği tasarruflu kullanma üzerine nicel ölçüm verilerine dayalı önermelerini gerekçelendirir.
+    - c) Hesaplamalarına dayalı olarak tahmin eder.
+    - ç) Tahminlerin geçerliliğini sorgular.
+- position: 7
+  theme_number: 7
+  title: Toprağı Tanıyorum, Tarımı Keşfediyorum
+  hours: 12
+  tymm_unit_id: 342
+  tymm_url: https://tymm.meb.gov.tr/x/unite/342
+  summary: null
+  content_framework:
+  - Toprak Oluşumu ve Yapısı
+  - Bitki Yetiştirme
+  outcomes:
+  - official_code: FB.3.7.1
+    components:
+    - a) Toprağın oluşumuna ve yapısına ilişkin nitelikleri tanımlar.
+    - b) Toprağın yapısına ilişkin veri toplayarak kaydeder.
+    - c) Toprağın yapısına ilişkin topladığı verileri açıklar.
+  - official_code: FB.3.7.2
+    components:
+    - a) Çevresinde bulunan tarım ürünlerinin nasıl yetiştirildiği konusunda araştırma yaparak bilgi toplar.
+    - b) Bitki yetiştirmek için gerekli ortak özellikleri belirler.
+    - c) Farklı bitkilerin yetiştirilmesinde ortak olmayan özellikleri belirler.
+    - ç) Bir bitki yetiştirmek için yapılması gerekenler konusunda önermede bulunur.
+- position: 8
+  theme_number: 8
+  title: Canlıların Yaşam Alanlarına Yolculuk
+  hours: 15
+  tymm_unit_id: 344
+  tymm_url: https://tymm.meb.gov.tr/x/unite/344
+  summary: null
+  content_framework:
+  - Yaşam Alanları
+  - Canlı Çeşitliliği
+  - Yaşam Alanlarının Korunmasının Canlı Çeşitliliğine Etkisi
+  outcomes:
+  - official_code: FB.3.8.1
+    components:
+    - a) Canlıların yaşam alanlarının özelliklerine ilişkin veri toplayarak kaydeder.
+    - b) Canlıların yaşam alanlarına ilişkin veri setleri oluşturur.
+    - c) Canlıların yaşam alanlarının özelliklerine ilişkin veriye dayalı açıklama yapar.
+  - official_code: FB.3.8.2
+    components:
+    - a) Yaşam alanınının özelliklerini tanımlar.
+    - b) Yaşam alanındaki canlı çeşitliliği ile ilgili ölçüm yapar.
+    - c) Canlı çeşitliliğinin tanımını yapar.
+  - official_code: FB.3.8.3
+    components:
+    - a) Merak ettiği konuyu tanımlar.
+    - b) İlgili konu hakkında sorular sorar.
+    - c) İlgili konu hakkında bilgi toplar.
+    - ç) Toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Toplanan bilgiler üzerinde çıkarım yapar.

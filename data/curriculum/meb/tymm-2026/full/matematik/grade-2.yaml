@@ -1,0 +1,308 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: mat_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 25
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: mat_mat_2_1_1
+  official_code: MAT.2.1.1
+  description: 100’e kadar olan niceliklerin büyüklüklerini temsil etmede sayıların sembolik temsillerinden yararlanabilme
+- position: 2
+  code: mat_mat_2_1_2
+  official_code: MAT.2.1.2
+  description: İki basamaklı sayıları çözümleyebilme
+- position: 3
+  code: mat_mat_2_1_3
+  official_code: MAT.2.1.3
+  description: Sayıların sırasını belirleyebilme
+- position: 4
+  code: mat_mat_2_1_4
+  official_code: MAT.2.1.4
+  description: İleriye ve geriye doğru ritmik sayabilme
+- position: 5
+  code: mat_mat_2_1_5
+  official_code: MAT.2.1.5
+  description: Sayı ve sayı temsiline dönüşen şekil örüntülerine dayalı çıkarım yapabilme
+- position: 6
+  code: mat_mat_2_1_6
+  official_code: MAT.2.1.6
+  description: Bir çokluktaki ilişkilerden yararlanarak 50’ye kadar olan nesnelerin sayısını tahmin edebilme
+- position: 7
+  code: mat_mat_2_1_7
+  official_code: MAT.2.1.7
+  description: Bütün, yarım ve çeyrek arasındaki ilişkiyi çözümleyebilme
+- position: 8
+  code: mat_mat_2_1_8
+  official_code: MAT.2.1.8
+  description: Paraları değerlerine göre ilişkilendirerek çözümleyebilme
+- position: 9
+  code: mat_mat_2_1_9
+  official_code: MAT.2.1.9
+  description: Zaman ölçü birimlerini okuyabilme ve yazabilme
+- position: 10
+  code: mat_mat_2_1_10
+  official_code: MAT.2.1.10
+  description: Standart uzunluk ve kütle ölçme araçlarının ve birimlerinin gerekliliğini yansıtabilme
+- position: 11
+  code: mat_mat_2_1_11
+  official_code: MAT.2.1.11
+  description: Standart uzunluk ve kütle ölçü birimleri cinsinden uzunlukları ve kütleleri tahmin edebilme
+- position: 12
+  code: mat_mat_2_2_1
+  official_code: MAT.2.2.1
+  description: Toplama ve çıkarma işlemleri gerektiren günlük yaşam problemlerini çözebilme
+- position: 13
+  code: mat_mat_2_2_2
+  official_code: MAT.2.2.2
+  description: Toplama ve çıkarma işlemlerinin sonuçlarını tahminde bulunarak ve zihinden işlem yaparak muhakeme edebilme
+- position: 14
+  code: mat_mat_2_2_3
+  official_code: MAT.2.2.3
+  description: Toplama ve çıkarma işlemlerinin ilişkisini yorumlayabilme
+- position: 15
+  code: mat_mat_2_2_4
+  official_code: MAT.2.2.4
+  description: Çarpma ve bölme işlemlerini toplama ve çıkarma işlemlerine dayalı olarak çözümleyebilme
+- position: 16
+  code: mat_mat_2_2_5
+  official_code: MAT.2.2.5
+  description: Çarpma ve bölme işlemlerinin sonuçlarını tahminde bulunarak ve zihinden işlem yaparak muhakeme edebilme
+- position: 17
+  code: mat_mat_2_2_6
+  official_code: MAT.2.2.6
+  description: Dört işlem bağlamında eşitliğin farklı anlamlarını yorumlayabilme
+- position: 18
+  code: mat_mat_2_3_1
+  official_code: MAT.2.3.1
+  description: Günlük yaşamda kullanılan nesneleri biçimsel özelliklerine göre geometrik cisim olarak sınıflandırabilme
+- position: 19
+  code: mat_mat_2_3_2
+  official_code: MAT.2.3.2
+  description: Geometrik cisim modellerini kullanarak yapılar sentezleyebilme
+- position: 20
+  code: mat_mat_2_3_3
+  official_code: MAT.2.3.3
+  description: Geometrik şekiller kullanarak modeller sentezleyebilme
+- position: 21
+  code: mat_mat_2_3_4
+  official_code: MAT.2.3.4
+  description: Geometrik şekil ve cisimlerin yön, konum veya büyüklükleri değiştiğinde biçimsel özelliklerinin değişmediğini yorumlayabilme
+- position: 22
+  code: mat_mat_2_3_5
+  official_code: MAT.2.3.5
+  description: Standart olmayan sıvı ölçme araçları ile sıvı miktarını tahmin edebilme
+- position: 23
+  code: mat_mat_2_3_6
+  official_code: MAT.2.3.6
+  description: Mesafe ve yönleri içerecek şekilde hedefe ulaşmak için uygun stratejilere karar verebilme
+- position: 24
+  code: mat_mat_2_3_7
+  official_code: MAT.2.3.7
+  description: Verilen şekiller arasından simetrik olanları ayırt edebilme
+- position: 25
+  code: mat_mat_2_4_1
+  official_code: MAT.2.4.1
+  description: Kategorik veriye dayalı en çok iki veri grubu ile çalışabilme ve veriye dayalı karar verebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sayılar Ve Nicelikler (1)
+  hours: 41
+  tymm_unit_id: 116
+  tymm_url: https://tymm.meb.gov.tr/x/unite/116
+  summary: Sınıfta sayma gerektiren nesnelerden ve görsellerden yararlanılarak etkinlikler yapılır. Sayıların artış ve azalış miktarına bağlı olarak ritmik sayabilmenin gerekliliğini hissetmeleri amaçlanır (OB1). Yüzlük tablo üzerinde arkadaşlarıyla birlikte ikişer, üçer, dörder ve beşer sayarak bu ritmik saymaların nasıl yapıldığıyla ilgili gözlem yapmalarına olanak sağlanır. Sınıf gruplara ayrılıp gruplardan sırayla sayma yapması istenir. 20’ye, 30’a ve 40’a kadar devam eden bir çokluktaki nesnelerin sayısının ikişer, üçer ve dörder sayılması istenir. Bu etkinlikleri yaparken öğrencilerin ritmik saymanın örüntü oluşturduğuna yönelik çıkarımda bulunmaları sağlanır. Öğrencilerin ileriye veya geriye doğru ritmik saymalarında genelden genele veya genelden özele çıkarım yapması sağlanır (KB2.16.2). Öğrencilerin önceki öğrenmeleri arasında yer alan sayı doğrusuna temel oluşturacak şekilde çeşitli gereç ve modeller üzerine sayıları yerleştirme durumları dikkate alınarak bu gereçler üzerinde öncelikle
+    100’e kadar beşer ve onar daha sonra 20’ye kadar ikişer ritmik sayma yapılır. Benzer şekilde etkileşimli bir şekilde tasarlanacak olan sayı doğrusu modelinde 30’a kadar üçer, 40’a kadar dörder ritmik sayma etkinlikleri yapılır. Yapılan ritmik sayma etkinliklerinin ardından öğrencilerin defterlerine belirtilen ritmik saymaları yapmaları istenir. Süreç gözlem formu yardımıyla değerlendirilebilir (D3.4, SDB1.1, SDB1.3). Çalışmaların ardından nesneleri gruplandırarak tasarlanan, ritmik sayma temsillerini içeren resimler yapmaları istenir. Ayrıca bu süreçte okul ve sınıf olanakları dikkate alınarak öğrencilerin dijital bilgiye ulaşma becerilerini geliştirmek için etkileşimli tahtada ritmik sayma ile ilgili bilgiye erişim yolları gösterilir ve kendilerinden bu bilgilerin tekrar bulunması istenir (OB2). Öğrencilere grupla çalışılabilecekleri şekilde sınıf ortamında ritmik olarak ileriye veya geriye doğru saymalarını ortaya çıkaracak performans görevi verilebilir (SDB1.2). Performans görevinin
+    değerlendirilmesi bütüncül dereceli puanlama anahtarı ile yapılabilir.
+  content_framework:
+  - Sayılar, Sayıları Çözümleme, Sayıları Sıralama, Ritmik Sayma, Sayı ve Şekil Örüntüleri, Nesne Sayısını Tahmin Etme
+  outcomes:
+  - official_code: MAT.2.1.1
+    components:
+    - a) Niceliklerin büyüklüklerinin farklı temsillerini tanır.
+    - b) Niceliklerin büyüklüklerine uygun sayı temsillerini belirler.
+    - c) Niceliklerin büyüklüklerine karşılık gelen sayıları okur ve yazar.
+  - official_code: MAT.2.1.2
+    components:
+    - a) İki basamaklı sayıların basamak ve basamak değerini belirler.
+    - b) İki basamaklı sayıların basamak ve basamak değerleri arasındaki ilişkileri belirler.
+  - official_code: MAT.2.1.3
+    components: []
+  - official_code: MAT.2.1.4
+    components:
+    - a) Yüzlük tablo üzerinde ileriye ve geriye doğru ritmik saymaya ilişkin gözlem yapar.
+    - b) 20 içinde ikişer, 30 içinde üçer, 40 içinde dörder, 100 içinde beşer ileriye ve geriye doğru ritmik sayarken örüntü bulur.
+    - c) İleriye ve geriye doğru ritmik sayarken bulduğu örüntüyü geneller.
+  - official_code: MAT.2.1.5
+    components:
+    - a) Örüntüde kullanılan sayılar ve sayı temsiline dönüşen şekiller arasındaki ilişkiye yönelik varsayımda bulunur.
+    - b) Belirlediği varsayıma göre sayı ve sayı temsiline dönüşen şekil örüntülerini örnekler üzerinde listeler.
+    - c) Gösterilen örüntünün, varsayımı karşılayıp karşılamadığını örneklerle sınar.
+    - ç) Karşılaştırılan sayı ve sayı temsiline dönüşen şekil örüntülerinin kuralını sözlü olarak ifade eder.
+    - d) Gösterilen örüntü ile ilgili değerlendirmede bulunur.
+  - official_code: MAT.2.1.6
+    components:
+    - a) Bir çokluktaki parça-bütün ve dağılım ilişkisini gözlem ve deneyimleri ile ilişkilendirir.
+    - b) Bir çokluğun büyüklüğünü stratejiye dayanarak tahmin eder.
+    - c) Tahmini ile sayma sonucunu karşılaştırarak tahmininin doğruluğuna yönelik bir yargıda bulunur.
+- position: 2
+  theme_number: 2
+  title: Sayılar Ve Nicelikler (2)
+  hours: 30
+  tymm_unit_id: 125
+  tymm_url: https://tymm.meb.gov.tr/x/unite/125
+  summary: null
+  content_framework:
+  - Kesirler, Paralarımız, Zaman Ölçme, Uzunluk ve Kütle Ölçme Araç ve Birimleri, Uzunluk ve Kütle Ölçmede Tahmin
+  outcomes:
+  - official_code: MAT.2.1.7
+    components:
+    - a) Bir bütünün yarım ve çeyrek parçalarını belirler.
+    - b) Bütün, yarım ve çeyrek arasındaki ilişkileri belirler.
+  - official_code: MAT.2.1.8
+    components:
+    - a) Paraları değerlerine göre inceleyerek madenî paraları belirler.
+    - b) Kuruş ve Türk lirası arasındaki ilişkileri belirler.
+  - official_code: MAT.2.1.9
+    components: []
+  - official_code: MAT.2.1.10
+    components:
+    - a) Standart olmayan araçlarla ilgili deneyimlerinden yola çıkarak standart ölçme araçlarına olan ihtiyacı gözden geçirir.
+    - b) Deneyimlerine dayalı olarak standart ölçme araçlarının gerekliliğine ilişkin çıkarımda bulunur.
+    - c) Standart ölçme araçlarına ilişkin ulaştığı çıkarımlar doğrultusunda standart ölçü birimlerinin gerekliliğini değerlendirir.
+  - official_code: MAT.2.1.11
+    components:
+    - a) Standart ölçü birimlerine ilişkin deneyimini, tahmine konu olan uzunluk ve kütle ile ilişkilendirir.
+    - b) Nesnelerin uzunluğunu ve kütlesini standart ölçü birim cinsinden tahmin eder.
+    - c) Tahminini ölçüm sonuçlarıyla karşılaştırarak tahminîne ilişkin yargıda bulunur.
+- position: 3
+  theme_number: 3
+  title: İşlemlerden Cebirsel Düşünmeye
+  hours: 55
+  tymm_unit_id: 164
+  tymm_url: https://tymm.meb.gov.tr/x/unite/164
+  summary: null
+  content_framework:
+  - Toplama ve Çıkarma İşlemleriyle İlgili Problemler, Toplama ve Çıkarma İşlemlerinin SonuçlarınıTahmin Etme ve Zihinden İşlem, Toplama ve Çıkarma İşlemlerinin İlişkisi, Çarpma ve Bölme İşlemleri, Çarpma ve Bölme İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem, Dört İşlemde Eşitlik
+  outcomes:
+  - official_code: MAT.2.2.1
+    components:
+    - a) Problemi anlayarak verilen ve istenilenleri belirler.
+    - b) Problemde verilenler ile istenilenlerin gerektirdiği işlemler arasındaki ilişkiyi belirler.
+    - c) Probleme ilişkin verilenleri belirleyerek uygun matematiksel temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Problemlerin sonucuna ilişkin tahminde bulunarak işlemleri gerçekleştirmek için stratejiler geliştirir.
+    - e) Belirlenen strateji ya da stratejileri çözüm için uygular.
+    - f) Çözüm yollarını kontrol ederek çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı veya geliştirdiği stratejileri gözden geçirerek kısa yolları değerlendirir.
+    - ğ) Çözüme ulaştıran stratejinin/stratejilerin hangi problemlere uygulanabileceğini geneller. h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+  - official_code: MAT.2.2.2
+    components:
+    - a) Toplama ve çıkarma işlemlerine ilişkin ögeleri belirler.
+    - b) Toplama ve çıkarma işlemlerine ilişkin ögeler arasındaki ilişkileri belirler. c) Toplama ve çıkarma işlemine yönelik tahmin ve zihinden işlem sonuçları arasında ilişki kurar.
+    - ç) Tahmin ve zihinden işlem sonuçlarının tutarlılığını ifade eder.
+  - official_code: MAT.2.2.3
+    components:
+    - a) Toplama ve çıkarma işlemlerinin ilişkisini inceler.
+    - b) Toplama ve çıkarma işlemlerini tersine dönüştürür.
+    - c) Toplama ve çıkarma işlemlerinin ilişkisini yeniden ifade eder.
+  - official_code: MAT.2.2.4
+    components:
+    - a) Çarpma ve bölme işlemlerinin anlamlarının toplama ve çıkarma işlemleriyle ilişkili olduğunu fark eder.
+    - b) Çarpma ve bölme işlemlerini toplama ve çıkarma işlemleriyle ilişkilendirir.
+  - official_code: MAT.2.2.5
+    components:
+    - a) Çarpma ve bölme işlemlerine ilişkin bileşenleri belirler.
+    - b) Çarpma ve bölme işlemlerine ilişkin bileşenler arasındaki ilişkileri belirler.
+    - c) Çarpma ve bölme işlemine yönelik tahmin ve zihinden işlem sonuçlarını ifade eder.
+    - ç) Tahmin ve zihinden işlem sonuçlarını açıklar.
+  - official_code: MAT.2.2.6
+    components:
+    - a) Dört işlemde eşitliği farklı anlamlarına göre inceler.
+    - b) Dört işlem bağlamında aynı sonucu veren durumları eşitliğin anlamını kullanarak farklı sayılarla ifade eder.
+    - c) Eşitliğin anlamlarını dört işlem bağlamında ifade eder.
+- position: 4
+  theme_number: 4
+  title: Nesnelerin Geometrisi (1)
+  hours: 25
+  tymm_unit_id: 165
+  tymm_url: https://tymm.meb.gov.tr/x/unite/165
+  summary: null
+  content_framework:
+  - Geometrik Cisimler, Geometrik Cisim Modelleri, Geometrik Şekil Modelleri, Geometrik Şekil ve Cisimlerin Biçimsel Özellikleri, Sıvı Miktarını Tahmin Etme
+  outcomes:
+  - official_code: MAT.2.3.1
+    components:
+    - a) Günlük yaşamda kullanılan nesnelerin biçimsel özelliklerini belirler.
+    - b) Farklı nesneleri biçimsel özelliklerine göre ayırır.
+    - c) Nesneleri geometrik cisim olarak tasnif eder.
+    - ç) Geometrik cisimleri adlandırır.
+  - official_code: MAT.2.3.2
+    components:
+    - a) Geometrik yapılardaki geometrik cisimleri belirler.
+    - b) Geometrik cisimler arasında ilişki kurar.
+    - c) Geometrik cisimleri birleştirerek özgün bir yapı oluşturur.
+  - official_code: MAT.2.3.3
+    components:
+    - a) Geometrik yapılardaki geometrik şekilleri belirler.
+    - b) Geometrik şekiller arasında ilişki kurar.
+    - c) Geometrik şekilleri birleştirerek özgün model oluşturur.
+  - official_code: MAT.2.3.4
+    components:
+    - a) Geometrik şekil ve cisimlerin mevcut yön, konum veya büyüklüklerini inceler.
+    - b) Geometrik şekil ve cisimlerin mevcut yön, konum veya büyüklüklerini biçimsel özelliklerinden kopmadan farklı büyüklüklere veya farklı yönlere dönüştürerek gösterir.
+    - c) Geometrik şekil ve cisimlerin yön, konum veya büyüklükleri değişse de geometrik şekil ve cisim olarak aynı kaldığını ifade eder.
+  - official_code: MAT.2.3.5
+    components:
+    - a) Standart olmayan sıvı ölçme araçlarına ilişkin deneyimini, tahmine konu olan sıvı miktarı ile ilişkilendirir.
+    - b) Belirlenen standart olmayan sıvı ölçme araçlarına göre sıvının miktarını tahmin eder.
+    - c) Tahminini ölçüm sonuçlarıyla karşılaştırarak tahminine ilişkin yargıda bulunur.
+- position: 5
+  theme_number: 5
+  title: Nesnelerin Geometrisi (2)
+  hours: 11
+  tymm_unit_id: 166
+  tymm_url: https://tymm.meb.gov.tr/x/unite/166
+  summary: null
+  content_framework:
+  - Yer ve Yön Bulma, Simetri
+  outcomes:
+  - official_code: MAT.2.3.6
+    components:
+    - a) Hedefe ulaşmak için ölçüt belirler.
+    - b) Belirlediği ölçüte uygun bilgileri toplar.
+    - c) Topladığı bilgilerden ölçüte yönelik seçenekler oluşturur.
+    - ç) Oluşturduğu seçenekler üzerinde mantıksal denetleme yapar.
+    - d) Seçenekler arasından ölçüte uygun seçim yapar.
+    - e) Ölçüt değişikliği durumunu sürece yansıtır.
+  - official_code: MAT.2.3.7
+    components: []
+- position: 6
+  theme_number: 6
+  title: Veriye Dayalı Araştırma
+  hours: 10
+  tymm_unit_id: 240
+  tymm_url: https://tymm.meb.gov.tr/x/unite/240
+  summary: null
+  content_framework:
+  - Veriyle Çalışma ve Veriye Dayalı Karar Verme
+  outcomes:
+  - official_code: MAT.2.4.1
+    components:
+    - a) Kategorik veriye dayalı istatistiksel araştırma gerektiren günlük yaşam durumu belirler.
+    - b) Kategorik veriye dayalı betimleme veya karşılaştırma gerektirebilecek araştırma soruları oluşturur.
+    - c) Kategorik verileri toplamak için plan yapar. ç) Kategorik verileri toplar ve analize hazırlar.
+    - d) Toplanan verileri analiz etmek için görselleştirme araçlarından çetele tablosu, sıklık tablosu ve şekil grafiğini seçer.
+    - e) Seçtiği araçlarla verileri görselleştirerek analiz eder.
+    - f) Araştırma sonuçlarını yorumlar.
+    - g) Araştırma sonuçlarını araştırma sorularına göre değerlendirir.

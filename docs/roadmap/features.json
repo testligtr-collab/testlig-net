@@ -497,7 +497,8 @@
         "2026-10-27 açılır alanlar yerel summary olarak kalır. Ekran okuyucu İşlemler adını düğme olarak alır. Durum partial kalır.",
         "2026-10-27 sınıf kartı kendi kapı kaydını gösterir. 12. sınıfın aktif durumu pasif görünmez ve adı 11. sınıf formuna kaymaz. Durum partial kalır.",
         "2026-10-27 yönetim menüsünde tek Müfredat Yönetimi girişi vardır. /yonetim/programlar ve /yonetim/mufredat durur. Seçilen kademenin sınıfları, o sınıfın programları ve aynı sınıfın öğrenci kataloğu ayrı kayıtlar olarak görünür. Katalog yayını programı yayınlamaz. Resmî doğrulama, import, toplu işlem ve canlı kabul ayrı açık işlerdir.",
-        "2026-10-28 seçili sınıf düğmesi belirgindir. 1. sınıf yalnız kendi programını ve katalog kayıtlarını gösterir. 2. sınıfa geçince önceki kayıtlar karışmaz. Programı veya kataloğu olmayan sınıfta boş durum vardır. Detaydan dönüş seçili sınıfı korur. Durum partial kalır."
+        "2026-10-28 seçili sınıf düğmesi belirgindir. 1. sınıf yalnız kendi programını ve katalog kayıtlarını gösterir. 2. sınıfa geçince önceki kayıtlar karışmaz. Programı veya kataloğu olmayan sınıfta boş durum vardır. Detaydan dönüş seçili sınıfı korur. Durum partial kalır.",
+        "2026-12-23 kod (Görev 86 PR A): tymm.meb.gov.tr tema sayfalarından otomatik çekilen 1–8. sınıf TYMM-2026 öğrenme çıktıları data/curriculum/meb/tymm-2026/full altına alındı: 48 program, 314 tema, 2.393 tekil çıktı. Biçim düzeltmeleri duzeltmeler.md dosyasında kayıtlı. 1. sınıf Matematik, doğrulanmış PDF fixture ile 19/19 aynı. app:curriculum:import-official-tymm yalnız dry-run planı üretir; veri tabanına yazmaz. Kullanıcı metin doğrulaması, import, yayın, deploy ve production kabulü açıktır. Durum partial kalır."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/173",

@@ -1,0 +1,334 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: teknoloji_tasarim
+subject_name: Teknoloji ve Tasarım
+program:
+  code: tt_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 22
+expected_theme_count: 8
+outcomes:
+- position: 1
+  code: tt_tt_8_1_1
+  official_code: TT.8.1.1
+  description: Inovasyon ve AR-GE kavramlarını sorgulayabilme
+- position: 2
+  code: tt_tt_8_1_2
+  official_code: TT.8.1.2
+  description: Inovatif bir ürünün taslağını oluşturabilme
+- position: 3
+  code: tt_tt_8_1_3
+  official_code: TT.8.1.3
+  description: Fikrî ve Sınai Mülkiyet Haklarının Korunması hakkında bilgi toplayabilme
+- position: 4
+  code: tt_tt_8_2_1
+  official_code: TT.8.2.1
+  description: Tanıtım ve pazarlama teknik ve stratejileri hakkında bilgi toplayabilme
+- position: 5
+  code: tt_tt_8_2_2
+  official_code: TT.8.2.2
+  description: Kurumlar veya şirketlere ait kurumsal kimlik çalışmalarını ve pazarlama tekniklerini genelleyebilme
+- position: 6
+  code: tt_tt_8_2_3
+  official_code: TT.8.2.3
+  description: Inovatif ürünün tanıtım ve pazarlaması için çoklu ortam sunumu yapabilme
+- position: 7
+  code: tt_tt_8_3_1
+  official_code: TT.8.3.1
+  description: Görsel iletişim tasarımı kavramı, içeriği, türleri ve önemini sorgulayabilme
+- position: 8
+  code: tt_tt_8_3_2
+  official_code: TT.8.3.2
+  description: Yayın grafiği tasarım ürünlerini çözümleyebilme
+- position: 9
+  code: tt_tt_8_3_3
+  official_code: TT.8.3.3
+  description: Yayın grafiği tasarım ürünü oluşturabilme
+- position: 10
+  code: tt_tt_8_4_1
+  official_code: TT.8.4.1
+  description: Ergonomi ve tasarım ilişkisini sorgulayabilme
+- position: 11
+  code: tt_tt_8_4_2
+  official_code: TT.8.4.2
+  description: Ürünleri ergonomik açıdan gözlemleyebilme
+- position: 12
+  code: tt_tt_8_4_3
+  official_code: TT.8.4.3
+  description: Ergonomik bir ürün oluşturabilme
+- position: 13
+  code: tt_tt_8_5_1
+  official_code: TT.8.5.1
+  description: Mühendislik ve tasarım arasındaki ilişkiyi sorgulayabilme
+- position: 14
+  code: tt_tt_8_5_2
+  official_code: TT.8.5.2
+  description: Çevresindeki ürünleri mühendislik açısından inceleyerek tasarım süreçlerini gözlemleyebilme
+- position: 15
+  code: tt_tt_8_5_3
+  official_code: TT.8.5.3
+  description: Mühendislik tasarım sürecindeki sınırlılıkları değerlendirebilme
+- position: 16
+  code: tt_tt_8_5_4
+  official_code: TT.8.5.4
+  description: Tasarım ürünü oluşturabilme
+- position: 17
+  code: tt_tt_8_6_1
+  official_code: TT.8.6.1
+  description: Ulaşım araçlarının tasarımında dikkate alınan temel prensipleri genelleyebilme
+- position: 18
+  code: tt_tt_8_6_2
+  official_code: TT.8.6.2
+  description: Farklı ortamlarda kullanılan ulaşım araçlarını temel prensiplerine göre kendi içinde sınıflandırabilme
+- position: 19
+  code: tt_tt_8_6_3
+  official_code: TT.8.6.3
+  description: Farklı ortamlarda çalışabilecek bir ulaşım aracı tasarımını ürüne dönüştürebilme
+- position: 20
+  code: tt_tt_8_7_1
+  official_code: TT.8.7.1
+  description: Günlük hayatta karşılaştığı tasarım problemlerini çözebilme
+- position: 21
+  code: tt_tt_8_7_2
+  official_code: TT.8.7.2
+  description: Tasarımı ürüne dönüştürebilme
+- position: 22
+  code: tt_tt_8_8_1
+  official_code: TT.8.8.1
+  description: Ürünlerine yönelik çoklu ortam sunumu yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: İnovatif Düşüncenin Geliştirilmesi, Fikirlerin Korunması Ve Etik
+  hours: 8
+  tymm_unit_id: 1446
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1446
+  summary: null
+  content_framework:
+  - İnovasyon ve AR-GE Hakkında Araştırma Yapılarak İnovatif Bir Ürün Oluşturulabilmesi
+  - Fikrî ve Sınai Mülkiyet Haklarıyla İlgili Araştırma Yapılabilmesi
+  outcomes:
+  - official_code: TT.8.1.1
+    components:
+    - a) İnovasyon ve AR-GE
+    - b) kavramlarını tanımlar.
+    - c) İnovasyon ve AR-GE kavramları ile ilgili sorular sorar.
+    - d) İnovasyon ve AR-GE kavramları hakkında bilgi toplar.
+    - ç) İnovasyon ve AR-GE kavramları hakkındaki bilgilerin doğruluğunu değerlendirir.
+    - e) İnovasyon ve AR-GE kavramları hakkında çıkarım yapar.
+  - official_code: TT.8.1.2
+    components:
+    - a) İnovatif bir ürün tasarımı oluşturmak üzere problem ve konu belirler.
+    - b) İnovatif tasarım problemi ile ilgili konu, tema, kavrama yönelik inceleme yapar.
+    - c) İnovatif tasarım probleminin çözümüne yönelik fikir geliştirir.
+    - ç) İnovasyon tasarımı ile ilgili konu, tema, kavrama yönelik eskiz yapar.
+  - official_code: TT.8.1.3
+    components:
+    - a) Fikrî ve Sınai Mülkiyet Haklarının Korunması hakkındaki bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Fikrî ve Sınai Mülkiyet Haklarının Korunması hakkındaki bilgileri bulur.
+    - c) Fikrî ve Sınai Mülkiyet Haklarının Korunması hakkındaki bilgileri doğrular.
+    - ç) Fikrî ve Sınai Mülkiyet Haklarının Korunması hakkındaki bilgileri kaydeder.
+- position: 2
+  theme_number: 2
+  title: Tanıtım Ve Pazarlama
+  hours: 10
+  tymm_unit_id: 1447
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1447
+  summary: null
+  content_framework:
+  - Rekabet Ortamında Tanıtım ve Pazarlama Stratejilerinin Araştırılması
+  - Pazarlama Stratejisi Türlerinin İncelenmesi
+  - Markalaşmanın Pazarlamadaki Öneminin Araştırılması
+  - Çoklu Ortam Sunumunun Hazırlanması
+  outcomes:
+  - official_code: TT.8.2.1
+    components:
+    - a) Tanıtım ve pazarlama teknik ve stratejiler hakkındaki bilgileri toplayacağı araçları belirler.
+    - b) Tanıtım ve pazarlama teknik ve stratejileri hakkındaki bilgileri bulur.
+    - c) Tanıtım ve pazarlama teknik ve stratejileri hakkındaki bilgileri doğrular.
+    - ç) Tanıtım ve pazarlama teknik ve stratejileri hakkındaki bilgileri kaydeder.
+  - official_code: TT.8.2.2
+    components:
+    - a) Kurumlar veya şirketlerin kurumsal kimlik çalışmaları ve pazarlama teknikleri hakkında bilgi toplar.
+    - b) Kurumlar veya şirketlerin kurumsal kimlik çalışmaları ve pazarlama teknikleri hakkında ortak özellikleri belirler.
+    - c) Kurumlar veya şirketlerin kurumsal kimlik çalışmaları ve pazarlama teknikleri hakkında ortak olmayan özellikleri belirler.
+    - ç) Kurumlar veya şirketlerin kurumsal kimlik çalışmaları ve pazarlama teknikleri hakkında örüntüler üzerinden önermelerde bulunur.
+  - official_code: TT.8.2.3
+    components:
+    - a) İnovatif ürünün tanıtım ve pazarlamasını yapabilmek için çoklu ortam sunumunu planlar.
+    - b) İnovatif ürünün tanıtım ve pazarlamasını yapabilmek için çoklu ortam sunumunu tasarlar.
+    - c) İnovatif ürünün tanıtım ve pazarlamasını yapabilmek için çoklu ortam sunumunu uygular.
+    - ç) İnovatif ürünün tanıtım ve pazarlamasını yapabilmek için çoklu ortam sunumunu değerlendirir.
+- position: 3
+  theme_number: 3
+  title: Görsel İletişim Tasarımı
+  hours: 8
+  tymm_unit_id: 1448
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1448
+  summary: null
+  content_framework:
+  - Görsel İletişim Tasarımı Kavramı ve Özelliklerinin Araştırılması
+  - Yayın Grafiği Tasarımının İncelenmesi
+  - Sayfa Tasarımı (Mizanpaj) Örnekleri Üzerinde Durulması
+  outcomes:
+  - official_code: TT.8.3.1
+    components:
+    - a) Görsel iletişim tasarımı kavramı, içeriği ve türlerini tanımlar.
+    - b) Görsel iletişim tasarımı kavramı, içeriği, türleri ve önemi hakkında sorular sorar.
+    - c) Görsel iletişim tasarımı kavramı, içeriği, türleri ve önemi hakkında bilgi toplar.
+    - ç) Görsel iletişim tasarımı kavramı, içeriği, türleri ve önemi hakkında bilgilerin doğruluğunu değerlendirir.
+    - d) Görsel iletişim tasarımı kavramı, içeriği, türleri ve önemi hakkında çıkarım yapar.
+  - official_code: TT.8.3.2
+    components:
+    - a) Yayın grafiği tasarım ürünlerine ilişkin parçaları belirler.
+    - b) Yayın grafiği tasarım ürünlerinin parçaları arasındaki ilişkiyi belirler.
+  - official_code: TT.8.3.3
+    components:
+    - a) Yayın grafiği tasarım ürünü için taslak oluşturur.
+    - b) Yayın grafiği tasarımını ürüne dönüştürür.
+- position: 4
+  theme_number: 4
+  title: Ürün Geliştirme
+  hours: 10
+  tymm_unit_id: 1449
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1449
+  summary: null
+  content_framework:
+  - Ergonominin Önemi Hakkında Araştırma Yapılması
+  - Ürün Geliştirme Sürecinin İncelenmesi
+  - Ürünlerin Ergonomik Açıdan Gözlemlenebilmesi
+  - Bir Ürün Oluşturulurken Ergonominin Dikkate Alınması
+  outcomes:
+  - official_code: TT.8.4.1
+    components:
+    - a) Ergonomi ve tasarım ilişkisini tanımlar.
+    - b) Ergonomi ve tasarım ilişkisi hakkında sorular sorar.
+    - c) Ergonomi ve tasarım ilişkisi hakkında bilgi toplar.
+    - ç) Ergonomi ve tasarım hakkında toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Toplanan bilgiler üzerinden ergonomi ve tasarım ilişkisi hakkında çıkarım yapar.
+  - official_code: TT.8.4.2
+    components:
+    - a) Ürünlerin ergonomik özelliklerini değerlendirmek için amaç ve ölçütler belirler.
+    - b) Ürünlerin ergonomik özelliklerini gözlemler ve veri toplar.
+    - c) Ürünlerin ergonomik özelliklerini gözlemleyerek elde ettikleri verileri sınıflandırır ve kaydeder.
+  - official_code: TT.8.4.3
+    components:
+    - a) Ergonomik bir ürüne yönelik taslak oluşturur.
+    - b) Taslağı bir ürüne dönüştürür.
+- position: 5
+  theme_number: 5
+  title: Mühendislik Ve Tasarım
+  hours: 10
+  tymm_unit_id: 1450
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1450
+  summary: null
+  content_framework:
+  - Mühendislik ve Tasarım İlişkisinin Sorgulanması
+  - Mühendislikte Kullanılan Tasarım Sürecinin Analiz Edilmesi
+  - Günlük Yaşamda Kullanılan Mühendislik Ürünlerini Tasarımın Sağladığı Avantajlar Açısından Değerlendirilmesi
+  outcomes:
+  - official_code: TT.8.5.1
+    components:
+    - a) Mühendislik ve tasarım arasındaki ilişkiyi tanımlar ve tanır.
+    - b) Mühendislik ile tasarım arasındaki ilişki hakkında sorular sorar.
+    - c) Mühendislik ile tasarım arasındaki ilişki hakkında bilgi toplar.
+    - ç) Mühendislik ile tasarım arasındaki ilişki hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Mühendislik ile tasarım arasındaki ilişki hakkında topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: TT.8.5.2
+    components:
+    - a) Çevresindeki ürünleri mühendislik alanlarında kullanılan fizik kanunları açısından gözlemleyerek ölçütler belirler.
+    - b) Çevresindeki ürünleri mühendislik açısından gözlemlemek amacıyla uygun veri toplama araçlarını kullanarak veri toplar.
+    - c) Çevresindeki ürünleri mühendislik açısından inceleyerek toplanan verileri sınıflandırır ve kaydeder.
+  - official_code: TT.8.5.3
+    components:
+    - a) Mühendislik tasarım sürecinde dikkate alınması gereken zaman, kültür, mekân, bütçe, ekoloji gibi sınırlılıklara ölçütler belirler.
+    - b) Mühendislik tasarım sürecinde mevcut olaylara ilişkin ölçmeler yapar.
+    - c) Mühendislik tasarım sürecinde ölçme sonuçlarını belirlediği ölçütlerle karşılaştırır.
+    - ç) Mühendislik tasarım sürecinde yaptığı karşılaştırmalara ilişkin yargıda bulunur.
+  - official_code: TT.8.5.4
+    components:
+    - a) Tasarıma yönelik taslak oluşturur.
+    - b) Tasarımı ürüne dönüştürür.
+- position: 6
+  theme_number: 6
+  title: Ulaşım Teknolojileri
+  hours: 8
+  tymm_unit_id: 1451
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1451
+  summary: null
+  content_framework:
+  - Kara, Su, Hava ve Uzay Ulaşım Teknolojilerinin Benzerlik ve Farklılıklarının Ayırt Edilmesi
+  - Ulaşım Araçlarının Tasarımında Dikkate Alınan Temel Prensiplerinin Araştırılması
+  - Bir Araç Tasarımı Yapılabilmesi
+  outcomes:
+  - official_code: TT.8.6.1
+    components:
+    - a) Ulaşım araçlarının tasarımında dikkate alınan kavramları araştırarak bilgi toplar.
+    - b) Ulaşım araçlarının tasarımında dikkate alınan kavramları araştırarak ortak özelliklerini belirler.
+    - c) Ulaşım araçlarının tasarımında dikkate alınan kavramları araştırarak ortak olmayan özelliklerini belirler.
+    - ç) Ulaşım araçlarının tasarımında dikkate alınan temel prensiplere göre önermelerde bulunur.
+  - official_code: TT.8.6.2
+    components:
+    - a) Farklı ortamlarda kullanılan ulaşım araçlarına ilişkin değişkenleri belirler.
+    - b) Farklı ortamlarda kullanılan ulaşım araçlarını birbirinden ayrıştırır.
+    - c) Farklı ortamlarda kullanılan ulaşım araçlarını alt türlerine göre tasnif eder.
+    - ç) Farklı ortamlarda kullanılan ulaşım araçlarını tanımlar ve etiketler.
+  - official_code: TT.8.6.3
+    components:
+    - a) Farklı ortamların en az iki tanesinde çalışabilecek bir araç tasarımına uygun araç gereci belirler.
+    - b) Farklı ortamların en az iki tanesinde çalışabilecek bir araç tasarımı için uygulama yöntemlerini ve tekniklerini belirler.
+    - c) Farklı ortamların en az iki tanesinde çalışabilecek bir araç tasarımı için üretim aşamalarını konuya ve işleve göre sıralar.
+    - ç) Farklı ortamların en az iki tanesinde çalışabilecek bir araç tasarımı için üretim aşamalarını tasarım oluşturma kriterlerine göre uygular.
+    - d) Farklı ortamların en az iki tanesinde çalışabilecek bir araç tasarımı için ürünle ilgili maket-model-prototip (ilk örnek) oluşturur.
+    - e) Farklı ortamlar için oluşturulan ürün örneğinin tasarım oluşturma kriterlerine göre yeterliliğini değerlendirir.
+- position: 7
+  theme_number: 7
+  title: Özgün Ürünümü Tasarlıyorum
+  hours: 10
+  tymm_unit_id: 1452
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1452
+  summary: null
+  content_framework:
+  - Sanat, Tasarım ve Problem Odaklı Düşünme Yaklaşımının Araştırılması
+  - Günlük Yaşamda Karşılaşılan Tasarım Problemlerinin Belirlenebilmesi
+  - Bir Tasarım Problemini Çözebilmek İçin Fikir Geliştirme Aşamasından Ürün Oluşturmaya Kadar Geçen Sürecin Gerçekleştirilebilmesi
+  outcomes:
+  - official_code: TT.8.7.1
+    components:
+    - a) Günlük hayatta karşılaşılan tasarım problemini yapılandırır.
+    - b) Günlük hayatta karşılaşılan tasarım problemini özetler.
+    - c) Problemin çözümüne yönelik gözleme dayalı veya mevcut bilgi ve veriye dayalı tahminlerde bulunur.
+    - ç) Problemin çözümüne yönelik önermeler üzerinden akıl yürütür.
+    - d) Problemin çözümüne ilişkin değerlendirmede bulunur.
+  - official_code: TT.8.7.2
+    components:
+    - a) Tasarım planlaması sırasında tasarıma uygun araç gereci belirler.
+    - b) Tasarım sürecinde kullanılacak uygulama yöntemlerini ve tekniklerini belirler.
+    - c) Üretim aşamalarını konuya ve işleve göre sıralar.
+    - ç) Üretim aşamalarını tasarım oluşturma kriterlerine göre uygular.
+    - d) Ürünle ilgili maket, model veya prototip (ilk örnek) oluşturur.
+- position: 8
+  theme_number: 8
+  title: Bunu Ben Yaptım
+  hours: 6
+  tymm_unit_id: 1453
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1453
+  summary: null
+  content_framework:
+  - Sergileme Yöntemleri ile Çoklu Ortam Sunum Özelliklerinin Araştırılması ve İncelenmesi
+  - Sergilemede Mekân ve Kültürel Unsurların Yansımalarının Araştırılması
+  - Sergilemede Süre, Ekonomik Boyut, Çevreye Duyarlılık, Sürdürülebilirlik Unsurlarının Öneminin Sorgulanması
+  - Sergileme Tasarımı Hazırlanması
+  outcomes:
+  - official_code: TT.8.8.1
+    components:
+    - a) Bir ürünü sunabilmek için çoklu ortam sunum özelliklerine göre planlar.
+    - b) Bir ürünü sunabilmek için çoklu ortam sunum özelliklerine göre tasarlar.
+    - c) Çoklu ortam sunum özelliklerine göre hazırlanan sunumu uygular.
+    - ç) Çoklu ortam sunum özelliklerine göre hazırlanarak uygulanmış sunumu değerlendirir.

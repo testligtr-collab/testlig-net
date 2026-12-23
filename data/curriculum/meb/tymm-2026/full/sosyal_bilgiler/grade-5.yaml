@@ -1,0 +1,269 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: sosyal_bilgiler
+subject_name: Sosyal Bilgiler
+program:
+  code: sb_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 19
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: sb_sb_5_1_1
+  official_code: SB.5.1.1
+  description: Dâhil olduğu gruplar ve bu gruplardaki rolleri arasındaki ilişkileri çözümleyebilme
+- position: 2
+  code: sb_sb_5_1_2
+  official_code: SB.5.1.2
+  description: Kültürel özelliklere saygı duymanın birlikte yaşamaya etkisini yorumlayabilme
+- position: 3
+  code: sb_sb_5_1_3
+  official_code: SB.5.1.3
+  description: Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine katkı sağlayabilme
+- position: 4
+  code: sb_sb_5_2_1
+  official_code: SB.5.2.1
+  description: Yaşadığı ilin göreceli konum özelliklerini algılayabilme
+- position: 5
+  code: sb_sb_5_2_2
+  official_code: SB.5.2.2
+  description: Yaşadığı ilde doğal ve beşerî çevredeki değişimi neden ve sonuçlarıyla yorumlayabilme
+- position: 6
+  code: sb_sb_5_2_3
+  official_code: SB.5.2.3
+  description: Yaşadığı ilde meydana gelebilecek afetlerin etkilerini azaltmaya yönelik farkındalık etkinliği fikrini eyleme dönüştürebilme
+- position: 7
+  code: sb_sb_5_2_4
+  official_code: SB.5.2.4
+  description: Ülkemize kara sınırı olan komşu devletler hakkında bilgi toplayabilme
+- position: 8
+  code: sb_sb_5_3_1
+  official_code: SB.5.3.1
+  description: Yaşadığı ildeki ortak miras ögelerine ilişkin oluşturduğu ürünü paylaşabilme
+- position: 9
+  code: sb_sb_5_3_2
+  official_code: SB.5.3.2
+  description: Anadolu’da ilk yerleşimleri kuran toplumların sosyal hayatlarına yönelik bakış açısı geliştirebilme
+- position: 10
+  code: sb_sb_5_3_3
+  official_code: SB.5.3.3
+  description: Mezopotamya ve Anadolu medeniyetlerinin ortak mirasa katkılarını karşılaştırabilme
+- position: 11
+  code: sb_sb_5_4_1
+  official_code: SB.5.4.1
+  description: Demokrasi ve cumhuriyet kavramları arasındaki ilişkiyi çözümleyebilme
+- position: 12
+  code: sb_sb_5_4_2
+  official_code: SB.5.4.2
+  description: Toplum düzenine etkisi bakımından etkin vatandaş olmanın önemine yönelik çıkarımda bulunabilme
+- position: 13
+  code: sb_sb_5_4_3
+  official_code: SB.5.4.3
+  description: Temel insan hak ve sorumluluklarının önemini sorgulayabilme
+- position: 14
+  code: sb_sb_5_4_4
+  official_code: SB.5.4.4
+  description: Bir ihtiyaç hâlinde veya sorun karşısında başvuru yapılabilecek kurumlar hakkında bilgi toplayabilme
+- position: 15
+  code: sb_sb_5_5_1
+  official_code: SB.5.5.1
+  description: Kaynakları verimli kullanmanın doğa ve insanlar üzerindeki etkisini yorumlayabilme
+- position: 16
+  code: sb_sb_5_5_2
+  official_code: SB.5.5.2
+  description: İhtiyaç ve isteklerini karşılamak için gerekli bütçe kaynaklarını yönetebilme
+- position: 17
+  code: sb_sb_5_5_3
+  official_code: SB.5.5.3
+  description: Yaşadığı ildeki ekonomik faaliyetleri özetleyebilme
+- position: 18
+  code: sb_sb_5_6_1
+  official_code: SB.5.6.1
+  description: Teknolojik gelişmelerin toplum hayatına etkilerini tartışabilme
+- position: 19
+  code: sb_sb_5_6_2
+  official_code: SB.5.6.2
+  description: Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturduğu ürünü paylaşabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: '1. Öğrenme Alanı: Birlikte Yaşamak'
+  hours: 16
+  tymm_unit_id: 379
+  tymm_url: https://tymm.meb.gov.tr/x/unite/379
+  summary: null
+  content_framework:
+  - Gruplar ve Roller
+  - Kültürel Özelliklere Saygı ve Birlikte Yaşama Kültürü
+  - Yardımlaşma ve Dayanışma Faaliyetlerinin Toplumsal Birliğe Etkisi
+  outcomes:
+  - official_code: SB.5.1.1
+    components:
+    - a) Dâhil olduğu grupları ve bu gruplardaki rollerini belirler.
+    - b) Dâhil olduğu gruplar ile bu gruplardaki rolleri arasındaki ilişkileri belirler.
+  - official_code: SB.5.1.2
+    components:
+    - a) Kültürel özelliklere saygı duymanın birlikte yaşamaya etkisini örnekler üzerinden inceler.
+    - b) Kültürel özelliklere saygı duymanın birlikte yaşamaya etkisini yazılı, görsel veya dijital ürünlere dönüştürür.
+    - c) Kültürel özelliklere saygı duymanın birlikte yaşamaya etkisini ifade eder.
+  - official_code: SB.5.1.3
+    components:
+    - a) Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerini sorgular.
+    - b) Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetleri için sosyal temas oluşturur.
+    - c) Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetleri için grup dinamiğini sağlar.
+    - ç) Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetleri için fikir üretir.
+    - d) Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine ilişkin üretilen fikirleri müzakere eder.
+    - e) Toplumsal birliği sürdürmeye yönelik yardımlaşma ve dayanışma faaliyetlerine ilişkin üretilen fikri eyleme dönüştürür.
+- position: 2
+  theme_number: 2
+  title: '2. Öğrenme Alanı: Evimiz Dünya'
+  hours: 22
+  tymm_unit_id: 383
+  tymm_url: https://tymm.meb.gov.tr/x/unite/383
+  summary: null
+  content_framework:
+  - Yaşadığı İlin Göreceli Konumu
+  - Yaşadığı İlde Doğal ve Beşerî Çevredeki Değişim
+  - Yaşadığı İlde Meydana Gelebilecek Afetlerin Etkileri
+  - Ülkemize Komşu Devletler
+  outcomes:
+  - official_code: SB.5.2.1
+    components:
+    - a) Yaşadığı ilin göreceli konum özelliklerini belirler.
+    - b) Yaşadığı ilin göreceli konum özelliklerini görselleştirir.
+    - c) Yaşadığı ilin göreceli konum özelliklerini özetler.
+  - official_code: SB.5.2.2
+    components:
+    - a) Yaşadığı ilde doğal ve beşerî çevrenin değişimine neden olan unsurları inceler.
+    - b) Yaşadığı ilde doğal ve beşerî çevrenin değişiminden etkilenen unsurları inceler.
+    - c) Yaşadığı ilde doğal ve beşerî çevrede meydana gelen değişimin etkilerini sorgular.
+    - ç) Yaşadığı ilde doğal ve beşerî çevrede meydana gelen değişimin neden ve sonuçlarını elde ettiği bilgilere dayanarak ifade eder.
+  - official_code: SB.5.2.3
+    components:
+    - a) Yaşadığı ilde meydana gelebilecek afetlerin etkilerini azaltmaya yönelik farkındalık etkinliği planı yapar.
+    - b) Yaşadığı ilde meydana gelebilecek afetlerin etkilerini azaltmaya yönelik hazırladığı farkındalık etkinliği planını uygular.
+    - c)Yaşadığı ilde meydana gelebilecek afetlerin etkilerini azaltmaya yönelik hazırladığı farkındalık etkinliği planını değerlendirir.
+  - official_code: SB.5.2.4
+    components:
+    - a) Ülkemize kara sınırı olan komşu devletlerle ilgili bilgilere ulaşmak amacıyla kullanacağı kaynakları belirler.
+    - b) Ülkemize kara sınırı olan komşu devletlerle ilgili bilgileri belirlediği kaynaklardan bulur.
+    - c) Ülkemize kara sınırı olan komşu devletlerle ilgili belirlediği kaynaklardan edindiği bilgileri doğrular.
+    - ç) Ülkemize kara sınırı olan komşu devletlerle ilgili belirlediği kaynaklardan edindiği bilgileri kaydeder.
+- position: 3
+  theme_number: 3
+  title: '3. Öğrenme Alanı: Ortak Mirasımız'
+  hours: 18
+  tymm_unit_id: 389
+  tymm_url: https://tymm.meb.gov.tr/x/unite/389
+  summary: null
+  content_framework:
+  - Ortak Miras Ögeleri
+  - Somut ve Somut Olmayan Kültürel Miras Ögeleri
+  - Anadolu’nun İlk Yerleşim Yerlerinde Sosyal Hayat
+  - Mezopotamya ve Anadolu Medeniyetlerinin Ortak Mirasa Katkıları
+  outcomes:
+  - official_code: SB.5.3.1
+    components:
+    - a) Yaşadığı ildeki somut ve somut olmayan kültürel miras ögelerinden hareketle ortak mirasın önemi hakkında çıkarım yapar.
+    - b) Yapılan çıkarımlardan hareketle ortak mirasın önemini açıklayan bir ürün oluşturur.
+    - c) Ortak mirasın önemi hakkında çıkarımlarına dayalı olarak oluşturduğu ürünü paylaşır.
+  - official_code: SB.5.3.2
+    components:
+    - a) Anadolu’da ilk yerleşimleri kuran toplumların sosyal hayatlarını kaynaklardan edindiği bilgiler doğrultusunda yorumlar.
+    - b) Anadolu’da ilk yerleşimleri kuran toplumların sosyal hayatlarına ilişkin tarihsel bağlam oluşturur.
+    - c) Anadolu’da ilk yerleşimleri kuran toplumların sosyal hayatlarına ilişkin bakış açısını kaynaklar doğrultusunda yapılandırır.
+  - official_code: SB.5.3.3
+    components:
+    - a) Mezopotamya ve Anadolu medeniyetlerinin ortak mirasa katkılarını belirler.
+    - b) Mezopotamya ve Anadolu medeniyetlerinin ortak mirasa katkılarının benzerliklerini listeler.
+    - c) Mezopotamya ve Anadolu medeniyetlerinin ortak mirasa katkılarının farklılıklarını listeler.
+- position: 4
+  theme_number: 4
+  title: '4. Öğrenme Alanı: Yaşayan Demokrasimiz'
+  hours: 23
+  tymm_unit_id: 394
+  tymm_url: https://tymm.meb.gov.tr/x/unite/394
+  summary: null
+  content_framework:
+  - Demokrasi ve Cumhuriyet Kavramının Temel Nitelikleri
+  - Etkin Vatandaşın Özellikleri ve Önemi
+  - Temel Haklar, Sorumluluklar ve Önemi
+  - İhtiyaç Durumunda veya Sorunların Çözümünde Başvurulabilecek Kurumlar
+  outcomes:
+  - official_code: SB.5.4.1
+    components:
+    - a) Demokrasi ve cumhuriyet kavramlarının niteliklerini belirler.
+    - b) Demokrasi ve cumhuriyet kavramları arasındaki ilişkiyi belirler.
+  - official_code: SB.5.4.2
+    components:
+    - a) Etkin vatandaş olmanın önemine ilişkin varsayımda bulunur.
+    - b) Etkin vatandaşın sahip olması gereken özellikleri listeler.
+    - c) Etkin olan ve olmayan vatandaş özelliklerini karşılaştırır.
+    - ç) Etkin vatandaş davranışlarının toplum düzenine etkisine yönelik önermelerde bulunur.
+    - d) Etkin vatandaş olmanın önemini toplum düzeni açısından değerlendirir.
+  - official_code: SB.5.4.3
+    components:
+    - a) Temel insan hak ve sorumluluklarının önemine yönelik merak ettiği konuları tanımlar.
+    - b) Toplumsal hayatta insan hak ve sorumluluklarının önemine yönelik sorular sorar.
+    - c) Temel insan hak ve sorumluluklarının önemine ilişkin bilgi toplar.
+    - ç) Temel insan hak ve sorumluluklarının önemine ilişkin topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Temel insan hak ve sorumluluklarının önemine ilişkin topladığı bilgiler doğrultusunda çıkarımlar yapar.
+  - official_code: SB.5.4.4
+    components:
+    - a) Bir ihtiyaç hâlinde veya sorun karşısında başvuru yapılabilecek kurumlar hakkında bilgi toplayabileceği kaynakları belirler.
+    - b) Belirlediği kaynaklardan ihtiyaç hâlinde veya sorun karşısında başvuru yapılabilecek kurumlar hakkındaki bilgileri bulur.
+    - c) Belirlediği kaynaklardan ihtiyaç hâlinde veya sorun karşısında başvuru yapılabilecek kurumlar hakkında ulaştığı bilgileri doğrular.
+    - ç) Belirlediği kaynaklardan ihtiyaç hâlinde veya sorun karşısında başvuru yapılabilecek kurumlar hakkında ulaştığı bilgileri kaydeder.
+- position: 5
+  theme_number: 5
+  title: '5. Öğrenme Alanı: Hayatımızdaki Ekonomi'
+  hours: 18
+  tymm_unit_id: 402
+  tymm_url: https://tymm.meb.gov.tr/x/unite/402
+  summary: null
+  content_framework:
+  - Kaynakların Verimli Kullanımı
+  - Bütçe Oluşturma
+  - Yaşadığım İldeki Ekonomik Faaliyetler
+  outcomes:
+  - official_code: SB.5.5.1
+    components:
+    - a) Kaynakları verimli kullanmanın doğa ve insanlar üzerindeki etkisini farklı kaynaklar üzerinden inceler.
+    - b) Kaynakları verimli kullanmanın doğa ve insanlar üzerindeki etkilerine ilişkin bilgileri bağlamdan kopmadan dönüştürür.
+    - c) Kaynakları verimli kullanmanın doğa ve insanlar üzerindeki etkisini nesnel, doğru ve anlamı değiştirmeyecek şekilde yeniden ifade eder.
+  - official_code: SB.5.5.2
+    components:
+    - a) İhtiyaç ve isteklerini karşılamaya yönelik bütçe için gerekli olan kaynakları belirler.
+    - b) İhtiyaç ve isteklerini karşılamaya yönelik bütçe için gerekli olan kaynakları temin etme ve etkin kullanmaya ilişkin bir taslak oluşturur.
+  - official_code: SB.5.5.3
+    components:
+    - a) Yaşadığı ildeki ekonomik faaliyetleri çözümler.
+    - b) Yaşadığı ildeki ekonomik faaliyetleri alanlarına göre sınıflandırır.
+    - c) Yaşadığı ildeki ekonomik faaliyetleri yorumlar.
+- position: 6
+  theme_number: 6
+  title: '6. Öğrenme Alanı: Teknoloji Ve Sosyal Bilimler'
+  hours: 6
+  tymm_unit_id: 405
+  tymm_url: https://tymm.meb.gov.tr/x/unite/405
+  summary: null
+  content_framework:
+  - Teknolojik Gelişmelerin Toplum Hayatına Etkileri
+  - Teknolojik Ürünlerin Bilinçli Kullanımı
+  outcomes:
+  - official_code: SB.5.6.1
+    components:
+    - a) Teknolojik gelişmelerin toplum hayatına etkileri hakkında mantıksal temellendirmeler yapar.
+    - b) Teknolojik gelişmelerin toplum hayatına etkileri üzerindeki tartışmalarda tutarsızlıkları tespit eder.
+    - c) Teknolojik gelişmelerin toplum hayatına etkilerine yönelik görüşleri çürütür veya kabul eder.
+  - official_code: SB.5.6.2
+    components:
+    - a) Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin kanıtlara dayalı çıkarımda bulunur.
+    - b) Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin kendi çıkarımlarına dayalı ürün oluşturur.
+    - c) Teknolojik ürünlerin bilinçli kullanımının önemine ilişkin oluşturulan ürünleri paylaşır.

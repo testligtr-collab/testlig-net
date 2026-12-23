@@ -1,0 +1,422 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: fen_bilimleri
+subject_name: Fen Bilimleri
+program:
+  code: fen_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 36
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: fen_fb_6_1_1
+  official_code: FB.6.1.1
+  description: Güneş sistemindeki gezegenleri niteliklerine göre sınıflandırabilme
+- position: 2
+  code: fen_fb_6_1_2
+  official_code: FB.6.1.2
+  description: Güneş sistemi ile ilgili bilimsel model oluşturabilme
+- position: 3
+  code: fen_fb_6_1_3
+  official_code: FB.6.1.3
+  description: Güneş ve Ay tutulması ile ilgili bilimsel çıkarım yapabilme
+- position: 4
+  code: fen_fb_6_1_4
+  official_code: FB.6.1.4
+  description: Güneş ve Ay tutulması ile ilgili bilimsel model oluşturabilme
+- position: 5
+  code: fen_fb_6_2_1
+  official_code: FB.6.2.1
+  description: Bir cisme etki eden aynı doğrultudaki kuvvetler arasındaki ilişkileri açıklayarak bileşke kuvveti yapılandırabilme
+- position: 6
+  code: fen_fb_6_2_2
+  official_code: FB.6.2.2
+  description: Dengelenmiş ve dengelenmemiş kuvvetlerin etkisi altındaki bir cismin hareketine yönelik deney yapabilme
+- position: 7
+  code: fen_fb_6_2_3
+  official_code: FB.6.2.3
+  description: Sürat ve hız kavramlarını karşılaştırabilme
+- position: 8
+  code: fen_fb_6_3_1
+  official_code: FB.6.3.1
+  description: Eşeyli ve eşeysiz üremeyi karşılaştırabilme
+- position: 9
+  code: fen_fb_6_3_2
+  official_code: FB.6.3.2
+  description: Bitkilerde üreme, büyüme ve gelişme hakkında bilimsel çıkarım yapabilme
+- position: 10
+  code: fen_fb_6_3_3
+  official_code: FB.6.3.3
+  description: Tohumun çimlenmesine etki eden faktörlere ilişkin hipotez oluşturabilme
+- position: 11
+  code: fen_fb_6_3_4
+  official_code: FB.6.3.4
+  description: Hayvanlarda üreme, büyüme ve gelişme hakkında bilimsel çıkarım yapabilme
+- position: 12
+  code: fen_fb_6_3_5
+  official_code: FB.6.3.5
+  description: İnsanda üremeyi sağlayan yapı ve organlar arasındaki ilişkileri çözümleyebilme
+- position: 13
+  code: fen_fb_6_3_6
+  official_code: FB.6.3.6
+  description: Sinir sisteminin görevlerini model üzerinde bilimsel olarak gözlemleyebilme
+- position: 14
+  code: fen_fb_6_3_7
+  official_code: FB.6.3.7
+  description: İç salgı bezlerinin vücut için önemini yapılandırabilme
+- position: 15
+  code: fen_fb_6_3_8
+  official_code: FB.6.3.8
+  description: Çocukluktan ergenliğe geçişte oluşan bedensel ve ruhsal değişimleri genelleyebilme
+- position: 16
+  code: fen_fb_6_3_9
+  official_code: FB.6.3.9
+  description: Denetleyici ve düzenleyici sistemlerin sağlığı için yapılması gerekenlerle ilgili bilgi toplayabilme
+- position: 17
+  code: fen_fb_6_4_1
+  official_code: FB.6.4.1
+  description: Işığın farklı yüzeylerdeki yansıma olaylarına ilişkin bilimsel çıkarım yapabilme
+- position: 18
+  code: fen_fb_6_4_2
+  official_code: FB.6.4.2
+  description: Işığın yansımasında gelen ışın, yansıyan ışın ve yüzeyin normali arasındaki ilişki ile ilgili kanıt kullanabilme
+- position: 19
+  code: fen_fb_6_4_3
+  official_code: FB.6.4.3
+  description: Günlük hayattaki ayna çeşitlerine ilişkin bilimsel çıkarım yapabilme
+- position: 20
+  code: fen_fb_6_4_4
+  official_code: FB.6.4.4
+  description: Işığın madde ile etkileşimi sonucunda soğurulabileceğini bilimsel olarak gözlemleyebilme
+- position: 21
+  code: fen_fb_6_4_5
+  official_code: FB.6.4.5
+  description: Beyaz ışığın tüm ışık renklerinin bileşiminden oluştuğuna ilişkin bilimsel çıkarım yapabilme
+- position: 22
+  code: fen_fb_6_4_6
+  official_code: FB.6.4.6
+  description: Cisimlerin siyah, beyaz ve renkli görünmesinin nedenini gözlem verileriyle açıklayabilme
+- position: 23
+  code: fen_fb_6_4_7
+  official_code: FB.6.4.7
+  description: Güneş enerjisinin günlük hayat ve teknolojideki yenilikçi uygulamalarına ilişkin eleştirel düşünebilme
+- position: 24
+  code: fen_fb_6_5_1
+  official_code: FB.6.5.1
+  description: Isı etkisiyle maddelerin genleşip büzüleceğine yönelik bilimsel gözleme dayalı tahmin edebilme
+- position: 25
+  code: fen_fb_6_5_2
+  official_code: FB.6.5.2
+  description: Maddelerin erime, donma ve kaynama noktasını gösteren deney yapabilme
+- position: 26
+  code: fen_fb_6_5_3
+  official_code: FB.6.5.3
+  description: Yoğunluğa ilişkin hesaplamalar yaparak bilimsel veriye dayalı tahmin edebilme
+- position: 27
+  code: fen_fb_6_5_4
+  official_code: FB.6.5.4
+  description: Deneyler sonucunda çeşitli maddelerin yoğunluklarına ilişkin tümdengelimsel akıl yürütebilme
+- position: 28
+  code: fen_fb_6_5_5
+  official_code: FB.6.5.5
+  description: Suyun katı ve sıvı hâllerine ait yoğunlukları karşılaştırarak bu durumun canlılar için önemi hakkında bilimsel çıkarımlar yapabilme
+- position: 29
+  code: fen_fb_6_5_6
+  official_code: FB.6.5.6
+  description: Yoğunluk ile ilgili bilimsel model oluşturabilme
+- position: 30
+  code: fen_fb_6_6_1
+  official_code: FB.6.6.1
+  description: Maddelerin elektriği iletme durumlarını gösteren deney yapabilme
+- position: 31
+  code: fen_fb_6_6_2
+  official_code: FB.6.6.2
+  description: Elektrik devresindeki ampulün parlaklığının bağlı olduğu değişkenleri belirlemeye yönelik deney yapabilme
+- position: 32
+  code: fen_fb_6_6_3
+  official_code: FB.6.6.3
+  description: Ayarlanabilir direncin ampulün parlaklığına etkilerine yönelik bilimsel çıkarım yapabilme
+- position: 33
+  code: fen_fb_6_7_1
+  official_code: FB.6.7.1
+  description: Biyoçeşitliliğin doğal yaşam için önemini sorgulayabilme
+- position: 34
+  code: fen_fb_6_7_2
+  official_code: FB.6.7.2
+  description: Biyoçeşitliliği tehdit eden faktörleri araştırma verilerine dayalı tahmin edebilme
+- position: 35
+  code: fen_fb_6_7_3
+  official_code: FB.6.7.3
+  description: Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkilerini tartışabilme
+- position: 36
+  code: fen_fb_6_7_4
+  official_code: FB.6.7.4
+  description: Yakın çevresindeki veya ülkemizdeki bir çevre problemini çözebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Güneş Sistemi Ve Tutulmalar
+  hours: 12
+  tymm_unit_id: 409
+  tymm_url: https://tymm.meb.gov.tr/x/unite/409
+  summary: null
+  content_framework:
+  - Güneş Sistemi
+  - Güneş ve Ay Tutulmaları
+  outcomes:
+  - official_code: FB.6.1.1
+    components:
+    - a) Güneş sistemindeki gezegenlerin niteliklerini belirler.
+    - b) Güneş sistemindeki gezegenleri niteliklerine göre ayrıştırır.
+    - c) Güneş sistemindeki gezegenleri niteliklerine göre gruplandırır.
+    - ç) Güneş sistemindeki gezegenleri niteliklerine göre etiketler.
+  - official_code: FB.6.1.2
+    components:
+    - a) Güneş sistemi ile ilgili model önerir.
+    - b) Güneş sistemi ile ilgili hazırladığı modelini yeni kanıtlarla yeniler.
+  - official_code: FB.6.1.3
+    components:
+    - a) Güneş ve Ay tutulmasının niteliklerini tanımlar.
+    - b) Güneş ve Ay tutulması ile ilgili veri toplar ve kaydeder.
+    - c) Güneş ve Ay tutulmasını değerlendirir.
+  - official_code: FB.6.1.4
+    components:
+    - a) Güneş ve Ay tutulması ile ilgili model önerir.
+    - b) Güneş ve Ay tutulması ile ilgili modelini yeni kanıtlarla yeniler.
+- position: 2
+  theme_number: 2
+  title: Kuvvetin Etkisinde Hareket
+  hours: 14
+  tymm_unit_id: 410
+  tymm_url: https://tymm.meb.gov.tr/x/unite/410
+  summary: null
+  content_framework:
+  - Bileşke Kuvvet
+  - Sabit Süratli ve Sabit Hızlı Hareket
+  outcomes:
+  - official_code: FB.6.2.1
+    components:
+    - a) Bir cisme etki eden aynı doğrultudaki kuvvetleri inceleyerek aralarındaki mantıksal ilişkileri ortaya koyar.
+    - b) Bir cisme etki eden aynı doğrultudaki kuvvetler arasındaki ilişkileri yapılandırarak bileşke kuvveti açıklar.
+  - official_code: FB.6.2.2
+    components:
+    - a) Dengelenmiş ve dengelenmemiş kuvvetlerin bir cismin hareketine etkisini gösteren deney düzeneği tasarlar.
+    - b) Deney ile ilgili ölçme ve veri analizi yapar.
+  - official_code: FB.6.2.3
+    components:
+    - a) Sürat ve hız kavramlarına ilişkin özellikleri belirler.
+    - b) Sürat ve hız kavramlarına ilişkin benzerlikleri listeler.
+    - c) Sürat ve hız kavramlarına ilişkin farklılıkları listeler.
+- position: 3
+  theme_number: 3
+  title: Canlılarda Sistemler
+  hours: 22
+  tymm_unit_id: 411
+  tymm_url: https://tymm.meb.gov.tr/x/unite/411
+  summary: null
+  content_framework:
+  - Bitki ve Hayvanlarda Üreme, Büyüme ve Gelişme
+  - Denetleyici ve Düzenleyici Sistemler
+  outcomes:
+  - official_code: FB.6.3.1
+    components:
+    - a) Eşeyli ve eşeysiz üreme ile ilgili özellikleri belirler.
+    - b) Eşeyli ve eşeysiz üreme ile benzerlikleri listeler.
+    - c) Eşeyli ve eşeysiz üreme ile ilgili farklılıkları listeler.
+  - official_code: FB.6.3.2
+    components:
+    - a) Bitkilerde üreme, büyüme ve gelişmeye etki eden temel faktörlere ait nitelikleri tanımlar.
+    - b) Bitkilerde üreme, büyüme ve gelişmeye etki eden temel faktörlere ilişkin veri toplar ve kaydeder.
+    - c) Bitkilerde üreme, büyüme ve gelişmeye etki eden temel faktörlere ilişkin verileri yorumlar ve değerlendirir.
+  - official_code: FB.6.3.3
+    components:
+    - a) Tohumun çimlenmesine etki eden faktörleri tanımlar.
+    - b) Tohumun çimlenmesine etki eden faktörlerin neden sonuç ilişkilerini belirler.
+    - c) Tohumun çimlenmesine etki eden faktörlere ait değişkenleri belirler.
+    - ç) Tohumun çimlenmesine etki eden faktörlere ait belirlediği değişkenleri kontrol eder.
+    - d) Tohumun çimlenmesine etki eden faktörlere ait önerme sunar.
+  - official_code: FB.6.3.4
+    components:
+    - a) Hayvanlarda üreme, büyüme ve gelişmeye etki eden temel faktörlere ait nitelikleri tanımlar.
+    - b) Hayvanlarda üreme, büyüme ve gelişmeye etki eden temel faktörlere ilişkin veri toplar ve kaydeder.
+    - c) Hayvanlarda üreme, büyüme ve gelişmeye etki eden temel faktörlere ilişkin verileri yorumlar ve değerlendirir.
+  - official_code: FB.6.3.5
+    components:
+    - a) İnsanda üremeyi sağlayan yapı ve organları poster/şema üzerinde belirler.
+    - b) İnsanda üremeyi sağlayan yapı ve organlar arasındaki ilişkileri belirler.
+  - official_code: FB.6.3.6
+    components:
+    - a) Sinir sisteminin özelliklerini tanımlar.
+    - b) Sinir sistemini model üzerinde inceler.
+    - c) Sinir sisteminin görevlerini açıklar.
+  - official_code: FB.6.3.7
+    components:
+    - a) İç salgı bezlerini inceleyerek mantıksal ilişkiler ortaya koyar.
+    - b) İç salgı bezlerinin vücut için önemini uyumlu bir bütün olarak açıklar.
+  - official_code: FB.6.3.8
+    components:
+    - a) Çocukluktan ergenliğe geçişte oluşan değişimler hakkında bilgi toplar.
+    - b) Çocukluktan ergenliğe geçişte oluşan değişimlerden ortak olanları belirler.
+    - c) Çocukluktan ergenliğe geçişte oluşan değişimlerden ortak olmayanları belirler.
+    - ç) Çocukluktan ergenliğe geçişte oluşan değişimlerle ilgili örüntüler üzerinden genellemede bulunur.
+  - official_code: FB.6.3.9
+    components:
+    - a) Denetleyici ve düzenleyici sistemlerin sağlığı ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Denetleyici ve düzenleyici sağlığı hakkında bilgiler bulur.
+    - c) Denetleyici ve düzenleyici sağlığı konusunda bulduğu bilgileri doğrular.
+    - ç) Denetleyici ve düzenleyici sağlığı konusunda ulaştığı bilgileri kaydeder.
+- position: 4
+  theme_number: 4
+  title: Işığın Yansıması Ve Renkler
+  hours: 22
+  tymm_unit_id: 412
+  tymm_url: https://tymm.meb.gov.tr/x/unite/412
+  summary: null
+  content_framework:
+  - Işığın Yansıması
+  - Aynalar
+  - Işığın Soğurulması
+  outcomes:
+  - official_code: FB.6.4.1
+    components:
+    - a) Işığın farklı yüzeylerdeki yansıma olaylarının niteliklerini tanımlar.
+    - b) şığın farklı yüzeylerdeki yansıma olayları ile ilgili veri toplar ve kaydeder.
+    - c) Işığın farklı yüzeylerdeki yansımasını düzgün ve dağınık yansıma olarak yorumlar ve değerlendirir.
+  - official_code: FB.6.4.2
+    components:
+    - a) Işığın yansımasına ilişkin deneysel verileri kaydeder.
+    - b) Işığın yansımasına ilişkin veri setleri oluşturur.
+    - c) Işığın yansımasına dair topladığı verilere dayalı açıklama yapar.
+  - official_code: FB.6.4.3
+    components:
+    - a) Ayna çeşitlerinin niteliklerini deneyerek tanımlar.
+    - b) Ayna çeşitlerini kullanarak özelliklerine yönelik veri toplar ve kaydeder.
+    - c) Günlük yaşamdaki aynaları düz, çukur ve tümsek ayna olarak özelliklerine göre yorumlar ve değerlendirir.
+  - official_code: FB.6.4.4
+    components:
+    - a) Işığın madde ile etkileşimine yönelik nitelikleri tanımlar.
+    - b) Işığın madde ile etkileşimine yönelik topladığı verileri kaydeder.
+    - c) Işığın madde tarafından soğurulabileceğini elde ettiği veriler doğrultusunda açıklar.
+  - official_code: FB.6.4.5
+    components:
+    - a) Beyaz ışığı oluşturan nitelikleri tanımlar.
+    - b) Beyaz ışığın oluşumuna ilişkin topladığı verileri kaydeder.
+    - c) Beyaz ışığın oluşumuna dair verileri yorumlar ve değerlendirir.
+  - official_code: FB.6.4.6
+    components:
+    - a) Cisimlerin siyah, beyaz ve renkli görünmesine yönelik nitelikleri tanımlar.
+    - b) Cisimlerin siyah, beyaz ve renkli görünmesine yönelik veri toplar ve kaydeder.
+    - c) Cisimlerin siyah, beyaz ve renkli görünmesine yönelik verileri açıklar.
+  - official_code: FB.6.4.7
+    components:
+    - a) Güneş enerjisinin günlük yaşam ve teknolojideki yenilikçi uygulamalarına ilişkin fikirleri sorgular.
+    - b) Güneş enerjisinin günlük yaşam ve teknolojideki yenilikçi uygulamalarına ilişkin akıl yürütür.
+    - c) Güneş enerjisinin günlük yaşam ve teknolojideki yenilikçi uygulamalarına ilişkin ulaştığı çıkarımları yansıtır.
+- position: 5
+  theme_number: 5
+  title: Maddenin Ayırt Edici Özellikleri
+  hours: 32
+  tymm_unit_id: 413
+  tymm_url: https://tymm.meb.gov.tr/x/unite/413
+  summary: null
+  content_framework:
+  - Genleşme ve Büzülme
+  - Maddenin Hâl Değişim Noktaları
+  - Yoğunluk
+  outcomes:
+  - official_code: FB.6.5.1
+    components:
+    - a) Ön bilgi ve deneyimiyle maddelerin genleşip büzüleceğine yönelik önerme oluşturur.
+    - b) Gözleme dayalı olan ve olmayan günlük yaşam ile ilişkili önermeleri karşılaştırır.
+    - c) Tahminlerini temellendirmek için gözlem verilerinden sonuç çıkarır.
+    - ç) Günlük yaşam ile ilişkili gözlemlenmemiş duruma ilişkin tahminde bulunur.
+    - d) Tahminlerin geçerliğini sorgular.
+  - official_code: FB.6.5.2
+    components:
+    - a) Maddelerin erime, donma ve kaynama noktasını gösteren deney tasarlar.
+    - b) Deney ile ilgili ölçme ve veri analizi yapar.
+  - official_code: FB.6.5.3
+    components:
+    - a) Yoğunluğa ilişkin verilere veya ön bilgilerine dayalı önerme oluşturur.
+    - b) Yoğunluğa ilişkin veriye dayalı ve dayalı olmayan önermeleri karşılaştırır.
+    - c) Yoğunluğa ilişkin hesaplama ve tahmin yapar.
+    - ç) Tahminlerin geçerliğini sorgular.
+  - official_code: FB.6.5.4
+    components:
+    - a) Çeşitli maddelerin yoğunluklarına ilişkin hipotezler kurarak test eder.
+    - b) Geçerli hipotezleri yeni durumları açıklamak için kullanır.
+  - official_code: FB.6.5.5
+    components:
+    - a) Suyun katı ve sıvı hâlleri ile ilgili nitelikleri tanımlar.
+    - b) Suyun katı ve sıvı hâllerine ait yoğunlukları ile ilgili veri toplar ve kaydeder.
+    - c) Suyun katı ve sıvı hâllerine ait yoğunluk farkının canlılar için önemli olduğunu yorumlar ve değerlendirir.
+  - official_code: FB.6.5.6
+    components:
+    - a) Yoğunluk ile ilgili model önerir.
+    - b) Yeni kanıtlarla modeli yeniler.
+- position: 6
+  theme_number: 6
+  title: Elektriğin İletimi Ve Direnç
+  hours: 18
+  tymm_unit_id: 414
+  tymm_url: https://tymm.meb.gov.tr/x/unite/414
+  summary: null
+  content_framework:
+  - Elektriğin İletimi
+  - Elektriksel Direnç ve Bağlı Olduğu Faktörler
+  outcomes:
+  - official_code: FB.6.6.1
+    components:
+    - a) Maddelerin iletme durumlarını test etmek için elektrik devresi tasarlar.
+    - b) Deney ile ilgili ölçme ve veri analizi yapar.
+  - official_code: FB.6.6.2
+    components:
+    - a) Elektrik devresindeki ampulün parlaklığının bağlı olduğu değişkenleri belirleyebilecek bir deney tasarlar.
+    - b) Deney ile ilgili ölçme ve veri analizi yapar.
+  - official_code: FB.6.6.3
+    components:
+    - a) Reosta kullanarak elektriksel dirence ait nitelikleri tanımlar.
+    - b) Direncin değişkenliğini dikkate alarak toplar ve kaydeder.
+    - c) Ampulün parlaklığı üzerinde elektriksel direncin etkili olduğunu yorumlar ve değerlendirir.
+- position: 7
+  theme_number: 7
+  title: Sürdürülebilir Yaşam Ve Etkileşim
+  hours: 18
+  tymm_unit_id: 415
+  tymm_url: https://tymm.meb.gov.tr/x/unite/415
+  summary: null
+  content_framework:
+  - Biyoçeşitlilik
+  - İnsan ve Çevre Etkileşimi
+  outcomes:
+  - official_code: FB.6.7.1
+    components:
+    - a) Biyoçeşitliliğin doğal yaşam için önemini tanımlar.
+    - b) Biyoçeşitliliğin doğal yaşam için önemine ilişkin sorular sorar.
+    - c) Biyoçeşitliliğin doğal yaşam için önemi konusunda bilgi toplar.
+    - ç) Biyoçeşitliliğin doğal yaşam için önemi konusunda toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Biyoçeşitliliğin doğal yaşam için önemi konusunda toplanan bilgiler üzerinde çıkarım yapar.
+  - official_code: FB.6.7.2
+    components:
+    - a) Biyoçeşitliliği tehdit eden faktörler konusunda ön bilgilere dayalı önerme oluşturur.
+    - b) Biyoçeşitliliği tehdit eden faktörler konusunda veriye dayalı olan ve dayalı olmayan önermeleri karşılaştırır.
+    - c) Biyoçeşitliliği tehdit eden faktörler konusunda tahminde bulunur.
+    - ç) Biyoçeşitliliği tehdit eden faktörler konusunda tahminlerin geçerliğini sorgular.
+  - official_code: FB.6.7.3
+    components:
+    - a) Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkisine yönelik mantıksal temellendirme yapar.
+    - b) Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkisine yönelik mantıksal çelişkileri tespit eder.
+    - c) Isınma amaçlı yakıt kullanımının insan ve çevre üzerine etkisi konusunda geçerli fikirleri kabul eder.
+  - official_code: FB.6.7.4
+    components:
+    - a) Yakın çevresindeki veya ülkemizdeki bir çevre sorununu yapılandırır.
+    - b) Yakın çevresindeki veya ülkemizdeki bir çevre sorununu özetler.
+    - c) Yakın çevresindeki veya ülkemizdeki bir çevre sorununun çözümüne yönelik veriye dayalı tahmin eder.
+    - ç) Yakın çevresindeki veya ülkemizdeki bir çevre sorununa yönelik önermeler üzerinden akıl yürütür.
+    - d) Yakın çevresindeki veya ülkemizdeki bir çevre sorununun çözümüne ilişkin değerlendirme yapar.

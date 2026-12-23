@@ -1,0 +1,793 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: turkce
+subject_name: Türkçe
+program:
+  code: tur_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 80
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: tur_t_d_5_3
+  official_code: T.D.5.3
+  skill_area: Dinleme/İzleme
+  description: Dinleyeceğinin/izleyeceğinin içeriğine yönelik tahminde bulunabilme
+- position: 2
+  code: tur_t_d_5_4
+  official_code: T.D.5.4
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinde/izlediğinde geçen anlamını bilmediği söz varlığı unsurlarının anlamını tahmin edebilme
+- position: 3
+  code: tur_t_d_5_5
+  official_code: T.D.5.5
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinin/izlediğinin yüzey anlamını belirleyebilme
+- position: 4
+  code: tur_t_d_5_13
+  official_code: T.D.5.13
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinin/izlediğinin anahtar kelimelerini belirlemeye yönelik çözümleme yapabilme
+- position: 5
+  code: tur_t_d_5_17
+  official_code: T.D.5.17
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinden/izlediğinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme
+- position: 6
+  code: tur_t_o_5_2
+  official_code: T.O.5.2
+  skill_area: Okuma
+  description: Akıcı okuyabilme
+- position: 7
+  code: tur_t_o_5_3
+  official_code: T.O.5.3
+  skill_area: Okuma
+  description: Okumada strateji, yöntem ve teknik seçimlerini yönetebilme
+- position: 8
+  code: tur_t_o_5_4
+  official_code: T.O.5.4
+  skill_area: Okuma
+  description: Okuyacağı metnin içeriğine yönelik tahminde bulunabilme
+- position: 9
+  code: tur_t_o_5_5
+  official_code: T.O.5.5
+  skill_area: Okuma
+  description: Metinde geçen anlamını bilmediği söz varlığı unsurlarının anlamını tahmin edebilme
+- position: 10
+  code: tur_t_o_5_6
+  official_code: T.O.5.6
+  skill_area: Okuma
+  description: Metnin yüzey anlamını belirleyebilme
+- position: 11
+  code: tur_t_o_5_7
+  official_code: T.O.5.7
+  skill_area: Okuma
+  description: Görselle iletilen anlamı belirleyebilme
+- position: 12
+  code: tur_t_o_5_15
+  official_code: T.O.5.15
+  skill_area: Okuma
+  description: Metnin anahtar kelimelerini belirlemeye yönelik çözümleme yapabilme
+- position: 13
+  code: tur_t_o_5_20
+  official_code: T.O.5.20
+  skill_area: Okuma
+  description: Metinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme
+- position: 14
+  code: tur_t_k_5_1
+  official_code: T.K.5.1
+  skill_area: Konuşma
+  description: Konuşma sürecini yönetebilme
+- position: 15
+  code: tur_t_k_5_7
+  official_code: T.K.5.7
+  skill_area: Konuşma
+  description: Hazırlıksız konuşma yapabilme
+- position: 16
+  code: tur_t_k_5_8
+  official_code: T.K.5.8
+  skill_area: Konuşma
+  description: Konuşmasında sesini uygun şekilde kullanabilme
+- position: 17
+  code: tur_t_k_5_17
+  official_code: T.K.5.17
+  skill_area: Konuşma
+  description: Konuşmasını zenginleştirecek biçimde söz varlığını kullanabilme
+- position: 18
+  code: tur_t_k_5_20
+  official_code: T.K.5.20
+  skill_area: Konuşma
+  description: Konuşmasında beden dilini kullanabilme
+- position: 19
+  code: tur_t_y_5_1
+  official_code: T.Y.5.1
+  skill_area: Yazma
+  description: Yazma sürecini yönetebilme
+- position: 20
+  code: tur_t_y_5_2
+  official_code: T.Y.5.2
+  skill_area: Yazma
+  description: Yazmada strateji, yöntem ve teknik seçimlerini yönetebilme
+- position: 21
+  code: tur_t_y_5_3
+  official_code: T.Y.5.3
+  skill_area: Yazma
+  description: Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme
+- position: 22
+  code: tur_t_y_5_6
+  official_code: T.Y.5.6
+  skill_area: Yazma
+  description: Yazılı üretim ve yazılı etkileşiminde tahminlerinden yararlanabilme
+- position: 23
+  code: tur_t_y_5_13
+  official_code: T.Y.5.13
+  skill_area: Yazma
+  description: Yazısını zenginleştirecek biçimde söz varlığını kullanabilme
+- position: 24
+  code: tur_t_y_5_16
+  official_code: T.Y.5.16
+  skill_area: Yazma
+  description: Yazım ve noktalama işaretleriyle ilgili kuralları uygulayabilme
+- position: 25
+  code: tur_t_d_5_1
+  official_code: T.D.5.1
+  skill_area: Dinleme/İzleme
+  description: Dinlemede/izlemede materyal seçimini yönetebilme
+- position: 26
+  code: tur_t_d_5_2
+  official_code: T.D.5.2
+  skill_area: Dinleme/İzleme
+  description: Dinlemede/izlemede strateji, yöntem ve teknik seçimlerini yönetebilme
+- position: 27
+  code: tur_t_d_5_11
+  official_code: T.D.5.11
+  skill_area: Dinleme/İzleme
+  description: Öyküleyici metinde hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme
+- position: 28
+  code: tur_t_d_5_14
+  official_code: T.D.5.14
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinin/izlediğinin bölümlerini belirlemeye yönelik çözümleme yapabilme
+- position: 29
+  code: tur_t_o_5_1
+  official_code: T.O.5.1
+  skill_area: Okuma
+  description: Okumada materyal seçimini yönetebilme
+- position: 30
+  code: tur_t_o_5_17
+  official_code: T.O.5.17
+  skill_area: Okuma
+  description: Şiirin biçim özelliklerini belirlemeye yönelik çözümleme yapabilme
+- position: 31
+  code: tur_t_o_5_19
+  official_code: T.O.5.19
+  skill_area: Okuma
+  description: Metindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme
+- position: 32
+  code: tur_t_o_5_22
+  official_code: T.O.5.22
+  skill_area: Okuma
+  description: Okuma sürecini değerlendirebilme
+- position: 33
+  code: tur_t_k_5_2
+  official_code: T.K.5.2
+  skill_area: Konuşma
+  description: Konuşmada yöntem ve teknik seçimlerini yönetebilme
+- position: 34
+  code: tur_t_k_5_3
+  official_code: T.K.5.3
+  skill_area: Konuşma
+  description: Konuşmasında amaç ve içeriğe yönelik seçimlerini yönetebilme
+- position: 35
+  code: tur_t_k_5_9
+  official_code: T.K.5.9
+  skill_area: Konuşma
+  description: Konuşmasında tahminlerinden yararlanabilme
+- position: 36
+  code: tur_t_k_5_19
+  official_code: T.K.5.19
+  skill_area: Konuşma
+  description: Uygun bağlantı ifadelerini kullanabilme
+- position: 37
+  code: tur_t_y_5_15
+  official_code: T.Y.5.15
+  skill_area: Yazma
+  description: Uygun bağlantı ifadelerini kullanabilme
+- position: 38
+  code: tur_t_y_5_17
+  official_code: T.Y.5.17
+  skill_area: Yazma
+  description: Yazma sürecini değerlendirebilme
+- position: 39
+  code: tur_t_d_5_6
+  official_code: T.D.5.6
+  skill_area: Dinleme/İzleme
+  description: Basit çıkarımlar yoluyla dinlediğinin/izlediğinin derin anlamını belirleyebilme
+- position: 40
+  code: tur_t_d_5_18
+  official_code: T.D.5.18
+  skill_area: Dinleme/İzleme
+  description: Çoklu ortam ögelerine yönelik çözümleme yapabilme
+- position: 41
+  code: tur_t_d_5_20
+  official_code: T.D.5.20
+  skill_area: Dinleme/İzleme
+  description: Dinleme/izleme sürecini değerlendirebilme
+- position: 42
+  code: tur_t_o_5_11
+  official_code: T.O.5.11
+  skill_area: Okuma
+  description: Metindeki unsurları sınıflandırabilme
+- position: 43
+  code: tur_t_o_5_13
+  official_code: T.O.5.13
+  skill_area: Okuma
+  description: Öyküleyici metinde hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme
+- position: 44
+  code: tur_t_o_5_16
+  official_code: T.O.5.16
+  skill_area: Okuma
+  description: Metnin bölümlerini belirlemeye yönelik çözümleme yapabilme
+- position: 45
+  code: tur_t_o_5_18
+  official_code: T.O.5.18
+  skill_area: Okuma
+  description: Bilgilendirici metinde düşünceyi geliştirme yollarını belirlemeye yönelik çözümleme yapabilme
+- position: 46
+  code: tur_t_k_5_4
+  official_code: T.K.5.4
+  skill_area: Konuşma
+  description: İletişimi sürdürmek amacıyla soru sorabilme
+- position: 47
+  code: tur_t_k_5_6
+  official_code: T.K.5.6
+  skill_area: Konuşma
+  description: Yaratıcı konuşma yapabilme
+- position: 48
+  code: tur_t_k_5_16
+  official_code: T.K.5.16
+  skill_area: Konuşma
+  description: Düşünceyi geliştirme yollarını kullanarak konuşmasını yapılandırabilme
+- position: 49
+  code: tur_t_k_5_21
+  official_code: T.K.5.21
+  skill_area: Konuşma
+  description: Konuşma sürecini değerlendirebilme
+- position: 50
+  code: tur_t_y_5_4
+  official_code: T.Y.5.4
+  skill_area: Yazma
+  description: Yazısında çoklu ortam ögeleriyle içerik oluşturabilme
+- position: 51
+  code: tur_t_y_5_5
+  official_code: T.Y.5.5
+  skill_area: Yazma
+  description: Yaratıcı yazı yazabilme
+- position: 52
+  code: tur_t_y_5_8
+  official_code: T.Y.5.8
+  skill_area: Yazma
+  description: Yazısında sınıflandırma yapabilme
+- position: 53
+  code: tur_t_d_5_7
+  official_code: T.D.5.7
+  skill_area: Dinleme/İzleme
+  description: Üst düzey çıkarımlar yoluyla dinlediğinin/izlediğinin derin anlamını belirleyebilme
+- position: 54
+  code: tur_t_d_5_9
+  official_code: T.D.5.9
+  skill_area: Dinleme/İzleme
+  description: Dinlediğindeki/izlediğindeki unsurları sınıflandırabilme
+- position: 55
+  code: tur_t_d_5_10
+  official_code: T.D.5.10
+  skill_area: Dinleme/İzleme
+  description: Dinlediğini/izlediğini yorumlayabilme
+- position: 56
+  code: tur_t_d_5_15
+  official_code: T.D.5.15
+  skill_area: Dinleme/İzleme
+  description: Bilgilendirici metinde düşünceyi geliştirme yollarını belirlemeye yönelik çözümleme yapabilme
+- position: 57
+  code: tur_t_o_5_8
+  official_code: T.O.5.8
+  skill_area: Okuma
+  description: Basit çıkarımlar yoluyla metnin derin anlamını belirleyebilme
+- position: 58
+  code: tur_t_o_5_9
+  official_code: T.O.5.9
+  skill_area: Okuma
+  description: Üst düzey çıkarımlar yoluyla metnin derin anlamını belirleyebilme
+- position: 59
+  code: tur_t_o_5_10
+  official_code: T.O.5.10
+  skill_area: Okuma
+  description: Okuduklarını karşılaştırabilme
+- position: 60
+  code: tur_t_o_5_21
+  official_code: T.O.5.21
+  skill_area: Okuma
+  description: Okuduğunu özetleyebilme
+- position: 61
+  code: tur_t_k_5_5
+  official_code: T.K.5.5
+  skill_area: Konuşma
+  description: Konuşmasında çoklu ortam ögeleriyle içerik oluşturabilme
+- position: 62
+  code: tur_t_k_5_11
+  official_code: T.K.5.11
+  skill_area: Konuşma
+  description: Konuşmasında sınıflandırma yapabilme
+- position: 63
+  code: tur_t_k_5_12
+  official_code: T.K.5.12
+  skill_area: Konuşma
+  description: Yorumunu sözlü olarak ifade edebilme
+- position: 64
+  code: tur_t_y_5_7
+  official_code: T.Y.5.7
+  skill_area: Yazma
+  description: Yazısında karşılaştırma yapabilme
+- position: 65
+  code: tur_t_y_5_10
+  official_code: T.Y.5.10
+  skill_area: Yazma
+  description: Yazılı olarak özetleyebilme
+- position: 66
+  code: tur_t_y_5_12
+  official_code: T.Y.5.12
+  skill_area: Yazma
+  description: Düşünceyi geliştirme yollarını kullanarak metni yapılandırabilme
+- position: 67
+  code: tur_t_d_5_8
+  official_code: T.D.5.8
+  skill_area: Dinleme/İzleme
+  description: Dinlediklerini/izlediklerini karşılaştırabilme
+- position: 68
+  code: tur_t_d_5_16
+  official_code: T.D.5.16
+  skill_area: Dinleme/İzleme
+  description: Dinlediğindeki/izlediğindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme
+- position: 69
+  code: tur_t_d_5_19
+  official_code: T.D.5.19
+  skill_area: Dinleme/İzleme
+  description: Dinlediğini/izlediğini özetleyebilme
+- position: 70
+  code: tur_t_o_5_12
+  official_code: T.O.5.12
+  skill_area: Okuma
+  description: Metni yorumlayabilme
+- position: 71
+  code: tur_t_k_5_10
+  official_code: T.K.5.10
+  skill_area: Konuşma
+  description: Konuşmasında karşılaştırma yapabilme
+- position: 72
+  code: tur_t_k_5_13
+  official_code: T.K.5.13
+  skill_area: Konuşma
+  description: Sözlü olarak özetleyebilme
+- position: 73
+  code: tur_t_k_5_18
+  official_code: T.K.5.18
+  skill_area: Konuşma
+  description: Konuşmasında açık ve örtük ifadeleri kullanabilme
+- position: 74
+  code: tur_t_y_5_9
+  official_code: T.Y.5.9
+  skill_area: Yazma
+  description: Yorumunu yazılı olarak ifade edebilme
+- position: 75
+  code: tur_t_y_5_14
+  official_code: T.Y.5.14
+  skill_area: Yazma
+  description: Yazısında açık ve örtük ifadeleri kullanabilme
+- position: 76
+  code: tur_t_d_5_12
+  official_code: T.D.5.12
+  skill_area: Dinleme/İzleme
+  description: Bilgilendirici metinde metin yapılarından hareketle önemli bilgileri belirlemeye yönelik çözümleme yapabilme
+- position: 77
+  code: tur_t_o_5_14
+  official_code: T.O.5.14
+  skill_area: Okuma
+  description: Bilgilendirici metinde metin yapılarından hareketle önemli bilgileri belirlemeye yönelik çözümleme yapabilme
+- position: 78
+  code: tur_t_k_5_14
+  official_code: T.K.5.14
+  skill_area: Konuşma
+  description: Sözlü olarak tartışabilme
+- position: 79
+  code: tur_t_k_5_15
+  official_code: T.K.5.15
+  skill_area: Konuşma
+  description: Hazırlıklı konuşmasını yapılandırabilme
+- position: 80
+  code: tur_t_y_5_11
+  official_code: T.Y.5.11
+  skill_area: Yazma
+  description: Yazılı üretiminde ve yazılı etkileşiminde tartışabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Oyun Dünyası
+  hours: 34
+  tymm_unit_id: 54
+  tymm_url: https://tymm.meb.gov.tr/x/unite/54
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: T.D.5.3
+    components: []
+  - official_code: T.D.5.4
+    components: []
+  - official_code: T.D.5.5
+    components: []
+  - official_code: T.D.5.13
+    components: []
+  - official_code: T.D.5.17
+    components: []
+  - official_code: T.O.5.2
+    components: []
+  - official_code: T.O.5.3
+    components: []
+  - official_code: T.O.5.4
+    components: []
+  - official_code: T.O.5.5
+    components: []
+  - official_code: T.O.5.6
+    components: []
+  - official_code: T.O.5.7
+    components: []
+  - official_code: T.O.5.15
+    components: []
+  - official_code: T.O.5.20
+    components: []
+  - official_code: T.K.5.1
+    components: []
+  - official_code: T.K.5.7
+    components: []
+  - official_code: T.K.5.8
+    components: []
+  - official_code: T.K.5.17
+    components: []
+  - official_code: T.K.5.20
+    components: []
+  - official_code: T.Y.5.1
+    components: []
+  - official_code: T.Y.5.2
+    components: []
+  - official_code: T.Y.5.3
+    components: []
+  - official_code: T.Y.5.6
+    components: []
+  - official_code: T.Y.5.13
+    components: []
+  - official_code: T.Y.5.16
+    components: []
+- position: 2
+  theme_number: 2
+  title: Atatürk’ü Tanımak
+  hours: 35
+  tymm_unit_id: 61
+  tymm_url: https://tymm.meb.gov.tr/x/unite/61
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: T.D.5.1
+    components: []
+  - official_code: T.D.5.2
+    components: []
+  - official_code: T.D.5.4
+    components: []
+  - official_code: T.D.5.5
+    components: []
+  - official_code: T.D.5.11
+    components: []
+  - official_code: T.D.5.14
+    components: []
+  - official_code: T.D.5.17
+    components: []
+  - official_code: T.O.5.1
+    components: []
+  - official_code: T.O.5.2
+    components: []
+  - official_code: T.O.5.3
+    components: []
+  - official_code: T.O.5.5
+    components: []
+  - official_code: T.O.5.6
+    components: []
+  - official_code: T.O.5.17
+    components: []
+  - official_code: T.O.5.19
+    components: []
+  - official_code: T.O.5.20
+    components: []
+  - official_code: T.O.5.22
+    components: []
+  - official_code: T.K.5.1
+    components: []
+  - official_code: T.K.5.2
+    components: []
+  - official_code: T.K.5.3
+    components: []
+  - official_code: T.K.5.9
+    components: []
+  - official_code: T.K.5.17
+    components: []
+  - official_code: T.K.5.19
+    components: []
+  - official_code: T.Y.5.2
+    components: []
+  - official_code: T.Y.5.3
+    components: []
+  - official_code: T.Y.5.13
+    components: []
+  - official_code: T.Y.5.15
+    components: []
+  - official_code: T.Y.5.16
+    components: []
+  - official_code: T.Y.5.17
+    components: []
+- position: 3
+  theme_number: 3
+  title: Duygularımı Tanıyorum
+  hours: 35
+  tymm_unit_id: 67
+  tymm_url: https://tymm.meb.gov.tr/x/unite/67
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: T.D.5.2
+    components: []
+  - official_code: T.D.5.4
+    components: []
+  - official_code: T.D.5.5
+    components: []
+  - official_code: T.D.5.6
+    components: []
+  - official_code: T.D.5.17
+    components: []
+  - official_code: T.D.5.18
+    components: []
+  - official_code: T.D.5.20
+    components: []
+  - official_code: T.O.5.1
+    components: []
+  - official_code: T.O.5.3
+    components: []
+  - official_code: T.O.5.5
+    components: []
+  - official_code: T.O.5.6
+    components: []
+  - official_code: T.O.5.11
+    components: []
+  - official_code: T.O.5.13
+    components: []
+  - official_code: T.O.5.16
+    components: []
+  - official_code: T.O.5.18
+    components: []
+  - official_code: T.O.5.20
+    components: []
+  - official_code: T.K.5.2
+    components: []
+  - official_code: T.K.5.4
+    components: []
+  - official_code: T.K.5.6
+    components: []
+  - official_code: T.K.5.16
+    components: []
+  - official_code: T.K.5.19
+    components: []
+  - official_code: T.K.5.21
+    components: []
+  - official_code: T.Y.5.2
+    components: []
+  - official_code: T.Y.5.3
+    components: []
+  - official_code: T.Y.5.4
+    components: []
+  - official_code: T.Y.5.5
+    components: []
+  - official_code: T.Y.5.8
+    components: []
+  - official_code: T.Y.5.13
+    components: []
+  - official_code: T.Y.5.15
+    components: []
+  - official_code: T.Y.5.16
+    components: []
+- position: 4
+  theme_number: 4
+  title: Geleneklerimiz
+  hours: 34
+  tymm_unit_id: 74
+  tymm_url: https://tymm.meb.gov.tr/x/unite/74
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: T.D.5.1
+    components: []
+  - official_code: T.D.5.2
+    components: []
+  - official_code: T.D.5.4
+    components: []
+  - official_code: T.D.5.6
+    components: []
+  - official_code: T.D.5.7
+    components: []
+  - official_code: T.D.5.9
+    components: []
+  - official_code: T.D.5.10
+    components: []
+  - official_code: T.D.5.15
+    components: []
+  - official_code: T.D.5.17
+    components: []
+  - official_code: T.O.5.3
+    components: []
+  - official_code: T.O.5.5
+    components: []
+  - official_code: T.O.5.8
+    components: []
+  - official_code: T.O.5.9
+    components: []
+  - official_code: T.O.5.10
+    components: []
+  - official_code: T.O.5.20
+    components: []
+  - official_code: T.O.5.21
+    components: []
+  - official_code: T.O.5.22
+    components: []
+  - official_code: T.K.5.2
+    components: []
+  - official_code: T.K.5.5
+    components: []
+  - official_code: T.K.5.11
+    components: []
+  - official_code: T.K.5.12
+    components: []
+  - official_code: T.K.5.17
+    components: []
+  - official_code: T.Y.5.2
+    components: []
+  - official_code: T.Y.5.3
+    components: []
+  - official_code: T.Y.5.7
+    components: []
+  - official_code: T.Y.5.10
+    components: []
+  - official_code: T.Y.5.12
+    components: []
+  - official_code: T.Y.5.16
+    components: []
+  - official_code: T.Y.5.17
+    components: []
+- position: 5
+  theme_number: 5
+  title: İletişim Ve Sosyal İlişkiler
+  hours: 34
+  tymm_unit_id: 78
+  tymm_url: https://tymm.meb.gov.tr/x/unite/78
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: T.D.5.2
+    components: []
+  - official_code: T.D.5.4
+    components: []
+  - official_code: T.D.5.7
+    components: []
+  - official_code: T.D.5.8
+    components: []
+  - official_code: T.D.5.16
+    components: []
+  - official_code: T.D.5.17
+    components: []
+  - official_code: T.D.5.19
+    components: []
+  - official_code: T.D.5.20
+    components: []
+  - official_code: T.O.5.1
+    components: []
+  - official_code: T.O.5.3
+    components: []
+  - official_code: T.O.5.5
+    components: []
+  - official_code: T.O.5.8
+    components: []
+  - official_code: T.O.5.9
+    components: []
+  - official_code: T.O.5.12
+    components: []
+  - official_code: T.O.5.20
+    components: []
+  - official_code: T.K.5.4
+    components: []
+  - official_code: T.K.5.10
+    components: []
+  - official_code: T.K.5.13
+    components: []
+  - official_code: T.K.5.18
+    components: []
+  - official_code: T.K.5.19
+    components: []
+  - official_code: T.K.5.21
+    components: []
+  - official_code: T.Y.5.2
+    components: []
+  - official_code: T.Y.5.3
+    components: []
+  - official_code: T.Y.5.9
+    components: []
+  - official_code: T.Y.5.13
+    components: []
+  - official_code: T.Y.5.14
+    components: []
+  - official_code: T.Y.5.16
+    components: []
+- position: 6
+  theme_number: 6
+  title: Sağlıklı Yaşıyorum
+  hours: 34
+  tymm_unit_id: 87
+  tymm_url: https://tymm.meb.gov.tr/x/unite/87
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: T.D.5.1
+    components: []
+  - official_code: T.D.5.4
+    components: []
+  - official_code: T.D.5.7
+    components: []
+  - official_code: T.D.5.12
+    components: []
+  - official_code: T.D.5.17
+    components: []
+  - official_code: T.D.5.20
+    components: []
+  - official_code: T.O.5.3
+    components: []
+  - official_code: T.O.5.5
+    components: []
+  - official_code: T.O.5.14
+    components: []
+  - official_code: T.O.5.20
+    components: []
+  - official_code: T.O.5.22
+    components: []
+  - official_code: T.K.5.14
+    components: []
+  - official_code: T.K.5.15
+    components: []
+  - official_code: T.K.5.17
+    components: []
+  - official_code: T.K.5.21
+    components: []
+  - official_code: T.Y.5.1
+    components: []
+  - official_code: T.Y.5.2
+    components: []
+  - official_code: T.Y.5.3
+    components: []
+  - official_code: T.Y.5.11
+    components: []
+  - official_code: T.Y.5.13
+    components: []
+  - official_code: T.Y.5.15
+    components: []
+  - official_code: T.Y.5.16
+    components: []
+  - official_code: T.Y.5.17
+    components: []

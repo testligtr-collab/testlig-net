@@ -1,0 +1,489 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: fen_bilimleri
+subject_name: Fen Bilimleri
+program:
+  code: fen_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 43
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: fen_fb_8_1_1
+  official_code: FB.8.1.1
+  description: Dünya’nın Güneş etrafındaki hareketi ve eksen eğikliğinin sonuçları ile ilgili bilimsel çıkarım yapabilme
+- position: 2
+  code: fen_fb_8_1_2
+  official_code: FB.8.1.2
+  description: İklim ve hava olaylarını karşılaştırabilme
+- position: 3
+  code: fen_fb_8_2_1
+  official_code: FB.8.2.1
+  description: Basit makineleri sınıflandırabilme
+- position: 4
+  code: fen_fb_8_2_2
+  official_code: FB.8.2.2
+  description: Günlük yaşamda iş kolaylığı sağlayacak bilimsel model oluşturabilme
+- position: 5
+  code: fen_fb_8_3_1
+  official_code: FB.8.3.1
+  description: Nükleotid, gen, DNA ve kromozom kavramları arasındaki ilişkiyi yapılandırabilme
+- position: 6
+  code: fen_fb_8_3_2
+  official_code: FB.8.3.2
+  description: DNA’nın yapısını model üzerinde bilimsel olarak gözlemleyebilme
+- position: 7
+  code: fen_fb_8_3_3
+  official_code: FB.8.3.3
+  description: Mitoz ve mayoz kavramları arasındaki ilişkiyi karşılaştırabilme
+- position: 8
+  code: fen_fb_8_3_4
+  official_code: FB.8.3.4
+  description: Kalıtımla ilgili kavramları yapılandırabilme
+- position: 9
+  code: fen_fb_8_3_5
+  official_code: FB.8.3.5
+  description: Tek karakter çaprazlamaları ile ilgili problemler çözerek sonuçlarına ilişkin bilimsel çıkarım yapabilme
+- position: 10
+  code: fen_fb_8_3_6
+  official_code: FB.8.3.6
+  description: Akraba evliliklerinin genetik sonuçlarını tartışabilme
+- position: 11
+  code: fen_fb_8_3_7
+  official_code: FB.8.3.7
+  description: Mutasyonla ilgili bilgi toplayabilme
+- position: 12
+  code: fen_fb_8_3_8
+  official_code: FB.8.3.8
+  description: Canlıların yaşadıkları çevreye uyumlarına ilişkin bilimsel çıkarım yapabilme
+- position: 13
+  code: fen_fb_8_4_1
+  official_code: FB.8.4.1
+  description: Sesin oluşumuna yönelik bilimsel çıkarım yapabilme
+- position: 14
+  code: fen_fb_8_4_2
+  official_code: FB.8.4.2
+  description: Sesin yayılabildiği ortamlara yönelik deney yapabilme
+- position: 15
+  code: fen_fb_8_4_3
+  official_code: FB.8.4.3
+  description: Sesin frekansına göre ince veya kalın olarak işitilmesine neden olan ses özellikleri ile ilgili deney yapabilme
+- position: 16
+  code: fen_fb_8_4_4
+  official_code: FB.8.4.4
+  description: Ses ile ilgili değişkenlerin işitmeye etkisi hakkında hipotez oluşturabilme
+- position: 17
+  code: fen_fb_8_4_5
+  official_code: FB.8.4.5
+  description: Farklı maddeler ile etkileşimi sonucunda sesin iletilmesi, yansıması ve soğurulmasına ilişkin bilimsel çıkarım yapabilme
+- position: 18
+  code: fen_fb_8_4_6
+  official_code: FB.8.4.6
+  description: Ses kirliliğini önlemeye yönelik önlemleri bilimsel olarak sorgulayabilme
+- position: 19
+  code: fen_fb_8_5_1
+  official_code: FB.8.5.1
+  description: Elementleri periyodik tablo üzerinde metal, ametal, yarımetal ve soy gaz olarak sınıflandırabilme
+- position: 20
+  code: fen_fb_8_5_2
+  official_code: FB.8.5.2
+  description: Fiziksel ve kimyasal değişimler ile ilgili bilimsel gözleme dayalı tahmin edebilme
+- position: 21
+  code: fen_fb_8_5_3
+  official_code: FB.8.5.3
+  description: Kimyasal tepkimelerle ilgili bilimsel çıkarım yapabilme
+- position: 22
+  code: fen_fb_8_5_4
+  official_code: FB.8.5.4
+  description: Kimyasal tepkimelerin günlük yaşamdaki etkilerine yönelik bilgi toplayabilme
+- position: 23
+  code: fen_fb_8_5_5
+  official_code: FB.8.5.5
+  description: Asit ve bazların genel özelliklerini karşılaştırabilme
+- position: 24
+  code: fen_fb_8_5_6
+  official_code: FB.8.5.6
+  description: Maddelerin asit veya baz olduğunu çeşitli ayıraçlar kullanarak bilimsel gözleme dayalı tahmin edebilme
+- position: 25
+  code: fen_fb_8_5_7
+  official_code: FB.8.5.7
+  description: Maddelerin asitlik ve bazlık durumlarına ilişkin “pH” değerlerini kullanarak tümevarımsal akıl yürütebilme
+- position: 26
+  code: fen_fb_8_5_8
+  official_code: FB.8.5.8
+  description: Asit ve bazların çeşitli maddeler üzerindeki etkilerine yönelik deney yapabilme
+- position: 27
+  code: fen_fb_8_6_1
+  official_code: FB.8.6.1
+  description: Ampullerin bağlanma durumunun ampul parlaklığına etkisine yönelik deney yapabilme
+- position: 28
+  code: fen_fb_8_6_2
+  official_code: FB.8.6.2
+  description: Elektrik akımını operasyonel olarak tanımlayabilme
+- position: 29
+  code: fen_fb_8_6_3
+  official_code: FB.8.6.3
+  description: Bir devre elemanının uçları arasındaki potansiyel farkı (gerilimi) operasyonel olarak tanımlayabilme
+- position: 30
+  code: fen_fb_8_6_4
+  official_code: FB.8.6.4
+  description: Bir devre elemanının uçları arasındaki gerilim ile üzerinden geçen akım ilişkisine yönelik tümevarımsal akıl yürütebilme
+- position: 31
+  code: fen_fb_8_6_5
+  official_code: FB.8.6.5
+  description: Özgün bir aydınlatma aracı modeli oluşturabilme
+- position: 32
+  code: fen_fb_8_6_6
+  official_code: FB.8.6.6
+  description: Elektrik enerjisinin dönüştüğü enerjileri sınıflandırabilme
+- position: 33
+  code: fen_fb_8_6_7
+  official_code: FB.8.6.7
+  description: Elektrik enerjisinin ısı, ışık, ses veya hareket enerjisine dönüşümüne yönelik bilimsel model oluşturabilme
+- position: 34
+  code: fen_fb_8_6_8
+  official_code: FB.8.6.8
+  description: Elektrik enerjisi üretim santrallerini sınıflandırabilme
+- position: 35
+  code: fen_fb_8_6_9
+  official_code: FB.8.6.9
+  description: Elektrik enerjisi üretim santrallerinin avantaj ve dezavantajlarını tartışabilme
+- position: 36
+  code: fen_fb_8_6_10
+  official_code: FB.8.6.10
+  description: Elektrik enerjisinin bilinçli ve tasarruflu kullanılmasının önemini tartışabilme
+- position: 37
+  code: fen_fb_8_7_1
+  official_code: FB.8.7.1
+  description: Bitkilerde besin üretiminde fotosentezin önemini yapılandırabilme
+- position: 38
+  code: fen_fb_8_7_2
+  official_code: FB.8.7.2
+  description: Fotosentez hızını etkileyen faktörler ile ilgili hipotez oluşturabilme
+- position: 39
+  code: fen_fb_8_7_3
+  official_code: FB.8.7.3
+  description: Canlılarda solunumun önemini yapılandırabilme
+- position: 40
+  code: fen_fb_8_7_4
+  official_code: FB.8.7.4
+  description: Madde döngülerine ilişkin şema üzerinden bilimsel çıkarım yapabilme
+- position: 41
+  code: fen_fb_8_7_5
+  official_code: FB.8.7.5
+  description: Madde döngülerinin yaşam açısından önemini yapılandırabilme
+- position: 42
+  code: fen_fb_8_7_6
+  official_code: FB.8.7.6
+  description: Küresel iklim değişikliklerinin nedenlerini ve olası sonuçlarını tartışabilme
+- position: 43
+  code: fen_fb_8_7_7
+  official_code: FB.8.7.7
+  description: Ülkemizdeki küresel iklim değişikliğinin sebep olduğu bir problemi çözebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Mevsimler Ve İklim
+  hours: 12
+  tymm_unit_id: 435
+  tymm_url: https://tymm.meb.gov.tr/x/unite/435
+  summary: null
+  content_framework:
+  - Mevsimlerin Oluşumu
+  - İklim ve Hava Olayları
+  outcomes:
+  - official_code: FB.8.1.1
+    components:
+    - a) Dünya’nın Güneş etrafındaki hareketi ve eksen eğikliği ile ilgili nitelikleri tanımlar.
+    - b) Dünya’nın Güneş etrafındaki hareketi ve eksen eğikliği ile ilgili topladığı verileri kaydeder.
+    - c) Dünya’nın Güneş etrafındaki hareketi ve eksen eğikliği ile ilgili topladığı verileri yorumlar ve değerlendirir.
+  - official_code: FB.8.1.2
+    components:
+    - a) İklim ve hava olaylarına ilişkin nitelikleri belirler.
+    - b) Belirlenen özelliklere ilişkin benzerlikleri listeler.
+    - c) Belirlenen özelliklere ilişkin farklılıkları listeler.
+- position: 2
+  theme_number: 2
+  title: Yaşamı Kolaylaştıran Kuvvet
+  hours: 16
+  tymm_unit_id: 436
+  tymm_url: https://tymm.meb.gov.tr/x/unite/436
+  summary: null
+  content_framework:
+  - Basit Makineler
+  outcomes:
+  - official_code: FB.8.2.1
+    components:
+    - a) Basit makinelere ilişkin nitelikleri belirler.
+    - b) Basit makineleri niteliklerine göre ayrıştırır.
+    - c) Basit makineleri niteliklerine göre gruplandırır.
+    - ç) Basit makineleri etiketlendirir.
+  - official_code: FB.8.2.2
+    components:
+    - a) Günlük yaşamda iş kolaylığı sağlayacak basit makine modeli önerir.
+    - b) Günlük yaşamda iş kolaylığı sağlaması için hazırladığı modeli yeni kanıtlara göre yeniler.
+- position: 3
+  theme_number: 3
+  title: Yaşamın Gizemi
+  hours: 26
+  tymm_unit_id: 437
+  tymm_url: https://tymm.meb.gov.tr/x/unite/437
+  summary: null
+  content_framework:
+  - DNA ve Genetik Kod
+  - Mitoz ve Mayoz
+  - Kalıtım
+  - Mutasyon ve Adaptasyon
+  outcomes:
+  - official_code: FB.8.3.1
+    components:
+    - a) Nükleotid, gen, DNA ve kromozom kavramlarını inceleyerek hiyerarşik ilişkileri ortaya koyar.
+    - b) Nükleotid, gen, DNA ve kromozom kavramlarının uyumlu bir bütün olduğunu açıklar.
+  - official_code: FB.8.3.2
+    components:
+    - a) DNA’nın yapısının niteliklerini tanımlar.
+    - b) DNA’nın yapısını model üzerinde inceleyerek veri toplar ve kaydeder.
+    - c) Elde edilen verileri açıklar.
+  - official_code: FB.8.3.3
+    components:
+    - a) Mitoz ve mayoz kavramlarına ilişkin özellikleri belirler.
+    - b) Mitoz ve mayoz kavramlarına ilişkin benzerlikleri listeler.
+    - c) Mitoz ve mayoz kavramlarına ilişkin farklılıkları listeler.
+  - official_code: FB.8.3.4
+    components:
+    - a) Kalıtımla ilgili kavramlar arasında mantıksal ilişkileri ortaya koyar.
+    - b) Kalıtımla ilgili kavramları uyumlu bir bütün olarak açıklar.
+  - official_code: FB.8.3.5
+    components:
+    - a) Tek karakter çaprazlamaları ile ilgili nitelikleri tanımlar.
+    - b) Tek karakter çaprazlamaları ile ilgili problemler çözerek sonuçlara ilişkin veri toplar ve kaydeder.
+    - c) Sonuçlara ilişkin elde ettiği verileri yorumlar ve değerlendirir.
+  - official_code: FB.8.3.6
+    components:
+    - a) Akraba evliliklerinin genetik sonuçlarına yönelik mantıksal temellendirme yapar.
+    - b) Akraba evliliklerinin genetik sonuçlarına yönelik mantıksal tutarsızlıkları tespit eder.
+    - c) Akraba evliliklerinin genetik sonuçları konusunda geçerli bir fikir oluşturur.
+  - official_code: FB.8.3.7
+    components:
+    - a) Mutasyon ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Mutasyon hakkındaki bilgileri bulur.
+    - c) Mutasyon hakkında bulduğu bilgileri doğrular.
+    - ç) Mutasyon hakkında ulaşılan bilgileri kaydeder.
+  - official_code: FB.8.3.8
+    components:
+    - a) Canlıların yaşadıkları çevreye uyumlarına ilişkin nitelikleri tanımlar.
+    - b) Canlıların yaşadıkları çevreye uyumlarına ilişkin veri toplar ve kaydeder.
+    - c) Canlıların yaşadıkları çevreye uyumlarına ilişkin verileri yorumlar ve değerlendirir.
+- position: 4
+  theme_number: 4
+  title: Sesin Dünyası
+  hours: 18
+  tymm_unit_id: 438
+  tymm_url: https://tymm.meb.gov.tr/x/unite/438
+  summary: null
+  content_framework:
+  - Sesin Oluşumu ve Yayılması
+  - Sesin Madde İle Etkileşimi
+  outcomes:
+  - official_code: FB.8.4.1
+    components:
+    - a) Sesi oluşturan nitelikleri tanımlar.
+    - b) Sesin oluşumuna ilişkin veri toplar ve kaydeder.
+    - c) Sesin titreşim sonucunda oluşarak dalgalar hâlinde yayıldığını yorumlar ve değerlendirir.
+  - official_code: FB.8.4.2
+    components:
+    - a) Sesin yayılabildiği ortamlar ile ilgili deney tasarlar.
+    - b) Deney ile ilgili ölçme ve veri analizi yapar.
+  - official_code: FB.8.4.3
+    components:
+    - a) Çevresindeki seslerin, ince ve kalın işitilmesine neden olan özellikleri ile ilgili deney tasarlar.
+    - b) Deney ile ilgili ölçme ve veri analizi yapar.
+  - official_code: FB.8.4.4
+    components:
+    - a) Ses kaynağından uzaklık ile ses şiddetinin işitmeye etkisi hakkında problemi tanımlar.
+    - b) Ses kaynağından uzaklık ile ses şiddetinin işitmeye etkisi ile ilgili neden sonuç ilişkilerini belirler.
+    - c) Ses kaynağından uzaklık ile ses şiddetinin işitmeye etkisini araştırmaya yönelik değişkenleri belirler.
+    - ç) Ses kaynağından uzaklık ile ses şiddetinin işitmeye etkisini araştırmaya yönelik değişkenleri kontrol eder.
+    - d) Ses kaynağından uzaklık ile ses şiddetinin işitmeye etkisine ilişkin önerme sunar.
+  - official_code: FB.8.4.5
+    components:
+    - a) Sesin iletilmesi, yansıması ve soğurulmasını tanımlar.
+    - b) Sesin iletilmesi, yansıması ve soğrulmasına ilişkin veri toplar ve kaydeder.
+    - c) Akustik uygulamalarının sesin özellikleri ile ilişkili olduğunu yorumlar ve değerlendirir.
+  - official_code: FB.8.4.6
+    components:
+    - a) Ses kirliliğinin canlılara etkisine ilişkin soru veya problem tanımlar.
+    - b) Sorusunu/problemini cevaplamada kullanabileceği ses kirliliğini önlemeye yönelik bir fikir/model geliştirir.
+    - c) Ses kirliliğini önlemeye yönelik araştırma planlayarak gerçekleştirir.
+    - ç) Ses kirliliğini önlemeye yönelik fikir/modelle ilgili verileri analiz ederek yorumlar.
+    - d) Ses kirliliğini önlemeye yönelik fikir/modelle ilgili kanıta dayalı açıklama yaparak çözüm üretir.
+    - e) Ses kirliliğini önlemeye yönelik bilgiyi değerlendirerek paylaşır.
+- position: 5
+  theme_number: 5
+  title: Periyodik Tablo Ve Maddenin Etkileşimi
+  hours: 22
+  tymm_unit_id: 439
+  tymm_url: https://tymm.meb.gov.tr/x/unite/439
+  summary: null
+  content_framework:
+  - Periyodik Tablo
+  - Fiziksel ve Kimyasal Değişimler
+  - Kimyasal Tepkimeler
+  - Asitler ve Bazlar
+  outcomes:
+  - official_code: FB.8.5.1
+    components:
+    - a) Elementleri metal, ametal, yarımetal ve soy gaz olarak niteliklerini tanımlar.
+    - b) Metal, ametal, yarımetal ve soy gazları özelliklerine göre ayrıştırır.
+    - c) Elementleri metal, ametal, yarımetal ve soy gaz olarak gruplandırır.
+    - ç) Elementleri metal, ametal, yarımetal ve soy gaz olarak etiketler.
+  - official_code: FB.8.5.2
+    components:
+    - a) Ön bilgi ve deneyimlerini kullanarak maddelerin fiziksel ve kimyasal değişimine yönelik önermeler oluşturur.
+    - b) Gözleme dayalı olan ve olmayan günlük yaşam ile ilişkili önermeleri karşılaştırır.
+    - c) Tahminlerini temellendirmek için gözlem verilerinden sonuç çıkarır.
+    - ç) Günlük yaşam ile ilişkili gözlenmemiş durumlara ilişkin tahminlerde bulunur.
+    - d) Tahminlerin geçerliliğini oluşturulan ölçütlere göre sorgular.
+  - official_code: FB.8.5.3
+    components:
+    - a) Kimyasal tepkimelerin niteliklerini tanımlar.
+    - b) Yaptığı deneyle ilgili veri toplar ve kaydeder.
+    - c) Deneyle ilgili verileri yorumlar ve değerlendirir.
+  - official_code: FB.8.5.4
+    components:
+    - a) Kimyasal tepkimelerin günlük yaşamdaki etkileri ile ilgili bilgilere ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak konu hakkında bilgilere ulaşır.
+    - c) Konu hakkında ulaştığı bilgileri doğrular.
+    - ç) Ulaştığı bilgileri kaydeder.
+  - official_code: FB.8.5.5
+    components:
+    - a) Asit ve bazların özelliklerini belirler.
+    - b) Asit ve bazların benzer özelliklerini listeler.
+    - c) Asit ve bazların farklı özelliklerini listeler.
+  - official_code: FB.8.5.6
+    components:
+    - a) Ön bilgi ve deneyimlerini kullanarak asit ve bazlarla ilgili önermeler oluşturur.
+    - b) Gözleme dayalı olan ve olmayan günlük yaşam ile ilişkili önermeleri karşılaştırır.
+    - c) Tahminlerini temellendirmek için gözlem verilerinden sonuç çıkarır.
+    - ç) Günlük yaşam ile ilişkili gözlemlenmemiş duruma ilişkin tahminde bulunur.
+    - d) Tahminlerin geçerliğini sorgular.
+  - official_code: FB.8.5.7
+    components:
+    - a) Maddelerin “pH” değerleri ile ilgili örüntü bulur.
+    - b) Maddelerin “pH” değerlerini kullanarak genelleme yapar.
+  - official_code: FB.8.5.8
+    components:
+    - a) Asit ve bazların çeşitli maddeler üzerindeki etkilerini gösteren deney tasarlar.
+    - b) Deney ile ilgili ölçme ve veri analizi yapar.
+- position: 6
+  theme_number: 6
+  title: Elektriğin Yolculuğu
+  hours: 26
+  tymm_unit_id: 440
+  tymm_url: https://tymm.meb.gov.tr/x/unite/440
+  summary: null
+  content_framework:
+  - Ampullerin Bağlanma Şekli
+  - Elektrik Enerjisinin Dönüşmesi
+  outcomes:
+  - official_code: FB.8.6.1
+    components:
+    - a) Ampullerin bağlanma durumuna göre parlaklıklarının değişimini gösteren deney tasarlar.
+    - b) Deney sonucuna ait verileri toplar ve analiz eder.
+  - official_code: FB.8.6.2
+    components:
+    - a) Elektrik akımının niteliklerini tanımlar.
+    - b) Akımın büyüklüğünü ampermetre ile ölçer.
+    - c) Akımın büyüklüğünü amper birimi ile açıklar.
+  - official_code: FB.8.6.3
+    components:
+    - a) Potansiyel farkın niteliklerini tanımlar.
+    - b) Potansiyel fark büyüklüğünü voltmetre ile ölçer.
+    - c) Potansiyel farkın büyüklüğünü volt birimi ile açıklar.
+  - official_code: FB.8.6.4
+    components:
+    - a) Elektrik devresinde akım ve gerilim arasında örüntü oluşturur.
+    - b) Bir elektrik devresi üzerinde akım-gerilim ilişkisine yönelik genelleme yapar.
+  - official_code: FB.8.6.5
+    components:
+    - a) Özgün bir aydınlatma aracı modeli önerir.
+    - b) Aydınlatma aracı modelini yeni kanıtlara göre yeniler.
+  - official_code: FB.8.6.6
+    components:
+    - a) Elektrik enerjisinin dönüşümüne ait nitelikleri belirler.
+    - b) Elektrik enerjisinin ısı, ışık, ses ve hareket enerjisine dönüşüm örneklerini ayrıştırır.
+    - c) Elektrik enerjisinin ısı, ışık, ses ve hareket enerjisine dönüşüm örneklerini gruplandırır.
+    - ç) Elektrik enerjisinin ısı, ışık, ses ve hareket enerjisine dönüşüm örneklerini etiketlendirir.
+  - official_code: FB.8.6.7
+    components:
+    - a) Elektrik enerjisinin ısı, ışık, ses veya hareket enerjisine dönüşümüne yönelik bir model önerir.
+    - b) Tasarladığı modeli yeni kayıtlara göre yeniler.
+  - official_code: FB.8.6.8
+    components:
+    - a) Elektrik üretimi için gerekli olan nitelikleri belirler.
+    - b) Elektrik üretim santrallerini kullanılan enerji kaynaklarına göre ayrıştırır.
+    - c) Elektrik üretim santrallerini kullanılan enerji kaynaklarına göre gruplandırır.
+    - ç) Yenilenebilir ve yenilenemeyen enerji kaynaklarına göre elektrik üretim santrallerini etiketler.
+  - official_code: FB.8.6.9
+    components:
+    - a) Elektrik üretim santralleri hakkında görüşlerini mantıksal temellendirme yapar.
+    - b) Elektrik üretim santralleri hakkında kendi görüşlerini başka görüşlerle mantıksal açıdan kıyaslar.
+    - c) Elektrik üretim santrallerini avantajları ve dezavantajları bakımından tartışır.
+  - official_code: FB.8.6.10
+    components:
+    - a) Elektrik enerjisinin kullanılması hakkında görüşlerini mantıksal çerçevede sunar.
+    - b) Elektrik enerjisinin kullanılması hakkında kendi görüşlerini başka görüşlerle kıyaslayarak mantıksal çelişkileri tespit eder.
+    - c) Elektrik enerjisinin bilinçli ve tasarruflu kullanılmasının aile ve ülke ekonomisine katkılarını kabul eder.
+- position: 7
+  theme_number: 7
+  title: Sürdürülebilir Yaşam Ve Madde Döngüleri
+  hours: 18
+  tymm_unit_id: 441
+  tymm_url: https://tymm.meb.gov.tr/x/unite/441
+  summary: null
+  content_framework:
+  - Enerji Dönüşümleri
+  - Madde Döngüleri ve Çevre Sorunları
+  outcomes:
+  - official_code: FB.8.7.1
+    components:
+    - a) Fotosentez ile bitkilerdeki besin üretimi arasındaki nedensel ilişkileri ortaya koyar.
+    - b) Bitkilerde besin üretiminde fotosentezin önemi konusunda elde ettiği bilgileri uyumlu bir bütün olarak açıklar.
+  - official_code: FB.8.7.2
+    components:
+    - a) Fotosentez hızını etkileyen faktörleri tanımlar.
+    - b) Fotosentez hızı ile onu etkileyen faktörler arasındaki neden sonuç ilişkilerini belirler.
+    - c) Fotosentez hızını etkileyen değişkenleri belirler.
+    - ç) Fotosentez hızını etkileyen değişkenleri kontrol eder.
+    - d) Fotosentez hızını etkileyen faktörlere ait önerme sunar.
+  - official_code: FB.8.7.3
+    components:
+    - a) Solunumu inceleyerek canlılardaki önemi ile ilişkisini ortaya koyar.
+    - b) Canlılarda solunumun önemi konusunda elde ettiği bilgileri uyumlu bir bütün olarak açıklar.
+  - official_code: FB.8.7.4
+    components:
+    - a) Madde döngülerinin niteliklerini tanımlar.
+    - b) Madde döngülerini şema üzerinde inceleyerek veri toplar ve kaydeder.
+    - c) Madde döngülerini yorumlayar ve değerlendirir.
+  - official_code: FB.8.7.5
+    components:
+    - a) Madde döngülerinin yaşam açısından önemi ile ilişkisini ortaya koyar.
+    - b) Madde döngülerinin yaşam açısından önemi konusunda elde ettiği bilgileri uyumlu bir bütün olarak açıklar.
+  - official_code: FB.8.7.6
+    components:
+    - a) Küresel iklim değişikliklerinin nedenleri ve olası sonuçlarına yönelik mantıksal temellendirme yapar.
+    - b) Küresel iklim değişikliklerinin nedenleri ve olası sonuçlarına yönelik mantıksal tutarsızlıkları tespit eder.
+    - c) Küresel iklim değişikliklerinin nedenleri ve olası sonuçları konusunda geçerli bir fikir oluşturur.
+  - official_code: FB.8.7.7
+    components:
+    - a) Ülkemizdeki küresel iklim değişikliğinin sebep olduğu problemi yapılandırır.
+    - b) Yapılandırılan problemi özetler.
+    - c) Problemin çözümüne yönelik gözleme ve veriye dayalı tahmin yürütür.
+    - ç) Problemin çözümüne yönelik önermeler üzerinden akıl yürütür.
+    - d) Ülkemizdeki küresel iklim değişikliğinin sebep olduğu problemin çözümüne yönelik değerlendirme yapar.

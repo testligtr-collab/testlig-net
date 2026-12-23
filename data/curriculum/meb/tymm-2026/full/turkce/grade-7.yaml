@@ -1,0 +1,949 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: turkce
+subject_name: Türkçe
+program:
+  code: tur_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 102
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: tur_t_d_7_1
+  official_code: T.D.7.1
+  skill_area: Dinleme/İzleme
+  description: Dinlemede/izlemede materyal seçimini yönetebilme
+- position: 2
+  code: tur_t_d_7_2
+  official_code: T.D.7.2
+  skill_area: Dinleme/İzleme
+  description: Dinlemede/izlemede strateji ve yöntem seçimlerini yönetebilme
+- position: 3
+  code: tur_t_d_7_4
+  official_code: T.D.7.4
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinde/izlediğinde geçen anlamını bilmediği söz varlığı unsurlarının anlamını tahmin edebilme
+- position: 4
+  code: tur_t_d_7_5
+  official_code: T.D.7.5
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinin/izlediğinin yüzey anlamını belirleyebilme
+- position: 5
+  code: tur_t_d_7_16
+  official_code: T.D.7.16
+  skill_area: Dinleme/İzleme
+  description: Metnin bölümlerini belirlemeye yönelik çözümleme yapabilme
+- position: 6
+  code: tur_t_d_7_27
+  official_code: T.D.7.27
+  skill_area: Dinleme/İzleme
+  description: Dinleme/izleme sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme
+- position: 7
+  code: tur_t_o_7_1
+  official_code: T.O.7.1
+  skill_area: Okuma
+  description: Okumada materyal seçimini yönetebilme
+- position: 8
+  code: tur_t_o_7_2
+  official_code: T.O.7.2
+  skill_area: Okuma
+  description: Okumada strateji ve yöntem seçimlerini yönetebilme
+- position: 9
+  code: tur_t_o_7_3
+  official_code: T.O.7.3
+  skill_area: Okuma
+  description: Okuyacağı metnin içeriğine yönelik tahminde bulunabilme
+- position: 10
+  code: tur_t_o_7_4
+  official_code: T.O.7.4
+  skill_area: Okuma
+  description: Metinde geçen anlamını bilmediği söz varlığı unsurlarının anlamını tahmin edebilme
+- position: 11
+  code: tur_t_o_7_5
+  official_code: T.O.7.5
+  skill_area: Okuma
+  description: Metnin yüzey anlamını belirleyebilme
+- position: 12
+  code: tur_t_o_7_21
+  official_code: T.O.7.21
+  skill_area: Okuma
+  description: Metinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme
+- position: 13
+  code: tur_t_o_7_28
+  official_code: T.O.7.28
+  skill_area: Okuma
+  description: Okuma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme
+- position: 14
+  code: tur_t_k_7_1
+  official_code: T.K.7.1
+  skill_area: Konuşma
+  description: Konuşma sürecini yönetebilme
+- position: 15
+  code: tur_t_k_7_2
+  official_code: T.K.7.2
+  skill_area: Konuşma
+  description: Konuşma yöntem ve tekniklerine yönelik seçimlerini yönetebilme
+- position: 16
+  code: tur_t_k_7_3
+  official_code: T.K.7.3
+  skill_area: Konuşma
+  description: Konuşmasında amaç ve içeriğe yönelik seçimlerini yönetebilme
+- position: 17
+  code: tur_t_k_7_4
+  official_code: T.K.7.4
+  skill_area: Konuşma
+  description: Konuşmasında ön bilgilerinden yararlanabilme
+- position: 18
+  code: tur_t_k_7_26
+  official_code: T.K.7.26
+  skill_area: Konuşma
+  description: Konuşma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme
+- position: 19
+  code: tur_t_y_7_1
+  official_code: T.Y.7.1
+  skill_area: Yazma
+  description: Yazma sürecini yönetebilme
+- position: 20
+  code: tur_t_y_7_2
+  official_code: T.Y.7.2
+  skill_area: Yazma
+  description: Yazma strateji, yöntem ve tekniklerine yönelik seçimlerini yönetebilme
+- position: 21
+  code: tur_t_y_7_3
+  official_code: T.Y.7.3
+  skill_area: Yazma
+  description: Yazısında içerik ve yapıya yönelik seçimlerini yönetebilme
+- position: 22
+  code: tur_t_y_7_18
+  official_code: T.Y.7.18
+  skill_area: Yazma
+  description: Yazısını zenginleştirecek biçimde söz varlığını kullanabilme
+- position: 23
+  code: tur_t_y_7_21
+  official_code: T.Y.7.21
+  skill_area: Yazma
+  description: Yazım kuralları ve noktalama işaretlerini uygulayabilme
+- position: 24
+  code: tur_t_y_7_22
+  official_code: T.Y.7.22
+  skill_area: Yazma
+  description: Yazma sürecine yönelik öz yansıtma yapabilme/kendini uyarlayabilme
+- position: 25
+  code: tur_t_d_7_3
+  official_code: T.D.7.3
+  skill_area: Dinleme/İzleme
+  description: Dinleyeceğinin/izleyeceğinin içeriğine yönelik tahminde bulunabilme
+- position: 26
+  code: tur_t_d_7_14
+  official_code: T.D.7.14
+  skill_area: Dinleme/İzleme
+  description: Bilgilendirici metinlerde metin yapılarından hareketle önemli bilgileri belirlemeye yönelik çözümleme yapabilme
+- position: 27
+  code: tur_t_d_7_17
+  official_code: T.D.7.17
+  skill_area: Dinleme/İzleme
+  description: Bilgilendirici metinde düşünceyi geliştirme yollarını belirlemeye yönelik çözümleme yapabilme
+- position: 28
+  code: tur_t_d_7_18
+  official_code: T.D.7.18
+  skill_area: Dinleme/İzleme
+  description: Dinlediğindeki/izlediğindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme
+- position: 29
+  code: tur_t_d_7_20
+  official_code: T.D.7.20
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinden/izlediğinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme
+- position: 30
+  code: tur_t_d_7_24
+  official_code: T.D.7.24
+  skill_area: Dinleme/İzleme
+  description: Medya içeriğini değerlendirebilme
+- position: 31
+  code: tur_t_o_7_6
+  official_code: T.O.7.6
+  skill_area: Okuma
+  description: Görselle iletilen anlamı belirleyebilme
+- position: 32
+  code: tur_t_o_7_7
+  official_code: T.O.7.7
+  skill_area: Okuma
+  description: Metnin derin anlamını belirlemeye yönelik basit çıkarımlar yapabilme
+- position: 33
+  code: tur_t_o_7_8
+  official_code: T.O.7.8
+  skill_area: Okuma
+  description: Metnin derin anlamını belirlemeye yönelik üst düzey çıkarımlar yapabilme
+- position: 34
+  code: tur_t_o_7_14
+  official_code: T.O.7.14
+  skill_area: Okuma
+  description: Bilgilendirici metinlerde metin yapılarından hareketle önemli bilgileri belirlemeye yönelik çözümleme yapabilme
+- position: 35
+  code: tur_t_o_7_15
+  official_code: T.O.7.15
+  skill_area: Okuma
+  description: Bilgilendirici metinde anahtar kelimeleri belirlemeye yönelik çözümleme yapabilme
+- position: 36
+  code: tur_t_o_7_20
+  official_code: T.O.7.20
+  skill_area: Okuma
+  description: Metinde kullanılan ikna etme tekniklerini belirlemeye yönelik çözümleme yapabilme
+- position: 37
+  code: tur_t_k_7_5
+  official_code: T.K.7.5
+  skill_area: Konuşma
+  description: Konuşmasında uygun tepki verebilme
+- position: 38
+  code: tur_t_k_7_7
+  official_code: T.K.7.7
+  skill_area: Konuşma
+  description: Yaratıcı konuşma yapabilme
+- position: 39
+  code: tur_t_k_7_8
+  official_code: T.K.7.8
+  skill_area: Konuşma
+  description: Hazırlıksız konuşma yapabilme
+- position: 40
+  code: tur_t_k_7_9
+  official_code: T.K.7.9
+  skill_area: Konuşma
+  description: Konuşmasında sesini uygun şekilde kullanabilme
+- position: 41
+  code: tur_t_k_7_13
+  official_code: T.K.7.13
+  skill_area: Konuşma
+  description: Konuşmasında sınıflandırma yapabilme
+- position: 42
+  code: tur_t_k_7_22
+  official_code: T.K.7.22
+  skill_area: Konuşma
+  description: Konuşmasını zenginleştirecek biçimde söz varlığını kullanabilme
+- position: 43
+  code: tur_t_y_7_4
+  official_code: T.Y.7.4
+  skill_area: Yazma
+  description: Yazılı üretim ve yazılı etkileşiminde ön bilgilerinden yararlanabilme
+- position: 44
+  code: tur_t_y_7_5
+  official_code: T.Y.7.5
+  skill_area: Yazma
+  description: Yazılı etkileşiminde uygun tepki verebilme
+- position: 45
+  code: tur_t_y_7_10
+  official_code: T.Y.7.10
+  skill_area: Yazma
+  description: Yazısında sınıflandırma yapabilme
+- position: 46
+  code: tur_t_d_7_7
+  official_code: T.D.7.7
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinin/izlediğinin derin anlamını belirlemeye yönelik basit çıkarımlar yapabilme
+- position: 47
+  code: tur_t_d_7_8
+  official_code: T.D.7.8
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinin/izlediğinin derin anlamını belirlemeye yönelik üst düzey çıkarımlar yapabilme
+- position: 48
+  code: tur_t_d_7_19
+  official_code: T.D.7.19
+  skill_area: Dinleme/İzleme
+  description: Dinlediğinde/izlediğinde kullanılan ikna etme tekniklerini belirlemeye yönelik çözümleme yapabilme
+- position: 49
+  code: tur_t_d_7_23
+  official_code: T.D.7.23
+  skill_area: Dinleme/İzleme
+  description: Dinlediğini/izlediğini değerlendirebilme
+- position: 50
+  code: tur_t_d_7_25
+  official_code: T.D.7.25
+  skill_area: Dinleme/İzleme
+  description: Dinlediğini/izlediğini eleştirebilme
+- position: 51
+  code: tur_t_o_7_16
+  official_code: T.O.7.16
+  skill_area: Okuma
+  description: Metnin bölümlerini belirlemeye yönelik çözümleme yapabilme
+- position: 52
+  code: tur_t_o_7_17
+  official_code: T.O.7.17
+  skill_area: Okuma
+  description: Şiirin biçim özelliklerini belirlemeye yönelik çözümleme yapabilme
+- position: 53
+  code: tur_t_o_7_18
+  official_code: T.O.7.18
+  skill_area: Okuma
+  description: Bilgilendirici metinde düşünceyi geliştirme yollarını belirlemeye yönelik çözümleme yapabilme
+- position: 54
+  code: tur_t_o_7_19
+  official_code: T.O.7.19
+  skill_area: Okuma
+  description: Metindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme
+- position: 55
+  code: tur_t_o_7_23
+  official_code: T.O.7.23
+  skill_area: Okuma
+  description: Okuduğunu özetleyebilme
+- position: 56
+  code: tur_t_k_7_15
+  official_code: T.K.7.15
+  skill_area: Konuşma
+  description: Sözlü olarak özetleyebilme
+- position: 57
+  code: tur_t_k_7_17
+  official_code: T.K.7.17
+  skill_area: Konuşma
+  description: Sözlü olarak tartışmaya katılabilme
+- position: 58
+  code: tur_t_k_7_21
+  official_code: T.K.7.21
+  skill_area: Konuşma
+  description: Konuşmasında düşünceyi geliştirme yollarını kullanabilme
+- position: 59
+  code: tur_t_k_7_25
+  official_code: T.K.7.25
+  skill_area: Konuşma
+  description: Konuşmasında beden dilini ve mekânı etkili kullanabilme
+- position: 60
+  code: tur_t_y_7_9
+  official_code: T.Y.7.9
+  skill_area: Yazma
+  description: Yazısında karşılaştırma yapabilme
+- position: 61
+  code: tur_t_y_7_17
+  official_code: T.Y.7.17
+  skill_area: Yazma
+  description: Yazısında düşünceyi geliştirme yollarını kullanabilme
+- position: 62
+  code: tur_t_d_7_6
+  official_code: T.D.7.6
+  skill_area: Dinleme/İzleme
+  description: Görselle iletilen anlamı belirleyebilme
+- position: 63
+  code: tur_t_d_7_11
+  official_code: T.D.7.11
+  skill_area: Dinleme/İzleme
+  description: Dinlediğindeki/izlediğindeki unsurları sınıflandırabilme
+- position: 64
+  code: tur_t_d_7_12
+  official_code: T.D.7.12
+  skill_area: Dinleme/İzleme
+  description: Dinlediğini/izlediğini yorumlayabilme
+- position: 65
+  code: tur_t_o_7_9
+  official_code: T.O.7.9
+  skill_area: Okuma
+  description: Metin içi karşılaştırma yapabilme
+- position: 66
+  code: tur_t_o_7_10
+  official_code: T.O.7.10
+  skill_area: Okuma
+  description: Metinler arası karşılaştırma yapabilme
+- position: 67
+  code: tur_t_o_7_11
+  official_code: T.O.7.11
+  skill_area: Okuma
+  description: Metindeki unsurları sınıflandırabilme
+- position: 68
+  code: tur_t_o_7_22
+  official_code: T.O.7.22
+  skill_area: Okuma
+  description: Çoklu ortam ögelerine yönelik çözümleme yapabilme
+- position: 69
+  code: tur_t_o_7_26
+  official_code: T.O.7.26
+  skill_area: Okuma
+  description: Metni eleştirebilme
+- position: 70
+  code: tur_t_k_7_11
+  official_code: T.K.7.11
+  skill_area: Konuşma
+  description: Konuşmasında tahminlerinden yararlanabilme
+- position: 71
+  code: tur_t_k_7_12
+  official_code: T.K.7.12
+  skill_area: Konuşma
+  description: Konuşmasında karşılaştırma yapabilme
+- position: 72
+  code: tur_t_k_7_20
+  official_code: T.K.7.20
+  skill_area: Konuşma
+  description: Hazırlıklı konuşmasını yapılandırabilme
+- position: 73
+  code: tur_t_k_7_23
+  official_code: T.K.7.23
+  skill_area: Konuşma
+  description: Konuşmasında açık ve örtük ifadeleri kullanabilme
+- position: 74
+  code: tur_t_y_7_6
+  official_code: T.Y.7.6
+  skill_area: Yazma
+  description: Yazısında çoklu ortam ögeleriyle içerik oluşturabilme
+- position: 75
+  code: tur_t_y_7_7
+  official_code: T.Y.7.7
+  skill_area: Yazma
+  description: Yaratıcı yazı yazabilme
+- position: 76
+  code: tur_t_y_7_8
+  official_code: T.Y.7.8
+  skill_area: Yazma
+  description: Yazılı üretim ve yazılı etkileşiminde tahminlerinden yararlanabilme
+- position: 77
+  code: tur_t_y_7_12
+  official_code: T.Y.7.12
+  skill_area: Yazma
+  description: Yazılı olarak özetleyebilme
+- position: 78
+  code: tur_t_d_7_9
+  official_code: T.D.7.9
+  skill_area: Dinleme/İzleme
+  description: Dinlediğini/izlediğini kendi içinde karşılaştırabilme
+- position: 79
+  code: tur_t_d_7_15
+  official_code: T.D.7.15
+  skill_area: Dinleme/İzleme
+  description: Bilgilendirici metinde anahtar kelimeleri belirlemeye yönelik çözümleme yapabilme
+- position: 80
+  code: tur_t_d_7_22
+  official_code: T.D.7.22
+  skill_area: Dinleme/İzleme
+  description: Dinlediğini/izlediğini özetleyebilme
+- position: 81
+  code: tur_t_o_7_12
+  official_code: T.O.7.12
+  skill_area: Okuma
+  description: Metni yorumlayabilme
+- position: 82
+  code: tur_t_o_7_24
+  official_code: T.O.7.24
+  skill_area: Okuma
+  description: Okuduğunu değerlendirebilme
+- position: 83
+  code: tur_t_o_7_27
+  official_code: T.O.7.27
+  skill_area: Okuma
+  description: Metindeki probleme çözüm üretebilme
+- position: 84
+  code: tur_t_k_7_14
+  official_code: T.K.7.14
+  skill_area: Konuşma
+  description: Yorumunu sözlü olarak ifade edebilme
+- position: 85
+  code: tur_t_k_7_16
+  official_code: T.K.7.16
+  skill_area: Konuşma
+  description: Değerlendirmesini sözlü olarak ifade edebilme
+- position: 86
+  code: tur_t_k_7_18
+  official_code: T.K.7.18
+  skill_area: Konuşma
+  description: Eleştirisini sözlü olarak ifade edebilme
+- position: 87
+  code: tur_t_k_7_19
+  official_code: T.K.7.19
+  skill_area: Konuşma
+  description: Problem çözümüne yönelik konuşma yapabilme
+- position: 88
+  code: tur_t_y_7_11
+  official_code: T.Y.7.11
+  skill_area: Yazma
+  description: Yorumunu yazılı olarak ifade edebilme
+- position: 89
+  code: tur_t_y_7_13
+  official_code: T.Y.7.13
+  skill_area: Yazma
+  description: Değerlendirmesini yazılı olarak ifade edebilme
+- position: 90
+  code: tur_t_y_7_14
+  official_code: T.Y.7.14
+  skill_area: Yazma
+  description: Yazılı üretiminde ve yazılı etkileşiminde tartışabilme
+- position: 91
+  code: tur_t_y_7_15
+  official_code: T.Y.7.15
+  skill_area: Yazma
+  description: Eleştirisini yazılı olarak ifade edebilme
+- position: 92
+  code: tur_t_y_7_16
+  official_code: T.Y.7.16
+  skill_area: Yazma
+  description: Problem çözümüne yönelik yazabilme
+- position: 93
+  code: tur_t_d_7_10
+  official_code: T.D.7.10
+  skill_area: Dinleme/İzleme
+  description: Dinledikleri/izledikleri arasında karşılaştırma yapabilme
+- position: 94
+  code: tur_t_d_7_13
+  official_code: T.D.7.13
+  skill_area: Dinleme/İzleme
+  description: Öyküleyici metinlerdeki hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme
+- position: 95
+  code: tur_t_d_7_21
+  official_code: T.D.7.21
+  skill_area: Dinleme/İzleme
+  description: Çoklu ortam ögelerine yönelik çözümleme yapabilme
+- position: 96
+  code: tur_t_o_7_13
+  official_code: T.O.7.13
+  skill_area: Okuma
+  description: Öyküleyici metinlerdeki hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme
+- position: 97
+  code: tur_t_o_7_25
+  official_code: T.O.7.25
+  skill_area: Okuma
+  description: Basılı ve dijital medya metinlerini değerlendirebilme
+- position: 98
+  code: tur_t_k_7_6
+  official_code: T.K.7.6
+  skill_area: Konuşma
+  description: Konuşmasında çoklu ortam ögeleriyle içerik oluşturabilme
+- position: 99
+  code: tur_t_k_7_10
+  official_code: T.K.7.10
+  skill_area: Konuşma
+  description: Sözlü sunum yapabilme
+- position: 100
+  code: tur_t_k_7_24
+  official_code: T.K.7.24
+  skill_area: Konuşma
+  description: Uygun geçiş ve bağlantı ifadelerini kullanabilme
+- position: 101
+  code: tur_t_y_7_19
+  official_code: T.Y.7.19
+  skill_area: Yazma
+  description: Yazısında açık ve örtük ifade etmeye yönelik yapıları kullanabilme
+- position: 102
+  code: tur_t_y_7_20
+  official_code: T.Y.7.20
+  skill_area: Yazma
+  description: Uygun geçiş ve bağlantı ifadelerini kullanabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hayat Boyu Gelişim
+  hours: 29
+  tymm_unit_id: 287
+  tymm_url: https://tymm.meb.gov.tr/x/unite/287
+  summary: null
+  content_framework:
+  - Motivasyon
+  - Çalışkanlık
+  - Başarı
+  - Zaman Yönetimi
+  - Karar Verme
+  - Çözümleme
+  - Tahmin Etme
+  - Söz Varlığı
+  - Yansıtma
+  outcomes:
+  - official_code: T.D.7.1
+    components: []
+  - official_code: T.D.7.2
+    components: []
+  - official_code: T.D.7.4
+    components: []
+  - official_code: T.D.7.5
+    components: []
+  - official_code: T.D.7.16
+    components: []
+  - official_code: T.D.7.27
+    components: []
+  - official_code: T.O.7.1
+    components: []
+  - official_code: T.O.7.2
+    components: []
+  - official_code: T.O.7.3
+    components: []
+  - official_code: T.O.7.4
+    components: []
+  - official_code: T.O.7.5
+    components: []
+  - official_code: T.O.7.21
+    components: []
+  - official_code: T.O.7.28
+    components: []
+  - official_code: T.K.7.1
+    components: []
+  - official_code: T.K.7.2
+    components: []
+  - official_code: T.K.7.3
+    components: []
+  - official_code: T.K.7.4
+    components: []
+  - official_code: T.K.7.26
+    components: []
+  - official_code: T.Y.7.1
+    components: []
+  - official_code: T.Y.7.2
+    components: []
+  - official_code: T.Y.7.3
+    components: []
+  - official_code: T.Y.7.18
+    components: []
+  - official_code: T.Y.7.21
+    components: []
+  - official_code: T.Y.7.22
+    components: []
+- position: 2
+  theme_number: 2
+  title: Bir Hilal Uğruna
+  hours: 28
+  tymm_unit_id: 290
+  tymm_url: https://tymm.meb.gov.tr/x/unite/290
+  summary: null
+  content_framework:
+  - Millî Mücadele
+  - Millî Egemenlik
+  - Atatürk
+  - Kahramanlık
+  - Sınıflandırma
+  - Metin Yapıları
+  - Düşünceyi Geliştirme Yolları
+  - Söz Sanatları
+  - Medya İçerikleri
+  - Derin Anlam
+  - İkna Etme Teknikleri
+  outcomes:
+  - official_code: T.D.7.2
+    components: []
+  - official_code: T.D.7.3
+    components: []
+  - official_code: T.D.7.14
+    components: []
+  - official_code: T.D.7.17
+    components: []
+  - official_code: T.D.7.18
+    components: []
+  - official_code: T.D.7.20
+    components: []
+  - official_code: T.D.7.24
+    components: []
+  - official_code: T.D.7.27
+    components: []
+  - official_code: T.O.7.2
+    components: []
+  - official_code: T.O.7.6
+    components: []
+  - official_code: T.O.7.7
+    components: []
+  - official_code: T.O.7.8
+    components: []
+  - official_code: T.O.7.14
+    components: []
+  - official_code: T.O.7.15
+    components: []
+  - official_code: T.O.7.20
+    components: []
+  - official_code: T.O.7.28
+    components: []
+  - official_code: T.K.7.1
+    components: []
+  - official_code: T.K.7.5
+    components: []
+  - official_code: T.K.7.7
+    components: []
+  - official_code: T.K.7.8
+    components: []
+  - official_code: T.K.7.9
+    components: []
+  - official_code: T.K.7.13
+    components: []
+  - official_code: T.K.7.22
+    components: []
+  - official_code: T.K.7.26
+    components: []
+  - official_code: T.Y.7.3
+    components: []
+  - official_code: T.Y.7.4
+    components: []
+  - official_code: T.Y.7.5
+    components: []
+  - official_code: T.Y.7.10
+    components: []
+  - official_code: T.Y.7.21
+    components: []
+  - official_code: T.Y.7.22
+    components: []
+- position: 3
+  theme_number: 3
+  title: İletişim Ve Sosyal İlişkiler
+  hours: 28
+  tymm_unit_id: 291
+  tymm_url: https://tymm.meb.gov.tr/x/unite/291
+  summary: null
+  content_framework:
+  - İletişim
+  - İletişim Ortamları
+  - Nezaket ve Görgü Kuralları
+  - Çıkarım
+  - Çözümleme
+  - Eleştirme
+  - Değerlendirme
+  - Özetleme
+  - Düşünceyi Geliştirme Yolları
+  - Söz Sanatları
+  - Tartışma
+  outcomes:
+  - official_code: T.D.7.1
+    components: []
+  - official_code: T.D.7.7
+    components: []
+  - official_code: T.D.7.8
+    components: []
+  - official_code: T.D.7.19
+    components: []
+  - official_code: T.D.7.23
+    components: []
+  - official_code: T.D.7.25
+    components: []
+  - official_code: T.D.7.27
+    components: []
+  - official_code: T.O.7.1
+    components: []
+  - official_code: T.O.7.16
+    components: []
+  - official_code: T.O.7.17
+    components: []
+  - official_code: T.O.7.18
+    components: []
+  - official_code: T.O.7.19
+    components: []
+  - official_code: T.O.7.23
+    components: []
+  - official_code: T.O.7.28
+    components: []
+  - official_code: T.K.7.1
+    components: []
+  - official_code: T.K.7.15
+    components: []
+  - official_code: T.K.7.17
+    components: []
+  - official_code: T.K.7.21
+    components: []
+  - official_code: T.K.7.25
+    components: []
+  - official_code: T.K.7.26
+    components: []
+  - official_code: T.Y.7.1
+    components: []
+  - official_code: T.Y.7.9
+    components: []
+  - official_code: T.Y.7.17
+    components: []
+  - official_code: T.Y.7.21
+    components: []
+  - official_code: T.Y.7.22
+    components: []
+- position: 4
+  theme_number: 4
+  title: Türk Sanatı
+  hours: 29
+  tymm_unit_id: 293
+  tymm_url: https://tymm.meb.gov.tr/x/unite/293
+  summary: null
+  content_framework:
+  - Klasik Türk Sanatları
+  - Geleneksel El Sanatları
+  - Mimari
+  - Resim
+  - Müzik
+  - Karşılaştırma
+  - Eleştirme
+  - Görselle İletilen Anlam
+  - Açık ve Örtük İfade
+  - Hazırlıklı Konuşma
+  - Yazım ve Noktalama
+  - Çoklu Ortam Ögeleri
+  outcomes:
+  - official_code: T.D.7.1
+    components: []
+  - official_code: T.D.7.2
+    components: []
+  - official_code: T.D.7.6
+    components: []
+  - official_code: T.D.7.11
+    components: []
+  - official_code: T.D.7.12
+    components: []
+  - official_code: T.D.7.27
+    components: []
+  - official_code: T.O.7.1
+    components: []
+  - official_code: T.O.7.2
+    components: []
+  - official_code: T.O.7.9
+    components: []
+  - official_code: T.O.7.10
+    components: []
+  - official_code: T.O.7.11
+    components: []
+  - official_code: T.O.7.22
+    components: []
+  - official_code: T.O.7.26
+    components: []
+  - official_code: T.O.7.28
+    components: []
+  - official_code: T.K.7.1
+    components: []
+  - official_code: T.K.7.11
+    components: []
+  - official_code: T.K.7.12
+    components: []
+  - official_code: T.K.7.20
+    components: []
+  - official_code: T.K.7.23
+    components: []
+  - official_code: T.K.7.26
+    components: []
+  - official_code: T.Y.7.3
+    components: []
+  - official_code: T.Y.7.6
+    components: []
+  - official_code: T.Y.7.7
+    components: []
+  - official_code: T.Y.7.8
+    components: []
+  - official_code: T.Y.7.12
+    components: []
+  - official_code: T.Y.7.21
+    components: []
+  - official_code: T.Y.7.22
+    components: []
+- position: 5
+  theme_number: 5
+  title: Okuma Kültürü
+  hours: 28
+  tymm_unit_id: 309
+  tymm_url: https://tymm.meb.gov.tr/x/unite/309
+  summary: null
+  content_framework:
+  - Okuma
+  - Okuma Alışkanlığı
+  - Dijital Okuma
+  - Anahtar Kelime
+  - Karşılaştırma
+  - Çözümleme
+  - Yorumlama
+  - Değerlendirme
+  - Tartışma
+  - Problem Çözme
+  outcomes:
+  - official_code: T.D.7.1
+    components: []
+  - official_code: T.D.7.2
+    components: []
+  - official_code: T.D.7.9
+    components: []
+  - official_code: T.D.7.15
+    components: []
+  - official_code: T.D.7.22
+    components: []
+  - official_code: T.D.7.27
+    components: []
+  - official_code: T.O.7.1
+    components: []
+  - official_code: T.O.7.2
+    components: []
+  - official_code: T.O.7.12
+    components: []
+  - official_code: T.O.7.24
+    components: []
+  - official_code: T.O.7.27
+    components: []
+  - official_code: T.O.7.28
+    components: []
+  - official_code: T.K.7.1
+    components: []
+  - official_code: T.K.7.14
+    components: []
+  - official_code: T.K.7.16
+    components: []
+  - official_code: T.K.7.18
+    components: []
+  - official_code: T.K.7.19
+    components: []
+  - official_code: T.K.7.26
+    components: []
+  - official_code: T.Y.7.3
+    components: []
+  - official_code: T.Y.7.11
+    components: []
+  - official_code: T.Y.7.13
+    components: []
+  - official_code: T.Y.7.14
+    components: []
+  - official_code: T.Y.7.15
+    components: []
+  - official_code: T.Y.7.16
+    components: []
+  - official_code: T.Y.7.21
+    components: []
+  - official_code: T.Y.7.22
+    components: []
+- position: 6
+  theme_number: 6
+  title: Hak Ve Sorumluluklar
+  hours: 28
+  tymm_unit_id: 312
+  tymm_url: https://tymm.meb.gov.tr/x/unite/312
+  summary: null
+  content_framework:
+  - Hak
+  - Sorumluluk
+  - Adalet
+  - Özgürlük
+  - Eşitlik
+  - Barış
+  - Karşılaştırma
+  - Çözümleme
+  - Değerlendirme
+  - Sözlü Sunum
+  - Çoklu Ortam Ögeleri
+  - Geçiş ve Bağlantı İfadeleri
+  - Açık ve Örtük İfade
+  outcomes:
+  - official_code: T.D.7.1
+    components: []
+  - official_code: T.D.7.10
+    components: []
+  - official_code: T.D.7.13
+    components: []
+  - official_code: T.D.7.21
+    components: []
+  - official_code: T.D.7.27
+    components: []
+  - official_code: T.O.7.1
+    components: []
+  - official_code: T.O.7.13
+    components: []
+  - official_code: T.O.7.25
+    components: []
+  - official_code: T.O.7.28
+    components: []
+  - official_code: T.K.7.1
+    components: []
+  - official_code: T.K.7.6
+    components: []
+  - official_code: T.K.7.10
+    components: []
+  - official_code: T.K.7.24
+    components: []
+  - official_code: T.K.7.26
+    components: []
+  - official_code: T.Y.7.1
+    components: []
+  - official_code: T.Y.7.19
+    components: []
+  - official_code: T.Y.7.20
+    components: []
+  - official_code: T.Y.7.21
+    components: []
+  - official_code: T.Y.7.22
+    components: []

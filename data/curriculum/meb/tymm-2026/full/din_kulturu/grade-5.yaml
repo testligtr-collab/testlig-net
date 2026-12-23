@@ -1,0 +1,244 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: din_kulturu
+subject_name: Din Kültürü ve Ahlak Bilgisi
+program:
+  code: dkab_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 18
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: dkab_dkab_5_1_1
+  official_code: DKAB.5.1.1
+  description: Evrendeki mükemmel düzene ilişkin akıl yürütebilme
+- position: 2
+  code: dkab_dkab_5_1_2
+  official_code: DKAB.5.1.2
+  description: Evrendeki mükemmel düzeni gözlem yoluyla fark edip Allah’ın (cc) varlığı ve birliğini gözleme dayalı tahmin edebilme
+- position: 3
+  code: dkab_dkab_5_1_3
+  official_code: DKAB.5.1.3
+  description: Allah’ın (cc) güzel isimleri hakkında bilgi toplayabilme
+- position: 4
+  code: dkab_dkab_5_1_4
+  official_code: DKAB.5.1.4
+  description: İhlas suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 5
+  code: dkab_dkab_5_2_1
+  official_code: DKAB.5.2.1
+  description: Namaz ibadetini özetleyebilme
+- position: 6
+  code: dkab_dkab_5_2_2
+  official_code: DKAB.5.2.2
+  description: Namazın kılınışını gözlemleyebilme
+- position: 7
+  code: dkab_dkab_5_2_3
+  official_code: DKAB.5.2.3
+  description: Namazın insan hayatına etkileri hakkında düşünebilme
+- position: 8
+  code: dkab_dkab_5_2_4
+  official_code: DKAB.5.2.4
+  description: Tahiyyat duasını ve bu duanın anlamını okuyarak yorumlayabilme
+- position: 9
+  code: dkab_dkab_5_3_1
+  official_code: DKAB.5.3.1
+  description: Kur’an-ı Kerim’in iç düzenini çözümleyebilme
+- position: 10
+  code: dkab_dkab_5_3_2
+  official_code: DKAB.5.3.2
+  description: Kur’an-ı Kerim’in temel özellikleri hakkında bilgi toplayabilme
+- position: 11
+  code: dkab_dkab_5_3_3
+  official_code: DKAB.5.3.3
+  description: Kuran-ı Kerim’in ana konularını sınıflandırabilme
+- position: 12
+  code: dkab_dkab_5_3_4
+  official_code: DKAB.5.3.4
+  description: Kevser suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 13
+  code: dkab_dkab_5_4_1
+  official_code: DKAB.5.4.1
+  description: Peygamberlik hakkında akıl yürütebilme
+- position: 14
+  code: dkab_dkab_5_4_2
+  official_code: DKAB.5.4.2
+  description: Peygamber kıssalarında verilen öğütleri sentezleyebilme
+- position: 15
+  code: dkab_dkab_5_4_3
+  official_code: DKAB.5.4.3
+  description: Kureyş suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 16
+  code: dkab_dkab_5_5_1
+  official_code: DKAB.5.5.1
+  description: Dinin mimarimize etkisini çözümleyebilme
+- position: 17
+  code: dkab_dkab_5_5_2
+  official_code: DKAB.5.5.2
+  description: Camilerin bölümlerini tanıyabilme
+- position: 18
+  code: dkab_dkab_5_5_3
+  official_code: DKAB.5.5.3
+  description: Kültürümüzde yer alan cami örneklerini karşılaştırabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Allah İnancı
+  hours: 14
+  tymm_unit_id: 53
+  tymm_url: https://tymm.meb.gov.tr/x/unite/53
+  summary: null
+  content_framework:
+  - Evrendeki Mükemmel Düzen
+  - Allah’ın Varlığı ve Birliği
+  - Allah’ın Güzel İsimleri
+  - 'Bir Sure Öğreniyorum: İhlas Suresi'
+  outcomes:
+  - official_code: DKAB.5.1.1
+    components:
+    - a) Evrendeki mükemmel düzene ilişkin gözlem yapar.
+    - b) Evrendeki mükemmel düzenle ilgili örüntüler bulur.
+    - c) Evrendeki mükemmel düzene dair genellemeler yapar.
+  - official_code: DKAB.5.1.2
+    components:
+    - a) Evrendeki mükemmel düzene ilişkin ön gözlem veya tecrübeyi Allah’ın (cc) varlığı ve birliği ile ilişkilendirir.
+    - b) Bu ilişkilerden hareketle Allah’ın (cc) var ve bir olduğuna dair çıkarım yapar.
+    - c) Tevhit inancına ilişkin sonuç çıkarır.
+  - official_code: DKAB.5.1.3
+    components:
+    - a) Allah’ın (cc) güzel isimleri konusunu araştırır.
+    - b) Allah’ın (cc) güzel isimleri hakkında bilgi toplar.
+    - c) Allah’ın (cc) güzel isimleri hakkında ulaştığı bilgileri doğrular.
+    - ç) Allah’ın (cc) güzel isimleri hakkında ulaştığı bilgileri kaydeder.
+  - official_code: DKAB.5.1.4
+    components:
+    - a) İhlas suresini ve bu surenin anlamını okur.
+    - b) İhlas suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) İhlas suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 2
+  theme_number: 2
+  title: Namaz
+  hours: 18
+  tymm_unit_id: 59
+  tymm_url: https://tymm.meb.gov.tr/x/unite/59
+  summary: null
+  content_framework:
+  - 'Allah’ın Huzurunda Olmak: Namaz'
+  - Namazın Kılınışı
+  - Namazın İnsana Kazandırdıkları
+  - 'Bir Dua Öğreniyorum: Tahiyyat Duası'
+  outcomes:
+  - official_code: DKAB.5.2.1
+    components:
+    - a) Namaz ibadetiyle ilgili çözümleme yapar.
+    - b) Namazı farz, vacip ve nafile olarak sınıflandırır.
+    - c) Namaz ibadetinin önemini kendi cümleleri ile aktarır.
+  - official_code: DKAB.5.2.2
+    components:
+    - a) Namazın kılınışını gözlemlemek için hazırlık ve kılınış şartlarını ölçüt olarak açıklar.
+    - b) Namazın kılınışı hakkında öğretmen rehberliğinde bilgi toplar.
+    - c) Namazın kılınışı hakkında topladığı bilgileri sınıflandırır ve kaydeder.
+  - official_code: DKAB.5.2.3
+    components:
+    - a) Namazın insan hayatına etkilerini araştırır.
+    - b) Namazın insana kazandırdıkları hakkında sonuç çıkarır.
+    - c) Namazın insana kazandırdıkları hakkında ulaştığı çıkarımları davranışlarına yansıtır.
+  - official_code: DKAB.5.2.4
+    components:
+    - a) Tahiyyat duasını ve bu duanın anlamını okur.
+    - b) Tahiyyat duasının anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Tahiyyat duasının anlamını değiştirmeyecek şekilde özetler.
+- position: 3
+  theme_number: 3
+  title: Kur’an-ı Kerim
+  hours: 14
+  tymm_unit_id: 64
+  tymm_url: https://tymm.meb.gov.tr/x/unite/64
+  summary: null
+  content_framework:
+  - Kur’an-ı Kerim’in İç Düzeni
+  - Kur’an-ı Kerim’in Temel Özellikleri
+  - Kur’an-ı Kerim’in Ana Konuları
+  - 'Bir Sure Öğreniyorum: Kevser Suresi'
+  outcomes:
+  - official_code: DKAB.5.3.1
+    components:
+    - a) Kur’an-ı Kerim’in iç düzenini inceler.
+    - b) Ayet, sure ve cüz arasındaki ilişkileri inceler.
+  - official_code: DKAB.5.3.2
+    components:
+    - a) Kur’an-ı Kerim’in temel özellikleri konusunu araştırır.
+    - b) Kur’an-ı Kerim’in temel özellikleri hakkında bilgi toplar.
+    - c) Kur’an-ı Kerim’in temel özellikleri hakkında ulaştığı bilgileri öğretmen rehberliğinde doğrular.
+    - ç) Kur’an-ı Kerim’in temel özellikleri hakkında ulaştığı bilgileri kaydeder.
+  - official_code: DKAB.5.3.3
+    components:
+    - a) Kur’an-ı Kerim’i, hayatı tüm yönleriyle ele alan bir ölçüt olarak kabul eder.
+    - b) Kur’an-ı Kerim’in ana konularını bölümlere ayırır.
+    - c) Kur’an-ı Kerim’in ana konularını tasnif eder.
+    - ç) Kur’an-ı Kerim’in ana konularını listeler.
+  - official_code: DKAB.5.3.4
+    components:
+    - a) Kevser suresini ve bu surenin anlamını okur.
+    - b) Kevser suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Kevser suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 4
+  theme_number: 4
+  title: Peygamber Kıssaları
+  hours: 12
+  tymm_unit_id: 70
+  tymm_url: https://tymm.meb.gov.tr/x/unite/70
+  summary: null
+  content_framework:
+  - 'Allah’ın Elçileri: Peygamberler'
+  - 'Kur’an-ı Kerim’den Öğütler: Peygamber Kıssaları'
+  - 'Bir Sure Öğreniyorum: Kureyş Suresi'
+  outcomes:
+  - official_code: DKAB.5.4.1
+    components:
+    - a) Peygamberlerin görevlerini araştırır.
+    - b) Peygamberlerin görevleri ile örnek olmaları arasında parça - bütün ilişkisi kurar.
+    - c) Peygamberlerin görevleriyle ilgili çıkarım yapar.
+  - official_code: DKAB.5.4.2
+    components:
+    - a) Peygamber kıssalarında verilen öğütleri inceler.
+    - b) Peygamber kıssalarında verilen öğütler arasında ilişki kurar.
+    - c) Peygamber kıssalarında verilen öğütleri birleştirerek bunlar hakkında özgün bir bütün oluşturur.
+  - official_code: DKAB.5.4.3
+    components:
+    - a) Kureyş suresini ve bu surenin anlamını okur.
+    - b) Kureyş suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Kureyş suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 5
+  theme_number: 5
+  title: Mimarimizde Dinî Motifler
+  hours: 10
+  tymm_unit_id: 71
+  tymm_url: https://tymm.meb.gov.tr/x/unite/71
+  summary: null
+  content_framework:
+  - Dinin Mimarimize Etkisi
+  - Camileri Tanıyalım
+  - Kültürümüzden Cami Örnekleri
+  outcomes:
+  - official_code: DKAB.5.5.1
+    components:
+    - a) Dinin mimariye etki ettiği hususları araştırır.
+    - b) Dinin mimariye etki ettiği hususlar arasındaki ilişkiyi inceler.
+  - official_code: DKAB.5.5.2
+    components:
+    - a) Camilerin bölümleri ile ilgili ölçüt belirler.
+    - b) Camilerin bölümlerini ayrıştırır.
+    - c) Camilerin bölümlerini iç ve dış olarak tasnif eder.
+    - ç) Camilerin iç ve dış bölümlerini listeler.
+  - official_code: DKAB.5.5.3
+    components:
+    - a) Kültürümüzde yer alan cami örneklerinin özelliklerini araştırır.
+    - b) Kültürümüzde yer alan cami örneklerinin benzer özelliklerini listeler.
+    - c) Kültürümüzde yer alan cami örneklerinin farklı özelliklerini listeler.

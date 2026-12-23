@@ -1,0 +1,446 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: mat_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 30
+expected_theme_count: 9
+outcomes:
+- position: 1
+  code: mat_mat_7_1_1
+  official_code: MAT.7.1.1
+  description: Gerçek yaşam ya da matematiksel durumlarda doğal sayı, tam sayı ve rasyonel sayıları yorumlayabilme
+- position: 2
+  code: mat_mat_7_1_2
+  official_code: MAT.7.1.2
+  description: Gerçek yaşam durumlarında rasyonel sayıların ondalık gösterimlerini yansıtabilme
+- position: 3
+  code: mat_mat_7_1_3
+  official_code: MAT.7.1.3
+  description: Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme
+- position: 4
+  code: mat_mat_7_1_4
+  official_code: MAT.7.1.4
+  description: Rasyonel sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme
+- position: 5
+  code: mat_mat_7_1_5
+  official_code: MAT.7.1.5
+  description: Gerçek yaşam durumları üzerinden oran ilişkileri hakkında muhakeme yapabilme
+- position: 6
+  code: mat_mat_7_1_6
+  official_code: MAT.7.1.6
+  description: Gerçek yaşam durumları üzerinden orantılı durumları yorumlayabilme
+- position: 7
+  code: mat_mat_7_1_7
+  official_code: MAT.7.1.7
+  description: Gerçek yaşam durumları üzerinden doğru orantılı durumlara ilişkin problemleri çözebilme
+- position: 8
+  code: mat_mat_7_2_1
+  official_code: MAT.7.2.1
+  description: Gerçek yaşam durumları ya da matematiksel durumlar üzerinden cebirsel ifadelerle toplama, çıkarma ve bir rasyonel sayıyla çarpma işlemlerini yorumlayabilme
+- position: 9
+  code: mat_mat_7_2_2
+  official_code: MAT.7.2.2
+  description: Birinci dereceden bir bilinmeyenli denklem ve birinci dereceden bir bilinmeyenli eşitsizlik içeren gerçek yaşam problemlerini çözebilme
+- position: 10
+  code: mat_mat_7_2_3
+  official_code: MAT.7.2.3
+  description: Sayılar ve özelliklerini içeren ispatlara ilişkin matematiksel muhakeme yapabilme
+- position: 11
+  code: mat_mat_7_2_4
+  official_code: MAT.7.2.4
+  description: Temel aritmetik ve cebirsel ifadelerle işlem içeren durumlardaki süreci algoritma ifade yöntemlerini kullanarak yapılandırabilme
+- position: 12
+  code: mat_mat_7_3_1
+  official_code: MAT.7.3.1
+  description: Şekillerin yansıma dönüşümü altındaki görüntülerinin oluşturulmasına dair çıkarım yapabilme
+- position: 13
+  code: mat_mat_7_3_2
+  official_code: MAT.7.3.2
+  description: Yansıma dönüşümündeki deneyimlerini orta dikme ve açıortay inşasına yansıtabilme
+- position: 14
+  code: mat_mat_7_4_1
+  official_code: MAT.7.4.1
+  description: Eş küplerle oluşturulan yapılar ile görünümleri arasındaki ilişkiyi çözümleyebilme
+- position: 15
+  code: mat_mat_7_4_2
+  official_code: MAT.7.4.2
+  description: Dikdörtgenler prizmasının yüzey alanını yorumlayabilme
+- position: 16
+  code: mat_mat_7_4_3
+  official_code: MAT.7.4.3
+  description: Dikdörtgenler prizmasının hacmini eş nesneler aracılığıyla yorumlayabilme
+- position: 17
+  code: mat_mat_7_4_4
+  official_code: MAT.7.4.4
+  description: Dikdörtgenler prizmasının hacim bağıntısını değerlendirebilme
+- position: 18
+  code: mat_mat_7_4_5
+  official_code: MAT.7.4.5
+  description: Hacim ölçme birimleri arasındaki ilişkileri değerlendirebilme
+- position: 19
+  code: mat_mat_7_4_6
+  official_code: MAT.7.4.6
+  description: Günlük hayat durumlarında dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problem çözebilme
+- position: 20
+  code: mat_mat_7_4_7
+  official_code: MAT.7.4.7
+  description: Dikdörtgenin, paralelkenarın alanına ve çemberin uzunluğuna ilişkin deneyimlerini dairenin alan bağıntısına yansıtabilme
+- position: 21
+  code: mat_mat_7_4_8
+  official_code: MAT.7.4.8
+  description: Çemberde merkez açı ve gördüğü yay uzunluğu arasındaki ilişkiden yola çıkarak daire ve daire diliminin alanları arasındaki ilişkiye yönelik analojik akıl yürütebilme
+- position: 22
+  code: mat_mat_7_4_9
+  official_code: MAT.7.4.9
+  description: Eşkenar dörtgen ve yamuğun alan bağıntılarına dair çıkarım yapabilme
+- position: 23
+  code: mat_mat_7_4_10
+  official_code: MAT.7.4.10
+  description: Günlük hayat durumlarında daire, daire dilimi, eşkenar dörtgen ve yamuğun alanına ilişkin problem çözebilme
+- position: 24
+  code: mat_mat_7_5_1
+  official_code: MAT.7.5.1
+  description: Matematiksel araç ve teknolojiden yararlanarak üçgende kenarortayı, açıortayı ve yüksekliği çözümleyebilme
+- position: 25
+  code: mat_mat_7_5_2
+  official_code: MAT.7.5.2
+  description: Orta dikme inşasına yönelik deneyimlerini üçgende kenarortay inşasına yansıtabilme
+- position: 26
+  code: mat_mat_7_6_1
+  official_code: MAT.7.6.1
+  description: Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme
+- position: 27
+  code: mat_mat_7_6_2
+  official_code: MAT.7.6.2
+  description: Başkaları tarafından oluşturulan kategorik veya nicel (sürekli) veriye dayalı istatistiksel sonuç veya yorumları tartışabilme
+- position: 28
+  code: mat_mat_7_7_1
+  official_code: MAT.7.7.1
+  description: Bir olayın ve tümleyeninin olasılığına ilişkin tümevarımsal akıl yürütebilme
+- position: 29
+  code: mat_mat_7_7_2
+  official_code: MAT.7.7.2
+  description: Aynı deneye ait olayların eşit olasılıklı olma durumlarını değerlendirebilme
+- position: 30
+  code: mat_mat_7_7_3
+  official_code: MAT.7.7.3
+  description: Olayları ayrık olma ve ayrık olmama durumlarına göre sınıflandırabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sayılar Ve Nicelikler (1)
+  hours: 35
+  tymm_unit_id: 463
+  tymm_url: https://tymm.meb.gov.tr/x/unite/463
+  summary: null
+  content_framework:
+  - 'Rasyonel Sayılar ve Rasyonel Sayılarla İşlemler:'
+  - Tam Sayılar
+  - Rasyonel Sayılar ve Farklı Temsilleri
+  - Rasyonel Sayılarda Karşılaştırma ve Sıralama
+  - Rasyonel Sayılarla İşlemler ve Problem Çözme
+  outcomes:
+  - official_code: MAT.7.1.1
+    components:
+    - a) Tam sayıları inceler.
+    - b) Tam sayıları rasyonel sayılara genişletir ve mutlak değerle sayı doğrusunda açıklar.
+    - c) Sayı doğrusu üzerinde her rasyonel sayının bir noktaya karşılık geldiğini açıklar.
+  - official_code: MAT.7.1.2
+    components:
+    - a) Bölme işlemini kullanarak her rasyonel sayının bir ondalık gösterimi olduğunu inceler.
+    - b) Rasyonel sayıların ondalık gösterimlerinden bazılarının devirli olduğuna dair çıkarım yapar.
+    - c) Her rasyonel sayının devirli ya da devirsiz ondalık açılımları olduğunu değerlendirir.
+  - official_code: MAT.7.1.3
+    components:
+    - a) Paydası 1 olan rasyonel sayılardan (tam sayılardan) başlayarak rasyonel sayıları sayı doğrusunda inceler.
+    - b) Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini sembolik olarak ifade eder.
+    - c) Rasyonel sayıların karşılaştırma ve sıralama ilişkisini sayı doğrusu üzerinde kendi ifadeleriyle açıklar.
+  - official_code: MAT.7.1.4
+    components:
+    - a) Rasyonel sayılarla toplama, çıkarma, çarpma ve bölme işlemlerini içeren problemlerde sayı ve işlem bileşenlerini belirler.
+    - b) Rasyonel sayılarla toplama, çıkarma, çarpma ve bölme işlemlerini içeren problemlerde istenenler ve seçilen işlemler arasındaki ilişkileri belirler.
+    - c) Rasyonel sayılarla toplama, çıkarma, çarpma ve bölme işlemlerini içeren problemlerde problem bağlamını uygun temsillere (şekil, sayı doğrusu gibi) dönüştürür.
+    - ç) Kullanılan temsil üzerinden problemi kendi ifadeleri ile açıklar.
+    - d) Problemlerin çözümü için stratejiler oluşturur.
+    - e) Stratejileri işe koşarak problemi çözer.
+    - f) Problemin çözümünü kontrol eder.
+    - g) Problemlerin olası farklı çözüm stratejilerini inceler.
+    - ğ) Çözüme ulaştıran stratejilere uygun genellemeler yapar.
+    - h) Genellemelerin geçerliliğini değerlendirir.
+- position: 2
+  theme_number: 1
+  title: Sayılar Ve Nicelikler (2)
+  hours: 15
+  tymm_unit_id: 464
+  tymm_url: https://tymm.meb.gov.tr/x/unite/464
+  summary: null
+  content_framework:
+  - 'Oran ve Orantı:'
+  - Oran
+  - Orantılı Durumlar
+  - Doğru Orantılı Durumlara İlişkin Problem Çözme
+  outcomes:
+  - official_code: MAT.7.1.5
+    components:
+    - a) Gerçek yaşam durumları üzerinden iki niceliğin karşılaştırılmasında toplamsal (mutlak) ve çarpımsal (bağıl) ilişkileri ayırt eder.
+    - b) Gerçek yaşam durumları üzerinden oranın iki niceliğin çarpımsal ilişkiler kurularak karşılaştırılması olduğunu belirler.
+    - c) Çözümlediği gerçek yaşam durumlarının içerdiği oranı birimli ve birimsiz oran olarak ifade eder.
+    - ç) Birimli ve birimsiz oranı kendi ifadeleriyle açıklar.
+    - d) Yorumladığı gerçek yaşam durumundaki ilişkilere dayalı olarak denk orana ve birim orana ilişkin varsayımlarda bulunur.
+    - e) Varsayımındaki örneklere ait ilişkileri inceleyerek denk oran ve birim orana ilişkin genellemeleri belirler.
+    - f) Elde ettiği genellemelerin varsayımını karşılayıp karşılamadığını çeşitli temsiller (oran tabloları, çubuk diyagramı, çift sayı doğrusu, grafik, somut materyaller) ile sınar.
+    - g) Varsayımı ile ilgili ulaştığı sonuca yönelik doğrulayabileceği matematiksel bir önermeyi sunar.
+    - ğ) Sunduğu önermenin katkısına yönelik gerekçeler sunar.
+  - official_code: MAT.7.1.6
+    components:
+    - a) Gerçek yaşam durumlarında iki durumun orantılı olup olmadığını inceler.
+    - b) Orantılı olan iki durumun ilişkisini temsiller ile ifade eder.
+    - c) Orantı kavramını kendi ifadeleriyle yeniden açıklar.
+  - official_code: MAT.7.1.7
+    components:
+    - a) Doğru orantılı durumlara ilişkin problemlerde nicelikleri belirler.
+    - b) Doğru orantılı durumlar arasındaki ilişkileri belirler.
+    - c) Bu ilişkileri tablo ve grafik temsillerine dönüştürür.
+    - ç) Dönüştürdüğü temsillerin problem bağlamındaki anlamını ifade eder.
+    - d) Elde ettiği ve yorumladığı farklı temsillere dayalı olarak problemin çözümü için stratejiler oluşturur.
+    - e) Belirlediği stratejileri kullanır.
+    - f) Elde ettiği çözümü farklı stratejileri kullanarak doğrular.
+    - g) Problemin olası farklı çözüm stratejilerini inceler.
+    - ğ) Kullandığı strateji veya stratejileri farklı problemlerin çözümlerine geneller.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+- position: 3
+  theme_number: 2
+  title: İşlemlerle Cebirsel Düşünme Ve Değişimler
+  hours: 38
+  tymm_unit_id: 465
+  tymm_url: https://tymm.meb.gov.tr/x/unite/465
+  summary: null
+  content_framework:
+  - Cebirsel İfadelerle İşlemler
+  - Denklem ve Eşitsizlikler
+  - İspat
+  - Cebirsel İfadelerle İşlemler ve Algoritma
+  outcomes:
+  - official_code: MAT.7.2.1
+    components:
+    - a) Gerçek yaşam durumlarına ya da matematiksel durumlara karşılık gelen cebirsel ifadelerle işlemleri inceler.
+    - b) Toplama ve çarpma işlemlerinin özelliklerini, cebirsel ifadelerde işlem yaparken kullanır.
+    - c) Bu işlemler ve sonuçları arasındaki denkliği açıklar.
+  - official_code: MAT.7.2.2
+    components:
+    - a) Verilen gerçek yaşam problemlerindeki nicelikleri belirler.
+    - b) Nicelikler arasındaki eşitlik ve eşitsizlik ilişkilerini belirler.
+    - c) Belirlenen nicelikleri cebirsel olarak ifade eder.
+    - ç) Belirlenen nicelikleri ve ilişkileri denklem veya eşitsizlik olarak ifade eder.
+    - d) Denklem ve eşitsizliklerin çözümünde bir strateji oluşturur.
+    - e) Belirlediği stratejiyi çözüm için uygular.
+    - f) Çözümün doğruluğunu uygun örnek ve temsiller ile kontrol ederek çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için olası farklı çözüm stratejilerini inceler.
+    - ğ) Çözüme ulaştıran stratejilerin uyarlanabileceği uygun genelleme ve sınıflamalar yapar.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+  - official_code: MAT.7.2.3
+    components:
+    - a) Sayılar ve özellikleriyle ilgili ilişkilere yönelik örneklere ve örüntülere dayalı varsayımlarda bulunur.
+    - b) Varsayımına yönelik sayı örüntülerini listeler.
+    - c) Elde ettiği örüntülerin, varsayımını karşılayıp karşılamadığını sınar.
+    - ç) Ulaştığı sonuca yönelik doğrulayabileceği matematiksel bir önermeyi sözel veya cebirsel olarak ifade eder.
+    - d) Sunduğu önermenin katkısına yönelik gerekçeler sunar.
+    - e) Sayılar ve özelliklerine ilişkin durumlarda cebirsel ispat yöntemlerini seçerek işe koşar.
+    - f) Önermeyi gözden geçirerek yeni durumlara uyarlar.
+  - official_code: MAT.7.2.4
+    components:
+    - a) Aritmetik ve cebirsel ifadelerle işlem içeren durumlardaki adımları ve ilişkileri açıklar.
+    - b) Algoritma ifade yöntemlerini kullanarak incelediği adımlar ve ilişkilerden uyumlu bir bütün oluşturur.
+- position: 4
+  theme_number: 3
+  title: Dönüşüm
+  hours: 8
+  tymm_unit_id: 466
+  tymm_url: https://tymm.meb.gov.tr/x/unite/466
+  summary: null
+  content_framework:
+  - Yansıma Dönüşümü
+  - Orta Dikme ve Açıortay İnşası
+  outcomes:
+  - official_code: MAT.7.3.1
+    components:
+    - a) Şekillerin yansıma dönüşümleri altındaki görüntülerini oluşturmaya dair varsayımlarda bulunur.
+    - b) Şekillerin yansıma dönüşümü altındaki görüntülerini oluşturur.
+    - c) Varsayımlarını doğrulamaya yönelik karşılaştırmalar yapar.
+    - ç) Bir şekil ile yansıma dönüşümü altındaki görüntüsü arasındaki ilişkilere dair önermeler sunar.
+    - d) Önermenin verilen iki eş şeklin bir doğruya göre simetrik olup olmadığını belirlemeye ve simetrik bir şeklin simetri doğrusunu oluşturmaya yönelik katkısını değerlendirir.
+  - official_code: MAT.7.3.2
+    components:
+    - a) Yansıma dönüşümünde simetri doğrusunun özelliklerini gözden geçirir.
+    - b) Simetri doğrusunun özelliklerinden hareketle bir doğru parçasına ait orta dikmenin ve bir açıya ait açıortayın inşasına dair çıkarım yapar.
+    - c) Çıkarımını farklı örnekler üzerinden değerlendirir.
+- position: 5
+  theme_number: 4
+  title: Geometrik Nicelikler (1)
+  hours: 19
+  tymm_unit_id: 467
+  tymm_url: https://tymm.meb.gov.tr/x/unite/467
+  summary: null
+  content_framework:
+  - Cisimlerin Farklı Yönlerden Görünümleri
+  - Dikdörtgenler Prizmasının Hacmi ve Yüzey Alanı
+  - Hacim Ölçme Birimleri
+  outcomes:
+  - official_code: MAT.7.4.1
+    components:
+    - a) Eş küplerle oluşturulan yapıların farklı yönlerden görünümlerini çizer ve görünümleri verilen yapıları eş küplerle oluşturur.
+    - b) Oluşturduğu yapı ile görünümleri arasındaki ilişkileri belirler.
+  - official_code: MAT.7.4.2
+    components:
+    - a) Dikdörtgenler prizmasının farklı yüzey açınımlarını inceler.
+    - b) Dikdörtgenler prizmasının yüzey açınımı ile yüzey alanı arasındaki ilişkileri ifade eder.
+    - c) Dikdörtgenler prizmalarının yüzey açınımlarından yararlanarak yüzey alanlarını hesaplar.
+  - official_code: MAT.7.4.3
+    components:
+    - a) Dikdörtgenler prizmalarının hacimlerini karşılaştırarak inceler.
+    - b) Eş nesneler ile doldurulmuş dikdörtgenler prizmasını oluşturur.
+    - c) Dikdörtgenler prizmasını oluşturan eş nesnelerin sayısını prizmanın hacmi olarak ifade eder.
+  - official_code: MAT.7.4.4
+    components:
+    - a) Dikdörtgenler prizmasının hacmini belirlemede ölçüt olarak birim küpleri belirler.
+    - b) Dikdörtgenler prizmasının hacmini belirlemek için prizmaların içine yerleştirilen birim küpleri sayar.
+    - c) Toplam birim küp sayısı ile dikdörtgenler prizmasının ayrıt uzunluklarını karşılaştırır.
+    - ç) Birim küpleri farklı stratejilerle sayarak dikdörtgenler prizmasının hacmini taban alanı ile yüksekliğin çarpımı olarak ifade eder.
+  - official_code: MAT.7.4.5
+    components:
+    - a) Bir cismin hacmini ölçmede metreküpü ve litreyi ölçüt olarak belirler.
+    - b) Metreküp ve litreyi kullanarak ölçme yapar.
+    - c) Hacim ölçme sonuçlarını desimetreküp, santimetreküp ve milimetreküp; sıvı ölçme sonuçlarını desilitre, santilitre ve mililitre ile ilişkilendirerek karşılaştırır.
+    - ç) Karşılaştırmalarına ilişkin yargıda bulunur.
+  - official_code: MAT.7.4.6
+    components:
+    - a) Dikdörtgenler prizmaları ile modellenen cisimlerin yüzey alanı ve hacmine yönelik problemde ilgili matematiksel bileşenleri (şekil, cisim, uzunluk, alan, yükseklik gibi) belirler.
+    - b) Matematiksel bileşenler arasındaki ilişkileri belirler.
+    - c) Problem bağlamındaki temsilleri farklı temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Problemin sonucuna ilişkin tahminde bulunarak işlemleri gerçekleştirmek için stratejiler geliştirir.
+    - e) Belirlediği stratejileri çözüm için uygular.
+    - f) Çözüm yollarını kontrol eder ve çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı veya geliştirdiği stratejileri gözden geçirerek alternatif çözüm yollarını değerlendirir.
+    - ğ) Kullandığı strateji veya stratejileri farklı problemlerin çözümlerine geneller.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+- position: 6
+  theme_number: 4
+  title: Geometrik Nicelikler (2)
+  hours: 18
+  tymm_unit_id: 468
+  tymm_url: https://tymm.meb.gov.tr/x/unite/468
+  summary: null
+  content_framework:
+  - Eşkenar Dörtgen ve Yamuk
+  - Daire ve Daire Diliminin Alanı
+  outcomes:
+  - official_code: MAT.7.4.7
+    components:
+    - a) Dikdörtgenin, paralelkenarın alanı ve çemberin uzunluğuna yönelik deneyimlerini gözden geçirir.
+    - b) Dikdörtgenin alan bağıntısı ve çemberin uzunluğundan yola çıkarak dairenin alan bağıntısına yönelik çıkarım yapar.
+    - c) Çıkarımını farklı örnekler üzerinden değerlendirir.
+  - official_code: MAT.7.4.8
+    components:
+    - a) Çemberde merkez açı ve gördüğü yay uzunluğu ile daire ve daire diliminin alanı arasındaki ilişkileri gözlemler.
+    - b) Çemberde merkez açı ve gördüğü yay uzunluğu ile daire ve daire diliminin alanı arasındaki ilişkiyi tespit eder.
+    - c) Çemberde merkez açı ve gördüğü yay uzunluğuyla daire ve daire diliminin alanı arasında kurulan ilişkiden hareketle daire diliminin alanına dair çıkarım yapar.
+  - official_code: MAT.7.4.9
+    components:
+    - a) Dikdörtgen, paralelkenar ve üçgenin alan bağıntısına dair ön bilgisiyle eşkenar dörtgenin ve yamuğun alan hesabına yönelik varsayımda bulunur.
+    - b) Eşkenar dörtgeni ve yamuğu parçalayarak veya tamamlayarak oluşturduğu geometrik şekillerin alanlarını belirler.
+    - c) Oluşturulan geometrik şekillerin alanlarını varsayımlarıyla karşılaştırır.
+    - ç) Eşkenar dörtgenin ve yamuğun alan bağıntılarına dair önermeler sunar.
+    - d) Çeşitli geometrik şekillerin alanlarının hesaplanmasında eşkenar dörtgenin ve yamuğun alan bağıntılarının katkılarını değerlendirir.
+  - official_code: MAT.7.4.10
+    components:
+    - a) Günlük hayat durumlarında daire, daire dilimi, eşkenar dörtgen ve yamuğun alanlarına ilişkin problemde ilgili matematiksel bileşenleri (şekil, uzunluk, alan, açı, köşegen, yarıçap, yükseklik gibi) belirler.
+    - b) Matematiksel bileşenler arasındaki ilişkileri belirler.
+    - c) Problem bağlamındaki temsilleri farklı temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Problemin sonucuna ilişkin tahminde bulunur ve işlemleri gerçekleştirmek için stratejiler geliştirir.
+    - e) Belirlenen stratejileri çözüm için uygular.
+    - f) Çözüm yollarını kontrol eder ve çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı veya geliştirdiği stratejileri gözden geçirerek alternatif çözüm yollarını değerlendirir.
+    - ğ) Kullandığı strateji veya stratejileri farklı problemlerin çözümlerine geneller.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+- position: 7
+  theme_number: 5
+  title: Geometrik Şekiller
+  hours: 6
+  tymm_unit_id: 469
+  tymm_url: https://tymm.meb.gov.tr/x/unite/469
+  summary: null
+  content_framework:
+  - Üçgenlerde Kenarortay ve İnşası, Açıortay, Yükseklik
+  outcomes:
+  - official_code: MAT.7.5.1
+    components:
+    - a) Üçgende kenarortayı, açıortayı ve yüksekliği belirler.
+    - b) Üçgende kenarortay, açıortay ve yükseklik arasındaki ilişkileri belirler.
+  - official_code: MAT.7.5.2
+    components:
+    - a) Orta dikme inşasına yönelik deneyimlerini gözden geçirir.
+    - b) Üçgende kenarortay inşasına yönelik çıkarım yapar.
+    - c) Çıkarımını farklı örnekler üzerinden değerlendirir.
+- position: 8
+  theme_number: 6
+  title: İstatistiksel Araştırma Süreci
+  hours: 24
+  tymm_unit_id: 470
+  tymm_url: https://tymm.meb.gov.tr/x/unite/470
+  summary: null
+  content_framework:
+  - Kategorik ve Nicel (Sürekli) Veri Dağılımları
+  outcomes:
+  - official_code: MAT.7.6.1
+    components:
+    - a) Kategorik veya nicel (sürekli) veriye dayanan istatistiksel araştırma gerektiren durumları fark eder.
+    - b) Kategorik veya nicel (sürekli) veriye dayanan betimleme veya karşılaştırma gerektirebilecek araştırma soruları oluşturur.
+    - c) Kategorik veya nicel (sürekli) veriye ulaşmak için plan yapar.
+    - ç) Araştırma sorusuna uygun hazırlanan anket sorularını kullanarak veri toplar veya hazır veriye ulaşır.
+    - d) Veri görselleştirme (çizgi grafiği, nokta grafiği gibi) ve özetleme (aritmetik ortalama, ortanca, tepe değer, açıklık ve ortalama mutlak sapma) araçlarını seçme gerekçelerini belirtir.
+    - e) Toplanan veriyi uygun araçlarla analiz eder.
+    - f) Araştırmada ulaştığı sonuçlara yönelik gerekçeler sunar.
+    - g) Araştırma sonuçlarının araştırma sorusuna ne düzeyde cevap verdiğini değerlendirerek araştırma sürecine uygun olmayan adımları yeniden planlar.
+  - official_code: MAT.7.6.2
+    components:
+    - a) Başkaları tarafından oluşturulan kategorik veya nicel (sürekli) veriye dayalı istatistiksel sonuç veya yorumlara yönelik istatistiksel temellendirme yapar.
+    - b) Başkaları tarafından oluşturulan kategorik veya nicel (sürekli) veriye dayalı istatistiksel sonuç veya yorumlara yönelik hataları ya da yanlılıkları tespit eder.
+    - c) Başkaları tarafından oluşturulan kategorik veya nicel (sürekli) veriye dayalı istatistiksel sonuç veya yorumları çürütür ya da kabul eder.
+- position: 9
+  theme_number: 7
+  title: Veriden Olasılığa
+  hours: 9
+  tymm_unit_id: 471
+  tymm_url: https://tymm.meb.gov.tr/x/unite/471
+  summary: null
+  content_framework:
+  - Teorik Olasılık
+  outcomes:
+  - official_code: MAT.7.7.1
+    components:
+    - a) Bir olayın olasılığını hesaplamaya ilişkin olası tüm çıktıları gözlemler.
+    - b) Bir olayın ve tümleyeninin olasılığını hesaplamak için matematiksel ilişkiyi bulur.
+    - c) Bir olayın ve tümleyeninin olasılığının ilişkisine yönelik genelleme yapar.
+  - official_code: MAT.7.7.2
+    components:
+    - a) Eşit olasılıklı olan ve eşit olasılıklı olmayan olaylara ilişkin ölçüt belirler.
+    - b) Olayların eşit olasılıklı olma veya olmama olasılığına ilişkin hesaplama yapar.
+    - c) Hesaplama sonuçlarını belirlediği ölçütlerle karşılaştırır.
+    - ç) Karşılaştırmalarına ilişkin yargıda bulunur.
+  - official_code: MAT.7.7.3
+    components:
+    - a) Olayların ayrık olma ve ayrık olmama durumlarını olaylara ait çıktıların ortak olup olmamasını ölçüt alarak belirler.
+    - b) Olayları ayrık olma ve ayrık olmama durumuna göre ayrıştırır.
+    - c) Ayrık olan ve ayrık olmayan olayları tasnif eder.
+    - ç) Olayları ayrık olma veya olmama durumuna göre etiketler.

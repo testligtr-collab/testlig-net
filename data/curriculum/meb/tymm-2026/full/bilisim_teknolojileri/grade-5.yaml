@@ -1,0 +1,319 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: bilisim_teknolojileri
+subject_name: Bilişim Teknolojileri ve Yazılım
+program:
+  code: bty_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 24
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: bty_bty_5_1_1
+  official_code: BTY.5.1.1
+  description: Günlük yaşamda kullanılan bilişim teknolojilerini sınıflandırabilme
+- position: 2
+  code: bty_bty_5_1_2
+  official_code: BTY.5.1.2
+  description: Bilişim teknolojilerinin birey ve toplum üzerindeki etkilerini özetleyebilme
+- position: 3
+  code: bty_bty_5_1_3
+  official_code: BTY.5.1.3
+  description: Dijital vatandaşlık uygulamalarını sınıflandırabilme
+- position: 4
+  code: bty_bty_5_1_4
+  official_code: BTY.5.1.4
+  description: Yapay zekâ ile ilgili temel kavramları ve özellikleri sorgulayabilme
+- position: 5
+  code: bty_bty_5_1_5
+  official_code: BTY.5.1.5
+  description: Bilgisayar sistemlerini çözümleyebilme
+- position: 6
+  code: bty_bty_5_1_6
+  official_code: BTY.5.1.6
+  description: Dosya ve klasör yönetimi ile ilgili temel işlemlerle çalışabilme
+- position: 7
+  code: bty_bty_5_2_1
+  official_code: BTY.5.2.1
+  description: Görsel düzenleme programlarından yararlanabilme
+- position: 8
+  code: bty_bty_5_2_2
+  official_code: BTY.5.2.2
+  description: Görsel için kurgu oluşturabilme
+- position: 9
+  code: bty_bty_5_2_3
+  official_code: BTY.5.2.3
+  description: Görsel dosyası geliştirebilme
+- position: 10
+  code: bty_bty_5_2_4
+  official_code: BTY.5.2.4
+  description: Kelime işlemci programlarından yararlanabilme
+- position: 11
+  code: bty_bty_5_2_5
+  official_code: BTY.5.2.5
+  description: Kelime işlemci dosyası geliştirebilme
+- position: 12
+  code: bty_bty_5_2_6
+  official_code: BTY.5.2.6
+  description: Sunum programlarından yararlanabilme
+- position: 13
+  code: bty_bty_5_2_7
+  official_code: BTY.5.2.7
+  description: Sunum dosyası geliştirebilme
+- position: 14
+  code: bty_bty_5_3_1
+  official_code: BTY.5.3.1
+  description: Bilgisayar ağları ve bileşenlerini sorgulayabilme
+- position: 15
+  code: bty_bty_5_3_2
+  official_code: BTY.5.3.2
+  description: Bilgisayar ağları ve bağlanma yöntemlerini sınıflandırabilme
+- position: 16
+  code: bty_bty_5_3_3
+  official_code: BTY.5.3.3
+  description: İnternet ile amacına uygun olarak çalışabilme
+- position: 17
+  code: bty_bty_5_4_1
+  official_code: BTY.5.4.1
+  description: Bilişim etiği kural ve ilkelerini yorumlayabilme
+- position: 18
+  code: bty_bty_5_4_2
+  official_code: BTY.5.4.2
+  description: Dijital ortamlarda gizlilik ve güvenlik önlemlerini yönetebilme
+- position: 19
+  code: bty_bty_5_5_1
+  official_code: BTY.5.5.1
+  description: Yapay zekâ uygulamalarını sınıflandırabilme
+- position: 20
+  code: bty_bty_5_5_2
+  official_code: BTY.5.5.2
+  description: Yapay zekâya ilişkin etik ve güvenlik/gizlilik önlemlerini yönetebilme
+- position: 21
+  code: bty_bty_5_6_1
+  official_code: BTY.5.6.1
+  description: Problem çözümü için algoritmik düşünebilme
+- position: 22
+  code: bty_bty_5_6_2
+  official_code: BTY.5.6.2
+  description: Algoritma oluşturmada test edebilme-hata ayıklayabilme
+- position: 23
+  code: bty_bty_5_6_3
+  official_code: BTY.5.6.3
+  description: Yazılım geliştirme sürecinde kullanılan bileşenlerden yararlanabilme
+- position: 24
+  code: bty_bty_5_6_4
+  official_code: BTY.5.6.4
+  description: Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Bilişim Teknolojilerinin Hayatımızdaki Yeri
+  hours: 14
+  tymm_unit_id: 674
+  tymm_url: https://tymm.meb.gov.tr/x/unite/674
+  summary: null
+  content_framework:
+  - Bilişim Teknolojilerinin Sınıflandırılması
+  - Bilişim Teknolojilerinin Etkileri ve Dijital Sağlık
+  - Dijital Vatandaşlık Uygulamaları
+  - Yapay Zekâda Temel Kavram ve Özellikler
+  - Bilgisayar Sistemlerinin Kullanımı
+  - Dosya ve Klasör Yönetimi
+  outcomes:
+  - official_code: BTY.5.1.1
+    components:
+    - a) Bilişim teknolojilerine ilişkin temel kavramları belirler.
+    - b) Geçmişten günümüze bilişim teknolojilerindeki benzerlikleri ve farklılıkları ilişkilendirir.
+    - c) Bilişim teknolojilerini kullanım alanlarına göre gruplandırır.
+  - official_code: BTY.5.1.2
+    components:
+    - a) Farklı bilişim teknolojilerinin olumlu ve olumsuz yönleri ile ilgili çözümleme yapar.
+    - b) Farklı bilişim teknolojilerinin kullanımına göre fiziksel güvenlik önlemleri ile ilgili sınıflandırma yapar.
+    - c) Bilişim teknolojilerini kullanmanın beden ve ruh sağlığı üzerindeki etkilerini kendi cümleleriyle ifade eder.
+  - official_code: BTY.5.1.3
+    components:
+    - a) Dijital kimlik kavramını belirler.
+    - b) Dijital ayak izinin etkilerini bilişim teknolojilerinin kullanım alanları ile ilişkilendirir.
+    - c) Dijital vatandaşlık uygulamalarını kullanım alanlarına göre gruplandırır.
+  - official_code: BTY.5.1.4
+    components:
+    - a) Yapay zekâ ile ilgili temel kavram ve özelliklere ilişkin merak ettiği konuları tanımlar.
+    - b) Yapay zekâ ile ilgili temel kavram ve özellikleri hakkında sorular sorar.
+    - c) Yapay zekâ ile ilgili temel kavram ve özellikleri hakkında bilgi toplar.
+    - ç) Yapay zekâ ile ilgili temel kavram ve özellikleri hakkında toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Yapay zekânın olası etkilerine ilişkin topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: BTY.5.1.5
+    components:
+    - a) Bilgisayar sistemlerinin temel bileşenlerini belirler.
+    - b) Bilgisayar sistemlerinin temel bileşenleri arasındaki ilişkileri belirler.
+  - official_code: BTY.5.1.6
+    components:
+    - a) Temel dosya ve klasör düzenleme işlemlerini belirler.
+    - b) Temel dosya ve klasör düzenleme işlemlerini kullanır.
+    - c) Dosya ve klasör sıkıştırma işlemlerini verimlilik kapsamında değerlendirir.
+- position: 2
+  theme_number: 2
+  title: Dijital Ürün Tasarımı Ve Geliştirme
+  hours: 12
+  tymm_unit_id: 675
+  tymm_url: https://tymm.meb.gov.tr/x/unite/675
+  summary: null
+  content_framework:
+  - Görsel Düzenleme Programlarına Giriş
+  - Görsel Tasarıma Yönelik Kurgu Oluşturma
+  - Görsel Ürün Geliştirme
+  - Kelime İşlemci Programlarına Giriş
+  - Kelime İşlemci Dosyası Geliştirme
+  - Sunum Programlarına Giriş
+  - Sunum Dosyası Oluşturma
+  outcomes:
+  - official_code: BTY.5.2.1
+    components:
+    - a) Görsellerin temel özelliklerini tanır.
+    - b) Uygun görsel düzenleme programını belirler.
+    - c) Belirlenen görsel düzenleme programının arayüz özelliklerini kullanır.
+    - ç) Kullanılan görsel düzenleme programını kullanım alanları/verimliliği açısından değerlendirir.
+  - official_code: BTY.5.2.2
+    components:
+    - a) Görsel tasarlanacak gerçek hayat problemini belirler.
+    - b) Görsel hazırlama sürecinde kullanılacak hikâye/senaryo unsurlarını belirler.
+    - c) Belirlenen unsurları kapsayan hikâye/senaryo oluşturur.
+    - ç) Hikâyeyi/senaryoyu bütünlük/kullanışlılık açısından değerlendirir.
+  - official_code: BTY.5.2.3
+    components:
+    - a) Tasarlanan hikâye/senaryo unsurlarına uygun bir görsel oluşturur.
+    - b) Oluşturulan görseli belirlenen ölçütler açısından değerlendirir.
+  - official_code: BTY.5.2.4
+    components:
+    - a) Kelime işlemci programlarının temel özelliklerini tanır.
+    - b) Uygun kelime işlemci programını belirler.
+    - c) Belirlenen kelime işlemci programının arayüz özelliklerini kullanır.
+    - ç) Kullanılan kelime işlemci programını kullanım alanları/verimliliği açısından değerlendirir.
+  - official_code: BTY.5.2.5
+    components:
+    - a) Kelime işlemci dosyası oluşturur.
+    - b) Oluşturulan kelime işlemci dosyasını belirlenen ölçütler açısından değerlendirir.
+  - official_code: BTY.5.2.6
+    components:
+    - a) Sunum programlarının temel özelliklerini tanır.
+    - b) Uygun sunum programını belirler.
+    - c) Belirlenen sunum programının arayüz özelliklerini kullanır.
+    - ç) Kullanılan sunum programını kullanım alanları/verimliliği açısından değerlendirir.
+  - official_code: BTY.5.2.7
+    components:
+    - a) Sunum dosyası oluşturur.
+    - b) Oluşturulan sunum dosyasını belirlenen ölçütler açısından değerlendirir.
+- position: 3
+  theme_number: 3
+  title: Bilgisayar Ağları Ve İletişim
+  hours: 6
+  tymm_unit_id: 676
+  tymm_url: https://tymm.meb.gov.tr/x/unite/676
+  summary: null
+  content_framework:
+  - Bilgisayar Ağları ve Ağ Bileşenleri
+  - Bilgisayar Ağ Türleri ve Bağlanma Yöntemleri
+  - İnternette Bilgi Kaynakları ve Arama Yöntemleri
+  outcomes:
+  - official_code: BTY.5.3.1
+    components:
+    - a) Bilgisayar ağları ve bileşenleri ile ilgili merak ettiği konuları tanımlar.
+    - b) Bilgisayar ağları ve bileşenleri hakkında sorular sorar.
+    - c) Bilgisayar ağları ve bileşenleri hakkında bilgi toplar.
+    - ç) Bilgisayar ağları ve bileşenleri hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Bilgisayar ağları ve bileşenleri hakkında topladığı bilgiler hakkında çıkarım yapar.
+  - official_code: BTY.5.3.2
+    components:
+    - a) Bilgisayar ağlarında kullanılan bağlanma yöntemlerini belirler.
+    - b) Bilgisayar ağlarında kullanılan bağlanma yöntem ve teknolojilerini ilişkilendirir.
+    - c) Bilgisayar ağlarında kullanılan bileşenlerin işlevlerini gruplandırır.
+  - official_code: BTY.5.3.3
+    components:
+    - a) İnternette bilgiye ulaşmak için uygun kaynakları belirler.
+    - b) Bilginin doğruluğunu değerlendirmek için internetteki farklı bilgi kaynaklarını kullanır.
+    - c). Bilgiye ulaşmak için kullandığı kaynakları uygunluk/verimlilik kapsamında değerlendirir.
+- position: 4
+  theme_number: 4
+  title: Bilişim Etiği Ve Siber Güvenlik
+  hours: 4
+  tymm_unit_id: 677
+  tymm_url: https://tymm.meb.gov.tr/x/unite/677
+  summary: null
+  content_framework:
+  - Bilişim Etiği ve İlkeleri
+  - Dijital Ortamlarda Gizlilik ve Güvenlik
+  outcomes:
+  - official_code: BTY.5.4.1
+    components:
+    - a) Bilişim etiği ile ilgili temel kavramları inceler.
+    - b) Bilişim etiği kural ve ilkelerini bağlamdan kopmadan günlük hayatta kullanılacak şekilde dönüştürür.
+    - c) Bilişim etiği kural ve ilkelerine uygun davranmanın önemini yeniden ifade eder.
+  - official_code: BTY.5.4.2
+    components:
+    - a) Dijital ortamlarda karşılaşabileceği gizlilik ve güvenlik risklerini belirler.
+    - b) Dijital ortamlarda alabileceği gizlilik ve güvenlik önlemlerini belirler.
+    - c) Dijital ortamlarda bilgi gizliliği ve güvenliğinin temel bileşenlerini ayırt eder.
+    - ç) Dijital ortamda karşılaşılan bir durumu gizlilik ve güvenlik önlemleri açısından değerlendirir.
+- position: 5
+  theme_number: 5
+  title: Yapay Zekâ
+  hours: 8
+  tymm_unit_id: 678
+  tymm_url: https://tymm.meb.gov.tr/x/unite/678
+  summary: Yapay zekâ ile ilgili gazete haberi, karikatür, resim vb. araçlar ile öğrencilerin yapay zekâya yönelik genel bir bakış açısına sahip olmaları amaçlanabilir.
+  content_framework:
+  - Yapay Zekâ Kullanım Alanları ve Alt Dalları
+  - Yapay Zekâda Güvenlik
+  outcomes:
+  - official_code: BTY.5.5.1
+    components:
+    - a) Yapay zekâ uygulamalarını belirler.
+    - b) Yapay zekâ uygulamalarının çalışma sistemi bileşenlerini ilişkilendirir.
+    - c) Yapay zekâ uygulamalarını alt boyutlara göre gruplandırır.
+  - official_code: BTY.5.5.2
+    components:
+    - a) Yapay zekâda etik ve güvenlik/gizlilik risklerini belirler.
+    - b) Yapay zekâda etik ve güvenlik/gizlilik önlemlerini belirler.
+    - c) Yapay zekâda etik ilkelerin ve bilgi güvenliğinin/gizliliğinin temel bileşenlerini ayırt eder.
+    - ç) Yapay zekâ uygulamalarını etik ilkeler ile e-güvenlik/e-gizlilik açısından değerlendirir.
+- position: 6
+  theme_number: 6
+  title: Yazılım Tasarımı Ve Programlama
+  hours: 24
+  tymm_unit_id: 679
+  tymm_url: https://tymm.meb.gov.tr/x/unite/679
+  summary: Performans görevi için öğrencilerden, grup çalışması kapsamında seçtikleri bir yazılım fikrini (örneğin oyun yapma, karakter hareket ettirme vb.) planlamaları ve tasarlamaları istenir. Her grup, yazılımın amacını, kullanıcı kitlesini, karakter ve objelerini, kontrol ve koşullarını belirler. Bu adımlar kâğıt üzerinde veya blok tabanlı ortamda şematik olarak planlanır. Tasarım üzerinde yapılacak ekleme ve çıkarmalar grup üyeleriyle birlikte kararlaştırılır. Belirlenen yazılım teması için kullanılacak karakter, arka plan, ses ve hareketler planlanır ve blok tabanlı ortamda uygulanır. Öğrenciler, oluşturdukları yazılımı sınıfa sunar ve kullandıkları bileşenlerin yapılarını (örneğin karar ve döngü yapıları) açıklar. Yazılım, çalışırlığı, hata durumu, kullanıcı için uygunluğu ve görsel anlaşılabilirliği gibi ölçütlere göre değerlendirilir. Gruplar, kendi yazılımlarını belirlenen kriterler doğrultusunda gözlem formu, akran değerlendirme formu ve puanlama anahtarı aracılığıyla değerlendirir.
+    Ayrıca yazılımın nasıl geliştirilebileceği üzerine önerilerde bulunur. Bu görevle öğrencilerin yazılım geliştirme sürecinde planlama, tasarlama, uygulama ve değerlendirme basamaklarını deneyimlemeleri; grup içinde iletişim, iş birliği, problem çözme ve yaratıcılık becerilerini geliştirmeleri amaçlanır.
+  content_framework:
+  - Problem Belirleme ve Algoritma Oluşturma
+  - Algoritma Test Etme ve Geri Bildirim Alma
+  - Yazılımda Kullanılan Bileşenler
+  - Blok Tabanlı Ortamda Yazılım Geliştirme
+  outcomes:
+  - official_code: BTY.5.6.1
+    components:
+    - a) Günlük yaşamda karşılaştığı bir problemi belirler.
+    - b) Belirlediği problemin girdi ve çıktılarını belirler.
+    - c) Belirlediği problemin çözümüne ilişkin işlem adımlarını listeler.
+    - ç) İşlem adımlarını akış şeması ile gösterir.
+  - official_code: BTY.5.6.2
+    components:
+    - a) Geliştirdiği algoritmayı test eder.
+    - b) Hataları ayıklayarak algoritmayı kullanıma hazır hâle getirir.
+  - official_code: BTY.5.6.3
+    components:
+    - a) Yazılım geliştirme sürecinin bileşenlerini tanımlar.
+    - b) Yazılım geliştirme sürecinin bileşenlerini kullanır.
+    - c) Yazılım geliştirme sürecinde kullandığı bileşenleri değerlendirir.
+  - official_code: BTY.5.6.4
+    components:
+    - a) Blok tabanlı ortamda yazılım geliştirme sürecini planlar.
+    - b) Blok tabanlı ortamda yazılımı tasarlar.
+    - c) Blok tabanlı ortamda yazılımı oluşturur.
+    - ç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir.

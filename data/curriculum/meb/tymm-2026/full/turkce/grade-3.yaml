@@ -1,0 +1,699 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: turkce
+subject_name: Türkçe
+program:
+  code: tur_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 20
+expected_theme_count: 8
+outcomes:
+- position: 1
+  code: tur_t_d_3_1
+  official_code: T.D.3.1
+  description: Dinleme/izlemeyi yönetebilme
+- position: 2
+  code: tur_t_d_3_2
+  official_code: T.D.3.2
+  description: Dinledikleri/izledikleri ile ilgili anlam oluşturabilme
+- position: 3
+  code: tur_t_d_3_3
+  official_code: T.D.3.3
+  description: Dinlediklerini/izlediklerini çözümleyebilme
+- position: 4
+  code: tur_t_k_3_1
+  official_code: T.K.3.1
+  description: Konuşmalarını yönetebilme
+- position: 5
+  code: tur_t_k_3_2
+  official_code: T.K.3.2
+  description: Konuşmalarında içerik oluşturabilme
+- position: 6
+  code: tur_t_k_3_3
+  official_code: T.K.3.3
+  description: Konuşma kurallarını uygulayabilme
+- position: 7
+  code: tur_t_o_3_1
+  official_code: T.O.3.1
+  description: Okuma sürecini yönetebilme
+- position: 8
+  code: tur_t_o_3_2
+  official_code: T.O.3.2
+  description: Okudukları ile ilgili anlam oluşturabilme
+- position: 9
+  code: tur_t_o_3_3
+  official_code: T.O.3.3
+  description: Okuduklarını çözümleyebilme
+- position: 10
+  code: tur_t_y_3_2
+  official_code: T.Y.3.2
+  description: Yazılarında içerik oluşturabilme
+- position: 11
+  code: tur_t_y_3_3
+  official_code: T.Y.3.3
+  description: Yazma kurallarını uygulayabilme
+- position: 12
+  code: tur_t_y_3_1
+  official_code: T.Y.3.1
+  description: Yazılı anlatım becerilerini yönetebilme
+- position: 13
+  code: tur_t_d_3_5
+  official_code: T.D.3.5
+  description: Dinleme/izleme sürecini değerlendirebilme
+- position: 14
+  code: tur_t_k_3_5
+  official_code: T.K.3.5
+  description: Konuşma sürecini değerlendirebilme
+- position: 15
+  code: tur_t_o_3_5
+  official_code: T.O.3.5
+  description: Okuma sürecini değerlendirebilme
+- position: 16
+  code: tur_t_y_3_5
+  official_code: T.Y.3.5
+  description: Yazma sürecini değerlendirebilme
+- position: 17
+  code: tur_t_d_3_4
+  official_code: T.D.3.4
+  description: Dinleme/izleme sürecine etki eden durumları gözden geçirebilme
+- position: 18
+  code: tur_t_k_3_4
+  official_code: T.K.3.4
+  description: Konuşma sürecine etki eden durumları gözden geçirebilme
+- position: 19
+  code: tur_t_o_3_4
+  official_code: T.O.3.4
+  description: Okuma sürecine etki eden durumları gözden geçirebilme
+- position: 20
+  code: tur_t_y_3_4
+  official_code: T.Y.3.4
+  description: Yazma sürecine etki eden durumları gözden geçirebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Değerlerimizle Yaşıyoruz
+  hours: 31
+  tymm_unit_id: 354
+  tymm_url: https://tymm.meb.gov.tr/x/unite/354
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.3.1
+    components:
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinlediği konuya ilişkin düşüncelerini belirtmek için uygun zamanda söz alır.
+  - official_code: T.D.3.2
+    components:
+    - c) Dinlediklerinde/izlediklerinde geçen olayların sonrası hakkında tahminde bulunur.
+    - ç) Dinlediklerindeki/izlediklerindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - ğ) Dinlediklerine/izlediklerine yönelik düşüncelerini nedenleriyle ifade eder.
+    - h) Dinlediklerindeki/izlediklerindeki iletilere ilişkin önerilerde bulunur.
+  - official_code: T.D.3.3
+    components:
+    - b) Dinlediği/izlediği metinde ana fikri/ana duyguyu bulur.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.K.3.1
+    components:
+    - a) Konunun özelliğine göre konuşma üslubunu belirler.
+    - ç) Konuşma kurallarına uygun (ses düzeyi, nezaket ifadeleri, göz teması) bir biçimde iletişimi sürdürür.
+  - official_code: T.K.3.2
+    components:
+    - a) Konuşmanın içeriğine uygun olarak yaşantı ve ön bilgilerinden örnekler verir.
+    - b) Dinlediği bir konuşmanın nasıl sonuçlanacağına dair tahminlerde bulunur.
+  - official_code: T.K.3.3
+    components:
+    - a) Konuşmanın özelliğine uygun olarak ses düzeyini ayarlar.
+    - ç) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - e) Konuşmasındaki mesajları açık ve anlaşılır cümlelerle ifade eder.
+    - g) Konuşmalarında anlamlı ve kurallı cümleler kullanır.
+  - official_code: T.O.3.1
+    components:
+    - a) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - b) Noktalama işaretlerine dikkat ederek okur.
+  - official_code: T.O.3.2
+    components:
+    - a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.
+    - ç) Okuma sırasında metinde verilen bilgilerden ve görsellerden hareketle metinde geçen bilgilerin/olayların sırası hakkında tahminde bulunur.
+    - j) Okuyacağı metnin başlığı ve görsellerinden hareketle metnin içeriği hakkında görüş oluşturur.
+  - official_code: T.O.3.3
+    components:
+    - a) Okuduğu metindeki karakter, olay, bilgi veya duyguları açıklar.
+    - b) Okuduğu metnin konusunu bulur.
+    - c) Okuduğu metindeki ana fikri/ana duyguyu bulur.
+  - official_code: T.Y.3.2
+    components:
+    - b) Bir sözcüğün anlamına ilişkin tahminlerini bağlamdan yararlanarak yazar.
+    - g) Dinlediği/izlediği bir olayı veya okuduklarını kendi ifadeleriyle yazar.T.Y.3.3. Yazma kurallarını uygulayabilme
+  - official_code: T.Y.3.3
+    components:
+    - b) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - f) Büyük harfleri kuralına uygun yazar.
+    - g) Yazılarında noktalama işaretlerini (nokta, kesme işareti, virgül, iki nokta, ünlem, tırnak işareti, soru işareti, kısa çizgi, konuşma çizgisi, yay ayraç, üç nokta, eğik çizgi) kuralına uygun kullanır.
+- position: 2
+  theme_number: 2
+  title: Atatürk Ve Kahramanlarımız
+  hours: 31
+  tymm_unit_id: 360
+  tymm_url: https://tymm.meb.gov.tr/x/unite/360
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.3.1
+    components:
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinlediği konuya ilişkin düşüncelerini belirtmek için uygun zamanda söz alır.
+  - official_code: T.D.3.2
+    components:
+    - a) Görsellerden hareketle dinleyeceği/izleyeceği metnin konusunu tahmin eder.
+    - ç) Dinlediklerindeki/izlediklerindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - e) Dinlediklerindeki/izlediklerindeki iletileri doğruluk, gerçeklik açısından ön bilgileriyle karşılaştırır.
+    - f) Dinlediği/izlediği metnin içindeki bilgileri doğruluk,gerçeklik açısından karşılaştırır.
+  - official_code: T.D.3.3
+    components:
+    - a) Dinlediği/izlediği metindeki olayları belirler.
+    - b) Dinlediği/izlediği metindeki ana fikri/ana duyguyu bulur.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.K.3.1
+    components:
+    - a) Konunun özelliğine göre konuşma üslubunu belirler.
+    - ç) Konuşma kurallarına uygun (ses düzeyi, nezaket ifadeleri, göz teması) bir biçimde iletişimi sürdürür.
+  - official_code: T.K.3.2
+    components:
+    - l) Dinlediği/izlediği veya okuduğu metindeki neden sonuç ilişkisini söyler.
+  - official_code: T.K.3.3
+    components:
+    - a) Konuşmanın özelliğine uygun olarak ses düzeyini ayarlar.
+    - c) Konuşmalarında vurgu ve tonlamaya dikkat eder.
+    - ç) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - h) Konuşmalarını jest ve mimiklerle destekler.
+    - ı) Konuşma sürecinde beden dilini yerinde kullanır.
+  - official_code: T.O.3.1
+    components:
+    - a) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - b) Noktalama işaretlerine dikkat ederek okur.
+  - official_code: T.O.3.2
+    components:
+    - a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.
+    - d) Okuma sırasında metinde verilen bilgilerden ve görsellerden hareketle metinde geçen bilgilerin/olayların sonrası hakkında tahminde bulunur.
+    - f) Okuduğu metindeki iletileri ön bilgileri ile karşılaştırır.
+    - g) Okuduğu metindeki iletileri metnin içindeki diğer bilgilerle karşılaştırır.
+    - ğ) Okuduğu metindeki olay, nesne ve kişileri özelliklerine göre sınıflandırır.
+    - h) Okuduğu metindeki zıt ve eş anlamlı sözcükleri bulur.
+    - j) Okuyacağı metnin başlığı ve görsellerinden hareketle metnin içeriği hakkında görüş oluşturur.
+  - official_code: T.O.3.3
+    components:
+    - b) Okuduğu metnin konusunu bulur.
+    - c) Okuduğu metinde ana fikri/ana duyguyu bulur.
+  - official_code: T.Y.3.1
+    components:
+    - a) Verilen bir yazma görevini hazırlıksız yazar.
+    - c) Yazışmalarını içeriğe ve amacına uygun ifadelerle sürdürür.
+    - e) İmzasında adını ve soyadını özgün bir şekilde kullanır.
+  - official_code: T.Y.3.2
+    components:
+    - b) Bir sözcüğün anlamına ilişkin tahminlerini bağlamdan yararlanarak yazar.
+    - ç) Yazılarında kişi ve nesneleri benzerlik ve/veya farklılık bakımından karşılaştırır.
+    - e) Yazılarında zıt anlamlı sözcükleri kullanır.
+  - official_code: T.Y.3.3
+    components:
+    - b) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - d) Kısaltmalara gelen ekleri kuralına uygun yazar.
+    - g) Yazılarında noktalama işaretlerini (nokta, kesme işareti, virgül, iki nokta, ünlem, tırnak işareti, soru işareti, kısa çizgi, konuşma çizgisi, yay ayraç, üç nokta, eğik çizgi) kuralına uygun kullanır.
+- position: 3
+  theme_number: 3
+  title: Doğayı Tanıyoruz
+  hours: 31
+  tymm_unit_id: 381
+  tymm_url: https://tymm.meb.gov.tr/x/unite/381
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.3.1
+    components:
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinlediği konuya ilişkin düşüncelerini belirtmek için uygun zamanda söz alır.
+  - official_code: T.D.3.2
+    components:
+    - a) Görsellerden hareketle dinleyeceği/izleyeceği metnin konusunu tahmin eder.
+    - b) Dinlediklerinde/izlediklerinde geçen olayların öncesi hakkında tahminde bulunur.
+    - ç) Dinlediklerindeki/izlediklerindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - g) Dinledikleri ve izlediklerindeki farklı durum, nesne ve karakterleri özelliklerine göre sınıflandırır.
+    - ı) Dinlediklerine/izlediklerine ilişkin düşüncelerini sözlü ve sözsüz iletişim unsurları ile ifade eder.
+  - official_code: T.D.3.3
+    components:
+    - b) Dinlediği/izlediği metindeki ana fikri/ana duyguyu bulur.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.D.3.5
+    components:
+    - c) Dinlemesindeki/izlemesindeki uygun davranışlarını sonraki dinlemelerine aktarır.
+  - official_code: T.K.3.1
+    components:
+    - ç) Konuşma kurallarına uygun (ses düzeyi, nezaket ifadeleri, göz teması) bir biçimde iletişimi sürdürür.
+  - official_code: T.K.3.2
+    components:
+    - ç) Dinledikleri/izledikleri veya okudukları metinlerdeki nesne ve kişileri karşılaştırır.
+    - d) Konuşmalarında farklı karakter, olay ve nesneleri özelliklerine göre sınıflandırır.
+    - e) Konuşmalarında zıt anlamlı sözcükleri kullanır.
+  - official_code: T.K.3.3
+    components:
+    - a) Konuşmanın özelliğine uygun olarak ses düzeyini ayarlar.
+    - ç) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - e) Konuşmasındaki mesajları açık ve anlaşılır cümlelerle ifade eder.
+    - f) Konuşmalarında içeriğe uygun zaman ifadelerini kullanır.
+  - official_code: T.K.3.5
+    components:
+    - a) Başkalarının konuşmalarındaki hataları fark eder.
+  - official_code: T.O.3.1
+    components:
+    - a) Okuyacağı metnin başlığı ve görsellerini inceler.
+  - official_code: T.O.3.2
+    components:
+    - a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - c) Okuduğu metinde geçen bilgilerin/olayların öncesi hakkında tahminde bulunur.
+    - j) Okuyacağı metnin başlığı ve görsellerinden hareketle metnin içeriği hakkında görüş oluşturur.
+  - official_code: T.O.3.3
+    components:
+    - a) Okuduğu metindeki karakter, olay, bilgi veya duyguları açıklar.
+    - b) Okuduğu metnin konusunu bulur.
+    - c) Okuduğu metindeki ana fikri/ana duyguyu bulur.
+  - official_code: T.O.3.5
+    components:
+    - a) Okuma sürecinde belirlediği hatalarını düzeltir.
+    - b) Okuma sürecindeki olumlu davranışlarını sonraki okumalarına aktarır.
+  - official_code: T.Y.3.1
+    components:
+    - a) Verilen bir yazma görevini hazırlıksız yazar.
+    - f) Belirlenen bir konuda yazma planı hazırlar.
+  - official_code: T.Y.3.2
+    components:
+    - a) Metnin eksik bırakılan bölümlerini ön bilgilerinden hareketle devam ettirir.
+    - d) Yazılarında karakter, olay ve nesneleri özelliklerine göre sınıflandırır.
+    - f) Yazılarında eş anlamlı sözcükleri kullanır.
+    - ğ) Ayrıntılı yönergeler yazar.
+  - official_code: T.Y.3.3
+    components:
+    - a) Hedef kitle ve konunun özelliğine göre hazırladığı plana uygun yazar.
+    - b) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - f) Büyük harfleri kuralına uygun yazar.
+    - g) Yazılarında noktalama işaretlerini (nokta, kesme işareti, virgül, iki nokta, ünlem, tırnak işareti, soru işareti, kısa çizgi, konuşma çizgisi, yay ayraç, üç nokta, eğik çizgi) kuralına uygun kullanır.
+- position: 4
+  theme_number: 4
+  title: Bilgi Hazinemiz
+  hours: 31
+  tymm_unit_id: 387
+  tymm_url: https://tymm.meb.gov.tr/x/unite/387
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.3.1
+    components:
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinlediği konuya ilişkin düşüncelerini belirtmek için uygun zamanda söz alır.
+  - official_code: T.D.3.2
+    components:
+    - a) Görsellerden hareketle dinleyeceği/izleyeceği metnin konusunu tahmin eder.
+    - ç) Dinlediklerindeki/izlediklerindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+  - official_code: T.D.3.3
+    components:
+    - b) Dinlediği/izlediği metindeki ana fikri/ana duyguyu bulur.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+    - ç) Dinlediği/izlediği farklı metinlerdeki iletilerin benzerlik ve farklılıklarını belirler.
+    - d) Dinlediği/izlediği farklı metinlerdeki iletileri benzerlik ve farklılık yönüyle ilişkilendirir.
+  - official_code: T.K.3.1
+    components:
+    - a) Konunun özelliğine göre konuşma üslubunu belirler.
+    - ç) Konuşma kurallarına uygun (ses düzeyi, nezaket ifadeleri, göz teması) bir biçimde iletişimi sürdürür.
+  - official_code: T.K.3.2
+    components:
+    - f) Konuşmalarında eş anlamlı sözcükler kullanır.
+    - g) Dinlediklerini, izlediklerini veya okuduklarını mantıksal ilişkilere bağlı olarak kendi cümleleriyle ifade eder.
+    - ğ) Sözlü iletişimde katılmadığı görüşlere ilişkin nedenleri ifade eder.
+    - i) Konuşmalarında örneklendirmelere yer verir.
+    - l) Dinlediği/izlediği veya okuduğu metindeki neden sonuç ilişkisini söyler.
+  - official_code: T.K.3.3
+    components:
+    - a) Konuşmanın özelliğine uygun olarak ses düzeyini ayarlar.
+    - ç) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - ğ) Konuşmalarında bağlama ögelerini (ile, ve, veya, ya da, ama, çünkü) doğru kullanır.
+  - official_code: T.O.3.1
+    components:
+    - a) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - b) Noktalama işaretlerine dikkat ederek okur.
+  - official_code: T.O.3.2
+    components:
+    - a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.
+    - ç) Okuma sırasında metinde verilen bilgilerden ve görsellerden hareketle metinde geçen bilgilerin/olayların sırası hakkında tahminde bulunur.
+    - j) Okuyacağı metnin başlığı ve görsellerinden hareketle metnin içeriği hakkında görüş oluşturur.
+  - official_code: T.O.3.3
+    components:
+    - a) Okuduğu metindeki karakter, olay, bilgi veya duyguları açıklar.
+    - b) Okuduğu metnin konusunu bulur.
+    - c) Okuduğu metindeki ana fikri/ana duyguyu bulur.
+    - ç) Okuduğu metindeki iletileri benzerlik ve/veya farklılık yönüyle ilişkilendirir.
+  - official_code: T.Y.3.1
+    components:
+    - a) Verilen bir yazma görevini hazırlıksız yazar.
+    - ç) Yazışmayı başlatma, sürdürme ve sonlandırmayla ilgili uygun ifadeler kullanır.
+  - official_code: T.Y.3.2
+    components:
+    - ı) İstek, şikâyet ve önerilerini yazarak (mektup, dilekçe, tebrik, anlık ileti) ifade eder.
+    - o) Dinlediği/izlediği veya okuduğu metindeki neden sonuç ilişkisini yazar.
+  - official_code: T.Y.3.3
+    components:
+    - b) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - g) Yazılarında noktalama işaretlerini (nokta, kesme işareti, virgül, iki nokta, ünlem, tırnak işareti, soru işareti, kısa çizgi, konuşma çizgisi, yay ayraç, üç nokta, eğik çizgi) kuralına uygun kullanır.
+  - official_code: T.Y.3.5
+    components:
+    - a) Yazılarında hatalarını bulur.
+    - b) Yazılarında belirlediği hataları düzeltir.
+    - c) Yazılarındaki uygun davranışları sonraki yazılarına aktarır.
+- position: 5
+  theme_number: 5
+  title: Yeteneklerimizi Kullanıyoruz
+  hours: 30
+  tymm_unit_id: 391
+  tymm_url: https://tymm.meb.gov.tr/x/unite/391
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.3.1
+    components:
+    - a) Dinleyeceklerini/izleyeceklerini amacına ve ilgi alanına uygun olarak seçer.
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinlediği konuya ilişkin düşüncelerini belirtmek için uygun zamanda söz alır.
+  - official_code: T.D.3.2
+    components:
+    - ç) Dinlediklerindeki/izlediklerindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - d) Dinlediklerindeki/izlediklerindeki iletilerden amacına ve ilgi alanına uygun çıkarımlar yapar.
+  - official_code: T.D.3.3
+    components:
+    - b) Dinlediği/izlediği metindeki ana fikri/ana duyguyu bulur.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+    - e) Dinlediğindeki/izlediğindeki söylem ve görsel arasındaki ilişkiyi açıklar.
+  - official_code: T.K.3.1
+    components:
+    - a) Konunun özelliğine göre konuşma üslubunu belirler.
+    - ç) Konuşma kurallarına uygun (ses düzeyi, nezaket ifadeleri, göz teması) bir biçimde iletişimi sürdürür.
+    - d) Belirlenen bir konuda konuşma planı hazırlar.
+  - official_code: T.K.3.2
+    components:
+    - ı) Konuşmalarında benzetmelere yer verir.
+    - k) Dinleyici grubunun özelliklerini dikkate alarak belirli bir konuda sunum yapar.
+  - official_code: T.K.3.3
+    components:
+    - a) Konuşmanın özelliğine uygun olarak ses düzeyini ayarlar.
+    - b) Dinleyici kitlesi ve konunun özelliğine göre hazırladığı plana uygun konuşur.
+    - c) Konuşmalarında vurgu ve tonlamaya dikkat eder.
+    - ç) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - e) Konuşmasındaki mesajları açık ve anlaşılır cümlelerle ifade eder.
+    - h) Konuşmalarını jest ve mimiklerle destekler.
+    - ı) Konuşma sürecinde beden dilini yerinde kullanır.
+  - official_code: T.O.3.1
+    components:
+    - a) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - b) Noktalama işaretlerine dikkat ederek okur.
+  - official_code: T.O.3.2
+    components:
+    - a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar
+    - b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.
+    - d) Okuma sırasında metinde verilen bilgilerden ve görsellerden hareketle metinde geçen bilgilerin/olayların sonrası hakkında tahminde bulunur.
+    - e) Okuduğu metindeki verilerden yararlanarak metnin amacına uygun çıkarım yapar.
+  - official_code: T.O.3.3
+    components:
+    - a) Okuduğu metindeki karakter, olay, bilgi veya duyguları açıklar.
+    - b) Okuduğu metnin konusunu bulur.
+    - c) Okuduğu metinde ana fikri/ana duyguyu bulur.
+  - official_code: T.Y.3.1
+    components:
+    - a) Verilen bir yazma görevini hazırlıksız yazar.
+  - official_code: T.Y.3.2
+    components:
+    - b) Bir sözcüğün anlamına ilişkin tahminlerini bağlamdan yararlanarak yazar.
+    - c) Dinlediği/izlediği veya okuduğu bir metne ilişkin çıkarımlarını planlı bir biçimde yazar.
+    - j) Edindiği bilginin kaynağını yazar.
+    - k) Hedef kitleye görsellerle desteklenmiş açıklayıcı türdeki yazılarını sunar.
+    - m) Dijital araçları kullanarak hedef kitleye uygun türde yazılarını sunar.
+    - n) Yazılarında benzetme ve örneklendirmeye yer verir.
+  - official_code: T.Y.3.3
+    components:
+    - b) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - g) Yazılarında noktalama işaretlerini (nokta, kesme işareti, virgül, iki nokta, ünlem, tırnak işareti, soru işareti, kısa çizgi, konuşma çizgisi, yay ayraç, üç nokta, eğik çizgi) kuralına uygun kullanır.
+- position: 6
+  theme_number: 6
+  title: Bilim Yolculuğu
+  hours: 30
+  tymm_unit_id: 395
+  tymm_url: https://tymm.meb.gov.tr/x/unite/395
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.3.1
+    components:
+    - a) Dinleyeceklerini/izleyeceklerini amacına ve ilgi alanına uygun olarak seçer.
+    - b) Konuya ve amacına uygun olarak dinleme/izleme stratejisini seçer.
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinlediği konuya ilişkin düşüncelerini belirtmek için uygun zamanda söz alır.
+  - official_code: T.D.3.2
+    components:
+    - a) Görsellerden hareketle dinleyeceği/izleyeceği metnin konusunu tahmin eder.
+    - ç) Dinlediklerindeki/izlediklerindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+  - official_code: T.D.3.3
+    components:
+    - b) Dinlediği/izlediği metinde ana fikri/ana duyguyu bulur.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.D.3.4
+    components:
+    - a) Dinleme/izleme yapacağı ortamın uygunluğunu gözden geçirir.
+    - b) Dinleme/izleme ortamının dinleme sürecindeki duygu, düşünce ve davranışlarına etkisini açıklar.
+  - official_code: T.D.3.5
+    components:
+    - a) Dinlemelerinde/izlemelerinde tercih ettiği dinleme/izleme stratejilerini açıklar.
+  - official_code: T.K.3.1
+    components:
+    - a) Konunun özelliğine göre konuşma üslubunu belirler.
+    - b) Konuşma türüne göre konuşmasını belirler.
+    - c) Konuşma amacına göre konuşmasını belirler.
+    - ç) Konuşma kurallarına uygun (ses düzeyi, nezaket ifadeleri, göz teması) bir biçimde iletişimi sürdürür.
+  - official_code: T.K.3.2
+    components:
+    - m) Sık karşılaşılan atasözlerinin anlamlarını söyler.
+  - official_code: T.K.3.3
+    components:
+    - a) Konuşmanın özelliğine uygun olarak ses düzeyini ayarlar.
+    - c) Konuşmalarında vurgu ve tonlamaya dikkat eder.
+    - ç) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - d) Sık karşılaşılan atasözlerini konuşma bağlamına uygun kullanır.
+  - official_code: T.O.3.1
+    components:
+    - a) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - b) Noktalama işaretlerine dikkat ederek okur.
+    - c) Okuyacağı metni ilgi alanına ve amacına göre seçer.
+    - ç) Okuyacağı konuya veya okuma amacına göre okuma stratejisine karar verir.
+  - official_code: T.O.3.2
+    components:
+    - a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.
+    - c) Okuduğu metinde geçen bilgilerin/olayların öncesi hakkında tahminde bulunur.
+    - ı) Okuduğu metindeki iletilere katılıp katılmadığını nedenleriyle ifade eder.
+    - i) Okuduğu metindeki içeriğe ilişkin farklı önerilerde bulunur.
+    - j) Okuyacağı metnin başlığı ve görsellerinden hareketle metnin içeriği hakkında görüş oluşturur.
+  - official_code: T.O.3.3
+    components:
+    - a) Okuduğu metindeki karakter, olay, bilgi veya duyguları açıklar.
+    - b) Okuduğu metnin konusunu bulur.
+    - c) Okuduğu metinde ana fikri/ana duyguyu bulur.
+    - d) Gerçek ve mecaz anlamlı sözcüklerin metinle ilişkisini belirler.
+  - official_code: T.O.3.5
+    components:
+    - c) Tür veya ilgi alanına göre okuma tercihini belirtir.
+  - official_code: T.Y.3.1
+    components:
+    - a) Verilen bir yazma görevini hazırlıksız yazar.
+    - b) Verilen bir yazma görevini belirlediği yazı türüne göre yazar.
+    - d) Çevrim içi yazılarında yazışmayı başlatma, sürdürme ve sonlandırmayla ilgili uygun ifadeler kullanır.
+  - official_code: T.Y.3.2
+    components:
+    - b) Bir sözcüğün anlamına ilişkin tahminlerini bağlamdan yararlanarak yazar.
+    - ı) İstek, şikâyet ve önerilerini yazarak (mektup, dilekçe, tebrik, anlık ileti) ifade eder.
+  - official_code: T.Y.3.3
+    components:
+    - b) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - c) Yazılarında sık karşılaşılan deyim ve atasözlerini içeriğe uygun kullanır.
+    - ç) Yazışmalarında/çevrim içi yazışmalarında mesajlarını birden çok cümleyle açık ve anlaşılır şekilde ifade eder.
+    - g) Yazılarında noktalama işaretlerini (nokta, kesme işareti, virgül, iki nokta, ünlem, tırnak işareti, soru işareti, kısa çizgi, konuşma çizgisi, yay ayraç, üç nokta, eğik çizgi) kuralına uygun kullanır.
+- position: 7
+  theme_number: 7
+  title: Millî Kültürümüz
+  hours: 30
+  tymm_unit_id: 396
+  tymm_url: https://tymm.meb.gov.tr/x/unite/396
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.3.1
+    components:
+    - b) Konuya ve amacına uygun olarak dinleme/izleme stratejisini seçer.
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinlediği konuya ilişkin düşüncelerini belirtmek için uygun zamanda söz alır.
+  - official_code: T.D.3.2
+    components:
+    - a) Görsellerden hareketle dinleyeceği/izleyeceği metnin konusunu tahmin eder.
+    - ç) Dinlediklerindeki/izlediklerindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+  - official_code: T.D.3.3
+    components:
+    - b) Dinlediği/izlediği metindeki ana fikri/ana duyguyu bulur.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.D.3.4
+    components:
+    - a) Dinleme/izleme yapacağı ortamın uygunluğunu gözden geçirir.
+    - b) Dinleme/izleme ortamının dinleme sürecindeki duygu, düşünce ve davranışlarına etkisini açıklar.
+  - official_code: T.D.3.5
+    components:
+    - a) Dinlemelerinde/izlemelerinde tercih ettiği dinleme/izleme stratejilerini açıklar.
+  - official_code: T.K.3.1
+    components:
+    - a) Konunun özelliğine göre konuşma üslubunu belirler.
+    - ç) Konuşma kurallarına uygun (ses düzeyi, nezaket ifadeleri, göz teması) bir biçimde iletişimi sürdürür.
+  - official_code: T.K.3.2
+    components:
+    - c) Bir konu hakkında hazırladığı konuşma planına uygun konuşur.
+    - ğ) Sözlü iletişimde katılmadığı görüşlere ilişkin nedenleri ifade eder.
+    - h) Sözlü iletişimde katılmadığı görüşlere ilişkin önerilerde bulunur.
+    - j) Görsellerden hareketle konuşma içeriği oluşturur.
+  - official_code: T.K.3.3
+    components:
+    - a) Konuşmanın özelliğine uygun olarak ses düzeyini ayarlar.
+    - c) Konuşmalarında vurgu ve tonlamaya dikkat eder.
+    - ç) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+  - official_code: T.O.3.1
+    components:
+    - a) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - b) Noktalama işaretlerine dikkat ederek okur.
+    - c) Okuyacağı metni ilgi alanına ve amacına göre seçer.
+    - ç) Okuyacağı konuya veya okuma amacına göre okuma stratejisine karar verir.
+  - official_code: T.O.3.2
+    components:
+    - a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.
+    - ı) Okuduğu metindeki iletilere katılıp katılmadığını nedenleriyle ifade eder.
+    - i) Okuduğu metindeki içeriğe ilişkin farklı önerilerde bulunur.
+    - j) Okuyacağı metnin başlığı ve görsellerinden hareketle metnin içeriği hakkında görüş oluşturur.
+  - official_code: T.O.3.3
+    components:
+    - a) Okuduğu metindeki karakter, olay, bilgi veya duyguları açıklar.
+    - b) Okuduğu metnin konusunu bulur.
+    - c) Okuduğu metinde ana fikri/ana duyguyu bulur.
+  - official_code: T.Y.3.1
+    components:
+    - a) Verilen bir yazma görevini hazırlıksız yazar.
+  - official_code: T.Y.3.2
+    components:
+    - h) Yazılı iletişimde katılmadığı görüşlere ilişkin önerilerde bulunur.
+    - i) Yazılı anlatımlarının içeriğini oluşturmak için görseller kullanır.
+    - l) Hedef kitleye görsellerle desteklenmiş öyküleyici türdeki yazılarını sunar.
+  - official_code: T.Y.3.3
+    components:
+    - b) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - g) Yazılarında noktalama işaretlerini (nokta, kesme işareti, virgül, iki nokta, ünlem, tırnak işareti, soru işareti, kısa çizgi, konuşma çizgisi, yay ayraç, üç nokta, eğik çizgi) kuralına uygun kullanır.
+- position: 8
+  theme_number: 8
+  title: Hak Ve Sorumluluklarımız
+  hours: 30
+  tymm_unit_id: 393
+  tymm_url: https://tymm.meb.gov.tr/x/unite/393
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.3.1
+    components:
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinlediği konuya ilişkin düşüncelerini belirtmek için uygun zamanda söz alır.
+  - official_code: T.D.3.2
+    components:
+    - a) Görsellerden hareketle dinleyeceği/izleyeceği metnin konusunu tahmin eder.
+    - ç) Dinlediklerindeki/izlediklerindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+  - official_code: T.D.3.3
+    components:
+    - b) Dinlediği/izlediği metinde ana fikri/ana duyguyu bulur.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.D.3.4
+    components:
+    - a) Dinleme/izleme yapacağı ortamın uygunluğunu gözden geçirir.
+    - b) Dinleme/izleme ortamının dinleme sürecindeki duygu, düşünce ve davranışlarına etkisini açıklar.
+  - official_code: T.D.3.5
+    components:
+    - b) Dinleyecekleri/izleyecekleri türü tercih nedenleri ile belirtir.
+  - official_code: T.K.3.1
+    components:
+    - a) Konunun özelliğine göre konuşma üslubunu belirler.
+    - ç) Konuşma kurallarına uygun (ses düzeyi, nezaket ifadeleri, göz teması) bir biçimde iletişimi sürdürür.
+  - official_code: T.K.3.2
+    components:
+    - b) Dinlediği bir konuşmanın nasıl sonuçlanacağına dair tahminlerde bulunur.
+  - official_code: T.K.3.3
+    components:
+    - a) Konuşmanın özelliğine uygun olarak ses düzeyini ayarlar.
+    - ç) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+  - official_code: T.K.3.4
+    components:
+    - a) Konuşma yapacağı ortamın uygunluğunu gözden geçirir.
+    - b) Konuşma ortamının konuşma sürecindeki duygu, düşünce ve davranışlarına etkisini açıklar.
+  - official_code: T.K.3.5
+    components:
+    - b) Konuşmasındaki olumlu davranışları sonraki konuşmalarına aktarır.
+  - official_code: T.O.3.1
+    components:
+    - a) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - b) Noktalama işaretlerine dikkat ederek okur.
+  - official_code: T.O.3.2
+    components:
+    - a) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - b) Metnin başlığı ve görsellerinden hareketle metinde geçen bilgiler/olaylar hakkında tahminde bulunur.
+    - j) Okuyacağı metnin başlığı ve görsellerinden hareketle metnin içeriği hakkında görüş oluşturur.
+  - official_code: T.O.3.3
+    components:
+    - a) Okuduğu metindeki karakter, olay, bilgi veya duyguları açıklar.
+    - b) Okuduğu metnin konusunu bulur.
+    - c) Okuduğu metinde ana fikri/ana duyguyu bulur.
+    - e) Okuduğu metindeki noktalama işaretlerinin içerikle ilişkisini belirler.
+  - official_code: T.O.3.4
+    components:
+    - a) Okuma yapacağı ortamın uygunluğunu değerlendirir.
+    - b) Okuma yapacağı ortamın fiziksel özelliklerini dikkate alarak okur.
+  - official_code: T.O.3.5
+    components:
+    - ç) Basılı materyali okuma sürecindeki olumlu davranışlarını çevrim içi okuma sürecine aktarır.
+  - official_code: T.Y.3.1
+    components:
+    - a) Verilen bir yazma görevini hazırlıksız yazar.
+  - official_code: T.Y.3.2
+    components:
+    - b) Bir sözcüğün anlamına ilişkin tahminlerini bağlamdan yararlanarak yazar.
+    - ğ) Ayrıntılı yönergeler yazar.
+  - official_code: T.Y.3.3
+    components:
+    - a) Hedef kitle ve konunun özelliğine göre hazırladığı plana uygun yazar.
+    - b) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - e) Pekiştirmeli sözcükleri doğru yazar.
+    - g) Yazılarında noktalama işaretlerini (nokta, kesme işareti, virgül, iki nokta, ünlem, tırnak işareti, soru işareti, kısa çizgi, konuşma çizgisi, yay ayraç, üç nokta, eğik çizgi) kuralına uygun kullanır.
+  - official_code: T.Y.3.4
+    components:
+    - a) Yazma yapacağı ortamın uygunluğunu gözden geçirir.
+    - b) Yazma ortamının yazma sürecindeki duygu, düşünce ve davranışlarına etkisini açıklar.

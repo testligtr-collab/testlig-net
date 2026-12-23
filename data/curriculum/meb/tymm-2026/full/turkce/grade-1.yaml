@@ -1,0 +1,642 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: turkce
+subject_name: Türkçe
+program:
+  code: tur_grade1_tymm
+  version: TYMM-2026
+  grade_level: 1
+expected_outcome_count: 17
+expected_theme_count: 8
+outcomes:
+- position: 1
+  code: tur_t_d_1_1
+  official_code: T.D.1.1
+  description: Dinleme/izlemeyi yönetebilme
+- position: 2
+  code: tur_t_d_1_2
+  official_code: T.D.1.2
+  description: Dinledikleri/izledikleri ile ilgili anlam oluşturabilme
+- position: 3
+  code: tur_t_d_1_3
+  official_code: T.D.1.3
+  description: Dinlediklerini/izlediklerini çözümleyebilme
+- position: 4
+  code: tur_t_d_1_4
+  official_code: T.D.1.4
+  description: Dinleme/izleme sürecini değerlendirebilme
+- position: 5
+  code: tur_t_k_1_2
+  official_code: T.K.1.2
+  description: Konuşmalarında içerik oluşturabilme
+- position: 6
+  code: tur_t_k_1_3
+  official_code: T.K.1.3
+  description: Konuşma kurallarını uygulayabilme
+- position: 7
+  code: tur_t_o_1_1
+  official_code: T.O.1.1
+  description: Okuma sürecini yönetebilme
+- position: 8
+  code: tur_t_y_1_1
+  official_code: T.Y.1.1
+  description: Yazılı anlatım becerilerini yönetebilme
+- position: 9
+  code: tur_t_y_1_2
+  official_code: T.Y.1.2
+  description: Yazılarında içerik oluşturabilme
+- position: 10
+  code: tur_t_y_1_3
+  official_code: T.Y.1.3
+  description: Yazma kurallarını uygulayabilme
+- position: 11
+  code: tur_t_k_1_1
+  official_code: T.K.1.1
+  description: Konuşmalarını yönetebilme
+- position: 12
+  code: tur_t_o_1_2
+  official_code: T.O.1.2
+  description: Okudukları ile ilgili anlam oluşturabilme
+- position: 13
+  code: tur_t_o_1_3
+  official_code: T.O.1.3
+  description: Okuduklarını çözümleyebilme
+- position: 14
+  code: tur_t_k_1_4
+  official_code: T.K.1.4
+  description: Konuşma sürecini değerlendirebilme
+- position: 15
+  code: tur_t_o_1_4
+  official_code: T.O.1.4
+  description: Okuma sürecine etki eden durumları gözden geçirebilme
+- position: 16
+  code: tur_t_o_1_5
+  official_code: T.O.1.5
+  description: Okuma sürecini değerlendirebilme
+- position: 17
+  code: tur_t_y_1_4
+  official_code: T.Y.1.4
+  description: Yazma sürecini değerlendirebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Güzel Davranışlarımız
+  hours: 38
+  tymm_unit_id: 265
+  tymm_url: https://tymm.meb.gov.tr/x/unite/265
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.1.1
+    components:
+    - a) Verilen görseller arasından öğrendiği sesin geçtiği görseli/görselleri seçer.
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinleme esnasında konuşmaya dâhil olmak için uygun zamanda söz alır.
+  - official_code: T.D.1.2
+    components:
+    - a) Sese karşılık gelen sembolü/harfi tanır.
+    - c) Görselden/görsellerden hareketle dinleyeceği/izleyeceği metin hakkında tahminde bulunur.
+    - ç) Dinlediklerini yaşantı ve ön bilgileriyle karşılaştırarak çıkarımda bulunur.
+    - d) Dinlediği sesin bulunduğu sözcüklere örnekler verir.
+    - f) Dinlediklerinde/izlediklerinde geçen olayların sonrası hakkında tahminde bulunur.
+  - official_code: T.D.1.3
+    components:
+    - b) Seslere karşılık gelen sembolleri/harfleri ayırt eder.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.D.1.4
+    components:
+    - c) Dinlemesindeki/izlemesindeki uygun davranışlarını sonraki dinlemelerine aktarır.
+  - official_code: T.K.1.2
+    components:
+    - a) Ön bilgilerinden hareketle dinlediği sesin içinde geçtiği sözcükler hakkında konuşur.
+    - b) Dinlediği/izlediği metni anlatır.
+  - official_code: T.K.1.3
+    components:
+    - a) Öğrendiği ses, hece, sözcük veya cümleleri işitilebilir bir ses düzeyinde söyler.
+    - c) Dinlediğini/izlediğini telaffuza dikkat ederek anlatır.
+  - official_code: T.O.1.1
+    components:
+    - a) Harf ve heceleri doğru seslendirir.
+    - b) Sözcükleri doğru okur.
+    - ç) Telaffuza dikkat ederek okur.
+    - d) Öğrendiği ses, hece, sözcük veya cümleleri işitilebilir bir ses düzeyinde okur.
+  - official_code: T.Y.1.1
+    components:
+    - a) Yazma materyalini kurala uygun kullanır.
+    - c) Hece, sözcük veya cümleler yazar.
+  - official_code: T.Y.1.2
+    components:
+    - a) Görsellerle ilgili sözcük veya cümleler yazar.
+  - official_code: T.Y.1.3
+    components:
+    - b) Harfleri temel formuna ve yazım yönlerine göre yazar.
+    - c) Rakamları temel formuna ve yazım yönlerine göre yazar.
+    - ç) Harf, sözcük veya cümleler arasında uygun boşluk bırakır.
+    - d) Harflerin büyük yazılışını yerinde kullanır.
+    - ı) Büyük harfleri kuralına uygun yazar.
+- position: 2
+  theme_number: 2
+  title: Mustafa Kemal’den Atatürk’e
+  hours: 38
+  tymm_unit_id: 269
+  tymm_url: https://tymm.meb.gov.tr/x/unite/269
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.1.1
+    components:
+    - a) Verilen görseller arasından öğrendiği sesin geçtiği görseli/görselleri seçer.
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinleme esnasında konuşmaya dâhil olmak için uygun zamanda söz alır.
+  - official_code: T.D.1.2
+    components:
+    - a) Sese karşılık gelen sembolü/harfi tanır.
+    - c) Görselden/görsellerden hareketle dinleyeceği/izleyeceği hakkında tahminde bulunur.
+    - ç) Dinlediklerini yaşantı ve ön bilgileriyle karşılaştırarak çıkarımda bulunur.
+    - d) Dinlediği sesin bulunduğu sözcüklere örnekler verir.
+    - f) Dinlediklerinde/izlediklerinde geçen olayların sonrası hakkında tahminde bulunur.
+  - official_code: T.D.1.3
+    components:
+    - b) Seslere karşılık gelen sembolleri/harfleri ayırt eder.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.D.1.4
+    components:
+    - c) Dinlemesindeki/izlemesindeki uygun davranışlarını sonraki dinlemelerine aktarır.
+  - official_code: T.K.1.2
+    components:
+    - a) Ön bilgilerinden hareketle dinlediği sesin içinde geçtiği sözcükler hakkında konuşur.
+    - b) Dinlediği/izlediği metni anlatır.
+  - official_code: T.K.1.3
+    components:
+    - a) Öğrendiği ses, hece, sözcük, cümleleri işitilebilir bir ses düzeyinde söyler.
+    - c) Dinlediğini/izlediğini telaffuza dikkat ederek anlatır.
+  - official_code: T.O.1.1
+    components:
+    - a) Harf ve heceleri doğru seslendirir.
+    - b) Sözcükleri doğru okur.
+    - c) Basit ve kısa cümleleri doğru okur.
+    - ç) Telaffuza dikkat ederek okur.
+    - d) Öğrendiği ses, hece, sözcük veya cümleleri işitilebilir bir ses düzeyinde okur.
+  - official_code: T.Y.1.1
+    components:
+    - a) Yazma materyalini kurala uygun kullanır.
+    - c) Hece, sözcük ve cümleler yazar.
+  - official_code: T.Y.1.2
+    components:
+    - a) Görsellerle ilgili sözcük veya cümleler yazar.
+  - official_code: T.Y.1.3
+    components:
+    - b) Harfleri temel formuna ve yazım yönlerine göre yazar.
+    - c) Rakamları temel formuna ve yazım yönlerine göre yazar.
+    - ç) Harf, sözcük veya cümleler arasında uygun boşluk bırakır.
+    - d) Harflerin büyük yazılışını yerinde kullanır.
+    - ı) Büyük harfleri kuralına uygun yazar.
+    - k) Yazılarında noktalama işaretlerini (nokta, kesme işareti, soru işareti, virgül, ünlem) kuralına uygun kullanır.
+- position: 3
+  theme_number: 3
+  title: Çevremizdeki Yaşam
+  hours: 38
+  tymm_unit_id: 286
+  tymm_url: https://tymm.meb.gov.tr/x/unite/286
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.1.1
+    components:
+    - a) Verilen görseller arasından öğrendiği sesin geçtiği görseli/görselleri seçer.
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinleme esnasında konuşmaya dâhil olmak için uygun zamanda söz alır.
+  - official_code: T.D.1.2
+    components:
+    - a) Sese karşılık gelen sembolü/harfi tanır.
+    - c) Görselden/görsellerden hareketle dinleyeceği/izleyeceği metin hakkında tahminde bulunur.
+    - ç) Dinlediklerini yaşantı ve ön bilgileriyle karşılaştırarak çıkarımda bulunur.
+    - d) Dinlediği sesin bulunduğu sözcüklere örnekler verir.
+    - f) Dinlediklerinde/izlediklerinde geçen olayların sonrası hakkında tahminde bulunur.
+  - official_code: T.D.1.3
+    components:
+    - b) Seslere karşılık gelen sembolleri/harfleri ayırt eder.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.D.1.4
+    components:
+    - c) Dinlemesindeki/izlemesindeki uygun davranışlarını sonraki dinlemelerine aktarır.
+  - official_code: T.K.1.2
+    components:
+    - a) Ön bilgilerinden hareketle dinlediği sesin içinde geçtiği sözcükler hakkında konuşur.
+    - b) Dinlediği/izlediği metni anlatır.
+    - g) Dinlediklerini, izlediklerini veya okuduklarını kendi cümleleriyle ifade eder.
+  - official_code: T.K.1.3
+    components:
+    - a) Öğrendiği ses, hece, sözcük, cümleleri işitilebilir bir ses düzeyinde söyler.
+    - c) Dinlediğini/izlediğini telaffuza dikkat ederek anlatır.
+  - official_code: T.O.1.1
+    components:
+    - a) Harf ve heceleri doğru seslendirir.
+    - b) Sözcükleri doğru okur.
+    - c) Basit ve kısa cümleleri doğru okur.
+    - ç) Telaffuza dikkat ederek okur.
+    - d) Öğrendiği ses, hece, sözcük veya cümleleri işitilebilir bir ses düzeyinde okur.
+  - official_code: T.Y.1.1
+    components:
+    - a) Yazma materyalini kurala uygun kullanır.
+    - c) Hece, sözcük veya cümleler yazar.
+  - official_code: T.Y.1.2
+    components:
+    - a) Görsellerle ilgili sözcük veya cümleler yazar.
+  - official_code: T.Y.1.3
+    components:
+    - b) Harfleri temel formuna ve yazım yönlerine göre yazar.
+    - ç) Harf, sözcük veya cümleler arasında uygun boşluk bırakır.
+    - d) Harflerin büyük yazılışını yerinde kullanır.
+    - ı) Büyük harfleri kuralına uygun yazar.
+    - k) Yazılarında noktalama işaretlerini (nokta, kesme işareti, soru işareti, virgül, ünlem) kuralına uygun kullanır.
+- position: 4
+  theme_number: 4
+  title: Yol Arkadaşımız Kitaplar
+  hours: 38
+  tymm_unit_id: 289
+  tymm_url: https://tymm.meb.gov.tr/x/unite/289
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.1.1
+    components:
+    - a) Verilen görseller arasından öğrendiği sesin geçtiği görseli/görselleri seçer.
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinleme esnasında konuşmaya dâhil olmak için uygun zamanda söz alır.
+  - official_code: T.D.1.2
+    components:
+    - a) Sese karşılık gelen sembolü/harfi tanır.
+    - c) Görselden/görsellerden hareketle dinleyeceği/izleyeceği metin hakkında tahminde bulunur.
+    - ç) Dinlediklerini yaşantı ve ön bilgileriyle karşılaştırarak çıkarımda bulunur.
+    - d) Dinlediği sesin bulunduğu sözcüklere örnekler verir.
+    - f) Dinledikleri/izlediklerinde geçen olayların sonrası hakkında tahminde bulunur.
+  - official_code: T.D.1.3
+    components:
+    - b) Sese karşılık gelen sembolü/harfi ayırt eder.
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.D.1.4
+    components:
+    - c) Dinlemesindeki/izlemesindeki uygun davranışlarını sonraki dinlemelerine aktarır.
+  - official_code: T.K.1.2
+    components:
+    - a) Ön bilgilerinden hareketle dinlediği sesin içinde geçtiği sözcükler hakkında konuşur.
+    - b) Dinlediği/izlediği metni anlatır.
+    - g) Dinlediklerini, izlediklerini veya okuduklarını kendi cümleleriyle ifade eder.
+  - official_code: T.K.1.3
+    components:
+    - a) Öğrendiği ses, hece, sözcük, cümleleri işitilebilir bir ses düzeyinde söyler.
+    - c) Dinlediğini/izlediğini telaffuza dikkat ederek anlatır.
+  - official_code: T.O.1.1
+    components:
+    - a) Harf ve heceleri doğru seslendirir.
+    - b) Sözcükleri doğru okur.
+    - c) Basit ve kısa cümleleri doğru okur.
+    - ç) Telaffuza dikkat ederek okur.
+    - d) Öğrendiği ses, hece, sözcük veya cümleleri işitilebilir bir ses düzeyinde okur.
+  - official_code: T.Y.1.1
+    components:
+    - c) Hece, sözcük veya cümleler yazar.
+  - official_code: T.Y.1.3
+    components:
+    - b) Harfleri temel formuna ve yazım yönlerine göre yazar.
+    - ç) Harf, sözcük veya cümleler arasında uygun boşluk bırakır.
+    - d) Harflerin büyük yazılışını yerinde kullanır.
+    - ı) Büyük harfleri kuralına uygun yazar.
+- position: 5
+  theme_number: 5
+  title: Yeteneklerimizi Keşfediyoruz
+  hours: 38
+  tymm_unit_id: 292
+  tymm_url: https://tymm.meb.gov.tr/x/unite/292
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.1.1
+    components:
+    - c) Dinleme kurallarına uygun olarak dinler.
+  - official_code: T.D.1.3
+    components:
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.K.1.1
+    components:
+    - b) Konuşma sırasında dinleyiciler ile göz teması kurar.
+  - official_code: T.K.1.2
+    components:
+    - c) Kendisi ve ailesi hakkında konuşmalar yapar.
+    - ç) Dinlediklerini/izlediklerini ifade ederken ön bilgilerini kullanır.
+    - h) İlgi alanına yönelik seçtiği bir konu hakkında konuşur.
+    - ı) Konuşmalarını desteklemek için görseller kullanır.
+  - official_code: T.K.1.3
+    components:
+    - b) Konuşmalarında konuşma hızını ayarlar.
+    - d) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+  - official_code: T.O.1.1
+    components:
+    - e) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - f) Kuralına uygun sesli ve sessiz okur.
+    - g) Anlaşılabilir ve uygun bir hızda sesli okur.
+    - h) Noktalama işaretlerine dikkat ederek okur.
+  - official_code: T.O.1.2
+    components:
+    - b) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - c) Okuyacağı metnin başlığından ve görsellerinden hareketle metnin konusu hakkında tahminde bulunur.
+  - official_code: T.O.1.3
+    components:
+    - a) Okuduğu metnin konusunu bulur.
+  - official_code: T.Y.1.1
+    components:
+    - c) Hece, sözcük veyacümleler yazar.
+    - d) Verilen bir metni metne bakarak yazar.
+  - official_code: T.Y.1.2
+    components:
+    - e) Dinlediği/izlediği veya okuduğu bir metindeki olayları oluş sırasına göre kendi ifadeleriyle yazar.
+    - g) Seçtiği görselden hareketle kısa bir metin yazar.
+  - official_code: T.Y.1.3
+    components:
+    - e) Anlamını bilmediği sözcüğün anlamını çevrim içi veya basılı kaynaklardan araştırarak yazar.
+    - h) Rakam ve sayıları kuralına uygun yazar.
+- position: 6
+  theme_number: 6
+  title: Minik Kâşifler
+  hours: 38
+  tymm_unit_id: 326
+  tymm_url: https://tymm.meb.gov.tr/x/unite/326
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.1.1
+    components:
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinleme esnasında konuşmaya dâhil olmak için uygun zamanda söz alır.
+  - official_code: T.D.1.2
+    components:
+    - f) Dinlediklerinde/izlediklerinde geçen olayların sonrası hakkında tahminde bulunur.
+    - ğ) Dinlediklerindeki/izlediklerindeki nesneleri fiziksel özelliklerine göre sınıflandırır.
+  - official_code: T.D.1.3
+    components:
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+  - official_code: T.K.1.1
+    components:
+    - b) Konuşma sırasında dinleyiciler ile göz teması kurar.
+    - c) İletişim sırasında uygun zamanda söz alır.
+  - official_code: T.K.1.2
+    components:
+    - ç) Dinlediklerini/izlediklerini ifade ederken ön bilgilerini kullanır.
+    - d) Görselden/görsellerden hareketle dinleyeceği/izleyeceği metin hakkında tahminde bulunur.
+  - official_code: T.K.1.3
+    components:
+    - d) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+  - official_code: T.O.1.1
+    components:
+    - e) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - f) Kuralına uygun sesli ve sessiz okur.
+    - g) Anlaşılabilir ve uygun bir hızda sesli okur.
+    - ğ) Bir dizi kısa metin içerisinden seçtiği metni okur.
+    - h) Noktalama işaretlerine dikkat ederek okur.
+  - official_code: T.O.1.2
+    components:
+    - b) Okuduğu metindeki bilgiler ile ön bilgileri arasında bağlantı kurar.
+    - c) Okuyacağı metnin başlığından ve görsellerinden hareketle metnin konusu hakkında tahminde bulunur.
+    - ç) Okuduğu metindeki yönergeleri uygular.
+  - official_code: T.O.1.3
+    components:
+    - a) Okuduğu metnin konusunu bulur.
+  - official_code: T.Y.1.1
+    components:
+    - c) Hece, sözcük veya cümleler yazar.
+    - ç) Kısa metinler yazar.
+    - e) Söylenen sözcük ve cümleleri yazar.
+  - official_code: T.Y.1.2
+    components:
+    - b) Sözcük ve cümlelerde eksik bırakılan yerleri ön bilgileri doğrultusunda yazarak tamamlar.
+    - f) Yazılı anlatımlarını zenginleştirmek için görseller kullanır.
+  - official_code: T.Y.1.3
+    components:
+    - a) Anlamlı ve kurallı cümleler yazar.
+    - ç) Harf, sözcük veya cümleler arasında uygun boşluk bırakır.
+    - e) Anlamını bilmediği sözcüğün anlamını çevrim içi veya basılı kaynaklardan araştırarak yazar.
+    - f) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+- position: 7
+  theme_number: 7
+  title: Atalarımızın İzleri
+  hours: 38
+  tymm_unit_id: 337
+  tymm_url: https://tymm.meb.gov.tr/x/unite/337
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.1.1
+    components:
+    - b) Dinleyeceklerini/izleyeceklerini amacına uygun olarak seçer.
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinleme esnasında konuşmaya dâhil olmak için uygun zamanda söz alır.
+  - official_code: T.D.1.2
+    components:
+    - c) Görselden/görsellerden hareketle dinleyeceği/izleyeceği metin hakkında tahminde bulunur.
+    - ç) Dinlediklerini yaşantı ve ön bilgileriyle karşılaştırarak çıkarımda bulunur.
+    - e) Dinlediklerinde/izlediklerinde geçen olayların öncesi hakkında tahminde bulunur.
+    - f) Dinlediklerinde/izlediklerinde geçen olayların sonrası hakkında tahminde bulunur.
+    - g) Dinlediklerindeki/izlediklerindeki iletileri doğruluk, gerçeklik açısından ön bilgileriyle karşılaştırır.
+    - ğ) Dinlediklerindeki/izlediklerindeki nesneleri fiziksel özelliklerine göre sınıflandırır.
+  - official_code: T.D.1.3
+    components:
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+    - ç) Dinlediği/izlediği metindeki iletilerin benzerliklerini belirler.
+    - d) Dinlediğindeki/izlediğindeki söylem ve görsel arasındaki ilişkiyi belirler.
+  - official_code: T.D.1.4
+    components:
+    - a) Dinleme/izleme sürecindeki hatalarını belirler.
+    - b) Dinlemesinde/izlemesinde belirlediği hatalarını düzeltir.
+    - c) Dinlemesindeki/izlemesindeki uygun davranışlarını sonraki dinlemelerine aktarır.
+  - official_code: T.K.1.1
+    components:
+    - a) Konunun özelliğine göre konuşma üslubunu belirler.
+    - c) İletişim sırasında uygun zamanda söz alır.
+    - ç) Konuşmalarında selamlaşma ve hitap ile ilgili ifadeler kullanır.
+  - official_code: T.K.1.2
+    components:
+    - e) Konuşmalarında geçen nesneleri fiziksel özelliklerine göre karşılaştırır.
+    - f) Konuşmalarında nesneleri fiziksel özelliklerine göre sınıflandırır.
+    - ğ) Sözlü iletişimde kabul etmediği konulara ilişkin önerilerde bulunur.
+    - i) Dinleyicilere ne anlatacağını dikkate alarak konuşur.
+    - j) Konuşmalarında benzetmelere yer verir.
+  - official_code: T.K.1.3
+    components:
+    - e) Konuşmalarını mimiklerle destekler.
+    - f) Konuşmalarını desteklemek için beden dilini kullanır.
+  - official_code: T.K.1.4
+    components:
+    - a) Konuşmasındaki hatalarını fark eder.
+    - b) Konuşmasında fark ettiği hataları düzeltir.
+    - c) Konuşmasındaki olumlu davranışları sonraki konuşmalarına aktarır.
+  - official_code: T.O.1.1
+    components:
+    - e) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - f) Kuralına uygun sesli ve sessiz okur.
+    - g) Anlaşılabilir ve uygun bir hızda sesli okur.
+    - ğ) Bir dizi kısa metin içerisinden seçtiği metni okur.
+    - h) Noktalama işaretlerine dikkat ederek okur.
+  - official_code: T.O.1.2
+    components:
+    - a) Metni okurken ön bilgilerini kullanır.
+    - c) Okuyacağı metnin başlığından ve görsellerinden hareketle metnin konusu hakkında tahminde bulunur.
+    - ç) Okuduğu metindeki yönergeleri uygular.
+  - official_code: T.O.1.3
+    components:
+    - a) Okuduğu metnin konusunu bulur.
+  - official_code: T.O.1.4
+    components:
+    - a) Okuduğu ortamın fiziksel özelliklerini açıklar.
+  - official_code: T.O.1.5
+    components:
+    - a) Okuma sürecindeki hatalarını belirler.
+    - b) Okuma sürecinde belirlediği hatalarını düzeltir.
+    - c) Okuma sürecindeki olumlu davranışlarını sonraki okumalarına aktarır.
+  - official_code: T.Y.1.1
+    components:
+    - c) Hece, sözcük veya cümleler yazar.
+    - ç) Kısa metinler yazar.
+    - e) Söylenen sözcük ve cümleleri yazar.
+    - f) Yazışmalarını selamlaşma ve hitap ifadeleriyle başlatır.
+  - official_code: T.Y.1.2
+    components:
+    - b) Sözcük ve cümlelerde eksik bırakılan yerleri ön bilgileri doğrultusunda yazarak tamamlar.
+    - c) Yazılarını karşıdakinin iletilerinden yola çıkarak devam ettirir.
+    - ç) Yazılarında geçen nesneleri fiziksel özelliklerine göre karşılaştırır.
+    - d) Yazılarında nesneleri fiziksel özelliklerine göre sınıflandırır.
+    - f) Yazılı anlatımlarını zenginleştirmek için görseller kullanır.
+    - ğ) Muhatabına ne yazacağını dikkate alarak yazma çalışmaları yapar.
+    - h) Yazılarında benzetmelere yer verir.
+  - official_code: T.Y.1.3
+    components:
+    - a) Anlamlı ve kurallı cümleler yazar.
+    - d) Harflerin büyük yazılışını yerinde kullanır.
+    - e) Anlamını bilmediği sözcüğün anlamını çevrim içi veya basılı kaynaklardan araştırarak yazar.
+    - f) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - g) Yazışmalarında mesajlarını açık ve anlaşılır şekilde ifade eder.
+    - i) Yazılarında harf, sözcük ve satırlar arasında uygun boşluk bırakır.
+    - j) Soru edatını (mı, mi) kuralına uygun yazar.
+    - k) Yazılarında noktalama işaretlerini (nokta, kesme işareti, soru işareti, virgül, ünlem) kuralına uygun kullanır.
+  - official_code: T.Y.1.4
+    components:
+    - a) Yazılarında hatalarını bulur.
+    - b) Yazılarında belirlediği hataları düzeltir.
+    - c) Yazılarındaki uygun davranışları sonraki yazılarına aktarır
+- position: 8
+  theme_number: 8
+  title: Sorumluluklarımızın Farkındayız
+  hours: 38
+  tymm_unit_id: 347
+  tymm_url: https://tymm.meb.gov.tr/x/unite/347
+  summary: null
+  content_framework:
+  - Bu temadaki etkinlikler ve metinler aracılığı ile dinleme/izleme, konuşma, okuma, yazma becerisine ait öğrenme çıktılarının kazandırılması beklenmektedir.
+  outcomes:
+  - official_code: T.D.1.1
+    components:
+    - b) Dinleyeceklerini/izleyeceklerini amacına uygun olarak seçer.
+    - c) Dinleme kurallarına uygun olarak dinler.
+    - ç) Dinleme esnasında konuşmaya dâhil olmak için uygun zamanda söz alır.
+  - official_code: T.D.1.2
+    components:
+    - c) Görselden/görsellerden hareketle dinleyeceği/izleyeceği metin hakkında tahminde bulunur.
+    - ç) Dinlediklerini yaşantı ve ön bilgileriyle karşılaştırarak çıkarımda bulunur.
+    - e) Dinlediklerinde/izlediklerinde geçen olayların öncesi hakkında tahminde bulunur.
+    - f) Dinlediklerinde/izlediklerinde geçen olayların sonrası hakkında tahminde bulunur.
+    - g) Dinlediklerindeki/izlediklerindeki iletileri doğruluk, gerçeklik açısından ön bilgileriyle karşılaştırır.
+    - ğ) Dinlediklerindeki/izlediklerindeki nesneleri fiziksel özelliklerine göre sınıflandırır.
+  - official_code: T.D.1.3
+    components:
+    - c) Dinlediği/izlediği metnin konusunu bulur.
+    - ç) Dinlediği/izlediği farklı metinlerdeki iletilerin benzerliklerini belirler.
+    - d) Dinlediğindeki/izlediğindeki söylem ve görsel arasındaki ilişkiyi belirler.
+  - official_code: T.D.1.4
+    components:
+    - a) Dinleme/izleme sürecindeki hatalarını belirler.
+    - b) Dinlemesinde/izlemesinde belirlediği hatalarını düzeltir.
+    - c) Dinlemesindeki/izlemesindeki uygun davranışlarını sonraki dinlemelerine aktarır.
+  - official_code: T.K.1.1
+    components:
+    - a) Konunun özelliğine göre konuşma üslubunu belirler.
+    - c) İletişim sırasında uygun zamanda söz alır.
+    - ç) Konuşmalarında selamlaşma ve hitap ile ilgili ifadeler kullanır.
+  - official_code: T.K.1.2
+    components:
+    - e) Konuşmalarında geçen nesneleri fiziksel özelliklerine göre karşılaştırır.
+    - f) Konuşmalarında nesneleri fiziksel özelliklerine göre sınıflandırır.
+    - ğ) Sözlü iletişimde kabul etmediği konulara ilişkin önerilerde bulunur.
+    - i) Dinleyicilere ne anlatacağını dikkate alarak konuşur.
+    - j) Konuşmalarında benzetmelere yer verir.
+  - official_code: T.K.1.3
+    components:
+    - e) Konuşmalarını mimiklerle destekler.
+    - f) Konuşmalarını desteklemek için beden dilini kullanır.
+  - official_code: T.K.1.4
+    components:
+    - a) Konuşmasındaki hatalarını fark eder.
+    - b) Konuşmasında fark ettiği hataları düzeltir.
+    - c) Konuşmasındaki olumlu davranışları sonraki konuşmalarına aktarır.
+  - official_code: T.O.1.1
+    components:
+    - e) Okuyacağı metnin başlığı ve görsellerini inceler.
+    - f) Kuralına uygun sesli ve sessiz okur.
+    - g) Anlaşılabilir ve uygun bir hızda sesli okur.
+    - h) Noktalama işaretlerine dikkat ederek okur.
+  - official_code: T.O.1.2
+    components:
+    - a) Metni okurken ön bilgilerini kullanır.
+    - c) Okuyacağı metnin başlığından ve görsellerinden hareketle metnin konusu hakkında tahminde bulunur.
+    - ç) Okuduğu metindeki yönergeleri uygular.
+  - official_code: T.O.1.3
+    components:
+    - a) Okuduğu metnin konusunu bulur.
+  - official_code: T.O.1.4
+    components:
+    - a) Okuduğu ortamın fiziksel özelliklerini açıklar.
+  - official_code: T.O.1.5
+    components:
+    - a) Okuma sürecindeki hatalarını belirler.
+    - b) Okuma sürecinde belirlediği hatalarını düzeltir.
+    - c) Okuma sürecindeki olumlu davranışlarını sonraki okumalarına aktarır.
+  - official_code: T.Y.1.1
+    components:
+    - c) Hece, sözcük veya cümleler yazar.
+    - ç) Kısa metinler yazar.
+    - e) Söylenen sözcük ve cümleleri yazar.
+    - f) Yazışmalarını selamlaşma ve hitap ifadeleriyle başlatır.
+  - official_code: T.Y.1.2
+    components:
+    - b) Sözcük ve cümlelerde eksik bırakılan yerleri ön bilgileri doğrultusunda yazarak tamamlar.
+    - c) Yazılarını karşıdakinin iletilerinden yola çıkarak devam ettirir.
+    - ç) Yazılarında geçen nesneleri fiziksel özelliklerine göre karşılaştırır.
+    - d) Yazılarında nesneleri fiziksel özelliklerine göre sınıflandırır.
+    - f) Yazılı anlatımlarını zenginleştirmek için görseller kullanır.
+    - ğ) Muhatabına ne yazacağını dikkate alarak yazma çalışmaları yapar.
+    - h) Yazılarında benzetmelere yer verir.
+  - official_code: T.Y.1.3
+    components:
+    - e) Anlamını bilmediği sözcüğün anlamını çevrim içi veya basılı kaynaklardan araştırarak yazar.
+    - f) Yazılarında sözcükleri yerinde ve anlamına uygun kullanır.
+    - g) Yazışmalarında mesajlarını açık ve anlaşılır şekilde ifade eder.
+    - ğ) Yazılarında anlamlı ve kurallı cümleler kullanır.
+    - i) Yazılarında harf, sözcük ve satırlar arasında uygun boşluk bırakır.
+    - j) Soru edatını (mı, mi) kuralına uygun yazar.
+    - k) Yazılarında noktalama işaretlerini (nokta, kesme işareti, soru işareti, virgül, ünlem) kuralına uygun kullanır.
+  - official_code: T.Y.1.4
+    components:
+    - a) Yazılarında hatalarını bulur.
+    - b) Yazılarında belirlediği hataları düzeltir.
+    - c) Yazılarındaki uygun davranışları sonraki yazılarına aktarır.

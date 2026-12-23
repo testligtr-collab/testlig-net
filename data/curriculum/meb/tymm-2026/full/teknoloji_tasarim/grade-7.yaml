@@ -1,0 +1,419 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: teknoloji_tasarim
+subject_name: Teknoloji ve Tasarım
+program:
+  code: tt_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 31
+expected_theme_count: 9
+outcomes:
+- position: 1
+  code: tt_tt_7_1_1
+  official_code: TT.7.1.1
+  description: Teknoloji ve tasarım ile ilişkili kavramları sorgulayabilme
+- position: 2
+  code: tt_tt_7_1_2
+  official_code: TT.7.1.2
+  description: Teknoloji ve tasarım arasındaki ilişkiyi çözümleyebilme
+- position: 3
+  code: tt_tt_7_1_3
+  official_code: TT.7.1.3
+  description: Teknoloji ve tasarım ürünlerini karşılaştırabilme
+- position: 4
+  code: tt_tt_7_1_4
+  official_code: TT.7.1.4
+  description: Çevresindeki teknoloji ve tasarım gelişmelerini değerlendirebilme
+- position: 5
+  code: tt_tt_7_2_1
+  official_code: TT.7.2.1
+  description: Bir ürün veya eser üzerinde sanat-tasarım eleman ve ilkelerini algılayabilme
+- position: 6
+  code: tt_tt_7_2_2
+  official_code: TT.7.2.2
+  description: Çevresindeki bir ürünü veya eseri yeniden yorumlayabilme
+- position: 7
+  code: tt_tt_7_2_3
+  official_code: TT.7.2.3
+  description: Sanat-tasarım eleman ve ilkelerini kullanarak analoji yapabilme
+- position: 8
+  code: tt_tt_7_2_4
+  official_code: TT.7.2.4
+  description: Sanat-tasarım eleman ve ilkelerini kullanarak özgün bir tasarım oluşturabilme
+- position: 9
+  code: tt_tt_7_3_1
+  official_code: TT.7.3.1
+  description: Tasarım problemlerini çözümleyebilme ve geliştirebilme kriterlerini sınıflandırabilme
+- position: 10
+  code: tt_tt_7_4_1
+  official_code: TT.7.4.1
+  description: Tasarım problemini çözmek için ürün oluşturabilme
+- position: 11
+  code: tt_tt_7_4_2
+  official_code: TT.7.4.2
+  description: Yapılan tasarımı paylaşmak için çoklu ortam sunusu hazırlayabilme
+- position: 12
+  code: tt_tt_7_5_1
+  official_code: TT.7.5.1
+  description: Mekânsal analoji yapabilme
+- position: 13
+  code: tt_tt_7_5_2
+  official_code: TT.7.5.2
+  description: Işlevsel özelliklerin mimari tasarımda yapısal farklılıklara yol açtığını algılayabilme
+- position: 14
+  code: tt_tt_7_5_3
+  official_code: TT.7.5.3
+  description: Yaşamak istediği konutun farklı coğrafi alan ve şartlara uygun olarak tasarımını oluşturabilme
+- position: 15
+  code: tt_tt_7_5_4
+  official_code: TT.7.5.4
+  description: Mimari tasarımı için çoklu ortam sunumu yapabilme
+- position: 16
+  code: tt_tt_7_6_1
+  official_code: TT.7.6.1
+  description: Canlılar ve doğal yapıların yapısal, biçimsel ve görsel özelliklerini sanatsal gözlemleyebilme
+- position: 17
+  code: tt_tt_7_6_2
+  official_code: TT.7.6.2
+  description: Gündelik hayatında var olan bir problemi çözebilmek için doğa ve canlıları tasarımla ilişkilendirebilme
+- position: 18
+  code: tt_tt_7_6_3
+  official_code: TT.7.6.3
+  description: Gündelik hayatında var olan bir problemin çözümünde biyotaklit yaklaşımını kullanarak ürün oluşturabilme
+- position: 19
+  code: tt_tt_7_7_1
+  official_code: TT.7.7.1
+  description: Enerji kavramı, enerji kaynakları, türleri ve dönüşümleri hakkında bilgi toplayabilme
+- position: 20
+  code: tt_tt_7_7_2
+  official_code: TT.7.7.2
+  description: Enerjinin dönüşümünün ve korunumunun doğa ve insan hayatına etkisi üzerine tümevarımsal akıl yürütebilme
+- position: 21
+  code: tt_tt_7_7_3
+  official_code: TT.7.7.3
+  description: Yenilenebilir ve yenilenemez enerji kaynaklarını sınıflandırabilme
+- position: 22
+  code: tt_tt_7_7_4
+  official_code: TT.7.7.4
+  description: Yenilenemez enerji kaynakları kullanımının dünyaya etkisini gözleme dayalı tahmin edebilme
+- position: 23
+  code: tt_tt_7_7_5
+  official_code: TT.7.7.5
+  description: Yenilenebilir enerji kaynakları kullanılarak enerji elde edilebilen bir ürün taslağı oluşturabilme
+- position: 24
+  code: tt_tt_7_8_1
+  official_code: TT.7.8.1
+  description: STEAM’i oluşturan disiplinler ile alt bileşenlerinin ne olduğunu sorgulayabilme
+- position: 25
+  code: tt_tt_7_8_2
+  official_code: TT.7.8.2
+  description: STEAM disiplinlerinin arasındaki ilişkiyi gözlemleyebilme
+- position: 26
+  code: tt_tt_7_8_3
+  official_code: TT.7.8.3
+  description: Proje türlerini karşılaştırabilme
+- position: 27
+  code: tt_tt_7_8_4
+  official_code: TT.7.8.4
+  description: STEAM yaklaşımına göre problem çözebilme
+- position: 28
+  code: tt_tt_7_9_1
+  official_code: TT.7.9.1
+  description: Yapay zekâ kavramını, algoritmalarını, avantaj ve dezavantajlarını sorgulayabilme
+- position: 29
+  code: tt_tt_7_9_2
+  official_code: TT.7.9.2
+  description: Yapay zekâ modeli eğitmek için bilgi toplayabilme
+- position: 30
+  code: tt_tt_7_9_3
+  official_code: TT.7.9.3
+  description: Yapay zekâ modelleri ile bilgi toplayabilme
+- position: 31
+  code: tt_tt_7_9_4
+  official_code: TT.7.9.4
+  description: Yapay zekâ araçlarını sentezleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Teknoloji Ve Tasarım Öğreniyorum
+  hours: 4
+  tymm_unit_id: 1437
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1437
+  summary: null
+  content_framework:
+  - Teknoloji ve Tasarım ile İlişkili Kavramlar
+  - Teknoloji ve Tasarım Arasındaki İlişki
+  - Teknoloji ve Tasarım Ürünlerine Günlük Hayattan Örnekler
+  - Günümüzdeki Teknoloji ve Tasarım Gelişmeleri
+  outcomes:
+  - official_code: TT.7.1.1
+    components:
+    - a) Buluş, icat, keşif, bilim, teknik, tasarım, teknoloji, endüstri, STEAM, endüstri 4.0, 5.0, yapay zekâ, mimari-çevre tasarımı, grafik tasarım ve endüstriyel tasarım kavramlarını tanımlar.
+    - b) Buluş, icat, keşif, bilim, teknik, tasarım, teknoloji, endüstri, STEAM, endüstri 4.0, 5.0, yapay zekâ, mimari-çevre tasarımı, grafik tasarım ve endüstriyel tasarım kavramları hakkında sorular sorar.
+    - c) Buluş, icat, keşif, bilim, teknik, tasarım, teknoloji, endüstri, STEAM, endüstri 4.0, 5.0, yapay zekâ, mimari-çevre tasarımı, grafik tasarım ve endüstriyel tasarım kavramları hakkında bilgi toplar.
+    - ç) Buluş, icat, keşif, bilim, teknik, tasarım, teknoloji, endüstri, STEAM, endüstri 4.0, 5.0, yapay zekâ, mimari-çevre tasarımı, grafik tasarım ve endüstriyel tasarım kavramları hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Buluş, icat, keşif, bilim, teknik, tasarım, teknoloji, endüstri, STEAM, endüstri 4.0, 5.0, yapay zekâ, mimari-çevre tasarımı, grafik tasarım ve endüstriyel tasarım kavramları hakkında topladığı bilgilerden çıkarım yapar.
+  - official_code: TT.7.1.2
+    components:
+    - a) Mimari-çevre tasarımı, grafik tasarım ve endüstriyel tasarım ürünleri üzerinde teknoloji ve tasarıma ilişkin parçaları belirler.
+    - b) Mimari-çevre tasarımı, grafik tasarım ve endüstriyel tasarım ürünleri üzerinde teknoloji ve tasarıma ilişkin parçalar arasındaki ilişkileri belirler.
+  - official_code: TT.7.1.3
+    components:
+    - a) Teknoloji ve tasarım ürünlerinin günlük yaşam üzerindeki etkilerini belirler.
+    - b) Teknoloji ve tasarım ürünlerinin benzerliklerini listeler.
+    - c) Teknoloji ve tasarım ürünlerinin farklılıkarını listeler.
+  - official_code: TT.7.1.4
+    components:
+    - a) Çevrelerindeki günlük tüketim malzemeleri, ulaşım, lojistik, iş stratejisi, yazılım geliştirme veya mimari gibi alanlarda karşılaşılan problemleri değerlendirmek için ölçütler belirler.
+    - b) Belirlenen ölçütlere dayanarak seçilen problem/ürün üzerine ölçme yapar.
+    - c) Ölçme sonuçlarını belirlediği ölçütlerle karşılaştırır.
+    - ç) Karşılaştırmalarına ilişkin yargıda bulunur.
+- position: 2
+  theme_number: 2
+  title: Temel Tasarım
+  hours: 6
+  tymm_unit_id: 1438
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1438
+  summary: null
+  content_framework:
+  - Sanat-Tasarım Eleman ve İlkelerinin Uygulanması
+  - Özgün Bir Ürün Oluşturulabilmesi
+  - Analoji Yapılabilmesi
+  outcomes:
+  - official_code: TT.7.2.1
+    components:
+    - a) Bir ürün veya eser üzerinde sanat-tasarım eleman ve ilkelerini gözlemler.
+    - b) Bir ürün veya eser üzerinde sanat-tasarım eleman ve ilkelerini karşılaştırır.
+  - official_code: TT.7.2.2
+    components:
+    - a) Bir ürünün veya eserin içeriğini inceler.
+    - b) Bir ürünü veya eseri bağlamdan kopmadan dönüştürür.
+    - c) Bir ürünü veya eseri anlamı değiştirmeyecek şekilde kendi ifadeleriyle yeniden ifade eder.
+  - official_code: TT.7.2.3
+    components:
+    - a) Sanat-tasarım eleman ve ilkeleri kullanılarak analoji yapacağı konuyu belirler.
+    - b) Sanat-tasarım eleman ve ilkeleri kullanılarak doğrudan benzerliği olan veya bir birini andıran iki unsuru ilişkilendirir.
+    - c) İlişkilendirilen unsurları sözel, görsel, soyut ve nesnel olarak yansıtır.
+  - official_code: TT.7.2.4
+    components:
+    - a) Sanat-tasarım eleman ve ilkeleri kullanılarak taslak oluşturur.
+    - b) Sanat-tasarım eleman ve ilkeleri kullanılarak tasarımı ürüne dönüştürür.
+- position: 3
+  theme_number: 3
+  title: Tasarım Odaklı Süreç
+  hours: 10
+  tymm_unit_id: 1439
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1439
+  summary: null
+  content_framework:
+  - Tasarım Süreci Basamaklarının Sınıflandırılması
+  - Tasarım Geliştirme Kriterlerinin Uygulanması
+  outcomes:
+  - official_code: TT.7.3.1
+    components:
+    - a) Tasarım problemlerine ilişkin değişkenleri ve ölçütleri belirler.
+    - b) Tasarım problemlerini oluşturan unsurları ayrıştırır veya böler.
+    - c) Tasarım sürecindeki unsurları tasnif eder.
+    - ç) Tasarım sürecindeki unsurları etiketler.
+- position: 4
+  theme_number: 4
+  title: Bilgisayar Destekli Tasarım
+  hours: 8
+  tymm_unit_id: 1440
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1440
+  summary: null
+  content_framework:
+  - Taslak Çizimler Oluşturabilme
+  - Taslak Çizimlerin İki Boyutlu Görsellere Dönüştürebilme
+  - Taslak Çizimlerin Üç Boyutlu Görsellere Dönüştürebilme Çoklu Ortam Sunusu Hazırlayabilme
+  outcomes:
+  - official_code: TT.7.4.1
+    components:
+    - a) Tasarım problemini çözmek için taslak oluşturur.
+    - b) Tasarım programları ile tasarımı ürüne dönüştürür.
+  - official_code: TT.7.4.2
+    components:
+    - a) Bilgisayar destekli tasarım konusunda öğrendiklerini, ürettiklerini çoklu ortam sunum özelliklerine göre sunum planlar.
+    - b) Kullanacağı materyalleri (ses, video, fotoğraf vb.) çoklu ortam sunum özelliklerine göre sunumda tasarlar.
+    - c) Bilgisayar destekli tasarım konusunda öğrendiklerini, ürettiklerini çoklu ortam sunum özelliklerine göre sunumda uygular.
+    - ç) Çoklu ortam sunusunu sunum planlaması, sunum tasarımı ve uygulama bağlamında değerlendirir.
+- position: 5
+  theme_number: 5
+  title: Mimari Tasarım
+  hours: 8
+  tymm_unit_id: 1441
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1441
+  summary: null
+  content_framework:
+  - Mekân Kavramının İncelenmesi
+  - Mimari Tasarım Özelliklerinin Ayırt Edilmesi
+  - Mekânların İşlevsel Farklılıklarının Gözlemlenmsi
+  - Estetik Algının Mimari Yapı Üzerindeki Etkisinin Araştırılması
+  outcomes:
+  - official_code: TT.7.5.1
+    components:
+    - a) Birden fazla mekânı gözlemler.
+    - b) Birden fazla mekânın niteliklerini tespit eder.
+    - c) Birden fazla mekânın benzerliklerinden çıkarım yapar.
+  - official_code: TT.7.5.2
+    components:
+    - a) Mimari tasarımda işlevsel özelliklerden oluşan yapısal farklılıkları gözlemler.
+    - b) Mimari yapıları işlevsel farklılıklarına göre karşılaştırır.
+  - official_code: TT.7.5.3
+    components:
+    - a) Farklı coğrafi alan ve iklim şartlarına göre kişisel ihtiyaçlara uygun yaşamak istediği konutun taslağını oluşturur.
+    - b) Tasarımını çizim veya maket yoluyla ürüne dönüştürür.
+  - official_code: TT.7.5.4
+    components:
+    - a) Mimari tasarımı için çoklu ortam sunum özelliklerine göre sunumu planlar.
+    - b) Mimari tasarımı için çoklu ortam sunum özelliklerine göre sunumu tasarlar.
+    - c) Mimari tasarımı için çoklu ortam sunum özelliklerine göre sunumu uygular.
+    - ç) Mimari tasarımı için çoklu ortam sunum özelliklerine göre sunumu değerlendirir.
+- position: 6
+  theme_number: 6
+  title: Doğadan Tasarıma
+  hours: 8
+  tymm_unit_id: 1442
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1442
+  summary: null
+  content_framework:
+  - Doğa ve Canlıların Tasarımla İlişkilendirilebilmesi
+  - Biyotaklit (Doğayı Taklit Etme) Kavramını Örnekler Üzerinden İnceleyerek Canlıların Yaşamına Kattığı Değerin Araştırılması
+  - Mimari veya Endüstriyel Tasarıma Yönelik Bir Problemin Biyotaklit Yaklaşımına Göre Çözümlenebilmesi
+  outcomes:
+  - official_code: TT.7.6.1
+    components:
+    - a) Canlılar ve doğal yapıların yapısal, biçimsel ve görsel bileşenlerini fark eder.
+    - b) Canlılar ve doğal yapıların yapısal, biçimsel ve görsel bileşenlerini ifade eder.
+  - official_code: TT.7.6.2
+    components:
+    - a) Gündelik hayatında var olan bir problemi çözebilmek için canlıları ve doğayı gözlemler.
+    - b) Gözlemlerinden elde ettiği bilgileri analiz eder.
+    - c) Gözlemlerinden elde ettiği bilgilerle tasarım fikri geliştirir.
+  - official_code: TT.7.6.3
+    components:
+    - a) Günlük hayatta karşılaştığı bir sorunun çözümü için doğadan esinlenerek taslak oluşturur.
+    - b) Tasarımını çizim veya maket yoluyla ürüne dönüştürür.
+- position: 7
+  theme_number: 7
+  title: Enerjinin Dönüşümü Ve Tasarım
+  hours: 8
+  tymm_unit_id: 1443
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1443
+  summary: null
+  content_framework:
+  - Enerji, Enerji Kaynakları ve Türlerinin Araştırılması
+  - Enerjinin Dönüşümü ve Korunumun Araştırılması
+  - Yenilenebilir Enerji Kaynaklarının İncelenmesi
+  - Yenilenemez Enerji Kaynakları Hakkında Araştırma Yapılması
+  - Yenilenebilir Enerji Kaynakları Kullanılararak Ürün Tasarlanabilmesi
+  outcomes:
+  - official_code: TT.7.7.1
+    components:
+    - a) Enerji kavramı, enerji kaynakları, türleri ve dönüşümleri hakkında bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Enerji kavramı, enerji kaynakları, türleri ve dönüşümleri hakkında bilgileri bulur.
+    - c) Enerji kavramı, enerji kaynakları, türleri ve dönüşümleri hakkında bulduğu bilgileri doğrular.
+    - ç) Enerji kavramı, enerji kaynakları, türleri ve dönüşümleri hakkında bilgileri kaydeder.
+  - official_code: TT.7.7.2
+    components:
+    - a) Enerji dönüşümlerinin ve korunumunun, doğanın ve makinelerin işleyişindeki örüntüsünü bulur.
+    - b) Doğanın ve makinelerin işleyişindeki enerji dönüşümü ve korunumunun rolü hakkında genelleme yapar.
+  - official_code: TT.7.7.3
+    components:
+    - a) Yenilenebilir ve yenilenemez enerji kaynaklarının ölçütlerini belirler.
+    - b) Yenilenebilir ve yenilenemez enerji kaynaklarını birbirinden ayırır.
+    - c) Yenilenebilir ve yenilenemez enerji kaynaklarının kendi içinde tasnif eder.
+    - ç) Yenilenebilir ve yenilenemez enerji kaynaklarını alanlarına göre etiketler.
+  - official_code: TT.7.7.4
+    components:
+    - a) Yenilenemez enerji kaynaklarının kullanımı ile küresel ısınma arasındaki ilişkiyi kurar.
+    - b) Küresel ısınmanın dünyaya olan etkileri hakkında çıkarım yapar.
+    - c) Küresel ısınmanın yaşam üzerinde oluşturacağı değişim hakkında yargıda bulunur.
+  - official_code: TT.7.7.5
+    components:
+    - a) Tasarımında kullanmak istediği yenilenebilir enerji kaynağını belirler.
+    - b) Mevcut yenilenebilir enerji ürün ve sistemlerini inceler.
+    - c) Yenilenebilir enerji kaynağından faydalanarak tasarlayacağı ürüne dair fikirler geliştirir.
+    - ç) Yenilenebilir enerji kaynağından faydalanarak tasarlayacağı ürünün eskiz çizimlerini yapar.
+- position: 8
+  theme_number: 8
+  title: 'Bütünleşik Öğrenme: Steam'
+  hours: 10
+  tymm_unit_id: 1444
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1444
+  summary: null
+  content_framework:
+  - Holistik Düşünme
+  - Proje Odaklı Düşünme
+  - Disiplinler Arası Düşünme
+  - Bilim, Teknoloji, Mühendislik, Sanat ve Matematik Arasındaki İlişkinin Önemi
+  - STEAM Yaklaşımına Göre Bir Tasarım Problemi Belirleyerek Çözüm Önerisi Geliştirilmesi
+  outcomes:
+  - official_code: TT.7.8.1
+    components:
+    - a) STEAM’i oluşturan disiplinler ile alt bileşenlerini tanımlar.
+    - b) STEAM’i oluşturan disiplinler ile alt bileşenleri hakkında sorular sorar.
+    - c) STEAM’i oluşturan disiplinler ile alt bileşenleri hakkında bilgi toplar.
+    - ç) STEAM’i oluşturan disiplinler ile alt bileşenleri hakkında toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) STEAM’i oluşturan disiplinler ile alt bileşenleri hakkında toplanan bilgiler üzerinden çıkarım yapar.
+  - official_code: TT.7.8.2
+    components:
+    - a) STEAM disiplinlerinin arasındaki ilişkiyi gözlemleyebileceği ölçüt belirler.
+    - b) STEAM disiplinlerinin arasındaki ilişkiye yönelik uygun veri toplama aracı ile veri toplar.
+    - c) STEAM disiplinlerinin arasındaki ilişkiye yönelik topladığı verileri sınıflandırarak kaydeder.
+  - official_code: TT.7.8.3
+    components:
+    - a) Proje türlerine ilişkin birden fazla kavram veya duruma ilişkin özellikleri belirler.
+    - b) Proje türlerine ilişkin birden fazla kavram veya duruma ilişkin benzerlikleri listeler.
+    - c) Proje türlerine ilişkin birden fazla kavram veya duruma ilişkin farklılıkları listeler.
+  - official_code: TT.7.8.4
+    components:
+    - a) STEAM yaklaşımına göre belirlediği problemi yapılandırır.
+    - b) STEAM yaklaşımına göre belirlediği problemi özetler.
+    - c) STEAM yaklaşımına göre belirlediği problemin çözümüne yönelik gözleme, mevcut bilgiye ve veriye dayalı tahminde bulunur.
+    - ç) STEAM yaklaşımına göre belirlediği problemin çözümüne yönelik önermeler üzerinden akıl yürütür.
+    - d) STEAM yaklaşımına göre belirlediği problemin çözümüne ilişkin yansıtma ve değerlendirmede bulunur.
+- position: 9
+  theme_number: 9
+  title: Yapay Zekâ Ve Akıllı Ürünler
+  hours: 8
+  tymm_unit_id: 1445
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1445
+  summary: null
+  content_framework:
+  - Yapay zekâ kavramı
+  - Yapay zekanın nasıl çalıştığı
+  - Yapay zekânın farklı kullanım alanları ve anlamları
+  - Yapay zekâ araçlarını kullanarak akıllı ürün veya uygulama geliştirme
+  - Yapay zekâ modellerinin etik ve güvenlik boyutları
+  outcomes:
+  - official_code: TT.7.9.1
+    components:
+    - a) Yapay zekâ kavramını tanımlar.
+    - b) Yapay zekâ türleri, avantajları, dezavantajları ve günlük yaşamda kullanımı ile ilgili sorular sorar.
+    - c) Yapay zekâ kavramı, türleri, avantajları ve dezavantajları hakkında bilgi toplar.
+    - ç) Toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Yapay zekâ kavramı, türleri, avantajları ve dezavantajları üzerine çıkarım yapar.
+  - official_code: TT.7.9.2
+    components:
+    - a) Yapay zekâ modelini eğitmek için uygun aracı belirler.
+    - b) Modelin eğitimi için en az iki farklı türde görsel veri bulur.
+    - c) Eğittiği modelin test sonuçlarıyla tahmin yeteneğini doğrular.
+    - ç) Modelin seçilen görsel türlerini ayırt etme sonuçlarını kaydeder.
+  - official_code: TT.7.9.3
+    components:
+    - a) Yapay zekâ modellerini kullanmak için gerekli ön hazırlıkları ve uygun istem mühendisliği araçlarını belirler.
+    - b) Yapay zekâ modellerinin uygulama alanları ve istem türleri hakkında bilgiler bulur.
+    - c) İstem türlerinin çıktılara etkisini doğrular.
+    - ç) Araştırma sonuçlarını tablo veya diyagramlarla kaydeder.
+  - official_code: TT.7.9.4
+    components:
+    - a) Yapay zekâ araçları ve istem mühendisliği parçalarını belirler.
+    - b) Yapay zekâ araçları ve istem mühendisliği parçaları arasında ilişki kurar.
+    - c) Yapay zekâ araçları ve istem mühendisliğinde elde ettiği verileri birleştirerek özgün bir bütün oluşturur.

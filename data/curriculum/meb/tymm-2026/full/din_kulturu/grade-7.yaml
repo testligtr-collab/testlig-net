@@ -1,0 +1,235 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: din_kulturu
+subject_name: Din Kültürü ve Ahlak Bilgisi
+program:
+  code: dkab_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 17
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: dkab_dkab_7_1_1
+  official_code: DKAB.7.1.1
+  description: Melekleri sınıflandırabilme
+- position: 2
+  code: dkab_dkab_7_1_2
+  official_code: DKAB.7.1.2
+  description: Ahiret hayatının aşamalarını çözümleyebilme
+- position: 3
+  code: dkab_dkab_7_1_3
+  official_code: DKAB.7.1.3
+  description: Melek ve ahiret inancının insan davranışına etkisi hakkında düşünebilme
+- position: 4
+  code: dkab_dkab_7_1_4
+  official_code: DKAB.7.1.4
+  description: Nâs suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 5
+  code: dkab_dkab_7_2_1
+  official_code: DKAB.7.2.1
+  description: Hac ve umre ibadetlerini inceleyebilme
+- position: 6
+  code: dkab_dkab_7_2_2
+  official_code: DKAB.7.2.2
+  description: Kurban ibadetini yapılandırabilme
+- position: 7
+  code: dkab_dkab_7_2_3
+  official_code: DKAB.7.2.3
+  description: Hac ve kurban ibadetinin kültürümüze yansımalarını gözleme dayalı tahmin edebilme
+- position: 8
+  code: dkab_dkab_7_2_4
+  official_code: DKAB.7.2.4
+  description: Kâfirun suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 9
+  code: dkab_dkab_7_3_1
+  official_code: DKAB.7.3.1
+  description: Din anlayışındaki yorum farklılıklarının sebeplerini sorgulayabilme
+- position: 10
+  code: dkab_dkab_7_3_2
+  official_code: DKAB.7.3.2
+  description: İslam düşüncesindeki yorum biçimlerini sınıflandırabilme
+- position: 11
+  code: dkab_dkab_7_3_3
+  official_code: DKAB.7.3.3
+  description: Kültürümüzdeki tasavvufi yorumları çözümleyebilme
+- position: 12
+  code: dkab_dkab_7_3_4
+  official_code: DKAB.7.3.4
+  description: Alevilik Bektaşilik ile ilgili temel kavramlar ve cem erkânları hakkında bilgi toplayabilme
+- position: 13
+  code: dkab_dkab_7_4_1
+  official_code: DKAB.7.4.1
+  description: Hz. Muhammed’in (sav) Mekke’de yaşadıklarını yorumlayabilme
+- position: 14
+  code: dkab_dkab_7_4_2
+  official_code: DKAB.7.4.2
+  description: Hicret konusunu tarihsel bağlamda değerlendirebilme
+- position: 15
+  code: dkab_dkab_7_4_3
+  official_code: DKAB.7.4.3
+  description: Hz. Muhammed’in (sav) Medine Dönemi konusunu yapılandırabilme
+- position: 16
+  code: dkab_dkab_7_4_4
+  official_code: DKAB.7.4.4
+  description: Nasr suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 17
+  code: dkab_dkab_7_5_1
+  official_code: DKAB.7.5.1
+  description: Yahudilik, Hristiyanlık, Hinduizm ve Budizm dinleri hakkında bilgi toplayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Melek Ve Ahiret İnancı
+  hours: 16
+  tymm_unit_id: 119
+  tymm_url: https://tymm.meb.gov.tr/x/unite/119
+  summary: null
+  content_framework:
+  - Varlıklar Âlemi
+  - Dünya ve Ahiret Hayatı
+  - Melek ve Ahiret İnancının İnsan Davranışına Etkileri
+  - 'Bir Sure Öğreniyorum: Nâs Suresi'
+  outcomes:
+  - official_code: DKAB.7.1.1
+    components:
+    - a) Görülen ve görülemeyen varlıkları öğretmen rehberliğinde araştırır.
+    - b) Temel İslam kaynaklarından hareketle meleklerin yaratılan diğer varlıklardan farklı özelliklerini ayrıştırır.
+    - c) Melekleri ve onların görevlerini listeler.
+  - official_code: DKAB.7.1.2
+    components:
+    - a) Ahiret hayatının aşamalarına ilişkin unsurları inceler.
+    - b) Ahiret hayatının aşamalarına ilişkin unsurlar arasındaki ilişkileri açıklar.
+  - official_code: DKAB.7.1.3
+    components:
+    - a) Melek ve ahiret inancının insan davranışına etkisini inceler.
+    - b) Melek ve ahiret inancının insan davranışına etkisiyle ilgili sonuç çıkarır.
+    - c) Melek ve ahiret inancının insan davranışına etkisiyle ilgili ulaştığı çıkarımları davranışlarına yansıtır.
+  - official_code: DKAB.7.1.4
+    components:
+    - a) Nâs suresini ve bu surenin anlamını okur.
+    - b) Nâs suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Nâs suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 2
+  theme_number: 2
+  title: Hac, Umre Ve Kurban
+  hours: 14
+  tymm_unit_id: 120
+  tymm_url: https://tymm.meb.gov.tr/x/unite/120
+  summary: null
+  content_framework:
+  - Hac ve Umre İbadeti
+  - Kurban İbadeti
+  - Hac ve Kurban İbadetinin Kültürümüze Yansımaları
+  - 'Bir Sure Öğreniyorum: Kâfirun Suresi'
+  outcomes:
+  - official_code: DKAB.7.2.1
+    components:
+    - a) Temel İslam kaynaklarından hareketle hac ve umre ibadetleriyle ilgili unsurları inceler.
+    - b) Hac ve umre ibadetleriyle ilgili unsurlar arasındaki ilişkileri bulur.
+  - official_code: DKAB.7.2.2
+    components:
+    - a) Kurban ibadetiyle Hz. İsmail kıssası arasında nedensel ilişki ortaya koyar.
+    - b) Kurban ibadeti hakkında temel İslam kaynaklarından elde ettiği bilgilerden hareketle uyumlu bir bakış açısı geliştirir.
+  - official_code: DKAB.7.2.3
+    components:
+    - a) Hac ve kurban ibadetlerinin kültürümüze yansımasına ilişkin ön gözlem veya tecrübelerini ilişkilendirir.
+    - b) Hac ve kurban ibadetlerinin kültürümüze yansımasına ilişkin çıkarımlar yapar.
+    - c) Hac ve kurban ibadetlerinin kültürümüze yansımasına ilişkin sonuç çıkarır.
+  - official_code: DKAB.7.2.4
+    components:
+    - a) Kâfirun suresini ve bu surenin anlamını okur.
+    - b) Kâfirun suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Kâfirun suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 3
+  theme_number: 3
+  title: İslam Düşüncesinde Yorumlar
+  hours: 14
+  tymm_unit_id: 129
+  tymm_url: https://tymm.meb.gov.tr/x/unite/129
+  summary: null
+  content_framework:
+  - Din Anlayışındaki Yorum Farklılıkları
+  - İslam Düşüncesinde Yorum Biçimleri
+  - Kültürümüzdeki Tasavvufi Yorumlar
+  - Alevilik Bektaşilik ile İlgili Temel Kavramlar ve Cem Erkânları
+  outcomes:
+  - official_code: DKAB.7.3.1
+    components:
+    - a) Din ve din anlayışı kavramlarını tanımlar.
+    - b) Din ve din anlayışı arasındaki farklara dair sorular sorar.
+    - c) Dinin farklı yorumlanma sebeplerine dair bilgi toplar.
+    - ç) Dinin farklı yorumlanma sebeplerine dair topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Dinin farklı yorumlanma sebeplerine ilişkin topladığı bilgilerden yola çıkarak dinin neden farklı yorumlandığına dair çıkarım yapar.
+  - official_code: DKAB.7.3.2
+    components:
+    - a) İslam düşüncesindeki yorum biçimlerini araştırır.
+    - b) İslam düşüncesindeki yorum biçimlerini itikadi, fıkhi ve tasavvufi yorumlar olarak ayrıştırır.
+    - c) İslam düşüncesindeki yorum biçimlerini itikadi, fıkhi ve tasavvufi yorumlar şeklinde tasnif eder.
+    - ç) İslam düşüncesindeki yorum biçimlerini itikadi, fıkhi ve tasavvufi yorumlar şeklinde listeler.
+  - official_code: DKAB.7.3.3
+    components:
+    - a) Kültürümüzdeki tasavvufi yorumları inceler.
+    - b) Kültürümüzdeki tasavvufi yorumlar arasındaki ilişkileri bulur.
+  - official_code: DKAB.7.3.4
+    components:
+    - a) Alevilik Bektaşilik ile ilgili temel kavramlar ve cem erkânları konusunu araştırır.
+    - b) Alevilik Bektaşilik ile ilgili temel kavramlar ve cem erkânları hakkında bilgileri bulur.
+    - c) Alevilik Bektaşilik ile ilgili temel kavramlar ve cem erkânları hakkında ulaştığı bilgileri kontrol eder.
+    - ç) Alevilik Bektaşilik ile ilgili temel kavram ve erkânlar hakkında ulaşılan bilgileri kaydeder.
+- position: 4
+  theme_number: 4
+  title: Peygamber Olarak Hz. Muhammed
+  hours: 16
+  tymm_unit_id: 130
+  tymm_url: https://tymm.meb.gov.tr/x/unite/130
+  summary: null
+  content_framework:
+  - 'Hz. Muhammed’in Daveti: Mekke Dönemi'
+  - Hicret
+  - 'Hz. Muhammed’in Daveti: Medine Dönemi'
+  - 'Bir Sure Öğreniyorum: Nasr Suresi'
+  outcomes:
+  - official_code: DKAB.7.4.1
+    components:
+    - a) Hz. Muhammed’in (sav) Mekke’de yaşadıklarını inceler.
+    - b) Hz. Muhammed’in (sav) Mekke’de yaşadıklarını kendi ifadeleriyle, doğru ve bilgiyi değiştirmeyecek şekilde özetler.
+  - official_code: DKAB.7.4.2
+    components:
+    - a) Hz. Muhammed’in (sav) Hicret’te yaşadıklarını temel kaynaklardan hareketle fark eder.
+    - b) Hicret’in yaşandığı dönemi koşulları içerisinde açıklar.
+    - c) Hicret’in yaşandığı dönemi analiz eder.
+    - ç) Hicret’in yaşandığı dönemi günümüz koşullarıyla karşılaştırır.
+  - official_code: DKAB.7.4.3
+    components:
+    - a) Hz. Muhammed’in (sav) Medine’de yaşadıklarını inceleyerek çıkarımda bulunur.
+    - b) Hz. Muhammed’in (sav) Medine hayatı hakkında yaptığı çıkarımları ifade eder.
+  - official_code: DKAB.7.4.4
+    components:
+    - a) Nasr suresini ve bu surenin anlamını okur.
+    - b) Nasr suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Nasr suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 5
+  theme_number: 5
+  title: Yaşayan Dünya Dinleri
+  hours: 10
+  tymm_unit_id: 131
+  tymm_url: https://tymm.meb.gov.tr/x/unite/131
+  summary: null
+  content_framework:
+  - Yahudilik
+  - Hristiyanlık
+  - Hinduizm
+  - Budizm
+  outcomes:
+  - official_code: DKAB.7.5.1
+    components:
+    - a) Yahudilik, Hristiyanlık, Hinduizm ve Budizm dinlerini araştırır.
+    - b) Yahudilik, Hristiyanlık, Hinduizm ve Budizm dinleri hakkında bilgiler bulur.
+    - c) Yahudilik, Hristiyanlık, Hinduizm ve Budizm dinleri hakkında edindiği bilgileri doğrular.
+    - ç) Yahudilik, Hristiyanlık, Hinduizm ve Budizm dinleri hakkında edindiği bilgileri kaydeder.

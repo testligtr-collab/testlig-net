@@ -1,0 +1,335 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: mat_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 23
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: mat_mat_5_1_1
+  official_code: MAT.5.1.1
+  description: Altı basamaklı sayıları okuma ve yazmayı çok basamaklı sayılara genelleyebilme
+- position: 2
+  code: mat_mat_5_1_2
+  official_code: MAT.5.1.2
+  description: Doğal sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme
+- position: 3
+  code: mat_mat_5_1_3
+  official_code: MAT.5.1.3
+  description: Gerçek yaşam durumlarına karşılık gelen kesirleri farklı biçimlerde temsil edebilme
+- position: 4
+  code: mat_mat_5_1_4
+  official_code: MAT.5.1.4
+  description: Farklı gösterimlerle ifade edilen kesirlerin karşılaştırılmasına yönelik çıkarım yapabilme
+- position: 5
+  code: mat_mat_5_2_1
+  official_code: MAT.5.2.1
+  description: Eşitliğin korunumuna ve işlem özelliklerine yönelik çıkarım yapabilme
+- position: 6
+  code: mat_mat_5_2_2
+  official_code: MAT.5.2.2
+  description: Karşılaştığı günlük hayat ya da matematiksel durumlarda işlem önceliğini yorumlayabilme
+- position: 7
+  code: mat_mat_5_2_3
+  official_code: MAT.5.2.3
+  description: Sayı ve şekil örüntülerinin kuralına ilişkin muhakeme yapabilme
+- position: 8
+  code: mat_mat_5_2_4
+  official_code: MAT.5.2.4
+  description: Temel aritmetik işlem içeren durumlardaki algoritmaları yorumlayabilme
+- position: 9
+  code: mat_mat_5_3_1
+  official_code: MAT.5.3.1
+  description: Temel geometrik çizimler için matematiksel araç ve teknolojiden yararlanabilme
+- position: 10
+  code: mat_mat_5_3_2
+  official_code: MAT.5.3.2
+  description: Temel geometrik çizimlere dayalı deneyimlerini yansıtabilme
+- position: 11
+  code: mat_mat_5_3_3
+  official_code: MAT.5.3.3
+  description: Açıları ölçmek için matematiksel araç ve teknolojiden yararlanabilme
+- position: 12
+  code: mat_mat_5_3_4
+  official_code: MAT.5.3.4
+  description: Düzlemde iki veya üç doğrunun birbirine göre durumuna bağlı olarak oluşabilecek açılara dair çıkarım yapabilme
+- position: 13
+  code: mat_mat_5_3_5
+  official_code: MAT.5.3.5
+  description: Çokgenleri düzlemde ardışık olarak kesişen doğruların oluşturduğu kapalı şekiller olarak yorumlayabilme
+- position: 14
+  code: mat_mat_5_3_6
+  official_code: MAT.5.3.6
+  description: Çokgenlerin özellikleri ile ilgili edindiği deneyimleri yansıtabilme
+- position: 15
+  code: mat_mat_5_3_7
+  official_code: MAT.5.3.7
+  description: Matematiksel araç ve teknoloji yardımıyla düzlemde iki noktada kesişen çember çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilen üçgenlerin kenar özelliklerine yönelik çıkarım yapabilme
+- position: 16
+  code: mat_mat_5_4_1
+  official_code: MAT.5.4.1
+  description: Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde kenar uzunluklarını yorumlayabilme
+- position: 17
+  code: mat_mat_5_4_2
+  official_code: MAT.5.4.2
+  description: Birim karelerden yola çıkarak dikdörtgenin alanını değerlendirebilme
+- position: 18
+  code: mat_mat_5_4_3
+  official_code: MAT.5.4.3
+  description: Kenar uzunlukları doğal sayı olan bir dikdörtgenin alanının ölçüsü verildiğinde çevre uzunluğunu, çevre uzunluğu verildiğinde alanını yorumlayabilme
+- position: 19
+  code: mat_mat_5_4_4
+  official_code: MAT.5.4.4
+  description: Dikdörtgenin çevre uzunluğu ve alanı ile ilgili problemleri çözebilme
+- position: 20
+  code: mat_mat_5_5_1
+  official_code: MAT.5.5.1
+  description: Kategorik veri ile çalışabilme ve veriye dayalı karar verebilme
+- position: 21
+  code: mat_mat_5_5_2
+  official_code: MAT.5.5.2
+  description: Başkaları tarafından oluşturulan kategorik veriye dayalı istatistiksel sonuç veya yorumları tartışabilme
+- position: 22
+  code: mat_mat_5_6_1
+  official_code: MAT.5.6.1
+  description: Herhangi bir olayın olasılığının 0 (imkânsız) ile 1 (kesin) arasında (0 ve 1 dâhil) olduğunu (olasılık spektrumu) yorumlayabilme
+- position: 23
+  code: mat_mat_5_6_2
+  official_code: MAT.5.6.2
+  description: Olayları az ya da çok olasılıklı şeklinde yapılandırabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sayılar Ve Nicelikler (1)
+  hours: 28
+  tymm_unit_id: 447
+  tymm_url: https://tymm.meb.gov.tr/x/unite/447
+  summary: null
+  content_framework:
+  - 'Doğal Sayılar ve İşlemler:'
+  - Çok Basamaklı Sayıları Okuma ve Yazma
+  - Basamak Değerlerini Çözümleme
+  - Doğal Sayılarla Dört İşlem İçeren Problem Çözme
+  outcomes:
+  - official_code: MAT.5.1.1
+    components:
+    - a) Günlük hayattaki farklı bağlamlardan yola çıkarak altıdan çok basamaklı sayılar hakkında bilgi toplar.
+    - b) Sayıların bölükleri ile okunuşları arasındaki ortak özellikleri belirler.
+    - c) Sayıların bölükleri ile okunuşları arasındaki farklılıkları belirler.
+    - ç) Sayıların bölükleri ile okunuşları arasındaki örüntüler üzerinden basamak sayısı altıdan çok olan sayıların okunuş ve yazılışları hakkında önermelerde bulunur.
+  - official_code: MAT.5.1.2
+    components:
+    - a) Problemin içerdiği sayı ve işlem bileşenlerini belirler.
+    - b) Problemde verilenler ile istenenlerin gerektirdiği işlemler arasındaki ilişkiyi belirler.
+    - c) Problem bağlamıyla ilişkili verilenleri uygun matematiksel temsillere dönüştürür.
+    - ç) Problemi matematiksel temsiller kullanarak kendi ifadeleri ile açıklar.
+    - d) Problemin sonucuna ilişkin tahminde bulunur ve işlemleri gerçekleştirmek için stratejiler geliştirir.
+    - e) Belirlenen strateji veya stratejileri çözüm için uygular.
+    - f) Çözüm yollarını kontrol eder ve çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı veya geliştirdiği stratejileri gözden geçirerek kısa yolları değerlendirir.
+    - ğ) Kullandığı strateji veya stratejileri farklı problemlerin çözümlerine geneller.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+- position: 2
+  theme_number: 1
+  title: Sayılar Ve Nicelikler (2)
+  hours: 33
+  tymm_unit_id: 449
+  tymm_url: https://tymm.meb.gov.tr/x/unite/449
+  summary: null
+  content_framework:
+  - 'Kesirler:'
+  - Kesirlerin Farklı Gösterimleri
+  - Kesirlerin Karşılaştırılması
+  outcomes:
+  - official_code: MAT.5.1.3
+    components:
+    - a) Kesirlerin farklı gösterimlerinin (bileşik, tam sayılı, ondalık, yüzde) gerçek yaşam durumu içerisindeki kullanımını anlar.
+    - b) Gerçek yaşam durumlarında karşılaşılan kesirlerin farklı gösterimlerini ilişkilendirmek için farklı modelleri (yüzlük kart, somut modeller, sayı doğrusu gibi) seçer.
+    - c) Seçilen modelleri kullanır.
+    - ç) Kullanılan modelleri kesirlerin farklı gösterimleri ile yorumlar.
+    - d) Benzer durumlarda kullanılabilecek farklı modelleri kullanışlılık açısından karşılaştırır.
+    - e) Karşılaştırdığı modellerin kullanışlılığına ilişkin karar verir.
+  - official_code: MAT.5.1.4
+    components:
+    - a) Farklı gösterimlerle ifade edilen kesirlerin karşılaştırılmasına yönelik varsayımda bulunur.
+    - b) Varsayımındaki ilişkileri inceleyerek kesirlerin karşılaştırılmasına yönelik genellemeleri belirler.
+    - c) Elde ettiği genellemelerin varsayımını karşılayıp karşılamadığını sayı doğrusu, şekil gibi temsiller üzerinde gösterir.
+    - ç) Varsayımı ile ilgili ulaştığı sonuca yönelik matematiksel önermeleri sözel ya da sembolik temsil ile sunar.
+    - d) Sunduğu önermelerin tahmin etme becerisine katkısını gerekçelerle açıklar.
+- position: 3
+  theme_number: 2
+  title: İşlemlerle Cebirsel Düşünme
+  hours: 20
+  tymm_unit_id: 450
+  tymm_url: https://tymm.meb.gov.tr/x/unite/450
+  summary: null
+  content_framework:
+  - 'Cebirsel Düşünme:'
+  - Eşitliğin Korunumu, Değişme-Birleşme ve Dağılma Özellikleri, İşlem Önceliği, Örüntüler, Temel Aritmetik İşlemler ve Algoritma
+  outcomes:
+  - official_code: MAT.5.2.1
+    components:
+    - a) Eşitliğin korunumuna, doğal sayılarla toplama ve çarpma işlemlerinin değişme, birleşme; çarpmanın toplama ve çıkarma işlemleri üzerine dağılma özelliklerine yönelik varsayımlarda bulunur.
+    - b) İncelediği örnekler üzerinden varsayımına yönelik genellemeleri belirler.
+    - c) Elde ettiği genellemelerin varsayımını karşılayıp karşılamadığını çeşitli örnekler üzerinden sınar.
+    - ç) Varsayımı ile ilgili ulaştığı sonuca yönelik doğrulayabileceği matematiksel bir önermeyi sözel ve sembolik temsil ile sunar.
+    - d) Sunduğu önermenin katkısına yönelik gerekçe sunar.
+  - official_code: MAT.5.2.2
+    components:
+    - a) Doğal sayılarla dört işlem içeren problemlerde ve sayı cümlelerinde işlem önceliğini inceler.
+    - b) Karşılaştığı doğal sayılarla dört işlem içeren problemlerde ve sayı cümlelerinde işlem önceliğini uygular.
+    - c) Karşılaştığı durumlarda işlem önceliğini açıklar.
+  - official_code: MAT.5.2.3
+    components:
+    - a) Örüntülerdeki ilişkilere yönelik varsayımda bulunur.
+    - b) Varsayıma yönelik örüntüdeki terimleri inceleyerek örüntünün kuralına ilişkin genellemeleri belirler.
+    - c) Genellediği ilişkilerin varsayımını karşılayıp karşılamadığını sınar.
+    - ç) Varsayımı ile ilgili ulaştığı sonuca yönelik doğrulayabileceği önermeyi sözel ve sembolik temsiller kullanarak sunar.
+    - d) Sunduğu önermenin kullanışlılığına yönelik gerekçeler sunar.
+    - e) Sunduğu önermenin geçerliliğini destekleyen kapsayıcı örnekler verir.
+    - f) İşe koştuğu doğrulamanın benzer önermelere uygulanıp uygulanamayacağını değerlendirir.
+  - official_code: MAT.5.2.4
+    components:
+    - a) Temel aritmetik işlem içeren durumlardaki algoritmik yapıyı inceler.
+    - b) İncelediği durumlardaki algoritmik yapıyı tablo temsiline veya aritmetik işlemlere dönüştürür.
+    - c) Dönüştürdüğü algoritmik yapının içerdiği matematiksel ilişkileri sözlü olarak ifade eder.
+- position: 4
+  theme_number: 3
+  title: Geometrik Şekiller
+  hours: 38
+  tymm_unit_id: 448
+  tymm_url: https://tymm.meb.gov.tr/x/unite/448
+  summary: null
+  content_framework:
+  - Temel Geometrik Çizimler ve İnşalar, Açı Ölçme, Çokgenler ve Çember
+  outcomes:
+  - official_code: MAT.5.3.1
+    components:
+    - a) Nokta, doğru, doğru parçası, ışın, açı, çember ve dikme çiziminde gerekli araç ve teknolojileri tanır.
+    - b) Nokta, doğru, doğru parçası, ışın, açı, çember ve dikmeyi oluşturmak için uygun olan araç ve teknolojileri belirler.
+    - c) Nokta, doğru, doğru parçası, ışın, açı, çember ve dikmeyi oluşturmak için uygun araç ve teknolojileri kullanır.
+  - official_code: MAT.5.3.2
+    components:
+    - a) Temel geometrik çizimlere dayalı deneyimlerini gözden geçirir.
+    - b) Temel geometrik çizimlerin özelliklerine yönelik çıkarım yapar.
+    - c) Çıkarımını farklı örnekler üzerinden değerlendirir.
+  - official_code: MAT.5.3.3
+    components:
+    - a) Açı ölçmek için gerekli araç ve teknolojiyi tanır.
+    - b) Açı ölçmek için uygun araç ve teknolojiyi belirler.
+    - c) Açı ölçmek için uygun araç ve teknolojiyi kullanır.
+  - official_code: MAT.5.3.4
+    components:
+    - a) Düzlemde iki veya üç doğrunun birbirine göre durumuna bağlı olarak oluşabilecek açılara dair varsayımlarda bulunur.
+    - b) Düzlemde iki veya üç doğrunun birbirine göre durumuna bağlı olarak oluşan açıları belirleyerek listeler.
+    - c) Belirlediği açıları varsayımlarıyla karşılaştırır.
+    - ç) Düzlemde iki veya üç doğrunun birbirine göre durumuna bağlı olarak oluşan açılara dair önerme sunar.
+    - d) Sunduğu önermelerin, doğruların oluşturduğu açıların incelenmesine yönelik katkısına dair gerekçe sunar.
+  - official_code: MAT.5.3.5
+    components:
+    - a) Düzlemde en az üç doğrunun -son doğru ilk doğruyla kesişecek biçimde- ardışık kesişerek oluşturdukları durumları inceler.
+    - b) Düzlemde en az üç doğrunun - son doğru ilk doğruyla kesişecek biçimde - ardışık kesişimleri ile çeşitli çokgenler oluşturur.
+    - c) Çokgenlerin düzlemde en az üç doğrunun -son doğru ilk doğruyla kesişecek biçimde- ardışık kesişimleri ile meydana geldiğini ifade eder.
+  - official_code: MAT.5.3.6
+    components:
+    - a) Çokgenlerin özellikleri ile ilgili edindiği deneyimleri gözden geçirir.
+    - b) Çokgenlerin kenar ve açı özelliklerine dair çıkarım yapar.
+    - c) Çıkarımını farklı örnekler üzerinden değerlendirir.
+  - official_code: MAT.5.3.7
+    components:
+    - a) İki noktada kesişen çember çiftinin merkezleri ve kesişim noktalarından biri ile inşa edilebilecek üçgenlerin kenar özelliklerine yönelik varsayımlarda bulunur.
+    - b) Örnek çizimler üzerinden, kesişen iki çemberin merkezleri ve kesişim nokta larından biri ile inşa edilen çeşitkenar, ikizkenar ve eşkenar üçgenleri belirler.
+    - c) Belirlediği üçgenlerin özelliklerini varsayımları ile karşılaştırır.
+    - ç) Varsayımlarını, inşa ettiği üçgenler ile karşılaştırarak doğrulayabileceği önermeler şeklinde ifade eder.
+    - d) Sunduğu önermelerin katkısını değerlendirir.
+- position: 5
+  theme_number: 4
+  title: Geometrik Nicelikler
+  hours: 20
+  tymm_unit_id: 451
+  tymm_url: https://tymm.meb.gov.tr/x/unite/451
+  summary: null
+  content_framework:
+  - Dikdörtgenin Çevre Uzunluğu ve Alanı
+  outcomes:
+  - official_code: MAT.5.4.1
+    components:
+    - a) Kenar uzunlukları doğal sayı olan bir dikdörtgenin çevre uzunluğu verildiğinde olası kenar uzunluklarını inceler.
+    - b) Verilen çevre uzunluğuna sahip ve kenar uzunlukları doğal sayı olan dikdörtgen oluşturur.
+    - c) Kenar uzunlukları doğal sayı olan farklı dikdörtgenlerin aynı çevre uzunluğuna sahip olabileceğini açıklar.
+  - official_code: MAT.5.4.2
+    components:
+    - a) Dikdörtgenin alanını ölçmede, seçtiği birim kareleri ölçüt olarak belirler.
+    - b) Dikdörtgenin alanını seçilen birim karelerle ölçer.
+    - c) Birim kare sayısının dikdörtgenin iki ardışık kenar uzunluğu ile ilişkisini inceler.
+    - ç) Dikdörtgenin alan bağıntısına (iki ardışık kenarın uzunlukları çarpımı) ilişkin yargıda bulunur.
+  - official_code: MAT.5.4.3
+    components:
+    - a) Alanının ölçüsü verilen bir dikdörtgenin çevre uzunluğunu, çevre uzunluğu verilen bir dikdörtgenin alanını inceler.
+    - b) Aynı alana sahip farklı dikdörtgenlerin çevre uzunluklarını ve aynı çevre uzunluğuna sahip farklı dikdörtgenlerin alanlarını belirler.
+    - c) Aynı çevre uzunluğuna sahip dikdörtgenlerin farklı alanlara ve aynı alana sahip dikdörtgenlerin farklı çevre uzunluklarına sahip olabileceğini ifade eder.
+  - official_code: MAT.5.4.4
+    components:
+    - a) Dikdörtgenin çevre uzunluğu ve alanı ile ilgili problemlerde ilgili matematiksel bileşenleri (şekil, uzunluk, alan ölçüleri gibi) belirler.
+    - b) Matematiksel bileşenler arasındaki ilişkileri belirler.
+    - c) Problem bağlamındaki temsilleri farklı temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Problemin sonucuna ilişkin tahminde bulunur ve işlemleri gerçekleştirmek için stratejiler geliştirir.
+    - e) Belirlediği stratejileri çözüm için uygular.
+    - f) Çözüm yollarını kontrol eder ve çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı veya geliştirdiği stratejileri gözden geçirerek alternatif çözüm yollarını değerlendirir.
+    - ğ) Kullandığı strateji veya stratejileri farklı problemlerin çözümlerine geneller.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+- position: 6
+  theme_number: 5
+  title: İstatistiksel Araştırma Süreci
+  hours: 24
+  tymm_unit_id: 452
+  tymm_url: https://tymm.meb.gov.tr/x/unite/452
+  summary: null
+  content_framework:
+  - Kategorik Veri Dağılımları
+  outcomes:
+  - official_code: MAT.5.5.1
+    components:
+    - a) Kategorik veriye dayanan istatistiksel araştırma gerektiren durumları fark eder.
+    - b) Kategorik veriye dayanan betimleme veya karşılaştırma gerektirebilecek araştırma soruları oluşturur.
+    - c) Kategorik veriye ulaşmak için plan yapar.
+    - ç) Araştırma sorusuna uygun hazırlanan anket sorularını kullanarak veri toplar veya hazır veriye ulaşır.
+    - d) Veri görselleştirme aracını (sıklık tablosu, sütun grafiği, daire grafiği, nokta grafiği gibi) seçme gerekçelerini belirtir.
+    - e) Toplanan veriyi uygun araçlar ile analiz eder.
+    - f) Araştırmada ulaştığı sonuçlara yönelik gerekçeler sunar.
+    - g) Araştırma sonuçlarının araştırma sorusuna ne düzeyde cevap verdiğini değerlendirerek araştırma sürecine uygun olmayan adımları yeniden planlar.
+  - official_code: MAT.5.5.2
+    components:
+    - a) Başkaları tarafından oluşturulan kategorik veriye dayalı istatistiksel sonuç veya yorumlara yönelik istatistiksel temellendirme yapar.
+    - b) Başkaları tarafından oluşturulan kategorik veriye dayalı istatistiksel sonuç veya yorumlara yönelik hataları ya da yanlılıkları tespit eder.
+    - c) Başkaları tarafından oluşturulan kategorik veriye dayalı sonuç veya yorumları çürütür ya da kabul eder.
+- position: 7
+  theme_number: 6
+  title: Veriden Olasılığa
+  hours: 9
+  tymm_unit_id: 455
+  tymm_url: https://tymm.meb.gov.tr/x/unite/455
+  summary: null
+  content_framework:
+  - Öznel Olasılık
+  outcomes:
+  - official_code: MAT.5.6.1
+    components:
+    - a) Olayları ve olası durumları inceler.
+    - b) Bir olayın olasılığına dair tahminlerini farklı sayı temsillerine dönüştürür.
+    - c) Kendi ifadeleriyle tahminde bulunduğu bir olayın olasılığının 0 ile 1 arasında (0 ve 1 dâhil) olduğunu ifade eder.
+  - official_code: MAT.5.6.2
+    components:
+    - a) Olayların olasılıklarına ilişkin nedensel veya mantıksal ilişkiler ortaya koyar.
+    - b) Kendi öz bilgisi ile elde ettiği ilişkilere dayanarak olayların olasılıklarını az veya çok olasılıklı şeklinde ortaya koyar.

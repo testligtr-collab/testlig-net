@@ -51,3 +51,21 @@ Kademe ve sınıf düzeyi yeni kayıt değildir. `curriculum_access_gates` tablo
 - Production görsel kabulü yok. CI görüntüsü canlı kabul değildir.
 - Kademe ve sınıf düzeyi oluşturulmaz veya silinmez. Sabit kapılar yalnız pasif, yeniden aktif ve ad düzenleme taşır. Sınıf düzeyi `GradeLevel` enum olarak kalır.
 - Toplu işlem yok.
+
+## TYMM-2026 1–8. sınıf kaynak verisi (2026-12-23)
+
+Bu bölüm, yukarıdaki "metin gelmedi" paragraflarını günceller. O paragraflar tarihî kayıt olarak yerinde kalır.
+
+Kaynak tymm.meb.gov.tr tema sayfalarıdır (`https://tymm.meb.gov.tr/x/unite/{id}`). 2026-12-23'te 14 dersin 1–8. sınıf temaları otomatik çekildi. Kapsam:
+
+- 48 program dosyası, 314 tema
+- 2.393 tekil öğrenme çıktısı
+- 2.979 tema–çıktı bağı (Türkçe'de aynı çıktı birden çok temada geçer)
+
+Dosyalar `data/curriculum/meb/tymm-2026/full/<ders>/grade-<N>.yaml` altındadır (`schema_version: 2`). Ders ve sınıf başına sayılar `ozet.md`'de durur. Sitedeki kod yazım hataları, aynı kodun farklı yazımları ve uygulanan her biçim düzeltmesi `duzeltmeler.md`'de kayıtlıdır; sessiz düzeltme yoktur. Sitede İngilizce 7. sınıfta başlıksız ve kazanımsız boş bir tema sayfası vardır (id 795); bu sayfa alınmadı. Türkçe 7'de T.D.7.26 kodu sitede yoktur.
+
+Kontrol: `matematik/grade-1.yaml`, PDF'den doğrulanmış `grade-1-matematik.yaml` ile 19/19 kod ve metinde aynıdır (test: `OfficialTymmProgramDocumentTest`).
+
+`app:curriculum:import-official-tymm --all|--file=<ders>/grade-<N>.yaml` yalnız plan üretir. Oluşturulacak ders, program, ünite, konu ve kazanım sayılarını ve dosya parmak izini yazar. Veri tabanına yazmaz. `mat_grade1_tymm` "atlandı" olarak raporlanır.
+
+Taslak programlara import, tema–çıktı bağ tablosu ve yönetim görünümü sonraki dilimlerdedir (Görev 86 PR B/C). Scope kararındaki şart geçerlidir: program yılı, ders metinleri ve resmî kodlar kullanıcı tarafından doğrulanmadan import veya yayın yapılmaz. Bu dilim yalnız kaynak dosyalarını ve salt okunur planı ekler.

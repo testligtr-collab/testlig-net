@@ -1,0 +1,381 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: mat_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 33
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: mat_mat_3_1_1
+  official_code: MAT.3.1.1
+  description: Niceliklerin büyüklüklerine karşılık gelen 1000’e kadar olan sayıların temsillerinden yararlanabilme
+- position: 2
+  code: mat_mat_3_1_2
+  official_code: MAT.3.1.2
+  description: 1000’e kadar olan sayıları çözümleyebilme
+- position: 3
+  code: mat_mat_3_1_3
+  official_code: MAT.3.1.3
+  description: Sayıları sıralayabilme
+- position: 4
+  code: mat_mat_3_1_4
+  official_code: MAT.3.1.4
+  description: Sayıları ileriye ve geriye doğru ritmik sayabilme
+- position: 5
+  code: mat_mat_3_1_5
+  official_code: MAT.3.1.5
+  description: Sayıları tek-çift olarak sınıflandırabilme
+- position: 6
+  code: mat_mat_3_1_6
+  official_code: MAT.3.1.6
+  description: Tek ve çift sayıların toplamlarının tek ya da çift olma durumu arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme
+- position: 7
+  code: mat_mat_3_1_7
+  official_code: MAT.3.1.7
+  description: Sayı ve sayı temsiline dönüşen şekil örüntülerine dayalı çıkarım yapabilme
+- position: 8
+  code: mat_mat_3_1_8
+  official_code: MAT.3.1.8
+  description: Bir çokluktaki ilişkilerden yararlanarak 100’e kadar olan nesnelerin sayısını tahmin edebilme
+- position: 9
+  code: mat_mat_3_1_9
+  official_code: MAT.3.1.9
+  description: Bütün, yarım ve çeyreğin kesirle gösterimi için modellerden yararlanabilme
+- position: 10
+  code: mat_mat_3_1_10
+  official_code: MAT.3.1.10
+  description: Bir bütünü eş parçalar oluşturacak şekilde birim kesir olarak çözümleyebilme
+- position: 11
+  code: mat_mat_3_1_11
+  official_code: MAT.3.1.11
+  description: Bir kesrin payı ile paydası arasındaki ilişkiyi çözümleyebilme
+- position: 12
+  code: mat_mat_3_1_12
+  official_code: MAT.3.1.12
+  description: Analog ve dijital saatlerde zamanı okuyabilme ve yazabilme
+- position: 13
+  code: mat_mat_3_1_13
+  official_code: MAT.3.1.13
+  description: Zaman ölçü birimlerini çözümleyebilme
+- position: 14
+  code: mat_mat_3_1_14
+  official_code: MAT.3.1.14
+  description: Olayların oluş sürelerini tahmin ederek yargıda bulunabilme
+- position: 15
+  code: mat_mat_3_1_15
+  official_code: MAT.3.1.15
+  description: Uzunluk ve kütle birimleri arasındaki ilişkileri kullanarak bu birimleri kendi içerisinde çözümleyebilme
+- position: 16
+  code: mat_mat_3_1_16
+  official_code: MAT.3.1.16
+  description: Madenî ve kâğıt paraları değerlerine göre ilişkilendirerek yorumlayabilme
+- position: 17
+  code: mat_mat_3_2_1
+  official_code: MAT.3.2.1
+  description: Toplama ve çıkarma işlemlerinin sonuçlarını tahminde bulunarak ve zihinden işlem yaparak muhakeme edebilme
+- position: 18
+  code: mat_mat_3_2_2
+  official_code: MAT.3.2.2
+  description: Toplama ve çıkarma işlemlerini çözümleyebilme
+- position: 19
+  code: mat_mat_3_2_3
+  official_code: MAT.3.2.3
+  description: Çarpma ve bölme işlemlerinin sonuçlarını tahminde bulunarak ve zihinden işlem yaparak muhakeme edebilme
+- position: 20
+  code: mat_mat_3_2_4
+  official_code: MAT.3.2.4
+  description: Çarpma ve bölme işlemlerini çözümleyebilme
+- position: 21
+  code: mat_mat_3_2_5
+  official_code: MAT.3.2.5
+  description: Dört işlem gerektiren durumlar için verilen yönergeleri takip ederek yorumlayabilme
+- position: 22
+  code: mat_mat_3_2_6
+  official_code: MAT.3.2.6
+  description: Dört işlem gerektiren günlük yaşam problemlerini çözebilme
+- position: 23
+  code: mat_mat_3_2_7
+  official_code: MAT.3.2.7
+  description: Dört işlem gerektiren problem durumlarını yapılandırabilme
+- position: 24
+  code: mat_mat_3_2_8
+  official_code: MAT.3.2.8
+  description: Dört işlem bağlamında eşitliğin farklı anlamlarını yorumlayabilme
+- position: 25
+  code: mat_mat_3_3_1
+  official_code: MAT.3.3.1
+  description: Geometrik cisimlerin özelliklerini yorumlayabilme
+- position: 26
+  code: mat_mat_3_3_2
+  official_code: MAT.3.3.2
+  description: Kenar sayılarına göre geometrik şekilleri sınıflandırabilme
+- position: 27
+  code: mat_mat_3_3_3
+  official_code: MAT.3.3.3
+  description: Matematiksel araç ve teknolojileri kullanarak çeşitli geometrik şekilleri ve cisimleri çizebilme
+- position: 28
+  code: mat_mat_3_3_4
+  official_code: MAT.3.3.4
+  description: Standart olmayan ve standart ölçme araçları ile geometrik şekillerin çevre uzunluğunu tahmin edebilme
+- position: 29
+  code: mat_mat_3_3_5
+  official_code: MAT.3.3.5
+  description: Standart sıvı ölçü birimleri cinsinden sıvı miktarını tahmin edebilme
+- position: 30
+  code: mat_mat_3_3_6
+  official_code: MAT.3.3.6
+  description: Birden fazla simetri doğrusu olan şekilleri çözümleyebilme
+- position: 31
+  code: mat_mat_3_3_7
+  official_code: MAT.3.3.7
+  description: Bir parçası verilen simetrik şekli simetri doğrusuna göre yapılandırabilme
+- position: 32
+  code: mat_mat_3_3_8
+  official_code: MAT.3.3.8
+  description: Yönerge ile yapılandırılan ve bir parçası verilen bir şekli tamamlayarak simetrisini oluşturmaya ilişkin kodlama stratejilerini kullanarak yargıda bulunabilme
+- position: 33
+  code: mat_mat_3_4_1
+  official_code: MAT.3.4.1
+  description: Kategorik ve sayma ile elde edilen nicel veriye dayalı tek veri grubu ile çalışabilme ve veriye dayalı karar verebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sayılar Ve Nicelikler (1)
+  hours: 26
+  tymm_unit_id: 249
+  tymm_url: https://tymm.meb.gov.tr/x/unite/249
+  summary: MAT.3.1.4Öğrencilerin altışar, yedişer, sekizer, dokuzar, onar ve yüzer saymanın gerekliliğini fark etmeleri amaçlanır. Bu gereklilik üzerine bir öğrenme ihtiyacının olduğunu anlamaları, bu ihtiyacı karşılamak için motive olmaları sağlanır (SDB1.2, OB1). Öğrencilerin modeller üzerinde ileriye ve geriye doğru ritmik saymayı gözlemlemeleri sağlanır. Bunun için yüzlük ve binlik sayı tabloları ya da saymayı kolaylaştırabilecek görsellerden ve nesnelerden yararlanılır. Aynı nesnenin sayısı artırılarak önce 60 içinde altışar, sonra sırasıyla 70 içinde yedişer, 80 içinde sekizer ve 90 içinde dokuzar saymaları sağlanır. Sınıf ortamında bulundurulabilecek ve sayılabilecek nesneler (fasulye, sayma çubuğu gibi) kullanılır. 1000 içinde onar ve yüzer saymada önceki öğrenmeleri de kullanılarak örüntülere ulaşmaları sağlanır. Ritmik saymalarda aynı örüntüde önce ileriye, sonra geriye saymaları sağlanır. Bu süreçlerde oyunlardan, teknolojiden veya görsel ögelerden yararlanılarak genellemelere
+    ulaşmaları sağlanır. Ritmik saymaların ardından öğrencilerin sayıları sayı doğrusuna yerleştirmesine yönelik etkinlikler yapılır. Sayı doğrusuna sayılar yerleştirilirken 10’dan fazla sayı yerleştirilmeyecek şekilde aralıklar kullanılır. Etkinlikler bireysel ve grupla çalışılabilecek şekilde düzenlenir. Bu süreçte öğrencilerin farklı ritmik sayma stratejileri ve çözümler üreten grupların düşüncelerini anlamaya yönelik çaba göstermeleri ve bu düşüncelere saygılı bir tutum sergilemeleri beklenir (D14.1, D10.3). Çalışmaların ardından nesneleri gruplandırarak tasarlanan, ritmik sayma (60 içinde altışar, 70 içinde yedişer, 80 içinde sekizer ve 90 içinde dokuzar) temsillerini içeren resimler yapmaları istenir. Ritmik saymaları değerlendirmeye yönelik olarak yapılandırılmış grid kullanılabilir. Bunun yanında öğrencilere grupla çalışılabilecekleri şekilde sınıf ortamında veya dijital ortamda ritmik ileriye veya geriye doğru saymalarını ortaya çıkaracak performans görevi verilebilir (SDB1.2, OB2).
+    Performans görevinin değerlendirilmesi bütüncül dereceli puanlama anahtarı ile yapılabilir.
+  content_framework:
+  - Sayılar, Sayıları Çözümleme, Sayıları Sıralama, Ritmik Sayma, Tek ve Çift Sayılar, Tek ve Çift Sayıların Toplamı, Sayı ve Şekil Örüntüleri, Nesne Sayısını Tahmin Etme
+  outcomes:
+  - official_code: MAT.3.1.1
+    components:
+    - a) Niceliklerin büyüklüklerinin temsillerini tanır.
+    - b) Niceliklerin büyüklüklerine uygun sayı temsillerini belirler.
+    - c) Niceliklerin büyüklüklerine karşılık gelen uygun sayıları okur ve yazar.
+  - official_code: MAT.3.1.2
+    components:
+    - a) Üç basamaklı sayıların basamaklarını belirler.
+    - b) Üç basamaklı sayıların basamak ve basamak değerleri arasındaki ilişkileri belirler.
+  - official_code: MAT.3.1.3
+    components:
+    - a) 1000’e kadar olan sayıları öncelik/sonralık ilişkisine göre belirler.
+    - b) 1000’e kadar olan sayıları bulundukları onluklara ve yüzlüklere göre ayırır.
+    - c) 1000’e kadar olan sayıları en yakın onluklara ve yüzlüklere göre tasnif eder.
+    - ç) 1000’e kadar olan sayıları en yakın onluklara ve yüzlüklere göre ifade eder.
+  - official_code: MAT.3.1.4
+    components:
+    - a) Modeller üzerinde ileriye ve geriye doğru ritmik saymaya ilişkin gözlem yapar.
+    - b) 60 içinde altışar, 70 içinde yedişer, 80 içinde sekizer, 90 içinde dokuzar; 1000 içinde onar ve yüzer ileriye ve geriye doğru ritmik sayarken örüntü bulur.
+    - c) İleriye ve geriye doğru ritmik sayarken bulduğu örüntüyü geneller.
+  - official_code: MAT.3.1.5
+    components:
+    - a) Sayıları tek-çift ilişkisine göre belirler.
+    - b) Sayıları tek-çift olma durumlarına göre ayırt eder.
+    - c) Sayıları tek-çift olma durumlarına göre tasnif eder.
+    - ç) Sayıları tek-çift sayı olarak ifade eder.
+  - official_code: MAT.3.1.6
+    components:
+    - a) Tek ve çift sayıların toplamlarına yönelik örnek durumların tek ya da çift olma özelliklerini belirler.
+    - b) Toplanan sayılar ile elde edilen toplamın tek ya da çift olma durumları arasındaki örüntüyü belirler.
+    - c) Tek ve çift sayıların toplamlarının tek ya da çift olma durumuna ilişkin genelleme yapar.
+  - official_code: MAT.3.1.7
+    components:
+    - a) Örüntüde kullanılan sayılar ve sayı temsiline dönüşen şekiller arasındaki ilişkiye yönelik varsayımda bulunur.
+    - b) Belirlediği varsayıma göre sayı ve sayı temsiline dönüşen şekil örüntülerini örnekler üzerinde listeler.
+    - c) Gösterilen örüntünün varsayımı karşılayıp karşılamadığını örneklerle sınar.
+    - ç) Karşılaştırılan sayı ve sayı temsiline dönüşen şekil örüntülerinin kuralını sözlü olarak ifade eder.
+    - d) Gösterilen örüntü ile ilgili değerlendirmede bulunur.
+  - official_code: MAT.3.1.8
+    components:
+    - a) Bir çokluktaki parça-bütün ve dağılım ilişkisini gözlem ve deneyimleri ile ilişkilendirir.
+    - b) Bir çokluğun büyüklüğünü stratejiye dayanarak tahmin eder.
+    - c) Tahmini ile sayma sonucunu karşılaştırarak tahmininin doğruluğuna yönelik bir yargıda bulunur.
+- position: 2
+  theme_number: 2
+  title: Sayılar Ve Nicelikler (2)
+  hours: 45
+  tymm_unit_id: 254
+  tymm_url: https://tymm.meb.gov.tr/x/unite/254
+  summary: Öğrencilerin uzunluğun, birim uzunluk ile ölçülen uzunluk arasında bir oran karşılaştırması olduğunu görmeleri sağlanır. Yarım ve çeyrek gibi birim bölümleriyle çalışılması amaçlanır.
+  content_framework:
+  - Bütün, Yarım ve Çeyreğin Kesir Gösterimi, Bir Bütünü Oluşturan Eş Parçalar, Bir Kesrin Payı İle Paydası Arasındaki İlişki, Analog ve Dijital Saatlerde Zamanı Okuma ve Yazma, Zaman Ölçü Birimleri, Olayların Oluş Sürelerini Tahmin Etme, Uzunluk ve Kütle Ölçü Birimleri, Madenî ve Kâğıt Paralar
+  outcomes:
+  - official_code: MAT.3.1.9
+    components:
+    - a) Bütün, yarım ve çeyrek modellerinin temsillerini tanır.
+    - b) Bütün, yarım ve çeyrek modellerine uygun kesir temsillerini belirler.
+    - c) Belirlediği temsili bütün, yarım ve çeyrek modelleri için kullanır.
+  - official_code: MAT.3.1.10
+    components:
+    - a) Bir bütünü oluşturan eş parçaları belirler.
+    - b) Bütün ile eş parçaların her biri arasındaki ilişkiyi belirler.
+  - official_code: MAT.3.1.11
+    components:
+    - a) Bir kesrin pay ve paydasına ait parçaları belirler.
+    - b) Bir kesrin pay ve paydasına ait parçalar arasındaki ilişkiyi belirler.
+  - official_code: MAT.3.1.12
+    components: []
+  - official_code: MAT.3.1.13
+    components:
+    - a) Zaman ölçü birimlerini (yıl, ay, hafta, gün, saat, dakika, saniye) belirler.
+    - b) Zaman ölçü birimleri arasındaki ilişkileri belirler.
+  - official_code: MAT.3.1.14
+    components:
+    - a) Olayların oluş sürelerini birbirleriyle ilişkilendirir.
+    - b) Olayların oluş sürelerine ilişkin deneyimlerinden faydalanarak çıkarım yapar.
+    - c) Olayların oluş sürelerine ilişkin yapılan çıkarımla gerçekte olan sürelerine ilişkin yargıda bulunur.
+  - official_code: MAT.3.1.15
+    components:
+    - a) Standart kütle ve uzunluk birimlerine ilişkin parçaları belirler.
+    - b) Santimetre, metre, kilometre ve gram, kilogram ve ton arasındaki ilişkileri kendi içerisinde belirler.
+  - official_code: MAT.3.1.16
+    components:
+    - a) Paraları değerlerine göre inceler.
+    - b) Madenî paraları ve kâğıt paraları değerlerine göre dönüştürür.
+    - c) Paranın değerini, anlamını değiştirmeyecek şekilde yeniden ifade eder.
+- position: 3
+  theme_number: 3
+  title: İşlemlerden Cebirsel Düşünmeye
+  hours: 55
+  tymm_unit_id: 264
+  tymm_url: https://tymm.meb.gov.tr/x/unite/264
+  summary: Sayılarla ve işlemlerle ilişkili yönergelere giriş yapmadan önce öğrencilerin günlük yaşam deneyimlerini kullanmak ve somutlaştırmak için öğrencilere çeşitli örnekler verilir. Bu kapsamda sınıf içerisinde öğrenci sayısı kullanılarak dört işlem gerektiren sorular yöneltilerek öğrencilerin süreçte yapılanları kendi cümleleri ile ifade etmesi sağlanır. Bunun için öncelikle sınıf içinde bazı noktalara veya nesnelere ulaşmak için yönergelerin adımları önce sözlü, sonra uygulamalı olarak takip ettirilir. Burada öğrencinin merak etmesi de amaçlanır (E1.1). Yine sınıf içinde kâğıtların veya farklı nesnelerin kullanıldığı, bireysel ya da grupla yapılabilecek yönergeler takip ettirilir. Sonrasında uygulama, okul içinden örneklerle ya da koşullar uygunsa uygulamalı olarak oyun şeklinde bahçede yapılır (E2.5). Okul dışından, adres tarifi gibi hayat bilgisi dersi ile de bağlantılı adımlar ifade edilerek yönergeleri takip etme ve yorumlama konusunda aşama kaydedilir.
+  content_framework:
+  - Toplama ve Çıkarma İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem, Toplama ve Çıkarma İşlemlerini Çözümleme, Çarpma ve Bölme İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem, Çarpma ve Bölme İşlemlerini Çözümleme, Dört İşlemi Yönergelere Göre Yorumlama, Dört İşlem Gerektiren Problemleri Çözme, Dört İşlem Gerektiren Problemleri Yapılandırma, Dört İşlemde Eşitlik
+  outcomes:
+  - official_code: MAT.3.2.1
+    components:
+    - a) Toplama ve çıkarma işlemlerine ilişkin ögeleri belirler.
+    - b) Toplama ve çıkarma işlemlerine ilişkin ögeler arasındaki ilişkileri belirler.
+    - c) Toplama ve çıkarma işlemine yönelik tahminî ve zihinden işlem sonuçları arasında ilişki kurar.
+    - ç) Tahminî ve zihinden işlem sonuçlarının tutarlılığını ifade eder.
+  - official_code: MAT.3.2.2
+    components:
+    - a) Toplama ve çıkarma işlemlerinin adımlarını belirler.
+    - b) Toplama ve çıkarmanın işlem süreçlerini birbiri ile ilişkilendirir.
+  - official_code: MAT.3.2.3
+    components:
+    - a) Çarpma ve bölme işlemlerine ilişkin bileşenleri belirler.
+    - b) Çarpma ve bölme işlemlerine ilişkin bileşenler arasındaki ilişkileri belirler.
+    - c) Çarpma ve bölme işlemine yönelik tahminî ve zihinden işlem sonuçlarını ifade eder.
+    - ç) Tahminî ve zihinden işlem sonuçlarını kendi cümleleri ile açıklar.
+  - official_code: MAT.3.2.4
+    components:
+    - a) Çarpma ve bölme işlemlerinin adımlarını belirler.
+    - b) Çarpma ve bölme işlemlerini birbiri ile ilişkilendirir.
+  - official_code: MAT.3.2.5
+    components:
+    - a) Dört işleme ait bileşenleri inceler. b) İncelediği bileşenleri işlem diline dönüştürür.
+    - c) Oluşturduğu yapıyı temsillerle yeniden ifade eder.
+  - official_code: MAT.3.2.6
+    components:
+    - a) Problemi anlayarak verilenleri ve istenilenleri belirler.
+    - b) Problemde verilenlerin ve istenilenlerin gerektirdiği işlemler arasındaki ilişkiyi belirler.
+    - c) Probleme ilişkin verilenleri belirleyerek uygun matematiksel temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Problemlerin sonucuna ilişkin tahminde bulunarak işlemleri gerçekleştirmek için stratejiler geliştirir.
+    - e) Belirlenen strateji ya da stratejileri çözüm için uygular.
+    - f) Çözüm yollarını kontrol ederek çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı veya geliştirdiği stratejileri gözden geçirerek kısa yolları değerlendirir.
+    - ğ) Çözüme ulaştıran stratejilerin hangi problemlere uygulanabileceğini geneller.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+  - official_code: MAT.3.2.7
+    components:
+    - a) Dört işlem gerektiren problem durumlarına yönelik hiyerarşik, nedensel ya da mantıksal ilişkiler ortaya koyar.
+    - b) Dört işlem yapmayı gerektiren deneyimleriyle elde ettiği ilişkilere dayalı bir problem oluşturur.
+  - official_code: MAT.3.2.8
+    components:
+    - a) Dört işlemde eşitliğin kullanımını inceler.
+    - b) Aynı sonucu veren dört işlemi eşitliğin anlamını kullanarak farklı sayılarla ifade eder.
+    - c) Eşitliğin anlamlarını dört işlem bağlamında ifade eder.
+- position: 4
+  theme_number: 4
+  title: Nesnelerin Geometrisi (1)
+  hours: 21
+  tymm_unit_id: 275
+  tymm_url: https://tymm.meb.gov.tr/x/unite/275
+  summary: null
+  content_framework:
+  - Geometrik Cisimlerin Özellikleri, Geometrik Şekilleri Sınıflandırma, Geometrik Şekiller ve Cisimler Çizme, Geometrik Şekillerin Çevre Uzunluklarını Tahmin Etme, Sıvı Miktarını Tahmin Etme
+  outcomes:
+  - official_code: MAT.3.3.1
+    components:
+    - a) Geometrik cisimlerin özelliklerini inceler.
+    - b) Geometrik cisimlerin köşe, yüz ve ayrıt özelliklerini ifade eder.
+    - c) Köşe, yüz ve ayrıt terimlerini kendi ifadeleri ile açıklar.
+  - official_code: MAT.3.3.2
+    components:
+    - a) Geometrik şekillerin kenarlarını belirler.
+    - b) Geometrik şekilleri kenar sayılarına göre ayırır.
+    - c) Geometrik şekilleri kenar sayılarına göre tasnif eder.
+    - ç) Geometrik şekilleri kenar sayılarına göre adlandırır.
+  - official_code: MAT.3.3.3
+    components:
+    - a) Geometrik şekil ve cisim çizmeyi gerektiren matematiksel araç ve teknolojileri tanır.
+    - b) Geometrik şekil ve cisim çizmek için gerekli araçları ve teknolojiyi belirler.
+    - c) Belirlenen araç ve teknolojiyi kullanır.
+  - official_code: MAT.3.3.4
+    components:
+    - a) Standart olmayan ve standart uzunluk ölçme araçlarına ilişkin deneyimini, tahmine konu olan şeklin çevre uzunluğu ile ilişkilendirir.
+    - b) Belirlenen standart olmayan ve standart uzunluk ölçme aracına göre çevre uzunluğuna ilişkin tahminde bulunur.
+    - c) Tahminini ölçüm sonuçlarıyla karşılaştırarak tahminine ilişkin yargıda bulunur.
+  - official_code: MAT.3.3.5
+    components:
+    - a) Standart sıvı ölçü birimlerine ilişkin deneyimini tahmine konu olan sıvı miktarı ile ilişkilendirir.
+    - b) Belirlenen standart sıvı ölçü birimi cinsinden sıvının miktarına ilişkin tahminde bulunur.
+    - c) Tahminini ölçüm sonuçlarıyla karşılaştırarak tahminine ilişkin yargıda bulunur.
+- position: 5
+  theme_number: 5
+  title: Nesnelerin Geometrisi (2)
+  hours: 10
+  tymm_unit_id: 284
+  tymm_url: https://tymm.meb.gov.tr/x/unite/284
+  summary: null
+  content_framework:
+  - Simetri Doğrusu, Simetrik Şekli Tamamlama, Simetrik Şekil Oluşturma
+  outcomes:
+  - official_code: MAT.3.3.6
+    components:
+    - a) Kare, dikdörtgen ve dairenin birden fazla simetri doğrusu olduğunu belirler.
+    - b) Simetri doğrusuna göre oluşan parçaların birbirine eş olduğunu belirler.
+  - official_code: MAT.3.3.7
+    components:
+    - a) Bir parçası verilen simetrik şekli inceleyerek mantıksal ilişkiler ortaya koyar.
+    - b) Bir parçası verilen simetrik şekli yatay ve dikey simetri doğrusuna göre tamamlar.
+  - official_code: MAT.3.3.8
+    components:
+    - a) Bir parçası verilen şekli tamamlayarak simetrisini oluşturmaya ilişkin yönergeleri yeniden ifade eder.
+    - b) Yönergeleri takip ederek bir parçası verilen şekli tamamlayarak simetrisini oluşturur.
+    - c) Bir şeklin simetrisini oluşturmaya ilişkin yargıda bulunur.
+- position: 6
+  theme_number: 6
+  title: Veriye Dayalı Araştırma
+  hours: 15
+  tymm_unit_id: 288
+  tymm_url: https://tymm.meb.gov.tr/x/unite/288
+  summary: null
+  content_framework:
+  - Veriyle Çalışma ve Veriye Dayalı Karar Verme
+  outcomes:
+  - official_code: MAT.3.4.1
+    components:
+    - a) Kategorik ve nicel veriye dayalı istatistiksel araştırma gerektiren günlük yaşam durumları belirler.
+    - b) Kategorik ve nicel veriye dayalı betimleme gerektirebilecek araştırma soruları oluşturur.
+    - c) Kategorik ve nicel verileri toplamak için plan yapar.
+    - ç) Kategorik verileri toplar ve analize hazırlar.
+    - d) Toplanan verileri analiz etmek için görselleştirme araçlarından çetele, sıklık tablosu veya nokta grafiğini seçer.
+    - e) Seçtiği araçlarla verileri görselleştirerek analiz eder.
+    - f) Araştırma sonuçlarını yorumlar.
+    - g) Araştırma sonuçlarını araştırma sorularına göre değerlendirir.
