@@ -1,0 +1,40 @@
+{
+ "simulasyon": "dogrusal-grafik",
+ "gorev": {
+  "key": "m8-dog",
+  "title": "Eğimi Keşfet",
+  "q": "m = 2, n = 0 yap. x = 3 iken y kaç?",
+  "a": [
+   "6"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "m = 2, n = 0 yap. x = 3 iken y kaç?",
+    "a": [
+     "6"
+    ],
+    "h": null
+   },
+   {
+    "q": "n = −2 yap. Şimdi x = 3 iken y?",
+    "a": [
+     "4"
+    ],
+    "h": null
+   },
+   {
+    "q": "Doğru y eksenini hangi y değerinde kesiyor?",
+    "a": [
+     "-2",
+     "−2"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "simulasyon": "karekok-kare",
+ "gorev": {
+  "key": "m8-kok",
+  "title": "Karekök Tahmini",
+  "q": "Alanı 50 yap. Kenar hangi iki tam sayı arasında? (7 ile 8)",
+  "a": [
+   "7 ile 8",
+   "7-8",
+   "7ile8"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Alanı 50 yap. Kenar hangi iki tam sayı arasında? (7 ile 8)",
+    "a": [
+     "7 ile 8",
+     "7-8",
+     "7ile8"
+    ],
+    "h": null
+   },
+   {
+    "q": "Alan 49 olsaydı kenar kaç olurdu?",
+    "a": [
+     "7"
+    ],
+    "h": null
+   },
+   {
+    "q": "Alan 64 olsaydı?",
+    "a": [
+     "8"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

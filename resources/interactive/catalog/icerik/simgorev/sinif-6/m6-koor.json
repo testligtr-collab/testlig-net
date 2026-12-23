@@ -1,0 +1,47 @@
+{
+ "simulasyon": "koordinat",
+ "gorev": {
+  "key": "m6-koor",
+  "title": "Koordinat Hazinesi",
+  "q": "(3, 2) noktasına dokun. Hangi bölgede?",
+  "a": [
+   "i",
+   "1",
+   "ı"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "(3, 2) noktasına dokun. Hangi bölgede?",
+    "a": [
+     "i",
+     "1",
+     "ı"
+    ],
+    "h": null
+   },
+   {
+    "q": "(−3, 2) hangi bölgede?",
+    "a": [
+     "ii",
+     "2",
+     "ıı"
+    ],
+    "h": null
+   },
+   {
+    "q": "(−3, −2) hangi bölgede?",
+    "a": [
+     "iii",
+     "3",
+     "ııı"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

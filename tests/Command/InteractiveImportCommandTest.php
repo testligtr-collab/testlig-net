@@ -37,7 +37,7 @@ final class InteractiveImportCommandTest extends KernelTestCase
         $display = $tester->getDisplay();
         self::assertStringContainsString('oyun: 434', $display);
         self::assertStringContainsString('simulasyon: 67', $display);
-        self::assertStringContainsString('gorev: 325', $display);
+        self::assertStringContainsString('gorev: 369', $display);
         self::assertStringContainsString('dry-run: veritabanina yazilmadi', $display);
         self::assertSame($before, $this->contentCount());
     }

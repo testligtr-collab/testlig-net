@@ -1,0 +1,44 @@
+{
+ "simulasyon": "ritmik-kurbaga",
+ "gorev": {
+  "key": "m2-ritmik",
+  "title": "Beşer Beşer",
+  "q": "Adımı 5’er seç ve 4 kez zıpla. Hangi sayıdasın?",
+  "a": [
+   "20"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Adımı 5’er seç ve 4 kez zıpla. Hangi sayıdasın?",
+    "a": [
+     "20"
+    ],
+    "h": null
+   },
+   {
+    "q": "2 kez daha zıpla. Şimdi?",
+    "a": [
+     "30"
+    ],
+    "h": null
+   },
+   {
+    "q": "6 kez 5 zıplamak hangi çarpmadır? (Örnek: 6 × 5)",
+    "a": [
+     "6×5",
+     "6 × 5",
+     "6x5",
+     "6 x 5",
+     "5×6",
+     "5 × 6"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

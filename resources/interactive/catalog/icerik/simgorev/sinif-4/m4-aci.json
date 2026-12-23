@@ -1,0 +1,40 @@
+{
+ "simulasyon": "acilar",
+ "gorev": {
+  "key": "m4-aci",
+  "title": "Açı Ölç",
+  "q": "Işını 90°’ye getir. Bu hangi açı? (dar / dik / geniş)",
+  "a": [
+   "dik"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Işını 90°’ye getir. Bu hangi açı? (dar / dik / geniş)",
+    "a": [
+     "dik"
+    ],
+    "h": null
+   },
+   {
+    "q": "Işını 120°’ye getir. Hangi açı?",
+    "a": [
+     "geniş",
+     "genis"
+    ],
+    "h": null
+   },
+   {
+    "q": "45° hangi açıdır?",
+    "a": [
+     "dar"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

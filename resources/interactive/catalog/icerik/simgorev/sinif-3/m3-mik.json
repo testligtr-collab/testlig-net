@@ -1,0 +1,40 @@
+{
+ "simulasyon": "miknatis",
+ "gorev": {
+  "key": "m3-mik",
+  "title": "Mıknatıs Araştırması",
+  "q": "Mıknatısı bütün nesnelerden geçir. Kaç nesne çekildi?",
+  "a": [
+   "4"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Mıknatısı bütün nesnelerden geçir. Kaç nesne çekildi?",
+    "a": [
+     "4"
+    ],
+    "h": null
+   },
+   {
+    "q": "Çekilenler demir ya da hangi metalden yapılmış? (ipucu: anahtar)",
+    "a": [
+     "nikel"
+    ],
+    "h": null
+   },
+   {
+    "q": "Bakır tel çekildi mi? (evet / hayır)",
+    "a": [
+     "hayır",
+     "hayir"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

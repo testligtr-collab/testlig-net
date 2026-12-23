@@ -1,0 +1,46 @@
+{
+ "simulasyon": "tutulma",
+ "gorev": {
+  "key": "m5-tut",
+  "title": "Gölge Oyunu",
+  "q": "Ay’ı Güneş ile Dünya arasına getir. Hangi tutulma oldu? (güneş / ay)",
+  "a": [
+   "güneş",
+   "gunes",
+   "güneş tutulması"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Ay’ı Güneş ile Dünya arasına getir. Hangi tutulma oldu? (güneş / ay)",
+    "a": [
+     "güneş",
+     "gunes",
+     "güneş tutulması"
+    ],
+    "h": null
+   },
+   {
+    "q": "Ay’ı Dünya’nın arkasına getir. Hangi tutulma?",
+    "a": [
+     "ay",
+     "ay tutulması"
+    ],
+    "h": null
+   },
+   {
+    "q": "Ay tutulmasında Ay hangi renge döner?",
+    "a": [
+     "kızıl",
+     "kırmızı",
+     "kizil"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

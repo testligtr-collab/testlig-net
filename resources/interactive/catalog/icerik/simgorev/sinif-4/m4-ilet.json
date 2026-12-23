@@ -1,0 +1,40 @@
+{
+ "simulasyon": "iletken-yalitkan",
+ "gorev": {
+  "key": "m4-ilet",
+  "title": "Malzeme Dedektifi",
+  "q": "Bakır teli dene. Ampul yandı mı? (evet / hayır)",
+  "a": [
+   "evet"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Bakır teli dene. Ampul yandı mı? (evet / hayır)",
+    "a": [
+     "evet"
+    ],
+    "h": null
+   },
+   {
+    "q": "Silgiyi dene. Yandı mı?",
+    "a": [
+     "hayır",
+     "hayir"
+    ],
+    "h": null
+   },
+   {
+    "q": "Elektrik kablosunun içi bakır, dışı plastikse plastik ne işe yarar? (korur / iletir)",
+    "a": [
+     "korur"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

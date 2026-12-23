@@ -1,0 +1,39 @@
+{
+ "simulasyon": "pisagor",
+ "gorev": {
+  "key": "m8-pis",
+  "title": "Pisagor Avcısı",
+  "q": "a = 6, b = 8 yap. c² kaç?",
+  "a": [
+   "100"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "a = 6, b = 8 yap. c² kaç?",
+    "a": [
+     "100"
+    ],
+    "h": null
+   },
+   {
+    "q": "c kaç?",
+    "a": [
+     "10"
+    ],
+    "h": null
+   },
+   {
+    "q": "Bu üçlü 3-4-5’in kaç katı?",
+    "a": [
+     "2"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

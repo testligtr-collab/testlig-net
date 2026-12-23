@@ -1,0 +1,39 @@
+{
+ "simulasyon": "fotosentez",
+ "gorev": {
+  "key": "m7-foto",
+  "title": "Fotosentez Deneyi",
+  "q": "Işığı 0 yap. Kabarcık / dakika kaç?",
+  "a": [
+   "0"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Işığı 0 yap. Kabarcık / dakika kaç?",
+    "a": [
+     "0"
+    ],
+    "h": null
+   },
+   {
+    "q": "Işık 10, CO₂ 10, su 10 yap. Kabarcık / dakika kaç?",
+    "a": [
+     "60"
+    ],
+    "h": null
+   },
+   {
+    "q": "Işık 10, CO₂ 5 yap. Kabarcık kaç?",
+    "a": [
+     "30"
+    ],
+    "h": "CO₂ sınırlıyor."
+   }
+  ]
+ }
+}

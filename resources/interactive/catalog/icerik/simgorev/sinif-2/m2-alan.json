@@ -1,0 +1,39 @@
+{
+ "simulasyon": "carpma-alan",
+ "gorev": {
+  "key": "m2-alan",
+  "title": "Dikdörtgen Çarp",
+  "q": "3 satır, 4 sütun yap. Kaç kare?",
+  "a": [
+   "12"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "3 satır, 4 sütun yap. Kaç kare?",
+    "a": [
+     "12"
+    ],
+    "h": null
+   },
+   {
+    "q": "Satır sayısını 4, sütunu 3 yap. Kaç kare?",
+    "a": [
+     "12"
+    ],
+    "h": null
+   },
+   {
+    "q": "3 × 4 ile 4 × 3 aynı mı? (evet / hayır)",
+    "a": [
+     "evet"
+    ],
+    "h": "Çarpmada sıra değişse de sonuç aynıdır."
+   }
+  ]
+ }
+}

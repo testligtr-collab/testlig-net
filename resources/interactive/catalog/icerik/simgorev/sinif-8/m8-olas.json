@@ -1,0 +1,40 @@
+{
+ "simulasyon": "olasilik-torba",
+ "gorev": {
+  "key": "m8-olas",
+  "title": "Torba Deneyi",
+  "q": "Torbada 3 kırmızı, 2 mavi, 1 yeşil var. Toplam kaç top?",
+  "a": [
+   "6"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Torbada 3 kırmızı, 2 mavi, 1 yeşil var. Toplam kaç top?",
+    "a": [
+     "6"
+    ],
+    "h": null
+   },
+   {
+    "q": "Mavi çekme olasılığı?",
+    "a": [
+     "2/6",
+     "1/3"
+    ],
+    "h": null
+   },
+   {
+    "q": "Yeşili 3 yap. Yeşil çekme olasılığı?",
+    "a": [
+     "3/8"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

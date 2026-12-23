@@ -1,0 +1,40 @@
+{
+ "simulasyon": "disliler",
+ "gorev": {
+  "key": "m8-disli",
+  "title": "Dişli Kutusu",
+  "q": "1. dişli 24, 2. dişli 12 yap. 2. dişli kaç tur döner?",
+  "a": [
+   "2"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "1. dişli 24, 2. dişli 12 yap. 2. dişli kaç tur döner?",
+    "a": [
+     "2"
+    ],
+    "h": null
+   },
+   {
+    "q": "2. dişliyi 8 yap. Kaç tur?",
+    "a": [
+     "3"
+    ],
+    "h": null
+   },
+   {
+    "q": "İki dişli aynı yönde mi döner? (evet / hayır)",
+    "a": [
+     "hayır",
+     "hayir"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

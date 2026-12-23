@@ -1,0 +1,42 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "m7-yog",
+  "title": "Batar mı?",
+  "q": "Buz seç. Yoğunluğu kaç?",
+  "a": [
+   "0.92",
+   "0,92"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Buz seç. Yoğunluğu kaç?",
+    "a": [
+     "0.92",
+     "0,92"
+    ],
+    "h": null
+   },
+   {
+    "q": "Suda batar mı, yüzer mi?",
+    "a": [
+     "yüzer",
+     "yuzer"
+    ],
+    "h": null
+   },
+   {
+    "q": "Demir seç. Batar mı, yüzer mi?",
+    "a": [
+     "batar"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

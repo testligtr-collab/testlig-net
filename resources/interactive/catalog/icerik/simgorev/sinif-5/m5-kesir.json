@@ -1,0 +1,39 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "m5-kesir",
+  "title": "Farklı Paydalar",
+  "q": "1/2 ile 1/3’ü topla. Ortak payda kaç?",
+  "a": [
+   "6"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "1/2 ile 1/3’ü topla. Ortak payda kaç?",
+    "a": [
+     "6"
+    ],
+    "h": null
+   },
+   {
+    "q": "1/2 kaç altıda kaç eder? (Örnek: 3/6)",
+    "a": [
+     "3/6"
+    ],
+    "h": null
+   },
+   {
+    "q": "Toplam kaç?",
+    "a": [
+     "5/6"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

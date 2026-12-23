@@ -1,0 +1,39 @@
+{
+ "simulasyon": "onluk-bloklar",
+ "gorev": {
+  "key": "m2-onluk",
+  "title": "Onluk Boz",
+  "q": "Bloklarla 32 sayısını oluştur. Kaç onluk kullandın?",
+  "a": [
+   "3"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Bloklarla 32 sayısını oluştur. Kaç onluk kullandın?",
+    "a": [
+     "3"
+    ],
+    "h": null
+   },
+   {
+    "q": "Bir onluğu boz (10 birliğe çevir). Şimdi kaç birlik var?",
+    "a": [
+     "12"
+    ],
+    "h": "Onluk → birlik düğmesini kullan."
+   },
+   {
+    "q": "Sayı değişti mi? Kaç?",
+    "a": [
+     "32"
+    ],
+    "h": "Bozmak sayıyı değiştirmez."
+   }
+  ]
+ }
+}

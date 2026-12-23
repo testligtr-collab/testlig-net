@@ -1,0 +1,39 @@
+{
+ "simulasyon": "hacim-kup",
+ "gorev": {
+  "key": "m6-hacim",
+  "title": "Hacim ve Taban",
+  "q": "Taban 4 × 5 yap. Taban alanı kaç?",
+  "a": [
+   "20"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Taban 4 × 5 yap. Taban alanı kaç?",
+    "a": [
+     "20"
+    ],
+    "h": null
+   },
+   {
+    "q": "Yükseklik 3 olsun. Hacim kaç?",
+    "a": [
+     "60"
+    ],
+    "h": null
+   },
+   {
+    "q": "Hacmi 120 yapmak için yükseklik kaç olmalı?",
+    "a": [
+     "6"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

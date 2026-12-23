@@ -1,0 +1,39 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "m5-yuzde",
+  "title": "Yüzde Merdiveni",
+  "q": "Yüzdeyi %25 yap. Kaç kare boyalı?",
+  "a": [
+   "25"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Yüzdeyi %25 yap. Kaç kare boyalı?",
+    "a": [
+     "25"
+    ],
+    "h": null
+   },
+   {
+    "q": "Bu kesirle nasıl yazılır (sade)?",
+    "a": [
+     "1/4"
+    ],
+    "h": null
+   },
+   {
+    "q": "80’in %25’i kaçtır?",
+    "a": [
+     "20"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

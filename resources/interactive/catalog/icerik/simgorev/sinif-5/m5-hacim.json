@@ -1,0 +1,39 @@
+{
+ "simulasyon": "hacim-kup",
+ "gorev": {
+  "key": "m5-hacim",
+  "title": "Kutu Doldur",
+  "q": "En 3, boy 2, yükseklik 1 yap. Kaç küp?",
+  "a": [
+   "6"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "En 3, boy 2, yükseklik 1 yap. Kaç küp?",
+    "a": [
+     "6"
+    ],
+    "h": null
+   },
+   {
+    "q": "Yüksekliği 4 yap. Kaç küp?",
+    "a": [
+     "24"
+    ],
+    "h": null
+   },
+   {
+    "q": "Yükseklik 4 katına çıkınca hacim kaç katına çıktı?",
+    "a": [
+     "4"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

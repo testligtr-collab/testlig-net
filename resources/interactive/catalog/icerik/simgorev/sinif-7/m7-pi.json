@@ -1,0 +1,42 @@
+{
+ "simulasyon": "pi-cember",
+ "gorev": {
+  "key": "m7-pi",
+  "title": "π’yi Keşfet",
+  "q": "Yarıçapı 1 yap, bir tur yuvarla. Çevre yaklaşık kaç? (2 basamak)",
+  "a": [
+   "6.28",
+   "6,28"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Yarıçapı 1 yap, bir tur yuvarla. Çevre yaklaşık kaç? (2 basamak)",
+    "a": [
+     "6.28",
+     "6,28"
+    ],
+    "h": null
+   },
+   {
+    "q": "Çap kaç?",
+    "a": [
+     "2"
+    ],
+    "h": null
+   },
+   {
+    "q": "Çevre ÷ çap yaklaşık kaç?",
+    "a": [
+     "3.14",
+     "3,14"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

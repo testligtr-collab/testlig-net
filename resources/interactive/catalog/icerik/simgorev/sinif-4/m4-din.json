@@ -1,0 +1,40 @@
+{
+ "simulasyon": "dinamometre",
+ "gorev": {
+  "key": "m4-din",
+  "title": "Yayı Esnet",
+  "q": "2 N tak. Kaç N okunuyor?",
+  "a": [
+   "2"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "2 N tak. Kaç N okunuyor?",
+    "a": [
+     "2"
+    ],
+    "h": null
+   },
+   {
+    "q": "5 N ekle. Şimdi kaç N?",
+    "a": [
+     "7"
+    ],
+    "h": null
+   },
+   {
+    "q": "10 N daha ekle. Sınır aşıldı mı? (evet / hayır)",
+    "a": [
+     "hayır",
+     "hayir"
+    ],
+    "h": "17 N < 20 N."
+   }
+  ]
+ }
+}
