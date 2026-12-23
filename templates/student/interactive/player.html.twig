@@ -1,0 +1,28 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}{{ title }} — Testlig{% endblock %}
+
+{% block student_content %}
+<div
+    class="interactive-player"
+    data-interactive-player
+    data-controller="interactive-player"
+    data-save-url="{{ save_url }}"
+    data-csrf="{{ csrf_token }}"
+    data-guest="0"
+>
+    <div class="interactive-player-bar">
+        <a href="{{ back_url }}">Geri</a>
+        <h1>{{ title }}</h1>
+        <button type="button" data-interactive-fullscreen>Tam ekran</button>
+    </div>
+    <p class="interactive-save-status" data-interactive-status hidden></p>
+    <iframe
+        data-interactive-frame
+        title="{{ title }}"
+        src="{{ play_url }}"
+        sandbox="allow-scripts allow-top-navigation-by-user-activation"
+        allow="fullscreen"
+    ></iframe>
+</div>
+{% endblock %}

@@ -9,6 +9,8 @@ use App\Entity\LearningContentRevision;
 use App\Entity\User;
 use App\Enum\LearningContentStatus;
 use App\Enum\LearningContentType;
+use App\Enum\UserRole;
+use App\Interactive\InteractiveCatalogQuery;
 use App\Interactive\InteractivePlayRenderer;
 use App\LearningContent\Content\LearningContentDocument;
 use App\Repository\LearningContentRepository;
@@ -23,12 +25,13 @@ use Symfony\Component\Uid\Uuid;
  */
 final class InteractivePlayController extends AbstractController
 {
-    public const CSP = "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:";
+    public const CSP = "sandbox allow-scripts allow-top-navigation-by-user-activation; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:";
 
     public function __construct(
         private readonly LearningContentRepository $contents,
         private readonly InteractivePlayRenderer $renderer,
         private readonly ActiveVerifiedUserPolicy $actors,
+        private readonly InteractiveCatalogQuery $catalog,
     ) {
     }
 
@@ -50,6 +53,9 @@ final class InteractivePlayController extends AbstractController
 
         try {
             $document = LearningContentDocument::fromArray($revision->getStructuredContent());
+            if (!$this->viewerMayPlay($content, $document)) {
+                throw $this->createNotFoundException();
+            }
             $html = $this->renderer->render($document, $content->getGradeLevel()->value);
         } catch (\Throwable) {
             throw $this->createNotFoundException();
@@ -84,5 +90,21 @@ final class InteractivePlayController extends AbstractController
         }
 
         return $content->getCurrentRevision();
+    }
+
+    private function viewerMayPlay(LearningContent $content, LearningContentDocument $document): bool
+    {
+        if (LearningContentStatus::Published !== $content->getStatus()) {
+            return true;
+        }
+        $user = $this->getUser();
+        if ($user instanceof User && \in_array(UserRole::Student->value, $user->getRoles(), true)) {
+            return true;
+        }
+        if ($user instanceof User && $this->actors->isActiveVerifiedSuperAdmin($user)) {
+            return true;
+        }
+
+        return $this->catalog->guestAllowed($content->getContentType(), $document);
     }
 }

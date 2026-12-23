@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }} — Testlig{% endblock %}
+
+{% block body %}
+<div
+    class="interactive-player"
+    data-interactive-player
+    data-controller="interactive-player"
+    data-guest="1"
+>
+    <div class="interactive-player-bar">
+        <a href="{{ back_url }}">Geri</a>
+        <h1>{{ title }}</h1>
+        <button type="button" data-interactive-fullscreen>Tam ekran</button>
+    </div>
+    <p>Misafir oyunu. Sonuçlar kaydedilmez. <a href="{{ path('app_register') }}" target="_top">Ücretsiz kayıt ol</a></p>
+    <iframe
+        data-interactive-frame
+        title="{{ title }}"
+        src="{{ play_url }}"
+        sandbox="allow-scripts allow-top-navigation-by-user-activation"
+        allow="fullscreen"
+    ></iframe>
+</div>
+{% endblock %}

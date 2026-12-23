@@ -236,6 +236,10 @@ framework:
             policy: 'sliding_window'
             limit: 60
             interval: '15 minutes'
+        interactive_result_session:
+            policy: 'sliding_window'
+            limit: 20
+            interval: '1 minute'
 
 when@test:
     framework:

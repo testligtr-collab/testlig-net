@@ -60,7 +60,7 @@ Indexlenebilir route’lar `app_home` ve dört yasal sayfadır. Başarılı HTML
 
 HTML için tek enforcing header:
 
-`default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'nonce-<32 hex>'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'`
+`default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'nonce-<32 hex>'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com; media-src 'self'`
 
 `upgrade-insecure-requests` yalnız `prod` ve HTTPS istekte eklenir. `worker-src`, `manifest-src` ve `block-all-mixed-content` kullanılmaz. HSTS uygulama katmanında üretilmez. `X-Frame-Options: DENY` HTML ve yönlendirmededir; PDF, JSON ve webhook’ta yoktur. `Permissions-Policy` HTML’de kamerayı, mikrofonu, konumu ve ödemeyi kapatır; tam ekranı kapatmaz. Hassas yüzeylerdeki `Referrer-Policy: no-referrer` korunur. Yoksa public HTML `strict-origin-when-cross-origin` alır.
 

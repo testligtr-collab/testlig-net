@@ -240,7 +240,7 @@ button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
       show('s-end');
       if (vs === 'bot') {
         const result = { type: 'testlig:game-result', game: 'xox', outcome: w === 'x' ? 'win' : w === 'o' ? 'loss' : 'draw', score: st.right.x * 10 + (w === 'x' ? 50 : w ? 0 : 20), correct: st.right.x, wrong: st.wrong.x, bestStreak: null, durationSec: Math.round((Date.now() - st.t0) / 1000) };
-        try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+        try { window.parent !== window && window.parent.postMessage(result, '*'); } catch (e) {}
         document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
       }
     }, line ? 1200 : 600);

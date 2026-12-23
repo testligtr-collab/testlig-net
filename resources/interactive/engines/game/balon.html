@@ -204,7 +204,7 @@ button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
     if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
     show('s-end');
     const result = { type: 'testlig:game-result', game: 'balon', score: st.score, correct: st.ok, wrong: st.bad, bestStreak: st.best, durationSec: sec };
-    try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+    try { window.parent !== window && window.parent.postMessage(result, '*'); } catch (e) {}
     document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
   }
   document.addEventListener('visibilitychange', () => { if (!st || st.over) return; if (document.hidden) { st.pausedLeft = st.end - performance.now(); } else if (st.pausedLeft) { st.end = performance.now() + st.pausedLeft; st.last = performance.now(); st.pausedLeft = 0; } });

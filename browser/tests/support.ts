@@ -45,6 +45,7 @@ type Manifest = {
     questionOutcomeCode: string;
     classroomName: string;
     contentTitle: string;
+    interactiveGame: string;
     testTitle: string;
     testPublishedDetail: string;
     testPreview: string;

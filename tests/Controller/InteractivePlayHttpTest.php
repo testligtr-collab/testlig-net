@@ -66,7 +66,7 @@ final class InteractivePlayHttpTest extends WebTestCase
         $client->request('GET', '/etkinlik/'.$draft->getId()->toRfc4122().'/oynat');
         self::assertResponseIsSuccessful();
         self::assertSame(
-            "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:",
+            "sandbox allow-scripts allow-top-navigation-by-user-activation; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:",
             $client->getResponse()->headers->get('Content-Security-Policy'),
         );
         self::assertSame('nosniff', $client->getResponse()->headers->get('X-Content-Type-Options'));
@@ -80,7 +80,7 @@ final class InteractivePlayHttpTest extends WebTestCase
         $client->request('GET', '/etkinlik/'.$draft->getId()->toRfc4122().'/oynat');
         self::assertResponseIsSuccessful();
         self::assertSame(
-            "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:",
+            "sandbox allow-scripts allow-top-navigation-by-user-activation; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:",
             $client->getResponse()->headers->get('Content-Security-Policy'),
         );
         self::assertStringNotContainsString('allow-same-origin', (string) $client->getResponse()->headers->get('Content-Security-Policy'));
@@ -129,6 +129,7 @@ final class InteractivePlayHttpTest extends WebTestCase
         $em = static::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $em);
         $connection = $em->getConnection();
+        $connection->executeStatement("DELETE ia FROM interactive_attempts ia INNER JOIN learning_contents c ON c.id = ia.content_id WHERE c.code LIKE 'g81%'");
         $connection->executeStatement("DELETE FROM learning_contents WHERE code LIKE 'g81%'");
         $connection->executeStatement("DELETE FROM subjects WHERE code LIKE 'g81%'");
         $connection->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'g81_%@example.com'");

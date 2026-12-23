@@ -5245,3 +5245,51 @@ textarea.revision-text { field-sizing: content; }
 .turnstile-slot .cf-turnstile {
     max-width: 100%;
 }
+
+.interactive-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: end;
+    margin: 0 0 1rem;
+}
+.interactive-filters label {
+    display: grid;
+    gap: 0.25rem;
+}
+.interactive-card h2 {
+    font-size: 1rem;
+    margin: 0 0 0.35rem;
+}
+.interactive-player {
+    min-height: calc(100vh - 8rem);
+}
+.interactive-player-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.interactive-player-bar h1 {
+    font-size: 1.1rem;
+    margin: 0;
+    flex: 1;
+}
+.interactive-player iframe {
+    width: 100%;
+    min-height: 70vh;
+    border: 1px solid #d5dde8;
+    background: #fff;
+}
+.interactive-recent {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+@media (max-width: 640px) {
+    .interactive-catalog .pui-catalog-grid {
+        grid-template-columns: 1fr;
+    }
+    .interactive-player iframe {
+        min-height: calc(100vh - 9rem);
+    }
+}
