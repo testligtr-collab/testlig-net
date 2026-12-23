@@ -26,6 +26,26 @@ final class CurriculumCourseCompositeForeignKeyListener
             );
         }
 
+        if ($schema->hasTable('curriculum_outcome_theme_links')) {
+            $table = $schema->getTable('curriculum_outcome_theme_links');
+            CompositeForeignKeySchemaHelper::ensureForeignKey(
+                $table,
+                'FK_COTL_OUTCOME_PROGRAM',
+                'curriculum_learning_outcomes',
+                ['outcome_id', 'curriculum_program_id'],
+                ['id', 'curriculum_program_id'],
+                ['onDelete' => 'CASCADE'],
+            );
+            CompositeForeignKeySchemaHelper::ensureForeignKey(
+                $table,
+                'FK_COTL_UNIT_PROGRAM',
+                'curriculum_units',
+                ['unit_id', 'curriculum_program_id'],
+                ['id', 'curriculum_program_id'],
+                ['onDelete' => 'CASCADE'],
+            );
+        }
+
         if ($schema->hasTable('classroom_courses')) {
             $table = $schema->getTable('classroom_courses');
             CompositeForeignKeySchemaHelper::ensureForeignKey(
