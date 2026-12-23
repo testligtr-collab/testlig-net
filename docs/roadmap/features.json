@@ -504,7 +504,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/173",
         "https://github.com/testligtr-collab/testlig-net/pull/174",
         "https://github.com/testligtr-collab/testlig-net/pull/175",
-        "https://github.com/testligtr-collab/testlig-net/pull/176"
+        "https://github.com/testligtr-collab/testlig-net/pull/176",
+        "https://github.com/testligtr-collab/testlig-net/pull/315"
       ],
       "acceptance": "Mevcut program modelinde liste, oluşturma, taslak düzenleme, yayın, ders ve program öğrenci erişimi, sabit kademe ve sınıf kapısı, ünite/konu/kazanım pasifliği, arşiv ve bağımlılığı olmayan aktif kayıt silme çalışır. Kademe ve sınıf düzeyi oluşturulmaz veya silinmez. Kullanıcı 1-12 kaynağı dosyada durur ve resmî müfredat değildir. Resmî doğrulama, import, toplu işlem ve production kabulü ayrı kanıt ister.",
       "scope_decision": {
