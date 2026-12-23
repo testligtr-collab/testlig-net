@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Saf Madde mi, Karışım mı?",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "s",
+    "label": "Saf madde"
+   },
+   {
+    "id": "k",
+    "label": "Karışım"
+   }
+  ],
+  "items": [
+   {
+    "t": "Saf su",
+    "c": "s"
+   },
+   {
+    "t": "Altın",
+    "c": "s"
+   },
+   {
+    "t": "Oksijen",
+    "c": "s"
+   },
+   {
+    "t": "Demir",
+    "c": "s"
+   },
+   {
+    "t": "Sofra tuzu",
+    "c": "s"
+   },
+   {
+    "t": "Şeker",
+    "c": "s"
+   },
+   {
+    "t": "Hava",
+    "c": "k"
+   },
+   {
+    "t": "Deniz suyu",
+    "c": "k"
+   },
+   {
+    "t": "Ayran",
+    "c": "k"
+   },
+   {
+    "t": "Toprak",
+    "c": "k"
+   },
+   {
+    "t": "Şerbet",
+    "c": "k"
+   },
+   {
+    "t": "Mercimek çorbası",
+    "c": "k"
+   }
+  ]
+ }
+}

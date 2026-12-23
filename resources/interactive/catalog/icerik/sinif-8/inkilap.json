@@ -1,0 +1,61 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sıralama: Millî Mücadele ve İnkılaplar",
+  "grade": "8. sınıf",
+  "subject": "T.C. İnkılap Tarihi",
+  "rounds": [
+   {
+    "prompt": "Olayları eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Mondros Ateşkes Antlaşması",
+     "Mustafa Kemal’in Samsun’a çıkışı",
+     "Erzurum Kongresi",
+     "Sivas Kongresi"
+    ],
+    "explain": "Ekim 1918 · 19 Mayıs 1919 · Temmuz 1919 · Eylül 1919"
+   },
+   {
+    "prompt": "Muharebeleri eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "I. İnönü Muharebesi",
+     "II. İnönü Muharebesi",
+     "Sakarya Meydan Muharebesi",
+     "Büyük Taarruz"
+    ],
+    "explain": "Ocak 1921 · Mart 1921 · Ağustos–Eylül 1921 · Ağustos 1922"
+   },
+   {
+    "prompt": "Olayları eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "TBMM’nin açılışı",
+     "Saltanatın kaldırılması",
+     "Lozan Barış Antlaşması",
+     "Cumhuriyet’in ilanı"
+    ],
+    "explain": "23 Nisan 1920 · 1 Kasım 1922 · 24 Temmuz 1923 · 29 Ekim 1923"
+   },
+   {
+    "prompt": "İnkılapları eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Halifeliğin kaldırılması",
+     "Şapka Kanunu",
+     "Harf İnkılabı",
+     "Soyadı Kanunu"
+    ],
+    "explain": "1924 · 1925 · 1928 · 1934"
+   }
+  ]
+ }
+}

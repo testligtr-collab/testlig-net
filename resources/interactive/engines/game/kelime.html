@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelime Avı — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;
+  --ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:600px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.deco{display:grid;grid-template-columns:repeat(4,40px);gap:4px}.deco b{height:40px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:900}
+.deco b.h{background:var(--orange);color:#fff;border-color:var(--orange)}
+.modes{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}
+.modes button{padding:10px 14px;border-radius:10px;font-weight:800;background:none;color:var(--muted)}
+.modes button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.hud{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}.pill.r{margin-left:auto}
+/* kelime avı */
+.ws{display:grid;gap:3px;background:#fff;border-radius:var(--r);padding:8px;box-shadow:0 6px 24px rgba(22,32,63,.08);touch-action:none;user-select:none;position:relative}
+.ws span{aspect-ratio:1;display:grid;place-items:center;font-weight:900;font-size:clamp(.9rem,4.4vw,1.35rem);border-radius:8px;color:var(--navy);position:relative;z-index:1}
+.ws span.sel{background:var(--orange);color:#fff}
+.ws span.f{color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.words span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.95rem}
+.words span.f{background:var(--ok-s);border-color:var(--ok);color:#087F5B;text-decoration:line-through}
+/* harf karıştırma */
+.ana{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.clue{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 6px 24px rgba(22,32,63,.08);width:100%;font-weight:800;font-size:1.15rem}
+.clue small{display:block;color:var(--muted);font-size:.8rem;margin-bottom:4px}
+.slots,.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px}
+.slots b{width:46px;height:54px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font-size:1.4rem;font-weight:900;background:#fff}
+.slots b.on{border-style:solid;border-color:var(--navy);cursor:pointer}
+.slots.ok b{border-color:var(--ok);background:var(--ok-s);color:#087F5B}
+.slots.bad b{border-color:var(--bad);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tiles button{width:48px;height:54px;border-radius:12px;background:var(--navy);color:#fff;font-size:1.4rem;font-weight:900;box-shadow:0 4px 0 #0B1230}
+.tiles button:active{transform:translateY(3px);box-shadow:none}
+.tiles button[disabled]{opacity:.2}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="deco" aria-hidden="true"><b>K</b><b class="h">E</b><b>Ş</b><b>A</b><b>T</b><b class="h">L</b><b>İ</b><b>M</b><b>Ç</b><b>O</b><b class="h">M</b><b>U</b><b>R</b><b>Ü</b><b>G</b><b class="h">E</b></div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Kelime Avı</h1>
+      <p id="t-desc"></p>
+      <div class="modes" role="group" aria-label="Oyun türü">
+        <button type="button" data-mode="search" aria-pressed="true">Kelime avı</button>
+        <button type="button" data-mode="anagram" aria-pressed="false">Harf karıştırma</button>
+      </div>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud">
+      <div class="pill"><small>Bulunan</small><span id="h-found">0</span>/<span id="h-total">0</span></div>
+      <div class="pill" id="h-extra"><small>Puan</small><span id="h-score">0</span></div>
+      <div class="pill r"><small>Süre</small><span id="h-time">0:00</span></div>
+    </div>
+    <div id="board" style="flex:1;display:flex;flex-direction:column"></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats">
+        <div class="stat"><b id="e-found">0</b><small>Kelime</small></div>
+        <div class="stat"><b id="e-time">0:00</b><small>Süre</small></div>
+        <div class="stat"><b id="e-hint">0</b><small>İpucu / pas</small></div>
+      </div>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, mode ("search" | "anagram"),
+          gridSize (kelime avı: 8–12, varsayılan 10), wordCount (varsayılan 8), diagonal (çapraz yerleştirme; varsayılan true), reverse (ters yazım; varsayılan false),
+          words: [{ w: "KELİME", clue: "harf karıştırmada gösterilen ipucu" }]   (harfler Türkçe büyük harfe çevrilir; boşluk/tire atılır)
+  Sonuç: "testlig:game-result", game: "kelime".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "Kelime Avı: Duygular",
+  "grade": "4. sınıf",
+  "subject": "Türkçe",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "reverse": false,
+  "words": [
+    {"w": "SEVİNÇ", "clue": "Mutlu olunca hissedilen coşku"},
+    {"w": "ÜZÜNTÜ", "clue": "Sevincin karşıtı olan duygu"},
+    {"w": "ÖFKE", "clue": "Kızgınlık"},
+    {"w": "KORKU", "clue": "Tehlike karşısında duyulan kaygı"},
+    {"w": "MERAK", "clue": "Bir şeyi öğrenme isteği"},
+    {"w": "ŞAŞKINLIK", "clue": "Beklenmedik bir şey karşısında duyulan hayret"},
+    {"w": "UMUT", "clue": "İyi bir şey olacağına inanma"},
+    {"w": "SEVGİ", "clue": "Birine ya da bir şeye karşı duyulan bağlılık"},
+    {"w": "GURUR", "clue": "Başarıyla duyulan övünç"},
+    {"w": "HUZUR", "clue": "İç rahatlığı, sükûnet"},
+    {"w": "ÖZLEM", "clue": "Uzakta olanı görme isteği"},
+    {"w": "HEYECAN", "clue": "Kalbi hızlandıran coşkulu bekleyiş"}
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const up = (s) => String(s).toLocaleUpperCase('tr-TR').replace(/[\s\-'’.]/g, '');
+  const ALPHA = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
+  const N = Math.max(8, Math.min(12, Number(raw.gridSize) || 10));
+  const pool = (raw.words || []).map((x) => ({ w: up(x.w || x), clue: x.clue || '' })).filter((x) => x.w.length >= 3);
+  const cfg = { title: raw.title || 'Kelime Avı', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), count: Math.max(3, Number(raw.wordCount) || 8),
+    diag: raw.diagonal !== false, rev: !!raw.reverse, guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  let mode = raw.mode === 'anagram' ? 'anagram' : 'search';
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  const mbtn = document.querySelectorAll('[data-mode]');
+  const setMode = (m) => { mode = m; mbtn.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    $('t-desc').textContent = m === 'search' ? 'Tablodaki gizli kelimeleri bul. Parmağını ilk harften son harfe kaydır!' : 'Karışık harflerden doğru kelimeyi oluştur. İpucu seni yönlendirecek.'; };
+  mbtn.forEach((b) => b.onclick = () => setMode(b.dataset.mode)); setMode(mode);
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const COLORS = ['#0CA678', '#3550E6', '#7048E8', '#E64980', '#15AABF', '#F59F00', '#E8590C', '#12B886', '#1C7ED6', '#AE3EC9', '#2B8A3E', '#C2255C'];
+  let st, timer;
+
+  function start() {
+    st = { t0: Date.now(), found: 0, score: 0, hints: 0 };
+    clearInterval(timer); timer = setInterval(() => $('h-time').textContent = fmt(Math.floor((Date.now() - st.t0) / 1000)), 250);
+    show('s-game');
+    if (mode === 'search') search(); else anagram();
+  }
+
+  /* ---------- Kelime avı ---------- */
+  function build(words) {
+    const dirs = [[0, 1], [1, 0]].concat(cfg.diag ? [[1, 1], [-1, 1]] : []);
+    const all = cfg.rev ? dirs.concat(dirs.map(([a, b]) => [-a, -b])) : dirs;
+    for (let tryAll = 0; tryAll < 40; tryAll++) {
+      const g = Array.from({ length: N }, () => Array(N).fill('')); const placed = [];
+      for (const w of words) {
+        const L = [...w]; let ok = false;
+        for (let t = 0; t < 300 && !ok; t++) {
+          const [dr, dc] = all[Math.floor(Math.random() * all.length)];
+          const r0 = Math.floor(Math.random() * N), c0 = Math.floor(Math.random() * N);
+          const r1 = r0 + dr * (L.length - 1), c1 = c0 + dc * (L.length - 1);
+          if (r1 < 0 || r1 >= N || c1 < 0 || c1 >= N) continue;
+          if (L.every((ch, k) => { const v = g[r0 + dr * k][c0 + dc * k]; return v === '' || v === ch; })) {
+            L.forEach((ch, k) => g[r0 + dr * k][c0 + dc * k] = ch); placed.push({ w, r0, c0, dr, dc, len: L.length }); ok = true;
+          }
+        }
+        if (!ok) break;
+      }
+      if (placed.length === words.length) {
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!g[r][c]) g[r][c] = ALPHA[Math.floor(Math.random() * ALPHA.length)];
+        return { g, placed };
+      }
+    }
+    return null;
+  }
+  function search() {
+    const cand = shuffle(pool.filter((x) => [...x.w].length <= N)).slice(0, cfg.count).sort((a, b) => [...b.w].length - [...a.w].length);
+    let res = null, words = cand.map((x) => x.w);
+    while (!res && words.length >= 3) { res = build(words); if (!res) words = words.slice(0, -1); }
+    if (!res) { alert('Kelimeler tabloya sığmadı.'); return; }
+    st.words = res.placed; st.total = res.placed.length; $('h-total').textContent = st.total; $('h-found').textContent = 0; $('h-score').textContent = 0;
+    const board = $('board'); board.innerHTML = '<div class="ws" id="ws" style="grid-template-columns:repeat(' + N + ',1fr)"></div><div class="words" id="wl"></div><div class="row" style="margin-top:12px"><button class="btn ghost" id="b-hint">💡 İpucu</button></div>';
+    const ws = $('ws'); st.cells = [];
+    res.g.forEach((row, r) => row.forEach((ch, c) => { const s = document.createElement('span'); s.textContent = ch; s.dataset.r = r; s.dataset.c = c; ws.appendChild(s); st.cells.push(s); }));
+    $('wl').innerHTML = res.placed.map((p, i) => '<span id="w' + i + '">' + esc(p.w) + '</span>').join('');
+    const cell = (r, c) => st.cells[r * N + c];
+    let a = null, line = [];
+    const at = (e) => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.parentNode === ws ? el : null; };
+    const paint = (b) => {
+      line.forEach((s) => s.classList.remove('sel')); line = [];
+      if (!a || !b) return;
+      const r0 = +a.dataset.r, c0 = +a.dataset.c, r1 = +b.dataset.r, c1 = +b.dataset.c, dr = Math.sign(r1 - r0), dc = Math.sign(c1 - c0);
+      const len = Math.max(Math.abs(r1 - r0), Math.abs(c1 - c0));
+      if (!(r0 === r1 || c0 === c1 || Math.abs(r1 - r0) === Math.abs(c1 - c0))) { line = [a]; a.classList.add('sel'); return; }
+      for (let k = 0; k <= len; k++) line.push(cell(r0 + dr * k, c0 + dc * k));
+      line.forEach((s) => s.classList.add('sel'));
+    };
+    ws.addEventListener('pointerdown', (e) => { const el = at(e); if (!el) return; a = el; ws.setPointerCapture(e.pointerId); paint(el); });
+    ws.addEventListener('pointermove', (e) => { if (!a) return; const el = at(e); if (el) paint(el); });
+    const end = () => { if (!a) return; check(line); line.forEach((s) => s.classList.remove('sel')); line = []; a = null; };
+    ws.addEventListener('pointerup', end); ws.addEventListener('pointercancel', end);
+    $('b-hint').onclick = () => {
+      const i = st.words.findIndex((p) => !p.done); if (i < 0) return; st.hints++;
+      const p = st.words[i], s = cell(p.r0, p.c0); s.style.outline = '3px solid var(--orange)'; setTimeout(() => s.style.outline = '', 1600);
+    };
+  }
+  function check(line) {
+    if (line.length < 2) return;
+    const txt = line.map((s) => s.textContent).join(''), rtxt = [...txt].reverse().join('');
+    const keyOf = (l) => l.map((s) => s.dataset.r + ',' + s.dataset.c).join('|');
+    const k = keyOf(line), rk = keyOf(line.slice().reverse());
+    st.words.forEach((p, i) => {
+      if (p.done || (p.w !== txt && p.w !== rtxt)) return;
+      const cells = []; for (let j = 0; j < p.len; j++) cells.push(st.cells[(p.r0 + p.dr * j) * N + (p.c0 + p.dc * j)]);
+      const pk = keyOf(cells); if (pk !== k && pk !== rk) return;
+      p.done = true; st.found++; st.score += 10 * p.len;
+      const col = COLORS[i % COLORS.length];
+      cells.forEach((s) => { s.classList.add('f'); s.style.background = col; });
+      $('w' + i).classList.add('f'); $('h-found').textContent = st.found; $('h-score').textContent = st.score;
+      if (st.found === st.total) setTimeout(finish, 600);
+    });
+  }
+
+  /* ---------- Harf karıştırma ---------- */
+  function anagram() {
+    st.list = shuffle(pool).slice(0, Math.min(cfg.count, pool.length)); st.i = -1; st.total = st.list.length;
+    $('h-total').textContent = st.total; $('h-found').textContent = 0; $('h-score').textContent = 0;
+    nextWord();
+  }
+  function nextWord() {
+    st.i++; if (st.i >= st.list.length) return finish();
+    const it = st.list[st.i], L = [...it.w];
+    let mix = shuffle(L); for (let t = 0; t < 10 && mix.join('') === it.w; t++) mix = shuffle(L);
+    st.cur = { it, picks: [], mix, tries: 0 };
+    $('board').innerHTML = '<div class="ana"><div class="clue"><small>' + (st.i + 1) + ' / ' + st.total + ' · İpucu</small>' + esc(it.clue || '—') + '</div>' +
+      '<div class="slots" id="sl">' + L.map(() => '<b></b>').join('') + '</div><div class="tiles" id="tl"></div>' +
+      '<div class="row"><button class="btn ghost" id="b-clr">Temizle</button><button class="btn ghost" id="b-pass">Pas</button></div></div>';
+    mix.forEach((ch, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = ch; b.onclick = () => pick(b, ch); $('tl').appendChild(b); });
+    $('b-clr').onclick = clear; $('b-pass').onclick = () => { st.hints++; reveal(); };
+  }
+  function pick(btn, ch) {
+    const c = st.cur; if (c.done) return;
+    c.picks.push(btn); btn.disabled = true;
+    const slots = $('sl').children; slots[c.picks.length - 1].textContent = ch; slots[c.picks.length - 1].classList.add('on');
+    slots[c.picks.length - 1].onclick = () => { if (!c.done) clear(); };
+    if (c.picks.length === slots.length) {
+      const guess = c.picks.map((b) => b.textContent).join('');
+      if (guess === c.it.w) { c.done = true; $('sl').classList.add('ok'); st.found++; st.score += Math.max(5, 10 * [...c.it.w].length - c.tries * 10); $('h-found').textContent = st.found; $('h-score').textContent = st.score; setTimeout(nextWord, 900); }
+      else { c.tries++; $('sl').classList.add('bad'); setTimeout(() => { $('sl').classList.remove('bad'); clear(); }, 450); }
+    }
+  }
+  function clear() { const c = st.cur; c.picks.forEach((b) => b.disabled = false); c.picks = []; [...$('sl').children].forEach((s) => { s.textContent = ''; s.classList.remove('on'); }); }
+  function reveal() { const c = st.cur; c.done = true; [...$('sl').children].forEach((s, k) => s.textContent = [...c.it.w][k]); $('sl').classList.add('ok'); $('sl').style.opacity = .6; setTimeout(nextWord, 1300); }
+
+  function finish() {
+    clearInterval(timer);
+    const sec = Math.round((Date.now() - st.t0) / 1000), ratio = st.total ? st.found / st.total : 0;
+    const stars = ratio === 1 && st.hints === 0 ? 3 : ratio >= .7 ? 2 : ratio > 0 ? 1 : 0;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-found').textContent = st.found + '/' + st.total; $('e-time').textContent = fmt(sec); $('e-hint').textContent = st.hints;
+    $('e-msg').textContent = ['Bir dahakine!', 'İyi deneme!', 'Çok iyi!', 'Kelime ustası! 🏆'][stars];
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const result = { type: 'testlig:game-result', game: 'kelime', mode, score: st.score, correct: st.found, wrong: st.total - st.found, bestStreak: null, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start;
+})();
+</script>
+</body>
+</html>

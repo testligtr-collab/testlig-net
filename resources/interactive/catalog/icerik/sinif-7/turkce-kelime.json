@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Karıştırma: Dil Bilgisi",
+  "grade": "7. sınıf",
+  "subject": "Türkçe",
+  "mode": "anagram",
+  "gridSize": 10,
+  "wordCount": 6,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "ZARF",
+    "clue": "Fiili yer, zaman, durum, miktar yönünden belirten sözcük"
+   },
+   {
+    "w": "FİİL",
+    "clue": "İş, oluş, hareket bildiren sözcük"
+   },
+   {
+    "w": "KİP",
+    "clue": "Fiilin zaman ya da tasarlama bildiren eki"
+   },
+   {
+    "w": "KİŞİ",
+    "clue": "Fiilin kimin tarafından yapıldığını gösteren ek"
+   },
+   {
+    "w": "ÜNLEM",
+    "clue": "Sevinç, korku, şaşkınlık gibi duyguları anlatan sözcük"
+   },
+   {
+    "w": "KÖK",
+    "clue": "Bir sözcüğün anlamlı en küçük parçası"
+   },
+   {
+    "w": "EDAT",
+    "clue": "Tek başına anlamı olmayan, görev sözcüğü"
+   },
+   {
+    "w": "BAĞLAÇ",
+    "clue": "Sözcükleri ve cümleleri bağlayan sözcük"
+   }
+  ]
+ }
+}

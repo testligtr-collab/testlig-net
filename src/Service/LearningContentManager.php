@@ -124,6 +124,7 @@ final class LearningContentManager
         $code = $this->titleNormalizer->normalizeCode($code);
         $summary = $this->titleNormalizer->normalizeSummary($summary);
         $document = $this->normalizeDocument($structuredContent);
+        $this->assertInteractiveDocumentMatchesType($document, $contentType);
         $actorId = $actor->getId();
         $subjectId = $subject->getId();
         $institutionId = $institution?->getId();
@@ -169,7 +170,12 @@ final class LearningContentManager
                     throw LearningContentException::invalidInput('Subject must be active.');
                 }
 
-                $outcomeBundle = $this->lockAlignmentOutcomes($alignments, $lockedSubject, allowDraftCurriculum: true);
+                $outcomeBundle = $this->lockAlignmentOutcomes(
+                    $alignments,
+                    $lockedSubject,
+                    allowDraftCurriculum: true,
+                    allowEmpty: $this->allowsUnalignedInteractive($contentType, $document),
+                );
                 $users = $this->freshEntities->findFreshLockedUsers([$actorId], LockMode::PESSIMISTIC_READ);
                 $freshActor = $users[$actorId->toRfc4122()] ?? null;
                 if (!$freshActor instanceof User) {
@@ -268,6 +274,7 @@ final class LearningContentManager
     ): LearningContentRevision {
         $reasonCode = $this->normalizeReasonCode($reasonCode);
         $document = $this->normalizeDocument($structuredContent);
+        $this->assertInteractiveDocumentMatchesType($document, $content->getContentType());
         $contentId = $content->getId();
         $actorId = $actor->getId();
 
@@ -298,8 +305,6 @@ final class LearningContentManager
                     throw LearningContentException::notFound();
                 }
 
-                $outcomeBundle = $this->lockAlignmentOutcomes($alignments, $lockedSubject, allowDraftCurriculum: true);
-
                 $lockedContent = $this->freshEntities->findFreshLockedLearningContent(
                     $contentId,
                     LockMode::PESSIMISTIC_WRITE,
@@ -307,6 +312,12 @@ final class LearningContentManager
                 if (!$lockedContent instanceof LearningContent) {
                     throw LearningContentException::notFound();
                 }
+                $outcomeBundle = $this->lockAlignmentOutcomes(
+                    $alignments,
+                    $lockedSubject,
+                    allowDraftCurriculum: true,
+                    allowEmpty: $this->allowsUnalignedInteractive($lockedContent->getContentType(), $document),
+                );
                 $this->assertContentSnapshotUnchanged($lockedContent, $snapshot);
 
                 $users = $this->freshEntities->findFreshLockedUsers(
@@ -391,6 +402,7 @@ final class LearningContentManager
     ): LearningContentRevision {
         $reasonCode = $this->normalizeReasonCode($reasonCode);
         $document = $this->normalizeDocument($structuredContent);
+        $this->assertInteractiveDocumentMatchesType($document, $revision->getContent()->getContentType());
         $revisionId = $revision->getId();
         $actorId = $actor->getId();
 
@@ -780,8 +792,6 @@ final class LearningContentManager
                     throw LearningContentException::notFound();
                 }
 
-                $outcomeBundle = $this->lockAlignmentOutcomes($alignments, $lockedSubject, allowDraftCurriculum: true);
-
                 $lockedContent = $this->freshEntities->findFreshLockedLearningContent(
                     $contentId,
                     LockMode::PESSIMISTIC_WRITE,
@@ -789,6 +799,16 @@ final class LearningContentManager
                 if (!$lockedContent instanceof LearningContent) {
                     throw LearningContentException::notFound();
                 }
+                $current = $lockedContent->getCurrentRevision();
+                $currentDocument = $current instanceof LearningContentRevision
+                    ? LearningContentDocument::fromArray($current->getStructuredContent())
+                    : LearningContentDocument::paragraph('x');
+                $outcomeBundle = $this->lockAlignmentOutcomes(
+                    $alignments,
+                    $lockedSubject,
+                    allowDraftCurriculum: true,
+                    allowEmpty: $this->allowsUnalignedInteractive($lockedContent->getContentType(), $currentDocument),
+                );
 
                 $users = $this->freshEntities->findFreshLockedUsers([$actorId], LockMode::PESSIMISTIC_READ);
                 $freshActor = $users[$actorId->toRfc4122()] ?? null;
@@ -1224,9 +1244,12 @@ final class LearningContentManager
      *
      * @return list<array{outcome: CurriculumLearningOutcome, isPrimary: bool}>
      */
-    private function lockAlignmentOutcomes(array $alignments, Subject $subject, bool $allowDraftCurriculum): array
+    private function lockAlignmentOutcomes(array $alignments, Subject $subject, bool $allowDraftCurriculum, bool $allowEmpty = false): array
     {
         if ([] === $alignments) {
+            if ($allowEmpty) {
+                return [];
+            }
             throw LearningContentException::alignmentInvalid('At least one alignment is required.');
         }
 
@@ -1370,6 +1393,9 @@ final class LearningContentManager
             }
             ++$position;
         }
+        if ([] === $outcomeBundle) {
+            return;
+        }
         if (!$primary instanceof LearningContentOutcomeAlignment) {
             throw LearningContentException::alignmentInvalid('Primary alignment missing.');
         }
@@ -1406,6 +1432,9 @@ final class LearningContentManager
             [ParameterType::BINARY],
         );
         if ([] === $rows) {
+            if ($this->isInteractiveContentType($content->getContentType())) {
+                return;
+            }
             throw LearningContentException::alignmentInvalid('Published content requires alignments.');
         }
         $primary = 0;
@@ -1730,6 +1759,32 @@ final class LearningContentManager
         return $structuredContent instanceof LearningContentDocument
             ? $structuredContent
             : LearningContentDocument::fromArray($structuredContent);
+    }
+
+    private function isInteractiveContentType(LearningContentType $type): bool
+    {
+        return LearningContentType::EducationalGame === $type || LearningContentType::Simulation === $type;
+    }
+
+    private function allowsUnalignedInteractive(LearningContentType $type, LearningContentDocument $document): bool
+    {
+        return $document->isInteractive() && $this->isInteractiveContentType($type);
+    }
+
+    private function assertInteractiveDocumentMatchesType(LearningContentDocument $document, LearningContentType $type): void
+    {
+        if (!$document->isInteractive()) {
+            return;
+        }
+        $engine = $document->engine ?? '';
+        if (LearningContentType::EducationalGame === $type && str_starts_with($engine, 'game:')) {
+            return;
+        }
+        if (LearningContentType::Simulation === $type && str_starts_with($engine, 'sim:')) {
+            return;
+        }
+
+        throw LearningContentException::contentInvalid('Interactive document does not match the content type.');
     }
 
     private function normalizeReasonCode(string $reasonCode): string

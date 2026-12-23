@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Matematik 7",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "İki oranın eşitliğine ___ denir.",
+    "a": "orantı",
+    "options": [
+     "oran",
+     "denklem"
+    ]
+   },
+   {
+    "s": "Bütünler iki açının toplamı ___’dir.",
+    "a": "180°",
+    "options": [
+     "90°",
+     "360°"
+    ]
+   },
+   {
+    "s": "Bir dairenin çevresi ___ formülüyle bulunur.",
+    "a": "2πr",
+    "options": [
+     "πr²",
+     "πd²"
+    ]
+   },
+   {
+    "s": "Sıralı verinin ortasındaki değere ___ denir.",
+    "a": "ortanca",
+    "options": [
+     "tepe değer",
+     "açıklık"
+    ]
+   },
+   {
+    "s": "En çok tekrar eden veriye ___ denir.",
+    "a": "tepe değer",
+    "options": [
+     "ortanca",
+     "ortalama"
+    ]
+   },
+   {
+    "s": "(−2)³ = ___",
+    "a": "−8",
+    "options": [
+     "8",
+     "−6"
+    ]
+   },
+   {
+    "s": "0,5 kesir olarak ___’dir.",
+    "a": "1/2",
+    "options": [
+     "1/5",
+     "5/100"
+    ]
+   },
+   {
+    "s": "x + 7 = 12 ise x = ___",
+    "a": "5",
+    "options": [
+     "19",
+     "7"
+    ]
+   }
+  ]
+ }
+}

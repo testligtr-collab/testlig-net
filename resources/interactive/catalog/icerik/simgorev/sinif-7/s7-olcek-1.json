@@ -1,0 +1,16 @@
+{
+ "simulasyon": "olcek",
+ "gorev": {
+  "key": "s7-olcek-1",
+  "title": "Ölçek 2",
+  "q": "Gerçekte 60 km olan yol 1:2 000 000 ölçekli haritada kaç cm?",
+  "a": [
+   "3"
+  ],
+  "set": {},
+  "click": [],
+  "h": "1 cm, ölçek paydası ÷ 100 000 km’dir.",
+  "note": null,
+  "hide": []
+ }
+}

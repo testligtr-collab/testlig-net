@@ -1,0 +1,19 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Karekök Balonları",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "kök",
+   "a": [
+    2,
+    15
+   ]
+  }
+ }
+}

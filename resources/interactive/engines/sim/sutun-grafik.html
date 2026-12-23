@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sütun Grafiği Oluştur — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Sütun Grafiği Oluştur</h1>
+  <p class="sub">3–6. sınıf · Matematik — Sınıf anketinin sonuçlarını sütunlara gir; en çok seçileni, toplamı ve ortalamayı gör.</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 420 320" aria-label="Sütun grafiği"></svg></div>
+<div class="panel"><div class="row">Sütunun tepesine dokun ya da + / − kullan.</div><div id="ctl" style="display:grid;gap:6px"></div>
+<div class="big"><div><b id="T"></b><small>Toplam</small></div><div><b id="O"></b><small>Ortalama</small></div><div><b id="Mx"></b><small>En çok</small></div></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Sütun grafiği</b> verileri karşılaştırmayı kolaylaştırır: her sütunun yüksekliği o kategorinin sayısını gösterir. En çok tekrar eden değere <b>tepe değer (mod)</b> denir. <b>Aritmetik ortalama</b> = veri toplamı ÷ veri sayısı. Grafiğin başlığı ve eksen adları mutlaka yazılmalıdır.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const K = [['Elma', '#E03131'], ['Muz', '#FCC419'], ['Çilek', '#F783AC'], ['Üzüm', '#7048E8'], ['Portakal', '#F97316']]; let V = [6, 4, 8, 3, 5]; const svg = $('svg');
+$('ctl').innerHTML = K.map((k, i) => '<div class="row" style="justify-content:space-between"><span>' + k[0] + '</span><span><button class="sec" data-i="' + i + '" data-d="-1">−</button> <button class="sec" data-i="' + i + '" data-d="1">+</button></span></div>').join('');
+$('ctl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; V[i] = Math.max(0, Math.min(10, V[i] + +b.dataset.d)); draw(); };
+function draw() { let s = '<rect width="420" height="320" fill="#F8FAFF"/><text x="210" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="#16203F">Sınıfımızın En Sevdiği Meyve</text>';
+  for (let n = 0; n <= 10; n += 2) s += '<line x1="50" y1="' + (270 - n * 22) + '" x2="400" y2="' + (270 - n * 22) + '" stroke="#E3E8F2"/><text x="42" y="' + (274 - n * 22) + '" text-anchor="end" font-size="11" fill="#5B6585">' + n + '</text>';
+  K.forEach((k, i) => { const x = 66 + i * 68; s += '<rect data-i="' + i + '" x="' + x + '" y="' + (270 - V[i] * 22) + '" width="48" height="' + V[i] * 22 + '" rx="4" fill="' + k[1] + '"/><text x="' + (x + 24) + '" y="' + (264 - V[i] * 22) + '" text-anchor="middle" font-size="13" font-weight="900">' + V[i] + '</text><text x="' + (x + 24) + '" y="290" text-anchor="middle" font-size="12" font-weight="800" fill="#16203F">' + k[0] + '</text>'; });
+  s += '<line x1="50" y1="270" x2="400" y2="270" stroke="#16203F" stroke-width="2"/><line x1="50" y1="40" x2="50" y2="270" stroke="#16203F" stroke-width="2"/><text x="14" y="160" font-size="11" font-weight="800" fill="#5B6585" transform="rotate(-90 14 160)">Öğrenci sayısı</text>';
+  svg.innerHTML = s; const T = V.reduce((a, b) => a + b, 0), mx = Math.max(...V), top = K.filter((k, i) => V[i] === mx).map((k) => k[0]);
+  $('T').textContent = T; $('O').textContent = fmt(T / V.length); $('Mx').textContent = top.join(', ');
+  $('ev').className = 'ev'; $('ev').textContent = 'Ankete ' + T + ' öğrenci katıldı. En çok seçilen: ' + top.join(' ve ') + ' (' + mx + '). Ortalama = ' + T + ' ÷ ' + V.length + ' ≈ ' + fmt(T / V.length) + '.'; }
+svg.addEventListener('click', (e) => { const p = pt(svg, e, 420, 320), i = Math.floor((p.x - 60) / 68); if (i < 0 || i > 4) return; V[i] = Math.max(0, Math.min(10, Math.round((270 - p.y) / 22))); draw(); });
+draw();
+
+}
+</script>
+</body>
+</html>

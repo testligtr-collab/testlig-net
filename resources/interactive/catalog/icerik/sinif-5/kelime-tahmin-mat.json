@@ -1,0 +1,47 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Matematik Terimleri",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "rounds": 6,
+  "fuel": 7,
+  "words": [
+   {
+    "w": "PAYDA",
+    "clue": "Kesir çizgisinin altındaki sayı"
+   },
+   {
+    "w": "ÇEVRE",
+    "clue": "Kapalı şeklin kenar uzunlukları toplamı"
+   },
+   {
+    "w": "ÜÇGEN",
+    "clue": "Üç kenarlı çokgen"
+   },
+   {
+    "w": "ONDALIK",
+    "clue": "Virgül ile yazılan gösterim"
+   },
+   {
+    "w": "YÜZDE",
+    "clue": "% işaretiyle gösterilen oran"
+   },
+   {
+    "w": "DOĞRU",
+    "clue": "İki yönde sonsuza uzanan çizgi"
+   },
+   {
+    "w": "BÖLÜM",
+    "clue": "Bölme işleminin sonucu"
+   },
+   {
+    "w": "TAHMİN",
+    "clue": "Yaklaşık sonuç bulma"
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Işık mı Yayar, Ses mi Çıkarır?",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi · Fen",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "i",
+    "label": "Işık kaynağı"
+   },
+   {
+    "id": "s",
+    "label": "Ses kaynağı"
+   }
+  ],
+  "items": [
+   {
+    "t": "Güneş",
+    "c": "i"
+   },
+   {
+    "t": "Davul",
+    "c": "s"
+   },
+   {
+    "t": "Lamba",
+    "c": "i"
+   },
+   {
+    "t": "Zil",
+    "c": "s"
+   },
+   {
+    "t": "Mum",
+    "c": "i"
+   },
+   {
+    "t": "Kuş",
+    "c": "s"
+   },
+   {
+    "t": "El feneri",
+    "c": "i"
+   },
+   {
+    "t": "Gitar",
+    "c": "s"
+   },
+   {
+    "t": "Ateş böceği",
+    "c": "i"
+   },
+   {
+    "t": "Telefon zili",
+    "c": "s"
+   }
+  ]
+ }
+}

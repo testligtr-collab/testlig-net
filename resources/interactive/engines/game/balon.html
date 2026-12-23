@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balon Patlatma — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--bad:#D6336C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:640px;height:100%;display:flex;flex-direction:column;padding:16px 16px calc(12px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column;min-height:0}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;overflow:auto}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.deco{display:flex;gap:10px;align-items:flex-end}
+.hud{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}.pill.r{margin-left:auto;letter-spacing:2px}
+.q{background:var(--navy);color:#fff;border-radius:16px;text-align:center;font-weight:900;font-size:1.6rem;padding:12px;margin:10px 0}
+.sky{flex:1;position:relative;overflow:hidden;border-radius:var(--r);background:linear-gradient(180deg,#BDE0FE,#E7F5FF);min-height:0;touch-action:manipulation}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.8}
+.bal{position:absolute;left:0;top:0;width:var(--w);height:calc(var(--w) * 1.18);border-radius:50% 50% 48% 48%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:calc(var(--w) * .27);
+  box-shadow:inset -8px -10px 0 rgba(0,0,0,.12);text-shadow:0 2px 0 rgba(0,0,0,.18);padding:4px;text-align:center;line-height:1.05;will-change:transform;word-break:break-word}
+.bal::after{content:"";position:absolute;bottom:-10px;left:50%;width:2px;height:28px;background:rgba(22,32,63,.35);transform:translateX(-50%)}
+.bal::before{content:"";position:absolute;bottom:-4px;left:50%;border:6px solid transparent;border-bottom-color:inherit;transform:translateX(-50%)}
+.pop{position:absolute;font-weight:900;font-size:1.3rem;pointer-events:none;animation:up .8s forwards}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px;overflow:auto}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+.speed{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}
+.speed button{background:none;color:var(--muted);padding:10px 14px;border-radius:10px;font-weight:800}
+.speed button[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="deco" aria-hidden="true">
+        <svg width="50" height="70" viewBox="0 0 50 70"><ellipse cx="25" cy="28" rx="22" ry="26" fill="#F97316"/><path d="M25 54 L25 70" stroke="#5B6585" stroke-width="2"/></svg>
+        <svg width="60" height="86" viewBox="0 0 50 70"><ellipse cx="25" cy="28" rx="22" ry="26" fill="#3550E6"/><path d="M25 54 L25 70" stroke="#5B6585" stroke-width="2"/></svg>
+        <svg width="50" height="70" viewBox="0 0 50 70"><ellipse cx="25" cy="28" rx="22" ry="26" fill="#0CA678"/><path d="M25 54 L25 70" stroke="#5B6585" stroke-width="2"/></svg>
+      </div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Balon Patlatma</h1>
+      <p>Üstteki sorunun doğru cevabını taşıyan balonu patlat! Yanlış balon ya da kaçırılan doğru balon bir can götürür.</p>
+      <div class="speed" role="group" aria-label="Hız" id="speed"><button data-v="0.75">Yavaş</button><button data-v="1" aria-pressed="true">Normal</button><button data-v="1.35">Hızlı</button></div>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud">
+      <div class="pill"><small>Puan</small><span id="h-score">0</span></div>
+      <div class="pill"><small>Süre</small><span id="h-time">60</span></div>
+      <div class="pill r" id="h-lives" aria-label="Kalan can"></div>
+    </div>
+    <div class="q" id="g-q" aria-live="polite"></div>
+    <div class="sky" id="sky"></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats"><div class="stat"><b id="e-ok">0</b><small>Doğru</small></div><div class="stat"><b id="e-bad">0</b><small>Hata</small></div><div class="stat"><b id="e-best">0</b><small>En uzun seri</small></div></div>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, timeLimit (sn, varsayılan 60), generate ("carpim" | "toplama"),
+          questions: [{ q, options:[2-4], answer }]   (Hız Yarışı ile aynı biçim; kısa cevaplar en iyi görünür)
+  Sonuç: "testlig:game-result", game: "balon".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "Çarpım Balonları",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "timeLimit": 60,
+  "generate": "carpim"
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // Soru üretici: generate = "carpim" | { op: "+"|"-"|"×"|"÷"|"üs"|"kök", a:[min,max], b:[min,max] }
+  function makeQ(spec) {
+    if (typeof spec === 'string') spec = { carpim: { op: '×', a: [2, 9], b: [2, 9] }, toplama: { op: '+', a: [10, 40], b: [1, 9] } }[spec] || { op: '×', a: [2, 9], b: [2, 9] };
+    const R = (r) => r[0] + Math.floor(Math.random() * (r[1] - r[0] + 1));
+    const sh = (n) => (n < 0 ? '(' + n + ')' : String(n));
+    let q, ans, a = R(spec.a || [1, 10]), b = R(spec.b || [1, 10]);
+    switch (spec.op) {
+      case '+': q = a + ' + ' + sh(b); ans = a + b; break;
+      case '-': if (!spec.neg && b > a) [a, b] = [b, a]; q = a + ' − ' + sh(b); ans = a - b; break;
+      case '÷': if (b === 0) b = 1; ans = a; a = a * b; q = a + ' ÷ ' + sh(b); break;
+      case 'üs': q = sh(a) + String(b).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''); ans = Math.pow(a, b); break;
+      case 'kök': ans = Math.abs(a); q = '√' + (a * a); break;
+      default: q = sh(a) + ' × ' + sh(b); ans = a * b;
+    }
+    q = q.replace(/(^|\()-/g, '$1−');
+    const w = new Set(), deltas = [1, -1, 2, -2, 10, -10, a, -a, b, -b, 5, -5];
+    for (let t = 0; t < 60 && w.size < 3; t++) { const d = ans + deltas[Math.floor(Math.random() * deltas.length)]; if (d !== ans && (spec.neg || d >= 0)) w.add(d); }
+    if (spec.op === '+' || spec.op === '-') w.add(-ans === ans ? ans + 3 : spec.neg ? -ans : ans + 3);
+    const opts = [ans, ...[...w].filter((v) => v !== ans).slice(0, 3)].sort(() => Math.random() - .5);
+    return { q, options: opts.map(String), answer: opts.indexOf(ans) };
+  }
+  const pool = (raw.questions || []).filter((x) => x && x.q && Array.isArray(x.options) && x.options[x.answer] !== undefined);
+  const cfg = { title: raw.title || 'Balon Patlatma', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), time: Math.max(20, Math.min(180, Number(raw.timeLimit) || 60)),
+    guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null, gen: raw.generate || 'carpim' };
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  let speed = 1;
+  document.querySelectorAll('#speed button').forEach((b) => b.onclick = () => { speed = +b.dataset.v; document.querySelectorAll('#speed button').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); });
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const COLORS = ['#F97316', '#3550E6', '#0CA678', '#E64980', '#7048E8', '#15AABF', '#FAB005', '#E03131'];
+  let st, raf;
+  const nextQ = () => { if (pool.length) { if (!st.deck.length) st.deck = shuffle(pool); return st.deck.pop(); } return makeQ(cfg.gen); };
+
+  function start() {
+    st = { score: 0, ok: 0, bad: 0, lives: 3, streak: 0, best: 0, end: performance.now() + cfg.time * 1000, bal: [], deck: [], cur: null, spawn: 0, t0: Date.now(), last: performance.now(), over: false };
+    const sky = $('sky'); sky.innerHTML = '';
+    for (let i = 0; i < 4; i++) { const c = document.createElement('div'); c.className = 'cloud'; c.style.cssText = `width:${60 + Math.random() * 60}px;height:${22 + Math.random() * 14}px;left:${Math.random() * 85}%;top:${10 + i * 22}%`; sky.appendChild(c); }
+    show('s-game'); ask(); hud(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function ask() {
+    st.cur = nextQ(); st.curAns = String(st.cur.options[st.cur.answer]); $('g-q').textContent = st.cur.q;
+    st.bal.forEach((b) => { b.stale = true; }); st.spawn = 0; st.sinceRight = 0;
+  }
+  function hud() { $('h-score').textContent = st.score; $('h-lives').textContent = '❤️'.repeat(Math.max(0, st.lives)) + '🤍'.repeat(Math.max(0, 3 - st.lives)); }
+  function spawn() {
+    const sky = $('sky'), W = sky.clientWidth, H = sky.clientHeight, w = Math.max(64, Math.min(96, W / 5));
+    // doğru cevap düzenli gelsin
+    const fresh = st.bal.filter((b) => !b.stale && !b.dead);
+    const hasRight = fresh.some((b) => b.right);
+    const right = !hasRight && (st.sinceRight >= 1 || Math.random() < .45);
+    const opts = st.cur.options.map(String).filter((o) => o !== st.curAns);
+    const txt = right ? st.curAns : opts[Math.floor(Math.random() * opts.length)];
+    if (!right) st.sinceRight++; else st.sinceRight = 0;
+    // çakışmayan sütun seç
+    const cols = Math.max(3, Math.floor(W / (w + 10))), used = new Set(fresh.filter((b) => b.y > H - w * 2.2).map((b) => b.col));
+    let col = Math.floor(Math.random() * cols); for (let k = 0; k < cols && used.has(col); k++) col = (col + 1) % cols;
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'bal'; el.textContent = txt;
+    el.style.setProperty('--w', w + 'px'); el.style.background = COLORS[Math.floor(Math.random() * COLORS.length)]; el.style.borderBottomColor = el.style.background;
+    const b = { el, txt, right, col, x: col * (W - w) / Math.max(1, cols - 1), y: H + 10, v: (55 + Math.random() * 25) * speed * (1 + Math.min(.6, st.ok * .02)), sway: Math.random() * Math.PI * 2, stale: false, dead: false };
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); hit(b, e); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(b); } });
+    sky.appendChild(el); st.bal.push(b);
+  }
+  function popTxt(x, y, t, col) { const p = document.createElement('div'); p.className = 'pop'; p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.color = col; p.textContent = t; $('sky').appendChild(p); setTimeout(() => p.remove(), 800); }
+  function kill(b) { b.dead = true; b.el.style.transition = 'transform .15s, opacity .15s'; b.el.style.opacity = '0'; setTimeout(() => b.el.remove(), 160); }
+  function hit(b) {
+    if (b.dead || st.over) return;
+    const isRight = !b.stale && b.txt === st.curAns;
+    kill(b);
+    if (isRight) { st.ok++; st.streak++; st.best = Math.max(st.best, st.streak); const g = 10 + Math.min(st.streak - 1, 5) * 2; st.score += g; popTxt(b.x + 10, b.y, '+' + g, '#087F5B'); ask(); }
+    else if (b.stale) { popTxt(b.x + 10, b.y, 'eski soru', '#5B6585'); }
+    else { st.bad++; st.streak = 0; st.lives--; popTxt(b.x + 10, b.y, '✗', '#D6336C'); $('g-q').animate?.([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 250); }
+    hud(); if (st.lives <= 0) finish();
+  }
+  function loop(t) {
+    if (st.over) return;
+    const dt = Math.min(.05, (t - st.last) / 1000); st.last = t;
+    const left = Math.max(0, st.end - t); $('h-time').textContent = Math.ceil(left / 1000);
+    if (left <= 0) return finish();
+    st.spawn -= dt; if (st.spawn <= 0) { spawn(); st.spawn = (1.05 + Math.random() * .5) / speed; }
+    const H = $('sky').clientHeight;
+    st.bal.forEach((b) => {
+      if (b.dead) return; b.y -= b.v * dt; b.sway += dt * 2;
+      b.el.style.transform = 'translate(' + (b.x + Math.sin(b.sway) * 6) + 'px,' + b.y + 'px)';
+      if (b.stale) b.el.style.opacity = '.45';
+      if (b.y < -b.el.offsetHeight - 30) { b.dead = true; b.el.remove(); if (b.right && !b.stale && b.txt === st.curAns) { st.lives--; st.streak = 0; st.bad++; hud(); popTxt(10, 10, 'Doğru balon kaçtı!', '#D6336C'); if (st.lives <= 0) return finish(); } }
+    });
+    st.bal = st.bal.filter((b) => !b.dead);
+    raf = requestAnimationFrame(loop);
+  }
+  function finish() {
+    if (st.over) return; st.over = true; cancelAnimationFrame(raf);
+    const sec = Math.round((Date.now() - st.t0) / 1000);
+    const stars = st.ok >= 15 && st.lives === 3 ? 3 : st.ok >= 10 ? 2 : st.ok >= 3 ? 1 : 0;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-ok').textContent = st.ok; $('e-bad').textContent = st.bad; $('e-best').textContent = st.best;
+    $('e-msg').textContent = st.lives <= 0 ? 'Canların bitti!' : ['Bir dahakine!', 'İyi deneme!', 'Çok iyi!', 'Balon avcısı! 🎈'][stars];
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const result = { type: 'testlig:game-result', game: 'balon', score: st.score, correct: st.ok, wrong: st.bad, bestStreak: st.best, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
+  }
+  document.addEventListener('visibilitychange', () => { if (!st || st.over) return; if (document.hidden) { st.pausedLeft = st.end - performance.now(); } else if (st.pausedLeft) { st.end = performance.now() + st.pausedLeft; st.last = performance.now(); st.pausedLeft = 0; } });
+  $('b-start').onclick = start; $('b-again').onclick = start;
+})();
+</script>
+</body>
+</html>

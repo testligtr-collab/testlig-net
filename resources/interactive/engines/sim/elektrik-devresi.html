@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basit Elektrik Devresi — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--bad-s:#FDECF2;--r:18px;--board:#E9EEF7}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.tabs{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;width:max-content;max-width:100%;margin-bottom:12px;overflow-x:auto}
+.tabs button{background:none;color:var(--muted);padding:10px 14px}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.stage{background:var(--board);border-radius:var(--r);border:1px solid var(--line);padding:8px}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.box h2{font-size:1rem}
+.lab{font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.step{display:flex;align-items:center;gap:6px}
+.step b{min-width:26px;text-align:center;font-size:1.2rem}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:8px 12px;font-weight:800;min-height:44px;min-width:44px}
+.sec{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.seg{display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:4px}
+.seg button{flex:1;background:none;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(22,32,63,.15)}
+.sw{background:var(--orange);color:#fff;box-shadow:0 3px 0 var(--orange-d)}
+.sw.off{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:8px;font-weight:700;font-size:.9rem}
+.bar i{display:block;height:12px;border-radius:999px;background:linear-gradient(90deg,#FAB005,#FFE066);transition:width .3s}
+.bar span{color:var(--muted);text-align:right}
+.note{font-weight:800;border-radius:12px;padding:10px 12px;background:var(--orange-s)}
+.note.warn{background:var(--bad-s);color:#A61E4D}
+.hint{color:var(--muted);font-size:.9rem;font-weight:700}
+.mats{display:flex;flex-wrap:wrap;gap:6px}
+.mats button{background:#fff;border:2px solid var(--line);font-size:.92rem}
+.mats button.sel{border-color:var(--orange);background:var(--orange-s)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-size:.8rem;border:0}
+.y{color:#087F5B;font-weight:800}.n{color:#A61E4D;font-weight:800}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+.flow{fill:none;stroke:#F97316;stroke-width:4;stroke-dasharray:2 14;stroke-linecap:round}
+.wire{fill:none;stroke:#16203F;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.bulb{cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Basit Elektrik Devresi</h1>
+  <p class="sub">6–7. sınıf · Fen Bilimleri — Pil ve ampul sayısını değiştir, seri ve paralel bağla, ampulleri sök.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="kur">Devre kur</button>
+    <button role="tab" aria-selected="false" data-t="ilet">İletken mi, yalıtkan mı?</button>
+  </div>
+
+  <div id="t-kur" class="wrap">
+    <div class="stage"><svg id="svg" viewBox="0 0 640 400" role="img" aria-label="Devre şeması: pil, anahtar ve ampuller"></svg></div>
+    <div class="side">
+      <div class="box">
+        <div class="lab">Pil sayısı <span class="step"><button class="sec" data-d="b-1" aria-label="Pil azalt">−</button><b id="nb">1</b><button class="sec" data-d="b+1" aria-label="Pil artır">+</button></span></div>
+        <div class="lab">Ampul sayısı <span class="step"><button class="sec" data-d="l-1" aria-label="Ampul azalt">−</button><b id="nl">2</b><button class="sec" data-d="l+1" aria-label="Ampul artır">+</button></span></div>
+        <div class="seg" role="group" aria-label="Bağlama şekli"><button data-c="seri" aria-pressed="true">Seri</button><button data-c="paralel" aria-pressed="false">Paralel</button></div>
+        <button class="sw" id="sw">Anahtar: kapalı (devre tamam)</button>
+        <p class="hint">İpucu: Bir ampule dokunarak onu söküp geri takabilirsin.</p>
+      </div>
+      <div class="box"><h2>Ampullerin parlaklığı</h2><div class="bars" id="bars"></div><div class="note" id="note"></div></div>
+    </div>
+  </div>
+
+  <div id="t-ilet" class="wrap" hidden>
+    <div class="stage"><svg id="svg2" viewBox="0 0 640 400" role="img" aria-label="Test devresi: iki kıskaç arasına malzeme konur"></svg></div>
+    <div class="side">
+      <div class="box"><h2>Kıskaçların arasına bir malzeme koy</h2><div class="mats" id="mats"></div><div class="note" id="note2">Bir malzeme seç.</div></div>
+      <div class="box"><h2>Gözlem tablom</h2><table><thead><tr><th>Malzeme</th><th>Ampul</th><th>Sonuç</th></tr></thead><tbody id="tbl"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="info" id="info"></div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const S = { nb: 1, nl: 2, conn: 'seri', closed: true, out: [false, false, false], t: 0 };
+const INFO = {
+  kur: '<h2>Ne öğreniyoruz?</h2>Elektrik akımı ancak <b>tamamlanmış (kapalı) bir devrede</b> akar; anahtar açılınca devre kesilir. <b>Seri bağlı</b> ampullerden biri sökülünce devre kopar ve hepsi söner; ampul sayısı arttıkça her biri daha sönük yanar. <b>Paralel bağlı</b> ampullerin her biri ayrı bir yoldan beslenir: biri sökülse de diğerleri yanmaya devam eder ve parlaklıkları değişmez. Pil sayısı artınca (seri bağlı piller) ampuller daha parlak yanar. Turuncu noktalar akımın yönünü gösterir: pilin <b>+ ucundan − ucuna</b>.',
+  ilet: '<h2>Ne öğreniyoruz?</h2>Elektrik akımını ileten maddelere <b>iletken</b>, iletmeyenlere <b>yalıtkan</b> denir. Metaller (bakır, demir, alüminyum) iyi iletkendir; kurşun kalem ucundaki <b>grafit</b> metal olmadığı hâlde iletir ama daha zayıf iletir. Plastik, tahta, cam, lastik ve kâğıt yalıtkandır; bu yüzden elektrik kabloları plastikle kaplanır.',
+};
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+const flows = [];
+
+function battery(g, x, y0, y1, n) {
+  const h = (y1 - y0) / n;
+  for (let i = 0; i < n; i++) {
+    const y = y0 + i * h + 6, hh = h - 12;
+    el('rect', { x: x - 22, y, width: 44, height: hh, rx: 8, fill: '#2B2F3A' }, g);
+    el('rect', { x: x - 22, y, width: 44, height: hh * .32, rx: 8, fill: '#F97316' }, g);
+    el('rect', { x: x - 9, y: y - 6, width: 18, height: 7, rx: 2, fill: '#ADB5BD' }, g);
+    const t = el('text', { x, y: y + hh * .62, 'text-anchor': 'middle', fill: '#fff', 'font-size': 14, 'font-weight': 900 }, g); t.textContent = '1,5 V';
+    const p = el('text', { x: x + 32, y: y + 14, fill: '#C2410C', 'font-size': 18, 'font-weight': 900 }, g); p.textContent = '+';
+  }
+  const m = el('text', { x: x + 32, y: y1 - 2, fill: '#16203F', 'font-size': 22, 'font-weight': 900 }, g); m.textContent = '−';
+}
+function bulb(g, x, y, bright, out, idx, vertical) {
+  const grp = el('g', { class: 'bulb', tabindex: 0, role: 'button', 'aria-label': (idx + 1) + '. ampul, ' + (out ? 'sökülmüş, takmak için dokun' : 'sökmek için dokun') }, g);
+  // duy
+  el('rect', { x: x - 20, y: y + 14, width: 40, height: 22, rx: 4, fill: '#868E96' }, grp);
+  if (!out) {
+    if (bright > 0) el('circle', { cx: x, cy: y - 6, r: 26 + Math.min(bright, 9) * 6, fill: '#FFE066', opacity: Math.min(.55, .15 + bright * .1) }, grp);
+    el('circle', { cx: x, cy: y - 6, r: 24, fill: bright > 0 ? '#FFF3BF' : '#F1F3F5', stroke: '#ADB5BD', 'stroke-width': 2, opacity: .95 }, grp);
+    if (bright > 0) el('circle', { cx: x, cy: y - 6, r: 24, fill: '#FAB005', opacity: Math.min(.9, bright * .35) }, grp);
+    el('path', { d: `M${x - 8} ${y + 14} L${x - 6} ${y - 4} Q${x - 3} ${y - 14} ${x} ${y - 4} Q${x + 3} ${y - 14} ${x + 6} ${y - 4} L${x + 8} ${y + 14}`, fill: 'none', stroke: bright > 0 ? '#E8590C' : '#495057', 'stroke-width': 2 }, grp);
+  } else {
+    const t = el('text', { x, y: y + 2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#5B6585' }, grp); t.textContent = 'boş duy';
+  }
+  const toggle = () => { S.out[idx] = !S.out[idx]; render(); };
+  grp.addEventListener('click', toggle); grp.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+}
+function sw(g, x1, x2, y, closed) {
+  el('circle', { cx: x1, cy: y, r: 6, fill: '#16203F' }, g); el('circle', { cx: x2, cy: y, r: 6, fill: '#16203F' }, g);
+  const ang = closed ? 0 : -32, len = x2 - x1;
+  const ex = x1 + len * Math.cos(ang * Math.PI / 180), ey = y + len * Math.sin(ang * Math.PI / 180);
+  const lever = el('line', { x1, y1: y, x2: ex, y2: ey, stroke: '#C2410C', 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
+  lever.style.cursor = 'pointer';
+  const hit = el('rect', { x: x1 - 10, y: y - 50, width: len + 20, height: 66, fill: 'transparent', tabindex: 0, role: 'button', 'aria-label': 'Anahtar ' + (closed ? 'kapalı' : 'açık') }, g);
+  hit.style.cursor = 'pointer';
+  const t = el('text', { x: (x1 + x2) / 2, y: y - 44, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#5B6585' }, g); t.textContent = 'anahtar';
+  const f = () => { S.closed = !S.closed; render(); };
+  hit.addEventListener('click', f); hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
+}
+function flow(g, d, current) { if (current <= 0) return; const p = el('path', { d, class: 'flow' }, g); flows.push({ p, v: current }); }
+
+function render() {
+  const svg = $('svg'); svg.innerHTML = ''; flows.length = 0;
+  const g = el('g', {}, svg), V = S.nb, n = S.nl, TOP = 90, BOT = 320, BX = 80;
+  const present = Array.from({ length: n }, (_, i) => !S.out[i]);
+  let cur = [], total = 0;
+  if (S.conn === 'seri') {
+    const I = S.closed && present.every(Boolean) ? V / n : 0;
+    cur = present.map((p) => (p ? I : 0)); total = I;
+    el('path', { class: 'wire', d: `M${BX} 112 V${TOP} H560 V${BOT} H${BX} V${BOT - 22}` }, g);
+    flow(g, `M${BX} 112 V${TOP} H560 V${BOT} H${BX} V${BOT - 22}`, I);
+    el('rect', { x: 196, y: TOP - 5, width: 98, height: 10, fill: '#E9EEF7' }, g);
+    sw(g, 200, 290, TOP, S.closed);
+    for (let k = 0; k < n; k++) { const y = TOP + (BOT - TOP) * (k + 1) / (n + 1); el('rect', { x: 548, y: y - 34, width: 24, height: 76, fill: '#E9EEF7' }, g); bulb(g, 560, y, I * I, S.out[k], k); }
+  } else {
+    const xs = Array.from({ length: n }, (_, k) => 560 - (n - 1 - k) * 100);
+    const br = present.map((p) => (S.closed && p ? V : 0)); cur = br; total = br.reduce((a, b) => a + b, 0);
+    el('path', { class: 'wire', d: `M${BX} 112 V${TOP} H${xs[n - 1]}` }, g); el('path', { class: 'wire', d: `M${xs[n - 1]} ${BOT} H${BX} V${BOT - 22}` }, g);
+    xs.forEach((x) => el('path', { class: 'wire', d: `M${x} ${TOP} V${BOT}` }, g));
+    flow(g, `M${BX} 112 V${TOP} H${xs[0]}`, total);
+    xs.forEach((x, k) => {
+      const rest = br.slice(k).reduce((a, b) => a + b, 0), restNext = br.slice(k + 1).reduce((a, b) => a + b, 0);
+      if (k < n - 1) flow(g, `M${x} ${TOP} H${xs[k + 1]}`, restNext);
+      flow(g, `M${x} ${TOP} V${BOT}`, br[k]);
+      if (k < n - 1) flow(g, `M${xs[k + 1]} ${BOT} H${x}`, restNext);
+    });
+    flow(g, `M${xs[0]} ${BOT} H${BX} V${BOT - 22}`, total);
+    el('rect', { x: 196, y: TOP - 5, width: 98, height: 10, fill: '#E9EEF7' }, g);
+    sw(g, 200, 290, TOP, S.closed);
+    xs.forEach((x, k) => { el('rect', { x: x - 12, y: 170, width: 24, height: 76, fill: '#E9EEF7' }, g); bulb(g, x, 205, br[k] * br[k], S.out[k], k); });
+  }
+  battery(g, BX, 112, BOT - 22, S.nb);
+  const lbl = el('text', { x: BX, y: BOT + 46, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#16203F' }, g); lbl.textContent = 'Toplam ' + (1.5 * V).toLocaleString('tr-TR') + ' V';
+  // paneller
+  $('nb').textContent = S.nb; $('nl').textContent = S.nl;
+  document.querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === S.conn)));
+  $('sw').textContent = S.closed ? 'Anahtar: kapalı (devre tamam)' : 'Anahtar: açık (devre kesik)'; $('sw').classList.toggle('off', !S.closed);
+  const bright = cur.map((i) => i * i);
+  $('bars').innerHTML = bright.map((b, k) => '<div class="bar"><b>' + (k + 1) + '. ampul</b><i style="width:' + Math.min(100, b / 4 * 100) + '%"></i><span>' + (S.out[k] ? 'yok' : b === 0 ? 'sönük' : '×' + (Math.round(b * 100) / 100).toLocaleString('tr-TR')) + '</span></div>').join('');
+  const any = bright.some((b) => b > 0), max = Math.max(...bright);
+  const note = $('note'); note.className = 'note';
+  if (!S.closed) note.textContent = 'Anahtar açık: devre tamamlanmadığı için akım geçmiyor.';
+  else if (S.conn === 'seri' && S.out.slice(0, n).some(Boolean)) note.textContent = 'Seri devrede bir ampul sökülünce yol kesilir; bu yüzden diğerleri de söndü.';
+  else if (S.conn === 'paralel' && S.out.slice(0, n).some(Boolean) && any) note.textContent = 'Paralel devrede her ampulün kendi yolu var; sökülen ampul diğerlerini etkilemedi.';
+  else if (max >= 4) { note.className = 'note warn'; note.textContent = 'Ampuller normalin ' + max.toLocaleString('tr-TR') + ' katı parlak! Gerçekte bu kadar yüksek gerilim ampulü bozabilir.'; }
+  else if (any) note.textContent = S.conn === 'seri' && n > 1 ? 'Seri bağlı ' + n + ' ampul pili paylaşıyor; her biri tek ampulden daha sönük yanıyor.' : S.conn === 'paralel' && n > 1 ? 'Paralel bağlı ampullerin her biri tek ampul kadar parlak yanıyor.' : 'Devre tamam, ampul yanıyor.';
+  else note.textContent = 'Ampul yanmıyor.';
+  note.textContent += ' (Parlaklık, 1 pil ve 1 ampullü devreye göre.)';
+}
+
+function step(d) {
+  const [k, v] = [d[0], Number(d.slice(1))];
+  if (k === 'b') S.nb = Math.max(1, Math.min(3, S.nb + v));
+  else { S.nl = Math.max(1, Math.min(3, S.nl + v)); S.out = S.out.map((o, i) => (i < S.nl ? o : false)); }
+  render();
+}
+document.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => step(b.dataset.d));
+document.querySelectorAll('[data-c]').forEach((b) => b.onclick = () => { S.conn = b.dataset.c; render(); });
+$('sw').onclick = () => { S.closed = !S.closed; render(); };
+
+/* iletken / yalıtkan */
+const MATS = [
+  ['Bakır tel', 1, '#C2410C'], ['Demir çivi', 1, '#868E96'], ['Alüminyum folyo', 1, '#CED4DA'], ['Madeni para', 1, '#E0A800'], ['Kurşun kalem ucu', .45, '#343A40'],
+  ['Plastik cetvel', 0, '#4DABF7'], ['Tahta çubuk', 0, '#A9743B'], ['Silgi', 0, '#F783AC'], ['Cam çubuk', 0, '#A5D8FF'], ['Kâğıt', 0, '#F8F9FA'], ['Lastik bant', 0, '#E03131'],
+];
+const tested = new Map(); let sel = -1;
+function render2() {
+  const svg = $('svg2'); svg.innerHTML = ''; const g = el('g', {}, svg);
+  const m = MATS[sel], c = m ? m[1] : 0;
+  el('path', { class: 'wire', d: 'M80 112 V90 H250' }, g); el('path', { class: 'wire', d: 'M390 90 H560 V320 H80 V298' }, g);
+  if (c > 0) { flow(g, 'M80 112 V90 H250', c); flow(g, 'M390 90 H560 V320 H80 V298', c); }
+  // kıskaçlar
+  [[250, 1], [390, -1]].forEach(([x, s]) => { el('path', { d: `M${x} 90 l${18 * s} -10 l${10 * s} 10 l${-10 * s} 10 z`, fill: '#2B8A3E' }, g); });
+  if (m) { el('rect', { x: 262, y: 80, width: 116, height: 20, rx: 6, fill: m[2], stroke: '#495057', 'stroke-width': 1.5 }, g);
+    const t = el('text', { x: 320, y: 128, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#16203F' }, g); t.textContent = m[0]; }
+  else { const t = el('text', { x: 320, y: 128, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#5B6585' }, g); t.textContent = 'boşluk: devre açık'; }
+  el('rect', { x: 548, y: 170, width: 24, height: 76, fill: '#E9EEF7' }, g);
+  bulbStatic(g, 560, 205, c);
+  battery(g, 80, 112, 298, 2);
+  const note = $('note2');
+  if (!m) note.textContent = 'Bir malzeme seç.';
+  else note.textContent = c === 1 ? m[0] + ' iletken: ampul yandı.' : c > 0 ? m[0] + ' iletken ama zayıf iletiyor: ampul sönük yandı.' : m[0] + ' yalıtkan: akım geçmedi, ampul yanmadı.';
+  $('tbl').innerHTML = [...tested.entries()].map(([i, v]) => '<tr><td>' + MATS[i][0] + '</td><td>' + (v === 1 ? 'yandı' : v > 0 ? 'sönük yandı' : 'yanmadı') + '</td><td class="' + (v > 0 ? 'y">İletken' : 'n">Yalıtkan') + '</td></tr>').join('') || '<tr><td colspan="3" class="hint">Henüz deneme yok.</td></tr>';
+  document.querySelectorAll('#mats button').forEach((b, i) => b.classList.toggle('sel', i === sel));
+}
+function bulbStatic(g, x, y, b) {
+  el('rect', { x: x - 20, y: y + 14, width: 40, height: 22, rx: 4, fill: '#868E96' }, g);
+  if (b > 0) el('circle', { cx: x, cy: y - 6, r: 26 + b * 12, fill: '#FFE066', opacity: .2 + b * .3 }, g);
+  el('circle', { cx: x, cy: y - 6, r: 24, fill: b > 0 ? '#FFF3BF' : '#F1F3F5', stroke: '#ADB5BD', 'stroke-width': 2 }, g);
+  if (b > 0) el('circle', { cx: x, cy: y - 6, r: 24, fill: '#FAB005', opacity: b * .8 }, g);
+}
+$('mats').innerHTML = MATS.map((m) => '<button type="button">' + m[0] + '</button>').join('');
+document.querySelectorAll('#mats button').forEach((b, i) => b.onclick = () => { sel = i; tested.set(i, MATS[i][1]); render2(); });
+
+/* sekmeler */
+document.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('[data-t]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  $('t-kur').hidden = b.dataset.t !== 'kur'; $('t-ilet').hidden = b.dataset.t !== 'ilet'; $('info').innerHTML = INFO[b.dataset.t];
+  flows.length = 0; b.dataset.t === 'kur' ? render() : render2();
+});
+
+/* akım animasyonu */
+let lastT = performance.now();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function anim(t) { const dt = (t - lastT) / 1000; lastT = t; S.t += dt; if (!reduce) flows.forEach((f) => f.p.style.strokeDashoffset = String(-(S.t * 40 * Math.min(f.v, 3)) % 1600)); requestAnimationFrame(anim); }
+$('info').innerHTML = INFO.kur; render(); requestAnimationFrame(anim);
+}
+</script>
+</body>
+</html>

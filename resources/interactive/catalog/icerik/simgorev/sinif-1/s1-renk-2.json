@@ -1,0 +1,16 @@
+{
+ "simulasyon": "renk-karistirma",
+ "gorev": {
+  "key": "s1-renk-2",
+  "title": "Renk Laboratuvarı 3",
+  "q": "Kırmızı ile maviyi karıştırınca hangi renk olur?",
+  "a": [
+   "mor"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İki ana rengi karıştır.",
+  "note": null,
+  "hide": []
+ }
+}

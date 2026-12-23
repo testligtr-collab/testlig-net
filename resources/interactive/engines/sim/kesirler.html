@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kesir Modelleri — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--blue:#3550E6;--blue-s:#E8ECFF;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.seg{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;width:max-content;max-width:100%;margin-bottom:12px}
+.seg button{background:none;color:var(--muted);border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:720px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.duo .mid{order:-1;grid-column:1/-1;flex-direction:row;justify-content:center}.duo .sign{width:56px;height:56px;font-size:1.8rem}.card{padding:10px 8px}.ctl{gap:4px;font-size:.85rem}.ctl button{width:38px;height:44px}.frac{font-size:1.6rem}}
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.card.a{border-top:6px solid var(--orange)}.card.b{border-top:6px solid var(--blue)}
+svg{width:100%;max-width:280px;height:auto;display:block;touch-action:manipulation}
+svg path,svg rect{cursor:pointer}
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-weight:900;font-size:2rem;line-height:1.05}
+.frac i{display:block;width:48px;height:4px;background:currentColor;border-radius:2px;margin:2px 0;font-style:normal}
+.a .frac{color:var(--orange-d)}.b .frac{color:var(--blue)}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;width:100%;font-weight:800}
+.ctl button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font:inherit;font-weight:900;font-size:1.2rem;cursor:pointer;color:var(--navy)}
+.ctl span{text-align:center}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.mid{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sign{width:84px;height:84px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:2.6rem;font-weight:900}
+.sign.eq{background:var(--ok)}
+.mid small{color:var(--muted);font-weight:800;text-align:center}
+.ev{background:var(--orange-s);border-radius:14px;padding:12px;font-weight:800;margin-top:12px}
+.ev.ok{background:var(--ok-s);color:#087F5B}
+.task{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px;font-weight:800;margin-top:10px}
+.task.done{border-color:var(--ok);background:var(--ok-s);color:#087F5B}
+.task small{display:block;color:var(--muted);font-weight:700}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+.numline{width:100%;margin-top:12px;background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:12px 18px}
+.numline svg{max-width:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Kesir Modelleri</h1>
+  <p class="sub">3–6. sınıf · Matematik — İki kesri pizza ya da şerit modeliyle oluştur ve karşılaştır. Parçalara dokunarak da boyayabilirsin.</p>
+  <div class="seg" role="group" aria-label="Model"><button data-m="pizza" aria-pressed="true">Pizza</button><button data-m="serit" aria-pressed="false">Şerit</button></div>
+  <div class="duo">
+    <div class="card a" id="A"></div>
+    <div class="mid"><div class="sign" id="sign">=</div><small id="cmpTxt"></small></div>
+    <div class="card b" id="B"></div>
+  </div>
+  <div class="numline"><svg id="nl" viewBox="0 0 600 84" aria-label="Sayı doğrusu"></svg></div>
+  <div class="ev" id="ev" aria-live="polite"></div>
+  <div class="task" id="task"></div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    Bir kesirde <b>payda</b> bütünün kaç eş parçaya bölündüğünü, <b>pay</b> bu parçalardan kaçının alındığını gösterir. Paydalar eşitse payı büyük olan kesir büyüktür. Payları eşitse <b>paydası küçük</b> olan büyüktür, çünkü parçalar daha büyüktür.
+    Aynı bütünün eşit miktarını gösteren kesirlere <b>denk kesirler</b> denir: 1/2 = 2/4 = 3/6. Payı ve paydayı aynı sayıyla çarpınca denk kesir elde edilir.
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const F = { A: { n: 1, d: 2 }, B: { n: 2, d: 4 } };
+let model = 'pizza', ti = 0, touched = false;
+const COL = { A: ['#F97316', '#FFE8D6'], B: ['#3550E6', '#E8ECFF'] };
+const TASKS = [
+  { q: '1/2’ye denk bir kesir oluştur (B tarafında, paydası 2 olmasın).', ok: () => F.A.n * 2 === F.A.d && F.B.n * 2 === F.B.d && F.B.d !== 2 },
+  { q: 'Paydaları eşit iki kesir yap ve B’yi A’dan büyük yap.', ok: () => F.A.d === F.B.d && F.B.n > F.A.n },
+  { q: 'Payları eşit iki kesir yap ve A’yı B’den büyük yap.', ok: () => F.A.n === F.B.n && F.A.d < F.B.d && F.A.n > 0 },
+  { q: '2/3 ile 3/4’ü karşılaştır: A = 2/3, B = 3/4 yap.', ok: () => F.A.n === 2 && F.A.d === 3 && F.B.n === 3 && F.B.d === 4 },
+];
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+function card(k) {
+  const f = F[k], box = $(k); box.innerHTML = '';
+  const fr = document.createElement('div'); fr.className = 'frac'; fr.innerHTML = '<span>' + f.n + '</span><i></i><span>' + f.d + '</span>'; fr.setAttribute('aria-label', f.d + ' de ' + f.n);
+  box.appendChild(fr);
+  const svg = el('svg', model === 'pizza' ? { viewBox: '0 0 200 200' } : { viewBox: '0 0 280 70' }); box.appendChild(svg);
+  const [on, off] = COL[k];
+  for (let i = 0; i < f.d; i++) {
+    let sh;
+    if (model === 'pizza') {
+      if (f.d === 1) sh = el('circle', { cx: 100, cy: 100, r: 90 }, svg);
+      else { const a0 = -Math.PI / 2 + i / f.d * Math.PI * 2, a1 = -Math.PI / 2 + (i + 1) / f.d * Math.PI * 2;
+        sh = el('path', { d: `M100 100 L${100 + 90 * Math.cos(a0)} ${100 + 90 * Math.sin(a0)} A90 90 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${100 + 90 * Math.cos(a1)} ${100 + 90 * Math.sin(a1)} Z` }, svg); }
+    } else sh = el('rect', { x: 4 + i * 272 / f.d, y: 6, width: 272 / f.d, height: 58, rx: 4 }, svg);
+    sh.setAttribute('fill', i < f.n ? on : off); sh.setAttribute('stroke', '#fff'); sh.setAttribute('stroke-width', 3);
+    sh.setAttribute('tabindex', 0); sh.setAttribute('role', 'button'); sh.setAttribute('aria-label', (i + 1) + '. parça ' + (i < f.n ? 'boyalı' : 'boş'));
+    const click = () => { f.n = i < f.n ? i : i + 1; touched = true; render(); };
+    sh.addEventListener('click', click); sh.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); click(); } });
+  }
+  if (model === 'pizza') el('circle', { cx: 100, cy: 100, r: 91, fill: 'none', stroke: '#E3E8F2', 'stroke-width': 2 }, svg);
+  const ctl = document.createElement('div'); ctl.className = 'ctl';
+  ctl.innerHTML = '<button data-a="n-">−</button><span>Pay: ' + f.n + '</span><button data-a="n+">+</button><button data-a="d-">−</button><span>Payda: ' + f.d + '</span><button data-a="d+">+</button>';
+  ctl.querySelectorAll('button').forEach((b) => { b.setAttribute('aria-label', (b.dataset.a[0] === 'n' ? 'Pay' : 'Payda') + (b.dataset.a[1] === '+' ? ' artır' : ' azalt'));
+    b.onclick = () => { const [w, s] = [b.dataset.a[0], b.dataset.a[1] === '+' ? 1 : -1];
+      if (w === 'n') f.n = Math.max(0, Math.min(f.d, f.n + s)); else { f.d = Math.max(1, Math.min(12, f.d + s)); f.n = Math.min(f.n, f.d); }
+      touched = true; render(); }; });
+  box.appendChild(ctl);
+}
+function numline() {
+  const s = $('nl'); s.innerHTML = '';
+  el('line', { x1: 20, y1: 40, x2: 580, y2: 40, stroke: '#16203F', 'stroke-width': 3 }, s);
+  [[0, '0'], [1, '1']].forEach(([v, t]) => { const X = 20 + v * 560; el('line', { x1: X, y1: 30, x2: X, y2: 50, stroke: '#16203F', 'stroke-width': 3 }, s); const tx = el('text', { x: v ? 596 : 4, y: 46, 'text-anchor': v ? 'end' : 'start', 'font-size': 14, 'font-weight': 800, fill: '#16203F' }, s); tx.textContent = t; });
+  ['A', 'B'].forEach((k, j) => { const f = F[k], X = 20 + f.n / f.d * 560;
+    for (let i = 1; i < f.d; i++) el('line', { x1: 20 + i / f.d * 560, y1: j ? 40 : 34, x2: 20 + i / f.d * 560, y2: j ? 46 : 40, stroke: COL[k][0], 'stroke-width': 2 }, s);
+    el('circle', { cx: X, cy: 40, r: 8, fill: COL[k][0] }, s);
+    const tx = el('text', { x: X, y: j ? 74 : 20, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: COL[k][0] }, s); tx.textContent = f.n + '/' + f.d; });
+}
+function render() {
+  card('A'); card('B'); numline();
+  const a = F.A.n * F.B.d, b = F.B.n * F.A.d, sg = $('sign');
+  sg.textContent = a > b ? '>' : a < b ? '<' : '='; sg.className = 'sign' + (a === b ? ' eq' : '');
+  $('cmpTxt').textContent = a === b ? 'eşit' : a > b ? 'A büyük' : 'B büyük';
+  const ev = $('ev'); ev.className = 'ev';
+  const sa = F.A.n + '/' + F.A.d, sb = F.B.n + '/' + F.B.d;
+  if (a === b && (F.A.n !== F.B.n || F.A.d !== F.B.d)) { const k = F.A.d > F.B.d ? F.A.d / F.B.d : F.B.d / F.A.d; ev.className = 'ev ok';
+    ev.textContent = sa + ' ve ' + sb + ' denk kesirler: ikisi de bütünün aynı kadarını gösteriyor.' + (Number.isInteger(k) ? ' Pay ve payda ' + k + ' ile çarpılmış.' : ''); }
+  else if (a === b) ev.textContent = 'İki kesir aynı.';
+  else if (F.A.d === F.B.d) ev.textContent = 'Paydalar eşit (' + F.A.d + '): parçalar aynı büyüklükte, payı büyük olan kesir daha büyük.';
+  else if (F.A.n === F.B.n) ev.textContent = 'Paylar eşit (' + F.A.n + '): paydası küçük olanın parçaları daha büyük, o yüzden o kesir daha büyük.';
+  else { const L = F.A.d * F.B.d / gcd(F.A.d, F.B.d); ev.textContent = 'Paydaları eşitleyelim (' + L + '): ' + sa + ' = ' + (F.A.n * L / F.A.d) + '/' + L + ', ' + sb + ' = ' + (F.B.n * L / F.B.d) + '/' + L + '. Payları karşılaştır!'; }
+  const t = TASKS[ti];
+  if (touched && t && t.ok()) { $('task').className = 'task done'; $('task').innerHTML = '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>✓ Doğru!'; ti++; touched = false; setTimeout(showTask, 1500); }
+}
+function showTask() { const t = TASKS[ti]; $('task').className = 'task'; $('task').innerHTML = t ? '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>' + t.q : '<small>Tebrikler</small>Bütün görevleri tamamladın! 🍕'; }
+document.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { model = b.dataset.m; document.querySelectorAll('[data-m]').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); render(); });
+F.B = { n: 1, d: 3 };
+showTask(); render();
+}
+</script>
+</body>
+</html>

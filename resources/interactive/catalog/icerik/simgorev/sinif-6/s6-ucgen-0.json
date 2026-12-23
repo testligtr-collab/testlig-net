@@ -1,0 +1,16 @@
+{
+ "simulasyon": "ucgen-acilar",
+ "gorev": {
+  "key": "s6-ucgen-0",
+  "title": "Açılar 1",
+  "q": "Dörtgenin iç açıları toplamı kaç derecedir? (İpucu: iki üçgene ayrılır)",
+  "a": [
+   "360"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Üçgenin iç açıları toplamı 180°.",
+  "note": null,
+  "hide": []
+ }
+}

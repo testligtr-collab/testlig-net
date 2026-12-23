@@ -1,0 +1,16 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s4-kesir-3",
+  "title": "Denk Kesir ve Toplama 4",
+  "q": "3/5 + 1/5 = ?",
+  "a": [
+   "4/5"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Pizzaları aynı paydaya böl ve dilimleri say.",
+  "note": null,
+  "hide": []
+ }
+}

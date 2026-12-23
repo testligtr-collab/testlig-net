@@ -1,0 +1,16 @@
+{
+ "simulasyon": "terazi",
+ "gorev": {
+  "key": "s2-terazi-0",
+  "title": "Terazi Problemi 1",
+  "q": "Sol kefede 1 karpuz (8 birim) var. Sağ kefeye 1 kitap (5) ve kaç kalem (1) koyarsan denge olur?",
+  "a": [
+   "3"
+  ],
+  "set": {},
+  "click": [],
+  "h": "8 − 5 = ?",
+  "note": null,
+  "hide": []
+ }
+}

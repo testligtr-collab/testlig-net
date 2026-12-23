@@ -1,0 +1,16 @@
+{
+ "simulasyon": "onluk-bloklar",
+ "gorev": {
+  "key": "s2-onluk-2",
+  "title": "Basamak Değeri 3",
+  "q": "90 sayısını bloklarla oluştur. Onlar basamağındaki rakamın basamak değeri kaçtır?",
+  "a": [
+   "90"
+  ],
+  "set": {},
+  "click": [],
+  "h": "9 onluk: onlar basamağı 9 → 90.",
+  "note": null,
+  "hide": []
+ }
+}

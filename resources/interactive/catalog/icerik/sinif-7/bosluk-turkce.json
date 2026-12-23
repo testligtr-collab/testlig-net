@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Türkçe 7",
+  "grade": "7. sınıf",
+  "subject": "Türkçe",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Fiilleri durum, zaman, miktar yönünden belirten sözcüklere ___ denir.",
+    "a": "zarf",
+    "options": [
+     "sıfat",
+     "zamir"
+    ]
+   },
+   {
+    "s": "“-acak, -ecek” eki ___ zaman ekidir.",
+    "a": "gelecek",
+    "options": [
+     "geçmiş",
+     "şimdiki"
+    ]
+   },
+   {
+    "s": "“Okuyordu” fiili ___ çekimli fiildir.",
+    "a": "birleşik zamanlı",
+    "options": [
+     "basit",
+     "dilek kipli"
+    ]
+   },
+   {
+    "s": "Ek fiilin görevi isimleri ___ yapmaktır.",
+    "a": "yüklem",
+    "options": [
+     "özne",
+     "nesne"
+    ]
+   },
+   {
+    "s": "“Gel-meli” fiili ___ kipindedir.",
+    "a": "gereklilik",
+    "options": [
+     "şart",
+     "istek"
+    ]
+   },
+   {
+    "s": "“Çok güzel” sözünde “çok” bir ___’dır.",
+    "a": "zarf",
+    "options": [
+     "isim",
+     "fiil"
+    ]
+   },
+   {
+    "s": "Bir sözcüğün anlamını pekiştirmek için kullanılan ön eke ___ denir (ör. sapasağlam).",
+    "a": "pekiştirme",
+    "options": [
+     "çoğul",
+     "iyelik"
+    ]
+   },
+   {
+    "s": "“Gidiyorsun” fiili ___ zamanlıdır.",
+    "a": "şimdiki",
+    "options": [
+     "geniş",
+     "geçmiş"
+    ]
+   }
+  ]
+ }
+}

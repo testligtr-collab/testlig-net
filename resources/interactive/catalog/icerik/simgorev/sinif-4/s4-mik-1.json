@@ -1,0 +1,16 @@
+{
+ "simulasyon": "miknatis",
+ "gorev": {
+  "key": "s4-mik-1",
+  "title": "Kaç Nesne Çekildi?",
+  "q": "Mıknatısı bütün nesnelerin üzerinden geçir. Kaç nesne çekildi?",
+  "a": [
+   "4"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Çekilenler listesine bak.",
+  "note": null,
+  "hide": []
+ }
+}

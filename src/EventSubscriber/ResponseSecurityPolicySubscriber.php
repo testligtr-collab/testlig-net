@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\EventSubscriber;
 
+use App\Controller\InteractivePlayController;
 use App\Security\ContentSecurityPolicy;
 use App\Turnstile\TurnstilePolicy;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -84,13 +85,22 @@ final class ResponseSecurityPolicySubscriber implements EventSubscriberInterface
         } else {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
         }
-        $response->headers->set('X-Frame-Options', 'DENY');
+        $playDocument = $html && $this->isInteractivePlayDocument($request, $response);
+        $response->headers->set('X-Frame-Options', $playDocument ? 'SAMEORIGIN' : 'DENY');
         if (!$html) {
             return;
         }
 
         if (!$response->headers->has('Referrer-Policy')) {
             $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
+        }
+
+        if ($playDocument) {
+            $response->headers->set('Content-Security-Policy', InteractivePlayController::CSP);
+            $response->headers->set('X-Content-Type-Options', 'nosniff');
+            $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+
+            return;
         }
 
         $nonce = $request->attributes->get(self::NONCE_ATTRIBUTE);
@@ -120,5 +130,11 @@ final class ResponseSecurityPolicySubscriber implements EventSubscriberInterface
         $type = strtolower((string) $response->headers->get('Content-Type'));
 
         return str_starts_with($type, 'text/html');
+    }
+
+    private function isInteractivePlayDocument(Request $request, Response $response): bool
+    {
+        return $response->isSuccessful()
+            && 'app_interactive_play' === $request->attributes->get('_route');
     }
 }

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "miknatis",
+ "gorev": {
+  "key": "s3-mik-1",
+  "title": "Alüminyum Mıknatısa Yapışır mı?",
+  "q": "Alüminyum bir metaldir. Mıknatıs alüminyumu çeker mi? (evet / hayır)",
+  "a": [
+   "hayır",
+   "hayir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Her metal mıknatısa yapışmaz.",
+  "note": null,
+  "hide": []
+ }
+}

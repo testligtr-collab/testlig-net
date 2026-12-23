@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ses Dalgaları — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#0E1530;border-radius:var(--r);overflow:hidden}
+canvas{display:block;width:100%}
+.wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 4px;font:inherit;font-weight:800;min-height:48px;cursor:pointer;color:var(--navy)}
+.seg button small{display:block;color:var(--muted);font-size:.72rem}
+.seg button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.play{font:inherit;font-weight:800;border-radius:12px;padding:12px 14px;min-height:48px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.2rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+.warn{color:var(--muted);font-weight:700;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Ses Dalgaları</h1>
+  <p class="sub">6–8. sınıf · Fen Bilimleri — Frekansı ve genliği değiştir; sesin nasıl değiştiğini gör ve dinle. Ses hangi ortamlarda daha hızlı yayılır?</p>
+  <div class="stage"><canvas id="c" aria-label="Ses dalgası grafiği ve titreşen hava tanecikleri"></canvas></div>
+  <div class="wrap">
+    <div class="box">
+      <div class="lab"><label for="fr">Frekans (sesin yüksekliği)</label><span id="fr-v"></span></div><input type="range" id="fr" min="200" max="1000" step="10" value="400">
+      <div class="lab"><label for="am">Genlik (sesin şiddeti)</label><span id="am-v"></span></div><input type="range" id="am" min="5" max="100" value="55">
+      <button class="play" id="play">🔊 Sesi dinle (1 sn)</button>
+      <p class="warn">Ses düzeyini kulaklıkla dinliyorsan kısık tut.</p>
+    </div>
+    <div class="box">
+      <b>Ses hangi ortamda yayılıyor?</b>
+      <div class="seg" id="med"></div>
+      <div class="big"><div><b id="sp">340 m/s</b><small>Yayılma hızı (yaklaşık)</small></div><div><b id="t1">2,9 sn</b><small>1 km yol için süre</small></div></div>
+      <div class="ev" id="ev" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Ses, titreşen bir kaynağın çevresindeki tanecikleri titreştirmesiyle <b>dalga</b> hâlinde yayılır; bu yüzden yayılmak için bir <b>ortama</b> ihtiyaç duyar ve <b>boşlukta yayılmaz</b>. Ses genellikle en hızlı <b>katılarda</b>, sonra sıvılarda, en yavaş gazlarda yayılır. <b>Frekans</b> arttıkça ses <b>incelir</b> (sesin yüksekliği artar), azaldıkça <b>kalınlaşır</b>. <b>Genlik</b> arttıkça ses <b>şiddetlenir</b> (gürleşir). (Hızlar yaklaşık değerlerdir; sıcaklığa ve maddenin türüne göre değişir.)</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const MED = [['Hava (gaz)', 340], ['Su (sıvı)', 1500], ['Çelik (katı)', 5900], ['Boşluk', 0]];
+let mi = 0, t = 0, last = performance.now(), ctx = null;
+$('med').innerHTML = MED.map(([n, v], i) => '<button type="button" aria-pressed="' + (i === 0) + '">' + n + '<small>' + (v ? v.toLocaleString('tr-TR') + ' m/s' : 'yayılmaz') + '</small></button>').join('');
+[...$('med').children].forEach((b, i) => b.onclick = () => { mi = i; [...$('med').children].forEach((z, k) => z.setAttribute('aria-pressed', String(k === i))); ui(); });
+function ui() {
+  const f = +$('fr').value, a = +$('am').value, [n, v] = MED[mi];
+  $('fr-v').textContent = f + ' Hz · ' + (f < 350 ? 'kalın' : f > 700 ? 'ince' : 'orta'); $('am-v').textContent = a < 30 ? 'zayıf' : a > 75 ? 'gür' : 'orta';
+  $('sp').textContent = v ? v.toLocaleString('tr-TR') + ' m/s' : '—'; $('t1').textContent = v ? (Math.round(1000 / v * 100) / 100).toLocaleString('tr-TR') + ' sn' : 'ulaşamaz';
+  $('ev').textContent = v ? n.split(' ')[0] + ' içinde ses ' + (v > 340 ? 'havadakinden yaklaşık ' + Math.round(v / 340) + ' kat hızlı' : 'en yavaş ortamlardan birinde') + ' yayılır.' : 'Boşlukta tanecik olmadığı için ses yayılamaz. Uzayda astronotlar telsizle konuşur!';
+  $('play').disabled = !v; $('play').textContent = v ? '🔊 Sesi dinle (1 sn)' : '🔇 Boşlukta ses duyulmaz';
+}
+const c = $('c'), x = c.getContext('2d');
+function draw() {
+  const w = c.clientWidth, h = Math.round(Math.max(240, Math.min(340, w * .45))), d = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
+  x.setTransform(d, 0, 0, d, 0, 0); x.fillStyle = '#0E1530'; x.fillRect(0, 0, w, h);
+  const f = +$('fr').value, A = +$('am').value / 100, v = MED[mi][1], top = h * .36, mid = top / 2 + 10, k = f / 200 * 2.2;
+  // hoparlör
+  const vib = v ? Math.sin(t * k * 8) * 4 * A : 0;
+  x.fillStyle = '#495057'; x.fillRect(10, top + 14, 22, h - top - 40); x.fillStyle = '#ADB5BD'; x.beginPath(); x.moveTo(32 + vib, top + 10); x.lineTo(52 + vib, top - 4 + 0); x.lineTo(52 + vib, h - 6); x.lineTo(32 + vib, h - 22); x.closePath(); x.fill();
+  // dalga grafiği
+  x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 1; x.beginPath(); x.moveTo(60, mid); x.lineTo(w - 10, mid); x.stroke();
+  x.fillStyle = '#C9D0E6'; x.font = '800 12px Nunito,system-ui'; x.fillText('Dalga (basınç değişimi)', 60, 18);
+  if (v) { x.strokeStyle = '#F97316'; x.lineWidth = 3; x.beginPath(); for (let px = 60; px < w - 10; px += 2) { const y = mid - Math.sin((px - 60) / (w - 70) * k * Math.PI * 2 * 3 - t * k * 6) * A * (top / 2 - 14); px === 60 ? x.moveTo(px, y) : x.lineTo(px, y); } x.stroke();
+    x.fillStyle = '#FDBA74'; x.fillText('genlik', w - 60, mid - A * (top / 2 - 14) - 4); }
+  // tanecikler
+  x.fillStyle = '#C9D0E6'; x.fillText(v ? 'Ortamın tanecikleri sıkışıp seyrelerek titreşir' : 'Boşluk: titreşecek tanecik yok', 60, top + 26);
+  if (v) { const rows = 6, cols = Math.floor((w - 80) / 14); for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) { const x0 = 70 + i * 14, ph = (x0 - 60) / (w - 70) * k * Math.PI * 2 * 3 - t * k * 6, dx = Math.cos(ph) * 5 * A;
+    x.fillStyle = mi === 2 ? '#ADB5BD' : mi === 1 ? '#74C0FC' : '#E7F5FF'; x.beginPath(); x.arc(x0 + dx, top + 46 + r * ((h - top - 60) / rows), mi === 2 ? 4 : 3, 0, Math.PI * 2); x.fill(); } }
+}
+function loop(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t += dt; draw(); requestAnimationFrame(loop); }
+$('play').onclick = async () => {
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') await ctx.resume();
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = +$('fr').value;
+    const vol = +$('am').value / 100 * .25; g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(vol, ctx.currentTime + .05); g.gain.setValueAtTime(vol, ctx.currentTime + .9); g.gain.linearRampToValueAtTime(0, ctx.currentTime + 1);
+    o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1.05);
+  } catch (e) { $('ev').textContent = 'Bu cihazda ses çalınamadı; dalgayı izleyerek devam edebilirsin.'; }
+};
+$('fr').oninput = ui; $('am').oninput = ui; ui(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

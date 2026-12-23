@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Directions & Places",
+  "grade": "4. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "left",
+    "b": "sol"
+   },
+   {
+    "a": "right",
+    "b": "sağ"
+   },
+   {
+    "a": "straight",
+    "b": "düz"
+   },
+   {
+    "a": "hospital",
+    "b": "hastane"
+   },
+   {
+    "a": "park",
+    "b": "park"
+   },
+   {
+    "a": "bakery",
+    "b": "fırın"
+   },
+   {
+    "a": "library",
+    "b": "kütüphane"
+   },
+   {
+    "a": "museum",
+    "b": "müze"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "sutun-grafik",
+ "gorev": {
+  "key": "s2-grafik-0",
+  "title": "Grafik Okuma 1",
+  "q": "Sütun grafiğinde en çok seçilen meyve hangisi?",
+  "a": [
+   "çilek",
+   "cilek"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sütunların boyuna ve üstündeki sayılara bak.",
+  "note": null,
+  "hide": []
+ }
+}

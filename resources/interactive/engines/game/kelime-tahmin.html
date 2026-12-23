@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roket Kelime — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:600px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.hud{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}.pill.r{margin-left:auto}
+.pad{position:relative;height:190px;margin:10px 0;border-radius:var(--r);background:linear-gradient(180deg,#0B1230 0%,#16203F 60%,#3550E6 100%);overflow:hidden}
+.pad .star{position:absolute;width:2px;height:2px;background:#fff;opacity:.7;border-radius:50%}
+.pad .ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:#495057}
+.rocket{position:absolute;left:50%;bottom:22px;width:56px;margin-left:-28px;transition:transform 1.6s cubic-bezier(.5,0,.8,.2)}
+.rocket.go{transform:translateY(-260px)}
+.flame{transform-box:fill-box;transform-origin:50% 0;animation:fl .15s infinite alternate}
+@keyframes fl{to{transform:scaleY(1.3)}}
+.fuel{position:absolute;right:14px;top:14px;bottom:36px;width:18px;border:2px solid #fff;border-radius:8px;overflow:hidden}
+.fuel i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#FAB005,#F97316);transition:height .3s}
+.fuel-l{position:absolute;right:8px;bottom:22px;color:#fff;font-size:.7rem;font-weight:800;width:30px;text-align:center}
+.count{position:absolute;left:14px;top:12px;color:#C9D0E6;font-weight:800;font-size:.85rem}
+.clue{background:#fff;border-radius:var(--r);padding:12px 16px;font-weight:800;text-align:center;font-size:1.05rem}
+.clue small{display:block;color:var(--muted);font-size:.8rem}
+.word{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0}
+.word b{width:clamp(30px,9vw,42px);height:clamp(40px,11vw,52px);border-bottom:4px solid var(--navy);display:grid;place-items:center;font-size:clamp(1.3rem,6vw,1.8rem);font-weight:900}
+.word b.sp{border:0;width:14px}
+.word b.rev{color:var(--bad)}
+.kb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:auto}
+.kb button{height:46px;border-radius:10px;background:#fff;border:2px solid var(--line);font-weight:900;font-size:1.1rem;color:var(--navy);box-shadow:0 3px 0 var(--line)}
+.kb button.y{background:var(--ok-s);border-color:var(--ok);color:#087F5B;box-shadow:none}
+.kb button.n{background:#F1F3F5;color:#ADB5BD;box-shadow:none}
+.msg{text-align:center;font-weight:800;min-height:26px}
+.next{margin:8px auto 0;display:none}.next.on{display:block}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <svg width="70" height="110" viewBox="0 0 56 90" aria-hidden="true"><path d="M28 2 C44 18 44 50 40 64 H16 C12 50 12 18 28 2Z" fill="#F1F3F5"/><circle cx="28" cy="32" r="8" fill="#3550E6" stroke="#16203F" stroke-width="3"/><path d="M16 50 L4 70 L16 66Z M40 50 L52 70 L40 66Z" fill="#F97316"/><path d="M20 66 H36 L32 88 H24Z" fill="#FAB005"/></svg>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Roket Kelime</h1>
+      <p>İpucuna bakarak gizli kelimeyi harf harf bul. Her yanlış harf roketin yakıtını azaltır. Kelimeyi bulursan roket kalkar! 🚀</p>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud">
+      <div class="pill"><small>Kelime</small><span id="h-i">1</span>/<span id="h-n">0</span></div>
+      <div class="pill"><small>Puan</small><span id="h-score">0</span></div>
+      <div class="pill r"><small>Yakıt</small><span id="h-fuel">6</span></div>
+    </div>
+    <div class="pad" id="pad" aria-hidden="true">
+      <span class="count" id="count"></span>
+      <svg class="rocket" id="rocket" viewBox="0 0 56 100"><path d="M28 2 C44 18 44 50 40 64 H16 C12 50 12 18 28 2Z" fill="#F1F3F5"/><circle cx="28" cy="32" r="8" fill="#3550E6" stroke="#16203F" stroke-width="3"/><path d="M16 50 L4 70 L16 66Z M40 50 L52 70 L40 66Z" fill="#F97316"/><g id="flame" style="display:none"><path class="flame" d="M20 66 H36 L32 96 H24Z" fill="#FAB005"/></g></svg>
+      <div class="fuel"><i id="fuel"></i></div><span class="fuel-l">yakıt</span>
+      <div class="ground"></div>
+    </div>
+    <div class="clue" id="clue"></div>
+    <div class="word" id="word" aria-live="polite"></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <button class="btn next" id="b-next">Sonraki kelime →</button>
+    <div class="kb" id="kb"></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats"><div class="stat"><b id="e-ok">0</b><small>Kalkan roket</small></div><div class="stat"><b id="e-miss">0</b><small>Yanlış harf</small></div><div class="stat"><b id="e-time">0:00</b><small>Süre</small></div></div>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, rounds (varsayılan 6), fuel (yanlış hakkı; varsayılan 6),
+          words: [{ w: "KELİME" (boşluk olabilir), clue: "ipucu" }]
+  Fiziksel klavye de çalışır (Türkçe harfler dahil).
+  Sonuç: "testlig:game-result", game: "kelime-tahmin".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "Roket Kelime: Fen Terimleri",
+  "grade": "5–6. sınıf",
+  "subject": "Fen Bilimleri",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "rounds": 6,
+  "fuel": 6,
+  "words": [
+    {"w": "FOTOSENTEZ", "clue": "Bitkilerin ışık enerjisiyle besin üretmesi"},
+    {"w": "YERÇEKİMİ", "clue": "Cisimleri Dünya'nın merkezine doğru çeken kuvvet"},
+    {"w": "MIKNATIS", "clue": "Demir, nikel ve kobaltı çeken cisim"},
+    {"w": "BUHARLAŞMA", "clue": "Sıvının gaz hâline geçmesi"},
+    {"w": "GÖKKUŞAĞI", "clue": "Güneş ışığının yağmur damlalarında renklerine ayrılmasıyla oluşur"},
+    {"w": "OKSİJEN", "clue": "Solunumda kullandığımız gaz"},
+    {"w": "İSKELET", "clue": "Vücudumuza destek olan kemik yapı"},
+    {"w": "YANARDAĞ", "clue": "Yer altındaki magmanın yeryüzüne çıktığı yer"},
+    {"w": "ELEKTRİK DEVRESİ", "clue": "Pil, ampul, anahtar ve kablolardan oluşan yol"},
+    {"w": "BESİN ZİNCİRİ", "clue": "Canlılar arasındaki beslenme ilişkisinin sırası"}
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const up = (s) => String(s).toLocaleUpperCase('tr-TR');
+  const ALPHA = [...'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'];
+  const pool = (raw.words || []).map((x) => ({ w: up(x.w).replace(/\s+/g, ' ').trim(), clue: x.clue || '' })).filter((x) => [...x.w].filter((c) => c !== ' ').every((c) => ALPHA.includes(c)) && x.w.length >= 3);
+  const cfg = { title: raw.title || 'Roket Kelime', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), rounds: Math.min(pool.length, Math.max(1, Number(raw.rounds) || 6)), fuel: Math.max(3, Math.min(10, Number(raw.fuel) || 6)),
+    guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const pad = $('pad'); for (let i = 0; i < 30; i++) { const s = document.createElement('span'); s.className = 'star'; s.style.left = Math.random() * 100 + '%'; s.style.top = Math.random() * 75 + '%'; pad.prepend(s); }
+  let st;
+  function start() {
+    if (!pool.length) { alert('Bu oyun için kelime bulunamadı.'); return; }
+    st = { list: shuffle(pool).slice(0, cfg.rounds), i: -1, score: 0, ok: 0, miss: 0, t0: Date.now() }; $('h-n').textContent = st.list.length; $('h-score').textContent = 0; show('s-game'); next();
+  }
+  function next() {
+    st.i++; if (st.i >= st.list.length) return finish();
+    st.cur = { ...st.list[st.i], got: new Set(), bad: new Set(), fuel: cfg.fuel, done: false };
+    $('h-i').textContent = st.i + 1; $('clue').innerHTML = '<small>İpucu</small>' + esc(st.cur.clue);
+    $('rocket').classList.remove('go'); $('flame').style.display = 'none'; $('msg').textContent = ''; $('b-next').classList.remove('on'); $('count').textContent = '';
+    $('kb').innerHTML = ALPHA.map((c) => '<button type="button" data-k="' + c + '">' + c + '</button>').join('');
+    $('kb').querySelectorAll('button').forEach((b) => b.onclick = () => guess(b.dataset.k));
+    draw();
+  }
+  function draw(reveal) {
+    const c = st.cur;
+    $('word').innerHTML = [...c.w].map((ch) => ch === ' ' ? '<b class="sp"></b>' : '<b' + (reveal && !c.got.has(ch) ? ' class="rev"' : '') + '>' + (c.got.has(ch) || reveal ? ch : '') + '</b>').join('');
+    $('word').setAttribute('aria-label', [...c.w].map((ch) => ch === ' ' ? 'boşluk' : c.got.has(ch) ? ch : 'boş').join(', '));
+    $('fuel').style.height = (c.fuel / cfg.fuel * 100) + '%'; $('h-fuel').textContent = c.fuel;
+  }
+  function guess(k) {
+    const c = st.cur; if (!c || c.done || c.got.has(k) || c.bad.has(k)) return;
+    const b = $('kb').querySelector('[data-k="' + k + '"]');
+    if (c.w.includes(k)) { c.got.add(k); b.classList.add('y'); } else { c.bad.add(k); c.fuel--; st.miss++; b.classList.add('n'); $('msg').style.color = 'var(--bad)'; $('msg').textContent = k + ' yok. Yakıt azaldı!'; }
+    b.disabled = true; draw();
+    const won = [...c.w].every((ch) => ch === ' ' || c.got.has(ch));
+    if (won) {
+      c.done = true; st.ok++; const pts = 20 + c.fuel * 10; st.score += pts; $('h-score').textContent = st.score;
+      $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Buldun! +' + pts + ' · Roket kalkıyor!';
+      $('flame').style.display = ''; let n = 3; $('count').textContent = n;
+      const iv = setInterval(() => { n--; $('count').textContent = n > 0 ? n : 'Kalkış!'; if (n <= 0) { clearInterval(iv); $('rocket').classList.add('go'); } }, 350);
+      setTimeout(() => $('b-next').classList.add('on'), 1300);
+    } else if (c.fuel <= 0) {
+      c.done = true; draw(true); $('msg').style.color = 'var(--muted)'; $('msg').textContent = 'Yakıt bitti. Kelime: ' + c.w; $('b-next').classList.add('on');
+    }
+    if (c.done) { $('kb').querySelectorAll('button').forEach((x) => x.disabled = true); $('b-next').textContent = st.i + 1 < st.list.length ? 'Sonraki kelime →' : 'Sonuçları gör'; }
+  }
+  function finish() {
+    const n = st.list.length, sec = Math.round((Date.now() - st.t0) / 1000);
+    const stars = st.ok === n && st.miss <= n ? 3 : st.ok >= Math.ceil(n * .6) ? 2 : st.ok > 0 ? 1 : 0;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-ok').textContent = st.ok + '/' + n; $('e-miss').textContent = st.miss; $('e-time').textContent = fmt(sec);
+    $('e-msg').textContent = ['Bir dahakine!', 'İyi uçuş!', 'Çok iyi!', 'Uzay kâşifi! 🚀'][stars];
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const result = { type: 'testlig:game-result', game: 'kelime-tahmin', score: st.score, correct: st.ok, wrong: n - st.ok, bestStreak: null, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!$('s-game').classList.contains('on') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if ((e.key === 'Enter') && $('b-next').classList.contains('on')) { e.preventDefault(); next(); return; }
+    const k = e.key.length === 1 ? up(e.key) : ''; if (ALPHA.includes(k)) guess(k);
+  });
+  $('b-start').onclick = start; $('b-again').onclick = start; $('b-next').onclick = next;
+})();
+</script>
+</body>
+</html>

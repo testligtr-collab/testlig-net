@@ -1,0 +1,39 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kongre ve Kararı",
+  "grade": "8. sınıf",
+  "subject": "T.C. İnkılap Tarihi",
+  "mode": "match",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "Amasya Genelgesi",
+    "b": "Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır"
+   },
+   {
+    "a": "Erzurum Kongresi",
+    "b": "Manda ve himaye kabul edilemez"
+   },
+   {
+    "a": "Sivas Kongresi",
+    "b": "Cemiyetler tek çatı altında birleştirildi"
+   },
+   {
+    "a": "Misak-ı Millî",
+    "b": "Son Osmanlı Mebusan Meclisi’nin kabul ettiği ulusal and"
+   },
+   {
+    "a": "Lozan",
+    "b": "Yeni Türk devletinin bağımsızlığı tanındı"
+   },
+   {
+    "a": "Mudanya",
+    "b": "Savaş diplomasiyle sona erdi"
+   }
+  ]
+ }
+}

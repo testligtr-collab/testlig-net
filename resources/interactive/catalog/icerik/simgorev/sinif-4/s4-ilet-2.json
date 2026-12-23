@@ -1,0 +1,16 @@
+{
+ "simulasyon": "iletken-yalitkan",
+ "gorev": {
+  "key": "s4-ilet-2",
+  "title": "Devrede Dene: Kurşun kalem ucu (grafit)",
+  "q": "Kurşun kalem ucu (grafit) iletken mi, yalıtkan mı?",
+  "a": [
+   "iletken"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Malzemeyi devreye koy; ampul yanarsa iletkendir.",
+  "note": null,
+  "hide": []
+ }
+}

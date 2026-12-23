@@ -1,0 +1,23 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Küp Sayılar Balonları",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "üs",
+   "a": [
+    1,
+    6
+   ],
+   "b": [
+    3,
+    3
+   ]
+  }
+ }
+}

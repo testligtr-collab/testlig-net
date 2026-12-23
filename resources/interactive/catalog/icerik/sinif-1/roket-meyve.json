@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Meyveler",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "ELMA",
+    "clue": "Kırmızı ya da yeşil olabilir"
+   },
+   {
+    "w": "ARMUT",
+    "clue": "Altı geniş, üstü dar meyve"
+   },
+   {
+    "w": "ÜZÜM",
+    "clue": "Salkım salkım olur"
+   },
+   {
+    "w": "ÇİLEK",
+    "clue": "Kırmızı, küçük, tohumları dışında"
+   },
+   {
+    "w": "KİRAZ",
+    "clue": "Çift çift sallanır"
+   },
+   {
+    "w": "MUZ",
+    "clue": "Sarı kabuklu, maymunların sevdiği"
+   },
+   {
+    "w": "PORTAKAL",
+    "clue": "Turuncu, kışın yenir"
+   }
+  ]
+ }
+}

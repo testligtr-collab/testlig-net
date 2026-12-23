@@ -1,0 +1,16 @@
+{
+ "simulasyon": "carpma-alan",
+ "gorev": {
+  "key": "s3-alan-2",
+  "title": "Çarpma Alan Modeli 3",
+  "q": "Dikdörtgeni 7 satır × 4 sütun yap. Kaç birim kare oldu?",
+  "a": [
+   "28"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Satır sayısı ile sütun sayısını çarp.",
+  "note": null,
+  "hide": []
+ }
+}

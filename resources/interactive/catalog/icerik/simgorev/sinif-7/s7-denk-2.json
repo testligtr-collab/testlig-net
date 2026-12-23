@@ -1,0 +1,16 @@
+{
+ "simulasyon": "denklem-terazi",
+ "gorev": {
+  "key": "s7-denk-2",
+  "title": "Denklem Çöz 3",
+  "q": "4x = x + 9 ise x = ? (Terazide iki tarafa aynı işlemi yaparak düşün.)",
+  "a": [
+   "3"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Önce sabitleri, sonra x’leri bir tarafta topla.",
+  "note": null,
+  "hide": []
+ }
+}

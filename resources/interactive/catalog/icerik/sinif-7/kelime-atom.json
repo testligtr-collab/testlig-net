@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Madde ve Atom",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "search",
+  "gridSize": 11,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "ATOM",
+    "clue": "Maddenin temel yapı taşı"
+   },
+   {
+    "w": "ELEKTRON",
+    "clue": "Negatif yüklü tanecik"
+   },
+   {
+    "w": "PROTON",
+    "clue": "Pozitif yüklü tanecik"
+   },
+   {
+    "w": "NÖTRON",
+    "clue": "Yüksüz tanecik"
+   },
+   {
+    "w": "ELEMENT",
+    "clue": "Tek tür atomdan oluşan saf madde"
+   },
+   {
+    "w": "BİLEŞİK",
+    "clue": "Farklı atomların kimyasal birleşimi"
+   },
+   {
+    "w": "KARIŞIM",
+    "clue": "Maddelerin fiziksel birleşimi"
+   },
+   {
+    "w": "MOLEKÜL",
+    "clue": "Atomların oluşturduğu grup"
+   }
+  ]
+ }
+}

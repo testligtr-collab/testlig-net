@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hak mı, Sorumluluk mu?",
+  "grade": "4. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "h",
+    "label": "Hak"
+   },
+   {
+    "id": "s",
+    "label": "Sorumluluk"
+   }
+  ],
+  "items": [
+   {
+    "t": "Eğitim almak",
+    "c": "h"
+   },
+   {
+    "t": "Ödevini yapmak",
+    "c": "s"
+   },
+   {
+    "t": "Oyun oynamak",
+    "c": "h"
+   },
+   {
+    "t": "Okul eşyalarını korumak",
+    "c": "s"
+   },
+   {
+    "t": "Sağlık hizmeti almak",
+    "c": "h"
+   },
+   {
+    "t": "Kurallara uymak",
+    "c": "s"
+   },
+   {
+    "t": "Fikrini söylemek",
+    "c": "h"
+   },
+   {
+    "t": "Çevreyi temiz tutmak",
+    "c": "s"
+   },
+   {
+    "t": "Adının olması",
+    "c": "h"
+   },
+   {
+    "t": "Zamanında okula gitmek",
+    "c": "s"
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelimede Anlam: Gerçek, Mecaz, Terim",
+  "grade": "6. sınıf",
+  "subject": "Türkçe",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "g",
+    "label": "Gerçek anlam"
+   },
+   {
+    "id": "m",
+    "label": "Mecaz anlam"
+   },
+   {
+    "id": "t",
+    "label": "Terim anlam"
+   }
+  ],
+  "items": [
+   {
+    "t": "Sıcak çay",
+    "c": "g"
+   },
+   {
+    "t": "Sıcak bir karşılama",
+    "c": "m"
+   },
+   {
+    "t": "Açı (geometri)",
+    "c": "t"
+   },
+   {
+    "t": "Ağır çanta",
+    "c": "g"
+   },
+   {
+    "t": "Ağır sözler",
+    "c": "m"
+   },
+   {
+    "t": "Nota (müzik)",
+    "c": "t"
+   },
+   {
+    "t": "Kalbi kırıldı",
+    "c": "m"
+   },
+   {
+    "t": "Fiil (dil bilgisi)",
+    "c": "t"
+   },
+   {
+    "t": "Bardak kırıldı",
+    "c": "g"
+   },
+   {
+    "t": "Taş kalpli",
+    "c": "m"
+   },
+   {
+    "t": "Hücre (biyoloji)",
+    "c": "t"
+   }
+  ]
+ }
+}

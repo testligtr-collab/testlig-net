@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Matematik 4",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "5 000 + 500 = 5 500",
+    "t": true
+   },
+   {
+    "s": "Dik açı 90°’dir.",
+    "t": true
+   },
+   {
+    "s": "3/7 basit kesirdir.",
+    "t": true
+   },
+   {
+    "s": "Kenar uzunlukları 3, 4, 5 cm olan üçgenin çevresi 12 cm’dir.",
+    "t": true
+   },
+   {
+    "s": "1 ton 100 kilogramdır.",
+    "t": false,
+    "explain": "1 ton 1000 kilogramdır."
+   },
+   {
+    "s": "48 ÷ 4 = 14",
+    "t": false,
+    "explain": "48 ÷ 4 = 12"
+   },
+   {
+    "s": "Her kare bir dikdörtgendir.",
+    "t": true
+   },
+   {
+    "s": "6 345 sayısının binler basamağı 6’dır.",
+    "t": true
+   },
+   {
+    "s": "Geniş açı 90°’den küçüktür.",
+    "t": false,
+    "explain": "Geniş açı 90°’den büyük, 180°’den küçüktür."
+   },
+   {
+    "s": "Bir yıl 365 ya da 366 gündür.",
+    "t": true
+   }
+  ]
+ }
+}

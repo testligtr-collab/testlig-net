@@ -1,0 +1,63 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Büyük Harf – Küçük Harf",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "mode": "memory",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "A",
+    "b": "a"
+   },
+   {
+    "a": "B",
+    "b": "b"
+   },
+   {
+    "a": "D",
+    "b": "d"
+   },
+   {
+    "a": "E",
+    "b": "e"
+   },
+   {
+    "a": "G",
+    "b": "g"
+   },
+   {
+    "a": "H",
+    "b": "h"
+   },
+   {
+    "a": "İ",
+    "b": "i"
+   },
+   {
+    "a": "M",
+    "b": "m"
+   },
+   {
+    "a": "R",
+    "b": "r"
+   },
+   {
+    "a": "T",
+    "b": "t"
+   },
+   {
+    "a": "N",
+    "b": "n"
+   },
+   {
+    "a": "Ş",
+    "b": "ş"
+   }
+  ]
+ }
+}

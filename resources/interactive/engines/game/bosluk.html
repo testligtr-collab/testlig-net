@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boşluk Doldurma — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--bad-s:#FDECF2;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:600px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.deco{font-size:1.4rem;font-weight:900;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 6px 20px rgba(22,32,63,.08)}
+.deco u{display:inline-block;min-width:70px;border-bottom:4px solid var(--orange);text-decoration:none}
+.hud{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}.pill.r{margin-left:auto}
+.sent{background:#fff;border-radius:var(--r);padding:24px 18px;margin:14px 0;font-size:clamp(1.15rem,4.8vw,1.45rem);font-weight:800;line-height:1.9;text-align:center;box-shadow:0 6px 24px rgba(22,32,63,.08)}
+.gap{display:inline-block;min-width:110px;padding:0 10px;border-bottom:4px solid var(--orange);color:var(--orange-d);transition:background .2s;border-radius:8px 8px 0 0}
+.gap.ok{background:var(--ok-s);border-color:var(--ok);color:#087F5B}.gap.bad{background:var(--bad-s);border-color:var(--bad);color:#A61E4D}
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:var(--navy);color:#fff;border-radius:14px;padding:12px 18px;font-size:1.1rem;font-weight:800;box-shadow:0 4px 0 #0B1230}
+.chip:active{transform:translateY(3px);box-shadow:none}
+.chip[disabled]{opacity:.35}
+.fb{min-height:48px;text-align:center;font-weight:800;margin-top:14px}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.review{width:100%;text-align:left;background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:14px 16px}
+.review li{list-style:none;padding:6px 0;border-top:1px solid var(--line)}.review li:first-child{border:0}
+.review .a{color:var(--ok);font-weight:900}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="deco" aria-hidden="true">Ay, ışığını <u>&nbsp;</u> alır.</div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Boşluk Doldurma</h1>
+      <p>Cümleyi tamamlayan kelimeyi seç. Her doğru cevap puan kazandırır; ilk seferde bilirsen daha çok!</p>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud"><div class="pill"><small>Cümle</small><span id="h-i">1</span>/<span id="h-n">0</span></div><div class="pill"><small>Puan</small><span id="h-score">0</span></div><div class="pill r"><small>Seri</small><span id="h-streak">0</span></div></div>
+    <div class="sent" id="sent" aria-live="polite"></div>
+    <div class="bank" id="bank"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats"><div class="stat"><b id="e-ok">0</b><small>İlk seferde</small></div><div class="stat"><b id="e-bad">0</b><small>Yanlış seçim</small></div><div class="stat"><b id="e-time">0:00</b><small>Süre</small></div></div>
+      <div class="review" id="e-review" hidden><b>Tekrar bakalım</b><ul id="e-list"></ul></div>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, rounds,
+          items: [{ s: "Cümle ___ ile.", a: "doğru kelime", options: ["yanlış1","yanlış2"] (doğru kelime de eklenir), explain? }]
+  Cümlede tam bir tane "___" bulunmalı.
+  Sonuç: "testlig:game-result", game: "bosluk".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "Boşluk Doldurma: Fen Bilimleri",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "rounds": 8,
+  "items": [
+    {"s": "Dünya kendi ekseni etrafında dönerek ___ ve geceyi oluşturur.", "a": "gündüzü", "options": ["mevsimleri", "yılı"]},
+    {"s": "Ay, ışığını ___ alır.", "a": "Güneş'ten", "options": ["Dünya'dan", "yıldızlardan"]},
+    {"s": "Kuvvetin birimi ___’dur.", "a": "newton", "options": ["metre", "kilogram"], "explain": "Kuvvet dinamometre ile ölçülür, birimi newton (N)’dur."},
+    {"s": "Mıknatıslar ___ gibi bazı metalleri çeker.", "a": "demir", "options": ["plastik", "tahta"]},
+    {"s": "Saf su deniz seviyesinde ___ °C’de donar.", "a": "0", "options": ["50", "100"]},
+    {"s": "Işığı geçirmeyen maddelere ___ madde denir.", "a": "opak", "options": ["saydam", "yarı saydam"]},
+    {"s": "Kalp, kanı ___ yoluyla bütün vücuda pompalar.", "a": "damarlar", "options": ["sinirler", "kemikler"]},
+    {"s": "Akciğerlerde havadan kana ___ geçer.", "a": "oksijen", "options": ["karbondioksit", "azot"], "explain": "Kandan havaya ise karbondioksit geçer."},
+    {"s": "Bitkiler besinlerini ___ ile üretir.", "a": "fotosentez", "options": ["solunum", "sindirim"]},
+    {"s": "Sürtünme kuvveti harekete ___ yönde etki eder.", "a": "zıt", "options": ["aynı", "dik"]}
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pool = (raw.items || []).filter((x) => x && typeof x.s === 'string' && x.s.split('___').length === 2 && x.a);
+  const cfg = { title: raw.title || 'Boşluk Doldurma', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), n: Math.min(pool.length, Number(raw.rounds) || pool.length),
+    guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  let st;
+  function start() { if (!pool.length) { alert('Bu oyun için içerik bulunamadı.'); return; } st = { deck: shuffle(pool).slice(0, cfg.n), i: -1, score: 0, first: 0, bad: 0, streak: 0, wrong: [], t0: Date.now() }; $('h-n').textContent = st.deck.length; $('h-score').textContent = 0; show('s-game'); next(); }
+  function next() {
+    st.i++; if (st.i >= st.deck.length) return finish();
+    const it = st.deck[st.i], [a, b] = it.s.split('___'); st.cur = { it, tries: 0, done: false };
+    $('h-i').textContent = st.i + 1; $('fb').textContent = '';
+    $('sent').innerHTML = esc(a) + '<span class="gap" id="gap" aria-label="boşluk">&nbsp;</span>' + esc(b);
+    $('bank').innerHTML = shuffle([it.a, ...(it.options || [])]).map((w) => '<button class="chip" type="button">' + esc(w) + '</button>').join('');
+    $('bank').querySelectorAll('.chip').forEach((c) => c.onclick = () => pick(c));
+  }
+  function pick(c) {
+    const cur = st.cur; if (cur.done) return;
+    const w = c.textContent, gap = $('gap'); gap.textContent = w; gap.className = 'gap';
+    if (w === cur.it.a) {
+      cur.done = true; gap.classList.add('ok'); const pts = cur.tries === 0 ? 10 + Math.min(st.streak, 5) * 2 : 4; st.score += pts;
+      if (cur.tries === 0) { st.first++; st.streak++; } else st.streak = 0;
+      $('fb').style.color = 'var(--ok)'; $('fb').textContent = 'Doğru! +' + pts + (cur.it.explain ? ' · ' + cur.it.explain : '');
+      $('bank').querySelectorAll('.chip').forEach((x) => x.disabled = true);
+      setTimeout(next, cur.it.explain ? 2200 : 1100);
+    } else {
+      cur.tries++; st.bad++; st.streak = 0; gap.classList.add('bad'); c.disabled = true; if (cur.tries === 1) st.wrong.push(cur.it);
+      $('fb').style.color = 'var(--bad)'; $('fb').textContent = '"' + w + '" bu cümleye uymuyor. Bir daha dene!';
+    }
+    $('h-score').textContent = st.score; $('h-streak').textContent = st.streak;
+  }
+  function finish() {
+    const n = st.deck.length, sec = Math.round((Date.now() - st.t0) / 1000), acc = st.first / n;
+    const stars = acc === 1 ? 3 : acc >= .7 ? 2 : acc > 0 ? 1 : 0;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-ok').textContent = st.first + '/' + n; $('e-bad').textContent = st.bad; $('e-time').textContent = fmt(sec);
+    $('e-msg').textContent = ['Bir dahakine!', 'İyi deneme!', 'Çok iyi!', 'Kusursuz! ✍️'][stars];
+    $('e-list').innerHTML = st.wrong.map((w) => '<li>' + esc(w.s).replace('___', '<span class="a">' + esc(w.a) + '</span>') + '</li>').join(''); $('e-review').hidden = !st.wrong.length;
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const r = { type: 'testlig:game-result', game: 'bosluk', score: st.score, correct: st.first, wrong: n - st.first, bestStreak: null, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(r, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: r }));
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s7-yuzde-2",
+  "title": "Yüzde 3",
+  "q": "50’nin %12’i kaçtır?",
+  "a": [
+   "6",
+   "6,0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sayı × yüzde ÷ 100.",
+  "note": null,
+  "hide": []
+ }
+}

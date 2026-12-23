@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maddenin Halleri — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:10px;display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:10px}
+canvas{display:block;width:100%;touch-action:none}
+.therm{position:relative;display:flex;flex-direction:column;align-items:center}
+.tube{width:22px;flex:1;background:#F1F3F5;border-radius:999px;border:2px solid var(--line);position:relative;overflow:hidden;min-height:200px}
+.tube i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#E03131,#FF8787);transition:height .2s}
+.bulb{width:36px;height:36px;border-radius:50%;background:#E03131;margin-top:-6px;border:2px solid #fff}
+.therm b{font-size:1.1rem;margin-bottom:6px}
+.marks{position:absolute;right:-2px;top:28px;bottom:36px;font-size:.7rem;color:var(--muted);font-weight:800}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.state{display:flex;align-items:center;gap:12px}
+.state b{font-size:1.8rem}
+.state span{color:var(--muted);font-weight:700}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:800;min-height:44px}
+.hot{background:#E03131;color:#fff;box-shadow:0 3px 0 #A61E1E}
+.cold{background:var(--blue);color:#fff;box-shadow:0 3px 0 #1864AB}
+.sec{background:#fff;color:var(--navy);border:2px solid var(--line)}
+button[aria-pressed="true"]{outline:3px solid var(--navy);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.85rem}
+.cmp div{background:var(--bg);border-radius:10px;padding:8px;font-weight:700}
+.cmp div.on{background:var(--orange-s);outline:2px solid var(--orange)}
+.cmp b{display:block;font-size:.95rem}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Maddenin Halleri</h1>
+  <p class="sub">5–6. sınıf · Fen Bilimleri — Suyu ısıt ya da soğut; taneciklerin nasıl hareket ettiğini izle.</p>
+  <div class="wrap">
+    <div class="panel">
+      <canvas id="c" aria-label="Kap içindeki su tanecikleri"></canvas>
+      <div class="therm" aria-hidden="true"><b id="tv">20 °C</b><div class="tube"><i id="tb"></i></div><div class="bulb"></div></div>
+    </div>
+    <div class="side">
+      <div class="box">
+        <div class="state"><b id="st">Sıvı</b><span id="sd"></span></div>
+        <div class="lab"><label for="t">Sıcaklık</label><span id="t-v">20 °C</span></div>
+        <input type="range" id="t" min="-30" max="140" value="20">
+        <div class="row"><button class="hot" id="heat" aria-pressed="false">🔥 Isıt</button><button class="cold" id="cool" aria-pressed="false">❄ Soğut</button><button class="sec" id="stop">Durdur</button></div>
+        <div class="ev" id="ev" aria-live="polite">Kaydırıcıyı oynat ya da ısıtmaya başla.</div>
+      </div>
+      <div class="box">
+        <div class="cmp" id="cmp">
+          <div data-s="Katı"><b>Katı (buz)</b>Tanecikler çok yakın, yerlerinde titreşir. Belirli şekli var.</div>
+          <div data-s="Sıvı"><b>Sıvı (su)</b>Tanecikler yakın ama birbirinin üzerinden kayar. Kabın şeklini alır.</div>
+          <div data-s="Gaz"><b>Gaz (su buharı)</b>Tanecikler çok uzak ve hızlı. Kabı tamamen doldurur.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    Maddeler <b>taneciklerden</b> oluşur. Isı alan maddenin tanecikleri daha hızlı hareket eder ve birbirinden uzaklaşır. Su <b>0 °C</b>'de erir (buz → su) ya da donar (su → buz); deniz seviyesinde <b>100 °C</b>'de kaynar (su → su buharı). Buharın soğuyup suya dönüşmesine <b>yoğuşma</b> denir.
+    Hâl değişiminde taneciklerin <b>kendisi değişmez</b>; değişen, aralarındaki uzaklık ve hareketleridir. (Simülasyonda tanecikler çok büyütülmüş ve sayıları azaltılmıştır.)
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const c = $('c'), x = c.getContext('2d');
+let T = 20, dir = 0, prevState = 'Sıvı', W = 400, H = 400, lastT = performance.now();
+const N = 48, COLS = 8;
+const P = Array.from({ length: N }, (_, i) => ({ x: 0, y: 0, vx: 0, vy: 0, hx: 0, hy: 0, i }));
+const state = (t) => (t < 0 ? 'Katı' : t < 100 ? 'Sıvı' : 'Gaz');
+const DESC = { Katı: 'Buz: tanecikler düzenli dizilmiş, yerinde titreşiyor.', Sıvı: 'Su: tanecikler kayarak hareket ediyor.', Gaz: 'Su buharı: tanecikler hızla kabın her yerine dağılıyor.' };
+let R = 8;
+function layout() {
+  const w = c.clientWidth, h = Math.round(Math.min(w * 1.05, 520)), d = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) {
+    const sx = W ? w / W : 1, sy = H ? h / H : 1;
+    c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px';
+    P.forEach((p) => { p.x *= sx; p.y *= sy; });
+  }
+  x.setTransform(d, 0, 0, d, 0, 0); W = w; H = h; R = Math.max(6, Math.min(12, W / 30));
+  const gx = R * 2.25, rows = Math.ceil(N / COLS), x0 = W / 2 - (COLS - 1) * gx / 2, y0 = H - 22 - R - (rows - 1) * gx;
+  P.forEach((p, i) => { p.hx = x0 + (i % COLS) * gx + ((Math.floor(i / COLS) % 2) ? gx * .0 : 0); p.hy = y0 + Math.floor(i / COLS) * gx; });
+}
+function init() { layout(); P.forEach((p) => { p.x = p.hx + (Math.random() - .5) * 4; p.y = p.hy; }); }
+function step(dt) {
+  const s = state(T), speed = Math.sqrt(Math.max(1, T + 273)) * (s === 'Gaz' ? 14 : s === 'Sıvı' ? 3.2 : 0);
+  const left = 12, right = W - 12, top = 12, bottom = H - 22;
+  if (s === 'Katı') {
+    const amp = 1 + (T + 30) / 30 * 2.2;
+    P.forEach((p) => { p.x += (p.hx - p.x) * Math.min(1, dt * 6) + (Math.random() - .5) * amp; p.y += (p.hy - p.y) * Math.min(1, dt * 6) + (Math.random() - .5) * amp; p.vx = p.vy = 0; });
+    return;
+  }
+  const g = s === 'Sıvı' ? 900 : 0;
+  P.forEach((p) => {
+    p.vx += (Math.random() - .5) * speed * 6 * dt * 10; p.vy += (Math.random() - .5) * speed * 6 * dt * 10 + g * dt;
+    const v = Math.hypot(p.vx, p.vy), max = speed * (s === 'Gaz' ? 1.6 : 4) + 30;
+    if (v > max) { p.vx *= max / v; p.vy *= max / v; }
+    if (s === 'Gaz' && v < speed * .6) { const a = Math.random() * Math.PI * 2; p.vx += Math.cos(a) * speed * .5; p.vy += Math.sin(a) * speed * .5; }
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.x < left + R) { p.x = left + R; p.vx = Math.abs(p.vx); } if (p.x > right - R) { p.x = right - R; p.vx = -Math.abs(p.vx); }
+    if (p.y < top + R) { p.y = top + R; p.vy = Math.abs(p.vy); } if (p.y > bottom - R) { p.y = bottom - R; p.vy = -Math.abs(p.vy) * (s === 'Sıvı' ? .3 : 1); }
+  });
+  // itme (çakışmayı önle)
+  const min = R * 2.02;
+  for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+    const a = P[i], b = P[j], dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+    if (d2 < min * min && d2 > 0.01) { const d = Math.sqrt(d2), o = (min - d) / 2, ux = dx / d, uy = dy / d; a.x -= ux * o; a.y -= uy * o; b.x += ux * o; b.y += uy * o;
+      if (s === 'Gaz') { const rv = (b.vx - a.vx) * ux + (b.vy - a.vy) * uy; if (rv < 0) { a.vx += rv * ux; a.vy += rv * uy; b.vx -= rv * ux; b.vy -= rv * uy; } } }
+  }
+}
+function draw() {
+  x.clearRect(0, 0, W, H);
+  // kap
+  x.fillStyle = '#F8FAFF'; x.strokeStyle = '#ADB5BD'; x.lineWidth = 4;
+  x.beginPath(); x.moveTo(8, 8); x.lineTo(8, H - 18); x.quadraticCurveTo(8, H - 8, 18, H - 8); x.lineTo(W - 18, H - 8); x.quadraticCurveTo(W - 8, H - 8, W - 8, H - 18); x.lineTo(W - 8, 8); x.stroke();
+  // ocak / buz
+  if (dir > 0) { x.fillStyle = 'rgba(224,49,49,.18)'; x.fillRect(8, H - 14, W - 16, 10); }
+  if (dir < 0) { x.fillStyle = 'rgba(28,126,214,.18)'; x.fillRect(8, H - 14, W - 16, 10); }
+  const s = state(T);
+  const col = s === 'Katı' ? ['#A5D8FF', '#1971C2'] : s === 'Sıvı' ? ['#74C0FC', '#1864AB'] : ['#D0EBFF', '#4DABF7'];
+  P.forEach((p) => {
+    x.beginPath(); x.arc(p.x, p.y, R, 0, Math.PI * 2); const gr = x.createRadialGradient(p.x - R * .35, p.y - R * .35, R * .2, p.x, p.y, R); gr.addColorStop(0, col[0]); gr.addColorStop(1, col[1]); x.fillStyle = gr; x.fill();
+    if (s === 'Gaz') { x.strokeStyle = 'rgba(77,171,247,.25)'; x.lineWidth = 2; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * .03, p.y - p.vy * .03); x.stroke(); }
+  });
+  if (s === 'Katı') { x.strokeStyle = 'rgba(25,113,194,.25)'; x.lineWidth = 1.5; P.forEach((p, i) => { const r = P[i + 1]; if (r && (i + 1) % COLS) { x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(r.x, r.y); x.stroke(); } const d = P[i + COLS]; if (d) { x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(d.x, d.y); x.stroke(); } }); }
+}
+function ui() {
+  const s = state(T), t = Math.round(T);
+  $('tv').textContent = t + ' °C'; $('t-v').textContent = t + ' °C'; $('t').value = t;
+  $('tb').style.height = ((T + 30) / 170 * 100) + '%';
+  $('st').textContent = s; $('sd').textContent = DESC[s];
+  document.querySelectorAll('#cmp div').forEach((d) => d.classList.toggle('on', d.dataset.s === s));
+  if (s !== prevState) {
+    const k = prevState + '>' + s;
+    const map = { 'Katı>Sıvı': 'Erime: buz 0 °C’de suya dönüştü.', 'Sıvı>Katı': 'Donma: su 0 °C’de buza dönüştü.', 'Sıvı>Gaz': 'Kaynama (buharlaşma): su 100 °C’de buhara dönüştü.', 'Gaz>Sıvı': 'Yoğuşma: buhar 100 °C’de suya dönüştü.', 'Katı>Gaz': 'Buz önce eridi, sonra buharlaştı.', 'Gaz>Katı': 'Buhar önce yoğuştu, sonra dondu.' };
+    $('ev').textContent = map[k] || ''; prevState = s;
+    if (s === 'Katı') P.forEach((p) => { p.vx = p.vy = 0; });
+  }
+}
+function loop(t) {
+  const dt = Math.min(.04, (t - lastT) / 1000); lastT = t;
+  if (dir) { T = Math.max(-30, Math.min(140, T + dir * dt * 14)); if (T <= -30 || T >= 140) setDir(0); }
+  step(dt); draw(); ui(); requestAnimationFrame(loop);
+}
+function setDir(d) { dir = d; $('heat').setAttribute('aria-pressed', String(d > 0)); $('cool').setAttribute('aria-pressed', String(d < 0)); }
+$('t').oninput = (e) => { setDir(0); T = +e.target.value; };
+$('heat').onclick = () => setDir(dir > 0 ? 0 : 1); $('cool').onclick = () => setDir(dir < 0 ? 0 : -1); $('stop').onclick = () => setDir(0);
+const ro = new ResizeObserver(() => layout()); ro.observe(c);
+init(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

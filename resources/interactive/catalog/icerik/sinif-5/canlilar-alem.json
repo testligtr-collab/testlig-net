@@ -1,0 +1,80 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Canlıları Sınıflandıralım",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "h",
+    "label": "Hayvan"
+   },
+   {
+    "id": "b",
+    "label": "Bitki"
+   },
+   {
+    "id": "m",
+    "label": "Mantar"
+   },
+   {
+    "id": "k",
+    "label": "Mikroskobik"
+   }
+  ],
+  "items": [
+   {
+    "t": "Kartal",
+    "c": "h"
+   },
+   {
+    "t": "Yunus",
+    "c": "h"
+   },
+   {
+    "t": "Kurbağa",
+    "c": "h"
+   },
+   {
+    "t": "Papatya",
+    "c": "b"
+   },
+   {
+    "t": "Çam ağacı",
+    "c": "b"
+   },
+   {
+    "t": "Eğrelti otu",
+    "c": "b"
+   },
+   {
+    "t": "Şapkalı mantar",
+    "c": "m"
+   },
+   {
+    "t": "Küf mantarı",
+    "c": "m"
+   },
+   {
+    "t": "Maya",
+    "c": "m"
+   },
+   {
+    "t": "Bakteri",
+    "c": "k"
+   },
+   {
+    "t": "Terliksi hayvan",
+    "c": "k"
+   },
+   {
+    "t": "Öglena",
+    "c": "k"
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Meslek ve Aracı",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Aşçı",
+    "b": "tencere"
+   },
+   {
+    "a": "Doktor",
+    "b": "steteskop"
+   },
+   {
+    "a": "Berber",
+    "b": "makas"
+   },
+   {
+    "a": "Ressam",
+    "b": "fırça"
+   },
+   {
+    "a": "Çiftçi",
+    "b": "traktör"
+   },
+   {
+    "a": "Öğretmen",
+    "b": "tahta"
+   },
+   {
+    "a": "İtfaiyeci",
+    "b": "hortum"
+   }
+  ]
+ }
+}

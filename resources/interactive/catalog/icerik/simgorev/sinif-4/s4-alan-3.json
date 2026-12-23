@@ -1,0 +1,19 @@
+{
+ "simulasyon": "carpma-alan",
+ "gorev": {
+  "key": "s4-alan-3",
+  "title": "Parçalayarak Çarp 4",
+  "q": "9 × 13 işlemini alan modeliyle parçalara ayırarak bul.",
+  "a": [
+   "117"
+  ],
+  "set": {
+   "a": 9,
+   "b": 13
+  },
+  "click": [],
+  "h": "Uzun kenarı 10 ve kalanı olarak ikiye ayır, iki alanı topla.",
+  "note": null,
+  "hide": []
+ }
+}

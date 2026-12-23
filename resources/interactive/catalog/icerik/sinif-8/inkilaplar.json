@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Atatürk İnkılapları: Hangi Alanda?",
+  "grade": "8. sınıf",
+  "subject": "T.C. İnkılap Tarihi",
+  "rounds": 11,
+  "categories": [
+   {
+    "id": "s",
+    "label": "Siyasi"
+   },
+   {
+    "id": "e",
+    "label": "Eğitim ve kültür"
+   },
+   {
+    "id": "t",
+    "label": "Toplumsal"
+   }
+  ],
+  "items": [
+   {
+    "t": "Saltanatın kaldırılması",
+    "c": "s"
+   },
+   {
+    "t": "Cumhuriyet’in ilanı",
+    "c": "s"
+   },
+   {
+    "t": "Halifeliğin kaldırılması",
+    "c": "s"
+   },
+   {
+    "t": "Tevhid-i Tedrisat Kanunu",
+    "c": "e"
+   },
+   {
+    "t": "Harf İnkılabı",
+    "c": "e"
+   },
+   {
+    "t": "Millet Mektepleri",
+    "c": "e"
+   },
+   {
+    "t": "Türk Dil Kurumu’nun kurulması",
+    "c": "e"
+   },
+   {
+    "t": "Şapka Kanunu",
+    "c": "t"
+   },
+   {
+    "t": "Soyadı Kanunu",
+    "c": "t"
+   },
+   {
+    "t": "Tekke ve zaviyelerin kapatılması",
+    "c": "t"
+   },
+   {
+    "t": "Ölçü birimlerinin değiştirilmesi",
+    "c": "t"
+   }
+  ]
+ }
+}

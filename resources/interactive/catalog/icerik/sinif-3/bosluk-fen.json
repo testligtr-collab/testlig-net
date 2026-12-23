@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Fen 3",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Ses, cisimlerin ___ ile oluşur.",
+    "a": "titreşmesi",
+    "options": [
+     "ısınması",
+     "boyanması"
+    ]
+   },
+   {
+    "s": "Mıknatısın iki kutbu ___ ve S’dir.",
+    "a": "N",
+    "options": [
+     "A",
+     "M"
+    ]
+   },
+   {
+    "s": "Işığın geçmediği yerde ___ oluşur.",
+    "a": "gölge",
+    "options": [
+     "gökkuşağı",
+     "yankı"
+    ]
+   },
+   {
+    "s": "Suyun katı hâline ___ denir.",
+    "a": "buz",
+    "options": [
+     "buhar",
+     "bulut"
+    ]
+   },
+   {
+    "s": "Gürültü, ___ kirliliğine yol açar.",
+    "a": "ses",
+    "options": [
+     "ışık",
+     "toprak"
+    ]
+   },
+   {
+    "s": "Kuvvet, cisimlerin ___ değiştirebilir.",
+    "a": "şeklini",
+    "options": [
+     "rengini",
+     "adını"
+    ]
+   },
+   {
+    "s": "Bitkiler büyümek için ___ ihtiyaç duyar.",
+    "a": "suya",
+    "options": [
+     "plastiğe",
+     "gürültüye"
+    ]
+   },
+   {
+    "s": "Ay, ışığını ___ alır.",
+    "a": "Güneş’ten",
+    "options": [
+     "Dünya’dan",
+     "yıldızlardan"
+    ]
+   }
+  ]
+ }
+}

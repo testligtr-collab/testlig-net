@@ -1,0 +1,24 @@
+{
+ "simulasyon": "karekok-kare",
+ "gorev": {
+  "key": "s8-kok-4",
+  "title": "Karekök 5",
+  "q": "√10 hangi iki ardışık tam sayı arasındadır? (örnek: 5 ile 6)",
+  "a": [
+   "3 ile 4",
+   "3-4",
+   "3ile4"
+  ],
+  "set": {
+   "A": 10
+  },
+  "click": [],
+  "h": "Tam karelere bak: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100…",
+  "note": null,
+  "hide": [
+   "#ev",
+   "#k",
+   "#ar"
+  ]
+ }
+}

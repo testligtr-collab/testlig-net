@@ -1,0 +1,16 @@
+{
+ "simulasyon": "seri-paralel",
+ "gorev": {
+  "key": "s7-devre-4",
+  "title": "Üç Ampul",
+  "q": "Paralel bağlı 3 ampulden biri sökülürse kaç ampul yanar?",
+  "a": [
+   "2"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Paralelde her ampulün ayrı yolu var.",
+  "note": null,
+  "hide": []
+ }
+}

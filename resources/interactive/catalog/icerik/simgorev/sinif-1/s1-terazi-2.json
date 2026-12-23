@@ -1,0 +1,16 @@
+{
+ "simulasyon": "terazi",
+ "gorev": {
+  "key": "s1-terazi-2",
+  "title": "Terazi Görevi 3",
+  "q": "2 elma (2’şer birim) ile kaç kalem (1’er birim) dengede olur?",
+  "a": [
+   "4"
+  ],
+  "set": {},
+  "click": [],
+  "h": "2 + 2 = ?",
+  "note": null,
+  "hide": []
+ }
+}

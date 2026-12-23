@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Türkiye’yi Tanıyalım",
+  "grade": "5. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "answerSeconds": 20,
+  "questions": [
+   {
+    "q": "Türkiye’nin başkenti neresidir?",
+    "options": [
+     "İstanbul",
+     "Ankara",
+     "İzmir",
+     "Bursa"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Türkiye’nin en büyük gölü hangisidir?",
+    "options": [
+     "Tuz Gölü",
+     "Beyşehir Gölü",
+     "Van Gölü",
+     "Eğirdir Gölü"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Türkiye’nin en yüksek dağı hangisidir?",
+    "options": [
+     "Erciyes",
+     "Uludağ",
+     "Ağrı Dağı",
+     "Kaçkar Dağı"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Türkiye kaç coğrafi bölgeye ayrılır?",
+    "options": [
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Hem Asya’da hem Avrupa’da toprağı olan şehrimiz hangisidir?",
+    "options": [
+     "İstanbul",
+     "Edirne",
+     "Çanakkale",
+     "Kocaeli"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Türkiye’nin sınırları içinde doğup denize dökülen en uzun akarsu hangisidir?",
+    "options": [
+     "Fırat",
+     "Sakarya",
+     "Kızılırmak",
+     "Yeşilırmak"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Karadeniz Bölgesi’nde en çok yetiştirilen tarım ürünlerinden biri hangisidir?",
+    "options": [
+     "Çay",
+     "Pamuk",
+     "Muz",
+     "Zeytin"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Türkiye üç tarafı denizlerle çevrili olduğu için ne olarak adlandırılır?",
+    "options": [
+     "Ada",
+     "Yarımada",
+     "Körfez",
+     "Kıta"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Kapadokya’daki peri bacaları hangi ilimizdedir?",
+    "options": [
+     "Nevşehir",
+     "Konya",
+     "Antalya",
+     "Trabzon"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Türkiye’nin tamamen kendi sınırları içinde kalan iç denizi hangisidir?",
+    "options": [
+     "Karadeniz",
+     "Marmara Denizi",
+     "Ege Denizi",
+     "Akdeniz"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Pamukkale travertenleri hangi ilimizdedir?",
+    "options": [
+     "Muğla",
+     "Aydın",
+     "Denizli",
+     "Afyonkarahisar"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "İstanbul Boğazı hangi iki denizi birbirine bağlar?",
+    "options": [
+     "Karadeniz ile Marmara",
+     "Marmara ile Ege",
+     "Ege ile Akdeniz",
+     "Karadeniz ile Ege"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Türkiye’nin yüz ölçümü en büyük ili hangisidir?",
+    "options": [
+     "Sivas",
+     "Konya",
+     "Erzurum",
+     "Ankara"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Türkiye’nin güneyindeki deniz hangisidir?",
+    "options": [
+     "Karadeniz",
+     "Ege Denizi",
+     "Marmara Denizi",
+     "Akdeniz"
+    ],
+    "answer": 3
+   }
+  ]
+ }
+}

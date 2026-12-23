@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Renkleri Eşleştir",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi · Türkçe",
+  "mode": "memory",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "🍎",
+    "b": "kırmızı"
+   },
+   {
+    "a": "🍌",
+    "b": "sarı"
+   },
+   {
+    "a": "🐸",
+    "b": "yeşil"
+   },
+   {
+    "a": "🍊",
+    "b": "turuncu"
+   },
+   {
+    "a": "🍇",
+    "b": "mor"
+   },
+   {
+    "a": "☁️",
+    "b": "beyaz"
+   },
+   {
+    "a": "🫐",
+    "b": "mavi"
+   },
+   {
+    "a": "🍫",
+    "b": "kahverengi"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s5-kesir-2",
+  "title": "Farklı Paydalı Kesirler 3",
+  "q": "2/3 ile 3/4’ten hangisi daha büyük?",
+  "a": [
+   "3/4"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Pizzaları iki paydanın ortak katına göre dilimle.",
+  "note": null,
+  "hide": []
+ }
+}

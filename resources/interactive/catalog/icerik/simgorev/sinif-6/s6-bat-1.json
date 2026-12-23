@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "s6-bat-1",
+  "title": "Batar mı Yüzer mi? Demir",
+  "q": "Demir suda batar mı, yüzer mi?",
+  "a": [
+   "batar"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Yoğunluğu 1 g/cm³’ten büyükse batar.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "simulasyon": "termometre",
+ "gorev": {
+  "key": "s1-termo-2",
+  "title": "Su Ne Hâlde? 3",
+  "q": "Termometre 100 °C gösteriyor. Kaptaki su ne hâlde? (buz / su / buhar)",
+  "a": [
+   "buhar",
+   "su buharı"
+  ],
+  "set": {
+   "t": 100
+  },
+  "click": [],
+  "h": "0 °C’de su donar, 100 °C’de kaynar.",
+  "note": null,
+  "hide": [
+   "#ev",
+   "#tv"
+  ]
+ }
+}

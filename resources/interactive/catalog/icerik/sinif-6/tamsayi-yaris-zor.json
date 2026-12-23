@@ -1,0 +1,24 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tam Sayılarla Çıkarma (Zor)",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 90,
+  "generate": {
+   "op": "-",
+   "a": [
+    -60,
+    60
+   ],
+   "b": [
+    -60,
+    60
+   ],
+   "neg": true
+  }
+ }
+}

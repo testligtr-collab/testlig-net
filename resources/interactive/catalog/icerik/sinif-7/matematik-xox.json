@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Matematik 7",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "(−6) · 3 = ?",
+    "options": [
+     "−18",
+     "18",
+     "−9",
+     "9"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "−20 ÷ (−4) = ?",
+    "options": [
+     "5",
+     "−5",
+     "−80",
+     "16"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "0,4 = ?",
+    "options": [
+     "2/5",
+     "4/100",
+     "1/4",
+     "4/5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "120’nin %15’i?",
+    "options": [
+     "18",
+     "15",
+     "12",
+     "20"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Beşgenin iç açıları toplamı?",
+    "options": [
+     "540°",
+     "360°",
+     "720°",
+     "180°"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "r = 3 cm, dairenin alanı? (π = 3)",
+    "options": [
+     "27 cm²",
+     "18 cm²",
+     "9 cm²",
+     "36 cm²"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2x − 4 = 10, x = ?",
+    "options": [
+     "7",
+     "3",
+     "6",
+     "14"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "30° ile tümler açı?",
+    "options": [
+     "60°",
+     "150°",
+     "330°",
+     "90°"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "5, 3, 8, 3, 6 verisinin tepe değeri?",
+    "options": [
+     "3",
+     "5",
+     "6",
+     "8"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Aynı veri için ortanca?",
+    "options": [
+     "5",
+     "3",
+     "6",
+     "4"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi devirli ondalıktır?",
+    "options": [
+     "2/3",
+     "1/5",
+     "3/8",
+     "1/2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "3 kalem 24 TL ise 5 kalem?",
+    "options": [
+     "40 TL",
+     "30 TL",
+     "45 TL",
+     "35 TL"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "(−1)⁷ = ?",
+    "options": [
+     "−1",
+     "1",
+     "−7",
+     "7"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bir ürüne %20 zam: 50 TL → ?",
+    "options": [
+     "60 TL",
+     "70 TL",
+     "55 TL",
+     "52 TL"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

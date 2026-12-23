@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Türkçe 8",
+  "grade": "8. sınıf",
+  "subject": "Türkçe",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Fiilimsiler isim-fiil, sıfat-fiil ve zarf-fiil olmak üzere üçe ayrılır.",
+    "t": true
+   },
+   {
+    "s": "“Okumak güzeldir.” cümlesinde “okumak” isim-fiildir.",
+    "t": true
+   },
+   {
+    "s": "“Gülen çocuk” sözünde “gülen” zarf-fiildir.",
+    "t": false,
+    "explain": "“Gülen” sıfat-fiildir."
+   },
+   {
+    "s": "Yüklemi sonda olan cümle kuralı cümledir.",
+    "t": true
+   },
+   {
+    "s": "Edilgen fiillerde öznesi bellidir.",
+    "t": false,
+    "explain": "Edilgen fiillerde gerçek özne belli değildir."
+   },
+   {
+    "s": "Söz sanatlarından benzetme, bir şeyi başka bir şeye benzetmektir.",
+    "t": true
+   },
+   {
+    "s": "Geçişli fiiller nesne alabilir.",
+    "t": true
+   },
+   {
+    "s": "“Koşarak geldi.” cümlesinde “koşarak” zarf-fiildir.",
+    "t": true
+   },
+   {
+    "s": "Devrik cümlede yüklem sondadır.",
+    "t": false,
+    "explain": "Devrik cümlede yüklem sonda değildir."
+   },
+   {
+    "s": "Kişileştirme insana ait özellikleri varlıklara vermektir.",
+    "t": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "simulasyon": "termometre",
+ "gorev": {
+  "key": "s2-termo-0",
+  "title": "Termometre Oku 1",
+  "q": "Termometre kaç °C gösteriyor? (Eksi ise başına − koy.)",
+  "a": [
+   "-8",
+   "-8°c",
+   "eksi 8"
+  ],
+  "set": {
+   "t": -8
+  },
+  "click": [],
+  "h": "Kırmızı sıvının ucunun hizasındaki sayıyı oku.",
+  "note": null,
+  "hide": [
+   "#ev",
+   "#tv"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "sutun-grafik",
+ "gorev": {
+  "key": "s5-grafik-1",
+  "title": "Ortalama ve Grafik 2",
+  "q": "Muzu seçenleri 9 yap. Şimdi en çok seçilen meyve hangisi?",
+  "a": [
+   "muz"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ortalama = toplam ÷ veri sayısı.",
+  "note": null,
+  "hide": []
+ }
+}

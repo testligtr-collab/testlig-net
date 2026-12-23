@@ -1,0 +1,47 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Meslekler",
+  "grade": "2. sınıf",
+  "subject": "Türkçe · Hayat Bilgisi",
+  "rounds": 6,
+  "fuel": 7,
+  "words": [
+   {
+    "w": "FIRINCI",
+    "clue": "Ekmek yapar"
+   },
+   {
+    "w": "ÇİFTÇİ",
+    "clue": "Tarlayı eker"
+   },
+   {
+    "w": "ÖĞRETMEN",
+    "clue": "Okulda ders anlatır"
+   },
+   {
+    "w": "HEMŞİRE",
+    "clue": "Hastanede hastalara bakar"
+   },
+   {
+    "w": "PİLOT",
+    "clue": "Uçak kullanır"
+   },
+   {
+    "w": "AŞÇI",
+    "clue": "Yemek pişirir"
+   },
+   {
+    "w": "BERBER",
+    "clue": "Saç keser"
+   },
+   {
+    "w": "POLİS",
+    "clue": "Güvenliğimizi sağlar"
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "s2-onar-3",
+  "title": "Onar Onar İleri 4",
+  "q": "55 sayısından başla, önce onar sonra birer sayarak 18 ekle. Sonuç kaç? (55 + 18)",
+  "a": [
+   "73"
+  ],
+  "set": {},
+  "click": [
+   "#tenmode"
+  ],
+  "h": "55 + 10 = 65, sonra + 8.",
+  "note": null,
+  "hide": []
+ }
+}

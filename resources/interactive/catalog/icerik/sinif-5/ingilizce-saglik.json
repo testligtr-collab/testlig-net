@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Health",
+  "grade": "5. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "headache",
+    "b": "baş ağrısı"
+   },
+   {
+    "a": "toothache",
+    "b": "diş ağrısı"
+   },
+   {
+    "a": "fever",
+    "b": "ateş"
+   },
+   {
+    "a": "cough",
+    "b": "öksürük"
+   },
+   {
+    "a": "sore throat",
+    "b": "boğaz ağrısı"
+   },
+   {
+    "a": "stomachache",
+    "b": "karın ağrısı"
+   },
+   {
+    "a": "cold",
+    "b": "soğuk algınlığı"
+   },
+   {
+    "a": "backache",
+    "b": "sırt ağrısı"
+   }
+  ]
+ }
+}

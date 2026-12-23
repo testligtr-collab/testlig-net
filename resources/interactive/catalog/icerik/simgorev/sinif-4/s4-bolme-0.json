@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s4-bolme-0",
+  "title": "Bölme ve Kalan 1",
+  "q": "27 ÷ 4 işleminde bölüm kaçtır?",
+  "a": [
+   "6"
+  ],
+  "set": {
+   "n": 27,
+   "c": 4
+  },
+  "click": [],
+  "h": "Kalan 3; kontrol: 4 × 6 + 3 = 27.",
+  "note": null,
+  "hide": []
+ }
+}

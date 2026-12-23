@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Karıştırma: English 6",
+  "grade": "6. sınıf",
+  "subject": "İngilizce",
+  "mode": "anagram",
+  "gridSize": 10,
+  "wordCount": 7,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "FARM",
+    "clue": "Çiftlik"
+   },
+   {
+    "w": "BAKER",
+    "clue": "Fırıncı"
+   },
+   {
+    "w": "COOKIE",
+    "clue": "Kurabiye"
+   },
+   {
+    "w": "STORMY",
+    "clue": "Fırtınalı"
+   },
+   {
+    "w": "FAIR",
+    "clue": "Lunapark"
+   },
+   {
+    "w": "DOWNTOWN",
+    "clue": "Şehir merkezi"
+   },
+   {
+    "w": "PILOT",
+    "clue": "Pilot"
+   }
+  ]
+ }
+}

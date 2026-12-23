@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Renkler",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "mode": "search",
+  "gridSize": 8,
+  "wordCount": 8,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "MAVİ",
+    "clue": "Gökyüzünün rengi"
+   },
+   {
+    "w": "SARI",
+    "clue": "Limonun rengi"
+   },
+   {
+    "w": "YEŞİL",
+    "clue": "Çimenin rengi"
+   },
+   {
+    "w": "MOR",
+    "clue": "Patlıcanın rengi"
+   },
+   {
+    "w": "PEMBE",
+    "clue": "Pamuk şekerin rengi"
+   },
+   {
+    "w": "BEYAZ",
+    "clue": "Karın rengi"
+   },
+   {
+    "w": "SİYAH",
+    "clue": "Gecenin rengi"
+   },
+   {
+    "w": "GRİ",
+    "clue": "Fil ve bulutun rengi"
+   }
+  ]
+ }
+}

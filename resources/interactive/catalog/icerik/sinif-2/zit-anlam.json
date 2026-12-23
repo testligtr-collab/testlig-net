@@ -1,0 +1,51 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Zıt Anlamlı Kelimeler",
+  "grade": "2. sınıf",
+  "subject": "Türkçe",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "büyük",
+    "b": "küçük"
+   },
+   {
+    "a": "uzun",
+    "b": "kısa"
+   },
+   {
+    "a": "sıcak",
+    "b": "soğuk"
+   },
+   {
+    "a": "açık",
+    "b": "kapalı"
+   },
+   {
+    "a": "hızlı",
+    "b": "yavaş"
+   },
+   {
+    "a": "dolu",
+    "b": "boş"
+   },
+   {
+    "a": "yeni",
+    "b": "eski"
+   },
+   {
+    "a": "gece",
+    "b": "gündüz"
+   },
+   {
+    "a": "ağır",
+    "b": "hafif"
+   }
+  ]
+ }
+}

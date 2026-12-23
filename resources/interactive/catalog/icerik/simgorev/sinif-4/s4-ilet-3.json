@@ -1,0 +1,16 @@
+{
+ "simulasyon": "iletken-yalitkan",
+ "gorev": {
+  "key": "s4-ilet-3",
+  "title": "Devrede Dene: Cam çubuk",
+  "q": "Cam çubuk iletken mi, yalıtkan mı?",
+  "a": [
+   "yalıtkan"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Malzemeyi devreye koy; ampul yanarsa iletkendir.",
+  "note": null,
+  "hide": []
+ }
+}

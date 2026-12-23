@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Olasılık",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Bir olayın olasılığı 0 ile 1 arasındadır.",
+    "t": true
+   },
+   {
+    "s": "Kesin olayın olasılığı 1’dir.",
+    "t": true
+   },
+   {
+    "s": "İmkânsız olayın olasılığı 1’dir.",
+    "t": false,
+    "explain": "İmkânsız olayın olasılığı 0’dır."
+   },
+   {
+    "s": "Bir zar atıldığında 7 gelmesi imkânsız olaydır.",
+    "t": true
+   },
+   {
+    "s": "Bir zar atıldığında çift sayı gelme olasılığı 1/2’dir.",
+    "t": true
+   },
+   {
+    "s": "Madeni para atıldığında yazı gelme olasılığı 1/3’tür.",
+    "t": false,
+    "explain": "İki eş olası sonuç var: olasılık 1/2’dir."
+   },
+   {
+    "s": "Bir torbada 3 kırmızı, 2 mavi bilye varsa kırmızı çekme olasılığı 3/5’tir.",
+    "t": true
+   },
+   {
+    "s": "Bir olayın olma ve olmama olasılıkları toplamı 1’dir.",
+    "t": true
+   },
+   {
+    "s": "Önceki atışlar sonraki zar atışının sonucunu etkiler.",
+    "t": false,
+    "explain": "Her atış bağımsızdır."
+   },
+   {
+    "s": "Eş olası sonuçların olasılıkları birbirine eşittir.",
+    "t": true
+   }
+  ]
+ }
+}

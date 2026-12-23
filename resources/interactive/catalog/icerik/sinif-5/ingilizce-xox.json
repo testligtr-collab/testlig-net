@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: English 5",
+  "grade": "5. sınıf",
+  "subject": "İngilizce",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "“Merhaba” in English?",
+    "options": [
+     "Hello",
+     "Goodbye",
+     "Thanks",
+     "Sorry"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What’s the opposite of “hot”?",
+    "options": [
+     "cold",
+     "warm",
+     "big",
+     "fast"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Mutfak” in English?",
+    "options": [
+     "kitchen",
+     "bedroom",
+     "garden",
+     "bathroom"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "I have a ___ (baş ağrısı).",
+    "options": [
+     "headache",
+     "toothache",
+     "cough",
+     "fever"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which is a day?",
+    "options": [
+     "Monday",
+     "January",
+     "Summer",
+     "Morning"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Kütüphane” in English?",
+    "options": [
+     "library",
+     "bakery",
+     "museum",
+     "bank"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Turn ___ (sola) at the corner.",
+    "options": [
+     "left",
+     "right",
+     "up",
+     "down"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which is a fruit?",
+    "options": [
+     "banana",
+     "carrot",
+     "potato",
+     "onion"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Heyecanlı” in English?",
+    "options": [
+     "exciting",
+     "boring",
+     "scary",
+     "sad"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "How many days in a week?",
+    "options": [
+     "seven",
+     "five",
+     "six",
+     "ten"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Komik” in English?",
+    "options": [
+     "funny",
+     "angry",
+     "tired",
+     "hungry"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which is a sport?",
+    "options": [
+     "football",
+     "cinema",
+     "pizza",
+     "museum"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Yaz” (season) in English?",
+    "options": [
+     "summer",
+     "winter",
+     "spring",
+     "autumn"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "What time is it? It’s ___ o’clock.",
+    "options": [
+     "three",
+     "third",
+     "three’s",
+     "thirty"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "gece-gunduz",
+ "gorev": {
+  "key": "s3-gece-0",
+  "title": "Dünya Kaç Saatte Döner?",
+  "q": "Dünya kendi etrafında bir tam turu yaklaşık kaç saatte tamamlar?",
+  "a": [
+   "24"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Saat çubuğunu 0’dan 23’e kadar götür.",
+  "note": null,
+  "hide": []
+ }
+}

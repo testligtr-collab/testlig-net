@@ -1,0 +1,48 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Osmanlı Olaylarını Sırala",
+  "grade": "7. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": [
+   {
+    "prompt": "Eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Osmanlı’nın kuruluşu (1299)",
+     "İstanbul’un fethi (1453)",
+     "Mohaç (1526)",
+     "Lale Devri (1718)"
+    ]
+   },
+   {
+    "prompt": "Hücreden organizmaya sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "Hücre",
+     "Doku",
+     "Organ",
+     "Sistem",
+     "Organizma"
+    ]
+   },
+   {
+    "prompt": "Padişahları sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Osman Bey",
+     "Orhan Bey",
+     "Fatih Sultan Mehmet",
+     "Yavuz Sultan Selim",
+     "Kanuni Sultan Süleyman"
+    ]
+   }
+  ]
+ }
+}

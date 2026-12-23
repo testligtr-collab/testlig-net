@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Food & Drinks",
+  "grade": "4. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "bread",
+    "b": "ekmek"
+   },
+   {
+    "a": "cheese",
+    "b": "peynir"
+   },
+   {
+    "a": "egg",
+    "b": "yumurta"
+   },
+   {
+    "a": "milk",
+    "b": "süt"
+   },
+   {
+    "a": "water",
+    "b": "su"
+   },
+   {
+    "a": "juice",
+    "b": "meyve suyu"
+   },
+   {
+    "a": "honey",
+    "b": "bal"
+   },
+   {
+    "a": "soup",
+    "b": "çorba"
+   }
+  ]
+ }
+}

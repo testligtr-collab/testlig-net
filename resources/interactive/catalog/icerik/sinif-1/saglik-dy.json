@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Okulda ve Evde",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Yemekten önce ellerimizi yıkarız.",
+    "t": true
+   },
+   {
+    "s": "Dişlerimizi günde iki kez fırçalarız.",
+    "t": true
+   },
+   {
+    "s": "Sıraya girerken arkadaşlarımızı iteriz.",
+    "t": false,
+    "explain": "Sırada beklerken sabırlı oluruz, kimseyi itmeyiz."
+   },
+   {
+    "s": "Çöplerimizi yere atarız.",
+    "t": false,
+    "explain": "Çöpleri çöp kutusuna atarız."
+   },
+   {
+    "s": "Hapşırırken ağzımızı ve burnumuzu kapatırız.",
+    "t": true
+   },
+   {
+    "s": "Geç saatlere kadar uyumamak sağlıklıdır.",
+    "t": false,
+    "explain": "Erken yatıp yeterince uyumak sağlığımız için önemlidir."
+   },
+   {
+    "s": "Bayrağımız kırmızı ve beyaz renklidir.",
+    "t": true
+   },
+   {
+    "s": "Derste öğretmenimizi dinleriz.",
+    "t": true
+   },
+   {
+    "s": "Sebze ve meyve yemek sağlığımıza iyi gelir.",
+    "t": true
+   },
+   {
+    "s": "Trafik ışığında yeşil ışık “dur” demektir.",
+    "t": false,
+    "explain": "Yeşil “geç”, kırmızı “dur” demektir."
+   }
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Element ve Sembolü",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Hidrojen",
+    "b": "H"
+   },
+   {
+    "a": "Oksijen",
+    "b": "O"
+   },
+   {
+    "a": "Karbon",
+    "b": "C"
+   },
+   {
+    "a": "Azot",
+    "b": "N"
+   },
+   {
+    "a": "Demir",
+    "b": "Fe"
+   },
+   {
+    "a": "Sodyum",
+    "b": "Na"
+   },
+   {
+    "a": "Kalsiyum",
+    "b": "Ca"
+   },
+   {
+    "a": "Altın",
+    "b": "Au"
+   },
+   {
+    "a": "Gümüş",
+    "b": "Ag"
+   }
+  ]
+ }
+}

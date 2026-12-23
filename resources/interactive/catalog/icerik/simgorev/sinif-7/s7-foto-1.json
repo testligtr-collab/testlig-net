@@ -1,0 +1,17 @@
+{
+ "simulasyon": "fotosentez",
+ "gorev": {
+  "key": "s7-foto-1",
+  "title": "Fotosentez 2",
+  "q": "Işık şiddeti 0 olursa kabarcık çıkar mı? (evet / hayır)",
+  "a": [
+   "hayır",
+   "hayir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kaydırıcıları değiştirip kabarcıkları izle.",
+  "note": null,
+  "hide": []
+ }
+}

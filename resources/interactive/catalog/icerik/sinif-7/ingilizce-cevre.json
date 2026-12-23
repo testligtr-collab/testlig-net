@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Environment",
+  "grade": "7. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "recycle",
+    "b": "geri dönüştürmek"
+   },
+   {
+    "a": "pollution",
+    "b": "kirlilik"
+   },
+   {
+    "a": "waste",
+    "b": "atık"
+   },
+   {
+    "a": "protect",
+    "b": "korumak"
+   },
+   {
+    "a": "global warming",
+    "b": "küresel ısınma"
+   },
+   {
+    "a": "endangered",
+    "b": "nesli tükenmekte"
+   },
+   {
+    "a": "plant trees",
+    "b": "ağaç dikmek"
+   },
+   {
+    "a": "save energy",
+    "b": "enerji tasarrufu yapmak"
+   }
+  ]
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Fen 6",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "Sürat = ?",
+    "options": [
+     "Yol ÷ Zaman",
+     "Yol × Zaman",
+     "Kütle ÷ Hacim",
+     "Kuvvet × Yol"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi dolaşım sistemi organıdır?",
+    "options": [
+     "Kalp",
+     "Mide",
+     "Böbrek",
+     "Akciğer"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ses en hızlı hangi ortamda yayılır?",
+    "options": [
+     "Katı",
+     "Sıvı",
+     "Gaz",
+     "Boşluk"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Yoğunluk birimi hangisi olabilir?",
+    "options": [
+     "g/cm³",
+     "m/s",
+     "N",
+     "°C"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi iyi bir ısı yalıtkanıdır?",
+    "options": [
+     "Strafor",
+     "Bakır",
+     "Demir",
+     "Alüminyum"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Güneş’e en yakın gezegen?",
+    "options": [
+     "Merkür",
+     "Venüs",
+     "Dünya",
+     "Mars"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sindirim nerede tamamlanır?",
+    "options": [
+     "İnce bağırsak",
+     "Mide",
+     "Ağız",
+     "Kalın bağırsak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dengelenmiş kuvvetler etkisinde duran cisim?",
+    "options": [
+     "Durmaya devam eder",
+     "Hızlanır",
+     "Yavaşlar",
+     "Yön değiştirir"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Elektrik devresinde direnci artırırsak ampul?",
+    "options": [
+     "Daha az parlar",
+     "Daha çok parlar",
+     "Değişmez",
+     "Patlar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir boşaltım organıdır?",
+    "options": [
+     "Böbrek",
+     "Kalp",
+     "Mide",
+     "Beyin"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ses şiddeti hangi birimle ölçülür?",
+    "options": [
+     "Desibel",
+     "Newton",
+     "Metre",
+     "Litre"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi yenilenebilir enerjidir?",
+    "options": [
+     "Güneş",
+     "Kömür",
+     "Petrol",
+     "Doğal gaz"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Akciğerdeki hava keseciklerine ne denir?",
+    "options": [
+     "Alveol",
+     "Bronş",
+     "Villus",
+     "Nefron"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Yoğunluğu sudan büyük cisim suda ne olur?",
+    "options": [
+     "Batar",
+     "Yüzer",
+     "Askıda kalır",
+     "Erir"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

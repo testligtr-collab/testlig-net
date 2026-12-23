@@ -1,0 +1,16 @@
+{
+ "simulasyon": "denklem-terazi",
+ "gorev": {
+  "key": "s7-denk-4",
+  "title": "Denklem Kur",
+  "q": "Bir sayının 3 katının 4 fazlası 19’dur. Sayı kaçtır?",
+  "a": [
+   "5"
+  ],
+  "set": {},
+  "click": [],
+  "h": "3x + 4 = 19.",
+  "note": null,
+  "hide": []
+ }
+}

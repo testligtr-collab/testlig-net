@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Hayat Bilgisi 3",
+  "grade": "3. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Afet çantasında su ve el feneri bulunmalıdır.",
+    "t": true
+   },
+   {
+    "s": "Deprem anında asansör kullanılır.",
+    "t": false,
+    "explain": "Deprem anında asansör kullanılmaz."
+   },
+   {
+    "s": "Kendimizi tanımak güçlü yönlerimizi bilmektir.",
+    "t": true
+   },
+   {
+    "s": "Atatürk 1881’de Selanik’te doğmuştur.",
+    "t": true
+   },
+   {
+    "s": "Millî bayramlarda bayrak asılır.",
+    "t": true
+   },
+   {
+    "s": "Paramızı nasıl harcayacağımızı planlamak gereksizdir.",
+    "t": false,
+    "explain": "Bütçe yapmak israfı önler."
+   },
+   {
+    "s": "Komşularımızla iyi ilişkiler kurarız.",
+    "t": true
+   },
+   {
+    "s": "Toplu taşımada yaşlılara yer veririz.",
+    "t": true
+   },
+   {
+    "s": "Doğal afetleri önceden kesin olarak bilebiliriz.",
+    "t": false,
+    "explain": "Afetlerin çoğu önceden kesin bilinemez; hazırlıklı oluruz."
+   },
+   {
+    "s": "Sorumluluklarımızı yerine getiririz.",
+    "t": true
+   }
+  ]
+ }
+}

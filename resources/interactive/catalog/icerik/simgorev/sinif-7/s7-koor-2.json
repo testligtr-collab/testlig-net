@@ -1,0 +1,16 @@
+{
+ "simulasyon": "koordinat",
+ "gorev": {
+  "key": "s7-koor-2",
+  "title": "Koordinat 3",
+  "q": "x ekseni üzerindeki noktaların y değeri kaçtır?",
+  "a": [
+   "0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Önce x, sonra y.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalıtım: Punnett Karesi — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Kalıtım: Punnett Karesi</h1>
+  <p class="sub">8. sınıf · Fen Bilimleri — Bezelye ebeveynlerinin genotiplerini seç, yavruların olasılıklarını gör.</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 400 360" aria-label="Punnett karesi"></svg></div>
+<div class="panel"><div class="row">1. ebeveyn:</div><div class="seg" id="p1"></div><div class="row">2. ebeveyn:</div><div class="seg" id="p2"></div>
+<div class="big"><div><b id="sr"></b><small>Sarı tohum</small></div><div><b id="yr"></b><small>Yeşil tohum</small></div></div><div class="ev" id="ev" aria-live="polite"></div><div class="row"><button id="cr">🌱 100 yavru üret</button></div><div id="res" style="font-weight:800"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Her özellik için bir alel anneden, bir alel babadan gelir. <b>Baskın</b> alel büyük harfle (S: sarı tohum), <b>çekinik</b> alel küçük harfle (s: yeşil tohum) gösterilir. Baskın alel varsa o özellik görünür; çekinik özellik ancak <b>ss</b> olduğunda ortaya çıkar. Punnett karesi olası yavruların oranlarını gösterir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const G = ['SS', 'Ss', 'ss']; let a = 1, b = 1;
+const seg = (id, set) => { $(id).innerHTML = G.map((g, i) => '<button class="sec" data-i="' + i + '" aria-pressed="' + (i === 1) + '">' + g + '</button>').join(''); $(id).onclick = (e) => { const t = e.target.closest('button'); if (!t) return; set(+t.dataset.i); [...$(id).children].forEach((z) => z.setAttribute('aria-pressed', String(z === t))); $('res').textContent = ''; draw(); }; };
+seg('p1', (i) => a = i); seg('p2', (i) => b = i);
+const pea = (x, y, g) => '<circle cx="' + x + '" cy="' + y + '" r="16" fill="' + (g.includes('S') ? '#FCC419' : '#69DB7C') + '" stroke="#495057" stroke-width="2"/>';
+function cells() { const A = G[a].split(''), B = G[b].split(''); return A.map((x) => B.map((y) => [x, y].sort((p, q) => (p === 'S' ? -1 : 1)).join(''))); }
+function draw() {
+  const A = G[a].split(''), B = G[b].split(''), C = cells(); let s = '<rect width="400" height="360" fill="#F8FAFF"/>';
+  B.forEach((y, j) => s += '<text x="' + (190 + j * 110) + '" y="50" text-anchor="middle" font-size="26" font-weight="900" fill="#1C7ED6">' + y + '</text>');
+  A.forEach((x, i) => s += '<text x="70" y="' + (140 + i * 110) + '" text-anchor="middle" font-size="26" font-weight="900" fill="#C2410C">' + x + '</text>');
+  C.forEach((row, i) => row.forEach((g, j) => { const x = 135 + j * 110, y = 70 + i * 110; s += '<rect x="' + x + '" y="' + y + '" width="110" height="110" fill="#fff" stroke="#16203F" stroke-width="2"/><text x="' + (x + 55) + '" y="' + (y + 36) + '" text-anchor="middle" font-size="22" font-weight="900" fill="#16203F">' + g + '</text>' + pea(x + 55, y + 74, g); }));
+  s += '<text x="200" y="350" text-anchor="middle" font-size="12" font-weight="800" fill="#5B6585">Turuncu: 1. ebeveynin alelleri · Mavi: 2. ebeveynin alelleri</text>';
+  $('svg').innerHTML = s; const f = C.flat(), sy = f.filter((g) => g.includes('S')).length;
+  $('sr').textContent = '%' + sy * 25; $('yr').textContent = '%' + (4 - sy) * 25;
+  $('ev').className = 'ev'; $('ev').textContent = G[a] + ' × ' + G[b] + ': genotipler ' + ['SS', 'Ss', 'ss'].map((g) => f.filter((x) => x === g).length + '/4 ' + g).filter((t) => t[0] !== '0').join(', ') + '. Sarı : yeşil = ' + sy + ' : ' + (4 - sy) + '.';
+}
+$('cr').onclick = () => { const A = G[a], B = G[b]; let s = 0; for (let i = 0; i < 100; i++) if ((A[Math.random() < .5 ? 0 : 1] + B[Math.random() < .5 ? 0 : 1]).includes('S')) s++; $('res').textContent = 'Deney sonucu: ' + s + ' sarı, ' + (100 - s) + ' yeşil tohum. (Beklenen oranlara yakın ama tam aynı olmayabilir: her yavru şansa bağlıdır.)'; };
+draw();
+
+}
+</script>
+</body>
+</html>

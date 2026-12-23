@@ -1,0 +1,16 @@
+{
+ "simulasyon": "onluk-bloklar",
+ "gorev": {
+  "key": "s1-onluk-2",
+  "title": "Onluk ve Birlik 3",
+  "q": "Bloklarla 30 sayısını oluştur. 30 sayısında kaç onluk var?",
+  "a": [
+   "3"
+  ],
+  "set": {},
+  "click": [],
+  "h": "3 onluk 0 birlik.",
+  "note": null,
+  "hide": []
+ }
+}

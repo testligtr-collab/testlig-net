@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Matematik 5",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Üç kenarı eşit üçgene ___ üçgen denir.",
+    "a": "eşkenar",
+    "options": [
+     "ikizkenar",
+     "çeşitkenar"
+    ]
+   },
+   {
+    "s": "0,7 sayısının kesir gösterimi ___’dur.",
+    "a": "7/10",
+    "options": [
+     "7/100",
+     "1/7"
+    ]
+   },
+   {
+    "s": "5² = ___",
+    "a": "25",
+    "options": [
+     "10",
+     "52"
+    ]
+   },
+   {
+    "s": "Bir dikdörtgenin alanı uzun kenar ile kısa kenarın ___ eşittir.",
+    "a": "çarpımına",
+    "options": [
+     "toplamına",
+     "farkına"
+    ]
+   },
+   {
+    "s": "Bir doğal sayının %50’si o sayının ___’sıdır.",
+    "a": "yarısı",
+    "options": [
+     "çeyreği",
+     "iki katı"
+    ]
+   },
+   {
+    "s": "Paralel doğrular ___.",
+    "a": "kesişmez",
+    "options": [
+     "kesişir",
+     "diktir"
+    ]
+   },
+   {
+    "s": "1 m² = ___ cm²",
+    "a": "10 000",
+    "options": [
+     "100",
+     "1000"
+    ]
+   },
+   {
+    "s": "Bir çember üzerindeki her nokta merkeze ___ uzaklıktadır.",
+    "a": "eşit",
+    "options": [
+     "farklı",
+     "rastgele"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Fen 3",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "Hangisi doğal ışık kaynağıdır?",
+    "options": [
+     "Güneş",
+     "Lamba",
+     "Mum",
+     "Fener"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mıknatıs hangisini çeker?",
+    "options": [
+     "Demir çivi",
+     "Silgi",
+     "Kâğıt",
+     "Tahta"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sesin oluşma sebebi nedir?",
+    "options": [
+     "Titreşim",
+     "Işık",
+     "Sıcaklık",
+     "Renk"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi canlıdır?",
+    "options": [
+     "Mantar",
+     "Taş",
+     "Su",
+     "Hava"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Tat alma organı hangisidir?",
+    "options": [
+     "Dil",
+     "Göz",
+     "Kulak",
+     "Burun"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi gaz hâldedir?",
+    "options": [
+     "Hava",
+     "Süt",
+     "Buz",
+     "Taş"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kuvvet hangisini değiştiremez?",
+    "options": [
+     "Cismin adını",
+     "Şeklini",
+     "Yönünü",
+     "Hızını"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi yapay ışık kaynağıdır?",
+    "options": [
+     "Ampul",
+     "Yıldız",
+     "Güneş",
+     "Ateş böceği"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dünya’nın yüzeyinin çoğu neyle kaplıdır?",
+    "options": [
+     "Su",
+     "Kara",
+     "Buz",
+     "Kum"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ses en çok nerede yankılanır?",
+    "options": [
+     "Boş salon",
+     "Halı kaplı oda",
+     "Ormanın içi",
+     "Yastık"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir yaşam döngüsü evresidir?",
+    "options": [
+     "Tırtıl",
+     "Kum",
+     "Kaya",
+     "Bulut"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi geri dönüştürülebilir?",
+    "options": [
+     "Kâğıt",
+     "Elma kabuğu",
+     "Taş",
+     "Yaprak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Gölge hangi cisimde oluşmaz?",
+    "options": [
+     "Saydam cam",
+     "Tahta",
+     "Taş",
+     "Kitap"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir enerji kaynağıdır?",
+    "options": [
+     "Pil",
+     "Silgi",
+     "Defter",
+     "Taş"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

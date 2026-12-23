@@ -1,0 +1,24 @@
+{
+ "simulasyon": "karekok-kare",
+ "gorev": {
+  "key": "s8-kok-2",
+  "title": "Karekök 3",
+  "q": "√72 hangi iki ardışık tam sayı arasındadır? (örnek: 5 ile 6)",
+  "a": [
+   "8 ile 9",
+   "8-9",
+   "8ile9"
+  ],
+  "set": {
+   "A": 72
+  },
+  "click": [],
+  "h": "Tam karelere bak: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100…",
+  "note": null,
+  "hide": [
+   "#ev",
+   "#k",
+   "#ar"
+  ]
+ }
+}

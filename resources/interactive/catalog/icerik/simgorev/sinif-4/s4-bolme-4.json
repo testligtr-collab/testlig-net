@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s4-bolme-4",
+  "title": "Bölme ve Kalan 5",
+  "q": "22 ÷ 6 işleminde bölüm kaçtır?",
+  "a": [
+   "3"
+  ],
+  "set": {
+   "n": 22,
+   "c": 6
+  },
+  "click": [],
+  "h": "Kalan 4; kontrol: 6 × 3 + 4 = 22.",
+  "note": null,
+  "hide": []
+ }
+}

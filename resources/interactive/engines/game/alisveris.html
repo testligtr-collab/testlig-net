@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alışveriş — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--bad-s:#FDECF2;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:600px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:14px 24px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.hud{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}.pill.r{margin-left:auto}
+.shop{background:#fff;border-radius:var(--r);padding:14px;margin:12px 0;box-shadow:0 6px 24px rgba(22,32,63,.08)}
+.shop h2{font-size:1.1rem;margin-bottom:8px}
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.item{flex:1 1 120px;background:var(--bg);border-radius:14px;padding:10px;text-align:center;font-weight:800}
+.item .e{font-size:2rem;line-height:1.2}
+.item .p{display:inline-block;background:#FFE066;border-radius:8px;padding:2px 8px;margin-top:4px;font-weight:900}
+.task{font-weight:900;font-size:1.15rem;text-align:center;margin:6px 0}
+.task b{color:var(--orange-d)}
+.tray{min-height:70px;background:#fff;border:3px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.tray .sum{width:100%;text-align:center;font-weight:900;color:var(--muted)}
+.money{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.m{border-radius:12px;font-weight:900;color:#16203F;min-height:52px;font-size:1rem;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.m.coin{border-radius:999px;aspect-ratio:1;min-height:0;width:58px;justify-self:center;background:radial-gradient(circle at 35% 30%,#FFF3BF,#E0A800);border:3px solid #C49000}
+.m.coin.s{background:radial-gradient(circle at 35% 30%,#F8F9FA,#ADB5BD);border-color:#868E96}
+.mini{padding:4px 8px;border-radius:8px;font-weight:900;font-size:.9rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:1.2rem;font-weight:900;color:var(--navy);box-shadow:0 3px 0 var(--line)}
+.opt.ok{background:var(--ok-s);border-color:var(--ok)}.opt.bad{background:var(--bad-s);border-color:var(--bad)}
+.act{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.fb{min-height:28px;text-align:center;font-weight:800;margin-top:10px}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div style="font-size:3.2rem" aria-hidden="true">🛒</div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Alışveriş</h1>
+      <p>Mahalle bakkalındasın! Bazen tam parayı vereceksin, bazen de para üstünü hesaplayacaksın.</p>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud"><div class="pill"><small>Soru</small><span id="h-i">1</span>/<span id="h-n">8</span></div><div class="pill"><small>Puan</small><span id="h-score">0</span></div><div class="pill r"><small>Doğru</small><span id="h-ok">0</span></div></div>
+    <div class="shop"><h2>Sepetin</h2><div class="items" id="items"></div></div>
+    <div class="task" id="task"></div>
+    <div id="pay">
+      <div class="tray" id="tray" aria-live="polite"></div>
+      <div class="money" id="money"></div>
+      <div class="act"><button class="btn ghost" id="b-undo">↶ Geri al</button><button class="btn" id="b-pay">Öde</button></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats"><div class="stat"><b id="e-ok">0</b><small>Doğru</small></div><div class="stat"><b id="e-bad">0</b><small>Yanlış</small></div><div class="stat"><b id="e-time">0:00</b><small>Süre</small></div></div>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, rounds (varsayılan 8), kurus (true: 50 kuruşlu fiyatlar),
+          products: [{ n: "ürün adı", e: "simge", p: fiyat (TL) }]
+  Sorular ürünlerden üretilir: tam para ödeme ve para üstü bulma sırayla gelir.
+  Sonuç: "testlig:game-result", game: "alisveris".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "Bakkalda Alışveriş", "grade": "2–4. sınıf", "subject": "Matematik", "guest": true, "signupUrl": "/kayit", "moreCount": null, "rounds": 8, "kurus": true,
+  "products": [
+    {"n": "Ekmek", "e": "🍞", "p": 10}, {"n": "Süt", "e": "🥛", "p": 25}, {"n": "Elma (1 kg)", "e": "🍎", "p": 30}, {"n": "Defter", "e": "📓", "p": 15},
+    {"n": "Kalem", "e": "✏️", "p": 7.5}, {"n": "Silgi", "e": "🧽", "p": 5}, {"n": "Yumurta (10)", "e": "🥚", "p": 45}, {"n": "Peynir", "e": "🧀", "p": 60},
+    {"n": "Muz (1 kg)", "e": "🍌", "p": 40}, {"n": "Simit", "e": "🥯", "p": 12.5}, {"n": "Su", "e": "💧", "p": 6}, {"n": "Portakal suyu", "e": "🧃", "p": 22.5}
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const tl = (v) => { const k = Math.round(v * 100); return (k % 100 ? (k / 100).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : String(k / 100)) + ' TL'; };
+  const pool = (raw.products || []).filter((p) => p && p.n && p.p > 0 && (raw.kurus || Number.isInteger(p.p)));
+  const MONEY = [{ v: 200, c: '#C5A3E8' }, { v: 100, c: '#8CE99A' }, { v: 50, c: '#FFC078' }, { v: 20, c: '#FF8787' }, { v: 10, c: '#F783AC' }, { v: 5, c: '#A5D8FF' }, { v: 1, coin: 1 }].concat(raw.kurus ? [{ v: .5, coin: 1, s: 1 }] : []);
+  const cfg = { title: raw.title || 'Alışveriş', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), n: Math.max(4, Math.min(16, Number(raw.rounds) || 8)),
+    guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const label = (m) => (m.v < 1 ? '50 kr' : m.v + ' TL');
+  $('money').innerHTML = MONEY.map((m, i) => '<button type="button" class="m' + (m.coin ? ' coin' + (m.s ? ' s' : '') : '') + '" data-i="' + i + '" style="' + (m.coin ? '' : 'background:' + m.c) + '" aria-label="' + label(m) + ' ekle">' + label(m) + '</button>').join('');
+  let st;
+  function start() { if (pool.length < 3) { alert('Bu oyun için ürün listesi eksik.'); return; } st = { i: -1, score: 0, ok: 0, bad: 0, t0: Date.now() }; $('h-n').textContent = cfg.n; $('h-score').textContent = 0; $('h-ok').textContent = 0; show('s-game'); next(); }
+  function next() {
+    st.i++; if (st.i >= cfg.n) return finish();
+    const k = 1 + Math.floor(Math.random() * (st.i < 3 ? 2 : 3)), cart = shuffle(pool).slice(0, k), total = Math.round(cart.reduce((a, p) => a + p.p, 0) * 100) / 100;
+    st.cur = { cart, total, mode: st.i % 2 ? 'change' : 'pay', tray: [], done: false };
+    $('h-i').textContent = st.i + 1; $('fb').textContent = '';
+    $('items').innerHTML = cart.map((p) => '<div class="item"><div class="e" aria-hidden="true">' + esc(p.e || '🛍️') + '</div>' + esc(p.n) + '<br><span class="p">' + tl(p.p) + '</span></div>').join('');
+    if (st.cur.mode === 'pay') {
+      $('task').innerHTML = 'Kasaya tam <b>' + tl(total) + '</b> öde!'; $('pay').hidden = false; $('opts').innerHTML = ''; drawTray();
+    } else {
+      const notes = [5, 10, 20, 50, 100, 200].filter((v) => v > total); const paid = notes[0] === undefined ? 200 : notes[Math.min(notes.length - 1, Math.floor(Math.random() * 2))];
+      const ch = Math.round((paid - total) * 100) / 100; st.cur.paid = paid; st.cur.change = ch;
+      $('task').innerHTML = 'Toplam ' + tl(total) + '. Kasiyere <b>' + tl(paid) + '</b> verdin. Para üstü ne kadar?';
+      $('pay').hidden = true;
+      const wrong = new Set(); const cands = [ch + 1, ch - 1, ch + 5, ch - 5, ch + .5, ch - .5, ch + 10, paid - Math.round(total), total];
+      for (const c of shuffle(cands)) { const v = Math.round(c * 100) / 100; if (v > 0 && v !== ch && (raw.kurus || Number.isInteger(v))) wrong.add(v); if (wrong.size === 3) break; }
+      $('opts').innerHTML = shuffle([ch, ...wrong]).map((v) => '<button type="button" class="opt" data-v="' + v + '">' + tl(v) + '</button>').join('');
+      $('opts').querySelectorAll('.opt').forEach((b) => b.onclick = () => choose(b));
+    }
+  }
+  function drawTray() {
+    const c = st.cur, sum = Math.round(c.tray.reduce((a, m) => a + m.v, 0) * 100) / 100;
+    $('tray').innerHTML = (c.tray.length ? c.tray.map((m) => '<span class="mini" style="background:' + (m.coin ? (m.s ? '#DEE2E6' : '#FFE066') : m.c) + '">' + label(m) + '</span>').join('') : '<span style="color:var(--muted);font-weight:800">Paraya dokunarak kasaya koy</span>') +
+      '<div class="sum">Kasada: ' + tl(sum) + '</div>';
+    c.sum = sum;
+  }
+  $('money').querySelectorAll('.m').forEach((b) => b.onclick = () => { const c = st && st.cur; if (!c || c.done || c.mode !== 'pay') return; c.tray.push(MONEY[+b.dataset.i]); $('fb').textContent = ''; drawTray(); });
+  $('b-undo').onclick = () => { const c = st.cur; if (c.done) return; c.tray.pop(); drawTray(); };
+  $('b-pay').onclick = () => {
+    const c = st.cur; if (c.done) return;
+    if (c.sum === c.total) { c.done = true; st.ok++; st.score += 10 + (c.tray.length <= minCoins(c.total) ? 5 : 0); $('fb').style.color = 'var(--ok)'; $('fb').textContent = 'Tam para! ' + (c.tray.length <= minCoins(c.total) ? 'En az parayla ödedin, +5 bonus!' : 'Daha az parayla da ödeyebilirdin: ' + minCoins(c.total) + ' para yeterdi.'); hud(); setTimeout(next, 1700); }
+    else { st.bad++; $('fb').style.color = 'var(--bad)'; $('fb').textContent = c.sum < c.total ? tl(c.total - c.sum) + ' eksik!' : tl(c.sum - c.total) + ' fazla verdin. Tam para istiyoruz!'; hud(); }
+  };
+  function minCoins(v) { let n = 0, r = Math.round(v * 100); for (const m of MONEY) { const k = Math.round(m.v * 100); n += Math.floor(r / k); r %= k; } return n; }
+  function choose(b) {
+    const c = st.cur; if (c.done) return; c.done = true; const ok = +b.dataset.v === c.change;
+    $('opts').querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (+o.dataset.v === c.change) o.classList.add('ok'); }); if (!ok) b.classList.add('bad');
+    if (ok) { st.ok++; st.score += 10; } else st.bad++;
+    $('fb').style.color = ok ? 'var(--ok)' : 'var(--bad)'; $('fb').textContent = (ok ? 'Doğru! ' : 'Olmadı. ') + tl(c.paid) + ' − ' + tl(c.total) + ' = ' + tl(c.change);
+    hud(); setTimeout(next, ok ? 1400 : 2400);
+  }
+  function hud() { $('h-score').textContent = st.score; $('h-ok').textContent = st.ok; }
+  function finish() {
+    const sec = Math.round((Date.now() - st.t0) / 1000), acc = st.ok / cfg.n;
+    const stars = acc === 1 && st.bad === 0 ? 3 : acc >= .7 ? 2 : acc > 0 ? 1 : 0;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-ok').textContent = st.ok + '/' + cfg.n; $('e-bad').textContent = st.bad; $('e-time').textContent = fmt(sec);
+    $('e-msg').textContent = ['Bir dahakine!', 'İyi alışveriş!', 'Çok iyi!', 'Hesap ustası! 💰'][stars];
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const r = { type: 'testlig:game-result', game: 'alisveris', score: st.score, correct: st.ok, wrong: st.bad, bestStreak: null, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(r, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: r }));
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start;
+})();
+</script>
+</body>
+</html>

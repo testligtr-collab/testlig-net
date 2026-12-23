@@ -1,0 +1,16 @@
+{
+ "simulasyon": "ses-ortam",
+ "gorev": {
+  "key": "s6-ses-2",
+  "title": "Sesin Yayılması 3",
+  "q": "Ses havada saniyede yaklaşık kaç metre yol alır?",
+  "a": [
+   "340"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ses gönder ve yarışı izle.",
+  "note": null,
+  "hide": []
+ }
+}

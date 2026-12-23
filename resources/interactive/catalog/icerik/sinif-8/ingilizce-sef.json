@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: In the Kitchen",
+  "grade": "8. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "chop",
+    "b": "doğramak"
+   },
+   {
+    "a": "boil",
+    "b": "haşlamak"
+   },
+   {
+    "a": "fry",
+    "b": "kızartmak"
+   },
+   {
+    "a": "ingredient",
+    "b": "malzeme"
+   },
+   {
+    "a": "recipe",
+    "b": "tarif"
+   },
+   {
+    "a": "pour",
+    "b": "dökmek"
+   },
+   {
+    "a": "slice",
+    "b": "dilimlemek"
+   },
+   {
+    "a": "mix",
+    "b": "karıştırmak"
+   }
+  ]
+ }
+}

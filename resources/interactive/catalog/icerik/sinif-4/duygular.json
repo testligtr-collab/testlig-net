@@ -1,0 +1,65 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Duygular",
+  "grade": "4. sınıf",
+  "subject": "Türkçe",
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "SEVİNÇ",
+    "clue": "Mutlu olunca hissedilen coşku"
+   },
+   {
+    "w": "ÜZÜNTÜ",
+    "clue": "Sevincin karşıtı olan duygu"
+   },
+   {
+    "w": "ÖFKE",
+    "clue": "Kızgınlık"
+   },
+   {
+    "w": "KORKU",
+    "clue": "Tehlike karşısında duyulan kaygı"
+   },
+   {
+    "w": "MERAK",
+    "clue": "Bir şeyi öğrenme isteği"
+   },
+   {
+    "w": "ŞAŞKINLIK",
+    "clue": "Beklenmedik bir şey karşısında duyulan hayret"
+   },
+   {
+    "w": "UMUT",
+    "clue": "İyi bir şey olacağına inanma"
+   },
+   {
+    "w": "SEVGİ",
+    "clue": "Birine ya da bir şeye duyulan bağlılık"
+   },
+   {
+    "w": "GURUR",
+    "clue": "Başarıyla duyulan övünç"
+   },
+   {
+    "w": "HUZUR",
+    "clue": "İç rahatlığı"
+   },
+   {
+    "w": "ÖZLEM",
+    "clue": "Uzakta olanı görme isteği"
+   },
+   {
+    "w": "HEYECAN",
+    "clue": "Kalbi hızlandıran coşkulu bekleyiş"
+   }
+  ]
+ }
+}

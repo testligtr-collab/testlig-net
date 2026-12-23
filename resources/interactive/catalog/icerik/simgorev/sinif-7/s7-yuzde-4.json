@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s7-yuzde-4",
+  "title": "Yüzde 5",
+  "q": "300’nin %65’i kaçtır?",
+  "a": [
+   "195",
+   "195,0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sayı × yüzde ÷ 100.",
+  "note": null,
+  "hide": []
+ }
+}

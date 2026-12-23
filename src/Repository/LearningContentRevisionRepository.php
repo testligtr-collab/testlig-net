@@ -36,6 +36,23 @@ class LearningContentRevisionRepository extends ServiceEntityRepository
         return $row;
     }
 
+    public function findPlatformContentBySourceReference(string $sourceReference): ?LearningContent
+    {
+        $revision = $this->createQueryBuilder('revision')
+            ->innerJoin('revision.content', 'content')
+            ->addSelect('content')
+            ->andWhere('revision.sourceReference = :reference')
+            ->andWhere('content.scope = :scope')
+            ->setParameter('reference', $sourceReference)
+            ->setParameter('scope', \App\Enum\LearningContentScope::Platform)
+            ->orderBy('revision.revisionNumber', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+
+        return $revision instanceof LearningContentRevision ? $revision->getContent() : null;
+    }
+
     public function save(LearningContentRevision $entity, bool $flush = true): void
     {
         $this->getEntityManager()->persist($entity);

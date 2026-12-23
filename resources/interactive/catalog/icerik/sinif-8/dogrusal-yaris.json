@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kareköklü Sayılar Yarışı",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "kök",
+   "a": [
+    2,
+    15
+   ],
+   "b": [
+    0,
+    0
+   ]
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "dinamometre",
+ "gorev": {
+  "key": "s4-din-3",
+  "title": "Ölçme Sınırı",
+  "q": "Bu dinamometrenin ölçme sınırı kaç N?",
+  "a": [
+   "20"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sağdaki panelde yazıyor; sınırı aşınca uyarı çıkar.",
+  "note": null,
+  "hide": []
+ }
+}

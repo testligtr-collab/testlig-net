@@ -1,0 +1,18 @@
+{
+ "simulasyon": "simetri",
+ "gorev": {
+  "key": "s2-simetri-1",
+  "title": "Simetri 2",
+  "q": "Simetride iki taraf birbirinin neyidir? (ayna görüntüsü)",
+  "a": [
+   "ayna görüntüsü",
+   "aynagörüntüsü",
+   "ayna"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Simetri doğrusu bir ayna gibidir.",
+  "note": null,
+  "hide": []
+ }
+}

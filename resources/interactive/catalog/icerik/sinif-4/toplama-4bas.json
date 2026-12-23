@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Toplama Yarışı (4 basamaklı)",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 90,
+  "generate": {
+   "op": "+",
+   "a": [
+    1000,
+    5999
+   ],
+   "b": [
+    100,
+    3999
+   ]
+  }
+ }
+}

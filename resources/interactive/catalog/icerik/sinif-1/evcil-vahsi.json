@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Evcil mi, Vahşi mi?",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "e",
+    "label": "Evcil hayvan"
+   },
+   {
+    "id": "v",
+    "label": "Vahşi hayvan"
+   }
+  ],
+  "items": [
+   {
+    "t": "Kedi",
+    "c": "e"
+   },
+   {
+    "t": "Köpek",
+    "c": "e"
+   },
+   {
+    "t": "İnek",
+    "c": "e"
+   },
+   {
+    "t": "Koyun",
+    "c": "e"
+   },
+   {
+    "t": "Tavuk",
+    "c": "e"
+   },
+   {
+    "t": "At",
+    "c": "e"
+   },
+   {
+    "t": "Aslan",
+    "c": "v"
+   },
+   {
+    "t": "Kaplan",
+    "c": "v"
+   },
+   {
+    "t": "Kurt",
+    "c": "v"
+   },
+   {
+    "t": "Ayı",
+    "c": "v"
+   },
+   {
+    "t": "Zürafa",
+    "c": "v"
+   },
+   {
+    "t": "Fil",
+    "c": "v"
+   }
+  ]
+ }
+}

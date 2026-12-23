@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Matematik Yarışması",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "25 + 13 = ?",
+    "options": [
+     "38",
+     "37",
+     "48",
+     "28"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "60 − 24 = ?",
+    "options": [
+     "36",
+     "44",
+     "34",
+     "46"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bir düzine kaç tanedir?",
+    "options": [
+     "12",
+     "10",
+     "20",
+     "6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1 saat kaç dakikadır?",
+    "options": [
+     "60",
+     "100",
+     "30",
+     "24"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bir haftada kaç gün vardır?",
+    "options": [
+     "7",
+     "5",
+     "10",
+     "12"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "4 × 5 = ?",
+    "options": [
+     "20",
+     "9",
+     "25",
+     "15"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "47 sayısının onlar basamağındaki rakam kaçtır?",
+    "options": [
+     "4",
+     "7",
+     "40",
+     "47"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Üçgenin kaç kenarı vardır?",
+    "options": [
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi tek sayıdır?",
+    "options": [
+     "15",
+     "14",
+     "20",
+     "8"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1 metre kaç santimetredir?",
+    "options": [
+     "100",
+     "10",
+     "1000",
+     "60"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "50 kuruş ile 50 kuruş kaç lira eder?",
+    "options": [
+     "1 lira",
+     "100 lira",
+     "5 lira",
+     "10 lira"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bir yılda kaç ay vardır?",
+    "options": [
+     "12",
+     "10",
+     "7",
+     "52"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "90’dan hemen önce gelen sayı hangisidir?",
+    "options": [
+     "89",
+     "91",
+     "80",
+     "99"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Karenin kaç köşesi vardır?",
+    "options": [
+     "4",
+     "3",
+     "5",
+     "6"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Besinlerimiz: Ne İçeriyor?",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 13,
+  "categories": [
+   {
+    "id": "k",
+    "label": "Karbonhidrat"
+   },
+   {
+    "id": "p",
+    "label": "Protein"
+   },
+   {
+    "id": "y",
+    "label": "Yağ"
+   }
+  ],
+  "items": [
+   {
+    "t": "Ekmek",
+    "c": "k"
+   },
+   {
+    "t": "Makarna",
+    "c": "k"
+   },
+   {
+    "t": "Pirinç",
+    "c": "k"
+   },
+   {
+    "t": "Patates",
+    "c": "k"
+   },
+   {
+    "t": "Bulgur",
+    "c": "k"
+   },
+   {
+    "t": "Yumurta",
+    "c": "p"
+   },
+   {
+    "t": "Et",
+    "c": "p"
+   },
+   {
+    "t": "Balık",
+    "c": "p"
+   },
+   {
+    "t": "Tavuk",
+    "c": "p"
+   },
+   {
+    "t": "Tereyağı",
+    "c": "y"
+   },
+   {
+    "t": "Zeytinyağı",
+    "c": "y"
+   },
+   {
+    "t": "Ayçiçek yağı",
+    "c": "y"
+   },
+   {
+    "t": "Margarin",
+    "c": "y"
+   }
+  ]
+ }
+}

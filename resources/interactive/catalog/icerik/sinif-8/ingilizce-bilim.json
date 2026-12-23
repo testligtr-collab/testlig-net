@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Science & Tourism",
+  "grade": "8. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "experiment",
+    "b": "deney"
+   },
+   {
+    "a": "invention",
+    "b": "icat"
+   },
+   {
+    "a": "scientist",
+    "b": "bilim insanı"
+   },
+   {
+    "a": "discover",
+    "b": "keşfetmek"
+   },
+   {
+    "a": "accommodation",
+    "b": "konaklama"
+   },
+   {
+    "a": "sightseeing",
+    "b": "gezip görme"
+   },
+   {
+    "a": "souvenir",
+    "b": "hediyelik eşya"
+   },
+   {
+    "a": "passport",
+    "b": "pasaport"
+   }
+  ]
+ }
+}

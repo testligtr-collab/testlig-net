@@ -1,0 +1,16 @@
+{
+ "simulasyon": "sutun-grafik",
+ "gorev": {
+  "key": "s4-grafik-2",
+  "title": "Grafik Yorumla 3",
+  "q": "Çileği seçenler muzu seçenlerden kaç fazla?",
+  "a": [
+   "4"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sütunların üstündeki sayıları kullan.",
+  "note": null,
+  "hide": []
+ }
+}

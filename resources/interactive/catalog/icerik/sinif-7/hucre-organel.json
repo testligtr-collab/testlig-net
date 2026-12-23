@@ -1,0 +1,68 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Bitki mi, Hayvan Hücresi mi?",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "b",
+    "label": "Sadece bitki hücresinde"
+   },
+   {
+    "id": "h",
+    "label": "Sadece hayvan hücresinde"
+   },
+   {
+    "id": "o",
+    "label": "Her ikisinde de"
+   }
+  ],
+  "items": [
+   {
+    "t": "Hücre duvarı",
+    "c": "b"
+   },
+   {
+    "t": "Kloroplast",
+    "c": "b"
+   },
+   {
+    "t": "Sentrozom",
+    "c": "h"
+   },
+   {
+    "t": "Çekirdek",
+    "c": "o"
+   },
+   {
+    "t": "Mitokondri",
+    "c": "o"
+   },
+   {
+    "t": "Hücre zarı",
+    "c": "o"
+   },
+   {
+    "t": "Ribozom",
+    "c": "o"
+   },
+   {
+    "t": "Büyük koful (merkezi koful)",
+    "c": "b"
+   },
+   {
+    "t": "Lizozom (belirgin)",
+    "c": "h"
+   },
+   {
+    "t": "Endoplazmik retikulum",
+    "c": "o"
+   }
+  ]
+ }
+}

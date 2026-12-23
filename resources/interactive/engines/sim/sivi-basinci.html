@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sıvı Basıncı — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 4px;font:inherit;font-weight:800;min-height:48px;cursor:pointer;color:var(--navy)}
+.seg button small{display:block;color:var(--muted);font-size:.72rem}
+.seg button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big div{background:var(--orange-s);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.3rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted)}
+.eq{font-weight:800;text-align:center}
+.ev{background:var(--ok-s);color:#087F5B;border-radius:12px;padding:10px 12px;font-weight:800}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Sıvı Basıncı</h1>
+  <p class="sub">8. sınıf · Fen Bilimleri — Turuncu ölçeri yukarı aşağı sürükle. Basınç neye bağlı: derinliğe mi, kabın şekline mi, sıvının cinsine mi?</p>
+  <div class="wrap">
+    <div class="stage"><svg id="svg" viewBox="0 0 560 420" aria-label="Sıvı dolu kap, yan delikler ve basınç ölçer"></svg></div>
+    <div class="side">
+      <div class="box"><b>Sıvı</b><div class="seg" id="liq"></div></div>
+      <div class="box"><b>Kabın şekli</b><div class="seg" id="shape"></div></div>
+      <div class="box">
+        <div class="lab"><label for="lvl">Sıvı yüksekliği</label><span id="lvl-v"></span></div><input type="range" id="lvl" min="20" max="100" value="90">
+        <div class="big"><div><b id="h">0 cm</b><small>Ölçerin derinliği</small></div><div><b id="p">0 Pa</b><small>Sıvı basıncı</small></div></div>
+        <div class="eq" id="eq"></div>
+        <div class="ev" id="ev" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Sıvılar bulundukları kabın her yerine ve her yönde basınç uygular. <b>Sıvı basıncı = yoğunluk × çekim ivmesi × derinlik</b>. Derinlik arttıkça basınç artar; bu yüzden alttaki delikten çıkan su daha uzağa fışkırır ve barajların duvarları tabana doğru kalınlaşır. Aynı derinlikte <b>yoğunluğu büyük</b> sıvının basıncı daha büyüktür. Kabın şekli ve genişliği ise sıvı basıncını <b>etkilemez</b>. (Hesapta g = 10 N/kg alınmış, açık hava basıncı eklenmemiştir.)</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const LIQ = [['Su', 1000, 'rgba(77,171,247,.55)', '#1C7ED6'], ['Zeytinyağı', 910, 'rgba(250,176,5,.5)', '#E0A800'], ['Tuzlu su', 1200, 'rgba(21,170,191,.55)', '#0C8599']];
+const SH = [['Dar', 'silindir'], ['Geniş', 'silindir'], ['Huni', 'yukarı açılan']];
+let li = 0, si = 0, probe = .6, prev = null;
+const H0 = 360, TOP = 40, TANKH = 320; // tank alt = H0+?
+$('liq').innerHTML = LIQ.map(([n, d], i) => '<button type="button" aria-pressed="' + (i === 0) + '">' + n + '<small>' + d + ' kg/m³</small></button>').join('');
+$('shape').innerHTML = SH.map(([n, s], i) => '<button type="button" aria-pressed="' + (i === 0) + '">' + n + '<small>' + s + '</small></button>').join('');
+[...$('liq').children].forEach((b, i) => b.onclick = () => { li = i; [...$('liq').children].forEach((z, k) => z.setAttribute('aria-pressed', String(k === i))); draw(); });
+[...$('shape').children].forEach((b, i) => b.onclick = () => { si = i; [...$('shape').children].forEach((z, k) => z.setAttribute('aria-pressed', String(k === i))); draw(); });
+function tankX(y, bot) { const t = (bot - y) / TANKH; return si === 0 ? [180, 300] : si === 1 ? [90, 390] : [200 - 120 * t, 280 + 120 * t]; }
+let G = {};
+function draw() {
+  const [ln, rho, fill, edge] = LIQ[li], bot = 380, top = bot - TANKH, lvlPct = +$('lvl').value / 100, surf = bot - TANKH * lvlPct, cmPerPx = 100 / TANKH; // tank 100 cm
+  let s = '<rect x="0" y="0" width="560" height="420" fill="#F8FAFF"/>';
+  // sıvı
+  const pts = []; for (let y = surf; y <= bot; y += 4) pts.push(tankX(y, bot)); const L = pts.map((p, k) => p[0] + ',' + (surf + k * 4)).join(' '), R = pts.map((p, k) => p[1] + ',' + (surf + k * 4)).reverse().join(' ');
+  s += '<polygon points="' + L + ' ' + R + '" fill="' + fill + '"/>';
+  // jetler (sağ duvardaki 3 delik)
+  const holes = [.25, .5, .75].map((f) => bot - TANKH * f);
+  holes.forEach((y) => { const [xl, xr] = tankX(y, bot); if (y < surf + 4) { s += '<circle cx="' + xr + '" cy="' + y + '" r="4" fill="#495057"/>'; return; }
+    const d = (y - surf) * cmPerPx / 100, v = Math.sqrt(2 * 10 * d), fall = bot + 30 - y, t = Math.sqrt(2 * fall / 1000 * 3), range = Math.min(160, v * t * 60);
+    s += '<path d="M' + xr + ' ' + y + ' Q' + (xr + range * .6) + ' ' + y + ' ' + (xr + range) + ' ' + (bot + 30) + '" fill="none" stroke="' + edge + '" stroke-width="5" stroke-linecap="round" opacity=".75"/><circle cx="' + xr + '" cy="' + y + '" r="4" fill="#495057"/>'; });
+  // kap çeperi
+  const wl = [], wr = []; for (let y = top; y <= bot; y += 4) { const [a, b] = tankX(y, bot); wl.push(a + ',' + y); wr.push(b + ',' + y); }
+  s += '<polyline points="' + wl.join(' ') + '" fill="none" stroke="#495057" stroke-width="5"/><polyline points="' + wr.join(' ') + '" fill="none" stroke="#495057" stroke-width="5"/>';
+  const [bl, br] = tankX(bot, bot); s += '<line x1="' + bl + '" y1="' + bot + '" x2="' + br + '" y2="' + bot + '" stroke="#495057" stroke-width="5"/>';
+  s += '<rect x="0" y="' + (bot + 30) + '" width="560" height="10" fill="#B5D99C"/>';
+  // cetvel
+  for (let k = 0; k <= 10; k++) { const y = bot - k * TANKH / 10; s += '<line x1="30" y1="' + y + '" x2="' + (k % 5 ? 38 : 44) + '" y2="' + y + '" stroke="#868E96" stroke-width="2"/>' + (k % 2 === 0 ? '<text x="48" y="' + (y + 4) + '" font-size="11" font-weight="800" fill="#5B6585">' + k * 10 + ' cm</text>' : ''); }
+  // ölçer
+  const py = Math.max(surf, Math.min(bot - 6, surf + (bot - surf) * probe)), depthCm = (py - surf) * cmPerPx, P = rho * 10 * depthCm / 100;
+  const [pl, pr] = tankX(py, bot), px = (pl + pr) / 2;
+  s += '<line x1="' + px + '" y1="' + (top - 20) + '" x2="' + px + '" y2="' + py + '" stroke="#16203F" stroke-width="2"/>';
+  s += '<circle cx="' + px + '" cy="' + py + '" r="12" fill="#F97316" stroke="#fff" stroke-width="3" style="cursor:grab"/>';
+  s += '<line x1="' + (px + 14) + '" y1="' + surf + '" x2="' + (px + 14) + '" y2="' + py + '" stroke="#C2410C" stroke-width="2" stroke-dasharray="4 3"/><text x="' + (px + 20) + '" y="' + ((surf + py) / 2 + 4) + '" font-size="13" font-weight="900" fill="#C2410C">h</text>';
+  $('svg').innerHTML = s; G = { surf, bot };
+  $('lvl-v').textContent = Math.round(lvlPct * 100) + ' cm'; $('h').textContent = Math.round(depthCm) + ' cm'; $('p').textContent = Math.round(P).toLocaleString('tr-TR') + ' Pa';
+  $('eq').textContent = 'P = ' + rho + ' × 10 × ' + (Math.round(depthCm) / 100).toLocaleString('tr-TR') + ' m ≈ ' + Math.round(P).toLocaleString('tr-TR') + ' Pa';
+  const key = li + '|' + si; const ev = $('ev');
+  if (prev && prev.key !== key && Math.abs(prev.h - depthCm) < 1) ev.textContent = prev.si !== si ? 'Kabın şeklini değiştirdin ama aynı derinlikte basınç değişmedi: ' + Math.round(P).toLocaleString('tr-TR') + ' Pa.' : 'Sıvıyı değiştirdin: aynı derinlikte basınç ' + (P > prev.P ? 'arttı' : 'azaldı') + ' (yoğunluk ' + (P > prev.P ? 'büyük' : 'küçük') + ').';
+  else ev.textContent = depthCm < 1 ? 'Ölçer yüzeyde: sıvı basıncı sıfır.' : 'Ölçeri aşağı indir: derinlik arttıkça basınç artar. Alt delikten çıkan su daha uzağa fışkırıyor.';
+  prev = { key, li, si, h: depthCm, P };
+}
+let drag = false;
+const setFrom = (e) => { const svg = $('svg'), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()); probe = Math.max(0, Math.min(1, (p.y - G.surf) / (G.bot - 6 - G.surf))); draw(); };
+$('svg').addEventListener('pointerdown', (e) => { drag = true; $('svg').setPointerCapture(e.pointerId); setFrom(e); });
+$('svg').addEventListener('pointermove', (e) => { if (drag) setFrom(e); });
+$('svg').addEventListener('pointerup', () => drag = false);
+$('svg').tabIndex = 0; $('svg').addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') probe = Math.min(1, probe + .05); else if (e.key === 'ArrowUp') probe = Math.max(0, probe - .05); else return; e.preventDefault(); draw(); });
+$('lvl').oninput = draw; draw();
+}
+</script>
+</body>
+</html>

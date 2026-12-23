@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayıları Yuvarlama — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Sayıları Yuvarlama</h1>
+  <p class="sub">3–4. sınıf · Matematik — Sayıyı sayı doğrusunda sürükle, en yakın onluğa ya da yüzlüğe yuvarla.</p>
+<div class="stage"><svg id="svg" viewBox="0 0 700 200" aria-label="Sayı doğrusu"></svg></div>
+<div class="row" style="margin-top:10px"><button class="sec" aria-pressed="true" data-m="10" id="m10">En yakın onluk</button><button class="sec" aria-pressed="false" data-m="100" id="m100">En yakın yüzlük</button>
+<label for="sl">Sayı</label><input type="range" id="sl" min="0" max="100" value="46" style="flex:1"></div>
+<div class="ev" id="ev" aria-live="polite" style="margin-top:10px"></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Yuvarlamada sayının <b>hangi onluğa (ya da yüzlüğe) daha yakın</b> olduğuna bakarız. Birler basamağı 0–4 ise aşağı, <b>5–9 ise yukarı</b> yuvarlarız. Örneğin 46 → 50, 43 → 40, 45 → 50. Yüzlüğe yuvarlarken onlar basamağına bakarız: 362 → 400, 349 → 300.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+let M = 10;
+function draw() {
+  const max = M === 10 ? 100 : 1000, n = +$('sl').value, base = Math.floor(n / M) * M, lo = Math.max(0, base - M), hi = base + 2 * M;
+  const X = (v) => 40 + (v - lo) / (hi - lo) * 620, r = Math.round(n / M) * M, up = n - base >= M / 2;
+  let s = '<rect width="700" height="200" fill="#F8FAFF"/><line x1="30" y1="110" x2="670" y2="110" stroke="#16203F" stroke-width="3"/>';
+  for (let v = lo; v <= hi; v += M / 10) { const big = v % M === 0; s += '<line x1="' + X(v) + '" y1="' + (big ? 92 : 102) + '" x2="' + X(v) + '" y2="' + (big ? 128 : 118) + '" stroke="#16203F" stroke-width="' + (big ? 3 : 1) + '"/>' + (big ? '<text x="' + X(v) + '" y="152" text-anchor="middle" font-size="18" font-weight="900" fill="#16203F">' + v + '</text>' : ''); }
+  s += '<rect x="' + X(base + M / 2) + '" y="96" width="2" height="28" fill="#E03131"/><text x="' + X(base + M / 2) + '" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#E03131">orta: ' + (base + M / 2) + '</text>';
+  s += '<path d="M' + X(n) + ' 110 Q' + ((X(n) + X(r)) / 2) + ' 40 ' + X(r) + ' 104" fill="none" stroke="#0CA678" stroke-width="3" stroke-dasharray="6 5"/><circle cx="' + X(r) + '" cy="110" r="9" fill="#0CA678"/>';
+  s += '<circle cx="' + X(n) + '" cy="110" r="13" fill="#F97316" stroke="#fff" stroke-width="3"/><text x="' + X(n) + '" y="70" text-anchor="middle" font-size="20" font-weight="900" fill="#C2410C">' + n + '</text>';
+  $('svg').innerHTML = s;
+  const d = M === 10 ? n % 10 : Math.floor(n / 10) % 10;
+  $('ev').className = 'ev ok'; $('ev').textContent = n + ' sayısı en yakın ' + (M === 10 ? 'onluğa' : 'yüzlüğe') + ' yuvarlanınca ' + r + ' olur. ' + (M === 10 ? 'Birler' : 'Onlar') + ' basamağı ' + d + (up ? ' (5 veya daha büyük): yukarı.' : ' (5’ten küçük): aşağı.');
+}
+[$('m10'), $('m100')].forEach((b) => b.onclick = () => { M = +b.dataset.m; $('m10').setAttribute('aria-pressed', M === 10); $('m100').setAttribute('aria-pressed', M === 100); $('sl').max = M === 10 ? 100 : 1000; $('sl').value = M === 10 ? 46 : 362; draw(); });
+$('sl').oninput = draw; draw();
+
+}
+</script>
+</body>
+</html>

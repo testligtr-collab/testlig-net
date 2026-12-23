@@ -1,0 +1,18 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "s2-onar-4",
+  "title": "Onar Onar İleri 5",
+  "q": "64 sayısından başla, önce onar sonra birer sayarak 19 ekle. Sonuç kaç? (64 + 19)",
+  "a": [
+   "83"
+  ],
+  "set": {},
+  "click": [
+   "#tenmode"
+  ],
+  "h": "64 + 10 = 74, sonra + 9.",
+  "note": null,
+  "hide": []
+ }
+}

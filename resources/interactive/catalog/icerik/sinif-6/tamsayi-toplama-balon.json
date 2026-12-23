@@ -1,0 +1,24 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tam Sayılarla Toplama Balonları (Zor)",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "+",
+   "a": [
+    -50,
+    50
+   ],
+   "b": [
+    -50,
+    50
+   ],
+   "neg": true
+  }
+ }
+}

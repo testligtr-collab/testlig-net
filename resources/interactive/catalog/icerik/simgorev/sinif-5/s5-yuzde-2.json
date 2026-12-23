@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s5-yuzde-2",
+  "title": "Yüzde Hesapla 3",
+  "q": "60 sayısının %50’i kaçtır?",
+  "a": [
+   "30"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Yüzdeyi %50, sayıyı 60 yap.",
+  "note": null,
+  "hide": []
+ }
+}

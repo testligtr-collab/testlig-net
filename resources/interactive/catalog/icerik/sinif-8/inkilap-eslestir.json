@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "İnkılap Tarihi: Olay ve Yılı",
+  "grade": "8. sınıf",
+  "subject": "T.C. İnkılap Tarihi",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Mustafa Kemal’in Samsun’a çıkışı",
+    "b": "1919"
+   },
+   {
+    "a": "TBMM’nin açılışı",
+    "b": "1920"
+   },
+   {
+    "a": "Sakarya Meydan Muharebesi",
+    "b": "1921"
+   },
+   {
+    "a": "Büyük Taarruz",
+    "b": "1922"
+   },
+   {
+    "a": "Cumhuriyetin ilanı",
+    "b": "1923"
+   },
+   {
+    "a": "Halifeliğin kaldırılması",
+    "b": "1924"
+   },
+   {
+    "a": "Harf İnkılabı",
+    "b": "1928"
+   },
+   {
+    "a": "Soyadı Kanunu",
+    "b": "1934"
+   }
+  ]
+ }
+}

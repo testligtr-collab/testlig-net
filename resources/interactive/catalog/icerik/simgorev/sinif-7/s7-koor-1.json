@@ -1,0 +1,18 @@
+{
+ "simulasyon": "koordinat",
+ "gorev": {
+  "key": "s7-koor-1",
+  "title": "Koordinat 2",
+  "q": "(−2, 3) noktası hangi bölgededir?",
+  "a": [
+   "ii",
+   "2",
+   "ıı"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Önce x, sonra y.",
+  "note": null,
+  "hide": []
+ }
+}

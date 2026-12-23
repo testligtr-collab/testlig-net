@@ -1,0 +1,16 @@
+{
+ "simulasyon": "sutun-grafik",
+ "gorev": {
+  "key": "s6-grafik-1",
+  "title": "Veri Analizi 2",
+  "q": "Verilerin açıklığı (en büyük − en küçük) kaçtır?",
+  "a": [
+   "5"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Grafikteki ilk değerleri kullan.",
+  "note": null,
+  "hide": []
+ }
+}

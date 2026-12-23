@@ -1,0 +1,65 @@
+{
+ "sablon": "alisveris",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Market Alışverişi (Kuruşlu)",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "kurus": true,
+  "products": [
+   {
+    "n": "Ekmek",
+    "e": "🍞",
+    "p": 10
+   },
+   {
+    "n": "Süt",
+    "e": "🥛",
+    "p": 25
+   },
+   {
+    "n": "Elma (1 kg)",
+    "e": "🍎",
+    "p": 30
+   },
+   {
+    "n": "Defter",
+    "e": "📓",
+    "p": 15
+   },
+   {
+    "n": "Silgi",
+    "e": "🧽",
+    "p": 5
+   },
+   {
+    "n": "Yumurta (10)",
+    "e": "🥚",
+    "p": 45
+   },
+   {
+    "n": "Muz (1 kg)",
+    "e": "🍌",
+    "p": 40
+   },
+   {
+    "n": "Su",
+    "e": "💧",
+    "p": 6
+   },
+   {
+    "n": "Kalem",
+    "e": "✏️",
+    "p": 8
+   },
+   {
+    "n": "Simit",
+    "e": "🥯",
+    "p": 12
+   }
+  ]
+ }
+}

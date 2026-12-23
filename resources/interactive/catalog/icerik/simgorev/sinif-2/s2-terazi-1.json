@@ -1,0 +1,16 @@
+{
+ "simulasyon": "terazi",
+ "gorev": {
+  "key": "s2-terazi-1",
+  "title": "Terazi Problemi 2",
+  "q": "1 kitap ve 1 top kaç birim eder? (5 + 3)",
+  "a": [
+   "8"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Hepsini bir kefeye koy.",
+  "note": null,
+  "hide": []
+ }
+}

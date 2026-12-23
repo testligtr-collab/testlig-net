@@ -1,0 +1,16 @@
+{
+ "simulasyon": "sutun-grafik",
+ "gorev": {
+  "key": "s4-grafik-0",
+  "title": "Grafik Yorumla 1",
+  "q": "Sütun grafiğinde toplam kaç öğrenci var?",
+  "a": [
+   "26"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sütunların üstündeki sayıları kullan.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Fen 6 Sıralama",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": [
+   {
+    "prompt": "Sindirim sırasını diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Ağız",
+     "Yutak",
+     "Yemek borusu",
+     "Mide",
+     "İnce bağırsak"
+    ]
+   },
+   {
+    "prompt": "Havanın yolunu diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Burun",
+     "Yutak",
+     "Gırtlak",
+     "Soluk borusu",
+     "Akciğer"
+    ]
+   },
+   {
+    "prompt": "Gezegenleri büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "Jüpiter",
+     "Satürn",
+     "Dünya",
+     "Mars",
+     "Merkür"
+    ]
+   },
+   {
+    "prompt": "Ses hangi ortamda daha hızlı? Hızlıdan yavaşa.",
+    "top": "En hızlı",
+    "bottom": "En yavaş",
+    "items": [
+     "Katı",
+     "Sıvı",
+     "Gaz"
+    ]
+   }
+  ]
+ }
+}

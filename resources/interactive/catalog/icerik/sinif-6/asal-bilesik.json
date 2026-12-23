@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Asal mı, Bileşik mi?",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "a",
+    "label": "Asal"
+   },
+   {
+    "id": "b",
+    "label": "Bileşik"
+   }
+  ],
+  "items": [
+   {
+    "t": "2",
+    "c": "a"
+   },
+   {
+    "t": "9",
+    "c": "b"
+   },
+   {
+    "t": "11",
+    "c": "a"
+   },
+   {
+    "t": "15",
+    "c": "b"
+   },
+   {
+    "t": "17",
+    "c": "a"
+   },
+   {
+    "t": "21",
+    "c": "b"
+   },
+   {
+    "t": "23",
+    "c": "a"
+   },
+   {
+    "t": "27",
+    "c": "b"
+   },
+   {
+    "t": "29",
+    "c": "a"
+   },
+   {
+    "t": "33",
+    "c": "b"
+   },
+   {
+    "t": "37",
+    "c": "a"
+   },
+   {
+    "t": "51",
+    "c": "b"
+   }
+  ]
+ }
+}

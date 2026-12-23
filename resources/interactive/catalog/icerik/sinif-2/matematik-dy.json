@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Matematik 2",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "45 sayısında 4 onluk ve 5 birlik vardır.",
+    "t": true
+   },
+   {
+    "s": "Tek sayılar 2’ye tam bölünür.",
+    "t": false,
+    "explain": "Çift sayılar 2’ye tam bölünür."
+   },
+   {
+    "s": "1 metre 100 santimetredir.",
+    "t": true
+   },
+   {
+    "s": "3 × 4 = 12",
+    "t": true
+   },
+   {
+    "s": "Yarım saat 30 dakikadır.",
+    "t": true
+   },
+   {
+    "s": "Bir üçgenin 4 kenarı vardır.",
+    "t": false,
+    "explain": "Üçgenin 3 kenarı vardır."
+   },
+   {
+    "s": "99’dan sonra 100 gelir.",
+    "t": true
+   },
+   {
+    "s": "1 lira 10 kuruştur.",
+    "t": false,
+    "explain": "1 lira 100 kuruştur."
+   },
+   {
+    "s": "Bir yılda 12 ay vardır.",
+    "t": true
+   },
+   {
+    "s": "50 ile 50’nin toplamı 100’dür.",
+    "t": true
+   }
+  ]
+ }
+}

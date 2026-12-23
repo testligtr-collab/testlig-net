@@ -1,0 +1,55 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Rakam ve Yazısı",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "mode": "memory",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "1",
+    "b": "bir"
+   },
+   {
+    "a": "2",
+    "b": "iki"
+   },
+   {
+    "a": "3",
+    "b": "üç"
+   },
+   {
+    "a": "4",
+    "b": "dört"
+   },
+   {
+    "a": "5",
+    "b": "beş"
+   },
+   {
+    "a": "6",
+    "b": "altı"
+   },
+   {
+    "a": "7",
+    "b": "yedi"
+   },
+   {
+    "a": "8",
+    "b": "sekiz"
+   },
+   {
+    "a": "9",
+    "b": "dokuz"
+   },
+   {
+    "a": "10",
+    "b": "on"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "s6-yog-0",
+  "title": "Yoğunluk: Demir",
+  "q": "Demir seç, hacmi 20 cm³ yap. Kütlesi kaç gram olur?",
+  "a": [
+   "158.0",
+   "158,0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kütle = yoğunluk × hacim.",
+  "note": null,
+  "hide": []
+ }
+}

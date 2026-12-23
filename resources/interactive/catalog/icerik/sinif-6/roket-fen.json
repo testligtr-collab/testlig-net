@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Fen 6",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "SÜRAT",
+    "clue": "Birim zamanda alınan yol"
+   },
+   {
+    "w": "BİLEŞKE",
+    "clue": "Kuvvetlerin ortak etkisi"
+   },
+   {
+    "w": "YOĞUNLUK",
+    "clue": "Kütle bölü hacim"
+   },
+   {
+    "w": "YALITIM",
+    "clue": "Isı kaybını azaltmak"
+   },
+   {
+    "w": "DİRENÇ",
+    "clue": "Elektrik akımına karşı koyma"
+   },
+   {
+    "w": "GÜNEŞ",
+    "clue": "Sistemin merkezindeki yıldız"
+   },
+   {
+    "w": "SİNDİRİM",
+    "clue": "Besinlerin küçük parçalara ayrılması"
+   }
+  ]
+ }
+}

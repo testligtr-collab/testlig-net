@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Türkçe 5",
+  "grade": "5. sınıf",
+  "subject": "Türkçe",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Eş sesli sözcüklerin yazılışı aynı, anlamı farklıdır.",
+    "t": true
+   },
+   {
+    "s": "Deyimler genellikle mecaz anlamlıdır.",
+    "t": true
+   },
+   {
+    "s": "Atasözleri kalıplaşmış, öğüt veren sözlerdir.",
+    "t": true
+   },
+   {
+    "s": "Ana fikir her zaman başlıktır.",
+    "t": false,
+    "explain": "Ana fikir metnin vermek istediği mesajdır, başlık olmayabilir."
+   },
+   {
+    "s": "“Kitapçı” sözcüğünde yapım eki vardır.",
+    "t": true
+   },
+   {
+    "s": "Ünlem işareti soru cümlelerinin sonuna konur.",
+    "t": false,
+    "explain": "Soru cümlelerinin sonuna soru işareti konur."
+   },
+   {
+    "s": "Hikâyenin unsurları olay, kişi, yer ve zamandır.",
+    "t": true
+   },
+   {
+    "s": "“Okul” sözcüğü bir fiildir.",
+    "t": false,
+    "explain": "“Okul” bir isimdir."
+   },
+   {
+    "s": "Gerçek anlam, sözcüğün ilk akla gelen anlamıdır.",
+    "t": true
+   },
+   {
+    "s": "Virgül sıralı sözcükleri ayırmak için kullanılır.",
+    "t": true
+   }
+  ]
+ }
+}

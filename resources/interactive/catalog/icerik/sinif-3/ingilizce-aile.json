@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Family",
+  "grade": "3. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "mother",
+    "b": "anne"
+   },
+   {
+    "a": "father",
+    "b": "baba"
+   },
+   {
+    "a": "sister",
+    "b": "kız kardeş"
+   },
+   {
+    "a": "brother",
+    "b": "erkek kardeş"
+   },
+   {
+    "a": "grandma",
+    "b": "büyükanne"
+   },
+   {
+    "a": "grandpa",
+    "b": "büyükbaba"
+   },
+   {
+    "a": "uncle",
+    "b": "amca/dayı"
+   },
+   {
+    "a": "aunt",
+    "b": "hala/teyze"
+   }
+  ]
+ }
+}

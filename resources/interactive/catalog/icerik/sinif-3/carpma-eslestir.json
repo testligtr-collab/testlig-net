@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çarpım ve Sonucu",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "mode": "memory",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "6 × 7",
+    "b": "42"
+   },
+   {
+    "a": "8 × 9",
+    "b": "72"
+   },
+   {
+    "a": "7 × 7",
+    "b": "49"
+   },
+   {
+    "a": "9 × 6",
+    "b": "54"
+   },
+   {
+    "a": "8 × 4",
+    "b": "32"
+   },
+   {
+    "a": "6 × 6",
+    "b": "36"
+   },
+   {
+    "a": "9 × 9",
+    "b": "81"
+   },
+   {
+    "a": "7 × 8",
+    "b": "56"
+   }
+  ]
+ }
+}

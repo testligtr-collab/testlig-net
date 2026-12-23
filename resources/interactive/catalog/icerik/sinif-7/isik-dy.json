@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Işık",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Beyaz ışık birçok rengin karışımıdır.",
+    "t": true
+   },
+   {
+    "s": "Siyah cisimler ışığı en çok yansıtır.",
+    "t": false,
+    "explain": "Siyah cisimler ışığın büyük kısmını soğurur."
+   },
+   {
+    "s": "Düz aynada görüntü, cisimle aynı büyüklüktedir.",
+    "t": true
+   },
+   {
+    "s": "Işık, bir ortamdan başka bir ortama geçerken doğrultu değiştirebilir; buna kırılma denir.",
+    "t": true
+   },
+   {
+    "s": "Kırmızı bir cisim, kırmızı ışığı yansıtır.",
+    "t": true
+   },
+   {
+    "s": "Işık boşlukta yayılamaz.",
+    "t": false,
+    "explain": "Işık boşlukta da yayılır; Güneş ışığı uzay boşluğunu geçerek gelir."
+   },
+   {
+    "s": "Mercekler ışığı yansıtarak görüntü oluşturur.",
+    "t": false,
+    "explain": "Mercekler ışığı kırarak görüntü oluşturur."
+   },
+   {
+    "s": "İnce kenarlı mercek ışığı toplar.",
+    "t": true
+   },
+   {
+    "s": "Kalın kenarlı mercek ışığı dağıtır.",
+    "t": true
+   },
+   {
+    "s": "Gökkuşağı, Güneş ışığının su damlalarında kırılmasıyla oluşur.",
+    "t": true
+   }
+  ]
+ }
+}

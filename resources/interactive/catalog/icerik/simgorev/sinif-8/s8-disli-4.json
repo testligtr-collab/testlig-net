@@ -1,0 +1,17 @@
+{
+ "simulasyon": "disliler",
+ "gorev": {
+  "key": "s8-disli-4",
+  "title": "Dönme Yönü",
+  "q": "Birbirine geçmiş iki dişli aynı yönde mi döner, ters yönde mi?",
+  "a": [
+   "ters",
+   "ters yönde"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kırmızı çizgileri izle.",
+  "note": null,
+  "hide": []
+ }
+}

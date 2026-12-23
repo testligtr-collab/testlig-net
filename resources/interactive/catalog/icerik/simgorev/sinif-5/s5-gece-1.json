@@ -1,0 +1,19 @@
+{
+ "simulasyon": "gece-gunduz",
+ "gorev": {
+  "key": "s5-gece-1",
+  "title": "Güneş Doğuyor",
+  "q": "Simülasyonda Türkiye saat kaçta gece tarafından gündüz tarafına geçiyor?",
+  "a": [
+   "6",
+   "06",
+   "6.00",
+   "06:00"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Saati yavaş yavaş artır.",
+  "note": null,
+  "hide": []
+ }
+}

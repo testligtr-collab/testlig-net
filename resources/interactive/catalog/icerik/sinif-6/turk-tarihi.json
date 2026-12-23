@@ -1,0 +1,37 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sıralama: İlk Türk Devletleri ve İslamiyet",
+  "grade": "6. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": [
+   {
+    "prompt": "Olayları eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Göktürk Devleti’nin kuruluşu",
+     "Talas Savaşı",
+     "Malazgirt Savaşı",
+     "Miryokefalon Savaşı"
+    ],
+    "explain": "552 · 751 · 1071 · 1176"
+   },
+   {
+    "prompt": "Olayları eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Uygur Devleti’nin kuruluşu",
+     "Karahanlıların İslamiyet’i kabulü",
+     "Dandanakan Savaşı",
+     "Malazgirt Savaşı"
+    ],
+    "explain": "744 · 10. yüzyıl · 1040 · 1071"
+   }
+  ]
+ }
+}

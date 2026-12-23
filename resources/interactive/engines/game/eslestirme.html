@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hafıza Kartları — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--navy-2:#222C4D;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;
+  --ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:640px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.deco{display:flex;gap:8px}.deco i{width:54px;height:72px;border-radius:12px;background:var(--navy);display:block;box-shadow:0 6px 16px rgba(22,32,63,.2)}
+.deco i:nth-child(2){background:var(--orange);transform:rotate(-6deg)}.deco i:nth-child(3){background:#fff;border:2px solid var(--line);transform:rotate(5deg)}
+.modes{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}
+.modes button{padding:10px 14px;border-radius:10px;font-weight:800;background:none;color:var(--muted)}
+.modes button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.hud{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}
+.pill.r{margin-left:auto}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,3),1fr);flex:1;align-content:start}
+.c{perspective:800px;aspect-ratio:3/4;min-height:84px;background:none;padding:0}
+.c .in{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.c.up .in,.c.done .in{transform:rotateY(180deg)}
+.c .f,.c .b{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;padding:8px;text-align:center}
+.c .f{background:var(--navy);box-shadow:0 4px 0 var(--navy-2)}
+.c .f::after{content:"";width:34%;aspect-ratio:1;border-radius:50%;border:4px solid var(--orange);opacity:.85}
+.c .b{background:#fff;border:2px solid var(--line);transform:rotateY(180deg);font-weight:800;font-size:clamp(.85rem,3.6vw,1.15rem);line-height:1.2;word-break:break-word;color:var(--navy)}
+.c .b.k{color:var(--orange-d)}
+.c.done .b{background:var(--ok-s);border-color:var(--ok)}
+.c.miss .b{border-color:var(--bad);animation:sh .3s}
+@keyframes sh{25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+/* eşleştir modu */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;align-content:start}
+.col{display:flex;flex-direction:column;gap:10px}
+.m{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 10px;font-weight:800;font-size:1.05rem;color:var(--navy);min-height:58px;box-shadow:0 3px 0 var(--line)}
+.m.sel{border-color:var(--orange);background:var(--orange-s)}
+.m.done{border-color:var(--ok);background:var(--ok-s);color:#087F5B;opacity:.55;box-shadow:none}
+.m.miss{border-color:var(--bad);animation:sh2 .3s}
+@keyframes sh2{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+.list{width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;text-align:left}
+.list li{list-style:none;padding:6px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.list li:first-child{border:0}.list li span:last-child{color:var(--orange-d)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="deco" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Hafıza Kartları</h1>
+      <p id="t-desc">Kartları çevir, birbirine uyan ikiliyi bul. Ne kadar az hamlede bitirirsen o kadar çok puan!</p>
+      <div class="modes" role="group" aria-label="Oyun türü">
+        <button type="button" data-mode="memory" aria-pressed="true">Hafıza</button>
+        <button type="button" data-mode="match" aria-pressed="false">Eşleştir</button>
+      </div>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud">
+      <div class="pill"><small>Bulunan</small><span id="h-found">0</span>/<span id="h-total">0</span></div>
+      <div class="pill"><small>Hamle</small><span id="h-moves">0</span></div>
+      <div class="pill r"><small>Süre</small><span id="h-time">0:00</span></div>
+    </div>
+    <div id="board"></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats">
+        <div class="stat"><b id="e-moves">0</b><small>Hamle</small></div>
+        <div class="stat"><b id="e-time">0:00</b><small>Süre</small></div>
+        <div class="stat"><b id="e-miss">0</b><small>Hata</small></div>
+      </div>
+      <ul class="list" id="e-list"></ul>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, mode ("memory" | "match"), pairCount (varsayılan 6, en çok 10),
+          pairs: [{ a: "sol/terim", b: "sağ/karşılığı" }]   (a ile b aynı karta düşmez; yalnız a↔b eşleşir)
+  Sonuç: "testlig:game-result", game: "eslestirme".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "İngilizce Kelime Eşleştirme: Hayvanlar",
+  "grade": "5. sınıf",
+  "subject": "İngilizce",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "mode": "memory",
+  "pairCount": 6,
+  "pairs": [
+    {"a": "cat", "b": "kedi"}, {"a": "dog", "b": "köpek"}, {"a": "bird", "b": "kuş"},
+    {"a": "horse", "b": "at"}, {"a": "fish", "b": "balık"}, {"a": "rabbit", "b": "tavşan"},
+    {"a": "cow", "b": "inek"}, {"a": "sheep", "b": "koyun"}, {"a": "duck", "b": "ördek"},
+    {"a": "bear", "b": "ayı"}, {"a": "lion", "b": "aslan"}, {"a": "monkey", "b": "maymun"}
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pool = (raw.pairs || []).filter((p) => p && p.a && p.b);
+  const cfg = { title: raw.title || 'Hafıza Kartları', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '),
+    n: Math.min(pool.length, 10, Math.max(3, Number(raw.pairCount) || 6)), guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit',
+    more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  let mode = raw.mode === 'match' ? 'match' : 'memory';
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig';
+  $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  const modeBtns = document.querySelectorAll('[data-mode]');
+  const setMode = (m) => { mode = m; modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    $('t-desc').textContent = m === 'memory' ? 'Kartları çevir, birbirine uyan ikiliyi bul. Ne kadar az hamlede bitirirsen o kadar çok puan!' : 'Soldan bir kelime, sağdan karşılığını seç. Hepsini en kısa sürede eşleştir!'; };
+  modeBtns.forEach((b) => b.onclick = () => setMode(b.dataset.mode)); setMode(mode);
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  let st, timer;
+
+  function start() {
+    if (pool.length < 3) { alert('Bu oyun için en az 3 eşleşme gerekli.'); return; }
+    const pairs = shuffle(pool).slice(0, cfg.n).map((p, i) => ({ id: i, a: String(p.a), b: String(p.b) }));
+    st = { pairs, found: 0, moves: 0, miss: 0, t0: Date.now(), open: [], lock: false, sel: null };
+    $('h-total').textContent = pairs.length; hud();
+    clearInterval(timer); timer = setInterval(() => $('h-time').textContent = fmt(Math.floor((Date.now() - st.t0) / 1000)), 250);
+    show('s-game'); mode === 'memory' ? memory() : match();
+  }
+  const hud = () => { $('h-found').textContent = st.found; $('h-moves').textContent = st.moves; };
+
+  function memory() {
+    const cards = shuffle(st.pairs.flatMap((p) => [{ id: p.id, t: p.a, k: 1 }, { id: p.id, t: p.b, k: 0 }]));
+    const board = $('board'); board.className = 'grid';
+    const cols = cards.length <= 12 ? (innerWidth < 480 ? 3 : 4) : (innerWidth < 480 ? 4 : 5);
+    board.style.setProperty('--cols', cols); board.innerHTML = '';
+    cards.forEach((c, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'c'; b.setAttribute('aria-label', (i + 1) + '. kart, kapalı');
+      b.innerHTML = '<div class="in"><div class="f"></div><div class="b' + (c.k ? ' k' : '') + '">' + esc(c.t) + '</div></div>';
+      b.onclick = () => flip(b, c); board.appendChild(b);
+    });
+  }
+  function flip(el, c) {
+    if (st.lock || el.classList.contains('up') || el.classList.contains('done')) return;
+    el.classList.add('up'); el.setAttribute('aria-label', c.t); st.open.push({ el, c });
+    if (st.open.length < 2) return;
+    st.moves++; hud(); const [x, y] = st.open; st.open = [];
+    if (x.c.id === y.c.id) { setTimeout(() => { x.el.classList.add('done'); y.el.classList.add('done'); st.found++; hud(); if (st.found === st.pairs.length) setTimeout(finish, 500); }, 300); }
+    else { st.miss++; st.lock = true; setTimeout(() => { x.el.classList.add('miss'); y.el.classList.add('miss'); }, 350);
+      setTimeout(() => { [x, y].forEach((o) => { o.el.classList.remove('up', 'miss'); o.el.setAttribute('aria-label', 'kart, kapalı'); }); st.lock = false; }, 1100); }
+  }
+
+  function match() {
+    const board = $('board'); board.className = 'cols'; board.innerHTML = '<div class="col" id="L"></div><div class="col" id="R"></div>';
+    shuffle(st.pairs).forEach((p) => $('L').appendChild(mk(p, 'a')));
+    shuffle(st.pairs).forEach((p) => $('R').appendChild(mk(p, 'b')));
+  }
+  function mk(p, side) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'm'; b.textContent = p[side];
+    b.onclick = () => {
+      if (b.classList.contains('done')) return;
+      if (!st.sel || st.sel.side === side) { if (st.sel) st.sel.el.classList.remove('sel'); st.sel = { el: b, side, id: p.id }; b.classList.add('sel'); return; }
+      st.moves++; const o = st.sel; st.sel = null; o.el.classList.remove('sel');
+      if (o.id === p.id) { o.el.classList.add('done'); b.classList.add('done'); o.el.disabled = b.disabled = true; st.found++; hud(); if (st.found === st.pairs.length) setTimeout(finish, 400); }
+      else { st.miss++; hud(); [o.el, b].forEach((e) => { e.classList.add('miss'); setTimeout(() => e.classList.remove('miss'), 350); }); }
+    };
+    return b;
+  }
+
+  function finish() {
+    clearInterval(timer);
+    const sec = Math.round((Date.now() - st.t0) / 1000), n = st.pairs.length;
+    const score = Math.max(10, n * 100 - st.miss * 15 - Math.max(0, sec - n * 4) * 2);
+    const stars = st.miss <= Math.ceil(n * (mode === 'memory' ? .7 : .2)) ? 3 : st.miss <= n * (mode === 'memory' ? 1.6 : .6) ? 2 : 1;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = score; $('e-moves').textContent = st.moves; $('e-time').textContent = fmt(sec); $('e-miss').textContent = st.miss;
+    $('e-msg').textContent = ['', 'Tamamladın!', 'Çok iyi hafıza!', 'Süper hafıza! 🧠'][stars];
+    $('e-list').innerHTML = st.pairs.map((p) => '<li><span>' + esc(p.a) + '</span><span>' + esc(p.b) + '</span></li>').join('');
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const result = { type: 'testlig:game-result', game: 'eslestirme', mode, score, correct: n, wrong: st.miss, bestStreak: null, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start;
+})();
+</script>
+</body>
+</html>

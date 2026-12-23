@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XOX Bilgi Yarışması — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;
+  --x:#F97316;--o:#3550E6;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--bad-s:#FDECF2;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:520px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.mini{display:grid;grid-template-columns:repeat(3,38px);gap:4px}.mini b{height:38px;background:#fff;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:1.3rem}
+.seg{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;flex-wrap:wrap;justify-content:center}
+.seg button{padding:10px 14px;border-radius:10px;font-weight:800;background:none;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.names{display:flex;gap:8px;width:100%;max-width:360px}
+.names input{flex:1;min-width:0;padding:12px;border-radius:12px;border:2px solid var(--line);font:inherit;font-weight:800}
+.players{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:12px}
+.pl{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;font-weight:800;text-align:center;transition:border-color .2s,transform .2s}
+.pl .m{font-size:1.4rem;font-weight:900}.pl.x .m{color:var(--x)}.pl.o .m{color:var(--o)}
+.pl.turn.x{border-color:var(--x);transform:scale(1.04)}.pl.turn.o{border-color:var(--o);transform:scale(1.04)}
+.pl small{display:block;color:var(--muted);font-size:.8rem}
+.vs{font-weight:900;color:var(--muted)}
+.status{text-align:center;font-weight:800;min-height:26px;margin-bottom:10px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--navy);padding:10px;border-radius:22px;aspect-ratio:1;width:100%;max-width:420px;margin:0 auto}
+.cell{background:#fff;border-radius:14px;font-size:clamp(2.6rem,14vw,4.4rem);font-weight:900;display:grid;place-items:center}
+.cell.x{color:var(--x)}.cell.o{color:var(--o)}
+.cell.win{background:#FFF7D6}
+.cell.try{background:var(--orange-s)}
+.cell:disabled{cursor:default}
+.dlg{position:fixed;inset:0;background:rgba(22,32,63,.55);display:none;align-items:flex-end;justify-content:center;padding:16px;z-index:5}
+.dlg.on{display:flex}
+.sheet{background:#fff;border-radius:24px;width:100%;max-width:520px;padding:20px;display:flex;flex-direction:column;gap:12px;animation:upx .25s}
+@keyframes upx{from{transform:translateY(40px);opacity:0}}
+.sheet .who{font-weight:800;color:var(--muted);font-size:.9rem}
+.sheet .q{font-size:1.3rem;font-weight:800;line-height:1.3}
+.sheet .opts{display:grid;gap:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;font-weight:800;font-size:1.05rem;text-align:left;color:var(--navy);box-shadow:0 3px 0 var(--line)}
+.opt.ok{background:var(--ok-s);border-color:var(--ok)}.opt.bad{background:var(--bad-s);border-color:var(--bad)}
+.qtimer{height:8px;background:var(--line);border-radius:999px;overflow:hidden}.qtimer i{display:block;height:100%;background:var(--orange);transform-origin:left}
+.fb{font-weight:800;min-height:22px}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:2.4rem;font-weight:900;line-height:1.1}
+.score{display:flex;gap:10px;font-weight:900;font-size:1.3rem}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.ghost{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="mini" aria-hidden="true"><b style="color:#F97316">X</b><b></b><b style="color:#3550E6">O</b><b></b><b style="color:#F97316">X</b><b></b><b style="color:#3550E6">O</b><b></b><b style="color:#F97316">X</b></div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">XOX Bilgi Yarışması</h1>
+      <p>Bir kare seç, soruyu doğru bil, kare senin olsun! Yanlış bilirsen sıra rakibe geçer. Üç kareyi yan yana getiren kazanır.</p>
+      <div class="seg" role="group" aria-label="Rakip">
+        <button type="button" data-vs="bot" aria-pressed="true">Tigi'ye karşı</button>
+        <button type="button" data-vs="two" aria-pressed="false">İki kişi</button>
+      </div>
+      <div class="seg" role="group" aria-label="Tigi'nin seviyesi" id="bot-lv">
+        <button type="button" data-lv="0.55">Kolay</button><button type="button" data-lv="0.75" aria-pressed="true">Orta</button><button type="button" data-lv="0.92">Zor</button>
+      </div>
+      <div class="names" id="names" hidden>
+        <input id="n1" maxlength="14" placeholder="1. oyuncu" aria-label="1. oyuncunun adı">
+        <input id="n2" maxlength="14" placeholder="2. oyuncu" aria-label="2. oyuncunun adı">
+      </div>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="players">
+      <div class="pl x" id="p-x"><div class="m">X</div><span id="p-xn">Sen</span><small id="p-xs">0 doğru</small></div>
+      <div class="vs">vs</div>
+      <div class="pl o" id="p-o"><div class="m">O</div><span id="p-on">Tigi</span><small id="p-os">0 doğru</small></div>
+    </div>
+    <div class="status" id="g-status" aria-live="polite"></div>
+    <div class="board" id="board"></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="big" id="e-title"></div>
+      <div class="score" id="e-score"></div>
+      <p id="e-sub" style="color:var(--muted);font-weight:700"></p>
+      <div class="cta" id="e-cta"></div>
+      <div class="row"><button class="btn" id="b-again">Rövanş</button><button class="btn ghost" id="b-menu">Ayarlar</button></div>
+    </div>
+  </section>
+</div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="d-q">
+  <div class="sheet">
+    <div class="who" id="d-who"></div>
+    <div class="qtimer"><i id="d-bar"></i></div>
+    <div class="q" id="d-q"></div>
+    <div class="opts" id="d-opts"></div>
+    <div class="fb" id="d-fb" aria-live="polite"></div>
+  </div>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, answerSeconds (soru başına süre; varsayılan 20),
+          questions: [{ q, options:[2-4], answer: doğru seçeneğin sırası (0'dan), explain? }]   (Hız Yarışı ile aynı biçim)
+  Tigi: kazanma/engelleme/ortadaki kare stratejisiyle kare seçer; doğru bilme olasılığı seviyeye göre (0.55 / 0.75 / 0.92).
+  Sonuç: "testlig:game-result", game: "xox" (yalnız Tigi'ye karşı oyunda gönderilir).
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "XOX: Türkiye'yi Tanıyalım",
+  "grade": "5. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "answerSeconds": 20,
+  "questions": [
+    {"q": "Türkiye'nin başkenti neresidir?", "options": ["İstanbul", "Ankara", "İzmir", "Bursa"], "answer": 1},
+    {"q": "Türkiye'nin en büyük gölü hangisidir?", "options": ["Tuz Gölü", "Beyşehir Gölü", "Van Gölü", "Eğirdir Gölü"], "answer": 2},
+    {"q": "Türkiye'nin en yüksek dağı hangisidir?", "options": ["Erciyes", "Uludağ", "Ağrı Dağı", "Kaçkar Dağı"], "answer": 2},
+    {"q": "Türkiye kaç coğrafi bölgeye ayrılır?", "options": ["5", "6", "7", "8"], "answer": 2},
+    {"q": "Hem Asya'da hem Avrupa'da toprağı olan şehrimiz hangisidir?", "options": ["İstanbul", "Edirne", "Çanakkale", "Kocaeli"], "answer": 0},
+    {"q": "Türkiye'nin sınırları içinde doğup denize dökülen en uzun akarsu hangisidir?", "options": ["Fırat", "Sakarya", "Kızılırmak", "Yeşilırmak"], "answer": 2},
+    {"q": "Karadeniz Bölgesi'nde en çok yetiştirilen tarım ürünlerinden biri hangisidir?", "options": ["Çay", "Pamuk", "Muz", "Zeytin"], "answer": 0},
+    {"q": "Türkiye üç tarafı denizlerle çevrili olduğu için ne olarak adlandırılır?", "options": ["Ada", "Yarımada", "Körfez", "Kıta"], "answer": 1},
+    {"q": "Türkiye Büyük Millet Meclisi hangi yıl açılmıştır?", "options": ["1919", "1920", "1923", "1938"], "answer": 1},
+    {"q": "Cumhuriyet hangi yıl ilan edilmiştir?", "options": ["1920", "1922", "1923", "1924"], "answer": 2},
+    {"q": "Türkiye'nin güneyindeki deniz hangisidir?", "options": ["Karadeniz", "Ege Denizi", "Marmara Denizi", "Akdeniz"], "answer": 3},
+    {"q": "Kapadokya'daki peri bacaları hangi ilimizdedir?", "options": ["Nevşehir", "Konya", "Antalya", "Trabzon"], "answer": 0},
+    {"q": "Türkiye'nin tamamen kendi sınırları içinde kalan iç denizi hangisidir?", "options": ["Karadeniz", "Marmara Denizi", "Ege Denizi", "Akdeniz"], "answer": 1},
+    {"q": "Pamukkale traverten oluşumları hangi ilimizdedir?", "options": ["Muğla", "Aydın", "Denizli", "Afyonkarahisar"], "answer": 2},
+    {"q": "İstanbul Boğazı hangi iki denizi birbirine bağlar?", "options": ["Karadeniz ile Marmara", "Marmara ile Ege", "Ege ile Akdeniz", "Karadeniz ile Ege"], "answer": 0},
+    {"q": "Türkiye'nin yüz ölçümü en büyük ili hangisidir?", "options": ["Sivas", "Konya", "Erzurum", "Ankara"], "answer": 1}
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pool = (raw.questions || []).filter((x) => x && x.q && Array.isArray(x.options) && x.options[x.answer] !== undefined);
+  const cfg = { title: raw.title || 'XOX Bilgi Yarışması', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), secs: Math.max(8, Math.min(60, Number(raw.answerSeconds) || 20)),
+    guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  let vs = 'bot', botP = 0.75;
+  document.querySelectorAll('[data-vs]').forEach((b) => b.onclick = () => { vs = b.dataset.vs; document.querySelectorAll('[data-vs]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('bot-lv').hidden = vs !== 'bot'; $('names').hidden = vs !== 'two'; });
+  document.querySelectorAll('[data-lv]').forEach((b) => b.onclick = () => { botP = Number(b.dataset.lv); document.querySelectorAll('[data-lv]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  let st, qTimer, botWins = 0, youWins = 0;
+
+  function start() {
+    if (pool.length < 5) { alert('Bu oyun için en az 5 soru gerekli.'); return; }
+    const n1 = ($('n1').value || '').trim() || '1. oyuncu', n2 = ($('n2').value || '').trim() || '2. oyuncu';
+    st = { b: Array(9).fill(''), turn: st && st.firstNext ? st.firstNext : 'x', deck: shuffle(pool), qi: 0, names: vs === 'bot' ? { x: 'Sen', o: 'Tigi' } : { x: n1, o: n2 }, right: { x: 0, o: 0 }, wrong: { x: 0, o: 0 }, busy: false, over: false, t0: Date.now() };
+    st.firstNext = st.turn === 'x' ? 'o' : 'x';
+    $('p-xn').textContent = st.names.x; $('p-on').textContent = st.names.o;
+    const board = $('board'); board.innerHTML = '';
+    for (let i = 0; i < 9; i++) { const c = document.createElement('button'); c.type = 'button'; c.className = 'cell'; c.setAttribute('aria-label', (i + 1) + '. kare, boş'); c.onclick = () => humanPick(i); board.appendChild(c); }
+    show('s-game'); turnUi();
+  }
+  const cells = () => $('board').children;
+  function turnUi() {
+    $('p-x').classList.toggle('turn', st.turn === 'x'); $('p-o').classList.toggle('turn', st.turn === 'o');
+    $('p-xs').textContent = st.right.x + ' doğru'; $('p-os').textContent = st.right.o + ' doğru';
+    const bot = vs === 'bot' && st.turn === 'o';
+    $('g-status').textContent = bot ? 'Tigi düşünüyor…' : st.names[st.turn] + ', bir kare seç (' + st.turn.toUpperCase() + ')';
+    [...cells()].forEach((c, i) => c.disabled = !!st.b[i] || bot || st.busy || st.over);
+    if (bot && !st.over) setTimeout(botMove, 900);
+  }
+  function nextQ() { if (st.qi >= st.deck.length) { st.deck = st.deck.concat(shuffle(pool)); } return st.deck[st.qi++]; }
+  function humanPick(i) { if (st.busy || st.b[i] || st.over || (vs === 'bot' && st.turn === 'o')) return; ask(i, false); }
+  function ask(i, isBot) {
+    st.busy = true; turnUi(); cells()[i].classList.add('try');
+    const item = nextQ(), order = shuffle(item.options.map((_, k) => k));
+    $('d-who').textContent = st.names[st.turn] + ' · ' + (i + 1) + '. kare için soru'; $('d-q').textContent = item.q; $('d-fb').textContent = '';
+    const box = $('d-opts'); box.innerHTML = '';
+    order.forEach((k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = item.options[k]; b.dataset.k = k; b.disabled = isBot; b.onclick = () => resolve(i, item, k, b); box.appendChild(b); });
+    $('dlg').classList.add('on'); if (!isBot) box.firstChild.focus();
+    const t0 = performance.now(), dur = cfg.secs * 1000;
+    cancelAnimationFrame(qTimer);
+    const loop = () => { const left = Math.max(0, dur - (performance.now() - t0)); $('d-bar').style.transform = 'scaleX(' + left / dur + ')'; if (left <= 0 && !isBot) return resolve(i, item, -1, null); qTimer = requestAnimationFrame(loop); };
+    qTimer = requestAnimationFrame(loop);
+    if (isBot) {
+      const right = Math.random() < botP, k = right ? Number(item.answer) : shuffle(item.options.map((_, x) => x).filter((x) => x !== Number(item.answer)))[0];
+      setTimeout(() => { const b = [...box.children].find((x) => Number(x.dataset.k) === k); resolve(i, item, k, b); }, 1400 + Math.random() * 1400);
+    }
+  }
+  function resolve(i, item, k, btn) {
+    if (st.resolved === item) return; st.resolved = item; cancelAnimationFrame(qTimer);
+    const right = k === Number(item.answer), who = st.turn;
+    [...$('d-opts').children].forEach((b) => { b.disabled = true; if (Number(b.dataset.k) === Number(item.answer)) b.classList.add('ok'); });
+    if (btn && !right) btn.classList.add('bad');
+    $('d-fb').textContent = (k === -1 ? 'Süre doldu! ' : right ? 'Doğru! ' : 'Yanlış! ') + (right ? 'Kare ' + st.names[who] + ' oldu.' : 'Sıra rakibe geçiyor.') + (item.explain && !right ? ' ' + item.explain : '');
+    $('d-fb').style.color = right ? 'var(--ok)' : 'var(--bad)';
+    setTimeout(() => {
+      $('dlg').classList.remove('on'); cells()[i].classList.remove('try');
+      if (right) { st.right[who]++; st.b[i] = who; const c = cells()[i]; c.textContent = who.toUpperCase(); c.classList.add(who); c.setAttribute('aria-label', (i + 1) + '. kare, ' + who.toUpperCase()); }
+      else st.wrong[who]++;
+      st.busy = false;
+      const w = winner(st.b);
+      if (w) return finish(w.p, w.line);
+      if (st.b.every(Boolean)) return finish(null);
+      st.turn = who === 'x' ? 'o' : 'x'; turnUi();
+    }, right ? 1100 : 1900);
+  }
+  function winner(b) { for (const l of LINES) { const [a, c, d] = l; if (b[a] && b[a] === b[c] && b[a] === b[d]) return { p: b[a], line: l }; } return null; }
+  function botMove() {
+    if (st.over || st.busy || st.turn !== 'o') return;
+    const b = st.b, empty = b.map((v, i) => v ? null : i).filter((v) => v !== null);
+    const tryWin = (p) => empty.find((i) => { const t = b.slice(); t[i] = p; return winner(t); });
+    let pick = tryWin('o'); if (pick === undefined) pick = tryWin('x');
+    if (pick === undefined && botP > .6 && !b[4]) pick = 4;
+    if (pick === undefined) { const corners = [0, 2, 6, 8].filter((i) => !b[i]); pick = corners.length && Math.random() < .6 ? corners[Math.floor(Math.random() * corners.length)] : empty[Math.floor(Math.random() * empty.length)]; }
+    ask(pick, true);
+  }
+  function finish(w, line) {
+    st.over = true; turnUi();
+    if (line) line.forEach((i) => cells()[i].classList.add('win'));
+    if (vs === 'bot') { if (w === 'x') youWins++; else if (w === 'o') botWins++; }
+    setTimeout(() => {
+      $('e-title').textContent = w ? (vs === 'bot' ? (w === 'x' ? 'Kazandın! 🎉' : 'Tigi kazandı!') : st.names[w] + ' kazandı! 🎉') : 'Berabere!';
+      $('e-score').innerHTML = '<span style="color:var(--x)">' + esc(st.names.x) + ': ' + st.right.x + ' doğru</span><span style="color:var(--o)">' + esc(st.names.o) + ': ' + st.right.o + ' doğru</span>';
+      $('e-sub').textContent = vs === 'bot' ? 'Seri: Sen ' + youWins + ' – ' + botWins + ' Tigi' : '';
+      const cta = $('e-cta');
+      if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+      show('s-end');
+      if (vs === 'bot') {
+        const result = { type: 'testlig:game-result', game: 'xox', outcome: w === 'x' ? 'win' : w === 'o' ? 'loss' : 'draw', score: st.right.x * 10 + (w === 'x' ? 50 : w ? 0 : 20), correct: st.right.x, wrong: st.wrong.x, bestStreak: null, durationSec: Math.round((Date.now() - st.t0) / 1000) };
+        try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
+      }
+    }, line ? 1200 : 600);
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start; $('b-menu').onclick = () => show('s-intro');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "olasilik-torba",
+ "gorev": {
+  "key": "s8-olas-0",
+  "title": "Olasılık 1",
+  "q": "Torbada 3 kırmızı, 2 mavi, 1 yeşil top var. Kırmızı çekme olasılığı nedir?",
+  "a": [
+   "3/6",
+   "1/2"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İstenen ÷ tüm durumlar.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "simulasyon": "koordinat",
+ "gorev": {
+  "key": "s6-koor-2",
+  "title": "Koordinat Düzlemi 3",
+  "q": "(0, 0) noktasına ne ad verilir?",
+  "a": [
+   "başlangıç noktası",
+   "orijin",
+   "baslangic noktasi"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Bölgeler saat yönünün tersine numaralanır: sağ üst I.",
+  "note": null,
+  "hide": []
+ }
+}

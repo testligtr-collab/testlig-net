@@ -1,0 +1,19 @@
+{
+ "simulasyon": "carpma-alan",
+ "gorev": {
+  "key": "s5-alan-0",
+  "title": "İki Basamaklı Çarpma 1",
+  "q": "14 × 12 = ?",
+  "a": [
+   "168"
+  ],
+  "set": {
+   "a": 12,
+   "b": 12
+  },
+  "click": [],
+  "h": "Parçalara ayırıp topla.",
+  "note": null,
+  "hide": []
+ }
+}

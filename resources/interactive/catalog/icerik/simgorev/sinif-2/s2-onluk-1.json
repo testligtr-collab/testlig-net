@@ -1,0 +1,16 @@
+{
+ "simulasyon": "onluk-bloklar",
+ "gorev": {
+  "key": "s2-onluk-1",
+  "title": "Basamak Değeri 2",
+  "q": "73 sayısını bloklarla oluştur. Onlar basamağındaki rakamın basamak değeri kaçtır?",
+  "a": [
+   "70"
+  ],
+  "set": {},
+  "click": [],
+  "h": "7 onluk 3 birlik: onlar basamağı 7 → 70.",
+  "note": null,
+  "hide": []
+ }
+}

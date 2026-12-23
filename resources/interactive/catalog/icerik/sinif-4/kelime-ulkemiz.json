@@ -1,0 +1,53 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Ülkemiz",
+  "grade": "4. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "ANKARA",
+    "clue": "Başkentimiz"
+   },
+   {
+    "w": "İSTANBUL",
+    "clue": "En kalabalık şehrimiz"
+   },
+   {
+    "w": "AĞRI",
+    "clue": "En yüksek dağımızın adını taşıyan il"
+   },
+   {
+    "w": "KIZILIRMAK",
+    "clue": "En uzun nehrimiz"
+   },
+   {
+    "w": "VAN",
+    "clue": "En büyük gölümüzün adını taşıyan il"
+   },
+   {
+    "w": "KARADENİZ",
+    "clue": "Kuzeydeki denizimiz"
+   },
+   {
+    "w": "EGE",
+    "clue": "Batıdaki denizimiz"
+   },
+   {
+    "w": "AKDENİZ",
+    "clue": "Güneydeki denizimiz"
+   },
+   {
+    "w": "MARMARA",
+    "clue": "İç denizimiz"
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Matematik 7",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "RASYONEL",
+    "clue": "a/b biçiminde yazılabilen sayı"
+   },
+   {
+    "w": "DENKLEM",
+    "clue": "Eşitlik içeren cebirsel ifade"
+   },
+   {
+    "w": "ORANTI",
+    "clue": "İki oranın eşitliği"
+   },
+   {
+    "w": "ORTANCA",
+    "clue": "Sıralı verinin ortası"
+   },
+   {
+    "w": "TEPEDEĞER",
+    "clue": "En çok tekrar eden veri"
+   },
+   {
+    "w": "ÇEMBER",
+    "clue": "Merkeze eşit uzaklıktaki noktalar"
+   },
+   {
+    "w": "YAMUK",
+    "clue": "Sadece iki kenarı paralel dörtgen"
+   }
+  ]
+ }
+}

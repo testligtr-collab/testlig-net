@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Kuvvet ve Hareket",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "search",
+  "gridSize": 11,
+  "wordCount": 7,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "İTME",
+    "clue": "Kuvvetin bir türü: …"
+   },
+   {
+    "w": "ÇEKME",
+    "clue": "Kuvvetin bir türü: …"
+   },
+   {
+    "w": "HIZ",
+    "clue": "Hareketin çabukluğu"
+   },
+   {
+    "w": "YÖN",
+    "clue": "Hareketin doğrultusu"
+   },
+   {
+    "w": "SÜRTÜNME",
+    "clue": "Hareketi yavaşlatan kuvvet"
+   },
+   {
+    "w": "KUTUP",
+    "clue": "Mıknatısın uçları"
+   },
+   {
+    "w": "DİNAMOMETRE",
+    "clue": "Kuvvet ölçer"
+   }
+  ]
+ }
+}

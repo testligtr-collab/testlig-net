@@ -1,0 +1,16 @@
+{
+ "simulasyon": "miknatis",
+ "gorev": {
+  "key": "s1-miknatis-0",
+  "title": "Mıknatıs Deneyi 1",
+  "q": "Mıknatıs demir çiviyi çeker mi? (evet / hayır)",
+  "a": [
+   "evet"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Mıknatısı nesnenin yanına sürükle.",
+  "note": null,
+  "hide": []
+ }
+}

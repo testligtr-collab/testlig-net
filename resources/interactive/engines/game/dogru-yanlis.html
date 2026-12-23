@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doğru mu Yanlış mı — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;
+  --ok:#0CA678;--ok-d:#087F5B;--ok-s:#E6F8F1;--bad:#D6336C;--bad-d:#A61E4D;--bad-s:#FDECF2;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;
+  -webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.app{width:100%;max-width:560px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:380px}
+.logo{display:flex;gap:10px}.logo span{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:2.2rem;font-weight:900;color:#fff}
+.hud{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px;align-items:center}
+.pill small{color:var(--muted)}
+.lives{margin-left:auto;letter-spacing:2px;font-size:1.2rem}
+.prog{height:8px;background:#fff;border:1px solid var(--line);border-radius:999px;margin:12px 0;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
+.stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;touch-action:none}
+.card{position:absolute;width:100%;max-width:440px;min-height:260px;background:#fff;border-radius:24px;box-shadow:0 12px 34px rgba(22,32,63,.12);
+  padding:28px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;user-select:none;cursor:grab;will-change:transform}
+.card .n{color:var(--muted);font-weight:800;font-size:.85rem}
+.card .s{font-size:1.35rem;font-weight:800;line-height:1.35}
+.card .hint{color:var(--muted);font-size:.85rem;font-weight:700}
+.stamp{position:absolute;top:18px;font-weight:900;font-size:1.3rem;padding:4px 12px;border:3px solid;border-radius:10px;opacity:0}
+.stamp.t{left:18px;color:var(--ok);border-color:var(--ok);transform:rotate(-12deg)}
+.stamp.f{right:18px;color:var(--bad);border-color:var(--bad);transform:rotate(12deg)}
+.card.fb-ok{background:var(--ok-s)}.card.fb-bad{background:var(--bad-s)}
+.card .ex{font-size:.95rem;font-weight:700;color:var(--navy);display:none}
+.card.fb-ok .ex,.card.fb-bad .ex{display:block}
+.card .verdict{font-weight:900;display:none}.card.fb-ok .verdict{display:block;color:var(--ok-d)}.card.fb-bad .verdict{display:block;color:var(--bad-d)}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ans{padding:18px;border-radius:16px;font-weight:900;font-size:1.2rem;color:#fff}
+.ans.f{background:var(--bad);box-shadow:0 4px 0 var(--bad-d)}.ans.t{background:var(--ok);box-shadow:0 4px 0 var(--ok-d)}
+.ans:active{transform:translateY(3px);box-shadow:none}
+.ans[disabled]{opacity:.5}
+.next{margin-top:12px;display:none}.next.on{display:block}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="logo" aria-hidden="true"><span style="background:#0CA678">D</span><span style="background:#D6336C">Y</span></div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Doğru mu Yanlış mı?</h1>
+      <p>Kartı <b>sağa</b> kaydır: doğru. <b>Sola</b> kaydır: yanlış. İstersen düğmelere de basabilirsin. 3 hakkın var!</p>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud">
+      <div class="pill"><small>Puan</small><span id="h-score">0</span></div>
+      <div class="pill"><small>Seri</small><span id="h-streak">0</span></div>
+      <div class="pill lives" id="h-lives" aria-label="Kalan hak"></div>
+    </div>
+    <div class="prog"><i id="h-prog"></i></div>
+    <div class="stage" id="stage"></div>
+    <div class="answers">
+      <button class="ans f" id="b-f">✗ Yanlış</button>
+      <button class="ans t" id="b-t">✓ Doğru</button>
+    </div>
+    <button class="btn next" id="b-next">Devam →</button>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats">
+        <div class="stat"><b id="e-ok">0</b><small>Doğru</small></div>
+        <div class="stat"><b id="e-bad">0</b><small>Yanlış</small></div>
+        <div class="stat"><b id="e-best">0</b><small>En uzun seri</small></div>
+      </div>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, rounds (kaç kart; varsayılan 12),
+          statements: [{ s: "ifade", t: true|false, explain: "kısa açıklama (yanlışsa doğrusu)" }]
+  Sonuç: "testlig:game-result" (postMessage + DOM olayı), game: "dogru-yanlis".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "Doğru mu Yanlış mı? Güneş Sistemi",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "rounds": 10,
+  "statements": [
+    {"s": "Güneş bir yıldızdır.", "t": true, "explain": "Güneş, kendi ışığını ve ısısını üreten bir yıldızdır."},
+    {"s": "Ay kendi ışığını üretir.", "t": false, "explain": "Ay, Güneş'ten aldığı ışığı yansıtır."},
+    {"s": "Güneş'e en yakın gezegen Merkür'dür.", "t": true, "explain": "Sıralama Merkür, Venüs, Dünya, Mars… diye gider."},
+    {"s": "Güneş sistemindeki en büyük gezegen Satürn'dür.", "t": false, "explain": "En büyük gezegen Jüpiter'dir."},
+    {"s": "Dünya, Güneş'in etrafındaki bir turunu yaklaşık 365 günde tamamlar.", "t": true, "explain": "Bu süre bir yıl olarak kabul edilir."},
+    {"s": "Gece ile gündüz, Dünya'nın Güneş etrafında dolanmasıyla oluşur.", "t": false, "explain": "Gece ve gündüz, Dünya'nın kendi ekseni etrafında dönmesiyle oluşur."},
+    {"s": "Mars'a 'Kızıl Gezegen' denir.", "t": true, "explain": "Yüzeyindeki demir oksit ona kırmızı rengini verir."},
+    {"s": "Ay, Dünya'nın tek doğal uydusudur.", "t": true, "explain": "Dünya'nın bir doğal uydusu vardır: Ay."},
+    {"s": "Venüs, Güneş sistemindeki en sıcak gezegendir.", "t": true, "explain": "Kalın atmosferi ısıyı hapseder; Merkür'den bile sıcaktır."},
+    {"s": "Gezegenler Güneş'in etrafında kare şeklinde yörüngelerde dolanır.", "t": false, "explain": "Yörüngeler elips (yayvan çember) biçimindedir."},
+    {"s": "Ay'ın evreleri, Dünya'nın gölgesinin Ay'ın üzerine düşmesiyle oluşur.", "t": false, "explain": "Evreler, Ay'ın Güneş'ten aydınlanan yüzünü Dünya'dan farklı açılardan görmemizle oluşur."},
+    {"s": "Satürn'ün çevresinde belirgin halkalar vardır.", "t": true, "explain": "Halkalar buz ve kaya parçalarından oluşur."},
+    {"s": "Dünya, Güneş'e en yakın üçüncü gezegendir.", "t": true, "explain": "Merkür ve Venüs'ten sonra gelir."},
+    {"s": "Güneş, Dünya'nın etrafında döner.", "t": false, "explain": "Dünya, Güneş'in etrafında dolanır."}
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pool = (raw.statements || []).filter((x) => x && x.s && typeof x.t === 'boolean');
+  const cfg = { title: raw.title || 'Doğru mu Yanlış mı?', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '),
+    rounds: Math.min(pool.length, Math.max(3, Number(raw.rounds) || 12)), guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit',
+    more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig';
+  $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  let st, card;
+
+  function start() {
+    if (!pool.length) { alert('Bu oyun için içerik bulunamadı.'); return; }
+    st = { deck: shuffle(pool).slice(0, cfg.rounds), i: -1, score: 0, ok: 0, bad: 0, streak: 0, best: 0, lives: 3, busy: false, t0: Date.now() };
+    show('s-game'); hud(); next();
+  }
+  function hud() {
+    $('h-score').textContent = st.score; $('h-streak').textContent = st.streak;
+    $('h-lives').textContent = '❤️'.repeat(st.lives) + '🤍'.repeat(3 - st.lives);
+    $('h-prog').style.width = ((st.i + (st.busy ? 1 : 0)) / st.deck.length * 100) + '%';
+  }
+  function next() {
+    $('b-next').classList.remove('on');
+    st.i++; if (st.i >= st.deck.length || st.lives <= 0) return finish();
+    st.busy = false; hud();
+    const it = st.deck[st.i];
+    $('stage').innerHTML = '';
+    card = document.createElement('div'); card.className = 'card'; card.tabIndex = 0;
+    card.innerHTML = '<div class="stamp t">DOĞRU</div><div class="stamp f">YANLIŞ</div><div class="n">' + (st.i + 1) + ' / ' + st.deck.length +
+      '</div><div class="s">' + esc(it.s) + '</div><div class="verdict"></div><div class="ex">' + esc(it.explain || '') + '</div><div class="hint">← Yanlış · Doğru →</div>';
+    $('stage').appendChild(card); drag(card);
+    $('b-t').disabled = $('b-f').disabled = false;
+  }
+  function answer(val) {
+    if (!st || st.busy) return; st.busy = true;
+    $('b-t').disabled = $('b-f').disabled = true;
+    const it = st.deck[st.i], right = val === it.t;
+    card.style.transition = 'transform .25s'; card.style.transform = 'none';
+    card.querySelectorAll('.stamp').forEach((s) => s.style.opacity = 0);
+    card.querySelector('.hint').style.display = 'none';
+    const v = card.querySelector('.verdict');
+    if (right) { st.ok++; st.streak++; st.best = Math.max(st.best, st.streak); st.score += 10 + Math.min(st.streak - 1, 5) * 2; card.classList.add('fb-ok'); v.textContent = 'Bildin! Bu ifade ' + (it.t ? 'doğru.' : 'yanlış.'); }
+    else { st.bad++; st.streak = 0; st.lives--; card.classList.add('fb-bad'); v.textContent = 'Olmadı. Bu ifade ' + (it.t ? 'doğru.' : 'yanlış.'); }
+    hud();
+    if (right && !it.explain) setTimeout(next, 700); else $('b-next').classList.add('on'), $('b-next').focus();
+  }
+  function drag(el) {
+    let x0 = null, dx = 0;
+    el.addEventListener('pointerdown', (e) => { if (st.busy) return; x0 = e.clientX; dx = 0; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
+    el.addEventListener('pointermove', (e) => {
+      if (x0 === null) return; dx = e.clientX - x0;
+      el.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 18 + 'deg)';
+      el.querySelector('.stamp.t').style.opacity = Math.max(0, dx / 90); el.querySelector('.stamp.f').style.opacity = Math.max(0, -dx / 90);
+    });
+    const up = () => { if (x0 === null) return; x0 = null; if (Math.abs(dx) > 90) answer(dx > 0); else { el.style.transition = 'transform .2s'; el.style.transform = 'none'; el.querySelectorAll('.stamp').forEach((s) => s.style.opacity = 0); } };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  function finish() {
+    const total = st.ok + st.bad, acc = total ? st.ok / total : 0;
+    const stars = st.lives <= 0 ? (st.ok >= 3 ? 1 : 0) : acc >= .9 ? 3 : acc >= .7 ? 2 : 1;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-ok').textContent = st.ok; $('e-bad').textContent = st.bad; $('e-best').textContent = st.best;
+    $('e-msg').textContent = st.lives <= 0 ? 'Hakların bitti, bir daha dene!' : ['Bir dahakine daha iyi!', 'İyi iş!', 'Çok iyi!', 'Kusursuz! 🎉'][stars];
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const result = { type: 'testlig:game-result', game: 'dogru-yanlis', score: st.score, correct: st.ok, wrong: st.bad, bestStreak: st.best, durationSec: Math.round((Date.now() - st.t0) / 1000) };
+    try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start;
+  $('b-t').onclick = () => answer(true); $('b-f').onclick = () => answer(false); $('b-next').onclick = next;
+  document.addEventListener('keydown', (e) => {
+    if (!$('s-game').classList.contains('on')) return;
+    if (e.key === 'ArrowRight') answer(true); else if (e.key === 'ArrowLeft') answer(false);
+    else if ((e.key === 'Enter' || e.key === ' ') && $('b-next').classList.contains('on')) { e.preventDefault(); next(); }
+  });
+})();
+</script>
+</body>
+</html>

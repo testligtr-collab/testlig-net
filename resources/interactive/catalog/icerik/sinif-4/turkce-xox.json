@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Türkçe 4",
+  "grade": "4. sınıf",
+  "subject": "Türkçe",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "“Güzel” sözcüğünün zıt anlamlısı?",
+    "options": [
+     "çirkin",
+     "hoş",
+     "iyi",
+     "tatlı"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi özel isimdir?",
+    "options": [
+     "Ankara",
+     "kalem",
+     "çiçek",
+     "şehir"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Soru cümlesinin sonuna ne konur?",
+    "options": [
+     "?",
+     "!",
+     ".",
+     ","
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Siyah”ın eş anlamlısı?",
+    "options": [
+     "kara",
+     "ak",
+     "al",
+     "boz"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Kitaplık” sözcüğünün kökü?",
+    "options": [
+     "kitap",
+     "kitaplı",
+     "lık",
+     "kit"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir atasözüdür?",
+    "options": [
+     "Damlaya damlaya göl olur",
+     "Göz atmak",
+     "Ağzı açık kalmak",
+     "Kulak asmak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Yaz” sözcüğü kaç anlamlıdır?",
+    "options": [
+     "Birden çok (eş sesli)",
+     "Tek",
+     "Hiç",
+     "İki ama aynı"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi kesme işareti ister?",
+    "options": [
+     "Ali’nin",
+     "evin",
+     "kalemin",
+     "okulun"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Paragrafta ana fikir ne demektir?",
+    "options": [
+     "Asıl verilmek istenen mesaj",
+     "İlk cümle",
+     "Başlık",
+     "Son kelime"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi büyük harfle başlar?",
+    "options": [
+     "Türkiye",
+     "masa",
+     "kalem",
+     "ağaç"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Hızlı” sözcüğü ne tür sözcüktür?",
+    "options": [
+     "Niteleme sözcüğü",
+     "İsim",
+     "Fiil",
+     "Bağlaç"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir duygu bildirir?",
+    "options": [
+     "Çok mutluyum!",
+     "Kapı açık.",
+     "Saat beş.",
+     "Masa büyük."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Kar” ve “kâr” sözcükleri?",
+    "options": [
+     "Farklı anlamlı",
+     "Aynı anlamlı",
+     "Zıt anlamlı",
+     "Eş anlamlı"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi sıfat (niteleme) içerir?",
+    "options": [
+     "Kırmızı elma",
+     "Elma",
+     "Koştu",
+     "Ve"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Karıştırma: Kalıtım",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "anagram",
+  "gridSize": 10,
+  "wordCount": 7,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "GEN",
+    "clue": "Kalıtım birimi"
+   },
+   {
+    "w": "DNA",
+    "clue": "Kalıtım molekülü"
+   },
+   {
+    "w": "MUTASYON",
+    "clue": "Kalıcı kalıtsal değişim"
+   },
+   {
+    "w": "ALEL",
+    "clue": "Bir genin farklı biçimleri"
+   },
+   {
+    "w": "NÜKLEOTİT",
+    "clue": "DNA’nın yapı birimi"
+   },
+   {
+    "w": "FENOTİP",
+    "clue": "Dışa yansıyan özellik"
+   },
+   {
+    "w": "GENOTİP",
+    "clue": "Kalıtsal yapı"
+   }
+  ]
+ }
+}

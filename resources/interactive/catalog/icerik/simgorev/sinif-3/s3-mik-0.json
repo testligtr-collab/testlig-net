@@ -1,0 +1,18 @@
+{
+ "simulasyon": "miknatis",
+ "gorev": {
+  "key": "s3-mik-0",
+  "title": "Mıknatısın Kutupları",
+  "q": "Kutuplar bölümünde S ile N kutbunu yaklaştır. Birbirlerini iterler mi, çekerler mi?",
+  "a": [
+   "çeker",
+   "çekerler",
+   "ceker"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Zıt kutuplar…",
+  "note": null,
+  "hide": []
+ }
+}

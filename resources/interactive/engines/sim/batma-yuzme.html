@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batma ve Yüzme — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+canvas{display:block;width:100%}
+.shelf{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border-top:1px solid var(--line);justify-content:center}
+.shelf button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 10px;font:inherit;font-weight:800;min-height:44px;cursor:pointer;color:var(--navy);display:flex;align-items:center;gap:6px}
+.shelf button i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.box h2{font-size:1rem}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 4px;font:inherit;font-weight:800;min-height:48px;cursor:pointer;color:var(--navy)}
+.seg button small{display:block;color:var(--muted);font-size:.75rem}
+.seg button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.row button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.pred{display:flex;gap:6px}
+.pred button{flex:1;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;font:inherit;font-weight:800;min-height:44px;cursor:pointer}
+.pred button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800}
+.ev.ok{background:var(--ok-s);color:#087F5B}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{padding:5px 4px;border-top:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-size:.78rem;border:0}
+.y{color:#087F5B;font-weight:800}.n{color:#A61E4D;font-weight:800}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Batma ve Yüzme</h1>
+  <p class="sub">6. sınıf · Fen Bilimleri — Önce tahmin et, sonra cismi sıvıya bırak. Hangi cisimler yüzer, hangileri batar?</p>
+  <div class="wrap">
+    <div class="stage"><canvas id="c" aria-label="Sıvı dolu kap ve içine bırakılan cisimler"></canvas>
+      <div class="shelf" id="shelf" aria-label="Cisimler: birini seçip kaba bırak"></div></div>
+    <div class="side">
+      <div class="box"><h2>Sıvı</h2><div class="seg" id="liq"></div></div>
+      <div class="box">
+        <h2>Tahminin (sonraki cisim için)</h2>
+        <div class="pred" id="pred"><button data-p="yuzer" aria-pressed="false">Yüzer</button><button data-p="batar" aria-pressed="false">Batar</button></div>
+        <div class="ev" id="ev" aria-live="polite">Bir tahmin seç, sonra raftaki bir cisme dokun.</div>
+        <div class="row"><button class="sec" id="clear">Kabı boşalt</button></div>
+      </div>
+      <div class="box"><h2>Gözlem tablom</h2><table><thead><tr><th>Cisim</th><th>Sıvı</th><th>Sonuç</th><th>Tahmin</th></tr></thead><tbody id="tbl"><tr><td colspan="4" style="color:var(--muted)">Henüz deneme yok.</td></tr></tbody></table></div>
+      <div class="box">
+        <h2>Kendi cismini yap</h2>
+        <div class="lab"><label for="mm">Kütle</label><span id="mm-v"></span></div><input type="range" id="mm" min="10" max="400" step="10" value="120">
+        <div class="lab"><label for="vv">Hacim</label><span id="vv-v"></span></div><input type="range" id="vv" min="20" max="400" step="10" value="200">
+        <div class="lab"><span>Yoğunluk = kütle ÷ hacim</span><span id="dd-v"></span></div>
+        <div class="row"><button id="mine">Kaba bırak</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    Bir cismin batıp batmaması <b>ağırlığına değil yoğunluğuna</b> bağlıdır. <b>Yoğunluk = kütle ÷ hacim</b>. Yoğunluğu sıvınınkinden <b>küçük</b> olan cisim yüzer, <b>büyük</b> olan batar. Yüzen cismin ne kadarının sıvıya gömüldüğü de bu iki yoğunluğun oranına bağlıdır. Tuzlu suyun yoğunluğu saf sudan büyüktür; bu yüzden saf suda batan yumurta tuzlu suda yüzebilir.
+    (Yoğunluklar g/cm³ cinsinden ve yaklaşıktır.)
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const LIQ = [{ n: 'Su', d: 1.0, c: 'rgba(77,171,247,.45)' }, { n: 'Zeytinyağı', d: 0.91, c: 'rgba(250,176,5,.45)' }, { n: 'Tuzlu su', d: 1.2, c: 'rgba(21,170,191,.45)' }];
+const OBJ = [
+  { n: 'Mantar tıpa', d: .24, c: '#C68A4E', s: 'r', z: 22 }, { n: 'Tahta blok', d: .6, c: '#A9743B', s: 'r', z: 34 }, { n: 'Elma', d: .8, c: '#E03131', s: 'o', z: 28 },
+  { n: 'Buz küpü', d: .92, c: '#D0EBFF', s: 'r', z: 26 }, { n: 'Yumurta', d: 1.03, c: '#F8F0E3', s: 'e', z: 24 }, { n: 'Plastik kalemlik', d: 1.15, c: '#7048E8', s: 'r', z: 26 },
+  { n: 'Alüminyum küp', d: 2.7, c: '#ADB5BD', s: 'r', z: 22 }, { n: 'Taş', d: 2.6, c: '#868E96', s: 'o', z: 24 }, { n: 'Demir bilye', d: 7.9, c: '#495057', s: 'o', z: 16 },
+];
+let li = 0, pred = null, items = [], log = [], last = performance.now();
+$('liq').innerHTML = LIQ.map((l, i) => '<button type="button" aria-pressed="' + (i === 0) + '">' + l.n + '<small>' + l.d.toLocaleString('tr-TR') + ' g/cm³</small></button>').join('');
+[...$('liq').children].forEach((b, i) => b.onclick = () => { li = i; [...$('liq').children].forEach((z, k) => z.setAttribute('aria-pressed', String(k === i))); items.forEach((o) => { o.settled = false; o.reported = false; }); });
+$('shelf').innerHTML = OBJ.map((o, i) => '<button type="button" data-i="' + i + '"><i style="background:' + o.c + '"></i>' + o.n + '</button>').join('');
+$('shelf').querySelectorAll('button').forEach((b) => b.onclick = () => drop(OBJ[+b.dataset.i]));
+document.querySelectorAll('#pred button').forEach((b) => b.onclick = () => { pred = b.dataset.p; document.querySelectorAll('#pred button').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); });
+const c = $('c'), x = c.getContext('2d'); let W = 600, H = 400;
+function drop(o) {
+  const slots = 6, used = new Set(items.map((i) => i.slot)); let slot = 0; while (used.has(slot) && slot < slots) slot++; if (slot >= slots) { items.shift(); slot = 0; items.forEach((it, k) => it.slot = k); slot = items.length; }
+  items.push({ ...o, slot, y: -o.z, v: 0, pred, settled: false, reported: false });
+  pred = null; document.querySelectorAll('#pred button').forEach((z) => z.setAttribute('aria-pressed', 'false'));
+}
+function step(dt) {
+  const L = LIQ[li], top = H * .3, bottom = H - 24;
+  items.forEach((o) => {
+    const size = o.z * (W / 600) * 1.5, yTop = o.y - size / 2;
+    const sub = Math.max(0, Math.min(1, (o.y + size / 2 - top) / size)); // gömülü oran
+    const g = 900, buoy = g * L.d / o.d * sub;
+    let a = g - buoy - (sub > 0 ? o.v * 3 : 0);
+    o.v += a * dt;
+    if (sub >= 1 && o.d > L.d) o.v = Math.max(o.v, 45); if (sub >= 1 && o.d < L.d) o.v = Math.min(o.v, -45);
+    o.y += o.v * dt;
+    if (o.y + size / 2 > bottom) { o.y = bottom - size / 2; o.v = 0; }
+    if (!o.reported && sub > 0 && Math.abs(o.v) < 8 && (o.y + size / 2 >= bottom - .5 || Math.abs(sub - o.d / L.d) < .06)) { o.reported = true; report(o, o.d < L.d); }
+  });
+}
+function report(o, floats) {
+  const L = LIQ[li], ok = o.pred ? (o.pred === 'yuzer') === floats : null;
+  log.unshift({ n: o.n, l: L.n, f: floats, p: o.pred, ok }); log = log.slice(0, 10);
+  $('tbl').innerHTML = log.map((r) => '<tr><td>' + r.n + '</td><td>' + r.l + '</td><td class="' + (r.f ? 'y">Yüzdü' : 'n">Battı') + '</td><td>' + (r.p == null ? '—' : r.ok ? '✓' : '✗') + '</td></tr>').join('');
+  const ev = $('ev'); ev.className = 'ev' + (ok ? ' ok' : '');
+  ev.textContent = o.n + ' (' + o.d.toLocaleString('tr-TR') + ') ' + L.n.toLowerCase() + (floats ? 'da yüzdü: yoğunluğu sıvıdan küçük.' : 'da battı: yoğunluğu sıvıdan büyük.') + (ok === true ? ' Tahminin doğru!' : ok === false ? ' Tahminin tutmadı.' : '');
+  if (floats) ev.textContent += ' Yaklaşık %' + Math.round(o.d / L.d * 100) + '’si sıvının içinde.';
+}
+function draw() {
+  const w = c.clientWidth, h = Math.round(Math.max(300, Math.min(440, w * .7))), dp = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * dp) || c.height !== Math.round(h * dp)) { c.width = Math.round(w * dp); c.height = Math.round(h * dp); c.style.height = h + 'px'; }
+  x.setTransform(dp, 0, 0, dp, 0, 0); W = w; H = h; x.clearRect(0, 0, w, h);
+  const L = LIQ[li], top = h * .3, left = 20, right = w - 20, bottom = h - 24;
+  x.fillStyle = L.c; x.fillRect(left, top, right - left, bottom - top);
+  x.strokeStyle = 'rgba(22,32,63,.25)'; x.lineWidth = 2; x.beginPath(); x.moveTo(left, top); x.lineTo(right, top); x.stroke();
+  items.forEach((o) => {
+    const size = o.z * (w / 600) * 1.5, cx = left + (right - left) * (o.slot + .5) / 6;
+    x.fillStyle = o.c; x.strokeStyle = 'rgba(0,0,0,.35)'; x.lineWidth = 2; x.beginPath();
+    if (o.s === 'r') x.rect(cx - size / 2, o.y - size / 2, size, size); else if (o.s === 'e') x.ellipse(cx, o.y, size * .38, size / 2, 0, 0, Math.PI * 2); else x.arc(cx, o.y, size / 2, 0, Math.PI * 2);
+    x.fill(); x.stroke();
+    x.fillStyle = '#16203F'; x.font = '800 11px Nunito,system-ui'; x.textAlign = 'center'; x.fillText(o.n, cx, o.y - size / 2 - 6); x.textAlign = 'left';
+  });
+  x.strokeStyle = '#495057'; x.lineWidth = 5; x.beginPath(); x.moveTo(left - 2, top - 30); x.lineTo(left - 2, bottom + 2); x.lineTo(right + 2, bottom + 2); x.lineTo(right + 2, top - 30); x.stroke();
+  x.fillStyle = '#16203F'; x.font = '900 14px Nunito,system-ui'; x.textAlign = 'right'; x.fillText(L.n + ' · ' + L.d.toLocaleString('tr-TR') + ' g/cm³', right - 8, top - 10); x.textAlign = 'left';
+}
+function loop(t) { const dt = Math.min(.033, (t - last) / 1000); last = t; for (let i = 0; i < 3; i++) step(dt / 3); draw(); requestAnimationFrame(loop); }
+$('clear').onclick = () => { items = []; };
+function mineUpd() { const m = +$('mm').value, v = +$('vv').value; $('mm-v').textContent = m + ' g'; $('vv-v').textContent = v + ' cm³'; $('dd-v').textContent = (Math.round(m / v * 100) / 100).toLocaleString('tr-TR') + ' g/cm³'; }
+$('mm').oninput = mineUpd; $('vv').oninput = mineUpd; mineUpd();
+$('mine').onclick = () => { const m = +$('mm').value, v = +$('vv').value; drop({ n: 'Benim cismim', d: m / v, c: '#F97316', s: 'r', z: 16 + Math.sqrt(v) * 1.2 }); };
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

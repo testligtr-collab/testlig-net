@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Evimizdeki Eşyalar",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "MASA",
+    "clue": "Üstünde yemek yeriz"
+   },
+   {
+    "w": "KOLTUK",
+    "clue": "Salonda otururuz"
+   },
+   {
+    "w": "YATAK",
+    "clue": "Üstünde uyuruz"
+   },
+   {
+    "w": "DOLAP",
+    "clue": "Giysilerimizi koyarız"
+   },
+   {
+    "w": "LAMBA",
+    "clue": "Odayı aydınlatır"
+   },
+   {
+    "w": "HALI",
+    "clue": "Yere serilir"
+   },
+   {
+    "w": "AYNA",
+    "clue": "Kendimizi görürüz"
+   }
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kesir ve Ondalık Gösterim",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "mode": "memory",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "1/2",
+    "b": "0,5"
+   },
+   {
+    "a": "1/4",
+    "b": "0,25"
+   },
+   {
+    "a": "3/4",
+    "b": "0,75"
+   },
+   {
+    "a": "1/10",
+    "b": "0,1"
+   },
+   {
+    "a": "7/10",
+    "b": "0,7"
+   },
+   {
+    "a": "1/5",
+    "b": "0,2"
+   },
+   {
+    "a": "3/100",
+    "b": "0,03"
+   },
+   {
+    "a": "2/5",
+    "b": "0,4"
+   }
+  ]
+ }
+}

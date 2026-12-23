@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Taşıtlar",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "OTOBÜS",
+    "clue": "Çok yolcu taşır"
+   },
+   {
+    "w": "TREN",
+    "clue": "Raylarda gider"
+   },
+   {
+    "w": "UÇAK",
+    "clue": "Gökyüzünde uçar"
+   },
+   {
+    "w": "GEMİ",
+    "clue": "Denizde gider"
+   },
+   {
+    "w": "BİSİKLET",
+    "clue": "Pedalla gider"
+   },
+   {
+    "w": "TAKSİ",
+    "clue": "Sarı renkli kiralık araç"
+   },
+   {
+    "w": "METRO",
+    "clue": "Yer altında gider"
+   },
+   {
+    "w": "VAPUR",
+    "clue": "Yolcu taşıyan deniz aracı"
+   }
+  ]
+ }
+}

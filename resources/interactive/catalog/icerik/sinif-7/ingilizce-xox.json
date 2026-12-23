@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: English 7",
+  "grade": "7. sınıf",
+  "subject": "İngilizce",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "“Cömert” in English?",
+    "options": [
+     "generous",
+     "selfish",
+     "lazy",
+     "rude"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "He ___ born in 2010.",
+    "options": [
+     "was",
+     "is",
+     "were",
+     "be"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Kirlilik” in English?",
+    "options": [
+     "pollution",
+     "solution",
+     "station",
+     "nation"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which is a past form?",
+    "options": [
+     "went",
+     "go",
+     "going",
+     "goes"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Hakem” in English?",
+    "options": [
+     "referee",
+     "player",
+     "coach",
+     "fan"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "I ___ watching TV now.",
+    "options": [
+     "am",
+     "is",
+     "are",
+     "be"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Biography” is about…",
+    "options": [
+     "a person’s life",
+     "a country",
+     "an animal",
+     "a sport"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Geri dönüştürmek”?",
+    "options": [
+     "recycle",
+     "reuse",
+     "refuse",
+     "repeat"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "The opposite of “honest”?",
+    "options": [
+     "dishonest",
+     "generous",
+     "clever",
+     "kind"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which is a TV programme type?",
+    "options": [
+     "sitcom",
+     "stadium",
+     "subway",
+     "sunny"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Kutlama” in English?",
+    "options": [
+     "celebration",
+     "decoration",
+     "invitation",
+     "competition"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "She ___ a medal last year.",
+    "options": [
+     "won",
+     "wins",
+     "win",
+     "winning"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Vahşi yaşam”?",
+    "options": [
+     "wildlife",
+     "lifestyle",
+     "lifetime",
+     "nightlife"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "We should ___ energy.",
+    "options": [
+     "save",
+     "waste",
+     "break",
+     "lose"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

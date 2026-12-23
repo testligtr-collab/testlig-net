@@ -1,0 +1,16 @@
+{
+ "simulasyon": "olasilik-torba",
+ "gorev": {
+  "key": "s8-olas-1",
+  "title": "Olasılık 2",
+  "q": "Yeşil çekme olasılığı nedir?",
+  "a": [
+   "1/6"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İstenen ÷ tüm durumlar.",
+  "note": null,
+  "hide": []
+ }
+}

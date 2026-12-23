@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Eş Anlamlılar",
+  "grade": "3. sınıf",
+  "subject": "Türkçe",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "kırmızı",
+    "b": "al"
+   },
+   {
+    "a": "siyah",
+    "b": "kara"
+   },
+   {
+    "a": "beyaz",
+    "b": "ak"
+   },
+   {
+    "a": "cevap",
+    "b": "yanıt"
+   },
+   {
+    "a": "okul",
+    "b": "mektep"
+   },
+   {
+    "a": "öğrenci",
+    "b": "talebe"
+   },
+   {
+    "a": "yaşlı",
+    "b": "ihtiyar"
+   },
+   {
+    "a": "hediye",
+    "b": "armağan"
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "simulasyon": "analog-saat",
+ "gorev": {
+  "key": "s2-saat-0",
+  "title": "Saati Oku: Çeyrekler 1",
+  "q": "Saat kaç? Rakamla yaz (Örnek: 3.15).",
+  "a": [
+   "2.15",
+   "2:15",
+   "02:15",
+   "02.15"
+  ],
+  "set": {
+   "m": 135
+  },
+  "click": [],
+  "h": "Yelkovan 3’teyse çeyrek geçiyor, 9’daysa çeyrek var.",
+  "note": null,
+  "hide": [
+   "#dg",
+   "#ev",
+   "#mv"
+  ]
+ }
+}

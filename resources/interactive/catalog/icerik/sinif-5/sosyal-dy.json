@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Sosyal 5",
+  "grade": "5. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Çatalhöyük Konya’dadır.",
+    "t": true
+   },
+   {
+    "s": "Haritada mavi renk denizleri gösterir.",
+    "t": true
+   },
+   {
+    "s": "Ülkemiz üç tarafı denizlerle çevrili bir yarımadadır.",
+    "t": true
+   },
+   {
+    "s": "Ekvator’dan kutuplara gidildikçe sıcaklık artar.",
+    "t": false,
+    "explain": "Kutuplara gidildikçe sıcaklık azalır."
+   },
+   {
+    "s": "Mezopotamya Dicle ve Fırat nehirleri arasındadır.",
+    "t": true
+   },
+   {
+    "s": "Çocuk hakları yalnızca okulda geçerlidir.",
+    "t": false,
+    "explain": "Çocuk hakları her yerde geçerlidir."
+   },
+   {
+    "s": "Fındık en çok Karadeniz’de yetişir.",
+    "t": true
+   },
+   {
+    "s": "Vergi vermek vatandaşlık görevidir.",
+    "t": true
+   },
+   {
+    "s": "Hititlerin başkenti Hattuşa’dır.",
+    "t": true
+   },
+   {
+    "s": "İklim günlük hava durumudur.",
+    "t": false,
+    "explain": "İklim, uzun süreli ortalama hava koşullarıdır."
+   }
+  ]
+ }
+}

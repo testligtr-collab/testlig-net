@@ -1,0 +1,23 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çıkarma Balonları (4 basamaklı)",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 75,
+  "generate": {
+   "op": "-",
+   "a": [
+    3000,
+    9999
+   ],
+   "b": [
+    100,
+    2999
+   ]
+  }
+ }
+}

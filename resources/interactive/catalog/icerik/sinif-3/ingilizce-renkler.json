@@ -1,0 +1,55 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Colours",
+  "grade": "3. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "red",
+    "b": "kırmızı"
+   },
+   {
+    "a": "blue",
+    "b": "mavi"
+   },
+   {
+    "a": "yellow",
+    "b": "sarı"
+   },
+   {
+    "a": "green",
+    "b": "yeşil"
+   },
+   {
+    "a": "black",
+    "b": "siyah"
+   },
+   {
+    "a": "white",
+    "b": "beyaz"
+   },
+   {
+    "a": "orange",
+    "b": "turuncu"
+   },
+   {
+    "a": "pink",
+    "b": "pembe"
+   },
+   {
+    "a": "purple",
+    "b": "mor"
+   },
+   {
+    "a": "brown",
+    "b": "kahverengi"
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Işık ve Ses",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Işık her ortamda doğrusal yayılır.",
+    "t": true
+   },
+   {
+    "s": "Opak cisimler ışığı geçirmez.",
+    "t": true
+   },
+   {
+    "s": "Tam gölge yarı saydam cisimlerle oluşur.",
+    "t": false,
+    "explain": "Tam gölge opak cisimlerle oluşur."
+   },
+   {
+    "s": "Işık kaynağı yaklaştıkça gölge büyür.",
+    "t": true
+   },
+   {
+    "s": "Ses ışıktan hızlıdır.",
+    "t": false,
+    "explain": "Işık sesten çok daha hızlıdır."
+   },
+   {
+    "s": "Ay tutulmasında Dünya, Güneş ile Ay arasına girer.",
+    "t": true
+   },
+   {
+    "s": "Gölge, cismin rengini taşır.",
+    "t": false,
+    "explain": "Gölge her zaman koyu renklidir."
+   },
+   {
+    "s": "Pürüzlü yüzeylerde dağınık yansıma olur.",
+    "t": true
+   },
+   {
+    "s": "Ses dalgalarla yayılır.",
+    "t": true
+   },
+   {
+    "s": "Ayna ışığı yansıtır.",
+    "t": true
+   }
+  ]
+ }
+}

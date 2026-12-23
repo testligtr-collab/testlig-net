@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çokgenin Adı",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "u",
+    "label": "Üçgen"
+   },
+   {
+    "id": "d",
+    "label": "Dörtgen"
+   },
+   {
+    "id": "b",
+    "label": "Beşgen"
+   },
+   {
+    "id": "a",
+    "label": "Altıgen"
+   }
+  ],
+  "items": [
+   {
+    "t": "3 kenar",
+    "c": "u"
+   },
+   {
+    "t": "4 kenar",
+    "c": "d"
+   },
+   {
+    "t": "5 kenar",
+    "c": "b"
+   },
+   {
+    "t": "6 kenar",
+    "c": "a"
+   },
+   {
+    "t": "İç açılar toplamı 180°",
+    "c": "u"
+   },
+   {
+    "t": "İç açılar toplamı 360°",
+    "c": "d"
+   },
+   {
+    "t": "İç açılar toplamı 540°",
+    "c": "b"
+   },
+   {
+    "t": "İç açılar toplamı 720°",
+    "c": "a"
+   },
+   {
+    "t": "Arı peteği gözü",
+    "c": "a"
+   },
+   {
+    "t": "Yamuk",
+    "c": "d"
+   }
+  ]
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Fen 4",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Yer kabuğu kayaçlardan oluşur.",
+    "t": true
+   },
+   {
+    "s": "Kuvvet dinamometre ile ölçülür.",
+    "t": true
+   },
+   {
+    "s": "Mıknatısların aynı kutupları birbirini çeker.",
+    "t": false,
+    "explain": "Aynı kutuplar iter, zıt kutuplar çeker."
+   },
+   {
+    "s": "Vitaminler vücudumuzu hastalıklara karşı korur.",
+    "t": true
+   },
+   {
+    "s": "Işık kirliliği gökyüzünü gözlemlemeyi zorlaştırır.",
+    "t": true
+   },
+   {
+    "s": "Ses boşlukta yayılır.",
+    "t": false,
+    "explain": "Sesin yayılması için madde gerekir."
+   },
+   {
+    "s": "Bütün metaller mıknatısa yapışır.",
+    "t": false,
+    "explain": "Alüminyum, bakır gibi metaller çekilmez."
+   },
+   {
+    "s": "Erime için ısı alınması gerekir.",
+    "t": true
+   },
+   {
+    "s": "Fosiller geçmişte yaşamış canlıların kalıntılarıdır.",
+    "t": true
+   },
+   {
+    "s": "Paket üzerindeki son kullanma tarihine bakmak gereksizdir.",
+    "t": false,
+    "explain": "Son kullanma tarihi geçmiş besinler sağlığa zararlıdır."
+   }
+  ]
+ }
+}

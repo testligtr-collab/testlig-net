@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Türk Devleti ve Özelliği",
+  "grade": "6. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Asya Hun",
+    "b": "Mete Han ve onlu sistem"
+   },
+   {
+    "a": "Göktürk",
+    "b": "Türk adını kullanan ilk devlet"
+   },
+   {
+    "a": "Uygur",
+    "b": "Yerleşik hayata geçiş"
+   },
+   {
+    "a": "Karahanlı",
+    "b": "İslamiyet’i resmî din kabul etti"
+   },
+   {
+    "a": "Gazneli",
+    "b": "Hindistan seferleri"
+   },
+   {
+    "a": "Büyük Selçuklu",
+    "b": "Malazgirt Zaferi"
+   },
+   {
+    "a": "Osmanlı",
+    "b": "1299’da kuruldu"
+   }
+  ]
+ }
+}

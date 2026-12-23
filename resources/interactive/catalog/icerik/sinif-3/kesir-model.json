@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kesir ve Okunuşu",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "1/2",
+    "b": "yarım"
+   },
+   {
+    "a": "1/4",
+    "b": "çeyrek"
+   },
+   {
+    "a": "1/3",
+    "b": "üçte bir"
+   },
+   {
+    "a": "2/3",
+    "b": "üçte iki"
+   },
+   {
+    "a": "3/4",
+    "b": "dörtte üç"
+   },
+   {
+    "a": "1/5",
+    "b": "beşte bir"
+   },
+   {
+    "a": "2/5",
+    "b": "beşte iki"
+   }
+  ]
+ }
+}

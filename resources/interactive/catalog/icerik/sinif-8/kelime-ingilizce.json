@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Karıştırma: English 8",
+  "grade": "8. sınıf",
+  "subject": "İngilizce",
+  "mode": "anagram",
+  "gridSize": 12,
+  "wordCount": 7,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "FRIEND",
+    "clue": "Arkadaş"
+   },
+   {
+    "w": "PARTY",
+    "clue": "Parti"
+   },
+   {
+    "w": "RECIPE",
+    "clue": "Tarif"
+   },
+   {
+    "w": "COMMUNICATE",
+    "clue": "İletişim kurmak"
+   },
+   {
+    "w": "ADVENTURE",
+    "clue": "Macera"
+   },
+   {
+    "w": "TOURIST",
+    "clue": "Turist"
+   },
+   {
+    "w": "SCIENCE",
+    "clue": "Bilim"
+   }
+  ]
+ }
+}

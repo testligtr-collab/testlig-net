@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Jobs",
+  "grade": "4. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "teacher",
+    "b": "öğretmen"
+   },
+   {
+    "a": "doctor",
+    "b": "doktor"
+   },
+   {
+    "a": "farmer",
+    "b": "çiftçi"
+   },
+   {
+    "a": "cook",
+    "b": "aşçı"
+   },
+   {
+    "a": "pilot",
+    "b": "pilot"
+   },
+   {
+    "a": "vet",
+    "b": "veteriner"
+   },
+   {
+    "a": "firefighter",
+    "b": "itfaiyeci"
+   },
+   {
+    "a": "dentist",
+    "b": "diş hekimi"
+   }
+  ]
+ }
+}

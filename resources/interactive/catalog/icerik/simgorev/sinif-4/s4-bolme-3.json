@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s4-bolme-3",
+  "title": "Bölme ve Kalan 4",
+  "q": "25 ÷ 3 işleminde bölüm kaçtır?",
+  "a": [
+   "8"
+  ],
+  "set": {
+   "n": 25,
+   "c": 3
+  },
+  "click": [],
+  "h": "Kalan 1; kontrol: 3 × 8 + 1 = 25.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tam Sayılarla Bölme Balonları",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "÷",
+   "a": [
+    -9,
+    9
+   ],
+   "b": [
+    2,
+    9
+   ],
+   "neg": true
+  }
+ }
+}

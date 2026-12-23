@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Devirli mi, Devirsiz mi?",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Devirli ondalık"
+   },
+   {
+    "id": "s",
+    "label": "Sonlu ondalık"
+   }
+  ],
+  "items": [
+   {
+    "t": "1/3",
+    "c": "d"
+   },
+   {
+    "t": "1/4",
+    "c": "s"
+   },
+   {
+    "t": "2/9",
+    "c": "d"
+   },
+   {
+    "t": "3/5",
+    "c": "s"
+   },
+   {
+    "t": "5/6",
+    "c": "d"
+   },
+   {
+    "t": "7/8",
+    "c": "s"
+   },
+   {
+    "t": "1/7",
+    "c": "d"
+   },
+   {
+    "t": "9/20",
+    "c": "s"
+   },
+   {
+    "t": "4/11",
+    "c": "d"
+   },
+   {
+    "t": "1/2",
+    "c": "s"
+   }
+  ]
+ }
+}

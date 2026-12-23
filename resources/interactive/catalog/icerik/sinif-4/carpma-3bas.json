@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çarpma Yarışı (3 basamak × 1 basamak)",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 120,
+  "generate": {
+   "op": "×",
+   "a": [
+    101,
+    499
+   ],
+   "b": [
+    2,
+    9
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "simulasyon": "yuvarlama",
+ "gorev": {
+  "key": "s4-yuv-2",
+  "title": "En Yakın Yüzlük 3",
+  "q": "150 sayısını en yakın yüzlüğe yuvarla.",
+  "a": [
+   "200"
+  ],
+  "set": {},
+  "click": [
+   "#m100"
+  ],
+  "h": "Onlar basamağına bak: 5 ve üstü yukarı.",
+  "note": null,
+  "hide": [
+   "#ev"
+  ]
+ }
+}

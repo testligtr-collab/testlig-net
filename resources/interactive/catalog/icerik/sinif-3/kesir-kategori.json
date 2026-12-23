@@ -1,0 +1,68 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Yarım mı, Çeyrek mi?",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "y",
+    "label": "Yarım (1/2)"
+   },
+   {
+    "id": "c",
+    "label": "Çeyrek (1/4)"
+   },
+   {
+    "id": "b",
+    "label": "Bütün"
+   }
+  ],
+  "items": [
+   {
+    "t": "2 parçadan 1’i",
+    "c": "y"
+   },
+   {
+    "t": "4 parçadan 1’i",
+    "c": "c"
+   },
+   {
+    "t": "4 parçadan 4’ü",
+    "c": "b"
+   },
+   {
+    "t": "Elmanın yarısı",
+    "c": "y"
+   },
+   {
+    "t": "Pizzanın dörtte biri",
+    "c": "c"
+   },
+   {
+    "t": "2/2",
+    "c": "b"
+   },
+   {
+    "t": "Yarım ekmek",
+    "c": "y"
+   },
+   {
+    "t": "Çeyrek saat",
+    "c": "c"
+   },
+   {
+    "t": "Tam bir pasta",
+    "c": "b"
+   },
+   {
+    "t": "Yarım saat",
+    "c": "y"
+   }
+  ]
+ }
+}

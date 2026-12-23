@@ -1,0 +1,23 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Toplama Balonları (20’ye kadar)",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "+",
+   "a": [
+    5,
+    10
+   ],
+   "b": [
+    1,
+    10
+   ]
+  }
+ }
+}

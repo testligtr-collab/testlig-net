@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "s7-yog-0",
+  "title": "Yoğunluk 1",
+  "q": "Alüminyum için kütle ÷ hacim kaçtır? (g/cm³)",
+  "a": [
+   "2.7",
+   "2,7"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Hacmi değiştirsen de yoğunluk değişmez.",
+  "note": null,
+  "hide": []
+ }
+}

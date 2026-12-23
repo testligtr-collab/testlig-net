@@ -1,0 +1,76 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Asit mi, Baz mı?",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "a",
+    "label": "Asit"
+   },
+   {
+    "id": "b",
+    "label": "Baz"
+   },
+   {
+    "id": "n",
+    "label": "Nötr"
+   }
+  ],
+  "items": [
+   {
+    "t": "Limon suyu",
+    "c": "a"
+   },
+   {
+    "t": "Sirke",
+    "c": "a"
+   },
+   {
+    "t": "Sabun",
+    "c": "b"
+   },
+   {
+    "t": "Çamaşır suyu",
+    "c": "b"
+   },
+   {
+    "t": "Saf su",
+    "c": "n"
+   },
+   {
+    "t": "Mide öz suyu",
+    "c": "a"
+   },
+   {
+    "t": "Diş macunu",
+    "c": "b"
+   },
+   {
+    "t": "Portakal suyu",
+    "c": "a"
+   },
+   {
+    "t": "Kireç suyu",
+    "c": "b"
+   },
+   {
+    "t": "Gazlı içecek",
+    "c": "a"
+   },
+   {
+    "t": "Lavabo açıcı",
+    "c": "b"
+   },
+   {
+    "t": "Yemek tuzu çözeltisi",
+    "c": "n"
+   }
+  ]
+ }
+}

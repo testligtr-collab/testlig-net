@@ -1,0 +1,17 @@
+{
+ "simulasyon": "dogrusal-grafik",
+ "gorev": {
+  "key": "s8-dog-4",
+  "title": "Eğimin İşareti",
+  "q": "y = −2x + 3 doğrusu sağa doğru yükselir mi, alçalır mı?",
+  "a": [
+   "alçalır",
+   "alcalir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Eğim negatif.",
+  "note": null,
+  "hide": []
+ }
+}

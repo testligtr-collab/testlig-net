@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tek mi, Çift mi? (3 basamaklı)",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "t",
+    "label": "Tek"
+   },
+   {
+    "id": "c",
+    "label": "Çift"
+   }
+  ],
+  "items": [
+   {
+    "t": "124",
+    "c": "c"
+   },
+   {
+    "t": "357",
+    "c": "t"
+   },
+   {
+    "t": "480",
+    "c": "c"
+   },
+   {
+    "t": "913",
+    "c": "t"
+   },
+   {
+    "t": "266",
+    "c": "c"
+   },
+   {
+    "t": "701",
+    "c": "t"
+   },
+   {
+    "t": "858",
+    "c": "c"
+   },
+   {
+    "t": "999",
+    "c": "t"
+   },
+   {
+    "t": "342",
+    "c": "c"
+   },
+   {
+    "t": "565",
+    "c": "t"
+   },
+   {
+    "t": "100",
+    "c": "c"
+   },
+   {
+    "t": "777",
+    "c": "t"
+   }
+  ]
+ }
+}

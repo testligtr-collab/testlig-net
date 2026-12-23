@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Sosyal 7",
+  "grade": "7. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "RÖNESANS",
+    "clue": "Avrupa’da yeniden doğuş"
+   },
+   {
+    "w": "REFORM",
+    "clue": "Dinde yenilik hareketi"
+   },
+   {
+    "w": "MATBAA",
+    "clue": "Basım makinesi"
+   },
+   {
+    "w": "AHİLİK",
+    "clue": "Esnaf teşkilatı"
+   },
+   {
+    "w": "GÖÇ",
+    "clue": "Yer değiştirme hareketi"
+   },
+   {
+    "w": "NÜFUS",
+    "clue": "Bir yerde yaşayan insan sayısı"
+   },
+   {
+    "w": "LONCA",
+    "clue": "Osmanlı esnaf birliği"
+   }
+  ]
+ }
+}

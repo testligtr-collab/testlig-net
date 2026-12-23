@@ -1,0 +1,56 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Ülkemiz ve Dünya",
+  "grade": "4. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Türkiye’nin en yüksek dağı Ağrı Dağı’dır.",
+    "t": true
+   },
+   {
+    "s": "Haritalarda kuzey genellikle yukarıdadır.",
+    "t": true
+   },
+   {
+    "s": "Türkiye iki kıtada toprağı olan bir ülkedir.",
+    "t": true
+   },
+   {
+    "s": "Van Gölü Türkiye’nin en büyük gölüdür.",
+    "t": true
+   },
+   {
+    "s": "Kızılırmak Akdeniz’e dökülür.",
+    "t": false,
+    "explain": "Kızılırmak Karadeniz’e dökülür."
+   },
+   {
+    "s": "Yaşadığımız yerin yeryüzü şekilleri yaşamımızı etkiler.",
+    "t": true
+   },
+   {
+    "s": "Telefon icat edilmeden önce mektupla haberleşilirdi.",
+    "t": true
+   },
+   {
+    "s": "Atatürk 1938’de vefat etmiştir.",
+    "t": true
+   },
+   {
+    "s": "Ankara Ege Bölgesi’ndedir.",
+    "t": false,
+    "explain": "Ankara İç Anadolu Bölgesi’ndedir."
+   },
+   {
+    "s": "Gönüllü kuruluşlar topluma yardım eder.",
+    "t": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tam Sayılarla Çıkarma",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 90,
+  "generate": {
+   "op": "-",
+   "a": [
+    -20,
+    20
+   ],
+   "b": [
+    -20,
+    20
+   ],
+   "neg": true
+  }
+ }
+}

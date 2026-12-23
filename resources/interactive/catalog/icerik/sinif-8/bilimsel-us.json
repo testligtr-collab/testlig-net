@@ -1,0 +1,23 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "10’un Kuvvetleri Balonları",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "üs",
+   "a": [
+    10,
+    10
+   ],
+   "b": [
+    2,
+    7
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Zihinden Toplama (Yüzlükler)",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 45,
+  "generate": {
+   "op": "+",
+   "a": [
+    100,
+    900
+   ],
+   "b": [
+    100,
+    100
+   ]
+  }
+ }
+}

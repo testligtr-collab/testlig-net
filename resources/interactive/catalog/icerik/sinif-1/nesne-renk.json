@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangi Renk?",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Limon",
+    "b": "sarı"
+   },
+   {
+    "a": "Domates",
+    "b": "kırmızı"
+   },
+   {
+    "a": "Çimen",
+    "b": "yeşil"
+   },
+   {
+    "a": "Gökyüzü",
+    "b": "mavi"
+   },
+   {
+    "a": "Kömür",
+    "b": "siyah"
+   },
+   {
+    "a": "Süt",
+    "b": "beyaz"
+   },
+   {
+    "a": "Havuç",
+    "b": "turuncu"
+   }
+  ]
+ }
+}

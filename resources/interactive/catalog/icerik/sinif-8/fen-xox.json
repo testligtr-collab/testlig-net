@@ -1,0 +1,144 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: 8. Sınıf Fen",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "Dünya’nın dönme ekseninin eğikliği yaklaşık kaç derecedir?",
+    "options": [
+     "23°27′",
+     "45°",
+     "66°33′",
+     "90°"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kuzey Yarım Küre’de 21 Haziran’da hangi mevsim başlar?",
+    "options": [
+     "İlkbahar",
+     "Yaz",
+     "Sonbahar",
+     "Kış"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Katı basıncı hangilerine bağlıdır?",
+    "options": [
+     "Ağırlık ve yüzey alanı",
+     "Sıvının derinliği",
+     "Sıcaklık",
+     "Rengi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sıvı basıncı derinlik arttıkça ne olur?",
+    "options": [
+     "Azalır",
+     "Değişmez",
+     "Artar",
+     "Sıfır olur"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Asidik çözeltilerin pH değeri için hangisi doğrudur?",
+    "options": [
+     "7’den küçüktür",
+     "Tam 7’dir",
+     "7’den büyüktür",
+     "14’tür"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Turnusol kâğıdı bazik çözeltide hangi renge döner?",
+    "options": [
+     "Kırmızı",
+     "Mavi",
+     "Sarı",
+     "Renk değiştirmez"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Hangisi kuvvetten kazanç sağlar?",
+    "options": [
+     "Sabit makara",
+     "Hareketli makara",
+     "Eşit kollu terazi",
+     "Hiçbiri"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Enerji piramidinde en çok enerji hangi basamaktadır?",
+    "options": [
+     "Üreticiler",
+     "Otçullar",
+     "Etçiller",
+     "Ayrıştırıcılar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Fotosentezde bitkiler havadan hangi gazı alır?",
+    "options": [
+     "Oksijen",
+     "Azot",
+     "Karbondioksit",
+     "Helyum"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Elektrik enerjisini hareket enerjisine dönüştüren araç hangisidir?",
+    "options": [
+     "Dinamo",
+     "Elektrik motoru",
+     "Pil",
+     "Güneş paneli"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Saf bir maddenin hâl değişimi sırasında sıcaklığı ne olur?",
+    "options": [
+     "Artar",
+     "Azalır",
+     "Sabit kalır",
+     "Önce artar sonra azalır"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "Hava olaylarını inceleyen bilim dalı hangisidir?",
+    "options": [
+     "Klimatoloji",
+     "Meteoroloji",
+     "Jeoloji",
+     "Astronomi"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "Kalıtsal özelliklerin nesilden nesile aktarılmasını sağlayan yapı hangisidir?",
+    "options": [
+     "DNA",
+     "Ribozom",
+     "Hücre zarı",
+     "Koful"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Açı Türleri",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "rounds": 11,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Dar açı"
+   },
+   {
+    "id": "k",
+    "label": "Dik açı"
+   },
+   {
+    "id": "g",
+    "label": "Geniş açı"
+   }
+  ],
+  "items": [
+   {
+    "t": "30°",
+    "c": "d"
+   },
+   {
+    "t": "90°",
+    "c": "k"
+   },
+   {
+    "t": "120°",
+    "c": "g"
+   },
+   {
+    "t": "45°",
+    "c": "d"
+   },
+   {
+    "t": "150°",
+    "c": "g"
+   },
+   {
+    "t": "Saat 3’te akrep-yelkovan",
+    "c": "k"
+   },
+   {
+    "t": "Saat 1’de akrep-yelkovan",
+    "c": "d"
+   },
+   {
+    "t": "Saat 5’te akrep-yelkovan",
+    "c": "g"
+   },
+   {
+    "t": "89°",
+    "c": "d"
+   },
+   {
+    "t": "91°",
+    "c": "g"
+   },
+   {
+    "t": "Kitabın köşesi",
+    "c": "k"
+   }
+  ]
+ }
+}

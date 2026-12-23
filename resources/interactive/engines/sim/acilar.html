@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Açılar ve Açıölçer — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--blue:#3550E6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.tabs{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;width:max-content;max-width:100%;margin-bottom:12px}
+.tabs button{background:none;color:var(--muted);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;min-height:44px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.deg{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.type{font-size:1.3rem;font-weight:900}
+.types{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:.88rem;font-weight:700}
+.types div{background:var(--bg);border-radius:10px;padding:8px}
+.types div.on{background:var(--orange-s);outline:2px solid var(--orange)}
+.types b{display:block}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--navy)}
+.btns button.pri{background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 3px 0 var(--orange-d)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+.task{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px;font-weight:800}
+.task.done{border-color:var(--ok);background:var(--ok-s);color:#087F5B}
+.task small{display:block;color:var(--muted);font-weight:700}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800}
+.ev.ok{background:var(--ok-s);color:#087F5B}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Açılar ve Açıölçer</h1>
+  <p class="sub">4–5. sınıf · Matematik — Turuncu ışının ucunu sürükle, açıyı açıölçerle ölç; sonra tahmin oyununu dene.</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="olc">Açı oluştur</button><button role="tab" aria-selected="false" data-t="tahmin">Tahmin et</button></div>
+  <div class="wrap">
+    <div class="stage"><svg id="svg" viewBox="0 0 600 380" aria-label="Köşesi ortada olan iki ışın ve açıölçer. Turuncu ucu sürükleyebilirsin."></svg></div>
+    <div class="side">
+      <div class="box" id="p-olc">
+        <div><span class="deg" id="deg">60°</span></div>
+        <div class="type" id="type">Dar açı</div>
+        <div class="types" id="types">
+          <div data-k="dar"><b>Dar açı</b>0° ile 90° arası</div>
+          <div data-k="dik"><b>Dik açı</b>Tam 90°</div>
+          <div data-k="genis"><b>Geniş açı</b>90° ile 180° arası</div>
+          <div data-k="dogru"><b>Doğru açı</b>Tam 180°</div>
+        </div>
+        <div class="btns"><button id="prot" aria-pressed="true">Açıölçeri gizle</button><button id="snap" aria-pressed="true">5°’lik adımlar: açık</button></div>
+      </div>
+      <div class="box" id="p-tahmin" hidden>
+        <div class="lab"><label for="guess">Tahminin</label><span id="g-v">90°</span></div>
+        <input type="range" id="guess" min="0" max="180" value="90">
+        <div class="btns"><button class="pri" id="check">Ölç ve karşılaştır</button><button id="newq">Yeni açı</button></div>
+        <div class="ev" id="ev" aria-live="polite">Açıölçer gizli. Açıyı gözünle tahmin et!</div>
+        <div class="lab"><span>Puan</span><span id="score">0</span></div>
+      </div>
+      <div class="task" id="task"></div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    Ortak başlangıç noktası olan iki ışının oluşturduğu şekle <b>açı</b>, ortak noktaya <b>köşe</b> denir. Açılar <b>derece (°)</b> ile ölçülür ve <b>açıölçer</b> kullanılır: açıölçerin merkezi köşeye, sıfır çizgisi bir ışına yerleştirilir; diğer ışının geçtiği yerdeki sayı okunur.
+    Ölçüsü 90°’den küçük açılar <b>dar</b>, 90° olanlar <b>dik</b>, 90° ile 180° arasındakiler <b>geniş</b>, 180° olanlar <b>doğru açıdır</b>.
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const VX = 300, VY = 300, RAY = 250, PR = 200;
+let ang = 60, showP = true, snap = true, mode = 'olc', hidden = 0, revealed = false, score = 0, ti = 0, touched = false;
+const kind = (a) => (a === 180 ? 'dogru' : a > 90 ? 'genis' : a === 90 ? 'dik' : 'dar');
+const NAMES = { dar: 'Dar açı', dik: 'Dik açı', genis: 'Geniş açı', dogru: 'Doğru açı' };
+const TASKS = [
+  { q: 'Bir dik açı oluştur.', ok: () => ang === 90 },
+  { q: '45° ölçüsünde bir açı oluştur.', ok: () => ang === 45 },
+  { q: 'Bir geniş açı oluştur.', ok: () => ang > 90 && ang < 180 },
+  { q: 'Doğru açı oluştur.', ok: () => ang === 180 },
+  { q: 'Tahmin oyununda 10°’den az farkla bir tahmin yap.', ok: () => false },
+];
+function draw() {
+  const svg = $('svg'); svg.innerHTML = '';
+  const a = mode === 'tahmin' ? hidden : ang;
+  // açıölçer
+  if (showP && (mode === 'olc' || revealed)) {
+    el('path', { d: `M${VX - PR} ${VY} A${PR} ${PR} 0 0 1 ${VX + PR} ${VY} Z`, fill: 'rgba(53,80,230,.08)', stroke: '#3550E6', 'stroke-width': 2 }, svg);
+    el('path', { d: `M${VX - PR * .55} ${VY} A${PR * .55} ${PR * .55} 0 0 1 ${VX + PR * .55} ${VY}`, fill: 'none', stroke: 'rgba(53,80,230,.4)', 'stroke-width': 1.5 }, svg);
+    for (let d = 0; d <= 180; d++) {
+      const r1 = d % 10 === 0 ? PR - 18 : d % 5 === 0 ? PR - 12 : PR - 7, t = d * Math.PI / 180;
+      el('line', { x1: VX + PR * Math.cos(t), y1: VY - PR * Math.sin(t), x2: VX + r1 * Math.cos(t), y2: VY - r1 * Math.sin(t), stroke: '#3550E6', 'stroke-width': d % 10 ? 1 : 2 }, svg);
+      if (d % 10 === 0) { const tx = el('text', { x: VX + (PR - 32) * Math.cos(t), y: VY - (PR - 32) * Math.sin(t) + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#3550E6' }, svg); tx.textContent = d; }
+    }
+  }
+  // açı yayı
+  const t = a * Math.PI / 180, ar = 48;
+  if (a > 0) {
+    if (a === 90) el('path', { d: `M${VX + 30} ${VY} V${VY - 30} H${VX}`, fill: 'rgba(249,115,22,.2)', stroke: '#F97316', 'stroke-width': 3 }, svg);
+    else el('path', { d: `M${VX} ${VY} L${VX + ar} ${VY} A${ar} ${ar} 0 0 0 ${VX + ar * Math.cos(t)} ${VY - ar * Math.sin(t)} Z`, fill: 'rgba(249,115,22,.2)', stroke: '#F97316', 'stroke-width': 3 }, svg);
+  }
+  // ışınlar
+  el('line', { x1: VX, y1: VY, x2: VX + RAY, y2: VY, stroke: '#16203F', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+  const ex = VX + RAY * Math.cos(t), ey = VY - RAY * Math.sin(t);
+  el('line', { x1: VX, y1: VY, x2: ex, y2: ey, stroke: '#F97316', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+  el('circle', { cx: VX, cy: VY, r: 7, fill: '#16203F' }, svg);
+  if (mode === 'olc') { const h = el('circle', { cx: ex, cy: ey, r: 16, fill: '#F97316', stroke: '#fff', 'stroke-width': 4, tabindex: 0, role: 'slider', 'aria-valuemin': 0, 'aria-valuemax': 180, 'aria-valuenow': a, 'aria-label': 'Açı ' + a + ' derece', style: 'cursor:grab' }, svg); h.id = 'handle'; }
+  const lb = el('text', { x: VX - 14, y: VY + 26, 'font-size': 15, 'font-weight': 900, fill: '#16203F' }, svg); lb.textContent = 'köşe';
+  if (mode === 'olc' || revealed) { const tx = el('text', { x: VX + 70 * Math.cos(t / 2), y: VY - 70 * Math.sin(t / 2) + 5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 900, fill: '#C2410C' }, svg); tx.textContent = a + '°'; }
+  if (mode === 'tahmin' && !revealed) { const gt = $('guess').value * Math.PI / 180; el('line', { x1: VX, y1: VY, x2: VX + 180 * Math.cos(gt), y2: VY - 180 * Math.sin(gt), stroke: '#3550E6', 'stroke-width': 3, 'stroke-dasharray': '8 8' }, svg); }
+  if (mode === 'tahmin' && revealed) { const gt = $('guess').value * Math.PI / 180; el('line', { x1: VX, y1: VY, x2: VX + 180 * Math.cos(gt), y2: VY - 180 * Math.sin(gt), stroke: '#3550E6', 'stroke-width': 3, 'stroke-dasharray': '8 8' }, svg); }
+}
+function ui() {
+  $('deg').textContent = ang + '°'; $('type').textContent = NAMES[kind(ang)];
+  document.querySelectorAll('#types div').forEach((d) => d.classList.toggle('on', d.dataset.k === kind(ang)));
+  const t = TASKS[ti];
+  if (touched && t && t.ok()) done();
+}
+function done() { $('task').className = 'task done'; $('task').innerHTML = '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>✓ Harika!'; ti++; touched = false; setTimeout(showTask, 1500); }
+function showTask() { const t = TASKS[ti]; $('task').className = 'task'; $('task').innerHTML = t ? '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>' + t.q : '<small>Tebrikler</small>Bütün görevleri tamamladın! 📐'; }
+function setFrom(ev) {
+  const svg = $('svg'), pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  let a = Math.atan2(VY - p.y, p.x - VX) * 180 / Math.PI; if (a < 0) a = a < -90 ? 180 : 0; a = Math.max(0, Math.min(180, a));
+  ang = snap ? Math.round(a / 5) * 5 : Math.round(a); touched = true; draw(); ui();
+}
+let drag = false;
+$('svg').addEventListener('pointerdown', (e) => { if (mode !== 'olc') return; drag = true; $('svg').setPointerCapture(e.pointerId); setFrom(e); });
+$('svg').addEventListener('pointermove', (e) => { if (drag) setFrom(e); });
+$('svg').addEventListener('pointerup', () => drag = false);
+$('svg').addEventListener('keydown', (e) => { if (mode !== 'olc') return; const s = snap ? 5 : 1; if (e.key === 'ArrowRight' || e.key === 'ArrowDown') ang = Math.max(0, ang - s); else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ang = Math.min(180, ang + s); else return; e.preventDefault(); touched = true; draw(); ui(); $('handle')?.focus(); });
+$('prot').onclick = () => { showP = !showP; $('prot').textContent = showP ? 'Açıölçeri gizle' : 'Açıölçeri göster'; draw(); };
+$('snap').onclick = () => { snap = !snap; $('snap').textContent = '5°’lik adımlar: ' + (snap ? 'açık' : 'kapalı'); };
+function newQ() { hidden = 10 + Math.floor(Math.random() * 33) * 5; if (hidden > 170) hidden = 170; revealed = false; $('ev').className = 'ev'; $('ev').textContent = 'Açıölçer gizli. Mavi kesikli çizgiyi açının ışınına çakıştır!'; $('check').disabled = false; draw(); }
+$('guess').oninput = () => { $('g-v').textContent = $('guess').value + '°'; if (!revealed) draw(); };
+$('check').onclick = () => {
+  if (revealed) return; revealed = true; $('check').disabled = true;
+  const g = +$('guess').value, d = Math.abs(g - hidden), pts = Math.max(0, 50 - d * 3); score += pts; $('score').textContent = score;
+  $('ev').className = 'ev' + (d <= 10 ? ' ok' : ''); $('ev').textContent = 'Açı ' + hidden + '° (' + NAMES[kind(hidden)].toLowerCase() + '). Tahminin ' + g + '°, fark ' + d + '°. +' + pts + ' puan';
+  if (d < 10 && ti === 4) done();
+  draw();
+};
+$('newq').onclick = newQ;
+document.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { mode = b.dataset.t; document.querySelectorAll('[data-t]').forEach((z) => z.setAttribute('aria-selected', String(z === b)));
+  $('p-olc').hidden = mode !== 'olc'; $('p-tahmin').hidden = mode !== 'tahmin'; if (mode === 'tahmin') newQ(); else draw(); });
+showTask(); draw(); ui();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Karışımı Nasıl Ayırırız?",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "s",
+    "label": "Süzme"
+   },
+   {
+    "id": "m",
+    "label": "Mıknatısla"
+   },
+   {
+    "id": "b",
+    "label": "Buharlaştırma"
+   },
+   {
+    "id": "y",
+    "label": "Yoğunluk farkı"
+   }
+  ],
+  "items": [
+   {
+    "t": "Kum-su",
+    "c": "s"
+   },
+   {
+    "t": "Demir tozu-kum",
+    "c": "m"
+   },
+   {
+    "t": "Tuzlu su (tuzu almak)",
+    "c": "b"
+   },
+   {
+    "t": "Zeytinyağı-su",
+    "c": "y"
+   },
+   {
+    "t": "Çay-demlik posası",
+    "c": "s"
+   },
+   {
+    "t": "Demir talaşı-talaş",
+    "c": "m"
+   },
+   {
+    "t": "Şekerli su (şekeri almak)",
+    "c": "b"
+   },
+   {
+    "t": "Ayran-tereyağı",
+    "c": "y"
+   },
+   {
+    "t": "Makarna-haşlama suyu",
+    "c": "s"
+   },
+   {
+    "t": "Çivi-pirinç",
+    "c": "m"
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "simulasyon": "yuvarlama",
+ "gorev": {
+  "key": "s3-yuv-1",
+  "title": "En Yakın Onluk 2",
+  "q": "83 sayısını en yakın onluğa yuvarla.",
+  "a": [
+   "80"
+  ],
+  "set": {
+   "sl": 83
+  },
+  "click": [],
+  "h": "Birler basamağı 5 veya büyükse yukarı yuvarlanır.",
+  "note": null,
+  "hide": [
+   "#ev"
+  ]
+ }
+}

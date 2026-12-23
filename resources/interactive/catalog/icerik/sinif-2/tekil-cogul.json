@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tekil mi, Çoğul mu?",
+  "grade": "2. sınıf",
+  "subject": "Türkçe",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "t",
+    "label": "Tekil"
+   },
+   {
+    "id": "c",
+    "label": "Çoğul"
+   }
+  ],
+  "items": [
+   {
+    "t": "kalem",
+    "c": "t"
+   },
+   {
+    "t": "kitaplar",
+    "c": "c"
+   },
+   {
+    "t": "çiçek",
+    "c": "t"
+   },
+   {
+    "t": "arabalar",
+    "c": "c"
+   },
+   {
+    "t": "ağaçlar",
+    "c": "c"
+   },
+   {
+    "t": "kuş",
+    "c": "t"
+   },
+   {
+    "t": "evler",
+    "c": "c"
+   },
+   {
+    "t": "masa",
+    "c": "t"
+   },
+   {
+    "t": "öğrenciler",
+    "c": "c"
+   },
+   {
+    "t": "bardak",
+    "c": "t"
+   },
+   {
+    "t": "yollar",
+    "c": "c"
+   },
+   {
+    "t": "elma",
+    "c": "t"
+   }
+  ]
+ }
+}

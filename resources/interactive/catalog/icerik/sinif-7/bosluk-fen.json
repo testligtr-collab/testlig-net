@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Fen 7",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Kütleye etki eden çekim kuvvetine ___ denir.",
+    "a": "ağırlık",
+    "options": [
+     "sürat",
+     "basınç"
+    ]
+   },
+   {
+    "s": "Fotosentez ___ organelinde gerçekleşir.",
+    "a": "kloroplast",
+    "options": [
+     "mitokondri",
+     "ribozom"
+    ]
+   },
+   {
+    "s": "Işık az yoğun ortamdan çok yoğun ortama geçerken normale ___.",
+    "a": "yaklaşarak kırılır",
+    "options": [
+     "uzaklaşarak kırılır",
+     "kırılmaz"
+    ]
+   },
+   {
+    "s": "Hücrede enerji üretimi ___ gerçekleşir.",
+    "a": "mitokondride",
+    "options": [
+     "çekirdekte",
+     "kofulda"
+    ]
+   },
+   {
+    "s": "Ampuller ___ bağlandığında biri sönse de diğerleri yanar.",
+    "a": "paralel",
+    "options": [
+     "seri",
+     "karışık"
+    ]
+   },
+   {
+    "s": "Su, hidrojen ve oksijenden oluşan bir ___’tir.",
+    "a": "bileşik",
+    "options": [
+     "element",
+     "karışım"
+    ]
+   },
+   {
+    "s": "Mayoz bölünme sonucunda ___ hücre oluşur.",
+    "a": "dört",
+    "options": [
+     "iki",
+     "bir"
+    ]
+   },
+   {
+    "s": "Kütle ___ ile ölçülür.",
+    "a": "eşit kollu terazi",
+    "options": [
+     "dinamometre",
+     "termometre"
+    ]
+   }
+  ]
+ }
+}

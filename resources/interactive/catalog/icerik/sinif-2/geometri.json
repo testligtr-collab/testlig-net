@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Şekilleri Tanıyalım",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "u",
+    "label": "Üçgen"
+   },
+   {
+    "id": "k",
+    "label": "Kare"
+   },
+   {
+    "id": "d",
+    "label": "Dikdörtgen"
+   },
+   {
+    "id": "e",
+    "label": "Daire / Çember"
+   }
+  ],
+  "items": [
+   {
+    "t": "3 kenarı var",
+    "c": "u"
+   },
+   {
+    "t": "4 eş kenarı var",
+    "c": "k"
+   },
+   {
+    "t": "Karşılıklı kenarları eş, 4 köşe",
+    "c": "d"
+   },
+   {
+    "t": "Köşesi yok",
+    "c": "e"
+   },
+   {
+    "t": "Tekerlek",
+    "c": "e"
+   },
+   {
+    "t": "Satranç tahtası karesi",
+    "c": "k"
+   },
+   {
+    "t": "Kapı",
+    "c": "d"
+   },
+   {
+    "t": "Yelken",
+    "c": "u"
+   },
+   {
+    "t": "Saat kadranı",
+    "c": "e"
+   },
+   {
+    "t": "Defter",
+    "c": "d"
+   }
+  ]
+ }
+}

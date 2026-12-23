@@ -1,0 +1,16 @@
+{
+ "simulasyon": "abakus",
+ "gorev": {
+  "key": "s3-abakus-0",
+  "title": "Abaküs 1",
+  "q": "Abaküste 3 yüzlük, 4 onluk, 2 birlik oluştur. Hangi sayı?",
+  "a": [
+   "342"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Yüzler, onlar, birler çubuklarına boncuk ekle.",
+  "note": null,
+  "hide": []
+ }
+}

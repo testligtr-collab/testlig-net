@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Ölçü Birimleri ve Kısaltmaları",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "metre",
+    "b": "m"
+   },
+   {
+    "a": "santimetre",
+    "b": "cm"
+   },
+   {
+    "a": "kilogram",
+    "b": "kg"
+   },
+   {
+    "a": "litre",
+    "b": "L"
+   },
+   {
+    "a": "saat",
+    "b": "sa"
+   },
+   {
+    "a": "dakika",
+    "b": "dk"
+   },
+   {
+    "a": "lira",
+    "b": "TL"
+   }
+  ]
+ }
+}

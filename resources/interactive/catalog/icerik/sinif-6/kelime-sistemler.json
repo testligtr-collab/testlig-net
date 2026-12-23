@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Vücudumuzdaki Sistemler",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "search",
+  "gridSize": 11,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "KALP",
+    "clue": "Dolaşımın merkezi"
+   },
+   {
+    "w": "MİDE",
+    "clue": "Sindirim organı"
+   },
+   {
+    "w": "BÖBREK",
+    "clue": "Boşaltım organı"
+   },
+   {
+    "w": "AKCİĞER",
+    "clue": "Solunum organı"
+   },
+   {
+    "w": "KAN",
+    "clue": "Dolaşan sıvı doku"
+   },
+   {
+    "w": "ENZİM",
+    "clue": "Sindirimi hızlandıran madde"
+   },
+   {
+    "w": "ALVEOL",
+    "clue": "Akciğerdeki hava keseciği"
+   },
+   {
+    "w": "DAMAR",
+    "clue": "Kanı taşıyan yol"
+   }
+  ]
+ }
+}

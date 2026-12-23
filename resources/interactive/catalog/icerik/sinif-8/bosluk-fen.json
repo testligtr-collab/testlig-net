@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Fen 8",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Dünya’nın ekseni ___ derece eğiktir.",
+    "a": "23,5",
+    "options": [
+     "45",
+     "90"
+    ]
+   },
+   {
+    "s": "21 Haziran’da Kuzey Yarım Küre’de en ___ gündüz yaşanır.",
+    "a": "uzun",
+    "options": [
+     "kısa",
+     "eşit"
+    ]
+   },
+   {
+    "s": "pH değeri 7 olan maddeler ___’dür.",
+    "a": "nötr",
+    "options": [
+     "asit",
+     "baz"
+    ]
+   },
+   {
+    "s": "DNA’nın yapı birimine ___ denir.",
+    "a": "nükleotit",
+    "options": [
+     "gen",
+     "kromozom"
+    ]
+   },
+   {
+    "s": "Basınç = Kuvvet ÷ ___",
+    "a": "yüzey alanı",
+    "options": [
+     "hacim",
+     "zaman"
+    ]
+   },
+   {
+    "s": "Fotosentezde ___ gazı kullanılır.",
+    "a": "karbondioksit",
+    "options": [
+     "oksijen",
+     "azot"
+    ]
+   },
+   {
+    "s": "Kaldıraçta destek noktası ortadaysa ___ kaldıraçtır.",
+    "a": "çift taraflı",
+    "options": [
+     "tek taraflı",
+     "makaralı"
+    ]
+   },
+   {
+    "s": "Asitler mavi turnusol kâğıdını ___ yapar.",
+    "a": "kırmızı",
+    "options": [
+     "mavi",
+     "yeşil"
+    ]
+   }
+  ]
+ }
+}

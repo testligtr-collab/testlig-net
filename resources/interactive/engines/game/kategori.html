@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kategori Ayırma — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--bad-s:#FDECF2;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:640px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.baskets{display:flex;gap:10px}.baskets i{width:70px;height:56px;border-radius:0 0 18px 18px;border:4px solid var(--navy);border-top:0;display:block}
+.baskets i:nth-child(2){border-color:var(--orange)}
+.hud{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}.pill.r{margin-left:auto}
+.deck{flex:1;display:flex;align-items:center;justify-content:center;min-height:200px;position:relative}
+.card{background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(22,32,63,.12);padding:22px 26px;font-size:1.6rem;font-weight:900;text-align:center;min-width:180px;max-width:90%;touch-action:none;user-select:none;cursor:grab;position:relative;z-index:2}
+.card small{display:block;color:var(--muted);font-size:.8rem;font-weight:800;margin-bottom:4px}
+.card.ok{background:var(--ok-s);color:#087F5B}.card.bad{background:var(--bad-s);color:#A61E4D;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bins{display:grid;gap:10px;grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.bin{border-radius:18px;border:3px dashed var(--c);background:#fff;padding:16px 8px 12px;min-height:120px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--navy);transition:transform .12s,background .12s}
+.bin b{font-size:1.1rem;color:var(--c);overflow-wrap:anywhere;hyphens:auto;text-align:center}
+@media(max-width:560px){.bins.many{grid-template-columns:repeat(2,minmax(0,1fr))}.bins.many .bin{min-height:84px;padding:10px 6px}}
+.bin.hover{transform:scale(1.04);background:var(--orange-s)}
+.bin .cnt{font-weight:800;color:var(--muted);font-size:.85rem}
+.bin .chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.bin .chips span{background:var(--bg);border-radius:8px;padding:2px 6px;font-size:.75rem;font-weight:800}
+.fb{min-height:44px;text-align:center;font-weight:800;margin:8px 0}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.review{width:100%;text-align:left;background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:14px 16px}
+.review li{list-style:none;padding:6px 0;border-top:1px solid var(--line)}.review li:first-child{border:0}
+.review .e{color:var(--muted);font-size:.85rem}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="baskets" aria-hidden="true"><i></i><i></i></div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Kategori Ayırma</h1>
+      <p id="t-desc">Kartı doğru sepete sürükle ya da sepete dokun. Hızlı ve doğru ol!</p>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud">
+      <div class="pill"><small>Kart</small><span id="h-i">1</span>/<span id="h-n">0</span></div>
+      <div class="pill"><small>Puan</small><span id="h-score">0</span></div>
+      <div class="pill r"><small>Süre</small><span id="h-time">0:00</span></div>
+    </div>
+    <div class="deck" id="deck"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div class="bins" id="bins"></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats"><div class="stat"><b id="e-ok">0</b><small>Doğru</small></div><div class="stat"><b id="e-bad">0</b><small>Yanlış</small></div><div class="stat"><b id="e-time">0:00</b><small>Süre</small></div></div>
+      <div class="review" id="e-review" hidden><b>Tekrar bakalım</b><ul id="e-list"></ul></div>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, rounds (kaç kart; varsayılan tümü, en çok 20),
+          categories: [{ id, label }]  (2–4 sepet),
+          items: [{ t: "kart metni", c: "kategori id", explain? }]
+  Sonuç: "testlig:game-result", game: "kategori".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "Canlı mı, Cansız mı?",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "rounds": 14,
+  "categories": [{"id": "canli", "label": "Canlı"}, {"id": "cansiz", "label": "Cansız"}],
+  "items": [
+    {"t": "Kedi", "c": "canli"}, {"t": "Taş", "c": "cansiz"}, {"t": "Elma ağacı", "c": "canli"}, {"t": "Su", "c": "cansiz", "explain": "Su canlılar için gereklidir ama kendisi canlı değildir."},
+    {"t": "Mantar", "c": "canli", "explain": "Mantarlar beslenir, büyür ve çoğalır; canlıdır."}, {"t": "Bulut", "c": "cansiz"}, {"t": "Kelebek", "c": "canli"}, {"t": "Kum", "c": "cansiz"},
+    {"t": "Papatya", "c": "canli"}, {"t": "Güneş", "c": "cansiz", "explain": "Güneş bir yıldızdır; beslenmez, çoğalmaz."}, {"t": "Balık", "c": "canli"}, {"t": "Cam bardak", "c": "cansiz"},
+    {"t": "Karınca", "c": "canli"}, {"t": "Rüzgâr", "c": "cansiz"}, {"t": "İnsan", "c": "canli"}, {"t": "Robot", "c": "cansiz", "explain": "Robot hareket edebilir ama beslenmez, büyümez, çoğalmaz."},
+    {"t": "Yosun", "c": "canli"}, {"t": "Hava", "c": "cansiz"}
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cats = (raw.categories || []).slice(0, 4), ids = new Set(cats.map((c) => c.id));
+  const pool = (raw.items || []).filter((x) => x && x.t && ids.has(x.c));
+  const COLORS = ['#16203F', '#F97316', '#0CA678', '#3550E6'];
+  const cfg = { title: raw.title || 'Kategori Ayırma', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), n: Math.min(pool.length, 20, Number(raw.rounds) || pool.length),
+    guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  $('t-desc').textContent = 'Her kartı doğru sepete at: ' + cats.map((c) => c.label).join(' / ') + '. Sürükleyebilir ya da sepete dokunabilirsin.';
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  let st, timer;
+  function start() {
+    if (cats.length < 2 || pool.length < 3) { alert('Bu oyun için içerik eksik.'); return; }
+    st = { deck: shuffle(pool).slice(0, cfg.n), i: -1, ok: 0, bad: 0, score: 0, streak: 0, wrong: [], t0: Date.now(), lock: false, got: {} };
+    $('h-n').textContent = st.deck.length; $('h-score').textContent = 0;
+    const bins = $('bins'); bins.style.setProperty('--n', cats.length); bins.classList.toggle('many', cats.length > 3);
+    bins.innerHTML = cats.map((c, k) => '<button type="button" class="bin" data-c="' + esc(c.id) + '" style="--c:' + COLORS[k] + '"><b>' + esc(c.label) + '</b><span class="cnt">0</span><span class="chips"></span></button>').join('');
+    bins.querySelectorAll('.bin').forEach((b) => b.onclick = () => drop(b));
+    clearInterval(timer); timer = setInterval(() => $('h-time').textContent = fmt(Math.floor((Date.now() - st.t0) / 1000)), 250);
+    show('s-game'); next();
+  }
+  function next() {
+    st.i++; if (st.i >= st.deck.length) return finish();
+    st.lock = false; $('h-i').textContent = st.i + 1; $('fb').textContent = '';
+    const it = st.deck[st.i], d = $('deck'); d.innerHTML = '';
+    const c = document.createElement('div'); c.className = 'card'; c.innerHTML = '<small>Bu hangi sepete?</small>' + esc(it.t); d.appendChild(c); drag(c);
+  }
+  function drag(card) {
+    let sx, sy, on = false, over = null;
+    const binAt = (x, y) => { card.style.visibility = 'hidden'; const e = document.elementFromPoint(x, y); card.style.visibility = ''; return e && e.closest ? e.closest('.bin') : null; };
+    card.addEventListener('pointerdown', (e) => { if (st.lock) return; on = true; sx = e.clientX; sy = e.clientY; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; });
+    card.addEventListener('pointermove', (e) => { if (!on) return; card.style.transform = 'translate(' + (e.clientX - sx) + 'px,' + (e.clientY - sy) + 'px) rotate(' + (e.clientX - sx) / 25 + 'deg)';
+      const b = binAt(e.clientX, e.clientY); if (b !== over) { over && over.classList.remove('hover'); over = b; over && over.classList.add('hover'); } });
+    const up = () => { if (!on) return; on = false; over && over.classList.remove('hover');
+      if (over) drop(over); else { card.style.transition = 'transform .2s'; card.style.transform = ''; } over = null; };
+    card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
+  }
+  function drop(bin) {
+    if (st.lock || st.i >= st.deck.length) return; st.lock = true;
+    const it = st.deck[st.i], card = $('deck').firstChild, right = bin.dataset.c === it.c, cat = cats.find((c) => c.id === it.c);
+    card.style.transform = '';
+    if (right) { st.ok++; st.streak++; st.score += 10 + Math.min(st.streak - 1, 5) * 2; card.classList.add('ok');
+      st.got[it.c] = (st.got[it.c] || 0) + 1; bin.querySelector('.cnt').textContent = st.got[it.c]; const chip = document.createElement('span'); chip.textContent = it.t; bin.querySelector('.chips').appendChild(chip);
+      $('fb').style.color = 'var(--ok)'; $('fb').textContent = 'Doğru!' + (it.explain ? ' ' + it.explain : ''); }
+    else { st.bad++; st.streak = 0; card.classList.add('bad'); st.wrong.push({ t: it.t, a: cat.label, e: it.explain });
+      $('fb').style.color = 'var(--bad)'; $('fb').textContent = 'Olmadı: "' + it.t + '" → ' + cat.label + '.' + (it.explain ? ' ' + it.explain : ''); }
+    $('h-score').textContent = st.score;
+    setTimeout(next, right ? (it.explain ? 1500 : 550) : 1700);
+  }
+  function finish() {
+    clearInterval(timer);
+    const n = st.deck.length, sec = Math.round((Date.now() - st.t0) / 1000), acc = st.ok / n;
+    const stars = acc === 1 ? 3 : acc >= .75 ? 2 : acc > 0 ? 1 : 0;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-ok').textContent = st.ok; $('e-bad').textContent = st.bad; $('e-time').textContent = fmt(sec);
+    $('e-msg').textContent = ['Bir dahakine!', 'İyi deneme!', 'Çok iyi!', 'Hepsi doğru! 🧺'][stars];
+    $('e-list').innerHTML = st.wrong.map((w) => '<li><b>' + esc(w.t) + '</b> → ' + esc(w.a) + (w.e ? '<div class="e">' + esc(w.e) + '</div>' : '') + '</li>').join('');
+    $('e-review').hidden = !st.wrong.length;
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const result = { type: 'testlig:game-result', game: 'kategori', score: st.score, correct: st.ok, wrong: st.bad, bestStreak: null, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start;
+})();
+</script>
+</body>
+</html>

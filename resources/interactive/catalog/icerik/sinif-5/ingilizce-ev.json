@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: My House",
+  "grade": "5. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "living room",
+    "b": "oturma odası"
+   },
+   {
+    "a": "bedroom",
+    "b": "yatak odası"
+   },
+   {
+    "a": "bathroom",
+    "b": "banyo"
+   },
+   {
+    "a": "kitchen",
+    "b": "mutfak"
+   },
+   {
+    "a": "garden",
+    "b": "bahçe"
+   },
+   {
+    "a": "stairs",
+    "b": "merdiven"
+   },
+   {
+    "a": "roof",
+    "b": "çatı"
+   },
+   {
+    "a": "balcony",
+    "b": "balkon"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "fotosentez",
+ "gorev": {
+  "key": "s7-foto-2",
+  "title": "Fotosentez 3",
+  "q": "Işık 10, CO₂ 3 iken hızı ne sınırlıyor? (ışık / karbondioksit)",
+  "a": [
+   "karbondioksit",
+   "co2"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kaydırıcıları değiştirip kabarcıkları izle.",
+  "note": null,
+  "hide": []
+ }
+}

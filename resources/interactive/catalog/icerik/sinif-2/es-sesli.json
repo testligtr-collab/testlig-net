@@ -1,0 +1,39 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Eş Sesli Kelimeler",
+  "grade": "2. sınıf",
+  "subject": "Türkçe",
+  "mode": "memory",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "yaz (mevsim)",
+    "b": "yaz (yazmak)"
+   },
+   {
+    "a": "yüz (100)",
+    "b": "yüz (surat)"
+   },
+   {
+    "a": "at (hayvan)",
+    "b": "at (atmak)"
+   },
+   {
+    "a": "gül (çiçek)",
+    "b": "gül (gülmek)"
+   },
+   {
+    "a": "dal (ağaç)",
+    "b": "dal (dalmak)"
+   },
+   {
+    "a": "kar (yağış)",
+    "b": "kar (kazanç)"
+   }
+  ]
+ }
+}

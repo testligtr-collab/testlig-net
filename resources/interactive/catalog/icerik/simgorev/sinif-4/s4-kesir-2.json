@@ -1,0 +1,16 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s4-kesir-2",
+  "title": "Denk Kesir ve Toplama 3",
+  "q": "Paydaları eşit iki kesri topla: 2/8 + 3/8 = ?",
+  "a": [
+   "5/8"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Pizzaları aynı paydaya böl ve dilimleri say.",
+  "note": null,
+  "hide": []
+ }
+}

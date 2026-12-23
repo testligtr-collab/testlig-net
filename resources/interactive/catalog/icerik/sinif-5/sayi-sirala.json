@@ -1,0 +1,57 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Büyük Sayıları ve Kesirleri Sırala",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "rounds": [
+   {
+    "prompt": "Küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "99 999",
+     "100 001",
+     "101 000",
+     "110 000"
+    ]
+   },
+   {
+    "prompt": "Ondalıkları küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "0,09",
+     "0,1",
+     "0,15",
+     "0,5"
+    ]
+   },
+   {
+    "prompt": "Kesirleri büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "7/8",
+     "3/4",
+     "1/2",
+     "1/8"
+    ]
+   },
+   {
+    "prompt": "Yüzdeleri küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "%5",
+     "%25",
+     "%50",
+     "%99"
+    ]
+   }
+  ]
+ }
+}

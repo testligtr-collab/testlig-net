@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Canlılar Dünyası",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "search",
+  "gridSize": 11,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "BAKTERİ",
+    "clue": "Tek hücreli mikroskobik canlı"
+   },
+   {
+    "w": "MANTAR",
+    "clue": "Hazır besin kullanan, küf de bir türüdür"
+   },
+   {
+    "w": "OMURGALI",
+    "clue": "İç iskeletinde omurga olan hayvan"
+   },
+   {
+    "w": "MEMELİ",
+    "clue": "Yavrusunu sütle besler"
+   },
+   {
+    "w": "SÜRÜNGEN",
+    "clue": "Yılan, kertenkele"
+   },
+   {
+    "w": "TOHUM",
+    "clue": "Çiçekli bitkilerde üremeyi sağlar"
+   },
+   {
+    "w": "YAPRAK",
+    "clue": "Fotosentezin olduğu yer"
+   },
+   {
+    "w": "KÖK",
+    "clue": "Bitkiyi toprağa bağlar"
+   }
+  ]
+ }
+}

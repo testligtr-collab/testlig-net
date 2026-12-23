@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: English 8 (LGS)",
+  "grade": "8. sınıf",
+  "subject": "İngilizce",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "“Davet” in English?",
+    "options": [
+     "invitation",
+     "information",
+     "imagination",
+     "education"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Would you like ___ to the party?",
+    "options": [
+     "to come",
+     "coming",
+     "come",
+     "came"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Malzeme” in English?",
+    "options": [
+     "ingredient",
+     "instrument",
+     "invention",
+     "interview"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which word means “indirmek”?",
+    "options": [
+     "download",
+     "upload",
+     "log in",
+     "post"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "I prefer tea ___ coffee.",
+    "options": [
+     "to",
+     "than",
+     "from",
+     "with"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Keşfetmek”?",
+    "options": [
+     "discover",
+     "destroy",
+     "describe",
+     "decide"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which is an extreme sport?",
+    "options": [
+     "bungee jumping",
+     "chess",
+     "bowling",
+     "darts"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Hang out” means…",
+    "options": [
+     "vakit geçirmek",
+     "asmak",
+     "dışarı atmak",
+     "beklemek"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "First, ___ the onions.",
+    "options": [
+     "chop",
+     "drive",
+     "read",
+     "sleep"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Souvenir” means…",
+    "options": [
+     "hediyelik eşya",
+     "bavul",
+     "bilet",
+     "otel"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Which is a natural disaster?",
+    "options": [
+     "earthquake",
+     "birthday",
+     "festival",
+     "holiday"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Bilim insanı”?",
+    "options": [
+     "scientist",
+     "artist",
+     "tourist",
+     "dentist"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "I can’t come because I ___ study.",
+    "options": [
+     "have to",
+     "has to",
+     "having",
+     "to have"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Arkadaşlık” in English?",
+    "options": [
+     "friendship",
+     "relationship",
+     "championship",
+     "membership"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

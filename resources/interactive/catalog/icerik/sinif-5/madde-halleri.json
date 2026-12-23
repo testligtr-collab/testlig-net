@@ -1,0 +1,84 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Katı mı, Sıvı mı, Gaz mı?",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 14,
+  "categories": [
+   {
+    "id": "k",
+    "label": "Katı"
+   },
+   {
+    "id": "s",
+    "label": "Sıvı"
+   },
+   {
+    "id": "g",
+    "label": "Gaz"
+   }
+  ],
+  "items": [
+   {
+    "t": "Buz",
+    "c": "k"
+   },
+   {
+    "t": "Taş",
+    "c": "k"
+   },
+   {
+    "t": "Demir çivi",
+    "c": "k"
+   },
+   {
+    "t": "Tahta",
+    "c": "k"
+   },
+   {
+    "t": "Tuz",
+    "c": "k"
+   },
+   {
+    "t": "Süt",
+    "c": "s"
+   },
+   {
+    "t": "Su",
+    "c": "s"
+   },
+   {
+    "t": "Zeytinyağı",
+    "c": "s"
+   },
+   {
+    "t": "Bal",
+    "c": "s"
+   },
+   {
+    "t": "Meyve suyu",
+    "c": "s"
+   },
+   {
+    "t": "Oksijen",
+    "c": "g"
+   },
+   {
+    "t": "Su buharı",
+    "c": "g"
+   },
+   {
+    "t": "Karbondioksit",
+    "c": "g"
+   },
+   {
+    "t": "Helyum",
+    "c": "g"
+   }
+  ]
+ }
+}

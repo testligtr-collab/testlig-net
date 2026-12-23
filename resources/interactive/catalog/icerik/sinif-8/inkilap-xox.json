@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: İnkılap Tarihi",
+  "grade": "8. sınıf",
+  "subject": "T.C. İnkılap Tarihi",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "TBMM ne zaman açıldı?",
+    "options": [
+     "23 Nisan 1920",
+     "29 Ekim 1923",
+     "19 Mayıs 1919",
+     "30 Ağustos 1922"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Manda ve himaye kabul edilemez” kararı?",
+    "options": [
+     "Erzurum Kongresi",
+     "Lozan",
+     "Mudanya",
+     "Sevr"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mustafa Kemal’e mareşallik ve gazilik unvanı veren zafer?",
+    "options": [
+     "Sakarya",
+     "I. İnönü",
+     "Büyük Taarruz",
+     "Kütahya"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Cumhuriyet ne zaman ilan edildi?",
+    "options": [
+     "29 Ekim 1923",
+     "23 Nisan 1920",
+     "1 Kasım 1922",
+     "3 Mart 1924"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Halifelik hangi yıl kaldırıldı?",
+    "options": [
+     "1924",
+     "1922",
+     "1928",
+     "1934"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Harf İnkılabı hangi yıl?",
+    "options": [
+     "1928",
+     "1925",
+     "1934",
+     "1923"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Soyadı Kanunu?",
+    "options": [
+     "1934",
+     "1926",
+     "1930",
+     "1928"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Lozan Antlaşması hangi yıl imzalandı?",
+    "options": [
+     "1923",
+     "1920",
+     "1922",
+     "1919"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Saltanat ne zaman kaldırıldı?",
+    "options": [
+     "1 Kasım 1922",
+     "29 Ekim 1923",
+     "3 Mart 1924",
+     "23 Nisan 1920"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kurtuluş Savaşı’nın son zaferi?",
+    "options": [
+     "Büyük Taarruz",
+     "Sakarya",
+     "II. İnönü",
+     "Kütahya-Eskişehir"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Misak-ı Millî’yi kabul eden meclis?",
+    "options": [
+     "Son Osmanlı Mebusan Meclisi",
+     "TBMM",
+     "Temsil Heyeti",
+     "Divan"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sivas Kongresi’nin önemi?",
+    "options": [
+     "Cemiyetler birleştirildi",
+     "Cumhuriyet ilan edildi",
+     "Saltanat kaldırıldı",
+     "TBMM açıldı"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Atatürk’ün doğum yılı?",
+    "options": [
+     "1881",
+     "1891",
+     "1871",
+     "1901"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kadınlara milletvekili seçme hakkı?",
+    "options": [
+     "1934",
+     "1923",
+     "1930",
+     "1946"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

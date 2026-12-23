@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Matematik 1",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "3 + 4 = ?",
+    "options": [
+     "7",
+     "6",
+     "8",
+     "5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "9 − 5 = ?",
+    "options": [
+     "4",
+     "5",
+     "3",
+     "14"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "6’dan sonra hangi sayı gelir?",
+    "options": [
+     "7",
+     "5",
+     "8",
+     "9"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Üçgenin kaç köşesi vardır?",
+    "options": [
+     "3",
+     "4",
+     "2",
+     "5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "10 − 10 = ?",
+    "options": [
+     "0",
+     "10",
+     "1",
+     "20"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2 + 2 + 2 = ?",
+    "options": [
+     "6",
+     "4",
+     "8",
+     "5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi en büyük?",
+    "options": [
+     "15",
+     "12",
+     "9",
+     "14"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bir düzinede kaç yumurta vardır?",
+    "options": [
+     "12",
+     "10",
+     "6",
+     "20"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "8 + 0 = ?",
+    "options": [
+     "8",
+     "0",
+     "80",
+     "9"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "5 + 5 = ?",
+    "options": [
+     "10",
+     "11",
+     "9",
+     "55"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi çift sayıdır?",
+    "options": [
+     "8",
+     "7",
+     "5",
+     "3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Karenin kaç kenarı vardır?",
+    "options": [
+     "4",
+     "3",
+     "5",
+     "6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1 haftada kaç gün var?",
+    "options": [
+     "7",
+     "5",
+     "6",
+     "10"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "12 − 2 = ?",
+    "options": [
+     "10",
+     "9",
+     "14",
+     "8"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

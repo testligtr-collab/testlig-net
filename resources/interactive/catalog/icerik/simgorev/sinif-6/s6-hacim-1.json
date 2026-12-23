@@ -1,0 +1,16 @@
+{
+ "simulasyon": "hacim-kup",
+ "gorev": {
+  "key": "s6-hacim-1",
+  "title": "Prizmanın Hacmi 2",
+  "q": "Taban 5 × 5, yükseklik 2. Hacim kaç birim küp?",
+  "a": [
+   "50"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Taban alanı × yükseklik.",
+  "note": null,
+  "hide": []
+ }
+}

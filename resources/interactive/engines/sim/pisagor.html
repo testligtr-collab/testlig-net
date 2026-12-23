@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pisagor Bağıntısı — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Pisagor Bağıntısı</h1>
+  <p class="sub">8. sınıf · Matematik — Dik kenarları ayarla, karelerin alanlarını karşılaştır: a² + b² = c²</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 420 420" aria-label="Pisagor şekli"></svg></div>
+<div class="panel"><div class="lab"><label for="a">a (dik kenar)</label><span id="av"></span></div><input type="range" id="a" min="1" max="8" value="3">
+<div class="lab"><label for="b">b (dik kenar)</label><span id="bv"></span></div><input type="range" id="b" min="1" max="8" value="4">
+<div class="big"><div><b id="a2"></b><small>a²</small></div><div><b id="b2"></b><small>b²</small></div><div><b id="c2"></b><small>c² = a² + b²</small></div><div><b id="c"></b><small>c (hipotenüs)</small></div></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Dik üçgende dik kenarların karelerinin toplamı <b>hipotenüsün karesine</b> eşittir: <b>a² + b² = c²</b>. Hipotenüs dik açının karşısındaki, en uzun kenardır. 3-4-5, 6-8-10, 5-12-13 gibi tam sayı üçlülerine <b>Pisagor üçlüleri</b> denir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+function draw() {
+  const a = +$('a').value, b = +$('b').value, c2 = a * a + b * b, c = Math.sqrt(c2), u = 120 / Math.max(a, b);
+  const O = [170, 250], A = [O[0], O[1] - a * u], B = [O[0] + b * u, O[1]];
+  const G = [(O[0] + A[0] + B[0]) / 3, (O[1] + A[1] + B[1]) / 3];
+  const sq = (p, q, col, lab) => { const dx = q[0] - p[0], dy = q[1] - p[1]; let nx = -dy, ny = dx; if (nx * ((p[0] + q[0]) / 2 - G[0]) + ny * ((p[1] + q[1]) / 2 - G[1]) < 0) { nx = -nx; ny = -ny; } const r = [q[0] + nx, q[1] + ny], t = [p[0] + nx, p[1] + ny]; return '<polygon points="' + [p, q, r, t].map((z) => z.join(',')).join(' ') + '" fill="' + col + '" opacity=".35" stroke="' + col + '" stroke-width="2"/><text x="' + (p[0] + q[0] + r[0] + t[0]) / 4 + '" y="' + ((p[1] + q[1] + r[1] + t[1]) / 4 + 5) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#16203F">' + lab + '</text>'; };
+  let s = '<rect width="420" height="420" fill="#F8FAFF"/>';
+  s += sq(A, O, '#1C7ED6', 'a² = ' + a * a) + sq(O, B, '#0CA678', 'b² = ' + b * b) + sq(B, A, '#F97316', 'c² = ' + c2);
+  s += '<polygon points="' + [O, A, B].map((z) => z.join(',')).join(' ') + '" fill="#fff" stroke="#16203F" stroke-width="3"/><rect x="' + O[0] + '" y="' + (O[1] - 12) + '" width="12" height="12" fill="none" stroke="#16203F" stroke-width="2"/>';
+  s += '<text x="' + (O[0] + 6) + '" y="' + (O[1] - a * u / 2 + 18) + '" font-size="14" font-weight="900" fill="#1C7ED6">a=' + a + '</text><text x="' + (O[0] + b * u / 2 + 10) + '" y="' + (O[1] - 8) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#0CA678">b=' + b + '</text>';
+  $('svg').innerHTML = s;
+  $('av').textContent = a; $('bv').textContent = b; $('a2').textContent = a * a; $('b2').textContent = b * b; $('c2').textContent = c2; $('c').textContent = Number.isInteger(c) ? c : '√' + c2 + ' ≈ ' + fmt(c, 2);
+  const ev = $('ev'); ev.className = Number.isInteger(c) ? 'ev ok' : 'ev'; ev.textContent = a + '² + ' + b + '² = ' + a * a + ' + ' + b * b + ' = ' + c2 + ' → c = ' + (Number.isInteger(c) ? c + '. Bir Pisagor üçlüsü buldun: ' + [a, b, c].sort((x, y) => x - y).join('-') + '!' : '√' + c2 + '. Tam sayı değil; 3-4-5 gibi bir üçlü bulmayı dene.');
+}
+$('a').oninput = draw; $('b').oninput = draw; draw();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "miknatis",
+ "gorev": {
+  "key": "s1-miknatis-1",
+  "title": "Mıknatıs Deneyi 2",
+  "q": "Mıknatıs silgiyi çeker mi? (evet / hayır)",
+  "a": [
+   "hayır",
+   "hayir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Mıknatısı nesnenin yanına sürükle.",
+  "note": null,
+  "hide": []
+ }
+}

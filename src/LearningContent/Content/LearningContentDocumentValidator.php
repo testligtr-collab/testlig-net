@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\LearningContent\Content;
 
 use App\Exception\LearningContentException;
+use App\Interactive\InteractiveEngineCatalog;
 use App\LearningContent\Document\VideoUrlParser;
 use Symfony\Component\Uid\Uuid;
 
@@ -13,6 +14,11 @@ use Symfony\Component\Uid\Uuid;
  */
 final class LearningContentDocumentValidator
 {
+    public function __construct(
+        private readonly ?InteractiveEngineCatalog $engines = null,
+    ) {
+    }
+
     private const ALLOWED_TYPES = [
         'paragraph',
         'heading',
@@ -39,6 +45,12 @@ final class LearningContentDocumentValidator
 
     public function validate(LearningContentDocument $document): void
     {
+        if ($document->isInteractive()) {
+            $this->validateInteractive($document);
+
+            return;
+        }
+
         if (LearningContentDocument::SCHEMA_VERSION !== $document->schemaVersion) {
             throw LearningContentException::contentInvalid('Unsupported content schemaVersion.');
         }
@@ -300,6 +312,27 @@ final class LearningContentDocumentValidator
         }
         $this->assertSafeText($value);
         $totalChars += mb_strlen($value);
+    }
+
+    private function validateInteractive(LearningContentDocument $document): void
+    {
+        $engine = $document->engine;
+        if (!\is_string($engine) || !$this->engineCatalog()->exists($engine)) {
+            throw LearningContentException::contentInvalid('Interactive engine is not registered.');
+        }
+        $payload = $document->toArray();
+        $encoded = json_encode($payload, \JSON_UNESCAPED_UNICODE | \JSON_THROW_ON_ERROR);
+        if (\strlen($encoded) > InteractiveEngineCatalog::MAX_PAYLOAD_BYTES) {
+            throw LearningContentException::contentInvalid('Interactive content exceeds max payload size.');
+        }
+        if (str_starts_with($engine, 'game:') && null === $document->interactivePayload) {
+            throw LearningContentException::contentInvalid('Interactive game data must be an object.');
+        }
+    }
+
+    private function engineCatalog(): InteractiveEngineCatalog
+    {
+        return $this->engines ?? new InteractiveEngineCatalog(\dirname(__DIR__, 3));
     }
 
     private function assertSafeText(string $text): void

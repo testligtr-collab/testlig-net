@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Duyularımız",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "GÖZ",
+    "clue": "Görme organı"
+   },
+   {
+    "w": "KULAK",
+    "clue": "İşitme organı"
+   },
+   {
+    "w": "BURUN",
+    "clue": "Koku alma organı"
+   },
+   {
+    "w": "DİL",
+    "clue": "Tat alma organı"
+   },
+   {
+    "w": "DERİ",
+    "clue": "Dokunma organı"
+   },
+   {
+    "w": "SES",
+    "clue": "Kulakla algılanır"
+   },
+   {
+    "w": "IŞIK",
+    "clue": "Görmemizi sağlar"
+   },
+   {
+    "w": "KOKU",
+    "clue": "Burunla algılanır"
+   }
+  ]
+ }
+}

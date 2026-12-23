@@ -1,0 +1,17 @@
+{
+ "simulasyon": "esitsizlik",
+ "gorev": {
+  "key": "s8-esit-1",
+  "title": "Eşitsizlik 2",
+  "q": "x = -1 değeri x ≤ −1 eşitsizliğini sağlar mı? (evet / hayır)",
+  "a": [
+   "evet",
+   "evet"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sınır dahil mi? Dolu daire dahil, boş daire değil.",
+  "note": null,
+  "hide": []
+ }
+}

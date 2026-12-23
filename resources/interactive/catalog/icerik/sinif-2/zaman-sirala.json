@@ -1,0 +1,71 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Zamanı Sırala",
+  "grade": "2. sınıf",
+  "subject": "Matematik · Hayat Bilgisi",
+  "rounds": [
+   {
+    "prompt": "Süreleri kısadan uzuna sırala.",
+    "top": "En kısa",
+    "bottom": "En uzun",
+    "items": [
+     "1 dakika",
+     "1 saat",
+     "1 gün",
+     "1 hafta",
+     "1 ay"
+    ]
+   },
+   {
+    "prompt": "Ayları sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Ocak",
+     "Şubat",
+     "Mart",
+     "Nisan"
+    ]
+   },
+   {
+    "prompt": "Bayramları yıl içindeki sıraya göre diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "23 Nisan",
+     "19 Mayıs",
+     "30 Ağustos",
+     "29 Ekim"
+    ]
+   },
+   {
+    "prompt": "Sayıları büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "98",
+     "76",
+     "54",
+     "32",
+     "10"
+    ]
+   },
+   {
+    "prompt": "Ritmik sayma: üçer.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "3",
+     "6",
+     "9",
+     "12",
+     "15"
+    ]
+   }
+  ]
+ }
+}

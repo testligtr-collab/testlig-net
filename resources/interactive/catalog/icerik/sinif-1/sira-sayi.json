@@ -1,0 +1,57 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sıra Sayıları",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "rounds": [
+   {
+    "prompt": "Sıra sayılarını diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Birinci",
+     "İkinci",
+     "Üçüncü",
+     "Dördüncü"
+    ]
+   },
+   {
+    "prompt": "Sayıları küçükten büyüğe.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "11",
+     "13",
+     "16",
+     "19"
+    ]
+   },
+   {
+    "prompt": "Geriye doğru say.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "20",
+     "19",
+     "18",
+     "17"
+    ]
+   },
+   {
+    "prompt": "Sabah rutinini diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Uyan",
+     "Yüzünü yıka",
+     "Giyin",
+     "Kahvaltı yap"
+    ]
+   }
+  ]
+ }
+}

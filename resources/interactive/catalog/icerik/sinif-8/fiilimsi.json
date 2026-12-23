@@ -1,0 +1,76 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Fiilimsiler",
+  "grade": "8. sınıf",
+  "subject": "Türkçe",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "i",
+    "label": "İsim-fiil"
+   },
+   {
+    "id": "s",
+    "label": "Sıfat-fiil"
+   },
+   {
+    "id": "z",
+    "label": "Zarf-fiil"
+   }
+  ],
+  "items": [
+   {
+    "t": "Kitap okumak güzeldir. (okumak)",
+    "c": "i"
+   },
+   {
+    "t": "Senin gelişin bizi sevindirdi. (gelişin)",
+    "c": "i"
+   },
+   {
+    "t": "Yüzme bilmiyorum. (yüzme)",
+    "c": "i"
+   },
+   {
+    "t": "Koşan çocuk düştü. (koşan)",
+    "c": "s"
+   },
+   {
+    "t": "Okunacak kitaplar masada. (okunacak)",
+    "c": "s"
+   },
+   {
+    "t": "Bitmez işler yorar. (bitmez)",
+    "c": "s"
+   },
+   {
+    "t": "Eve gelince ara. (gelince)",
+    "c": "z"
+   },
+   {
+    "t": "Koşarak geldi. (koşarak)",
+    "c": "z"
+   },
+   {
+    "t": "Kitabı okuyup verdi. (okuyup)",
+    "c": "z"
+   },
+   {
+    "t": "Düşünmeden konuşma. (düşünmeden)",
+    "c": "z"
+   },
+   {
+    "t": "Gördüğüm film güzeldi. (gördüğüm)",
+    "c": "s"
+   },
+   {
+    "t": "Gülüşü herkesi etkiledi. (gülüşü)",
+    "c": "i"
+   }
+  ]
+ }
+}

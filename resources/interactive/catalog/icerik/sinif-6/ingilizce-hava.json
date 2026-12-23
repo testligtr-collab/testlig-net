@@ -1,0 +1,55 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Weather",
+  "grade": "6. sınıf",
+  "subject": "İngilizce",
+  "mode": "memory",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "sunny",
+    "b": "güneşli"
+   },
+   {
+    "a": "rainy",
+    "b": "yağmurlu"
+   },
+   {
+    "a": "snowy",
+    "b": "karlı"
+   },
+   {
+    "a": "cloudy",
+    "b": "bulutlu"
+   },
+   {
+    "a": "windy",
+    "b": "rüzgârlı"
+   },
+   {
+    "a": "foggy",
+    "b": "sisli"
+   },
+   {
+    "a": "stormy",
+    "b": "fırtınalı"
+   },
+   {
+    "a": "hot",
+    "b": "sıcak"
+   },
+   {
+    "a": "cold",
+    "b": "soğuk"
+   },
+   {
+    "a": "warm",
+    "b": "ılık"
+   }
+  ]
+ }
+}

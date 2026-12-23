@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hedef Sayı — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;
+  --ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:560px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);padding:12px 16px;font-size:1rem}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.tgt-deco{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--orange) 0 18%,#fff 18% 34%,var(--orange) 34% 50%,#fff 50% 66%,var(--navy) 66% 100%);box-shadow:0 10px 30px rgba(22,32,63,.2)}
+.levels{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}
+.levels button{padding:10px 14px;border-radius:10px;font-weight:800;background:none;color:var(--muted)}
+.levels button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.hud{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}.pill.r{margin-left:auto}
+.target{margin:18px auto 6px;text-align:center}
+.target small{display:block;color:var(--muted);font-weight:800}
+.target b{display:inline-block;font-size:3.2rem;font-weight:900;color:#fff;background:var(--navy);border-radius:22px;padding:6px 26px;margin-top:6px;box-shadow:0 6px 0 #0B1230}
+.target b.hit{background:var(--ok);box-shadow:0 6px 0 #087F5B}
+.expr{min-height:34px;text-align:center;font-weight:800;color:var(--muted);font-size:1.1rem;margin:8px 0}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 14px}
+.num{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 6px;font-size:1.8rem;font-weight:900;color:var(--navy);box-shadow:0 4px 0 var(--line)}
+.num.sel{border-color:var(--orange);background:var(--orange-s);color:var(--orange-d)}
+.num.new{animation:pop .3s}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.num.gone{display:none}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.op{background:var(--navy);color:#fff;border-radius:16px;padding:14px 0;font-size:1.7rem;font-weight:900;box-shadow:0 4px 0 #0B1230}
+.op.sel{background:var(--orange);box-shadow:0 4px 0 var(--orange-d)}
+.op:active{transform:translateY(3px);box-shadow:none}
+.msg{min-height:26px;text-align:center;font-weight:800;color:var(--bad);margin-top:10px}
+.row{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.sol{width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;text-align:left}
+.sol li{list-style:none;padding:6px 0;border-top:1px solid var(--line);font-weight:700}.sol li:first-child{border:0}
+.sol .y{color:var(--ok)}.sol .n{color:var(--muted)}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="tgt-deco" aria-hidden="true"></div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Hedef Sayı</h1>
+      <p>Bir sayı seç, bir işlem seç, sonra ikinci sayıyı seç. Sonuç yeni bir sayı olur. Sayıları birleştirerek <b>hedefe</b> ulaş!</p>
+      <div class="levels" role="group" aria-label="Zorluk" id="levels"></div>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud">
+      <div class="pill"><small>Tur</small><span id="h-round">1</span>/<span id="h-total">5</span></div>
+      <div class="pill"><small>Puan</small><span id="h-score">0</span></div>
+      <div class="pill r"><small>Süre</small><span id="h-time">0:00</span></div>
+    </div>
+    <div class="target"><small>Hedef</small><b id="g-target">0</b></div>
+    <div class="expr" id="g-expr" aria-live="polite"></div>
+    <div class="nums" id="g-nums"></div>
+    <div class="ops" id="g-ops">
+      <button class="op" data-op="+" aria-label="topla">+</button><button class="op" data-op="-" aria-label="çıkar">−</button>
+      <button class="op" data-op="*" aria-label="çarp">×</button><button class="op" data-op="/" aria-label="böl">÷</button>
+    </div>
+    <div class="msg" id="g-msg" aria-live="polite"></div>
+    <div class="row"><button class="btn ghost" id="b-undo">↶ Geri al</button><button class="btn ghost" id="b-reset">Baştan</button><button class="btn ghost" id="b-skip">Pas</button></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats">
+        <div class="stat"><b id="e-hit">0</b><small>Hedef</small></div>
+        <div class="stat"><b id="e-time">0:00</b><small>Süre</small></div>
+        <div class="stat"><b id="e-skip">0</b><small>Pas</small></div>
+      </div>
+      <ul class="sol" id="e-sol"></ul>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, rounds (varsayılan 5), level ("kolay" | "orta" | "zor"),
+          puzzles (isteğe bağlı, sabit bulmacalar): [{ numbers:[...], target: n, solution: "metin" }]
+  Bulmaca verilmezse oyun kendisi üretir: rastgele sayılar seçer, aralarında işlem yaparak hedefi bulur; yani her hedefin en az bir çözümü vardır.
+  Bölme yalnız tam sayı sonuç veriyorsa yapılır; negatif sonuç olmaz.
+  Sonuç: "testlig:game-result", game: "hedef-sayi".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "Hedef Sayı",
+  "grade": "4–8. sınıf",
+  "subject": "Matematik",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "rounds": 5,
+  "level": "kolay"
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const SYM = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+  const LEVELS = {
+    kolay: { label: 'Kolay', count: 4, small: [1, 10], big: [], ops: ['+', '-', '*'], steps: [2, 3], range: [10, 60] },
+    orta: { label: 'Orta', count: 5, small: [1, 10], big: [10, 25], ops: ['+', '-', '*', '/'], steps: [3, 4], range: [30, 200] },
+    zor: { label: 'Zor', count: 6, small: [1, 10], big: [25, 50, 75, 100], ops: ['+', '-', '*', '/'], steps: [4, 5], range: [100, 999] },
+  };
+  let level = LEVELS[raw.level] ? raw.level : 'kolay';
+  const cfg = { title: raw.title || 'Hedef Sayı', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), rounds: Math.max(1, Math.min(10, Number(raw.rounds) || 5)),
+    guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null,
+    fixed: Array.isArray(raw.puzzles) ? raw.puzzles.filter((p) => p && Array.isArray(p.numbers) && Number.isInteger(p.target)) : [] };
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  const lv = $('levels');
+  lv.innerHTML = Object.entries(LEVELS).map(([k, v]) => '<button type="button" data-l="' + k + '">' + v.label + '</button>').join('');
+  const setL = (k) => { level = k; lv.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === k))); };
+  lv.querySelectorAll('button').forEach((b) => b.onclick = () => setL(b.dataset.l)); setL(level); lv.hidden = cfg.fixed.length > 0;
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const apply = (a, op, b) => op === '+' ? a + b : op === '-' ? (a > b ? a - b : null) : op === '*' ? a * b : (b !== 0 && a % b === 0 && b !== 1 ? a / b : null);
+
+  function generate(L) {
+    for (let tries = 0; tries < 2000; tries++) {
+      const nums = [];
+      const bigN = L.big.length ? rnd(1, Math.min(2, L.count - 2)) : 0;
+      for (let i = 0; i < bigN; i++) nums.push(L.big.length > 2 && L.big[0] >= 25 ? L.big[rnd(0, L.big.length - 1)] : rnd(L.big[0], L.big[1]));
+      while (nums.length < L.count) nums.push(rnd(L.small[0], L.small[1]));
+      let pool = nums.map((v) => ({ v, e: String(v) })); const steps = rnd(L.steps[0], Math.min(L.steps[1], L.count - 1)); const log = [];
+      let ok = true;
+      for (let s = 0; s < steps; s++) {
+        const i = rnd(0, pool.length - 1); let j = rnd(0, pool.length - 2); if (j >= i) j++;
+        let a = pool[i], b = pool[j]; if (b.v > a.v) [a, b] = [b, a];
+        const ops = L.ops.slice().sort(() => Math.random() - .5); let done = false;
+        for (const op of ops) { const r = apply(a.v, op, b.v); if (r === null || r === a.v || r === b.v || r <= 0) continue;
+          log.push(a.v + ' ' + SYM[op] + ' ' + b.v + ' = ' + r);
+          pool = pool.filter((x) => x !== a && x !== b); pool.push({ v: r, e: '(' + a.e + ' ' + SYM[op] + ' ' + b.e + ')' }); done = true; break; }
+        if (!done) { ok = false; break; }
+      }
+      if (!ok) continue;
+      const t = pool[pool.length - 1].v;
+      if (t < L.range[0] || t > L.range[1] || nums.includes(t)) continue;
+      return { numbers: nums.sort((a, b) => a - b), target: t, solution: log.join(' · ') };
+    }
+    return { numbers: [2, 3, 4, 5], target: 26, solution: '4 × 5 = 20 · 20 + 3 = 23 · 23 + … (örnek)' };
+  }
+
+  let st, timer;
+  function start() {
+    const L = LEVELS[level];
+    const puzzles = cfg.fixed.length ? cfg.fixed.slice(0, cfg.rounds) : Array.from({ length: cfg.rounds }, () => generate(L));
+    st = { puzzles, r: -1, score: 0, hit: 0, skip: 0, t0: Date.now(), log: [] };
+    $('h-total').textContent = puzzles.length; $('h-score').textContent = 0;
+    clearInterval(timer); timer = setInterval(() => $('h-time').textContent = fmt(Math.floor((Date.now() - st.t0) / 1000)), 250);
+    show('s-game'); nextRound();
+  }
+  function nextRound() {
+    st.r++; if (st.r >= st.puzzles.length) return finish();
+    const p = st.puzzles[st.r];
+    st.cur = { p, items: p.numbers.map((v, i) => ({ id: i, v, alive: true })), hist: [], a: null, op: null, rt0: Date.now(), done: false, best: null };
+    $('h-round').textContent = st.r + 1; $('g-target').textContent = p.target; $('g-target').classList.remove('hit'); $('g-expr').textContent = ''; $('g-msg').textContent = '';
+    render();
+  }
+  function render(newId) {
+    const c = st.cur, box = $('g-nums'); box.innerHTML = '';
+    box.style.gridTemplateColumns = 'repeat(' + (c.items.length <= 4 ? 2 : 3) + ',1fr)';
+    c.items.forEach((it) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'num' + (it.alive ? '' : ' gone') + (c.a === it ? ' sel' : '') + (it.id === newId ? ' new' : '');
+      b.textContent = it.v; b.disabled = !it.alive || c.done; b.onclick = () => tapNum(it); box.appendChild(b);
+    });
+    document.querySelectorAll('.op').forEach((o) => o.classList.toggle('sel', o.dataset.op === c.op));
+  }
+  function tapNum(it) {
+    const c = st.cur; $('g-msg').textContent = '';
+    if (!c.a || !c.op) { c.a = c.a === it ? null : it; c.op = null; render(); updateExpr(); return; }
+    if (it === c.a) { c.a = null; c.op = null; render(); updateExpr(); return; }
+    let x = c.a.v, y = it.v, op = c.op;
+    let r = apply(x, op, y);
+    if (r === null && (op === '-' || op === '/')) { const r2 = apply(y, op, x); if (r2 !== null) { r = r2; [x, y] = [y, x]; } }
+    if (r === null) { $('g-msg').textContent = op === '/' ? 'Bölme tam çıkmalı (ve 1’e bölmek işe yaramaz).' : 'Sonuç pozitif olmalı.'; return; }
+    const nid = 100 + c.hist.length;
+    c.hist.push({ removed: [c.a, it], added: nid, text: x + ' ' + SYM[op] + ' ' + y + ' = ' + r });
+    c.a.alive = false; it.alive = false; const n = { id: nid, v: r, alive: true }; c.items.push(n);
+    c.a = n; c.op = null; render(nid); updateExpr();
+    const diff = Math.abs(r - c.p.target); c.best = c.best === null ? diff : Math.min(c.best, diff);
+    if (r === c.p.target) win();
+  }
+  function updateExpr() { const c = st.cur; $('g-expr').textContent = c.hist.map((h) => h.text).join('  ·  ') || (c.a ? c.a.v + (c.op ? ' ' + SYM[c.op] + ' …' : '') : ''); }
+  document.querySelectorAll('.op').forEach((o) => o.onclick = () => { const c = st.cur; if (c.done) return; if (!c.a) { $('g-msg').textContent = 'Önce bir sayı seç.'; return; } c.op = c.op === o.dataset.op ? null : o.dataset.op; render(); updateExpr(); });
+  function undo() { const c = st.cur; if (c.done || !c.hist.length) return; const h = c.hist.pop(); c.items = c.items.filter((x) => x.id !== h.added); h.removed.forEach((x) => x.alive = true); c.a = null; c.op = null; render(); updateExpr(); }
+  function reset() { const c = st.cur; if (c.done) return; while (c.hist.length) undo(); }
+  function win() {
+    const c = st.cur; c.done = true; $('g-target').classList.add('hit');
+    const sec = Math.round((Date.now() - c.rt0) / 1000), pts = Math.max(20, 100 - Math.max(0, sec - 20) + c.p.numbers.length * 5);
+    st.score += pts; st.hit++; $('h-score').textContent = st.score; $('g-msg').style.color = 'var(--ok)'; $('g-msg').textContent = 'Hedefe ulaştın! +' + pts;
+    st.log.push({ p: c.p, you: c.hist.map((h) => h.text).join(' · '), ok: true }); render();
+    setTimeout(() => { $('g-msg').style.color = ''; nextRound(); }, 1300);
+  }
+  function skip() {
+    const c = st.cur; if (c.done) return; c.done = true; st.skip++;
+    const near = c.best !== null && c.best <= 5 ? Math.max(0, 25 - c.best * 5) : 0; st.score += near; $('h-score').textContent = st.score;
+    st.log.push({ p: c.p, you: c.hist.map((h) => h.text).join(' · '), ok: false, near }); nextRound();
+  }
+  function finish() {
+    clearInterval(timer);
+    const sec = Math.round((Date.now() - st.t0) / 1000), n = st.puzzles.length;
+    const stars = st.hit === n ? 3 : st.hit >= Math.ceil(n * .6) ? 2 : st.hit > 0 ? 1 : 0;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-hit').textContent = st.hit + '/' + n; $('e-time').textContent = fmt(sec); $('e-skip').textContent = st.skip;
+    $('e-msg').textContent = ['Bir dahakine!', 'İyi deneme!', 'Çok iyi hesap!', 'Tam isabet! 🎯'][stars];
+    $('e-sol').innerHTML = st.log.map((l) => '<li><b>' + esc(l.p.target) + '</b> ← ' + esc(l.p.numbers.join(', ')) + '<br>' +
+      (l.ok ? '<span class="y">Senin çözümün: ' + esc(l.you) + '</span>' : '<span class="n">Bir çözüm: ' + esc(l.p.solution || '—') + '</span>') + '</li>').join('');
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const result = { type: 'testlig:game-result', game: 'hedef-sayi', level, score: st.score, correct: st.hit, wrong: st.skip, bestStreak: null, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start; $('b-undo').onclick = undo; $('b-reset').onclick = reset; $('b-skip').onclick = skip;
+})();
+</script>
+</body>
+</html>

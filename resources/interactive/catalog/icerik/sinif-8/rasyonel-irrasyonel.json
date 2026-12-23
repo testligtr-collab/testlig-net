@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Rasyonel mi, İrrasyonel mi?",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "r",
+    "label": "Rasyonel"
+   },
+   {
+    "id": "i",
+    "label": "İrrasyonel"
+   }
+  ],
+  "items": [
+   {
+    "t": "√16",
+    "c": "r"
+   },
+   {
+    "t": "√7",
+    "c": "i"
+   },
+   {
+    "t": "0,25",
+    "c": "r"
+   },
+   {
+    "t": "π",
+    "c": "i"
+   },
+   {
+    "t": "√49",
+    "c": "r"
+   },
+   {
+    "t": "√2",
+    "c": "i"
+   },
+   {
+    "t": "3/7",
+    "c": "r"
+   },
+   {
+    "t": "√10",
+    "c": "i"
+   },
+   {
+    "t": "−5",
+    "c": "r"
+   },
+   {
+    "t": "√20",
+    "c": "i"
+   },
+   {
+    "t": "0,333…",
+    "c": "r"
+   },
+   {
+    "t": "√1",
+    "c": "r"
+   }
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "simulasyon": "ritmik-kurbaga",
+ "gorev": {
+  "key": "s1-ritmik-2",
+  "title": "2’er Ritmik Sayma",
+  "q": "Kurbağayı 2’er 2’er 5 kez zıplat. En son hangi sayıya basar?",
+  "a": [
+   "10"
+  ],
+  "set": {},
+  "click": [
+   "#st button[data-v=\"2\"]"
+  ],
+  "h": "Zıpla düğmesine 5 kez bas.",
+  "note": null,
+  "hide": []
+ }
+}

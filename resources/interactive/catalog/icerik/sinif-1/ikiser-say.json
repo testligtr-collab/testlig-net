@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "İkişer Toplama",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 45,
+  "generate": {
+   "op": "+",
+   "a": [
+    2,
+    18
+   ],
+   "b": [
+    2,
+    2
+   ]
+  }
+ }
+}

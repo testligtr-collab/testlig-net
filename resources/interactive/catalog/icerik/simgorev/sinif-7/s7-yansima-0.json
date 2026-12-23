@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yansima",
+ "gorev": {
+  "key": "s7-yansima-0",
+  "title": "Yansıma 1",
+  "q": "Pürüzlü yüzeyde nasıl bir yansıma olur? (düzgün / dağınık)",
+  "a": [
+   "dağınık",
+   "daginik"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Açılar normalden ölçülür.",
+  "note": null,
+  "hide": []
+ }
+}

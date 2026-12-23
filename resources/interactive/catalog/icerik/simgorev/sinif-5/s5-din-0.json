@@ -1,0 +1,16 @@
+{
+ "simulasyon": "dinamometre",
+ "gorev": {
+  "key": "s5-din-0",
+  "title": "Sınırı Aşma",
+  "q": "10 N + 10 N + 5 N tak. Dinamometre sınırı aşılır mı? (evet / hayır)",
+  "a": [
+   "evet"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ölçme sınırı 20 N.",
+  "note": null,
+  "hide": []
+ }
+}

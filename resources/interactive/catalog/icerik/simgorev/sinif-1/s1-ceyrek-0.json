@@ -1,0 +1,18 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s1-ceyrek-0",
+  "title": "Çeyrek",
+  "q": "2. pizzayı 4 eş parçaya böl. Bütün pizza kaç çeyrekten oluşur?",
+  "a": [
+   "4"
+  ],
+  "set": {
+   "d2": 4
+  },
+  "click": [],
+  "h": "Dilimleri say.",
+  "note": null,
+  "hide": []
+ }
+}

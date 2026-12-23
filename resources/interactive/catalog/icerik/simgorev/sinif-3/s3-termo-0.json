@@ -1,0 +1,22 @@
+{
+ "simulasyon": "termometre",
+ "gorev": {
+  "key": "s3-termo-0",
+  "title": "Termometre 1",
+  "q": "Termometre kaç °C gösteriyor? (Eksiyse − koy)",
+  "a": [
+   "-12",
+   "-12°c"
+  ],
+  "set": {
+   "t": -12
+  },
+  "click": [],
+  "h": "Çizgiler 5’er derece; uzun çizgiler 10’ar.",
+  "note": null,
+  "hide": [
+   "#ev",
+   "#tv"
+  ]
+ }
+}

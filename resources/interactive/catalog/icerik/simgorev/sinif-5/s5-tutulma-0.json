@@ -1,0 +1,17 @@
+{
+ "simulasyon": "tutulma",
+ "gorev": {
+  "key": "s5-tutulma-0",
+  "title": "Tutulma 1",
+  "q": "Güneş tutulması hangi ay evresinde olabilir?",
+  "a": [
+   "yeni ay",
+   "yeniay"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ay’ı Güneş tarafına ve tam arkaya getirip dene.",
+  "note": null,
+  "hide": []
+ }
+}

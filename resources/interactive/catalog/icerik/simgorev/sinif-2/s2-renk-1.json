@@ -1,0 +1,16 @@
+{
+ "simulasyon": "renk-karistirma",
+ "gorev": {
+  "key": "s2-renk-1",
+  "title": "Ara Renkler 2",
+  "q": "Kırmızı, sarı ve maviyi birlikte karıştırınca ne renk olur?",
+  "a": [
+   "kahverengi"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Damlaları kaba ekleyerek dene.",
+  "note": null,
+  "hide": []
+ }
+}

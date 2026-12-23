@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Okulumuz",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Okula zamanında gideriz.",
+    "t": true
+   },
+   {
+    "s": "Sınıfta yüksek sesle bağırırız.",
+    "t": false,
+    "explain": "Sınıfta sakin ve saygılı konuşuruz."
+   },
+   {
+    "s": "Söz almak için parmak kaldırırız.",
+    "t": true
+   },
+   {
+    "s": "Okul eşyalarımızı özenli kullanırız.",
+    "t": true
+   },
+   {
+    "s": "Teneffüste koridorda koşarız.",
+    "t": false,
+    "explain": "Koridorda koşmak tehlikelidir, yürürüz."
+   },
+   {
+    "s": "Öğretmenimiz bize yardım eder.",
+    "t": true
+   },
+   {
+    "s": "Arkadaşımızın kalemini sormadan alırız.",
+    "t": false,
+    "explain": "Önce izin isteriz."
+   },
+   {
+    "s": "Okul bahçesini temiz tutarız.",
+    "t": true
+   },
+   {
+    "s": "Ders zili çalınca sınıfa gireriz.",
+    "t": true
+   },
+   {
+    "s": "Kitaplarımızı yırtarız.",
+    "t": false,
+    "explain": "Kitaplarımızı koruruz."
+   }
+  ]
+ }
+}

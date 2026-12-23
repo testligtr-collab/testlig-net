@@ -1,0 +1,16 @@
+{
+ "simulasyon": "bitki-buyutme",
+ "gorev": {
+  "key": "s2-bitki-0",
+  "title": "Bitki Büyütme 1",
+  "q": "Bitkinin büyümesi için ışık gerekli mi? (evet / hayır)",
+  "a": [
+   "evet"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Simülasyonda ışığı ve suyu kapatıp dene.",
+  "note": null,
+  "hide": []
+ }
+}

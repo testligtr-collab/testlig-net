@@ -1,0 +1,76 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Fiillerde Zaman",
+  "grade": "7. sınıf",
+  "subject": "Türkçe",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "g",
+    "label": "Geçmiş zaman"
+   },
+   {
+    "id": "s",
+    "label": "Şimdiki zaman"
+   },
+   {
+    "id": "l",
+    "label": "Gelecek zaman"
+   }
+  ],
+  "items": [
+   {
+    "t": "geldi",
+    "c": "g"
+   },
+   {
+    "t": "okudu",
+    "c": "g"
+   },
+   {
+    "t": "yazmış",
+    "c": "g"
+   },
+   {
+    "t": "gördük",
+    "c": "g"
+   },
+   {
+    "t": "geliyor",
+    "c": "s"
+   },
+   {
+    "t": "okuyor",
+    "c": "s"
+   },
+   {
+    "t": "yazıyorum",
+    "c": "s"
+   },
+   {
+    "t": "koşuyorlar",
+    "c": "s"
+   },
+   {
+    "t": "okuyacak",
+    "c": "l"
+   },
+   {
+    "t": "yazacağım",
+    "c": "l"
+   },
+   {
+    "t": "gidecekler",
+    "c": "l"
+   },
+   {
+    "t": "göreceğiz",
+    "c": "l"
+   }
+  ]
+ }
+}

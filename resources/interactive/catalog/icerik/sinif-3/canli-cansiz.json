@@ -1,0 +1,92 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Canlı mı, Cansız mı?",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 14,
+  "categories": [
+   {
+    "id": "canli",
+    "label": "Canlı"
+   },
+   {
+    "id": "cansiz",
+    "label": "Cansız"
+   }
+  ],
+  "items": [
+   {
+    "t": "Kedi",
+    "c": "canli"
+   },
+   {
+    "t": "Taş",
+    "c": "cansiz"
+   },
+   {
+    "t": "Elma ağacı",
+    "c": "canli"
+   },
+   {
+    "t": "Su",
+    "c": "cansiz",
+    "explain": "Su canlılar için gereklidir ama kendisi canlı değildir."
+   },
+   {
+    "t": "Mantar",
+    "c": "canli",
+    "explain": "Mantarlar beslenir, büyür ve çoğalır; canlıdır."
+   },
+   {
+    "t": "Bulut",
+    "c": "cansiz"
+   },
+   {
+    "t": "Kelebek",
+    "c": "canli"
+   },
+   {
+    "t": "Kum",
+    "c": "cansiz"
+   },
+   {
+    "t": "Papatya",
+    "c": "canli"
+   },
+   {
+    "t": "Güneş",
+    "c": "cansiz",
+    "explain": "Güneş bir yıldızdır; beslenmez, çoğalmaz."
+   },
+   {
+    "t": "Balık",
+    "c": "canli"
+   },
+   {
+    "t": "Cam bardak",
+    "c": "cansiz"
+   },
+   {
+    "t": "Karınca",
+    "c": "canli"
+   },
+   {
+    "t": "Rüzgâr",
+    "c": "cansiz"
+   },
+   {
+    "t": "İnsan",
+    "c": "canli"
+   },
+   {
+    "t": "Robot",
+    "c": "cansiz",
+    "explain": "Robot hareket edebilir ama beslenmez, büyümez, çoğalmaz."
+   }
+  ]
+ }
+}

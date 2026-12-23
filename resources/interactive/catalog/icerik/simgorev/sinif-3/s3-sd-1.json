@@ -1,0 +1,22 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "s3-sd-1",
+  "title": "Sayı Doğrusu 2",
+  "q": "Kurbağa 9’ten başlıyor ve 2’şer 2’şer 4 adım geri zıplıyor. Nerede durur?",
+  "a": [
+   "1"
+  ],
+  "set": {
+   "a": 9,
+   "b": 4,
+   "st": 2
+  },
+  "click": [
+   "[data-o=\"-\"]"
+  ],
+  "h": "4 adım × 2 = 8.",
+  "note": null,
+  "hide": []
+ }
+}

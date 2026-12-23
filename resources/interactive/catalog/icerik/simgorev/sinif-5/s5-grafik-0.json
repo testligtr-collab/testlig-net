@@ -1,0 +1,16 @@
+{
+ "simulasyon": "sutun-grafik",
+ "gorev": {
+  "key": "s5-grafik-0",
+  "title": "Ortalama ve Grafik 1",
+  "q": "Grafikteki 5 sütunun ortalaması kaçtır? (Toplam ÷ 5)",
+  "a": [
+   "5.2"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ortalama = toplam ÷ veri sayısı.",
+  "note": null,
+  "hide": []
+ }
+}

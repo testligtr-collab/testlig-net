@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Hayvanlar",
+  "grade": "2. sınıf",
+  "subject": "Türkçe · Hayat Bilgisi",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "ZÜRAFA",
+    "clue": "Boynu en uzun hayvan"
+   },
+   {
+    "w": "PENGUEN",
+    "clue": "Uçamayan, buzda yaşayan kuş"
+   },
+   {
+    "w": "KAPLUMBAĞA",
+    "clue": "Evini sırtında taşır"
+   },
+   {
+    "w": "YUNUS",
+    "clue": "Zeki deniz memelisi"
+   },
+   {
+    "w": "KELEBEK",
+    "clue": "Tırtıldan dönüşür"
+   },
+   {
+    "w": "TAVŞAN",
+    "clue": "Uzun kulaklı, havuç sever"
+   },
+   {
+    "w": "SİNCAP",
+    "clue": "Ceviz toplar, ağaçta yaşar"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "su-dongusu",
+ "gorev": {
+  "key": "s5-su-0",
+  "title": "Su Döngüsü 1",
+  "q": "Güneş ısısı sıfır olursa buharlaşma olur mu? (evet / hayır)",
+  "a": [
+   "hayır",
+   "hayir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kaydırıcıları değiştirip izle.",
+  "note": null,
+  "hide": []
+ }
+}

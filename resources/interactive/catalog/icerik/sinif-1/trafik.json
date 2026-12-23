@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Trafikte Doğru mu Yanlış mı?",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Doğru davranış"
+   },
+   {
+    "id": "y",
+    "label": "Yanlış davranış"
+   }
+  ],
+  "items": [
+   {
+    "t": "Yaya geçidinden geçmek",
+    "c": "d"
+   },
+   {
+    "t": "Kırmızıda karşıya geçmek",
+    "c": "y"
+   },
+   {
+    "t": "Emniyet kemeri takmak",
+    "c": "d"
+   },
+   {
+    "t": "Yolda top oynamak",
+    "c": "y"
+   },
+   {
+    "t": "Kaldırımda yürümek",
+    "c": "d"
+   },
+   {
+    "t": "Arabanın arkasından aniden çıkmak",
+    "c": "y"
+   },
+   {
+    "t": "Okul servisinde oturmak",
+    "c": "d"
+   },
+   {
+    "t": "Camdan kolunu çıkarmak",
+    "c": "y"
+   },
+   {
+    "t": "Bisiklette kask takmak",
+    "c": "d"
+   },
+   {
+    "t": "Otobüste ayakta zıplamak",
+    "c": "y"
+   }
+  ]
+ }
+}

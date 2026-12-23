@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kavram ve Anlamı (Din Kültürü 8)",
+  "grade": "8. sınıf",
+  "subject": "Din Kültürü",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Kader",
+    "b": "Allah’ın her şeyi önceden bilmesi ve belirlemesi"
+   },
+   {
+    "a": "Kaza",
+    "b": "Kaderin zamanı gelince gerçekleşmesi"
+   },
+   {
+    "a": "Tevekkül",
+    "b": "Gerekli tedbiri alıp sonucu Allah’a bırakmak"
+   },
+   {
+    "a": "Zekât",
+    "b": "Zenginin malından ihtiyaç sahibine verdiği pay"
+   },
+   {
+    "a": "Sadaka",
+    "b": "Karşılık beklemeden yapılan iyilik"
+   },
+   {
+    "a": "Ecel",
+    "b": "Hayatın sona erdiği an"
+   },
+   {
+    "a": "Rızık",
+    "b": "Canlıların yararlandığı her şey"
+   }
+  ]
+ }
+}

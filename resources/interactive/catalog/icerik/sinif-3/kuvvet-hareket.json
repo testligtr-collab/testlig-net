@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hareket Türleri",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Dönme"
+   },
+   {
+    "id": "s",
+    "label": "Sallanma"
+   },
+   {
+    "id": "k",
+    "label": "Kayma / ileri gitme"
+   }
+  ],
+  "items": [
+   {
+    "t": "Dönme dolap",
+    "c": "d"
+   },
+   {
+    "t": "Vantilatör pervanesi",
+    "c": "d"
+   },
+   {
+    "t": "Salıncak",
+    "c": "s"
+   },
+   {
+    "t": "Saat sarkacı",
+    "c": "s"
+   },
+   {
+    "t": "Kaydırak",
+    "c": "k"
+   },
+   {
+    "t": "Asansör",
+    "c": "k"
+   },
+   {
+    "t": "Rüzgâr gülü",
+    "c": "d"
+   },
+   {
+    "t": "Beşik",
+    "c": "s"
+   },
+   {
+    "t": "Yürüyen merdiven",
+    "c": "k"
+   },
+   {
+    "t": "Topaç",
+    "c": "d"
+   },
+   {
+    "t": "Tren",
+    "c": "k"
+   }
+  ]
+ }
+}

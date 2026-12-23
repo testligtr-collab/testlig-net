@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Toys & Games",
+  "grade": "3. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "ball",
+    "b": "top"
+   },
+   {
+    "a": "doll",
+    "b": "oyuncak bebek"
+   },
+   {
+    "a": "kite",
+    "b": "uçurtma"
+   },
+   {
+    "a": "puzzle",
+    "b": "yapboz"
+   },
+   {
+    "a": "teddy bear",
+    "b": "oyuncak ayı"
+   },
+   {
+    "a": "car",
+    "b": "araba"
+   },
+   {
+    "a": "hide and seek",
+    "b": "saklambaç"
+   }
+  ]
+ }
+}

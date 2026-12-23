@@ -1,0 +1,23 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çarpma Balonları (Zor)",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "×",
+   "a": [
+    11,
+    19
+   ],
+   "b": [
+    11,
+    19
+   ]
+  }
+ }
+}

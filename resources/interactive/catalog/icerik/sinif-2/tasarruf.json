@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tasarruf mu, İsraf mı?",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "t",
+    "label": "Tasarruf"
+   },
+   {
+    "id": "i",
+    "label": "İsraf"
+   }
+  ],
+  "items": [
+   {
+    "t": "Musluğu kapatmak",
+    "c": "t"
+   },
+   {
+    "t": "Boş odada ışığı açık bırakmak",
+    "c": "i"
+   },
+   {
+    "t": "Kâğıdın iki yüzünü kullanmak",
+    "c": "t"
+   },
+   {
+    "t": "Yemeği tabakta bırakmak",
+    "c": "i"
+   },
+   {
+    "t": "Kumbaraya para atmak",
+    "c": "t"
+   },
+   {
+    "t": "Gereksiz oyuncak almak",
+    "c": "i"
+   },
+   {
+    "t": "Dişleri fırçalarken suyu kapatmak",
+    "c": "t"
+   },
+   {
+    "t": "Pencereleri açıkken kaloriferi yakmak",
+    "c": "i"
+   },
+   {
+    "t": "Eski defteri değerlendirmek",
+    "c": "t"
+   },
+   {
+    "t": "Musluğu açık bırakmak",
+    "c": "i"
+   }
+  ]
+ }
+}

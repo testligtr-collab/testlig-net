@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Matematik 4",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "36 ÷ 4 = ?",
+    "options": [
+     "9",
+     "8",
+     "6",
+     "12"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "125 + 375 = ?",
+    "options": [
+     "500",
+     "400",
+     "490",
+     "510"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "7 × 8 = ?",
+    "options": [
+     "56",
+     "54",
+     "48",
+     "63"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "3/4 kesrinin paydası kaçtır?",
+    "options": [
+     "4",
+     "3",
+     "7",
+     "1"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1 kilometre kaç metredir?",
+    "options": [
+     "1000",
+     "100",
+     "10",
+     "10 000"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kenarı 5 cm olan karenin çevresi kaç cm?",
+    "options": [
+     "20",
+     "25",
+     "10",
+     "15"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "4 365 sayısında 3’ün basamak değeri kaçtır?",
+    "options": [
+     "300",
+     "3",
+     "30",
+     "3000"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi 5’in katıdır?",
+    "options": [
+     "35",
+     "32",
+     "41",
+     "53"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bir dik açı kaç derecedir?",
+    "options": [
+     "90",
+     "180",
+     "45",
+     "360"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "72 ÷ 9 = ?",
+    "options": [
+     "8",
+     "7",
+     "9",
+     "6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Yarım saat kaç dakikadır?",
+    "options": [
+     "30",
+     "50",
+     "15",
+     "60"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1/2 ile hangi kesir eşittir?",
+    "options": [
+     "2/4",
+     "1/4",
+     "2/3",
+     "3/4"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "600 − 245 = ?",
+    "options": [
+     "355",
+     "365",
+     "455",
+     "345"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Üçgenin iç açıları toplamı kaç derecedir?",
+    "options": [
+     "180",
+     "360",
+     "90",
+     "270"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

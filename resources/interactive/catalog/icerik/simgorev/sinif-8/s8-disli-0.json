@@ -1,0 +1,17 @@
+{
+ "simulasyon": "disliler",
+ "gorev": {
+  "key": "s8-disli-0",
+  "title": "Dişliler 1",
+  "q": "1. dişli 24, 2. dişli 12 dişli. 1. dişli 1 tur dönünce 2. dişli kaç tur döner?",
+  "a": [
+   "2",
+   "2"
+  ],
+  "set": {},
+  "click": [],
+  "h": "d₁ ÷ d₂.",
+  "note": null,
+  "hide": []
+ }
+}

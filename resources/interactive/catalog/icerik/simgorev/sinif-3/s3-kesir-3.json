@@ -1,0 +1,16 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s3-kesir-3",
+  "title": "Kesir Karşılaştır 4",
+  "q": "4 parçaya bölünen pizzanın 2 dilimi, 2’ye bölünen pizzanın kaç dilimine eşittir?",
+  "a": [
+   "1"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İki pizzayı aynı büyüklükte dilimleyip boyalı alanları karşılaştır.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s2-paylas-0",
+  "title": "Bölmeye Giriş 1",
+  "q": "12 şekeri 3 çocuğa eşit paylaştır. 12 ÷ 3 = ?",
+  "a": [
+   "4"
+  ],
+  "set": {
+   "n": 12,
+   "c": 3
+  },
+  "click": [],
+  "h": "Paylaştır ve bir çocuğun şekerlerini say.",
+  "note": null,
+  "hide": []
+ }
+}

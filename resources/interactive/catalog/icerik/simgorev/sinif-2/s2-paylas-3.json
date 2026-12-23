@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s2-paylas-3",
+  "title": "Bölmeye Giriş 4",
+  "q": "18 şekeri 6 çocuğa eşit paylaştır. 18 ÷ 6 = ?",
+  "a": [
+   "3"
+  ],
+  "set": {
+   "n": 18,
+   "c": 6
+  },
+  "click": [],
+  "h": "Paylaştır ve bir çocuğun şekerlerini say.",
+  "note": null,
+  "hide": []
+ }
+}

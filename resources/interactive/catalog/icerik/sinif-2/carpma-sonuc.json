@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çarpma ve Sonucu",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "mode": "memory",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "2 × 3",
+    "b": "6"
+   },
+   {
+    "a": "4 × 2",
+    "b": "8"
+   },
+   {
+    "a": "5 × 5",
+    "b": "25"
+   },
+   {
+    "a": "3 × 3",
+    "b": "9"
+   },
+   {
+    "a": "2 × 7",
+    "b": "14"
+   },
+   {
+    "a": "5 × 4",
+    "b": "20"
+   },
+   {
+    "a": "3 × 5",
+    "b": "15"
+   },
+   {
+    "a": "4 × 4",
+    "b": "16"
+   }
+  ]
+ }
+}

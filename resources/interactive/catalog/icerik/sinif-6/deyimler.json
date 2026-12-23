@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Deyimler ve Anlamları",
+  "grade": "6. sınıf",
+  "subject": "Türkçe",
+  "mode": "match",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "Göz atmak",
+    "b": "Kısaca bakmak"
+   },
+   {
+    "a": "Kulak asmamak",
+    "b": "Önemsememek"
+   },
+   {
+    "a": "Eli açık",
+    "b": "Cömert"
+   },
+   {
+    "a": "Ağzı kulaklarına varmak",
+    "b": "Çok sevinmek"
+   },
+   {
+    "a": "Burnu havada",
+    "b": "Kibirli"
+   },
+   {
+    "a": "Dili tutulmak",
+    "b": "Şaşkınlıktan konuşamamak"
+   },
+   {
+    "a": "Pabucu dama atılmak",
+    "b": "Gözden düşmek"
+   }
+  ]
+ }
+}

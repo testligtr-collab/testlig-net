@@ -1,0 +1,16 @@
+{
+ "simulasyon": "iletken-yalitkan",
+ "gorev": {
+  "key": "s4-ilet-0",
+  "title": "Devrede Dene: Bakır tel",
+  "q": "Bakır tel iletken mi, yalıtkan mı?",
+  "a": [
+   "iletken"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Malzemeyi devreye koy; ampul yanarsa iletkendir.",
+  "note": null,
+  "hide": []
+ }
+}

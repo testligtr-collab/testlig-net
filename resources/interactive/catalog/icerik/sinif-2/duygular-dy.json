@@ -1,0 +1,59 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Arkadaşlık",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Arkadaşımız üzgünse onu dinleriz.",
+    "t": true
+   },
+   {
+    "s": "Oyunlarda sıra beklemeyiz.",
+    "t": false,
+    "explain": "Oyunda sıramızı bekleriz; bu adil olmaktır."
+   },
+   {
+    "s": "Hata yaptığımızda özür dileriz.",
+    "t": true
+   },
+   {
+    "s": "Farklı olan arkadaşlarımızla alay ederiz.",
+    "t": false,
+    "explain": "Herkes farklıdır; kimseyle alay etmeyiz."
+   },
+   {
+    "s": "Kızgın olduğumuzda derin nefes almak sakinleşmemize yardım eder.",
+    "t": true
+   },
+   {
+    "s": "Başkasının eşyasını izin almadan alırız.",
+    "t": false,
+    "explain": "Bir eşyayı kullanmadan önce izin isteriz."
+   },
+   {
+    "s": "Teşekkür etmek kibar bir davranıştır.",
+    "t": true
+   },
+   {
+    "s": "Duygularımızı söylemek ayıptır.",
+    "t": false,
+    "explain": "Duygularımızı uygun bir dille anlatmak sağlıklıdır."
+   },
+   {
+    "s": "Yeni gelen arkadaşı oyuna davet ederiz.",
+    "t": true
+   },
+   {
+    "s": "Bir sorunu kavga ederek çözeriz.",
+    "t": false,
+    "explain": "Sorunları konuşarak çözeriz."
+   }
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: My Day",
+  "grade": "4. sınıf",
+  "subject": "İngilizce",
+  "rounds": 6,
+  "fuel": 7,
+  "words": [
+   {
+    "w": "BREAKFAST",
+    "clue": "Sabah kahvaltısı"
+   },
+   {
+    "w": "SCHOOL",
+    "clue": "Okul"
+   },
+   {
+    "w": "HOMEWORK",
+    "clue": "Ev ödevi"
+   },
+   {
+    "w": "SLEEP",
+    "clue": "Uyumak"
+   },
+   {
+    "w": "LUNCH",
+    "clue": "Öğle yemeği"
+   },
+   {
+    "w": "BRUSH",
+    "clue": "Fırçalamak (dişlerini …)"
+   },
+   {
+    "w": "DINNER",
+    "clue": "Akşam yemeği"
+   },
+   {
+    "w": "WAKE",
+    "clue": "Uyanmak (… up)"
+   }
+  ]
+ }
+}

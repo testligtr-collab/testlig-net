@@ -1,0 +1,71 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sıralama: Ölçüler ve Sayılar",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "rounds": [
+   {
+    "prompt": "Uzunluk birimlerini küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "Milimetre",
+     "Santimetre",
+     "Metre",
+     "Kilometre"
+    ]
+   },
+   {
+    "prompt": "Zaman birimlerini kısadan uzuna sırala.",
+    "top": "En kısa",
+    "bottom": "En uzun",
+    "items": [
+     "Saniye",
+     "Dakika",
+     "Saat",
+     "Gün",
+     "Hafta",
+     "Ay",
+     "Yıl"
+    ]
+   },
+   {
+    "prompt": "Kütle birimlerini küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "Gram",
+     "Kilogram",
+     "Ton"
+    ]
+   },
+   {
+    "prompt": "Sayıları küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "1 099",
+     "10 900",
+     "19 001",
+     "91 000"
+    ]
+   },
+   {
+    "prompt": "Birim kesirleri büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "1/2",
+     "1/3",
+     "1/5",
+     "1/8"
+    ],
+    "explain": "Payları 1 olan kesirlerde paydası küçük olan daha büyüktür."
+   }
+  ]
+ }
+}

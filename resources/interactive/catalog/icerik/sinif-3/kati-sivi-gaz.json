@@ -1,0 +1,76 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Katı, Sıvı, Gaz",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "k",
+    "label": "Katı"
+   },
+   {
+    "id": "s",
+    "label": "Sıvı"
+   },
+   {
+    "id": "g",
+    "label": "Gaz"
+   }
+  ],
+  "items": [
+   {
+    "t": "Buz",
+    "c": "k"
+   },
+   {
+    "t": "Su",
+    "c": "s"
+   },
+   {
+    "t": "Su buharı",
+    "c": "g"
+   },
+   {
+    "t": "Taş",
+    "c": "k"
+   },
+   {
+    "t": "Süt",
+    "c": "s"
+   },
+   {
+    "t": "Hava",
+    "c": "g"
+   },
+   {
+    "t": "Kalem",
+    "c": "k"
+   },
+   {
+    "t": "Zeytinyağı",
+    "c": "s"
+   },
+   {
+    "t": "Oksijen",
+    "c": "g"
+   },
+   {
+    "t": "Meyve suyu",
+    "c": "s"
+   },
+   {
+    "t": "Tahta",
+    "c": "k"
+   },
+   {
+    "t": "Balonun içindeki helyum",
+    "c": "g"
+   }
+  ]
+ }
+}

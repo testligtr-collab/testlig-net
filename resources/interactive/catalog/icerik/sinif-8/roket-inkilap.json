@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: İnkılap Tarihi",
+  "grade": "8. sınıf",
+  "subject": "T.C. İnkılap Tarihi",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "CUMHURİYET",
+    "clue": "29 Ekim 1923’te ilan edildi"
+   },
+   {
+    "w": "SALTANAT",
+    "clue": "1 Kasım 1922’de kaldırıldı"
+   },
+   {
+    "w": "HALİFELİK",
+    "clue": "1924’te kaldırıldı"
+   },
+   {
+    "w": "LAİKLİK",
+    "clue": "Din ve devlet işlerinin ayrılması"
+   },
+   {
+    "w": "SOYADI",
+    "clue": "1934 kanunu"
+   },
+   {
+    "w": "ALFABE",
+    "clue": "1928 Harf İnkılabı"
+   },
+   {
+    "w": "MANDA",
+    "clue": "Erzurum’da reddedilen yönetim türü"
+   }
+  ]
+ }
+}

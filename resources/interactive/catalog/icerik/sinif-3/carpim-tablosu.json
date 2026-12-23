@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çarpım Tablosu Hız Yarışı",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "×",
+   "a": [
+    2,
+    9
+   ],
+   "b": [
+    2,
+    9
+   ]
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sosyal 6 Sıralama",
+  "grade": "6. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": [
+   {
+    "prompt": "Türk devletlerini kuruluşa göre sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Asya Hun",
+     "Göktürk",
+     "Uygur",
+     "Karahanlı",
+     "Büyük Selçuklu"
+    ]
+   },
+   {
+    "prompt": "Ekonomik faaliyet sırası (üretimden tüketime).",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Ham madde",
+     "Üretim",
+     "Dağıtım",
+     "Tüketim"
+    ]
+   },
+   {
+    "prompt": "Kanun yapımı.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Kanun teklifi",
+     "TBMM’de görüşme",
+     "Kabul",
+     "Cumhurbaşkanı onayı",
+     "Resmî Gazete’de yayın"
+    ]
+   }
+  ]
+ }
+}

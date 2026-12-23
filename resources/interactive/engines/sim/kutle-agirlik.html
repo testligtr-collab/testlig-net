@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kütle ve Ağırlık — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.planets{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.planets button{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 10px;font:inherit;font-weight:800;cursor:pointer;color:var(--navy);min-width:76px}
+.planets button i{width:30px;height:30px;border-radius:50%;display:block}
+.planets button small{color:var(--muted);font-size:.72rem}
+.planets button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.panel h2{font-size:1rem;align-self:flex-start}
+.panel svg{width:100%;max-width:320px;height:auto}
+.read{font-size:1.6rem;font-weight:900;color:var(--orange-d)}
+.read.k{color:#3550E6}
+.box{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:14px;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.eq{font-weight:900;font-size:1.25rem;text-align:center}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl td,.tbl th{padding:5px 6px;border-top:1px solid var(--line);text-align:left}
+.tbl th{color:var(--muted);font-size:.78rem;border:0}
+.tbl tr.on td{background:var(--orange-s);font-weight:900}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Kütle ve Ağırlık</h1>
+  <p class="sub">7. sınıf · Fen Bilimleri — Aynı cismi farklı gök cisimlerine götür. Kütlesi değişiyor mu, ağırlığı mı?</p>
+  <div class="planets" id="planets" role="group" aria-label="Gök cismi"></div>
+  <div class="wrap">
+    <div class="panel"><h2>Dinamometre: ağırlığı ölçer</h2><svg id="dyn" viewBox="0 0 200 300" aria-hidden="true"></svg><div class="read" id="w" aria-live="polite"></div></div>
+    <div class="panel"><h2>Eşit kollu terazi: kütleyi ölçer</h2><svg id="bal" viewBox="0 0 300 220" aria-hidden="true"></svg><div class="read k" id="m"></div></div>
+  </div>
+  <div class="box">
+    <div class="lab"><label for="mass">Cismin kütlesi</label><span id="mass-v"></span></div><input type="range" id="mass" min="1" max="50" value="10">
+    <div class="eq" id="eq"></div>
+    <table class="tbl"><thead><tr><th>Gök cismi</th><th>Çekim (N/kg)</th><th>Bu cismin ağırlığı</th></tr></thead><tbody id="tbl"></tbody></table>
+  </div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Kütle</b>, bir cismin değişmeyen madde miktarıdır; birimi kilogramdır ve <b>eşit kollu terazi</b> ile ölçülür. <b>Ağırlık</b> ise cisme etki eden kütle çekim kuvvetidir; birimi newton (N)’dur ve <b>dinamometre</b> ile ölçülür. Ağırlık = kütle × çekim ivmesi. Cisim Ay’a götürülürse kütlesi aynı kalır ama ağırlığı yaklaşık altıda birine iner. Eşit kollu terazi her yerde aynı sonucu verir, çünkü iki kefedeki cisimler aynı çekim kuvvetinin etkisindedir. (Çekim değerleri yuvarlanmıştır; gaz devlerinde bulut tepeleri esas alınmıştır.)</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const PL = [['Dünya', 9.8, '#3B82F6'], ['Ay', 1.6, '#ADB5BD'], ['Merkür', 3.7, '#B0A79E'], ['Venüs', 8.9, '#E8C27A'], ['Mars', 3.7, '#D9603B'], ['Jüpiter', 24.8, '#D8A47F'], ['Satürn', 10.4, '#E3C98B'], ['Uranüs', 8.9, '#8FD3DE'], ['Neptün', 11.2, '#4B6FE0']];
+let pi = 0;
+const fmt = (v) => (Math.round(v * 10) / 10).toLocaleString('tr-TR');
+$('planets').innerHTML = PL.map(([n, g, c], i) => '<button type="button" aria-pressed="' + (i === 0) + '"><i style="background:' + c + '"></i>' + n + '<small>' + fmt(g) + ' N/kg</small></button>').join('');
+[...$('planets').children].forEach((b, i) => b.onclick = () => { pi = i; [...$('planets').children].forEach((z, k) => z.setAttribute('aria-pressed', String(k === i))); draw(); });
+function draw() {
+  const m = +$('mass').value, [n, g] = PL[pi], W = m * g, maxW = 50 * 24.8;
+  const ext = 20 + Math.min(1, W / 500) * 150; // yay uzaması
+  let s = '<rect x="70" y="6" width="60" height="14" rx="4" fill="#495057"/><line x1="100" y1="20" x2="100" y2="34" stroke="#495057" stroke-width="3"/>';
+  s += '<rect x="80" y="34" width="40" height="' + (ext + 20) + '" rx="8" fill="#F1F3F5" stroke="#ADB5BD"/>';
+  for (let k = 0; k <= 10; k++) { const y = 44 + k * 16; if (y > 34 + ext + 16) break; s += '<line x1="80" y1="' + y + '" x2="' + (k % 5 ? 88 : 94) + '" y2="' + y + '" stroke="#868E96"/>'; }
+  let zz = 'M100 40'; const seg = 14; for (let k = 0; k < seg; k++) zz += ' L' + (k % 2 ? 92 : 108) + ' ' + (40 + (k + .5) * ext / seg); zz += ' L100 ' + (40 + ext);
+  s += '<path d="' + zz + '" fill="none" stroke="#C2410C" stroke-width="2.5"/>';
+  s += '<line x1="100" y1="' + (40 + ext) + '" x2="100" y2="' + (60 + ext) + '" stroke="#495057" stroke-width="3"/>';
+  const bs = 26 + m * .6; s += '<rect x="' + (100 - bs / 2) + '" y="' + (60 + ext) + '" width="' + bs + '" height="' + bs + '" rx="5" fill="#16203F"/><text x="100" y="' + (60 + ext + bs / 2 + 5) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">' + m + ' kg</text>';
+  $('dyn').innerHTML = s; $('w').textContent = fmt(W) + ' N';
+  // terazi: dengede, iki kefede eşit kütle
+  let b = '<path d="M150 200 L135 200 L145 70 L155 70 L165 200 Z" fill="#495057"/><rect x="40" y="62" width="220" height="8" rx="4" fill="#868E96"/><circle cx="150" cy="66" r="7" fill="#FAB005"/>';
+  [60, 240].forEach((x, k) => { b += '<line x1="' + x + '" y1="70" x2="' + (x - 26) + '" y2="130" stroke="#868E96"/><line x1="' + x + '" y1="70" x2="' + (x + 26) + '" y2="130" stroke="#868E96"/><path d="M' + (x - 34) + ' 130 Q' + x + ' 150 ' + (x + 34) + ' 130 Z" fill="#ADB5BD"/>';
+    b += '<rect x="' + (x - 16) + '" y="' + (130 - 30) + '" width="32" height="30" rx="4" fill="' + (k ? '#E0A800' : '#16203F') + '"/><text x="' + x + '" y="121" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">' + m + ' kg</text>'; });
+  b += '<text x="150" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#0CA678">denge</text>';
+  $('bal').innerHTML = b; $('m').textContent = m + ' kg';
+  $('mass-v').textContent = m + ' kg'; $('eq').textContent = n + ': Ağırlık = ' + m + ' kg × ' + fmt(g) + ' N/kg = ' + fmt(W) + ' N';
+  $('tbl').innerHTML = PL.map(([nn, gg], i) => '<tr' + (i === pi ? ' class="on"' : '') + '><td>' + nn + '</td><td>' + fmt(gg) + '</td><td>' + fmt(m * gg) + ' N</td></tr>').join('');
+}
+$('mass').oninput = draw; draw();
+}
+</script>
+</body>
+</html>

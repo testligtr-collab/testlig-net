@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s5-yuzde-1",
+  "title": "Yüzde Hesapla 2",
+  "q": "140 sayısının %10’i kaçtır?",
+  "a": [
+   "14"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Yüzdeyi %10, sayıyı 140 yap.",
+  "note": null,
+  "hide": []
+ }
+}

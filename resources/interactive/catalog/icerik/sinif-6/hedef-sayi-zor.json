@@ -1,0 +1,13 @@
+{
+ "sablon": "hedef-sayi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hedef Sayı (Zor)",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "rounds": 5,
+  "level": "zor"
+ }
+}

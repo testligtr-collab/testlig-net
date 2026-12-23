@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangi Birimle Ölçülür?",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Kalemin boyu",
+    "b": "santimetre"
+   },
+   {
+    "a": "İki şehir arası",
+    "b": "kilometre"
+   },
+   {
+    "a": "Bir torba un",
+    "b": "kilogram"
+   },
+   {
+    "a": "Bir şişe su",
+    "b": "litre"
+   },
+   {
+    "a": "Bir maçın süresi",
+    "b": "dakika"
+   },
+   {
+    "a": "Bir ilacın ağırlığı",
+    "b": "gram"
+   },
+   {
+    "a": "Okulun koridoru",
+    "b": "metre"
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Besinler",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "search",
+  "gridSize": 12,
+  "wordCount": 7,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "VİTAMİN",
+    "clue": "Hastalıklara karşı korur"
+   },
+   {
+    "w": "PROTEİN",
+    "clue": "Büyümeyi sağlar"
+   },
+   {
+    "w": "MİNERAL",
+    "clue": "Kalsiyum, demir gibi"
+   },
+   {
+    "w": "YAĞ",
+    "clue": "Enerji deposu besin"
+   },
+   {
+    "w": "KARBONHİDRAT",
+    "clue": "Ekmek ve makarnada çok bulunur"
+   },
+   {
+    "w": "SU",
+    "clue": "Vücudumuzun büyük kısmı"
+   },
+   {
+    "w": "LİF",
+    "clue": "Sindirime yardımcı"
+   }
+  ]
+ }
+}

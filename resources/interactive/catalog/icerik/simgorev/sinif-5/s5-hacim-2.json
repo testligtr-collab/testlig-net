@@ -1,0 +1,16 @@
+{
+ "simulasyon": "hacim-kup",
+ "gorev": {
+  "key": "s5-hacim-2",
+  "title": "Birim Küplerle Hacim 3",
+  "q": "En 4, boy 4, yükseklik 4 olan prizma kaç birim küpten oluşur?",
+  "a": [
+   "64"
+  ],
+  "set": {},
+  "click": [],
+  "h": "En × boy × yükseklik.",
+  "note": null,
+  "hide": []
+ }
+}

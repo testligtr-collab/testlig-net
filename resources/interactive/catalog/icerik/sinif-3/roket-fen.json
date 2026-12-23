@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Fen 3",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 6,
+  "fuel": 7,
+  "words": [
+   {
+    "w": "MIKNATIS",
+    "clue": "Demiri çeker"
+   },
+   {
+    "w": "TİTREŞİM",
+    "clue": "Sesin oluşma nedeni"
+   },
+   {
+    "w": "GÖLGE",
+    "clue": "Işığın geçemediği yerde oluşur"
+   },
+   {
+    "w": "KUVVET",
+    "clue": "İtme ya da çekme"
+   },
+   {
+    "w": "YANKI",
+    "clue": "Sesin yansıyarak geri gelmesi"
+   },
+   {
+    "w": "FENER",
+    "clue": "Taşınabilir ışık kaynağı"
+   },
+   {
+    "w": "PUSULA",
+    "clue": "Yön bulmaya yarayan araç"
+   }
+  ]
+ }
+}

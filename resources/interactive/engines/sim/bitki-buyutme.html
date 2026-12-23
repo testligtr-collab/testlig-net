@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitki Büyütme Deneyi — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.pots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pot{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:8px}
+.pot svg{width:100%;height:auto;display:block;background:linear-gradient(#E7F5FF,#fff);border-radius:12px}
+.pot svg.dark{background:linear-gradient(#343A40,#495057)}
+.pot h2{font-size:1rem;text-align:center}
+.opt{display:flex;gap:4px}
+.opt button{flex:1;font:inherit;font-weight:800;font-size:.82rem;border-radius:10px;padding:6px 2px;min-height:40px;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--navy)}
+.opt button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt small{display:block;font-size:.72rem;color:var(--muted);font-weight:800;margin-bottom:2px}
+.h{text-align:center;font-weight:900}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.bar button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.bar button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+.day{font-weight:900;font-size:1.2rem;margin-left:auto}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.ev{background:var(--orange-s);border-radius:12px;padding:12px;font-weight:800;margin-top:12px;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media(max-width:560px){.opt button{font-size:.72rem}.pot{padding:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Bitki Büyütme Deneyi</h1>
+  <p class="sub">3–4. sınıf · Fen Bilimleri — Üç saksıyı farklı koşullarda büyüt. Bitkinin büyümesi için neler gerekli?</p>
+  <div class="pots" id="pots"></div>
+  <div class="bar"><button id="go">▶ 14 gün ilerlet</button><button class="sec" id="reset">Yeniden ek</button><span class="day" id="day">1. gün</span></div>
+  <div class="ev" id="ev" aria-live="polite">Her saksı için ışık ve su miktarını seç, sonra günleri ilerlet. İyi bir deneyde yalnız <b>bir koşulu</b> değiştiririz!</div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Bitkilerin büyüyüp gelişmesi için <b>ışık, su, hava ve uygun sıcaklık</b> gerekir. Işık alamayan bitki solgunlaşır, uzayıp incelir ve sararır. Susuz kalan bitki solar. <b>Çok fazla su</b> da zararlıdır: kökler havasız kalıp çürüyebilir. Bir koşulun etkisini anlamak için deneyde yalnız o koşulu değiştirir, diğerlerini aynı tutarız; buna <b>kontrollü deney</b> denir. (Model basitleştirilmiştir.)</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const P = [{ n: '1. saksı', l: 1, w: 1 }, { n: '2. saksı', l: 0, w: 1 }, { n: '3. saksı', l: 1, w: 0 }];
+const WN = ['Az su', 'Yeterli', 'Çok su'];
+let day = 1, t = null;
+P.forEach((p) => { p.h = 2; p.hp = 1; });
+function grow(p) {
+  const light = p.l ? 1 : 0, water = [0.25, 1, 0.45][p.w];
+  let g = light ? 1.1 * water : .55; // ışıksız bitki biraz uzar ama sağlıksız
+  p.h = Math.min(30, p.h + g);
+  const stress = (light ? 0 : .07) + (p.w === 0 ? .06 : 0) + (p.w === 2 ? .05 : 0);
+  p.hp = Math.max(.1, Math.min(1, p.hp - stress + (stress === 0 ? .02 : 0)));
+}
+function plantSVG(p) {
+  const H = 220, base = 180, h = p.h * 4.5, col = p.hp > .75 ? '#2B8A3E' : p.hp > .45 ? '#8CA537' : '#C9B037', droop = (1 - p.hp) * 30, thin = p.l ? 4 : 2.5;
+  let s = '<svg viewBox="0 0 160 ' + H + '" class="' + (p.l ? '' : 'dark') + '" aria-label="' + p.n + ': boyu ' + p.h.toFixed(1) + ' cm">';
+  if (p.l) s += '<circle cx="140" cy="22" r="12" fill="#FAB005"/>';
+  if (p.w === 2) s += '<rect x="40" y="' + (base - 6) + '" width="80" height="8" fill="#74C0FC" opacity=".8"/>';
+  s += '<path d="M80 ' + base + ' C 80 ' + (base - h * .5) + ' ' + (80 + droop * .4) + ' ' + (base - h * .8) + ' ' + (80 + droop) + ' ' + (base - h) + '" stroke="' + col + '" stroke-width="' + thin + '" fill="none" stroke-linecap="round"/>';
+  const leaves = Math.min(8, Math.floor(p.h / 3));
+  for (let i = 1; i <= leaves; i++) { const y = base - h * i / (leaves + 1), x = 80 + droop * (i / (leaves + 1)) ** 2, side = i % 2 ? 1 : -1, len = (p.l ? 16 : 10) * (0.6 + p.hp * .4);
+    s += '<ellipse cx="' + (x + side * len * .6) + '" cy="' + (y + droop * .15) + '" rx="' + len * .6 + '" ry="' + len * .25 + '" fill="' + col + '" transform="rotate(' + (side * -25 + droop) + ' ' + (x + side * len * .6) + ' ' + y + ')"/>'; }
+  s += '<path d="M48 ' + base + ' H112 L104 ' + (base + 34) + ' H56 Z" fill="#C2410C"/><rect x="44" y="' + (base - 4) + '" width="72" height="8" rx="3" fill="#A9743B"/>';
+  s += '</svg>'; return s;
+}
+function render() {
+  $('pots').innerHTML = P.map((p, i) => '<div class="pot"><h2>' + p.n + '</h2>' + plantSVG(p) + '<div class="h">' + p.h.toFixed(1).replace('.', ',') + ' cm · ' + (p.hp > .75 ? 'sağlıklı' : p.hp > .45 ? 'solgun' : 'çok solgun') + '</div>' +
+    '<div><small class="opt-l" style="font-weight:800;color:var(--muted);font-size:.75rem">Işık</small><div class="opt"><button data-i="' + i + '" data-k="l" data-v="1" aria-pressed="' + (p.l === 1) + '">Işık</button><button data-i="' + i + '" data-k="l" data-v="0" aria-pressed="' + (p.l === 0) + '">Karanlık</button></div></div>' +
+    '<div><small style="font-weight:800;color:var(--muted);font-size:.75rem">Su</small><div class="opt">' + WN.map((w, k) => '<button data-i="' + i + '" data-k="w" data-v="' + k + '" aria-pressed="' + (p.w === k) + '">' + ['Az', 'Orta', 'Çok'][k] + '</button>').join('') + '</div></div></div>').join('');
+  $('pots').querySelectorAll('.opt button').forEach((b) => b.onclick = () => { if (t) return; if (day > 1) reset(); P[+b.dataset.i][b.dataset.k] = +b.dataset.v; render(); hint(); });
+  $('day').textContent = day + '. gün';
+}
+function hint() {
+  const d = P.slice(1).map((p) => (p.l !== P[0].l ? 1 : 0) + (p.w !== P[0].w ? 1 : 0));
+  $('ev').className = 'ev';
+  if (d.every((x) => x === 0)) $('ev').innerHTML = 'Bütün saksılar aynı koşulda. Bir saksıda tek bir koşulu değiştirmeyi dene!';
+  else if (d.every((x) => x <= 1)) $('ev').innerHTML = 'Güzel deney düzeni: <b>1. saksı kontrol saksısı</b>, diğerleri ondan yalnız <b>bir koşulla</b> farklı. Şimdi günleri ilerlet!';
+  else $('ev').innerHTML = 'Bir saksıda hem ışığı hem suyu değiştirdin. Hangi koşulun etkili olduğunu anlamak zorlaşır: her saksıda 1. saksıdan yalnız bir farkı olsun.';
+}
+function reset() { clearInterval(t); t = null; day = 1; P.forEach((p) => { p.h = 2; p.hp = 1; }); }
+function result() {
+  const best = P.reduce((a, p) => (p.h * p.hp > a.h * a.hp ? p : a), P[0]);
+  const lines = P.map((p) => p.n + ': ' + (p.l ? 'ışıkta' : 'karanlıkta') + ', ' + WN[p.w].toLowerCase() + ' → ' + p.h.toFixed(1).replace('.', ',') + ' cm, ' + (p.hp > .75 ? 'sağlıklı' : p.hp > .45 ? 'solgun' : 'çok solgun'));
+  $('ev').className = 'ev ok'; $('ev').innerHTML = '<b>14. gün sonucu:</b><br>' + lines.join('<br>') + '<br>En iyi gelişen: <b>' + best.n + '</b>. ' + (best.l && best.w === 1 ? 'Işık ve yeterli su birlikte en iyi sonucu verdi.' : '');
+}
+$('go').onclick = () => { if (t) return; if (day >= 14) reset(); $('go').disabled = true; t = setInterval(() => { day++; P.forEach(grow); render(); if (day >= 14) { clearInterval(t); t = null; $('go').disabled = false; result(); } }, 260); };
+$('reset').onclick = () => { reset(); render(); hint(); };
+render(); hint();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "pisagor",
+ "gorev": {
+  "key": "s8-pis-5",
+  "title": "Kare Alanı",
+  "q": "Dik kenarları 5 ve 5 olan üçgende c² kaçtır?",
+  "a": [
+   "50"
+  ],
+  "set": {},
+  "click": [],
+  "h": "25 + 25.",
+  "note": null,
+  "hide": []
+ }
+}

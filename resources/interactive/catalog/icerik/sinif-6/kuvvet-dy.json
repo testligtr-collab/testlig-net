@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Kuvvet ve Hareket",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Sürat = alınan yol ÷ geçen zaman",
+    "t": true
+   },
+   {
+    "s": "Dengelenmiş kuvvetler etki eden duran cisim harekete başlar.",
+    "t": false,
+    "explain": "Dengelenmiş kuvvetlerin etkisindeki duran cisim durmaya devam eder."
+   },
+   {
+    "s": "Sürat birimi m/s olabilir.",
+    "t": true
+   },
+   {
+    "s": "Bileşke kuvvet, cisme etki eden kuvvetlerin yaptığı etkiyi tek başına yapan kuvvettir.",
+    "t": true
+   },
+   {
+    "s": "Aynı yönlü kuvvetlerin bileşkesi, kuvvetlerin farkıdır.",
+    "t": false,
+    "explain": "Aynı yönlü kuvvetlerin bileşkesi toplamlarına eşittir."
+   },
+   {
+    "s": "Kütle eşit kollu terazi ile ölçülür.",
+    "t": true
+   },
+   {
+    "s": "Ses boşlukta yayılabilir.",
+    "t": false,
+    "explain": "Ses yayılmak için maddesel ortama ihtiyaç duyar."
+   },
+   {
+    "s": "Ses en hızlı katılarda yayılır.",
+    "t": true
+   },
+   {
+    "s": "Yoğunluğu sudan büyük olan cisimler suda batar.",
+    "t": true
+   },
+   {
+    "s": "Yalıtım, ısı kaybını artırır.",
+    "t": false,
+    "explain": "Yalıtım ısı kaybını azaltır."
+   }
+  ]
+ }
+}

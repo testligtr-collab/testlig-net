@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Movies & Feelings",
+  "grade": "5. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "comedy",
+    "b": "komedi"
+   },
+   {
+    "a": "horror",
+    "b": "korku"
+   },
+   {
+    "a": "cartoon",
+    "b": "çizgi film"
+   },
+   {
+    "a": "scary",
+    "b": "korkutucu"
+   },
+   {
+    "a": "funny",
+    "b": "komik"
+   },
+   {
+    "a": "boring",
+    "b": "sıkıcı"
+   },
+   {
+    "a": "exciting",
+    "b": "heyecanlı"
+   },
+   {
+    "a": "sad",
+    "b": "üzgün"
+   }
+  ]
+ }
+}

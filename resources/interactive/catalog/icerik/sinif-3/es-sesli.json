@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Eş Sesli Kelimeler",
+  "grade": "3. sınıf",
+  "subject": "Türkçe",
+  "mode": "match",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "yüz (sayı)",
+    "b": "yüz (surat)"
+   },
+   {
+    "a": "çay (içecek)",
+    "b": "çay (küçük akarsu)"
+   },
+   {
+    "a": "gül (çiçek)",
+    "b": "gül (gülmek)"
+   },
+   {
+    "a": "yaz (mevsim)",
+    "b": "yaz (yazmak)"
+   },
+   {
+    "a": "dolu (yağış)",
+    "b": "dolu (boş değil)"
+   },
+   {
+    "a": "at (hayvan)",
+    "b": "at (atmak)"
+   },
+   {
+    "a": "kır (doğa)",
+    "b": "kır (kırmak)"
+   },
+   {
+    "a": "ben (benek)",
+    "b": "ben (kendim)"
+   }
+  ]
+ }
+}

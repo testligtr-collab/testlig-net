@@ -1,0 +1,57 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sırala: Hak ve Sorumluluklar, Zaman",
+  "grade": "5. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": [
+   {
+    "prompt": "Yönetim birimlerini küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "Mahalle",
+     "İlçe",
+     "İl",
+     "Ülke"
+    ]
+   },
+   {
+    "prompt": "Bu medeniyetleri eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Çatalhöyük",
+     "Hititler",
+     "Selçuklular",
+     "Osmanlılar"
+    ]
+   },
+   {
+    "prompt": "Bir ürünün yolculuğunu sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Üretim",
+     "Taşıma",
+     "Satış",
+     "Tüketim"
+    ]
+   },
+   {
+    "prompt": "Ülkemizin yüz ölçümüne göre bu illeri büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "Konya",
+     "Ankara",
+     "İzmir",
+     "Yalova"
+    ]
+   }
+  ]
+ }
+}

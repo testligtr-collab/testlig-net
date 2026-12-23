@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harita Ölçeği — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Harita Ölçeği</h1>
+  <p class="sub">6–7. sınıf · Sosyal Bilgiler / Matematik — İki şehir arasını cetvelle ölç, ölçeği kullanarak gerçek uzaklığı hesapla.</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 440 300" aria-label="Harita"></svg></div>
+<div class="panel"><div class="seg" id="sc"></div><div class="big"><div><b id="hc"></b><small>Haritada</small></div><div><b id="gk"></b><small>Gerçekte</small></div></div><div class="ev" id="ev" aria-live="polite">Kırmızı ve mavi şehir işaretlerini sürükle.</div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Ölçek</b>, haritadaki uzunluğun gerçek uzunluğa oranıdır. 1:1 000 000 ölçekli haritada <b>1 cm, gerçekte 10 km</b>’dir. Gerçek uzaklık = harita uzaklığı × ölçek paydası. Paydası küçük olan ölçek (büyük ölçek) daha <b>ayrıntılı</b> gösterir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const S = [500000, 1000000, 2000000]; let si = 1, P = [[80, 220], [330, 90]], drag = -1; const svg = $('svg'), CM = 30;
+$('sc').innerHTML = S.map((v, i) => '<button class="sec" data-i="' + i + '" aria-pressed="' + (i === 1) + '">1 : ' + v.toLocaleString('tr-TR') + '</button>').join('');
+$('sc').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; si = +b.dataset.i; [...$('sc').children].forEach((z) => z.setAttribute('aria-pressed', String(z === b))); draw(); };
+function draw() { const d = Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]) / CM, km = d * S[si] / 100000;
+  let s = '<rect width="440" height="300" fill="#D3F9D8"/><path d="M0 40 Q120 10 220 60 T440 30 V0 H0Z" fill="#A5D8FF"/><path d="M60 300 Q140 200 260 230 T440 180" fill="none" stroke="#74C0FC" stroke-width="6"/>';
+  s += '<line x1="' + P[0][0] + '" y1="' + P[0][1] + '" x2="' + P[1][0] + '" y2="' + P[1][1] + '" stroke="#16203F" stroke-width="3" stroke-dasharray="8 6"/>';
+  P.forEach((p, i) => s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="12" fill="' + (i ? '#1C7ED6' : '#E03131') + '" stroke="#fff" stroke-width="3" style="cursor:grab"/>');
+  s += '<rect x="20" y="262" width="' + (CM * 4 + 20) + '" height="28" rx="5" fill="#fff" opacity=".9"/>'; for (let k = 0; k <= 4; k++) s += '<line x1="' + (30 + k * CM) + '" y1="268" x2="' + (30 + k * CM) + '" y2="276" stroke="#16203F"/>'; s += '<line x1="30" y1="272" x2="' + (30 + 4 * CM) + '" y2="272" stroke="#16203F" stroke-width="2"/><text x="' + (40 + 4 * CM) + '" y="280" font-size="10" font-weight="800">' + (4 * S[si] / 100000) + ' km</text>';
+  svg.innerHTML = s; $('hc').textContent = fmt(d) + ' cm'; $('gk').textContent = fmt(km) + ' km';
+  $('ev').className = 'ev ok'; $('ev').textContent = 'Haritada ' + fmt(d) + ' cm × ' + S[si].toLocaleString('tr-TR') + ' = ' + fmt(d * S[si]).replace(/,.*/, '') + ' cm ≈ ' + fmt(km) + ' km. (1 km = 100 000 cm)'; }
+svg.addEventListener('pointerdown', (e) => { const p = pt(svg, e, 440, 300); drag = P.findIndex((q) => Math.hypot(q[0] - p.x, q[1] - p.y) < 26); if (drag >= 0) svg.setPointerCapture(e.pointerId); });
+svg.addEventListener('pointermove', (e) => { if (drag < 0) return; const p = pt(svg, e, 440, 300); P[drag] = [Math.max(15, Math.min(425, p.x)), Math.max(15, Math.min(255, p.y))]; draw(); });
+svg.addEventListener('pointerup', () => drag = -1); draw();
+
+}
+</script>
+</body>
+</html>

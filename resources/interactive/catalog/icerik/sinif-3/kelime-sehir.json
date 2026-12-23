@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Karıştırma: Şehirlerimiz",
+  "grade": "3. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "mode": "anagram",
+  "gridSize": 10,
+  "wordCount": 7,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "ANKARA",
+    "clue": "Başkent"
+   },
+   {
+    "w": "İZMİR",
+    "clue": "Ege’nin incisi"
+   },
+   {
+    "w": "BURSA",
+    "clue": "Uludağ’ın şehri"
+   },
+   {
+    "w": "KONYA",
+    "clue": "Yüz ölçümü en büyük il"
+   },
+   {
+    "w": "TRABZON",
+    "clue": "Karadeniz’de, Sümela Manastırı"
+   },
+   {
+    "w": "ADANA",
+    "clue": "Çukurova’nın merkezi"
+   },
+   {
+    "w": "RİZE",
+    "clue": "Çay bahçeleriyle ünlü"
+   }
+  ]
+ }
+}

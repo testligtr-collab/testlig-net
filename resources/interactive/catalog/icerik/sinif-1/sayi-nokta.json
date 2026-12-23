@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sayı ve Nokta",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "mode": "memory",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "3",
+    "b": "●●●"
+   },
+   {
+    "a": "5",
+    "b": "●●●●●"
+   },
+   {
+    "a": "2",
+    "b": "●●"
+   },
+   {
+    "a": "6",
+    "b": "●●●●●●"
+   },
+   {
+    "a": "4",
+    "b": "●●●●"
+   },
+   {
+    "a": "7",
+    "b": "●●●●●●●"
+   },
+   {
+    "a": "1",
+    "b": "●"
+   }
+  ]
+ }
+}

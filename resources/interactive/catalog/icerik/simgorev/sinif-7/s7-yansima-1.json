@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yansima",
+ "gorev": {
+  "key": "s7-yansima-1",
+  "title": "Yansıma 2",
+  "q": "Gelme açısı 25° ise yansıyan ışın ile normal arasındaki açı kaçtır?",
+  "a": [
+   "25"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Açılar normalden ölçülür.",
+  "note": null,
+  "hide": []
+ }
+}

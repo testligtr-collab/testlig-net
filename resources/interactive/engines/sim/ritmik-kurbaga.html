@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurbağa ile Ritmik Sayma — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Kurbağa ile Ritmik Sayma</h1>
+  <p class="sub">1–3. sınıf · Matematik — Kurbağanın adım büyüklüğünü seç ve zıplat. Hangi sayılara basıyor?</p>
+<div class="stage"><svg id="svg" viewBox="0 0 720 200" aria-label="Sayı doğrusu ve kurbağa"></svg></div>
+<div class="wrap" style="margin-top:10px"><div class="panel"><div class="seg" id="st"></div><div class="row"><button id="j">🐸 Zıpla</button><button class="sec" id="r">Başa dön</button></div></div><div class="panel"><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Ritmik saymada</b> sayılar eşit aralıklarla artar: ikişer (2, 4, 6…), beşer (5, 10, 15…), onar (10, 20, 30…). Aynı sayıyı tekrar tekrar eklemek <b>çarpmanın</b> temelidir: 4 kez 3’er zıplamak 4 × 3 = 12 demektir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const ST = [1, 2, 3, 5, 10]; let k = 2, pos = 0, path = [0], anim = null;
+$('st').innerHTML = ST.map((v) => '<button class="sec" data-v="' + v + '" aria-pressed="' + (v === 2) + '">' + v + '’er</button>').join('');
+$('st').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; k = +b.dataset.v; [...$('st').children].forEach((z) => z.setAttribute('aria-pressed', String(z === b))); pos = 0; path = [0]; draw(0); };
+function draw(t) { const max = k >= 5 ? 100 : 30, X = (v) => 30 + v / max * 660; let s = '<rect width="720" height="200" fill="#F8FAFF"/><line x1="20" y1="150" x2="700" y2="150" stroke="#16203F" stroke-width="3"/>';
+  const step = max === 100 ? 5 : 1; for (let v = 0; v <= max; v += step) { const big = v % (max === 100 ? 10 : 5) === 0; s += '<line x1="' + X(v) + '" y1="' + (big ? 138 : 144) + '" x2="' + X(v) + '" y2="' + (big ? 162 : 156) + '" stroke="#16203F"/>' + (big ? '<text x="' + X(v) + '" y="182" text-anchor="middle" font-size="12" font-weight="800">' + v + '</text>' : ''); }
+  path.forEach((v, i) => { if (i) { const a = X(path[i - 1]), b = X(v); s += '<path d="M' + a + ' 150 Q' + ((a + b) / 2) + ' 80 ' + b + ' 150" fill="none" stroke="#0CA678" stroke-width="2.5" stroke-dasharray="5 4"/>'; } s += '<circle cx="' + X(v) + '" cy="150" r="6" fill="#0CA678"/><text x="' + X(v) + '" y="132" text-anchor="middle" font-size="13" font-weight="900" fill="#087F5B">' + v + '</text>'; });
+  const from = path[path.length - 2] ?? 0, to = path[path.length - 1], cx = X(from + (to - from) * t), cy = 140 - Math.sin(Math.PI * t) * 70; s += '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" font-size="30">🐸</text>';
+  $('svg').innerHTML = s; $('ev').className = 'ev ok'; $('ev').textContent = path.length > 1 ? (path.length - 1) + ' zıplama × ' + k + ' = ' + to + '. Bastığı sayılar: ' + path.slice(1).join(', ') : 'Adım büyüklüğünü seç ve zıpla.'; }
+$('j').onclick = () => { const max = k >= 5 ? 100 : 30; if (pos + k > max) return; pos += k; path.push(pos); const t0 = performance.now(); cancelAnimationFrame(anim); const f = (t) => { const p = Math.min(1, (t - t0) / 500); draw(p); if (p < 1) anim = requestAnimationFrame(f); }; anim = requestAnimationFrame(f); };
+$('r').onclick = () => { pos = 0; path = [0]; draw(0); }; draw(0);
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Açı İlişkileri",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "t",
+    "label": "Tümler (toplam 90°)"
+   },
+   {
+    "id": "b",
+    "label": "Bütünler (toplam 180°)"
+   },
+   {
+    "id": "x",
+    "label": "İkisi de değil"
+   }
+  ],
+  "items": [
+   {
+    "t": "30° ve 60°",
+    "c": "t"
+   },
+   {
+    "t": "100° ve 80°",
+    "c": "b"
+   },
+   {
+    "t": "45° ve 45°",
+    "c": "t"
+   },
+   {
+    "t": "120° ve 60°",
+    "c": "b"
+   },
+   {
+    "t": "50° ve 50°",
+    "c": "x"
+   },
+   {
+    "t": "20° ve 70°",
+    "c": "t"
+   },
+   {
+    "t": "90° ve 90°",
+    "c": "b"
+   },
+   {
+    "t": "70° ve 70°",
+    "c": "x"
+   },
+   {
+    "t": "15° ve 75°",
+    "c": "t"
+   },
+   {
+    "t": "135° ve 45°",
+    "c": "b"
+   }
+  ]
+ }
+}

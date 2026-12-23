@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangi Basit Makine?",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "k",
+    "label": "Kaldıraç"
+   },
+   {
+    "id": "m",
+    "label": "Makara"
+   },
+   {
+    "id": "e",
+    "label": "Eğik düzlem"
+   },
+   {
+    "id": "c",
+    "label": "Çıkrık / dişli"
+   }
+  ],
+  "items": [
+   {
+    "t": "Tahterevalli",
+    "c": "k"
+   },
+   {
+    "t": "Bayrak direği",
+    "c": "m"
+   },
+   {
+    "t": "Rampa",
+    "c": "e"
+   },
+   {
+    "t": "Kuyu çıkrığı",
+    "c": "c"
+   },
+   {
+    "t": "Makas",
+    "c": "k"
+   },
+   {
+    "t": "Vinç",
+    "c": "m"
+   },
+   {
+    "t": "Dağ yolu",
+    "c": "e"
+   },
+   {
+    "t": "Bisiklet dişlisi",
+    "c": "c"
+   },
+   {
+    "t": "El arabası",
+    "c": "k"
+   },
+   {
+    "t": "Merdiven",
+    "c": "e"
+   }
+  ]
+ }
+}

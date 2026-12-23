@@ -1,0 +1,16 @@
+{
+ "simulasyon": "denklem-terazi",
+ "gorev": {
+  "key": "s7-denk-1",
+  "title": "Denklem Çöz 2",
+  "q": "3x + 5 = 20 ise x = ? (Terazide iki tarafa aynı işlemi yaparak düşün.)",
+  "a": [
+   "5"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Önce sabitleri, sonra x’leri bir tarafta topla.",
+  "note": null,
+  "hide": []
+ }
+}

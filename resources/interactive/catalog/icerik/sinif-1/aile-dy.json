@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Ailem ve Evim",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Evde görev paylaşımı yaparız.",
+    "t": true
+   },
+   {
+    "s": "Annemizin annesi bizim anneannemizdir.",
+    "t": true
+   },
+   {
+    "s": "Prizlere parmağımızı sokabiliriz.",
+    "t": false,
+    "explain": "Prizler tehlikelidir, asla parmak ya da bir nesne sokmayız."
+   },
+   {
+    "s": "Yaşlılara yardım ederiz.",
+    "t": true
+   },
+   {
+    "s": "İlaçları kendi başımıza alabiliriz.",
+    "t": false,
+    "explain": "İlaçları yalnızca büyüklerimiz verdiğinde alırız."
+   },
+   {
+    "s": "Kapıyı tanımadığımız kişilere açmayız.",
+    "t": true
+   },
+   {
+    "s": "Babamızın kardeşi amcamız ya da halamızdır.",
+    "t": true
+   },
+   {
+    "s": "Odamızı toplamak sadece annemizin işidir.",
+    "t": false,
+    "explain": "Odamızı kendimiz toplarız; bu bizim görevimiz."
+   },
+   {
+    "s": "Sofrada “Afiyet olsun” deriz.",
+    "t": true
+   },
+   {
+    "s": "Musluğu açık bırakmak suyu korur.",
+    "t": false,
+    "explain": "Suyu korumak için musluğu kapatırız."
+   }
+  ]
+ }
+}

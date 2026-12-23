@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Sports & Dreams",
+  "grade": "7. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "skiing",
+    "b": "kayak"
+   },
+   {
+    "a": "swimming",
+    "b": "yüzme"
+   },
+   {
+    "a": "cycling",
+    "b": "bisiklet sürme"
+   },
+   {
+    "a": "champion",
+    "b": "şampiyon"
+   },
+   {
+    "a": "referee",
+    "b": "hakem"
+   },
+   {
+    "a": "trophy",
+    "b": "kupa"
+   },
+   {
+    "a": "teamwork",
+    "b": "takım çalışması"
+   },
+   {
+    "a": "medal",
+    "b": "madalya"
+   }
+  ]
+ }
+}

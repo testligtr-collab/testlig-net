@@ -1,0 +1,56 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu, Ters mi Orantı?",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "rounds": 8,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Doğru orantı"
+   },
+   {
+    "id": "t",
+    "label": "Ters orantı"
+   }
+  ],
+  "items": [
+   {
+    "t": "Alınan kalem sayısı – ödenen para",
+    "c": "d"
+   },
+   {
+    "t": "İşçi sayısı – işin bitme süresi",
+    "c": "t"
+   },
+   {
+    "t": "Hız – yolu alma süresi",
+    "c": "t"
+   },
+   {
+    "t": "Benzin miktarı – gidilen yol",
+    "c": "d"
+   },
+   {
+    "t": "Musluk sayısı – havuzun dolma süresi",
+    "c": "t"
+   },
+   {
+    "t": "Çalışma saati – kazanılan para",
+    "c": "d"
+   },
+   {
+    "t": "Kişi sayısı – kişi başı pasta payı",
+    "c": "t"
+   },
+   {
+    "t": "Kenar uzunluğu – karenin çevresi",
+    "c": "d"
+   }
+  ]
+ }
+}

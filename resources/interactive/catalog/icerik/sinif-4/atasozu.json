@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Atasözlerini Tamamla",
+  "grade": "4. sınıf",
+  "subject": "Türkçe",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Damlaya damlaya",
+    "b": "göl olur"
+   },
+   {
+    "a": "Ağaç yaşken",
+    "b": "eğilir"
+   },
+   {
+    "a": "Bugünün işini",
+    "b": "yarına bırakma"
+   },
+   {
+    "a": "Sakla samanı",
+    "b": "gelir zamanı"
+   },
+   {
+    "a": "Bir elin nesi var",
+    "b": "iki elin sesi var"
+   },
+   {
+    "a": "Komşu komşunun",
+    "b": "külüne muhtaçtır"
+   },
+   {
+    "a": "Tatlı dil",
+    "b": "yılanı deliğinden çıkarır"
+   }
+  ]
+ }
+}

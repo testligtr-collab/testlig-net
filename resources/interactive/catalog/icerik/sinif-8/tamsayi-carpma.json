@@ -1,0 +1,24 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Negatif Sayılarla Çarpma",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 75,
+  "generate": {
+   "op": "×",
+   "a": [
+    -15,
+    15
+   ],
+   "b": [
+    -12,
+    12
+   ],
+   "neg": true
+  }
+ }
+}

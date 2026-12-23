@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? DNA ve Genetik Kod",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "DNA’nın yapı birimi nükleotittir.",
+    "t": true
+   },
+   {
+    "s": "DNA çift zincirli bir yapıdadır.",
+    "t": true
+   },
+   {
+    "s": "DNA’da adenin her zaman sitozin ile eşleşir.",
+    "t": false,
+    "explain": "Adenin timin ile, guanin sitozin ile eşleşir."
+   },
+   {
+    "s": "Gen, belirli bir özelliği belirleyen DNA parçasıdır.",
+    "t": true
+   },
+   {
+    "s": "Mutasyonlar her zaman zararlıdır.",
+    "t": false,
+    "explain": "Mutasyonların zararlı, etkisiz ya da yararlı olanları vardır."
+   },
+   {
+    "s": "Modifikasyonlar kalıtsaldır.",
+    "t": false,
+    "explain": "Modifikasyonlar çevrenin etkisiyle oluşur ve kalıtsal değildir."
+   },
+   {
+    "s": "İnsanın vücut hücrelerinde 46 kromozom bulunur.",
+    "t": true
+   },
+   {
+    "s": "İnsanın üreme hücrelerinde 23 kromozom bulunur.",
+    "t": true
+   },
+   {
+    "s": "Mitoz bölünme sonunda iki yeni hücre oluşur.",
+    "t": true
+   },
+   {
+    "s": "Mayoz bölünme, vücut hücrelerinde gerçekleşir.",
+    "t": false,
+    "explain": "Mayoz bölünme üreme ana hücrelerinde gerçekleşir."
+   }
+  ]
+ }
+}

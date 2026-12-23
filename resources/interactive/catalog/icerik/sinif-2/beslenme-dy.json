@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Sağlıklı Beslenme",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Kahvaltı günün önemli öğünüdür.",
+    "t": true
+   },
+   {
+    "s": "Çok şekerli yiyecekler sağlıklıdır.",
+    "t": false,
+    "explain": "Fazla şeker dişlere ve vücuda zarar verir."
+   },
+   {
+    "s": "Meyve ve sebzeleri yıkayarak yeriz.",
+    "t": true
+   },
+   {
+    "s": "Su içmek vücudumuz için gereklidir.",
+    "t": true
+   },
+   {
+    "s": "Hazır gıdaları her gün yemeliyiz.",
+    "t": false,
+    "explain": "Hazır gıdalar sık tüketilmemelidir."
+   },
+   {
+    "s": "Süt kemiklerimizi güçlendirir.",
+    "t": true
+   },
+   {
+    "s": "Yemekleri hızlı hızlı yemeliyiz.",
+    "t": false,
+    "explain": "Yemekleri yavaş ve iyice çiğneyerek yeriz."
+   },
+   {
+    "s": "Spor yapmak sağlığımızı korur.",
+    "t": true
+   },
+   {
+    "s": "Gazlı içecekler su yerine içilebilir.",
+    "t": false,
+    "explain": "Susadığımızda su içeriz."
+   },
+   {
+    "s": "Mevsim meyveleri yemek sağlıklıdır.",
+    "t": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotosentez Laboratuvarı — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Fotosentez Laboratuvarı</h1>
+  <p class="sub">7–8. sınıf · Fen Bilimleri — Işık şiddetini, karbondioksiti ve suyu ayarla; su bitkisinin çıkardığı oksijen kabarcıklarını say.</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 360 320" aria-label="Su bitkisi deneyi"></svg></div>
+<div class="panel"><div class="lab"><label for="L">Işık şiddeti</label><span id="Lv"></span></div><input type="range" id="L" min="0" max="10" value="5"><div class="lab"><label for="C">Karbondioksit</label><span id="Cv"></span></div><input type="range" id="C" min="0" max="10" value="5"><div class="lab"><label for="W">Su</label><span id="Wv"></span></div><input type="range" id="W" min="0" max="10" value="10">
+<div class="big"><div><b id="r"></b><small>Kabarcık / dakika</small></div></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Bitkiler <b>fotosentez</b> ile besin üretir: <b>karbondioksit + su → (ışık, klorofil) → besin (glikoz) + oksijen</b>. Fotosentez kloroplastlarda gerçekleşir. Işık şiddeti ve karbondioksit miktarı arttıkça fotosentez hızı bir sınıra kadar artar; ortaya çıkan oksijen kabarcıklarının sayısı bu hızı gösterir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+let B = [], acc = 0;
+const rate = () => { const L = +$('L').value, C = +$('C').value, W = +$('W').value; return W ? Math.round(Math.min(L, C) * 6 * Math.min(1, W / 5)) : 0; };
+function info() { const L = +$('L').value, C = +$('C').value, W = +$('W').value, r = rate(); $('Lv').textContent = L; $('Cv').textContent = C; $('Wv').textContent = W; $('r').textContent = r;
+  $('ev').className = r ? 'ev ok' : 'ev bad'; $('ev').textContent = !W ? 'Su yok: fotosentez olmaz.' : !L ? 'Karanlık: ışık olmadan fotosentez olmaz.' : !C ? 'Karbondioksit yok: fotosentez durdu.' : L < C ? 'Işık sınırlıyor: ışığı artırırsan fotosentez hızlanır.' : C < L ? 'Karbondioksit sınırlıyor: CO₂ eklersen hızlanır.' : 'Işık ve CO₂ dengede. Kabarcıklar oksijen gazıdır.'; }
+function frame() { const L = +$('L').value, r = rate(); acc += r / 60 / 60 * 8; while (acc > 1) { acc--; B.push([160 + Math.random() * 40, 220, 2 + Math.random() * 3]); } B = B.filter((b) => (b[1] -= 1.2) > 70);
+  let s = '<rect width="360" height="320" fill="' + (L ? '#F8FAFF' : '#343A40') + '"/>' + (L ? '<circle cx="320" cy="40" r="' + (10 + L * 2) + '" fill="#FFD43B" opacity="' + (.3 + L * .07) + '"/><text x="320" y="44" text-anchor="middle" font-size="18">💡</text>' : '');
+  s += '<rect x="80" y="60" width="200" height="240" rx="10" fill="#A5D8FF" opacity=".55" stroke="#495057" stroke-width="3"/>';
+  for (let i = 0; i < 6; i++) s += '<path d="M180 290 Q' + (150 + i * 12) + ' ' + (250 - i * 6) + ' ' + (160 + i * 8) + ' ' + (200 - i * 14) + '" fill="none" stroke="#2B8A3E" stroke-width="5"/>';
+  B.forEach((b) => s += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#fff" stroke="#1C7ED6"/>');
+  s += '<text x="180" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="' + (L ? '#16203F' : '#fff') + '">O₂ kabarcıkları ↑</text>';
+  $('svg').innerHTML = s; requestAnimationFrame(frame); }
+['L', 'C', 'W'].forEach((k) => $(k).oninput = info); info(); frame();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Eşleştir: Ç, Ğ, İ, Ö, Ş, Ü",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "mode": "memory",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Ç",
+    "b": "ç"
+   },
+   {
+    "a": "Ğ",
+    "b": "ğ"
+   },
+   {
+    "a": "İ",
+    "b": "i"
+   },
+   {
+    "a": "Ö",
+    "b": "ö"
+   },
+   {
+    "a": "Ş",
+    "b": "ş"
+   },
+   {
+    "a": "Ü",
+    "b": "ü"
+   },
+   {
+    "a": "I",
+    "b": "ı"
+   }
+  ]
+ }
+}

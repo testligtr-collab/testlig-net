@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Matematik",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Her çift sayı 2’ye tam bölünür.",
+    "t": true
+   },
+   {
+    "s": "1 milyon 7 basamaklı bir sayıdır.",
+    "t": true
+   },
+   {
+    "s": "0,5 ile 1/2 aynı sayıyı gösterir.",
+    "t": true
+   },
+   {
+    "s": "3/4, 2/3’ten küçüktür.",
+    "t": false,
+    "explain": "3/4 = 0,75 ve 2/3 ≈ 0,67; yani 3/4 daha büyüktür."
+   },
+   {
+    "s": "Bir sayının %50’si o sayının yarısıdır.",
+    "t": true
+   },
+   {
+    "s": "Dikdörtgenin karşılıklı kenarları eşittir.",
+    "t": true
+   },
+   {
+    "s": "Bir üçgenin iç açılarının toplamı 360°’dir.",
+    "t": false,
+    "explain": "Üçgenin iç açılarının toplamı 180°’dir."
+   },
+   {
+    "s": "Karenin bütün kenarları eşittir.",
+    "t": true
+   },
+   {
+    "s": "1 saat 100 dakikadır.",
+    "t": false,
+    "explain": "1 saat 60 dakikadır."
+   },
+   {
+    "s": "2,5 + 2,5 = 5’tir.",
+    "t": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangisi Daha Uzun?",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "u",
+    "label": "1 saatten uzun"
+   },
+   {
+    "id": "k",
+    "label": "1 saatten kısa"
+   }
+  ],
+  "items": [
+   {
+    "t": "75 dakika",
+    "c": "u"
+   },
+   {
+    "t": "45 dakika",
+    "c": "k"
+   },
+   {
+    "t": "2 saat",
+    "c": "u"
+   },
+   {
+    "t": "30 dakika",
+    "c": "k"
+   },
+   {
+    "t": "100 dakika",
+    "c": "u"
+   },
+   {
+    "t": "59 dakika",
+    "c": "k"
+   },
+   {
+    "t": "1 gün",
+    "c": "u"
+   },
+   {
+    "t": "50 dakika",
+    "c": "k"
+   },
+   {
+    "t": "90 dakika",
+    "c": "u"
+   },
+   {
+    "t": "Çeyrek saat",
+    "c": "k"
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Negatif Tabanlı Üsler",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "üs",
+   "a": [
+    -5,
+    -2
+   ],
+   "b": [
+    2,
+    4
+   ],
+   "neg": true
+  }
+ }
+}

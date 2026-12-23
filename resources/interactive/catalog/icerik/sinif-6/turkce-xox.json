@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Türkçe 6",
+  "grade": "6. sınıf",
+  "subject": "Türkçe",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "“Mavi gökyüzü” sözünde sıfat hangisi?",
+    "options": [
+     "mavi",
+     "gökyüzü",
+     "ikisi de",
+     "hiçbiri"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir zamirdir?",
+    "options": [
+     "o",
+     "güzel",
+     "koşmak",
+     "ve"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Kalemlik” sözcüğündeki “-lik” eki?",
+    "options": [
+     "yapım eki",
+     "çekim eki",
+     "kök",
+     "fiil"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi mecaz anlamlıdır?",
+    "options": [
+     "Kalbi taş gibi",
+     "Taş duvar",
+     "Taşı attı",
+     "Taş yol"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Ağır” sözcüğünün zıt anlamlısı?",
+    "options": [
+     "hafif",
+     "sert",
+     "büyük",
+     "uzun"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi soru zamiridir?",
+    "options": [
+     "kim",
+     "bu",
+     "şu",
+     "ben"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Çabuk” sözcüğünün eş anlamlısı?",
+    "options": [
+     "hızlı",
+     "yavaş",
+     "ağır",
+     "geç"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir isim tamlamasıdır?",
+    "options": [
+     "Okulun bahçesi",
+     "Kırmızı elma",
+     "Hızlı koştu",
+     "Çok güzel"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Kitaplar” sözcüğündeki “-lar” eki?",
+    "options": [
+     "çoğul eki",
+     "yapım eki",
+     "iyelik",
+     "hâl eki"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi edattır?",
+    "options": [
+     "gibi",
+     "ev",
+     "koş",
+     "mavi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir bağlaçtır?",
+    "options": [
+     "ve",
+     "için",
+     "gibi",
+     "kadar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir atasözüdür?",
+    "options": [
+     "Damlaya damlaya göl olur",
+     "Göz atmak",
+     "Kulak vermek",
+     "Etekleri zil çalmak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Paragrafın ana düşüncesi nerede olur genellikle?",
+    "options": [
+     "Giriş ya da sonuçta",
+     "Sadece başlıkta",
+     "Hiçbir yerde",
+     "Dipnotta"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi özel isimdir?",
+    "options": [
+     "Ankara",
+     "şehir",
+     "ülke",
+     "nehir"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

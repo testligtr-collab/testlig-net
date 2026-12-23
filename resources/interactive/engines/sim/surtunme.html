@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuvvet ve Sürtünme — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--red:#E03131;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#DCEBFF;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+canvas{display:block;width:100%}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.surf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.surf button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 4px;font:inherit;font-weight:800;min-height:44px;cursor:pointer;color:var(--navy)}
+.surf button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:800;min-height:44px}
+.pri{background:var(--orange);color:#fff;box-shadow:0 3px 0 var(--orange-d)}
+.sec{background:#fff;color:var(--navy);border:2px solid var(--line)!important}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nums div{background:var(--bg);border-radius:12px;padding:8px;text-align:center}
+.nums b{display:block;font-size:1.25rem}
+.nums small{color:var(--muted);font-weight:800}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800}
+.ev.ok{background:var(--ok-s);color:#087F5B}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.9rem}
+.legend span::before{content:"";display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Kuvvet ve Sürtünme</h1>
+  <p class="sub">5–6. sınıf · Fen Bilimleri — 10 kg'lık kutuyu farklı zeminlerde it; sürtünme kuvvetini gözlemle.</p>
+  <div class="stage"><canvas id="c" aria-label="Zemin üzerinde itilen kutu ve kuvvet okları"></canvas></div>
+  <div class="wrap">
+    <div class="box">
+      <div class="lab"><label for="f">İtme kuvveti</label><span id="f-v">0 N</span></div>
+      <input type="range" id="f" min="0" max="150" step="5" value="0">
+      <div class="surf" role="group" aria-label="Zemin" id="surf"></div>
+      <div class="row"><button class="pri" id="push">İt (basılı tut)</button><button class="sec" id="reset">Kutuyu başa al</button></div>
+      <div class="legend"><span style="--c:#F97316">İtme</span><span style="--c:#E03131">Sürtünme</span><span style="--c:#16203F">Net kuvvet</span></div>
+    </div>
+    <div class="box">
+      <div class="nums"><div><b id="n-fr">0 N</b><small>Sürtünme</small></div><div><b id="n-v">0,0 m/s</b><small>Hız</small></div><div><b id="n-d">0,0 m</b><small>Yol</small></div></div>
+      <div class="ev" id="ev" aria-live="polite">Kuvveti ayarla ve “İt” düğmesine basılı tut.</div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    <b>Sürtünme kuvveti</b>, birbirine değen yüzeyler arasında oluşur ve harekete <b>zıt yönde</b> etki eder. Pürüzlü yüzeylerde (kum, halı) sürtünme büyük, kaygan yüzeylerde (buz) küçüktür.
+    Kutu dururken itme kuvveti küçükse, sürtünme kuvveti itme kuvvetine eşit olur ve kutu kımıldamaz: kuvvetler <b>dengelenmiştir</b>. İtme, sürtünmenin yenebileceği en büyük değeri aşınca kutu harekete geçer ve hızlanır: kuvvetler <b>dengelenmemiştir</b>. İtmeyi bırakınca sürtünme kutuyu yavaşlatıp durdurur.
+    (Sayılar yuvarlatılmıştır; g = 10 N/kg alınmıştır.)
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const M = 10, G = 10;
+const SURF = [
+  { n: 'Buz', s: .1, k: .05, c: '#D0EBFF', d: '#A5D8FF' },
+  { n: 'Parke', s: .4, k: .3, c: '#C68A4E', d: '#A9743B' },
+  { n: 'Halı', s: .7, k: .55, c: '#9C36B5', d: '#862E9C' },
+  { n: 'Kum', s: .9, k: .75, c: '#F2C14E', d: '#D9A62E' },
+];
+let si = 1, F = 0, pushing = false, v = 0, pos = 0, fr = 0, cam = 0, lastT = performance.now(), maxNote = '';
+$('surf').innerHTML = SURF.map((s, i) => '<button type="button" aria-pressed="' + (i === si) + '">' + s.n + '</button>').join('');
+[...$('surf').children].forEach((b, i) => b.onclick = () => { si = i; [...$('surf').children].forEach((z, k) => z.setAttribute('aria-pressed', String(k === i))); });
+$('f').oninput = (e) => { F = +e.target.value; $('f-v').textContent = F + ' N'; };
+const pb = $('push');
+const on = (e) => { e.preventDefault(); pushing = true; pb.textContent = 'İtiyorsun…'; }, off = () => { pushing = false; pb.textContent = 'İt (basılı tut)'; };
+pb.addEventListener('pointerdown', on); addEventListener('pointerup', off); pb.addEventListener('pointerleave', off); pb.addEventListener('pointercancel', off);
+pb.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') on(e); }); pb.addEventListener('keyup', off);
+$('reset').onclick = () => { v = 0; pos = 0; cam = 0; };
+const c = $('c'), x = c.getContext('2d');
+function physics(dt) {
+  const s = SURF[si], push = pushing ? F : 0, sMax = s.s * M * G, kin = s.k * M * G;
+  if (v < 0.001) {
+    v = 0;
+    if (push <= sMax) { fr = push; return push === 0 ? 'rest' : 'held'; }
+    fr = kin; v += (push - kin) / M * dt; return 'start';
+  }
+  fr = kin; const a = (push - kin) / M; v = Math.max(0, v + a * dt); pos += v * dt; return push > kin ? 'acc' : push === kin ? 'const' : 'dec';
+}
+function arrow(x0, y, len, col, label, up) {
+  if (Math.abs(len) < 2) return;
+  x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 7; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(x0, y); x.lineTo(x0 + len, y); x.stroke();
+  const s = Math.sign(len); x.beginPath(); x.moveTo(x0 + len + s * 12, y); x.lineTo(x0 + len - s * 4, y - 10); x.lineTo(x0 + len - s * 4, y + 10); x.closePath(); x.fill();
+  x.font = '800 13px Nunito,system-ui'; x.textAlign = 'center'; x.fillText(label, x0 + len / 2, y + (up ? -12 : 24)); x.textAlign = 'left';
+}
+function draw() {
+  const w = c.clientWidth, h = Math.round(Math.max(220, Math.min(320, w * .4))), d = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
+  x.setTransform(d, 0, 0, d, 0, 0);
+  const s = SURF[si], ground = h * .68, px = 60; // 1 m = 60 px
+  const bx = pos * px - cam;
+  if (bx > w * .55) cam = pos * px - w * .55;
+  x.fillStyle = '#DCEBFF'; x.fillRect(0, 0, w, ground);
+  x.fillStyle = s.c; x.fillRect(0, ground, w, h - ground);
+  // zemin dokusu
+  x.fillStyle = s.d; const off = cam % 40;
+  for (let i = -1; i < w / 40 + 1; i++) { const gx = i * 40 - off; if (si === 0) { x.fillRect(gx, ground + 10, 22, 3); } else if (si === 1) { x.fillRect(gx, ground, 2, h - ground); } else for (let j = 0; j < 4; j++) { x.beginPath(); x.arc(gx + (j * 13) % 40, ground + 10 + j * 12, si === 3 ? 2 : 3, 0, Math.PI * 2); x.fill(); } }
+  // metre işaretleri
+  x.fillStyle = 'rgba(22,32,63,.55)'; x.font = '700 11px Nunito,system-ui';
+  for (let m = Math.floor(cam / px); m < (cam + w) / px + 1; m++) { const mx = m * px - cam + 80; x.fillRect(mx, ground - 4, 2, 8); if (m % 2 === 0) x.fillText(m + ' m', mx + 3, ground - 8); }
+  // kutu
+  const BW = Math.min(110, w * .22), BH = BW * .75, X = 80 + bx, Y = ground - BH;
+  x.fillStyle = '#C68A4E'; x.fillRect(X, Y, BW, BH); x.strokeStyle = '#8B5A2B'; x.lineWidth = 3; x.strokeRect(X, Y, BW, BH);
+  x.beginPath(); x.moveTo(X, Y); x.lineTo(X + BW, Y + BH); x.moveTo(X + BW, Y); x.lineTo(X, Y + BH); x.stroke();
+  x.fillStyle = '#fff'; x.font = '900 15px Nunito,system-ui'; x.textAlign = 'center'; x.fillText('10 kg', X + BW / 2, Y + BH / 2 + 5); x.textAlign = 'left';
+  // el
+  const push = pushing ? F : 0;
+  if (push > 0) { x.fillStyle = '#F4C7A1'; x.beginPath(); x.ellipse(X - 14, Y + BH * .5, 14, 18, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#3550E6'; x.fillRect(X - 60, Y + BH * .5 - 10, 40, 20); }
+  // oklar (1 N = 1.2 px)
+  const sc = Math.min(1.4, w / 600);
+  arrow(X + BW / 2, Y - 18, push * sc, '#F97316', 'İtme ' + push + ' N', true);
+  arrow(X + BW / 2, ground + 24, -fr * sc, '#E03131', 'Sürtünme ' + Math.round(fr) + ' N', false);
+  const net = Math.round(push - (v > 0 || push > SURF[si].s * M * G ? fr : push));
+  arrow(X + BW / 2, Y - 58, net * sc, '#16203F', 'Net ' + net + ' N', true);
+  return net;
+}
+const MSG = {
+  rest: 'Kutuya kuvvet uygulanmıyor; kutu duruyor.',
+  held: 'Kutu kımıldamıyor: sürtünme, itme kuvvetine eşit ve zıt yönde. Kuvvetler dengelenmiş.',
+  start: 'Kutu harekete geçti! İtme, sürtünmenin en büyük değerini aştı.',
+  acc: 'İtme sürtünmeden büyük: kutu hızlanıyor (dengelenmemiş kuvvetler).',
+  const: 'İtme sürtünmeye eşit: kutu sabit hızla gidiyor.',
+  dec: 'İtme yok ya da sürtünmeden küçük: sürtünme kutuyu yavaşlatıyor.',
+};
+function loop(t) {
+  const dt = Math.min(.04, (t - lastT) / 1000); lastT = t;
+  const st = physics(dt); draw();
+  $('n-fr').textContent = Math.round(fr) + ' N'; $('n-v').textContent = v.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' m/s'; $('n-d').textContent = pos.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' m';
+  const s = SURF[si]; let m = MSG[st];
+  if (st === 'held') m += ' (' + s.n + ' zeminde kutuyu kımıldatmak için ' + Math.round(s.s * M * G) + ' N’dan fazlası gerekir.)';
+  if (st === 'rest' && pos > 0) m = 'Sürtünme kutuyu durdurdu. ' + s.n + ' zeminde kutu ' + pos.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' m yol aldı.';
+  if (m !== maxNote) { $('ev').textContent = m; $('ev').className = 'ev' + (st === 'held' ? ' ok' : ''); maxNote = m; }
+  requestAnimationFrame(loop);
+}
+$('f').value = 0; requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

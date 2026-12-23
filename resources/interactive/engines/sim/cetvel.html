@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cetvelle Ölç — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none}
+svg{display:block;width:100%;height:auto;user-select:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-weight:800}
+.row input[type=number]{width:96px;font:inherit;font-weight:900;font-size:1.2rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+.row button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.row button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+.row label input{accent-color:var(--orange);width:20px;height:20px;vertical-align:middle}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.score{margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5;margin-top:10px}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Cetvelle Ölç</h1>
+  <p class="sub">2–3. sınıf · Matematik — Nesneyi sürükleyip cetvelin üstüne koy. Kaç santimetre?</p>
+  <div class="stage"><svg id="svg" viewBox="0 0 760 300" aria-label="Cetvel ve ölçülecek nesne"></svg></div>
+  <div class="row">
+    <label for="ans">Uzunluk:</label><input type="number" id="ans" inputmode="numeric" min="0" max="20"> cm
+    <button id="chk">Kontrol et</button><button class="sec" id="nxt">Yeni nesne</button>
+    <label><input type="checkbox" id="hard"> Sıfırdan başlamayan ölçme</label>
+    <span class="score" id="sc">Doğru: 0 / 0</span>
+  </div>
+  <div class="ev" id="ev" aria-live="polite">Nesneyi tut, cetvelin üstüne getir ve bir ucunu 0 çizgisine hizala.</div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Uzunluk ölçerken nesnenin bir ucunu cetvelin <b>0</b> çizgisine hizalarız; diğer ucun denk geldiği sayı uzunluğu verir. Cetveldeki uzun çizgiler <b>santimetreleri (cm)</b> gösterir. Nesne 0'dan başlamıyorsa iki ucun sayılarını <b>çıkarırız</b>: 3 ile 9 arasındaki nesne 9 − 3 = <b>6 cm</b>'dir. Cetvelin ucu ile 0 çizgisi her zaman aynı yer değildir, dikkat!</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id), svg = $('svg');
+const CM = 40, RX = 60, RY = 150; // cetvel 0 noktası x=RX, 16 cm
+const KIND = [['kalem', '#F59F00'], ['silgi', '#F783AC'], ['ataş zinciri', '#868E96'], ['pastel boya', '#3550E6'], ['yaprak', '#40C057'], ['anahtar', '#B0B7BF']];
+let obj, drag = null, right = 0, total = 0, answered = false;
+function nu() {
+  const k = KIND[Math.floor(Math.random() * KIND.length)], L = 2 + Math.floor(Math.random() * 11);
+  obj = { L, n: k[0], c: k[1], x: 120 + Math.random() * 200, y: 60 };
+  if ($('hard').checked) { const st = 1 + Math.floor(Math.random() * (15 - L)); obj.x = RX + st * CM; obj.y = RY - 34; obj.lock = true; } else obj.lock = false;
+  answered = false; $('ans').value = ''; $('ev').className = 'ev';
+  $('ev').textContent = obj.lock ? 'Bu nesne 0\'dan başlamıyor. İki ucunun sayılarına bak ve çıkar.' : 'Nesneyi tut, cetvelin üstüne getir ve bir ucunu 0 çizgisine hizala.'; draw();
+}
+function body(o) {
+  const w = o.L * CM, x = o.x, y = o.y;
+  if (o.n === 'kalem' || o.n === 'pastel boya') return '<rect x="' + x + '" y="' + (y - 9) + '" width="' + (w - 18) + '" height="18" rx="3" fill="' + o.c + '"/><path d="M' + (x + w - 18) + ' ' + (y - 9) + ' L' + (x + w) + ' ' + y + ' L' + (x + w - 18) + ' ' + (y + 9) + 'z" fill="#F1D3A2"/>';
+  if (o.n === 'yaprak') return '<path d="M' + x + ' ' + y + ' Q' + (x + w / 2) + ' ' + (y - 26) + ' ' + (x + w) + ' ' + y + ' Q' + (x + w / 2) + ' ' + (y + 26) + ' ' + x + ' ' + y + 'z" fill="' + o.c + '"/><path d="M' + x + ' ' + y + ' H' + (x + w) + '" stroke="#2B8A3E" stroke-width="2"/>';
+  if (o.n === 'ataş zinciri') { let s = ''; for (let i = 0; i < o.L; i++) s += '<rect x="' + (x + i * CM + 2) + '" y="' + (y - 8) + '" width="' + (CM - 4) + '" height="16" rx="8" fill="none" stroke="' + o.c + '" stroke-width="3"/>'; return s; }
+  return '<rect x="' + x + '" y="' + (y - 13) + '" width="' + w + '" height="26" rx="7" fill="' + o.c + '"/>';
+}
+function draw() {
+  let s = '<rect width="760" height="300" fill="#F8FAFF"/>';
+  s += '<rect x="' + (RX - 24) + '" y="' + RY + '" width="' + (16 * CM + 48) + '" height="70" rx="6" fill="#FFE8A3" stroke="#E0B23A" stroke-width="2"/>';
+  for (let i = 0; i <= 160; i++) { const x = RX + i * CM / 10, h = i % 10 === 0 ? 30 : i % 5 === 0 ? 20 : 11; s += '<line x1="' + x + '" y1="' + RY + '" x2="' + x + '" y2="' + (RY + h) + '" stroke="#5C4400" stroke-width="' + (i % 10 ? 1 : 2) + '"/>'; if (i % 10 === 0) s += '<text x="' + x + '" y="' + (RY + 50) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#5C4400">' + i / 10 + '</text>'; }
+  s += '<text x="' + (RX + 16 * CM + 10) + '" y="' + (RY + 66) + '" text-anchor="end" font-size="11" font-weight="800" fill="#5C4400">cm</text>';
+  s += '<g opacity=".95">' + body(obj) + '</g>';
+  if (!obj.lock) s += '<text x="' + (obj.x + obj.L * CM / 2) + '" y="' + (obj.y - 22) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#5B6585">' + obj.n + ' · sürükle</text>';
+  if (answered) s += '<line x1="' + obj.x + '" y1="' + (obj.y - 30) + '" x2="' + obj.x + '" y2="' + (RY + 32) + '" stroke="#0CA678" stroke-width="2" stroke-dasharray="4 3"/><line x1="' + (obj.x + obj.L * CM) + '" y1="' + (obj.y - 30) + '" x2="' + (obj.x + obj.L * CM) + '" y2="' + (RY + 32) + '" stroke="#0CA678" stroke-width="2" stroke-dasharray="4 3"/>';
+  svg.innerHTML = s;
+}
+function pt(e) { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * 760 / r.width, y: (e.clientY - r.top) * 300 / r.height }; }
+svg.addEventListener('pointerdown', (e) => { if (obj.lock) return; const p = pt(e); if (p.x > obj.x - 10 && p.x < obj.x + obj.L * CM + 10 && Math.abs(p.y - obj.y) < 30) { drag = { dx: p.x - obj.x, dy: p.y - obj.y }; svg.setPointerCapture(e.pointerId); } });
+svg.addEventListener('pointermove', (e) => { if (!drag) return; const p = pt(e); obj.x = Math.max(0, Math.min(760 - obj.L * CM, p.x - drag.dx)); obj.y = Math.max(30, Math.min(270, p.y - drag.dy));
+  if (Math.abs(obj.y - (RY - 22)) < 30 && Math.abs(obj.x - RX) < 14) { obj.x = RX; obj.y = RY - 22; } draw(); });
+const end = () => { drag = null; }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+$('chk').onclick = () => { const v = parseInt($('ans').value, 10); if (isNaN(v)) { $('ev').className = 'ev bad'; $('ev').textContent = 'Önce bir sayı yaz.'; return; }
+  if (!answered) { total++; if (v === obj.L) right++; }
+  if (v === obj.L) { answered = true; $('ev').className = 'ev ok'; const st = Math.round((obj.x - RX) / CM); $('ev').textContent = 'Doğru! ' + obj.n.charAt(0).toUpperCase() + obj.n.slice(1) + ' ' + obj.L + ' cm.' + (obj.lock ? ' (' + (st + obj.L) + ' − ' + st + ' = ' + obj.L + ')' : '') + ' Yeni nesneye geç.'; }
+  else { answered = true; $('ev').className = 'ev bad'; $('ev').textContent = obj.lock ? 'Olmadı. Sağ ucun sayısından sol ucun sayısını çıkar. Yeşil çizgilere bak.' : 'Olmadı. Nesnenin sol ucu tam 0 çizgisinde mi? Yeşil çizgilere bak, tekrar dene.'; }
+  $('sc').textContent = 'Doğru: ' + right + ' / ' + total; draw(); };
+$('ans').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('chk').click(); });
+$('nxt').onclick = nu; $('hard').onchange = nu;
+nu();
+}
+</script>
+</body>
+</html>

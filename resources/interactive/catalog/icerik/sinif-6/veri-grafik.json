@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangi Grafik?",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "rounds": 9,
+  "categories": [
+   {
+    "id": "s",
+    "label": "Sütun grafiği"
+   },
+   {
+    "id": "c",
+    "label": "Çizgi grafiği"
+   },
+   {
+    "id": "d",
+    "label": "Daire grafiği"
+   }
+  ],
+  "items": [
+   {
+    "t": "Sınıftaki öğrencilerin sevdiği meyveler",
+    "c": "s"
+   },
+   {
+    "t": "Bir haftalık sıcaklık değişimi",
+    "c": "c"
+   },
+   {
+    "t": "Bütçenin bölümleri",
+    "c": "d"
+   },
+   {
+    "t": "Bir bebeğin aylara göre boyu",
+    "c": "c"
+   },
+   {
+    "t": "Şehirlerin nüfusları",
+    "c": "s"
+   },
+   {
+    "t": "Bir pastanın paylaşımı",
+    "c": "d"
+   },
+   {
+    "t": "Yıllara göre kitap satışları",
+    "c": "c"
+   },
+   {
+    "t": "Okuldaki kulüplerin üye sayısı",
+    "c": "s"
+   },
+   {
+    "t": "Günün saatlerine göre harcanan süre",
+    "c": "d"
+   }
+  ]
+ }
+}

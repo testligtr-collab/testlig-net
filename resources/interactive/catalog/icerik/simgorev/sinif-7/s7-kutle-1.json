@@ -1,0 +1,17 @@
+{
+ "simulasyon": "kutle-agirlik",
+ "gorev": {
+  "key": "s7-kutle-1",
+  "title": "Ay’da Ağırlık",
+  "q": "Ay’da ağırlık Dünya’dakinden fazla mı, az mı?",
+  "a": [
+   "az",
+   "daha az"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ay’ın çekim kuvveti daha küçük.",
+  "note": null,
+  "hide": []
+ }
+}

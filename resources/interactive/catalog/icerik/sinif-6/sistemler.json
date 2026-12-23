@@ -1,0 +1,76 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Vücudumuzdaki Sistemler",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "s",
+    "label": "Sindirim"
+   },
+   {
+    "id": "d",
+    "label": "Dolaşım"
+   },
+   {
+    "id": "o",
+    "label": "Solunum"
+   }
+  ],
+  "items": [
+   {
+    "t": "Mide",
+    "c": "s"
+   },
+   {
+    "t": "İnce bağırsak",
+    "c": "s"
+   },
+   {
+    "t": "Yemek borusu",
+    "c": "s"
+   },
+   {
+    "t": "Kalın bağırsak",
+    "c": "s"
+   },
+   {
+    "t": "Kalp",
+    "c": "d"
+   },
+   {
+    "t": "Atardamar",
+    "c": "d"
+   },
+   {
+    "t": "Toplardamar",
+    "c": "d"
+   },
+   {
+    "t": "Kılcal damar",
+    "c": "d"
+   },
+   {
+    "t": "Akciğer",
+    "c": "o"
+   },
+   {
+    "t": "Soluk borusu",
+    "c": "o"
+   },
+   {
+    "t": "Bronş",
+    "c": "o"
+   },
+   {
+    "t": "Alveol",
+    "c": "o"
+   }
+  ]
+ }
+}

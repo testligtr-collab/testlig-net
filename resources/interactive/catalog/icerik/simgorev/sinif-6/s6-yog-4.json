@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "s6-yog-4",
+  "title": "Yoğunluk: Plastik",
+  "q": "Plastik seç, hacmi 30 cm³ yap. Kütlesi kaç gram olur?",
+  "a": [
+   "36.0",
+   "36,0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kütle = yoğunluk × hacim.",
+  "note": null,
+  "hide": []
+ }
+}

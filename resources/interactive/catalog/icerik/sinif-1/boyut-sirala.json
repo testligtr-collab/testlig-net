@@ -1,0 +1,70 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boyuta Göre Sırala",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "rounds": [
+   {
+    "prompt": "Hayvanları küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "Karınca",
+     "Kedi",
+     "At",
+     "Fil"
+    ]
+   },
+   {
+    "prompt": "Sayıları küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "1",
+     "4",
+     "9",
+     "15",
+     "20"
+    ]
+   },
+   {
+    "prompt": "Bir günü sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Uyanırım",
+     "Kahvaltı yaparım",
+     "Okula giderim",
+     "Eve dönerim",
+     "Uyurum"
+    ]
+   },
+   {
+    "prompt": "Bitkinin büyümesini sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Tohum",
+     "Filiz",
+     "Fide",
+     "Çiçek"
+    ]
+   },
+   {
+    "prompt": "Haftanın günlerini sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Cuma",
+     "Cumartesi",
+     "Pazar",
+     "Pazartesi"
+    ]
+   }
+  ]
+ }
+}

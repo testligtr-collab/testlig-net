@@ -1,0 +1,13 @@
+{
+ "sablon": "saat",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Saat Okuma: Tam ve Yarım",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "rounds": 8,
+  "level": 1
+ }
+}

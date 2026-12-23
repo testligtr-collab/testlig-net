@@ -1,0 +1,19 @@
+{
+ "simulasyon": "carpma-alan",
+ "gorev": {
+  "key": "s2-alan-0",
+  "title": "Çarpma Modeli 1",
+  "q": "3 satır ve 4 sütundan oluşan dikdörtgende kaç kare var? (3 × 4)",
+  "a": [
+   "12"
+  ],
+  "set": {
+   "a": 3,
+   "b": 4
+  },
+  "click": [],
+  "h": "Satır sayısı × sütun sayısı.",
+  "note": null,
+  "hide": []
+ }
+}

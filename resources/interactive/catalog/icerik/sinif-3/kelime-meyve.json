@@ -1,0 +1,53 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Meyve ve Sebzeler",
+  "grade": "3. sınıf",
+  "subject": "Türkçe · Hayat Bilgisi",
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "ELMA",
+    "clue": "Kırmızı ya da yeşil meyve"
+   },
+   {
+    "w": "KARPUZ",
+    "clue": "Yazın yenen büyük, içi kırmızı meyve"
+   },
+   {
+    "w": "HAVUÇ",
+    "clue": "Turuncu kök sebze"
+   },
+   {
+    "w": "ISPANAK",
+    "clue": "Yeşil yapraklı sebze"
+   },
+   {
+    "w": "ÇİLEK",
+    "clue": "Kırmızı, küçük bahar meyvesi"
+   },
+   {
+    "w": "PATATES",
+    "clue": "Kızartması yapılan yumru"
+   },
+   {
+    "w": "MUZ",
+    "clue": "Sarı kabuklu meyve"
+   },
+   {
+    "w": "DOMATES",
+    "clue": "Salçası yapılan kırmızı sebze"
+   },
+   {
+    "w": "KİRAZ",
+    "clue": "Çift çift sallanan meyve"
+   }
+  ]
+ }
+}

@@ -986,27 +986,29 @@
         "V1: Simulation / QuizQuestion / QuizOption",
         "Simülasyon dosyası yükleme Bunny PDF adaptörünün kapsamı dışındadır. M18-cloud-storage bağımlılığı açık kalır.",
         "2026-11-21 kullanıcı kararı: active_feature_ids X01-homework iken bu dilim açıkça yetkilendirilmiş dar Admin UI işidir. Simülasyonlar (GET /yonetim/bolum/simulasyonlar, GET/POST /yonetim/bolum/simulasyonlar/yeni) yer tutucudan mevcut LearningContent createDraft zinciriyle platform Simulation/Draft liste+oluşturma dilimine alındı. SuperAdmin ADMIN_SECTION_ENTRY kapısı menüde ve doğrudan istekte aynıdır. Tür/kapsam/durum sunucuda sabit; kurum kayıtları listeden elenir. İnceleme ve yayın POST'ları Simulation için domain engeliyle reddedilir; diğer içerik akışı aynıdır. Motor/iframe/yükleme/skor/öğrenci ekranı yok. Yeni entity/migration yok. Ekran görüntüsü canlı görsel kabulü değildir. M21 yalnız bu taslak dilimiyle partial kalır; motor ve katalog tamamlanmış sayılmaz. Draft PR https://github.com/testligtr-collab/testlig-net/pull/224",
-        "2026-11-22: Yeni simülasyon taslağı formunda uzun Kazanım seçeneğinin native select intrinsic genişliği 390 px’te yatay taşmaya yol açıyordu (canlı 247f2d6: scrollWidth 685). Scoped CSS (.admin-simulations-draft-create width/max-width/min-width:0) ile daraltıldı; seçenek metinleri, form doğrulama ve Simulation yayın engeli aynı. Browser senaryosu canlıdakine benzer uzun Kazanım seçeneğiyle 390/1280 taşmama + seçilebilirlik + Taslak oluştur erişilebilirliğini doğrular. Ekran görüntüsü canlı görsel kabulü değildir. M21 partial kalır. Draft PR https://github.com/testligtr-collab/testlig-net/pull/226"
+        "2026-11-22: Yeni simülasyon taslağı formunda uzun Kazanım seçeneğinin native select intrinsic genişliği 390 px’te yatay taşmaya yol açıyordu (canlı 247f2d6: scrollWidth 685). Scoped CSS (.admin-simulations-draft-create width/max-width/min-width:0) ile daraltıldı; seçenek metinleri, form doğrulama ve Simulation yayın engeli aynı. Browser senaryosu canlıdakine benzer uzun Kazanım seçeneğiyle 390/1280 taşmama + seçilebilirlik + Taslak oluştur erişilebilirliğini doğrular. Ekran görüntüsü canlı görsel kabulü değildir. M21 partial kalır. Draft PR https://github.com/testligtr-collab/testlig-net/pull/226",
+        "2026-12-23 kod (Görev 81 PR A): 67 simülasyon motoru resources/interactive/engines/sim altında repoya alındı. LearningContent simulation belgesi {engine, task} biçimini tanır. GET /etkinlik/{id}/oynat yayımlanmış içeriği sandbox CSP ile sunar; taslak yalnız aktif doğrulanmış SuperAdmin önizlemesinde açılır. app:interactive:import dry-run 67 simülasyon ve 325 görevi sayar, eşleşmeyen dersi raporlar, yazmaz. Simulation yayın kapısı bu dilimde kapalı kalır. Öğrenci kataloğu, skor ve admin yayın PR B/C kapsamındadır. Durum partial kalır; production import, main merge, deploy ve production kabulü ayrıdır."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/224",
         "https://github.com/testligtr-collab/testlig-net/pull/226"
       ],
-      "acceptance": "Durum partial: yalnız platform simülasyon taslak listeleme ve oluşturma kodda. Motor, yükleme, yayın, skor ve öğrenci etkinliği açık kalır. CI/preview production kabulü değildir. M18-cloud-storage depends_on korunur.",
+      "acceptance": "Durum partial: platform simülasyon taslak listeleme/oluşturma ve Görev 81 PR A motor dosyası, {engine, task} belgesi, /etkinlik/{id}/oynat sandbox CSP ve dry-run import komutu kodda. Yayın, öğrenci kataloğu ve skor açık kalır. CI/preview production kabulü değildir. M18-cloud-storage depends_on korunur.",
       "scope_decision": null
     },
     {
       "id": "M22-games",
       "module": "M22",
       "title": "Eğitsel oyun kataloğu ve oyun skoru",
-      "status": "planned",
+      "status": "partial",
       "source": "V1: GameCatalog / GameScore",
       "depends_on": [],
       "evidence": [
-        "V1: GameCatalog / GameScore"
+        "V1: GameCatalog / GameScore",
+        "2026-12-23 kod (Görev 81 PR A): 13 oyun şablonu resources/interactive/engines/game altında repoya alındı. LearningContent educational_game belgesi {engine, data} biçimini tanır. GET /etkinlik/{id}/oynat yayımlanmış oyunu sandbox CSP ile sunar ve oyun JSON'unu </ kaçışıyla gömer. app:interactive:import dry-run 434 oyun paketini sayar; --apply yalnız taslak oluşturur ve aynı anahtarı ikinci kez kopyalamaz. Öğrenci kataloğu ve skor kaydı PR B kapsamındadır. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır."
       ],
       "pr_links": [],
-      "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
+      "acceptance": "Durum partial: Görev 81 PR A 13 oyun motoru, {engine, data} belgesi, sandbox oynatma rotası ve dry-run import kodda. Öğrenci kataloğu, skor kaydı ve yönetim ekranı açık kalır. CI/preview production kabulü değildir.",
       "scope_decision": null
     },
     {

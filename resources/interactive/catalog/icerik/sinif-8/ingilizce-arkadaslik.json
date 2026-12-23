@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Friendship",
+  "grade": "8. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "accept",
+    "b": "kabul etmek"
+   },
+   {
+    "a": "refuse",
+    "b": "reddetmek"
+   },
+   {
+    "a": "invite",
+    "b": "davet etmek"
+   },
+   {
+    "a": "apologize",
+    "b": "özür dilemek"
+   },
+   {
+    "a": "borrow",
+    "b": "ödünç almak"
+   },
+   {
+    "a": "share",
+    "b": "paylaşmak"
+   },
+   {
+    "a": "support",
+    "b": "desteklemek"
+   },
+   {
+    "a": "trust",
+    "b": "güvenmek"
+   }
+  ]
+ }
+}
