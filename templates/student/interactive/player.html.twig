@@ -6,6 +6,7 @@
 <div
     class="interactive-player"
     data-interactive-player
+    data-controller="interactive-player"
     data-save-url="{{ save_url }}"
     data-csrf="{{ csrf_token }}"
     data-guest="0"
@@ -24,5 +25,4 @@
         allow="fullscreen"
     ></iframe>
 </div>
-<script src="/interactive/player.js" defer></script>
 {% endblock %}
