@@ -2619,12 +2619,12 @@ body.is-admin-panel .tl-users-table td {
 
     body.is-admin-panel .tl-users-table th:nth-child(1),
     body.is-admin-panel .tl-users-table td:nth-child(1) {
-        width: 31%;
+        width: 28%;
     }
 
     body.is-admin-panel .tl-users-table th:nth-child(2),
     body.is-admin-panel .tl-users-table td:nth-child(2) {
-        width: 15%;
+        width: 18%;
     }
 
     body.is-admin-panel .tl-users-table th:nth-child(3),
@@ -4844,5 +4844,152 @@ body.is-admin-panel .admin-school-form__checks {
 
     body.is-admin-panel .admin-school-table .admin-school-table__actions {
         justify-content: flex-start;
+    }
+}
+
+/* Görev 80: mobil sekme şeridi ve tam genişlik filtre */
+@media (max-width: 767.98px) {
+    body.is-admin-panel:not(.is-workspace) .card-header:has(> .aui-tabs) {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-tabs,
+    body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs,
+    body.is-admin-panel:not(.is-workspace) .nav.nav-tabs.aui-tabs {
+        display: flex;
+        flex-wrap: nowrap !important;
+        align-items: stretch;
+        gap: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-tabs .nav-item,
+    body.is-admin-panel:not(.is-workspace) .aui-tabs .nav-link,
+    body.is-admin-panel:not(.is-workspace) .aui-tabs .aui-tabs__link {
+        flex: 0 0 auto;
+        width: auto;
+        max-width: none;
+        white-space: nowrap;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-filter > .d-flex,
+    body.is-admin-panel:not(.is-workspace) .aui-filter--compact > .d-flex {
+        flex-direction: column;
+        flex-wrap: nowrap !important;
+        align-items: stretch;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-filter__field,
+    body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow,
+    body.is-admin-panel:not(.is-workspace) .aui-filter--compact .aui-filter__field,
+    body.is-admin-panel:not(.is-workspace) .aui-filter--compact .aui-filter__field--grow,
+    body.is-admin-panel:not(.is-workspace) .aui-filter--compact .aui-filter__field:not(.aui-filter__field--grow) {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-filter__actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-filter__actions .btn,
+    body.is-admin-panel:not(.is-workspace) .aui-filter__actions a,
+    body.is-admin-panel:not(.is-workspace) .aui-filter__actions button[type="submit"]:not([hidden]) {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Ödeme ve webhook tabloları, admin-ui sabit sütununu 768 px altında karta çevirir. */
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll:has(> table.admin-payment-table.aui-table--stack),
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll:has(> table.admin-webhook-table.aui-table--stack) {
+        overflow-x: visible;
+        max-width: 100%;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        table-layout: auto !important;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > thead,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > thead {
+        position: absolute;
+        display: block !important;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr {
+        display: block !important;
+        width: auto;
+        margin: 12px;
+        padding: 12px 14px;
+        border: 1px solid #e6e8ee;
+        border-radius: 12px;
+        background: #fff;
+        overflow: visible;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td.admin-payment__reference-cell {
+        display: grid !important;
+        grid-template-columns: minmax(88px, 34%) minmax(0, 1fr);
+        align-items: start;
+        gap: 12px;
+        width: auto !important;
+        min-width: 0;
+        padding: 6px 0;
+        border: 0;
+        overflow: visible !important;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td[data-label]::before,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td[data-label]::before {
+        content: attr(data-label);
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        line-height: 1.6;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td:first-child,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td:first-child {
+        display: block !important;
+        padding: 0 0 8px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid #edf0f5;
+        font-weight: 600;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before,
+    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
+        content: none;
     }
 }

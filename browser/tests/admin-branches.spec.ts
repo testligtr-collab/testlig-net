@@ -37,7 +37,7 @@ test('superadmin branch list, create, detail and error follow the reference', as
     await expect(page.getByText('Örnek Eğitim Kurumu')).toHaveCount(0);
     await expect(page.getByText('Görsel tasarım örneği')).toHaveCount(0);
     const cellDisplay = await page.locator('.aui-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
-    expect(cellDisplay).toBe('table-cell');
+    expect(cellDisplay).toBe(viewport.width < 768 ? 'block' : 'table-cell');
     await expect(page.getByRole('link', { name: 'İncele', exact: true }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'İncele', exact: true }).first()).toHaveAttribute('aria-describedby', /^branch-row-/);
     await expect(page.locator('.aui-pagination__meta')).toContainText(/içinden 1–/);

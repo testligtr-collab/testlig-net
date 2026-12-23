@@ -54,7 +54,7 @@
                 title: 'Ödeme listesi',
                 heading_id: 'payment-list-heading',
                 count_label: result.totalCount ~ ' ödeme',
-                table_class: ' aui-table--wide admin-payment-table'
+                table_class: ' aui-table--wide aui-table--stack admin-payment-table'
             } %}
                 {% block table %}
                     <thead>
@@ -72,17 +72,17 @@
                             {% set status = admin_payment_status(row.status.value) %}
                             {% set environment_label = admin_payment_environment(row.environment.value) %}
                             <tr>
-                                <td>{{ row.createdAt|utc_present }}</td>
-                                <td>
+                                <td data-label="Oluşturulma">{{ row.createdAt|utc_present }}</td>
+                                <td data-label="Durum">
                                     {% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, label: status.label, variant: status.variant } only %}
                                 </td>
-                                <td>
+                                <td data-label="Sağlayıcı">
                                     <span class="aui-table__title admin-payment__provider">{{ row.providerCode }}</span>
                                     <span class="aui-table__sub admin-payment__environment admin-payment__environment--{{ row.environment.value }}">{{ environment_label }}</span>
                                 </td>
-                                <td class="aui-table__strong admin-payment__amount">{{ row.amountMinor|money_try(row.currency) }}</td>
-                                <td class="admin-payment__reference-cell"><code class="admin-payment__reference">{{ row.orderPublicReference }}</code></td>
-                                <td class="aui-table__end">
+                                <td class="aui-table__strong admin-payment__amount" data-label="Tutar">{{ row.amountMinor|money_try(row.currency) }}</td>
+                                <td class="admin-payment__reference-cell" data-label="Sipariş"><code class="admin-payment__reference">{{ row.orderPublicReference }}</code></td>
+                                <td class="aui-table__end" data-label="İşlem">
                                     <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_payment_detail', { attemptId: row.attemptId }) }}">Ayrıntı</a>
                                 </td>
                             </tr>

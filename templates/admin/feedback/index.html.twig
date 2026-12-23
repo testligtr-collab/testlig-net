@@ -20,7 +20,7 @@
             ]
         } only %}
 
-        <nav class="aui-tabs" aria-label="Geri bildirim durum filtresi" data-testid="admin-feedback-filters">
+        <nav class="aui-tabs" aria-label="Geri bildirim durum filtresi" data-testid="admin-feedback-filters" data-controller="admin-tab-strip">
             {% for key, label in {new: 'Yeni', reviewed: 'İncelendi', spam: 'Spam', all: 'Tümü (spam hariç)'} %}
                 {% set count = key == 'all' ? counts.new + counts.reviewed : attribute(counts, key) %}
                 <a class="aui-tabs__link" href="{{ key == default_filter ? path('app_admin_feedback') : path('app_admin_feedback', {status: key}) }}" {% if active_filter == key %}aria-current="page"{% endif %} data-testid="admin-feedback-filter-{{ key }}">{{ label }} ({{ count }})</a>

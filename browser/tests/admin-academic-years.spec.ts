@@ -38,7 +38,7 @@ test('superadmin academic year list, create, detail and error follow the referen
     await expect(page.getByText('Örnek Akademi')).toHaveCount(0);
     await expect(page.getByText('Görsel tasarım örneği')).toHaveCount(0);
     const cellDisplay = await page.locator('.aui-table tbody td').first().evaluate((node) => getComputedStyle(node).display);
-    expect(cellDisplay).toBe('table-cell');
+    expect(cellDisplay).toBe(viewport.width < 768 ? 'block' : 'table-cell');
     await expect(page.getByRole('link', { name: 'İncele', exact: true }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'İncele', exact: true }).first()).toHaveAttribute('aria-describedby', /^year-row-/);
     await expect(page.locator('.aui-pagination__meta')).toContainText(/içinden 1–/);
