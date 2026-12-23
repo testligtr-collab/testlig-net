@@ -1,0 +1,16 @@
+{
+ "simulasyon": "dinamometre",
+ "gorev": {
+  "key": "s4-din-1",
+  "title": "Kuvvet Ölç 2",
+  "q": "Dinamometreye 10 N, 5 N, 2 N tak. Dinamometre kaç N gösterir?",
+  "a": [
+   "17"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ağırlıkları tek tek ekle.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "İletken mi, Yalıtkan mı? (Isı)",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "i",
+    "label": "Isıyı iyi iletir"
+   },
+   {
+    "id": "y",
+    "label": "Isı yalıtkanı"
+   }
+  ],
+  "items": [
+   {
+    "t": "Bakır",
+    "c": "i"
+   },
+   {
+    "t": "Alüminyum",
+    "c": "i"
+   },
+   {
+    "t": "Demir",
+    "c": "i"
+   },
+   {
+    "t": "Gümüş",
+    "c": "i"
+   },
+   {
+    "t": "Strafor",
+    "c": "y"
+   },
+   {
+    "t": "Tahta",
+    "c": "y"
+   },
+   {
+    "t": "Yün",
+    "c": "y"
+   },
+   {
+    "t": "Cam yünü",
+    "c": "y"
+   },
+   {
+    "t": "Plastik",
+    "c": "y"
+   },
+   {
+    "t": "Çelik",
+    "c": "i"
+   }
+  ]
+ }
+}

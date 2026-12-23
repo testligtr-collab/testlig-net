@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Matematik 3",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "345 sayısında 3 yüzlük vardır.",
+    "t": true
+   },
+   {
+    "s": "6 × 7 = 42",
+    "t": true
+   },
+   {
+    "s": "1 saat 30 dakikadır.",
+    "t": false,
+    "explain": "1 saat 60 dakikadır."
+   },
+   {
+    "s": "Bir karenin 4 köşesi vardır.",
+    "t": true
+   },
+   {
+    "s": "36 ÷ 6 = 5",
+    "t": false,
+    "explain": "36 ÷ 6 = 6"
+   },
+   {
+    "s": "1 kilogram 1000 gramdır.",
+    "t": true
+   },
+   {
+    "s": "500, 499’dan küçüktür.",
+    "t": false,
+    "explain": "500 > 499"
+   },
+   {
+    "s": "Çember ile daire aynı şeydir.",
+    "t": false,
+    "explain": "Çember kenar çizgisidir; daire içi dolu bölgedir."
+   },
+   {
+    "s": "2/4 kesri 1/2’ye eşittir.",
+    "t": true
+   },
+   {
+    "s": "1 metre 100 santimetredir.",
+    "t": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "silindir",
+ "gorev": {
+  "key": "s8-sil-3",
+  "title": "Silindirin Hacmi 4",
+  "q": "r = 4, h = 2 olan silindirin hacmi kaçtır? (π = 3)",
+  "a": [
+   "96"
+  ],
+  "set": {},
+  "click": [],
+  "h": "πr²h.",
+  "note": null,
+  "hide": []
+ }
+}

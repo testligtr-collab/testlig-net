@@ -1,0 +1,24 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tam Sayılarla Toplama (Zor)",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 90,
+  "generate": {
+   "op": "+",
+   "a": [
+    -99,
+    99
+   ],
+   "b": [
+    -99,
+    99
+   ],
+   "neg": true
+  }
+ }
+}

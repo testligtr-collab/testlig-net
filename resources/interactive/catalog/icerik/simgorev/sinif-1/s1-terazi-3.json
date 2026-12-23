@@ -1,0 +1,16 @@
+{
+ "simulasyon": "terazi",
+ "gorev": {
+  "key": "s1-terazi-3",
+  "title": "Terazi Görevi 4",
+  "q": "Bir top 3 birim. 1 top ile 1 elmayı (2 birim) karşılaştır: hangisi daha ağır? (top / elma)",
+  "a": [
+   "top"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Terazide dene.",
+  "note": null,
+  "hide": []
+ }
+}

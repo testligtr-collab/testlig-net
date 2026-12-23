@@ -1,0 +1,76 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kaç Heceli?",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "1",
+    "label": "1 heceli"
+   },
+   {
+    "id": "2",
+    "label": "2 heceli"
+   },
+   {
+    "id": "3",
+    "label": "3 heceli"
+   }
+  ],
+  "items": [
+   {
+    "t": "el",
+    "c": "1"
+   },
+   {
+    "t": "göz",
+    "c": "1"
+   },
+   {
+    "t": "top",
+    "c": "1"
+   },
+   {
+    "t": "ka-lem",
+    "c": "2"
+   },
+   {
+    "t": "ki-tap",
+    "c": "2"
+   },
+   {
+    "t": "an-ne",
+    "c": "2"
+   },
+   {
+    "t": "ba-ba",
+    "c": "2"
+   },
+   {
+    "t": "ar-ka-daş",
+    "c": "3"
+   },
+   {
+    "t": "ö-ğret-men",
+    "c": "3"
+   },
+   {
+    "t": "ka-pı-cı",
+    "c": "3"
+   },
+   {
+    "t": "süt",
+    "c": "1"
+   },
+   {
+    "t": "e-rik",
+    "c": "2"
+   }
+  ]
+ }
+}

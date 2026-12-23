@@ -1,0 +1,16 @@
+{
+ "simulasyon": "onluk-bloklar",
+ "gorev": {
+  "key": "s1-onluk-1",
+  "title": "Onluk ve Birlik 2",
+  "q": "Bloklarla 25 sayısını oluştur. 25 sayısında kaç onluk var?",
+  "a": [
+   "2"
+  ],
+  "set": {},
+  "click": [],
+  "h": "2 onluk 5 birlik.",
+  "note": null,
+  "hide": []
+ }
+}

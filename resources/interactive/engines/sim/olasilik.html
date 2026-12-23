@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olasılık Deneyi — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--blue:#3550E6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;font:inherit;font-weight:800;min-height:48px;cursor:pointer;color:var(--navy)}
+.seg button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.throw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.throw button{font:inherit;font-weight:900;border-radius:12px;padding:10px 4px;min-height:48px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.sec{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:#fff;color:var(--navy);border:2px solid var(--line)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.last{display:flex;align-items:center;justify-content:center;gap:10px;min-height:96px}
+.die{width:80px;height:80px;border-radius:16px;background:#fff;border:3px solid var(--navy);display:grid;grid-template-columns:repeat(3,1fr);padding:10px;gap:4px}
+.die i{width:12px;height:12px;border-radius:50%;background:var(--navy);place-self:center;visibility:hidden}
+.die i.on{visibility:visible}
+.coin{width:86px;height:86px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3BF,#E0A800);border:4px solid #C49000;display:grid;place-items:center;font-weight:900;color:#7A5A00}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:54px 1fr 92px;align-items:center;gap:8px;font-weight:800;font-size:.92rem}
+.bar .tr{height:24px;background:var(--bg);border-radius:8px;position:relative;overflow:hidden}
+.bar .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-radius:8px;transition:width .25s}
+.bar .tr u{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--blue)}
+.bar span{text-align:right;color:var(--muted)}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.leg{font-size:.85rem;font-weight:800;color:var(--muted)}
+.leg b{color:var(--blue)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Olasılık Deneyi</h1>
+  <p class="sub">8. sınıf · Matematik — Zar ya da para at. Atış sayısı arttıkça deney sonuçları teorik olasılığa yaklaşıyor mu?</p>
+  <div class="wrap">
+    <div class="box">
+      <div class="seg" role="group" aria-label="Deney"><button data-k="zar" aria-pressed="true">🎲 Zar</button><button data-k="para" aria-pressed="false">🪙 Madenî para</button></div>
+      <div class="last" id="last" aria-live="polite"></div>
+      <div class="throw"><button data-n="1">1 atış</button><button data-n="10">10</button><button data-n="100">100</button><button data-n="1000">1000</button></div>
+      <button class="sec" id="rst">Sıfırla</button>
+    </div>
+    <div class="box">
+      <b>Sonuçlar · <span id="tot">0</span> atış</b>
+      <div class="bars" id="bars"></div>
+      <div class="leg">Turuncu çubuk: deneysel olasılık · <b>mavi çizgi</b>: teorik olasılık</div>
+      <div class="ev" id="ev"></div>
+    </div>
+  </div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Bir olayın <b>olasılığı</b> = istenen durumların sayısı ÷ tüm durumların sayısı. Hilesiz bir zarda her yüzün gelme olasılığı <b>1/6</b>, madenî parada yazı ya da tura gelme olasılığı <b>1/2</b>’dir; bunlar <b>eş olasılıklı</b> olaylardır. Az sayıda atışta sonuçlar bu değerlerden epey farklı olabilir; atış sayısı arttıkça <b>deneysel olasılık teorik olasılığa yaklaşır</b>. Bir önceki atışın sonucu bir sonrakini etkilemez.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+let kind = 'zar', counts = {}, total = 0;
+const faces = () => (kind === 'zar' ? ['1', '2', '3', '4', '5', '6'] : ['Yazı', 'Tura']);
+const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+function reset() { counts = {}; faces().forEach((f) => counts[f] = 0); total = 0; $('last').innerHTML = '<span style="color:var(--muted);font-weight:800">Atış yapmak için bir düğmeye bas.</span>'; render(); }
+function showLast(f) { $('last').innerHTML = kind === 'zar' ? '<div class="die" aria-label="Zar: ' + f + '">' + Array.from({ length: 9 }, (_, i) => '<i class="' + (PIPS[f].includes(i) ? 'on' : '') + '"></i>').join('') + '</div>' : '<div class="coin" aria-label="' + f + '">' + f.toUpperCase() + '</div>'; }
+function throwN(n) { const F = faces(); let f; for (let i = 0; i < n; i++) { f = F[Math.floor(Math.random() * F.length)]; counts[f]++; total++; } showLast(f); render(); }
+function render() {
+  const F = faces(), p = 1 / F.length;
+  $('tot').textContent = total.toLocaleString('tr-TR');
+  $('bars').innerHTML = F.map((f) => { const r = total ? counts[f] / total : 0; return '<div class="bar"><b>' + f + '</b><div class="tr"><i style="width:' + Math.min(100, r / (p * 2) * 100) + '%"></i><u style="left:50%"></u></div><span>' + counts[f] + ' · ' + (total ? (Math.round(r * 1000) / 10).toLocaleString('tr-TR') + '%' : '—') + '</span></div>'; }).join('');
+  const dev = total ? Math.max(...F.map((f) => Math.abs(counts[f] / total - p))) : 0;
+  $('ev').textContent = !total ? 'Teorik olasılık: her sonuç için ' + (kind === 'zar' ? '1/6 ≈ %16,7' : '1/2 = %50') + '.' : total < 30 ? 'Az atış yaptın: sonuçlar teorik olasılıktan (%' + (Math.round(p * 1000) / 10).toLocaleString('tr-TR') + ') oldukça farklı olabilir.' : 'En büyük sapma ' + (Math.round(dev * 1000) / 10).toLocaleString('tr-TR') + ' puan. ' + (dev < .02 ? 'Çok atışta deneysel sonuçlar teorik olasılığa çok yaklaştı!' : 'Daha çok atış yaparsan sonuçlar teorik değere yaklaşacak.');
+}
+document.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { kind = b.dataset.k; document.querySelectorAll('[data-k]').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); reset(); });
+document.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => throwN(+b.dataset.n));
+$('rst').onclick = reset; reset();
+}
+</script>
+</body>
+</html>

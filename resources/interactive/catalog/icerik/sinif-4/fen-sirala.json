@@ -1,0 +1,57 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Fen 4 Sıralama",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": [
+   {
+    "prompt": "Erime sırasını diz (soğuktan sıcağa).",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Buz",
+     "Eriyen buz",
+     "Su",
+     "Ilık su"
+    ]
+   },
+   {
+    "prompt": "Kuvvet ölçümünde sıra.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Dinamometreyi as",
+     "Cismi tak",
+     "Yayın uzamasını bekle",
+     "Değeri oku"
+    ]
+   },
+   {
+    "prompt": "Diş fırçalama adımları.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Fırçayı ıslat",
+     "Macun sür",
+     "Fırçala",
+     "Ağzını çalkala"
+    ]
+   },
+   {
+    "prompt": "Gölge boyu: kaynak uzaklaştıkça.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "Çok yakın kaynak",
+     "Yakın kaynak",
+     "Uzak kaynak",
+     "Çok uzak kaynak"
+    ]
+   }
+  ]
+ }
+}

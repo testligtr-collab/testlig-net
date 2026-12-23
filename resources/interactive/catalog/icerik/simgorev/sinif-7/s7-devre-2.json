@@ -1,0 +1,17 @@
+{
+ "simulasyon": "seri-paralel",
+ "gorev": {
+  "key": "s7-devre-2",
+  "title": "Seri ve Paralel 3",
+  "q": "Seri devrede ampul sayısı artınca parlaklık artar mı, azalır mı?",
+  "a": [
+   "azalır",
+   "azalir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ampule dokunarak sök ve sonucu izle.",
+  "note": null,
+  "hide": []
+ }
+}

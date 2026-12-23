@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Kuvvet, Madde ve Ses",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Isı bir enerji türüdür.",
+    "t": true
+   },
+   {
+    "s": "Sıcaklık termometre ile ölçülür.",
+    "t": true
+   },
+   {
+    "s": "Isı ve sıcaklık aynı şeydir.",
+    "t": false,
+    "explain": "Isı bir enerji türüdür; sıcaklık ise taneciklerin ortalama hareket enerjisinin göstergesidir."
+   },
+   {
+    "s": "Sürat, alınan yolun geçen süreye bölünmesiyle bulunur.",
+    "t": true
+   },
+   {
+    "s": "Dengelenmiş kuvvetlerin etkisindeki duran bir cisim harekete geçer.",
+    "t": false,
+    "explain": "Dengelenmiş kuvvetler etkisindeki duran cisim durmaya devam eder."
+   },
+   {
+    "s": "Ses boşlukta yayılmaz.",
+    "t": true
+   },
+   {
+    "s": "Ses en hızlı gazlarda yayılır.",
+    "t": false,
+    "explain": "Ses genellikle en hızlı katılarda, en yavaş gazlarda yayılır."
+   },
+   {
+    "s": "Yoğunluğu sudan küçük olan cisimler suda yüzer.",
+    "t": true
+   },
+   {
+    "s": "Metaller ısıyı iyi iletir.",
+    "t": true
+   },
+   {
+    "s": "Bileşke kuvvet, cisme etki eden kuvvetlerin yaptığı etkiyi tek başına yapan kuvvettir.",
+    "t": true
+   }
+  ]
+ }
+}

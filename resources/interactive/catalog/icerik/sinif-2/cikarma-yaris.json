@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çıkarma Yarışı (100’e kadar)",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 75,
+  "generate": {
+   "op": "-",
+   "a": [
+    30,
+    99
+   ],
+   "b": [
+    10,
+    29
+   ]
+  }
+ }
+}

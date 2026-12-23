@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: LGS Matematik 2",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "√64 + √36 = ?",
+    "options": [
+     "14",
+     "10",
+     "100",
+     "√100"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2⁻² = ?",
+    "options": [
+     "1/4",
+     "−4",
+     "−1/4",
+     "4"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "EKOK(8, 12) = ?",
+    "options": [
+     "24",
+     "48",
+     "4",
+     "96"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "y = 2x − 6 doğrusu x eksenini nerede keser?",
+    "options": [
+     "x = 3",
+     "x = −3",
+     "x = 6",
+     "x = −6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "(x + 3)² açılımı?",
+    "options": [
+     "x² + 6x + 9",
+     "x² + 9",
+     "x² + 3x + 9",
+     "x² + 6x + 6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "√18 sadeleşince?",
+    "options": [
+     "3√2",
+     "2√3",
+     "9√2",
+     "6√3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dik kenarları 6 ve 8 olan üçgenin hipotenüsü?",
+    "options": [
+     "10",
+     "14",
+     "12",
+     "48"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Torbada 4 kırmızı 6 mavi bilye: kırmızı olasılığı?",
+    "options": [
+     "2/5",
+     "4/6",
+     "1/4",
+     "3/5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "3,2 × 10⁵ = ?",
+    "options": [
+     "320 000",
+     "32 000",
+     "3 200 000",
+     "3 200"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "x² − 9 çarpanları?",
+    "options": [
+     "(x − 3)(x + 3)",
+     "(x − 9)(x + 1)",
+     "(x − 3)²",
+     "(x + 9)(x − 1)"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Yarıçapı 2, yüksekliği 5 silindirin hacmi (π = 3)?",
+    "options": [
+     "60",
+     "30",
+     "20",
+     "120"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2x + 1 > 7 eşitsizliğinin çözümü?",
+    "options": [
+     "x > 3",
+     "x < 3",
+     "x > 4",
+     "x ≥ 3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "√50 hangi tam sayılar arasında?",
+    "options": [
+     "7 ve 8",
+     "6 ve 7",
+     "8 ve 9",
+     "5 ve 6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Eğimi 3 olan doğru hangisi?",
+    "options": [
+     "y = 3x + 1",
+     "y = x + 3",
+     "y = −3x",
+     "y = 3"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "pi-cember",
+ "gorev": {
+  "key": "s7-pi-5",
+  "title": "Tekerlek",
+  "q": "Çapı 2 birim olan tekerlek 10 tur dönerse yaklaşık kaç birim yol alır? (π ≈ 3,14)",
+  "a": [
+   "62.8",
+   "62,8"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Bir tur = π × çap.",
+  "note": null,
+  "hide": []
+ }
+}

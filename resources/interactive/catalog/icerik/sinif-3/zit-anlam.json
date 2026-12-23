@@ -1,0 +1,55 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Zıt Anlamlı Kelimeler",
+  "grade": "3. sınıf",
+  "subject": "Türkçe",
+  "mode": "memory",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "büyük",
+    "b": "küçük"
+   },
+   {
+    "a": "uzun",
+    "b": "kısa"
+   },
+   {
+    "a": "sıcak",
+    "b": "soğuk"
+   },
+   {
+    "a": "açık",
+    "b": "kapalı"
+   },
+   {
+    "a": "hızlı",
+    "b": "yavaş"
+   },
+   {
+    "a": "geniş",
+    "b": "dar"
+   },
+   {
+    "a": "ağır",
+    "b": "hafif"
+   },
+   {
+    "a": "yeni",
+    "b": "eski"
+   },
+   {
+    "a": "temiz",
+    "b": "kirli"
+   },
+   {
+    "a": "iyi",
+    "b": "kötü"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "terazi",
+ "gorev": {
+  "key": "s1-terazi-0",
+  "title": "Terazi Görevi 1",
+  "q": "Sol kefeye 1 karpuz (8 birim), sağ kefeye 1 kitap (5 birim) koy. Hangi kefe aşağı iner? (sol / sağ)",
+  "a": [
+   "sol"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ağır olan kefe aşağı iner.",
+  "note": null,
+  "hide": []
+ }
+}

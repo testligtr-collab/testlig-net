@@ -1,0 +1,24 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tam Sayılarla Bölme",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 90,
+  "generate": {
+   "op": "÷",
+   "a": [
+    -12,
+    12
+   ],
+   "b": [
+    -9,
+    9
+   ],
+   "neg": true
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Esnek mi, Sert mi?",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 11,
+  "categories": [
+   {
+    "id": "e",
+    "label": "Esnek"
+   },
+   {
+    "id": "s",
+    "label": "Sert"
+   },
+   {
+    "id": "k",
+    "label": "Kırılgan"
+   }
+  ],
+  "items": [
+   {
+    "t": "Lastik top",
+    "c": "e"
+   },
+   {
+    "t": "Sünger",
+    "c": "e"
+   },
+   {
+    "t": "Paket lastiği",
+    "c": "e"
+   },
+   {
+    "t": "Taş",
+    "c": "s"
+   },
+   {
+    "t": "Demir çubuk",
+    "c": "s"
+   },
+   {
+    "t": "Tahta masa",
+    "c": "s"
+   },
+   {
+    "t": "Cam bardak",
+    "c": "k"
+   },
+   {
+    "t": "Porselen tabak",
+    "c": "k"
+   },
+   {
+    "t": "Ayna",
+    "c": "k"
+   },
+   {
+    "t": "Balon",
+    "c": "e"
+   },
+   {
+    "t": "Tuğla",
+    "c": "s"
+   }
+  ]
+ }
+}

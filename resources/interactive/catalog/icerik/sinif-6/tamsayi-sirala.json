@@ -1,0 +1,59 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tam Sayıları ve Kesirleri Sırala",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "rounds": [
+   {
+    "prompt": "Küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "−15",
+     "−8",
+     "−1",
+     "0",
+     "6"
+    ]
+   },
+   {
+    "prompt": "Büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "12",
+     "3",
+     "−3",
+     "−12"
+    ]
+   },
+   {
+    "prompt": "Küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "−2,5",
+     "−1/2",
+     "0,25",
+     "3/2"
+    ]
+   },
+   {
+    "prompt": "Üslü ifadeleri küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "2²",
+     "3²",
+     "2⁴",
+     "5²",
+     "3³"
+    ]
+   }
+  ]
+ }
+}

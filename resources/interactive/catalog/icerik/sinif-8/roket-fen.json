@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Fen 8",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "EKİNOKS",
+    "clue": "Gece-gündüz eşitliği"
+   },
+   {
+    "w": "BASINÇ",
+    "clue": "Birim yüzeye dik etki eden kuvvet"
+   },
+   {
+    "w": "TURNUSOL",
+    "clue": "Asit-baz belirteci kâğıt"
+   },
+   {
+    "w": "FOTOSENTEZ",
+    "clue": "Bitkilerin besin üretmesi"
+   },
+   {
+    "w": "MAKARA",
+    "clue": "Bir basit makine"
+   },
+   {
+    "w": "ENZİM",
+    "clue": "Kimyasal tepkimeyi hızlandırır"
+   },
+   {
+    "w": "KALITIM",
+    "clue": "Özelliklerin nesilden nesle aktarılması"
+   }
+  ]
+ }
+}

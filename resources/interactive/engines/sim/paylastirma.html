@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paylaştırma ve Bölme — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Paylaştırma ve Bölme</h1>
+  <p class="sub">2–4. sınıf · Matematik — Şekerleri çocuklara eşit paylaştır. Kaçar tane düşer, kaç tane artar?</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 440 320" aria-label="Paylaştırma"></svg></div>
+<div class="panel"><div class="lab"><label for="n">Şeker sayısı</label><span id="nv"></span></div><input type="range" id="n" min="1" max="30" value="13"><div class="lab"><label for="c">Çocuk sayısı</label><span id="cv"></span></div><input type="range" id="c" min="1" max="6" value="4">
+<div class="row"><button id="go">Paylaştır</button></div><div class="big"><div><b id="b"></b><small>Kişi başı</small></div><div><b id="k"></b><small>Kalan</small></div></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Bölme</b>, bir çokluğu eşit gruplara ayırmaktır. 13 şekeri 4 çocuğa paylaştırırsak her çocuğa 3 şeker düşer, 1 şeker <b>kalan</b> olur: 13 ÷ 4 = 3, kalan 1. Kontrol: 4 × 3 + 1 = 13. Kalan her zaman bölenden küçüktür.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+let dealt = 0, tm = null;
+function draw() { const n = +$('n').value, c = +$('c').value; let s = '<rect width="440" height="320" fill="#F8FAFF"/>';
+  for (let j = 0; j < c; j++) { const x = 40 + j * (380 / Math.max(c, 1)) + 380 / c / 2 - 30; s += '<text x="' + (x + 30) + '" y="300" text-anchor="middle" font-size="34">🧒</text><rect x="' + x + '" y="150" width="60" height="110" rx="10" fill="#FFF0E6" stroke="#F97316" stroke-width="2"/>'; }
+  for (let i = 0; i < n; i++) { let x, y; if (i < dealt) { const j = i % c, r = Math.floor(i / c), bx = 40 + j * (380 / c) + 380 / c / 2 - 30; x = bx + 12 + (r % 3) * 18; y = 248 - Math.floor(r / 3) * 18; } else { x = 30 + (i - dealt) % 15 * 26; y = 30 + Math.floor((i - dealt) / 15) * 26; } s += '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#E64980" stroke="#fff" stroke-width="2"/>'; }
+  $('svg').innerHTML = s; $('nv').textContent = n; $('cv').textContent = c; const done = dealt >= Math.floor(n / c) * c, q = Math.floor(n / c), r = n % c;
+  $('b').textContent = done ? q : '?'; $('k').textContent = done ? r : '?'; $('ev').className = done ? 'ev ok' : 'ev'; $('ev').textContent = done ? n + ' ÷ ' + c + ' = ' + q + (r ? ', kalan ' + r + ' (kalan şeker sayısı çocuk sayısından az, artık paylaşılamaz).' : ', kalan yok: tam bölündü.') + ' Kontrol: ' + c + ' × ' + q + (r ? ' + ' + r : '') + ' = ' + n + '.' : 'Paylaştır düğmesine bas; şekerler sırayla dağıtılacak.'; }
+$('go').onclick = () => { clearInterval(tm); dealt = 0; const n = +$('n').value, c = +$('c').value, m = Math.floor(n / c) * c; tm = setInterval(() => { if (dealt >= m) { clearInterval(tm); return draw(); } dealt++; draw(); }, 180); };
+['n', 'c'].forEach((k) => $(k).oninput = () => { clearInterval(tm); dealt = 0; draw(); }); draw();
+
+}
+</script>
+</body>
+</html>

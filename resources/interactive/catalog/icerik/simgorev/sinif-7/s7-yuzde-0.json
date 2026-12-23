@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s7-yuzde-0",
+  "title": "Yüzde 1",
+  "q": "150’nin %20’i kaçtır?",
+  "a": [
+   "30",
+   "30,0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sayı × yüzde ÷ 100.",
+  "note": null,
+  "hide": []
+ }
+}

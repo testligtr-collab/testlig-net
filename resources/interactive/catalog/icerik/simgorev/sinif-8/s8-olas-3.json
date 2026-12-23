@@ -1,0 +1,16 @@
+{
+ "simulasyon": "olasilik-torba",
+ "gorev": {
+  "key": "s8-olas-3",
+  "title": "Olasılık 4",
+  "q": "Sadece kırmızı top bırakırsan kırmızı çekme olasılığı kaç olur?",
+  "a": [
+   "1"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İstenen ÷ tüm durumlar.",
+  "note": null,
+  "hide": []
+ }
+}

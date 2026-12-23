@@ -1,0 +1,16 @@
+{
+ "simulasyon": "abakus",
+ "gorev": {
+  "key": "s1-abakus-0",
+  "title": "Abaküsle 15",
+  "q": "Abaküste onlar çubuğuna 1, birler çubuğuna 5 boncuk koy. Hangi sayı oluştu?",
+  "a": [
+   "15"
+  ],
+  "set": {},
+  "click": [],
+  "h": "1 onluk 5 birlik.",
+  "note": null,
+  "hide": []
+ }
+}

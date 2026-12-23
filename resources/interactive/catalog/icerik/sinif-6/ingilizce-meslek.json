@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Occupations",
+  "grade": "6. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "architect",
+    "b": "mimar"
+   },
+   {
+    "a": "engineer",
+    "b": "mühendis"
+   },
+   {
+    "a": "lawyer",
+    "b": "avukat"
+   },
+   {
+    "a": "nurse",
+    "b": "hemşire"
+   },
+   {
+    "a": "mechanic",
+    "b": "tamirci"
+   },
+   {
+    "a": "waiter",
+    "b": "garson"
+   },
+   {
+    "a": "journalist",
+    "b": "gazeteci"
+   },
+   {
+    "a": "dentist",
+    "b": "diş hekimi"
+   }
+  ]
+ }
+}

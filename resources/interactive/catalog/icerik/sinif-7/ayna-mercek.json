@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Düz, Çukur, Tümsek Ayna",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 9,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Düz ayna"
+   },
+   {
+    "id": "c",
+    "label": "Çukur ayna"
+   },
+   {
+    "id": "t",
+    "label": "Tümsek ayna"
+   }
+  ],
+  "items": [
+   {
+    "t": "Banyo aynası",
+    "c": "d"
+   },
+   {
+    "t": "Araba yan aynası",
+    "c": "t"
+   },
+   {
+    "t": "Diş hekimi aynası",
+    "c": "c"
+   },
+   {
+    "t": "Mağaza güvenlik aynası",
+    "c": "t"
+   },
+   {
+    "t": "Araba farı",
+    "c": "c"
+   },
+   {
+    "t": "Periskop",
+    "c": "d"
+   },
+   {
+    "t": "Kavşak aynası",
+    "c": "t"
+   },
+   {
+    "t": "Güneş ocağı",
+    "c": "c"
+   },
+   {
+    "t": "Giyim mağazası boy aynası",
+    "c": "d"
+   }
+  ]
+ }
+}

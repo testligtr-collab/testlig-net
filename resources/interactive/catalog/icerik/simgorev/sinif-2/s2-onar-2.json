@@ -1,0 +1,18 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "s2-onar-2",
+  "title": "Onar Onar İleri 3",
+  "q": "36 sayısından başla, önce onar sonra birer sayarak 27 ekle. Sonuç kaç? (36 + 27)",
+  "a": [
+   "63"
+  ],
+  "set": {},
+  "click": [
+   "#tenmode"
+  ],
+  "h": "36 + 20 = 56, sonra + 7.",
+  "note": null,
+  "hide": []
+ }
+}

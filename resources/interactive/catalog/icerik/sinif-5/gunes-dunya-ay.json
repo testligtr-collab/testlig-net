@@ -1,0 +1,64 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Güneş, Dünya ve Ay",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Güneş bir yıldızdır.",
+    "t": true,
+    "explain": "Güneş, kendi ışığını ve ısısını üreten bir yıldızdır."
+   },
+   {
+    "s": "Ay kendi ışığını üretir.",
+    "t": false,
+    "explain": "Ay, Güneş’ten aldığı ışığı yansıtır."
+   },
+   {
+    "s": "Dünya, Güneş etrafındaki bir turunu yaklaşık 365 günde tamamlar.",
+    "t": true
+   },
+   {
+    "s": "Gece ile gündüz, Dünya’nın Güneş etrafında dolanmasıyla oluşur.",
+    "t": false,
+    "explain": "Gece ve gündüz, Dünya’nın kendi ekseni etrafında dönmesiyle oluşur."
+   },
+   {
+    "s": "Ay’ın evreleri, Dünya’nın gölgesinin Ay’ın üzerine düşmesiyle oluşur.",
+    "t": false,
+    "explain": "Evreler, Ay’ın aydınlık yüzünü Dünya’dan farklı açılardan görmemizle oluşur."
+   },
+   {
+    "s": "Ay’ın yüzeyinde kraterler bulunur.",
+    "t": true
+   },
+   {
+    "s": "Güneş, Dünya’dan çok büyüktür.",
+    "t": true
+   },
+   {
+    "s": "Dolunayda Ay’ın Dünya’ya bakan yüzünün tamamı aydınlıktır.",
+    "t": true
+   },
+   {
+    "s": "Ay, Dünya’nın etrafında dolanır.",
+    "t": true
+   },
+   {
+    "s": "Güneş, Dünya’nın etrafında döner.",
+    "t": false,
+    "explain": "Dünya, Güneş’in etrafında dolanır."
+   },
+   {
+    "s": "Ay’da yaşam için gerekli hava ve su bulunur.",
+    "t": false,
+    "explain": "Ay’da atmosfer yok denecek kadar azdır."
+   }
+  ]
+ }
+}

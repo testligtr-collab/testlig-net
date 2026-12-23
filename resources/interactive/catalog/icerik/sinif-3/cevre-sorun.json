@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çevreye Yararlı mı, Zararlı mı?",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "y",
+    "label": "Yararlı"
+   },
+   {
+    "id": "z",
+    "label": "Zararlı"
+   }
+  ],
+  "items": [
+   {
+    "t": "Ağaç dikmek",
+    "c": "y"
+   },
+   {
+    "t": "Atıkları ayrı toplamak",
+    "c": "y"
+   },
+   {
+    "t": "Fabrika atığını nehre dökmek",
+    "c": "z"
+   },
+   {
+    "t": "Toplu taşıma kullanmak",
+    "c": "y"
+   },
+   {
+    "t": "Ormanda ateş yakmak",
+    "c": "z"
+   },
+   {
+    "t": "Bez çanta kullanmak",
+    "c": "y"
+   },
+   {
+    "t": "Pili çöpe atmak",
+    "c": "z"
+   },
+   {
+    "t": "Suyu boşa akıtmak",
+    "c": "z"
+   },
+   {
+    "t": "Kompost yapmak",
+    "c": "y"
+   },
+   {
+    "t": "Plastik poşet kullanmak",
+    "c": "z"
+   }
+  ]
+ }
+}

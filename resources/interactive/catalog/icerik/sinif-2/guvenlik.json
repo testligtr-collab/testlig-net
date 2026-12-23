@@ -1,0 +1,60 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Güvenli Yaşam",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Karşıdan karşıya geçerken yaya geçidini kullanırız.",
+    "t": true
+   },
+   {
+    "s": "Kırmızı ışıkta karşıya geçebiliriz.",
+    "t": false,
+    "explain": "Kırmızı ışıkta durur, yeşil ışık yanınca geçeriz."
+   },
+   {
+    "s": "Arabada emniyet kemerimizi takarız.",
+    "t": true
+   },
+   {
+    "s": "Bisiklete binerken kask takmamız gerekmez.",
+    "t": false,
+    "explain": "Kask, düşünce başımızı korur."
+   },
+   {
+    "s": "Prizlere metal cisim sokmak tehlikelidir.",
+    "t": true
+   },
+   {
+    "s": "Tanımadığımız birinin verdiği yiyeceği almalıyız.",
+    "t": false,
+    "explain": "Tanımadığımız kişilerden bir şey almayız, bir büyüğümüze haber veririz."
+   },
+   {
+    "s": "Acil durumlarda 112’yi arayabiliriz.",
+    "t": true,
+    "explain": "112, Acil Çağrı Merkezi’nin numarasıdır."
+   },
+   {
+    "s": "Yangın sırasında asansörü kullanmalıyız.",
+    "t": false,
+    "explain": "Yangında merdiveni kullanırız."
+   },
+   {
+    "s": "Yolda top oynamak güvenlidir.",
+    "t": false,
+    "explain": "Oyunlarımızı park ve bahçe gibi güvenli yerlerde oynarız."
+   },
+   {
+    "s": "Kaldırımda yürümeliyiz.",
+    "t": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Toplama Yarışı (Eldeli)",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 90,
+  "generate": {
+   "op": "+",
+   "a": [
+    125,
+    589
+   ],
+   "b": [
+    37,
+    299
+   ]
+  }
+ }
+}

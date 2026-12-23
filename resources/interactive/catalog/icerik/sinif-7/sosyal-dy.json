@@ -1,0 +1,56 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Osmanlı Devleti",
+  "grade": "7. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Osmanlı Devleti’nin kurucusu Osman Bey’dir.",
+    "t": true
+   },
+   {
+    "s": "İstanbul 1453’te fethedilmiştir.",
+    "t": true
+   },
+   {
+    "s": "İstanbul’u Yavuz Sultan Selim fethetmiştir.",
+    "t": false,
+    "explain": "İstanbul’u II. Mehmet (Fatih Sultan Mehmet) fethetmiştir."
+   },
+   {
+    "s": "Kanuni Sultan Süleyman döneminde Mohaç Meydan Savaşı kazanılmıştır.",
+    "t": true
+   },
+   {
+    "s": "Osmanlı’da devlet işlerinin görüşüldüğü meclise Divan-ı Hümayun denirdi.",
+    "t": true
+   },
+   {
+    "s": "Tımar sistemi, toprağın vergi gelirinin asker yetiştirme karşılığında verilmesidir.",
+    "t": true
+   },
+   {
+    "s": "İlk Türk matbaasını İbrahim Müteferrika kurmuştur.",
+    "t": true
+   },
+   {
+    "s": "Yavuz Sultan Selim döneminde halifelik Osmanlılara geçmiştir.",
+    "t": true
+   },
+   {
+    "s": "Osmanlı Devleti 1071’de kurulmuştur.",
+    "t": false,
+    "explain": "1071 Malazgirt Savaşı’dır; Osmanlı 1299’da kurulmuştur."
+   },
+   {
+    "s": "Lale Devri bir ıslahat ve yenilik dönemidir.",
+    "t": true
+   }
+  ]
+ }
+}

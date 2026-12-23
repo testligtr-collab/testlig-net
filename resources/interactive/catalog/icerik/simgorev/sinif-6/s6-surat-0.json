@@ -1,0 +1,16 @@
+{
+ "simulasyon": "surat",
+ "gorev": {
+  "key": "s6-surat-0",
+  "title": "Sürat Hesabı 1",
+  "q": "Sürati 10 m/s olan araç 100 m yolu kaç saniyede alır?",
+  "a": [
+   "10"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Zaman = yol ÷ sürat.",
+  "note": null,
+  "hide": []
+ }
+}

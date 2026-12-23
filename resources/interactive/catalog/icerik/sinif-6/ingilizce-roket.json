@@ -1,0 +1,47 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: English 6",
+  "grade": "6. sınıf",
+  "subject": "İngilizce",
+  "rounds": 6,
+  "fuel": 7,
+  "words": [
+   {
+    "w": "BREAKFAST",
+    "clue": "Kahvaltı"
+   },
+   {
+    "w": "FAIR",
+    "clue": "Lunapark, panayır"
+   },
+   {
+    "w": "FARM",
+    "clue": "Çiftlik"
+   },
+   {
+    "w": "SUNNY",
+    "clue": "Güneşli"
+   },
+   {
+    "w": "OCCUPATION",
+    "clue": "Meslek"
+   },
+   {
+    "w": "DETECTIVE",
+    "clue": "Dedektif (film türü de olabilir)"
+   },
+   {
+    "w": "HONEST",
+    "clue": "Dürüst"
+   },
+   {
+    "w": "TRAFFIC",
+    "clue": "Trafik"
+   }
+  ]
+ }
+}

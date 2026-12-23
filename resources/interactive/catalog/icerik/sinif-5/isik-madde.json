@@ -1,0 +1,76 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Saydam, Yarı Saydam, Opak",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "s",
+    "label": "Saydam"
+   },
+   {
+    "id": "y",
+    "label": "Yarı saydam"
+   },
+   {
+    "id": "o",
+    "label": "Opak"
+   }
+  ],
+  "items": [
+   {
+    "t": "Pencere camı",
+    "c": "s"
+   },
+   {
+    "t": "Buzlu cam",
+    "c": "y"
+   },
+   {
+    "t": "Tahta kapı",
+    "c": "o"
+   },
+   {
+    "t": "Temiz su",
+    "c": "s"
+   },
+   {
+    "t": "Yağlı kâğıt",
+    "c": "y"
+   },
+   {
+    "t": "Taş duvar",
+    "c": "o"
+   },
+   {
+    "t": "Hava",
+    "c": "s"
+   },
+   {
+    "t": "Tül perde",
+    "c": "y"
+   },
+   {
+    "t": "Kitap",
+    "c": "o"
+   },
+   {
+    "t": "Gözlük camı",
+    "c": "s"
+   },
+   {
+    "t": "Sisli hava",
+    "c": "y"
+   },
+   {
+    "t": "İnsan vücudu",
+    "c": "o"
+   }
+  ]
+ }
+}

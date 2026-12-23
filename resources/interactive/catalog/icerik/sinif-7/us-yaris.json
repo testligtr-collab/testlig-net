@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Üslü İfadeler (10’un Kuvvetleri)",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 45,
+  "generate": {
+   "op": "üs",
+   "a": [
+    10,
+    10
+   ],
+   "b": [
+    1,
+    6
+   ]
+  }
+ }
+}

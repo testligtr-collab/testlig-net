@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Çarpma Alan Modeli — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--blue:#3550E6;--bad:#D6336C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:10px}
+svg{display:block;width:100%;height:auto}
+.eq{font-size:clamp(1.3rem,5vw,1.9rem);font-weight:900;text-align:center;margin:8px 0;line-height:1.5}
+.eq .o{color:var(--orange-d)}.eq .b{color:var(--blue)}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:100%;font:inherit;font-size:1.3rem;font-weight:900;padding:10px;border:2px solid var(--line);border-radius:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.row button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FDECF2;color:#A61E4D}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Çarpma Alan Modeli</h1>
+  <p class="sub">3–5. sınıf · Matematik — Çarpmayı dikdörtgenin alanı olarak gör; büyük çarpmaları parçalara ayırarak kolayca hesapla.</p>
+  <div class="wrap">
+    <div class="stage"><svg id="svg" aria-label="Birim karelerden oluşan dikdörtgen"></svg><div class="eq" id="eq" aria-live="polite"></div></div>
+    <div class="side">
+      <div class="box">
+        <div class="lab"><label for="a">Satır sayısı</label><span id="a-v"></span></div><input type="range" id="a" min="1" max="12" value="6">
+        <div class="lab"><label for="b">Sütun sayısı</label><span id="b-v"></span></div><input type="range" id="b" min="1" max="20" value="13">
+        <div class="lab"><label for="s">Sütunları böl</label><span id="s-v"></span></div><input type="range" id="s" min="0" max="20" value="10">
+        <div class="row"><button class="sec" id="b10">10’dan böl</button><button class="sec" id="b0">Bölme</button></div>
+      </div>
+      <div class="box">
+        <b>Kendini dene</b>
+        <div id="q" style="font-weight:800"></div>
+        <input type="number" id="ans" inputmode="numeric" aria-label="Cevabın">
+        <div class="row"><button id="chk">Kontrol et</button><button class="sec" id="newq">Yeni soru</button></div>
+        <div class="ev" id="ev" aria-live="polite">Önce parçaları hesapla, sonra topla!</div>
+      </div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    Bir dikdörtgendeki birim karelerin sayısı <b>satır × sütun</b> ile bulunur; çarpma bu yüzden bir alan gibi düşünülebilir. Büyük bir çarpımı, bir çarpanı <b>parçalara ayırarak</b> kolayca hesaplarız: 6 × 13 = 6 × 10 + 6 × 3 = 60 + 18 = 78. Buna çarpmanın toplama üzerine <b>dağılma özelliği</b> denir. Dikdörtgeni yan çevirmek sonucu değiştirmez: 6 × 13 = 13 × 6 (<b>değişme özelliği</b>).
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+let quiz = null;
+function draw() {
+  const a = +$('a').value, b = +$('b').value; let s = +$('s').value; if (s >= b) s = 0; const svg = $('svg');
+  $('a-v').textContent = a; $('b-v').textContent = b; $('s-v').textContent = s ? s + ' + ' + (b - s) : 'yok';
+  const cell = Math.min(34, 560 / Math.max(b, 1)), pad = 30, W = pad + b * cell + 10, H = pad + a * cell + 10;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = '';
+  for (let r = 0; r < a; r++) for (let k = 0; k < b; k++) el('rect', { x: pad + k * cell + 1, y: pad + r * cell + 1, width: cell - 2, height: cell - 2, rx: 3, fill: s && k >= s ? '#C5D0FF' : '#FFD8B5', stroke: s && k >= s ? '#3550E6' : '#F97316', 'stroke-width': 1 }, svg);
+  if (s) { el('line', { x1: pad + s * cell, y1: pad - 6, x2: pad + s * cell, y2: pad + a * cell + 6, stroke: '#16203F', 'stroke-width': 3, 'stroke-dasharray': '6 4' }, svg);
+    [[0, s, '#C2410C'], [s, b - s, '#3550E6']].forEach(([o, w, col]) => { const fs = Math.max(13, Math.min(22, cell * .8)); if (w * cell < String(a + '×' + w + '=' + a * w).length * fs * .6) return; const t = el('text', { x: pad + (o + w / 2) * cell, y: pad + a * cell / 2 + 6, 'text-anchor': 'middle', 'font-size': Math.max(13, Math.min(22, cell * .8)), 'font-weight': 900, fill: col, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, svg); t.textContent = a + '×' + w + '=' + a * w; }); }
+  const tb = el('text', { x: pad + b * cell / 2, y: 20, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#16203F' }, svg); tb.textContent = b + ' sütun';
+  const ta = el('text', { x: 16, y: pad + a * cell / 2, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 900, fill: '#16203F', transform: 'rotate(-90 16 ' + (pad + a * cell / 2) + ')' }, svg); ta.textContent = a + ' satır';
+  $('eq').innerHTML = s ? a + ' × ' + b + ' = <span class="o">' + a + ' × ' + s + '</span> + <span class="b">' + a + ' × ' + (b - s) + '</span> = <span class="o">' + a * s + '</span> + <span class="b">' + a * (b - s) + '</span> = <b>' + a * b + '</b>' : a + ' × ' + b + ' = <b>' + a * b + '</b>';
+}
+['a', 'b', 's'].forEach((k) => $(k).oninput = draw);
+$('b10').onclick = () => { $('s').value = Math.min(10, +$('b').value - 1); draw(); };
+$('b0').onclick = () => { $('s').value = 0; draw(); };
+function newQ() {
+  const a = 3 + Math.floor(Math.random() * 7), b = 11 + Math.floor(Math.random() * 9);
+  quiz = { a, b }; $('q').textContent = a + ' × ' + b + ' kaç eder? (İpucu: ' + b + ' = 10 + ' + (b - 10) + ')'; $('ans').value = ''; $('ev').className = 'ev'; $('ev').textContent = 'Önce parçaları hesapla, sonra topla!';
+  $('a').value = a; $('b').value = b; $('s').value = 10; draw();
+  $('eq').innerHTML = a + ' × ' + b + ' = <span class="o">' + a + ' × 10</span> + <span class="b">' + a + ' × ' + (b - 10) + '</span> = ?';
+}
+$('newq').onclick = newQ;
+$('chk').onclick = () => { if (!quiz) return; const v = +$('ans').value, r = quiz.a * quiz.b, ev = $('ev');
+  if (v === r) { ev.className = 'ev ok'; ev.textContent = 'Doğru! ' + quiz.a + ' × 10 = ' + quiz.a * 10 + ', ' + quiz.a + ' × ' + (quiz.b - 10) + ' = ' + quiz.a * (quiz.b - 10) + ', toplam ' + r + '.'; draw(); }
+  else { ev.className = 'ev bad'; ev.textContent = 'Olmadı. Turuncu ve mavi parçaları ayrı ayrı hesaplayıp topla.'; } };
+$('ans').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('chk').click(); });
+newQ();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kinetik mi, Potansiyel mi?",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "k",
+    "label": "Kinetik enerji"
+   },
+   {
+    "id": "p",
+    "label": "Potansiyel enerji"
+   }
+  ],
+  "items": [
+   {
+    "t": "Koşan atlet",
+    "c": "k"
+   },
+   {
+    "t": "Akan nehir",
+    "c": "k"
+   },
+   {
+    "t": "Esen rüzgâr",
+    "c": "k"
+   },
+   {
+    "t": "Uçan kuş",
+    "c": "k"
+   },
+   {
+    "t": "Hareket eden bisiklet",
+    "c": "k"
+   },
+   {
+    "t": "Barajda biriken su",
+    "c": "p"
+   },
+   {
+    "t": "Gerilmiş yay",
+    "c": "p"
+   },
+   {
+    "t": "Raftaki kitap",
+    "c": "p"
+   },
+   {
+    "t": "Kurulmuş oyuncak arabanın yayı",
+    "c": "p"
+   },
+   {
+    "t": "Ağaçtaki elma",
+    "c": "p"
+   }
+  ]
+ }
+}

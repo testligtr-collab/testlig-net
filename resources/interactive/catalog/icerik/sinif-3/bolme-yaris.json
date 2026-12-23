@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Bölme Yarışı (Kalansız)",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 75,
+  "generate": {
+   "op": "÷",
+   "a": [
+    2,
+    9
+   ],
+   "b": [
+    2,
+    9
+   ]
+  }
+ }
+}

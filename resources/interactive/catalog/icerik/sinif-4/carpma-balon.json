@@ -1,0 +1,23 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çarpma Balonları",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "×",
+   "a": [
+    3,
+    12
+   ],
+   "b": [
+    2,
+    9
+   ]
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğal mı, Yapay mı?",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Doğal çevre"
+   },
+   {
+    "id": "y",
+    "label": "Yapay çevre"
+   }
+  ],
+  "items": [
+   {
+    "t": "Dağ",
+    "c": "d"
+   },
+   {
+    "t": "Orman",
+    "c": "d"
+   },
+   {
+    "t": "Deniz",
+    "c": "d"
+   },
+   {
+    "t": "Göl",
+    "c": "d"
+   },
+   {
+    "t": "Nehir",
+    "c": "d"
+   },
+   {
+    "t": "Mağara",
+    "c": "d"
+   },
+   {
+    "t": "Köprü",
+    "c": "y"
+   },
+   {
+    "t": "Bina",
+    "c": "y"
+   },
+   {
+    "t": "Asfalt yol",
+    "c": "y"
+   },
+   {
+    "t": "Baraj",
+    "c": "y"
+   },
+   {
+    "t": "Okul",
+    "c": "y"
+   },
+   {
+    "t": "Oyun parkı",
+    "c": "y"
+   }
+  ]
+ }
+}

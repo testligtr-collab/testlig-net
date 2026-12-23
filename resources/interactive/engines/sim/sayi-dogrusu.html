@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayı Doğrusu — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--blue:#3550E6;--bad:#D6336C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:10px;overflow-x:auto}
+svg{display:block;width:100%;min-width:560px;height:auto}
+.eq{text-align:center;font-size:clamp(1.6rem,6vw,2.4rem);font-weight:900;margin:12px 0}
+.eq b{color:var(--orange-d)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;font:inherit;font-weight:900;font-size:1.3rem;min-height:48px;cursor:pointer;color:var(--navy)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.btns button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.task{background:var(--orange-s);border-radius:14px;padding:12px;font-weight:800}
+.task.ok{background:var(--ok-s);color:#087F5B}.task.bad{background:#FDECF2;color:#A61E4D}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{flex:1;min-width:64px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-weight:900;font-size:1.2rem;cursor:pointer;color:var(--navy)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Sayı Doğrusu</h1>
+  <p class="sub">1–3. sınıf · Matematik — Kurbağa sayı doğrusunda zıplıyor: toplarken ileri, çıkarırken geri gider.</p>
+  <div class="stage"><svg id="svg" viewBox="0 0 900 200" aria-label="0'dan 20'ye sayı doğrusu ve zıplayan kurbağa"></svg></div>
+  <div class="eq" id="eq" aria-live="polite"></div>
+  <div class="row">
+    <div class="box">
+      <div class="lab"><label for="a">Başlangıç</label><span id="a-v"></span></div><input type="range" id="a" min="0" max="20" value="4">
+      <div class="seg" role="group" aria-label="İşlem"><button data-o="+" aria-pressed="true">+</button><button data-o="-" aria-pressed="false">−</button></div>
+      <div class="lab"><label for="b">Kaç adım?</label><span id="b-v"></span></div><input type="range" id="b" min="0" max="10" value="7">
+      <div class="lab"><label for="st">Zıplama boyu</label><span id="st-v"></span></div><input type="range" id="st" min="1" max="5" value="1">
+      <div class="btns"><button id="go">▶ Zıpla</button><button class="sec" id="tenmode">20’lik / 100’lük</button></div>
+    </div>
+    <div class="box">
+      <b>Bul bakalım</b>
+      <div class="task" id="task"></div>
+      <div class="opts" id="opts"></div>
+      <div class="btns"><button class="sec" id="newq">Yeni soru</button></div>
+    </div>
+  </div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Sayı doğrusunda sayılar soldan sağa doğru büyür. <b>Toplama</b> yaparken sağa (ileri), <b>çıkarma</b> yaparken sola (geri) gideriz. Zıplama boyunu 2, 5 ya da 10 yaparak <b>ritmik sayma</b> ve çarpmaya hazırlık yapabilirsin: 3 kez 5’er zıplamak 15 eder.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+let op = '+', MAX = 20, pos = 4, anim = null, q = null;
+const X = (v) => 40 + v / MAX * 820;
+function frog(g, x, y) { const f = el('g', { transform: 'translate(' + x + ',' + y + ')' }, g); el('ellipse', { cx: 0, cy: 0, rx: 18, ry: 14, fill: '#2B8A3E' }, f); el('circle', { cx: -8, cy: -12, r: 6, fill: '#2B8A3E' }, f); el('circle', { cx: 8, cy: -12, r: 6, fill: '#2B8A3E' }, f);
+  el('circle', { cx: -8, cy: -13, r: 3, fill: '#fff' }, f); el('circle', { cx: 8, cy: -13, r: 3, fill: '#fff' }, f); el('circle', { cx: -8, cy: -13, r: 1.5, fill: '#16203F' }, f); el('circle', { cx: 8, cy: -13, r: 1.5, fill: '#16203F' }, f);
+  el('path', { d: 'M-7 3 Q0 8 7 3', stroke: '#fff', 'stroke-width': 2, fill: 'none' }, f); return f; }
+function draw(arcs, fx, fy) {
+  const s = $('svg'); s.innerHTML = '';
+  el('line', { x1: 20, y1: 140, x2: 880, y2: 140, stroke: '#16203F', 'stroke-width': 4 }, s);
+  const step = MAX === 20 ? 1 : 10, lab = MAX === 20 ? 1 : 10;
+  for (let v = 0; v <= MAX; v += (MAX === 20 ? 1 : 5)) { const big = v % (MAX === 20 ? 5 : 10) === 0; el('line', { x1: X(v), y1: 132 - (big ? 6 : 0), x2: X(v), y2: 148 + (big ? 6 : 0), stroke: '#16203F', 'stroke-width': big ? 3 : 2 }, s);
+    if (MAX === 20 || v % 10 === 0) { const t = el('text', { x: X(v), y: 178, 'text-anchor': 'middle', 'font-size': MAX === 20 ? 18 : 15, 'font-weight': 800, fill: '#16203F' }, s); t.textContent = v; } }
+  (arcs || []).forEach(([a, b], i) => { const x1 = X(a), x2 = X(b), h = 26 + Math.min(40, Math.abs(x2 - x1) * .35); el('path', { d: 'M' + x1 + ' 128 Q' + (x1 + x2) / 2 + ' ' + (128 - h * 2) + ' ' + x2 + ' 128', fill: 'none', stroke: op === '+' ? '#F97316' : '#3550E6', 'stroke-width': 3 }, s);
+    const t = el('text', { x: (x1 + x2) / 2, y: 128 - h - 4, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 900, fill: op === '+' ? '#C2410C' : '#3550E6' }, s); t.textContent = (op === '+' ? '+' : '−') + Math.abs(b - a); });
+  frog(s, fx ?? X(pos), fy ?? 112);
+}
+function ui() { $('a-v').textContent = $('a').value; $('b-v').textContent = $('b').value; $('st-v').textContent = $('st').value; }
+function eqText(done) { const a = +$('a').value, n = +$('b').value, st = +$('st').value, d = n * st, r = op === '+' ? a + d : a - d;
+  $('eq').innerHTML = a + ' ' + (op === '+' ? '+' : '−') + ' ' + (st > 1 ? '(' + n + ' × ' + st + ')' : n) + ' = ' + (done ? '<b>' + r + '</b>' : '?'); return r; }
+function jump() {
+  cancelAnimationFrame(anim); const a = +$('a').value, n = +$('b').value, st = +$('st').value * (op === '+' ? 1 : -1), r = eqText(false);
+  if (r < 0 || r > MAX) { $('eq').innerHTML = 'Kurbağa sayı doğrusundan çıkar! (' + (r < 0 ? '0’ın altına' : MAX + '’yi aşar') + ')'; return; }
+  const hops = Array.from({ length: n }, (_, i) => [a + i * st, a + (i + 1) * st]); let i = 0, t0 = performance.now();
+  pos = a; const arcs = [];
+  const loop = (t) => { if (i >= hops.length) { pos = r; draw(arcs); eqText(true); return; }
+    const k = Math.min(1, (t - t0) / 380), [h0, h1] = hops[i], x = X(h0) + (X(h1) - X(h0)) * k, y = 112 - Math.sin(k * Math.PI) * (24 + Math.abs(X(h1) - X(h0)) * .4);
+    draw(arcs, x, y); if (k >= 1) { arcs.push(hops[i]); i++; t0 = t; } anim = requestAnimationFrame(loop); };
+  if (!n) { pos = a; draw([]); eqText(true); return; }
+  anim = requestAnimationFrame(loop);
+}
+function newQ() {
+  const plus = Math.random() < .5, a = plus ? Math.floor(Math.random() * (MAX * .6)) : Math.floor(MAX * .4 + Math.random() * MAX * .6), n = 1 + Math.floor(Math.random() * Math.min(10, plus ? MAX - a : a));
+  const r = plus ? a + n : a - n; q = { a, n, plus, r };
+  $('task').className = 'task'; $('task').textContent = 'Kurbağa ' + a + '’ten ' + (plus ? 'ileri' : 'geri') + ' ' + n + ' adım zıplarsa nereye varır?';
+  const opts = [...new Set([r, r + 1, r - 1, plus ? a - n : a + n, r + 2].filter((v) => v >= 0 && v <= MAX))].slice(0, 4).sort(() => Math.random() - .5);
+  $('opts').innerHTML = opts.map((v) => '<button type="button" data-v="' + v + '">' + v + '</button>').join('');
+  $('opts').querySelectorAll('button').forEach((b) => b.onclick = () => {
+    const ok = +b.dataset.v === q.r; $('task').className = 'task ' + (ok ? 'ok' : 'bad'); $('task').textContent = ok ? 'Doğru! ' + q.a + (q.plus ? ' + ' : ' − ') + q.n + ' = ' + q.r : 'Olmadı, kurbağayı izle!';
+    op = q.plus ? '+' : '-'; document.querySelectorAll('[data-o]').forEach((z) => z.setAttribute('aria-pressed', String(z.dataset.o === op)));
+    $('a').value = q.a; $('b').value = q.n; $('st').value = 1; ui(); jump(); });
+}
+['a', 'b', 'st'].forEach((k) => $(k).oninput = () => { ui(); pos = +$('a').value; draw([]); eqText(false); });
+document.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { op = b.dataset.o; document.querySelectorAll('[data-o]').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); eqText(false); });
+$('go').onclick = jump; $('newq').onclick = newQ;
+$('tenmode').onclick = () => { MAX = MAX === 20 ? 100 : 20; $('a').max = MAX; $('a').value = Math.min(+$('a').value, MAX); $('st').max = MAX === 20 ? 5 : 10; ui(); pos = +$('a').value; draw([]); eqText(false); newQ(); };
+ui(); draw([]); eqText(false); newQ();
+}
+</script>
+</body>
+</html>

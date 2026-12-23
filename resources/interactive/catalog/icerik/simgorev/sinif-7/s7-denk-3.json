@@ -1,0 +1,16 @@
+{
+ "simulasyon": "denklem-terazi",
+ "gorev": {
+  "key": "s7-denk-3",
+  "title": "Denklem Çöz 4",
+  "q": "2x + 7 = x + 10 ise x = ? (Terazide iki tarafa aynı işlemi yaparak düşün.)",
+  "a": [
+   "3"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Önce sabitleri, sonra x’leri bir tarafta topla.",
+  "note": null,
+  "hide": []
+ }
+}

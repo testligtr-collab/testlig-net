@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tam Kare mi?",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "t",
+    "label": "Tam kare"
+   },
+   {
+    "id": "x",
+    "label": "Tam kare değil"
+   }
+  ],
+  "items": [
+   {
+    "t": "36",
+    "c": "t"
+   },
+   {
+    "t": "50",
+    "c": "x"
+   },
+   {
+    "t": "81",
+    "c": "t"
+   },
+   {
+    "t": "99",
+    "c": "x"
+   },
+   {
+    "t": "121",
+    "c": "t"
+   },
+   {
+    "t": "150",
+    "c": "x"
+   },
+   {
+    "t": "169",
+    "c": "t"
+   },
+   {
+    "t": "200",
+    "c": "x"
+   },
+   {
+    "t": "225",
+    "c": "t"
+   },
+   {
+    "t": "18",
+    "c": "x"
+   },
+   {
+    "t": "400",
+    "c": "t"
+   },
+   {
+    "t": "72",
+    "c": "x"
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Fen 4",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Kuvvet, cisimlere ___ ya da çekme olarak etki eder.",
+    "a": "itme",
+    "options": [
+     "ısıtma",
+     "boyama"
+    ]
+   },
+   {
+    "s": "Mıknatısın çektiği maddelere ___ maddeler denir.",
+    "a": "manyetik",
+    "options": [
+     "saydam",
+     "esnek"
+    ]
+   },
+   {
+    "s": "Dişlerimizi ___ yemeklerden sonra fırçalamalıyız.",
+    "a": "özellikle",
+    "options": [
+     "asla",
+     "sadece sabah"
+    ]
+   },
+   {
+    "s": "Süt, peynir ve yoğurt ___ bakımından zengindir.",
+    "a": "kalsiyum",
+    "options": [
+     "şeker",
+     "tuz"
+    ]
+   },
+   {
+    "s": "Işık kaynaklarından çıkan ışık ___ yolla yayılır.",
+    "a": "doğrusal",
+    "options": [
+     "eğri",
+     "zikzak"
+    ]
+   },
+   {
+    "s": "Sesin oluşması için cisimlerin ___ gerekir.",
+    "a": "titreşmesi",
+    "options": [
+     "ısınması",
+     "kırılması"
+    ]
+   },
+   {
+    "s": "Su ısıtıldığında ___ olur.",
+    "a": "buharlaşır",
+    "options": [
+     "donar",
+     "erir"
+    ]
+   },
+   {
+    "s": "Taşlaşmış bitki ya da hayvan kalıntılarına ___ denir.",
+    "a": "fosil",
+    "options": [
+     "maden",
+     "kayaç"
+    ]
+   }
+  ]
+ }
+}

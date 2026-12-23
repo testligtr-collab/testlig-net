@@ -1,0 +1,16 @@
+{
+ "simulasyon": "simetri",
+ "gorev": {
+  "key": "s2-simetri-0",
+  "title": "Simetri 1",
+  "q": "Kare simetri doğrusuyla ikiye katlanınca iki parça üst üste gelir mi? (evet / hayır)",
+  "a": [
+   "evet"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Simetri doğrusu bir ayna gibidir.",
+  "note": null,
+  "hide": []
+ }
+}

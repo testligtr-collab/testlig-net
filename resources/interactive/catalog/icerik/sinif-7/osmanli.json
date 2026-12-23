@@ -1,0 +1,37 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sıralama: Türkiye Tarihi",
+  "grade": "7. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": [
+   {
+    "prompt": "Olayları eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Kösedağ Savaşı",
+     "Osmanlı Devleti’nin kuruluşu",
+     "Ankara Savaşı",
+     "İstanbul’un Fethi"
+    ],
+    "explain": "1243 · 1299 · 1402 · 1453"
+   },
+   {
+    "prompt": "Olayları eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "İstanbul’un Fethi",
+     "Mısır Seferi (Ridaniye)",
+     "Mohaç Meydan Muharebesi",
+     "Preveze Deniz Savaşı"
+    ],
+    "explain": "1453 · 1517 · 1526 · 1538"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "ucgen-acilar",
+ "gorev": {
+  "key": "s5-ucgen-0",
+  "title": "Üçgenin Açıları 1",
+  "q": "Üçgenin köşelerini nasıl sürüklersen sürükle, iç açıların toplamı kaç derecedir?",
+  "a": [
+   "180"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Köşeleri sürükleyip açılara bak.",
+  "note": null,
+  "hide": []
+ }
+}

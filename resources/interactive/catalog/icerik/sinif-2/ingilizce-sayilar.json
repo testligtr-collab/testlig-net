@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Numbers",
+  "grade": "2. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "one",
+    "b": "1"
+   },
+   {
+    "a": "three",
+    "b": "3"
+   },
+   {
+    "a": "five",
+    "b": "5"
+   },
+   {
+    "a": "seven",
+    "b": "7"
+   },
+   {
+    "a": "ten",
+    "b": "10"
+   },
+   {
+    "a": "twelve",
+    "b": "12"
+   },
+   {
+    "a": "twenty",
+    "b": "20"
+   },
+   {
+    "a": "eight",
+    "b": "8"
+   }
+  ]
+ }
+}

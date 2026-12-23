@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Basıncı Artır mı, Azalt mı?",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "a",
+    "label": "Katı basıncını artırır"
+   },
+   {
+    "id": "z",
+    "label": "Katı basıncını azaltır"
+   }
+  ],
+  "items": [
+   {
+    "t": "Bıçağın keskin olması",
+    "c": "a"
+   },
+   {
+    "t": "Çivinin ucunun sivri olması",
+    "c": "a"
+   },
+   {
+    "t": "İğnenin ucu",
+    "c": "a"
+   },
+   {
+    "t": "Raptiye ucu",
+    "c": "a"
+   },
+   {
+    "t": "Kar ayakkabısının geniş tabanı",
+    "c": "z"
+   },
+   {
+    "t": "Tırların çok sayıda tekerleği",
+    "c": "z"
+   },
+   {
+    "t": "Deve ayağının geniş tabanı",
+    "c": "z"
+   },
+   {
+    "t": "Kayak takımı",
+    "c": "z"
+   },
+   {
+    "t": "Krampon dişleri",
+    "c": "a"
+   },
+   {
+    "t": "Sırt çantasının geniş askıları",
+    "c": "z"
+   }
+  ]
+ }
+}

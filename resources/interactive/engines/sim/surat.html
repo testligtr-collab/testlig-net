@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sürat Yarışı — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--blue:#3550E6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+canvas{display:block;width:100%}
+.wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input.b{accent-color:var(--blue)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.btns button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:5px 6px;border-top:1px solid var(--line);text-align:right}
+th{color:var(--muted);font-size:.78rem;border:0}
+td:first-child,th:first-child{text-align:left}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Sürat Yarışı</h1>
+  <p class="sub">6. sınıf · Fen Bilimleri — İki aracın süratini ayarla, yarışı başlat; yol–zaman grafiğini ve tabloyu incele.</p>
+  <div class="stage"><canvas id="c" aria-label="Pist üzerinde iki araç ve yol-zaman grafiği"></canvas></div>
+  <div class="wrap">
+    <div class="box">
+      <div class="lab"><label for="va">Turuncu araç sürati</label><span id="va-v"></span></div><input type="range" id="va" min="2" max="20" value="10">
+      <div class="lab"><label for="vb">Mavi araç sürati</label><span id="vb-v"></span></div><input type="range" id="vb" class="b" min="2" max="20" value="6">
+      <div class="lab"><label for="L">Yarış yolu</label><span id="L-v"></span></div><input type="range" id="L" min="40" max="200" step="20" value="100">
+      <div class="btns"><button id="go">▶ Yarışı başlat</button><button class="sec" id="rst">Başa al</button></div>
+    </div>
+    <div class="box"><table><thead><tr><th>Zaman</th><th>Turuncu yol</th><th>Mavi yol</th></tr></thead><tbody id="tb"></tbody></table><div class="ev" id="ev" aria-live="polite"></div></div>
+  </div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Sürat</b>, birim zamanda alınan yoldur: <b>sürat = alınan yol ÷ geçen süre</b>; birimi m/s ya da km/sa’tir. Sabit süratle giden bir aracın yol–zaman grafiği bir <b>doğrudur</b>; doğru ne kadar <b>dik</b> ise sürat o kadar <b>büyüktür</b>. Aynı yolu daha kısa sürede alan araç daha süratlidir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+let t = 0, run = false, last = 0, done = false;
+const c = $('c'), x = c.getContext('2d');
+function car(xx, y, col) { x.fillStyle = col; x.beginPath(); x.roundRect ? x.roundRect(xx - 30, y - 14, 44, 18, 6) : x.rect(xx - 30, y - 14, 44, 18); x.fill(); x.fillRect(xx - 22, y - 24, 24, 12); x.fillStyle = '#16203F'; x.beginPath(); x.arc(xx - 20, y + 5, 6, 0, Math.PI * 2); x.arc(xx + 4, y + 5, 6, 0, Math.PI * 2); x.fill(); }
+function draw() {
+  const w = c.clientWidth, h = Math.round(Math.max(320, Math.min(420, w * .55))), d = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
+  x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+  const va = +$('va').value, vb = +$('vb').value, L = +$('L').value, tr = h * .38, x0 = 50, x1 = w - 30;
+  // pist
+  x.fillStyle = '#E9ECEF'; x.fillRect(0, 10, w, tr - 10); x.strokeStyle = '#fff'; x.setLineDash([16, 12]); x.lineWidth = 3; x.beginPath(); x.moveTo(0, 10 + (tr - 10) / 2); x.lineTo(w, 10 + (tr - 10) / 2); x.stroke(); x.setLineDash([]);
+  x.fillStyle = '#16203F'; x.fillRect(x1, 10, 6, tr - 10); x.font = '800 12px Nunito,system-ui'; x.fillText('BİTİŞ ' + L + ' m', x1 - 80, 26); x.fillText('BAŞLANGIÇ', 4, tr - 4);
+  const pa = Math.min(L, va * t), pb = Math.min(L, vb * t);
+  car(x0 + (x1 - x0) * pa / L, 10 + (tr - 10) * .3, '#F97316'); car(x0 + (x1 - x0) * pb / L, 10 + (tr - 10) * .78, '#3550E6');
+  // grafik
+  const gx = 50, gy = tr + 30, gw = w - 80, gh = h - gy - 30, tmax = Math.max(L / Math.min(va, vb), 1);
+  x.strokeStyle = '#16203F'; x.lineWidth = 2; x.beginPath(); x.moveTo(gx, gy); x.lineTo(gx, gy + gh); x.lineTo(gx + gw, gy + gh); x.stroke();
+  x.fillStyle = '#5B6585'; x.font = '800 12px Nunito,system-ui'; x.fillText('yol (m)', gx + 6, gy + 4); x.fillText('zaman (s)', gx + gw - 60, gy + gh + 24);
+  for (let k = 0; k <= 4; k++) { const v = L * k / 4, y = gy + gh - gh * k / 4; x.fillText(Math.round(v), 8, y + 4); x.strokeStyle = '#EDF1F7'; x.lineWidth = 1; x.beginPath(); x.moveTo(gx, y); x.lineTo(gx + gw, y); x.stroke(); }
+  for (let k = 0; k <= 5; k++) { const tt = tmax * k / 5; x.fillText(Math.round(tt * 10) / 10, gx + gw * k / 5 - 6, gy + gh + 14); }
+  [[va, '#F97316'], [vb, '#3550E6']].forEach(([v, col]) => { x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.moveTo(gx, gy + gh); const te = Math.min(t, L / v); x.lineTo(gx + gw * te / tmax, gy + gh - gh * Math.min(L, v * te) / L); if (t > L / v) x.lineTo(gx + gw * Math.min(t, tmax) / tmax, gy); x.stroke(); });
+}
+function table() {
+  const va = +$('va').value, vb = +$('vb').value, L = +$('L').value, tmax = L / Math.min(va, vb), step = Math.max(1, Math.round(tmax / 5));
+  let rows = ''; for (let s = 0; s <= tmax + step - 1 && rows.split('<tr>').length < 8; s += step) rows += '<tr><td>' + s + ' s</td><td>' + Math.min(L, va * s) + ' m</td><td>' + Math.min(L, vb * s) + ' m</td></tr>';
+  $('tb').innerHTML = rows;
+  $('va-v').textContent = va + ' m/s'; $('vb-v').textContent = vb + ' m/s'; $('L-v').textContent = L + ' m';
+}
+function loop(now) { if (!run) return; const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt * 2; const va = +$('va').value, vb = +$('vb').value, L = +$('L').value;
+  if (t >= L / Math.min(va, vb)) { t = L / Math.min(va, vb); run = false; finish(); } draw(); if (run) requestAnimationFrame(loop); }
+function finish() { const va = +$('va').value, vb = +$('vb').value, L = +$('L').value, ta = L / va, tb = L / vb, ev = $('ev'); ev.className = 'ev ok';
+  ev.textContent = va === vb ? 'Berabere! İki araç da ' + L + ' m’yi ' + (Math.round(ta * 10) / 10).toLocaleString('tr-TR') + ' saniyede aldı.' : (va > vb ? 'Turuncu' : 'Mavi') + ' araç kazandı. Turuncu ' + L + ' m’yi ' + (Math.round(ta * 10) / 10).toLocaleString('tr-TR') + ' s’de, mavi ' + (Math.round(tb * 10) / 10).toLocaleString('tr-TR') + ' s’de aldı. Grafikte daha dik çizgi daha süratli aracı gösterir.'; }
+$('go').onclick = () => { if (run) return; if (t > 0) t = 0; run = true; last = performance.now(); $('ev').className = 'ev'; $('ev').textContent = 'Yarış sürüyor… (Zaman 2 kat hızlı akıyor.)'; requestAnimationFrame(loop); };
+$('rst').onclick = () => { run = false; t = 0; draw(); $('ev').className = 'ev'; $('ev').textContent = 'Süratleri ayarla ve yarışı başlat. Hangisi kazanır, tahmin et!'; };
+['va', 'vb', 'L'].forEach((k) => $(k).oninput = () => { run = false; t = 0; table(); draw(); });
+const ro = new ResizeObserver(draw); ro.observe(c);
+table(); draw(); $('rst').onclick();
+}
+</script>
+</body>
+</html>

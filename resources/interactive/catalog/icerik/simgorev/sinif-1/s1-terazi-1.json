@@ -1,0 +1,16 @@
+{
+ "simulasyon": "terazi",
+ "gorev": {
+  "key": "s1-terazi-1",
+  "title": "Terazi Görevi 2",
+  "q": "Sol kefede 1 kitap (5 birim) var. Sağ kefeye kaç kalem (1 birim) koyarsan denge olur?",
+  "a": [
+   "5"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kitabın ağırlığı kaç kaleme eşit?",
+  "note": null,
+  "hide": []
+ }
+}

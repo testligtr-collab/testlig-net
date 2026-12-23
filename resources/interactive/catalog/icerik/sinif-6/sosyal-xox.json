@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Sosyal 6",
+  "grade": "6. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "Göktürk Kitabeleri hangi vadidedir?",
+    "options": [
+     "Orhun",
+     "Talas",
+     "Ötüken",
+     "Fergana"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Malazgirt hangi yıl?",
+    "options": [
+     "1071",
+     "1453",
+     "1299",
+     "1923"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Yasama yetkisi kimdedir?",
+    "options": [
+     "TBMM",
+     "Cumhurbaşkanı",
+     "Mahkemeler",
+     "Valiler"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "İlk Müslüman Türk devletlerinden biri?",
+    "options": [
+     "Karahanlılar",
+     "Göktürkler",
+     "Hunlar",
+     "Avarlar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kurultay nedir?",
+    "options": [
+     "Devlet meclisi",
+     "Ordu",
+     "Vergi",
+     "Mahkeme"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ekvator’un özelliği?",
+    "options": [
+     "En sıcak kuşak",
+     "En soğuk kuşak",
+     "Ilıman",
+     "Kutup"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Türkiye’nin en çok fındık üreten bölgesi?",
+    "options": [
+     "Karadeniz",
+     "Ege",
+     "Akdeniz",
+     "Marmara"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Yargı yetkisi kimdedir?",
+    "options": [
+     "Bağımsız mahkemeler",
+     "TBMM",
+     "Cumhurbaşkanı",
+     "Valilikler"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "İpek Yolu nereden başlar?",
+    "options": [
+     "Çin",
+     "İtalya",
+     "Mısır",
+     "Hindistan"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Uygurların özelliği?",
+    "options": [
+     "Yerleşik hayata geçtiler",
+     "İlk Türk devleti",
+     "Osmanlı’yı kurdular",
+     "Malazgirt’i kazandılar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir ekonomik faaliyettir?",
+    "options": [
+     "Tarım",
+     "Uyku",
+     "Oyun",
+     "Yürüyüş"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Türkiye’de cumhurbaşkanı kaç yıllığına seçilir?",
+    "options": [
+     "5",
+     "4",
+     "7",
+     "3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi doğal kaynak değildir?",
+    "options": [
+     "Plastik",
+     "Su",
+     "Toprak",
+     "Orman"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Talas Savaşı hangi yıl?",
+    "options": [
+     "751",
+     "1071",
+     "1176",
+     "1453"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

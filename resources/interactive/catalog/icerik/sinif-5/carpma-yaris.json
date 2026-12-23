@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğal Sayılarla Çarpma (3 basamak × 2 basamak)",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 120,
+  "generate": {
+   "op": "×",
+   "a": [
+    12,
+    99
+   ],
+   "b": [
+    11,
+    30
+   ]
+  }
+ }
+}

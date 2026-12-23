@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s2-paylas-4",
+  "title": "Bölmeye Giriş 5",
+  "q": "14 şekeri 2 çocuğa eşit paylaştır. 14 ÷ 2 = ?",
+  "a": [
+   "7"
+  ],
+  "set": {
+   "n": 14,
+   "c": 2
+  },
+  "click": [],
+  "h": "Paylaştır ve bir çocuğun şekerlerini say.",
+  "note": null,
+  "hide": []
+ }
+}

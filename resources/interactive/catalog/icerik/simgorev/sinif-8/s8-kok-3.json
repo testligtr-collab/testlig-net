@@ -1,0 +1,22 @@
+{
+ "simulasyon": "karekok-kare",
+ "gorev": {
+  "key": "s8-kok-3",
+  "title": "Karekök 4",
+  "q": "√121 kaçtır?",
+  "a": [
+   "11"
+  ],
+  "set": {
+   "A": 121
+  },
+  "click": [],
+  "h": "Tam karelere bak: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100…",
+  "note": null,
+  "hide": [
+   "#ev",
+   "#k",
+   "#ar"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "ucgen-acilar",
+ "gorev": {
+  "key": "s5-ucgen-1",
+  "title": "Üçgenin Açıları 2",
+  "q": "Bir açısı 90° olan üçgene ne ad verilir?",
+  "a": [
+   "dik üçgen",
+   "dik"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Köşeleri sürükleyip açılara bak.",
+  "note": null,
+  "hide": []
+ }
+}

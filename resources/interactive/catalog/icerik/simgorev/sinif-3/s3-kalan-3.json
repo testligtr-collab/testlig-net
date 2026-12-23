@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s3-kalan-3",
+  "title": "Kalanlı Bölme 4",
+  "q": "23 şekeri 4 çocuğa paylaştır. Kaç şeker artar (kalan)?",
+  "a": [
+   "3"
+  ],
+  "set": {
+   "n": 23,
+   "c": 4
+  },
+  "click": [],
+  "h": "Her çocuğa 5 şeker düşer; 4 × 5 = 20.",
+  "note": null,
+  "hide": []
+ }
+}

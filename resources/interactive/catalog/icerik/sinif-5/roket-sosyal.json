@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Sosyal 5",
+  "grade": "5. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "ÇATALHÖYÜK",
+    "clue": "Konya’daki Neolitik yerleşim"
+   },
+   {
+    "w": "HATTUŞA",
+    "clue": "Hititlerin başkenti"
+   },
+   {
+    "w": "YARIMADA",
+    "clue": "Üç tarafı denizlerle çevrili kara"
+   },
+   {
+    "w": "MEZOPOTAMYA",
+    "clue": "Dicle-Fırat arasındaki bölge"
+   },
+   {
+    "w": "İKLİM",
+    "clue": "Uzun süreli hava koşulları"
+   },
+   {
+    "w": "VERGİ",
+    "clue": "Devlete ödenen pay"
+   },
+   {
+    "w": "EKVATOR",
+    "clue": "Dünya’yı ikiye bölen hayalî çizgi"
+   }
+  ]
+ }
+}

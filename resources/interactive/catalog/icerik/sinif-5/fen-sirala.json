@@ -1,0 +1,60 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Fen Sıralamaları",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": [
+   {
+    "prompt": "Gezegenleri Güneş’e yakından uzağa sırala.",
+    "top": "En yakın",
+    "bottom": "En uzak",
+    "items": [
+     "Merkür",
+     "Venüs",
+     "Dünya",
+     "Mars",
+     "Jüpiter"
+    ]
+   },
+   {
+    "prompt": "Ay’ın evrelerini sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Yeni ay",
+     "İlk dördün",
+     "Dolunay",
+     "Son dördün"
+    ]
+   },
+   {
+    "prompt": "Suyun hâl değişimini (ısıtarak) sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Buz",
+     "Erime",
+     "Su",
+     "Kaynama",
+     "Su buharı"
+    ]
+   },
+   {
+    "prompt": "Besin zincirini sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Ot",
+     "Çekirge",
+     "Kurbağa",
+     "Yılan",
+     "Kartal"
+    ]
+   }
+  ]
+ }
+}

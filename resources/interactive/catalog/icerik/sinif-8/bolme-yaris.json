@@ -1,0 +1,24 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Bölme Yarışı (LGS Isınma)",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 90,
+  "generate": {
+   "op": "÷",
+   "a": [
+    -25,
+    25
+   ],
+   "b": [
+    -12,
+    12
+   ],
+   "neg": true
+  }
+ }
+}

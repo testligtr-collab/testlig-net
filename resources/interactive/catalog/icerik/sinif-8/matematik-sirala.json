@@ -1,0 +1,58 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "LGS Matematik Sıralama",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "rounds": [
+   {
+    "prompt": "Küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "√5",
+     "√8",
+     "3",
+     "√10",
+     "√16"
+    ]
+   },
+   {
+    "prompt": "Küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "2⁻³",
+     "2⁻¹",
+     "2⁰",
+     "2²"
+    ]
+   },
+   {
+    "prompt": "Bilimsel gösterimleri küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "3 × 10⁻⁴",
+     "5 × 10⁻³",
+     "2 × 10²",
+     "1 × 10⁴"
+    ]
+   },
+   {
+    "prompt": "Olasılıkları küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "İmkânsız (0)",
+     "1/4",
+     "1/2",
+     "Kesin (1)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: English Clothes",
+  "grade": "4. sınıf",
+  "subject": "İngilizce",
+  "rounds": 6,
+  "fuel": 6,
+  "words": [
+   {
+    "w": "SKIRT",
+    "clue": "Etek"
+   },
+   {
+    "w": "JACKET",
+    "clue": "Ceket"
+   },
+   {
+    "w": "DRESS",
+    "clue": "Elbise"
+   },
+   {
+    "w": "SHIRT",
+    "clue": "Gömlek"
+   },
+   {
+    "w": "SHOES",
+    "clue": "Ayakkabılar"
+   },
+   {
+    "w": "BOOTS",
+    "clue": "Botlar"
+   },
+   {
+    "w": "SOCKS",
+    "clue": "Çoraplar"
+   },
+   {
+    "w": "GLOVES",
+    "clue": "Eldivenler"
+   }
+  ]
+ }
+}

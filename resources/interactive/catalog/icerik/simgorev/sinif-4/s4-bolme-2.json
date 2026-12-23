@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s4-bolme-2",
+  "title": "Bölme ve Kalan 3",
+  "q": "29 ÷ 5 işleminde bölüm kaçtır?",
+  "a": [
+   "5"
+  ],
+  "set": {
+   "n": 29,
+   "c": 5
+  },
+  "click": [],
+  "h": "Kalan 4; kontrol: 5 × 5 + 4 = 29.",
+  "note": null,
+  "hide": []
+ }
+}

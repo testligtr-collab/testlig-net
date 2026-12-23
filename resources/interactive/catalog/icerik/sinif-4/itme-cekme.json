@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "İtme mi, Çekme mi?",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "i",
+    "label": "İtme"
+   },
+   {
+    "id": "c",
+    "label": "Çekme"
+   }
+  ],
+  "items": [
+   {
+    "t": "Alışveriş arabasını sürmek",
+    "c": "i"
+   },
+   {
+    "t": "Halat çekmek",
+    "c": "c"
+   },
+   {
+    "t": "Çekmeceyi açmak",
+    "c": "c"
+   },
+   {
+    "t": "Topa tekme atmak",
+    "c": "i"
+   },
+   {
+    "t": "Kovayla kuyudan su çekmek",
+    "c": "c"
+   },
+   {
+    "t": "Salıncaktaki arkadaşını sallamak",
+    "c": "i"
+   },
+   {
+    "t": "Tekerlekli bavulu peşinden sürüklemek",
+    "c": "c"
+   },
+   {
+    "t": "Zile basmak",
+    "c": "i"
+   },
+   {
+    "t": "Fişi prizden çıkarmak",
+    "c": "c"
+   },
+   {
+    "t": "Duvara çivi çakmak",
+    "c": "i"
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoğunluk Laboratuvarı — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Yoğunluk Laboratuvarı</h1>
+  <p class="sub">6–7. sınıf · Fen Bilimleri — Maddeyi ve hacmini seç, kütlesini ölç, yoğunluğunu hesapla. Suda batar mı?</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 420 300" aria-label="Terazi ve su kabı"></svg></div>
+<div class="panel"><div class="seg" id="mat"></div><div class="lab"><label for="v">Hacim</label><span id="vv"></span></div><input type="range" id="v" min="10" max="100" step="10" value="40">
+<div class="big"><div><b id="m">0</b><small>Kütle (g)</small></div><div><b id="V">0</b><small>Hacim (cm³)</small></div><div><b id="d">0</b><small>Yoğunluk (g/cm³)</small></div></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Yoğunluk = kütle ÷ hacim</b> (d = m/V), birimi g/cm³’tür. Yoğunluk maddenin <b>ayırt edici</b> özelliğidir: aynı maddenin büyük ya da küçük parçası aynı yoğunluktadır. Suyun yoğunluğu 1 g/cm³’tür; yoğunluğu sudan <b>büyük</b> olan cisimler batar, <b>küçük</b> olanlar yüzer.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const M = [['Tahta (çam)', .5, '#E8A23B'], ['Buz', .92, '#D0EBFF'], ['Plastik', 1.2, '#74C0FC'], ['Alüminyum', 2.7, '#CED4DA'], ['Demir', 7.9, '#868E96'], ['Mantar', .24, '#C98F5C']];
+let mi = 0, y = 0, vy = 0;
+$('mat').innerHTML = M.map((m, i) => '<button class="sec" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' + m[0] + '</button>').join('');
+$('mat').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; mi = +b.dataset.i; [...$('mat').children].forEach((z) => z.setAttribute('aria-pressed', String(z === b))); y = 0; vy = 0; info(); };
+$('v').oninput = () => { y = 0; vy = 0; info(); };
+function info() { const [n, d] = M[mi], V = +$('v').value, m = d * V; $('vv').textContent = V + ' cm³'; $('m').textContent = fmt(m); $('V').textContent = V; $('d').textContent = fmt(d, 2);
+  $('ev').className = d > 1 ? 'ev' : 'ev ok'; $('ev').textContent = n + ': ' + fmt(m) + ' g ÷ ' + V + ' cm³ = ' + fmt(d, 2) + ' g/cm³. ' + (d > 1 ? 'Sudan (1 g/cm³) yoğun olduğu için batar.' : 'Sudan az yoğun olduğu için yüzer.') + ' Hacmi değiştir: yoğunluk aynı kalır!'; }
+function frame() {
+  const [n, d, c] = M[mi], V = +$('v').value, side = 14 + V * .5, wl = 150, bottom = 270;
+  const floatY = wl + side * Math.min(d, 1) - side / 2, sinkY = bottom - side / 2, tgt = d > 1 ? sinkY : floatY;
+  if (y === 0) y = 80; vy += (tgt - y) * .05; vy *= .85; y += vy;
+  let s = '<rect width="420" height="300" fill="#F8FAFF"/><rect x="150" y="' + wl + '" width="240" height="' + (bottom - wl + 6) + '" fill="#74C0FC" opacity=".5"/><path d="M150 100 V276 H390 V100" fill="none" stroke="#495057" stroke-width="4"/>';
+  s += '<rect x="' + (270 - side / 2) + '" y="' + (y - side / 2) + '" width="' + side + '" height="' + side + '" rx="4" fill="' + c + '" stroke="#495057" stroke-width="2"/>';
+  s += '<rect x="20" y="220" width="110" height="18" rx="4" fill="#495057"/><rect x="30" y="238" width="90" height="34" rx="6" fill="#343A40"/><text x="75" y="261" text-anchor="middle" font-size="15" font-weight="900" fill="#69DB7C">' + fmt(d * V) + ' g</text><text x="75" y="210" text-anchor="middle" font-size="12" font-weight="800" fill="#5B6585">Terazi</text>';
+  s += '<text x="270" y="' + (wl - 8) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#1C7ED6">su · 1 g/cm³</text>';
+  $('svg').innerHTML = s; requestAnimationFrame(frame);
+}
+info(); frame();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Alfabe Sırası",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "rounds": [
+   {
+    "prompt": "Harfleri alfabe sırasına diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "A",
+     "B",
+     "C",
+     "Ç"
+    ]
+   },
+   {
+    "prompt": "Harfleri alfabe sırasına diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "E",
+     "F",
+     "G",
+     "Ğ"
+    ]
+   },
+   {
+    "prompt": "Harfleri alfabe sırasına diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "K",
+     "L",
+     "M",
+     "N"
+    ]
+   },
+   {
+    "prompt": "Harfleri alfabe sırasına diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "R",
+     "S",
+     "Ş",
+     "T"
+    ]
+   },
+   {
+    "prompt": "Harfleri alfabe sırasına diz.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "U",
+     "Ü",
+     "V",
+     "Y",
+     "Z"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Oran, Orantı ve Yüzdeler",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "200’ün %25’i 50’dir.",
+    "t": true
+   },
+   {
+    "s": "%50 indirim, fiyatın yarısını öder demektir.",
+    "t": true
+   },
+   {
+    "s": "Bir ürün %20 zamlanıp sonra %20 indirime girerse eski fiyatına döner.",
+    "t": false,
+    "explain": "100 → 120 → 96 olur; eski fiyata dönmez."
+   },
+   {
+    "s": "2/5 oranı %40’a eşittir.",
+    "t": true
+   },
+   {
+    "s": "Doğru orantılı iki çokluktan biri artarken diğeri azalır.",
+    "t": false,
+    "explain": "Doğru orantıda biri artınca diğeri de aynı oranda artar."
+   },
+   {
+    "s": "İşçi sayısı ile işin bitme süresi ters orantılıdır.",
+    "t": true
+   },
+   {
+    "s": "3/4 = 9/12 bir orantıdır.",
+    "t": true
+   },
+   {
+    "s": "80’in %10’u 10’dur.",
+    "t": false,
+    "explain": "80’in %10’u 8’dir."
+   },
+   {
+    "s": "1:100 000 ölçekli haritada 1 cm, gerçekte 1 km’dir.",
+    "t": true
+   },
+   {
+    "s": "%100 bir bütünü gösterir.",
+    "t": true
+   }
+  ]
+ }
+}

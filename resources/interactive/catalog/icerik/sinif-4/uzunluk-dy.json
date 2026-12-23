@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Ölçme",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "1 metre 100 santimetredir.",
+    "t": true
+   },
+   {
+    "s": "1 kilometre 100 metredir.",
+    "t": false,
+    "explain": "1 kilometre 1000 metredir."
+   },
+   {
+    "s": "1 santimetre 10 milimetredir.",
+    "t": true
+   },
+   {
+    "s": "1 kilogram 1000 gramdır.",
+    "t": true
+   },
+   {
+    "s": "Yarım kilogram 250 gramdır.",
+    "t": false,
+    "explain": "Yarım kilogram 500 gramdır."
+   },
+   {
+    "s": "1 litre 1000 mililitredir.",
+    "t": true
+   },
+   {
+    "s": "1 saat 100 dakikadır.",
+    "t": false,
+    "explain": "1 saat 60 dakikadır."
+   },
+   {
+    "s": "Bir gün 24 saattir.",
+    "t": true
+   },
+   {
+    "s": "Karenin bütün kenarları eşittir.",
+    "t": true
+   },
+   {
+    "s": "Dikdörtgenin çevresi uzun kenar ile kısa kenarın toplamına eşittir.",
+    "t": false,
+    "explain": "Çevre = 2 × (uzun kenar + kısa kenar)."
+   }
+  ]
+ }
+}

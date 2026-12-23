@@ -1,0 +1,25 @@
+{
+ "simulasyon": "analog-saat",
+ "gorev": {
+  "key": "s1-saat-5",
+  "title": "Saati Oku 6",
+  "q": "Saatte akrep ve yelkovana bak. Saat kaç? (Örnek: 4.00 ya da 4.30)",
+  "a": [
+   "5.30",
+   "5:30",
+   "05:30",
+   "05.30"
+  ],
+  "set": {
+   "m": 330
+  },
+  "click": [],
+  "h": "Yelkovan 6’da ise “buçuk” deriz.",
+  "note": null,
+  "hide": [
+   "#dg",
+   "#ev",
+   "#mv"
+  ]
+ }
+}

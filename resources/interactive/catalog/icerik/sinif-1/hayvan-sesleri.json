@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hayvanlar ve Sesleri",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "mode": "match",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "Kedi",
+    "b": "miyav"
+   },
+   {
+    "a": "Köpek",
+    "b": "hav hav"
+   },
+   {
+    "a": "İnek",
+    "b": "möö"
+   },
+   {
+    "a": "Koyun",
+    "b": "mee"
+   },
+   {
+    "a": "Horoz",
+    "b": "üü-ürü-üüü"
+   },
+   {
+    "a": "Ördek",
+    "b": "vak vak"
+   },
+   {
+    "a": "Arı",
+    "b": "vızzz"
+   },
+   {
+    "a": "Kurbağa",
+    "b": "vrak vrak"
+   }
+  ]
+ }
+}

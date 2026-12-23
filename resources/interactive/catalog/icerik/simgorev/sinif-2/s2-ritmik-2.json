@@ -1,0 +1,18 @@
+{
+ "simulasyon": "ritmik-kurbaga",
+ "gorev": {
+  "key": "s2-ritmik-2",
+  "title": "2’er Sayma ve Çarpma",
+  "q": "Kurbağa 2’er 2’er 7 kez zıplıyor. 7 × 2 = ?",
+  "a": [
+   "14"
+  ],
+  "set": {},
+  "click": [
+   "#st button[data-v=\"2\"]"
+  ],
+  "h": "Zıpla düğmesine 7 kez bas.",
+  "note": null,
+  "hide": []
+ }
+}

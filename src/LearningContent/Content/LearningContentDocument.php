@@ -28,10 +28,14 @@ final class LearningContentDocument
 
     /**
      * @param list<array<string, mixed>> $blocks
+     * @param array<string, mixed>|null  $interactivePayload
      */
     public function __construct(
         public readonly int $schemaVersion,
         public readonly array $blocks,
+        public readonly ?string $engine = null,
+        public readonly ?array $interactivePayload = null,
+        public readonly bool $interactive = false,
     ) {
     }
 
@@ -40,6 +44,10 @@ final class LearningContentDocument
      */
     public static function fromArray(array $data): self
     {
+        if (\array_key_exists('engine', $data)) {
+            return self::fromInteractive($data);
+        }
+
         $version = $data['schemaVersion'] ?? null;
         $blocks = $data['blocks'] ?? null;
         if (!\is_int($version) || !\is_array($blocks)) {
@@ -59,14 +67,30 @@ final class LearningContentDocument
     }
 
     /**
-     * @return array{schemaVersion: int, blocks: list<array<string, mixed>>}
+     * @return array<string, mixed>
      */
     public function toArray(): array
     {
+        if ($this->interactive) {
+            $payload = ['engine' => $this->engine];
+            if (\is_string($this->engine) && str_starts_with($this->engine, 'game:')) {
+                $payload['data'] = $this->interactivePayload ?? [];
+            } else {
+                $payload['task'] = $this->interactivePayload;
+            }
+
+            return $payload;
+        }
+
         return [
             'schemaVersion' => $this->schemaVersion,
             'blocks' => $this->blocks,
         ];
+    }
+
+    public function isInteractive(): bool
+    {
+        return $this->interactive;
     }
 
     public static function paragraph(string $text): self
@@ -74,5 +98,55 @@ final class LearningContentDocument
         return new self(self::SCHEMA_VERSION, [
             ['type' => 'paragraph', 'text' => $text],
         ]);
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    private static function fromInteractive(array $data): self
+    {
+        $engine = $data['engine'] ?? null;
+        if (!\is_string($engine) || '' === $engine) {
+            throw new \InvalidArgumentException('Invalid interactive content document shape.');
+        }
+        $keys = array_keys($data);
+        sort($keys);
+        if (str_starts_with($engine, 'game:')) {
+            if ($keys !== ['data', 'engine'] || !\is_array($data['data'] ?? null)) {
+                throw new \InvalidArgumentException('Invalid interactive game document shape.');
+            }
+
+            if (array_is_list($data['data'])) {
+                throw new \InvalidArgumentException('Invalid interactive game document shape.');
+            }
+
+            /** @var array<string, mixed> $gameData */
+            $gameData = $data['data'];
+
+            return new self(self::SCHEMA_VERSION, [], $engine, $gameData, true);
+        }
+        if (str_starts_with($engine, 'sim:')) {
+            if ($keys !== ['engine', 'task']) {
+                throw new \InvalidArgumentException('Invalid interactive simulation document shape.');
+            }
+            $rawTask = $data['task'] ?? null;
+            if (null === $rawTask) {
+                return new self(self::SCHEMA_VERSION, [], $engine, null, true);
+            }
+            if (!\is_array($rawTask) || array_is_list($rawTask)) {
+                throw new \InvalidArgumentException('Invalid interactive simulation document shape.');
+            }
+            $task = [];
+            foreach ($rawTask as $key => $value) {
+                if (!\is_string($key)) {
+                    throw new \InvalidArgumentException('Invalid interactive simulation document shape.');
+                }
+                $task[$key] = $value;
+            }
+
+            return new self(self::SCHEMA_VERSION, [], $engine, $task, true);
+        }
+
+        throw new \InvalidArgumentException('Invalid interactive engine.');
     }
 }

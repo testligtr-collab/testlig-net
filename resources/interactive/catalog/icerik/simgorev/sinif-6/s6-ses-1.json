@@ -1,0 +1,17 @@
+{
+ "simulasyon": "ses-ortam",
+ "gorev": {
+  "key": "s6-ses-1",
+  "title": "Sesin Yayılması 2",
+  "q": "Ses boşlukta yayılır mı? (evet / hayır)",
+  "a": [
+   "hayır",
+   "hayir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ses gönder ve yarışı izle.",
+  "note": null,
+  "hide": []
+ }
+}

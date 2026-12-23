@@ -1,0 +1,68 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Basit, Bileşik, Tam Sayılı Kesir",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "b",
+    "label": "Basit kesir"
+   },
+   {
+    "id": "i",
+    "label": "Bileşik kesir"
+   },
+   {
+    "id": "t",
+    "label": "Tam sayılı kesir"
+   }
+  ],
+  "items": [
+   {
+    "t": "3/5",
+    "c": "b"
+   },
+   {
+    "t": "7/4",
+    "c": "i"
+   },
+   {
+    "t": "1 2/3",
+    "c": "t"
+   },
+   {
+    "t": "1/8",
+    "c": "b"
+   },
+   {
+    "t": "9/9",
+    "c": "i"
+   },
+   {
+    "t": "2 1/4",
+    "c": "t"
+   },
+   {
+    "t": "5/6",
+    "c": "b"
+   },
+   {
+    "t": "11/3",
+    "c": "i"
+   },
+   {
+    "t": "3 1/2",
+    "c": "t"
+   },
+   {
+    "t": "2/7",
+    "c": "b"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yansima",
+ "gorev": {
+  "key": "s5-yansima-0",
+  "title": "Yansıma Yasası 1",
+  "q": "Gelme açısı 30° ise yansıma açısı kaçtır?",
+  "a": [
+   "30"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Gelme açısı yansıma açısına eşittir.",
+  "note": null,
+  "hide": []
+ }
+}

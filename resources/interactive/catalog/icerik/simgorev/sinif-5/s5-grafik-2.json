@@ -1,0 +1,16 @@
+{
+ "simulasyon": "sutun-grafik",
+ "gorev": {
+  "key": "s5-grafik-2",
+  "title": "Ortalama ve Grafik 3",
+  "q": "Bütün sütunları 4 yap. Ortalama kaç olur?",
+  "a": [
+   "4"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ortalama = toplam ÷ veri sayısı.",
+  "note": null,
+  "hide": []
+ }
+}

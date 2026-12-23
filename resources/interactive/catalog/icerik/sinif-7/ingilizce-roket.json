@@ -1,0 +1,47 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: English 7",
+  "grade": "7. sınıf",
+  "subject": "İngilizce",
+  "rounds": 6,
+  "fuel": 7,
+  "words": [
+   {
+    "w": "GENEROUS",
+    "clue": "Cömert"
+   },
+   {
+    "w": "BIOGRAPHY",
+    "clue": "Bir kişinin hayat hikâyesi"
+   },
+   {
+    "w": "WILDLIFE",
+    "clue": "Vahşi yaşam"
+   },
+   {
+    "w": "TELEVISION",
+    "clue": "Televizyon"
+   },
+   {
+    "w": "CELEBRATION",
+    "clue": "Kutlama"
+   },
+   {
+    "w": "DREAMS",
+    "clue": "Hayaller (çoğul)"
+   },
+   {
+    "w": "PUBLIC",
+    "clue": "Halka açık, kamusal"
+   },
+   {
+    "w": "ENVIRONMENT",
+    "clue": "Çevre"
+   }
+  ]
+ }
+}

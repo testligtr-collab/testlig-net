@@ -1,0 +1,21 @@
+{
+ "simulasyon": "gece-gunduz",
+ "gorev": {
+  "key": "s1-gece-1",
+  "title": "Gece mi Gündüz mü? 2",
+  "q": "Saat 14.00’te Türkiye’de gündüz mü, gece mi?",
+  "a": [
+   "gündüz",
+   "gunduz"
+  ],
+  "set": {
+   "h": 14
+  },
+  "click": [],
+  "h": "Saati 14’e getir.",
+  "note": null,
+  "hide": [
+   "#ev"
+  ]
+ }
+}

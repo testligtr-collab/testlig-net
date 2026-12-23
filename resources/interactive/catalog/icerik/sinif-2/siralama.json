@@ -1,0 +1,62 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sıralama: Sayılar ve Zaman",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "rounds": [
+   {
+    "prompt": "Sayıları küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "19",
+     "45",
+     "54",
+     "91"
+    ]
+   },
+   {
+    "prompt": "Sayıları büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "88",
+     "62",
+     "26",
+     "8"
+    ]
+   },
+   {
+    "prompt": "Haftanın günlerini pazartesiden başlayarak sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Pazartesi",
+     "Salı",
+     "Çarşamba",
+     "Perşembe",
+     "Cuma",
+     "Cumartesi",
+     "Pazar"
+    ]
+   },
+   {
+    "prompt": "Yılın ilk altı ayını sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Ocak",
+     "Şubat",
+     "Mart",
+     "Nisan",
+     "Mayıs",
+     "Haziran"
+    ]
+   }
+  ]
+ }
+}

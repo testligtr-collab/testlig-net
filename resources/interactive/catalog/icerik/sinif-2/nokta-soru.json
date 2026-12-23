@@ -1,0 +1,68 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangi Noktalama İşareti?",
+  "grade": "2. sınıf",
+  "subject": "Türkçe",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "n",
+    "label": "Nokta (.)"
+   },
+   {
+    "id": "s",
+    "label": "Soru işareti (?)"
+   },
+   {
+    "id": "u",
+    "label": "Ünlem (!)"
+   }
+  ],
+  "items": [
+   {
+    "t": "Okula gidiyorum",
+    "c": "n"
+   },
+   {
+    "t": "Adın ne",
+    "c": "s"
+   },
+   {
+    "t": "Eyvah, düştü",
+    "c": "u"
+   },
+   {
+    "t": "Yarın geliyor musun",
+    "c": "s"
+   },
+   {
+    "t": "Kitabı okudum",
+    "c": "n"
+   },
+   {
+    "t": "Ne güzel bir gün",
+    "c": "u"
+   },
+   {
+    "t": "Saat kaç",
+    "c": "s"
+   },
+   {
+    "t": "Annem eve geldi",
+    "c": "n"
+   },
+   {
+    "t": "İmdat",
+    "c": "u"
+   },
+   {
+    "t": "Nereye gidiyorsun",
+    "c": "s"
+   }
+  ]
+ }
+}

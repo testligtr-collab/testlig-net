@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çarpma Yarışı (İki basamaklı × iki basamaklı)",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 120,
+  "generate": {
+   "op": "×",
+   "a": [
+    12,
+    49
+   ],
+   "b": [
+    11,
+    29
+   ]
+  }
+ }
+}

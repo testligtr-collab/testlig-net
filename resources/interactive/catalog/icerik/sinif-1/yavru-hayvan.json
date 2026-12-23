@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hayvan ve Yavrusu",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "İnek",
+    "b": "buzağı"
+   },
+   {
+    "a": "Koyun",
+    "b": "kuzu"
+   },
+   {
+    "a": "Keçi",
+    "b": "oğlak"
+   },
+   {
+    "a": "At",
+    "b": "tay"
+   },
+   {
+    "a": "Köpek",
+    "b": "enik"
+   },
+   {
+    "a": "Tavuk",
+    "b": "civciv"
+   },
+   {
+    "a": "Kedi",
+    "b": "yavru kedi"
+   }
+  ]
+ }
+}

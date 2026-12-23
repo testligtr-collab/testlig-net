@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Zıt Anlamlılar",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "mode": "memory",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "sıcak",
+    "b": "soğuk"
+   },
+   {
+    "a": "büyük",
+    "b": "küçük"
+   },
+   {
+    "a": "uzun",
+    "b": "kısa"
+   },
+   {
+    "a": "açık",
+    "b": "kapalı"
+   },
+   {
+    "a": "iyi",
+    "b": "kötü"
+   },
+   {
+    "a": "ön",
+    "b": "arka"
+   },
+   {
+    "a": "aşağı",
+    "b": "yukarı"
+   },
+   {
+    "a": "gece",
+    "b": "gündüz"
+   }
+  ]
+ }
+}

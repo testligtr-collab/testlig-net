@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asitler, Bazlar ve pH — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.tabs{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;width:max-content;max-width:100%;margin-bottom:12px}
+.tabs button{background:none;color:var(--muted);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;min-height:44px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.scale{position:relative;height:56px;border-radius:14px;background:linear-gradient(90deg,#E03131,#F76707,#FAB005,#FCC419,#94D82D,#40C057,#12B886,#15AABF,#228BE6,#4263EB,#5F3DC4,#7048E8,#862E9C,#5C2B83,#3B1F5C);margin:6px 0 30px}
+.scale span{position:absolute;bottom:-22px;transform:translateX(-50%);font-weight:900;font-size:.85rem}
+.ptr{position:absolute;top:-14px;width:4px;height:84px;background:var(--navy);border-radius:2px;transform:translateX(-50%);transition:left .4s}
+.ptr::after{content:attr(data-v);position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:900;font-size:.85rem;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.zones{display:grid;grid-template-columns:7fr 0fr 7fr;font-weight:900;font-size:.9rem;margin:-4px 0 12px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.subs button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;font:inherit;font-weight:800;min-height:48px;cursor:pointer;color:var(--navy);text-align:left}
+.subs button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.beaker{display:flex;gap:16px;align-items:flex-end;justify-content:center}
+.beaker svg{width:140px;height:auto}
+.res{font-size:1.4rem;font-weight:900}
+.paper{display:flex;gap:10px;align-items:center;font-weight:800}
+.paper i{width:22px;height:60px;border-radius:4px;display:block;border:1px solid var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.btns button.b{background:#4263EB;box-shadow:0 3px 0 #364FC7}
+.btns button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Asitler, Bazlar ve pH</h1>
+  <p class="sub">8. sınıf · Fen Bilimleri — Maddeleri test et, pH ölçeğinde yerini bul; sonra asidi bazla nötrleştir.</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="test">Test et</button><button role="tab" aria-selected="false" data-t="notr">Nötrleşme</button></div>
+  <div class="scale" id="scale" aria-hidden="true"><div class="ptr" id="ptr" data-v="pH 7"></div></div>
+  <div class="zones"><span style="color:#E03131">← asidik</span><span></span><span style="text-align:right;color:#5F3DC4">bazik →</span></div>
+  <section id="t-test" class="wrap">
+    <div class="box"><b>Bir madde seç</b><div class="subs" id="subs"></div></div>
+    <div class="box">
+      <div class="beaker"><svg id="bk" viewBox="0 0 120 150" aria-hidden="true"></svg>
+        <div class="paper"><i id="lit"></i><span>Turnusol<br>kâğıdı</span></div></div>
+      <div class="res" id="res" aria-live="polite"></div>
+      <div class="ev" id="ev"></div>
+    </div>
+  </section>
+  <section id="t-notr" class="wrap" hidden>
+    <div class="box">
+      <b>50 mL hidroklorik asit çözeltisi (pH 2)</b>
+      <div class="beaker"><svg id="bk2" viewBox="0 0 120 150" aria-hidden="true"></svg></div>
+      <div class="btns"><button class="b" id="drop">💧 1 mL baz ekle (pH 12)</button><button class="sec" id="drop5">+5 mL</button><button class="sec" id="rst">Baştan</button></div>
+    </div>
+    <div class="box"><div class="res" id="res2"></div><div class="ev" id="ev2"></div></div>
+  </section>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>pH</b> ölçeği 0 ile 14 arasındadır. pH’ı <b>7’den küçük</b> olan çözeltiler <b>asidik</b>, <b>7</b> olanlar <b>nötr</b>, <b>7’den büyük</b> olanlar <b>baziktir</b>. Asitler mavi turnusol kâğıdını kırmızıya, bazlar kırmızı turnusol kâğıdını maviye çevirir. Asit ile baz uygun miktarlarda karıştırılınca birbirinin etkisini azaltır: bu tepkimeye <b>nötrleşme</b> denir ve tuz ile su oluşur. Tadına bakarak ya da dokunarak asit–baz testi <b>yapılmaz</b>; deneyler gözetim altında yapılmalıdır. (pH değerleri yaklaşıktır.)</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const S = [['Mide asidi', 1.5], ['Limon suyu', 2.2], ['Kola', 2.5], ['Sirke', 2.8], ['Portakal suyu', 3.5], ['Domates', 4.3], ['Kahve', 5], ['Süt', 6.6], ['Saf su', 7], ['Kan', 7.4], ['Deniz suyu', 8.1], ['Karbonat çözeltisi', 8.4], ['Sabunlu su', 10], ['Amonyak', 11.5], ['Çamaşır suyu', 12.5]];
+const COLORS = ['#E03131', '#F03E3E', '#F76707', '#FAB005', '#FCC419', '#94D82D', '#40C057', '#12B886', '#15AABF', '#228BE6', '#4263EB', '#5F3DC4', '#7048E8', '#862E9C', '#5C2B83'];
+const col = (ph) => COLORS[Math.max(0, Math.min(14, Math.round(ph)))];
+const kind = (ph) => (ph < 6.95 ? 'asidik' : ph > 7.05 ? 'bazik' : 'nötr');
+let sel = 8;
+for (let i = 0; i <= 14; i += 1) { const s = document.createElement('span'); s.style.left = (i / 14 * 100) + '%'; s.textContent = i; $('scale').appendChild(s); }
+function ptr(ph) { $('ptr').style.left = (ph / 14 * 100) + '%'; $('ptr').dataset.v = 'pH ' + ph.toLocaleString('tr-TR', { maximumFractionDigits: 1 }); }
+function beaker(id, ph, ml) { const lvl = 30 + Math.min(1, ml / 120) * 90; $(id).innerHTML = '<path d="M20 10 V135 Q20 145 30 145 H90 Q100 145 100 135 V10" fill="none" stroke="#868E96" stroke-width="4"/><rect x="22" y="' + (145 - lvl) + '" width="76" height="' + (lvl - 2) + '" rx="6" fill="' + col(ph) + '" opacity=".75"/>'; }
+$('subs').innerHTML = S.map(([n]) => '<button type="button">' + n + '</button>').join('');
+[...$('subs').children].forEach((b, i) => b.onclick = () => { sel = i; test(); });
+function test() {
+  const [n, ph] = S[sel], k = kind(ph);
+  [...$('subs').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === sel)));
+  beaker('bk', ph, 80); ptr(ph);
+  $('lit').style.background = k === 'asidik' ? '#E03131' : k === 'bazik' ? '#4263EB' : '#ADB5BD';
+  $('res').textContent = n + ': pH ≈ ' + ph.toLocaleString('tr-TR') + ' → ' + k;
+  $('ev').className = 'ev' + (k === 'nötr' ? ' ok' : '');
+  $('ev').textContent = k === 'asidik' ? 'Asidik: mavi turnusol kâğıdı kırmızıya döndü.' + (ph < 3 ? ' Güçlü bir asit gibi davranıyor.' : '') : k === 'bazik' ? 'Bazik: kırmızı turnusol kâğıdı maviye döndü.' + (ph > 11 ? ' Güçlü bir baz gibi davranıyor; temas tehlikelidir.' : '') : 'Nötr: turnusol kâğıdının rengi değişmez.';
+}
+// nötrleşme (kuvvetli asit + kuvvetli baz, 25 °C)
+let added = 0; const VA = 50, CA = 1e-2, CB = 1e-2;
+function phNow() { const nH = VA * CA - added * CB, V = VA + added; if (Math.abs(nH) < 1e-9) return 7; if (nH > 0) return -Math.log10(nH / V); return 14 + Math.log10(-nH / V); }
+function notr() {
+  const ph = phNow(); beaker('bk2', ph, VA + added); ptr(ph);
+  $('res2').textContent = 'Eklenen baz: ' + added + ' mL → pH ≈ ' + ph.toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' (' + kind(ph) + ')';
+  const e = $('ev2'); e.className = 'ev' + (Math.abs(ph - 7) < .3 ? ' ok' : '');
+  e.textContent = added === 0 ? 'Bazı damla damla ekle. pH nasıl değişiyor?' : ph < 6 ? 'Hâlâ asidik. Eklenen baz asidin bir kısmını nötrleştirdi.' : Math.abs(ph - 7) < .3 ? 'Nötrleşme! Asit ve baz birbirini tam karşıladı; çözeltide tuz ve su var.' : ph > 8 ? 'Fazla baz ekledin: çözelti artık bazik.' : 'Nötre çok yakın, dikkatli ekle!';
+}
+$('drop').onclick = () => { added++; notr(); }; $('drop5').onclick = () => { added += 5; notr(); }; $('rst').onclick = () => { added = 0; notr(); };
+document.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { document.querySelectorAll('[data-t]').forEach((z) => z.setAttribute('aria-selected', String(z === b)));
+  $('t-test').hidden = b.dataset.t !== 'test'; $('t-notr').hidden = b.dataset.t !== 'notr'; b.dataset.t === 'test' ? test() : notr(); });
+test();
+}
+</script>
+</body>
+</html>

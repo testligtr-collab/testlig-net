@@ -1,0 +1,17 @@
+{
+ "simulasyon": "fotosentez",
+ "gorev": {
+  "key": "s7-foto-0",
+  "title": "Fotosentez 1",
+  "q": "Fotosentezde açığa çıkan gaz hangisidir?",
+  "a": [
+   "oksijen",
+   "o2"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kaydırıcıları değiştirip kabarcıkları izle.",
+  "note": null,
+  "hide": []
+ }
+}

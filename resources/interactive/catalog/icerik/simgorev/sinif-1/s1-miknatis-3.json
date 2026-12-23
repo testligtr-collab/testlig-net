@@ -1,0 +1,16 @@
+{
+ "simulasyon": "miknatis",
+ "gorev": {
+  "key": "s1-miknatis-3",
+  "title": "Mıknatıs Deneyi 4",
+  "q": "Mıknatıs ataşı çeker mi? (evet / hayır)",
+  "a": [
+   "evet"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Mıknatısı nesnenin yanına sürükle.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Matematik 6",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "−5 < −2",
+    "t": true
+   },
+   {
+    "s": "|−7| = −7",
+    "t": false,
+    "explain": "Mutlak değer her zaman sıfır ya da pozitiftir: |−7| = 7."
+   },
+   {
+    "s": "Her çift sayı 2’ye bölünür.",
+    "t": true
+   },
+   {
+    "s": "1 hem asal hem bileşiktir.",
+    "t": false,
+    "explain": "1 ne asaldır ne bileşiktir."
+   },
+   {
+    "s": "2/3 > 3/5",
+    "t": true
+   },
+   {
+    "s": "0,3 × 0,3 = 0,9",
+    "t": false,
+    "explain": "0,3 × 0,3 = 0,09"
+   },
+   {
+    "s": "Bir üçgenin iç açıları toplamı 180°’dir.",
+    "t": true
+   },
+   {
+    "s": "Hacim birimi cm³ olabilir.",
+    "t": true
+   },
+   {
+    "s": "10³ = 30",
+    "t": false,
+    "explain": "10³ = 1000"
+   },
+   {
+    "s": "Ters açılar eşittir.",
+    "t": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Sosyal Bilgiler 4",
+  "grade": "4. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 6,
+  "fuel": 7,
+  "words": [
+   {
+    "w": "KÜLTÜR",
+    "clue": "Bir toplumun yaşayış biçimi"
+   },
+   {
+    "w": "BAYRAK",
+    "clue": "Ülkemizin simgesi"
+   },
+   {
+    "w": "ÜRETİM",
+    "clue": "Mal ve hizmet ortaya koyma"
+   },
+   {
+    "w": "TÜKETİCİ",
+    "clue": "Ürünü satın alıp kullanan kişi"
+   },
+   {
+    "w": "HARİTA",
+    "clue": "Yeryüzünün küçültülmüş çizimi"
+   },
+   {
+    "w": "KROKİ",
+    "clue": "Kuşbakışı basit çizim"
+   },
+   {
+    "w": "PUSULA",
+    "clue": "Yön bulma aracı"
+   }
+  ]
+ }
+}

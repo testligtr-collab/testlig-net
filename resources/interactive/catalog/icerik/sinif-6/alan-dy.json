@@ -1,0 +1,49 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Alan Ölçme",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "rounds": 8,
+  "statements": [
+   {
+    "s": "Üçgenin alanı = taban × yükseklik ÷ 2",
+    "t": true
+   },
+   {
+    "s": "Paralelkenarın alanı = taban × yükseklik",
+    "t": true
+   },
+   {
+    "s": "1 m² = 100 cm²",
+    "t": false,
+    "explain": "1 m² = 10 000 cm²’dir."
+   },
+   {
+    "s": "1 hektar = 10 000 m²",
+    "t": true
+   },
+   {
+    "s": "Kenarı 6 cm olan karenin alanı 24 cm²’dir.",
+    "t": false,
+    "explain": "Alan 6 × 6 = 36 cm²; 24 cm onun çevresidir."
+   },
+   {
+    "s": "Tabanı 8 cm, yüksekliği 5 cm olan üçgenin alanı 20 cm²’dir.",
+    "t": true
+   },
+   {
+    "s": "1 dönüm 1000 m²’dir.",
+    "t": true
+   },
+   {
+    "s": "Dikdörtgenin alanı uzunluk birimiyle (cm) ölçülür.",
+    "t": false,
+    "explain": "Alan, kare birimlerle (cm²) ölçülür."
+   }
+  ]
+ }
+}

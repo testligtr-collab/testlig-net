@@ -1,0 +1,16 @@
+{
+ "simulasyon": "renk-karistirma",
+ "gorev": {
+  "key": "s1-renk-3",
+  "title": "Renk Laboratuvarı 4",
+  "q": "Kırmızıya beyaz eklersek hangi renk olur?",
+  "a": [
+   "pembe"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kırmızı ve beyazı dene.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "su-dongusu",
+ "gorev": {
+  "key": "s5-su-1",
+  "title": "Su Döngüsü 2",
+  "q": "Yüksekte hava sıcaklığı 0 °C’nin altındaysa ne yağar? (yağmur / kar)",
+  "a": [
+   "kar"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kaydırıcıları değiştirip izle.",
+  "note": null,
+  "hide": []
+ }
+}

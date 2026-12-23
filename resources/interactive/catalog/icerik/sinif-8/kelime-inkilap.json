@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Millî Mücadele",
+  "grade": "8. sınıf",
+  "subject": "T.C. İnkılap Tarihi",
+  "mode": "search",
+  "gridSize": 11,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "SAMSUN",
+    "clue": "19 Mayıs 1919"
+   },
+   {
+    "w": "AMASYA",
+    "clue": "Genelge yayımlanan şehir"
+   },
+   {
+    "w": "ERZURUM",
+    "clue": "İlk bölgesel kongre"
+   },
+   {
+    "w": "SİVAS",
+    "clue": "Ulusal kongre"
+   },
+   {
+    "w": "SAKARYA",
+    "clue": "Mustafa Kemal’e mareşallik getiren zafer"
+   },
+   {
+    "w": "LOZAN",
+    "clue": "1923 barış antlaşması"
+   },
+   {
+    "w": "MUDANYA",
+    "clue": "1922 ateşkesi"
+   },
+   {
+    "w": "TBMM",
+    "clue": "23 Nisan 1920’de açıldı"
+   }
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Temizlik Alışkanlığı mı?",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "e",
+    "label": "Temizlik alışkanlığı"
+   },
+   {
+    "id": "h",
+    "label": "Değil"
+   }
+  ],
+  "items": [
+   {
+    "t": "Diş fırçalamak",
+    "c": "e"
+   },
+   {
+    "t": "Banyo yapmak",
+    "c": "e"
+   },
+   {
+    "t": "Tırnak kesmek",
+    "c": "e"
+   },
+   {
+    "t": "Elleri yıkamak",
+    "c": "e"
+   },
+   {
+    "t": "Saçı taramak",
+    "c": "e"
+   },
+   {
+    "t": "Yere tükürmek",
+    "c": "h"
+   },
+   {
+    "t": "Kirli elle yemek",
+    "c": "h"
+   },
+   {
+    "t": "Çöpü sokağa atmak",
+    "c": "h"
+   },
+   {
+    "t": "Kirli çorap giymek",
+    "c": "h"
+   },
+   {
+    "t": "Yemekten sonra ağzı çalkalamak",
+    "c": "e"
+   }
+  ]
+ }
+}

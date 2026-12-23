@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s5-yuzde-4",
+  "title": "Yüzde Hesapla 5",
+  "q": "300 sayısının %20’i kaçtır?",
+  "a": [
+   "60"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Yüzdeyi %20, sayıyı 300 yap.",
+  "note": null,
+  "hide": []
+ }
+}

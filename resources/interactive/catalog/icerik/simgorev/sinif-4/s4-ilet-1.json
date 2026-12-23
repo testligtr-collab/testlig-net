@@ -1,0 +1,16 @@
+{
+ "simulasyon": "iletken-yalitkan",
+ "gorev": {
+  "key": "s4-ilet-1",
+  "title": "Devrede Dene: Plastik cetvel",
+  "q": "Plastik cetvel iletken mi, yalıtkan mı?",
+  "a": [
+   "yalıtkan"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Malzemeyi devreye koy; ampul yanarsa iletkendir.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Karıştırma: Türkçe 6",
+  "grade": "6. sınıf",
+  "subject": "Türkçe",
+  "mode": "anagram",
+  "gridSize": 10,
+  "wordCount": 7,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "İSİM",
+    "clue": "Varlıkları karşılayan sözcük"
+   },
+   {
+    "w": "SIFAT",
+    "clue": "İsmi niteleyen sözcük"
+   },
+   {
+    "w": "ZAMİR",
+    "clue": "İsmin yerini tutan sözcük"
+   },
+   {
+    "w": "YAPIM",
+    "clue": "Yeni sözcük türeten ek"
+   },
+   {
+    "w": "ÇEKİM",
+    "clue": "Sözcüğün anlamını değiştirmeyen ek"
+   },
+   {
+    "w": "KÖK",
+    "clue": "Sözcüğün en küçük anlamlı parçası"
+   },
+   {
+    "w": "SÖZCÜK",
+    "clue": "Anlamlı ses birliği"
+   }
+  ]
+ }
+}

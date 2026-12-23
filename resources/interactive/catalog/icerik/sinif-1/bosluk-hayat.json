@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Hayat Bilgisi",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Yemekten önce ___ yıkarız.",
+    "a": "ellerimizi",
+    "options": [
+     "ayaklarımızı",
+     "kitabımızı"
+    ]
+   },
+   {
+    "s": "Bir haftada ___ gün vardır.",
+    "a": "7",
+    "options": [
+     "5",
+     "10"
+    ]
+   },
+   {
+    "s": "Bayrağımızın rengi kırmızı ve ___.",
+    "a": "beyaz",
+    "options": [
+     "mavi",
+     "yeşil"
+    ]
+   },
+   {
+    "s": "Kırmızı ışıkta ___.",
+    "a": "dururuz",
+    "options": [
+     "geçeriz",
+     "koşarız"
+    ]
+   },
+   {
+    "s": "Dişlerimizi ___ ile fırçalarız.",
+    "a": "diş fırçası",
+    "options": [
+     "tarak",
+     "kaşık"
+    ]
+   },
+   {
+    "s": "Kışın hava ___ olur.",
+    "a": "soğuk",
+    "options": [
+     "sıcak",
+     "kuru"
+    ]
+   },
+   {
+    "s": "Sabah kalkınca ___ yaparız.",
+    "a": "kahvaltı",
+    "options": [
+     "akşam yemeği",
+     "ödev teslimi"
+    ]
+   },
+   {
+    "s": "Acil durumda ___ numarasını ararız.",
+    "a": "112",
+    "options": [
+     "100",
+     "123"
+    ]
+   }
+  ]
+ }
+}

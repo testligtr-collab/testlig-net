@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kesir ve Modeli",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "mode": "match",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "1/2",
+    "b": "bütünün yarısı"
+   },
+   {
+    "a": "1/4",
+    "b": "bütünün çeyreği"
+   },
+   {
+    "a": "3/4",
+    "b": "4 parçadan 3’ü"
+   },
+   {
+    "a": "2/3",
+    "b": "3 parçadan 2’si"
+   },
+   {
+    "a": "5/5",
+    "b": "bir bütün"
+   },
+   {
+    "a": "1/10",
+    "b": "10 parçadan 1’i"
+   },
+   {
+    "a": "3/8",
+    "b": "8 parçadan 3’ü"
+   }
+  ]
+ }
+}

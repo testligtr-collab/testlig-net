@@ -1,0 +1,22 @@
+{
+ "simulasyon": "karekok-kare",
+ "gorev": {
+  "key": "s8-kok-0",
+  "title": "Karekök 1",
+  "q": "√49 kaçtır?",
+  "a": [
+   "7"
+  ],
+  "set": {
+   "A": 49
+  },
+  "click": [],
+  "h": "Tam karelere bak: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100…",
+  "note": null,
+  "hide": [
+   "#ev",
+   "#k",
+   "#ar"
+  ]
+ }
+}

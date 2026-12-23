@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Denklem Terazisi — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Denklem Terazisi</h1>
+  <p class="sub">7. sınıf · Matematik — Terazinin iki kefesinden aynı şeyi çıkar ya da ikiye böl; x’i yalnız bırak!</p>
+<div class="stage"><svg id="svg" viewBox="0 0 640 260" aria-label="Denklem terazisi"></svg></div>
+<div class="row" style="margin-top:10px"><button class="sec" id="s1">İki taraftan 1 çıkar</button><button class="sec" id="sx">İki taraftan x çıkar</button><button class="sec" id="dv">İki tarafı x’in katsayısına böl</button><button id="nw">Yeni denklem</button></div>
+<div class="ev" id="ev" aria-live="polite" style="margin-top:10px"></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Denklem bir <b>terazi</b> gibidir: iki tarafa aynı işlemi yaparsak denge bozulmaz. Amaç x’i bir tarafta yalnız bırakmaktır. Örneğin 2x + 3 = 11 denkleminde iki taraftan 3 çıkarırız (2x = 8), sonra iki tarafı 2’ye böleriz (x = 4).</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+let L, R, X;
+function nw() { X = 1 + Math.floor(Math.random() * 6); const a = 2 + Math.floor(Math.random() * 2), b = 1 + Math.floor(Math.random() * 5), c = Math.random() < .5 ? 0 : 1; L = { x: a, k: b }; R = { x: c, k: a * X + b - c * X }; if (R.k < 0) { R.k += X; L.k += X; } draw('Denklemi çöz: x’i yalnız bırak.'); }
+const txt = (s) => (s.x ? (s.x === 1 ? '' : s.x) + 'x' : '') + (s.x && s.k ? ' + ' : '') + (s.k || !s.x ? s.k : '');
+function pan(cx, s) { let o = '', i = 0; for (let k = 0; k < s.x; k++, i++) o += '<rect x="' + (cx - 100 + (i % 6) * 34) + '" y="' + (140 - Math.floor(i / 6) * 34) + '" width="30" height="30" rx="5" fill="#F97316"/><text x="' + (cx - 85 + (i % 6) * 34) + '" y="' + (160 - Math.floor(i / 6) * 34) + '" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">x</text>';
+  for (let k = 0; k < s.k; k++, i++) o += '<circle cx="' + (cx - 85 + (i % 6) * 34) + '" cy="' + (155 - Math.floor(i / 6) * 34) + '" r="13" fill="#1C7ED6"/><text x="' + (cx - 85 + (i % 6) * 34) + '" y="' + (160 - Math.floor(i / 6) * 34) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">1</text>';
+  return o + '<path d="M' + (cx - 115) + ' 175 H' + (cx + 115) + ' L' + (cx + 95) + ' 190 H' + (cx - 95) + 'Z" fill="#FFD8A8" stroke="#C2410C" stroke-width="2"/>'; }
+function draw(msg, ok) {
+  let s = '<rect width="640" height="260" fill="#F8FAFF"/><rect x="314" y="190" width="12" height="50" fill="#495057"/><rect x="260" y="238" width="120" height="12" rx="5" fill="#495057"/><line x1="160" y1="190" x2="480" y2="190" stroke="#16203F" stroke-width="6"/>';
+  s += pan(160, L) + pan(480, R) + '<text x="320" y="40" text-anchor="middle" font-size="26" font-weight="900" fill="#16203F">' + txt(L) + ' = ' + txt(R) + '</text>';
+  $('svg').innerHTML = s; $('ev').className = ok ? 'ev ok' : 'ev'; $('ev').textContent = msg;
+}
+function check(m) { if (L.x === 1 && !L.k && !R.x) draw('Çözüldü: x = ' + R.k + '. (Kontrol: ' + R.k + ' yerine koyunca denge sağlanıyor.)', true); else draw(m); }
+$('s1').onclick = () => { if (L.k && R.k) { L.k--; R.k--; check('İki taraftan 1 çıkardık, denge bozulmadı.'); } else draw('Bir tarafta hiç 1 kalmadı; başka bir işlem dene.'); };
+$('sx').onclick = () => { if (L.x && R.x) { L.x--; R.x--; check('İki taraftan bir x çıkardık.'); } else draw('Sağ tarafta x yok; x çıkarmaya gerek yok.'); };
+$('dv').onclick = () => { if (R.x) return draw('Önce x’leri bir tarafta topla.'); if (L.k) return draw('Önce sol taraftaki 1’leri çıkar; sonra böl.'); if (L.x > 1 && R.k % L.x === 0) { R.k /= L.x; L.x = 1; check('İki tarafı böldük.'); } else draw('x zaten yalnız.'); };
+$('nw').onclick = nw; nw();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Ailem",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "mode": "search",
+  "gridSize": 8,
+  "wordCount": 8,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "ANNE",
+    "clue": "Bizi dünyaya getiren"
+   },
+   {
+    "w": "BABA",
+    "clue": "Annemizin eşi"
+   },
+   {
+    "w": "DEDE",
+    "clue": "Annemizin ya da babamızın babası"
+   },
+   {
+    "w": "NİNE",
+    "clue": "Büyükannemiz"
+   },
+   {
+    "w": "ABLA",
+    "clue": "Bizden büyük kız kardeş"
+   },
+   {
+    "w": "AĞABEY",
+    "clue": "Bizden büyük erkek kardeş"
+   },
+   {
+    "w": "TEYZE",
+    "clue": "Annemizin kız kardeşi"
+   },
+   {
+    "w": "AMCA",
+    "clue": "Babamızın erkek kardeşi"
+   }
+  ]
+ }
+}

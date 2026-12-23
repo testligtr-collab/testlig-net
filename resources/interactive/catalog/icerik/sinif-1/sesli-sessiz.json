@@ -1,0 +1,80 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sesli mi, Sessiz mi?",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "a",
+    "label": "Sesli harf"
+   },
+   {
+    "id": "b",
+    "label": "Sessiz harf"
+   }
+  ],
+  "items": [
+   {
+    "t": "a",
+    "c": "a"
+   },
+   {
+    "t": "e",
+    "c": "a"
+   },
+   {
+    "t": "ı",
+    "c": "a"
+   },
+   {
+    "t": "i",
+    "c": "a"
+   },
+   {
+    "t": "o",
+    "c": "a"
+   },
+   {
+    "t": "ö",
+    "c": "a"
+   },
+   {
+    "t": "u",
+    "c": "a"
+   },
+   {
+    "t": "ü",
+    "c": "a"
+   },
+   {
+    "t": "k",
+    "c": "b"
+   },
+   {
+    "t": "m",
+    "c": "b"
+   },
+   {
+    "t": "l",
+    "c": "b"
+   },
+   {
+    "t": "t",
+    "c": "b"
+   },
+   {
+    "t": "r",
+    "c": "b"
+   },
+   {
+    "t": "n",
+    "c": "b"
+   }
+  ]
+ }
+}

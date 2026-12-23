@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sıralama — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--bad-s:#FDECF2;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:560px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.stair{display:flex;align-items:flex-end;gap:6px}.stair i{width:26px;background:var(--navy);border-radius:6px;display:block}.stair i:nth-child(odd){background:var(--orange)}
+.hud{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}.pill.r{margin-left:auto}
+.prompt{background:#fff;border-radius:var(--r);padding:14px 16px;margin:12px 0;font-weight:800;font-size:1.15rem;box-shadow:0 6px 20px rgba(22,32,63,.07)}
+.prompt small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-weight:800;font-size:.85rem;margin:0 6px 6px}
+.list{display:flex;flex-direction:column;gap:8px;position:relative}
+.item{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 10px 10px 12px;font-weight:800;font-size:1.08rem;touch-action:none;user-select:none;cursor:grab;transition:transform .15s,border-color .15s,background .15s}
+.item .n{width:32px;height:32px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:.95rem}
+.item.drag{z-index:5;box-shadow:0 12px 30px rgba(22,32,63,.2);transition:none;cursor:grabbing;border-color:var(--orange)}
+.item.ok{border-color:var(--ok);background:var(--ok-s)}.item.ok .n{background:var(--ok)}
+.item.bad{border-color:var(--bad);background:var(--bad-s)}.item.bad .n{background:var(--bad)}
+.mv{display:flex;gap:4px}
+.mv button{width:40px;height:40px;border-radius:10px;background:var(--bg);font-weight:900;color:var(--navy)}
+.mv button:disabled{opacity:.3}
+.act{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.fb{min-height:24px;text-align:center;font-weight:800;margin-top:10px}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <div class="stair" aria-hidden="true"><i style="height:20px"></i><i style="height:36px"></i><i style="height:52px"></i><i style="height:68px"></i><i style="height:84px"></i></div>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Sıralama</h1>
+      <p>Kartları sürükleyerek ya da ok düğmeleriyle doğru sıraya diz, sonra “Kontrol et”e bas. İlk denemede bilirsen daha çok puan!</p>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud">
+      <div class="pill"><small>Tur</small><span id="h-r">1</span>/<span id="h-n">0</span></div>
+      <div class="pill"><small>Puan</small><span id="h-score">0</span></div>
+      <div class="pill r"><small>Deneme</small><span id="h-try">1</span></div>
+    </div>
+    <div class="prompt" id="g-prompt"></div>
+    <div class="ends"><span id="g-top"></span></div>
+    <div class="list" id="list"></div>
+    <div class="ends" style="margin-top:6px"><span></span><span id="g-bot"></span></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div class="act"><button class="btn" id="b-check">Kontrol et</button></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats"><div class="stat"><b id="e-first">0</b><small>İlk denemede</small></div><div class="stat"><b id="e-tries">0</b><small>Toplam deneme</small></div><div class="stat"><b id="e-time">0:00</b><small>Süre</small></div></div>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount,
+          rounds: [{ prompt, hint?, top?: "üstteki uç etiketi", bottom?: "alttaki uç etiketi", items: [DOĞRU SIRAYLA 3–7 öğe], explain? }]
+  Sonuç: "testlig:game-result", game: "siralama".
+-->
+<script type="application/json" id="testlig-game-data">
+{
+  "title": "Sıralama Ustası",
+  "grade": "4–6. sınıf",
+  "subject": "Karma",
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "rounds": [
+    {"prompt": "Kelebeğin yaşam döngüsünü sırala.", "top": "İlk", "bottom": "Son", "items": ["Yumurta", "Tırtıl", "Pupa (koza)", "Kelebek"], "explain": "Kelebek yumurtadan tırtıl olarak çıkar, pupa evresinden sonra ergin kelebek olur."},
+    {"prompt": "Sayıları küçükten büyüğe sırala.", "top": "En küçük", "bottom": "En büyük", "items": ["0,25", "1/2", "0,7", "3/4"], "explain": "1/2 = 0,5 ve 3/4 = 0,75'tir."},
+    {"prompt": "Gezegenleri Güneş'e en yakından en uzağa sırala.", "top": "En yakın", "bottom": "En uzak", "items": ["Merkür", "Venüs", "Dünya", "Mars", "Jüpiter"]},
+    {"prompt": "Olayları eskiden yeniye sırala.", "top": "En eski", "bottom": "En yeni", "items": ["Malazgirt Savaşı", "İstanbul'un Fethi", "TBMM'nin açılışı", "Cumhuriyet'in ilanı"], "explain": "1071, 1453, 1920, 1923."},
+    {"prompt": "Uzunluk birimlerini küçükten büyüğe sırala.", "top": "En küçük", "bottom": "En büyük", "items": ["Milimetre", "Santimetre", "Metre", "Kilometre"]}
+  ]
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const rounds = (raw.rounds || []).filter((r) => r && Array.isArray(r.items) && r.items.length >= 3).map((r) => ({ ...r, items: r.items.slice(0, 7).map(String) }));
+  const cfg = { title: raw.title || 'Sıralama', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  let st;
+  function start() {
+    if (!rounds.length) { alert('Bu oyun için içerik bulunamadı.'); return; }
+    st = { r: -1, score: 0, first: 0, tries: 0, t0: Date.now() }; $('h-n').textContent = rounds.length; $('h-score').textContent = 0; show('s-game'); nextRound();
+  }
+  function nextRound() {
+    st.r++; if (st.r >= rounds.length) return finish();
+    const R = rounds[st.r]; let order = shuffle(R.items.map((_, i) => i)); for (let k = 0; k < 10 && order.every((v, i) => v === i); k++) order = shuffle(order);
+    st.cur = { R, order, try: 1, done: false };
+    $('h-r').textContent = st.r + 1; $('h-try').textContent = 1;
+    $('g-prompt').innerHTML = esc(R.prompt) + (R.hint ? '<small>' + esc(R.hint) + '</small>' : '');
+    $('g-top').textContent = R.top ? '↑ ' + R.top : ''; $('g-bot').textContent = R.bottom ? R.bottom + ' ↓' : '';
+    $('fb').textContent = ''; $('b-check').textContent = 'Kontrol et'; render();
+  }
+  function render(marks) {
+    const c = st.cur, L = $('list'); L.innerHTML = '';
+    c.order.forEach((v, pos) => {
+      const it = document.createElement('div'); it.className = 'item' + (marks ? (marks[pos] ? ' ok' : ' bad') : ''); it.dataset.pos = pos;
+      it.innerHTML = '<span class="n">' + (pos + 1) + '</span><span>' + esc(c.R.items[v]) + '</span><span class="mv"><button type="button" aria-label="Yukarı taşı"' + (pos === 0 || c.done ? ' disabled' : '') + '>↑</button><button type="button" aria-label="Aşağı taşı"' + (pos === c.order.length - 1 || c.done ? ' disabled' : '') + '>↓</button></span>';
+      const [u, d] = it.querySelectorAll('.mv button');
+      u.onclick = (e) => { e.stopPropagation(); swap(pos, pos - 1, pos - 1); }; d.onclick = (e) => { e.stopPropagation(); swap(pos, pos + 1, pos + 1); };
+      if (!c.done) dragify(it, pos);
+      L.appendChild(it);
+    });
+  }
+  function swap(a, b, focus) { const o = st.cur.order; [o[a], o[b]] = [o[b], o[a]]; $('fb').textContent = ''; render(); const btn = $('list').children[focus]?.querySelector('.mv button:not([disabled])'); btn && btn.focus(); }
+  function dragify(el, pos) {
+    let y0 = 0, on = false, h = 0;
+    el.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; on = true; y0 = e.clientY; h = el.offsetHeight + 8; el.setPointerCapture(e.pointerId); el.classList.add('drag'); });
+    el.addEventListener('pointermove', (e) => {
+      if (!on) return; const dy = e.clientY - y0; el.style.transform = 'translateY(' + dy + 'px)';
+      const tgt = Math.max(0, Math.min(st.cur.order.length - 1, pos + Math.round(dy / h)));
+      [...$('list').children].forEach((o, i) => { if (o === el) return; let s = 0; if (tgt > pos && i > pos && i <= tgt) s = -h; if (tgt < pos && i < pos && i >= tgt) s = h; o.style.transform = s ? 'translateY(' + s + 'px)' : ''; });
+      el.dataset.tgt = tgt;
+    });
+    const up = () => { if (!on) return; on = false; const tgt = Number(el.dataset.tgt ?? pos); const o = st.cur.order; const [v] = o.splice(pos, 1); o.splice(tgt, 0, v); $('fb').textContent = ''; render(); };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  function check() {
+    const c = st.cur;
+    if (c.done) return nextRound();
+    st.tries++; const marks = c.order.map((v, i) => v === i), all = marks.every(Boolean);
+    if (all) {
+      c.done = true; const pts = c.try === 1 ? 30 : c.try === 2 ? 20 : 10; st.score += pts; if (c.try === 1) st.first++;
+      $('h-score').textContent = st.score; render(marks);
+      $('fb').style.color = 'var(--ok)'; $('fb').textContent = 'Doğru sıra! +' + pts + (c.R.explain ? ' · ' + c.R.explain : '');
+      $('b-check').textContent = st.r + 1 < rounds.length ? 'Sonraki tur →' : 'Sonuçları gör';
+    } else {
+      const n = marks.filter(Boolean).length; render(marks);
+      $('fb').style.color = 'var(--bad)'; $('fb').textContent = n + ' kart doğru yerde. Kırmızıları yeniden diz.';
+      c.try++; $('h-try').textContent = c.try;
+      if (c.try > 3) { c.done = true; c.order = c.R.items.map((_, i) => i); render(c.order.map(() => true)); $('fb').style.color = 'var(--muted)'; $('fb').textContent = 'Doğru sıra bu.' + (c.R.explain ? ' ' + c.R.explain : ''); $('b-check').textContent = st.r + 1 < rounds.length ? 'Sonraki tur →' : 'Sonuçları gör'; }
+    }
+  }
+  function finish() {
+    const n = rounds.length, sec = Math.round((Date.now() - st.t0) / 1000);
+    const stars = st.first === n ? 3 : st.first >= Math.ceil(n * .6) ? 2 : st.score > 0 ? 1 : 0;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-first').textContent = st.first + '/' + n; $('e-tries').textContent = st.tries; $('e-time').textContent = fmt(sec);
+    $('e-msg').textContent = ['Bir dahakine!', 'İyi deneme!', 'Çok iyi!', 'Sıralama ustası! 🏅'][stars];
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const result = { type: 'testlig:game-result', game: 'siralama', score: st.score, correct: st.first, wrong: n - st.first, bestStreak: null, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(result, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: result }));
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start; $('b-check').onclick = check;
+})();
+</script>
+</body>
+</html>

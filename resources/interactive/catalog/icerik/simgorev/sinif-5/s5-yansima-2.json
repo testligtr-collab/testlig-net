@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yansima",
+ "gorev": {
+  "key": "s5-yansima-2",
+  "title": "Yansıma Yasası 3",
+  "q": "Fenerin gelme açısını 70° yap. Yansıma açısı kaç?",
+  "a": [
+   "70"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Gelme açısı yansıma açısına eşittir.",
+  "note": null,
+  "hide": []
+ }
+}

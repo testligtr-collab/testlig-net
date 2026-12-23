@@ -1,0 +1,16 @@
+{
+ "simulasyon": "iletken-yalitkan",
+ "gorev": {
+  "key": "s5-ilet-1",
+  "title": "Kablonun Kılıfı",
+  "q": "Kabloların dışı hangi tür maddeyle kaplanır? (iletken / yalıtkan)",
+  "a": [
+   "yalıtkan"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Bizi elektrik çarpmasından korumak için…",
+  "note": null,
+  "hide": []
+ }
+}

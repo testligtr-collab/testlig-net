@@ -1,0 +1,76 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangisine Tam Bölünür?",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "2",
+    "label": "Sadece 2’ye"
+   },
+   {
+    "id": "3",
+    "label": "Sadece 3’e"
+   },
+   {
+    "id": "6",
+    "label": "Hem 2’ye hem 3’e (6’ya)"
+   }
+  ],
+  "items": [
+   {
+    "t": "14",
+    "c": "2"
+   },
+   {
+    "t": "21",
+    "c": "3"
+   },
+   {
+    "t": "18",
+    "c": "6"
+   },
+   {
+    "t": "22",
+    "c": "2"
+   },
+   {
+    "t": "27",
+    "c": "3"
+   },
+   {
+    "t": "24",
+    "c": "6"
+   },
+   {
+    "t": "38",
+    "c": "2"
+   },
+   {
+    "t": "51",
+    "c": "3"
+   },
+   {
+    "t": "36",
+    "c": "6"
+   },
+   {
+    "t": "44",
+    "c": "2"
+   },
+   {
+    "t": "57",
+    "c": "3"
+   },
+   {
+    "t": "42",
+    "c": "6"
+   }
+  ]
+ }
+}

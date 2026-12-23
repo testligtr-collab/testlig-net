@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doğrusal Denklemler ve Eğim — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Doğrusal Denklemler ve Eğim</h1>
+  <p class="sub">8. sınıf · Matematik — m ve n’yi değiştir, y = mx + n doğrusunun nasıl değiştiğini gör.</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 400 400" aria-label="Koordinat düzlemi"></svg></div>
+<div class="panel"><div class="lab"><label for="m">Eğim m</label><span id="mv"></span></div><input type="range" id="m" min="-3" max="3" step=".5" value="1">
+<div class="lab"><label for="n">n (y’yi kestiği yer)</label><span id="nv"></span></div><input type="range" id="n" min="-5" max="5" value="2">
+<div class="big"><div><b id="eq"></b><small>Denklem</small></div></div><div id="tb" style="font-weight:800;line-height:1.7"></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>y = mx + n biçimindeki denklemler <b>doğrusal denklemlerdir</b>; grafikleri bir doğrudur. <b>m eğimdir</b>: m > 0 ise doğru sağa doğru yükselir, m < 0 ise alçalır, m = 0 ise x eksenine paraleldir. <b>n</b>, doğrunun y eksenini kestiği noktadır. Eğim = dikey değişim ÷ yatay değişim.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+function draw() {
+  const m = +$('m').value, n = +$('n').value, U = 20, X = (x) => 200 + x * U, Y = (y) => 200 - y * U;
+  let s = '<rect width="400" height="400" fill="#F8FAFF"/>';
+  for (let i = -10; i <= 10; i++) s += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="400" stroke="#E3E8F2"/><line x1="0" y1="' + Y(i) + '" x2="400" y2="' + Y(i) + '" stroke="#E3E8F2"/>';
+  s += '<line x1="0" y1="200" x2="400" y2="200" stroke="#16203F" stroke-width="2"/><line x1="200" y1="0" x2="200" y2="400" stroke="#16203F" stroke-width="2"/><text x="388" y="194" font-size="13" font-weight="900">x</text><text x="206" y="14" font-size="13" font-weight="900">y</text>';
+  for (let i = -8; i <= 8; i += 2) if (i) s += '<text x="' + X(i) + '" y="214" text-anchor="middle" font-size="10" fill="#5B6585">' + i + '</text><text x="194" y="' + (Y(i) + 4) + '" text-anchor="end" font-size="10" fill="#5B6585">' + i + '</text>';
+  s += '<line x1="' + X(-10) + '" y1="' + Y(m * -10 + n) + '" x2="' + X(10) + '" y2="' + Y(m * 10 + n) + '" stroke="#F97316" stroke-width="4"/>';
+  s += '<path d="M' + X(0) + ' ' + Y(n) + ' H' + X(1) + ' V' + Y(n + m) + '" fill="none" stroke="#0CA678" stroke-width="3" stroke-dasharray="5 4"/><text x="' + (X(0.5)) + '" y="' + (Y(n) + (m >= 0 ? 16 : -6)) + '" text-anchor="middle" font-size="11" font-weight="900" fill="#0CA678">1</text><text x="' + (X(1) + 6) + '" y="' + Y(n + m / 2) + '" font-size="11" font-weight="900" fill="#0CA678">' + m + '</text>';
+  s += '<circle cx="' + X(0) + '" cy="' + Y(n) + '" r="6" fill="#1C7ED6"/>';
+  $('svg').innerHTML = s;
+  const f = (v) => String(v).replace('-', '−').replace('.', ','); $('mv').textContent = f(m); $('nv').textContent = f(n);
+  $('eq').textContent = 'y = ' + (m === 0 ? '' : (m === 1 ? '' : m === -1 ? '−' : f(m)) + 'x') + (n === 0 ? (m === 0 ? '0' : '') : (m === 0 ? f(n) : (n > 0 ? ' + ' + n : ' − ' + -n)));
+  $('tb').innerHTML = 'x: ' + [-2, -1, 0, 1, 2].join(' · ') + '<br>y: ' + [-2, -1, 0, 1, 2].map((x) => f(m * x + n)).join(' · ');
+  $('ev').className = 'ev'; $('ev').textContent = (m > 0 ? 'm > 0: doğru sağa doğru yükseliyor.' : m < 0 ? 'm < 0: doğru sağa doğru alçalıyor.' : 'm = 0: doğru x eksenine paralel.') + ' Doğru y eksenini (0, ' + f(n) + ') noktasında kesiyor.';
+}
+$('m').oninput = draw; $('n').oninput = draw; draw();
+
+}
+</script>
+</body>
+</html>

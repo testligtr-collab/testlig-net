@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Pil mi, Şehir Elektriği mi?",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "p",
+    "label": "Pille çalışır"
+   },
+   {
+    "id": "s",
+    "label": "Şehir elektriğiyle çalışır"
+   }
+  ],
+  "items": [
+   {
+    "t": "Uzaktan kumanda",
+    "c": "p"
+   },
+   {
+    "t": "Buzdolabı",
+    "c": "s"
+   },
+   {
+    "t": "Kol saati",
+    "c": "p"
+   },
+   {
+    "t": "Çamaşır makinesi",
+    "c": "s"
+   },
+   {
+    "t": "El feneri",
+    "c": "p"
+   },
+   {
+    "t": "Fırın",
+    "c": "s"
+   },
+   {
+    "t": "Oyuncak araba",
+    "c": "p"
+   },
+   {
+    "t": "Ütü",
+    "c": "s"
+   },
+   {
+    "t": "Duvar saati",
+    "c": "p"
+   },
+   {
+    "t": "Bulaşık makinesi",
+    "c": "s"
+   }
+  ]
+ }
+}

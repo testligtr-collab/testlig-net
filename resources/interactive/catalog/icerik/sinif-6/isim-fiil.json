@@ -1,0 +1,80 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "İsim mi, Fiil mi?",
+  "grade": "6. sınıf",
+  "subject": "Türkçe",
+  "rounds": 14,
+  "categories": [
+   {
+    "id": "i",
+    "label": "İsim"
+   },
+   {
+    "id": "f",
+    "label": "Fiil (çekimli)"
+   }
+  ],
+  "items": [
+   {
+    "t": "masa",
+    "c": "i"
+   },
+   {
+    "t": "Ankara",
+    "c": "i"
+   },
+   {
+    "t": "kitap",
+    "c": "i"
+   },
+   {
+    "t": "deniz",
+    "c": "i"
+   },
+   {
+    "t": "Ali",
+    "c": "i"
+   },
+   {
+    "t": "kalem",
+    "c": "i"
+   },
+   {
+    "t": "ağaç",
+    "c": "i"
+   },
+   {
+    "t": "koştu",
+    "c": "f"
+   },
+   {
+    "t": "okuyacak",
+    "c": "f"
+   },
+   {
+    "t": "geldim",
+    "c": "f"
+   },
+   {
+    "t": "yazıyor",
+    "c": "f"
+   },
+   {
+    "t": "gülmüş",
+    "c": "f"
+   },
+   {
+    "t": "uyudu",
+    "c": "f"
+   },
+   {
+    "t": "çalışırız",
+    "c": "f"
+   }
+  ]
+ }
+}

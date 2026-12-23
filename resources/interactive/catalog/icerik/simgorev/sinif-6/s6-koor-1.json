@@ -1,0 +1,18 @@
+{
+ "simulasyon": "koordinat",
+ "gorev": {
+  "key": "s6-koor-1",
+  "title": "Koordinat Düzlemi 2",
+  "q": "(2, −5) noktası hangi bölgededir?",
+  "a": [
+   "iv",
+   "4",
+   "ıv"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Bölgeler saat yönünün tersine numaralanır: sağ üst I.",
+  "note": null,
+  "hide": []
+ }
+}

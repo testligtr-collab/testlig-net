@@ -1,0 +1,57 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tarihimizi Sırala",
+  "grade": "4. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": [
+   {
+    "prompt": "Atatürk’ün hayatını sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Selanik’te doğdu",
+     "Askerî okula gitti",
+     "Çanakkale’de savaştı",
+     "Cumhuriyeti ilan etti"
+    ]
+   },
+   {
+    "prompt": "Millî bayramları yıl içindeki sıraya koy.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "23 Nisan",
+     "19 Mayıs",
+     "30 Ağustos",
+     "29 Ekim"
+    ]
+   },
+   {
+    "prompt": "Bir ürünün aşamaları.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Ham madde",
+     "Fabrikada üretim",
+     "Paketleme",
+     "Mağazada satış"
+    ]
+   },
+   {
+    "prompt": "Teknolojik gelişmeyi sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Mektup",
+     "Telgraf",
+     "Telefon",
+     "Akıllı telefon"
+    ]
+   }
+  ]
+ }
+}

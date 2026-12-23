@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Yenilenebilir mi, Değil mi?",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "y",
+    "label": "Yenilenebilir"
+   },
+   {
+    "id": "n",
+    "label": "Yenilenemez"
+   }
+  ],
+  "items": [
+   {
+    "t": "Güneş",
+    "c": "y"
+   },
+   {
+    "t": "Rüzgâr",
+    "c": "y"
+   },
+   {
+    "t": "Kömür",
+    "c": "n"
+   },
+   {
+    "t": "Petrol",
+    "c": "n"
+   },
+   {
+    "t": "Jeotermal",
+    "c": "y"
+   },
+   {
+    "t": "Doğal gaz",
+    "c": "n"
+   },
+   {
+    "t": "Hidroelektrik",
+    "c": "y"
+   },
+   {
+    "t": "Biyokütle",
+    "c": "y"
+   },
+   {
+    "t": "Nükleer (uranyum)",
+    "c": "n"
+   },
+   {
+    "t": "Dalga enerjisi",
+    "c": "y"
+   }
+  ]
+ }
+}

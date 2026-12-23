@@ -1,0 +1,134 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Numbers 1–20",
+  "grade": "3. sınıf",
+  "subject": "İngilizce",
+  "timeLimit": 60,
+  "questions": [
+   {
+    "q": "“seven” hangi sayı?",
+    "options": [
+     "7",
+     "5",
+     "11",
+     "17"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“twelve” hangi sayı?",
+    "options": [
+     "2",
+     "20",
+     "12",
+     "11"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "“three” hangi sayı?",
+    "options": [
+     "13",
+     "3",
+     "30",
+     "8"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "“fifteen” hangi sayı?",
+    "options": [
+     "50",
+     "5",
+     "16",
+     "15"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "“eight” hangi sayı?",
+    "options": [
+     "8",
+     "18",
+     "80",
+     "6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“twenty” hangi sayı?",
+    "options": [
+     "2",
+     "12",
+     "20",
+     "10"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "“eleven” hangi sayı?",
+    "options": [
+     "7",
+     "11",
+     "1",
+     "12"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "“nine” hangi sayı?",
+    "options": [
+     "19",
+     "9",
+     "6",
+     "5"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "“fourteen” hangi sayı?",
+    "options": [
+     "4",
+     "40",
+     "14",
+     "24"
+    ],
+    "answer": 2
+   },
+   {
+    "q": "“six” hangi sayı?",
+    "options": [
+     "16",
+     "9",
+     "60",
+     "6"
+    ],
+    "answer": 3
+   },
+   {
+    "q": "“ten” hangi sayı?",
+    "options": [
+     "10",
+     "1",
+     "100",
+     "20"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“nineteen” hangi sayı?",
+    "options": [
+     "9",
+     "90",
+     "19",
+     "17"
+    ],
+    "answer": 2
+   }
+  ]
+ }
+}

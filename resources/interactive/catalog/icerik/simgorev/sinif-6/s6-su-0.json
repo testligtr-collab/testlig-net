@@ -1,0 +1,17 @@
+{
+ "simulasyon": "su-dongusu",
+ "gorev": {
+  "key": "s6-su-0",
+  "title": "Yoğuşma",
+  "q": "Su buharının soğuyup su damlalarına dönüşmesine ne denir?",
+  "a": [
+   "yoğuşma",
+   "yogusma"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Bulutlar böyle oluşur.",
+  "note": null,
+  "hide": []
+ }
+}

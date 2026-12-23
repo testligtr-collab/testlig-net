@@ -1,0 +1,68 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Üçgenleri Sınıflandır",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "e",
+    "label": "Eşkenar"
+   },
+   {
+    "id": "i",
+    "label": "İkizkenar"
+   },
+   {
+    "id": "c",
+    "label": "Çeşitkenar"
+   }
+  ],
+  "items": [
+   {
+    "t": "5, 5, 5 cm",
+    "c": "e"
+   },
+   {
+    "t": "5, 5, 8 cm",
+    "c": "i"
+   },
+   {
+    "t": "3, 4, 5 cm",
+    "c": "c"
+   },
+   {
+    "t": "7, 7, 7 cm",
+    "c": "e"
+   },
+   {
+    "t": "6, 6, 4 cm",
+    "c": "i"
+   },
+   {
+    "t": "4, 6, 9 cm",
+    "c": "c"
+   },
+   {
+    "t": "Üç kenarı eşit",
+    "c": "e"
+   },
+   {
+    "t": "Yalnız iki kenarı eşit",
+    "c": "i"
+   },
+   {
+    "t": "Hiçbir kenarı eşit değil",
+    "c": "c"
+   },
+   {
+    "t": "10, 10, 3 cm",
+    "c": "i"
+   }
+  ]
+ }
+}

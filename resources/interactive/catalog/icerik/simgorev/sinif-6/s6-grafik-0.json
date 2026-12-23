@@ -1,0 +1,17 @@
+{
+ "simulasyon": "sutun-grafik",
+ "gorev": {
+  "key": "s6-grafik-0",
+  "title": "Veri Analizi 1",
+  "q": "Grafikte en az seçilen meyve hangisi?",
+  "a": [
+   "üzüm",
+   "uzum"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Grafikteki ilk değerleri kullan.",
+  "note": null,
+  "hide": []
+ }
+}

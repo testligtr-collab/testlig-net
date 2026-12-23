@@ -1,0 +1,68 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Pozitif mi, Negatif mi?",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "p",
+    "label": "Pozitif sonuç"
+   },
+   {
+    "id": "n",
+    "label": "Negatif sonuç"
+   },
+   {
+    "id": "s",
+    "label": "Sıfır"
+   }
+  ],
+  "items": [
+   {
+    "t": "(−3) + 5",
+    "c": "p"
+   },
+   {
+    "t": "(−7) + 2",
+    "c": "n"
+   },
+   {
+    "t": "4 + (−4)",
+    "c": "s"
+   },
+   {
+    "t": "(−2) · (−3)",
+    "c": "p"
+   },
+   {
+    "t": "(−5) · 2",
+    "c": "n"
+   },
+   {
+    "t": "0 · (−9)",
+    "c": "s"
+   },
+   {
+    "t": "8 − 10",
+    "c": "n"
+   },
+   {
+    "t": "(−1) − (−6)",
+    "c": "p"
+   },
+   {
+    "t": "−3 + 3",
+    "c": "s"
+   },
+   {
+    "t": "(−12) ÷ 4",
+    "c": "n"
+   }
+  ]
+ }
+}

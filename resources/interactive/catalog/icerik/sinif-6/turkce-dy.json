@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Türkçe 6",
+  "grade": "6. sınıf",
+  "subject": "Türkçe",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Sıfatlar isimleri niteler ya da belirtir.",
+    "t": true
+   },
+   {
+    "s": "“Bu kalem” sözünde “bu” işaret sıfatıdır.",
+    "t": true
+   },
+   {
+    "s": "Zamirler isimlerin yerini tutar.",
+    "t": true
+   },
+   {
+    "s": "“Okulun bahçesi” bir sıfat tamlamasıdır.",
+    "t": false,
+    "explain": "“Okulun bahçesi” belirtili isim tamlamasıdır."
+   },
+   {
+    "s": "Çekim ekleri sözcüğün anlamını değiştirmez.",
+    "t": true
+   },
+   {
+    "s": "Yapım ekleri yeni sözcük türetir.",
+    "t": true
+   },
+   {
+    "s": "“Ve” bir zamirdir.",
+    "t": false,
+    "explain": "“Ve” bir bağlaçtır."
+   },
+   {
+    "s": "Edatlar tek başına anlam taşımaz.",
+    "t": true
+   },
+   {
+    "s": "“Kırmızı” sözcüğü her zaman fiildir.",
+    "t": false,
+    "explain": "“Kırmızı” bir isim ya da sıfattır."
+   },
+   {
+    "s": "Ünlemler duyguları anlatır.",
+    "t": true
+   }
+  ]
+ }
+}

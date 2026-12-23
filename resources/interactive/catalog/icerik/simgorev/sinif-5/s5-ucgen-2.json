@@ -1,0 +1,18 @@
+{
+ "simulasyon": "ucgen-acilar",
+ "gorev": {
+  "key": "s5-ucgen-2",
+  "title": "Üçgenin Açıları 3",
+  "q": "Açılarından biri 100° ise bu üçgen ne tür bir üçgendir?",
+  "a": [
+   "geniş açılı",
+   "geniş açılı üçgen",
+   "genis acili"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Köşeleri sürükleyip açılara bak.",
+  "note": null,
+  "hide": []
+ }
+}

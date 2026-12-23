@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Mevsimler ve İklim",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "search",
+  "gridSize": 11,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "EKSEN",
+    "clue": "Dünya’nın 23,5° eğik olan hayalî çizgisi"
+   },
+   {
+    "w": "EKİNOKS",
+    "clue": "Gece ile gündüzün eşit olduğu tarih"
+   },
+   {
+    "w": "GÜNDÖNÜMÜ",
+    "clue": "En uzun ya da en kısa gündüzün yaşandığı tarih"
+   },
+   {
+    "w": "İKLİM",
+    "clue": "Uzun yıllar boyunca görülen hava olaylarının ortalaması"
+   },
+   {
+    "w": "RÜZGAR",
+    "clue": "Basınç farkından doğan hava hareketi"
+   },
+   {
+    "w": "NEM",
+    "clue": "Havadaki su buharı miktarı"
+   },
+   {
+    "w": "METEOROLOJİ",
+    "clue": "Hava olaylarını inceleyen bilim"
+   },
+   {
+    "w": "KLİMATOLOG",
+    "clue": "İklim bilimci"
+   }
+  ]
+ }
+}

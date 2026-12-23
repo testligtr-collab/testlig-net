@@ -1,0 +1,16 @@
+{
+ "simulasyon": "olcek",
+ "gorev": {
+  "key": "s7-olcek-0",
+  "title": "Ölçek 1",
+  "q": "1:1 000 000 ölçekte 2,5 cm gerçekte kaç km?",
+  "a": [
+   "25"
+  ],
+  "set": {},
+  "click": [],
+  "h": "1 cm, ölçek paydası ÷ 100 000 km’dir.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Millî Mücadele Kronolojisi",
+  "grade": "8. sınıf",
+  "subject": "T.C. İnkılap Tarihi",
+  "rounds": [
+   {
+    "prompt": "Eskiden yeniye sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Samsun’a çıkış",
+     "Amasya Genelgesi",
+     "Erzurum Kongresi",
+     "Sivas Kongresi",
+     "TBMM’nin açılışı"
+    ]
+   },
+   {
+    "prompt": "Muharebeleri sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "I. İnönü",
+     "II. İnönü",
+     "Sakarya",
+     "Büyük Taarruz"
+    ]
+   },
+   {
+    "prompt": "İnkılapları sırala.",
+    "top": "En eski",
+    "bottom": "En yeni",
+    "items": [
+     "Saltanatın kaldırılması",
+     "Cumhuriyetin ilanı",
+     "Halifeliğin kaldırılması",
+     "Harf İnkılabı",
+     "Soyadı Kanunu"
+    ]
+   }
+  ]
+ }
+}

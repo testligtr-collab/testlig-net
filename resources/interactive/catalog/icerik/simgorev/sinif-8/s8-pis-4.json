@@ -1,0 +1,18 @@
+{
+ "simulasyon": "pisagor",
+ "gorev": {
+  "key": "s8-pis-4",
+  "title": "Hipotenüs Tahmini",
+  "q": "Dik kenarları 2 ve 3 olan üçgenin hipotenüsü hangi iki tam sayı arasındadır? (örnek: 3 ile 4)",
+  "a": [
+   "3 ile 4",
+   "3-4",
+   "3ile4"
+  ],
+  "set": {},
+  "click": [],
+  "h": "c² = 13.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "denklem-terazi",
+ "gorev": {
+  "key": "s7-denk-0",
+  "title": "Denklem Çöz 1",
+  "q": "2x + 3 = 11 denkleminde x kaçtır? (Terazide iki tarafa aynı işlemi yaparak düşün.)",
+  "a": [
+   "4"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Önce sabitleri, sonra x’leri bir tarafta topla.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s4-bolme-1",
+  "title": "Bölme ve Kalan 2",
+  "q": "30 ÷ 6 işleminde bölüm kaçtır?",
+  "a": [
+   "5"
+  ],
+  "set": {
+   "n": 30,
+   "c": 6
+  },
+  "click": [],
+  "h": "Kalan 0; kontrol: 6 × 5 + 0 = 30.",
+  "note": null,
+  "hide": []
+ }
+}

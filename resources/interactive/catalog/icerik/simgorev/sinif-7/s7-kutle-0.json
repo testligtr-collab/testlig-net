@@ -1,0 +1,17 @@
+{
+ "simulasyon": "kutle-agirlik",
+ "gorev": {
+  "key": "s7-kutle-0",
+  "title": "Kütle Değişir mi?",
+  "q": "Bir cismi Ay’a götürünce kütlesi değişir mi? (evet / hayır)",
+  "a": [
+   "hayır",
+   "hayir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Değişen ağırlıktır.",
+  "note": null,
+  "hide": []
+ }
+}

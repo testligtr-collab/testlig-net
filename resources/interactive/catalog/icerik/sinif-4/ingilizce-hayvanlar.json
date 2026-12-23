@@ -1,0 +1,63 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Animals",
+  "grade": "4. sınıf",
+  "subject": "İngilizce",
+  "mode": "memory",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "cat",
+    "b": "kedi"
+   },
+   {
+    "a": "dog",
+    "b": "köpek"
+   },
+   {
+    "a": "bird",
+    "b": "kuş"
+   },
+   {
+    "a": "horse",
+    "b": "at"
+   },
+   {
+    "a": "fish",
+    "b": "balık"
+   },
+   {
+    "a": "rabbit",
+    "b": "tavşan"
+   },
+   {
+    "a": "cow",
+    "b": "inek"
+   },
+   {
+    "a": "sheep",
+    "b": "koyun"
+   },
+   {
+    "a": "duck",
+    "b": "ördek"
+   },
+   {
+    "a": "bear",
+    "b": "ayı"
+   },
+   {
+    "a": "lion",
+    "b": "aslan"
+   },
+   {
+    "a": "monkey",
+    "b": "maymun"
+   }
+  ]
+ }
+}

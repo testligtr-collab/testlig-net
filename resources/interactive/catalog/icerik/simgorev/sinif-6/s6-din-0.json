@@ -1,0 +1,16 @@
+{
+ "simulasyon": "dinamometre",
+ "gorev": {
+  "key": "s6-din-0",
+  "title": "Ağırlık Ölç",
+  "q": "5 N ve 10 N’u birlikte as. Toplam ağırlık kaç N?",
+  "a": [
+   "15"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İki ağırlığı ekle.",
+  "note": null,
+  "hide": []
+ }
+}

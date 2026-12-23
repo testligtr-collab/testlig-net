@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Büyüklük ve Birimi",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Kütle",
+    "b": "kilogram"
+   },
+   {
+    "a": "Ağırlık",
+    "b": "newton"
+   },
+   {
+    "a": "Sürat",
+    "b": "m/s"
+   },
+   {
+    "a": "Sıcaklık",
+    "b": "°C"
+   },
+   {
+    "a": "Hacim",
+    "b": "litre"
+   },
+   {
+    "a": "Elektrik akımı",
+    "b": "amper"
+   },
+   {
+    "a": "Gerilim",
+    "b": "volt"
+   }
+  ]
+ }
+}

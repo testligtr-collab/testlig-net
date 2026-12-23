@@ -1,0 +1,17 @@
+{
+ "simulasyon": "seri-paralel",
+ "gorev": {
+  "key": "s7-devre-0",
+  "title": "Seri ve Paralel 1",
+  "q": "Seri bağlı devrede bir ampulü sök. Diğer ampuller yanar mı? (evet / hayır)",
+  "a": [
+   "hayır",
+   "hayir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ampule dokunarak sök ve sonucu izle.",
+  "note": null,
+  "hide": []
+ }
+}

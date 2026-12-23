@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dik Dairesel Silindir — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Dik Dairesel Silindir</h1>
+  <p class="sub">8. sınıf · Matematik — Yarıçap ve yüksekliği değiştir; silindirin açınımını, yüzey alanını ve hacmini gör.</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 440 320" aria-label="Silindir ve açınımı"></svg></div>
+<div class="panel"><div class="lab"><label for="r">Yarıçap r</label><span id="rv"></span></div><input type="range" id="r" min="1" max="5" value="2"><div class="lab"><label for="h">Yükseklik h</label><span id="hv"></span></div><input type="range" id="h" min="1" max="8" value="5">
+<div class="big"><div><b id="TA"></b><small>Taban alanı</small></div><div><b id="YA"></b><small>Yüzey alanı</small></div><div><b id="V"></b><small>Hacim</small></div></div><div class="ev ok" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Dik dairesel silindirin açınımı <b>iki daire</b> ve bir <b>dikdörtgenden</b> oluşur; dikdörtgenin uzun kenarı tabanın çevresine (2πr) eşittir. <b>Yüzey alanı = 2πr² + 2πrh</b>, <b>hacim = πr²h</b> (taban alanı × yükseklik). Burada π ≈ 3 alınmıştır.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+function draw() { const r = +$('r').value, h = +$('h').value, u = 12, R = r * u, H = h * u; let s = '<rect width="440" height="320" fill="#F8FAFF"/>';
+  const cx = 80; s += '<ellipse cx="' + cx + '" cy="' + (60) + '" rx="' + R + '" ry="' + R * .35 + '" fill="#FFA94D" stroke="#C2410C" stroke-width="2"/><path d="M' + (cx - R) + ' 60 V' + (60 + H) + ' A' + R + ' ' + R * .35 + ' 0 0 0 ' + (cx + R) + ' ' + (60 + H) + ' V60" fill="#FFD8A8" stroke="#C2410C" stroke-width="2"/><text x="' + cx + '" y="' + (90 + H + R * .35) + '" text-anchor="middle" font-size="12" font-weight="800">silindir</text>';
+  const W = 2 * 3 * r * u * .5, x0 = 170, y0 = 60 + R; s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + H * .9 + '" fill="#FFD8A8" stroke="#C2410C" stroke-width="2"/><circle cx="' + (x0 + W / 2) + '" cy="' + (y0 - R * .6) + '" r="' + R * .6 + '" fill="#FFA94D" stroke="#C2410C" stroke-width="2"/><circle cx="' + (x0 + W / 2) + '" cy="' + (y0 + H * .9 + R * .6) + '" r="' + R * .6 + '" fill="#FFA94D" stroke="#C2410C" stroke-width="2"/>';
+  s += '<text x="' + (x0 + W / 2) + '" y="' + (y0 + H * .45 + 5) + '" text-anchor="middle" font-size="12" font-weight="900">2πr = ' + 6 * r + '</text><text x="' + (x0 + W / 2) + '" y="20" text-anchor="middle" font-size="12" font-weight="800">açınım (ölçekli)</text>';
+  $('svg').innerHTML = s; const TA = 3 * r * r, YA = 2 * TA + 6 * r * h, V = TA * h; $('rv').textContent = r; $('hv').textContent = h; $('TA').textContent = TA; $('YA').textContent = YA; $('V').textContent = V;
+  $('ev').textContent = 'Taban alanı = πr² = 3 × ' + r * r + ' = ' + TA + '. Yanal alan = 2πrh = ' + 6 * r * h + '. Yüzey alanı = 2 × ' + TA + ' + ' + 6 * r * h + ' = ' + YA + '. Hacim = ' + TA + ' × ' + h + ' = ' + V + ' birim küp.'; }
+$('r').oninput = draw; $('h').oninput = draw; draw();
+
+}
+</script>
+</body>
+</html>

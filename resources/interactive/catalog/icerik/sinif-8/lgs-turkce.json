@@ -1,0 +1,79 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: LGS Türkçe",
+  "grade": "8. sınıf",
+  "subject": "Türkçe",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "“Okumak” sözcüğü “okumak için geldim” cümlesinde ___ olarak kullanılmıştır.",
+    "a": "isim-fiil",
+    "options": [
+     "sıfat-fiil",
+     "zarf-fiil"
+    ]
+   },
+   {
+    "s": "“Koşan çocuk” sözünde “koşan” ___’dir.",
+    "a": "sıfat-fiil",
+    "options": [
+     "isim-fiil",
+     "zarf-fiil"
+    ]
+   },
+   {
+    "s": "“Eve gelince aradı.” cümlesinde “gelince” ___’dir.",
+    "a": "zarf-fiil",
+    "options": [
+     "isim-fiil",
+     "sıfat-fiil"
+    ]
+   },
+   {
+    "s": "Yüklemi çekimli fiil olan cümleye ___ cümlesi denir.",
+    "a": "fiil",
+    "options": [
+     "isim",
+     "devrik"
+    ]
+   },
+   {
+    "s": "Yüklemi sonda olan cümleye ___ cümle denir.",
+    "a": "kurallı",
+    "options": [
+     "devrik",
+     "eksiltili"
+    ]
+   },
+   {
+    "s": "Öznesi belli olmayan, “-ıl, -ın” ekli fiillere ___ fiil denir.",
+    "a": "edilgen",
+    "options": [
+     "etken",
+     "dönüşlü"
+    ]
+   },
+   {
+    "s": "“Nesne alabilen fiillere” ___ fiil denir.",
+    "a": "geçişli",
+    "options": [
+     "geçişsiz",
+     "edilgen"
+    ]
+   },
+   {
+    "s": "Bir sözün, bir düşüncenin başka sözle açıklanmasında ___ kullanılır.",
+    "a": "iki nokta",
+    "options": [
+     "ünlem",
+     "soru işareti"
+    ],
+    "explain": "Açıklama yapılacak sözden önce iki nokta (:) kullanılır."
+   }
+  ]
+ }
+}

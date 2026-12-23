@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Meslekler",
+  "grade": "2. sınıf",
+  "subject": "Türkçe · Hayat Bilgisi",
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "DOKTOR",
+    "clue": "Hastaları tedavi eder"
+   },
+   {
+    "w": "POLİS",
+    "clue": "Güvenliğimizi sağlar"
+   },
+   {
+    "w": "PİLOT",
+    "clue": "Uçak kullanır"
+   },
+   {
+    "w": "AŞÇI",
+    "clue": "Yemek yapar"
+   },
+   {
+    "w": "FIRINCI",
+    "clue": "Ekmek pişirir"
+   },
+   {
+    "w": "BERBER",
+    "clue": "Saç keser"
+   },
+   {
+    "w": "TERZİ",
+    "clue": "Elbise diker"
+   },
+   {
+    "w": "ÇİFTÇİ",
+    "clue": "Tarlayı eker"
+   }
+  ]
+ }
+}

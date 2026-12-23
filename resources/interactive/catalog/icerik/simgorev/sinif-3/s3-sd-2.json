@@ -1,0 +1,22 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "s3-sd-2",
+  "title": "Sayı Doğrusu 3",
+  "q": "Kurbağa 20’ten başlıyor ve 2’şer 2’şer 5 adım geri zıplıyor. Nerede durur?",
+  "a": [
+   "10"
+  ],
+  "set": {
+   "a": 20,
+   "b": 5,
+   "st": 2
+  },
+  "click": [
+   "[data-o=\"-\"]"
+  ],
+  "h": "5 adım × 2 = 10.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Karıştırma: Geometri",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "mode": "anagram",
+  "gridSize": 10,
+  "wordCount": 7,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "AÇI",
+    "clue": "Ortak başlangıç noktalı iki ışın"
+   },
+   {
+    "w": "IŞIN",
+    "clue": "Bir uçtan sonsuza uzanan çizgi"
+   },
+   {
+    "w": "KARE",
+    "clue": "Dört kenarı eşit dörtgen"
+   },
+   {
+    "w": "KENAR",
+    "clue": "Çokgeni oluşturan doğru parçası"
+   },
+   {
+    "w": "KÖŞE",
+    "clue": "İki kenarın birleştiği nokta"
+   },
+   {
+    "w": "PARALEL",
+    "clue": "Hiç kesişmeyen doğrular"
+   },
+   {
+    "w": "DİK",
+    "clue": "90° ile kesişen"
+   }
+  ]
+ }
+}

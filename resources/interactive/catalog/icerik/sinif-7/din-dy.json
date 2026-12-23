@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Din Kültürü 7",
+  "grade": "7. sınıf",
+  "subject": "Din Kültürü",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Hz. Muhammed 571 yılında Mekke’de doğmuştur.",
+    "t": true
+   },
+   {
+    "s": "Zekât, malın belli bir kısmını ihtiyaç sahiplerine vermektir.",
+    "t": true
+   },
+   {
+    "s": "Hac ibadeti Mekke’de yapılır.",
+    "t": true
+   },
+   {
+    "s": "Kur’an-ı Kerim 114 suredir.",
+    "t": true
+   },
+   {
+    "s": "Hz. Muhammed’in doğduğu şehir Medine’dir.",
+    "t": false,
+    "explain": "Hz. Muhammed Mekke’de doğmuştur."
+   },
+   {
+    "s": "Kurban ibadeti Kurban Bayramı’nda yapılır.",
+    "t": true
+   },
+   {
+    "s": "Ahlak yalnızca dinî kurallardan oluşur.",
+    "t": false,
+    "explain": "Ahlak; dürüstlük, saygı gibi evrensel değerleri de kapsar."
+   },
+   {
+    "s": "Hicret, Mekke’den Medine’ye göçtür.",
+    "t": true
+   },
+   {
+    "s": "Ramazan ayında oruç tutulur.",
+    "t": true
+   },
+   {
+    "s": "Sadaka yalnızca parayla verilir.",
+    "t": false,
+    "explain": "Güler yüz, yardım gibi iyilikler de sadakadır."
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "seri-paralel",
+ "gorev": {
+  "key": "s7-devre-3",
+  "title": "Seri ve Paralel 4",
+  "q": "Evlerimizdeki lambalar nasıl bağlanmıştır? (seri / paralel)",
+  "a": [
+   "paralel"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ampule dokunarak sök ve sonucu izle.",
+  "note": null,
+  "hide": []
+ }
+}

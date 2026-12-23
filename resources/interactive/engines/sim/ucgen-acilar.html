@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Üçgenin İç Açıları — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Üçgenin İç Açıları</h1>
+  <p class="sub">5–7. sınıf · Matematik — Köşeleri sürükle: üçgenin şekli değişse de iç açıların toplamı hep aynı mı?</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 420 340" aria-label="Üçgen"></svg></div>
+<div class="panel"><div class="big"><div><b id="A"></b><small>A açısı</small></div><div><b id="B"></b><small>B açısı</small></div><div><b id="C"></b><small>C açısı</small></div><div><b id="T"></b><small>Toplam</small></div></div><div class="ev ok" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Her üçgenin <b>iç açılarının toplamı 180°</b>’dir. Bir açısı 90° olan üçgene <b>dik üçgen</b>, bir açısı 90°’den büyük olana <b>geniş açılı</b>, bütün açıları 90°’den küçük olana <b>dar açılı üçgen</b> denir. Bir dörtgenin iç açıları toplamı ise 360°’dir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const P = [[80, 280], [340, 280], [200, 70]], N = ['A', 'B', 'C'], COL = ['#F97316', '#1C7ED6', '#0CA678']; let drag = -1; const svg = $('svg');
+const ang = (i) => { const p = P[i], q = P[(i + 1) % 3], r = P[(i + 2) % 3], a1 = Math.atan2(q[1] - p[1], q[0] - p[0]), a2 = Math.atan2(r[1] - p[1], r[0] - p[0]); let d = Math.abs(a1 - a2); if (d > Math.PI) d = 2 * Math.PI - d; return d * 180 / Math.PI; };
+function arc(i) { const p = P[i], q = P[(i + 1) % 3], r = P[(i + 2) % 3]; let a1 = Math.atan2(q[1] - p[1], q[0] - p[0]), a2 = Math.atan2(r[1] - p[1], r[0] - p[0]); let d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; const R = 30, sw = d > 0 ? 1 : 0;
+  return '<path d="M' + p[0] + ' ' + p[1] + ' L' + (p[0] + R * Math.cos(a1)) + ' ' + (p[1] + R * Math.sin(a1)) + ' A' + R + ' ' + R + ' 0 0 ' + sw + ' ' + (p[0] + R * Math.cos(a1 + d)) + ' ' + (p[1] + R * Math.sin(a1 + d)) + 'Z" fill="' + COL[i] + '" opacity=".5"/>'; }
+function draw() { const a = [0, 1, 2].map(ang), r = a.map((x) => Math.round(x)); const diff = 180 - r[0] - r[1] - r[2]; r[2] += diff;
+  let s = '<rect width="420" height="340" fill="#F8FAFF"/>' + [0, 1, 2].map(arc).join('') + '<polygon points="' + P.map((p) => p.join(',')).join(' ') + '" fill="none" stroke="#16203F" stroke-width="3"/>';
+  P.forEach((p, i) => s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="13" fill="' + COL[i] + '" stroke="#fff" stroke-width="3" style="cursor:grab"/><text x="' + p[0] + '" y="' + (p[1] + 5) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" pointer-events="none">' + N[i] + '</text>');
+  svg.innerHTML = s; N.forEach((n, i) => $(n).textContent = r[i] + '°'); $('T').textContent = '180°';
+  const mx = Math.max(...r); $('ev').textContent = r.join('° + ') + '° = 180°. Bu bir ' + (mx === 90 ? 'dik üçgen.' : mx > 90 ? 'geniş açılı üçgen.' : 'dar açılı üçgen.'); }
+svg.addEventListener('pointerdown', (e) => { const p = pt(svg, e, 420, 340); drag = P.findIndex((q) => Math.hypot(q[0] - p.x, q[1] - p.y) < 28); if (drag >= 0) svg.setPointerCapture(e.pointerId); });
+svg.addEventListener('pointermove', (e) => { if (drag < 0) return; const p = pt(svg, e, 420, 340); P[drag] = [Math.max(20, Math.min(400, p.x)), Math.max(20, Math.min(320, p.y))]; draw(); });
+svg.addEventListener('pointerup', () => drag = -1); draw();
+
+}
+</script>
+</body>
+</html>

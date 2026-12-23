@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğal ve Yapay Işık Kaynakları",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Doğal ışık kaynağı"
+   },
+   {
+    "id": "y",
+    "label": "Yapay ışık kaynağı"
+   }
+  ],
+  "items": [
+   {
+    "t": "Güneş",
+    "c": "d"
+   },
+   {
+    "t": "Yıldızlar",
+    "c": "d"
+   },
+   {
+    "t": "Ateş böceği",
+    "c": "d"
+   },
+   {
+    "t": "Şimşek",
+    "c": "d"
+   },
+   {
+    "t": "Ampul",
+    "c": "y"
+   },
+   {
+    "t": "Mum",
+    "c": "y"
+   },
+   {
+    "t": "El feneri",
+    "c": "y"
+   },
+   {
+    "t": "Sokak lambası",
+    "c": "y"
+   },
+   {
+    "t": "Araba farı",
+    "c": "y"
+   },
+   {
+    "t": "Gaz lambası",
+    "c": "y"
+   }
+  ]
+ }
+}

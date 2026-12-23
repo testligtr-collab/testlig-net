@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hücre ve Görevleri",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Hücre zarı",
+    "b": "Madde giriş çıkışını denetler"
+   },
+   {
+    "a": "Çekirdek",
+    "b": "Hücrenin yönetim merkezi"
+   },
+   {
+    "a": "Mitokondri",
+    "b": "Enerji üretir"
+   },
+   {
+    "a": "Kloroplast",
+    "b": "Fotosentez yapar"
+   },
+   {
+    "a": "Ribozom",
+    "b": "Protein üretir"
+   },
+   {
+    "a": "Koful",
+    "b": "Depolama yapar"
+   },
+   {
+    "a": "Hücre duvarı",
+    "b": "Bitki hücresine destek olur"
+   }
+  ]
+ }
+}

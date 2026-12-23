@@ -1,0 +1,23 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Karekök Balonları (Zor)",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "kök",
+   "a": [
+    11,
+    20
+   ],
+   "b": [
+    0,
+    0
+   ]
+  }
+ }
+}

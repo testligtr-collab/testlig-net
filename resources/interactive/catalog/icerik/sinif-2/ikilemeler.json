@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "İkilemeleri Tamamla",
+  "grade": "2. sınıf",
+  "subject": "Türkçe",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "yavaş",
+    "b": "yavaş"
+   },
+   {
+    "a": "ağır",
+    "b": "aksak"
+   },
+   {
+    "a": "eğri",
+    "b": "büğrü"
+   },
+   {
+    "a": "çoluk",
+    "b": "çocuk"
+   },
+   {
+    "a": "yarım",
+    "b": "yamalak"
+   },
+   {
+    "a": "allak",
+    "b": "bullak"
+   },
+   {
+    "a": "ufak",
+    "b": "tefek"
+   }
+  ]
+ }
+}

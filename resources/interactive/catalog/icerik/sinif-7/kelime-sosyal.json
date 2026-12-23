@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Karıştırma: Osmanlı",
+  "grade": "7. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "mode": "anagram",
+  "gridSize": 10,
+  "wordCount": 7,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "DİVAN",
+    "clue": "Devlet işlerinin görüşüldüğü meclis"
+   },
+   {
+    "w": "TIMAR",
+    "clue": "Toprak karşılığı asker yetiştirme sistemi"
+   },
+   {
+    "w": "LONCA",
+    "clue": "Esnaf ve sanatkâr teşkilatı"
+   },
+   {
+    "w": "VAKIF",
+    "clue": "Hayır kurumu"
+   },
+   {
+    "w": "SADRAZAM",
+    "clue": "Padişahın mutlak vekili"
+   },
+   {
+    "w": "YENİÇERİ",
+    "clue": "Kapıkulu piyade askeri"
+   },
+   {
+    "w": "KERVANSARAY",
+    "clue": "Yol üstü konaklama yeri"
+   }
+  ]
+ }
+}

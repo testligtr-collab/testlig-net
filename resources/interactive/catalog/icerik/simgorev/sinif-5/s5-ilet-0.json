@@ -1,0 +1,16 @@
+{
+ "simulasyon": "iletken-yalitkan",
+ "gorev": {
+  "key": "s5-ilet-0",
+  "title": "Kaç İletken?",
+  "q": "Bütün malzemeleri dene. Kaç tanesi iletken?",
+  "a": [
+   "5"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İletken sayacına bak.",
+  "note": null,
+  "hide": []
+ }
+}

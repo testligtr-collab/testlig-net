@@ -1,0 +1,69 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sırala Bakalım",
+  "grade": "1. sınıf",
+  "subject": "Matematik · Hayat Bilgisi",
+  "rounds": [
+   {
+    "prompt": "Sayıları küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "3",
+     "7",
+     "12",
+     "18"
+    ]
+   },
+   {
+    "prompt": "Sayıları büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "20",
+     "15",
+     "9",
+     "4"
+    ]
+   },
+   {
+    "prompt": "Günün bölümlerini sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Sabah",
+     "Öğle",
+     "Akşam",
+     "Gece"
+    ]
+   },
+   {
+    "prompt": "Mevsimleri ilkbahardan başlayarak sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "İlkbahar",
+     "Yaz",
+     "Sonbahar",
+     "Kış"
+    ]
+   },
+   {
+    "prompt": "Okul günlerini sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Pazartesi",
+     "Salı",
+     "Çarşamba",
+     "Perşembe",
+     "Cuma"
+    ]
+   }
+  ]
+ }
+}

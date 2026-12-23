@@ -1,0 +1,16 @@
+{
+ "simulasyon": "pisagor",
+ "gorev": {
+  "key": "s8-pis-0",
+  "title": "Pisagor 1",
+  "q": "Dik kenarları 3 ve 4 olan dik üçgenin hipotenüsü kaçtır?",
+  "a": [
+   "5"
+  ],
+  "set": {},
+  "click": [],
+  "h": "a² + b² = c².",
+  "note": "3² + 4² = 25 = 5².",
+  "hide": []
+ }
+}

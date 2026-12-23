@@ -1,0 +1,16 @@
+{
+ "simulasyon": "pisagor",
+ "gorev": {
+  "key": "s8-pis-3",
+  "title": "Pisagor 4",
+  "q": "Dik kenarları 8 ve 6 olan dik üçgenin hipotenüsü kaçtır?",
+  "a": [
+   "10"
+  ],
+  "set": {},
+  "click": [],
+  "h": "a² + b² = c².",
+  "note": "8² + 6² = 100 = 10².",
+  "hide": []
+ }
+}

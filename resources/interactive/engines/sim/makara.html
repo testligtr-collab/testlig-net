@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makaralar — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line)}
+svg{display:block;width:100%;height:auto}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 4px;font:inherit;font-weight:800;min-height:48px;cursor:pointer;color:var(--navy)}
+.seg button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Makaralar</h1>
+  <p class="sub">8. sınıf · Fen Bilimleri — Makara türünü seç, yükü ayarla ve ipi çek. Hangisi kuvvetten kazanç sağlar, bedeli ne?</p>
+  <div class="wrap">
+    <div class="stage"><svg id="svg" viewBox="0 0 360 460" aria-label="Makara düzeneği"></svg></div>
+    <div class="box">
+      <div class="seg" id="tp"></div>
+      <div class="lab"><label for="w">Yükün ağırlığı</label><span id="w-v"></span></div><input type="range" id="w" min="60" max="600" step="30" value="300">
+      <div class="lab"><label for="pull">İpi çek</label><span id="pull-v"></span></div><input type="range" id="pull" min="0" max="150" value="0">
+      <div class="big"><div><b id="F">0 N</b><small>Gereken kuvvet</small></div><div><b id="dr">0 cm</b><small>Çekilen ip</small></div><div><b id="dh">0 cm</b><small>Yükün yükselişi</small></div></div>
+      <div class="ev" id="ev" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Sabit makara</b> kuvvetten kazanç sağlamaz; yalnızca kuvvetin <b>yönünü</b> değiştirir (aşağı çekerek yükü yukarı kaldırırız). <b>Hareketli makara</b> yükü iki ip taşıdığı için kuvvetten kazanç sağlar: kuvvet yükün yaklaşık <b>yarısı</b> kadardır ama ipi yükün yükselişinin <b>iki katı</b> çekmek gerekir. Sabit ve hareketli makaraların birleşimine <b>palanga</b> denir. Basit makineler <b>işten kazanç sağlamaz</b>: kuvvetten kazanırken yoldan kaybederiz. (Makara ağırlıkları ve sürtünme ihmal edilmiştir.)</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const TP = [['Sabit makara', 1], ['Hareketli makara', 2], ['Palanga', 3]];
+let ti = 0;
+$('tp').innerHTML = TP.map(([n], i) => '<button type="button" aria-pressed="' + (i === 0) + '">' + n + '</button>').join('');
+[...$('tp').children].forEach((b, i) => b.onclick = () => { ti = i; [...$('tp').children].forEach((z, k) => z.setAttribute('aria-pressed', String(k === i))); $('pull').max = 150; $('pull').value = 0; draw(); });
+const wheel = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#ADB5BD" stroke="#495057" stroke-width="3"/><circle cx="' + x + '" cy="' + y + '" r="4" fill="#495057"/>';
+function draw() {
+  const W = +$('w').value, n = TP[ti][1], pull = +$('pull').value, rise = pull / n, F = Math.round(W / n);
+  const sc = 1.3, loadY = 380 - rise * sc, box = 30 + W / 20;
+  let s = '<rect width="360" height="460" fill="#F8FAFF"/><rect x="20" y="20" width="320" height="14" fill="#495057"/><rect x="0" y="420" width="360" height="40" fill="#B5D99C"/>';
+  if (n === 1) { // sabit
+    s += '<line x1="180" y1="34" x2="180" y2="60" stroke="#495057" stroke-width="4"/>' + wheel(180, 80, 22);
+    s += '<line x1="158" y1="80" x2="158" y2="' + (loadY - box) + '" stroke="#C2410C" stroke-width="3"/><line x1="202" y1="80" x2="202" y2="' + (200 + pull * sc) + '" stroke="#C2410C" stroke-width="3"/>';
+    s += '<circle cx="202" cy="' + (200 + pull * sc) + '" r="8" fill="#F97316"/><path d="M202 ' + (216 + pull * sc) + ' v30" stroke="#F97316" stroke-width="5"/><path d="M194 ' + (240 + pull * sc) + ' l8 12 l8 -12z" fill="#F97316"/>';
+    s += '<rect x="' + (158 - box / 2) + '" y="' + (loadY - box) + '" width="' + box + '" height="' + box + '" rx="6" fill="#16203F"/><text x="158" y="' + (loadY - box / 2 + 5) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">' + W + ' N</text>';
+  } else if (n === 2) { // hareketli
+    const my = loadY - box - 26;
+    s += '<line x1="120" y1="34" x2="120" y2="' + my + '" stroke="#C2410C" stroke-width="3"/>' + wheel(150, my, 30) + '<line x1="180" y1="' + my + '" x2="180" y2="' + (Math.max(60, my - 30 - pull)) + '" stroke="#C2410C" stroke-width="3"/>';
+    s += '<line x1="180" y1="' + Math.max(60, my - 30 - pull) + '" x2="180" y2="40" stroke="#C2410C" stroke-width="3" opacity=".0"/>';
+    s += '<path d="M180 ' + (my - 40) + ' L180 60" stroke="#C2410C" stroke-width="3"/><circle cx="180" cy="60" r="8" fill="#F97316"/><path d="M180 52 v-14" stroke="#F97316" stroke-width="5"/><path d="M172 42 l8 -12 l8 12z" fill="#F97316"/>';
+    s += '<line x1="150" y1="' + (my + 30) + '" x2="150" y2="' + (loadY - box) + '" stroke="#495057" stroke-width="3"/><rect x="' + (150 - box / 2) + '" y="' + (loadY - box) + '" width="' + box + '" height="' + box + '" rx="6" fill="#16203F"/><text x="150" y="' + (loadY - box / 2 + 5) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">' + W + ' N</text>';
+    s += '<text x="196" y="66" font-size="11" font-weight="800" fill="#5B6585">yukarı çek</text>';
+  } else { // palanga: 1 sabit üstte, 1 hareketli altta, 3 ip
+    const my = loadY - box - 26;
+    s += '<line x1="160" y1="34" x2="160" y2="56" stroke="#495057" stroke-width="4"/>' + wheel(160, 80, 24);
+    s += '<line x1="136" y1="80" x2="136" y2="' + my + '" stroke="#C2410C" stroke-width="3"/><line x1="184" y1="80" x2="184" y2="' + my + '" stroke="#C2410C" stroke-width="3"/>' + wheel(160, my, 24);
+    s += '<line x1="160" y1="' + (my - 24) + '" x2="160" y2="104" stroke="#C2410C" stroke-width="3"/>';
+    s += '<line x1="136" y1="80" x2="110" y2="' + (200 + pull * sc) + '" stroke="#C2410C" stroke-width="3"/><circle cx="110" cy="' + (200 + pull * sc) + '" r="8" fill="#F97316"/>';
+    s += '<line x1="160" y1="' + (my + 24) + '" x2="160" y2="' + (loadY - box) + '" stroke="#495057" stroke-width="3"/><rect x="' + (160 - box / 2) + '" y="' + (loadY - box) + '" width="' + box + '" height="' + box + '" rx="6" fill="#16203F"/><text x="160" y="' + (loadY - box / 2 + 5) + '" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">' + W + ' N</text>';
+  }
+  s += '<text x="20" y="440" font-size="12" font-weight="800" fill="#16203F">↑ yükseliş: ' + Math.round(rise) + ' cm</text>';
+  $('svg').innerHTML = s;
+  $('w-v').textContent = W + ' N'; $('pull-v').textContent = pull + ' cm'; $('F').textContent = F + ' N'; $('dr').textContent = pull + ' cm'; $('dh').textContent = Math.round(rise) + ' cm';
+  $('ev').textContent = n === 1 ? 'Sabit makara: kuvvet = yük (' + W + ' N). Kuvvetten kazanç yok, ama aşağı çekerek yukarı kaldırıyoruz: yön değişti.' : n === 2 ? 'Hareketli makara: yükü 2 ip taşıyor, kuvvet ' + F + ' N (yarısı). Ama yükü ' + Math.round(rise) + ' cm kaldırmak için ipi ' + pull + ' cm çektin: yoldan kayıp.' : 'Palanga: yükü 3 ip taşıyor, kuvvet ≈ ' + F + ' N (üçte biri). İpi yükselişin 3 katı çekmen gerekiyor.';
+}
+$('w').oninput = draw; $('pull').oninput = draw; draw();
+}
+</script>
+</body>
+</html>

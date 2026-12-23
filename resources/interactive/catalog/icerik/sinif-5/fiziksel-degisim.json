@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Isı Alır mı, Verir mi?",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "a",
+    "label": "Isı alır"
+   },
+   {
+    "id": "v",
+    "label": "Isı verir"
+   }
+  ],
+  "items": [
+   {
+    "t": "Erime",
+    "c": "a"
+   },
+   {
+    "t": "Donma",
+    "c": "v"
+   },
+   {
+    "t": "Buharlaşma",
+    "c": "a"
+   },
+   {
+    "t": "Yoğuşma",
+    "c": "v"
+   },
+   {
+    "t": "Kaynama",
+    "c": "a"
+   },
+   {
+    "t": "Kırağı oluşumu",
+    "c": "v"
+   },
+   {
+    "t": "Süblimleşme",
+    "c": "a"
+   },
+   {
+    "t": "Çiğ oluşumu",
+    "c": "v"
+   },
+   {
+    "t": "Buzun su olması",
+    "c": "a"
+   },
+   {
+    "t": "Suyun buz olması",
+    "c": "v"
+   }
+  ]
+ }
+}

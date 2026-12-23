@@ -1,0 +1,19 @@
+{
+ "simulasyon": "koordinat",
+ "gorev": {
+  "key": "s7-koor-0",
+  "title": "Koordinat 1",
+  "q": "(4, −2) noktasından x ekseni boyunca 3 sola gidersen hangi noktaya ulaşırsın? (x, y)",
+  "a": [
+   "(1,-2)",
+   "1,-2",
+   "(1, -2)",
+   "(1,−2)"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Önce x, sonra y.",
+  "note": null,
+  "hide": []
+ }
+}

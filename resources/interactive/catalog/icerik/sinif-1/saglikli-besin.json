@@ -1,0 +1,80 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sağlıklı Beslenme",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "s",
+    "label": "Sağlıklı besin"
+   },
+   {
+    "id": "a",
+    "label": "Az tüketmeliyiz"
+   }
+  ],
+  "items": [
+   {
+    "t": "Elma",
+    "c": "s"
+   },
+   {
+    "t": "Havuç",
+    "c": "s"
+   },
+   {
+    "t": "Süt",
+    "c": "s"
+   },
+   {
+    "t": "Yoğurt",
+    "c": "s"
+   },
+   {
+    "t": "Mercimek çorbası",
+    "c": "s"
+   },
+   {
+    "t": "Balık",
+    "c": "s"
+   },
+   {
+    "t": "Yumurta",
+    "c": "s"
+   },
+   {
+    "t": "Fındık",
+    "c": "s"
+   },
+   {
+    "t": "Cips",
+    "c": "a"
+   },
+   {
+    "t": "Gazlı içecek",
+    "c": "a"
+   },
+   {
+    "t": "Şekerleme",
+    "c": "a"
+   },
+   {
+    "t": "Çikolata",
+    "c": "a"
+   },
+   {
+    "t": "Hazır kek",
+    "c": "a"
+   },
+   {
+    "t": "Kızartma",
+    "c": "a"
+   }
+  ]
+ }
+}

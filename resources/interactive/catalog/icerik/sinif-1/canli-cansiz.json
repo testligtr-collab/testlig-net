@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Canlı mı, Cansız mı?",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "c",
+    "label": "Canlı"
+   },
+   {
+    "id": "n",
+    "label": "Cansız"
+   }
+  ],
+  "items": [
+   {
+    "t": "Ağaç",
+    "c": "c"
+   },
+   {
+    "t": "Taş",
+    "c": "n"
+   },
+   {
+    "t": "Kedi",
+    "c": "c"
+   },
+   {
+    "t": "Masa",
+    "c": "n"
+   },
+   {
+    "t": "Çiçek",
+    "c": "c"
+   },
+   {
+    "t": "Top",
+    "c": "n"
+   },
+   {
+    "t": "Balık",
+    "c": "c"
+   },
+   {
+    "t": "Kalem",
+    "c": "n"
+   },
+   {
+    "t": "İnsan",
+    "c": "c"
+   },
+   {
+    "t": "Bulut",
+    "c": "n"
+   },
+   {
+    "t": "Kuş",
+    "c": "c"
+   },
+   {
+    "t": "Araba",
+    "c": "n"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "tutulma",
+ "gorev": {
+  "key": "s5-tutulma-1",
+  "title": "Tutulma 2",
+  "q": "Ay tutulmasında hangi gök cismi ortadadır?",
+  "a": [
+   "dünya"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ay’ı Güneş tarafına ve tam arkaya getirip dene.",
+  "note": null,
+  "hide": []
+ }
+}

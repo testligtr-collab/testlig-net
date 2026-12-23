@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Gezegenimizi Tanıyalım",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Dünya’nın şekli küreye benzer.",
+    "t": true
+   },
+   {
+    "s": "Dünya’nın yüzeyinin büyük kısmı karalarla kaplıdır.",
+    "t": false,
+    "explain": "Dünya yüzeyinin büyük kısmı sularla kaplıdır."
+   },
+   {
+    "s": "Dünya’nın en dış katmanına yer kabuğu denir.",
+    "t": true
+   },
+   {
+    "s": "Dağlar, ovalar ve vadiler karada bulunan yer şekilleridir.",
+    "t": true
+   },
+   {
+    "s": "Hava, Dünya’yı saran bir katmandır.",
+    "t": true
+   },
+   {
+    "s": "Güneş bir gezegendir.",
+    "t": false,
+    "explain": "Güneş bir yıldızdır."
+   },
+   {
+    "s": "Dünya’nın merkezine doğru gidildikçe sıcaklık azalır.",
+    "t": false,
+    "explain": "Merkeze doğru gidildikçe sıcaklık artar."
+   },
+   {
+    "s": "Göller ve nehirler Dünya’daki su kaynaklarıdır.",
+    "t": true
+   },
+   {
+    "s": "Dünya düzdür.",
+    "t": false,
+    "explain": "Dünya küreye benzer, düz değildir."
+   },
+   {
+    "s": "Ay, Dünya’nın uydusudur.",
+    "t": true
+   }
+  ]
+ }
+}

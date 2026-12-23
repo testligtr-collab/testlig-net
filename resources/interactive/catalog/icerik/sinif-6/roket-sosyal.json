@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Sosyal 6",
+  "grade": "6. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "MALAZGİRT",
+    "clue": "1071 zaferi"
+   },
+   {
+    "w": "ORHUN",
+    "clue": "Göktürk yazıtlarının vadisi"
+   },
+   {
+    "w": "KARAHANLI",
+    "clue": "İlk Müslüman Türk devletlerinden"
+   },
+   {
+    "w": "YASAMA",
+    "clue": "Kanun yapma yetkisi"
+   },
+   {
+    "w": "YÜRÜTME",
+    "clue": "Kanunları uygulama yetkisi"
+   },
+   {
+    "w": "YARGI",
+    "clue": "Mahkemelerin yetkisi"
+   },
+   {
+    "w": "TALAS",
+    "clue": "751’deki savaş"
+   }
+  ]
+ }
+}

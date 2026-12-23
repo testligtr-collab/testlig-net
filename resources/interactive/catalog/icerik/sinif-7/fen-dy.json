@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Fen 7",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Mitoz bölünmede kromozom sayısı korunur.",
+    "t": true
+   },
+   {
+    "s": "Mayoz bölünme vücut hücrelerinde olur.",
+    "t": false,
+    "explain": "Mayoz üreme ana hücrelerinde olur."
+   },
+   {
+    "s": "Ağırlık bir kuvvettir.",
+    "t": true
+   },
+   {
+    "s": "Kütle yere göre değişir.",
+    "t": false,
+    "explain": "Kütle değişmez; değişen ağırlıktır."
+   },
+   {
+    "s": "Atom, maddenin temel yapı taşıdır.",
+    "t": true
+   },
+   {
+    "s": "Işık saydam ortamlarda kırılabilir.",
+    "t": true
+   },
+   {
+    "s": "Seri bağlı ampullerden biri sönerse diğerleri yanar.",
+    "t": false,
+    "explain": "Seri bağlamada devre kesilir, hepsi söner."
+   },
+   {
+    "s": "Ay’da ağırlığımız Dünya’dakinden azdır.",
+    "t": true
+   },
+   {
+    "s": "Element tek tür atomdan oluşur.",
+    "t": true
+   },
+   {
+    "s": "Beyaz ışık tek renktir.",
+    "t": false,
+    "explain": "Beyaz ışık renklerin karışımıdır."
+   }
+  ]
+ }
+}

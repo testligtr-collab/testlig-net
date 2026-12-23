@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "s6-yog-1",
+  "title": "Yoğunluk: Alüminyum",
+  "q": "Alüminyum seç, hacmi 10 cm³ yap. Kütlesi kaç gram olur?",
+  "a": [
+   "27.0",
+   "27,0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kütle = yoğunluk × hacim.",
+  "note": null,
+  "hide": []
+ }
+}

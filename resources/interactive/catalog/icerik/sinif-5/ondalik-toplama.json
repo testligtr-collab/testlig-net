@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Zihinden Toplama (Binlikler)",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 45,
+  "generate": {
+   "op": "+",
+   "a": [
+    1000,
+    9000
+   ],
+   "b": [
+    1000,
+    1000
+   ]
+  }
+ }
+}

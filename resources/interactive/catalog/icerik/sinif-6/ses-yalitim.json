@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Ses Yalıtımına Uygun mu?",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "u",
+    "label": "Ses yalıtımına uygun"
+   },
+   {
+    "id": "x",
+    "label": "Uygun değil"
+   }
+  ],
+  "items": [
+   {
+    "t": "Yumurta kolisi",
+    "c": "u"
+   },
+   {
+    "t": "Halı",
+    "c": "u"
+   },
+   {
+    "t": "Mantar",
+    "c": "u"
+   },
+   {
+    "t": "Strafor",
+    "c": "u"
+   },
+   {
+    "t": "Kalın perde",
+    "c": "u"
+   },
+   {
+    "t": "Cam",
+    "c": "x"
+   },
+   {
+    "t": "Metal levha",
+    "c": "x"
+   },
+   {
+    "t": "Mermer",
+    "c": "x"
+   },
+   {
+    "t": "Seramik",
+    "c": "x"
+   },
+   {
+    "t": "Sünger",
+    "c": "u"
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Mevsimler ve Hava",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "İLKBAHAR",
+    "clue": "Çiçeklerin açtığı mevsim"
+   },
+   {
+    "w": "SONBAHAR",
+    "clue": "Yaprakların döküldüğü mevsim"
+   },
+   {
+    "w": "YAĞMUR",
+    "clue": "Bulutlardan düşen su"
+   },
+   {
+    "w": "RÜZGAR",
+    "clue": "Esen hava"
+   },
+   {
+    "w": "GÜNEŞLİ",
+    "clue": "Açık ve sıcak hava"
+   },
+   {
+    "w": "KAR",
+    "clue": "Kışın yağan beyaz taneler"
+   }
+  ]
+ }
+}

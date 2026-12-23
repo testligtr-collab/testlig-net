@@ -70,6 +70,7 @@ security:
         - { path: ^/haberler(?:/|$), roles: PUBLIC_ACCESS }
         - { path: ^/blog(?:/|$), roles: PUBLIC_ACCESS }
         - { path: ^/soru-cevap(?:/|$), roles: PUBLIC_ACCESS }
+        - { path: '^/etkinlik/[0-9a-fA-F-]{36}/oynat$', roles: PUBLIC_ACCESS }
         - { path: ^/sitemap\.xml$, roles: PUBLIC_ACCESS }
         - { path: ^/robots\.txt$, roles: PUBLIC_ACCESS }
 

@@ -1,0 +1,24 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tam Sayılarla Çıkarma Balonları",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "-",
+   "a": [
+    -10,
+    10
+   ],
+   "b": [
+    -10,
+    10
+   ],
+   "neg": true
+  }
+ }
+}

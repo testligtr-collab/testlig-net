@@ -1,0 +1,22 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "s1-geri-2",
+  "title": "Sayı Doğrusunda Geri 3",
+  "q": "Kurbağa 10’dan başlıyor ve 4 adım geri zıplıyor. Hangi sayıda durur? (10 − 4 = ?)",
+  "a": [
+   "6"
+  ],
+  "set": {
+   "a": 10,
+   "b": 4,
+   "st": 1
+  },
+  "click": [
+   "[data-o=\"-\"]"
+  ],
+  "h": "Geri gitmek çıkarmak demektir.",
+  "note": null,
+  "hide": []
+ }
+}

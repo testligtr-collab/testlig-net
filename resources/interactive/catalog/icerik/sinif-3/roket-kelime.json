@@ -1,0 +1,47 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Hayat Bilgisi",
+  "grade": "3. sınıf",
+  "subject": "Türkçe · Hayat Bilgisi",
+  "rounds": 6,
+  "fuel": 6,
+  "words": [
+   {
+    "w": "ANKARA",
+    "clue": "Türkiye’nin başkenti"
+   },
+   {
+    "w": "YILDIZ",
+    "clue": "Gece gökyüzünde parlayan ışık noktaları"
+   },
+   {
+    "w": "POSTACI",
+    "clue": "Mektupları dağıtan görevli"
+   },
+   {
+    "w": "DOKTOR",
+    "clue": "Hastaları muayene ve tedavi eder"
+   },
+   {
+    "w": "GÖKKUŞAĞI",
+    "clue": "Yağmurdan sonra gökyüzünde görülen renkli yay"
+   },
+   {
+    "w": "BAYRAK",
+    "clue": "Ülkemizi simgeleyen ay yıldızlı sembol"
+   },
+   {
+    "w": "KÜTÜPHANE",
+    "clue": "Kitapların bulunduğu ve okunduğu yer"
+   },
+   {
+    "w": "İTFAİYE",
+    "clue": "Yangınları söndüren ekip"
+   }
+  ]
+ }
+}

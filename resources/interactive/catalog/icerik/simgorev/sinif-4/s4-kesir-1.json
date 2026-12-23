@@ -1,0 +1,16 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s4-kesir-1",
+  "title": "Denk Kesir ve Toplama 2",
+  "q": "2/3’e denk olan, paydası 6 olan kesir hangisi?",
+  "a": [
+   "4/6"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Pizzaları aynı paydaya böl ve dilimleri say.",
+  "note": null,
+  "hide": []
+ }
+}

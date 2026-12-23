@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: English 3",
+  "grade": "3. sınıf",
+  "subject": "İngilizce",
+  "rounds": 6,
+  "fuel": 7,
+  "words": [
+   {
+    "w": "APPLE",
+    "clue": "Elma"
+   },
+   {
+    "w": "HOUSE",
+    "clue": "Ev"
+   },
+   {
+    "w": "HAPPY",
+    "clue": "Mutlu"
+   },
+   {
+    "w": "TRAIN",
+    "clue": "Tren"
+   },
+   {
+    "w": "WINDOW",
+    "clue": "Pencere"
+   },
+   {
+    "w": "ORANGE",
+    "clue": "Portakal / turuncu"
+   },
+   {
+    "w": "PENCIL",
+    "clue": "Kurşun kalem"
+   }
+  ]
+ }
+}

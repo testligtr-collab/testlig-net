@@ -1,0 +1,19 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "s1-paylas-4",
+  "title": "Paylaşalım 5",
+  "q": "7 şekeri 2 çocuğa eşit paylaştır. Her çocuğa kaç şeker düşer?",
+  "a": [
+   "3"
+  ],
+  "set": {
+   "n": 7,
+   "c": 2
+  },
+  "click": [],
+  "h": "Paylaştır düğmesine bas ve bir kutudaki şekerleri say.",
+  "note": null,
+  "hide": []
+ }
+}

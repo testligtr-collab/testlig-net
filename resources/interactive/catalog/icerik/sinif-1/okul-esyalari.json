@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Okul Eşyaları",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "mode": "search",
+  "gridSize": 8,
+  "wordCount": 6,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "KALEM",
+    "clue": "Yazı yazarız"
+   },
+   {
+    "w": "SİLGİ",
+    "clue": "Yanlışı sileriz"
+   },
+   {
+    "w": "DEFTER",
+    "clue": "İçine yazarız"
+   },
+   {
+    "w": "KİTAP",
+    "clue": "Okuruz"
+   },
+   {
+    "w": "ÇANTA",
+    "clue": "Eşyalarımızı taşırız"
+   },
+   {
+    "w": "CETVEL",
+    "clue": "Çizgi çekeriz"
+   },
+   {
+    "w": "MAKAS",
+    "clue": "Kâğıt keseriz"
+   },
+   {
+    "w": "BOYA",
+    "clue": "Resim boyarız"
+   }
+  ]
+ }
+}

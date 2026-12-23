@@ -1,0 +1,58 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Yaşam Döngüsü Sırala",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": [
+   {
+    "prompt": "Kelebeğin yaşam döngüsü.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Yumurta",
+     "Tırtıl",
+     "Koza (pupa)",
+     "Kelebek"
+    ]
+   },
+   {
+    "prompt": "Kurbağanın yaşam döngüsü.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Yumurta",
+     "İribaş",
+     "Bacaklı iribaş",
+     "Kurbağa"
+    ]
+   },
+   {
+    "prompt": "Bitkinin yaşam döngüsü.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Tohum",
+     "Filiz",
+     "Çiçekli bitki",
+     "Meyve"
+    ]
+   },
+   {
+    "prompt": "İnsanın yaşam evreleri.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Bebeklik",
+     "Çocukluk",
+     "Gençlik",
+     "Yetişkinlik",
+     "Yaşlılık"
+    ]
+   }
+  ]
+ }
+}

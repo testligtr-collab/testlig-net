@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Matematik 4",
+  "grade": "4. sınıf",
+  "subject": "Matematik",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "90°’lik açıya ___ açı denir.",
+    "a": "dik",
+    "options": [
+     "dar",
+     "geniş"
+    ]
+   },
+   {
+    "s": "Payı paydasından küçük kesre ___ kesir denir.",
+    "a": "basit",
+    "options": [
+     "bileşik",
+     "tam sayılı"
+    ]
+   },
+   {
+    "s": "1 ton ___ kilogramdır.",
+    "a": "1000",
+    "options": [
+     "100",
+     "10"
+    ]
+   },
+   {
+    "s": "Dikdörtgenin karşılıklı kenarları ___’tir.",
+    "a": "eşit",
+    "options": [
+     "dik",
+     "farklı"
+    ]
+   },
+   {
+    "s": "Bir sayıyı 10 ile çarparsak sağına bir ___ ekleriz.",
+    "a": "sıfır",
+    "options": [
+     "bir",
+     "virgül"
+    ]
+   },
+   {
+    "s": "1 dakika ___ saniyedir.",
+    "a": "60",
+    "options": [
+     "100",
+     "30"
+    ]
+   },
+   {
+    "s": "2 345’in yüzler basamağı ___’tür.",
+    "a": "3",
+    "options": [
+     "2",
+     "4"
+    ]
+   },
+   {
+    "s": "Dar açı 90°’den ___.",
+    "a": "küçüktür",
+    "options": [
+     "büyüktür",
+     "eşittir"
+    ]
+   }
+  ]
+ }
+}

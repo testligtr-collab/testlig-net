@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "5’ten Büyük mü, Küçük mü?",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "k",
+    "label": "5’ten küçük"
+   },
+   {
+    "id": "b",
+    "label": "5’ten büyük"
+   }
+  ],
+  "items": [
+   {
+    "t": "2",
+    "c": "k"
+   },
+   {
+    "t": "8",
+    "c": "b"
+   },
+   {
+    "t": "1",
+    "c": "k"
+   },
+   {
+    "t": "9",
+    "c": "b"
+   },
+   {
+    "t": "3",
+    "c": "k"
+   },
+   {
+    "t": "7",
+    "c": "b"
+   },
+   {
+    "t": "4",
+    "c": "k"
+   },
+   {
+    "t": "6",
+    "c": "b"
+   },
+   {
+    "t": "0",
+    "c": "k"
+   },
+   {
+    "t": "10",
+    "c": "b"
+   }
+  ]
+ }
+}

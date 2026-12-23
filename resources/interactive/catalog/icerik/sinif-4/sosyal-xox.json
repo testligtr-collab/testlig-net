@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Sosyal Bilgiler 4",
+  "grade": "4. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "Türkiye’nin başkenti neresidir?",
+    "options": [
+     "Ankara",
+     "İstanbul",
+     "İzmir",
+     "Bursa"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kuzey yönü haritada nereyi gösterir?",
+    "options": [
+     "Yukarıyı",
+     "Aşağıyı",
+     "Sağı",
+     "Solu"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Atatürk nerede doğmuştur?",
+    "options": [
+     "Selanik",
+     "Ankara",
+     "İstanbul",
+     "Samsun"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir haktır?",
+    "options": [
+     "Eğitim",
+     "Ödev yapmak",
+     "Kurallara uymak",
+     "Çevreyi korumak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kroki nedir?",
+    "options": [
+     "Basit kuşbakışı çizim",
+     "Fotoğraf",
+     "Resim",
+     "Harita kitabı"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir tüketici davranışıdır?",
+    "options": [
+     "Fiş almak",
+     "Fiş atmak",
+     "İsraf",
+     "Etiket okumamak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Pusulanın ibresi hangi yönü gösterir?",
+    "options": [
+     "Kuzey",
+     "Güney",
+     "Doğu",
+     "Batı"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi kültürel öğedir?",
+    "options": [
+     "Halk oyunları",
+     "Dağlar",
+     "Nehirler",
+     "Göller"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Cumhuriyet hangi yıl ilan edildi?",
+    "options": [
+     "1923",
+     "1919",
+     "1920",
+     "1938"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir ihtiyaçtır?",
+    "options": [
+     "Barınma",
+     "Oyun konsolu",
+     "Pahalı ayakkabı",
+     "Şeker"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ülkemizin en uzun nehri?",
+    "options": [
+     "Kızılırmak",
+     "Fırat",
+     "Sakarya",
+     "Dicle"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi kitle iletişim aracıdır?",
+    "options": [
+     "Televizyon",
+     "Kalem",
+     "Masa",
+     "Bisiklet"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Doğal afet hangisidir?",
+    "options": [
+     "Deprem",
+     "Trafik kazası",
+     "Yangın tatbikatı",
+     "Elektrik kesintisi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Atatürk’ün annesinin adı nedir?",
+    "options": [
+     "Zübeyde Hanım",
+     "Makbule Hanım",
+     "Latife Hanım",
+     "Fikriye Hanım"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

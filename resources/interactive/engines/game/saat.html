@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saat Okuma — Testlig</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#D6336C;--bad-s:#FDECF2;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--navy);display:flex;justify-content:center;-webkit-tap-highlight-color:transparent}
+.app{width:100%;max-width:560px;min-height:100%;display:flex;flex-direction:column;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+button{font:inherit;cursor:pointer;border:0}
+.btn{background:var(--orange);color:#fff;font-weight:800;font-size:1.1rem;padding:16px 28px;border-radius:14px;box-shadow:0 4px 0 var(--orange-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
+.intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px}
+.badge{background:var(--orange-s);color:var(--orange-d);font-weight:800;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.intro h1{font-size:2.1rem;line-height:1.1}.intro p{color:var(--muted);max-width:400px}
+.seg{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;flex-wrap:wrap;justify-content:center}
+.seg button{background:none;color:var(--muted);padding:10px 12px;border-radius:10px;font-weight:800}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.hud{display:flex;gap:10px;align-items:center}
+.pill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;display:flex;gap:6px}
+.pill small{color:var(--muted)}.pill.r{margin-left:auto}
+.q{text-align:center;font-weight:900;font-size:1.25rem;margin:12px 0 6px}
+.q b{color:var(--orange-d);font-size:1.6rem}
+.clock{width:min(78vw,300px);margin:6px auto;touch-action:none;user-select:none}
+.clock svg{width:100%;height:auto;display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;font-size:1.25rem;font-weight:900;color:var(--navy);box-shadow:0 3px 0 var(--line)}
+.opt.ok{background:var(--ok-s);border-color:var(--ok)}.opt.bad{background:var(--bad-s);border-color:var(--bad)}
+.digital{display:flex;justify-content:center;gap:8px;align-items:center;font-weight:900;font-size:1.6rem;margin-top:6px}
+.digital span{background:var(--navy);color:#fff;border-radius:10px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.fb{min-height:28px;text-align:center;font-weight:800;margin-top:10px}
+.act{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.end{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding-top:20px}
+.big{font-size:3rem;font-weight:900;color:var(--orange-d);line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.stat{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.stat b{display:block;font-size:1.4rem}.stat small{color:var(--muted);font-weight:700}
+.cta{width:100%;background:var(--navy);color:#fff;border-radius:var(--r);padding:16px;display:none}.cta.on{display:block}.cta a{color:#FDBA74;font-weight:800}
+.stars{display:flex;gap:6px}.stars svg{width:54px;height:54px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="s-intro">
+    <div class="intro">
+      <svg width="110" height="110" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#16203F" stroke-width="6"/><line x1="50" y1="50" x2="50" y2="22" stroke="#F97316" stroke-width="5" stroke-linecap="round"/><line x1="50" y1="50" x2="70" y2="50" stroke="#16203F" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#16203F"/></svg>
+      <span class="badge" id="t-meta"></span>
+      <h1 id="t-title">Saat Okuma</h1>
+      <p>İki tür soru var: saati <b>oku</b> (doğru seçeneği bul) ve saati <b>kur</b> (akrep ile yelkovanı sürükle).</p>
+      <div class="seg" role="group" aria-label="Zorluk" id="lv"><button data-l="1">Tam ve yarım</button><button data-l="2" aria-pressed="true">Çeyrekler</button><button data-l="3">5 dakika</button></div>
+      <button class="btn" id="b-start">Başla</button>
+    </div>
+  </section>
+  <section class="screen" id="s-game">
+    <div class="hud"><div class="pill"><small>Soru</small><span id="h-i">1</span>/<span id="h-n">10</span></div><div class="pill"><small>Puan</small><span id="h-score">0</span></div><div class="pill r"><small>Doğru</small><span id="h-ok">0</span></div></div>
+    <div class="q" id="q"></div>
+    <div class="clock" id="clock"></div>
+    <div class="digital" id="digital" hidden><span id="dh">12</span>:<span id="dm">00</span></div>
+    <div class="opts" id="opts"></div>
+    <div class="act" id="act" hidden><button class="btn" id="b-set">Kontrol et</button></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </section>
+  <section class="screen" id="s-end">
+    <div class="end">
+      <div class="stars" id="e-stars" aria-hidden="true"></div>
+      <div><div class="big" id="e-score">0</div><div style="color:var(--muted);font-weight:800">puan</div></div>
+      <h2 id="e-msg"></h2>
+      <div class="stats"><div class="stat"><b id="e-ok">0</b><small>Doğru</small></div><div class="stat"><b id="e-bad">0</b><small>Yanlış</small></div><div class="stat"><b id="e-time">0:00</b><small>Süre</small></div></div>
+      <div class="cta" id="e-cta"></div>
+      <button class="btn" id="b-again">Tekrar oyna</button>
+    </div>
+  </section>
+</div>
+<!--
+  İÇERİK: title, grade, subject, guest, signupUrl, moreCount, rounds (varsayılan 10), level (1: tam/yarım, 2: çeyrek, 3: 5 dakika)
+  Sorular oyunda üretilir. Türkçe okunuş: "üçü çeyrek geçiyor", "dördü on geçiyor", "beşe çeyrek var", "altı buçuk" gibi.
+  Sonuç: "testlig:game-result", game: "saat".
+-->
+<script type="application/json" id="testlig-game-data">
+{ "title": "Saat Okuma", "grade": "2–3. sınıf", "subject": "Matematik", "guest": true, "signupUrl": "/kayit", "moreCount": null, "rounds": 10, "level": 2 }
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const raw = JSON.parse($('testlig-game-data').textContent);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cfg = { title: raw.title || 'Saat Okuma', meta: [raw.grade, raw.subject].filter(Boolean).join(' · '), n: Math.max(4, Math.min(20, Number(raw.rounds) || 10)),
+    guest: !!raw.guest, signupUrl: raw.signupUrl || '/kayit', more: Number.isInteger(raw.moreCount) && raw.moreCount > 0 ? raw.moreCount : null };
+  let level = [1, 2, 3].includes(raw.level) ? raw.level : 2;
+  $('t-title').textContent = cfg.title; document.title = cfg.title + ' — Testlig'; $('t-meta').textContent = cfg.meta; $('t-meta').hidden = !cfg.meta;
+  document.querySelectorAll('#lv button').forEach((b) => { b.setAttribute('aria-pressed', String(+b.dataset.l === level)); b.onclick = () => { level = +b.dataset.l; document.querySelectorAll('#lv button').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); }; });
+  const show = (id) => document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === id));
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  // Türkçe saat okunuşu
+  const N = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz', 'on', 'on bir', 'on iki'];
+  const ACC = ['', 'biri', 'ikiyi', 'üçü', 'dördü', 'beşi', 'altıyı', 'yediyi', 'sekizi', 'dokuzu', 'onu', 'on biri', 'on ikiyi'];
+  const DAT = ['', 'bire', 'ikiye', 'üçe', 'dörde', 'beşe', 'altıya', 'yediye', 'sekize', 'dokuza', 'ona', 'on bire', 'on ikiye'];
+  const MIN = { 5: 'beş', 10: 'on', 15: 'çeyrek', 20: 'yirmi', 25: 'yirmi beş' };
+  function say(h, m) {
+    const nx = h % 12 + 1;
+    if (m === 0) return 'Saat ' + N[h];
+    if (m === 30) return 'Saat ' + N[h] + ' buçuk';
+    if (m < 30) return 'Saat ' + ACC[h] + ' ' + MIN[m] + ' geçiyor';
+    return 'Saat ' + DAT[nx] + ' ' + MIN[60 - m] + ' var';
+  }
+  const dig = (h, m) => h + ':' + String(m).padStart(2, '0');
+  function rand() {
+    const h = 1 + Math.floor(Math.random() * 12);
+    const ms = level === 1 ? [0, 30] : level === 2 ? [0, 15, 30, 45] : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+    return { h, m: ms[Math.floor(Math.random() * ms.length)] };
+  }
+  function clockSVG(h, m, interactive) {
+    let s = '<svg viewBox="0 0 200 200" role="img" aria-label="Analog saat"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#16203F" stroke-width="8"/>';
+    for (let i = 0; i < 60; i++) { const a = i * 6 * Math.PI / 180, r1 = i % 5 ? 84 : 78; s += '<line x1="' + (100 + 88 * Math.sin(a)) + '" y1="' + (100 - 88 * Math.cos(a)) + '" x2="' + (100 + r1 * Math.sin(a)) + '" y2="' + (100 - r1 * Math.cos(a)) + '" stroke="#16203F" stroke-width="' + (i % 5 ? 1 : 3) + '"/>'; }
+    for (let i = 1; i <= 12; i++) { const a = i * 30 * Math.PI / 180; s += '<text x="' + (100 + 64 * Math.sin(a)) + '" y="' + (100 - 64 * Math.cos(a) + 7) + '" text-anchor="middle" font-size="19" font-weight="900" fill="#16203F" font-family="Nunito,system-ui">' + i + '</text>'; }
+    const ha = ((h % 12) + m / 60) * 30, ma = m * 6;
+    s += '<g id="hh" transform="rotate(' + ha + ' 100 100)"><line x1="100" y1="112" x2="100" y2="52" stroke="#16203F" stroke-width="9" stroke-linecap="round"/>' + (interactive ? '<circle cx="100" cy="58" r="13" fill="rgba(22,32,63,.15)"/>' : '') + '</g>';
+    s += '<g id="mh" transform="rotate(' + ma + ' 100 100)"><line x1="100" y1="114" x2="100" y2="24" stroke="#F97316" stroke-width="5" stroke-linecap="round"/>' + (interactive ? '<circle cx="100" cy="30" r="13" fill="rgba(249,115,22,.25)"/>' : '') + '</g>';
+    s += '<circle cx="100" cy="100" r="7" fill="#16203F"/></svg>';
+    return s;
+  }
+  let st;
+  function start() { st = { i: -1, score: 0, ok: 0, bad: 0, t0: Date.now() }; $('h-n').textContent = cfg.n; $('h-score').textContent = 0; $('h-ok').textContent = 0; show('s-game'); next(); }
+  function next() {
+    st.i++; if (st.i >= cfg.n) return finish();
+    $('h-i').textContent = st.i + 1; $('fb').textContent = '';
+    const t = rand(); st.cur = t; st.lock = false;
+    const setMode = st.i % 3 === 2; st.setMode = setMode;
+    if (!setMode) {
+      $('q').innerHTML = 'Saat kaç?'; $('clock').innerHTML = clockSVG(t.h, t.m, false); $('digital').hidden = true; $('act').hidden = true;
+      const seen = new Set([t.h + ':' + t.m]), opts = [t];
+      const near = [{ h: t.h, m: (t.m + 30) % 60 }, { h: t.h % 12 + 1, m: t.m }, { h: t.m ? t.h : (t.h + 10) % 12 + 1, m: t.m === 15 ? 45 : t.m === 45 ? 15 : (t.m + 15) % 60 }, { h: (t.m / 5) % 12 || 12, m: (t.h % 12) * 5 }];
+      for (const o of shuffle(near).concat([rand(), rand(), rand()])) { const k = o.h + ':' + o.m; if (o.h >= 1 && o.h <= 12 && !seen.has(k)) { seen.add(k); opts.push(o); } if (opts.length === 4) break; }
+      $('opts').innerHTML = shuffle(opts).map((o) => '<button class="opt" data-k="' + o.h + ':' + o.m + '"><div>' + dig(o.h, o.m) + '</div><div style="font-size:.85rem;color:var(--muted);font-weight:800">' + esc(say(o.h, o.m)) + '</div></button>').join('');
+      $('opts').querySelectorAll('.opt').forEach((b) => b.onclick = () => answer(b));
+    } else {
+      $('q').innerHTML = 'Saati kur: <b>' + dig(t.h, t.m) + '</b><div style="font-size:.95rem;color:var(--muted)">' + esc(say(t.h, t.m)) + '</div>';
+      st.sh = 12; st.sm = 0; $('opts').innerHTML = ''; $('act').hidden = false; $('digital').hidden = false; drawSet();
+    }
+  }
+  function drawSet() {
+    $('clock').innerHTML = clockSVG(st.sh, st.sm, true); $('dh').textContent = st.sh; $('dm').textContent = String(st.sm).padStart(2, '0');
+    const svg = $('clock').querySelector('svg'); let which = null;
+    const ang = (e) => { const r = svg.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; let a = Math.atan2(x, -y) * 180 / Math.PI; return (a + 360) % 360; };
+    svg.addEventListener('pointerdown', (e) => {
+      const a = ang(e), r = svg.getBoundingClientRect(), d = Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) / (r.width / 2);
+      const ma = st.sm * 6, ha = ((st.sh % 12) + st.sm / 60) * 30, dM = Math.min(Math.abs(a - ma), 360 - Math.abs(a - ma)), dH = Math.min(Math.abs(a - ha), 360 - Math.abs(a - ha));
+      which = d > .62 ? (dM < 35 ? 'm' : dH < 30 ? 'h' : 'm') : dH <= dM ? 'h' : 'm';
+      svg.setPointerCapture(e.pointerId); move(e);
+    });
+    const move = (e) => {
+      if (!which || st.lock) return; const a = ang(e);
+      if (which === 'm') { const step = level === 3 ? 5 : level === 2 ? 15 : 30; let m = Math.round(a / 6 / step) * step % 60; st.sm = m; }
+      else { let h = Math.round((a - st.sm / 2) / 30); h = ((h % 12) + 12) % 12 || 12; st.sh = h; }
+      svg.querySelector('#hh').setAttribute('transform', 'rotate(' + (((st.sh % 12) + st.sm / 60) * 30) + ' 100 100)'); svg.querySelector('#mh').setAttribute('transform', 'rotate(' + st.sm * 6 + ' 100 100)');
+      $('dh').textContent = st.sh; $('dm').textContent = String(st.sm).padStart(2, '0');
+    };
+    svg.addEventListener('pointermove', move); svg.addEventListener('pointerup', () => which = null);
+  }
+  function result(ok, msg) {
+    if (ok) { st.ok++; st.score += 10; $('fb').style.color = 'var(--ok)'; $('fb').textContent = 'Doğru! ' + msg; } else { st.bad++; $('fb').style.color = 'var(--bad)'; $('fb').textContent = 'Olmadı. ' + msg; }
+    $('h-score').textContent = st.score; $('h-ok').textContent = st.ok; setTimeout(next, ok ? 1100 : 2200);
+  }
+  function answer(b) {
+    if (st.lock) return; st.lock = true; const k = st.cur.h + ':' + st.cur.m, ok = b.dataset.k === k;
+    $('opts').querySelectorAll('.opt').forEach((o) => { o.disabled = true; if (o.dataset.k === k) o.classList.add('ok'); }); if (!ok) b.classList.add('bad');
+    result(ok, say(st.cur.h, st.cur.m) + ' (' + dig(st.cur.h, st.cur.m) + ').');
+  }
+  $('b-set').onclick = () => { if (st.lock) return; st.lock = true; const ok = st.sh === st.cur.h && st.sm === st.cur.m;
+    if (!ok) { $('clock').innerHTML = clockSVG(st.cur.h, st.cur.m, false); }
+    result(ok, ok ? '' : 'Doğrusu saatte gösteriliyor: yelkovan (turuncu) ' + (st.cur.m ? st.cur.m / 5 + ' rakamında' : '12’de') + ', akrep ' + (st.cur.m ? st.cur.h + ' ile ' + (st.cur.h % 12 + 1) + ' arasında' : st.cur.h + '’de') + '.'); };
+  function finish() {
+    const sec = Math.round((Date.now() - st.t0) / 1000), acc = st.ok / cfg.n;
+    const stars = acc === 1 ? 3 : acc >= .7 ? 2 : acc > 0 ? 1 : 0;
+    $('e-stars').innerHTML = [0,1,2].map((i) => '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="' + (i < stars ? '#FAB005' : '#E3E8F2') + '"/></svg>').join('');
+    $('e-score').textContent = st.score; $('e-ok').textContent = st.ok; $('e-bad').textContent = st.bad; $('e-time').textContent = fmt(sec);
+    $('e-msg').textContent = ['Bir dahakine!', 'İyi deneme!', 'Çok iyi!', 'Saat ustası! ⏰'][stars];
+    const cta = $('e-cta');
+    if (cfg.guest) { cta.innerHTML = 'Beğendin mi? <a href="' + esc(cfg.signupUrl) + '" target="_top">Ücretsiz üye ol</a>' + (cfg.more ? ', sınıfına uygun ' + cfg.more + ' etkinlik daha seni bekliyor.' : ', sınıfına uygun daha fazla etkinlik seni bekliyor.'); cta.classList.add('on'); }
+    show('s-end');
+    const r = { type: 'testlig:game-result', game: 'saat', level, score: st.score, correct: st.ok, wrong: st.bad, bestStreak: null, durationSec: sec };
+    try { window.parent !== window && window.parent.postMessage(r, location.origin); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('testlig:game-result', { detail: r }));
+  }
+  $('b-start').onclick = start; $('b-again').onclick = start;
+})();
+</script>
+</body>
+</html>

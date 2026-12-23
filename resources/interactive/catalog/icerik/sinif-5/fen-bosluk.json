@@ -1,0 +1,87 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Fen Bilimleri",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Dünya kendi ekseni etrafında dönerek ___ ve geceyi oluşturur.",
+    "a": "gündüzü",
+    "options": [
+     "mevsimleri",
+     "yılı"
+    ]
+   },
+   {
+    "s": "Ay, ışığını ___ alır.",
+    "a": "Güneş'ten",
+    "options": [
+     "Dünya'dan",
+     "yıldızlardan"
+    ]
+   },
+   {
+    "s": "Kuvvetin birimi ___’dur.",
+    "a": "newton",
+    "options": [
+     "metre",
+     "kilogram"
+    ],
+    "explain": "Kuvvet dinamometre ile ölçülür, birimi newton (N)’dur."
+   },
+   {
+    "s": "Mıknatıslar ___ gibi bazı metalleri çeker.",
+    "a": "demir",
+    "options": [
+     "plastik",
+     "tahta"
+    ]
+   },
+   {
+    "s": "Saf su deniz seviyesinde ___ °C’de donar.",
+    "a": "0",
+    "options": [
+     "50",
+     "100"
+    ]
+   },
+   {
+    "s": "Işığı geçirmeyen maddelere ___ madde denir.",
+    "a": "opak",
+    "options": [
+     "saydam",
+     "yarı saydam"
+    ]
+   },
+   {
+    "s": "Bitkiler besinlerini ___ ile üretir.",
+    "a": "fotosentez",
+    "options": [
+     "solunum",
+     "sindirim"
+    ]
+   },
+   {
+    "s": "Sürtünme kuvveti harekete ___ yönde etki eder.",
+    "a": "zıt",
+    "options": [
+     "aynı",
+     "dik"
+    ]
+   },
+   {
+    "s": "Ay’ın Dünya etrafındaki bir turu yaklaşık ___ gün sürer.",
+    "a": "29,5",
+    "options": [
+     "7",
+     "365"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Vücudumuz",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Görmek için gözlerimizi kullanırız.",
+    "t": true
+   },
+   {
+    "s": "Kulaklarımızla tat alırız.",
+    "t": false,
+    "explain": "Tat almayı dilimizle yaparız; kulaklarla duyarız."
+   },
+   {
+    "s": "Bir elimizde beş parmak vardır.",
+    "t": true
+   },
+   {
+    "s": "Spor yapmak sağlığımıza iyi gelir.",
+    "t": true
+   },
+   {
+    "s": "Tırnaklarımızı kesmemize gerek yoktur.",
+    "t": false,
+    "explain": "Tırnaklarımızı düzenli keseriz."
+   },
+   {
+    "s": "Burnumuzla koku alırız.",
+    "t": true
+   },
+   {
+    "s": "Çok şeker yemek dişlerimize iyi gelir.",
+    "t": false,
+    "explain": "Çok şeker dişlerimize zarar verir."
+   },
+   {
+    "s": "Su içmek vücudumuz için önemlidir.",
+    "t": true
+   },
+   {
+    "s": "Yorulunca dinleniriz.",
+    "t": true
+   },
+   {
+    "s": "Banyo yapmak temizliğimiz için gereklidir.",
+    "t": true
+   }
+  ]
+ }
+}

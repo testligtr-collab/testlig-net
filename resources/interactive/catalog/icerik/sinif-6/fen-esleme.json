@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Organ ve Görevi",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Kalp",
+    "b": "kanı pompalar"
+   },
+   {
+    "a": "Akciğer",
+    "b": "gaz alışverişi"
+   },
+   {
+    "a": "Böbrek",
+    "b": "kanı süzer"
+   },
+   {
+    "a": "Mide",
+    "b": "besinleri sindirir"
+   },
+   {
+    "a": "İnce bağırsak",
+    "b": "besinleri emer"
+   },
+   {
+    "a": "Deri",
+    "b": "vücudu korur, ter atar"
+   },
+   {
+    "a": "Göz",
+    "b": "görme"
+   }
+  ]
+ }
+}

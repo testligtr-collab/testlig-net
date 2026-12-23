@@ -1,0 +1,16 @@
+{
+ "simulasyon": "olasilik-torba",
+ "gorev": {
+  "key": "s8-olas-2",
+  "title": "Olasılık 3",
+  "q": "Mavi topları 0 yaparsan mavi çekme olasılığı kaç olur?",
+  "a": [
+   "0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İstenen ÷ tüm durumlar.",
+  "note": null,
+  "hide": []
+ }
+}

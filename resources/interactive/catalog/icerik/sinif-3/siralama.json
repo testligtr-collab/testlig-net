@@ -1,0 +1,58 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sıralama: Büyüme ve Sayılar",
+  "grade": "3. sınıf",
+  "subject": "Fen · Matematik",
+  "rounds": [
+   {
+    "prompt": "Bir ağacın gelişimini sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Tohum",
+     "Filiz",
+     "Fidan",
+     "Ağaç"
+    ]
+   },
+   {
+    "prompt": "Sayıları büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "987",
+     "798",
+     "789",
+     "699"
+    ]
+   },
+   {
+    "prompt": "Tavuğun yaşam döngüsünü sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "Yumurta",
+     "Civciv",
+     "Piliç",
+     "Tavuk"
+    ]
+   },
+   {
+    "prompt": "Paraları küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "50 kuruş",
+     "1 lira",
+     "5 lira",
+     "10 lira",
+     "20 lira"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Cümle Kuralım",
+  "grade": "2. sınıf",
+  "subject": "Türkçe",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Ali okula ___ gitti.",
+    "a": "erkenden",
+    "options": [
+     "masa",
+     "mavi"
+    ]
+   },
+   {
+    "s": "Kuşlar gökyüzünde ___.",
+    "a": "uçar",
+    "options": [
+     "yüzer",
+     "koşar"
+    ]
+   },
+   {
+    "s": "Soru cümlelerinin sonuna ___ konur.",
+    "a": "soru işareti",
+    "options": [
+     "nokta",
+     "virgül"
+    ],
+    "explain": "Soru soran cümlelerin sonuna soru işareti (?) koyarız."
+   },
+   {
+    "s": "Özel isimlerin ilk harfi ___ yazılır.",
+    "a": "büyük",
+    "options": [
+     "küçük",
+     "eğik"
+    ]
+   },
+   {
+    "s": "Kışın havalar ___ olur.",
+    "a": "soğuk",
+    "options": [
+     "sıcak",
+     "kuru"
+    ]
+   },
+   {
+    "s": "Annem pazardan taze ___ aldı.",
+    "a": "sebze",
+    "options": [
+     "kalem",
+     "tren"
+    ]
+   },
+   {
+    "s": "“Kitap” kelimesinin çoğulu ___’tır.",
+    "a": "kitaplar",
+    "options": [
+     "kitapçı",
+     "kitaplık"
+    ]
+   },
+   {
+    "s": "Alfabemizde ___ harf vardır.",
+    "a": "29",
+    "options": [
+     "26",
+     "30"
+    ]
+   }
+  ]
+ }
+}

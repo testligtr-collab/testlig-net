@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Hayat Bilgisi 2",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "Cumhuriyet Bayramı hangi gün kutlanır?",
+    "options": [
+     "29 Ekim",
+     "23 Nisan",
+     "19 Mayıs",
+     "30 Ağustos"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Acil durumlarda hangi numara aranır?",
+    "options": [
+     "112",
+     "100",
+     "123",
+     "150"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi doğal çevredir?",
+    "options": [
+     "Orman",
+     "Köprü",
+     "Bina",
+     "Park"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ulusal Egemenlik ve Çocuk Bayramı hangi gündür?",
+    "options": [
+     "23 Nisan",
+     "29 Ekim",
+     "19 Mayıs",
+     "1 Mayıs"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi geri dönüştürülebilir?",
+    "options": [
+     "Cam şişe",
+     "Muz kabuğu",
+     "Yemek artığı",
+     "Toprak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Deprem anında ne yapılır?",
+    "options": [
+     "Çök-kapan-tutun",
+     "Asansöre binilir",
+     "Merdivenden koşulur",
+     "Pencereye gidilir"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "İstiklal Marşı’nın yazarı kimdir?",
+    "options": [
+     "Mehmet Akif Ersoy",
+     "Ziya Gökalp",
+     "Ömer Seyfettin",
+     "Yunus Emre"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi sağlıklı besindir?",
+    "options": [
+     "Sebze çorbası",
+     "Cips",
+     "Gazlı içecek",
+     "Şekerleme"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ülkemizin başkenti neresidir?",
+    "options": [
+     "Ankara",
+     "İstanbul",
+     "İzmir",
+     "Bursa"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Trafikte yayalar nereden geçer?",
+    "options": [
+     "Yaya geçidinden",
+     "Arabaların arasından",
+     "Köprü altından",
+     "Rastgele"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir duyu organıdır?",
+    "options": [
+     "Göz",
+     "Kalp",
+     "Mide",
+     "Akciğer"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi kış mevsimi ayıdır?",
+    "options": [
+     "Ocak",
+     "Temmuz",
+     "Mayıs",
+     "Eylül"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi ilkbahar ayıdır?",
+    "options": [
+     "Nisan",
+     "Ağustos",
+     "Kasım",
+     "Ocak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir haktır?",
+    "options": [
+     "Eğitim almak",
+     "Kural çiğnemek",
+     "Başkasına zarar vermek",
+     "İsraf etmek"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

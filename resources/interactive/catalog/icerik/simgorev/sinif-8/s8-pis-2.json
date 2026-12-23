@@ -1,0 +1,16 @@
+{
+ "simulasyon": "pisagor",
+ "gorev": {
+  "key": "s8-pis-2",
+  "title": "Pisagor 3",
+  "q": "Dik kenarları 5 ve 12 olan dik üçgenin hipotenüsü kaçtır?",
+  "a": [
+   "13"
+  ],
+  "set": {},
+  "click": [],
+  "h": "a² + b² = c².",
+  "note": "5² + 12² = 169 = 13².",
+  "hide": []
+ }
+}

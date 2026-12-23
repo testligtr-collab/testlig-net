@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "s7-yog-1",
+  "title": "Yoğunluk 2",
+  "q": "Demir için kütle ÷ hacim kaçtır? (g/cm³)",
+  "a": [
+   "7.9",
+   "7,9"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Hacmi değiştirsen de yoğunluk değişmez.",
+  "note": null,
+  "hide": []
+ }
+}

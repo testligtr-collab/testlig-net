@@ -1,0 +1,19 @@
+{
+ "simulasyon": "dogrusal-grafik",
+ "gorev": {
+  "key": "s8-dog-0",
+  "title": "Doğrusal Denklem 1",
+  "q": "y = 2x + 1 doğrusu x eksenini hangi x değerinde keser?",
+  "a": [
+   "-0.5"
+  ],
+  "set": {
+   "m": 2,
+   "n": 1
+  },
+  "click": [],
+  "h": "y = 0 yaz ve x’i bul.",
+  "note": null,
+  "hide": []
+ }
+}

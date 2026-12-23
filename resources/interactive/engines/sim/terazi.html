@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eşit Kollu Terazi — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Eşit Kollu Terazi</h1>
+  <p class="sub">1–2. sınıf · Matematik — Nesneleri kefelere koy. Hangisi daha ağır? Teraziyi dengele!</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 400 280" aria-label="Terazi"></svg></div>
+<div class="panel"><div class="row">Sol kefeye ekle:</div><div class="seg" id="L"></div><div class="row">Sağ kefeye ekle:</div><div class="seg" id="R"></div>
+<div class="row"><button class="sec" id="rst">Kefeleri boşalt</button></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Eşit kollu terazide <b>ağır olan kefe aşağı iner</b>, hafif olan yukarı çıkar. İki kefedeki ağırlıklar eşit olunca terazi <b>dengede</b> durur. Ağırlıkları karşılaştırırken “daha ağır”, “daha hafif”, “eşit” ifadelerini kullanırız.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const O = [['🍎', 'Elma', 2], ['✏️', 'Kalem', 1], ['📘', 'Kitap', 5], ['⚽', 'Top', 3], ['🍉', 'Karpuz', 8]];
+let L = [], R = [], tilt = 0;
+const btns = (id, arr) => { $(id).innerHTML = O.map((o, i) => '<button class="sec" data-i="' + i + '" aria-label="' + o[1] + '">' + o[0] + '</button>').join(''); $(id).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (arr().length < 6) arr().push(+b.dataset.i); }; };
+btns('L', () => L); btns('R', () => R);
+const sum = (a) => a.reduce((s, i) => s + O[i][2], 0);
+function frame() {
+  const d = sum(L) - sum(R), target = Math.max(-18, Math.min(18, d * 3)); tilt += (target - tilt) * .12;
+  const a = tilt * Math.PI / 180, cx = 200, cy = 90, arm = 130, ly = cy + Math.sin(a) * arm, ry = cy - Math.sin(a) * arm, lx = cx - Math.cos(a) * arm, rx = cx + Math.cos(a) * arm;
+  const pan = (x, y, arr) => '<line x1="' + x + '" y1="' + y + '" x2="' + (x - 40) + '" y2="' + (y + 60) + '" stroke="#868E96" stroke-width="2"/><line x1="' + x + '" y1="' + y + '" x2="' + (x + 40) + '" y2="' + (y + 60) + '" stroke="#868E96" stroke-width="2"/><path d="M' + (x - 50) + ' ' + (y + 60) + ' Q' + x + ' ' + (y + 85) + ' ' + (x + 50) + ' ' + (y + 60) + 'Z" fill="#FFD8A8" stroke="#C2410C" stroke-width="2"/>' + arr.map((i, k) => '<text x="' + (x - 36 + (k % 3) * 28) + '" y="' + (y + 58 - Math.floor(k / 3) * 22) + '" font-size="22">' + O[i][0] + '</text>').join('');
+  $('svg').innerHTML = '<rect width="400" height="280" fill="#F8FAFF"/><rect x="190" y="' + cy + '" width="20" height="160" fill="#495057"/><rect x="140" y="248" width="120" height="14" rx="6" fill="#495057"/><line x1="' + lx + '" y1="' + ly + '" x2="' + rx + '" y2="' + ry + '" stroke="#16203F" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="' + cy + '" r="9" fill="#F97316"/>' + pan(lx, ly, L) + pan(rx, ry, R);
+  const ev = $('ev'); if (!L.length && !R.length) { ev.className = 'ev'; ev.textContent = 'Nesnelere dokunarak kefelere koy.'; }
+  else if (d === 0) { ev.className = 'ev ok'; ev.textContent = 'Terazi dengede! Sol: ' + sum(L) + ' birim, sağ: ' + sum(R) + ' birim. Eşit.'; }
+  else { ev.className = 'ev'; ev.textContent = (d > 0 ? 'Sol' : 'Sağ') + ' kefe daha ağır, aşağı indi. Dengelemek için ' + (d > 0 ? 'sağa' : 'sola') + ' ' + Math.abs(d) + ' birim eklemelisin.'; }
+  requestAnimationFrame(frame);
+}
+$('rst').onclick = () => { L = []; R = []; };
+frame();
+
+}
+</script>
+</body>
+</html>

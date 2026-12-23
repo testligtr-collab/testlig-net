@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Fen 7",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "Hangisi sadece bitki hücresinde bulunur?",
+    "options": [
+     "Hücre duvarı",
+     "Çekirdek",
+     "Mitokondri",
+     "Ribozom"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ağırlık hangi aletle ölçülür?",
+    "options": [
+     "Dinamometre",
+     "Terazi",
+     "Termometre",
+     "Barometre"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Su hangi tür maddedir?",
+    "options": [
+     "Bileşik",
+     "Element",
+     "Karışım",
+     "Alaşım"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mitoz sonucunda kaç hücre oluşur?",
+    "options": [
+     "2",
+     "4",
+     "1",
+     "8"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Işığın renklere ayrılması?",
+    "options": [
+     "Prizma",
+     "Düz ayna",
+     "Tümsek ayna",
+     "Opak cisim"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Seri devrede pil sayısı artarsa ampul?",
+    "options": [
+     "Daha parlak yanar",
+     "Söner",
+     "Değişmez",
+     "Daha az yanar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Proton yükü nedir?",
+    "options": [
+     "Pozitif",
+     "Negatif",
+     "Yüksüz",
+     "Değişken"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi elementtir?",
+    "options": [
+     "Demir",
+     "Su",
+     "Tuz",
+     "Hava"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Güneş sisteminde Dünya’nın uydusu?",
+    "options": [
+     "Ay",
+     "Mars",
+     "Titan",
+     "Europa"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kırmızı bir cisim beyaz ışıkta hangi rengi yansıtır?",
+    "options": [
+     "Kırmızı",
+     "Mavi",
+     "Yeşil",
+     "Hepsini"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir karışımdır?",
+    "options": [
+     "Ayran",
+     "Oksijen",
+     "Altın",
+     "Su"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Tümsek aynada görüntü?",
+    "options": [
+     "Küçük ve düz",
+     "Büyük ve ters",
+     "Aynı boyda",
+     "Görüntü oluşmaz"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hücre bölünmesinde DNA nerededir?",
+    "options": [
+     "Çekirdekte",
+     "Hücre zarında",
+     "Kofulda",
+     "Kloroplastta"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Uzay araştırmalarında kullanılan araç?",
+    "options": [
+     "Teleskop",
+     "Mikroskop",
+     "Stetoskop",
+     "Barometre"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

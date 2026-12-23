@@ -1,0 +1,17 @@
+{
+ "simulasyon": "punnett",
+ "gorev": {
+  "key": "s8-pun-3",
+  "title": "Punnett Karesi 4",
+  "q": "ss × ss çaprazlamasında sarı tohum olasılığı yüzde kaç?",
+  "a": [
+   "0",
+   "%0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ebeveynleri seç ve karedeki yavrulara bak.",
+  "note": null,
+  "hide": []
+ }
+}

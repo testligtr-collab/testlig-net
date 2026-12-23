@@ -1,0 +1,16 @@
+{
+ "simulasyon": "renk-karistirma",
+ "gorev": {
+  "key": "s1-renk-0",
+  "title": "Renk Laboratuvarı 1",
+  "q": "Kırmızı ile sarıyı karıştırınca hangi renk olur?",
+  "a": [
+   "turuncu"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İki damlayı kaba ekle.",
+  "note": null,
+  "hide": []
+ }
+}

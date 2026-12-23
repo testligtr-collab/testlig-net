@@ -1,0 +1,20 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "s1-ileri-0",
+  "title": "Sayı Doğrusunda İleri 1",
+  "q": "Kurbağa 3’ten başlıyor ve 1’er 1’er 4 adım ileri zıplıyor. Hangi sayıda durur? (3 + 4 = ?)",
+  "a": [
+   "7"
+  ],
+  "set": {
+   "a": 3,
+   "b": 4,
+   "st": 1
+  },
+  "click": [],
+  "h": "3’ten sonra 4 sayı say.",
+  "note": null,
+  "hide": []
+ }
+}

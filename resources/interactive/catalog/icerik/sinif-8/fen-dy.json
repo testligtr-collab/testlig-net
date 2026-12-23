@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Fen 8",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Mevsimlerin oluşma sebebi Dünya’nın eksen eğikliğidir.",
+    "t": true
+   },
+   {
+    "s": "Mevsimler Dünya’nın Güneş’e uzaklığından oluşur.",
+    "t": false,
+    "explain": "Mevsimler eksen eğikliği ve dolanma hareketinden oluşur."
+   },
+   {
+    "s": "DNA’nın yapısında nükleotitler bulunur.",
+    "t": true
+   },
+   {
+    "s": "Mutasyonlar kalıtsal olabilir.",
+    "t": true
+   },
+   {
+    "s": "Sıvı basıncı derinlikle artar.",
+    "t": true
+   },
+   {
+    "s": "Katı basıncı yüzey alanı arttıkça artar.",
+    "t": false,
+    "explain": "Yüzey alanı arttıkça katı basıncı azalır."
+   },
+   {
+    "s": "pH değeri 7’den küçük olan maddeler asittir.",
+    "t": true
+   },
+   {
+    "s": "Fotosentezde oksijen üretilir.",
+    "t": true
+   },
+   {
+    "s": "Basit makineler işten kazanç sağlar.",
+    "t": false,
+    "explain": "Basit makineler kuvvetten kazanç sağlar, işten kazanç sağlamaz."
+   },
+   {
+    "s": "Elektrik enerjisi ısı enerjisine dönüştürülebilir.",
+    "t": true
+   }
+  ]
+ }
+}

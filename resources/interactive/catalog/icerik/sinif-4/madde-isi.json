@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Isınma mı, Soğuma mı?",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "i",
+    "label": "Isınma (ısı alır)"
+   },
+   {
+    "id": "s",
+    "label": "Soğuma (ısı verir)"
+   }
+  ],
+  "items": [
+   {
+    "t": "Buzun erimesi",
+    "c": "i"
+   },
+   {
+    "t": "Suyun donması",
+    "c": "s"
+   },
+   {
+    "t": "Suyun kaynaması",
+    "c": "i"
+   },
+   {
+    "t": "Çorbanın soğuması",
+    "c": "s"
+   },
+   {
+    "t": "Tereyağının erimesi",
+    "c": "i"
+   },
+   {
+    "t": "Su buharının yoğuşması",
+    "c": "s"
+   },
+   {
+    "t": "Güneşte kalan taş",
+    "c": "i"
+   },
+   {
+    "t": "Buzdolabına konan süt",
+    "c": "s"
+   },
+   {
+    "t": "Çikolatanın elde erimesi",
+    "c": "i"
+   },
+   {
+    "t": "Sıcak çayın soğuması",
+    "c": "s"
+   }
+  ]
+ }
+}

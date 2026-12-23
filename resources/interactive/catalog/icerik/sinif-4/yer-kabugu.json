@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kayaç mı, Maden mi, Fosil mi?",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "k",
+    "label": "Kayaç"
+   },
+   {
+    "id": "m",
+    "label": "Maden"
+   },
+   {
+    "id": "f",
+    "label": "Fosil"
+   }
+  ],
+  "items": [
+   {
+    "t": "Granit",
+    "c": "k"
+   },
+   {
+    "t": "Mermer",
+    "c": "k"
+   },
+   {
+    "t": "Kireç taşı",
+    "c": "k"
+   },
+   {
+    "t": "Bakır",
+    "c": "m"
+   },
+   {
+    "t": "Demir",
+    "c": "m"
+   },
+   {
+    "t": "Altın",
+    "c": "m"
+   },
+   {
+    "t": "Taşlaşmış deniz kabuğu",
+    "c": "f"
+   },
+   {
+    "t": "Dinozor ayak izi",
+    "c": "f"
+   },
+   {
+    "t": "Taşlaşmış yaprak izi",
+    "c": "f"
+   },
+   {
+    "t": "Bor",
+    "c": "m"
+   },
+   {
+    "t": "Bazalt",
+    "c": "k"
+   }
+  ]
+ }
+}

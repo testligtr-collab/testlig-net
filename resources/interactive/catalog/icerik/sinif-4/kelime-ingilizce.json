@@ -1,0 +1,45 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Harf Karıştırma: English 4",
+  "grade": "4. sınıf",
+  "subject": "İngilizce",
+  "mode": "anagram",
+  "gridSize": 10,
+  "wordCount": 7,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "CAT",
+    "clue": "Kedi"
+   },
+   {
+    "w": "SNOW",
+    "clue": "Kar"
+   },
+   {
+    "w": "RAINY",
+    "clue": "Yağmurlu"
+   },
+   {
+    "w": "SUMMER",
+    "clue": "Yaz"
+   },
+   {
+    "w": "HAPPY",
+    "clue": "Mutlu"
+   },
+   {
+    "w": "SHIRT",
+    "clue": "Gömlek"
+   },
+   {
+    "w": "PARK",
+    "clue": "Park"
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Zihinden Çarpma (×10, ×100)",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "×",
+   "a": [
+    3,
+    99
+   ],
+   "b": [
+    100,
+    100
+   ]
+  }
+ }
+}

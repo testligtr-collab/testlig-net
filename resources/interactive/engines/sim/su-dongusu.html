@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Su Döngüsü — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Su Döngüsü</h1>
+  <p class="sub">4–6. sınıf · Fen Bilimleri — Güneş’in sıcaklığını artır: buharlaşma, yoğuşma ve yağış nasıl değişiyor?</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 440 300" aria-label="Su döngüsü"></svg></div>
+<div class="panel"><div class="lab"><label for="g">Güneş ısısı</label><span id="gv"></span></div><input type="range" id="g" min="0" max="10" value="6"><div class="lab"><label for="h">Yükseklerde hava sıcaklığı</label><span id="hv"></span></div><input type="range" id="h" min="-10" max="10" value="2"><div class="big"><div><b id="cl"></b><small>Bulut</small></div><div><b id="yg"></b><small>Yağış</small></div></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Su doğada sürekli dolaşır. Güneş ısısıyla denizdeki su <b>buharlaşır</b>, yükselen su buharı soğuyup <b>yoğuşur</b> ve bulutları oluşturur. Bulutlardaki su damlaları büyüyünce <b>yağış</b> (yağmur, kar, dolu) olarak yere düşer; sular akarsularla tekrar denize ulaşır. Bu sürekli harekete <b>su döngüsü</b> denir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+let V = [], R = [], cloud = 20;
+function frame() { const g = +$('g').value, h = +$('h').value; if (Math.random() < g * .03) V.push([220 + Math.random() * 200, 250]); V = V.filter((v) => { v[1] -= 1.2; v[0] -= .4; if (v[1] < 80) { cloud = Math.min(100, cloud + 1.2); return false; } return true; });
+  const rain = cloud > 40; if (rain && Math.random() < .4) { R.push([80 + Math.random() * 120, 90]); cloud -= .35; } R = R.filter((r) => (r[1] += 3.5) < 250);
+  let s = '<rect width="440" height="300" fill="#E7F5FF"/><circle cx="400" cy="40" r="' + (14 + g * 2) + '" fill="#FFD43B"/><path d="M0 250 L60 140 L130 210 L200 120 L250 250Z" fill="#8CE99A"/><path d="M200 250 H440 V300 H0 V250Z" fill="#4DABF7"/><path d="M120 210 Q170 240 220 252" fill="none" stroke="#4DABF7" stroke-width="5"/>';
+  const cw = 40 + cloud * 1.2; s += '<ellipse cx="140" cy="70" rx="' + cw + '" ry="' + (16 + cloud * .25) + '" fill="' + (cloud > 60 ? '#868E96' : '#fff') + '"/>';
+  V.forEach((v) => s += '<circle cx="' + v[0] + '" cy="' + v[1] + '" r="3" fill="#fff" stroke="#74C0FC"/>');
+  R.forEach((r) => s += h < 0 ? '<text x="' + r[0] + '" y="' + r[1] + '" font-size="12" fill="#fff" stroke="#74C0FC" stroke-width=".5">❄</text>' : '<line x1="' + r[0] + '" y1="' + r[1] + '" x2="' + (r[0] - 2) + '" y2="' + (r[1] + 8) + '" stroke="#1C7ED6" stroke-width="2"/>');
+  s += '<text x="330" y="200" font-size="12" font-weight="800" fill="#1864AB">↑ buharlaşma</text><text x="200" y="40" font-size="12" font-weight="800" fill="#1864AB">yoğuşma → bulut</text><text x="40" y="130" font-size="12" font-weight="800" fill="#1864AB">yağış ↓</text>';
+  $('svg').innerHTML = s; $('gv').textContent = g; $('hv').textContent = (h < 0 ? '−' + -h : h) + ' °C'; $('cl').textContent = '%' + Math.round(cloud); $('yg').textContent = rain ? (h < 0 ? 'kar' : 'yağmur') : 'yok';
+  $('ev').className = 'ev'; $('ev').textContent = g === 0 ? 'Güneş ısısı yok: buharlaşma neredeyse durdu, bulutlar azalıyor.' : rain ? 'Yoğuşan damlalar büyüdü: ' + (h < 0 ? 'hava soğuk olduğu için kar yağıyor.' : 'yağmur yağıyor.') : 'Su buharlaşıyor ve yükseklerde yoğuşup bulutu büyütüyor.'; requestAnimationFrame(frame); }
+frame();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Matematik 2",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "1 saat ___ dakikadır.",
+    "a": "60",
+    "options": [
+     "100",
+     "30"
+    ]
+   },
+   {
+    "s": "72 sayısının onlar basamağı ___’dir.",
+    "a": "7",
+    "options": [
+     "2",
+     "72"
+    ]
+   },
+   {
+    "s": "Bir üçgenin ___ kenarı vardır.",
+    "a": "3",
+    "options": [
+     "4",
+     "5"
+    ]
+   },
+   {
+    "s": "5 × 2 = ___",
+    "a": "10",
+    "options": [
+     "7",
+     "52"
+    ]
+   },
+   {
+    "s": "1 metre ___ cm’dir.",
+    "a": "100",
+    "options": [
+     "10",
+     "1000"
+    ]
+   },
+   {
+    "s": "En küçük iki basamaklı sayı ___’dur.",
+    "a": "10",
+    "options": [
+     "11",
+     "99"
+    ]
+   },
+   {
+    "s": "Bir yılda ___ mevsim vardır.",
+    "a": "4",
+    "options": [
+     "12",
+     "3"
+    ]
+   },
+   {
+    "s": "___ kuruş 1 liradır.",
+    "a": "100",
+    "options": [
+     "10",
+     "50"
+    ]
+   }
+  ]
+ }
+}

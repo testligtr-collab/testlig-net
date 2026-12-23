@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Fen 3",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Güneş doğal bir ışık kaynağıdır.",
+    "t": true
+   },
+   {
+    "s": "Ay kendi ışığını üretir.",
+    "t": false,
+    "explain": "Ay, Güneş’ten aldığı ışığı yansıtır."
+   },
+   {
+    "s": "Sesin şiddeti uzaklaştıkça azalır.",
+    "t": true
+   },
+   {
+    "s": "Mıknatıslar plastiği çeker.",
+    "t": false,
+    "explain": "Mıknatıslar demir, nikel, kobalt gibi metalleri çeker."
+   },
+   {
+    "s": "Kuvvet, cisimleri hareket ettirebilir.",
+    "t": true
+   },
+   {
+    "s": "Canlılar büyür ve çoğalır.",
+    "t": true
+   },
+   {
+    "s": "Taş bir canlıdır.",
+    "t": false,
+    "explain": "Taş beslenmez, büyümez, çoğalmaz: cansızdır."
+   },
+   {
+    "s": "Gürültü sağlığımızı olumsuz etkiler.",
+    "t": true
+   },
+   {
+    "s": "Elektrikli aletleri ıslak elle kullanabiliriz.",
+    "t": false,
+    "explain": "Islak elle elektrikli alet kullanmak çarpılmaya yol açabilir."
+   },
+   {
+    "s": "Dünya’nın şekli küreye benzer.",
+    "t": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s7-yuzde-3",
+  "title": "Yüzde 4",
+  "q": "45’nin %80’i kaçtır?",
+  "a": [
+   "36",
+   "36,0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sayı × yüzde ÷ 100.",
+  "note": null,
+  "hide": []
+ }
+}

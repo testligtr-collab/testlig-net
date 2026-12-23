@@ -1,0 +1,17 @@
+{
+ "simulasyon": "ses-ortam",
+ "gorev": {
+  "key": "s6-ses-0",
+  "title": "Sesin Yayılması 1",
+  "q": "Ses en hızlı hangi ortamda yayılır? (katı / sıvı / gaz)",
+  "a": [
+   "katı",
+   "kati"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ses gönder ve yarışı izle.",
+  "note": null,
+  "hide": []
+ }
+}

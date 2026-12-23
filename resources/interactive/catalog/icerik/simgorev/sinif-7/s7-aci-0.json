@@ -1,0 +1,16 @@
+{
+ "simulasyon": "ucgen-acilar",
+ "gorev": {
+  "key": "s7-aci-0",
+  "title": "Çokgen Açıları 1",
+  "q": "Beşgenin iç açıları toplamı kaç derecedir?",
+  "a": [
+   "540"
+  ],
+  "set": {},
+  "click": [],
+  "h": "(n − 2) × 180°.",
+  "note": null,
+  "hide": []
+ }
+}

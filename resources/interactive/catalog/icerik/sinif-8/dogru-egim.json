@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Eğim Pozitif mi, Negatif mi?",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "rounds": 11,
+  "categories": [
+   {
+    "id": "p",
+    "label": "Pozitif eğim"
+   },
+   {
+    "id": "n",
+    "label": "Negatif eğim"
+   },
+   {
+    "id": "s",
+    "label": "Eğim sıfır"
+   }
+  ],
+  "items": [
+   {
+    "t": "y = 2x + 1",
+    "c": "p"
+   },
+   {
+    "t": "y = −3x + 4",
+    "c": "n"
+   },
+   {
+    "t": "y = 5",
+    "c": "s"
+   },
+   {
+    "t": "y = x",
+    "c": "p"
+   },
+   {
+    "t": "y = −x",
+    "c": "n"
+   },
+   {
+    "t": "y = −2",
+    "c": "s"
+   },
+   {
+    "t": "y = 0,5x − 3",
+    "c": "p"
+   },
+   {
+    "t": "y = −4x",
+    "c": "n"
+   },
+   {
+    "t": "Sağa doğru yükselen doğru",
+    "c": "p"
+   },
+   {
+    "t": "Sağa doğru alçalan doğru",
+    "c": "n"
+   },
+   {
+    "t": "x eksenine paralel doğru",
+    "c": "s"
+   }
+  ]
+ }
+}

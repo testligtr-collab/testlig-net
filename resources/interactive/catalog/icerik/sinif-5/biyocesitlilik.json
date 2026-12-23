@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Nesli Tehlikede mi?",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "t",
+    "label": "Nesli tehlike altında"
+   },
+   {
+    "id": "n",
+    "label": "Nesli tehlikede değil"
+   }
+  ],
+  "items": [
+   {
+    "t": "Akdeniz foku",
+    "c": "t"
+   },
+   {
+    "t": "Caretta caretta",
+    "c": "t"
+   },
+   {
+    "t": "Kelaynak",
+    "c": "t"
+   },
+   {
+    "t": "Anadolu parsı",
+    "c": "t"
+   },
+   {
+    "t": "Tavuk",
+    "c": "n"
+   },
+   {
+    "t": "Serçe",
+    "c": "n"
+   },
+   {
+    "t": "İnek",
+    "c": "n"
+   },
+   {
+    "t": "Güvercin",
+    "c": "n"
+   },
+   {
+    "t": "Van kedisi",
+    "c": "t"
+   },
+   {
+    "t": "Koyun",
+    "c": "n"
+   }
+  ]
+ }
+}

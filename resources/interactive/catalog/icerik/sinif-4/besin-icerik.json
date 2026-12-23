@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Besin ve İçeriği",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Süt",
+    "b": "kalsiyum"
+   },
+   {
+    "a": "Yumurta",
+    "b": "protein"
+   },
+   {
+    "a": "Portakal",
+    "b": "C vitamini"
+   },
+   {
+    "a": "Ekmek",
+    "b": "karbonhidrat"
+   },
+   {
+    "a": "Tereyağı",
+    "b": "yağ"
+   },
+   {
+    "a": "Havuç",
+    "b": "A vitamini"
+   },
+   {
+    "a": "Su",
+    "b": "mineral ve su"
+   }
+  ]
+ }
+}

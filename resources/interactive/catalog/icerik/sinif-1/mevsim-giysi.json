@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangi Mevsimde Giyeriz?",
+  "grade": "1. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "y",
+    "label": "Yaz"
+   },
+   {
+    "id": "k",
+    "label": "Kış"
+   }
+  ],
+  "items": [
+   {
+    "t": "Şort",
+    "c": "y"
+   },
+   {
+    "t": "Mont",
+    "c": "k"
+   },
+   {
+    "t": "Şapka (güneş)",
+    "c": "y"
+   },
+   {
+    "t": "Atkı",
+    "c": "k"
+   },
+   {
+    "t": "Sandalet",
+    "c": "y"
+   },
+   {
+    "t": "Eldiven",
+    "c": "k"
+   },
+   {
+    "t": "Tişört",
+    "c": "y"
+   },
+   {
+    "t": "Bere",
+    "c": "k"
+   },
+   {
+    "t": "Mayo",
+    "c": "y"
+   },
+   {
+    "t": "Bot",
+    "c": "k"
+   }
+  ]
+ }
+}

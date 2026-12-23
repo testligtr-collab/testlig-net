@@ -1,0 +1,16 @@
+{
+ "simulasyon": "egik-duzlem",
+ "gorev": {
+  "key": "s8-egik-0",
+  "title": "Eğik Düzlem 1",
+  "q": "Yükseklik 2 m. Rampa 4 m, yük 400 N ise gereken kuvvet kaç N?",
+  "a": [
+   "200"
+  ],
+  "set": {},
+  "click": [],
+  "h": "F × L = G × h.",
+  "note": null,
+  "hide": []
+ }
+}

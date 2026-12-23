@@ -1,0 +1,71 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Ritmik Sayma",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "rounds": [
+   {
+    "prompt": "İkişer ritmik say: küçükten büyüğe sırala.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "2",
+     "4",
+     "6",
+     "8",
+     "10"
+    ]
+   },
+   {
+    "prompt": "Beşer ritmik say.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "5",
+     "10",
+     "15",
+     "20"
+    ]
+   },
+   {
+    "prompt": "Onar ritmik say.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "10",
+     "20",
+     "30",
+     "40",
+     "50"
+    ]
+   },
+   {
+    "prompt": "Geriye doğru say.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "10",
+     "9",
+     "8",
+     "7",
+     "6"
+    ]
+   },
+   {
+    "prompt": "Üçer ritmik say.",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "3",
+     "6",
+     "9",
+     "12"
+    ]
+   }
+  ]
+ }
+}

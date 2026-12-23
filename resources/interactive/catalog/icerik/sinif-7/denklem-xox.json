@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Cebirsel İfadeler ve Denklemler",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "answerSeconds": 30,
+  "questions": [
+   {
+    "q": "2x + 3 = 11 ise x = ?",
+    "options": [
+     "4",
+     "7",
+     "5",
+     "3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "3x − 5 = 10 ise x = ?",
+    "options": [
+     "5",
+     "3",
+     "15",
+     "4"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "x/4 = 3 ise x = ?",
+    "options": [
+     "12",
+     "7",
+     "3/4",
+     "1"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "5a + 2a = ?",
+    "options": [
+     "7a",
+     "10a",
+     "7a²",
+     "3a"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2(x + 3) = ?",
+    "options": [
+     "2x + 6",
+     "2x + 3",
+     "x + 6",
+     "2x + 5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "x = 3 için 4x − 1 = ?",
+    "options": [
+     "11",
+     "13",
+     "7",
+     "12"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi denklemdir?",
+    "options": [
+     "x + 2 = 9",
+     "x + 2",
+     "3a − b",
+     "5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "7 − x = 2 ise x = ?",
+    "options": [
+     "5",
+     "9",
+     "−5",
+     "2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "3y − y = ?",
+    "options": [
+     "2y",
+     "3",
+     "3y²",
+     "4y"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bir sayının 3 katının 4 fazlası 19 ise sayı kaçtır?",
+    "options": [
+     "5",
+     "6",
+     "7",
+     "4"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "4x = −20 ise x = ?",
+    "options": [
+     "−5",
+     "5",
+     "−16",
+     "16"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "x + x + x = ?",
+    "options": [
+     "3x",
+     "x³",
+     "3 + x",
+     "x + 3"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "−2 · (−3) = ?",
+    "options": [
+     "6",
+     "−6",
+     "5",
+     "−5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "6x − 2x + 1 = ?",
+    "options": [
+     "4x + 1",
+     "8x + 1",
+     "4x",
+     "5x"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

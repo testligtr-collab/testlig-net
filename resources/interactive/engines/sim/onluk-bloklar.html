@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onluk Bloklar — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--h:#3550E6;--t:#0CA678;--o:#F97316;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.num{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 12px;flex-wrap:wrap}
+.num .d{font-size:clamp(2.6rem,10vw,4rem);font-weight:900;min-width:1ch;text-align:center;border-bottom:6px solid var(--c);line-height:1.1;padding:0 6px}
+.num .w{width:100%;text-align:center;font-weight:800;color:var(--muted);font-size:1.1rem}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cols.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.col{background:#fff;border-radius:var(--r);border:1px solid var(--line);border-top:6px solid var(--c);padding:10px;display:flex;flex-direction:column;gap:8px;min-height:260px}
+.col h2{font-size:1rem;color:var(--c);display:flex;justify-content:space-between}
+.col .blocks{flex:1;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start}
+.hund{width:58px;height:58px;background:linear-gradient(var(--h) 0 0) ;border-radius:4px;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px 5.8px),repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 5.8px);background-color:var(--h)}
+.ten{width:9px;height:58px;border-radius:3px;background-color:var(--t);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.45) 0 1px,transparent 1px 5.8px)}
+.one{width:12px;height:12px;border-radius:3px;background:var(--o)}
+.pm{display:flex;gap:6px}
+.pm button{flex:1;font:inherit;font-weight:900;font-size:1.2rem;border-radius:12px;min-height:44px;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--navy)}
+.ex{font:inherit;font-weight:800;font-size:.85rem;border-radius:10px;min-height:40px;cursor:pointer;background:var(--bg);border:0;color:var(--navy)}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+button:disabled{opacity:.35}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.bar button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.bar button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+.seg{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{background:none!important;color:var(--muted)!important;box-shadow:none!important;padding:8px 12px!important}
+.seg button[aria-pressed="true"]{background:var(--navy)!important;color:#fff!important}
+.task{background:var(--orange-s);border-radius:14px;padding:12px;font-weight:800;margin-top:12px}
+.task.done{background:var(--ok-s);color:#087F5B}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media(max-width:520px){.hund{width:44px;height:44px}.ten{height:44px;width:7px}.one{width:10px;height:10px}.col{min-height:200px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Onluk Bloklar</h1>
+  <p class="sub">1–2. sınıf · Matematik — Birlik, onluk ve yüzlük blokları ekleyip çıkar; sayının basamaklarını gör. 10 birlik bir onluk eder!</p>
+  <div class="num" id="num" aria-live="polite"></div>
+  <div class="cols" id="cols"></div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Sayı aralığı"><button data-m="99" aria-pressed="false">100’e kadar</button><button data-m="999" aria-pressed="true">1000’e kadar</button></div>
+    <button class="sec" id="zero">Sıfırla</button><button id="newt">Yeni görev</button>
+  </div>
+  <div class="task" id="task"></div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    Sayılarımızda her basamağın bir <b>basamak değeri</b> vardır. <b>10 birlik</b> bir araya gelince <b>1 onluk</b>, <b>10 onluk</b> bir araya gelince <b>1 yüzlük</b> olur. 347 sayısında 3 yüzlük, 4 onluk ve 7 birlik vardır: 300 + 40 + 7 = 347. Bir onluğu bozunca 10 birlik elde ederiz; çıkarma yaparken bunu kullanırız.
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+let max = 999, B = { h: 3, t: 4, o: 7 }, target = null;
+const ONES = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'], TENS = ['', 'on', 'yirmi', 'otuz', 'kırk', 'elli', 'altmış', 'yetmiş', 'seksen', 'doksan'];
+function words(n) { if (n === 0) return 'sıfır'; const h = Math.floor(n / 100), t = Math.floor(n / 10) % 10, o = n % 10; return [(h ? (h > 1 ? ONES[h] + ' ' : '') + 'yüz' : ''), TENS[t], ONES[o]].filter(Boolean).join(' '); }
+const value = () => B.h * 100 + B.t * 10 + B.o;
+const COL = [{ k: 'h', n: 'Yüzlükler', c: 'var(--h)', cls: 'hund', v: 100 }, { k: 't', n: 'Onluklar', c: 'var(--t)', cls: 'ten', v: 10 }, { k: 'o', n: 'Birlikler', c: 'var(--o)', cls: 'one', v: 1 }];
+function render() {
+  const cols = max === 99 ? COL.slice(1) : COL, v = value();
+  $('cols').className = 'cols' + (max === 99 ? ' two' : '');
+  $('cols').innerHTML = cols.map((c) => '<section class="col" style="--c:' + c.c + '"><h2><span>' + c.n + '</span><span>' + B[c.k] + '</span></h2><div class="blocks" aria-label="' + B[c.k] + ' ' + c.n.toLowerCase() + '">' + ('<i class="' + c.cls + '"></i>').repeat(Math.min(B[c.k], 30)) + (B[c.k] > 30 ? '<b>…</b>' : '') + '</div>' +
+    '<div class="pm"><button data-k="' + c.k + '" data-d="-1" aria-label="' + c.n + ' azalt">−</button><button data-k="' + c.k + '" data-d="1" aria-label="' + c.n + ' artır">+</button></div>' +
+    (c.k === 'o' ? '<button class="ex" data-x="o2t">10 birlik → 1 onluk</button>' : c.k === 't' ? '<button class="ex" data-x="t2o">1 onluk → 10 birlik</button>' + (max === 999 ? '<button class="ex" data-x="t2h">10 onluk → 1 yüzlük</button>' : '') : '<button class="ex" data-x="h2t">1 yüzlük → 10 onluk</button>') + '</section>').join('');
+  const dig = String(v).padStart(max === 99 ? 2 : 3, '0').split(''), colors = max === 99 ? ['var(--t)', 'var(--o)'] : ['var(--h)', 'var(--t)', 'var(--o)'];
+  const canonical = B.o < 10 && B.t < 10;
+  $('num').innerHTML = (canonical ? dig.map((d, i) => '<span class="d" style="--c:' + colors[i] + '">' + d + '</span>').join('') : '<span class="d" style="--c:var(--navy)">' + v + '</span>') +
+    '<div class="w">' + (max === 999 ? B.h + ' yüzlük ' : '') + B.t + ' onluk ' + B.o + ' birlik = ' + (max === 999 ? B.h * 100 + ' + ' : '') + B.t * 10 + ' + ' + B.o + ' = <b style="color:var(--navy)">' + v + '</b> (' + words(v) + ')</div>';
+  document.querySelectorAll('.pm button').forEach((b) => { const k = b.dataset.k, d = +b.dataset.d; b.disabled = (d < 0 && B[k] === 0) || (d > 0 && value() + { h: 100, t: 10, o: 1 }[k] > max); b.onclick = () => { B[k] += d; render(); }; });
+  document.querySelectorAll('.ex').forEach((b) => { const x = b.dataset.x;
+    b.disabled = (x === 'o2t' && B.o < 10) || (x === 't2o' && B.t < 1) || (x === 't2h' && B.t < 10) || (x === 'h2t' && B.h < 1);
+    b.onclick = () => { if (x === 'o2t') { B.o -= 10; B.t++; } if (x === 't2o') { B.t--; B.o += 10; } if (x === 't2h') { B.t -= 10; B.h++; } if (x === 'h2t') { B.h--; B.t += 10; } render(); }; });
+  if (target !== null) {
+    const t = $('task');
+    if (v === target.n && (!target.need || target.need())) { t.className = 'task done'; t.textContent = '✓ Harika! ' + target.done; target = null; setTimeout(newTask, 1800); }
+  }
+}
+const TASKS = [
+  () => { const n = 10 + Math.floor(Math.random() * (max === 99 ? 89 : 989)); return { n, q: n + ' sayısını bloklarla oluştur.', done: n + ' = ' + words(n) + '.' }; },
+  () => { const t = 2 + Math.floor(Math.random() * 7), o = 1 + Math.floor(Math.random() * 8), n = t * 10 + o; B = { h: 0, t: t, o: o }; return { n, q: n + ' sayısını, en az 10 birlik kullanarak göster (bir onluğu boz).', need: () => B.o >= 10, done: 'Bir onluk = 10 birlik. ' + n + ' = ' + (t - 1) + ' onluk ' + (o + 10) + ' birlik.' }; },
+  () => { B = { h: 0, t: 2, o: 14 }; return { n: 34, q: 'Ekranda 2 onluk ve 14 birlik var. Birlikleri gruplayarak sayıyı basamaklarına göre yaz (3 onluk 4 birlik).', need: () => B.t === 3 && B.o === 4, done: '14 birliğin 10’u bir onluk oldu: 34.' }; },
+];
+let ti = 0;
+function newTask() { target = TASKS[ti % TASKS.length](); ti++; $('task').className = 'task'; $('task').textContent = 'Görev: ' + target.q; render(); }
+document.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { max = +b.dataset.m; document.querySelectorAll('[data-m]').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); B = { h: 0, t: Math.min(B.t, 9), o: Math.min(B.o, 9) }; if (max === 99) B.h = 0; target = null; $('task').className = 'task'; $('task').textContent = '“Yeni görev”e bas ya da blokları serbestçe dene.'; render(); });
+$('zero').onclick = () => { B = { h: 0, t: 0, o: 0 }; render(); };
+$('newt').onclick = newTask;
+$('task').textContent = '“Yeni görev”e bas ya da blokları serbestçe dene.';
+render();
+}
+</script>
+</body>
+</html>

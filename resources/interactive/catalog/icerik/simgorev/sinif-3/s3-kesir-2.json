@@ -1,0 +1,16 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s3-kesir-2",
+  "title": "Kesir Karşılaştır 3",
+  "q": "1/3 ile 1/6’dan hangisi daha büyük?",
+  "a": [
+   "1/3"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İki pizzayı aynı büyüklükte dilimleyip boyalı alanları karşılaştır.",
+  "note": null,
+  "hide": []
+ }
+}

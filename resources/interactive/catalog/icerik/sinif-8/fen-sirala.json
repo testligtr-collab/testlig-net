@@ -1,0 +1,58 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Fen 8 Sıralama",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": [
+   {
+    "prompt": "Kuzey Yarım Küre’de mevsim başlangıçlarını sırala (21 Mart’tan).",
+    "top": "İlk",
+    "bottom": "Son",
+    "items": [
+     "21 Mart",
+     "21 Haziran",
+     "23 Eylül",
+     "21 Aralık"
+    ]
+   },
+   {
+    "prompt": "pH’a göre küçükten büyüğe sırala.",
+    "top": "En asidik",
+    "bottom": "En bazik",
+    "items": [
+     "Mide öz suyu",
+     "Limon",
+     "Saf su",
+     "Sabun",
+     "Lavabo açıcı"
+    ]
+   },
+   {
+    "prompt": "Genetik yapıyı küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "Nükleotit",
+     "Gen",
+     "DNA",
+     "Kromozom"
+    ]
+   },
+   {
+    "prompt": "Su basıncını derinliğe göre sırala.",
+    "top": "En az",
+    "bottom": "En çok",
+    "items": [
+     "Yüzey",
+     "1 m",
+     "5 m",
+     "10 m"
+    ]
+   }
+  ]
+ }
+}

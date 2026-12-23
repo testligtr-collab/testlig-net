@@ -1,0 +1,17 @@
+{
+ "simulasyon": "kutle-agirlik",
+ "gorev": {
+  "key": "s7-kutle-2",
+  "title": "Ağırlığın Birimi",
+  "q": "Ağırlığın birimi nedir?",
+  "a": [
+   "newton",
+   "n"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ağırlık bir kuvvettir.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "olcek",
+ "gorev": {
+  "key": "s6-olcek-2",
+  "title": "Ölçek Hesabı 3",
+  "q": "1:2 000 000 ölçekli haritada 5 cm kaç km’dir?",
+  "a": [
+   "100"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Harita uzaklığı × ölçek paydası, sonra cm’yi km’ye çevir (÷ 100 000).",
+  "note": null,
+  "hide": []
+ }
+}

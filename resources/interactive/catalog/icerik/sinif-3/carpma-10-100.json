@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "10 ile Çarpma",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "×",
+   "a": [
+    2,
+    99
+   ],
+   "b": [
+    10,
+    10
+   ]
+  }
+ }
+}

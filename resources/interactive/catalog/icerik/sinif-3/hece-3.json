@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Ses Olayı: Ünlü Düşmesi Var mı?",
+  "grade": "3. sınıf",
+  "subject": "Türkçe",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "y",
+    "label": "Ünlü düşmesi"
+   },
+   {
+    "id": "x",
+    "label": "Ses olayı yok"
+   }
+  ],
+  "items": [
+   {
+    "t": "ağız → ağzı",
+    "c": "y"
+   },
+   {
+    "t": "burun → burnu",
+    "c": "y"
+   },
+   {
+    "t": "oğul → oğlu",
+    "c": "y"
+   },
+   {
+    "t": "gönül → gönlü",
+    "c": "y"
+   },
+   {
+    "t": "alın → alnı",
+    "c": "y"
+   },
+   {
+    "t": "kalem → kalemi",
+    "c": "x"
+   },
+   {
+    "t": "masa → masası",
+    "c": "x"
+   },
+   {
+    "t": "kitap → kitapçı",
+    "c": "x"
+   },
+   {
+    "t": "şehir → şehri",
+    "c": "y"
+   },
+   {
+    "t": "defter → defteri",
+    "c": "x"
+   }
+  ]
+ }
+}

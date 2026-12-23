@@ -1,0 +1,25 @@
+{
+ "simulasyon": "analog-saat",
+ "gorev": {
+  "key": "s4-saat-2",
+  "title": "Dakikalarla Saat 3",
+  "q": "Saat kaç? Rakamla yaz.",
+  "a": [
+   "11.10",
+   "11:10",
+   "11:10",
+   "11.10"
+  ],
+  "set": {
+   "m": 670
+  },
+  "click": [],
+  "h": "Yelkovan × 5 = dakika.",
+  "note": null,
+  "hide": [
+   "#dg",
+   "#ev",
+   "#mv"
+  ]
+ }
+}

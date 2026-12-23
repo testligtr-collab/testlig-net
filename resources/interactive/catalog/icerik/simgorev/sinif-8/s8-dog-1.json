@@ -1,0 +1,19 @@
+{
+ "simulasyon": "dogrusal-grafik",
+ "gorev": {
+  "key": "s8-dog-1",
+  "title": "Doğrusal Denklem 2",
+  "q": "y = -1x + 4 doğrusu x eksenini hangi x değerinde keser?",
+  "a": [
+   "4"
+  ],
+  "set": {
+   "m": -1,
+   "n": 4
+  },
+  "click": [],
+  "h": "y = 0 yaz ve x’i bul.",
+  "note": null,
+  "hide": []
+ }
+}

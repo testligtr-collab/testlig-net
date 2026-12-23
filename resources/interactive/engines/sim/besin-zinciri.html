@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Besin Zinciri — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--g:#2B8A3E;--rab:#A9743B;--fox:#E8590C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;background:linear-gradient(180deg,#E7F5FF,#EBFBEE);border-radius:var(--r);border:1px solid var(--line);padding:14px}
+.lvl{background:#fff;border-radius:16px;padding:10px;text-align:center;border:2px solid var(--c)}
+.lvl .ic{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1;transition:transform .3s}
+.lvl b{display:block;color:var(--c);font-size:1.05rem}
+.lvl span{font-weight:900;font-size:1.3rem}
+.lvl small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.arr{font-size:1.6rem;color:var(--muted);font-weight:900;text-align:center}
+.arr small{display:block;font-size:.65rem}
+.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+canvas{display:block;width:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-weight:800;font-size:.9rem}
+.legend span::before{content:"";display:inline-block;width:18px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btns button{font:inherit;font-weight:800;border-radius:12px;padding:10px;min-height:52px;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--navy);text-align:left}
+.btns button small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;border:0;background:var(--orange);color:#fff;box-shadow:0 3px 0 var(--orange-d)}
+.ctl button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;min-height:44px}
+.season{color:var(--muted);font-weight:800}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Besin Zinciri</h1>
+  <p class="sub">6–8. sınıf · Fen Bilimleri — Bir çayırdaki ot, tavşan ve tilki sayısını izle; bir olay seç ve zincirin nasıl etkilendiğini gör.</p>
+  <div class="chain" aria-live="polite">
+    <div class="lvl" style="--c:var(--g)"><div class="ic" id="i-g">🌾</div><b>Ot</b><span id="n-g">0</span><small>üretici</small></div>
+    <div class="arr">→<small>enerji</small></div>
+    <div class="lvl" style="--c:var(--rab)"><div class="ic" id="i-r">🐇</div><b>Tavşan</b><span id="n-r">0</span><small>otçul (birincil tüketici)</small></div>
+    <div class="arr">→<small>enerji</small></div>
+    <div class="lvl" style="--c:var(--fox)"><div class="ic" id="i-f">🦊</div><b>Tilki</b><span id="n-f">0</span><small>etçil (ikincil tüketici)</small></div>
+  </div>
+  <div class="wrap">
+    <div class="box">
+      <div class="legend"><span style="--c:#2B8A3E">Ot (ölçek ÷10)</span><span style="--c:#A9743B">Tavşan</span><span style="--c:#E8590C">Tilki (×3)</span><span class="season" id="year"></span></div>
+      <canvas id="c" aria-label="Zamana göre ot, tavşan ve tilki sayısı grafiği"></canvas>
+      <div class="ctl"><button id="play">❚❚ Durdur</button><button class="sec" id="reset">Başa al</button></div>
+    </div>
+    <div class="box">
+      <b>Bir olay seç</b>
+      <div class="btns" id="evs"></div>
+      <div class="ev" id="ev">Çayır dengede. Bir olay seçip zincirin nasıl değiştiğini izle.</div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    Besin zincirinde enerji <b>üreticiden</b> (bitki) <b>tüketicilere</b> doğru aktarılır. Zincirdeki bir halkada değişiklik olursa diğer halkalar da etkilenir: tilkiler azalınca tavşanlar çoğalır, çoğalan tavşanlar otları tüketir. Kuraklıkta ot azalır; önce tavşanlar, sonra tilkiler azalır. Zamanla canlı sayıları yeni bir dengeye oturur.
+    (Bu basitleştirilmiş bir modeldir; gerçek doğada besin ağları çok daha karmaşıktır. Sayılar yaklaşıktır.)
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const BASE = { r: 1.0, K: 1000, a: 0.002, b: 0.25, m: 0.2, c: 0.01, d: 0.25, n: 0.25 };
+let P, S, hist, playing = true, t = 0, lastT = performance.now(), acc = 0;
+const EVENTS = [
+  { k: 'hunt', n: 'Tilki avı', s: 'Tilkilerin yarısı avlanıyor', f: () => { S.F *= .5; }, m: 'Tilkiler azaldı. Tavşanları ne bekliyor? İzle: tavşan sayısı önce artıyor, otlar azalıyor.' },
+  { k: 'nofox', n: 'Tilkiler göç etti', s: 'Hiç tilki kalmıyor', f: () => { S.F = 0; }, m: 'Avcı kalmadı: tavşanlar çok çoğalıyor ve otları tüketiyor. Ot azalınca tavşan artışı da duruyor.' },
+  { k: 'drought', n: 'Kuraklık', s: 'Otlar yavaş büyüyor', f: () => { P.r = .4; P.K = 700; }, m: 'Kuraklık: üretici azalınca önce tavşanlar, sonra tilkiler azalıyor. Etki zincir boyunca yayılıyor.' },
+  { k: 'rain', n: 'Yağmurlu yıllar', s: 'Otlar normale dönüyor', f: () => { P.r = BASE.r; P.K = BASE.K; }, m: 'Otlar yeniden bollaştı; tavşanlar ve ardından tilkiler toparlanıyor.' },
+  { k: 'sick', n: 'Tavşan hastalığı', s: 'Tavşanların %60’ı ölüyor', f: () => { S.R *= .4; }, m: 'Tavşanlar azaldı: tilkilerin besini azaldı, otlar ise rahatladı.' },
+  { k: 'fox', n: 'Yeni tilkiler geldi', s: 'Tilki sayısı iki katına çıkıyor', f: () => { S.F = Math.max(4, S.F * 2); }, m: 'Tilkiler arttı: tavşanlar azalıyor; yeterli tavşan kalmayınca tilkiler de azalıyor.' },
+];
+function reset() { P = { ...BASE }; S = { G: 800, R: 100, F: 20 }; hist = []; t = 0; for (let i = 0; i < 40; i++) hist.push({ ...S, t: i - 40 }); $('ev').textContent = 'Çayır dengede. Bir olay seçip zincirin nasıl değiştiğini izle.'; }
+function step(dt) {
+  const { G, R, F } = S;
+  const dG = P.r * G * (1 - G / P.K) - P.a * G * R, dR = P.b * P.a * G * R - P.m * R - P.c * R * F, dF = P.d * P.c * R * F - P.n * F;
+  S.G = Math.max(0, G + dG * dt); S.R = Math.max(0, R + dR * dt); S.F = Math.max(0, F + dF * dt);
+  if (S.F < .5) S.F = 0; if (S.R < .5) S.R = 0;
+}
+const c = $('c'), x = c.getContext('2d');
+function draw() {
+  const w = c.clientWidth, h = Math.round(Math.max(200, Math.min(300, w * .5))), d = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
+  x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+  const pad = 30, maxY = 320, N = 160, pts = hist.slice(-N);
+  x.strokeStyle = '#E3E8F2'; x.lineWidth = 1; x.fillStyle = '#5B6585'; x.font = '700 11px Nunito,system-ui';
+  for (let v = 0; v <= maxY; v += 80) { const y = h - pad - v / maxY * (h - pad * 1.5); x.beginPath(); x.moveTo(pad, y); x.lineTo(w - 8, y); x.stroke(); x.fillText(v, 2, y + 4); }
+  const X = (i) => pad + i / (N - 1) * (w - pad - 10), Y = (v) => h - pad - Math.min(maxY, v) / maxY * (h - pad * 1.5);
+  [['G', '#2B8A3E', .1], ['R', '#A9743B', 1], ['F', '#E8590C', 3]].forEach(([k, col, s]) => {
+    x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); pts.forEach((p, i) => { const px = X(i + N - pts.length), py = Y(p[k] * s); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.stroke();
+  });
+  x.fillStyle = '#5B6585'; x.fillText('zaman →', w - 60, h - 8);
+}
+function ui() {
+  $('n-g').textContent = Math.round(S.G / 10) + ' demet'; $('n-r').textContent = Math.round(S.R); $('n-f').textContent = Math.round(S.F);
+  $('i-g').style.transform = 'scale(' + (0.6 + S.G / 1000 * .6) + ')'; $('i-r').style.transform = 'scale(' + (0.6 + Math.min(S.R, 300) / 300 * .7) + ')'; $('i-f').style.transform = 'scale(' + (0.6 + Math.min(S.F, 40) / 40 * .6) + ')';
+  $('year').textContent = 'Mevsim: ' + Math.floor(t / 4 + 1);
+}
+function loop(now) {
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  if (playing) { acc += dt; while (acc > .05) { acc -= .05; for (let i = 0; i < 4; i++) step(.05); t += .2; if (Math.round(t * 5) % 2 === 0) hist.push({ ...S, t }); if (hist.length > 400) hist.shift(); } draw(); ui(); }
+  requestAnimationFrame(loop);
+}
+$('evs').innerHTML = EVENTS.map((e) => '<button type="button" data-k="' + e.k + '">' + e.n + '<small>' + e.s + '</small></button>').join('');
+$('evs').querySelectorAll('button').forEach((b, i) => b.onclick = () => { EVENTS[i].f(); $('ev').textContent = EVENTS[i].m; if (!playing) { playing = true; $('play').textContent = '❚❚ Durdur'; } });
+$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? '❚❚ Durdur' : '▶ Devam'; };
+$('reset').onclick = () => { reset(); draw(); ui(); };
+const ro = new ResizeObserver(draw); ro.observe(c);
+reset(); draw(); ui(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

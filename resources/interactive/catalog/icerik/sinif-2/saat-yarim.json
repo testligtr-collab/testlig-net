@@ -1,0 +1,13 @@
+{
+ "sablon": "saat",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Saat Okuma: Yarım ve Çeyrek (Zor)",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "rounds": 12,
+  "level": 2
+ }
+}

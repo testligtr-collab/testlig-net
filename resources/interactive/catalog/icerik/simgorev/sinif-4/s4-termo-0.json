@@ -1,0 +1,22 @@
+{
+ "simulasyon": "termometre",
+ "gorev": {
+  "key": "s4-termo-0",
+  "title": "Sıcaklık Oku 1",
+  "q": "Termometre kaç °C gösteriyor?",
+  "a": [
+   "-7",
+   "-7°c"
+  ],
+  "set": {
+   "t": -7
+  },
+  "click": [],
+  "h": "Kırmızı çizginin ucunu oku.",
+  "note": null,
+  "hide": [
+   "#ev",
+   "#tv"
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Az mı, Çok mu?",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "a",
+    "label": "10’dan az"
+   },
+   {
+    "id": "c",
+    "label": "10’dan çok"
+   }
+  ],
+  "items": [
+   {
+    "t": "3 elma",
+    "c": "a"
+   },
+   {
+    "t": "15 kalem",
+    "c": "c"
+   },
+   {
+    "t": "7 kuş",
+    "c": "a"
+   },
+   {
+    "t": "12 yumurta",
+    "c": "c"
+   },
+   {
+    "t": "9 top",
+    "c": "a"
+   },
+   {
+    "t": "20 boncuk",
+    "c": "c"
+   },
+   {
+    "t": "1 kedi",
+    "c": "a"
+   },
+   {
+    "t": "18 yaprak",
+    "c": "c"
+   },
+   {
+    "t": "5 balon",
+    "c": "a"
+   },
+   {
+    "t": "11 araba",
+    "c": "c"
+   }
+  ]
+ }
+}

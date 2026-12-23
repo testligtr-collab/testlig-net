@@ -1,0 +1,16 @@
+{
+ "simulasyon": "ucgen-acilar",
+ "gorev": {
+  "key": "s7-aci-2",
+  "title": "Çokgen Açıları 3",
+  "q": "Eşkenar üçgenin bir iç açısı kaç derecedir?",
+  "a": [
+   "60"
+  ],
+  "set": {},
+  "click": [],
+  "h": "(n − 2) × 180°.",
+  "note": null,
+  "hide": []
+ }
+}

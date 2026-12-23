@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Fen 6",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Sürat birimi ___ olabilir.",
+    "a": "m/s",
+    "options": [
+     "kg",
+     "N"
+    ]
+   },
+   {
+    "s": "Kanı vücuda pompalayan organ ___’tir.",
+    "a": "kalp",
+    "options": [
+     "mide",
+     "böbrek"
+    ]
+   },
+   {
+    "s": "Yoğunluğu sudan küçük cisimler suda ___.",
+    "a": "yüzer",
+    "options": [
+     "batar",
+     "erir"
+    ]
+   },
+   {
+    "s": "Ses ___ yayılamaz.",
+    "a": "boşlukta",
+    "options": [
+     "suda",
+     "havada"
+    ]
+   },
+   {
+    "s": "Elektrik akımına karşı gösterilen zorluğa ___ denir.",
+    "a": "direnç",
+    "options": [
+     "voltaj",
+     "sürat"
+    ]
+   },
+   {
+    "s": "Güneş sistemindeki en büyük gezegen ___’dir.",
+    "a": "Jüpiter",
+    "options": [
+     "Mars",
+     "Venüs"
+    ]
+   },
+   {
+    "s": "Ses yalıtımında ___ maddeler kullanılır.",
+    "a": "gözenekli",
+    "options": [
+     "parlak",
+     "metal"
+    ]
+   },
+   {
+    "s": "Kanı temizleyen boşaltım organı ___’tir.",
+    "a": "böbrek",
+    "options": [
+     "kalp",
+     "akciğer"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yansima",
+ "gorev": {
+  "key": "s5-yansima-1",
+  "title": "Yansıma Yasası 2",
+  "q": "Gelme açısı 55° ise yansıma açısı kaçtır?",
+  "a": [
+   "55"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Gelme açısı yansıma açısına eşittir.",
+  "note": null,
+  "hide": []
+ }
+}

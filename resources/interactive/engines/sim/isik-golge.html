@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Işık ve Gölge — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.panel{background:#1B2140;border-radius:var(--r);overflow:hidden;position:relative;align-self:start}
+canvas{display:block;width:100%;touch-action:none}
+.cap{position:absolute;left:12px;top:10px;color:#C9D0E6;font-weight:800;font-size:.85rem;pointer-events:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.seg{display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:4px}
+.seg button{flex:1;background:none;color:var(--muted);border:0;border-radius:10px;padding:8px;font:inherit;font-weight:800;min-height:44px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(22,32,63,.15)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.big{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.5rem;color:var(--orange-d)}
+.big small{color:var(--muted);font-weight:800}
+.task{background:var(--orange-s);border-radius:14px;padding:12px;font-weight:800}
+.task.done{background:var(--ok-s);color:#087F5B}
+.task small{display:block;color:var(--muted);font-weight:700}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Işık ve Gölge</h1>
+  <p class="sub">5. sınıf · Fen Bilimleri — Işık kaynağını ve cismi sürükle; perdedeki gölgenin nasıl değiştiğini izle.</p>
+  <div class="wrap">
+    <div class="panel"><span class="cap">Yandan görünüş · el fenerini ve cismi sürükleyebilirsin</span><canvas id="c" aria-label="Işık kaynağı, cisim ve perde. Işık kaynağını ve cismi yatay olarak sürükleyebilirsin."></canvas></div>
+    <div class="side">
+      <div class="panel"><span class="cap">Perdeden önden bakış</span><canvas id="f" aria-hidden="true"></canvas></div>
+      <div class="box">
+        <div class="lab"><label for="ls">Işık kaynağının yeri</label><span id="ls-v"></span></div>
+        <input type="range" id="ls" min="0" max="100" value="15">
+        <div class="lab"><label for="ob">Cismin yeri</label><span id="ob-v"></span></div>
+        <input type="range" id="ob" min="0" max="100" value="45">
+        <div class="seg" role="group" aria-label="Işık kaynağı"><button data-s="0" aria-pressed="true">Noktasal (küçük)</button><button data-s="1" aria-pressed="false">Geniş kaynak</button></div>
+        <div class="seg" role="group" aria-label="Cismin şekli"><button data-o="kare" aria-pressed="true">Kare</button><button data-o="daire" aria-pressed="false">Daire</button><button data-o="ucgen" aria-pressed="false">Üçgen</button></div>
+        <div class="big"><div><b id="k">0</b><small>Gölge / cisim</small></div><div><b id="y">—</b><small>Yarı gölge</small></div></div>
+      </div>
+      <div class="task" id="task"></div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    Işık her yöne <b>doğrusal</b> yayılır. Işığı geçirmeyen (<b>opak</b>) bir cisim ışığın yolunu kesince arkasında ışık almayan bir bölge oluşur: <b>gölge</b>. Işık kaynağı cisme yaklaştıkça gölge <b>büyür</b>; cisim perdeye yaklaştıkça gölge <b>küçülür</b> ve cismin boyuna yaklaşır. Gölgenin şekli cismin şekline benzer.
+    Küçük (noktasal) bir kaynak keskin bir <b>tam gölge</b> oluşturur. Geniş bir kaynakta tam gölgenin çevresinde, ışığın bir kısmının ulaştığı soluk bir <b>yarı gölge</b> de görülür.
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const S = { ls: 15, ob: 45, wide: false, shape: 'kare' };
+const TASKS = [
+  { q: 'Gölgeyi cismin tam 2 katı yap (1,9–2,1 arası).', ok: (k) => k >= 1.9 && k <= 2.1 },
+  { q: 'Gölgeyi cismin boyuna en yakın hâle getir (1,2 katından küçük).', ok: (k) => k < 1.2 },
+  { q: 'Geniş kaynağa geç ve yarı gölgeyi gör.', ok: () => S.wide },
+  { q: 'Gölgeyi perdeye sığmayacak kadar büyüt.', ok: (k, over) => over },
+];
+let ti = 0, touched = false;
+const c = $('c'), f = $('f'), x = c.getContext('2d'), fx = f.getContext('2d');
+function fit(cv, ratio) { const w = cv.clientWidth, h = Math.round(w * ratio), d = Math.min(2, devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.height = h + 'px'; } cv.getContext('2d').setTransform(d, 0, 0, d, 0, 0); return [w, h]; }
+let G = {};
+function geo(w, h) {
+  const left = w * .08, right = w * .86, cy = h * .52, objH = h * .16, scrH = h * .8;
+  const ox = left + (right - left) * (.2 + .75 * S.ob / 100);
+  const lx = Math.min(left + (right - left) * .6 * S.ls / 100, ox - w * .07);
+  return { left, right, cy, objH, scrH, lx, ox, srcR: S.wide ? objH * .3 : h * .012 };
+}
+function shapePath(ctx, cx, cy, s, shape) {
+  ctx.beginPath();
+  if (shape === 'daire') ctx.arc(cx, cy, s / 2, 0, Math.PI * 2);
+  else if (shape === 'ucgen') { ctx.moveTo(cx, cy - s / 2); ctx.lineTo(cx + s / 2, cy + s / 2); ctx.lineTo(cx - s / 2, cy + s / 2); ctx.closePath(); }
+  else ctx.rect(cx - s / 2, cy - s / 2, s, s);
+}
+function draw() {
+  const [w, h] = fit(c, w0() < 560 ? .78 : .56); G = geo(w, h);
+  const { left, right, cy, objH, scrH, lx, ox, srcR } = G;
+  x.fillStyle = '#1B2140'; x.fillRect(0, 0, w, h);
+  // zemin
+  x.fillStyle = '#232A4D'; x.fillRect(0, cy + scrH / 2, w, h);
+  // ışık konisi (aydınlık bölge)
+  const top = cy - scrH / 2, bot = cy + scrH / 2;
+  x.fillStyle = 'rgba(255,236,153,.22)'; x.beginPath(); x.moveTo(lx, cy); x.lineTo(right, top); x.lineTo(right, bot); x.closePath(); x.fill();
+  // tam gölge sınırları: noktasal kaynak kenarlarından
+  const oTop = cy - objH / 2, oBot = cy + objH / 2;
+  const proj = (sx, sy, py) => sy + (py - sy) * (right - sx) / (ox - sx);
+  // geniş kaynakta tam gölge: üst kaynak noktasından alt kenar... (kaynak üst ucu → cisim üst kenarı) ve (kaynak alt ucu → cisim alt kenarı)
+  const uTop = proj(lx, cy - srcR, oTop), uBot = proj(lx, cy + srcR, oBot); // tam gölge (umbra)
+  const pTop = proj(lx, cy + srcR, oTop), pBot = proj(lx, cy - srcR, oBot); // yarı gölge sınırı
+  // yarı gölge bölgesi
+  if (S.wide) { x.fillStyle = 'rgba(10,14,35,.45)'; x.beginPath(); x.moveTo(ox, oTop); x.lineTo(right, pTop); x.lineTo(right, pBot); x.lineTo(ox, oBot); x.closePath(); x.fill(); }
+  x.fillStyle = 'rgba(5,8,22,.85)'; x.beginPath(); x.moveTo(ox, oTop); x.lineTo(right, Math.min(uTop, uBot)); x.lineTo(right, Math.max(uTop, uBot)); x.lineTo(ox, oBot); x.closePath(); x.fill();
+  // ışınlar
+  x.strokeStyle = 'rgba(253,186,116,.85)'; x.lineWidth = 1.5; x.setLineDash([6, 5]);
+  [[cy - srcR, oTop], [cy + srcR, oBot]].forEach(([sy, oy]) => { x.beginPath(); x.moveTo(lx, sy); x.lineTo(right, proj(lx, sy, oy)); x.stroke(); });
+  if (S.wide) { x.strokeStyle = 'rgba(253,186,116,.45)'; [[cy + srcR, oTop], [cy - srcR, oBot]].forEach(([sy, oy]) => { x.beginPath(); x.moveTo(lx, sy); x.lineTo(right, proj(lx, sy, oy)); x.stroke(); }); }
+  x.setLineDash([]);
+  // perde
+  x.fillStyle = '#F1F3F5'; x.fillRect(right, top, w * .03, scrH);
+  x.fillStyle = 'rgba(5,8,22,.9)'; x.fillRect(right, Math.max(top, Math.min(uTop, uBot)), w * .03, Math.min(bot, Math.max(uTop, uBot)) - Math.max(top, Math.min(uTop, uBot)));
+  // el feneri
+  x.save(); x.translate(lx, cy);
+  x.fillStyle = '#495057'; x.fillRect(-46, -12, 40, 24); x.fillStyle = '#868E96'; x.beginPath(); x.moveTo(-8, -16 - (S.wide ? 10 : 0)); x.lineTo(2, -srcR - 2); x.lineTo(2, srcR + 2); x.lineTo(-8, 16 + (S.wide ? 10 : 0)); x.closePath(); x.fill();
+  x.fillStyle = '#FFE066'; x.beginPath(); x.ellipse(2, 0, 4, Math.max(5, srcR), 0, 0, Math.PI * 2); x.fill();
+  x.restore();
+  // cisim (yan: çubuk üzerinde levha)
+  x.fillStyle = '#F97316'; x.fillRect(ox - 4, oTop, 8, objH); x.fillStyle = '#868E96'; x.fillRect(ox - 2, oBot, 4, bot - oBot);
+  // etiketler
+  x.fillStyle = '#C9D0E6'; x.font = '800 12px Nunito,system-ui'; x.textAlign = 'center';
+  x.fillText('ışık kaynağı', Math.max(40, lx - 10), cy + 34); x.fillText('cisim', ox, oTop - 10); x.textAlign = 'right'; x.fillText('perde', w - 4, top - 8);
+  x.textAlign = 'left';
+  // değerler
+  const k = Math.abs(uBot - uTop) / objH, over = Math.min(uTop, uBot) < top || Math.max(uTop, uBot) > bot;
+  $('k').textContent = (Math.round(k * 10) / 10).toLocaleString('tr-TR') + ' kat';
+  $('y').textContent = S.wide ? 'var' : 'yok';
+  $('ls-v').textContent = S.ls < 20 ? 'uzak' : S.ls > 70 ? 'cisme yakın' : 'orta';
+  $('ob-v').textContent = S.ob < 25 ? 'kaynağa yakın' : S.ob > 75 ? 'perdeye yakın' : 'orta';
+  drawFront(k, over, Math.abs(pBot - pTop) / objH);
+  const t = TASKS[ti];
+  if (touched && t && t.ok(k, over)) { $('task').className = 'task done'; $('task').innerHTML = '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>✓ Başardın!'; ti++; touched = false; setTimeout(showTask, 1500); }
+}
+function drawFront(k, over, kp) {
+  const [w, h] = fit(f, .7); fx.fillStyle = '#1B2140'; fx.fillRect(0, 0, w, h);
+  const pw = w * .78, ph = h * .78, px = (w - pw) / 2, py = h * .14;
+  fx.fillStyle = 'rgba(255,240,180,1)'; fx.fillRect(px, py, pw, ph);
+  const s = Math.min(ph * .22 * k, ph * 2.4), cx = px + pw / 2, cy = py + ph / 2;
+  fx.save(); fx.beginPath(); fx.rect(px, py, pw, ph); fx.clip();
+  if (S.wide) { fx.filter = 'blur(' + Math.max(2, s * .05) + 'px)'; fx.fillStyle = 'rgba(40,45,70,.45)'; shapePath(fx, cx, cy, Math.min(ph * .22 * kp, ph * 2.4), S.shape); fx.fill(); fx.filter = 'none'; }
+  fx.fillStyle = '#1F2438'; shapePath(fx, cx, cy, s, S.shape); fx.fill(); fx.restore();
+  if (over) { fx.fillStyle = '#FFE066'; fx.font = '800 13px Nunito,system-ui'; fx.textAlign = 'center'; fx.fillText('Gölge perdeden taştı!', w / 2, h - 8); fx.textAlign = 'left'; }
+}
+function w0() { return c.clientWidth; }
+function showTask() { const t = TASKS[ti]; $('task').className = 'task'; $('task').innerHTML = t ? '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>' + t.q : '<small>Tebrikler</small>Bütün görevleri tamamladın! 🔦'; }
+$('ls').oninput = (e) => { S.ls = +e.target.value; touched = true; draw(); };
+$('ob').oninput = (e) => { S.ob = +e.target.value; touched = true; draw(); };
+document.querySelectorAll('[data-s]').forEach((b) => b.onclick = () => { S.wide = b.dataset.s === '1'; document.querySelectorAll('[data-s]').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); touched = true; draw(); });
+document.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => { S.shape = b.dataset.o; document.querySelectorAll('[data-o]').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); draw(); });
+// sürükleme
+let drag = null;
+c.addEventListener('pointerdown', (e) => { const r = c.getBoundingClientRect(), px = e.clientX - r.left; drag = Math.abs(px - G.lx) < Math.abs(px - G.ox) ? 'ls' : 'ob'; c.setPointerCapture(e.pointerId); move(e); });
+c.addEventListener('pointermove', (e) => { if (drag) move(e); });
+c.addEventListener('pointerup', () => drag = null);
+function move(e) {
+  const r = c.getBoundingClientRect(), w = c.clientWidth, px = e.clientX - r.left, left = w * .08, right = w * .86;
+  if (drag === 'ls') S.ls = Math.max(0, Math.min(100, (px - left) / ((right - left) * .6) * 100));
+  else S.ob = Math.max(0, Math.min(100, ((px - left) / (right - left) - .2) / .75 * 100));
+  $('ls').value = S.ls; $('ob').value = S.ob; touched = true; draw();
+}
+const ro = new ResizeObserver(() => draw()); ro.observe(c); ro.observe(f);
+showTask(); draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Karekök Isınma",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "kök",
+   "a": [
+    1,
+    12
+   ],
+   "b": [
+    0,
+    0
+   ]
+  }
+ }
+}

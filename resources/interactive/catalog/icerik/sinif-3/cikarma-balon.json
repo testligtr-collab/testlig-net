@@ -1,0 +1,23 @@
+{
+ "sablon": "balon",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Çıkarma Balonları (Onluk Bozma)",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "-",
+   "a": [
+    300,
+    900
+   ],
+   "b": [
+    15,
+    189
+   ]
+  }
+ }
+}

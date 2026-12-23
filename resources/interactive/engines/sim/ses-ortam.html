@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ses Hangi Ortamda Hızlı? — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Ses Hangi Ortamda Hızlı?</h1>
+  <p class="sub">6. sınıf · Fen Bilimleri — Aynı anda üç ortamda ses gönder: katı, sıvı ve gaz. Hangisi önce ulaşır? Boşlukta ne olur?</p>
+<div class="stage"><svg id="svg" viewBox="0 0 700 300" aria-label="Ses yarışı"></svg></div>
+<div class="row" style="margin-top:10px"><button id="go">🔊 Ses gönder</button></div><div class="ev" id="ev" aria-live="polite" style="margin-top:10px">Ses gönder düğmesine bas.</div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Ses, <b>titreşimlerin madde tanecikleri aracılığıyla</b> iletilmesidir. Tanecikler birbirine ne kadar yakınsa ses o kadar hızlı yayılır: <b>katı > sıvı > gaz</b>. Havada ses yaklaşık 340 m/s, suda yaklaşık 1500 m/s, çelikte yaklaşık 5000 m/s hızla yayılır. <b>Boşlukta tanecik olmadığı için ses yayılmaz.</b></div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const M = [['Çelik (katı)', 5000, '#868E96'], ['Su (sıvı)', 1500, '#74C0FC'], ['Hava (gaz)', 340, '#E7F5FF'], ['Boşluk', 0, '#212529']]; let t0 = null;
+function frame(now) { const t = t0 === null ? 0 : (now - t0) / 1000; let s = '<rect width="700" height="300" fill="#F8FAFF"/>'; const D = 3400;
+  M.forEach(([n, v, c], i) => { const y = 30 + i * 68; s += '<rect x="90" y="' + y + '" width="560" height="44" rx="8" fill="' + c + '" opacity=".7" stroke="#495057"/><text x="10" y="' + (y + 27) + '" font-size="12" font-weight="800">' + n + '</text><text x="660" y="' + (y + 30) + '" font-size="22">👂</text>';
+    const dist = Math.min(D, v * t * 0.25), x = 90 + dist / D * 560; if (v && t0 !== null) for (let k = 0; k < 4; k++) { const xx = x - k * 14; if (xx > 90) s += '<path d="M' + xx + ' ' + (y + 8) + ' q8 14 0 28" fill="none" stroke="#F97316" stroke-width="3" opacity="' + (1 - k * .22) + '"/>'; }
+    if (!v) s += '<text x="370" y="' + (y + 28) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">tanecik yok → ses yayılmaz</text>';
+    if (v && dist >= D) s += '<text x="600" y="' + (y + 28) + '" text-anchor="end" font-size="12" font-weight="900" fill="#087F5B">ulaştı! ' + (D / v).toFixed(2).replace('.', ',') + ' s</text>'; });
+  $('svg').innerHTML = s; if (t0 !== null && t < 45) requestAnimationFrame(frame);
+  if (t0 !== null) { const arr = M.filter(([, v]) => v && v * t * .25 >= D).map(([n]) => n); $('ev').className = 'ev ok'; $('ev').textContent = arr.length ? 'Ulaşanlar sırasıyla: ' + arr.join(' → ') + '. (3,4 km yol; animasyon 4 kat yavaşlatıldı.)' : 'Ses yolda…'; } }
+$('go').onclick = () => { t0 = performance.now(); requestAnimationFrame(frame); }; frame(0);
+
+}
+</script>
+</body>
+</html>

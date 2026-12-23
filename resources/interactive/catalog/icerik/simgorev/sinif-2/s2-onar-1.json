@@ -1,0 +1,18 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "s2-onar-1",
+  "title": "Onar Onar İleri 2",
+  "q": "48 sayısından başla, önce onar sonra birer sayarak 21 ekle. Sonuç kaç? (48 + 21)",
+  "a": [
+   "69"
+  ],
+  "set": {},
+  "click": [
+   "#tenmode"
+  ],
+  "h": "48 + 20 = 68, sonra + 1.",
+  "note": null,
+  "hide": []
+ }
+}

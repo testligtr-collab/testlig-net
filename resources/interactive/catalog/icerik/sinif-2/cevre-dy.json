@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Çevremiz",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Pil ve atık ilaçlar çöpe atılmaz.",
+    "t": true
+   },
+   {
+    "s": "Kâğıt atıklar geri dönüştürülebilir.",
+    "t": true
+   },
+   {
+    "s": "Ağaç kesmek havayı temizler.",
+    "t": false,
+    "explain": "Ağaçlar havayı temizler; kesmek zarar verir."
+   },
+   {
+    "s": "Ormana çöp bırakmamalıyız.",
+    "t": true
+   },
+   {
+    "s": "Sokak hayvanlarına su vermek iyi bir davranıştır.",
+    "t": true
+   },
+   {
+    "s": "Plastik doğada kısa sürede yok olur.",
+    "t": false,
+    "explain": "Plastik doğada yüzlerce yıl kalır."
+   },
+   {
+    "s": "Fidan dikmek doğaya katkıdır.",
+    "t": true
+   },
+   {
+    "s": "Denize çöp atmak balıklara zarar verir.",
+    "t": true
+   },
+   {
+    "s": "Geri dönüşüm kutusuna cam şişe atabiliriz.",
+    "t": true
+   },
+   {
+    "s": "Musluğu açık bırakmak suyu korur.",
+    "t": false,
+    "explain": "Suyu korumak için musluğu kapatırız."
+   }
+  ]
+ }
+}

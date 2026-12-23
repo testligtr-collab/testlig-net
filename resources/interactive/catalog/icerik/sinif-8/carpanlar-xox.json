@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Çarpanlar, Katlar ve Üslü İfadeler",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "answerSeconds": 30,
+  "questions": [
+   {
+    "q": "2⁵ = ?",
+    "options": [
+     "32",
+     "10",
+     "25",
+     "16"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "5⁰ = ?",
+    "options": [
+     "1",
+     "0",
+     "5",
+     "−5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "3⁻² = ?",
+    "options": [
+     "1/9",
+     "−9",
+     "−6",
+     "9"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "10⁴ = ?",
+    "options": [
+     "10 000",
+     "1000",
+     "40",
+     "100 000"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2³ · 2⁴ = ?",
+    "options": [
+     "2⁷",
+     "2¹²",
+     "4⁷",
+     "2¹"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "(3²)³ = ?",
+    "options": [
+     "3⁶",
+     "3⁵",
+     "9⁵",
+     "3⁹"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "0,00045 bilimsel gösterimle?",
+    "options": [
+     "4,5 × 10⁻⁴",
+     "45 × 10⁻⁵",
+     "4,5 × 10⁴",
+     "0,45 × 10⁻³"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "√81 = ?",
+    "options": [
+     "9",
+     "8",
+     "40,5",
+     "18"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "√2 · √8 = ?",
+    "options": [
+     "4",
+     "√10",
+     "16",
+     "2√2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "√12 sadeleşince?",
+    "options": [
+     "2√3",
+     "3√2",
+     "4√3",
+     "6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Aralarında asal iki sayının EBOB’u kaçtır?",
+    "options": [
+     "1",
+     "0",
+     "Büyük sayı",
+     "Çarpımları"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "EBOB(36, 48) = ?",
+    "options": [
+     "12",
+     "6",
+     "24",
+     "144"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "EKOK(12, 18) = ?",
+    "options": [
+     "36",
+     "6",
+     "72",
+     "216"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi irrasyonel sayıdır?",
+    "options": [
+     "√5",
+     "√9",
+     "0,5",
+     "3/4"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

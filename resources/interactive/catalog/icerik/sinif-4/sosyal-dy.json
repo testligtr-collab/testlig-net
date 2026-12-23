@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Sosyal Bilgiler",
+  "grade": "4. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Her çocuğun eğitim alma hakkı vardır.",
+    "t": true
+   },
+   {
+    "s": "Mustafa Kemal Atatürk 1881’de Selanik’te doğmuştur.",
+    "t": true
+   },
+   {
+    "s": "Türkiye Cumhuriyeti’nin ilk cumhurbaşkanı İsmet İnönü’dür.",
+    "t": false,
+    "explain": "İlk cumhurbaşkanı Mustafa Kemal Atatürk’tür."
+   },
+   {
+    "s": "TBMM, 23 Nisan 1920’de açılmıştır.",
+    "t": true
+   },
+   {
+    "s": "Pusulanın ibresi her zaman güneyi gösterir.",
+    "t": false,
+    "explain": "Pusulanın ibresi kuzeyi gösterir."
+   },
+   {
+    "s": "Güneş doğu yönünden doğar.",
+    "t": true
+   },
+   {
+    "s": "Kroki, bir yerin kuşbakışı basit çizimidir.",
+    "t": true
+   },
+   {
+    "s": "İstiklal Marşı’nın şairi Mehmet Akif Ersoy’dur.",
+    "t": true
+   },
+   {
+    "s": "Türkiye’nin başkenti İstanbul’dur.",
+    "t": false,
+    "explain": "Başkentimiz Ankara’dır."
+   },
+   {
+    "s": "Üretilen ürünlerin tüketiciye ulaşmasında ulaşım önemli bir rol oynar.",
+    "t": true
+   }
+  ]
+ }
+}

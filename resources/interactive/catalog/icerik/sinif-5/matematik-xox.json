@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Matematik 5",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "3/4 + 1/4 = ?",
+    "options": [
+     "1",
+     "4/8",
+     "3/16",
+     "1/2"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "0,25 hangi kesre eşittir?",
+    "options": [
+     "1/4",
+     "1/2",
+     "2/5",
+     "1/25"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2³ = ?",
+    "options": [
+     "8",
+     "6",
+     "9",
+     "5"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "120’nin %10’u?",
+    "options": [
+     "12",
+     "10",
+     "1,2",
+     "20"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Eşkenar üçgenin bir açısı kaç derece?",
+    "options": [
+     "60",
+     "90",
+     "45",
+     "30"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kenarı 7 cm olan karenin alanı?",
+    "options": [
+     "49 cm²",
+     "28 cm²",
+     "14 cm²",
+     "21 cm²"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "45 678’in binler basamağı?",
+    "options": [
+     "5",
+     "4",
+     "6",
+     "7"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "3,5 + 1,25 = ?",
+    "options": [
+     "4,75",
+     "4,30",
+     "5,75",
+     "4,7"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Bir haftanın 1/7’si kaç gün?",
+    "options": [
+     "1",
+     "7",
+     "2",
+     "0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2/3 kesrinin denk kesri?",
+    "options": [
+     "4/6",
+     "3/2",
+     "2/6",
+     "3/4"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Çeyrek kaç yüzdedir?",
+    "options": [
+     "%25",
+     "%4",
+     "%40",
+     "%75"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "144 ÷ 12 = ?",
+    "options": [
+     "12",
+     "14",
+     "11",
+     "13"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi asal sayıdır?",
+    "options": [
+     "13",
+     "15",
+     "21",
+     "9"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dik açılı üçgende kaç dik açı vardır?",
+    "options": [
+     "1",
+     "2",
+     "3",
+     "0"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Matematik 8",
+  "grade": "8. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "√25 = 5",
+    "t": true
+   },
+   {
+    "s": "2⁻³ = −8",
+    "t": false,
+    "explain": "2⁻³ = 1/8"
+   },
+   {
+    "s": "√2 irrasyonel bir sayıdır.",
+    "t": true
+   },
+   {
+    "s": "EBOB(12, 18) = 6",
+    "t": true
+   },
+   {
+    "s": "Dik üçgende hipotenüs en uzun kenardır.",
+    "t": true
+   },
+   {
+    "s": "(a + b)² = a² + b²",
+    "t": false,
+    "explain": "(a + b)² = a² + 2ab + b²"
+   },
+   {
+    "s": "y = 3x doğrusu orijinden geçer.",
+    "t": true
+   },
+   {
+    "s": "Silindirin hacmi = taban alanı × yükseklik",
+    "t": true
+   },
+   {
+    "s": "Bir zarı atınca 7 gelme olasılığı 1/6’dır.",
+    "t": false,
+    "explain": "7 gelmesi imkânsızdır: olasılık 0."
+   },
+   {
+    "s": "0,000 5 = 5 × 10⁻⁴",
+    "t": true
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abaküs ile Basamak Değeri — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Abaküs ile Basamak Değeri</h1>
+  <p class="sub">2–4. sınıf · Matematik — Çubuklara boncuk ekle, sayıyı oluştur. Hedef sayıyı yakala!</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 420 300" aria-label="Abaküs"></svg></div>
+<div class="panel"><div class="big"><div><b id="num">0</b><small>Oluşan sayı</small></div><div><b id="hd">0</b><small>Hedef</small></div></div>
+<div class="row"><button class="sec" id="rst">Sıfırla</button><button id="nx">Yeni hedef</button></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Her çubuk bir <b>basamağı</b> gösterir: birler, onlar, yüzler, binler. Bir çubukta en çok <b>9</b> boncuk olur; 10 boncuk olunca bir üst basamağa <b>1</b> boncuk olarak geçer. Örneğin 3 yüzlük, 4 onluk ve 7 birlik <b>347</b> sayısını oluşturur: 300 + 40 + 7.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const P = ['Binler', 'Yüzler', 'Onlar', 'Birler'], COL = ['#AE3EC9', '#1C7ED6', '#0CA678', '#F97316'];
+let v = [0, 0, 0, 0], hd = 0;
+const num = () => v[0] * 1000 + v[1] * 100 + v[2] * 10 + v[3];
+function draw() {
+  let s = '<rect width="420" height="300" fill="#F8FAFF"/><rect x="20" y="250" width="380" height="18" rx="6" fill="#8B5A2B"/>';
+  v.forEach((n, i) => { const x = 70 + i * 95; s += '<rect x="' + (x - 3) + '" y="40" width="6" height="212" fill="#ADB5BD"/>';
+    for (let k = 0; k < n; k++) s += '<ellipse cx="' + x + '" cy="' + (238 - k * 20) + '" rx="26" ry="9" fill="' + COL[i] + '"/>';
+    s += '<g data-i="' + i + '" style="cursor:pointer"><rect x="' + (x - 40) + '" y="30" width="80" height="230" fill="transparent"/></g><text x="' + x + '" y="290" text-anchor="middle" font-size="13" font-weight="800" fill="#5B6585">' + P[i] + '</text><text x="' + x + '" y="24" text-anchor="middle" font-size="16" font-weight="900" fill="' + COL[i] + '">' + n + '</text>'; });
+  $('svg').innerHTML = s; $('num').textContent = num().toLocaleString('tr-TR'); $('hd').textContent = hd.toLocaleString('tr-TR');
+  const ev = $('ev'); if (num() === hd) { ev.className = 'ev ok'; ev.textContent = 'Doğru! ' + hd.toLocaleString('tr-TR') + ' = ' + v.map((n, i) => n * 10 ** (3 - i)).filter(Boolean).join(' + ') + '. Yeni hedefe geç.'; }
+  else { ev.className = 'ev'; ev.textContent = 'Bir çubuğa dokun: boncuk ekler. 10. boncukta çubuk sıfırlanır, üst basamağa 1 geçer. Uzun bas: boncuk çıkar.'; }
+}
+let press;
+$('svg').addEventListener('pointerdown', (e) => { const g = e.target.closest('g[data-i]'); if (!g) return; const i = +g.dataset.i; press = setTimeout(() => { press = null; v[i] = Math.max(0, v[i] - 1); draw(); }, 450);
+  g.onpointerup = () => { if (!press) return; clearTimeout(press); press = null; v[i]++; for (let k = 3; k > 0; k--) if (v[k] > 9) { v[k] = 0; v[k - 1]++; } if (v[0] > 9) v[0] = 9; draw(); }; });
+$('rst').onclick = () => { v = [0, 0, 0, 0]; draw(); };
+$('nx').onclick = () => { hd = 100 + Math.floor(Math.random() * 9800); v = [0, 0, 0, 0]; draw(); };
+hd = 347; draw();
+
+}
+</script>
+</body>
+</html>

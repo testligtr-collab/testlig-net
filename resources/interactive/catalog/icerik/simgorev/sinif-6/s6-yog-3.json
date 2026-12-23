@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "s6-yog-3",
+  "title": "Yoğunluk: Buz",
+  "q": "Buz seç, hacmi 50 cm³ yap. Kütlesi kaç gram olur?",
+  "a": [
+   "46.0",
+   "46,0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Kütle = yoğunluk × hacim.",
+  "note": null,
+  "hide": []
+ }
+}

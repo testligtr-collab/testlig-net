@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Sosyal 6",
+  "grade": "6. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Göktürk Yazıtları Orhun Vadisi’ndedir.",
+    "t": true
+   },
+   {
+    "s": "Malazgirt Savaşı 1071’de yapıldı.",
+    "t": true
+   },
+   {
+    "s": "İpek Yolu yalnızca Türkiye’den geçer.",
+    "t": false,
+    "explain": "İpek Yolu Çin’den Avrupa’ya kadar uzanır."
+   },
+   {
+    "s": "Türkiye’de yasama yetkisi TBMM’nindir.",
+    "t": true
+   },
+   {
+    "s": "Ekonomik faaliyetlerden biri tarımdır.",
+    "t": true
+   },
+   {
+    "s": "Talas Savaşı’ndan sonra Türkler İslamiyet’e yakınlaştı.",
+    "t": true
+   },
+   {
+    "s": "Ekvator’a yaklaştıkça güneş ışınları daha eğik gelir.",
+    "t": false,
+    "explain": "Ekvator’a yaklaştıkça ışınlar daha dik gelir."
+   },
+   {
+    "s": "Karahanlılar ilk Müslüman Türk devletlerindendir.",
+    "t": true
+   },
+   {
+    "s": "Türkiye’de cumhurbaşkanı halk tarafından seçilir.",
+    "t": true
+   },
+   {
+    "s": "Kut inancı, yönetme yetkisinin halktan geldiğini savunur.",
+    "t": false,
+    "explain": "Kut inancına göre yönetme yetkisi Tanrı’dan gelir."
+   }
+  ]
+ }
+}

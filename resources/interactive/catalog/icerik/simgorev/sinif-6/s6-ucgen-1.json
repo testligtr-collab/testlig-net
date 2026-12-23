@@ -1,0 +1,16 @@
+{
+ "simulasyon": "ucgen-acilar",
+ "gorev": {
+  "key": "s6-ucgen-1",
+  "title": "Açılar 2",
+  "q": "Üçgenin iki açısı 50° ve 60° ise üçüncü açı kaçtır?",
+  "a": [
+   "70"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Üçgenin iç açıları toplamı 180°.",
+  "note": null,
+  "hide": []
+ }
+}

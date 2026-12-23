@@ -1,0 +1,39 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Renkler",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "KIRMIZI",
+    "clue": "Domatesin rengi"
+   },
+   {
+    "w": "SARI",
+    "clue": "Limonun rengi"
+   },
+   {
+    "w": "YEŞİL",
+    "clue": "Yaprakların rengi"
+   },
+   {
+    "w": "MAVİ",
+    "clue": "Denizin rengi"
+   },
+   {
+    "w": "BEYAZ",
+    "clue": "Karın rengi"
+   },
+   {
+    "w": "TURUNCU",
+    "clue": "Portakalın rengi"
+   }
+  ]
+ }
+}

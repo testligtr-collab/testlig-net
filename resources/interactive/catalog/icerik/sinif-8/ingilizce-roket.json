@@ -1,0 +1,47 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: English 8",
+  "grade": "8. sınıf",
+  "subject": "İngilizce",
+  "rounds": 6,
+  "fuel": 6,
+  "words": [
+   {
+    "w": "RECIPE",
+    "clue": "Yemek tarifi"
+   },
+   {
+    "w": "INGREDIENT",
+    "clue": "Malzeme (yemek)"
+   },
+   {
+    "w": "ADVENTURE",
+    "clue": "Macera"
+   },
+   {
+    "w": "CHORES",
+    "clue": "Ev işleri"
+   },
+   {
+    "w": "SCIENCE",
+    "clue": "Bilim"
+   },
+   {
+    "w": "FLOOD",
+    "clue": "Sel (doğal afet)"
+   },
+   {
+    "w": "VOLCANO",
+    "clue": "Yanardağ"
+   },
+   {
+    "w": "MESSAGE",
+    "clue": "Mesaj"
+   }
+  ]
+ }
+}

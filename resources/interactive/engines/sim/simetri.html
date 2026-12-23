@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simetri — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--blue:#3550E6;--bad:#D6336C;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.board{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:12px}
+.grid{display:grid;gap:3px;position:relative;touch-action:none;user-select:none;max-width:480px;margin:0 auto}
+.grid button{aspect-ratio:1;border:0;border-radius:4px;background:#EDF1F7;cursor:pointer;padding:0}
+.grid button.on{background:var(--c,var(--orange))}
+.grid button.given{cursor:default}
+.grid button.miss{outline:3px solid var(--bad);outline-offset:-3px}
+.grid button.wrong{background:#F8C4D4}
+.axis{position:absolute;background:var(--bad);pointer-events:none;border-radius:2px}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px;font:inherit;font-weight:800;min-height:44px;cursor:pointer;color:var(--navy)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cols{display:flex;gap:6px}
+.cols button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.cols button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--navy)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.btns button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FDECF2;color:#A61E4D}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Simetri</h1>
+  <p class="sub">2–4. sınıf · Matematik — Kırmızı çizgi simetri doğrusudur. Şeklin diğer yarısını çizerek tamamla ya da serbest çizimde aynanın sihrini izle.</p>
+  <div class="wrap">
+    <div class="board"><div class="grid" id="grid" role="grid" aria-label="Kareli kâğıt"></div></div>
+    <div class="side">
+      <div class="box">
+        <div class="seg" role="group" aria-label="Mod"><button data-m="tamamla" aria-pressed="true">Tamamla</button><button data-m="serbest" aria-pressed="false">Serbest çizim</button></div>
+        <div class="seg" role="group" aria-label="Simetri doğrusu"><button data-a="v" aria-pressed="true">Dikey doğru</button><button data-a="h" aria-pressed="false">Yatay doğru</button></div>
+        <div class="cols" id="cols" role="group" aria-label="Renk"></div>
+        <div class="btns" id="b-t"><button id="check">Kontrol et</button><button class="sec" id="newp">Yeni şekil</button></div>
+        <div class="btns" id="b-s" hidden><button class="sec" id="clr">Temizle</button></div>
+        <div class="ev" id="ev" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Bir şekli bir doğru boyunca katladığımızda iki parça tam olarak üst üste geliyorsa şekil <b>simetriktir</b>; bu doğruya <b>simetri doğrusu</b> denir. Simetri doğrusuna olan uzaklıklar iki tarafta da aynıdır: doğrudan 2 kare uzaktaki bir noktanın simetriği de doğrudan 2 kare uzaktadır. Kelebek kanatları, yapraklar ve birçok harf (A, H, M, T…) simetriktir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const N = 10, COLORS = ['#F97316', '#3550E6', '#0CA678', '#E64980', '#FAB005'];
+let mode = 'tamamla', axis = 'v', color = COLORS[0], cells = [], given = [], score = 0;
+const idx = (r, c) => r * N + c;
+const mirror = (r, c) => (axis === 'v' ? [r, N - 1 - c] : [N - 1 - r, c]);
+const firstHalf = (r, c) => (axis === 'v' ? c < N / 2 : r < N / 2);
+function build() {
+  const g = $('grid'); g.style.gridTemplateColumns = 'repeat(' + N + ',1fr)'; g.innerHTML = '';
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const b = document.createElement('button'); b.type = 'button'; b.dataset.r = r; b.dataset.c = c; b.setAttribute('aria-label', (r + 1) + '. satır ' + (c + 1) + '. sütun'); g.appendChild(b); }
+  const ax = document.createElement('div'); ax.className = 'axis'; ax.id = 'ax'; g.appendChild(ax);
+  let down = false, paintVal = null;
+  g.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (!b) return; down = true; g.setPointerCapture(e.pointerId); paintVal = !cells[idx(+b.dataset.r, +b.dataset.c)]; paint(b); });
+  g.addEventListener('pointermove', (e) => { if (!down) return; const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#grid button'); if (b) paint(b); });
+  g.addEventListener('pointerup', () => { down = false; });
+  g.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('button')) { e.preventDefault(); paintVal = !cells[idx(+e.target.dataset.r, +e.target.dataset.c)]; paint(e.target); } });
+  function paint(b) { const r = +b.dataset.r, c = +b.dataset.c, i = idx(r, c);
+    if (mode === 'tamamla') { if (given[i] || firstHalf(r, c)) return; cells[i] = paintVal ? color : null; }
+    else { cells[i] = paintVal ? color : null; const [mr, mc] = mirror(r, c); cells[idx(mr, mc)] = cells[i]; }
+    render(); }
+}
+function render() {
+  [...$('grid').querySelectorAll('button')].forEach((b) => { const i = idx(+b.dataset.r, +b.dataset.c); b.className = (cells[i] ? 'on' : '') + (given[i] ? ' given' : ''); b.style.setProperty('--c', cells[i] || ''); });
+  const ax = $('ax'); if (axis === 'v') ax.style.cssText = 'left:calc(50% - 2px);top:-6px;bottom:-6px;width:4px'; else ax.style.cssText = 'top:calc(50% - 2px);left:-6px;right:-6px;height:4px';
+}
+function newPattern() {
+  cells = Array(N * N).fill(null); given = Array(N * N).fill(false);
+  const half = []; for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (firstHalf(r, c)) half.push([r, c]);
+  // komşu hücrelerden oluşan rastgele bir şekil
+  const col = COLORS[Math.floor(Math.random() * COLORS.length)];
+  let [r, c] = axis === 'v' ? [2 + Math.floor(Math.random() * 6), 4] : [4, 2 + Math.floor(Math.random() * 6)];
+  const count = 7 + Math.floor(Math.random() * 6);
+  for (let k = 0; k < count * 4 && given.filter(Boolean).length < count; k++) {
+    if (firstHalf(r, c)) { given[idx(r, c)] = true; cells[idx(r, c)] = col; }
+    const d = [[0, 1], [1, 0], [0, -1], [-1, 0]][Math.floor(Math.random() * 4)]; const nr = r + d[0], nc = c + d[1];
+    if (nr >= 0 && nr < N && nc >= 0 && nc < N && firstHalf(nr, nc)) { r = nr; c = nc; }
+  }
+  color = col; document.querySelectorAll('#cols button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === color)));
+  $('ev').className = 'ev'; $('ev').textContent = 'Simetri doğrusunun öbür tarafına aynı şeklin yansımasını çiz. Karelere dokun ya da parmağını sürükle.';
+  render();
+}
+$('check').onclick = () => {
+  let miss = 0, wrong = 0;
+  [...$('grid').querySelectorAll('button')].forEach((b) => b.classList.remove('miss', 'wrong'));
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { if (firstHalf(r, c)) continue; const i = idx(r, c), [mr, mc] = mirror(r, c), need = !!cells[idx(mr, mc)], has = !!cells[i];
+    const b = $('grid').children[i]; if (need && !has) { miss++; b.classList.add('miss'); } if (!need && has) { wrong++; b.classList.add('wrong'); } }
+  const ev = $('ev');
+  if (!miss && !wrong) { score++; ev.className = 'ev ok'; ev.textContent = 'Kusursuz simetri! (' + score + ' şekil tamamladın) Yeni şekle geçebilirsin.'; }
+  else { ev.className = 'ev bad'; ev.textContent = (miss ? miss + ' kare eksik (kırmızı çerçeveli)' : '') + (miss && wrong ? ', ' : '') + (wrong ? wrong + ' kare fazla (pembe)' : '') + '. Simetri doğrusuna olan uzaklıkları say!'; }
+};
+$('newp').onclick = newPattern;
+$('clr').onclick = () => { cells = Array(N * N).fill(null); render(); };
+$('cols').innerHTML = COLORS.map((c) => '<button type="button" data-c="' + c + '" style="background:' + c + '" aria-label="Renk"></button>').join('');
+document.querySelectorAll('#cols button').forEach((b) => b.onclick = () => { color = b.dataset.c; document.querySelectorAll('#cols button').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); });
+document.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('[data-m]').forEach((z) => z.setAttribute('aria-pressed', String(z === b)));
+  $('b-t').hidden = mode !== 'tamamla'; $('b-s').hidden = mode !== 'serbest';
+  if (mode === 'serbest') { given = Array(N * N).fill(false); cells = Array(N * N).fill(null); $('ev').className = 'ev'; $('ev').textContent = 'Bir yarıya çiz, ayna öbür yarıya kendisi çizsin!'; render(); } else newPattern(); });
+document.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => { axis = b.dataset.a; document.querySelectorAll('[data-a]').forEach((z) => z.setAttribute('aria-pressed', String(z === b))); if (mode === 'tamamla') newPattern(); else { cells = Array(N * N).fill(null); render(); } });
+build(); newPattern();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mıknatıs — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--navy)}
+.tabs button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none}
+svg{display:block;width:100%;height:auto;user-select:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.row button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.row button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+.row label{font-weight:800}
+input[type=range]{accent-color:var(--orange);height:32px;flex:1;min-width:140px}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5;margin-top:10px}
+.ev.ok{background:var(--ok-s);color:#087F5B}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.list div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:800;min-height:64px}
+.list small{display:block;color:var(--muted);font-size:.8rem;margin-bottom:4px}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Mıknatıs</h1>
+  <p class="sub">3–4. sınıf · Fen Bilimleri — Mıknatısı sürükle: hangi maddeleri çekiyor? İki mıknatısın kutuplarını yaklaştır.</p>
+  <div class="tabs" id="tabs"><button type="button" aria-pressed="true" data-m="0">Maddeleri dene</button><button type="button" aria-pressed="false" data-m="1">Kutuplar</button></div>
+  <div class="stage"><svg id="svg" viewBox="0 0 700 360" aria-label="Mıknatıs deney alanı"></svg></div>
+  <div class="row" id="r0"><label for="g">Mıknatısın gücü</label><input type="range" id="g" min="60" max="180" value="110"><button class="sec" id="rst">Baştan</button></div>
+  <div class="row" id="r1" hidden><button id="flip">Sağdaki mıknatısı çevir</button></div>
+  <div class="list" id="lst"><div><small>Çekilenler</small><span id="yes">—</span></div><div><small>Çekilmeyenler (dokundu ama gelmedi)</small><span id="no">—</span></div></div>
+  <div class="ev" id="ev" aria-live="polite">Kırmızı-mavi mıknatısı tut ve nesnelerin yanına sürükle.</div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Mıknatıs</b>; demir, nikel ve kobalt gibi bazı metalleri çeker. Plastik, tahta, kâğıt, cam ve <b>alüminyum</b>, <b>bakır</b> gibi metaller çekilmez: yani her metal mıknatısa yapışmaz! Mıknatısın <b>N (kuzey)</b> ve <b>S (güney)</b> olmak üzere iki kutbu vardır. <b>Aynı kutuplar birbirini iter, zıt kutuplar birbirini çeker.</b> Mıknatıs güçlendikçe nesneleri daha uzaktan çekebilir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id), svg = $('svg');
+const OBJ = [['Demir çivi', 1, '#868E96', 'civi'], ['Ataş', 1, '#ADB5BD', 'atas'], ['Silgi', 0, '#F783AC', 'kutu'], ['Tahta kalem', 0, '#E8A23B', 'kalem'], ['Alüminyum', 0, '#CED4DA', 'kutu'], ['Bakır tel', 0, '#D9480F', 'tel'], ['Demir vida', 1, '#495057', 'civi'], ['Cam bilye', 0, '#74C0FC', 'top'], ['Kâğıt', 0, '#F8F9FA', 'kutu'], ['Nikel anahtar', 1, '#B0B7BF', 'anahtar']];
+let mode = 0, items, mag, drag = null, raf, flip = false, m2 = { x: 520 };
+function reset() {
+  items = OBJ.map((o, i) => ({ n: o[0], f: o[1], c: o[2], k: o[3], x: 300 + (i % 5) * 85, y: 120 + Math.floor(i / 5) * 140, stuck: false, tried: false }));
+  mag = { x: 120, y: 180 }; $('ev').className = 'ev'; $('ev').textContent = 'Kırmızı-mavi mıknatısı tut ve nesnelerin yanına sürükle.'; lists();
+}
+function shape(o) {
+  const t = 'translate(' + o.x + ' ' + o.y + ')', c = o.c;
+  if (o.k === 'civi') return '<g transform="' + t + '"><rect x="-22" y="-3" width="40" height="6" rx="2" fill="' + c + '"/><rect x="-26" y="-7" width="5" height="14" fill="' + c + '"/><path d="M18 -3 L26 0 L18 3z" fill="' + c + '"/></g>';
+  if (o.k === 'atas') return '<g transform="' + t + '" fill="none" stroke="' + c + '" stroke-width="3"><path d="M-14 6 V-8 a6 6 0 0 1 12 0 V8 a4 4 0 0 1 -8 0 V-4"/></g>';
+  if (o.k === 'kalem') return '<g transform="' + t + '"><rect x="-26" y="-5" width="44" height="10" fill="' + c + '"/><path d="M18 -5 L28 0 L18 5z" fill="#F1D3A2"/></g>';
+  if (o.k === 'tel') return '<g transform="' + t + '"><path d="M-22 0 q8 -12 16 0 t16 0 t16 0" fill="none" stroke="' + c + '" stroke-width="4"/></g>';
+  if (o.k === 'top') return '<circle cx="' + o.x + '" cy="' + o.y + '" r="13" fill="' + c + '" stroke="#339AF0" stroke-width="2"/>';
+  if (o.k === 'anahtar') return '<g transform="' + t + '"><circle cx="-14" cy="0" r="9" fill="none" stroke="' + c + '" stroke-width="5"/><rect x="-6" y="-3" width="30" height="6" fill="' + c + '"/><rect x="16" y="2" width="4" height="7" fill="' + c + '"/></g>';
+  return '<rect x="' + (o.x - 18) + '" y="' + (o.y - 12) + '" width="36" height="24" rx="5" fill="' + c + '" stroke="#ADB5BD"/>';
+}
+const magnet = (x, y, rev, lbl) => '<g transform="translate(' + x + ' ' + y + ')"><rect x="-60" y="-20" width="60" height="40" rx="6" fill="' + (rev ? '#1C7ED6' : '#E03131') + '"/><rect x="0" y="-20" width="60" height="40" rx="6" fill="' + (rev ? '#E03131' : '#1C7ED6') + '"/><text x="-30" y="7" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">' + (rev ? 'S' : 'N') + '</text><text x="30" y="7" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">' + (rev ? 'N' : 'S') + '</text>' + (lbl || '') + '</g>';
+function lists() { if (!items) return; const y = items.filter((o) => o.stuck).map((o) => o.n), n = items.filter((o) => o.tried && !o.f).map((o) => o.n); $('yes').textContent = y.join(', ') || '—'; $('no').textContent = n.join(', ') || '—';
+  if (y.length === 4 && n.length >= 4) { $('ev').className = 'ev ok'; $('ev').textContent = 'Harika! Demir ve nikelden yapılan nesneler çekildi; alüminyum ve bakır metal olduğu hâlde çekilmedi.'; } }
+function draw0() {
+  const R = +$('g').value;
+  let s = '<rect width="700" height="360" fill="#F8FAFF"/>';
+  s += '<circle cx="' + (mag.x + 60) + '" cy="' + mag.y + '" r="' + R + '" fill="#F97316" opacity=".07" stroke="#F97316" stroke-dasharray="5 6" stroke-opacity=".5"/>';
+  items.forEach((o) => { s += shape(o); if (!o.stuck) s += '<text x="' + o.x + '" y="' + (o.y + 34) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#5B6585">' + o.n + '</text>'; });
+  s += magnet(mag.x, mag.y, false, '<text x="0" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#5B6585">sürükle</text>');
+  svg.innerHTML = s;
+}
+function step0() {
+  const R = +$('g').value, px = mag.x + 60, py = mag.y; let ch = false;
+  items.forEach((o, i) => { const dx = px - o.x, dy = py - o.y, d = Math.hypot(dx, dy);
+    if (d < R) { if (!o.tried) { o.tried = true; ch = true; } if (o.f && !o.stuck) { const v = Math.max(3, (R - d) / 6); if (d < 18) { o.stuck = true; o.ox = ((i % 3) - 1) * 14; o.oy = -6 + (i % 2) * 12; ch = true; } else { o.x += dx / d * v; o.y += dy / d * v; } } }
+    if (o.stuck) { o.x = px + 14 + o.ox; o.y = py + o.oy; } });
+  if (ch) lists(); draw0(); if (mode === 0) raf = requestAnimationFrame(step0);
+}
+function draw1() {
+  // sol mıknatıs sabit (N|S), sağdaki x'i değişiyor
+  const lx = 200, rightFacing = flip ? 'S' : 'N'; // sağ mıknatısın sol ucu
+  const attract = rightFacing === 'N'; // sol mıknatısın sağ ucu S
+  const gap = m2.x - 60 - (lx + 60), near = gap < 140;
+  let s = '<rect width="700" height="360" fill="#F8FAFF"/>' + magnet(lx, 180, false) + magnet(m2.x, 180, flip, '<text x="0" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#5B6585">sürükle</text>');
+  if (near && gap > 2) s += '<text x="' + ((lx + 60 + m2.x - 60) / 2) + '" y="140" text-anchor="middle" font-size="15" font-weight="900" fill="' + (attract ? '#0CA678' : '#E03131') + '">' + (attract ? '→ çekiyor ←' : '← itiyor →') + '</text>';
+  s += '<text x="350" y="300" text-anchor="middle" font-size="14" font-weight="800" fill="#5B6585">Yaklaşan uçlar: S ve ' + rightFacing + (attract ? ' (zıt kutuplar)' : ' (aynı kutuplar)') + '</text>';
+  svg.innerHTML = s;
+  $('ev').className = near ? 'ev ok' : 'ev';
+  $('ev').textContent = near ? (attract ? 'S ile N zıt kutuplar: birbirlerini çekiyorlar ve yapıştılar.' : 'S ile S aynı kutuplar: birbirlerini itiyorlar. Ne kadar ittirsen de değmiyorlar.') : 'Sağdaki mıknatısı sola, öbürüne doğru sürükle.';
+}
+function step1() {
+  const lx = 200, attract = !flip, gap = m2.x - 60 - (lx + 60);
+  if (!drag && gap < 140) { if (attract && gap > 0) m2.x = Math.max(lx + 120, m2.x - Math.max(2, (140 - gap) / 8)); if (!attract) m2.x = Math.min(640, m2.x + Math.max(1.5, (140 - gap) / 10)); }
+  if (drag && !attract && gap < 30) m2.x = lx + 150;
+  draw1(); if (mode === 1) raf = requestAnimationFrame(step1);
+}
+function pt(e) { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * 700 / r.width, y: (e.clientY - r.top) * 360 / r.height }; }
+svg.addEventListener('pointerdown', (e) => { const p = pt(e);
+  if (mode === 0 && Math.abs(p.x - mag.x) < 80 && Math.abs(p.y - mag.y) < 40) { drag = { dx: p.x - mag.x, dy: p.y - mag.y }; svg.setPointerCapture(e.pointerId); }
+  if (mode === 1 && Math.abs(p.x - m2.x) < 80 && Math.abs(p.y - 180) < 40) { drag = { dx: p.x - m2.x }; svg.setPointerCapture(e.pointerId); } });
+svg.addEventListener('pointermove', (e) => { if (!drag) return; const p = pt(e);
+  if (mode === 0) { mag.x = Math.max(60, Math.min(580, p.x - drag.dx)); mag.y = Math.max(30, Math.min(330, p.y - drag.dy)); }
+  else m2.x = Math.max(320, Math.min(640, p.x - drag.dx)); });
+const end = () => { drag = null; }; svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+[...$('tabs').children].forEach((b) => b.onclick = () => { mode = +b.dataset.m; [...$('tabs').children].forEach((z) => z.setAttribute('aria-pressed', String(z === b))); $('r0').hidden = mode !== 0; $('lst').hidden = mode !== 0; $('r1').hidden = mode !== 1; cancelAnimationFrame(raf); if (mode === 0) { $('ev').className = 'ev'; $('ev').textContent = 'Kırmızı-mavi mıknatısı tut ve nesnelerin yanına sürükle.'; lists(); step0(); } else { m2.x = 520; step1(); } });
+$('flip').onclick = () => { flip = !flip; m2.x = Math.max(m2.x, 470); };
+$('rst').onclick = reset;
+reset(); step0();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: English 5",
+  "grade": "5. sınıf",
+  "subject": "İngilizce",
+  "rounds": 6,
+  "fuel": 7,
+  "words": [
+   {
+    "w": "DOCTOR",
+    "clue": "Doktor"
+   },
+   {
+    "w": "MUSEUM",
+    "clue": "Müze"
+   },
+   {
+    "w": "KITCHEN",
+    "clue": "Mutfak"
+   },
+   {
+    "w": "FESTIVAL",
+    "clue": "Şenlik"
+   },
+   {
+    "w": "HEADACHE",
+    "clue": "Baş ağrısı"
+   },
+   {
+    "w": "CINEMA",
+    "clue": "Sinema"
+   },
+   {
+    "w": "BREAKFAST",
+    "clue": "Kahvaltı"
+   }
+  ]
+ }
+}

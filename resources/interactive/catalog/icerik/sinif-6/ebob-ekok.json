@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Çarpanlar ve Katlar",
+  "grade": "6. sınıf",
+  "subject": "Matematik",
+  "answerSeconds": 30,
+  "questions": [
+   {
+    "q": "EBOB(12, 18) = ?",
+    "options": [
+     "6",
+     "3",
+     "36",
+     "12"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "EKOK(4, 6) = ?",
+    "options": [
+     "12",
+     "24",
+     "2",
+     "10"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi asal sayıdır?",
+    "options": [
+     "17",
+     "21",
+     "27",
+     "15"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "1 asal sayı mıdır?",
+    "options": [
+     "Hayır",
+     "Evet",
+     "Bazen",
+     "Sadece tekse"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "36’nın kaç tane pozitif böleni vardır?",
+    "options": [
+     "9",
+     "6",
+     "8",
+     "12"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi 3 ile tam bölünür?",
+    "options": [
+     "123",
+     "124",
+     "125",
+     "131"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi 9 ile tam bölünür?",
+    "options": [
+     "243",
+     "244",
+     "235",
+     "199"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "En küçük asal sayı kaçtır?",
+    "options": [
+     "2",
+     "1",
+     "3",
+     "0"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "60’ın asal çarpanları hangileridir?",
+    "options": [
+     "2, 3, 5",
+     "2, 3",
+     "3, 4, 5",
+     "2, 5, 6"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi 4 ile tam bölünür?",
+    "options": [
+     "316",
+     "318",
+     "322",
+     "314"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "EBOB(8, 15) = ?",
+    "options": [
+     "1",
+     "8",
+     "15",
+     "120"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "2³ × 3 = ?",
+    "options": [
+     "24",
+     "18",
+     "12",
+     "54"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi 5 ve 2 ile bölünür?",
+    "options": [
+     "90",
+     "95",
+     "52",
+     "25"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "EKOK(5, 7) = ?",
+    "options": [
+     "35",
+     "12",
+     "70",
+     "1"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

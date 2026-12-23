@@ -1,0 +1,43 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Fen 7",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 6,
+  "fuel": 8,
+  "words": [
+   {
+    "w": "MAYOZ",
+    "clue": "Üreme hücresi oluşturan bölünme"
+   },
+   {
+    "w": "MİTOZ",
+    "clue": "Vücut hücrelerinin bölünmesi"
+   },
+   {
+    "w": "KLOROPLAST",
+    "clue": "Fotosentezin olduğu organel"
+   },
+   {
+    "w": "AĞIRLIK",
+    "clue": "Kütleye etki eden çekim kuvveti"
+   },
+   {
+    "w": "KIRILMA",
+    "clue": "Işığın ortam değiştirirken yön değiştirmesi"
+   },
+   {
+    "w": "PARALEL",
+    "clue": "Ampullerin ayrı kollarla bağlanması"
+   },
+   {
+    "w": "ATOM",
+    "clue": "Maddenin en küçük yapı birimi"
+   }
+  ]
+ }
+}

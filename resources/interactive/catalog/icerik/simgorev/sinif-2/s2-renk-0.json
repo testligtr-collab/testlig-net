@@ -1,0 +1,17 @@
+{
+ "simulasyon": "renk-karistirma",
+ "gorev": {
+  "key": "s2-renk-0",
+  "title": "Ara Renkler 1",
+  "q": "Mavi ve sarı karışımıyla oluşan ara renk nedir?",
+  "a": [
+   "yeşil",
+   "yesil"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Damlaları kaba ekleyerek dene.",
+  "note": null,
+  "hide": []
+ }
+}

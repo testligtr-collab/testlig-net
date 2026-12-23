@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s6-yuzde-2",
+  "title": "Yüzde Problemi 3",
+  "q": "360 TL’lik ürüne %5 indirim yapılıyor. İndirim kaç TL?",
+  "a": [
+   "18"
+  ],
+  "set": {},
+  "click": [],
+  "h": "360’in %5’i.",
+  "note": null,
+  "hide": []
+ }
+}

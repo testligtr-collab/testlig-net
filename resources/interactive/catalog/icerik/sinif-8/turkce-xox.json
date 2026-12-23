@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: LGS Türkçe",
+  "grade": "8. sınıf",
+  "subject": "Türkçe",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "“Yazmak” sözcüğü “Yazmak eğlencelidir.” cümlesinde?",
+    "options": [
+     "İsim-fiil",
+     "Sıfat-fiil",
+     "Zarf-fiil",
+     "Fiil"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Koşan at” sözünde “koşan”?",
+    "options": [
+     "Sıfat-fiil",
+     "İsim-fiil",
+     "Zarf-fiil",
+     "Zamir"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Görünce” hangisidir?",
+    "options": [
+     "Zarf-fiil",
+     "İsim-fiil",
+     "Sıfat-fiil",
+     "Bağlaç"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi devrik cümledir?",
+    "options": [
+     "Geldi annem.",
+     "Annem geldi.",
+     "Ben okula gittim.",
+     "Kapı açık."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Yapıldı” fiilinin çatısı?",
+    "options": [
+     "Edilgen",
+     "Etken",
+     "Dönüşlü",
+     "İşteş"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Ay gülümsüyordu.” cümlesinde söz sanatı?",
+    "options": [
+     "Kişileştirme",
+     "Benzetme",
+     "Abartma",
+     "Konuşturma"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi geçişsiz fiildir?",
+    "options": [
+     "uyumak",
+     "yazmak",
+     "okumak",
+     "içmek"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Aslan gibi güçlü” sözünde?",
+    "options": [
+     "Benzetme",
+     "Kişileştirme",
+     "Abartma",
+     "Tezat"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi birleşik cümledir?",
+    "options": [
+     "Eve gelince yemek yedim.",
+     "Eve geldim.",
+     "Yemek yedim.",
+     "Kapı açık."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Gözlerinden yaşlar sel oldu.” sanatı?",
+    "options": [
+     "Abartma",
+     "Kişileştirme",
+     "Benzetme",
+     "Tezat"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Metnin konusu nedir?",
+    "options": [
+     "Üzerinde durulan olay/düşünce",
+     "Son cümle",
+     "Başlık",
+     "Yazar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi öznel yargı içerir?",
+    "options": [
+     "Bu şarkı çok etkileyici.",
+     "Ankara başkenttir.",
+     "Su 0°C’de donar.",
+     "Bir hafta 7 gündür."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Söz” sözcüğü hangi türdendir?",
+    "options": [
+     "İsim",
+     "Fiil",
+     "Sıfat",
+     "Zarf"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Anlatım bozukluğu nedir?",
+    "options": [
+     "Anlamca/yapıca hatalı cümle",
+     "Uzun cümle",
+     "Kısa cümle",
+     "Soru cümlesi"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "sablon": "kelime-tahmin",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Roket Kelime: Fen Terimleri",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 6,
+  "fuel": 6,
+  "words": [
+   {
+    "w": "FOTOSENTEZ",
+    "clue": "Bitkilerin ışık enerjisiyle besin üretmesi"
+   },
+   {
+    "w": "YERÇEKİMİ",
+    "clue": "Cisimleri Dünya’nın merkezine doğru çeken kuvvet"
+   },
+   {
+    "w": "MIKNATIS",
+    "clue": "Demir, nikel ve kobaltı çeken cisim"
+   },
+   {
+    "w": "BUHARLAŞMA",
+    "clue": "Sıvının gaz hâline geçmesi"
+   },
+   {
+    "w": "GÖKKUŞAĞI",
+    "clue": "Güneş ışığının yağmur damlalarında renklerine ayrılmasıyla oluşur"
+   },
+   {
+    "w": "OKSİJEN",
+    "clue": "Solunumda kullandığımız gaz"
+   },
+   {
+    "w": "İSKELET",
+    "clue": "Vücudumuza destek olan kemik yapı"
+   },
+   {
+    "w": "DİNAMOMETRE",
+    "clue": "Kuvveti ölçen araç"
+   }
+  ]
+ }
+}

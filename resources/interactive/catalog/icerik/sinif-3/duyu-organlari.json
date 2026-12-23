@@ -1,0 +1,35 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Duyu Organlarımız",
+  "grade": "3. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "match",
+  "pairCount": 5,
+  "pairs": [
+   {
+    "a": "Göz",
+    "b": "Görme"
+   },
+   {
+    "a": "Kulak",
+    "b": "İşitme"
+   },
+   {
+    "a": "Burun",
+    "b": "Koklama"
+   },
+   {
+    "a": "Dil",
+    "b": "Tatma"
+   },
+   {
+    "a": "Deri",
+    "b": "Dokunma"
+   }
+  ]
+ }
+}

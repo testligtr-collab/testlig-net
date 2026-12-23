@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Fen 5",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "Ay’ın kendi ışığı var mıdır?",
+    "options": [
+     "Hayır, Güneş’in ışığını yansıtır",
+     "Evet",
+     "Sadece dolunayda",
+     "Sadece gece"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kuvvet hangi aletle ölçülür?",
+    "options": [
+     "Dinamometre",
+     "Termometre",
+     "Barometre",
+     "Cetvel"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Sürtünme kuvveti harekete göre nasıl etki eder?",
+    "options": [
+     "Zıt yönde",
+     "Aynı yönde",
+     "Yukarı doğru",
+     "Etki etmez"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Erime, maddenin hangi hâlden hangisine geçmesidir?",
+    "options": [
+     "Katı → sıvı",
+     "Sıvı → gaz",
+     "Gaz → sıvı",
+     "Sıvı → katı"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Işığı geçirmeyen maddeye ne denir?",
+    "options": [
+     "Opak",
+     "Saydam",
+     "Yarı saydam",
+     "Parlak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Tam gölge hangi tür madde ile oluşur?",
+    "options": [
+     "Opak",
+     "Saydam",
+     "Cam",
+     "Su"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Elektrik devresinde ampulü yakan enerjiyi ne sağlar?",
+    "options": [
+     "Pil",
+     "Anahtar",
+     "Kablo",
+     "Duy"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mantarlar besinlerini nasıl elde eder?",
+    "options": [
+     "Hazır besin kullanarak",
+     "Fotosentezle",
+     "Güneşten",
+     "Topraktan su alarak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Biyoçeşitliliği tehdit eden durum hangisidir?",
+    "options": [
+     "Erozyon ve kirlilik",
+     "Ağaçlandırma",
+     "Geri dönüşüm",
+     "Milli park"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Ay’ın evreleri yaklaşık kaç günde tamamlanır?",
+    "options": [
+     "29,5",
+     "7",
+     "365",
+     "24"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Isı alan sıvı hangi hâle geçebilir?",
+    "options": [
+     "Gaz",
+     "Katı",
+     "Hiçbiri",
+     "Plazma"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Kaynama sıcaklığı hangisi için ayırt edicidir?",
+    "options": [
+     "Saf maddeler",
+     "Bütün karışımlar",
+     "Sadece katılar",
+     "Hiçbiri"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Gölgenin boyu ışık kaynağı yaklaşınca nasıl olur?",
+    "options": [
+     "Büyür",
+     "Küçülür",
+     "Değişmez",
+     "Kaybolur"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dünya’nın tek doğal uydusu hangisidir?",
+    "options": [
+     "Ay",
+     "Mars",
+     "Güneş",
+     "Venüs"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

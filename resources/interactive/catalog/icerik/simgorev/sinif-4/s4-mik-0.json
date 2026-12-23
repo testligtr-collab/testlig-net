@@ -1,0 +1,17 @@
+{
+ "simulasyon": "miknatis",
+ "gorev": {
+  "key": "s4-mik-0",
+  "title": "Mıknatısın Gücü",
+  "q": "Mıknatısın gücünü artırırsan nesneleri daha uzaktan mı, daha yakından mı çeker?",
+  "a": [
+   "uzaktan",
+   "daha uzaktan"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Güç çubuğunu kaydırıp turuncu daireye bak.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güneş ve Ay Tutulması — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Güneş ve Ay Tutulması</h1>
+  <p class="sub">5. sınıf · Fen Bilimleri — Ay’ı yörüngesinde döndür. Güneş, Dünya ve Ay aynı hizaya gelince ne olur?</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 440 280" aria-label="Güneş, Dünya, Ay"></svg></div>
+<div class="panel"><div class="lab"><label for="a">Ay’ın konumu</label><span id="av"></span></div><input type="range" id="a" min="0" max="359" value="90"><div class="row"><button class="sec" id="g1">Güneş tutulmasına getir</button><button class="sec" id="g2">Ay tutulmasına getir</button></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Güneş tutulması</b>: Ay, Güneş ile Dünya’nın arasına girer, Ay’ın gölgesi Dünya’ya düşer; yalnızca <b>yeni ay</b> evresinde olabilir. <b>Ay tutulması</b>: Dünya, Güneş ile Ay’ın arasına girer, Dünya’nın gölgesi Ay’a düşer; yalnızca <b>dolunay</b> evresinde olabilir. Güneş’e asla çıplak gözle ya da güneş gözlüğüyle bakılmaz!</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+function draw() { const d = +$('a').value, t = d * Math.PI / 180, E = [270, 140], M = [E[0] + 85 * Math.cos(t), E[1] + 85 * Math.sin(t)];
+  const sol = Math.abs(((d - 180 + 540) % 360) - 180) < 8, lun = Math.abs(((d + 540) % 360) - 180) < 8;
+  let s = '<rect width="440" height="280" fill="#0B1026"/><circle cx="-60" cy="140" r="110" fill="#FFD43B"/><text x="10" y="272" font-size="12" font-weight="800" fill="#FFD43B">Güneş</text><circle cx="270" cy="140" r="85" fill="none" stroke="#495057" stroke-dasharray="4 5"/>';
+  s += '<polygon points="270,112 440,124 440,156 270,168" fill="#000" opacity=".5"/>';
+  s += '<circle cx="270" cy="140" r="28" fill="#4DABF7"/><path d="M270 112 A28 28 0 0 1 270 168Z" fill="#000" opacity=".45"/><text x="270" y="186" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Dünya</text>';
+  if (sol) s += '<polygon points="' + M[0] + ',' + (M[1] - 9) + ' 242,136 242,144 ' + M[0] + ',' + (M[1] + 9) + '" fill="#000" opacity=".7"/>';
+  s += '<circle cx="' + M[0] + '" cy="' + M[1] + '" r="10" fill="' + (lun ? '#C92A2A' : '#E9ECEF') + '"/><path d="M' + M[0] + ' ' + (M[1] - 10) + ' A10 10 0 0 1 ' + M[0] + ' ' + (M[1] + 10) + 'Z" fill="#000" opacity=".45"/><text x="' + M[0] + '" y="' + (M[1] - 16) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">Ay</text>';
+  $('svg').innerHTML = s; $('av').textContent = d + '°';
+  const ev = $('ev'); if (sol) { ev.className = 'ev ok'; ev.textContent = '🌑 Güneş tutulması! Ay, Güneş ile Dünya arasında (yeni ay). Ay’ın gölgesi Dünya’ya düşüyor.'; } else if (lun) { ev.className = 'ev ok'; ev.textContent = '🌕 Ay tutulması! Dünya, Güneş ile Ay arasında (dolunay). Dünya’nın gölgesine giren Ay kızıla döner.'; } else { ev.className = 'ev'; ev.textContent = 'Üçü aynı hizada değil, tutulma yok. Ay’ı Güneş tarafına ya da tam arkaya getir.'; } }
+$('a').oninput = draw; $('g1').onclick = () => { $('a').value = 180; draw(); }; $('g2').onclick = () => { $('a').value = 0; draw(); }; draw();
+
+}
+</script>
+</body>
+</html>

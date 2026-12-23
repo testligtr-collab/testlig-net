@@ -1,0 +1,23 @@
+{
+ "sablon": "hiz-yarisi",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Onluklar ve Birlikler: Toplama",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "timeLimit": 60,
+  "generate": {
+   "op": "+",
+   "a": [
+    10,
+    90
+   ],
+   "b": [
+    1,
+    9
+   ]
+  }
+ }
+}

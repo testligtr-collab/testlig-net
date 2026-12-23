@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Fiziksel mi, Kimyasal mı?",
+  "grade": "8. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "f",
+    "label": "Fiziksel değişim"
+   },
+   {
+    "id": "k",
+    "label": "Kimyasal değişim"
+   }
+  ],
+  "items": [
+   {
+    "t": "Buzun erimesi",
+    "c": "f"
+   },
+   {
+    "t": "Kâğıdın yanması",
+    "c": "k"
+   },
+   {
+    "t": "Camın kırılması",
+    "c": "f"
+   },
+   {
+    "t": "Demirin paslanması",
+    "c": "k"
+   },
+   {
+    "t": "Şekerin suda çözünmesi",
+    "c": "f"
+   },
+   {
+    "t": "Sütün ekşimesi",
+    "c": "k"
+   },
+   {
+    "t": "Suyun buharlaşması",
+    "c": "f"
+   },
+   {
+    "t": "Elmanın kararması",
+    "c": "k"
+   },
+   {
+    "t": "Kâğıdın yırtılması",
+    "c": "f"
+   },
+   {
+    "t": "Ekmeğin mayalanması",
+    "c": "k"
+   },
+   {
+    "t": "Tuzun öğütülmesi",
+    "c": "f"
+   },
+   {
+    "t": "Odunun yanması",
+    "c": "k"
+   }
+  ]
+ }
+}

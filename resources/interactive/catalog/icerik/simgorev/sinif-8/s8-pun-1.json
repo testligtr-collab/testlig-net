@@ -1,0 +1,17 @@
+{
+ "simulasyon": "punnett",
+ "gorev": {
+  "key": "s8-pun-1",
+  "title": "Punnett Karesi 2",
+  "q": "SS × ss çaprazlamasında yavruların yüzde kaçı sarıdır?",
+  "a": [
+   "100",
+   "%100"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ebeveynleri seç ve karedeki yavrulara bak.",
+  "note": null,
+  "hide": []
+ }
+}

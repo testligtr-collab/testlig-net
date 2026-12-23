@@ -1,0 +1,17 @@
+{
+ "simulasyon": "dinamometre",
+ "gorev": {
+  "key": "s5-din-1",
+  "title": "Kuvvetin Birimi",
+  "q": "Kuvvetin birimi nedir?",
+  "a": [
+   "newton",
+   "n"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Ekranda değerin yanında yazan birim.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "s6-bat-0",
+  "title": "Batar mı Yüzer mi? Mantar",
+  "q": "Mantar suda batar mı, yüzer mi?",
+  "a": [
+   "yüzer"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Yoğunluğu 1 g/cm³’ten büyükse batar.",
+  "note": null,
+  "hide": []
+ }
+}

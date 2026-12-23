@@ -1,0 +1,17 @@
+{
+ "simulasyon": "gece-gunduz",
+ "gorev": {
+  "key": "s5-gece-0",
+  "title": "Dünya Hangi Yöne Döner?",
+  "q": "Dünya batıdan doğuya mı, doğudan batıya mı döner?",
+  "a": [
+   "batıdan doğuya",
+   "batidan doguya"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Bu yüzden Güneş doğudan doğar.",
+  "note": null,
+  "hide": []
+ }
+}

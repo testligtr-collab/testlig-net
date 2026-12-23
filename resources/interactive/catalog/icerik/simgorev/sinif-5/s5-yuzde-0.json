@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s5-yuzde-0",
+  "title": "Yüzde Hesapla 1",
+  "q": "80 sayısının %25’i kaçtır?",
+  "a": [
+   "20"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Yüzdeyi %25, sayıyı 80 yap.",
+  "note": null,
+  "hide": []
+ }
+}

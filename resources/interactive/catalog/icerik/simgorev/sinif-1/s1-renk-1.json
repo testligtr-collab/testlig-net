@@ -1,0 +1,17 @@
+{
+ "simulasyon": "renk-karistirma",
+ "gorev": {
+  "key": "s1-renk-1",
+  "title": "Renk Laboratuvarı 2",
+  "q": "Sarı ile maviyi karıştırınca hangi renk olur?",
+  "a": [
+   "yeşil",
+   "yesil"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sarı ve mavi damlayı dene.",
+  "note": null,
+  "hide": []
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s3-kesir-1",
+  "title": "Kesir Karşılaştır 2",
+  "q": "3/4 mü daha büyük, 2/4 mü?",
+  "a": [
+   "3/4"
+  ],
+  "set": {},
+  "click": [],
+  "h": "İki pizzayı aynı büyüklükte dilimleyip boyalı alanları karşılaştır.",
+  "note": null,
+  "hide": []
+ }
+}

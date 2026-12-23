@@ -1,0 +1,17 @@
+{
+ "simulasyon": "miknatis",
+ "gorev": {
+  "key": "s1-miknatis-2",
+  "title": "Mıknatıs Deneyi 3",
+  "q": "Mıknatıs tahta kalemi çeker mi? (evet / hayır)",
+  "a": [
+   "hayır",
+   "hayir"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Mıknatısı nesnenin yanına sürükle.",
+  "note": null,
+  "hide": []
+ }
+}

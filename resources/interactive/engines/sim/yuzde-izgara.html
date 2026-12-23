@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yüzde Izgarası — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Yüzde Izgarası</h1>
+  <p class="sub">5–7. sınıf · Matematik — 100’lük ızgarada kareleri boya: yüzde, kesir ve ondalık gösterimi birlikte gör.</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 320 320" aria-label="100’lük ızgara"></svg></div>
+<div class="panel"><div class="lab"><label for="p">Yüzde</label><span id="pv"></span></div><input type="range" id="p" min="0" max="100" value="25">
+<div class="big"><div><b id="y"></b><small>Yüzde</small></div><div><b id="k"></b><small>Kesir (sade)</small></div><div><b id="o"></b><small>Ondalık</small></div></div>
+<div class="lab"><label for="n">Sayı</label><span id="nv"></span></div><input type="range" id="n" min="20" max="400" step="20" value="80"><div class="ev ok" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2><b>Yüzde</b>, bir bütünün 100 eş parçasından kaçının alındığını gösterir. %25 = 25/100 = 1/4 = 0,25. Bir sayının yüzdesini bulmak için sayıyı yüzdeyle çarpıp 100’e böleriz: 80’in %25’i = 80 × 25 ÷ 100 = 20.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function draw() { const p = +$('p').value, n = +$('n').value; let s = '<rect width="320" height="320" fill="#fff"/>';
+  for (let i = 0; i < 100; i++) s += '<rect data-i="' + i + '" x="' + (10 + (i % 10) * 30) + '" y="' + (10 + Math.floor(i / 10) * 30) + '" width="28" height="28" rx="3" fill="' + (i < p ? '#F97316' : '#E9ECEF') + '"/>';
+  $('svg').innerHTML = s; const g = gcd(p, 100) || 1; $('pv').textContent = '%' + p; $('y').textContent = '%' + p; $('k').textContent = p === 0 ? '0' : p === 100 ? '1' : (p / g) + '/' + (100 / g); $('o').textContent = fmt(p / 100, 2); $('nv').textContent = n;
+  $('ev').textContent = n + '’in %' + p + '’i = ' + n + ' × ' + p + ' ÷ 100 = ' + fmt(n * p / 100, 2) + '.'; }
+$('svg').addEventListener('click', (e) => { const t = e.target.closest('rect[data-i]'); if (!t) return; $('p').value = +t.dataset.i + 1; draw(); });
+$('p').oninput = draw; $('n').oninput = draw; draw();
+
+}
+</script>
+</body>
+</html>

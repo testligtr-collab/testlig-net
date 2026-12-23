@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Türkçe 5",
+  "grade": "5. sınıf",
+  "subject": "Türkçe",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "“Kulak vermek” deyiminin anlamı?",
+    "options": [
+     "Dikkatle dinlemek",
+     "Kulağı ağrımak",
+     "Sağır olmak",
+     "Bağırmak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi yapım eki almıştır?",
+    "options": [
+     "gözlük",
+     "göze",
+     "gözü",
+     "gözler"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi zamirdir?",
+    "options": [
+     "biz",
+     "güzel",
+     "koşu",
+     "ve"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Yüz” sözcüğü hangisine örnektir?",
+    "options": [
+     "Eş sesli",
+     "Eş anlamlı",
+     "Zıt anlamlı",
+     "Deyim"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hikâyenin olay örgüsü nedir?",
+    "options": [
+     "Olayların sırası",
+     "Yazarın adı",
+     "Kapak",
+     "Başlık"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangi cümle öznel yargıdır?",
+    "options": [
+     "Bu film çok güzel.",
+     "Ankara başkenttir.",
+     "Su 100°C’de kaynar.",
+     "Bir yıl 12 aydır."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Açık” sözcüğünün zıttı?",
+    "options": [
+     "kapalı",
+     "geniş",
+     "sıcak",
+     "büyük"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir bağlaçtır?",
+    "options": [
+     "ama",
+     "gibi",
+     "için",
+     "kadar"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi şiir terimidir?",
+    "options": [
+     "kafiye",
+     "paragraf",
+     "diyalog",
+     "başlık"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Çocuklar bahçede oynuyor.” cümlesinin yüklemi?",
+    "options": [
+     "oynuyor",
+     "çocuklar",
+     "bahçede",
+     "bahçe"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi soru cümlesidir?",
+    "options": [
+     "Geliyor musun?",
+     "Geldim.",
+     "Gel!",
+     "Gelecek."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisinde kesme işareti doğru kullanılmıştır?",
+    "options": [
+     "TBMM’ye",
+     "masa’ya",
+     "okul’a",
+     "ev’e"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "“Etekleri zil çalmak” ne demek?",
+    "options": [
+     "Çok sevinmek",
+     "Korkmak",
+     "Üzülmek",
+     "Koşmak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir mecaz anlamdır?",
+    "options": [
+     "Tatlı söz",
+     "Tatlı pasta",
+     "Tatlı elma",
+     "Tatlı çay"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

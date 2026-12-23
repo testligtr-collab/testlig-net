@@ -1,0 +1,58 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Güneş Sistemi ve Ötesi",
+  "grade": "7. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Yıldızlar kendi ışığını üretir.",
+    "t": true
+   },
+   {
+    "s": "Güneş’in de içinde bulunduğu galaksinin adı Samanyolu’dur.",
+    "t": true
+   },
+   {
+    "s": "Işık yılı bir zaman birimidir.",
+    "t": false,
+    "explain": "Işık yılı, ışığın bir yılda aldığı yoldur; uzaklık birimidir."
+   },
+   {
+    "s": "Bir takımyıldızdaki yıldızlar uzayda birbirine çok yakındır.",
+    "t": false,
+    "explain": "Dünya’dan bakınca yakın görünürler; gerçekte aralarında çok büyük uzaklıklar olabilir."
+   },
+   {
+    "s": "Teleskop, uzaktaki gök cisimlerini incelemeye yarar.",
+    "t": true
+   },
+   {
+    "s": "Uydular gezegenlerin etrafında dolanır.",
+    "t": true
+   },
+   {
+    "s": "Güneş, Samanyolu Galaksisi’nin merkezindedir.",
+    "t": false,
+    "explain": "Güneş, galaksinin merkezinde değil, sarmal kollarından birindedir."
+   },
+   {
+    "s": "Kullanılmayan yapay uydular ve parçaları uzay kirliliğine yol açar.",
+    "t": true
+   },
+   {
+    "s": "Yıldızların renkleri sıcaklıkları hakkında bilgi verir.",
+    "t": true
+   },
+   {
+    "s": "Kuyruklu yıldızlar gerçek yıldızlardır.",
+    "t": false,
+    "explain": "Kuyruklu yıldızlar buz, toz ve kayadan oluşan gök cisimleridir; yıldız değildir."
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangi Sisteme Ait?",
+  "grade": "6. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "s",
+    "label": "Sindirim"
+   },
+   {
+    "id": "d",
+    "label": "Dolaşım"
+   },
+   {
+    "id": "l",
+    "label": "Solunum"
+   },
+   {
+    "id": "b",
+    "label": "Boşaltım"
+   }
+  ],
+  "items": [
+   {
+    "t": "Mide",
+    "c": "s"
+   },
+   {
+    "t": "Kalp",
+    "c": "d"
+   },
+   {
+    "t": "Akciğer",
+    "c": "l"
+   },
+   {
+    "t": "Böbrek",
+    "c": "b"
+   },
+   {
+    "t": "İnce bağırsak",
+    "c": "s"
+   },
+   {
+    "t": "Atardamar",
+    "c": "d"
+   },
+   {
+    "t": "Soluk borusu",
+    "c": "l"
+   },
+   {
+    "t": "İdrar kesesi",
+    "c": "b"
+   },
+   {
+    "t": "Karaciğer",
+    "c": "s"
+   },
+   {
+    "t": "Kılcal damar",
+    "c": "d"
+   },
+   {
+    "t": "Bronş",
+    "c": "l"
+   },
+   {
+    "t": "Üreter",
+    "c": "b"
+   }
+  ]
+ }
+}

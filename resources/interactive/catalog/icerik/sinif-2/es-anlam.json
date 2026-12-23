@@ -1,0 +1,55 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Eş Anlamlı Kelimeler",
+  "grade": "2. sınıf",
+  "subject": "Türkçe",
+  "mode": "match",
+  "pairCount": 6,
+  "pairs": [
+   {
+    "a": "siyah",
+    "b": "kara"
+   },
+   {
+    "a": "beyaz",
+    "b": "ak"
+   },
+   {
+    "a": "kırmızı",
+    "b": "al"
+   },
+   {
+    "a": "cevap",
+    "b": "yanıt"
+   },
+   {
+    "a": "okul",
+    "b": "mektep"
+   },
+   {
+    "a": "hediye",
+    "b": "armağan"
+   },
+   {
+    "a": "misafir",
+    "b": "konuk"
+   },
+   {
+    "a": "yaşlı",
+    "b": "ihtiyar"
+   },
+   {
+    "a": "soru",
+    "b": "sual"
+   },
+   {
+    "a": "nehir",
+    "b": "ırmak"
+   }
+  ]
+ }
+}

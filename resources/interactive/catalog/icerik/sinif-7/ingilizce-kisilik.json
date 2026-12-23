@@ -1,0 +1,55 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Appearance & Personality",
+  "grade": "7. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "tall",
+    "b": "uzun boylu"
+   },
+   {
+    "a": "short",
+    "b": "kısa boylu"
+   },
+   {
+    "a": "curly",
+    "b": "kıvırcık"
+   },
+   {
+    "a": "kind",
+    "b": "nazik"
+   },
+   {
+    "a": "friendly",
+    "b": "arkadaş canlısı"
+   },
+   {
+    "a": "funny",
+    "b": "komik"
+   },
+   {
+    "a": "honest",
+    "b": "dürüst"
+   },
+   {
+    "a": "generous",
+    "b": "cömert"
+   },
+   {
+    "a": "lazy",
+    "b": "tembel"
+   },
+   {
+    "a": "hardworking",
+    "b": "çalışkan"
+   }
+  ]
+ }
+}

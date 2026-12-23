@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ay'ın Evreleri — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--space:#0B1230;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 14px;font-weight:700}
+.wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--space);border-radius:var(--r);position:relative;overflow:hidden}
+.panel canvas{display:block;width:100%;touch-action:none}
+.cap{position:absolute;left:12px;top:10px;color:#C9D0E6;font-weight:800;font-size:.85rem;pointer-events:none}
+.side{display:flex;flex-direction:column;gap:14px}
+.phase{text-align:center;color:#fff;padding:8px 12px 14px}
+.phase b{display:block;font-size:1.5rem}
+.phase span{color:#C9D0E6;font-weight:700}
+.ctrl{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ctrl label{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:800;min-height:44px}
+.pri{background:var(--orange);color:#fff;box-shadow:0 3px 0 var(--orange-d)}
+.sec{background:#fff;color:var(--navy);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.task{background:var(--orange-s);border-radius:14px;padding:12px;font-weight:800}
+.task.done{background:var(--ok-s);color:#087F5B}
+.task small{display:block;color:var(--muted);font-weight:700;margin-bottom:2px}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.1rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips button{background:#fff;border:2px solid var(--line);padding:6px 10px;min-height:38px;font-size:.9rem}
+.chips button.on{border-color:var(--orange);background:var(--orange-s)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Ay'ın Evreleri</h1>
+  <p class="sub">6. sınıf · Fen Bilimleri — Ay'ı yörüngede sürükle ya da oynat; Dünya'dan nasıl göründüğünü izle.</p>
+  <div class="wrap">
+    <div class="panel"><span class="cap">Uzaydan bakış (kuzeyden)</span><canvas id="top" aria-label="Güneş, Dünya ve Ay'ın yukarıdan görünüşü. Ay'ı sürükleyebilirsin."></canvas></div>
+    <div class="side">
+      <div class="panel"><span class="cap">Dünya'dan görünüş</span><canvas id="view" aria-hidden="true"></canvas>
+        <div class="phase" aria-live="polite"><b id="p-name">Dolunay</b><span id="p-info"></span></div></div>
+      <div class="ctrl">
+        <label for="day">Gün <span id="day-v">0</span></label>
+        <input type="range" id="day" min="0" max="29.5" step="0.1" value="3.7">
+        <div class="row"><button class="pri" id="play">▶ Oynat</button><button class="sec" id="step">+1 gün</button><button class="sec" id="lbl">Etiketler: açık</button></div>
+        <div class="chips" id="chips" aria-label="Evreye git"></div>
+      </div>
+      <div class="task" id="task"></div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>Neden böyle oluyor?</h2>
+    Ay kendi ışığını üretmez; Güneş'ten gelen ışığı yansıtır. Ay'ın Güneş'e bakan yarısı her zaman aydınlıktır.
+    Ay, Dünya'nın çevresinde yaklaşık <b>29,5 günde</b> bir tur atar. Bu sırada aydınlık yarının ne kadarını gördüğümüz değişir: buna <b>Ay'ın evreleri</b> denir.
+    Evreler Dünya'nın gölgesinden oluşmaz; gölge yalnız <b>Ay tutulmasında</b> Ay'ın üzerine düşer. (Türkiye gibi kuzey yarım küredeki yerler için görünüş çizilmiştir.)
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const P = 29.53;
+const PH = [
+  { n: 'Yeni Ay', d: 0, t: 'Ay, Güneş ile Dünya arasında. Aydınlık yüzü bize dönük değil; Ay görünmez.' },
+  { n: 'Hilal', d: 3.7, t: 'Sağ kenarda ince bir aydınlık şerit. Ay büyüyor.' },
+  { n: 'İlk Dördün', d: 7.4, t: 'Ay\'ın sağ yarısı aydınlık. Ay büyüyor.' },
+  { n: 'Şişkin Ay', d: 11.1, t: 'Yarıdan fazlası aydınlık. Ay büyüyor.' },
+  { n: 'Dolunay', d: 14.8, t: 'Dünya, Güneş ile Ay arasında. Aydınlık yüzün tamamını görürüz.' },
+  { n: 'Şişkin Ay', d: 18.5, t: 'Yarıdan fazlası aydınlık. Ay küçülüyor.' },
+  { n: 'Son Dördün', d: 22.1, t: 'Ay\'ın sol yarısı aydınlık. Ay küçülüyor.' },
+  { n: 'Hilal', d: 25.8, t: 'Sol kenarda ince bir şerit. Ay küçülüyor.' },
+];
+const TASKS = [
+  { q: 'Ay\'ı Dolunay konumuna getir.', ok: (d) => phaseIndex(d) === 4 },
+  { q: 'Ay\'ı İlk Dördün konumuna getir.', ok: (d) => phaseIndex(d) === 2 },
+  { q: 'Ay\'ın hiç görünmediği evreyi bul.', ok: (d) => phaseIndex(d) === 0 },
+  { q: 'Ay\'ın sol yarısının aydınlık olduğu evreyi bul.', ok: (d) => phaseIndex(d) === 6 },
+];
+let day = 3.7, playing = false, labels = true, ti = 0, last = 0, touched = false;
+const top = $('top'), view = $('view'), tc = top.getContext('2d'), vc = view.getContext('2d');
+const stars = Array.from({ length: 120 }, () => [Math.random(), Math.random(), Math.random() * 1.3 + .3]);
+
+function phaseIndex(d) { return Math.round(((d % P) + P) % P / P * 8) % 8; }
+function elong(d) { return ((d % P) + P) % P / P * Math.PI * 2; } // 0 = yeni ay
+function fit(c, ratio) {
+  const w = c.clientWidth, h = Math.round(w * ratio), dpr = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); c.style.height = h + 'px'; }
+  const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [w, h];
+}
+function starsBg(x, w, h) { x.fillStyle = '#0B1230'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.55)'; for (const [a, b, s] of stars) { x.fillRect(a * w, b * h, s, s); } }
+
+/* Ay'ı Dünya'dan görünüşüyle çiz */
+function moonDisk(x, cx, cy, R, e) {
+  x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fillStyle = '#2A3150'; x.fill();
+  const k = Math.cos(e); // 1 yeni ay, -1 dolunay
+  if (k < 0.999) {
+    x.translate(cx, cy); if (e > Math.PI) x.scale(-1, 1);
+    x.beginPath(); x.moveTo(0, -R); x.arc(0, 0, R, -Math.PI / 2, Math.PI / 2, false);
+    const rx = Math.abs(k) * R;
+    if (k > 0) x.ellipse(0, 0, rx, R, 0, Math.PI / 2, -Math.PI / 2, true); else x.ellipse(0, 0, rx, R, 0, Math.PI / 2, Math.PI * 1.5, false);
+    x.closePath();
+    const g = x.createRadialGradient(-R * .2, -R * .2, R * .1, 0, 0, R); g.addColorStop(0, '#FFFBEA'); g.addColorStop(1, '#E9E1C2'); x.fillStyle = g; x.fill();
+    x.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  x.restore();
+  // kraterler (hafif)
+  x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.clip(); x.fillStyle = 'rgba(0,0,0,.08)';
+  [[-.3, -.25, .16], [.25, .1, .22], [-.1, .35, .12], [.35, -.35, .1]].forEach(([a, b, r]) => { x.beginPath(); x.arc(cx + a * R, cy + b * R, r * R, 0, Math.PI * 2); x.fill(); });
+  x.restore();
+}
+
+function drawTop() {
+  const [w, h] = fit(top, top.clientWidth < 560 ? 1 : .72); starsBg(tc, w, h);
+  const ex = w * .58, ey = h * .54, orb = Math.min(w * .3, h * .33), er = Math.max(16, orb * .2), mr = Math.max(9, er * .45);
+  // Güneş ışınları (soldan)
+  tc.fillStyle = 'rgba(250,176,5,.9)'; tc.beginPath(); tc.arc(-h * .25, ey, h * .42, 0, Math.PI * 2); tc.fill();
+  tc.strokeStyle = 'rgba(253,186,116,.35)'; tc.lineWidth = 2;
+  for (let i = -3; i <= 3; i++) { const y = ey + i * h * .12; tc.beginPath(); tc.moveTo(h * .2, y); tc.lineTo(w - 8, y); tc.stroke(); tc.beginPath(); tc.moveTo(w - 16, y - 5); tc.lineTo(w - 8, y); tc.lineTo(w - 16, y + 5); tc.stroke(); }
+  if (labels) { tc.fillStyle = '#16203F'; tc.font = '800 13px Nunito,system-ui'; tc.fillText('GÜNEŞ', 8, ey + 4); tc.fillStyle = '#FDBA74'; tc.fillText('Güneş ışığı →', h * .22, ey - h * .37); }
+  // yörünge
+  tc.setLineDash([4, 6]); tc.strokeStyle = 'rgba(201,208,230,.45)'; tc.lineWidth = 1.5; tc.beginPath(); tc.arc(ex, ey, orb, 0, Math.PI * 2); tc.stroke(); tc.setLineDash([]);
+  // Dünya: gündüz (sol) / gece (sağ)
+  tc.beginPath(); tc.arc(ex, ey, er, 0, Math.PI * 2); tc.fillStyle = '#1C7ED6'; tc.fill();
+  tc.fillStyle = '#2B8A3E'; tc.beginPath(); tc.arc(ex - er * .3, ey - er * .2, er * .35, 0, Math.PI * 2); tc.fill(); tc.beginPath(); tc.arc(ex + er * .25, ey + er * .35, er * .28, 0, Math.PI * 2); tc.fill();
+  tc.fillStyle = 'rgba(0,0,0,.55)'; tc.beginPath(); tc.arc(ex, ey, er, -Math.PI / 2, Math.PI / 2); tc.fill();
+  if (labels) { tc.fillStyle = '#C9D0E6'; tc.font = '800 12px Nunito,system-ui'; tc.textAlign = 'center'; tc.fillText('DÜNYA', ex, ey + er + 16); tc.textAlign = 'left'; }
+  // Ay: Güneş yönü π
+  const e = elong(day), phi = Math.PI + e; // saat yönünün tersine
+  const mx = ex + orb * Math.cos(phi), my = ey - orb * Math.sin(phi);
+  tc.beginPath(); tc.arc(mx, my, mr, 0, Math.PI * 2); tc.fillStyle = '#F1EAD0'; tc.fill();
+  tc.fillStyle = 'rgba(0,0,0,.6)'; tc.beginPath(); tc.arc(mx, my, mr, -Math.PI / 2, Math.PI / 2); tc.fill();
+  tc.strokeStyle = '#F97316'; tc.lineWidth = 3; tc.beginPath(); tc.arc(mx, my, mr + 5, 0, Math.PI * 2); tc.stroke();
+  // Dünya'dan Ay'a bakış çizgisi
+  tc.strokeStyle = 'rgba(249,115,22,.5)'; tc.lineWidth = 1.5; tc.beginPath(); tc.moveTo(ex + (mx - ex) * er / orb, ey + (my - ey) * er / orb); tc.lineTo(mx - (mx - ex) * (mr + 6) / orb, my - (my - ey) * (mr + 6) / orb); tc.stroke();
+  // 8 evre işaretleri
+  if (labels) { tc.font = '700 11px Nunito,system-ui'; tc.fillStyle = 'rgba(201,208,230,.75)'; tc.textAlign = 'center';
+    PH.forEach((p, i) => { if ([0, 2, 4, 6].includes(i)) { const a = Math.PI + i / 8 * Math.PI * 2, r = w < 560 ? orb - mr - 22 : orb + mr + 18; tc.fillText(p.n, ex + r * Math.cos(a), ey - r * Math.sin(a) + 4); } }); tc.textAlign = 'left'; }
+  top._geo = { ex, ey, orb, mx, my, mr };
+}
+function drawView() {
+  const [w, h] = fit(view, .62); starsBg(vc, w, h);
+  moonDisk(vc, w / 2, h / 2, Math.min(w, h) * .36, elong(day));
+}
+function ui() {
+  const i = phaseIndex(day), lit = Math.round((1 - Math.cos(elong(day))) / 2 * 100);
+  $('p-name').textContent = PH[i].n; $('p-info').textContent = PH[i].t + ' Aydınlık görünen kısım: %' + lit + '.';
+  $('day').value = day.toFixed(1); $('day-v').textContent = day.toFixed(1);
+  [...$('chips').children].forEach((b, k) => b.classList.toggle('on', k === i));
+  const t = TASKS[ti];
+  if (touched && t && t.ok(day) && !playing) { $('task').className = 'task done'; $('task').innerHTML = '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>✓ Harika! ' + t.q.replace('getir.', 'getirdin.').replace('bul.', 'buldun.'); ti++; setTimeout(showTask, 1600); }
+}
+function showTask() { const t = TASKS[ti]; $('task').className = 'task'; $('task').innerHTML = t ? '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>' + t.q : '<small>Tebrikler</small>Bütün görevleri tamamladın! 🌕'; }
+function draw(user) { if (user === true) touched = true; drawTop(); drawView(); ui(); }
+
+$('chips').innerHTML = PH.map((p) => '<button type="button">' + p.n + (p.d > 15 && p.n !== 'Son Dördün' ? ' ↓' : p.d > 0 && p.d < 14 && p.n !== 'İlk Dördün' ? ' ↑' : '') + '</button>').join('');
+[...$('chips').children].forEach((b, k) => b.onclick = () => { playing = false; $('play').textContent = '▶ Oynat'; day = PH[k].d; draw(true); });
+$('day').oninput = (e) => { day = Number(e.target.value); draw(true); };
+$('step').onclick = () => { day = (day + 1) % P; draw(true); };
+$('lbl').onclick = () => { labels = !labels; $('lbl').textContent = 'Etiketler: ' + (labels ? 'açık' : 'kapalı'); draw(); };
+$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? '❚❚ Durdur' : '▶ Oynat'; touched = true; last = performance.now(); if (playing) requestAnimationFrame(loop); else ui(); };
+function loop(t) { if (!playing) return; day = (day + (t - last) / 1000 * 2.2) % P; last = t; draw(); requestAnimationFrame(loop); }
+// sürükleme
+let drag = false;
+const setFromPointer = (ev) => { const r = top.getBoundingClientRect(), g = top._geo; const x = ev.clientX - r.left - g.ex, y = -(ev.clientY - r.top - g.ey);
+  let a = Math.atan2(y, x) - Math.PI; a = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); day = a / (2 * Math.PI) * P; draw(true); };
+top.addEventListener('pointerdown', (ev) => { const r = top.getBoundingClientRect(), g = top._geo; const d = Math.hypot(ev.clientX - r.left - g.mx, ev.clientY - r.top - g.my);
+  const dc = Math.hypot(ev.clientX - r.left - g.ex, ev.clientY - r.top - g.ey);
+  if (d < g.mr + 24 || Math.abs(dc - g.orb) < 26) { drag = true; playing = false; $('play').textContent = '▶ Oynat'; top.setPointerCapture(ev.pointerId); setFromPointer(ev); } });
+top.addEventListener('pointermove', (ev) => { if (drag) setFromPointer(ev); });
+top.addEventListener('pointerup', () => { drag = false; touched = true; ui(); });
+top.tabIndex = 0; top.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { day = (day + .5) % P; draw(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { day = (day - .5 + P) % P; draw(); } });
+const ro = new ResizeObserver(draw); ro.observe(top); ro.observe(view);
+showTask(); draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "simulasyon": "analog-saat",
+ "gorev": {
+  "key": "s3-saat-2",
+  "title": "Saati Oku: 5 Dakika 3",
+  "q": "Saat kaç? Rakamla yaz (Örnek: 4.25).",
+  "a": [
+   "10.05",
+   "10:05",
+   "10:05",
+   "10.05"
+  ],
+  "set": {
+   "m": 605
+  },
+  "click": [],
+  "h": "Yelkovanın gösterdiği sayıyı 5 ile çarp: dakikayı bulursun.",
+  "note": null,
+  "hide": [
+   "#dg",
+   "#ev",
+   "#mv"
+  ]
+ }
+}

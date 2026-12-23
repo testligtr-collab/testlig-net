@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Formül ve Anlamı",
+  "grade": "7. sınıf",
+  "subject": "Matematik",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Dairenin alanı",
+    "b": "πr²"
+   },
+   {
+    "a": "Çemberin çevresi",
+    "b": "2πr"
+   },
+   {
+    "a": "Dikdörtgenin alanı",
+    "b": "a · b"
+   },
+   {
+    "a": "Üçgenin alanı",
+    "b": "(taban · yükseklik) ÷ 2"
+   },
+   {
+    "a": "Yamuğun alanı",
+    "b": "(a + c) · h ÷ 2"
+   },
+   {
+    "a": "n-genin iç açıları",
+    "b": "(n − 2) · 180°"
+   },
+   {
+    "a": "Paralelkenarın alanı",
+    "b": "taban · yükseklik"
+   }
+  ]
+ }
+}

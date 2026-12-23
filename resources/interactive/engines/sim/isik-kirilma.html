@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Işığın Kırılması ve Mercekler — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.tabs{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;width:max-content;max-width:100%;margin-bottom:12px}
+.tabs button{background:none;color:var(--muted);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;min-height:44px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.stage{background:#0E1530;border-radius:var(--r);overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg button{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 4px;font:inherit;font-weight:800;min-height:48px;cursor:pointer;color:var(--navy)}
+.seg button small{display:block;color:var(--muted);font-size:.72rem}
+.seg button[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-s)}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Işığın Kırılması ve Mercekler</h1>
+  <p class="sub">7. sınıf · Fen Bilimleri — Işık bir ortamdan diğerine geçerken yön değiştirir. Mercekler bu kırılmayı kullanır.</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="kir">Kırılma</button><button role="tab" aria-selected="false" data-t="mer">Mercekler</button></div>
+  <div class="wrap">
+    <div class="stage"><svg id="svg" viewBox="0 0 600 400" aria-label="Işık ışınları"></svg></div>
+    <div class="side">
+      <div class="box" id="p-kir">
+        <div class="lab"><span>Işığın geldiği ortam</span><span>Hava</span></div>
+        <b>Geçtiği ortam</b><div class="seg" id="med"></div>
+        <div class="lab"><label for="ang">Gelme açısı</label><span id="ang-v"></span></div><input type="range" id="ang" min="0" max="80" value="40">
+        <div class="ev" id="ev1" aria-live="polite"></div>
+      </div>
+      <div class="box" id="p-mer" hidden>
+        <b>Mercek</b><div class="seg two" id="lens"></div>
+        <div class="lab"><label for="f">Odak uzaklığı</label><span id="f-v"></span></div><input type="range" id="f" min="60" max="200" value="120">
+        <div class="ev" id="ev2" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Işık, yoğunluğu farklı saydam bir ortama <b>eğik</b> girerse doğrultusu değişir: buna <b>kırılma</b> denir. Işık havadan suya ya da cama geçerken <b>normale yaklaşarak</b> kırılır; ortama dik gelen ışın kırılmadan geçer. Pipetin suda kırık görünmesi bu yüzdendir. <b>İnce kenarlı (yakınsak) mercek</b> paralel ışınları bir noktada, <b>odakta</b>, toplar; büyüteç böyle çalışır. <b>Kalın kenarlı (ıraksak) mercek</b> ışınları dağıtır; ışınların uzantıları odaktan geliyormuş gibi görünür. (Kırılma indisleri yaklaşıktır: su 1,33 · cam 1,5 · elmas 2,4.)</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const MED = [['Su', 1.33, 'rgba(77,171,247,.35)'], ['Cam', 1.5, 'rgba(165,216,255,.35)'], ['Elmas', 2.42, 'rgba(230,240,255,.45)']];
+let mode = 'kir', mi = 0, lens = 0;
+$('med').innerHTML = MED.map(([n, k], i) => '<button type="button" aria-pressed="' + (i === 0) + '">' + n + '<small>n ≈ ' + String(k).replace('.', ',') + '</small></button>').join('');
+[...$('med').children].forEach((b, i) => b.onclick = () => { mi = i; [...$('med').children].forEach((z, k) => z.setAttribute('aria-pressed', String(k === i))); draw(); });
+$('lens').innerHTML = '<button type="button" aria-pressed="true">İnce kenarlı<small>yakınsak</small></button><button type="button" aria-pressed="false">Kalın kenarlı<small>ıraksak</small></button>';
+[...$('lens').children].forEach((b, i) => b.onclick = () => { lens = i; [...$('lens').children].forEach((z, k) => z.setAttribute('aria-pressed', String(k === i))); draw(); });
+const deg = (r) => r * 180 / Math.PI, rad = (d) => d * Math.PI / 180;
+function arrow(x1, y1, x2, y2, col, w) { const a = Math.atan2(y2 - y1, x2 - x1), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+  return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + col + '" stroke-width="' + (w || 3) + '"/><path d="M' + (mx + 9 * Math.cos(a)) + ' ' + (my + 9 * Math.sin(a)) + ' L' + (mx - 7 * Math.cos(a) + 6 * Math.sin(a)) + ' ' + (my - 7 * Math.sin(a) - 6 * Math.cos(a)) + ' L' + (mx - 7 * Math.cos(a) - 6 * Math.sin(a)) + ' ' + (my - 7 * Math.sin(a) + 6 * Math.cos(a)) + ' Z" fill="' + col + '"/>'; }
+function drawKir() {
+  const [n, k, col] = MED[mi], a1 = +$('ang').value, s2 = Math.sin(rad(a1)) / k, a2 = deg(Math.asin(s2)), cx = 300, cy = 190, L = 210;
+  let s = '<rect width="600" height="400" fill="#0E1530"/><rect x="0" y="' + cy + '" width="600" height="' + (400 - cy) + '" fill="' + col + '"/>';
+  s += '<text x="16" y="30" fill="#C9D0E6" font-size="15" font-weight="800">Hava</text><text x="16" y="' + (cy + 30) + '" fill="#E7F5FF" font-size="15" font-weight="800">' + n + '</text>';
+  s += '<line x1="' + cx + '" y1="20" x2="' + cx + '" y2="380" stroke="#ADB5BD" stroke-width="2" stroke-dasharray="6 6"/><text x="' + (cx + 6) + '" y="34" fill="#ADB5BD" font-size="12" font-weight="800">normal</text>';
+  const x0 = cx - L * Math.sin(rad(a1)), y0 = cy - L * Math.cos(rad(a1));
+  s += arrow(x0, y0, cx, cy, '#FAB005', 4);
+  // yansıyan zayıf ışın
+  s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + L * .6 * Math.sin(rad(a1))) + '" y2="' + (cy - L * .6 * Math.cos(rad(a1))) + '" stroke="rgba(250,176,5,.25)" stroke-width="2"/>';
+  const x2 = cx + L * Math.sin(rad(a2)), y2 = cy + L * Math.cos(rad(a2));
+  s += arrow(cx, cy, x2, y2, '#F97316', 4);
+  // devam etseydi
+  s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + L * Math.sin(rad(a1))) + '" y2="' + (cy + L * Math.cos(rad(a1))) + '" stroke="rgba(250,176,5,.45)" stroke-width="2" stroke-dasharray="5 6"/>';
+  // açı yayları
+  if (a1 > 2) s += '<path d="M' + cx + ' ' + (cy - 60) + ' A60 60 0 0 0 ' + (cx - 60 * Math.sin(rad(a1))) + ' ' + (cy - 60 * Math.cos(rad(a1))) + '" fill="none" stroke="#FAB005" stroke-width="2"/><text x="' + (cx - 34) + '" y="' + (cy - 70) + '" fill="#FAB005" font-size="14" font-weight="900" text-anchor="end">' + a1 + '°</text>';
+  if (a2 > 2) s += '<path d="M' + cx + ' ' + (cy + 60) + ' A60 60 0 0 0 ' + (cx + 60 * Math.sin(rad(a2))) + ' ' + (cy + 60 * Math.cos(rad(a2))) + '" fill="none" stroke="#F97316" stroke-width="2"/><text x="' + (cx + 34) + '" y="' + (cy + 84) + '" fill="#FDBA74" font-size="14" font-weight="900">' + Math.round(a2) + '°</text>';
+  $('svg').innerHTML = s; $('ang-v').textContent = a1 + '°';
+  $('ev1').textContent = a1 === 0 ? 'Işık yüzeye dik geldi: kırılmadan doğrultusunu koruyarak geçti.' : 'Gelme açısı ' + a1 + '°, kırılma açısı ≈ ' + Math.round(a2) + '°. Işık ' + ({ Su: 'suya', Cam: 'cama', Elmas: 'elmasa' })[n] + ' geçerken normale yaklaştı. Kesikli çizgi, kırılma olmasaydı ışığın izleyeceği yolu gösteriyor.';
+}
+function drawMer() {
+  const f = +$('f').value, lx = 300, cy = 200, conv = lens === 0;
+  let s = '<rect width="600" height="400" fill="#0E1530"/><line x1="0" y1="' + cy + '" x2="600" y2="' + cy + '" stroke="#495057" stroke-width="1.5" stroke-dasharray="4 6"/>';
+  s += conv ? '<path d="M' + lx + ' 60 Q' + (lx + 26) + ' 200 ' + lx + ' 340 Q' + (lx - 26) + ' 200 ' + lx + ' 60 Z" fill="rgba(165,216,255,.4)" stroke="#A5D8FF" stroke-width="2"/>'
+    : '<path d="M' + (lx - 20) + ' 60 L' + (lx + 20) + ' 60 Q' + (lx + 4) + ' 200 ' + (lx + 20) + ' 340 L' + (lx - 20) + ' 340 Q' + (lx - 4) + ' 200 ' + (lx - 20) + ' 60 Z" fill="rgba(165,216,255,.4)" stroke="#A5D8FF" stroke-width="2"/>';
+  [-1, 1].forEach((sd) => { const x = lx + sd * f; s += '<circle cx="' + x + '" cy="' + cy + '" r="5" fill="#E64980"/><text x="' + x + '" y="' + (cy + 22) + '" text-anchor="middle" fill="#F783AC" font-size="13" font-weight="900">F</text>'; });
+  [-110, -70, -35, 35, 70, 110].forEach((h) => {
+    const y = cy + h; s += arrow(20, y, lx, y, '#FAB005', 3);
+    if (conv) { const t = (600 - lx) / f, ex = 600, ey = y - h * t; s += '<line x1="' + lx + '" y1="' + y + '" x2="' + ex + '" y2="' + ey + '" stroke="#F97316" stroke-width="3"/>'; }
+    else { const ex = 600, ey = y + h * (600 - lx) / f; s += '<line x1="' + lx + '" y1="' + y + '" x2="' + ex + '" y2="' + ey + '" stroke="#F97316" stroke-width="3"/><line x1="' + lx + '" y1="' + y + '" x2="' + (lx - f) + '" y2="' + cy + '" stroke="rgba(249,115,22,.45)" stroke-width="2" stroke-dasharray="5 5"/>'; }
+  });
+  s += '<text x="16" y="28" fill="#C9D0E6" font-size="14" font-weight="800">Paralel ışınlar →</text>';
+  $('svg').innerHTML = s; $('f-v').textContent = f < 100 ? 'kısa (kalın mercek)' : f > 160 ? 'uzun (ince mercek)' : 'orta';
+  $('ev2').textContent = conv ? 'İnce kenarlı mercek paralel ışınları kırarak odakta (F) topladı. Odak noktasına kâğıt tutsaydın Güneş ışığı orada çok ısınırdı; bu yüzden büyüteçle güneşte oynamak tehlikelidir.' : 'Kalın kenarlı mercek ışınları dağıttı. Kesikli uzantılar, ışınlar sanki mercekten önceki odaktan çıkıyormuş gibi gösteriyor. Miyop gözlükleri bu tür mercektir.';
+}
+function draw() { mode === 'kir' ? drawKir() : drawMer(); }
+$('ang').oninput = draw; $('f').oninput = draw;
+document.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { mode = b.dataset.t; document.querySelectorAll('[data-t]').forEach((z) => z.setAttribute('aria-selected', String(z === b))); $('p-kir').hidden = mode !== 'kir'; $('p-mer').hidden = mode !== 'mer'; draw(); });
+draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangi Bölgede?",
+  "grade": "5. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "k",
+    "label": "Karadeniz"
+   },
+   {
+    "id": "e",
+    "label": "Ege"
+   },
+   {
+    "id": "a",
+    "label": "Akdeniz"
+   },
+   {
+    "id": "d",
+    "label": "Doğu Anadolu"
+   }
+  ],
+  "items": [
+   {
+    "t": "Rize",
+    "c": "k"
+   },
+   {
+    "t": "İzmir",
+    "c": "e"
+   },
+   {
+    "t": "Antalya",
+    "c": "a"
+   },
+   {
+    "t": "Erzurum",
+    "c": "d"
+   },
+   {
+    "t": "Trabzon",
+    "c": "k"
+   },
+   {
+    "t": "Aydın",
+    "c": "e"
+   },
+   {
+    "t": "Mersin",
+    "c": "a"
+   },
+   {
+    "t": "Van",
+    "c": "d"
+   },
+   {
+    "t": "Samsun",
+    "c": "k"
+   },
+   {
+    "t": "Muğla",
+    "c": "e"
+   }
+  ]
+ }
+}

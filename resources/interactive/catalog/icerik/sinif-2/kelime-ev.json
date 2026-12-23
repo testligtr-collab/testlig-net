@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Evimiz",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "MUTFAK",
+    "clue": "Yemek pişirilen oda"
+   },
+   {
+    "w": "SALON",
+    "clue": "Misafir ağırlanan oda"
+   },
+   {
+    "w": "BANYO",
+    "clue": "Yıkandığımız yer"
+   },
+   {
+    "w": "BALKON",
+    "clue": "Evin dışa açık bölümü"
+   },
+   {
+    "w": "KAPI",
+    "clue": "Eve girdiğimiz yer"
+   },
+   {
+    "w": "PENCERE",
+    "clue": "Işık giren açıklık"
+   },
+   {
+    "w": "ÇATI",
+    "clue": "Evin en üstü"
+   },
+   {
+    "w": "MERDİVEN",
+    "clue": "Katlar arası çıkış"
+   }
+  ]
+ }
+}

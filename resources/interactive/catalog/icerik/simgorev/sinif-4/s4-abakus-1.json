@@ -1,0 +1,16 @@
+{
+ "simulasyon": "abakus",
+ "gorev": {
+  "key": "s4-abakus-1",
+  "title": "Dört Basamaklı Sayı 2",
+  "q": "Abaküste 7.305 sayısını oluştur. Yüzler basamağında kaç boncuk var?",
+  "a": [
+   "3"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Binler, yüzler, onlar, birler: soldan sağa.",
+  "note": null,
+  "hide": []
+ }
+}

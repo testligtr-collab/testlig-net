@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torbadan Top Çekme — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--bad:#E03131;--blue:#1C7ED6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.stage{background:#fff;border-radius:var(--r);border:1px solid var(--line);touch-action:none;overflow:hidden}
+svg{display:block;width:100%;height:auto;user-select:none}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800}
+.lab{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+input[type=number]{width:90px;font:inherit;font-weight:900;font-size:1.1rem;padding:8px;border:2px solid var(--line);border-radius:10px}
+button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button[aria-pressed="true"].sec{border-color:var(--orange);background:var(--orange-s)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+.seg button{padding:8px 6px;font-size:.9rem;overflow-wrap:anywhere;line-height:1.2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.big div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.big b{display:block;font-size:1.25rem;color:var(--orange-d)}
+.big small{font-weight:800;color:var(--muted);font-size:.78rem}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.5}
+.ev.ok{background:var(--ok-s);color:#087F5B}.ev.bad{background:#FFF5F5;color:var(--bad)}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Torbadan Top Çekme</h1>
+  <p class="sub">8. sınıf · Matematik — Torbaya renkli top koy, olasılığı hesapla, sonra deneyle karşılaştır.</p>
+<div class="wrap"><div class="stage"><svg id="svg" viewBox="0 0 360 340" aria-label="Torba"></svg></div>
+<div class="panel"><div id="ctl" style="display:grid;gap:6px"></div><div class="row"><button id="d1">Bir top çek</button><button class="sec" id="d50">50 kez çek</button><button class="sec" id="rs">Sıfırla</button></div><div id="tb" style="font-weight:800;line-height:1.7"></div><div class="ev" id="ev" aria-live="polite"></div></div></div>
+  <div class="info"><h2>Ne öğreniyoruz?</h2>Bir olayın olasılığı = <b>istenen durum sayısı ÷ tüm durumların sayısı</b>. Torbada 3 kırmızı, 2 mavi top varsa kırmızı çekme olasılığı 3/5’tir. Olasılık 0 ile 1 arasındadır; olasılığı 0 olan olay <b>imkânsız</b>, 1 olan olay <b>kesin</b> olaydır. Bütün renklerin olasılıkları toplamı 1’dir.</div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const pt = (svg, e, W, H) => { const r = svg.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
+
+const C = [['Kırmızı', '#E03131'], ['Mavi', '#1C7ED6'], ['Yeşil', '#2B8A3E']]; let N = [3, 2, 1], H = [0, 0, 0], last = -1;
+$('ctl').innerHTML = C.map((c, i) => '<div class="row" style="justify-content:space-between"><span style="color:' + c[1] + '">● ' + c[0] + '</span><span><button class="sec" data-i="' + i + '" data-d="-1">−</button> <b id="n' + i + '"></b> <button class="sec" data-i="' + i + '" data-d="1">+</button></span></div>').join('');
+$('ctl').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; N[i] = Math.max(0, Math.min(8, N[i] + +b.dataset.d)); H = [0, 0, 0]; last = -1; draw(); };
+const tot = () => N.reduce((a, b) => a + b, 0);
+function pick() { let r = Math.random() * tot(); for (let i = 0; i < 3; i++) { if (r < N[i]) return i; r -= N[i]; } return 2; }
+function draw() { let s = '<rect width="360" height="340" fill="#F8FAFF"/><path d="M80 120 Q60 320 180 320 Q300 320 280 120 Z" fill="#E8A23B" stroke="#8B5A2B" stroke-width="4"/><path d="M90 120 Q180 90 270 120" fill="none" stroke="#8B5A2B" stroke-width="6"/>';
+  let k = 0; N.forEach((n, i) => { for (let j = 0; j < n; j++, k++) s += '<circle cx="' + (120 + (k % 6) * 24) + '" cy="' + (290 - Math.floor(k / 6) * 24) + '" r="10" fill="' + C[i][1] + '" stroke="#fff" stroke-width="2"/>'; });
+  if (last >= 0) s += '<circle cx="180" cy="50" r="22" fill="' + C[last][1] + '" stroke="#fff" stroke-width="3"/><text x="180" y="20" text-anchor="middle" font-size="13" font-weight="900">Çekilen</text>';
+  $('svg').innerHTML = s; const T = tot(), h = H.reduce((a, b) => a + b, 0); N.forEach((n, i) => $('n' + i).textContent = n);
+  $('tb').innerHTML = C.map((c, i) => '<span style="color:' + c[1] + '">' + c[0] + '</span>: olasılık ' + N[i] + '/' + T + (h ? ' · deneyde ' + H[i] + '/' + h : '')).join('<br>');
+  $('ev').className = 'ev'; $('ev').textContent = !T ? 'Torba boş: çekmek imkânsız.' : N.filter(Boolean).length === 1 ? 'Torbada tek renk var: o rengi çekmek kesin olay (olasılık 1).' : h ? h + ' çekişte deney sonuçları teorik olasılığa ' + (h >= 50 ? 'yaklaşıyor.' : 'henüz uzak olabilir; daha çok dene.') + ' (Her çekişten sonra top torbaya geri konuyor.)' : 'Olasılıkları hesapla, sonra çekerek dene.'; }
+$('d1').onclick = () => { if (!tot()) return; last = pick(); H[last]++; draw(); }; $('d50').onclick = () => { if (!tot()) return; for (let i = 0; i < 50; i++) { last = pick(); H[last]++; } draw(); }; $('rs').onclick = () => { H = [0, 0, 0]; last = -1; draw(); }; draw();
+
+}
+</script>
+</body>
+</html>

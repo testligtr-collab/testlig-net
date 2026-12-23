@@ -1,0 +1,17 @@
+{
+ "simulasyon": "yuzde-izgara",
+ "gorev": {
+  "key": "s7-yuzde-1",
+  "title": "Yüzde 2",
+  "q": "200’nin %35’i kaçtır?",
+  "a": [
+   "70",
+   "70,0"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Sayı × yüzde ÷ 100.",
+  "note": null,
+  "hide": []
+ }
+}

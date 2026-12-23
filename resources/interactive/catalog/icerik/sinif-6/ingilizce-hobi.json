@@ -1,0 +1,47 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "English: Hobbies & Fairs",
+  "grade": "6. sınıf",
+  "subject": "İngilizce",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "collect stamps",
+    "b": "pul biriktirmek"
+   },
+   {
+    "a": "play chess",
+    "b": "satranç oynamak"
+   },
+   {
+    "a": "roller coaster",
+    "b": "hız treni"
+   },
+   {
+    "a": "dodgem",
+    "b": "çarpışan araba"
+   },
+   {
+    "a": "haunted house",
+    "b": "korku tüneli"
+   },
+   {
+    "a": "ride a bike",
+    "b": "bisiklete binmek"
+   },
+   {
+    "a": "candy floss",
+    "b": "pamuk şeker"
+   },
+   {
+    "a": "Ferris wheel",
+    "b": "dönme dolap"
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Açının Türü (5)",
+  "grade": "5. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Dar"
+   },
+   {
+    "id": "k",
+    "label": "Dik"
+   },
+   {
+    "id": "g",
+    "label": "Geniş"
+   },
+   {
+    "id": "t",
+    "label": "Doğru açı"
+   }
+  ],
+  "items": [
+   {
+    "t": "35°",
+    "c": "d"
+   },
+   {
+    "t": "90°",
+    "c": "k"
+   },
+   {
+    "t": "135°",
+    "c": "g"
+   },
+   {
+    "t": "180°",
+    "c": "t"
+   },
+   {
+    "t": "10°",
+    "c": "d"
+   },
+   {
+    "t": "170°",
+    "c": "g"
+   },
+   {
+    "t": "89°",
+    "c": "d"
+   },
+   {
+    "t": "100°",
+    "c": "g"
+   },
+   {
+    "t": "Düz çizgi",
+    "c": "t"
+   },
+   {
+    "t": "Kare köşesi",
+    "c": "k"
+   }
+  ]
+ }
+}

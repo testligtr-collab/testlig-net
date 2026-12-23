@@ -1,0 +1,16 @@
+{
+ "simulasyon": "yansima",
+ "gorev": {
+  "key": "s7-yansima-2",
+  "title": "Yansıma 3",
+  "q": "Gelen ışın ile yansıyan ışın arasındaki açı, gelme açısı 40° iken kaçtır?",
+  "a": [
+   "80"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Açılar normalden ölçülür.",
+  "note": null,
+  "hide": []
+ }
+}

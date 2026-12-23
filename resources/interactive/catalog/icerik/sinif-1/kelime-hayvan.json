@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Hayvanlar",
+  "grade": "1. sınıf",
+  "subject": "Türkçe",
+  "mode": "search",
+  "gridSize": 8,
+  "wordCount": 6,
+  "diagonal": false,
+  "words": [
+   {
+    "w": "KEDİ",
+    "clue": "Miyavlar"
+   },
+   {
+    "w": "KUŞ",
+    "clue": "Uçar"
+   },
+   {
+    "w": "BALIK",
+    "clue": "Suda yüzer"
+   },
+   {
+    "w": "AT",
+    "clue": "Üstüne binilir"
+   },
+   {
+    "w": "ARI",
+    "clue": "Bal yapar"
+   },
+   {
+    "w": "TAVUK",
+    "clue": "Yumurtlar"
+   },
+   {
+    "w": "KOYUN",
+    "clue": "Yünü olur"
+   },
+   {
+    "w": "FİL",
+    "clue": "Hortumu vardır"
+   }
+  ]
+ }
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güneş Sistemi — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--space:#070B1F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.tabs{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;width:max-content;max-width:100%;margin-bottom:12px}
+.tabs button{background:none;color:var(--muted);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;min-height:44px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.space{background:var(--space);border-radius:var(--r);overflow:hidden;position:relative}
+canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+.cap{position:absolute;left:12px;bottom:10px;color:#8B95B5;font-weight:700;font-size:.78rem;pointer-events:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.card h2{font-size:1.4rem;display:flex;align-items:center;gap:10px}
+.card h2 i{width:26px;height:26px;border-radius:50%;display:inline-block}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.facts div{background:var(--bg);border-radius:10px;padding:8px}
+.facts b{display:block;font-size:1.05rem}
+.facts small{color:var(--muted);font-weight:800}
+.card p{line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-weight:800;min-height:40px;cursor:pointer;color:var(--navy)}
+.chips button.on{border-color:var(--orange);background:var(--orange-s)}
+.ctl{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--orange);color:#fff;border:0;box-shadow:0 3px 0 var(--orange-d)}
+.row button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Güneş Sistemi</h1>
+  <p class="sub">6. sınıf · Fen Bilimleri — Gezegenlerin Güneş etrafındaki dolanmasını izle, bir gezegene dokun, büyüklüklerini karşılaştır.</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="yorunge">Yörüngeler</button><button role="tab" aria-selected="false" data-t="boyut">Büyüklük karşılaştırması</button></div>
+  <div class="wrap">
+    <div>
+      <div class="space"><canvas id="c" aria-label="Güneş ve sekiz gezegenin yörüngeleri. Bir gezegene dokunarak bilgisini görebilirsin."></canvas><span class="cap" id="cap">Uzaklıklar ve boyutlar ölçekli değildir.</span></div>
+      <div class="ctl" style="margin-top:12px">
+        <div class="lab"><label for="sp">Zaman hızı</label><span id="sp-v"></span></div>
+        <input type="range" id="sp" min="0" max="100" value="40">
+        <div class="row"><button id="play">❚❚ Durdur</button><button class="sec" id="names">Adlar: açık</button></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="chips" id="chips" aria-label="Gezegen seç"></div>
+      <div class="card" id="card" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="info">
+    <h2>Ne öğreniyoruz?</h2>
+    Güneş sistemi, merkezindeki <b>Güneş</b> ve onun çevresinde dolanan <b>sekiz gezegenden</b> oluşur. Güneş’e yakın dört gezegen (Merkür, Venüs, Dünya, Mars) kayalık yüzeyli <b>karasal gezegenlerdir</b>; dış dört gezegen (Jüpiter, Satürn, Uranüs, Neptün) çok büyük <b>gaz ve buz devleridir</b>. Güneş’ten uzaklaştıkça bir gezegenin Güneş etrafındaki bir turu, yani bir <b>yılı</b>, uzar. Gezegenler kendi ışığını üretmez; Güneş’in ışığını yansıtır.
+  </div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const PL = [
+  { n: 'Merkür', c: '#B0A79E', d: 4879, y: 88, t: 'Karasal', f: 'Güneş’e en yakın ve en küçük gezegendir. Atmosferi çok incedir; gündüzü çok sıcak, gecesi çok soğuktur.' },
+  { n: 'Venüs', c: '#E8C27A', d: 12104, y: 225, t: 'Karasal', f: 'Kalın atmosferi ısıyı hapsettiği için en sıcak gezegendir. Gökyüzünde Ay’dan sonra en parlak görünen gök cismidir.' },
+  { n: 'Dünya', c: '#3B82F6', d: 12742, y: 365, t: 'Karasal', f: 'Üzerinde yaşam olduğu bilinen tek gezegendir. Yüzeyinin büyük kısmı sularla kaplıdır. Tek doğal uydusu Ay’dır.' },
+  { n: 'Mars', c: '#D9603B', d: 6779, y: 687, t: 'Karasal', f: 'Yüzeyindeki demir oksit yüzünden “Kızıl Gezegen” denir. Güneş sisteminin bilinen en yüksek yanardağı Olympus Mons buradadır.' },
+  { n: 'Jüpiter', c: '#D8A47F', d: 139820, y: 4333, t: 'Gaz devi', f: 'Güneş sisteminin en büyük gezegenidir. Büyük Kırmızı Leke, yüzyıllardır süren dev bir fırtınadır.' },
+  { n: 'Satürn', c: '#E3C98B', d: 116460, y: 10759, t: 'Gaz devi', f: 'Buz ve kaya parçalarından oluşan belirgin halkalarıyla tanınır. Ortalama yoğunluğu sudan düşüktür.' },
+  { n: 'Uranüs', c: '#8FD3DE', d: 50724, y: 30687, t: 'Buz devi', f: 'Dönme ekseni neredeyse yan yatmıştır; Güneş etrafında yuvarlanır gibi döner.' },
+  { n: 'Neptün', c: '#4B6FE0', d: 49244, y: 60190, t: 'Buz devi', f: 'Güneş’e en uzak gezegendir. Güneş sistemindeki en hızlı rüzgârlar burada eser.' },
+];
+const fmtY = (d) => d < 1000 ? d + ' gün' : (Math.round(d / 365.25 * 10) / 10).toLocaleString('tr-TR') + ' yıl';
+let mode = 'yorunge', sel = 2, playing = true, names = true, day = 0, last = performance.now();
+const ang = PL.map(() => Math.random() * Math.PI * 2);
+const stars = Array.from({ length: 160 }, () => [Math.random(), Math.random(), Math.random() * 1.4 + .2]);
+const c = $('c'), x = c.getContext('2d'); let geo = [];
+function speed() { const v = +$('sp').value; return v === 0 ? 0 : Math.pow(10, v / 100 * 3) * .6; }
+function card() {
+  const p = PL[sel];
+  $('card').innerHTML = '<h2><i style="background:' + p.c + '"></i>' + p.n + '</h2><div class="facts"><div><b>' + (sel + 1) + '.</b><small>Güneş’e yakınlık sırası</small></div><div><b>' + fmtY(p.y) + '</b><small>Bir yılı</small></div><div><b>' + p.d.toLocaleString('tr-TR') + ' km</b><small>Çapı</small></div><div><b>' + p.t + '</b><small>Türü</small></div></div><p>' + p.f + '</p><p style="color:var(--muted);font-weight:700;margin-top:6px">Dünya’nın çapının ' + (Math.round(p.d / 12742 * 100) / 100).toLocaleString('tr-TR') + ' katı.</p>';
+  [...$('chips').children].forEach((b, i) => b.classList.toggle('on', i === sel));
+}
+function draw() {
+  const w = c.clientWidth, h = Math.round(mode === 'boyut' ? Math.max(300, w * .62) : Math.min(w, 620) * (w < 600 ? 1 : .8)), d = Math.min(2, devicePixelRatio || 1);
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; }
+  x.setTransform(d, 0, 0, d, 0, 0); x.fillStyle = '#070B1F'; x.fillRect(0, 0, w, h);
+  x.fillStyle = 'rgba(255,255,255,.6)'; stars.forEach(([a, b, s]) => x.fillRect(a * w, b * h, s, s));
+  geo = [];
+  if (mode === 'yorunge') {
+    const cx = w / 2, cy = h / 2, maxR = Math.min(w, h) / 2 - 18, minR = maxR * .14;
+    const g = x.createRadialGradient(cx, cy, 2, cx, cy, minR * .75); g.addColorStop(0, '#FFF3BF'); g.addColorStop(.6, '#FAB005'); g.addColorStop(1, 'rgba(250,176,5,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(cx, cy, minR * .75, 0, Math.PI * 2); x.fill();
+    PL.forEach((p, i) => {
+      const r = minR + (maxR - minR) * (i + .6) / PL.length;
+      x.strokeStyle = i === sel ? 'rgba(249,115,22,.7)' : 'rgba(201,208,230,.18)'; x.lineWidth = i === sel ? 2 : 1; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke();
+      const pr = Math.max(3.5, Math.min(13, 3 + Math.log10(p.d / 1000) * 5)), a = ang[i], px = cx + r * Math.cos(a), py = cy - r * Math.sin(a);
+      if (p.n === 'Satürn') { x.strokeStyle = 'rgba(227,201,139,.8)'; x.lineWidth = 2; x.beginPath(); x.ellipse(px, py, pr * 1.9, pr * .6, -.3, 0, Math.PI * 2); x.stroke(); }
+      x.fillStyle = p.c; x.beginPath(); x.arc(px, py, pr, 0, Math.PI * 2); x.fill();
+      if (i === sel) { x.strokeStyle = '#F97316'; x.lineWidth = 2.5; x.beginPath(); x.arc(px, py, pr + 5, 0, Math.PI * 2); x.stroke(); }
+      if (names || i === sel) { x.fillStyle = i === sel ? '#FDBA74' : '#C9D0E6'; x.font = (i === sel ? '900 ' : '700 ') + '12px Nunito,system-ui'; x.fillText(p.n, px + pr + 4, py - pr - 2); }
+      geo.push({ i, x: px, y: py, r: Math.max(pr + 10, 18) });
+    });
+    $('cap').textContent = 'Uzaklıklar ve boyutlar ölçekli değildir. Geçen süre: ' + fmtY(Math.floor(day));
+  } else {
+    // boyut: Güneş’in kenarı + gezegenler gerçek oranlarla
+    const total = PL.reduce((a, p) => a + p.d, 0), base = h * .52;
+    x.fillStyle = '#FAB005'; x.beginPath(); x.arc(-w * 1.6, base, w * 1.66, 0, Math.PI * 2); x.fill();
+    let px = 20 + w * .06;
+    const k2 = (w - px - 20 - (PL.length - 1) * 8) / (total + PL[5].d * .6);
+    PL.forEach((p, i) => {
+      const r = p.d * k2 / 2; if (p.n === 'Satürn') px += r * .6; const cx = px + r;
+      if (p.n === 'Satürn') { x.strokeStyle = 'rgba(227,201,139,.85)'; x.lineWidth = Math.max(1.5, r * .12); x.beginPath(); x.ellipse(cx, base - r, r * 1.6, r * .38, -.2, 0, Math.PI * 2); x.stroke(); }
+      x.fillStyle = p.c; x.beginPath(); x.arc(cx, base - r, Math.max(1.2, r), 0, Math.PI * 2); x.fill();
+      if (i === sel) { x.strokeStyle = '#F97316'; x.lineWidth = 2.5; x.beginPath(); x.arc(cx, base - r, Math.max(1.2, r) + 5, 0, Math.PI * 2); x.stroke(); }
+      x.save(); x.translate(cx, base + 14); x.rotate(Math.PI / 4); x.fillStyle = i === sel ? '#FDBA74' : '#C9D0E6'; x.font = '800 12px Nunito,system-ui'; x.fillText(p.n, 0, 0); x.restore();
+      geo.push({ i, x: cx, y: base - r, r: Math.max(r, 14) });
+      px += r * 2 + 8 + (p.n === 'Satürn' ? r * .6 : 0);
+    });
+    x.fillStyle = '#C9D0E6'; x.font = '800 12px Nunito,system-ui'; x.fillText('Güneş’in kenarı', 8, 20);
+    $('cap').textContent = 'Gezegenlerin çapları birbirine göre ölçeklidir. Güneş’in çapı Dünya’nınkinin yaklaşık 109 katıdır.';
+  }
+}
+function loop(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (playing && mode === 'yorunge') { const dd = dt * speed() * 20; day += dd; PL.forEach((p, i) => ang[i] += dd / p.y * Math.PI * 2); }
+  draw(); requestAnimationFrame(loop);
+}
+c.addEventListener('click', (e) => { const r = c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top; let best = null, bd = 1e9;
+  geo.forEach((g) => { const d = Math.hypot(g.x - mx, g.y - my); if (d < g.r && d < bd) { bd = d; best = g; } }); if (best) { sel = best.i; card(); } });
+$('chips').innerHTML = PL.map((p) => '<button type="button">' + p.n + '</button>').join('');
+[...$('chips').children].forEach((b, i) => b.onclick = () => { sel = i; card(); });
+$('sp').oninput = () => { const v = speed(); $('sp-v').textContent = v === 0 ? 'durdu' : '1 sn ≈ ' + Math.round(v * 20) + ' gün'; }; $('sp').oninput();
+$('play').onclick = () => { playing = !playing; $('play').textContent = playing ? '❚❚ Durdur' : '▶ Devam'; };
+$('names').onclick = () => { names = !names; $('names').textContent = 'Adlar: ' + (names ? 'açık' : 'kapalı'); };
+document.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { mode = b.dataset.t; document.querySelectorAll('[data-t]').forEach((z) => z.setAttribute('aria-selected', String(z === b))); });
+card(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

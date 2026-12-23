@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Eş Anlamlılar 2",
+  "grade": "2. sınıf",
+  "subject": "Türkçe",
+  "mode": "memory",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "cevap",
+    "b": "yanıt"
+   },
+   {
+    "a": "soru",
+    "b": "sual"
+   },
+   {
+    "a": "kelime",
+    "b": "sözcük"
+   },
+   {
+    "a": "hediye",
+    "b": "armağan"
+   },
+   {
+    "a": "misafir",
+    "b": "konuk"
+   },
+   {
+    "a": "ad",
+    "b": "isim"
+   },
+   {
+    "a": "öğretmen",
+    "b": "muallim"
+   }
+  ]
+ }
+}

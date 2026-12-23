@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaldıraç ve Denge — Testlig Simülasyon</title>
+<style>
+[hidden]{display:none!important}
+:root{--navy:#16203F;--orange:#F97316;--orange-d:#C2410C;--orange-s:#FFF0E6;--bg:#F3F5FA;--line:#E3E8F2;--muted:#5B6585;--ok:#0CA678;--ok-s:#E6F8F1;--blue:#3550E6;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Nunito","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--navy);-webkit-tap-highlight-color:transparent}
+.app{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+.sub{color:var(--muted);margin:4px 0 12px;font-weight:700}
+.tabs{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px;width:max-content;max-width:100%;margin-bottom:12px}
+.tabs button{background:none;color:var(--muted);border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:800;min-height:44px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+.stage{background:#E7F5FF;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+.tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px;background:#fff;border-top:1px solid var(--line)}
+.tray button{border:0;border-radius:10px;color:#fff;font:inherit;font-weight:900;min-width:58px;min-height:50px;cursor:grab;box-shadow:0 3px 0 rgba(0,0,0,.2);touch-action:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.sums{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.sums div{background:var(--bg);border-radius:12px;padding:10px}
+.sums b{display:block;font-size:1.3rem}
+.sums small{color:var(--muted);font-weight:800}
+.sums .s{font-size:2rem;font-weight:900}
+.ev{background:var(--orange-s);border-radius:12px;padding:10px 12px;font-weight:800}
+.ev.ok{background:var(--ok-s);color:#087F5B}
+.lab{font-weight:800;display:flex;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--orange);height:32px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{font:inherit;font-weight:800;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--navy)}
+button:focus-visible,input:focus-visible{outline:3px solid #3550E6;outline-offset:2px}
+.task{background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px;font-weight:800}
+.task.done{border-color:var(--ok);background:var(--ok-s);color:#087F5B}
+.task small{display:block;color:var(--muted);font-weight:700}
+.info{background:#fff;border-radius:var(--r);padding:14px 16px;border:1px solid var(--line);margin-top:14px;line-height:1.6}
+.info h2{font-size:1.05rem;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Kaldıraç ve Denge</h1>
+  <p class="sub">7–8. sınıf · Fen Bilimleri — Ağırlıkları çubuğa yerleştir, dengeyi bul; sonra kaldıraçla yük kaldır.</p>
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="denge">Denge tahtası</button><button role="tab" aria-selected="false" data-t="kaldir">Yük kaldır</button></div>
+
+  <section id="t-denge">
+    <div class="stage">
+      <svg id="svg" viewBox="0 0 700 330" aria-label="Destek noktası üzerinde duran çubuk. Ağırlıkları çubuktaki çentiklere sürükle."></svg>
+      <div class="tray" id="tray" aria-label="Ağırlıklar: sürükleyip çubuğa bırak ya da önce birini sonra çentiği seç"></div>
+    </div>
+    <div class="row">
+      <div class="box">
+        <div class="sums"><div><b id="sl">0</b><small>Sol: ağırlık × uzaklık</small></div><span class="s" id="sg">=</span><div><b id="sr">0</b><small>Sağ: ağırlık × uzaklık</small></div></div>
+        <div class="ev" id="ev" aria-live="polite"></div>
+        <div class="btns"><button id="clear">Hepsini kaldır</button><button id="lock" aria-pressed="true">Destek: açık (serbest bırak)</button></div>
+      </div>
+      <div class="task" id="task"></div>
+    </div>
+  </section>
+
+  <section id="t-kaldir" hidden>
+    <div class="stage"><svg id="svg2" viewBox="0 0 700 300" aria-label="Kaldıraçla taş kaldırma"></svg></div>
+    <div class="row">
+      <div class="box">
+        <div class="lab"><label for="fp">Destek noktasının yeri</label><span id="fp-v"></span></div>
+        <input type="range" id="fp" min="10" max="90" value="50">
+        <div class="lab"><label for="ld">Yükün ağırlığı</label><span id="ld-v"></span></div>
+        <input type="range" id="ld" min="100" max="1000" step="50" value="600">
+      </div>
+      <div class="box">
+        <div class="sums"><div><b id="k-l">0</b><small>Yük kolu</small></div><span class="s">·</span><div><b id="k-e">0</b><small>Kuvvet kolu</small></div></div>
+        <div class="ev" id="ev2" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="info" id="info"></div>
+</div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+const W = [{ m: 1, c: '#3550E6' }, { m: 2, c: '#0CA678' }, { m: 3, c: '#F97316' }, { m: 5, c: '#E64980' }];
+const INFO = {
+  denge: '<h2>Ne öğreniyoruz?</h2>Bir çubuk destek noktası üzerinde dengede durursa, her iki taraftaki <b>ağırlık × destek noktasına uzaklık</b> toplamları eşittir. Hafif bir cisim, destekten <b>daha uzağa</b> konularak ağır bir cismi dengeleyebilir: 1 kg’lık cisim 6. çentikte, 3 kg’lık cisim 2. çentikte dengededir (1 × 6 = 3 × 2). Tahterevalli bu ilkeyle çalışır.',
+  kaldir: '<h2>Ne öğreniyoruz?</h2><b>Kaldıraç</b> bir basit makinedir. Yük × yük kolu = kuvvet × kuvvet kolu. Destek noktası yüke yaklaştıkça kuvvet kolu uzar ve yükü <b>daha az kuvvetle</b> kaldırırız; ama kolun ucunu daha <b>uzun bir yol</b> boyunca itmemiz gerekir. Basit makineler işten kazanç sağlamaz, kuvvetten kazanç sağlar.',
+};
+/* -------- Denge tahtası -------- */
+const PEGS = 6, CX = 350, PIVY = 200, STEP = 46;
+let placed = [], free = true, angle = 0, target = 0, sel = null, ti = 0, touched = false;
+const TASKS = [
+  { q: 'Sol 2. çentiğe 3 kg koy, sağ tarafa tek bir ağırlık koyarak dengele.', ok: () => placed.some((p) => p.pos === -2 && p.m === 3) && placed.filter((p) => p.pos > 0).length === 1 && bal() === 0 },
+  { q: '5 kg’ı 1 kg’lık ağırlıklarla dengele (1 kg’lar aynı çentikte olabilir).', ok: () => placed.some((p) => p.m === 5) && placed.filter((p) => p.m !== 5).every((p) => p.m === 1) && placed.some((p) => p.m === 1) && bal() === 0 },
+  { q: 'Her iki tarafa en az ikişer ağırlık koyup dengele.', ok: () => placed.filter((p) => p.pos < 0).length >= 2 && placed.filter((p) => p.pos > 0).length >= 2 && bal() === 0 },
+];
+const torque = (side) => placed.filter((p) => Math.sign(p.pos) === side).reduce((a, p) => a + p.m * Math.abs(p.pos), 0);
+const bal = () => torque(1) - torque(-1);
+function tray() {
+  $('tray').innerHTML = W.map((w, i) => '<button type="button" data-i="' + i + '" style="background:' + w.c + '" aria-label="' + w.m + ' kilogram">' + w.m + ' kg</button>').join('');
+  $('tray').querySelectorAll('button').forEach((b) => {
+    b.addEventListener('pointerdown', (e) => startDrag(e, W[+b.dataset.i], null));
+    b.addEventListener('click', () => { sel = W[+b.dataset.i]; $('ev').textContent = sel.m + ' kg seçildi: şimdi çubuktaki bir çentiğe dokun.'; });
+  });
+}
+let ghost = null, dragW = null, dragFrom = null;
+function pegAt(clientX, clientY) {
+  const svg = $('svg'), pt = svg.createSVGPoint(); pt.x = clientX; pt.y = clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const dx = p.x - CX, dy = p.y - PIVY; const a = -angle * Math.PI / 180;
+  const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
+  if (ly < -140 || ly > 40) return null;
+  const k = Math.round(lx / STEP); return k !== 0 && Math.abs(k) <= PEGS ? k : null;
+}
+function startDrag(e, w, from) {
+  e.preventDefault(); dragW = w; dragFrom = from; ghost = document.createElement('div');
+  ghost.textContent = w.m + ' kg'; ghost.style.cssText = 'position:fixed;z-index:9;pointer-events:none;background:' + w.c + ';color:#fff;font:900 16px Nunito,system-ui;padding:12px 10px;border-radius:10px;transform:translate(-50%,-60%);left:' + e.clientX + 'px;top:' + e.clientY + 'px';
+  document.body.appendChild(ghost);
+  const move = (ev) => { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; };
+  const up = (ev) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); ghost.remove(); ghost = null;
+    const k = pegAt(ev.clientX, ev.clientY);
+    if (dragFrom) placed = placed.filter((p) => p !== dragFrom);
+    if (k !== null) { placed.push({ m: dragW.m, c: dragW.c, pos: k }); touched = true; sel = null; } else if (dragFrom) touched = true;
+    update(); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+}
+function draw() {
+  const svg = $('svg'); svg.innerHTML = '';
+  el('rect', { x: 0, y: 290, width: 700, height: 40, fill: '#B5D99C' }, svg);
+  el('path', { d: `M${CX - 40} 290 L${CX} ${PIVY + 4} L${CX + 40} 290 Z`, fill: '#16203F' }, svg);
+  if (!free) { el('rect', { x: CX - 300, y: 252, width: 26, height: 38, fill: '#868E96' }, svg); el('rect', { x: CX + 274, y: 252, width: 26, height: 38, fill: '#868E96' }, svg); }
+  const g = el('g', { transform: `rotate(${angle} ${CX} ${PIVY})` }, svg);
+  el('rect', { x: CX - STEP * PEGS - 24, y: PIVY - 8, width: STEP * PEGS * 2 + 48, height: 16, rx: 6, fill: '#A9743B' }, g);
+  for (let k = -PEGS; k <= PEGS; k++) {
+    if (k === 0) continue; const x = CX + k * STEP;
+    el('rect', { x: x - 2, y: PIVY - 12, width: 4, height: 8, fill: '#5C3D1E' }, g);
+    const t = el('text', { x, y: PIVY + 26, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#5B6585' }, g); t.textContent = Math.abs(k);
+    const hit = el('rect', { x: x - STEP / 2, y: PIVY - 130, width: STEP, height: 150, fill: 'transparent', tabindex: 0, role: 'button', 'aria-label': (k < 0 ? 'Sol ' : 'Sağ ') + Math.abs(k) + '. çentik' }, g);
+    const put = () => { if (!sel) return; placed.push({ m: sel.m, c: sel.c, pos: k }); touched = true; sel = null; update(); };
+    hit.addEventListener('click', put); hit.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); put(); } });
+  }
+  el('circle', { cx: CX, cy: PIVY, r: 6, fill: '#FAB005' }, g);
+  const stack = {};
+  placed.forEach((p) => {
+    const n = stack[p.pos] = (stack[p.pos] || 0) + 1, h = 18 + p.m * 6, x = CX + p.pos * STEP, y0 = PIVY - 8 - (placedBelow(p, n));
+    const bx = el('g', { style: 'cursor:grab' }, g);
+    el('rect', { x: x - 20, y: y0 - h, width: 40, height: h, rx: 6, fill: p.c, stroke: 'rgba(0,0,0,.2)' }, bx);
+    const t = el('text', { x, y: y0 - h / 2 + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 900, fill: '#fff' }, bx); t.textContent = p.m;
+    bx.addEventListener('pointerdown', (e) => startDrag(e, p, p));
+    p._h = h;
+  });
+  function placedBelow(p, n) { let s = 0, i = 0; for (const q of placed) { if (q.pos !== p.pos) continue; i++; if (i >= n) break; s += 18 + q.m * 6; } return s; }
+}
+function update() {
+  const L = torque(-1), R = torque(1), b = R - L;
+  target = free ? Math.max(-18, Math.min(18, b * 1.6)) : 0;
+  $('sl').textContent = placed.filter((p) => p.pos < 0).map((p) => p.m + '×' + -p.pos).join(' + ') + (L ? ' = ' + L : '0');
+  $('sr').textContent = placed.filter((p) => p.pos > 0).map((p) => p.m + '×' + p.pos).join(' + ') + (R ? ' = ' + R : '0');
+  $('sg').textContent = L === R ? '=' : L > R ? '>' : '<';
+  const ev = $('ev'); ev.className = 'ev';
+  if (!placed.length) ev.textContent = 'Ağırlıkları çubuğa sürükle. Çubuktaki bir ağırlığı dışarı sürükleyerek kaldırabilirsin.';
+  else if (!free) ev.textContent = 'Çubuk destekle tutuluyor. Serbest bırakınca ne olacağını tahmin et!';
+  else if (b === 0) { ev.className = 'ev ok'; ev.textContent = 'Denge! İki taraftaki ağırlık × uzaklık toplamı eşit (' + L + ' = ' + R + ').'; }
+  else ev.textContent = (b > 0 ? 'Sağ' : 'Sol') + ' taraf ağır bastı: ' + Math.max(L, R) + ' > ' + Math.min(L, R) + '.';
+  const t = TASKS[ti];
+  if (touched && free && t && t.ok()) { $('task').className = 'task done'; $('task').innerHTML = '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>✓ Dengelendi!'; ti++; touched = false; setTimeout(showTask, 1600); }
+  draw();
+}
+function showTask() { const t = TASKS[ti]; $('task').className = 'task'; $('task').innerHTML = t ? '<small>Görev ' + (ti + 1) + '/' + TASKS.length + '</small>' + t.q : '<small>Tebrikler</small>Bütün görevleri tamamladın! ⚖️'; }
+$('clear').onclick = () => { placed = []; update(); };
+$('lock').onclick = () => { free = !free; $('lock').textContent = free ? 'Destek: açık (serbest bırak)' : 'Destek: kapalı (çubuk tutuluyor)'; $('lock').textContent = free ? 'Çubuğu tut (destek koy)' : 'Serbest bırak'; touched = true; update(); };
+function anim() { if (Math.abs(angle - target) > .05) { angle += (target - angle) * .12; draw(); } requestAnimationFrame(anim); }
+
+/* -------- Yük kaldır -------- */
+function draw2() {
+  const fp = +$('fp').value, load = +$('ld').value, svg = $('svg2'); svg.innerHTML = '';
+  const L = 560, x0 = 70, fx = x0 + L * fp / 100, la = fx - x0, ea = x0 + L - fx; // yük solda
+  const F = Math.round(load * la / ea);
+  el('rect', { x: 0, y: 250, width: 700, height: 50, fill: '#B5D99C' }, svg);
+  el('path', { d: `M${fx - 26} 250 L${fx} 196 L${fx + 26} 250 Z`, fill: '#16203F' }, svg);
+  const tilt = -6;
+  const g = el('g', { transform: `rotate(${tilt} ${fx} 196)` }, svg);
+  el('rect', { x: x0, y: 190, width: L, height: 12, rx: 5, fill: '#A9743B' }, g);
+  // taş (yük)
+  const s = 30 + load / 1000 * 40;
+  el('ellipse', { cx: x0 + s * .6, cy: 190 - s * .55, rx: s * .75, ry: s * .55, fill: '#868E96', stroke: '#495057', 'stroke-width': 2 }, g);
+  const t1 = el('text', { x: x0 + s * .6, y: 190 - s * .5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 900, fill: '#fff' }, g); t1.textContent = load + ' N';
+  // kuvvet oku
+  const len = Math.max(18, Math.min(150, F / 6));
+  el('line', { x1: x0 + L - 10, y1: 190 - len - 30, x2: x0 + L - 10, y2: 178, stroke: '#F97316', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+  el('path', { d: `M${x0 + L - 22} 176 L${x0 + L - 10} 190 L${x0 + L + 2} 176 Z`, fill: '#F97316' }, g);
+  const t2 = el('text', { x: x0 + L - 18, y: 190 - len - 38, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 900, fill: '#C2410C' }, g); t2.textContent = F + ' N';
+  // kol ölçüleri
+  [[x0, fx, 'yük kolu', '#16203F'], [fx, x0 + L, 'kuvvet kolu', '#C2410C']].forEach(([a, b, txt, c]) => { el('line', { x1: a, y1: 226, x2: b, y2: 226, stroke: c, 'stroke-width': 2 }, g); const t = el('text', { x: (a + b) / 2, y: 244, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: c }, g); t.textContent = txt; });
+  const lm = (la / 100).toFixed(1).replace('.', ','), em = (ea / 100).toFixed(1).replace('.', ',');
+  $('fp-v').textContent = fp < 35 ? 'yüke yakın' : fp > 65 ? 'ucuma yakın' : 'ortada'; $('ld-v').textContent = load + ' N';
+  $('k-l').textContent = lm + ' m'; $('k-e').textContent = em + ' m';
+  const ev = $('ev2'); ev.className = 'ev' + (F < load ? ' ok' : '');
+  ev.textContent = load + ' × ' + lm + ' = F × ' + em + '  →  F ≈ ' + F + ' N. ' + (F < load ? 'Kuvvetten kazanç var: yükten daha az kuvvet uyguluyorsun.' : F === load ? 'Kollar eşit: kazanç yok.' : 'Kuvvet kolu kısa: yükten daha büyük kuvvet gerekiyor!');
+}
+$('fp').oninput = draw2; $('ld').oninput = draw2;
+
+document.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { document.querySelectorAll('[data-t]').forEach((z) => z.setAttribute('aria-selected', String(z === b)));
+  $('t-denge').hidden = b.dataset.t !== 'denge'; $('t-kaldir').hidden = b.dataset.t !== 'kaldir'; $('info').innerHTML = INFO[b.dataset.t]; if (b.dataset.t === 'kaldir') draw2(); });
+$('lock').textContent = 'Çubuğu tut (destek koy)';
+$('info').innerHTML = INFO.denge; tray(); showTask(); update(); draw2(); requestAnimationFrame(anim);
+}
+</script>
+</body>
+</html>

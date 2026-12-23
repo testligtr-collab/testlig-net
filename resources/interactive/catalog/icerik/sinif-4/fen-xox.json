@@ -1,0 +1,154 @@
+{
+ "sablon": "xox",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "XOX: Fen 4",
+  "grade": "4. sınıf",
+  "subject": "Fen Bilimleri",
+  "answerSeconds": 25,
+  "questions": [
+   {
+    "q": "Kuvvet hangi aletle ölçülür?",
+    "options": [
+     "Dinamometre",
+     "Termometre",
+     "Cetvel",
+     "Terazi"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi bir maden değildir?",
+    "options": [
+     "Granit",
+     "Bakır",
+     "Demir",
+     "Altın"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Mıknatısın zıt kutupları ne yapar?",
+    "options": [
+     "Çeker",
+     "İter",
+     "Erir",
+     "Kırılır"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "C vitamini en çok hangisinde bulunur?",
+    "options": [
+     "Portakal",
+     "Ekmek",
+     "Tereyağı",
+     "Pirinç"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi saydam bir maddedir?",
+    "options": [
+     "Cam",
+     "Tahta",
+     "Taş",
+     "Karton"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Erime hangi hâl değişimidir?",
+    "options": [
+     "Katı → sıvı",
+     "Sıvı → katı",
+     "Sıvı → gaz",
+     "Gaz → sıvı"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi ses kirliliğine yol açar?",
+    "options": [
+     "Korna",
+     "Fısıltı",
+     "Kuş sesi",
+     "Yaprak hışırtısı"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Fosiller genellikle hangi kayaçlarda bulunur?",
+    "options": [
+     "Tortul kayaçlar",
+     "Lav",
+     "Buz",
+     "Kum"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi kuvvetin etkisi değildir?",
+    "options": [
+     "Rengi değiştirmek",
+     "Şekli değiştirmek",
+     "Durdurmak",
+     "Hızlandırmak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Su kaç °C’de donar?",
+    "options": [
+     "0",
+     "100",
+     "10",
+     "−10"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi enerji tasarrufudur?",
+    "options": [
+     "LED ampul kullanmak",
+     "Işığı açık bırakmak",
+     "Kapı açıkken klima",
+     "TV’yi açık bırakmak"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Dişlerimizi günde kaç kez fırçalamalıyız?",
+    "options": [
+     "En az 2",
+     "1",
+     "Hiç",
+     "Haftada bir"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Işık nasıl yayılır?",
+    "options": [
+     "Doğrusal",
+     "Eğri",
+     "Zikzak",
+     "Dairesel"
+    ],
+    "answer": 0
+   },
+   {
+    "q": "Hangisi iyi bir yalıtkandır?",
+    "options": [
+     "Plastik",
+     "Bakır",
+     "Demir",
+     "Alüminyum"
+    ],
+    "answer": 0
+   }
+  ]
+ }
+}

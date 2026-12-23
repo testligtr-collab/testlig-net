@@ -1,0 +1,57 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Aylar",
+  "grade": "2. sınıf",
+  "subject": "Türkçe · Hayat Bilgisi",
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "OCAK",
+    "clue": "Yılın ilk ayı"
+   },
+   {
+    "w": "ŞUBAT",
+    "clue": "En kısa ay"
+   },
+   {
+    "w": "MART",
+    "clue": "İlkbaharın başladığı ay"
+   },
+   {
+    "w": "NİSAN",
+    "clue": "23 Nisan’ı kutladığımız ay"
+   },
+   {
+    "w": "MAYIS",
+    "clue": "19 Mayıs’ın olduğu ay"
+   },
+   {
+    "w": "HAZİRAN",
+    "clue": "Okulların kapandığı ay"
+   },
+   {
+    "w": "TEMMUZ",
+    "clue": "Yazın ortası"
+   },
+   {
+    "w": "AĞUSTOS",
+    "clue": "30 Ağustos Zafer Bayramı’nın olduğu ay"
+   },
+   {
+    "w": "EYLÜL",
+    "clue": "Okulların açıldığı ay"
+   },
+   {
+    "w": "EKİM",
+    "clue": "29 Ekim Cumhuriyet Bayramı’nın olduğu ay"
+   }
+  ]
+ }
+}

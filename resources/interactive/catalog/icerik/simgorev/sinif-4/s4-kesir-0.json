@@ -1,0 +1,16 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s4-kesir-0",
+  "title": "Denk Kesir ve Toplama 1",
+  "q": "1/2’ye denk olan, paydası 8 olan kesir hangisi?",
+  "a": [
+   "4/8"
+  ],
+  "set": {},
+  "click": [],
+  "h": "Pizzaları aynı paydaya böl ve dilimleri say.",
+  "note": null,
+  "hide": []
+ }
+}

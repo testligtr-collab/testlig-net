@@ -1,0 +1,16 @@
+{
+ "simulasyon": "terazi",
+ "gorev": {
+  "key": "s2-terazi-2",
+  "title": "Terazi Problemi 3",
+  "q": "Karpuz (8), elmadan (2) kaç birim daha ağırdır?",
+  "a": [
+   "6"
+  ],
+  "set": {},
+  "click": [],
+  "h": "8 − 2 = ?",
+  "note": null,
+  "hide": []
+ }
+}

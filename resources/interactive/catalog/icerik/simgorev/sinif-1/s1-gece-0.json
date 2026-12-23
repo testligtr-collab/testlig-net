@@ -1,0 +1,22 @@
+{
+ "simulasyon": "gece-gunduz",
+ "gorev": {
+  "key": "s1-gece-0",
+  "title": "Gece mi Gündüz mü? 1",
+  "q": "Yaz mevsiminde gündüzler mi uzundur, geceler mi? (gündüz / gece)",
+  "a": [
+   "gündüz",
+   "gunduz",
+   "gündüzler"
+  ],
+  "set": {
+   "h": 12
+  },
+  "click": [],
+  "h": "Gece-gündüz simülasyonunda Türkiye’nin aydınlık tarafta kaldığı saatlere bak.",
+  "note": null,
+  "hide": [
+   "#ev"
+  ]
+ }
+}

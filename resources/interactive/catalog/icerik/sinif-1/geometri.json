@@ -1,0 +1,68 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Hangi Şekle Benziyor?",
+  "grade": "1. sınıf",
+  "subject": "Matematik",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Daire"
+   },
+   {
+    "id": "k",
+    "label": "Kare / Dikdörtgen"
+   },
+   {
+    "id": "u",
+    "label": "Üçgen"
+   }
+  ],
+  "items": [
+   {
+    "t": "Saat kadranı",
+    "c": "d"
+   },
+   {
+    "t": "Tekerlek",
+    "c": "d"
+   },
+   {
+    "t": "Madeni para",
+    "c": "d"
+   },
+   {
+    "t": "Pencere",
+    "c": "k"
+   },
+   {
+    "t": "Kitap",
+    "c": "k"
+   },
+   {
+    "t": "Kapı",
+    "c": "k"
+   },
+   {
+    "t": "Pizza dilimi",
+    "c": "u"
+   },
+   {
+    "t": "Çatı",
+    "c": "u"
+   },
+   {
+    "t": "Trafik uyarı levhası",
+    "c": "u"
+   },
+   {
+    "t": "Tabak",
+    "c": "d"
+   }
+  ]
+ }
+}

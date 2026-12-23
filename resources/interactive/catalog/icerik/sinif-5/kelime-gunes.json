@@ -1,0 +1,49 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Güneş, Dünya ve Ay",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "mode": "search",
+  "gridSize": 11,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "GÜNEŞ",
+    "clue": "Sistemin yıldızı"
+   },
+   {
+    "w": "DÜNYA",
+    "clue": "Yaşadığımız gezegen"
+   },
+   {
+    "w": "AY",
+    "clue": "Dünya’nın uydusu"
+   },
+   {
+    "w": "YÖRÜNGE",
+    "clue": "Dolandığı yol"
+   },
+   {
+    "w": "DOLUNAY",
+    "clue": "Ay’ın tamamen aydınlık görünümü"
+   },
+   {
+    "w": "HİLAL",
+    "clue": "İnce ay"
+   },
+   {
+    "w": "TUTULMA",
+    "clue": "Gölgede kalma olayı"
+   },
+   {
+    "w": "KRATER",
+    "clue": "Ay yüzeyindeki çukur"
+   }
+  ]
+ }
+}

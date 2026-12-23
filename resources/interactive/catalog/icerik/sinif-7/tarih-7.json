@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Osmanlı Padişahı ve Olay",
+  "grade": "7. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "Osman Bey",
+    "b": "Osmanlı’nın kurucusu"
+   },
+   {
+    "a": "Orhan Bey",
+    "b": "İlk Osmanlı parası ve düzenli ordu"
+   },
+   {
+    "a": "Fatih Sultan Mehmet",
+    "b": "İstanbul’un fethi"
+   },
+   {
+    "a": "Yavuz Sultan Selim",
+    "b": "Mısır seferi ve halifelik"
+   },
+   {
+    "a": "Kanuni Sultan Süleyman",
+    "b": "Mohaç Meydan Muharebesi"
+   },
+   {
+    "a": "III. Ahmet",
+    "b": "Lale Devri"
+   },
+   {
+    "a": "II. Mahmut",
+    "b": "Yeniçeri Ocağı’nın kaldırılması"
+   }
+  ]
+ }
+}

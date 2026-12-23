@@ -1,0 +1,64 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Devre Elemanı mı, Değil mi?",
+  "grade": "5. sınıf",
+  "subject": "Fen Bilimleri",
+  "rounds": 10,
+  "categories": [
+   {
+    "id": "d",
+    "label": "Devre elemanı"
+   },
+   {
+    "id": "x",
+    "label": "Devre elemanı değil"
+   }
+  ],
+  "items": [
+   {
+    "t": "Pil",
+    "c": "d"
+   },
+   {
+    "t": "Ampul",
+    "c": "d"
+   },
+   {
+    "t": "Anahtar",
+    "c": "d"
+   },
+   {
+    "t": "Bağlantı kablosu",
+    "c": "d"
+   },
+   {
+    "t": "Duy",
+    "c": "d"
+   },
+   {
+    "t": "Silgi",
+    "c": "x"
+   },
+   {
+    "t": "Cetvel",
+    "c": "x"
+   },
+   {
+    "t": "Makas",
+    "c": "x"
+   },
+   {
+    "t": "Zil",
+    "c": "d"
+   },
+   {
+    "t": "Kâğıt",
+    "c": "x"
+   }
+  ]
+ }
+}

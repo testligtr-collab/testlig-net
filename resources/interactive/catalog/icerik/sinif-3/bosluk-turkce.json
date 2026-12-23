@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Türkçe 3",
+  "grade": "3. sınıf",
+  "subject": "Türkçe",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Cümlenin sonuna ___ konur.",
+    "a": "nokta",
+    "options": [
+     "virgül",
+     "kısa çizgi"
+    ]
+   },
+   {
+    "s": "“Ali’nin kalemi” sözünde ___ kullanılmıştır.",
+    "a": "kesme işareti",
+    "options": [
+     "soru işareti",
+     "ünlem"
+    ]
+   },
+   {
+    "s": "Kelimeler ___ birleşerek oluşur.",
+    "a": "hecelerden",
+    "options": [
+     "cümlelerden",
+     "paragraflardan"
+    ]
+   },
+   {
+    "s": "“Kar” kelimesinin eş seslisi ___ (kazanç) anlamındadır.",
+    "a": "kâr",
+    "options": [
+     "kır",
+     "kor"
+    ]
+   },
+   {
+    "s": "Sevinç ve şaşkınlık bildiren cümlenin sonuna ___ konur.",
+    "a": "ünlem",
+    "options": [
+     "nokta",
+     "virgül"
+    ]
+   },
+   {
+    "s": "Özel isimler ___ harfle başlar.",
+    "a": "büyük",
+    "options": [
+     "küçük",
+     "eğik"
+    ]
+   },
+   {
+    "s": "“Hızlı” kelimesinin zıt anlamlısı ___’tır.",
+    "a": "yavaş",
+    "options": [
+     "çabuk",
+     "seri"
+    ]
+   },
+   {
+    "s": "Bir metnin ana fikri, yazarın ___ mesajdır.",
+    "a": "vermek istediği",
+    "options": [
+     "unuttuğu",
+     "sorduğu"
+    ]
+   }
+  ]
+ }
+}

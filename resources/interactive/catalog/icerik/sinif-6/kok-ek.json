@@ -1,0 +1,43 @@
+{
+ "sablon": "eslestirme",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kök ve Ek Türü",
+  "grade": "6. sınıf",
+  "subject": "Türkçe",
+  "mode": "match",
+  "pairCount": 7,
+  "pairs": [
+   {
+    "a": "gözlük",
+    "b": "yapım eki (-lük)"
+   },
+   {
+    "a": "evler",
+    "b": "çoğul çekim eki (-ler)"
+   },
+   {
+    "a": "okula",
+    "b": "yönelme hâl eki (-a)"
+   },
+   {
+    "a": "kitabım",
+    "b": "iyelik eki (-ım)"
+   },
+   {
+    "a": "yolcu",
+    "b": "yapım eki (-cu)"
+   },
+   {
+    "a": "evde",
+    "b": "bulunma hâl eki (-de)"
+   },
+   {
+    "a": "evden",
+    "b": "ayrılma hâl eki (-den)"
+   }
+  ]
+ }
+}

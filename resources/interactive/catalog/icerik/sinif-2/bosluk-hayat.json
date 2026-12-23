@@ -1,0 +1,78 @@
+{
+ "sablon": "bosluk",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Boşluk Doldurma: Hayat Bilgisi 2",
+  "grade": "2. sınıf",
+  "subject": "Hayat Bilgisi",
+  "rounds": 8,
+  "items": [
+   {
+    "s": "Ülkemizin başkenti ___.",
+    "a": "Ankara",
+    "options": [
+     "İstanbul",
+     "İzmir"
+    ]
+   },
+   {
+    "s": "29 Ekim ___ Bayramı’dır.",
+    "a": "Cumhuriyet",
+    "options": [
+     "Zafer",
+     "Gençlik"
+    ]
+   },
+   {
+    "s": "Deprem anında ___ hareketini yaparız.",
+    "a": "çök-kapan-tutun",
+    "options": [
+     "koş-kaç",
+     "zıpla-dur"
+    ]
+   },
+   {
+    "s": "Atatürk’ün doğduğu şehir ___.",
+    "a": "Selanik",
+    "options": [
+     "Ankara",
+     "Samsun"
+    ]
+   },
+   {
+    "s": "Trafikte yeşil ışık ___ demektir.",
+    "a": "geç",
+    "options": [
+     "dur",
+     "bekle"
+    ]
+   },
+   {
+    "s": "Bitkiler büyümek için ışık ve ___ ister.",
+    "a": "su",
+    "options": [
+     "kum",
+     "taş"
+    ]
+   },
+   {
+    "s": "Bir yılda ___ ay vardır.",
+    "a": "12",
+    "options": [
+     "10",
+     "7"
+    ]
+   },
+   {
+    "s": "Okulda müdür, öğretmen ve ___ çalışır.",
+    "a": "hizmetli personel",
+    "options": [
+     "pilot",
+     "çiftçi"
+    ]
+   }
+  ]
+ }
+}

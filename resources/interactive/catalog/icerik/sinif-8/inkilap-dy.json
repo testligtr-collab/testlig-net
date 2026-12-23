@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? İnkılap Tarihi",
+  "grade": "8. sınıf",
+  "subject": "T.C. İnkılap Tarihi",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Mustafa Kemal 19 Mayıs 1919’da Samsun’a çıktı.",
+    "t": true
+   },
+   {
+    "s": "TBMM 23 Nisan 1920’de açıldı.",
+    "t": true
+   },
+   {
+    "s": "Lozan Antlaşması 1923’te imzalandı.",
+    "t": true
+   },
+   {
+    "s": "Cumhuriyet 1920’de ilan edildi.",
+    "t": false,
+    "explain": "Cumhuriyet 29 Ekim 1923’te ilan edildi."
+   },
+   {
+    "s": "Amasya Genelgesi’nde “Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.” denir.",
+    "t": true
+   },
+   {
+    "s": "Sakarya Meydan Muharebesi Büyük Taarruz’dan sonradır.",
+    "t": false,
+    "explain": "Sakarya (1921), Büyük Taarruz’dan (1922) öncedir."
+   },
+   {
+    "s": "Mudanya Ateşkesi savaşın silahla değil diplomasiyle bittiğini gösterir.",
+    "t": true
+   },
+   {
+    "s": "Kadınlara milletvekili seçme ve seçilme hakkı 1934’te verildi.",
+    "t": true
+   },
+   {
+    "s": "Erzurum Kongresi bölgesel toplanıp ulusal kararlar almıştır.",
+    "t": true
+   },
+   {
+    "s": "Sevr Antlaşması TBMM tarafından onaylandı.",
+    "t": false,
+    "explain": "Sevr’i TBMM kabul etmedi; geçersiz sayıldı."
+   }
+  ]
+ }
+}

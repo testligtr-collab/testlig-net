@@ -1,0 +1,53 @@
+{
+ "sablon": "kelime",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Kelime Avı: Türk Tarihi",
+  "grade": "6. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "mode": "search",
+  "gridSize": 10,
+  "wordCount": 8,
+  "diagonal": true,
+  "words": [
+   {
+    "w": "ORHUN",
+    "clue": "Göktürk yazıtlarının bulunduğu vadi"
+   },
+   {
+    "w": "KAĞAN",
+    "clue": "Türk devletlerinde hükümdar unvanı"
+   },
+   {
+    "w": "KUT",
+    "clue": "Yönetme yetkisinin Tanrı’dan geldiği inancı"
+   },
+   {
+    "w": "KURULTAY",
+    "clue": "Önemli kararların alındığı meclis"
+   },
+   {
+    "w": "BOZKIR",
+    "clue": "Orta Asya’nın geniş otlak alanları"
+   },
+   {
+    "w": "İPEKYOLU",
+    "clue": "Çin’den Avrupa’ya uzanan ticaret yolu"
+   },
+   {
+    "w": "TALAS",
+    "clue": "751’de yapılan savaş"
+   },
+   {
+    "w": "UYGUR",
+    "clue": "Yerleşik hayata geçen Türk devleti"
+   },
+   {
+    "w": "ATLI",
+    "clue": "Orta Asya Türklerinin göçebe … kültürü"
+   }
+  ]
+ }
+}

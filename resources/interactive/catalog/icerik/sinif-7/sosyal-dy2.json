@@ -1,0 +1,57 @@
+{
+ "sablon": "dogru-yanlis",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Doğru mu Yanlış mı? Sosyal 7",
+  "grade": "7. sınıf",
+  "subject": "Sosyal Bilgiler",
+  "rounds": 10,
+  "statements": [
+   {
+    "s": "Matbaa bilginin yayılmasını hızlandırmıştır.",
+    "t": true
+   },
+   {
+    "s": "Coğrafi Keşifler sonucunda İpek Yolu önem kazanmıştır.",
+    "t": false,
+    "explain": "Keşiflerden sonra İpek Yolu önemini yitirmiştir."
+   },
+   {
+    "s": "Rönesans sanat ve bilimde yeniden doğuştur.",
+    "t": true
+   },
+   {
+    "s": "Ahilik, esnaf ve zanaatkâr teşkilatıdır.",
+    "t": true
+   },
+   {
+    "s": "Nüfus sayımları ülkenin planlamasında kullanılır.",
+    "t": true
+   },
+   {
+    "s": "Göç yalnızca ülke içinde olur.",
+    "t": false,
+    "explain": "Göç ülke içinde de dışında da olabilir."
+   },
+   {
+    "s": "Bilgi okuryazarlığı doğru bilgiye ulaşabilmektir.",
+    "t": true
+   },
+   {
+    "s": "Osmanlı’da ilk düzenli ordu Orhan Bey döneminde kuruldu.",
+    "t": true
+   },
+   {
+    "s": "Reform hareketleri Hristiyanlıkta mezhep ayrılığına yol açtı.",
+    "t": true
+   },
+   {
+    "s": "Vakıflar yalnızca camii yapar.",
+    "t": false,
+    "explain": "Vakıflar okul, çeşme, hastane, köprü gibi birçok eser yapmıştır."
+   }
+  ]
+ }
+}

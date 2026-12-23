@@ -1,0 +1,80 @@
+{
+ "sablon": "kategori",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Tek mi, Çift mi?",
+  "grade": "2. sınıf",
+  "subject": "Matematik",
+  "rounds": 12,
+  "categories": [
+   {
+    "id": "t",
+    "label": "Tek sayı"
+   },
+   {
+    "id": "c",
+    "label": "Çift sayı"
+   }
+  ],
+  "items": [
+   {
+    "t": "3",
+    "c": "t"
+   },
+   {
+    "t": "8",
+    "c": "c"
+   },
+   {
+    "t": "11",
+    "c": "t"
+   },
+   {
+    "t": "14",
+    "c": "c"
+   },
+   {
+    "t": "17",
+    "c": "t"
+   },
+   {
+    "t": "20",
+    "c": "c"
+   },
+   {
+    "t": "25",
+    "c": "t"
+   },
+   {
+    "t": "32",
+    "c": "c"
+   },
+   {
+    "t": "49",
+    "c": "t"
+   },
+   {
+    "t": "56",
+    "c": "c"
+   },
+   {
+    "t": "63",
+    "c": "t"
+   },
+   {
+    "t": "78",
+    "c": "c"
+   },
+   {
+    "t": "91",
+    "c": "t"
+   },
+   {
+    "t": "100",
+    "c": "c"
+   }
+  ]
+ }
+}

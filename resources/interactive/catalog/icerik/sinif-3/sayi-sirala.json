@@ -1,0 +1,70 @@
+{
+ "sablon": "siralama",
+ "veri": {
+  "guest": true,
+  "signupUrl": "/kayit",
+  "moreCount": null,
+  "title": "Sayıları ve Zamanı Sırala",
+  "grade": "3. sınıf",
+  "subject": "Matematik",
+  "rounds": [
+   {
+    "prompt": "Küçükten büyüğe sırala.",
+    "top": "En küçük",
+    "bottom": "En büyük",
+    "items": [
+     "189",
+     "198",
+     "819",
+     "891",
+     "918"
+    ]
+   },
+   {
+    "prompt": "Büyükten küçüğe sırala.",
+    "top": "En büyük",
+    "bottom": "En küçük",
+    "items": [
+     "705",
+     "570",
+     "507",
+     "075"
+    ]
+   },
+   {
+    "prompt": "Uzunlukları kısadan uzuna sırala.",
+    "top": "En kısa",
+    "bottom": "En uzun",
+    "items": [
+     "1 cm",
+     "1 m",
+     "100 m",
+     "1 km"
+    ]
+   },
+   {
+    "prompt": "Kütleleri hafiften ağıra sırala.",
+    "top": "En hafif",
+    "bottom": "En ağır",
+    "items": [
+     "Tüy",
+     "Elma",
+     "Kitap",
+     "Çanta",
+     "Bisiklet"
+    ]
+   },
+   {
+    "prompt": "Süreleri kısadan uzuna sırala.",
+    "top": "En kısa",
+    "bottom": "En uzun",
+    "items": [
+     "1 saniye",
+     "1 dakika",
+     "1 saat",
+     "1 gün"
+    ]
+   }
+  ]
+ }
+}

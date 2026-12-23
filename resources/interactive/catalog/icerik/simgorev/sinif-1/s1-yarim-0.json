@@ -1,0 +1,21 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "s1-yarim-0",
+  "title": "Yarım ve Bütün",
+  "q": "1. pizzayı 2 eş parçaya böl. Her parça bütünün yarısı mıdır, çeyreği mi?",
+  "a": [
+   "yarısı",
+   "yarisi",
+   "yarım",
+   "yarim"
+  ],
+  "set": {
+   "d1": 2
+  },
+  "click": [],
+  "h": "2 eş parça = yarım.",
+  "note": null,
+  "hide": []
+ }
+}

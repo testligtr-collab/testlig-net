@@ -1,0 +1,18 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "s2-onar-0",
+  "title": "Onar Onar İleri 1",
+  "q": "23 sayısından başla, önce onar sonra birer sayarak 15 ekle. Sonuç kaç? (23 + 15)",
+  "a": [
+   "38"
+  ],
+  "set": {},
+  "click": [
+   "#tenmode"
+  ],
+  "h": "23 + 10 = 33, sonra + 5.",
+  "note": null,
+  "hide": []
+ }
+}
