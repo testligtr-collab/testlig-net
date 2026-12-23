@@ -202,6 +202,92 @@ final class SchoolOnboardingHttpTest extends WebTestCase
         self::assertSelectorTextContains('h1', 'Mesleki profil');
     }
 
+    public function testStudentOnboardingCompletesWithoutSchoolWhenCatalogIsEmpty(): void
+    {
+        $closed = $this->closeActiveSchoolChains();
+        try {
+            $student = $this->user('g78b_empty@example.com', UserRole::Student);
+            $client = $this->clientFor($student);
+
+            $client->request('GET', '/ogrenci');
+            self::assertResponseRedirects('/ogrenci/kurulum');
+            $crawler = $client->request('GET', '/ogrenci/kurulum');
+            self::assertResponseIsSuccessful();
+            self::assertSelectorTextContains('[data-testid="school-catalog-closed"]', 'Okul listesi henüz yüklenmedi, okulunu sonra seçebilirsin.');
+            self::assertSelectorNotExists('[data-testid="school-picker"]');
+
+            $client->request('POST', '/ogrenci/kurulum', [
+                '_token' => $this->token($crawler, '[data-testid="student-onboarding-form"]'),
+                'grade' => '6',
+            ]);
+            self::assertResponseRedirects('/ogrenci');
+            self::assertNull($this->connection()->fetchOne("SELECT sp.school_location_id FROM student_profiles sp JOIN users u ON u.id = sp.user_id WHERE u.email = 'g78b_empty@example.com'"));
+
+            $client->request('GET', '/ogrenci');
+            self::assertResponseIsSuccessful();
+            $client->request('GET', '/ogrenci/kurulum');
+            self::assertResponseRedirects('/ogrenci');
+
+            $old = $this->user('g78b_empty_old@example.com', UserRole::Student);
+            $this->withEm(static function (EntityManagerInterface $em) use ($old): void {
+                $manager = static::getContainer()->get(StudentProfileManager::class);
+                self::assertInstanceOf(StudentProfileManager::class, $manager);
+                $fresh = $em->find(User::class, $old->getId());
+                self::assertInstanceOf(User::class, $fresh);
+                $dto = new StudentProfileRequest();
+                $dto->gradeLevel = GradeLevel::Grade5;
+                $dto->schoolName = 'G78 Eski Serbest Okul';
+                $manager->completeOnboarding($fresh, $dto);
+            });
+            $oldClient = $this->clientFor($old);
+            $oldClient->request('GET', '/ogrenci');
+            self::assertResponseIsSuccessful();
+        } finally {
+            $this->restoreSchoolChains($closed);
+        }
+
+        /** @var array<string, Location> $places */
+        $places = $this->withEm(static fn (EntityManagerInterface $em): array => SchoolListFixtures::seed($em));
+        self::assertNotSame('', $places['G78 Kadıköy Atatürk Ortaokulu']->getId()->toRfc4122());
+        $oldClient = $this->clientFor($this->reloadUser('g78b_empty_old@example.com'));
+        $oldClient->request('GET', '/ogrenci');
+        self::assertResponseRedirects('/ogrenci/kurulum');
+    }
+
+    public function testTeacherFirstLoginCompletesWithoutSchoolWhenCatalogIsEmpty(): void
+    {
+        $closed = $this->closeActiveSchoolChains();
+        try {
+            $teacher = $this->user('g78b_empty_teacher@example.com', UserRole::Teacher);
+            $this->withEm(static function (EntityManagerInterface $em): void {
+                if (0 === (int) $em->getConnection()->fetchOne("SELECT COUNT(*) FROM subjects WHERE status = 'active'")) {
+                    $em->persist(\App\Entity\Subject::create('g78b-matematik', 'G78B Matematik', 'g78b matematik', 'g78b-matematik', new \DateTimeImmutable('2026-12-22 12:00:00')));
+                    $em->flush();
+                }
+            });
+            $client = $this->clientFor($teacher);
+            $client->request('GET', '/calisma-alani');
+            self::assertResponseRedirects('/ogretmen/profil');
+            $crawler = $client->request('GET', '/ogretmen/profil');
+            self::assertResponseIsSuccessful();
+            self::assertSelectorNotExists('[data-testid="school-picker"]');
+
+            $subjectId = $this->hexToUuid((string) $this->connection()->fetchOne("SELECT LOWER(HEX(id)) FROM subjects WHERE status = 'active' ORDER BY name LIMIT 1"));
+            self::assertNotSame('', $subjectId);
+            $client->request('POST', '/ogretmen/profil', [
+                '_token' => $this->token($crawler, '[data-testid="teacher-onboarding-form"]'),
+                'teaching_kind' => 'brans',
+                'subjects' => [$subjectId],
+                'grade_levels' => ['6'],
+            ]);
+            self::assertResponseRedirects('/calisma-alani');
+            $client->request('GET', '/calisma-alani');
+            self::assertResponseIsSuccessful();
+        } finally {
+            $this->restoreSchoolChains($closed);
+        }
+    }
+
     public function testHighSchoolIsHiddenFromHomepageAndCatalogWhileFlagIsOff(): void
     {
         $client = static::createClient();
@@ -240,6 +326,49 @@ final class SchoolOnboardingHttpTest extends WebTestCase
         $client->loginUser($user);
 
         return $client;
+    }
+
+    private function reloadUser(string $email): User
+    {
+        return $this->withEm(static function (EntityManagerInterface $em) use ($email): User {
+            /** @var UserRepository $users */
+            $users = static::getContainer()->get(UserRepository::class);
+            $user = $users->findOneByNormalizedEmail($email);
+            self::assertInstanceOf(User::class, $user);
+
+            return $user;
+        });
+    }
+
+    /**
+     * @return list<string> binary ids of locations that were active
+     */
+    private function closeActiveSchoolChains(): array
+    {
+        return $this->withEm(static function (EntityManagerInterface $em): array {
+            $connection = $em->getConnection();
+            $ids = $connection->fetchFirstColumn('SELECT id FROM locations WHERE active = 1');
+            $connection->executeStatement('UPDATE locations SET active = 0');
+
+            return array_map(static fn (mixed $id): string => (string) $id, $ids);
+        });
+    }
+
+    /**
+     * @param list<string> $ids
+     */
+    private function restoreSchoolChains(array $ids): void
+    {
+        if ([] === $ids) {
+            return;
+        }
+        $this->withEm(static function (EntityManagerInterface $em) use ($ids): void {
+            $em->getConnection()->executeStatement(
+                'UPDATE locations SET active = 1 WHERE id IN (?)',
+                [$ids],
+                [\Doctrine\DBAL\ArrayParameterType::BINARY],
+            );
+        });
     }
 
     private function user(string $email, UserRole $role): User

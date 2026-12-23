@@ -9,12 +9,12 @@
     </div>
     <p class="onboarding-step">ADIM 2 / 3</p>
     <h1>Hoş geldin {{ user.firstName }}! <span aria-hidden="true">👋</span></h1>
-    <p class="onboarding-lead">Sana uygun dersleri ve testleri gösterebilmemiz için sınıfını ve okulunu seç.</p>
+    <p class="onboarding-lead">{% if school_catalog_open %}Sana uygun dersleri ve testleri gösterebilmemiz için sınıfını ve okulunu seç.{% else %}Sana uygun dersleri ve testleri gösterebilmemiz için sınıfını seç.{% endif %}</p>
 
     {% for message in errors %}
         <div class="onboarding-alert" role="alert">{{ message }}</div>
     {% endfor %}
-    {% if old_school_name %}
+    {% if old_school_name and school_catalog_open %}
         <p class="onboarding-alert onboarding-alert--info">Daha önce yazdığın okul: <strong>{{ old_school_name }}</strong>. Devam etmek için okulunu listeden seç.</p>
     {% endif %}
 
@@ -36,7 +36,11 @@
 
         <fieldset class="onboarding-school">
             <legend>Okulun</legend>
-            {% include 'school/_picker.html.twig' with { id_prefix: 'student' } %}
+            {% if school_catalog_open %}
+                {% include 'school/_picker.html.twig' with { id_prefix: 'student' } %}
+            {% else %}
+                <p class="onboarding-alert onboarding-alert--info" data-testid="school-catalog-closed">Okul listesi henüz yüklenmedi, okulunu sonra seçebilirsin.</p>
+            {% endif %}
         </fieldset>
 
         <div class="onboarding-actions">

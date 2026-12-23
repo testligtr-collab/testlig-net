@@ -79,10 +79,14 @@ final class TeacherProfessionalProfileManager
             throw TeacherProfessionalProfileException::invalidInput('Sınıf öğretmeni ya da branş öğretmeni seçin.');
         }
 
-        try {
-            $choice = $this->schoolChoice->resolve($input);
-        } catch (SchoolListException $exception) {
-            throw TeacherProfessionalProfileException::invalidInput($exception->getMessage());
+        if ($this->locations->hasActiveSchoolChain()) {
+            try {
+                $choice = $this->schoolChoice->resolve($input);
+            } catch (SchoolListException $exception) {
+                throw TeacherProfessionalProfileException::invalidInput($exception->getMessage());
+            }
+        } else {
+            $choice = ['school' => $this->findForUser($actor)?->getSchoolLocation(), 'suggestion' => null];
         }
 
         $active = [];

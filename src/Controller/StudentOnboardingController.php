@@ -124,6 +124,7 @@ final class StudentOnboardingController extends AbstractController
             'school_type' => \is_string($input['type'] ?? null) ? $input['type'] : '',
             'suggestion' => $suggestion,
             'old_school_name' => null === $school ? $existing?->getSchoolName() : null,
+            'school_catalog_open' => $this->schoolChoice->catalogOpen(),
             'input' => $input,
             'csrf_id' => self::CSRF_ID,
         ], new Response(status: $status));

@@ -76,10 +76,15 @@ final class StudentProfileManager
             throw StudentProfileException::invalidInput('Lise (9–12) sınıfları yakında açılacak.');
         }
 
-        try {
-            $choice = $this->schoolChoice->resolve($input);
-        } catch (SchoolListException $exception) {
-            throw StudentProfileException::invalidInput($exception->getMessage());
+        $schoolRequired = $this->schoolChoice->catalogOpen();
+        if ($schoolRequired) {
+            try {
+                $choice = $this->schoolChoice->resolve($input);
+            } catch (SchoolListException $exception) {
+                throw StudentProfileException::invalidInput($exception->getMessage());
+            }
+        } else {
+            $choice = ['school' => null, 'suggestion' => null];
         }
 
         try {

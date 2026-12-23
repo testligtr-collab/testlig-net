@@ -11,6 +11,7 @@ use App\Entity\TeacherProfessionalProfile;
 use App\Entity\User;
 use App\Enum\SchoolSuggestionStatus;
 use App\Enum\SchoolType;
+use App\Repository\LocationRepository;
 use App\Repository\SchoolSuggestionRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Uid\Uuid;
@@ -25,7 +26,13 @@ final class SchoolChoice
         private readonly EntityManagerInterface $em,
         private readonly SchoolSearch $search,
         private readonly SchoolSuggestionRepository $suggestions,
+        private readonly LocationRepository $locations,
     ) {
+    }
+
+    public function catalogOpen(): bool
+    {
+        return $this->locations->hasActiveSchoolChain();
     }
 
     /**
@@ -112,6 +119,9 @@ final class SchoolChoice
 
     public function studentNeedsSchool(User $user, ?StudentProfile $profile): bool
     {
+        if (!$this->catalogOpen()) {
+            return false;
+        }
         if ($profile instanceof StudentProfile && $profile->getSchoolLocation() instanceof Location) {
             return false;
         }
@@ -127,6 +137,9 @@ final class SchoolChoice
             return false;
         }
         if ($profile instanceof TeacherProfessionalProfile && null !== $profile->getTeachingKind() && $this->hasSuggestion($user)) {
+            return false;
+        }
+        if (!$this->catalogOpen() && $profile instanceof TeacherProfessionalProfile && null !== $profile->getTeachingKind()) {
             return false;
         }
 
