@@ -1,0 +1,108 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ heading }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: heading } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page aui-sim">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
+            title: heading,
+            description: description,
+            actions: create_href ? [{ kind: 'create', label: 'Yeni taslak', href: create_href }] : []
+        } only %}
+
+        {% if rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Gösterilecek kayıt yok',
+                body: 'Platform kapsamındaki kayıtlar burada listelenir. Kurum kayıtları bu listede yer almaz.',
+                count_label: '0 kayıt'
+            } only %}
+        {% else %}
+            {% embed 'admin/_ui/table_card.html.twig' with {
+                title: heading,
+                heading_id: kind ~ '-list-heading',
+                count_label: total ~ ' kayıt',
+                table_class: ' aui-sim-table'
+            } %}
+                {% block table %}
+                    <thead>
+                        <tr>
+                            <th scope="col">Başlık</th>
+                            <th scope="col">Ders</th>
+                            <th scope="col">Sınıf</th>
+                            <th scope="col">Durum</th>
+                            <th scope="col">Önizleme</th>
+                            <th scope="col">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows %}
+                            <tr>
+                                <td>
+                                    <a class="aui-sim__open" href="{{ row.content_href }}">{{ row.title }}</a>
+                                    {% if row.interactive %}
+                                        <div><a href="{{ path(detail_route, {id: row.id}) }}">Paketi düzenle</a></div>
+                                    {% endif %}
+                                </td>
+                                <td>{{ row.subject }}</td>
+                                <td>{{ row.grade }}</td>
+                                <td>{{ row.status_label }}</td>
+                                <td>
+                                    {% if row.preview_url %}
+                                        <iframe
+                                            class="aui-interactive-preview"
+                                            title="{{ row.title }} önizleme"
+                                            src="{{ row.preview_url }}"
+                                            sandbox="allow-scripts allow-top-navigation-by-user-activation"
+                                        ></iframe>
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td class="aui-interactive-actions">
+                                    {% if row.can_submit %}
+                                        <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_submit' : 'app_admin_simulation_submit', {id: row.id}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('interactive_admin_' ~ row.id) }}">
+                                            <button class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" type="submit">İncelemeye gönder</button>
+                                        </form>
+                                    {% endif %}
+                                    {% if row.can_publish %}
+                                        <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_publish' : 'app_admin_simulation_publish', {id: row.id}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('interactive_admin_' ~ row.id) }}">
+                                            <button class="btn btn-sm btn-primary aui-btn aui-btn--small" type="submit">Yayımla</button>
+                                        </form>
+                                    {% endif %}
+                                    {% if row.can_unpublish %}
+                                        <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_unpublish' : 'app_admin_simulation_unpublish', {id: row.id}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('interactive_admin_' ~ row.id) }}">
+                                            <button class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" type="submit">Geri çek</button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                {% endblock %}
+                {% block footer %}
+                    {% if last_page > 1 %}
+                        <nav class="aui-pagination" aria-label="{{ heading }} sayfaları">
+                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                            <div class="aui-pagination__links">
+                                {% if page > 1 %}
+                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path(list_route, {page: page - 1}) }}">Önceki</a>
+                                {% endif %}
+                                {% if page < last_page %}
+                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path(list_route, {page: page + 1}) }}">Sonraki</a>
+                                {% endif %}
+                            </div>
+                        </nav>
+                    {% endif %}
+                {% endblock %}
+            {% endembed %}
+        {% endif %}
+    </div>
+{% endblock %}

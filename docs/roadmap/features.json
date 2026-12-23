@@ -991,7 +991,8 @@
         "2026-11-22: Yeni simülasyon taslağı formunda uzun Kazanım seçeneğinin native select intrinsic genişliği 390 px’te yatay taşmaya yol açıyordu (canlı 247f2d6: scrollWidth 685). Scoped CSS (.admin-simulations-draft-create width/max-width/min-width:0) ile daraltıldı; seçenek metinleri, form doğrulama ve Simulation yayın engeli aynı. Browser senaryosu canlıdakine benzer uzun Kazanım seçeneğiyle 390/1280 taşmama + seçilebilirlik + Taslak oluştur erişilebilirliğini doğrular. Ekran görüntüsü canlı görsel kabulü değildir. M21 partial kalır. Draft PR https://github.com/testligtr-collab/testlig-net/pull/226",
         "2026-12-23 kod (Görev 81 PR A): 67 simülasyon motoru resources/interactive/engines/sim altında repoya alındı. LearningContent simulation belgesi {engine, task} biçimini tanır. GET /etkinlik/{id}/oynat yayımlanmış içeriği sandbox CSP ile sunar; taslak yalnız aktif doğrulanmış SuperAdmin önizlemesinde açılır. app:interactive:import dry-run 67 simülasyon ve 325 görevi sayar, eşleşmeyen dersi raporlar, yazmaz. Simulation yayın kapısı bu dilimde kapalı kalır. Öğrenci kataloğu, skor ve admin yayın PR B/C kapsamındadır. Durum partial kalır; production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/314",
         "2026-12-23 kod (Görev 81 ek): çok adımlı 44 simülasyon görevi (steps) eklendi; oynatma sayfasındaki görev yükleyici adımları sırayla açar ve sonucu yalnız son adım doğru cevaplanınca gönderir. Dry-run 369 görev sayar. Durum partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/316",
-        "2026-12-23 kod (Görev 81 PR B): öğrenci /ogrenci/simulasyonlar kataloğu, misafir /simulasyonlar, sandbox oynatıcı ve InteractiveAttempt sonuç kaydı eklendi. Simulation yayın kapısı PR C'ye kadar kapalı kaldığı için yayımlı simülasyon kartı bu dilimde oluşmaz. Çok adımlı görev yükleyicisi ve InteractivePlayRenderer bu PR'da değişmedi. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/317"
+        "2026-12-23 kod (Görev 81 PR B): öğrenci /ogrenci/simulasyonlar kataloğu, misafir /simulasyonlar, sandbox oynatıcı ve InteractiveAttempt sonuç kaydı eklendi. Simulation yayın kapısı PR C'ye kadar kapalı kaldığı için yayımlı simülasyon kartı bu dilimde oluşmaz. Çok adımlı görev yükleyicisi ve InteractivePlayRenderer bu PR'da değişmedi. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/317",
+        "2026-12-23 kod (Görev 81 PR C): motorlu simülasyon belgeleri incelemeye ve yayına alınabilir; paragraf simülasyon taslakları kapalı kalır. /yonetim/bolum/simulasyonlar tüm platform durumlarını listeler, sandbox önizleme, JSON düzenleyici, yayımla/geri çek ve isteğe bağlı kazanım bağı vardır. interactive_catalog bayrağı geliştirmede açık, üretimde varsayılan kapalıdır. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/224",
@@ -1000,7 +1001,7 @@
         "https://github.com/testligtr-collab/testlig-net/pull/316",
         "https://github.com/testligtr-collab/testlig-net/pull/317"
       ],
-      "acceptance": "Durum partial: platform simülasyon taslakları, PR A motor/oynatma/import ve PR B öğrenci/misafir kataloğu, sandbox oynatıcı ve sonuç kaydı kodda. Simulation yayın kapısı ve yönetim ekranı PR C'de açık kalır. CI/preview production kabulü değildir. M18-cloud-storage depends_on korunur.",
+      "acceptance": "Durum partial: platform simülasyon taslakları, PR A motor/oynatma/import, PR B öğrenci/misafir kataloğu ve PR C yönetim yayını, JSON düzenleyici ve aç/kapa kodda. CI/preview production kabulü değildir. M18-cloud-storage depends_on korunur.",
       "scope_decision": null
     },
     {
@@ -1013,14 +1014,15 @@
       "evidence": [
         "V1: GameCatalog / GameScore",
         "2026-12-23 kod (Görev 81 PR A): 13 oyun şablonu resources/interactive/engines/game altında repoya alındı. LearningContent educational_game belgesi {engine, data} biçimini tanır. GET /etkinlik/{id}/oynat yayımlanmış oyunu sandbox CSP ile sunar ve oyun JSON'unu </ kaçışıyla gömer. app:interactive:import dry-run 434 oyun paketini sayar; --apply yalnız taslak oluşturur ve aynı anahtarı ikinci kez kopyalamaz. Öğrenci kataloğu ve skor kaydı PR B kapsamındadır. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/314",
-        "2026-12-23 kod (Görev 81 PR B): öğrenci /ogrenci/oyunlar kataloğu sınıf ve ders filtresiyle açılır. Oynatıcı iframe sandbox allow-scripts kullanır, allow-same-origin yoktur. Sonuç POST /etkinlik/{id}/sonuc CSRF, öğrenci oturumu ve dakikada 20 kayıt sınırıyla InteractiveAttempt satırına yazılır. Misafir yalnız guest oyunları oynar, sonuç kaydedilmez. Oyun motorları sonucu postMessage ile '*' hedefine gönderir; üst sayfa yalnız iframe kaynağını kabul eder. Durum partial; yönetim ekranı PR C, production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/317"
+        "2026-12-23 kod (Görev 81 PR B): öğrenci /ogrenci/oyunlar kataloğu sınıf ve ders filtresiyle açılır. Oynatıcı iframe sandbox allow-scripts kullanır, allow-same-origin yoktur. Sonuç POST /etkinlik/{id}/sonuc CSRF, öğrenci oturumu ve dakikada 20 kayıt sınırıyla InteractiveAttempt satırına yazılır. Misafir yalnız guest oyunları oynar, sonuç kaydedilmez. Oyun motorları sonucu postMessage ile '*' hedefine gönderir; üst sayfa yalnız iframe kaynağını kabul eder. Durum partial; yönetim ekranı PR C, production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/317",
+        "2026-12-23 kod (Görev 81 PR C): /yonetim/bolum/oyunlar platform oyunlarını listeler; satırda sandbox önizleme, JSON paket düzenleme, yayımla/geri çek ve kazanım önerisi vardır. HTML alanı yoktur. interactive_catalog bayrağı öğrenci ve misafir kataloglarını kapatır; yönetim ekranı açık kalır. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/314",
         "https://github.com/testligtr-collab/testlig-net/pull/316",
         "https://github.com/testligtr-collab/testlig-net/pull/317"
       ],
-      "acceptance": "Durum partial: Görev 81 PR A motor/oynatma/import ve PR B öğrenci kataloğu, sandbox oynatıcı ve skor kaydı kodda. Yönetim ekranı ve aç/kapa PR C'de açık kalır. CI/preview production kabulü değildir.",
+      "acceptance": "Durum partial: Görev 81 PR A motor/oynatma/import, PR B öğrenci kataloğu ve PR C yönetim ekranı ile aç/kapa kodda. CI/preview production kabulü değildir.",
       "scope_decision": null
     },
     {

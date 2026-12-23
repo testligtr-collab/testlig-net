@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\FeatureFlag;
 
 use App\PlatformSettings\PlatformSettingsProvider;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Single read API for feature flags (controllers' gate, Twig, and a future mobile API).
@@ -15,12 +16,25 @@ final class FeatureFlags
 {
     public function __construct(
         private readonly PlatformSettingsProvider $settings,
+        #[Autowire('%kernel.environment%')]
+        private readonly string $environment = 'prod',
     ) {
     }
 
     public function isEnabled(FeatureFlag $flag): bool
     {
-        return $this->settings->get()->isFeatureEnabled($flag);
+        $snapshot = $this->settings->get();
+        if (\array_key_exists($flag->value, $snapshot->featureFlags)) {
+            return $snapshot->featureFlags[$flag->value];
+        }
+        if (
+            FeatureFlag::InteractiveCatalog === $flag
+            && \in_array($this->environment, ['dev', 'test'], true)
+        ) {
+            return true;
+        }
+
+        return $flag->defaultEnabled();
     }
 
     /**

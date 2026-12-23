@@ -10,6 +10,8 @@ use App\Enum\GradeLevel;
 use App\Enum\LearningContentStatus;
 use App\Enum\LearningContentType;
 use App\Enum\UserRole;
+use App\FeatureFlag\FeatureFlag;
+use App\FeatureFlag\RequiresFeature;
 use App\Interactive\InteractiveAttemptException;
 use App\Interactive\InteractiveAttemptRecorder;
 use App\Interactive\InteractiveCatalogQuery;
@@ -27,6 +29,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
+#[RequiresFeature(FeatureFlag::InteractiveCatalog)]
 final class InteractiveCatalogController extends AbstractController
 {
     public const CSRF_RESULT = 'interactive_result';

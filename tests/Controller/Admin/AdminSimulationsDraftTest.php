@@ -262,7 +262,7 @@ final class AdminSimulationsDraftTest extends WebTestCase
         $emptyClient->request('GET', '/yonetim/bolum/simulasyonlar');
         self::assertResponseIsSuccessful();
         if (0 === $inventory->countPlatformSimulationDraftsForAdmin()) {
-            self::assertSelectorTextContains('body', 'Gösterilecek simülasyon taslağı yok');
+            self::assertSelectorTextContains('body', 'Gösterilecek kayıt yok');
             self::assertSelectorTextContains('body', '0 kayıt');
         }
 

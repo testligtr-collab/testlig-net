@@ -21,6 +21,7 @@ enum FeatureFlag: string
     case News = 'news';
     case BotProtection = 'bot_protection';
     case HighSchool = 'high_school';
+    case InteractiveCatalog = 'interactive_catalog';
 
     public function label(): string
     {
@@ -32,6 +33,7 @@ enum FeatureFlag: string
             self::News => 'Haberler ve blog',
             self::BotProtection => 'Robot doğrulaması',
             self::HighSchool => 'Lise (9–12, TYT/AYT)',
+            self::InteractiveCatalog => 'Oyunlar ve simülasyonlar',
         };
     }
 
@@ -45,6 +47,7 @@ enum FeatureFlag: string
             self::News => 'Kapalıyken haber ve blog sayfaları açılmaz; menüden, sayfa altından ve site haritasından kalkar.',
             self::BotProtection => 'Açıkken kayıt, başvuru, parola ve destek formları Cloudflare Turnstile ister. Varsayılan kapalıdır; anahtar kaydı ve test olmadan açılamaz.',
             self::HighSchool => 'Kapalıyken öğrenci sınıf seçiminde 9–12. sınıflar "yakında" olarak görünür ve seçilemez; sınıf rafında, katalogda ve menüde lise görünmez. Öğretmen formunda lise ve TYT/AYT her zaman seçilebilir. Varsayılan kapalıdır.',
+            self::InteractiveCatalog => 'Kapalıyken öğrenci ve misafir oyun/simülasyon katalogları, oynatıcı ve sonuç kaydı açılmaz. Yönetim ekranları etkilenmez. Geliştirmede varsayılan açık, üretimde varsayılan kapalıdır.',
         };
     }
 
@@ -55,7 +58,7 @@ enum FeatureFlag: string
     {
         return match ($this) {
             self::Registration, self::TeacherApplication, self::InstitutionApplication => true,
-            self::PublicQna, self::News, self::BotProtection, self::HighSchool => false,
+            self::PublicQna, self::News, self::BotProtection, self::HighSchool, self::InteractiveCatalog => false,
         };
     }
 
@@ -69,6 +72,7 @@ enum FeatureFlag: string
             self::News => 'Haberler geçici olarak kapalı',
             self::BotProtection => 'Robot doğrulaması kapalı',
             self::HighSchool => 'Lise içerikleri yakında',
+            self::InteractiveCatalog => 'Oyunlar ve simülasyonlar kapalı',
         };
     }
 
@@ -81,6 +85,7 @@ enum FeatureFlag: string
             self::PublicQna, self::News => 'Bu bölüm şu anda kullanılamıyor.',
             self::BotProtection => 'Robot doğrulaması şu anda kapalı.',
             self::HighSchool => 'Lise (9–12) ve TYT/AYT içerikleri yakında eklenecek.',
+            self::InteractiveCatalog => 'Oyunlar ve simülasyonlar şu anda kapalı.',
         };
     }
 
@@ -99,12 +104,13 @@ enum FeatureFlag: string
             self::PublicQna => ['app_public_qna_index', 'app_public_qna_show'],
             self::News => ['app_news_index', 'app_news_show', 'app_blog_index', 'app_blog_show'],
             self::BotProtection, self::HighSchool => [],
+            self::InteractiveCatalog => ['app_student_games', 'app_student_simulations', 'app_public_games', 'app_public_simulations', 'app_interactive_player', 'app_interactive_play', 'app_interactive_result'],
         };
     }
 
     public function defaultEnabled(): bool
     {
-        return !\in_array($this, [self::BotProtection, self::HighSchool], true);
+        return !\in_array($this, [self::BotProtection, self::HighSchool, self::InteractiveCatalog], true);
     }
 
     public static function forRoute(?string $route): ?self

@@ -1,0 +1,101 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ row.title }} — {{ heading }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]), workspace: workspace_shell|default(false),
+        current_label: row.title,
+        trail: [{ label: kind == 'games' ? 'Oyunlar' : 'Simülasyonlar', href: path(list_route) }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page aui-sim">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
+            title: row.title,
+            description: heading ~ ' · ' ~ row.status_label,
+            back_href: path(list_route),
+            back_label: 'Listeye dön'
+        } only %}
+
+        <p>Motor: <strong>{{ row.engine ?? '—' }}</strong> (salt okunur). HTML alanı yoktur.</p>
+
+        {% if row.preview_url %}
+            <iframe
+                class="aui-interactive-preview aui-interactive-preview--detail"
+                title="{{ row.title }} önizleme"
+                src="{{ row.preview_url }}"
+                sandbox="allow-scripts allow-top-navigation-by-user-activation"
+            ></iframe>
+        {% endif %}
+
+        {% if row.interactive %}
+            {% if row.sealed %}
+                <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_clone' : 'app_admin_simulation_clone', {id: row.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                    <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Yeni taslak sürüm aç</button>
+                </form>
+            {% else %}
+                <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_json' : 'app_admin_simulation_json', {id: row.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                    <label class="form-label" for="payload-json">Paket JSON</label>
+                    <textarea id="payload-json" class="form-control aui-control" name="payload_json" rows="16">{{ row.payload_json }}</textarea>
+                    <button class="btn btn-primary aui-btn" type="submit">JSON kaydet</button>
+                </form>
+            {% endif %}
+
+            <section>
+                <h2>Kazanım</h2>
+                {% if row.bound_codes is not empty %}
+                    <p>Bağlı kodlar: {{ row.bound_codes|join(', ') }}</p>
+                {% else %}
+                    <p>Bağlı kazanım yok.</p>
+                {% endif %}
+                {% if row.suggested_code %}
+                    <p>Önerilen kod: {{ row.suggested_code }}{% if not row.suggested_outcome_code %} (yayımlı programda henüz yok){% endif %}</p>
+                {% else %}
+                    <p>Önerilen kod yok.</p>
+                {% endif %}
+                {% if not row.sealed %}
+                    <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_outcome' : 'app_admin_simulation_outcome', {id: row.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                        <label class="form-label" for="outcome-code">Yayımlı kazanım</label>
+                        <select id="outcome-code" class="form-select aui-control" name="outcome_code">
+                            <option value="">Önerilen kodu bağla</option>
+                            {% for choice in row.outcome_choices %}
+                                <option value="{{ choice.code }}"{% if choice.code == row.suggested_code %} selected{% endif %}>{{ choice.label }}</option>
+                            {% endfor %}
+                        </select>
+                        <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Kazanımı bağla</button>
+                    </form>
+                {% endif %}
+            </section>
+
+            <div class="aui-interactive-actions">
+                {% if row.can_submit %}
+                    <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_submit' : 'app_admin_simulation_submit', {id: row.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                        <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">İncelemeye gönder</button>
+                    </form>
+                {% endif %}
+                {% if row.can_publish %}
+                    <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_publish' : 'app_admin_simulation_publish', {id: row.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                        <button class="btn btn-primary aui-btn" type="submit">Yayımla</button>
+                    </form>
+                {% endif %}
+                {% if row.can_unpublish %}
+                    <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_unpublish' : 'app_admin_simulation_unpublish', {id: row.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+                        <button class="btn btn-outline-secondary aui-btn aui-btn--secondary" type="submit">Geri çek</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% else %}
+            <p>Bu kayıt motorlu paket değil. Paragraf simülasyon taslakları incelemeye veya yayına alınamaz.</p>
+            <p><a href="{{ row.content_href }}">Öğrenme içeriği kaydını aç</a></p>
+        {% endif %}
+    </div>
+{% endblock %}

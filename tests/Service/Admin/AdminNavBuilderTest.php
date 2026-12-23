@@ -61,7 +61,7 @@ final class AdminNavBuilderTest extends WebTestCase
             'overview' => ['dashboard'],
             'people' => ['users', 'teachers', 'teacher_applications', 'institution_applications', 'role_permissions', 'teacher_profile'],
             'campus' => ['institutions', 'branches', 'academic_years', 'classes'],
-            'learning' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'simulations'],
+            'learning' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'games', 'simulations'],
             'media' => ['documents', 'videos', 'storage'],
             'qna' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments'],
             'site' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo'],

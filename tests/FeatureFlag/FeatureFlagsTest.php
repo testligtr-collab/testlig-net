@@ -27,6 +27,7 @@ final class FeatureFlagsTest extends TestCase
         }
         self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::BotProtection));
         self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::HighSchool));
+        self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::InteractiveCatalog));
         self::assertSame('Lise (9–12, TYT/AYT)', FeatureFlag::HighSchool->label());
         self::assertSame([], $defaults->featureFlags);
     }
@@ -34,7 +35,7 @@ final class FeatureFlagsTest extends TestCase
     public function testTheAgreedFlagsIncludeBotProtectionOffByDefault(): void
     {
         self::assertSame(
-            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news', 'bot_protection', 'high_school'],
+            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news', 'bot_protection', 'high_school', 'interactive_catalog'],
             FeatureFlag::keys(),
         );
         foreach (FeatureFlag::cases() as $flag) {
@@ -53,6 +54,7 @@ final class FeatureFlagsTest extends TestCase
         self::assertTrue($snapshot->isFeatureEnabled(FeatureFlag::PublicQna), 'missing key means ON');
         self::assertFalse($snapshot->isFeatureEnabled(FeatureFlag::BotProtection), 'missing key means OFF');
         self::assertFalse($snapshot->isFeatureEnabled(FeatureFlag::HighSchool), 'missing key means OFF');
+        self::assertFalse($snapshot->isFeatureEnabled(FeatureFlag::InteractiveCatalog), 'missing key means OFF');
 
         $enabled = PlatformSettingsSnapshot::fromRow($this->row('{"high_school":true}'));
         self::assertTrue($enabled->isFeatureEnabled(FeatureFlag::HighSchool));
@@ -92,6 +94,18 @@ final class FeatureFlagsTest extends TestCase
         unset($legacy['feature_flags']);
         self::assertTrue(PlatformSettingsSnapshot::fromCache($legacy)->isFeatureEnabled(FeatureFlag::News));
         self::assertFalse(PlatformSettingsSnapshot::fromCache($legacy)->isFeatureEnabled(FeatureFlag::BotProtection));
+    }
+
+    public function testInteractiveCatalogDefaultsOnInTestAndDevWhenTheKeyIsMissing(): void
+    {
+        $repository = $this->createMock(PlatformSettingsRepository::class);
+        $repository->method('fetchRow')->willReturn($this->row(null));
+        $provider = new PlatformSettingsProvider($repository, new TagAwareAdapter(new ArrayAdapter()), $this->createMock(LoggerInterface::class));
+
+        self::assertTrue((new FeatureFlags($provider, 'test'))->isEnabled(FeatureFlag::InteractiveCatalog));
+        self::assertTrue((new FeatureFlags($provider, 'dev'))->isEnabled(FeatureFlag::InteractiveCatalog));
+        self::assertFalse((new FeatureFlags($provider, 'prod'))->isEnabled(FeatureFlag::InteractiveCatalog));
+        self::assertFalse((new FeatureFlags($provider, 'test'))->isEnabled(FeatureFlag::HighSchool));
     }
 
     public function testDatabaseFailureKeepsPublicFlagsOnAndBotProtectionOff(): void

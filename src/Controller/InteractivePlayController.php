@@ -10,6 +10,8 @@ use App\Entity\User;
 use App\Enum\LearningContentStatus;
 use App\Enum\LearningContentType;
 use App\Enum\UserRole;
+use App\FeatureFlag\FeatureFlag;
+use App\FeatureFlag\RequiresFeature;
 use App\Interactive\InteractiveCatalogQuery;
 use App\Interactive\InteractivePlayRenderer;
 use App\LearningContent\Content\LearningContentDocument;
@@ -23,6 +25,7 @@ use Symfony\Component\Uid\Uuid;
 /**
  * Serves a repo-owned engine page. The HTML is never taken from user input.
  */
+#[RequiresFeature(FeatureFlag::InteractiveCatalog)]
 final class InteractivePlayController extends AbstractController
 {
     public const CSP = "sandbox allow-scripts allow-top-navigation-by-user-activation; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:";
