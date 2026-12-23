@@ -2,7 +2,7 @@
   Sekmeler: gerçek bağlantılar; geçerli sekme aria-current="page".
   items: [{id, label, href, current, panel?, count?}]
 #}
-<ul class="nav nav-tabs card-header-tabs aui-tabs" role="tablist" aria-label="{{ aria_label }}">
+<ul class="nav nav-tabs card-header-tabs aui-tabs" role="tablist" aria-label="{{ aria_label }}" data-controller="admin-tab-strip">
     {% for item in items %}
         <li class="nav-item">
             <a

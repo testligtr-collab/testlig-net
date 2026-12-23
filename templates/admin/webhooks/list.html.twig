@@ -43,7 +43,7 @@
                 title: 'Bildirim listesi',
                 heading_id: 'webhook-list-heading',
                 count_label: result.totalCount ~ ' olay',
-                table_class: ' aui-table--wide admin-webhook-table'
+                table_class: ' aui-table--wide aui-table--stack admin-webhook-table'
             } %}
                 {% block table %}
                     <thead>
@@ -62,20 +62,20 @@
                             {% set environment_label = admin_webhook_environment(row.environment.value) %}
                             {% set event_type_label = admin_webhook_event_type(row.eventType.value) %}
                             <tr>
-                                <td>{{ row.receivedAt|utc_present }}</td>
-                                <td>
+                                <td data-label="Alınma">{{ row.receivedAt|utc_present }}</td>
+                                <td data-label="Durum">
                                     {% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, label: status.label, variant: status.variant } only %}
                                     {% if row.isStaleLease %}
                                         <span class="aui-table__sub admin-webhook__stale">{{ admin_webhook_stale_note() }}</span>
                                     {% endif %}
                                 </td>
-                                <td>
+                                <td data-label="Sağlayıcı">
                                     <span class="aui-table__title">{{ row.providerCode }}</span>
                                     <span class="aui-table__sub admin-webhook__environment admin-webhook__environment--{{ row.environment.value }}">{{ environment_label }}</span>
                                 </td>
-                                <td class="admin-webhook__event-type">{{ event_type_label }}</td>
-                                <td>{{ row.attemptCount }}</td>
-                                <td class="aui-table__end">
+                                <td class="admin-webhook__event-type" data-label="Tür">{{ event_type_label }}</td>
+                                <td data-label="Deneme">{{ row.attemptCount }}</td>
+                                <td class="aui-table__end" data-label="İşlem">
                                     <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_webhook_detail', { eventId: row.eventId }) }}">Ayrıntı</a>
                                 </td>
                             </tr>
