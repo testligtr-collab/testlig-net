@@ -1,0 +1,253 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: din_kulturu
+subject_name: Din Kültürü ve Ahlak Bilgisi
+program:
+  code: dkab_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 19
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: dkab_dkab_8_1_1
+  official_code: DKAB.8.1.1
+  description: Allah’ın (cc) her şeyi bir ölçü ve düzene göre yarattığını kader ve kaza inancı bağlamında özetleyebilme
+- position: 2
+  code: dkab_dkab_8_1_2
+  official_code: DKAB.8.1.2
+  description: Kaderle ilgili kavramları açıklayabilme
+- position: 3
+  code: dkab_dkab_8_1_3
+  official_code: DKAB.8.1.3
+  description: Kader inancının insan davranışına etkisi hakkında düşünebilme
+- position: 4
+  code: dkab_dkab_8_1_4
+  official_code: DKAB.8.1.4
+  description: Tebbet suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 5
+  code: dkab_dkab_8_2_1
+  official_code: DKAB.8.2.1
+  description: Zekât ibadetini gözlemleyebilme
+- position: 6
+  code: dkab_dkab_8_2_2
+  official_code: DKAB.8.2.2
+  description: Sadaka kapsamında değerlendirilen davranışları kendi hayatına yansıtabilme
+- position: 7
+  code: dkab_dkab_8_2_3
+  official_code: DKAB.8.2.3
+  description: Zekât ve sadaka ibadetinin kültürümüze yansımalarını gözleme dayalı tahmin edebilme
+- position: 8
+  code: dkab_dkab_8_2_4
+  official_code: DKAB.8.2.4
+  description: Maun suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 9
+  code: dkab_dkab_8_3_1
+  official_code: DKAB.8.3.1
+  description: Dinin temel gayesi konusunu sentezleyebilme
+- position: 10
+  code: dkab_dkab_8_3_2
+  official_code: DKAB.8.3.2
+  description: Dinin sosyal hayattaki işlevini yapılandırabilme
+- position: 11
+  code: dkab_dkab_8_3_3
+  official_code: DKAB.8.3.3
+  description: Asr suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 12
+  code: dkab_dkab_8_4_1
+  official_code: DKAB.8.4.1
+  description: İnsanın Kur’an-ı Kerim’de anlatılan özelliklerini sentezleyebilme
+- position: 13
+  code: dkab_dkab_8_4_2
+  official_code: DKAB.8.4.2
+  description: Kur’an-ı Kerim’in rehberliğini özetleyebilme
+- position: 14
+  code: dkab_dkab_8_4_3
+  official_code: DKAB.8.4.3
+  description: Kur’an-ı Kerim’e göre Hz. Muhammed’in (sav) örnekliğini çözümleyebilme
+- position: 15
+  code: dkab_dkab_8_4_4
+  official_code: DKAB.8.4.4
+  description: Hz. Lokman’ın öğütlerini kendi hayatına yansıtabilme
+- position: 16
+  code: dkab_dkab_8_4_5
+  official_code: DKAB.8.4.5
+  description: Ayetelkürsi’yi ve bu ayetin anlamını okuyarak yorumlayabilme
+- position: 17
+  code: dkab_dkab_8_5_1
+  official_code: DKAB.8.5.1
+  description: İslam kültür ve medeniyetinin esasları konusunu sentezleyebilme
+- position: 18
+  code: dkab_dkab_8_5_2
+  official_code: DKAB.8.5.2
+  description: İslam’ın bilime verdiği önemi ve katkıyı sorgulayabilme
+- position: 19
+  code: dkab_dkab_8_5_3
+  official_code: DKAB.8.5.3
+  description: Müslüman bilim insanlarının bilim ve kültüre katkısını tarihsel bağlamda değerlendirebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kader İnancı
+  hours: 14
+  tymm_unit_id: 132
+  tymm_url: https://tymm.meb.gov.tr/x/unite/132
+  summary: null
+  content_framework:
+  - 'Allah’ın Ölçüsü: Kader ve Kaza'
+  - Kaderle İlgili Kavramlar
+  - Kader İnancının İnsan Davranışına Etkisi
+  - 'Bir Sure Öğreniyorum: Tebbet Suresi'
+  outcomes:
+  - official_code: DKAB.8.1.1
+    components:
+    - a) Allah’ın (cc) her şeyi bir ölçü ve düzene göre yarattığını kader ve kaza inancı bağlamında inceler.
+    - b) Evrenin işleyişindeki ölçü ve düzeni gösteren örnekleri kader ve kaza bağlamında kendi hayatı için anlamlı hâle getirir.
+    - c) Kader ve kaza inancını doğru ve bilgiyi değiştirmeyecek şekilde kendi cümleleriyle yeniden ifade eder.
+  - official_code: DKAB.8.1.2
+    components:
+    - a) Kaderle ilgili kavramları öğretmen rehberliğinde araştırır.
+    - b) Kaderle ilgili kavramlar ve kader arasında parça-bütün ilişkisi kurar.
+    - c) Kaderle ilgili kavramlar hakkında çıkarım yapar.
+  - official_code: DKAB.8.1.3
+    components:
+    - a) Kader inancının insan davranışına etkisini inceler.
+    - b) Kader inancının insan davranışına etkisiyle ilgili sonuç çıkarır.
+    - c) Kader inancının insan davranışına etkisiyle ilgili ulaştığı çıkarımları davranışlarına yansıtır.
+  - official_code: DKAB.8.1.4
+    components:
+    - a) Tebbet suresini ve bu surenin anlamını okur.
+    - b) Tebbet suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Tebbet suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 2
+  theme_number: 2
+  title: Zekât Ve Sadaka
+  hours: 14
+  tymm_unit_id: 133
+  tymm_url: https://tymm.meb.gov.tr/x/unite/133
+  summary: null
+  content_framework:
+  - 'Paylaşma ve Yardımlaşma İbadeti: Zekât'
+  - 'Allah’ın Sevgisini ve Hoşnutluğunu Kazanmanın Yolu: Sadaka'
+  - Zekât ve Sadaka İbadetinin Kültürümüze Yansımaları
+  - 'Bir Sure Öğreniyorum: Maun Suresi'
+  outcomes:
+  - official_code: DKAB.8.2.1
+    components:
+    - a) Paylaşma ve yardımlaşma bağlamında zekât ibadetine ilişkin ölçütleri açıklar.
+    - b) Zekât ibadeti hakkında bilgi toplar.
+    - c) Zekât ibadeti hakkında topladığı bilgileri sınıflandırır ve kaydeder.
+  - official_code: DKAB.8.2.2
+    components:
+    - a) Sadaka ibadeti kapsamındaki tecrübelerini gözden geçirir.
+    - b) Sadaka ibadeti kapsamındaki tecrübelerine dayalı çıkarımlar yapar.
+    - c) Sadaka ibadeti kapsamındaki tecrübelerinden ulaştığı çıkarımları öğretmen rehberliğinde değerlendirir.
+  - official_code: DKAB.8.2.3
+    components:
+    - a) Zekât ve sadaka ibadetlerinin kültürümüze yansımalarına ilişkin ön gözlem veya tecrübelerini ilişkilendirir.
+    - b) Zekât ve sadaka ibadetlerinin kültürümüze yansımalarına ilişkin çıkarım yapar.
+    - c) Zekât ve sadaka ibadetlerinin kültürümüze yansımalarına ilişkin sonuç çıkarır.
+  - official_code: DKAB.8.2.4
+    components:
+    - a) Maun suresini ve bu surenin anlamını okur.
+    - b) Maun suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Maun suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 3
+  theme_number: 3
+  title: Din Ve Sosyal Hayat
+  hours: 12
+  tymm_unit_id: 134
+  tymm_url: https://tymm.meb.gov.tr/x/unite/134
+  summary: null
+  content_framework:
+  - Dinin Temel Gayesi
+  - Dinin Sosyal Hayattaki İşlevi
+  - 'Bir Sure Öğreniyorum: Asr Suresi'
+  outcomes:
+  - official_code: DKAB.8.3.1
+    components:
+    - a) Dinin korunmasını amaçladığı temel hakları inceler.
+    - b) Dinin korunmasını amaçladığı temel haklar arasında ilişki kurar.
+    - c) Dinin korunmasını amaçladığı temel hakların korunmasının dinin gayesi olduğunu anlayarak özgün bir bütün oluşturur.
+  - official_code: DKAB.8.3.2
+    components:
+    - a) Dinin sosyal hayattaki işlevini inceleyerek nedensel ilişkiler ortaya koyar.
+    - b) Dinin sosyal hayattaki işleviyle ilgili kendi mevcut bilgisiyle elde ettiği ilişkilere dayalı unsurlardan hareketle uyumlu bir bakış açısı geliştirir.
+  - official_code: DKAB.8.3.3
+    components:
+    - a) Asr suresini ve bu surenin anlamını okur.
+    - b) Asr suresinin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Asr suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 4
+  theme_number: 4
+  title: Kur’an Ve İnsan
+  hours: 14
+  tymm_unit_id: 135
+  tymm_url: https://tymm.meb.gov.tr/x/unite/135
+  summary: null
+  content_framework:
+  - Kur’an-ı Kerim’de İnsanın Özellikleri
+  - Kur’an-ı Kerim’in Rehberliği
+  - 'Kur’an’ın Örnek Gösterdiği İnsan: Hz. Muhammed (sav)'
+  - Hz. Lokman’dan Öğütler
+  - 'Bir Ayet Öğreniyorum: Ayetelkürsi'
+  outcomes:
+  - official_code: DKAB.8.4.1
+    components:
+    - a) İnsanın Kur’an-ı Kerim’de anlatılan özelliklerini öğretmen rehberliğinde bulur.
+    - b) İnsanın Kur’an-ı Kerim’de anlatılan özellikleri arasında ilişki kurar.
+    - c) İnsanın Kur’an-ı Kerim’de anlatılan özellikleri hakkında özgün bir bütün oluşturur.
+  - official_code: DKAB.8.4.2
+    components:
+    - a) İnsanlığa rehber olarak Kur’an-ı Kerim’in dindeki yeri hakkında çözümleme yapar.
+    - b) İnsanlığa rehber olarak Kur’an-ı Kerim’in ana konularını sınıflandırır.
+    - c) Kur’an-ı Kerim’in rehberliğini kendi cümleleriyle anlatır.
+  - official_code: DKAB.8.4.3
+    components:
+    - a) Kur’an-ı Kerim’e göre Hz. Muhammed’in (sav) güzel ahlakını inceler.
+    - b) Kur’an-ı Kerim’e göre Hz. Muhammed’in (sav) güzel ahlakıyla örnek davranışları arasındaki ilişkiyi inceler.
+  - official_code: DKAB.8.4.4
+    components:
+    - a) Lokman suresi, 12-19. ayetlerde tavsiye edilen davranışları gözden geçirir.
+    - b) Hz. Lokman’ın öğütleri hakkında çıkarım yapar.
+    - c) Hz. Lokman’ın öğütlerini Kur’an-ı Kerim’in insanlara örnek olması ve doğru yolu göstermesi bağlamında değerlendirir.
+  - official_code: DKAB.8.4.5
+    components:
+    - a) Ayetelkürsi’yi ve bu ayetin anlamını okur.
+    - b) Ayetelkürsi’nin anlamını kendi hayatı için anlamlı bir hâle getirir.
+    - c) Ayetelkürsi’nin anlamını değiştirmeyecek şekilde özetler.
+- position: 5
+  theme_number: 5
+  title: Müslümanların Bilim Ve Kültüre Katkısı
+  hours: 12
+  tymm_unit_id: 136
+  tymm_url: https://tymm.meb.gov.tr/x/unite/136
+  summary: null
+  content_framework:
+  - İslam Kültür ve Medeniyetinin Esasları
+  - İslam’da Bilimin Önemi
+  - Müslüman Bilim İnsanları
+  outcomes:
+  - official_code: DKAB.8.5.1
+    components:
+    - a) İslam kültür ve medeniyetinin esaslarını inceler.
+    - b) İslam kültür ve medeniyetinin esasları arasında ilişki kurar.
+    - c) İslam kültür ve medeniyetinin esaslarını birleştirerek özgün bir bütün oluşturur.
+  - official_code: DKAB.8.5.2
+    components:
+    - a) Bilim kavramını tanımlar.
+    - b) İslam’ın bilime verdiği önem hakkında sorular sorar.
+    - c) İslam’ın bilime verdiği önemle ilgili bilgi toplar.
+    - ç) İslam’ın bilime verdiği önemle ilgili toplanan bilgilerin doğruluğunu öğretmen rehberliğinde değerlendirir.
+    - d) İslam’ın bilime verdiği önemle ilgili toplanan bilgiler üzerinde çıkarım yapar.
+  - official_code: DKAB.8.5.3
+    components:
+    - a) Müslüman bilim insanlarının bilim ve kültüre katkısını farkeder.
+    - b) Müslüman bilim insanlarının bilim ve kültüre katkısını, yaşadıkları dönemlerin koşulları içerisinde açıklar.
+    - c) Müslüman bilim insanlarının katkılarını analiz eder.
+    - ç) Müslüman bilim insanlarının kendi koşullarını günümüz koşullarıyla karşılaştırır.

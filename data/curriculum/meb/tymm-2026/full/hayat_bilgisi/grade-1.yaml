@@ -1,0 +1,250 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: hayat_bilgisi
+subject_name: Hayat Bilgisi
+program:
+  code: hb_grade1_tymm
+  version: TYMM-2026
+  grade_level: 1
+expected_outcome_count: 23
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: hb_hb_1_1_1
+  official_code: HB.1.1.1
+  description: Öğretmeni ve arkadaşlarıyla tanışabilme
+- position: 2
+  code: hb_hb_1_1_2
+  official_code: HB.1.1.2
+  description: Sınıf ve okul ortamını tanıyabilme
+- position: 3
+  code: hb_hb_1_1_3
+  official_code: HB.1.1.3
+  description: Sınıf ve okul ortamında kurallara uygun davranabilme
+- position: 4
+  code: hb_hb_1_1_4
+  official_code: HB.1.1.4
+  description: Bireysel özelliklerini açıklayabilme
+- position: 5
+  code: hb_hb_1_2_1
+  official_code: HB.1.2.1
+  description: Sağlıklı büyüme ve gelişme için yapılması gerekenleri belirleyebilme
+- position: 6
+  code: hb_hb_1_2_2
+  official_code: HB.1.2.2
+  description: Kişisel alan sınırlarını koruyabilme
+- position: 7
+  code: hb_hb_1_2_3
+  official_code: HB.1.2.3
+  description: Temel trafik kurallarına uygun davranabilme
+- position: 8
+  code: hb_hb_1_2_4
+  official_code: HB.1.2.4
+  description: Acil durumlarda yapılması gerekenleri belirleyebilme
+- position: 9
+  code: hb_hb_1_3_1
+  official_code: HB.1.3.1
+  description: Ailenin özelliklerini ifade edebilme
+- position: 10
+  code: hb_hb_1_3_2
+  official_code: HB.1.3.2
+  description: Aile yaşamında nezaket ve görgü kurallarına uygun davranabilme
+- position: 11
+  code: hb_hb_1_3_3
+  official_code: HB.1.3.3
+  description: Aile bireylerinin görev ve sorumluluklarını çözümleyebilme
+- position: 12
+  code: hb_hb_1_4_1
+  official_code: HB.1.4.1
+  description: Yaşadığı yerin ve ülkemizin genel özelliklerini açıklayabilme
+- position: 13
+  code: hb_hb_1_4_2
+  official_code: HB.1.4.2
+  description: Türk bayrağı ve İstiklâl Marşı’nın önemini ifade edebilme
+- position: 14
+  code: hb_hb_1_4_3
+  official_code: HB.1.4.3
+  description: Mustafa Kemal Atatürk’ün hayatıyla ilgili bilgileri ifade edebilme
+- position: 15
+  code: hb_hb_1_4_4
+  official_code: HB.1.4.4
+  description: Millî gün ve bayramlarda yaşadığı duyguları ifade edebilme
+- position: 16
+  code: hb_hb_1_4_5
+  official_code: HB.1.4.5
+  description: Dinî gün ve bayramlarda yaşadığı duyguları ifade edebilme
+- position: 17
+  code: hb_hb_1_5_1
+  official_code: HB.1.5.1
+  description: Yakın çevresinde bulunan doğadaki varlıkları gözlemleyebilme
+- position: 18
+  code: hb_hb_1_5_2
+  official_code: HB.1.5.2
+  description: Modeller üzerinden gök cisimlerini karşılaştırabilme
+- position: 19
+  code: hb_hb_1_5_3
+  official_code: HB.1.5.3
+  description: Afet türlerini tanıyabilme
+- position: 20
+  code: hb_hb_1_5_4
+  official_code: HB.1.5.4
+  description: Geri dönüştürülebilen atıkları sınıflandırabilme
+- position: 21
+  code: hb_hb_1_6_1
+  official_code: HB.1.6.1
+  description: Bilimle ilgili merak ettiklerini sorabilme
+- position: 22
+  code: hb_hb_1_6_2
+  official_code: HB.1.6.2
+  description: Teknoloji ile ilgili merak ettiklerini sorabilme
+- position: 23
+  code: hb_hb_1_6_3
+  official_code: HB.1.6.3
+  description: Sanatla ilgili merak ettiklerini sorabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: '1. Öğrenme Alanı: Ben Ve Okulum'
+  hours: 24
+  tymm_unit_id: 96
+  tymm_url: https://tymm.meb.gov.tr/x/unite/96
+  summary: null
+  content_framework:
+  - Öğretmen ve Arkadaşlar
+  - Okul Ortamı
+  - Sınıf ve Okul Kuralları
+  - Bireysel Özellikler
+  outcomes:
+  - official_code: HB.1.1.1
+    components: []
+  - official_code: HB.1.1.2
+    components: []
+  - official_code: HB.1.1.3
+    components: []
+  - official_code: HB.1.1.4
+    components: []
+- position: 2
+  theme_number: 2
+  title: '2. Öğrenme Alanı: Sağlığım Ve Güvenliğim'
+  hours: 24
+  tymm_unit_id: 102
+  tymm_url: https://tymm.meb.gov.tr/x/unite/102
+  summary: null
+  content_framework:
+  - Sağlıklı Büyüme ve Gelişme
+  - Kişisel Alan
+  - Temel Trafik Kuralları
+  - Acil Durumlar
+  outcomes:
+  - official_code: HB.1.2.1
+    components: []
+  - official_code: HB.1.2.2
+    components: []
+  - official_code: HB.1.2.3
+    components: []
+  - official_code: HB.1.2.4
+    components: []
+- position: 3
+  theme_number: 3
+  title: '3. Öğrenme Alanı: Ailem Ve Toplum'
+  hours: 20
+  tymm_unit_id: 105
+  tymm_url: https://tymm.meb.gov.tr/x/unite/105
+  summary: null
+  content_framework:
+  - Ailenin Önemi
+  - Ailede Nezaket ve Görgü Kuralları
+  - Ailedeki Görev ve Sorumluluklar
+  outcomes:
+  - official_code: HB.1.3.1
+    components: []
+  - official_code: HB.1.3.2
+    components: []
+  - official_code: HB.1.3.3
+    components:
+    - a) Aile içindeki görev ve sorumluluklarını belirler.
+    - b) Aile bireylerinin görev ve sorumlulukları ilişkilendirir.
+- position: 4
+  theme_number: 4
+  title: '4. Öğrenme Alanı: Yaşadığım Yer Ve Ülkem'
+  hours: 28
+  tymm_unit_id: 117
+  tymm_url: https://tymm.meb.gov.tr/x/unite/117
+  summary: null
+  content_framework:
+  - Yaşadığımız Yer ve Ülkemizin Genel Özellikleri
+  - Türk Bayrağı ve İstiklâl Marşı
+  - Mustafa Kemal Atatürk’ün Hayatı
+  - Millî Gün ve Bayramlar
+  - Dinî Gün ve Bayramlar
+  outcomes:
+  - official_code: HB.1.4.1
+    components: []
+  - official_code: HB.1.4.2
+    components: []
+  - official_code: HB.1.4.3
+    components: []
+  - official_code: HB.1.4.4
+    components: []
+  - official_code: HB.1.4.5
+    components: []
+- position: 5
+  theme_number: 5
+  title: '5. Öğrenme Alanı: Doğa Ve Çevre'
+  hours: 24
+  tymm_unit_id: 126
+  tymm_url: https://tymm.meb.gov.tr/x/unite/126
+  summary: null
+  content_framework:
+  - Doğayı Gözlemleme
+  - Gök Cisimleri (Güneş, Dünya, Ay)
+  - Afetler
+  - Geri Dönüşüm
+  outcomes:
+  - official_code: HB.1.5.1
+    components:
+    - a) Doğadaki varlıkları gözlemleme amacını belirler.
+    - b) Doğadaki varlıklara ilişkin veri toplar.
+    - c) Doğadaki varlıklara ilişkin topladığı verileri sınıflandırarak kaydeder.
+  - official_code: HB.1.5.2
+    components:
+    - a) Modeller üzerinden gök cisimlerinin (Güneş, Dünya ve Ay) özelliklerini belirler.
+    - b) Modeller üzerinden gök cisimlerinin (Güneş, Dünya ve Ay) benzerliklerini listeler.
+    - c) Modeller üzerinden gök cisimlerinin (Güneş, Dünya ve Ay) farklılıklarını listeler.
+  - official_code: HB.1.5.3
+    components: []
+  - official_code: HB.1.5.4
+    components:
+    - a) Geri dönüştürülebilen atıkları belirler.
+    - b) Geri dönüştürülebilen atıkları ayrıştırır.
+    - c) Geri dönüştürülebilen atıkları tasnif eder.
+    - ç) Geri dönüştürülebilen atıkları etiketler.
+- position: 6
+  theme_number: 6
+  title: '6. Öğrenme Alanı: Bilim, Teknoloji Ve Sanat'
+  hours: 18
+  tymm_unit_id: 127
+  tymm_url: https://tymm.meb.gov.tr/x/unite/127
+  summary: null
+  content_framework:
+  - Bilim ile İlgili Merak Edilenler
+  - Teknoloji ile İlgili Merak Edilenler
+  - Sanat ile İlgili Merak Edilenler
+  outcomes:
+  - official_code: HB.1.6.1
+    components:
+    - a) Bilim ile ilgili merak ettiği konuları belirler.
+    - b) Bilim ile ilgili merak ettiği konular hakkında sorular sorar.
+  - official_code: HB.1.6.2
+    components:
+    - a) Teknoloji ile ilgili merak ettiği konuları belirler.
+    - b) Teknoloji ile merak ettiği konular hakkında sorular sorar.
+  - official_code: HB.1.6.3
+    components:
+    - a) Sanat ile ilgili merak ettiği konuları belirler.
+    - b) Sanat ile ilgili merak ettiği konular hakkında sorular sorar.

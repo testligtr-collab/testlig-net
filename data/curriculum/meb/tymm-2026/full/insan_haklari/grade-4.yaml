@@ -1,0 +1,179 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: insan_haklari
+subject_name: İnsan Hakları, Vatandaşlık ve Demokrasi
+program:
+  code: ihvd_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 13
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ihvd_ihvd_4_1_1
+  official_code: İHVD.4.1.1
+  description: Çocuk olmanın özelliklerini belirleyebilme
+- position: 2
+  code: ihvd_ihvd_4_1_2
+  official_code: İHVD.4.1.2
+  description: Çocuk haklarıyla ilgili kanıta dayalı olarak oluşturduğu ürünü paylaşabilme
+- position: 3
+  code: ihvd_ihvd_4_1_3
+  official_code: İHVD.4.1.3
+  description: İnsan olmanın getirdiği temel hak ve özgürlükleri yorumlayabilme
+- position: 4
+  code: ihvd_ihvd_4_2_1
+  official_code: İHVD.4.2.1
+  description: Eşitlik kavramının anlamını sorgulayabilme
+- position: 5
+  code: ihvd_ihvd_4_2_2
+  official_code: İHVD.4.2.2
+  description: Adalet ve eşitlik arasındaki ilişkiyi yorumlayabilme
+- position: 6
+  code: ihvd_ihvd_4_2_3
+  official_code: İHVD.4.2.3
+  description: Fırsat eşitliğinin anlamını yorumlayabilme
+- position: 7
+  code: ihvd_ihvd_4_3_1
+  official_code: İHVD.4.3.1
+  description: Vatandaş olmanın getirdiği hak ve özgürlükleri yorumlayabilme
+- position: 8
+  code: ihvd_ihvd_4_3_2
+  official_code: İHVD.4.3.2
+  description: Etkin vatandaş olmanın gerektirdiği sorumlulukları belirleyebilme
+- position: 9
+  code: ihvd_ihvd_4_3_3
+  official_code: İHVD.4.3.3
+  description: Dijital vatandaşlığın gerektirdiği özellikleri belirleyebilme
+- position: 10
+  code: ihvd_ihvd_4_3_4
+  official_code: İHVD.4.3.4
+  description: Etkin bir vatandaş olarak toplumsal yardımlaşma faaliyetleri ile ilgili fikir üretebilme
+- position: 11
+  code: ihvd_ihvd_4_4_1
+  official_code: İHVD.4.4.1
+  description: Grup çalışmalarında karar alma süreçlerine katılarak grup dinamiğini sağlayabilme
+- position: 12
+  code: ihvd_ihvd_4_4_2
+  official_code: İHVD.4.4.2
+  description: Grup arkadaşları ile farklı fikirler hakkında müzakere edebilme
+- position: 13
+  code: ihvd_ihvd_4_4_3
+  official_code: İHVD.4.4.3
+  description: Seçme ve seçilme hakkı konusunda fikir üretebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: '1.Öğrenme Alanı: Çocuk Olarak Haklarımla Varım'
+  hours: 16
+  tymm_unit_id: 355
+  tymm_url: https://tymm.meb.gov.tr/x/unite/355
+  summary: null
+  content_framework:
+  - Çocuk Olmak
+  - Çocuk Hakları
+  - İnsan Olmanın Getirdiği Hak ve Özgürlükler
+  outcomes:
+  - official_code: İHVD.4.1.1
+    components: []
+  - official_code: İHVD.4.1.2
+    components:
+    - a) Verilen kanıtlara dayanarak çocuk haklarına ihtiyaç duyulma sebeplerinitespit eder.
+    - b) Tespitleri bağlamında kendi çocuk hakları sözleşmesini oluşturur.
+    - c) Çocuk Hakları Sözleşmesi’nin maddelerini sözlü veya görsel olarak yeniden ifade eder.
+  - official_code: İHVD.4.1.3
+    components:
+    - a) İnsan olmanın getirdiği temel hak ve özgürlükleri örnekler üzerinden inceler.
+    - b) İnsan olmanın getirdiği temel hak ve özgürlükleri bağlamdan kopmadan yazılı veya sözlü olarak ifade eder.
+    - c) İnsan olmanın getirdiği temel hak ve özgürlükleri kendi cümleleri ile ifade eder.
+- position: 2
+  theme_number: 2
+  title: '2. Öğrenme Alanı: Hayatımda Eşitlik Ve Adalet'
+  hours: 16
+  tymm_unit_id: 358
+  tymm_url: https://tymm.meb.gov.tr/x/unite/358
+  summary: null
+  content_framework:
+  - Eşitlik
+  - Adalet ve Eşitlik
+  - Fırsat Eşitliği
+  outcomes:
+  - official_code: İHVD.4.2.1
+    components:
+    - a) Eşitlik kavramı ile ilgili merak ettiklerini tanımlar.
+    - b) Eşitlik kavramı hakkında sorular sorar (5N1K).
+    - c) Eşitlik hakkında farklı kaynaklardan bilgi toplar.
+    - ç) Eşitlik hakkında edindiği bilgilerin doğruluğunu kontrol eder.
+    - d) Eşitlik hakkında topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: İHVD.4.2.2
+    components:
+    - a) Adalet ve eşitlik kavramları arasındaki ilişkiyi inceler.
+    - b) Adalet ve eşitlik kavramları arasındaki ilişkiyi bağlamdan kopmadan, sözlü veya görsel olarak ifade eder.
+    - c) Adalet ve eşitlik kavramlarını kendi hayatından örnekler vererek ifade eder.
+  - official_code: İHVD.4.2.3
+    components:
+    - a) Fırsat eşitliğine ilişkin durumları inceler.
+    - b) Fırsat eşitliğinin önemini sözlü, yazılı veya görsel olarak ifade eder.
+    - c) Fırsat eşitliği ile ilgili yakın çevresinden örnekler verir.
+- position: 3
+  theme_number: 3
+  title: '3. Öğrenme Alanı: Etkin Bir Vatandaşım'
+  hours: 20
+  tymm_unit_id: 370
+  tymm_url: https://tymm.meb.gov.tr/x/unite/370
+  summary: null
+  content_framework:
+  - Vatandaş Olarak Hak ve Özgürlüklerimiz
+  - Etkin Vatandaş Olmak
+  - Dijital Vatandaş Olmak
+  - Etkin Bir Vatandaş Olarak Yardımlaşma
+  outcomes:
+  - official_code: İHVD.4.3.1
+    components:
+    - a) Vatandaş olmanın getirdiği hak ve özgürlükleri örnekler üzerinden inceler.
+    - b) Vatandaş olmanın getirdiği hak ve özgürlükleri sözlü, yazılı, görsel vb. şekillerde ifade eder.
+    - c) Vatandaş olmanın getirdiği hak ve özgürlükleri kendi hayatından örnekler kullanarak yeniden açıklar.
+  - official_code: İHVD.4.3.2
+    components: []
+  - official_code: İHVD.4.3.3
+    components: []
+  - official_code: İHVD.4.3.4
+    components:
+    - a) Toplumsal yardımlaşma faaliyetlerinin önemini fark eder.
+    - b) Toplumsal yardımlaşma faaliyetlerine ilişkin örnekleri inceler.
+    - c) Toplumsal yardımlaşma faaliyetleriyle ilgili fikir üretir.
+- position: 4
+  theme_number: 4
+  title: '4. Öğrenme Alanı: Hayatımda Demokrasi'
+  hours: 16
+  tymm_unit_id: 371
+  tymm_url: https://tymm.meb.gov.tr/x/unite/371
+  summary: İHVD.4.4.1.Öğrencilerle bulundukları gruplarda (aile, sınıf, oyun vb.) kendilerine söz hakkı tanınmadığında neler düşünecekleri ve hissedecekleri konusunda bir tartışma başlatılır (SDB1.3). Bu durumun dostluk değerine etkisi üzerinde kısaca durulur (D4.2). Tartışmanın ardından öğrenciler gruplara ayrılır ve her bir grubun sınıftaki birtakım sorumlulukları belirlediği bir etkinlik başlatılır. Sınıf başkanının ve diğer görevlilerin nasıl seçileceği, sınıf ya da okul için gerekli araçların neler olduğu, sınıfta herhangi bir görevin nasıl bir sırayla yerine getirileceği gibi durumlar seçilebilir ve bu durumlarla ilgili roller, sorumluluklar belirlenir (D16.3). Bu etkinlik; oyun, kulüp, proje, aile vb. bir grup üzerinden de oluşturulup uygulanabilir. Öğrencilerin çalışmalarında küçük grupların yönetimine dair fikir edinmeleri ve grupların yönetiminde katılımın önemini yaşayarak fark etmeleri amaçlanır (E3.6). Gruplar içerisinde belirlenen ortak kararlar doğrultusunda grup üyeleri arasında
+    görev paylaşımı yapılır (SDB2.2,E2.2).
+  content_framework:
+  - Ortak Karar Alma
+  - Farklı Fikirler
+  - Seçme ve Seçilme Hakkı
+  outcomes:
+  - official_code: İHVD.4.4.1
+    components:
+    - a) Yakın çevresindeki dâhil olduğu grup ile aldığı ortak kararlar doğrultusunda görev paylaşımı yapar.
+    - b) Dâhil olduğu grupta aldığı görevleri yerine getirerek gruba katkı sağlar.
+    - c) Dâhil olduğu grupta ekibin diğer üyelerine yardım ederek gruba katkıda bulunur.
+  - official_code: İHVD.4.4.2
+    components:
+    - a) Yakın çevresinde dâhil olduğu gruplarda yer alan üyelerin kendisinden farklı düşünebileceğini fark eder.
+    - b) Yakın çevresinde dâhil olduğu gruplarda yer alan üyelerin düşüncelerindeki ortaklıkları ve farklılıkları karşılaştırır.
+    - c) Yakın çevresinde dâhil olduğu gruplarda yer alan üyelerin farklı görüş ve düşünceleri doğrultusunda ortak amaç üzerinde uzlaşmak için çözüm arar.
+    - ç) Yakın çevresinde dâhil olduğu gruplarda yer alan üyelerin farklı görüş ve düşüncelerini dikkate alarak ortak amaca göre kendi görüşünü gözden geçirir.
+    - d) Yakın çevresinde dâhil olduğu gruplarda yer alan üyelerin farklı görüş ve düşüncelerini dikkate alarak grubun ortak amaçlarını savunur.
+  - official_code: İHVD.4.4.3
+    components:
+    - a) Seçme hakkının toplumsal yaşam için önemini fark eder.
+    - b) Seçme ve seçilme hakkıyla ilgili yakın çevresindeki deneyimleri inceler.
+    - c) Seçme ve seçilme hakkının yaşantısındaki farklı alanlara uygulanması hususunda fikir üretir.

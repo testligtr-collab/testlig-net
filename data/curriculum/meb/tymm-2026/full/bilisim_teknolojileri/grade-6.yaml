@@ -1,0 +1,334 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: bilisim_teknolojileri
+subject_name: Bilişim Teknolojileri ve Yazılım
+program:
+  code: bty_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 25
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: bty_bty_6_1_1
+  official_code: BTY.6.1.1
+  description: Yenilikçi bilişim teknolojilerini sınıflandırabilme
+- position: 2
+  code: bty_bty_6_1_2
+  official_code: BTY.6.1.2
+  description: Bilişim teknolojinin gelecekteki durumlarına yönelik çıkarım yapabilme
+- position: 3
+  code: bty_bty_6_2_1
+  official_code: BTY.6.2.1
+  description: Tablolama programlarından yararlanabilme
+- position: 4
+  code: bty_bty_6_2_2
+  official_code: BTY.6.2.2
+  description: Tablolama programlarının kullanımına yönelik problemleri belirleyebilme
+- position: 5
+  code: bty_bty_6_2_3
+  official_code: BTY.6.2.3
+  description: Tablolama dosyasında kullanılacak verileri toplayabilme ve düzenleyebilme
+- position: 6
+  code: bty_bty_6_2_4
+  official_code: BTY.6.2.4
+  description: Tablolama programları kullanarak bulgulara ulaşabilme
+- position: 7
+  code: bty_bty_6_2_5
+  official_code: BTY.6.2.5
+  description: Ses düzenleme programlarından yararlanabilme
+- position: 8
+  code: bty_bty_6_2_6
+  official_code: BTY.6.2.6
+  description: Ses dosyası için kurgu oluşturabilme
+- position: 9
+  code: bty_bty_6_2_7
+  official_code: BTY.6.2.7
+  description: Ses dosyası geliştirebilme
+- position: 10
+  code: bty_bty_6_2_8
+  official_code: BTY.6.2.8
+  description: Video düzenleme programlarından yararlanabilme
+- position: 11
+  code: bty_bty_6_2_9
+  official_code: BTY.6.2.9
+  description: Video dosyası için kurgu oluşturabilme
+- position: 12
+  code: bty_bty_6_2_10
+  official_code: BTY.6.2.10
+  description: Video dosyası geliştirebilme
+- position: 13
+  code: bty_bty_6_3_1
+  official_code: BTY.6.3.1
+  description: İnternet ile amacına uygun olarak çalışabilme
+- position: 14
+  code: bty_bty_6_3_2
+  official_code: BTY.6.3.2
+  description: İletişim teknolojilerini sınıflandırabilme
+- position: 15
+  code: bty_bty_6_3_3
+  official_code: BTY.6.3.3
+  description: İletişim teknolojileri ile çalışabilme
+- position: 16
+  code: bty_bty_6_4_1
+  official_code: BTY.6.4.1
+  description: Bilişim etiği kapsamında güvenlik önlemlerini yönetebilme
+- position: 17
+  code: bty_bty_6_4_2
+  official_code: BTY.6.4.2
+  description: Telif hakkı kavramını sorgulayabilme
+- position: 18
+  code: bty_bty_6_4_3
+  official_code: BTY.6.4.3
+  description: Siber ortamda güvenlik önlemlerini yönetebilme
+- position: 19
+  code: bty_bty_6_4_4
+  official_code: BTY.6.4.4
+  description: Kullanım haklarına göre lisans türlerini karşılaştırabilme
+- position: 20
+  code: bty_bty_6_5_1
+  official_code: BTY.6.5.1
+  description: Yapay zekâ girdileri hakkında bilgi toplayabilme
+- position: 21
+  code: bty_bty_6_5_2
+  official_code: BTY.6.5.2
+  description: Yapay zekâ araç ve teknolojileri ile çalışabilme
+- position: 22
+  code: bty_bty_6_5_3
+  official_code: BTY.6.5.3
+  description: Yapay zekâ araç ve teknolojileri ile model geliştirebilme
+- position: 23
+  code: bty_bty_6_6_1
+  official_code: BTY.6.6.1
+  description: Blok tabanlı ortamda yazılım geliştirme sürecinde kullanılan bileşenlerden yararlanabilme
+- position: 24
+  code: bty_bty_6_6_2
+  official_code: BTY.6.6.2
+  description: Blok tabanlı ortamda yazılım geliştirme sürecini yönetebilme
+- position: 25
+  code: bty_bty_6_6_3
+  official_code: BTY.6.6.3
+  description: Blok tabanlı ortamda yapay zekâ destekli ürün ortaya koyabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Bilişim Teknolojilerinin Hayatımızdaki Yeri
+  hours: 4
+  tymm_unit_id: 681
+  tymm_url: https://tymm.meb.gov.tr/x/unite/681
+  summary: null
+  content_framework:
+  - Yenilikçi Bilişim Teknolojileri
+  - Bilişim Teknolojilerinin Geleceği
+  outcomes:
+  - official_code: BTY.6.1.1
+    components:
+    - a) Yenilikçi bilişim teknolojilerine ilişkin kavramları belirler.
+    - b) Yenilikçi teknolojileri, bilişim teknolojilerinin günlük hayatı kolaylaştırmadaki rolüyle ilişkilendirir.
+    - c) Yenilikçi bilişim teknolojilerini kullanım alanlarına göre gruplandırır.
+  - official_code: BTY.6.1.2
+    components:
+    - a) Bilişim teknolojilerinin günümüze kadar olan gelişiminden yola çıkarak varsayımlarda bulunur.
+    - b) Bilişim teknolojilerinin gelecekteki olası durumlarına yönelik örüntüleri listeler.
+    - c) Bilişim teknolojilerinin gelecekteki olası durumlarına yönelik karşılaştırmalar yapar.
+    - ç) Bilişim teknolojilerinin olası gelişimlerinin toplum üzerindeki etkilerine ilişkin önermeler sunar.
+    - d). Bilişim teknolojilerinin olası gelişimlerinin toplum üzerindeki etkilerini değerlendirir.
+- position: 2
+  theme_number: 2
+  title: Dijital Ürün Tasarımı Ve Geliştirme
+  hours: 12
+  tymm_unit_id: 683
+  tymm_url: https://tymm.meb.gov.tr/x/unite/683
+  summary: null
+  content_framework:
+  - Tablolama Programlarına Giriş
+  - Gerçek Yaşam Problemleri ile Tablolama
+  - Veri Toplama ve Düzenleme
+  - Veri Analizi ve Görselleştirme
+  - Ses Düzenleme Programlarına Giriş
+  - Ses Dosyası için Kurgu Oluşturma
+  - Ses Dosyası Geliştirme
+  - Video Düzenleme Programlarına Giriş
+  - Video Dosyası için Kurgu Oluşturma
+  - Video Dosyası Geliştirme
+  outcomes:
+  - official_code: BTY.6.2.1
+    components:
+    - a) Tablolama programlarının temel özelliklerini tanır.
+    - b) Uygun tablolama programını belirler.
+    - c) Belirlenen tablolama programının arayüz özelliklerini kullanır.
+    - ç) Kullanılan tablolama programını kullanım alanları/verimliliği açısından değerlendirir.
+  - official_code: BTY.6.2.2
+    components:
+    - a) Tablolama programlarının kullanımına uygun gerçek yaşam durumunu belirler.
+    - b) Bağlam içerisinde veriye dayalı cevaplanabilecek araştırma soruları oluşturur.
+  - official_code: BTY.6.2.3
+    components:
+    - a) Tablolama dosyasında kullanılacak verileri toplama süreci için plan yapar.
+    - b) Tablolama dosyasında kullanılacak verileri elde eder.
+    - c) Tablolama dosyasında kullanılacak verileri kullanıma hazır hâle getirir.
+  - official_code: BTY.6.2.4
+    components:
+    - a) Bulgulara ulaşmak için uygun analiz yöntemlerini seçer.
+    - b) Tablolama programları kullanarak verileri işler.
+    - c) Tablolama programları kullanarak verileri analiz eder.
+    - ç) Tablolama programları kullanarak verileri görselleştirir.
+  - official_code: BTY.6.2.5
+    components:
+    - a) Ses düzenleme programlarının temel özelliklerini tanır.
+    - b) Uygun ses düzenleme programını belirler.
+    - c) Belirlenen ses düzenleme programının arayüz özelliklerini kullanır.
+    - ç) Kullanılan ses düzenleme programını kullanım alanları/verimliliği açısından değerlendirir.
+  - official_code: BTY.6.2.6
+    components:
+    - a) Ses dosyası hazırlanacak gerçek hayat problemini belirler.
+    - b) Ses dosyası hazırlama sürecinde kullanılacak hikâye/senaryo unsurlarını belirler.
+    - c) Belirlenen unsurları kapsayan hikâye/senaryo oluşturur.
+    - ç) Hikâyeyi/senaryoyu bütünlük/kullanışlılık açısından değerlendirir.
+  - official_code: BTY.6.2.7
+    components:
+    - a) Tasarlanan hikâye/senaryo unsurlarından uyumlu bir ses dosyası oluşturur.
+    - b) Oluşturulan sesi belirlenen ölçütler açısından değerlendirir.
+  - official_code: BTY.6.2.8
+    components:
+    - a) Video düzenleme programlarının temel özelliklerini tanır.
+    - b) Uygun video düzenleme programını belirler.
+    - c) Belirlenen video düzenleme programının arayüz özelliklerini kullanır.
+    - ç) Kullanılan video düzenleme programını kullanım alanları/verimliliği açısından değerlendirir.
+  - official_code: BTY.6.2.9
+    components:
+    - a) Video dosyası hazırlanacak gerçek hayat problemini belirler.
+    - b) Video dosyası hazırlama sürecinde kullanılacak hikâye/senaryo unsurlarını belirler.
+    - c) Belirlenen unsurları kapsayan hikâye/senaryo oluşturur.
+    - ç) Hikâyeyi/senaryoyu bütünlük/kullanışlılık açısından değerlendirir.
+  - official_code: BTY.6.2.10
+    components:
+    - a) Tasarlanan hikâye/senaryo unsurlarından uyumlu bir video dosyası oluşturur.
+    - b) Oluşturulan videoyu belirlenen ölçütler açısından değerlendirir.
+- position: 3
+  theme_number: 3
+  title: Bilgisayar Ağları Ve İletişim
+  hours: 4
+  tymm_unit_id: 684
+  tymm_url: https://tymm.meb.gov.tr/x/unite/684
+  summary: null
+  content_framework:
+  - İnternette İleri Düzey Arama
+  - İletişim Teknolojileri ve Çeşitleri
+  - Etkileşimli Web Araçları
+  outcomes:
+  - official_code: BTY.6.3.1
+    components:
+    - a) İleri düzey arama yapmak için kullanabileceği arama motorlarını belirler.
+    - b) Belirlediği arama motorlarını kullanır.
+    - c) Öğrendiği yeni internet teknolojilerini verimlilik kapsamında değerlendirir.
+  - official_code: BTY.6.3.2
+    components:
+    - a) Farklı ve eş zamanlı iletişim sürecinde kullanılan bileşenleri belirler.
+    - b) İletişim araçlarını türlerine göre ilişkilendirir.
+    - c) İletişim süreci açısından kullanılan araçları gruplandırır.
+  - official_code: BTY.6.3.3
+    components:
+    - a) Farklı ve eş zamanlı olarak kullanılan iletişim teknolojilerini amacına uygun olarak belirler.
+    - b) Bir e-posta aracını amacına uygun olarak kullanır.
+    - c) İletişim araçlarını kullanım amaçlarına uygunluğu açısından değerlendirir.
+- position: 4
+  theme_number: 4
+  title: Bilişim Etiği Ve Siber Güvenlik
+  hours: 4
+  tymm_unit_id: 685
+  tymm_url: https://tymm.meb.gov.tr/x/unite/685
+  summary: null
+  content_framework:
+  - Bilişim Etiği ve İlkeleri
+  - Telif Hakkı
+  - Güvenli Siber Ortam
+  - Lisans Türleri
+  outcomes:
+  - official_code: BTY.6.4.1
+    components:
+    - a) Bilişim etiği kapsamındaki güvenlik risklerini belirler.
+    - b) Bilişim etiği kapsamındaki güvenlik risklerine karşı alınabilecek önlemleri belirler.
+    - c) Bilişim suçların türlerini bilişim etiği kapsamında ayırt eder.
+    - ç) Karşılaşılan bilişim suçu veya bilişim etiği ihlalini güvenlik önlemleri açısından değerlendirir.
+  - official_code: BTY.6.4.2
+    components:
+    - a) Telif hakkı kavramı hakkında merak ettiği konuları tanımlar.
+    - b) Telif hakkı kavramı hakkında sorular sorar.
+    - c) Telif hakkı kavramı hakkında bilgi toplar.
+    - ç) Telif hakkı kavramı hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Telif hakkı kavramı hakkında topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: BTY.6.4.3
+    components:
+    - a) Siber ortamda güvenlik risklerini belirler.
+    - b) Siber ortamda güvenlik önlemlerini belirler.
+    - c) Siber ortamda bilgi güvenliğinin temel bileşenlerini ayırt eder.
+    - ç) Siber ortamdaki örnek bir durumu güvenlik önlemleri açısından değerlendirir.
+  - official_code: BTY.6.4.4
+    components:
+    - a) Kullanım haklarına göre lisans türlerinin özellikleri belirler.
+    - b) Kullanım haklarına göre lisans türlerinin benzerliklerini listeler.
+    - c) Kullanım haklarına göre lisans türlerinin farklılıklarını listeler.
+- position: 5
+  theme_number: 5
+  title: Yapay Zekâ
+  hours: 10
+  tymm_unit_id: 687
+  tymm_url: https://tymm.meb.gov.tr/x/unite/687
+  summary: null
+  content_framework:
+  - Yapay Zekâda Verinin Rolü
+  - Yapay Zekâ Araçları
+  - Yapay Zekâ Araçları ile Model Geliştirme
+  outcomes:
+  - official_code: BTY.6.5.1
+    components:
+    - a) Yapay zekâ girdileriyle ilgili gerekli bilgilere ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak yapay zekâ girdileri hakkındaki bilgileri bulur.
+    - c) Yapay zekâ girdileri hakkındaki ulaşılan bilgileri doğrular.
+    - ç) Yapay zekâ girdileri hakkındaki ulaşılan bilgileri kaydeder.
+  - official_code: BTY.6.5.2
+    components:
+    - a) Kullanacağı yapay zekâ aracını amacına uygun olarak belirler.
+    - b) Belirlediği yapay zekâ aracını kullanır.
+    - c) Kullandığı yapay zekâ aracını uygunluk/verimlilik kapsamında değerlendirir.
+  - official_code: BTY.6.5.3
+    components:
+    - a) Yapay zekâ araç ve teknolojileri ile yapılacak olan modelde gerçek hayat problemini belirler.
+    - b) Problemin çözümü için bir model oluşturur.
+    - c) Yapay zekâ uygulamasında geliştirilen modeli uygular.
+    - ç) Yapay zekâ uygulamasındaki modelin süreç ve sonuçlarını değerlendirir.
+- position: 6
+  theme_number: 6
+  title: Yazılım Tasarımı Ve Programlama
+  hours: 34
+  tymm_unit_id: 688
+  tymm_url: https://tymm.meb.gov.tr/x/unite/688
+  summary: null
+  content_framework:
+  - Blok Tabanlı Programlama Ortamına Giriş
+  - Blok Tabanlı Ortamda Tasarım ve Programlama
+  - Yapay Zekâ Destekli Ürün Geliştirme ve Sunum
+  outcomes:
+  - official_code: BTY.6.6.1
+    components:
+    - a) Blok tabanlı ortamında yazılım geliştirme süreci bileşenlerini tanır.
+    - b) Blok tabanlı ortamda yazılım geliştirme süreci bileşenlerini kullanır.
+    - c) Blok tabanlı ortamda yazılım geliştirme süreci bileşenlerini değerlendirir.
+  - official_code: BTY.6.6.2
+    components:
+    - a) Blok tabanlı ortamda yazılım geliştirme sürecini planlar.
+    - b) Blok tabanlı ortamda yazılımı tasarlar.
+    - c) Blok tabanlı ortamda yazılımı oluşturur.
+    - ç) Blok tabanlı ortamda oluşturulan yazılımı değerlendirir.
+  - official_code: BTY.6.6.3
+    components:
+    - a) Blok tabanlı ortamda yapay zekâ destekli ürün için gereksinimleri belirler.
+    - b) Blok tabanlı ortamda yapay zekâ destekli ürün için kullanılacak araç gereçleri seçer.
+    - c) Blok tabanlı ortamda yapay zekâ destekli ürün oluşturur.
+    - ç) Blok tabanlı ortamda yapay zekâ destekli ürünü belirlenen ölçütleri karşılayacak şekilde çalışır hâle getirir.

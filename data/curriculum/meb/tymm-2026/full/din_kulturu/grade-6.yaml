@@ -1,0 +1,245 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: din_kulturu
+subject_name: Din Kültürü ve Ahlak Bilgisi
+program:
+  code: dkab_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 18
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: dkab_dkab_6_1_1
+  official_code: DKAB.6.1.1
+  description: Peygamberlerin insanlara rehber olarak gönderilmesi hakkında bilgi toplayabilme
+- position: 2
+  code: dkab_dkab_6_1_2
+  official_code: DKAB.6.1.2
+  description: Vahiylerin insanlara ilettiği mesajları yapılandırabilme
+- position: 3
+  code: dkab_dkab_6_1_3
+  official_code: DKAB.6.1.3
+  description: İlahi kitaplarla ilgili bilgileri çözümleyebilme
+- position: 4
+  code: dkab_dkab_6_1_4
+  official_code: DKAB.6.1.4
+  description: Felak suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 5
+  code: dkab_dkab_6_2_1
+  official_code: DKAB.6.2.1
+  description: Ramazan ayının oruç ve Kur’an ayı olduğunu çözümleyebilme
+- position: 6
+  code: dkab_dkab_6_2_2
+  official_code: DKAB.6.2.2
+  description: Oruç ibadeti hakkında bilgi toplayabilme
+- position: 7
+  code: dkab_dkab_6_2_3
+  official_code: DKAB.6.2.3
+  description: Oruç ibadetinin insana kazandırdıklarını yapılandırabilme
+- position: 8
+  code: dkab_dkab_6_2_4
+  official_code: DKAB.6.2.4
+  description: İftar duasını ve bu duanın anlamını okuyarak yorumlayabilme
+- position: 9
+  code: dkab_dkab_6_3_1
+  official_code: DKAB.6.3.1
+  description: Doğru sözlü olmayı kendi hayatına yansıtabilme
+- position: 10
+  code: dkab_dkab_6_3_2
+  official_code: DKAB.6.3.2
+  description: Merhametli olmayı yorumlayabilme
+- position: 11
+  code: dkab_dkab_6_3_3
+  official_code: DKAB.6.3.3
+  description: Adap ve nezaket kurallarını özetleyebilme
+- position: 12
+  code: dkab_dkab_6_3_4
+  official_code: DKAB.6.3.4
+  description: Vatanını sevmenin önemi hakkında çıkarım yapabilme
+- position: 13
+  code: dkab_dkab_6_3_5
+  official_code: DKAB.6.3.5
+  description: Kunut dualarını ve bu duaların anlamlarını okuyarak yorumlayabilme
+- position: 14
+  code: dkab_dkab_6_4_1
+  official_code: DKAB.6.4.1
+  description: Hz. Muhammed’in (sav) doğduğu çevreyi tarihsel bağlamda değerlendirebilme
+- position: 15
+  code: dkab_dkab_6_4_2
+  official_code: DKAB.6.4.2
+  description: Hz. Muhammed’in (sav) çocukluk yılları hakkında verilen bilgileri yorumlayabilme
+- position: 16
+  code: dkab_dkab_6_4_3
+  official_code: DKAB.6.4.3
+  description: Hz. Muhammed’in (sav) gençlik yılları hakkında verilen bilgileri yapılandırabilme
+- position: 17
+  code: dkab_dkab_6_4_4
+  official_code: DKAB.6.4.4
+  description: Fil suresini ve bu surenin anlamını okuyarak yorumlayabilme
+- position: 18
+  code: dkab_dkab_6_5_1
+  official_code: DKAB.6.5.1
+  description: Geleneğimizde, edebiyatımızda ve musikimizde dinin izlerini özetleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Peygamber Ve İlahi Kitap İnancı
+  hours: 16
+  tymm_unit_id: 73
+  tymm_url: https://tymm.meb.gov.tr/x/unite/73
+  summary: null
+  content_framework:
+  - 'İnsanlara Rehber: Peygamber'
+  - 'Peygamberlerin İlettiği Mesaj: Vahiy'
+  - İlahi Kitaplar
+  - 'Bir Sure Öğreniyorum: Felak Suresi'
+  outcomes:
+  - official_code: DKAB.6.1.1
+    components:
+    - a) Peygamber inancı konusunu araştırır.
+    - b) Peygamber inancıyla ilgili bilgileri bulur.
+    - c) Peygamber inancıyla ilgili ulaştığı bilgileri öğretmen rehberliğinde doğrular.
+    - ç) Peygamber inancıyla ilgili ulaştığı bilgileri kaydeder.
+  - official_code: DKAB.6.1.2
+    components:
+    - a) Vahyin gönderiliş amacıyla ilgili nedensel ilişkiler ortaya koyar.
+    - b) Vahyin gönderiliş amacıyla ilgili nedensel ilişkilere dayalı unsurlardan hareketle uyumlu bir bakış açısı geliştirir.
+  - official_code: DKAB.6.1.3
+    components:
+    - a) Temel İslam kaynaklarından hareketle ilahi kitapların Tevrat, Zebur, İncil ve Kur’an-ı Kerim olduğunu öğretmen rehberliğinde açıklar.
+    - b) İlahi kitaplar arasındaki kronolojik ilişkiyi inceler.
+  - official_code: DKAB.6.1.4
+    components:
+    - a) Felak suresini ve bu surenin anlamını okur.
+    - b) Felak suresinin anlamını kendi hayatı için anlamlı hâle getirir.
+    - c) Felak suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 2
+  theme_number: 2
+  title: Ramazan Ve Oruç
+  hours: 14
+  tymm_unit_id: 75
+  tymm_url: https://tymm.meb.gov.tr/x/unite/75
+  summary: null
+  content_framework:
+  - Oruç ve Kur’an Ayı Ramazan
+  - Oruç İbadeti
+  - Oruç İbadetinin İnsana Kazandırdıkları
+  - 'Bir Dua Öğreniyorum: İftar Duası'
+  outcomes:
+  - official_code: DKAB.6.2.1
+    components:
+    - a) Temel İslam kaynaklarından hareketle ramazan ayını oruç ve Kur’an ayı olarak öğretmen rehberliğinde açıklar.
+    - b) Ramazan ayı ile oruç ve Kur’an okuma ibadeti arasındaki ilişkiyi inceler.
+  - official_code: DKAB.6.2.2
+    components:
+    - a) Oruç ibadeti konusunu araştırır.
+    - b) Oruç ibadeti hakkında bilgiler bulur.
+    - c) Oruç ibadeti hakkında elde ettiği bilgileri öğretmen rehberliğinde doğrular.
+    - ç) Oruç ibadeti hakkında elde ettiği bilgileri kaydeder.
+  - official_code: DKAB.6.2.3
+    components:
+    - a) Oruç ibadetinin insana kazandırdıklarını inceleyerek mantıksal ilişkiler kurar.
+    - b) Oruç ibadetinin insana kazandırdıkları hakkında kendi elde ettiği bilgilerden hareketle uyumlu bir bakış açısı geliştirir.
+  - official_code: DKAB.6.2.4
+    components:
+    - a) İftar duasını ve bu duanın anlamını okur.
+    - b) İftar duasının anlamını kendi hayatı için anlamlı hâle getirir.
+    - c) İftar duasının anlamını değiştirmeyecek şekilde özetler.
+- position: 3
+  theme_number: 3
+  title: Ahlaki Davranışlar
+  hours: 12
+  tymm_unit_id: 79
+  tymm_url: https://tymm.meb.gov.tr/x/unite/79
+  summary: null
+  content_framework:
+  - Doğru Sözlü Olmak
+  - Merhametli Olmak
+  - Adap ve Nezaket Kurallarına Uymak
+  - Vatanımızı Sevmek
+  - 'Bir Dua Öğreniyorum: Kunut Duaları'
+  outcomes:
+  - official_code: DKAB.6.3.1
+    components:
+    - a) Doğru sözlü olmanın önemini kendisinden ve çevresinden hareketle gözden geçirir.
+    - b) Doğru sözlü olmanın bireysel ve toplumsal açıdan önemine dair çıkarımda bulunur.
+    - c) Doğru sözlü olmanın önemiyle ilgili ulaştığı çıkarımları değerlendirir.
+  - official_code: DKAB.6.3.2
+    components:
+    - a) Merhametli olmanın bireysel ve toplumsal boyutlarını inceler.
+    - b) Merhametli olmayı kendi hayatı için anlamlı hâle getirir.
+    - c) Merhametli olmanın önemini kendi cümleleriyle yeniden ifade eder.
+  - official_code: DKAB.6.3.3
+    components:
+    - a) Adap ve nezaket kurallarını çözümler.
+    - b) Adap ve nezaket kurallarını sınıflandırır.
+    - c) Adap ve nezaket kurallarını yorumlar.
+  - official_code: DKAB.6.3.4
+    components:
+    - a) Vatanını sevmenin önemi hakkında mevcut bilgisi dâhilinde varsayımda bulunur.
+    - b) Vatan sevgisiyle ilişkili kavramları listeler.
+    - c) Vatan sevgisiyle ilişkili kavramları birbirleriyle ilişkisi açısından karşılaştırır.
+    - ç) Vatan sevgisinin önemi hakkında önermeler sunar.
+    - d) Vatan sevgisinin önemi hakkında önermelerle ilgili değerlendirmede bulunur.
+  - official_code: DKAB.6.3.5
+    components:
+    - a) Kunut dualarını ve bu duaların anlamlarını okur.
+    - b) Kunut dualarının anlamlarını kendi hayatı için anlamlı hâle getirir.
+    - c) Kunut dualarının anlamlarını değiştirmeyecek şekilde özetler.
+- position: 4
+  theme_number: 4
+  title: Peygamberliğinden Önce Hz. Muhammed
+  hours: 14
+  tymm_unit_id: 88
+  tymm_url: https://tymm.meb.gov.tr/x/unite/88
+  summary: null
+  content_framework:
+  - Hz. Muhammed’in (sav) Doğduğu Çevre
+  - Hz. Muhammed’in (sav) Ailesi ve Çocukluğu
+  - Hz. Muhammed’in (sav) Gençlik Yılları
+  - 'Bir Sure Öğreniyorum: Fil Suresi'
+  outcomes:
+  - official_code: DKAB.6.4.1
+    components:
+    - a) Hz. Muhammed’in (sav) doğduğu çevre hakkındaki bilgileri temel kaynaklardan hareketle farkeder.
+    - b) Hz. Muhammed’in (sav) doğduğu çevreyi koşulları içerisinde açıklar.
+    - c) Hz. Muhammed’in (sav) doğduğu çevrenin koşullarını analiz eder.
+    - ç) Hz. Muhammed’in (sav) doğduğu çevrenin koşullarını günümüz koşullarıyla karşılaştırır.
+  - official_code: DKAB.6.4.2
+    components:
+    - a) Hz. Muhammed’in (sav) çocukluk yıllarında yaşadıklarını inceler.
+    - b) Hz. Muhammed’in (sav) çocukluk yıllarında yaşadıklarını kendi ifadeleriyle, doğru ve bilgiyi değiştirmeyecek şekilde yeniden ifade eder.
+  - official_code: DKAB.6.4.3
+    components:
+    - a) Hz. Muhammed’in (sav) gençlik yıllarında yaşadıklarından hareketle çıkarımda bulunur.
+    - b) Hz. Muhammed’in (sav) gençlik yıllarına dair öğrendikleri üzerine düşüncelerini ifade eder.
+  - official_code: DKAB.6.4.4
+    components:
+    - a) Fil suresini ve bu surenin anlamını okur.
+    - b) Fil suresinin anlamını kendi hayatı için anlamlı hâle getirir.
+    - c)Fil suresinin anlamını değiştirmeyecek şekilde özetler.
+- position: 5
+  theme_number: 5
+  title: Kültürümüzdeki Dinî Motifler
+  hours: 12
+  tymm_unit_id: 90
+  tymm_url: https://tymm.meb.gov.tr/x/unite/90
+  summary: DKAB.6.5.1Öğrencilerin merak duygusunu (E1.1) harekete geçirmek için “Kültürü oluşturan kavramlar nelerdir?” sorusu yöneltilir ve onlardan öz güvenli (E1.5) olarak cevap vermesi beklenir. Örf, âdet, musiki ve edebiyat kavramları açıklanır, örnekler verilir. Öğrencilerin sosyal çevrelerinden, kaynak kitaplardan ya da dijital kaynaklardan yararlanarak dinin kültüre etkisini araştırmaları ve çeşitli örnekler bulmaları istenir. Dinin etkilediği unsurlar ve bu unsurlar arasındaki ilişkiler belirlenerek çözümlemeler yapılır. Dinî bayramlar, kandil geceleri, yardımlaşma gelenekleri, edebiyat ve musiki gibi konularda örnekler verilir. Öğrencilerin bu örnekleri alanlarına göre sınıflandırması beklenir. Hz. Muhammed (sav) ve Ehlibeyt sevgisinin toplumumuzu birleştirmedeki rolüne yer verilir. Konuyla ilgili örnekler içerisindeki dinî ögeler tespit edilerek din ve kültür etkileşimi vurgulanır. Kültürel unsurların toplumda çeşitli değerlerin pekiştirilmesine katkıda bulunduğuna değinilir.
+    Öğrencilerin kültürel unsurlar içerisindeki dinî ögeleri inceleyerek toplumun kültürel mirasına değer vermenin önemini anlamaları ve bu mirasın korunması hususunda duyarlılık kazanmaları amaçlanır. Kültürü sürdürme amacıyla çeşitli etkinliklere katılmanın önemi vurgulanarak kültür okuryazarlığının kazandırılması (OB5) hedeflenir. Toplumumuzda yaygın olan dinî içeriğe sahip geleneklerden mevlit, isim koyma, kız isteme, sünnet, taziye, asker uğurlama örnekleri verilerek din ve kültür etkileşimi vurgulanır. Mukabele okuma, tekne orucu, diş kirası, mahya asma, Hırkayışerif ziyaretleri gibi ramazan geleneklerinin yanı sıra muharrem ayı ve aşure günü gibi oruçla ilgili diğer uygulamalara yer verilir. Sadaka taşı, zimem defteri ve vakıf faaliyetlerinden bahsedilerek dayanışmanın ve fedakârlık göstermenin önemi vurgulanır. Bu sayede öğrencilere yardımseverlik (D20.4) davranışının kazandırılması hedeflenir. Öğrenciler topluma karşı görevlerini yerine getirmek amacı ile sorumluluk (D16.2) davranışına
+    sahip olur. Dinin geleneğimizdeki izlerinin aktarımında sosyal bilgiler dersinden yararlanılır.
+  content_framework:
+  - Geleneğimizde Dinin İzleri
+  - Edebiyatımızda Dinin İzleri
+  - Musikimizde Dinin İzleri
+  outcomes:
+  - official_code: DKAB.6.5.1
+    components:
+    - a) Geleneğimizde, edebiyatımızda ve musikimizde dinin izleriyle ilgili çözümleme yapar.
+    - b) Din ve kültür ilişkisini gelenek, edebiyat ve musiki örneklerinden hareketle sınıflandırır.
+    - c) Dinin geleneğimiz, edebiyatımız ve musikimize etkisini yorumlar.

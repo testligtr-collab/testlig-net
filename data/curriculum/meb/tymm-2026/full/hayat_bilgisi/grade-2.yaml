@@ -1,0 +1,269 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: hayat_bilgisi
+subject_name: Hayat Bilgisi
+program:
+  code: hb_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 23
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: hb_hb_2_1_1
+  official_code: HB.2.1.1
+  description: Planlı olmanın kişisel yaşama etkilerini fark edebilme
+- position: 2
+  code: hb_hb_2_1_2
+  official_code: HB.2.1.2
+  description: Öğretmen ve arkadaşlarıyla etkili iletişim kurabilme
+- position: 3
+  code: hb_hb_2_1_3
+  official_code: HB.2.1.3
+  description: Arkadaşlık ilişkilerini düzenleyebilme
+- position: 4
+  code: hb_hb_2_1_4
+  official_code: HB.2.1.4
+  description: Sınıf içi karar alma süreçlerinde sosyal temas oluşturabilme
+- position: 5
+  code: hb_hb_2_2_1
+  official_code: HB.2.2.1
+  description: Sağlıklı büyüme ve gelişme ile alışkanlıkları arasındaki ilişkiyi çözümleyebilme
+- position: 6
+  code: hb_hb_2_2_2
+  official_code: HB.2.2.2
+  description: Çevrim içi ortamlarda kişisel güvenliğini sağlayabilme
+- position: 7
+  code: hb_hb_2_2_3
+  official_code: HB.2.2.3
+  description: Temel trafik işaret levhalarını tanıyabilme
+- position: 8
+  code: hb_hb_2_2_4
+  official_code: HB.2.2.4
+  description: Acil bir durumda yetkililerle etkili iletişim kurabilme
+- position: 9
+  code: hb_hb_2_3_1
+  official_code: HB.2.3.1
+  description: Ailenin önemini yorumlayabilme
+- position: 10
+  code: hb_hb_2_3_2
+  official_code: HB.2.3.2
+  description: Toplumsal yaşamda nezaket ve görgü kurallarına uygun davranabilme
+- position: 11
+  code: hb_hb_2_3_3
+  official_code: HB.2.3.3
+  description: Yakın çevresinde üzerine düşen görev ve sorumlulukları günlük yaşamına yan sıtabilme
+- position: 12
+  code: hb_hb_2_4_1
+  official_code: HB.2.4.1
+  description: Yakın çevresinde bulunan tarihî mekân ve doğal güzellikleri belirleyebilme
+- position: 13
+  code: hb_hb_2_4_2
+  official_code: HB.2.4.2
+  description: Yaşadığı yerin yönetim birimleri ile ilgili kaynaklardan bilgi toplayabilme
+- position: 14
+  code: hb_hb_2_4_3
+  official_code: HB.2.4.3
+  description: Mustafa Kemal Atatürk’ün öğrencilik hayatını ifade edebilme
+- position: 15
+  code: hb_hb_2_4_4
+  official_code: HB.2.4.4
+  description: Millî gün ve bayramların önemini yorumlayabilme
+- position: 16
+  code: hb_hb_2_4_5
+  official_code: HB.2.4.5
+  description: Dinî gün ve bayramların önemini yorumlayabilme
+- position: 17
+  code: hb_hb_2_5_1
+  official_code: HB.2.5.1
+  description: Hava olayları ve mevsimler arasındaki ilişkiyi çözümleyebilme
+- position: 18
+  code: hb_hb_2_5_2
+  official_code: HB.2.5.2
+  description: Doğadan yararlanarak yönünü belirleyebilme
+- position: 19
+  code: hb_hb_2_5_3
+  official_code: HB.2.5.3
+  description: Afetlere karşı alınması gereken önlemlere ilişkin bilgi toplayabilme
+- position: 20
+  code: hb_hb_2_5_4
+  official_code: HB.2.5.4
+  description: Doğal kaynakları tasarruflu kullanma davranışlarını günlük yaşamına yansıta bilme
+- position: 21
+  code: hb_hb_2_6_1
+  official_code: HB.2.6.1
+  description: Bilim insanlarının bilime katkılarına yönelik kaynaklardan bilgi toplayabilme
+- position: 22
+  code: hb_hb_2_6_2
+  official_code: HB.2.6.2
+  description: Teknolojik bir ürünün değişim ve sürekliliğine dair kanıta dayalı öngörüde bu lunabilme
+- position: 23
+  code: hb_hb_2_6_3
+  official_code: HB.2.6.3
+  description: Sanatın günlük yaşamdaki yerini belirleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: '1. Öğrenme Alanı: Ben Ve Okulum'
+  hours: 24
+  tymm_unit_id: 238
+  tymm_url: https://tymm.meb.gov.tr/x/unite/238
+  summary: null
+  content_framework:
+  - Zaman Yönetimi
+  - İletişim Kuralları
+  - Arkadaşlık İlişkilerini Etkileyen Davranışlar
+  - Sınıf İçi Karar Alma Süreçleri
+  outcomes:
+  - official_code: HB.2.1.1
+    components: []
+  - official_code: HB.2.1.2
+    components: []
+  - official_code: HB.2.1.3
+    components: []
+  - official_code: HB.2.1.4
+    components:
+    - a) Sınıf içi karar alma süreçlerinde grup iletişimini başlatır.
+    - b) Sınıf içi karar alma süreçlerinde grup etkileşimine katılır.
+    - c) Sınıf içi karar alma süreçlerinde grup iletişimine katkıda bulunur.
+    - ç) Sınıf içi karar alma süreçlerinde grup iletişimini değerlendirir.
+- position: 2
+  theme_number: 2
+  title: '2. Öğrenme Alanı: Sağlığım Ve Güvenliğim'
+  hours: 24
+  tymm_unit_id: 239
+  tymm_url: https://tymm.meb.gov.tr/x/unite/239
+  summary: null
+  content_framework:
+  - Sağlıklı Büyüme ve Gelişmeyi Etkileyen Alışkanlıklar Çevrim
+  - İçi Ortamlarda Kişisel Güvenlik
+  - Trafik İşaret Levhaları
+  - Acil Durumlarda İletişim
+  outcomes:
+  - official_code: HB.2.2.1
+    components:
+    - a) Sağlıklı büyüme ve gelişmeye yönelik alışkanlıkları belirler.
+    - b) Sağlıklı büyüme ve gelişme ile alışkanlıkları arasındaki ilişkiyi belirler.
+  - official_code: HB.2.2.2
+    components: []
+  - official_code: HB.2.2.3
+    components: []
+  - official_code: HB.2.2.4
+    components: []
+- position: 3
+  theme_number: 3
+  title: '3. Öğrenme Alanı: Ailem Ve Toplum'
+  hours: 20
+  tymm_unit_id: 241
+  tymm_url: https://tymm.meb.gov.tr/x/unite/241
+  summary: null
+  content_framework:
+  - Ailenin Önemi
+  - Nezaket ve Görgü Kuralları
+  - Görev ve Sorumluluklar
+  outcomes:
+  - official_code: HB.2.3.1
+    components:
+    - a) Ailenin önemine ilişkin verilen örnekleri inceler.
+    - b) Ailenin önemine ilişkin verilen örnekleri bağlamdan kopmadan özgün örneklere dönüştürür.
+    - c) Ailenin önemine ilişkin oluşturduğu özgün örnekleri kendi cümleleri ile ifade eder.
+  - official_code: HB.2.3.2
+    components: []
+  - official_code: HB.2.3.3
+    components:
+    - a) Yakın çevresinde üzerine düşen görev ve sorumluluklarını gözden geçirir.
+    - b) Yakın çevresinde üzerine düşen görev ve sorumluluklarına ilişkin çıkarımda bulu nur.
+    - c) Yakın çevresinde üzerine düşen görev ve sorumluluklarına ilişkin değerlendirme yapar.
+- position: 4
+  theme_number: 4
+  title: '4. Öğrenme Alanı: Yaşadığım Yer Ve Ülkem'
+  hours: 28
+  tymm_unit_id: 245
+  tymm_url: https://tymm.meb.gov.tr/x/unite/245
+  summary: null
+  content_framework:
+  - Tarihî Mekânlar ve Doğal Güzellikler
+  - Yaşadığı Yerin Yönetim Birimleri
+  - Mustafa Kemal Atatürk’ün Öğrencilik Hayatı
+  - Millî Gün ve Bayramların Önemi
+  - Dinî Gün ve Bayramların Önemi
+  outcomes:
+  - official_code: HB.2.4.1
+    components: []
+  - official_code: HB.2.4.2
+    components:
+    - a) Yaşadığı yerin yönetim birimleri ile ilgili bilgi toplayacağı kaynakları belirler.
+    - b) Yaşadığı yerin yönetim birimleri ile ilgili belirlediği kaynaklardan bilgileri bulur.
+    - c) Yaşadığı yerin yönetim birimleri ile ilgili kullanacağı kaynakların uygunluğunu açık lar.
+    - ç) Yaşadığı yerin yönetim birimleri ile ilgili kaynaklardan ulaştığı bilgileri kaydeder.
+  - official_code: HB.2.4.3
+    components: []
+  - official_code: HB.2.4.4
+    components:
+    - a) Millî gün ve bayramların önemine ilişkin verilen örnekleri inceler.
+    - b) Millî gün ve bayramların önemine ilişkin verilen örnekleri bağlamdan kopmadan özgün örneklere dönüştürür.
+    - c) Millî gün ve bayramların önemine ilişkin oluşturduğu özgün örnekleri kendi cümle leri ile ifade eder.
+  - official_code: HB.2.4.5
+    components:
+    - a) Dinî gün ve bayramların önemine ilişkin verilen örnekleri inceler.
+    - b) Dinî gün ve bayramların önemine ilişkin verilen örnekleri bağlamdan kopmadan özgün örneklere dönüştürür.
+    - c) Dinî gün ve bayramların önemine ilişkin oluşturduğu özgün örnekleri kendi cümle leri ile ifade eder.
+- position: 5
+  theme_number: 5
+  title: '5. Öğrenme Alanı: Doğa Ve Çevre'
+  hours: 24
+  tymm_unit_id: 246
+  tymm_url: https://tymm.meb.gov.tr/x/unite/246
+  summary: null
+  content_framework:
+  - Hava Olayları ve Mevsimler
+  - Doğadan Yararlanarak Yön Bulma
+  - Afetlere Karşı Alınacak Önlemler
+  - Doğal Kaynakları Tasarruflu Kullanma
+  outcomes:
+  - official_code: HB.2.5.1
+    components:
+    - a) Hava olayları ve mevsimlerin özelliklerini belirler.
+    - b) Hava olayları ve mevsimler arasındaki ilişkiyi belirler.
+  - official_code: HB.2.5.2
+    components: []
+  - official_code: HB.2.5.3
+    components:
+    - a) Afetlere karşı alınması gereken önlemlere ilişkin bilgi toplamak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak afetlere karşı alınması gereken önlemlere ilişkin bil gileri bulur.
+    - c) Afetlere karşı alınması gereken önlemlere ilişkin bulduğu bilgileri doğrular.
+    - ç) Afetlere karşı alınması gereken önlemlere ilişkin bulduğu bilgileri kaydeder.
+  - official_code: HB.2.5.4
+    components:
+    - a) Doğal kaynakları kullanırken davranışlarını gözden geçirir.
+    - b) Doğal kaynakları tasarruflu kullanmaya yönelik çıkarımlarda bulunur.
+    - c) Doğal kaynakları tasarruflu kullanmaya yönelik ulaştığı çıkarımları değerlendirir.
+- position: 6
+  theme_number: 6
+  title: '6. Öğrenme Alanı: Bilim, Teknoloji Ve Sanat'
+  hours: 18
+  tymm_unit_id: 308
+  tymm_url: https://tymm.meb.gov.tr/x/unite/308
+  summary: null
+  content_framework:
+  - Bilim İnsanlarının Bilime Katkıları
+  - Teknolojik Ürünlerin Zaman İçerisindeki Değişimi
+  - Sanatın Günlük Yaşamdaki Yeri
+  outcomes:
+  - official_code: HB.2.6.1
+    components:
+    - a) Bilim insanlarının bilime katkılarına ilişkin bilgi toplayacağı kaynakları belirler.
+    - b) Bilim insanlarının bilime katkılarına ilişkin belirlediği kaynaklardan bilgileri bulur.
+    - c) Bilim insanlarının bilime katkılarına ilişkin ulaştığı kaynakların uygunluğunu açıklar.
+    - ç) Bilim insanlarının bilime katkılarına ilişkin kaynaklardan ulaştığı bilgileri kaydeder.
+  - official_code: HB.2.6.2
+    components:
+    - a) Teknolojik bir ürünün zaman içindeki değişimini kanıtlara dayalı olarak ilişkilendi rir.
+    - b) Teknolojik bir ürünün gelecekteki değişimine ilişkin çıkarım yapar.
+  - official_code: HB.2.6.3
+    components: []

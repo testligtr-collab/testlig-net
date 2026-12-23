@@ -1,0 +1,419 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: fen_bilimleri
+subject_name: Fen Bilimleri
+program:
+  code: fen_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 35
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: fen_fb_7_1_1
+  official_code: FB.7.1.1
+  description: Uzay araştırmaları için geliştirilen teknolojileri karşılaştırabilme
+- position: 2
+  code: fen_fb_7_1_2
+  official_code: FB.7.1.2
+  description: Uzay gözlem araçları ile ilgili bilimsel model oluşturabilme
+- position: 3
+  code: fen_fb_7_1_3
+  official_code: FB.7.1.3
+  description: Uzay araştırmalarının yol açabileceği problemleri çözebilme
+- position: 4
+  code: fen_fb_7_1_4
+  official_code: FB.7.1.4
+  description: Yıldızların yaşamını açıklayarak yapılandırabilme
+- position: 5
+  code: fen_fb_7_1_5
+  official_code: FB.7.1.5
+  description: Yıldız, galaksi ve evren kavramlarını açıklayarak yapılandırabilme
+- position: 6
+  code: fen_fb_7_2_1
+  official_code: FB.7.2.1
+  description: Fiziksel anlamda yapılan işin bağlı olduğu faktörlere ilişkin bilimsel çıkarım yapabilme
+- position: 7
+  code: fen_fb_7_2_2
+  official_code: FB.7.2.2
+  description: Enerji çeşitlerinden kinetik ve potansiyel enerjiyi karşılaştırabilme
+- position: 8
+  code: fen_fb_7_2_3
+  official_code: FB.7.2.3
+  description: Enerji dönüşümünden hareketle enerjinin korunduğuna tümevarımsal akıl yürütebilme
+- position: 9
+  code: fen_fb_7_3_1
+  official_code: FB.7.3.1
+  description: Sindirim sistemini oluşturan yapı ve organların görevlerini model üzerinde gözlemleyebilme
+- position: 10
+  code: fen_fb_7_3_2
+  official_code: FB.7.3.2
+  description: Sindirim sisteminin sağlığı için yapılması gerekenler konusunda bilgi toplayabilme
+- position: 11
+  code: fen_fb_7_3_3
+  official_code: FB.7.3.3
+  description: Dolaşım sistemini oluşturan yapı ve organların görevlerini model üzerinde bilimsel olarak gözlemleyebilme
+- position: 12
+  code: fen_fb_7_3_4
+  official_code: FB.7.3.4
+  description: Kan bağışının toplumsal dayanışma açısından önemini tartışabilme
+- position: 13
+  code: fen_fb_7_3_5
+  official_code: FB.7.3.5
+  description: Dolaşım sisteminin sağlığı için yapılması gerekenler konusunda bilgi toplayabilme
+- position: 14
+  code: fen_fb_7_3_6
+  official_code: FB.7.3.6
+  description: Solunum sistemini oluşturan yapı ve organların görevlerini model üzerinde bilimsel olarak gözlemleyebilme
+- position: 15
+  code: fen_fb_7_3_7
+  official_code: FB.7.3.7
+  description: Solunum sisteminin sağlığı için yapılması gerekenler konusunda bilgi toplayabilme
+- position: 16
+  code: fen_fb_7_3_8
+  official_code: FB.7.3.8
+  description: Boşaltım sistemini oluşturan yapı ve organları model üzerinde bilimsel olarak gözlemleyebilme
+- position: 17
+  code: fen_fb_7_3_9
+  official_code: FB.7.3.9
+  description: Boşaltım sisteminin sağlığı için yapılması gerekenler konusunda bilgi toplayabilme
+- position: 18
+  code: fen_fb_7_4_1
+  official_code: FB.7.4.1
+  description: Ortam değiştiren ışığın izlediği yolu gözlemleyerek kırılma olayına yönelik bilimsel çıkarım yapabilme
+- position: 19
+  code: fen_fb_7_4_2
+  official_code: FB.7.4.2
+  description: Mercek çeşitlerine yönelik bilimsel çıkarım yapabilme
+- position: 20
+  code: fen_fb_7_4_3
+  official_code: FB.7.4.3
+  description: Merceklerin günlük hayatta kullanım alanlarını örneklerle sınıflandırabilme
+- position: 21
+  code: fen_fb_7_5_1
+  official_code: FB.7.5.1
+  description: Atomun yapısını ve yapısındaki temel parçacıkları çözümleyebilme
+- position: 22
+  code: fen_fb_7_5_2
+  official_code: FB.7.5.2
+  description: Geçmişten günümüze atom kavramı ile ilgili bilimsel bilgilerin değişebileceğini sorgulayabilme
+- position: 23
+  code: fen_fb_7_5_3
+  official_code: FB.7.5.3
+  description: Farklı moleküllere ait bilimsel model oluşturabilme
+- position: 24
+  code: fen_fb_7_5_4
+  official_code: FB.7.5.4
+  description: Saf maddeleri element ve bileşik olarak sınıflandırabilme
+- position: 25
+  code: fen_fb_7_5_5
+  official_code: FB.7.5.5
+  description: Periyodik tablodaki ilk 18 elementin isimlerini sembolleriyle yapılandırabilme
+- position: 26
+  code: fen_fb_7_5_6
+  official_code: FB.7.5.6
+  description: Periyodik tabloda grup ve periyotları karşılaştırabilme
+- position: 27
+  code: fen_fb_7_5_7
+  official_code: FB.7.5.7
+  description: Bileşiklerin isimlerini formülleriyle yapılandırabilme
+- position: 28
+  code: fen_fb_7_5_8
+  official_code: FB.7.5.8
+  description: Karışımları homojen ve heterojen olarak sınıflandırabilme
+- position: 29
+  code: fen_fb_7_5_9
+  official_code: FB.7.5.9
+  description: Çözünme hızına etki eden faktörler ile ilgili hipotez oluşturabilme
+- position: 30
+  code: fen_fb_7_5_10
+  official_code: FB.7.5.10
+  description: Karışımları ayırmak için çeşitli deney yapabilme
+- position: 31
+  code: fen_fb_7_6_1
+  official_code: FB.7.6.1
+  description: Elektriklenme ile ilgili bilgi toplayabilme
+- position: 32
+  code: fen_fb_7_6_2
+  official_code: FB.7.6.2
+  description: Elektriklenme çeşitlerini belirlemeye yönelik deney yapabilme
+- position: 33
+  code: fen_fb_7_6_3
+  official_code: FB.7.6.3
+  description: Cisimlerin elektrik yüklerini sınıflandırabilme
+- position: 34
+  code: fen_fb_7_7_1
+  official_code: FB.7.7.1
+  description: Besin zincirindeki canlılar arasındaki ilişkileri yapılandırabilme
+- position: 35
+  code: fen_fb_7_7_2
+  official_code: FB.7.7.2
+  description: Kaynakların tasarruflu kullanımının önemini sorgulayabilme.
+themes:
+- position: 1
+  theme_number: 1
+  title: Uzay Çağı
+  hours: 14
+  tymm_unit_id: 416
+  tymm_url: https://tymm.meb.gov.tr/x/unite/416
+  summary: null
+  content_framework:
+  - Türkiye ve Uzay Araştırmaları
+  - Uzayda Neler Var?
+  outcomes:
+  - official_code: FB.7.1.1
+    components:
+    - a) Uzay araştırmaları için geliştirilen teknolojilerin özelliklerini belirler.
+    - b) Uzay araştırmaları için geliştirilen teknolojilerin özelliklerine göre benzerliklerini listeler.
+    - c) Uzay araştırmaları için geliştirilen teknolojilerin özelliklerine göre farklılıklarını listeler.
+  - official_code: FB.7.1.2
+    components:
+    - a) Uzay gözlem araçları ile ilgili model önerir.
+    - b) Uzay gözlem araçları ile ilgili hazırladığı modeli yeni kanıtlara göre yeniler.
+  - official_code: FB.7.1.3
+    components:
+    - a) Uzay araştırmalarının yol açabileceği problemleri yapılandırır.
+    - b) Uzay araştırmalarının yol açabileceği problemleri özetler.
+    - c) Uzay araştırmalarının yol açabileceği problemlerin çözümüne yönelik veriye dayalı tahminde bulunur.
+    - ç) Uzay araştırmalarının yol açabileceği problemlerin çözümüne yönelik önermeler üzerinden akıl yürütür.
+    - d) Uzay araştırmalarının yol açabileceği problemlerin çözümüne ilişkin değerlendirmede bulunur.
+  - official_code: FB.7.1.4
+    components:
+    - a) Yıldızların yaşamını inceleyerek hiyerarşik ilişkileri ortaya koyar.
+    - b) Yıldızların yaşamı ile ilgili elde ettiği ilişkilere dayalı unsurlardan uyumlu bir bütün oluşturur.
+  - official_code: FB.7.1.5
+    components:
+    - a) Yıldız, galaksi ve evren kavramlarını inceleyerek hiyerarşik ilişkileri ortaya koyar.
+    - b) Yıldız, galaksi ve evren kavramları ile ilgili elde ettiği ilişkilere dayalı unsurlardan uyumlu bir bütün oluşturur.
+- position: 2
+  theme_number: 2
+  title: Kuvvet Ve Enerjiyi Keşfedelim
+  hours: 20
+  tymm_unit_id: 429
+  tymm_url: https://tymm.meb.gov.tr/x/unite/429
+  summary: null
+  content_framework:
+  - Kuvvet, İş ve Enerji İlişkisi
+  - Enerji Dönüşümleri
+  outcomes:
+  - official_code: FB.7.2.1
+    components:
+    - a) Fiziksel anlamda yapılan işin niteliklerini tanımlar.
+    - b) Fiziksel anlamda yapılan işin farklı örneklerini gözlemleyerek verileri toplar ve kaydeder.
+    - c) Fiziksel anlamda yapılan işin kuvvet ve yer değiştirmeye bağlı olduğunu yorumlar ve değerlendirir.
+  - official_code: FB.7.2.2
+    components:
+    - a) Kinetik ve potansiyel enerjinin özelliklerini belirler.
+    - b) Kinetik ve potansiyel enerjinin benzer özelliklerini listeler.
+    - c) Kinetik ve potansiyel enerjinin farklı özelliklerini listeler.
+  - official_code: FB.7.2.3
+    components:
+    - a) Kinetik ve potansiyel enerjinin birbirine dönüşümüne yönelik örüntü bulur.
+    - b) Enerjinin korunumuna yönelik genelleme yapar.
+- position: 3
+  theme_number: 3
+  title: Vücudumuzdaki Sistemler
+  hours: 32
+  tymm_unit_id: 430
+  tymm_url: https://tymm.meb.gov.tr/x/unite/430
+  summary: null
+  content_framework:
+  - Sindirim Sistemi
+  - Dolaşım Sistemi
+  - Solunum Sistemi
+  - Boşaltım Sistemi
+  outcomes:
+  - official_code: FB.7.3.1
+    components:
+    - a) Sindirim sistemini oluşturan yapı ve organların niteliklerini tanımlar.
+    - b) Sindirim sistemini oluşturan yapı ve organları model üzerinde inceleyerek gözlem verilerini kaydeder.
+    - c) Sindirim sistemini oluşturan yapı ve organların görevlerini açıklar.
+  - official_code: FB.7.3.2
+    components:
+    - a) Sindirim sisteminin sağlığı ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak sindirim sisteminin sağlığı hakkında bilgiler bulur.
+    - c) Sindirim sisteminin sağlığı hakkında bulduğu bilgileri doğrular.
+    - ç) Sindirim sisteminin sağlığı hakkında bulduğu bilgileri kaydeder.
+  - official_code: FB.7.3.3
+    components:
+    - a) Dolaşım sistemini oluşturan yapı ve organların niteliklerini tanımlar.
+    - b) Dolaşım sistemini oluşturan yapı ve organları model üzerinde inceleyerek gözlem verilerini kaydeder.
+    - c) Dolaşım sistemini oluşturan yapı ve organların görevlerini açıklar.
+  - official_code: FB.7.3.4
+    components:
+    - a) Kan bağışının toplumsal dayanışma açısından önemine yönelik mantıksal temellendirme yapar.
+    - b) Kan bağışının toplumsal dayanışma açısından önemine yönelik mantıksal çelişkileri tespit eder.
+    - c) Kan bağışının toplumsal dayanışma açısından önemi konusunda geçerli fikirler oluşturur.
+  - official_code: FB.7.3.5
+    components:
+    - a) Dolaşım sisteminin sağlığı ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği aracı kullanarak dolaşım sisteminin sağlığı hakkında bilgiler bulur.
+    - c) Dolaşım sisteminin sağlığı hakkında bulduğu bilgileri doğrular.
+    - ç) Dolaşım sisteminin sağlığı hakkında bulduğu bilgileri kaydeder.
+  - official_code: FB.7.3.6
+    components:
+    - a) Solunum sistemini oluşturan yapı ve organların niteliklerini tanımlar.
+    - b) Solunum sistemini oluşturan yapı ve organları model üzerinde inceleyerek gözlem verilerini kaydeder.
+    - c) Solunum sistemini oluşturan yapı ve organların görevlerini açıklar.
+  - official_code: FB.7.3.7
+    components:
+    - a) Solunum sisteminin sağlığı ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği aracı kullanarak solunum sisteminin sağlığı hakkında bilgiler bulur.
+    - c) Solunum sisteminin sağlığı hakkında bulduğu bilgileri doğrular.
+    - ç) Solunum sisteminin sağlığı hakkında bulduğu bilgileri kaydeder.
+  - official_code: FB.7.3.8
+    components:
+    - a) Boşaltım sistemini oluşturan yapı ve organların niteliklerini tanımlar.
+    - b) Boşaltım sistemini oluşturan yapı ve organları model üzerinde inceleyerek gözlem verilerini kaydeder.
+    - c) Boşaltım sistemini oluşturan yapı ve organların özelliklerini açıklar.
+  - official_code: FB.7.3.9
+    components:
+    - a) Boşaltım sisteminin sağlığı ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği aracı kullanarak boşaltım sisteminin sağlığı hakkında bilgiler bulur.
+    - c) Boşaltım sisteminin sağlığı hakkında bulduğu bilgileri doğrular.
+    - ç) Boşaltım sisteminin sağlığı hakkında ulaştığı bilgileri kaydeder.
+- position: 4
+  theme_number: 4
+  title: Işığın Kırılması Ve Mercekler
+  hours: 14
+  tymm_unit_id: 431
+  tymm_url: https://tymm.meb.gov.tr/x/unite/431
+  summary: null
+  content_framework:
+  - Işığın Kırılması
+  - Mercekler
+  outcomes:
+  - official_code: FB.7.4.1
+    components:
+    - a) Işık ışınlarının kırılmasına yönelik nitelikleri tanımlar.
+    - b) Farklı yoğunluklara sahip ortamlarda ışığın kırılmasına yönelik verileri toplayarak kaydeder.
+    - c) Az yoğun ortamda ve çok yoğun ortamda ışığın izlediği yolları yorumlar ve değerlendirir.
+  - official_code: FB.7.4.2
+    components:
+    - a) Mercek çeşitlerinin niteliklerini deneyerek tanımlar.
+    - b) Mercek çeşitlerini kullanarak özelliklerine yönelik veri kaydeder.
+    - c) Mercekleri ince ve kalın kenarlı mercek olarak yorumlar ve değerlendirir.
+  - official_code: FB.7.4.3
+    components:
+    - a) Merceklerin kullanım alanlarını belirler.
+    - b) Merceklerin kullanım alanlarını niteliklerine göre ayrıştırır.
+    - c) Merceklerin kullanım alanlarını gruplandırır.
+    - ç) Merceklerin kullanım alanlarını niteliklerine göre etiketler.
+- position: 5
+  theme_number: 5
+  title: Maddenin Doğasına Yolculuk
+  hours: 34
+  tymm_unit_id: 432
+  tymm_url: https://tymm.meb.gov.tr/x/unite/432
+  summary: null
+  content_framework:
+  - Maddenin Tanecikli Yapısı
+  - Saf Maddeler
+  - Karışımlar
+  - Karışımların Ayrılması
+  outcomes:
+  - official_code: FB.7.5.1
+    components:
+    - a) Atomu oluşturan temel parçacıkları belirler.
+    - b) Atomu oluşturan temel parçacıklar arasındaki ilişkileri belirler.
+  - official_code: FB.7.5.2
+    components:
+    - a) Geçmişten günümüze atomun sürecini açıklar.
+    - b) Geçmişten günümüze atom ile ilgili sorular sorar.
+    - c) Geçmişten günümüze atom ile ilgili bilgi toplar.
+    - ç) Toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Toplanan bilgiler üzerinde çıkarım yapar.
+  - official_code: FB.7.5.3
+    components:
+    - a) Aynı veya farklı atomların bir araya gelmesiyle ilgili molekül modeli önerir.
+    - b) Yeni kanıtlarla modeli yeniler.
+  - official_code: FB.7.5.4
+    components:
+    - a) Saf maddelerin farklı yapıda olduğunu belirler.
+    - b) Saf maddeleri niteliklerine göre ayrıştırır.
+    - c) Saf maddeleri element ve bileşik olarak sınıflar.
+    - ç) Çevresindeki maddeleri element ve bileşik olarak etiketlendirir.
+  - official_code: FB.7.5.5
+    components:
+    - a) Periyodik tablodaki ilk 18 elementin isimlerini ve sembollerini inceleyerek mantıksal ilişkiler ortaya koyar.
+    - b) Konu ile ilgili ön öğrenmelerine bağlı olarak uyumlu bir bütün oluşturur.
+  - official_code: FB.7.5.6
+    components:
+    - a) Periyodik tabloda grup ve periyotlara ilişkin özellikleri belirler.
+    - b) Belirlenen özelliklere ilişkin benzerlikleri listeler.
+    - c) Belirlenen özelliklere ilişkin farklılıkları listeler.
+  - official_code: FB.7.5.7
+    components:
+    - a) Yaygın kullanılan bileşiklerin formüllerini inceleyerek mantıksal ilişkiler ortaya koyar.
+    - b) Konu ile ilgili ön öğrenmelerine bağlı olarak uyumlu bir bütün oluşturur.
+  - official_code: FB.7.5.8
+    components:
+    - a) Karışımların görünümlerinin farklı yapıda olduğunu belirler.
+    - b) Farklı görünümlerdeki karışımları niteliklerine göre ayrıştırır.
+    - c) Karışımları homojen ve heterojen olarak gruplandırır.
+    - ç) Çevresindeki maddeleri homojen ve heterojen karışım olarak etiketler.
+  - official_code: FB.7.5.9
+    components:
+    - a) Çözünme hızını etkileyen faktörleri tanımlar.
+    - b) Çözünme hızı ile onu etkileyen faktörler arasındaki neden sonuç ilişkilerini belirler.
+    - c) Çözünme hızını etkileyen değişkenleri belirler.
+    - ç) Temas yüzeyi, karıştırma ve sıcaklık değişkenlerini kontrol eder.
+    - d) Çözünme hızını etkileyen faktörlere ait önermeler sunar.
+  - official_code: FB.7.5.10
+    components:
+    - a) Farklı karışımları ayırmak için deney tasarlar.
+    - b) Deney ile ilgili ölçme ve veri analizi yapar.
+- position: 6
+  theme_number: 6
+  title: Elektriklenme
+  hours: 12
+  tymm_unit_id: 433
+  tymm_url: https://tymm.meb.gov.tr/x/unite/433
+  summary: null
+  content_framework:
+  - Elektrik Yükleri ve Elektriklenme
+  outcomes:
+  - official_code: FB.7.6.1
+    components:
+    - a) Elektriklenme ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak elektriklenme hakkında bilgileri bulur.
+    - c) Elektriklenme ile ilgili bulduğu bilgileri doğrular.
+    - ç) Elektriklenme ile ilgili bulduğu bilgileri kaydeder.
+  - official_code: FB.7.6.2
+    components:
+    - a) Elektriklenme çeşitlerini gözlemleyebilecekleri bir deney tasarlar.
+    - b) Deneyle ilgili ölçme ve veri analizi yapar.
+  - official_code: FB.7.6.3
+    components:
+    - a) Cisimlerin elektrik yüklerinin niteliklerini belirler.
+    - b) Cisimlerin yük durumlarını ayrıştırır.
+    - c) Cisimlerin yük durumlarını gruplandırır.
+    - ç) Cisimlerin yük durumlarını negatif, pozitif ve nötr olarak etiketler.
+- position: 7
+  theme_number: 7
+  title: Sürdürülebilir Yaşam Ve Enerji
+  hours: 12
+  tymm_unit_id: 434
+  tymm_url: https://tymm.meb.gov.tr/x/unite/434
+  summary: null
+  content_framework:
+  - Besin Zinciri ve Enerji Akışı
+  - Sürdürülebilir Yaşam
+  outcomes:
+  - official_code: FB.7.7.1
+    components:
+    - a) Besin zincirindeki canlılar arasındaki nedensel ilişkileri ortaya koyar.
+    - b) Besin zincirini uyumlu bir bütün olarak açıklar.
+  - official_code: FB.7.7.2
+    components:
+    - a) Kaynakların tasarruflu kullanımı ile ilgili problemi tanımlar.
+    - b) Kaynakların tasarruflu kullanımına yönelik çözüm bulmak için model geliştirir.
+    - c) Kaynakların tasarruflu kullanımına yönelik planladığı araştırmayı gerçekleştirir.
+    - ç) Kaynakların tasarruflu kullanımına yönelik analiz ettiği verileri yorumlar.
+    - d) Kaynakların tasarruflu kullanımına yönelik kanıta dayalı çözüm üretir.
+    - e) Kaynakların tasarruflu kullanımına yönelik bilgileri değerlendirir ve paylaşır.

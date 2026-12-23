@@ -1,0 +1,172 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: trafik_guvenligi
+subject_name: Trafik Güvenliği
+program:
+  code: tg_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 12
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: tg_tg_4_1_1
+  official_code: TG.4.1.1
+  description: Trafik ile ilgili temel kavramlar hakkında bilgi toplayabilme
+- position: 2
+  code: tg_tg_4_1_2
+  official_code: TG.4.1.2
+  description: Trafik kurallarının gereği ve önemini özetleyebilme
+- position: 3
+  code: tg_tg_4_1_3
+  official_code: TG.4.1.3
+  description: Trafik işaret levhalarını sınıflandırabilme
+- position: 4
+  code: tg_tg_4_1_4
+  official_code: TG.4.1.4
+  description: Temel trafik kurallarına uyabilme
+- position: 5
+  code: tg_tg_4_2_1
+  official_code: TG.4.2.1
+  description: Trafikteki ulaşım araçlarını karşılaştırabilme
+- position: 6
+  code: tg_tg_4_2_2
+  official_code: TG.4.2.2
+  description: Trafikte geçiş üstünlüğü olan ulaşım araçlarını tanıyabilme
+- position: 7
+  code: tg_tg_4_2_3
+  official_code: TG.4.2.3
+  description: Teknolojinin trafik güvenliği ve ulaşım araçları üzerindeki etkisini sorgulayabilme
+- position: 8
+  code: tg_tg_4_2_4
+  official_code: TG.4.2.4
+  description: Trafikte tehlike oluşturabilecek durumları güvenlik açısından gözleme dayalı tahmin edebilme
+- position: 9
+  code: tg_tg_4_3_1
+  official_code: TG.4.3.1
+  description: Trafikteki hak ve sorumluluklarını sorgulayabilme
+- position: 10
+  code: tg_tg_4_3_2
+  official_code: TG.4.3.2
+  description: Davranış biçimlerinin trafikteki iletişime etkisini değerlendirebilme
+- position: 11
+  code: tg_tg_4_4_1
+  official_code: TG.4.4.1
+  description: Taşıtlarda bulunması gereken ilk yardım malzemelerine ilişkin bilgi toplayabilme
+- position: 12
+  code: tg_tg_4_4_2
+  official_code: TG.4.4.2
+  description: Trafikte acil durumlarda doğru davranış biçimlerini belirleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: '1. Öğrenme Alanı: Trafikte Güvenli Adımlar'
+  hours: 11
+  tymm_unit_id: 615
+  tymm_url: https://tymm.meb.gov.tr/x/unite/615
+  summary: null
+  content_framework:
+  - Trafikle İlgili Temel Kavramlar
+  - Trafik Kurallarının Gereği ve Önemi
+  - Temel Trafik İşaret Levhaları
+  - Temel Trafik Kurallarına Uyma
+  outcomes:
+  - official_code: TG.4.1.1
+    components:
+    - a) Trafik ile ilgili temel kavramlara ulaşmak için kullanacağı araçları belirler.
+    - b) Trafik ile ilgili temel kavramlara ait bilgileri bulur.
+    - c) Trafik ile ilgili temel kavramlara ait ulaşılan bilgileri doğrular.
+    - ç) Trafik ile ilgili temel kavramlara ait ulaşılan bilgileri kaydeder.
+  - official_code: TG.4.1.2
+    components:
+    - a) Trafik kurallarının gereği ve önemiyle ilgili çözümleme yapar.
+    - b) Trafik kurallarını (yaya, sürücü, yolcu için) sınıflandırır.
+    - c) Trafik kurallarının gereği ve önemini kendi cümleleriyle yorumlar.
+  - official_code: TG.4.1.3
+    components:
+    - a) Temel trafik işaret levhalarının şekilsel özelliklerini belirler.
+    - b) Temel trafik işaret levhalarını şekilsel özelliklerine göre ayırır.
+    - c) Temel trafik işaret levhalarını (bilgilendirme, uyarı, yasaklama amaçlı levhalar) tasnif eder.
+    - ç) Temel trafik işaret levhalarını etiketler.
+  - official_code: TG.4.1.4
+    components: []
+- position: 2
+  theme_number: 2
+  title: '2. Öğrenme Alanı: Ulaşım Araçları Ve Güvenli Yolculuk'
+  hours: 11
+  tymm_unit_id: 617
+  tymm_url: https://tymm.meb.gov.tr/x/unite/617
+  summary: null
+  content_framework:
+  - Ulaşım Araçları ve Özellikleri
+  - Geçiş Üstünlüğüne Sahip Ulaşım Araçları
+  - Teknolojinin Trafik Güvenliği ve Ulaşım Araçları Üzerindeki Etkisi
+  - Trafikte Tehlike Oluşturabilecek Durumlar
+  outcomes:
+  - official_code: TG.4.2.1
+    components:
+    - a) Trafikteki ulaşım araçlarının özelliklerini belirler.
+    - b) Trafikteki ulaşım araçlarının benzerliklerini listeler.
+    - c) Trafikteki ulaşım araçlarının farklılıklarını listeler.
+  - official_code: TG.4.2.2
+    components: []
+  - official_code: TG.4.2.3
+    components:
+    - a) Teknolojinin trafik güvenliği ve ulaşım araçları üzerindeki etkisini tanımlar.
+    - b) Teknolojinin trafik güvenliği ve ulaşım araçları üzerindeki etkisiyle ilgili sorular sorar.
+    - c) Teknolojinin trafik güvenliği ve ulaşım araçları üzerindeki etkisi hakkında bilgi toplar.
+    - ç) Teknolojinin trafik güvenliği ve ulaşım araçları üzerindeki etkisi ile ilgili topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Teknolojinin trafik güvenliği ve ulaşım araçları üzerindeki etkisine yönelik çıkarımda bulunur.
+  - official_code: TG.4.2.4
+    components:
+    - a) Trafikte tehlike oluşturabilecek durumları ön gözlem ve/veya deneyimi ilişkilendirir.
+    - b) Trafikte tehlike oluşturabilecek durumlara ilişkin çıkarım yapar.
+    - c) Trafikte tehlike oluşturabilecek durumlara ilişkin yargıda bulunur.
+- position: 3
+  theme_number: 3
+  title: '3. Öğrenme Alanı: Trafikte Haklar, Sorumluluklar Ve İletişim'
+  hours: 5
+  tymm_unit_id: 622
+  tymm_url: https://tymm.meb.gov.tr/x/unite/622
+  summary: null
+  content_framework:
+  - Trafikteki Hak ve Sorumluluklar
+  - İnsan Davranışlarının Trafikteki İletişime Etkisi
+  outcomes:
+  - official_code: TG.4.3.1
+    components:
+    - a) Trafikteki hak ve sorumluluklarını tanımlar.
+    - b) Trafikteki hak ve sorumlulukları ile ilgili sorular sorar.
+    - c) Trafikteki hak ve sorumlulukları ile ilgili bilgi toplar.
+    - ç) Trafikteki hak ve sorumlulukları ile ilgili topladığı bilginin doğruluğunu değerlendirir.
+    - d) Trafikteki hak ve sorumlulukları ile ilgili topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: TG.4.3.2
+    components:
+    - a) Davranış biçimlerinin trafikteki iletişime etkisine ilişkin ölçüt belirler.
+    - b) Davranış biçimlerinin trafikteki iletişime etkisini gözlemleyerek ölçer.
+    - c) Davranış biçimlerinin trafikteki iletişime etkisine ilişkin gözlem sonuçlarını belirlediği ölçütlere göre karşılaştırır.
+    - ç) Davranış biçimlerinin trafikteki iletişime etkisine yönelik yapılan karşılaştırmalara ilişkin yargıda bulunur
+- position: 4
+  theme_number: 4
+  title: '4. Öğrenme Alanı: Trafikte İlk Yardım Ve Acil Durumlar'
+  hours: 5
+  tymm_unit_id: 624
+  tymm_url: https://tymm.meb.gov.tr/x/unite/624
+  summary: null
+  content_framework:
+  - Taşıtlarda Bulunması Gereken İlk Yardım Malzemeleri
+  - Trafikte Acil Durumlarda Doğru Davranış Biçimleri
+  outcomes:
+  - official_code: TG.4.4.1
+    components:
+    - a) Taşıtlarda bulunması gereken ilk yardım malzemelerine ilişkin bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak taşıtlarda bulunması gereken ilk yardım malzemelerine dair bilgilere ulaşır.
+    - c) Taşıtlarda bulunması gereken ilk yardım malzemelerine ilişkin ulaşılan bilgileri doğrular.
+    - ç) Taşıtlarda bulunması gereken ilk yardım malzemelerine ilişkin ulaşılan bilgileri kaydeder.
+  - official_code: TG.4.4.2
+    components: []

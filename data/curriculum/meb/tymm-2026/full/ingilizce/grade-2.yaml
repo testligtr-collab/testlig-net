@@ -1,0 +1,1629 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: ingilizce
+subject_name: İngilizce
+program:
+  code: ing_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 138
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: ing_eng_2_1_l1
+  official_code: ENG.2.1.L1
+  description: Pupils can get ready for the listening/watching-comprehension process for the current content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations”.
+- position: 2
+  code: ing_eng_2_1_l2
+  official_code: ENG.2.1.L2
+  description: Pupils can bring information about the current content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” together with key details and main components while listening/watching it.
+- position: 3
+  code: ing_eng_2_1_l3
+  official_code: ENG.2.1.L3
+  description: Pupils can make meaning of/derive meaning from the current content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” through details by listening/watching it carefully.
+- position: 4
+  code: ing_eng_2_1_l4
+  official_code: ENG.2.1.L4
+  description: Pupils can convey their knowledge, experience, thoughts, and feelings about the whole listening/watching-comprehension process in relation to the current content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” in a very simple way.
+- position: 5
+  code: ing_eng_2_1_p1
+  official_code: ENG.2.1.P1
+  description: Pupils can select and use the target phonological elements of the current content about “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” accurately, authentically, and naturally through spontaneous selection and using it in an appropriate and effective way when communicating with others.
+- position: 6
+  code: ing_eng_2_1_r1
+  official_code: ENG.2.1.R1
+  description: Pupils can get ready for the reading-comprehension process about the current content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations”.
+- position: 7
+  code: ing_eng_2_1_r2
+  official_code: ENG.2.1.R2
+  description: Pupils can bring information about the current content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” through skimming (looking quickly at) the audio-visual elements and reading the content very quickly.
+- position: 8
+  code: ing_eng_2_1_r3
+  official_code: ENG.2.1.R3
+  description: Pupils can make meaning of/derive meaning from the current content about “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” by reading it carefully.
+- position: 9
+  code: ing_eng_2_1_r4
+  official_code: ENG.2.1.R4
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the readingcomprehension process about the current content, “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” for reflection in relation to themselves or others, both individually and/or with others.
+- position: 10
+  code: ing_eng_2_1_v1
+  official_code: ENG.2.1.V1
+  description: Pupils can select and use the target vocabulary of the current content about “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 11
+  code: ing_eng_2_1_g1
+  official_code: ENG.2.1.G1
+  description: Pupils can select and use the language including target grammatical elements of the current content about “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 12
+  code: ing_eng_2_1_w1
+  official_code: ENG.2.1.W1
+  description: Pupils can get ready for the writing-expression process about the current content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” in an age- and level-appropriate way.
+- position: 13
+  code: ing_eng_2_1_w2
+  official_code: ENG.2.1.W2
+  description: Pupils can copy the model/example on the writing task about the current content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” based on the model/example provided to practise for further writing activities.
+- position: 14
+  code: ing_eng_2_1_w3
+  official_code: ENG.2.1.W3
+  description: Pupils can organise and form a content for the assigned writing task on the current content “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” based on the model/example provided.
+- position: 15
+  code: ing_eng_2_1_w4
+  official_code: ENG.2.1.W4
+  description: Pupils can practise writing by constructing content for the assigned writing task on the current content “greetings and introductions at school; people and places at school; days of the week; national days and celebrations”.
+- position: 16
+  code: ing_eng_2_1_w5
+  official_code: ENG.2.1.W5
+  description: Pupils can reorganise and use information by reconstructing it in the new written tasks about the “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” to communicate with other people.
+- position: 17
+  code: ing_eng_2_1_w6
+  official_code: ENG.2.1.W6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writingexpression process about the current content, “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 18
+  code: ing_eng_2_1_s1
+  official_code: ENG.2.1.S1
+  description: Pupils can get ready for speaking-expression process about the current content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” with the help of supplementary audio-visual materials.
+- position: 19
+  code: ing_eng_2_1_s2
+  official_code: ENG.2.1.S2
+  description: Pupils can imitate the model/example for producing verbal content about the current theme on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations”.
+- position: 20
+  code: ing_eng_2_1_s3
+  official_code: ENG.2.1.S3
+  description: Pupils can organise simple new verbal content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” by speaking accurately, efficiently, and authentically.
+- position: 21
+  code: ing_eng_2_1_s4
+  official_code: ENG.2.1.S4
+  description: Pupils can form a simple new verbal content on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” through reconstruction by speaking accurately, efficiently, and authentically.
+- position: 22
+  code: ing_eng_2_1_s5
+  official_code: ENG.2.1.S5
+  description: Pupils can reorganise and use information about the current theme on “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” by reconstructing it to communicate with other people.
+- position: 23
+  code: ing_eng_2_1_s6
+  official_code: ENG.2.1.S6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writingexpression process about the current content, “greetings and introductions at school; people and places at school; days of the week; national days and celebrations” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 24
+  code: ing_eng_2_2_l1
+  official_code: ENG.2.2.L1
+  description: Pupils can get ready for the listening/watching-comprehension process for the current content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours”.
+- position: 25
+  code: ing_eng_2_2_l2
+  official_code: ENG.2.2.L2
+  description: Pupils can bring information about the current content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” together with key details and main components while listening/watching it.
+- position: 26
+  code: ing_eng_2_2_l3
+  official_code: ENG.2.2.L3
+  description: Pupils can make meaning of/derive meaning from the current content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” through details by listening/watching it carefully.
+- position: 27
+  code: ing_eng_2_2_l4
+  official_code: ENG.2.2.L4
+  description: Pupils can convey their knowledge, experience, thoughts, and feelings about the whole listening/watching-comprehension process in relation to the current content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” in a very simple way.
+- position: 28
+  code: ing_eng_2_2_p1
+  official_code: ENG.2.2.P1
+  description: Pupils can select and use the target phonological elements of the current content about “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” accurately, authentically, and naturally through spontaneous selection and using it in an appropriate and effective way when communicating with others.
+- position: 29
+  code: ing_eng_2_2_r1
+  official_code: ENG.2.2.R1
+  description: Pupils can get ready for the reading-comprehension process about the current content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours”.
+- position: 30
+  code: ing_eng_2_2_r2
+  official_code: ENG.2.2.R2
+  description: Pupils can bring information about the current content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” through skimming (looking quickly at) the audio-visual elements and reading the content very quickly.
+- position: 31
+  code: ing_eng_2_2_r3
+  official_code: ENG.2.2.R3
+  description: Pupils can make meaning of/derive meaning from the current content about “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” by reading it carefully.
+- position: 32
+  code: ing_eng_2_2_r4
+  official_code: ENG.2.2.R4
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the reading-comprehension process about the current content, “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” for reflection in relation to themselves or others, both individually and/or with others.
+- position: 33
+  code: ing_eng_2_2_v1
+  official_code: ENG.2.2.V1
+  description: Pupils can select and use the target vocabulary of the current content about “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 34
+  code: ing_eng_2_2_g1
+  official_code: ENG.2.2.G1
+  description: Pupils can select and use the language including target grammatical elements of the current content about “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 35
+  code: ing_eng_2_2_w1
+  official_code: ENG.2.2.W1
+  description: Pupils can get ready for the writing-expression process about the current content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” in an age- and level-appropriate way.
+- position: 36
+  code: ing_eng_2_2_w2
+  official_code: ENG.2.2.W2
+  description: Pupils can copy the model/example on the writing task about the current content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” based on the model/example provided to practise for further writing activities.
+- position: 37
+  code: ing_eng_2_2_w3
+  official_code: ENG.2.2.W3
+  description: Pupils can organise and form a content for the assigned writing task on the current content “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” based on the model/example provided.
+- position: 38
+  code: ing_eng_2_2_w4
+  official_code: ENG.2.2.W4
+  description: Pupils can practise writing by constructing content for the assigned writing task on the current content “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours”.
+- position: 39
+  code: ing_eng_2_2_w5
+  official_code: ENG.2.2.W5
+  description: Pupils can reorganise and use information by reconstructing it in the new written tasks about the “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” to communicate with other people.
+- position: 40
+  code: ing_eng_2_2_w6
+  official_code: ENG.2.2.W6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writingexpression process about the current content, “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 41
+  code: ing_eng_2_2_s1
+  official_code: ENG.2.2.S1
+  description: Pupils can get ready for speaking-expression process about the current content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” with the help of supplementary audio-visual materials.
+- position: 42
+  code: ing_eng_2_2_s2
+  official_code: ENG.2.2.S2
+  description: Pupils can imitate the model/example for producing verbal content about the current theme on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours”.
+- position: 43
+  code: ing_eng_2_2_s3
+  official_code: ENG.2.2.S3
+  description: Pupils can organise simple new verbal content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” by speaking accurately, efficiently, and authentically.
+- position: 44
+  code: ing_eng_2_2_s4
+  official_code: ENG.2.2.S4
+  description: Pupils can form a simple new verbal content on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” through reconstruction by speaking accurately, efficiently, and authentically.
+- position: 45
+  code: ing_eng_2_2_s5
+  official_code: ENG.2.2.S5
+  description: Pupils can reorganise and use information about the current theme on “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” by reconstructing it to communicate with other people.
+- position: 46
+  code: ing_eng_2_2_s6
+  official_code: ENG.2.2.S6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writingexpression process about the current content, “classroom life with classroom instructions and language; classroom furniture, devices and objects; colours” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 47
+  code: ing_eng_2_3_l1
+  official_code: ENG.2.3.L1
+  description: Pupils can get ready for the listening/watching-comprehension process for the current content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”
+- position: 48
+  code: ing_eng_2_3_l2
+  official_code: ENG.2.3.L2
+  description: Pupils can bring information about the current content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” together with key details and main components while listening/watching it.
+- position: 49
+  code: ing_eng_2_3_l3
+  official_code: ENG.2.3.L3
+  description: Pupils can make meaning of/derive meaning from the current content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” through details by listening/watching it carefully.
+- position: 50
+  code: ing_eng_2_3_l4
+  official_code: ENG.2.3.L4
+  description: Pupils can convey their knowledge, experience, thoughts, and feelings about the whole listening/watching-comprehension process in relation to the current content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” in a very simple way.
+- position: 51
+  code: ing_eng_2_3_p1
+  official_code: ENG.2.3.P1
+  description: Pupils can select and use the target phonological elements of the current content about “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” accurately, authentically, and naturally through spontaneous selection and using it in an appropriate and effective way when communicating with others.
+- position: 52
+  code: ing_eng_2_3_r1
+  official_code: ENG.2.3.R1
+  description: Pupils can get ready for the reading-comprehension process about the current content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”.
+- position: 53
+  code: ing_eng_2_3_r2
+  official_code: ENG.2.3.R2
+  description: Pupils can bring information about the current content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” through skimming (looking quickly at) the audio-visual elements and reading the content very quickly.
+- position: 54
+  code: ing_eng_2_3_r3
+  official_code: ENG.2.3.R3
+  description: Pupils can make meaning of/derive meaning from the current content about “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” by reading it carefully.
+- position: 55
+  code: ing_eng_2_3_r4
+  official_code: ENG.2.3.R4
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the reading-comprehension process about the current content, “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” for reflection in relation to themselves or others, both individually and/or with others.
+- position: 56
+  code: ing_eng_2_3_v1
+  official_code: ENG.2.3.V1
+  description: Pupils can select and use the target vocabulary of the current content about “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 57
+  code: ing_eng_2_3_g1
+  official_code: ENG.2.3.G1
+  description: Pupils can select and use the language including target grammatical elements of the current content about “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 58
+  code: ing_eng_2_3_w1
+  official_code: ENG.2.3.W1
+  description: Pupils can get ready for the writing-expression process about the current content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”in an age- and level-appropriate way.
+- position: 59
+  code: ing_eng_2_3_w2
+  official_code: ENG.2.3.W2
+  description: Pupils can copy the model/example on the writing task about the current content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”based on the model/example provided to practise for further writing activities.
+- position: 60
+  code: ing_eng_2_3_w3
+  official_code: ENG.2.3.W3
+  description: Pupils can organise and form a content for the assigned writing task on the current content “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”based on the model/example provided.
+- position: 61
+  code: ing_eng_2_3_w4
+  official_code: ENG.2.3.W4
+  description: Pupils can practise writing by constructing content for the assigned writing task on the current content “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays”.
+- position: 62
+  code: ing_eng_2_3_w5
+  official_code: ENG.2.3.W5
+  description: Pupils can reorganise and use information by reconstructing it in the new written tasks about the “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”to communicate with other people.
+- position: 63
+  code: ing_eng_2_3_w6
+  official_code: ENG.2.3.W6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writing-expression process about the current content, “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 64
+  code: ing_eng_2_3_s1
+  official_code: ENG.2.3.S1
+  description: Pupils can get ready for speaking-expression process about the current content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”with the help of supplementary audio-visual materials.
+- position: 65
+  code: ing_eng_2_3_s2
+  official_code: ENG.2.3.S2
+  description: Pupils can imitate the model/example for producing verbal content about the current theme on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions”.
+- position: 66
+  code: ing_eng_2_3_s3
+  official_code: ENG.2.3.S3
+  description: Pupils can organise simple new verbal content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” by speaking accurately, efficiently, and authentically.
+- position: 67
+  code: ing_eng_2_3_s4
+  official_code: ENG.2.3.S4
+  description: Pupils can form a simple new verbal content on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” through reconstruction by speaking accurately, efficiently, and authentically.
+- position: 68
+  code: ing_eng_2_3_s5
+  official_code: ENG.2.3.S5
+  description: Pupils can reorganise and use information about the current theme on “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” by reconstructing it to communicate with other people.
+- position: 69
+  code: ing_eng_2_3_s6
+  official_code: ENG.2.3.S6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writingexpression process about the current content, “personal life with basic parts of the human body, physical features, clothes, days of the week, ages, and birthdays; weather conditions” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 70
+  code: ing_eng_2_4_l1
+  official_code: ENG.2.4.L1
+  description: Pupils can get ready for the listening/watching-comprehension process for the current content on “family life with family members and family members’ physical appearances and physical features”.
+- position: 71
+  code: ing_eng_2_4_l2
+  official_code: ENG.2.4.L2
+  description: Pupils can bring information about the current content on “family life with family members and family members’ physical appearances and physical features” together with key details and main components while listening/watching it.
+- position: 72
+  code: ing_eng_2_4_l3
+  official_code: ENG.2.4.L3
+  description: Pupils can make meaning of/derive meaning from the current content on “family life with family members and family members’ physical appearances and physical features” through details by listening/watching it carefully.
+- position: 73
+  code: ing_eng_2_4_l4
+  official_code: ENG.2.4.L4
+  description: Pupils can convey their knowledge, experience, thoughts, and feelings about the whole listening/watching-comprehension process in relation to the current content on “family life with family members and family members’ physical appearances and physical features” in a very simple way.
+- position: 74
+  code: ing_eng_2_4_p1
+  official_code: ENG.2.4.P1
+  description: Pupils can select and use the target phonological elements of the current content about “family life with family members and family members’ physical appearances and physical features” accurately, authentically, and naturally through spontaneous selection and using it in an appropriate and effective way when communicating with others.
+- position: 75
+  code: ing_eng_2_4_r1
+  official_code: ENG.2.4.R1
+  description: Pupils can get ready for the reading-comprehension process about the current content on “family life with family members and family members’ physical appearances and physical features”.
+- position: 76
+  code: ing_eng_2_4_r2
+  official_code: ENG.2.4.R2
+  description: Pupils can bring information about the current content on “family life with family members and family members’ physical appearances and physical features” through skimming (looking quickly at) the audio-visual elements and reading the content very quickly.
+- position: 77
+  code: ing_eng_2_4_r3
+  official_code: ENG.2.4.R3
+  description: Pupils can make meaning of/derive meaning from the current content about “family life with family members and family members’ physical appearances and physical features” by reading it carefully.
+- position: 78
+  code: ing_eng_2_4_r4
+  official_code: ENG.2.4.R4
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the reading-comprehension process about the current content, “family life with family members and family members’ physical appearances and physical features” for reflection in relation to themselves or others, both individually and/or with others.
+- position: 79
+  code: ing_eng_2_4_v1
+  official_code: ENG.2.4.V1
+  description: Pupils can select and use the target vocabulary of the current content about “family life with family members and family members’ physical appearances and physical features” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 80
+  code: ing_eng_2_4_g1
+  official_code: ENG.2.4.G1
+  description: Pupils can select and use the language including target grammatical elements of the current content about “family life with family members and family members’ physical appearances and physical features” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 81
+  code: ing_eng_2_4_w1
+  official_code: ENG.2.4.W1
+  description: Pupils can get ready for the writing-expression process about the current content on “family life with family members and family members’ physical appearances and physical features” in an age- and level-appropriate way.
+- position: 82
+  code: ing_eng_2_4_w2
+  official_code: ENG.2.4.W2
+  description: Pupils can copy the model/example on the writing task about the current content on “family life with family members and family members’ physical appearances and physical features” based on the model/example provided to practise for further writing activities.
+- position: 83
+  code: ing_eng_2_4_w3
+  official_code: ENG.2.4.W3
+  description: Pupils can organise and form a content for the assigned writing task on the current content “family life with family members and family members’ physical appearances and physical features” based on the model/example provided.
+- position: 84
+  code: ing_eng_2_4_w4
+  official_code: ENG.2.4.W4
+  description: Pupils can practise writing by constructing content for the assigned writing task on the current content “family life with family members and family members’ physical appearances and physical features”.
+- position: 85
+  code: ing_eng_2_4_w5
+  official_code: ENG.2.4.W5
+  description: Pupils can reorganise and use information by reconstructing it in the new written tasks about the “family life with family members and family members’ physical appearances and physical features” to communicate with other people.
+- position: 86
+  code: ing_eng_2_4_w6
+  official_code: ENG.2.4.W6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writingexpression process about the current content, “family life with family members and family members’ physical appearances and physical features” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 87
+  code: ing_eng_2_4_s1
+  official_code: ENG.2.4.S1
+  description: Pupils can get ready for the speaking-expression process about the current content on “family life with family members and family members’ physical appearances and physical features” with the help of supplementary audio-visual materials.
+- position: 88
+  code: ing_eng_2_4_s2
+  official_code: ENG.2.4.S2
+  description: Pupils can imitate the model/example for producing verbal content about the current theme on “family life with family members and family members’ physical appearances and physical features”.
+- position: 89
+  code: ing_eng_2_4_s3
+  official_code: ENG.2.4.S3
+  description: Pupils can organise simple new verbal content on “family life with family members and family members’ physical appearances and physical features” by speaking accurately, efficiently, and authentically.
+- position: 90
+  code: ing_eng_2_4_s4
+  official_code: ENG.2.4.S4
+  description: Pupils can form a simple new verbal content on “family life with family members and family members’ physical appearances and physical features” through reconstruction by speaking accurately, efficiently, and authentically.
+- position: 91
+  code: ing_eng_2_4_s5
+  official_code: ENG.2.4.S5
+  description: Pupils can reorganise and use information about the current theme on “family life with family members and family members’ physical appearances and physical features” by reconstructing it to communicate with other people.
+- position: 92
+  code: ing_eng_2_4_s6
+  official_code: ENG.2.4.S6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writingexpression process about the current content, “family life with family members and family members’ physical appearances and physical features” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 93
+  code: ing_eng_2_5_l1
+  official_code: ENG.2.5.L1
+  description: Pupils can get ready for the listening/watching-comprehension process for the current content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house”.
+- position: 94
+  code: ing_eng_2_5_l2
+  official_code: ENG.2.5.L2
+  description: Pupils can bring information about the current content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” together with key details and main components while listening/watching it.
+- position: 95
+  code: ing_eng_2_5_l3
+  official_code: ENG.2.5.L3
+  description: Pupils can make meaning of/derive meaning from the current content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” through details by listening/watching it carefully.
+- position: 96
+  code: ing_eng_2_5_l4
+  official_code: ENG.2.5.L4
+  description: Pupils can convey their knowledge, experience, thoughts, and feelings about the whole listening/watching-comprehension process in relation to the current content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” in a very simple way.
+- position: 97
+  code: ing_eng_2_5_p1
+  official_code: ENG.2.5.P1
+  description: Pupils can select and use the target phonological elements of the current content about “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” accurately, authentically, and naturally through spontaneous selection and using it in an appropriate and effective way when communicating with others.
+- position: 98
+  code: ing_eng_2_5_r1
+  official_code: ENG.2.5.R1
+  description: Pupils can get ready for the reading-comprehension process about the current content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house”.
+- position: 99
+  code: ing_eng_2_5_r2
+  official_code: ENG.2.5.R2
+  description: Pupils can bring information about the current content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” through skimming (looking quickly at) the audio-visual elements and reading the content very quickly.
+- position: 100
+  code: ing_eng_2_5_r3
+  official_code: ENG.2.5.R3
+  description: Pupils can make meaning of/derive meaning from the current content about “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” by reading it carefully.
+- position: 101
+  code: ing_eng_2_5_r4
+  official_code: ENG.2.5.R4
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the readingcomprehension process about the current content, “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” for reflection in relation to themselves or others, both individually and/or with others.
+- position: 102
+  code: ing_eng_2_5_v1
+  official_code: ENG.2.5.V1
+  description: Pupils can select and use the target vocabulary of the current content about “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 103
+  code: ing_eng_2_5_g1
+  official_code: ENG.2.5.G1
+  description: Pupils can select and use the language including target grammatical elements of the current content about “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 104
+  code: ing_eng_2_5_w1
+  official_code: ENG.2.5.W1
+  description: Pupils can get ready for the writing-expression process about the current content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” in an age- and level-appropriate way.
+- position: 105
+  code: ing_eng_2_5_w2
+  official_code: ENG.2.5.W2
+  description: Pupils can copy the model/example on the writing task about the current content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” based on the model/example provided to practise for further writing activities.
+- position: 106
+  code: ing_eng_2_5_w3
+  official_code: ENG.2.5.W3
+  description: Pupils can organise and form a content for the assigned writing task on the current content “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” based on the model/example provided.
+- position: 107
+  code: ing_eng_2_5_w4
+  official_code: ENG.2.5.W4
+  description: Pupils can practise writing by constructing content for the assigned writing task on the current content “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house”.
+- position: 108
+  code: ing_eng_2_5_w5
+  official_code: ENG.2.5.W5
+  description: Pupils can reorganise and use information by reconstructing it in the new written tasks about the “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” to communicate with other people.
+- position: 109
+  code: ing_eng_2_5_w6
+  official_code: ENG.2.5.W6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writing-expression process about the current content, “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 110
+  code: ing_eng_2_5_s1
+  official_code: ENG.2.5.S1
+  description: Pupils can get ready for speaking-expression process about the current content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” with the help of supplementary audio-visual materials.
+- position: 111
+  code: ing_eng_2_5_s2
+  official_code: ENG.2.5.S2
+  description: Pupils can imitate the model/example for producing verbal content about the current theme on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house”.
+- position: 112
+  code: ing_eng_2_5_s3
+  official_code: ENG.2.5.S3
+  description: Pupils can organise simple new verbal content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” by speaking accurately, efficiently, and authentically.
+- position: 113
+  code: ing_eng_2_5_s4
+  official_code: ENG.2.5.S4
+  description: Pupils can form a simple new verbal content on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” through reconstruction by speaking accurately, efficiently, and authentically.
+- position: 114
+  code: ing_eng_2_5_s5
+  official_code: ENG.2.5.S5
+  description: Pupils can reorganise and use information about the current theme on “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” by reconstructing it to communicate with other people.
+- position: 115
+  code: ing_eng_2_5_s6
+  official_code: ENG.2.5.S6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writingexpression process about the current content, “homes, houses and neighbourhoods with parts, rooms and furniture in the house; pets in the house” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 116
+  code: ing_eng_2_6_l1
+  official_code: ENG.2.6.L1
+  description: Pupils can get ready for the listening/watching-comprehension process for the current content on “life in the city and the world with basic food types, items, and meals”.
+- position: 117
+  code: ing_eng_2_6_l2
+  official_code: ENG.2.6.L2
+  description: Pupils can bring information about the current content on “life in the city and the world with basic food types, items, and meals” together with key details and main components while listening/watching it.
+- position: 118
+  code: ing_eng_2_6_l3
+  official_code: ENG.2.6.L3
+  description: Pupils can make meaning of/derive meaning from the current content on “life in the city and the world with basic food types, items, and meals” through details by listening/watching it carefully.
+- position: 119
+  code: ing_eng_2_6_l4
+  official_code: ENG.2.6.L4
+  description: Pupils can convey their knowledge, experience, thoughts, and feelings about the whole listening/watching-comprehension process in relation to the current content on “life in the city and the world with basic food types, items, and meals” in a very simple way.
+- position: 120
+  code: ing_eng_2_6_p1
+  official_code: ENG.2.6.P1
+  description: Pupils can select and use the target phonological elements of the current content about “life in the city and the world with basic food types, items, and meals” accurately, authentically, and naturally through spontaneous selection and using it in an appropriate and effective way when communicating with others.
+- position: 121
+  code: ing_eng_2_6_r1
+  official_code: ENG.2.6.R1
+  description: Pupils can get ready for the reading-comprehension process about the current content on “life in the city and the world with basic food types, items, and meals”.
+- position: 122
+  code: ing_eng_2_6_r2
+  official_code: ENG.2.6.R2
+  description: Pupils can bring information about the current content on “life in the city and the world with basic food types, items, and meals” through skimming (looking quickly at) the audio-visual elements and reading the content very quickly.
+- position: 123
+  code: ing_eng_2_6_r3
+  official_code: ENG.2.6.R3
+  description: Pupils can make meaning of/derive meaning from the current content about “life in the city and the world with basic food types, items, and meals” by reading it carefully.
+- position: 124
+  code: ing_eng_2_6_r4
+  official_code: ENG.2.6.R4
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the reading-comprehension process about the current content, “life in the city and the world with basic food types, items, and meals” for reflection in relation to themselves or others, both individually and/or with others.
+- position: 125
+  code: ing_eng_2_6_v1
+  official_code: ENG.2.6.V1
+  description: Pupils can select and use the target vocabulary of the current content about “life in the city and the world with basic food types, items, and meals” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 126
+  code: ing_eng_2_6_g1
+  official_code: ENG.2.6.G1
+  description: Pupils can select and use the language including target grammatical elements of the current content about “life in the city and the world with basic food types, items, and meals” accurately, authentically, spontaneously, and naturally and use it appropriately and effectively when communicating with others.
+- position: 127
+  code: ing_eng_2_6_w1
+  official_code: ENG.2.6.W1
+  description: Pupils can get ready for the writing-expression process about the current content on “life in the city and the world with basic food types, items, and meals” in an age- and level-appropriate way.
+- position: 128
+  code: ing_eng_2_6_w2
+  official_code: ENG.2.6.W2
+  description: Pupils can copy the model/example on the writing task about the current content on “life in the city and the world with basic food types, items, and meals” based on the model/example provided to practise for further writing activities.
+- position: 129
+  code: ing_eng_2_6_w3
+  official_code: ENG.2.6.W3
+  description: Pupils can organise and form a content for the assigned writing task on the current content “life in the city and the world with basic food types, items, and meals” based on the model/example provided.
+- position: 130
+  code: ing_eng_2_6_w4
+  official_code: ENG.2.6.W4
+  description: Pupils can practise writing by constructing content for the assigned writing task on the current content “life in the city and the world with basic food types, items, and meals”.
+- position: 131
+  code: ing_eng_2_6_w5
+  official_code: ENG.2.6.W5
+  description: Pupils can reorganise and use information by reconstructing it in the new written tasks about the “life in the city and the world with basic food types, items, and meals” to communicate with other people.
+- position: 132
+  code: ing_eng_2_6_w6
+  official_code: ENG.2.6.W6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writing expression process about the current content, “life in the city and the world with basic food types, items, and meals” very simply for reflection in relation to themselves or others, both individually and/or with others.
+- position: 133
+  code: ing_eng_2_6_s1
+  official_code: ENG.2.6.S1
+  description: Pupils can get ready for the speaking-expression process about the current content on “life in the city and the world with basic food types, items, and meals” with the help of supplementary audio-visual materials.
+- position: 134
+  code: ing_eng_2_6_s2
+  official_code: ENG.2.6.S2
+  description: Pupils can imitate the model/example for producing verbal content about the current theme on “life in the city and the world with basic food types, items, and meals”.
+- position: 135
+  code: ing_eng_2_6_s3
+  official_code: ENG.2.6.S3
+  description: Pupils can organise simple new verbal content on “life in the city and the world with basic food types, items, and meals” by speaking accurately, efficiently, and authentically.
+- position: 136
+  code: ing_eng_2_6_s4
+  official_code: ENG.2.6.S4
+  description: Pupils can form a simple new verbal content on “life in the city and the world with basic food types, items, and meals” through reconstruction by speaking accurately, efficiently, and authentically.
+- position: 137
+  code: ing_eng_2_6_s5
+  official_code: ENG.2.6.S5
+  description: Pupils can reorganise and use information about the current theme on “life in the city and the world with basic food types, items, and meals” by reconstructing it to communicate with other people.
+- position: 138
+  code: ing_eng_2_6_s6
+  official_code: ENG.2.6.S6
+  description: Pupils can convey their knowledge, experiences, thoughts, and feelings related to the writingexpression process about the current content, “life in the city and the world with basic food types, items, and meals” very simply for reflection in relation to themselves or others, both individually and/or with others.
+themes:
+- position: 1
+  theme_number: 1
+  title: School Life
+  hours: 11
+  tymm_unit_id: 629
+  tymm_url: https://tymm.meb.gov.tr/x/unite/629
+  summary: null
+  content_framework:
+  - 'SCHOOL LIFE:'
+  - 'Sub-themes: Greetings and introductions at school; places, and people at school; days of the week; national and religious days and celebrations.'
+  - 'Target Vocabulary in Use (with revisional vocabulary):'
+  - 'People in the school: A teacher, a pupil (pupil), a headmaster/headmistress (principal-AmE.), a friend, a boy, a girl, a kid.'
+  - 'Places in the school: A classroom, a lunch hall (lunchroom), a canteen, a library, a sports hall, a garden, a playground, a teacher’s room.'
+  - '*National and religious days, festivals, and celebrations: “29 October Republic Day”, “23 April National Sovereignty and Children’s Day”, “19 May Commemoration of Atatürk, Youth and Sports Day”, “15 July Democracy and National Unity Day”, “30 August Victory Day”, “Eid al-Fitr (Eid-al-Ramadan)”, “Festival of Sacrifice (Eid-al-Adha)”.'
+  - '*(Relevant language content and (communicative) activities related to these national and religious days, festivals, and celebrations will be developed and integrated across all themes and in all appropriate sections wherever and whenever possible.)'
+  - '*Local Cultural, Social, and Moral Considerations of the Theme'
+  - In this theme, specific examples, cases, situations, events, and practices reflecting Turkish social, cultural, and moral customs, traditions, and heritage will be included across all sub-themes. This consideration will be age-and-level appropriate and selected with the Turkish learners’ social and cultural context in mind. A table for this section is provided in the introduction to the whole English Language Curriculum.
+  - 'Target Language Chunks in Use:'
+  - 'Language Chunks (“To be-present”): What’s/is it/this? It’s/is a/an…'
+  - 'Function: Asking what things and places are.'
+  - 'Language Chunks (“To be-present”): Who’s she/he? She’s Mr Aras. He’s my English teacher. This is Mr/Mrs/ Miss Hopkins. She/He is a teacher/headmaster., etc.'
+  - Where is she? She is in the garden.
+  - 'Function: Introductions and telling names.'
+  - 'Preposition: in.'
+  - 'Language Chunks (“To be-present”): What’s your name? I’m/ am… / My name is…'
+  - 'Function: Introductions, asking and telling names.'
+  - 'Language Chunks (Imperatives): Come here, please.'
+  - 'Function: Giving commands, making requests (polite or firm) and giving instructions or directions.'
+  - 'Language Chunks (“To be-present”): What day of the week is it? What day is it today? It’s/is Monday today.'
+  - 'Function: Asking and answering days of the week.'
+  - 'Personal Pronouns: I, he, she, it, we, you, they.'
+  - 'Function: Referring to the speaker as the subject.'
+  - 'Demonstrative pronoun: This. Function: Referring to something specific that is close to the speaker in space, time, or context. WH-question words: What, who, where.'
+  - 'Function: Asking what a thing is, who a person is.'
+  - 'Greetings: Good morning! Hello!, Hi!.. How are you? I’m fine, thanks! And you?'
+  - 'Target Social Language in Use: Excuse me!, Sorry!, That’s OK!, Sure! Goodbye!, Bye!, See you tomorrow!, Hurray!, Welcome!, Well done!, Thank you!, Nice!, Really!, That’s great!, Let’s start!, Look!, Good morning everybody!, Can I sit here?, Nice to meet you!'
+  - 'Target Phonological Sounds in Use:'
+  - a, b
+  - 'Vowel a:'
+  - 'a: (/ae/, /aeı/, /ə/, /a:/, /eɪ/, /a:/, /a/, /ɔː/, /eə/)'
+  - 'Consonant: b'
+  - 'b: (/b/)'
+  - '*No pronunciation symbols will be provided in any material written for the pupils, only the sounds in the words including them will be practised through pronunciation activities in the theme.'
+  outcomes:
+  - official_code: ENG.2.1.L1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences related to the current theme and content, by recalling it in her/his own language in their minds.
+    - b) Pupils recognise concrete and simple relationships between the previous knowledge and experience and the clues to the current content, by responding to simple questions with physical actions without speaking Turkish or without having a translation.
+    - c) Pupils make simple predictions about the current content, by using pre-existing knowledge and experience based on the realia, pictures, and context.
+  - official_code: ENG.2.1.L2
+    components:
+    - a) Pupils make simple predictions about the current content based on the surrounding audio/ visual elements scattered around the classroom in relation to the current theme.
+    - b) Pupils comprehend the topic of the current content by listening (to)/watching it as a whole without having intervals.
+    - c) Pupils recognise concrete/simple/basic details and components within the whole introductory content by watching and listening to it by noticing the basic components.
+  - official_code: ENG.2.1.L3
+    components:
+    - a) Pupils check all initial predictions related to the current content by being aware of the commonalities between self-predictions and clues provided as visuals about the concept.
+    - b) Pupils locate the components of the current content within the whole by listening and watching it.
+    - c) Pupils make simple and basic classifications of the current content when necessary by grouping components, words, and other aspects with the help of visuals.
+    - d) Pupils make very simple comparisons of the current content when necessary to be aware of the differences between components, words, and other aspects with the help of visuals.
+    - e) Pupils recognise very concrete/simple/basic horizontal and vertical relationships within the current content by being aware that some vocabulary relates to one set of components while another set relates to other components.
+    - f) Pupils internalise the current content personally in an age- and level-appropriate manner, recognising that it is about her/his present life at school.
+  - official_code: ENG.2.1.L4
+    components:
+    - a) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content in a very simple way.
+    - b) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content by sharing them with others in a very simple way.
+  - official_code: ENG.2.1.P1
+    components:
+    - a) Pupils listen to/watch the current content by paying attention to the target phonological aspects including pronunciation and intonation of utterances.
+    - b) Pupils reinforce the target phonological elements by repeating them after the source several times as a whole class, in groups, and individually.
+    - c) Pupils recognise the target phonological elements of the current content when they are heard in different contexts.
+    - d) Pupils recognise target phonological elements specific to the current content when they are heard in different contexts and use them accurately, authentically, and naturally through spontaneous decision-making processes.
+    - e) Pupils use the target theme-specific phonological elements of the current content appropriately, spontaneously, and effectively when communicating with others.
+  - official_code: ENG.2.1.R1
+    components:
+    - a) Pupils activate their pre-existing knowledge and past experiences related to the current theme and content.
+    - b) Pupils recognise simple and basic relationships between their pre-existing knowledge, past experiences, and clues to the current content.
+    - c) Pupils make simple preliminary predictions about the current content based on recognised relationships.
+  - official_code: ENG.2.1.R2
+    components:
+    - a) Pupils make simple predictions about the topic of the current content by exploring the audiovisual clues surrounding it.
+    - b) Pupils grasp the topic of the current content generally by looking at the surrounding audio/ visual materials quickly through skimming.
+    - c) Pupils recognise simple and basic details through major components by reading the content very quickly and silently through scanning.
+  - official_code: ENG.2.1.R3
+    components:
+    - a) Pupils check the current content in detail for the accuracy of initial predictions that are made earlier.
+    - b) Pupils classify the basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - c) Pupils compare basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - d) Pupils recognise basic horizontal/vertical relationships within the current content that contribute to the perception of it in a simple and meaningful way.
+    - e) Pupils make simple, basic, and meaningful inferences from the information in the current content by examining it.
+    - f) Pupils internalise the information in the current content in an individualised and appropriate way according to their age and language level.
+  - official_code: ENG.2.1.R4
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process by sharing them with others very simply.
+  - official_code: ENG.2.1.V1
+    components:
+    - a) Pupils hear/view target vocabulary in the current content as a whole in context.
+    - b) Pupils repeat the target vocabulary of the current content as a whole class and in groups after hearing/watching the target material and source, together with pointing to the pictures displayed in class.
+    - c) Pupils recognise the use of the target words in the target material and source, by listening/ watching it several times and seeing how and where the target words are used to describe the current concept.
+    - d) Pupils associate the contextual meanings of target words reinforced and recognised through whole class, group and individual repetition, with pre-existing conceptual meanings in mind.
+    - e) Pupils recognise the meaning of the target vocabulary whose use is noticed and which are repeated through whole class, group, and individual repetition.
+    - f) Pupils make use of the semantically related target vocabulary in a spontaneous, authentic and natural way in various contextual activities and exercises without analysis with the help of recalling their background knowledge (in Turkish in his/her mind).
+    - g) Pupils use the target words spontaneously and appropriately in different communicative contexts such as peers at school and friends, family and other people outside the school by being aware of their differences.
+  - official_code: ENG.2.1.G1
+    components:
+    - a) Pupils become familiar with the current content by listening, viewing, and reading it several times.
+    - b) Pupils reinforce familiarity with the target content by listening to/watching it several more times if necessary, through the recognition of actions involved in it.
+    - c) Pupils listen to/watch an audio/visual/written presentation of current content with target language chunks representing target language use, narrated through body language and verbal repetition.
+    - d) Pupils gain auditory/visual awareness by listening/watching/reading the presentation of the content containing similar language chunks with common structures through body language and verbal repetition.
+    - e) Pupils repeat target language chunks many times in the current auditory/visual/written context many times, without knowing, analysing, or thinking about their rules, verbally, automatically and by pointing.
+    - f) Pupils repeat the auditory/visual/written content containing target language chunks many times automatically, naturally, and verbally within short, simple, and meaningful sentences without knowing, analysing, or thinking about their rules.
+    - g) Pupils act out physically the language chunks in the heard/viewed/seen content without knowing, analysing, or thinking about their rules.
+    - h) Pupils repeat the language chunks in the auditory/visual/written content automatically and act them out simultaneously and physically without knowing, analysing, or thinking about their rules.
+    - i) Pupils automatically select and use similar target language chunks related to the current content heard/seen/read in oral communication without knowing, analysing, or thinking about their rules.
+  - official_code: ENG.2.1.W1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences used in the initial processes of listening/viewing (and/or reading) and associate it with the current content in a simple way.
+    - b) Pupils understand correctly what the current writing task is as guided and assigned.
+  - official_code: ENG.2.1.W2
+    components:
+    - a) Pupils rewrite model/example content and some similar content by imitating it in order to gain familiarity with the content to be produced and to develop manual copying skills.
+  - official_code: ENG.2.1.W3
+    components:
+    - a) Pupils organise a very simple, short, and meaningful content for a prepared and/or unprepared writing task related to the current theme with suitable materials appropriate to the assigned writing type, age, and language level.
+  - official_code: ENG.2.1.W4
+    components:
+    - a) Pupils use materials, structural features, discourse forms, and punctuation appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task.
+    - b) Pupils select and use target words, language chunks, and social language expressions appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task related to the theme.
+    - c) Pupils express simple messages clearly for a prepared and/or unprepared writing task related to the current theme.
+  - official_code: ENG.2.1.W5
+    components:
+    - a) Pupils use similar information from the current content in different contexts by simply, meaningfully, and individually reorganising it.
+    - b) Pupils engage in simple written communication by sharing reconstructed meaningful information related to the current theme with others.
+  - official_code: ENG.2.1.W6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others very simply.
+  - official_code: ENG.2.1.S1
+    components:
+    - a) Pupils become familiar with model/example content through repetition and imitation after completing the stage of recalling pre-existing knowledge and experience used during the initial processes of listening/watching/reading and associating it with the current content.
+  - official_code: ENG.2.1.S2
+    components:
+    - a) Pupils become familiar with the model/sample content through repetition and imitation in context while and after listening (to)/watching it with the help of audio-visual aids.
+  - official_code: ENG.2.1.S3
+    components:
+    - a) Pupils design simple new verbal content by imitating model/sample content for prepared and/ or unprepared speaking situations based on the model/sample that was listened (to)/watched earlier.
+    - b) Pupils organise simple new verbal content by imitating model/sample content for prepared/ unprepared speaking situations, appropriate to the model/sample, context, age, and language level.
+  - official_code: ENG.2.1.S4
+    components:
+    - a) Pupils select and use accurate pronunciation, discourse forms, target words and language chunks for prepared and/or unprepared speaking situations, by imitating model/example content, appropriate to age and language level.
+    - b) Pupils select simple and contextually appropriate content/information quickly for impromptu speaking situations and present it in a natural and authentic way with appropriate and accurate materials and appropriate to the model/sample, age, language level, and context (questionanswer, pointing and saying, selecting and saying, etc.) within the given (thinking) time.
+    - c) Pupils organise simple and contextually appropriate content for prepared speaking situations with accurate and appropriate materials and present it in a natural and authentic way (short monologues, dialogues, show and tell, pantomime drama, etc.).
+    - d) Pupils express messages in a concrete, simple, and clear way for the listener in prepared and/ or unprepared speaking situations together with mimics, gestures, and body language.
+  - official_code: ENG.2.1.S5
+    components:
+    - a) Pupils use the presented information in different contexts in a simple, natural, accurate and necessary way by reorganising it individually and verbally.
+  - official_code: ENG.2.1.S6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process in a very simple way.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others in a very simple way.
+- position: 2
+  theme_number: 2
+  title: Classroom Life
+  hours: 11
+  tymm_unit_id: 634
+  tymm_url: https://tymm.meb.gov.tr/x/unite/634
+  summary: null
+  content_framework:
+  - 'CLASSROOM LIFE:'
+  - 'Sub-themes: Classroom instructions and language; classroom furniture, devices and objects; colours.'
+  - 'Basic Classroom Instructions and classroom language (Not to teach as target language chunks with structural rules but to be used constantly by the teacher as meta-language):'
+  - Come here, please! Look at me! Look here!
+  - Open/Close your book!
+  - Open the door, please! Close the door, please!
+  - Stand up, please! Sit down, please!
+  - Listen! Be quiet, please!
+  - Repeat, please!
+  - Point to…, please!
+  - Pass the pencil/rubber etc. please!
+  - Put your pencils/rubbers etc. in the box/bag, please!
+  - Colour it, please!
+  - Draw it, please!
+  - Say… please!
+  - Look at the board, please!
+  - Raise your hand, please!
+  - Come to the board, please!
+  - Show your picture, please!
+  - Good job!
+  - Are you ready?
+  - 'Classroom language:'
+  - Good!
+  - Well done!
+  - (Can I go to the bathroom/toilet?) Yes, you can!
+  - Here you are!
+  - Thanks!
+  - Hurry up!
+  - It’s break time now!
+  - Time’s up!
+  - Do you need help?
+  - Not yet!
+  - Can I come in?
+  - Can you pass the blue crayon, please?
+  - I’m sorry, I’m late.
+  - 'Target Vocabulary in Use (with revisional vocabulary):'
+  - 'Classroom furniture: A desk, a table, a Smart Board, a blackboard/whiteboard, a chair, a bookcase, a clock (classroom features: a door, a window, a wall).'
+  - 'Classroom objects: A pencil, a coloured pencil, a rubber (an eraser-AmE.), a notebook, a book, a crayon, a pencil case, a sharpener, a (piece of) chalk, a glue, scissors.'
+  - 'Classroom devices: A computer, a tablet, Smart Board.'
+  - 'Basic colours: Red, white, black, pink, blue, purple, yellow, brown, green, orange.'
+  - 'Numbers: 1-20'
+  - 'The alphabet (song):'
+  - '*National and religious days, festivals, and celeberations: “29 October Republic Day”, “23 April National Sovereignty and Children’s Day”, “19 May Commemoration of Atatürk, Youth and Sports Day”, “15 July Democracy and National Unity Day”, “30 August Victory Day”, “Eid al-Fitr (Eid-al-Ramadan)”, “Festival of Sacrifice (Eid-al-Adha)”.'
+  - '*(Relevant language content and (communicative) activities related to these national and religious days, festivals, and celebrations will be developed and integrated across all themes and in all appropriate sections wherever and whenever possible.)'
+  - '*Local Cultural, Social, and Moral Considerations of the Theme'
+  - In this theme, specific examples, cases, situations, events, and practices reflecting Turkish social, cultural, and moral customs, traditions, and heritage will be included across all sub-themes. This consideration will be age-and-level appropriate and selected with the Turkish learners’ social and cultural context in mind. A table for this section is provided in the introduction to the whole English Language Curriculum.
+  - 'Target Language Chunks in Use:'
+  - '“To be-present”: (What’s/is it? It’s/is a chair).'
+  - 'Function: Telling names, what things are, what colour things are.'
+  - '“To be-present”: (What colour is it? It’s/is blue. What colour is the chair? The chair is blue. It’s blue).'
+  - 'Function: Telling the colours of things and objects.'
+  - '“To be-present”: (How many chairs? Five chairs).'
+  - 'Function: Asking the number of things, objects, and people very simply.'
+  - 'Possessive adjectives: My, his, her, its, our, your, their.'
+  - 'Function: Modifying a noun to show ownership and describing the object. Can for permission: (Can I go outside? Can I go to the bathroom, please? Yes, you can).'
+  - 'Function: Asking for and giving permission.'
+  - 'Target Social Language in Use:'
+  - What’s next? Good luck! Of course! You’re right! It’s her/my/his turn! I see!
+  - 'Target Phonological Sounds in Use:'
+  - 'Consonants: c, d'
+  - 'c: (/si/, /k/); d: (/d/)'
+  - '*No pronunciation symbols will be provided in any material written for the pupils, only the sounds in the words including them will be practised through pronunciation activities in the theme.'
+  outcomes:
+  - official_code: ENG.2.2.L1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences related to the current theme and content, by recalling it in her/his own language in their minds.
+    - b) Pupils recognise concrete and simple relationships between the previous knowledge and experience and the clues to the current content, by responding to simple questions with physical actions without speaking Turkish or without having a translation.
+    - c) Pupils make simple predictions about the current content, by using pre-existing knowledge and experience based on the realia, pictures, and context.
+  - official_code: ENG.2.2.L2
+    components:
+    - a) Pupils make simple predictions about the current content based on the surrounding audio/ visual elements scattered around the classroom in relation to the current theme.
+    - b) Pupils comprehend the topic of the current content by listening (to)/watching it as a whole without having intervals.
+    - c) Pupils recognise concrete/simple/basic details and components within the whole introductory content by watching and listening to it by noticing the basic components.
+  - official_code: ENG.2.2.L3
+    components:
+    - a) Pupils check all initial predictions related to the current content by being aware of the commonalities between self-predictions and clues provided as visuals about the concept.
+    - b) Pupils locate the components of the current content within the whole by listening and watching it.
+    - c) Pupils make simple and basic classifications of the current content when necessary by grouping components, words, and other aspects with the help of visuals.
+    - d) Pupils make very simple comparisons of the current content when necessary to be aware of the differences between components, words, and other aspects with the help of visuals.
+    - e) Pupils recognise very concrete/simple/basic horizontal and vertical relationships within the current content by being aware that some vocabulary relates to one set of components while another set relates to other components.
+    - f) Pupils internalise the current content personally in an age- and level-appropriate manner, recognising that it is about her/his present life at school.
+  - official_code: ENG.2.2.L4
+    components:
+    - a) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content in a very simple way.
+    - b) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content by sharing them with others in a very simple way.
+  - official_code: ENG.2.2.P1
+    components:
+    - a) Pupils listen to/watch the current content by paying attention to the target phonological aspects including pronunciation and intonation of utterances.
+    - b) Pupils reinforce the target phonological elements by repeating them after the source several times as a whole class, in groups, and individually.
+    - c) Pupils recognise the target phonological elements of the current content when they are heard in different contexts.
+    - d) Pupils recognise target phonological elements specific to the current content when they are heard in different contexts and use them accurately, authentically, and naturally through spontaneous decision-making processes.
+    - e) Pupils use the target theme-specific phonological elements of the current content appropriately, spontaneously, and effectively when communicating with others.
+  - official_code: ENG.2.2.R1
+    components:
+    - a) Pupils activate their pre-existing knowledge and past experiences related to the current theme and content.
+    - b) Pupils recognise simple and basic relationships between their pre-existing knowledge, past experiences and clues to the current content.
+    - c) Pupils make simple preliminary predictions about the current content based on recognised relationships.
+  - official_code: ENG.2.2.R2
+    components:
+    - a) Pupils make simple predictions about the topic of the current content by exploring the audiovisual clues surrounding it.
+    - b) Pupils grasp the topic of the current content generally by looking at the surrounding audio/ visual materials quickly through skimming.
+    - c) Pupils recognise simple and basic details through major components by reading the content very quickly and silently through scanning.
+  - official_code: ENG.2.2.R3
+    components:
+    - a) Pupils check the current content in detail for the accuracy of initial predictions that are made earlier.
+    - b) Pupils classify the basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - c) Pupils compare basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - d) Pupils recognise basic horizontal/vertical relationships within the current content that contribute to the perception of it in a simple and meaningful way.
+    - e) Pupils make simple, basic, and meaningful inferences from the information in the current content by examining it.
+    - f) Pupils internalise the information in the current content in an individualised and appropriate way according to their age and language level.
+  - official_code: ENG.2.2.R4
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process by sharing them with others very simply.
+  - official_code: ENG.2.2.V1
+    components:
+    - a) Pupils hear/view target vocabulary in the current content as a whole in context.
+    - b) Pupils repeat the target vocabulary of the current content as a whole class and in groups after hearing/watching the target material and source, together with pointing to the pictures displayed in class.
+    - c) Pupils recognise the use of the target words in the target material and source, by listening/ watching it several times and seeing how and where the target words are used to describe the current concept.
+    - d) Pupils associate the contextual meanings of target words reinforced and recognised through whole class, group and individual repetition, with pre-existing conceptual meanings in mind.
+    - e) Pupils recognise the meaning of the target vocabulary whose use is noticed and which are repeated through whole class, group and individual repetition.
+    - f) Pupils make use of the semantically related target vocabulary in a spontaneous, authentic and natural way in various contextual activities and exercises without analysis with the help of recalling their background knowledge (in Turkish in his/her mind).
+    - g) Pupils use the target words spontaneously and appropriately in different communicative contexts such as peers at school and friends, family and other people outside the school by being aware of their differences.
+  - official_code: ENG.2.2.G1
+    components:
+    - a) Pupils become familiar with the current content by listening, viewing, and reading it several times.
+    - b) Pupils reinforce familiarity with the target content by listening to/watching it several more times if necessary, through the recognition of actions involved in it.
+    - c) Pupils listen to/watch an audio/visual/written presentation of current content with target language chunks representing target language use, narrated through body language and verbal repetition.
+    - d) Pupils gain auditory/visual awareness by listening/watching/reading the presentation of the content containing similar language chunks with common structures through body language and verbal repetition.
+    - e) Pupils repeat target language chunks many times in the current auditory/visual/written context many times, without knowing, analysing, or thinking about their rules, verbally, automatically and by pointing.
+    - f) Pupils repeat the auditory/visual/written content containing target language chunks many times automatically, naturally, and verbally within short, simple, and meaningful sentences without knowing, analysing, or thinking about their rules.
+    - g) Pupils act out physically the language chunks in the heard/viewed/seen content without knowing, analysing, or thinking about their rules.
+    - h) Pupils repeat the language chunks in the auditory/visual/written content automatically and act them out simultaneously and physically without knowing, analysing, or thinking about their rules.
+    - i) Pupils automatically select and use similar target language chunks related to the current content heard/seen/read in oral communication without knowing, analysing, or thinking about their rules.
+  - official_code: ENG.2.2.W1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences used in the initial processes of listening/viewing (and/or reading) and associate it with the current content in a simple way.
+    - b) Pupils understand correctly what the current writing task is as guided and assigned.
+  - official_code: ENG.2.2.W2
+    components:
+    - a) Pupils rewrite model/example content and some similar content by imitating it in order to gain familiarity with the content to be produced and to develop manual copying skills.
+  - official_code: ENG.2.2.W3
+    components:
+    - a) Pupils organise a very simple, short, and meaningful content for a prepared and/or unprepared writing task related to the current theme with suitable materials appropriate to the assigned writing type, age, and language level.
+  - official_code: ENG.2.2.W4
+    components:
+    - a) Pupils use materials, structural features, discourse forms, and punctuation appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task.
+    - b) Pupils select and use target words, language chunks, and social language expressions appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task related to the theme.
+    - c) Pupils express simple messages clearly for a prepared and/or unprepared writing task related to the current theme.
+  - official_code: ENG.2.2.W5
+    components:
+    - a) Pupils use similar information from the current content in different contexts by simply, meaningfully, and individually reorganising it.
+    - b) Pupils engage in simple written communication by sharing reconstructed meaningful information related to the current theme with others.
+  - official_code: ENG.2.2.W6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others very simply.
+  - official_code: ENG.2.2.S1
+    components:
+    - a) Pupils become familiar with model/example content through repetition and imitation after completing the stage of recalling pre-existing knowledge and experience used during the initial processes of listening/watching/reading and associating it with the current content.
+  - official_code: ENG.2.2.S2
+    components:
+    - a) Pupils become familiar with the model/sample content through repetition and imitation in context while and after listening (to)/watching it with the help of audio-visual aids.
+  - official_code: ENG.2.2.S3
+    components:
+    - a) Pupils design simple new verbal content by imitating model/sample content for prepared and/ or unprepared speaking situations based on the model/sample that was listened (to)/watched earlier.
+    - b) Pupils organise simple new verbal content by imitating model/sample content for prepared/ unprepared speaking situations, appropriate to the model/sample, context, age, and language level.
+  - official_code: ENG.2.2.S4
+    components:
+    - a) Pupils select and use accurate pronunciation, discourse forms, target words and language chunks for prepared and/or unprepared speaking situations, by imitating model/example content, appropriate to age and language level.
+    - b) Pupils select simple and contextually appropriate content/information quickly for impromptu speaking situations and present it in a natural and authentic way with appropriate and accurate materials and appropriate to the model/sample, age, language level, and context (questionanswer, pointing and saying, selecting and saying, etc.) within the given (thinking) time.
+    - c) Pupils organise simple and contextually appropriate content for prepared speaking situations with accurate and appropriate materials and present it in a natural and authentic way (short monologues, dialogues, show and tell, pantomime drama, etc.).
+    - d) Pupils express messages in a concrete, simple, and clear way for the listener in prepared and/ or unprepared speaking situations together with mimics, gestures, and body language.
+  - official_code: ENG.2.2.S5
+    components:
+    - a) Pupils use the presented information in different contexts in a simple, natural, accurate and necessary way by reorganising it individually and verbally.
+    - b) Pupils engage in verbal communication by sharing the reconstructed meaningful information with others.
+  - official_code: ENG.2.2.S6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process in a very simple way.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others in a very simple way.
+- position: 3
+  theme_number: 3
+  title: Personal Life
+  hours: 11
+  tymm_unit_id: 756
+  tymm_url: https://tymm.meb.gov.tr/x/unite/756
+  summary: null
+  content_framework:
+  - 'PERSONAL LIFE:'
+  - 'Sub-themes: Parts of the body and physical features; clothes; days of the week, ages and birthdays; weather conditions'
+  - 'Target Vocabulary in Use (with revisional vocabulary):'
+  - 'Parts of the body: A body, a leg(s), a hand(s), an arm(s) a head, a face, an ear(s), an eye(s), a nose, a mouth, hair.'
+  - 'Adjectives: Big, short, long, small, tall, blond, dark.'
+  - 'Clothes: Tops: A shirt, a T-shirt, Bottoms: trousers (pants-AmE.), Dresses: a dress, Outwear: a coat,'
+  - 'Footwear: shoes, Accessories: a hat, a scarf, glasses, gloves, an umbrella.'
+  - 'Ages: I’m seven.'
+  - A gift, a birthday.
+  - 'Days of the week for birthdays: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.'
+  - 'Weather: Cold, hot, it’s raining (rainy-AmE.), it’s snowing (snowy-AmE.)'
+  - '*National and Religious Days, Festivals, and Celebrations:'
+  - “29 October Republic Day”, “23 April National Sovereignty and Children’s Day”, “19 May Commemoration of Atatürk, Youth and Sports Day”,
+  - “15 July Democracy and National Unity Day”, “30 August Victory Day”, “Eid al-Fitr (Eid-al-Ramadan)”, “Festival of Sacrifice (Eid-al-Adha)”.
+  - '*(Relevant language content and (communicative) activities related to these national and religious days,'
+  - festivals, and celebrations will be developed and integrated across all themes and in all appropriate sections
+  - wherever and whenever possible.)
+  - '*Local Cultural, Social, and Moral Considerations of the Theme'
+  - In this theme, specific examples, cases, situations, events, and practices reflecting Turkish social, cultural,
+  - and moral customs, traditions, and heritage will be included across all sub-themes. This consideration will
+  - be age-and-level appropriate and selected with the Turkish learners’ social and cultural context in mind. A
+  - table for this section is provided in the introduction to the whole English Language Curriculum.
+  - 'Target Language Chunks in Use:'
+  - 'Language Chunks (“To be-present): (+), (-), (?):'
+  - How old are you? I’m/am 7.
+  - Is it your birthday today? Yes, it is.
+  - What’s/is it? / It/This is a nose/ a shirt.
+  - What colour is it? (pointing to the nose) It’s/is pink.
+  - Is she tall? Yes, she is. No, she isn’t/is not. What day is it today? It’s/is Monday today.
+  - How’s the weather? It’s cold.
+  - 'Functions: Asking and answering about ages of people, their birthdays, parts of their body, physical features,'
+  - days of the week, describing weather conditions.
+  - 'Have got/ Has got: (+) (-) (?):'
+  - What have you got? I’ve got a nose. How many ears have you got? I’ve got two ears. What have you got? I’ve
+  - got blue trousers. I’ve got a purple shirt.
+  - 'Function: Talking about possession, body parts and clothes.'
+  - 'Articles: a/an'
+  - 'Function: It is taught without its logic; automatic use is expected.'
+  - 'Preposition: on'
+  - 'Function: It is used for describing where things are.'
+  - 'Target Social Language in Use:'
+  - Wow!
+  - Great!
+  - That looks great!
+  - Nice eyes/ hair! etc.
+  - Cheer up, everybody!
+  - 'PERSONAL LIFE:'
+  - 'Sub-themes: Parts of the body and physical features; clothes; days of the week, ages and birthdays; weather'
+  - conditions
+  - 'Target Vocabulary in Use (with revisional vocabulary):'
+  - 'Parts of the body: A body, a leg(s), a hand(s), an arm(s) a head, a face, an ear(s), an eye(s), a nose, a mouth,'
+  - hair.
+  - 'Adjectives: Big, short, long, small, tall, blond, dark.'
+  - 'Clothes: Tops: A shirt, a T-shirt, Bottoms: trousers (pants-AmE.), Dresses: a dress, Outwear: a coat,'
+  - 'Footwear: shoes, Accessories: a hat, a scarf, glasses, gloves, an umbrella.'
+  - 'Ages: I’m seven.'
+  - A gift, a birthday.
+  - 'Days of the week for birthdays: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.'
+  - 'Weather: Cold, hot, it’s raining (rainy-AmE.), it’s snowing (snowy-AmE.)'
+  - '*National and Religious Days, Festivals, and Celebrations: “29 October Republic Day”, “23 April National'
+  - Sovereignty and Children’s Day”, “19 May Commemoration of Atatürk, Youth and Sports Day”, “15 July
+  - Democracy and National Unity Day”, “30 August Victory Day”, “Eid al-Fitr (Eid-al-Ramadan)”, “Festival of
+  - Sacrifice (Eid-al-Adha)”.
+  - '*(Relevant language content and (communicative) activities related to these national and religious days,'
+  - festivals, and celebrations will be developed and integrated across all themes and in all appropriate sections
+  - wherever and whenever possible.)
+  - '*Local Cultural, Social, and Moral Considerations of the Theme'
+  - In this theme, specific examples, cases, situations, events, and practices reflecting Turkish social, cultural,
+  - and moral customs, traditions, and heritage will be included across all sub-themes. This consideration will
+  - be age-and-level appropriate and selected with the Turkish learners’ social and cultural context in mind. A
+  - table for this section is provided in the introduction to the whole English Language Curriculum.
+  - 'Target Language Chunks in Use:'
+  - 'Language Chunks (“To be-present): (+), (-), (?):'
+  - How old are you? I’m/am 7.
+  - Is it your birthday today? Yes, it is.
+  - What’s/is it? / It/This is a nose/ a shirt.
+  - What colour is it? (pointing to the nose) It’s/is pink.
+  - Is she tall? Yes, she is. No, she isn’t/is not. What day is it today? It’s/is Monday today.
+  - How’s the weather? It’s cold.
+  - 'Functions: Asking and answering about ages of people, their birthdays, parts of their body, physical features,'
+  - days of the week, describing weather conditions.
+  - 'Have got/ Has got: (+) (-) (?):'
+  - What have you got? I’ve got a nose. How many ears have you got? I’ve got two ears. What have you got? I’ve
+  - got blue trousers. I’ve got a purple shirt.
+  - 'Function: Talking about possession, body parts and clothes.'
+  - 'Articles: a/an'
+  - 'Function: It is taught without its logic; automatic use is expected.'
+  - 'Preposition: on'
+  - 'Function: It is used for describing where things are.'
+  - 'Target Social Language in Use:'
+  - Wow!
+  - Great!
+  - That looks great!
+  - Nice eyes/ hair! etc.
+  - Cheer up, everybody!
+  outcomes:
+  - official_code: ENG.2.3.L1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences related to the current theme and content, by recalling it in her/his own language in their minds.
+    - b) Pupils recognise concrete and simple relationships between the previous knowledge and experience and the clues to the current content, by responding to simple questions with physical actions without speaking Turkish or without having a translation.
+    - c) Pupils make simple predictions about the current content, by using pre-existing knowledge and experience based on the realia, pictures, and context.
+  - official_code: ENG.2.3.L2
+    components:
+    - a) Pupils make simple predictions about the current content based on the surrounding audio/ visual elements scattered around the classroom in relation to the current theme.
+    - b) Pupils comprehend the topic of the current content by listening (to)/watching it as a whole without having intervals.
+    - c) Pupils recognise concrete/simple/basic details and components within the whole introductory content by watching and listening to it by noticing the basic components.
+  - official_code: ENG.2.3.L3
+    components:
+    - a) Pupils check all initial predictions related to the current content by being aware of the commonalities between self-predictions and clues provided as visuals about the concept.
+    - b) Pupils locate the components of the current content within the whole by listening and watching it.
+    - c) Pupils make simple and basic classifications of the current content when necessary by grouping components, words, and other aspects with the help of visuals.
+    - d) Pupils make very simple comparisons of the current content when necessary to be aware of the differences between components, words, and other aspects with the help of visuals.
+    - e) Pupils recognise very concrete/simple/basic horizontal and vertical relationships within the current content by being aware that some vocabulary relates to one set of components while another set relates to other components.
+    - f) Pupils internalise the current content personally in an age- and level-appropriate manner, recognising that it is about her/his present life at school.
+  - official_code: ENG.2.3.L4
+    components:
+    - a) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content in a very simple way.
+    - b) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content by sharing them with others in a very simple way.
+  - official_code: ENG.2.3.P1
+    components:
+    - a) Pupils listen to/watch the current content by paying attention to the target phonological aspects including pronunciation and intonation of utterances.
+    - b) Pupils reinforce the target phonological elements by repeating them after the source several times as a whole class, in groups, and individually.
+    - c) Pupils recognise the target phonological elements of the current content when they are heard in different contexts.
+    - d) Pupils recognise target phonological elements specific to the current content when they are heard in different contexts and use them accurately, authentically, and naturally through spontaneous decision-making processes.
+    - e) Pupils use the target theme-specific phonological elements of the current content appropriately, spontaneously, and effectively when communicating with others.
+  - official_code: ENG.2.3.R1
+    components:
+    - a) Pupils activate their pre-existing knowledge and past experiences related to the current theme and content.
+    - b) Pupils recognise simple and basic relationships between their pre-existing knowledge, past experiences, and clues to the current content.
+    - c) Pupils make simple preliminary predictions about the current content based on recognised relationships.
+  - official_code: ENG.2.3.R2
+    components:
+    - a) Pupils make simple predictions about the topic of the current content by exploring the audiovisual clues surrounding it.
+    - b) Pupils grasp the topic of the current content generally by looking at the surrounding audio/ visual materials quickly through skimming.
+    - c) Pupils recognise simple and basic details through major components by reading the content very quickly and silently through scanning.
+  - official_code: ENG.2.3.R3
+    components:
+    - a) Pupils check the current content in detail for the accuracy of initial predictions that are made earlier.
+    - b) Pupils classify the basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - c) Pupils compare basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - d) Pupils recognise basic horizontal/vertical relationships within the current content that contribute to the perception of it in a simple and meaningful way.
+    - e) Pupils make simple, basic, and meaningful inferences from the information in the current content by examining it.
+    - f) Pupils internalise the information in the current content in an individualised and appropriate way according to their age and language level.
+  - official_code: ENG.2.3.R4
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process by sharing them with others very simply.
+  - official_code: ENG.2.3.V1
+    components:
+    - a) Pupils hear/view target vocabulary in the current content as a whole in context.
+    - b) Pupils repeat the target vocabulary of the current content as a whole class and in groups after hearing/watching the target material and source, together with pointing to the pictures displayed in class.
+    - c) Pupils recognise the use of the target words in the target material and source, by listening/ watching it several times and seeing how and where the target words are used to describe the current concept.
+    - d) Pupils associate the contextual meanings of target words reinforced and recognised through whole class, group and individual repetition, with pre-existing conceptual meanings in mind.
+    - e) Pupils recognise the meaning of the target vocabulary whose use is noticed and which are repeated through whole class, group and individual repetition.
+    - f) Pupils make use of the semantically related target vocabulary in a spontaneous, authentic, and natural way in various contextual activities and exercises without analysis with the help of recalling their background knowledge (in Turkish in his/her mind).
+    - g) Pupils use the target words spontaneously and appropriately in different communicative contexts such as peers at school and friends, family, and other people outside the school by being aware of their differences.
+  - official_code: ENG.2.3.G1
+    components:
+    - a) Pupils become familiar with the current content by listening, viewing, and reading it several times.
+    - b) Pupils reinforce familiarity with the target content by listening to/watching it several more times if necessary, through the recognition of actions involved in it.
+    - c) Pupils listen to/watch an audio/visual/written presentation of current content with target language chunks representing target language use, narrated through body language and verbal repetition.
+    - d) Pupils gain auditory/visual awareness by listening/watching/reading the presentation of the content containing similar language chunks with common structures through body language and verbal repetition.
+    - e) Pupils repeat target language chunks many times in the current auditory/visual/written context many times, without knowing, analysing, or thinking about their rules, verbally, automatically, and by pointing.
+    - f) Pupils repeat the auditory/visual/written content containing target language chunks many times automatically, naturally, and verbally within short, simple, and meaningful sentences without knowing, analysing, or thinking about their rules.
+    - g) Pupils act out physically the language chunks in the heard/viewed/seen content without knowing, analysing, or thinking about their rules.
+    - h) Pupils repeat the language chunks in the auditory/visual/written content automatically and act them out simultaneously and physically without knowing, analysing, or thinking about their rules.
+    - i) Pupils automatically select and use similar target language chunks related to the current content heard/seen/read in oral communication without knowing, analysing, or thinking about their rules.
+  - official_code: ENG.2.3.W1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences used in the initial processes of listening/viewing (and/or reading) and associate it with the current content in a simple way.
+    - b) Pupils understand correctly what the current writing task is as guided and assigned.
+  - official_code: ENG.2.3.W2
+    components:
+    - a) Pupils rewrite model/example content and some similar content by imitating it in order to gain familiarity with the content to be produced and to develop manual copying skills.
+  - official_code: ENG.2.3.W3
+    components:
+    - a) Pupils organise a very simple, short, and meaningful content for a prepared and/or unprepared writing task related to the current theme with suitable materials appropriate to the assigned writing type, age, and language level.
+  - official_code: ENG.2.3.W4
+    components:
+    - a) Pupils use materials, structural features, discourse forms, and punctuation appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task.
+    - b) Pupils select and use target words, language chunks, and social language expressions appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task related to the theme.
+    - c) Pupils express simple messages clearly for a prepared and/or unprepared writing task related to the current theme.
+  - official_code: ENG.2.3.W5
+    components:
+    - a) Pupils use similar information from the current content in different contexts by simply, meaningfully, and individually reorganising it.
+    - b) Pupils engage in simple written communication by sharing reconstructed meaningful information related to the current theme with others.
+  - official_code: ENG.2.3.W6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others very simply.
+  - official_code: ENG.2.3.S1
+    components:
+    - a) Pupils become familiar with model/example content through repetition and imitation after completing the stage of recalling pre-existing knowledge and experience used during the initial processes of listening/watching/reading and associating it with the current content.
+  - official_code: ENG.2.3.S2
+    components:
+    - a) Pupils become familiar with the model/sample content through repetition and imitation in context while and after listening (to)/watching it with the help of audio-visual aids.
+  - official_code: ENG.2.3.S3
+    components:
+    - a) Pupils design simple new verbal content by imitating model/sample content for prepared and/ or unprepared speaking situations based on the model/sample that was listened (to)/watched earlier.
+    - b) Pupils organise simple new verbal content by imitating model/sample content for prepared/ unprepared speaking situations, appropriate to the model/sample, context, age, and language level.
+  - official_code: ENG.2.3.S4
+    components:
+    - a) Pupils select and use accurate pronunciation, discourse forms, target words and language chunks for prepared and/or unprepared speaking situations, by imitating model/example content, appropriate to age and language level.
+    - b) Pupils select simple and contextually appropriate content/information quickly for impromptu speaking situations and present it in a natural and authentic way with appropriate and accurate materials and appropriate to the model/sample, age, language level, and context (questionanswer, pointing and saying, selecting and saying, etc.) within the given (thinking) time.
+    - c) Pupils organise simple and contextually appropriate content for prepared speaking situations with accurate and appropriate materials and present it in a natural and authentic way (short monologues, dialogues, show and tell, pantomime drama, etc.).
+    - d) Pupils express messages in a concrete, simple, and clear way for the listener in prepared and/ or unprepared speaking situations together with mimics, gestures, and body language.
+  - official_code: ENG.2.3.S5
+    components:
+    - a) Pupils use the presented information in different contexts in a simple, natural, accurate, and necessary way by reorganising it individually and verbally.
+    - b) Pupils engage in verbal communication by sharing the reconstructed meaningful information with others.
+  - official_code: ENG.2.3.S6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process in a very simple way.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others in a very simple way.
+- position: 4
+  theme_number: 4
+  title: Family Life
+  hours: 11
+  tymm_unit_id: 763
+  tymm_url: https://tymm.meb.gov.tr/x/unite/763
+  summary: null
+  content_framework:
+  - 'FAMILY LIFE:'
+  - 'Sub-theme: Family members and family members’ physical appearances and physical features'
+  - 'Target Vocabulary in Use (with revisional vocabulary):'
+  - 'Family members: A family, a father, a mother, a sister, a brother, a grandfather, a grandmother, a baby, a son, a daughter, a friend, mum, dad.'
+  - 'Physical appearances (Descriptive adjectives): Nice, beautiful, blond, tall, short, handsome.'
+  - '*National and Religious Days, Festivals, and Celebrations: “29 October Republic Day”, “23 April National Sovereignty and Children’s Day”, “19 May Commemoration of Atatürk, Youth and Sports Day”, “15 July Democracy and National Unity Day”, “30 August Victory Day”, “Eid al-Fitr (Eid-al-Ramadan)”, “Festival of Sacrifice (Eid-al-Adha)”.'
+  - '*(Relevant language content and (communicative) activities related to these national and religious days, festivals, and celebrations will be developed and integrated across all themes and in all appropriate sections wherever and whenever possible.)'
+  - '*Local Cultural, Social, and Moral Considerations of the Theme'
+  - In this theme, specific examples, cases, situations, events, and practices reflecting Turkish social, cultural, and moral customs, traditions, and heritage will be included across all sub-themes. This consideration will be age-and-level appropriate and selected with the Turkish learners’ social and cultural context in mind. A table for this section is provided in the introduction to the whole English Language Curriculum.
+  - 'Target Language Chunks:'
+  - '- “To be-present (+), (-), (?)”:'
+  - 'Language Chunks: Who is he? Who is she? He’s/is my father. She’s/is my mother.'
+  - 'Function: Asking and identifying people'
+  - '-Have/has got:'
+  - 'Chunks: What colour eyes has your mother got? My mother’s/has got blue eyes. She’s/has got blue eyes'
+  - (Description with eye colour is used to describe family members but the question form as “What colour eyes has she got? is NOT taught at this stage).
+  - 'Function: Describing physical features'
+  - 'Target Social Language in Use:'
+  - I’m sorry!
+  - I’m sorry, Mum! Dad! Grandma! Grandpa!
+  - That’s fine!
+  - It’s/That’s all right! All right!
+  - What about me?
+  - You look great!
+  - It’s very lovely!
+  - Look!
+  - Over there!
+  - It’s lunchtime!
+  - I’m hungry!
+  - 'Target Phonological Sounds in Use:'
+  - 'Vowel: o'
+  - 'Consonants: k, l, m, n, p'
+  - 'Vowel: o: (/əʊ/, /ɒ/, /əʊ/)'
+  - 'Consonants: k: (/k/); l: (/ɛl/, /l/); m: (/ɛm/, /m/); n: (/ɛn/, /n/); p: (piː/, /p/)'
+  - '*No pronunciation symbols will be provided in any material written for the pupils, only the sounds in the words including them will be practised through pronunciation activities in the theme.'
+  outcomes:
+  - official_code: ENG.2.4.L1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences related to the current theme and content, by recalling it in her/his own language in their minds.
+    - b) Pupils recognise concrete and simple relationships between the previous knowledge and experience and the clues to the current content, by responding to simple questions with physical actions without speaking Turkish or without having a translation.
+    - c) Pupils make simple predictions about the current content, by using pre-existing knowledge and experience based on the realia, pictures and context.
+  - official_code: ENG.2.4.L2
+    components:
+    - a) Pupils make simple predictions about the current content based on the surrounding audio/visual elements scattered around the classroom in relation to the current theme.
+    - b) Pupils comprehend the topic of the current content by listening (to)/watching it as a whole without having intervals.
+    - c) Pupils recognise concrete/simple/basic details and components within the whole introductory content by watching and listening to it by noticing the basic components.
+  - official_code: ENG.2.4.L3
+    components:
+    - a) Pupils check all initial predictions related to the current content by being aware of the commonalities between self-predictions and clues provided as visuals about the concept.
+    - b) Pupils locate the components of the current content within the whole by listening and watching it.
+    - c) Pupils make simple and basic classifications of the current content when necessary by grouping components, words, and other aspects with the help of visuals.
+    - d) Pupils make very simple comparisons of the current content when necessary to be aware of the differences between components, words, and other aspects with the help of visuals.
+    - e) Pupils recognise very concrete/simple/basic horizontal and vertical relationships within the current content by being aware that some vocabulary relates to one set of components while another set relates to other components.
+    - f) Pupils internalise the current content personally in an age- and level-appropriate manner, recognising that it is about her/his present life at school.
+  - official_code: ENG.2.4.L4
+    components:
+    - a) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content in a very simple way.
+    - b) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content by sharing them with others in a very simple way.
+  - official_code: ENG.2.4.P1
+    components:
+    - a) Pupils listen to/watch the current content by paying attention to the target phonological aspects including pronunciation and intonation of utterances.
+    - b) Pupils reinforce the target phonological elements by repeating them after the source several times as a whole class, in groups, and individually.
+    - c) Pupils recognise the target phonological elements of the current content when they are heard in different contexts.
+    - d) Pupils recognise target phonological elements specific to the current content when they are heard in different contexts and use them accurately, authentically, and naturally through spontaneous decision-making processes.
+    - e) Pupils use the target theme-specific phonological elements of the current content appropriately, spontaneously, and effectively when communicating with others.
+  - official_code: ENG.2.4.R1
+    components:
+    - a) Pupils activate their pre-existing knowledge and past experiences related to the current theme and content.
+    - b) Pupils recognise simple and basic relationships between their pre-existing knowledge, past experiences, and clues to the current content.
+    - c) Pupils make simple preliminary predictions about the current content based on recognised relationships.
+  - official_code: ENG.2.4.R2
+    components:
+    - a) Pupils make simple predictions about the topic of the current content by exploring the audiovisual clues surrounding it.
+    - b) Pupils grasp the topic of the current content generally by looking at the surrounding audio/ visual materials quickly through skimming.
+    - c) Pupils recognise simple and basic details through major components by reading the content very quickly and silently through scanning.
+  - official_code: ENG.2.4.R3
+    components:
+    - a) Pupils check the current content in detail for the accuracy of initial predictions that are made earlier.
+    - b) Pupils classify the basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - c) Pupils compare basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - d) Pupils recognise basic horizontal/vertical relationships within the current content that contribute to the perception of it in a simple and meaningful way.
+    - e) Pupils make simple, basic, and meaningful inferences from the information in the current content by examining it.
+    - f) Pupils internalise the information in the current content in an individualised and appropriate way according to their age and language level.
+  - official_code: ENG.2.4.R4
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process by sharing them with others very simply.
+  - official_code: ENG.2.4.V1
+    components:
+    - a) Pupils hear/view target vocabulary in the current content as a whole in context.
+    - b) Pupils repeat the target vocabulary of the current content as a whole class and in groups after hearing/watching the target material and source, together with pointing to the pictures displayed in class.
+    - c) Pupils recognise the use of the target words in the target material and source, by listening/ watching it several times and seeing how and where the target words are used to describe the current concept.
+    - d) Pupils associate the contextual meanings of target words reinforced and recognised through whole class, group and individual repetition, with pre-existing conceptual meanings in mind.
+    - e) Pupils recognise the meaning of the target vocabulary whose use is noticed and which are repeated through whole class, group, and individual repetition.
+    - f) Pupils make use of the semantically related target vocabulary in a spontaneous, authentic and natural way in various contextual activities and exercises without analysis with the help of recalling their background knowledge (in Turkish in his/her mind). g) Pupils use the target words spontaneously and appropriately in different communicative contexts such as peers at school and friends, family and other people outside the school by being aware of their differences.
+  - official_code: ENG.2.4.G1
+    components:
+    - a) Pupils become familiar with the current content by listening, viewing, and reading it several times.
+    - b) Pupils reinforce familiarity with the target content by listening to/watching it several more times if necessary, through the recognition of actions involved in it.
+    - c) Pupils listen to/watch an audio/visual/written presentation of current content with target language chunks representing target language use, narrated through body language and verbal repetition.
+    - d) Pupils gain auditory/visual awareness by listening/watching/reading the presentation of the content containing similar language chunks with common structures through body language and verbal repetition.
+    - e) Pupils repeat target language chunks many times in the current auditory/visual/written context many times, without knowing, analysing, or thinking about their rules, verbally, automatically and by pointing.
+    - f) Pupils repeat the auditory/visual/written content containing target language chunks many times automatically, naturally, and verbally within short, simple, and meaningful sentences without knowing, analysing, or thinking about their rules.
+    - g) Pupils act out physically the language chunks in the heard/viewed/seen content without knowing, analysing, or thinking about their rules.
+    - h) Pupils repeat the language chunks in the auditory/visual/written content automatically and act them out simultaneously and physically without knowing, analysing, or thinking about their rules.
+    - i) Pupils automatically select and use similar target language chunks related to the current content heard/seen/read in oral communication without knowing, analysing, or thinking about their rules.
+  - official_code: ENG.2.4.W1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences used in the initial processes of listening/viewing (and/or reading) and associate it with the current content in a simple way.
+    - b) Pupils understand correctly what the current writing task is as guided and assigned.
+  - official_code: ENG.2.4.W2
+    components:
+    - a) Pupils rewrite model/example content and some similar content by imitating it in order to gain familiarity with the content to be produced and to develop manual copying skills.
+  - official_code: ENG.2.4.W3
+    components:
+    - a) Pupils organise very simple, short, and meaningful content for a prepared and/or unprepared writing task related to the current theme with suitable materials appropriate to the assigned writing type, age, and language level.
+  - official_code: ENG.2.4.W4
+    components:
+    - a) Pupils use materials, structural features, discourse forms, and punctuation appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task.
+    - b) Pupils select and use target words, language chunks, and social language expressions appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task related to the theme.
+    - c) Pupils express simple messages clearly for a prepared and/or unprepared writing task related to the current theme.
+  - official_code: ENG.2.4.W5
+    components:
+    - a) Pupils use similar information from the current content in different contexts by simply, meaningfully and individually reorganising it.
+    - b) Pupils engage in simple written communication by sharing reconstructed meaningful information related to the current theme with others.
+  - official_code: ENG.2.4.W6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others very simply.
+  - official_code: ENG.2.4.S1
+    components:
+    - a) Pupils become familiar with model/example content through repetition and imitation after completing the stage of recalling pre-existing knowledge and experience used during the initial processes of listening/watching/reading and associating it with the current content.
+  - official_code: ENG.2.4.S2
+    components:
+    - a) Pupils become familiar with the model/sample content through repetition and imitation in context while and after listening (to)/watching it with the help of audio-visual aids.
+  - official_code: ENG.2.4.S3
+    components:
+    - a) Pupils design simple new verbal content by imitating model/sample content for prepared and/ or unprepared speaking situations based on the model/sample that was listened (to)/watched earlier.
+    - b) Pupils organise simple new verbal content by imitating model/sample content for prepared/ unprepared speaking situations, appropriate to the model/sample, context, age, and language level.
+  - official_code: ENG.2.4.S4
+    components:
+    - a) Pupils select and use accurate pronunciation, discourse forms, target words and language chunks for prepared and/or unprepared speaking situations, by imitating model/example content, appropriate to age and language level.
+    - b) Pupils select simple and contextually appropriate content/information quickly for impromptu speaking situations and present it in a natural and authentic way with appropriate and accurate materials and appropriate to the model/sample, age, language level, and context (questionanswer, pointing and saying, selecting and saying, etc.) within the given (thinking) time.
+    - c) Pupils organise simple and contextually appropriate content for prepared speaking situations with accurate and appropriate materials and present it in a natural and authentic way (short monologues, dialogues, show and tell, pantomime drama, etc.).
+    - d) Pupils express messages in a concrete, simple and clear way for the listener in prepared and/ or unprepared speaking situations together with mimics, gestures, and body language.
+  - official_code: ENG.2.4.S5
+    components:
+    - a) Pupils use the presented information in different contexts in a simple, natural, accurate, and necessary way by reorganising it individually and verbally.
+    - b) Pupils engage in verbal communication by sharing the reconstructed meaningful information with others.
+  - official_code: ENG.2.4.S6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process in a very simple way.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others in a very simple way.
+- position: 5
+  theme_number: 5
+  title: Homes & Houses & Neighbourhoods
+  hours: 11
+  tymm_unit_id: 766
+  tymm_url: https://tymm.meb.gov.tr/x/unite/766
+  summary: null
+  content_framework:
+  - HOMES & HOUSES & NEIGHBOURHOODS
+  - 'Sub-themes: Parts, rooms and furniture in the house; pets in the house'
+  - 'Target Vocabulary in Use (with revisional vocabulary):'
+  - 'Parts of the house: A bedroom, a bathroom, sitting-room (living room-AmE.), a kitchen, a garden, a dining room, a balcony, a doorbell, a dollhouse.'
+  - 'House furniture: A bed, a sofa, a coffee table.'
+  - 'Pets in the house: A pet, a dog, a cat, a rabbit, a bird, a (gold)fish.'
+  - 'Parts of the body of a pet: A tail, whiskers, a claw, a paw, a beak.'
+  - 'Preposition of a place: In, on.'
+  - 'Verbs: to dance.'
+  - '*National and Religious Days, Festivals, and Celebrations: “29 October Republic Day”, “23 April National Sovereignty and Children’s Day”, “19 May Commemoration of Atatürk, Youth and Sports Day”, “15 July Democracy and National Unity Day”, “30 August Victory Day”, “Eid al-Fitr (Eid-al-Ramadan)”, “Festival of Sacrifice (Eid-al-Adha)”.'
+  - '*(Relevant language content and (communicative) activities related to these national and religious days, festivals, and celebrations will be developed and integrated across all themes and in all appropriate sections wherever and whenever possible.)'
+  - '*Local Cultural, Social, and Moral Considerations of the Theme'
+  - In this theme, specific examples, cases, situations, events, and practices reflecting Turkish social, cultural, and moral customs, traditions, and heritage will be included across all sub-themes. This consideration will be age-and-level appropriate and selected with the Turkish learners’ social and cultural context in mind. A table for this section is provided in the introduction to the whole English Language Curriculum.
+  - 'Target Language Chunks:'
+  - '“Have got/has got”: (We’ve/have got a house. We’ve got two pets).'
+  - 'Function: Expressing possession or ownership of objects.'
+  - '“To be” - present: (Where’s/is the bed? The bed is in the bedroom. Where’s/is the cat? The cat is in the kitchen).'
+  - 'Function: Describing the location of objects.'
+  - '“There is/there are”: (There are five cats in the sitting room).'
+  - 'Function: Describing the existence or presence of objects.'
+  - 'Target Social Language in Use:'
+  - Here’s a…!
+  - Come and see!
+  - Let’s look at…!
+  - Come on!
+  - Hold on.
+  - Really?
+  - That looks great!
+  - Look around!
+  - Listen to music!
+  - 'Target Phonological Sounds in Use:'
+  - q, r, s, t, v, w
+  - 'Consonants: q: (/kjuː/); r: (/ɑː/(Br), /r/ (AmE.)); s: (/s/, /ɛs/, /z/); t: (/tiː/, /t/); v: (/viː/, /v/)'
+  - '*No pronunciation symbols will be provided in any material written for the pupils, only the sounds in the words including them will be practised through pronunciation activities in the theme.'
+  outcomes:
+  - official_code: ENG.2.5.L1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences related to the current theme and content, by recalling it in her/his own language in their minds.
+    - b) Pupils recognise concrete and simple relationships between the previous knowledge and experience and the clues to the current content, by responding to simple questions with physical actions without speaking Turkish or without having a translation.
+    - c) Pupils make simple predictions about the current content, by using pre-existing knowledge and experience based on the realia, pictures and context.
+  - official_code: ENG.2.5.L2
+    components:
+    - a) Pupils make simple predictions about the current content based on the surrounding audio/visual elements scattered around the classroom in relation to the current theme.
+    - b) Pupils comprehend the topic of the current content by listening (to)/watching it as a whole without having intervals.
+    - c) Pupils recognise concrete/simple/basic details and components within the whole introductory content by watching and listening to it by noticing the basic components.
+  - official_code: ENG.2.5.L3
+    components:
+    - a) Pupils check all initial predictions related to the current content by being aware of the commonalities between self-predictions and clues provided as visuals about the concept.
+    - b) Pupils locate the components of the current content within the whole by listening and watching it.
+    - c) Pupils make simple and basic classifications of the current content when necessary by grouping components, words, and other aspects with the help of visuals.
+    - d) Pupils make very simple comparisons of the current content when necessary to be aware of the differences between components, words, and other aspects with the help of visuals.
+    - e) Pupils recognise very concrete/simple/basic horizontal and vertical relationships within the current content by being aware that some vocabulary relates to one set of components while another set relates to other components.
+    - f) Pupils internalise the current content personally in an age and level-appropriate manner, recognising that it is about her/his present life at school.
+  - official_code: ENG.2.5.L4
+    components:
+    - a) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content in a very simple way.
+    - b) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content by sharing them with others in a very simple way.
+  - official_code: ENG.2.5.P1
+    components:
+    - a) Pupils listen to/watch the current content by paying attention to the target phonological aspects including pronunciation and intonation of utterances.
+    - b) Pupils reinforce the target phonological elements by repeating them after the source several times as a whole class, in groups and individually.
+    - c) Pupils recognise the target phonological elements of the current content when they are heard in different contexts.
+    - d) Pupils recognise target phonological elements specific to the current content when they are heard in different contexts and use them accurately, authentically, and naturally through spontaneous decision-making processes.
+    - e) Pupils use the target theme-specific phonological elements of the current content appropriately, spontaneously, and effectively when communicating with others.
+  - official_code: ENG.2.5.R1
+    components:
+    - a) Pupils activate their pre-existing knowledge and past experiences related to the current theme and content.
+    - b) Pupils recognise simple and basic relationships between their pre-existing knowledge, past experiences and clues to the current content.
+    - c) Pupils make simple preliminary predictions about the current content based on recognised relationships.
+  - official_code: ENG.2.5.R2
+    components:
+    - a) Pupils make simple predictions about the topic of the current content by exploring the audiovisual clues surrounding it.
+    - b) Pupils grasp the topic of the current content generally by looking at the surrounding audio/visual materials quickly through skimming.
+    - c) Pupils recognise simple and basic details through major components by reading the content very quickly and silently through scanning.
+  - official_code: ENG.2.5.R3
+    components:
+    - a) Pupils check the current content in detail for the accuracy of initial predictions that are made earlier.
+    - b) Pupils classify the basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - c) Pupils compare basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - d) Pupils recognise basic horizontal/vertical relationships within the current content that contribute to the perception of it in a simple and meaningful way.
+    - e) Pupils make simple, basic, and meaningful inferences from the information in the current content by examining it.
+    - f) Pupils internalise the information in the current content in an individualised and appropriate way according to their age and language level.
+  - official_code: ENG.2.5.R4
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process by sharing them with others very simply.
+  - official_code: ENG.2.5.V1
+    components:
+    - a) Pupils hear/view target vocabulary in the current content as a whole in context.
+    - b) Pupils repeat the target vocabulary of the current content as a whole class and in groups after hearing/watching the target material and source, together with pointing to the pictures displayed in class.
+    - c) Pupils recognise the use of the target words in the target material and source, by listening/watching it several times and seeing how and where the target words are used to describe the current concept.
+    - d) Pupils associate the contextual meanings of target words reinforced and recognised through whole class, group and individual repetition, with pre-existing conceptual meanings in mind.
+    - e) Pupils recognise the meaning of the target vocabulary whose use is noticed and which are repeated through whole class, group, and individual repetition.
+    - f) Pupils make use of the semantically related target vocabulary in a spontaneous, authentic and natural way in various contextual activities and exercises without analysis with the help of recalling their background knowledge (in Turkish in his/her mind).
+    - g) Pupils use the target words spontaneously and appropriately in different communicative contexts such as peers at school and friends, family and other people outside the school by being aware of their differences.
+  - official_code: ENG.2.5.G1
+    components:
+    - a) Pupils become familiar with the current content by listening, viewing, and reading it several times.
+    - b) Pupils reinforce familiarity with the target content by listening to/watching it several more times if necessary, through the recognition of actions involved in it.
+    - c) Pupils listen to/watch an audio/visual/written presentation of current content with target language chunks representing target language use, narrated through body language and verbal repetition.
+    - d) Pupils gain auditory/visual awareness by listening/watching/reading the presentation of the content containing similar language chunks with common structures through body language and verbal repetition.
+    - e) Pupils repeat target language chunks many times in the current auditory/visual/written context many times, without knowing, analysing, or thinking about their rules, verbally, automatically and by pointing.
+    - f) Pupils repeat the auditory/visual/written content containing target language chunks many times automatically, naturally, and verbally within short, simple, and meaningful sentences without knowing, analysing, or thinking about their rules.
+    - g) Pupils act out physically the language chunks in the heard/viewed/seen content without knowing, analysing, or thinking about their rules.
+    - h) Pupils repeat the language chunks in the auditory/visual/written content automatically and act them out simultaneously and physically without knowing, analysing, or thinking about their rules.
+    - i) Pupils automatically select and use similar target language chunks related to the current content heard/seen/read in oral communication without knowing, analysing, or thinking about their rules.
+  - official_code: ENG.2.5.W1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences used in the initial processes of listening/viewing (and/or reading) and associate it with the current content in a simple way.
+    - b) Pupils understand correctly what the current writing task is as guided and assigned.
+  - official_code: ENG.2.5.W2
+    components:
+    - a) Pupils rewrite model/example content and some similar content by imitating it in order to gain familiarity with the content to be produced and to develop manual copying skills.
+  - official_code: ENG.2.5.W3
+    components:
+    - a) Pupils organise a very simple, short, and meaningful content for a prepared and/or unprepared writing task related to the current theme with suitable materials appropriate to the assigned writing type, age, and language level.
+  - official_code: ENG.2.5.W4
+    components:
+    - a) Pupils use materials, structural features, discourse forms, and punctuation appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task.
+    - b) Pupils select and use target words, language chunks, and social language expressions appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task related to the theme.
+    - c) Pupils express simple messages clearly for a prepared and/or unprepared writing task related to the current theme.
+  - official_code: ENG.2.5.W5
+    components:
+    - a) Pupils use similar information from the current content in different contexts by simply, meaningfully, and individually reorganising it.
+    - b) Pupils engage in simple written communication by sharing reconstructed meaningful information related to the current theme with others.
+  - official_code: ENG.2.5.W6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others very simply.
+  - official_code: ENG.2.5.S1
+    components:
+    - a) Pupils become familiar with model/example content through repetition and imitation after completing the stage of recalling pre-existing knowledge and experience used during the initial processes of listening/watching/reading and associating it with the current content.
+  - official_code: ENG.2.5.S2
+    components:
+    - a) Pupils become familiar with the model/sample content through repetition and imitation in context while and after listening (to)/watching it with the help of audio-visual aids.
+  - official_code: ENG.2.5.S3
+    components:
+    - a) Pupils design simple new verbal content by imitating model/sample content for prepared and/ or unprepared speaking situations based on the model/sample that was listened (to)/watched earlier.
+    - b) Pupils organise simple new verbal content by imitating model/sample content for prepared/ unprepared speaking situations, appropriate to the model/sample, context, age, and language level.
+  - official_code: ENG.2.5.S4
+    components:
+    - a) Pupils select and use accurate pronunciation, discourse forms, target words and language chunks for prepared and/or unprepared speaking situations, by imitating model/example content, appropriate to age and language level.
+    - b) Pupils select simple and contextually appropriate content/information quickly for imprompt speaking situations and present it in a natural and authentic way with appropriate and accurate materials and appropriate to the model/sample, age, language level, and context (questionanswer, pointing and saying, selecting and saying, etc.) within the given (thinking) time.
+    - c) Pupils organise simple and contextually appropriate content for prepared speaking situations with accurate and appropriate materials and present it in a natural and authentic way (short monologues, dialogues, show and tell, pantomime drama, etc.).
+    - d) Pupils express messages in a concrete, simple and clear way for the listener in prepared and/ or unprepared speaking situations together with mimics, gestures, and body language.
+  - official_code: ENG.2.5.S5
+    components:
+    - a) Pupils use the presented information in different contexts in a simple, natural, accurate, and necessary way by reorganising it individually and verbally.
+    - b) Pupils engage in verbal communication by sharing the reconstructed meaningful information with others.
+  - official_code: ENG.2.5.S6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process in a very simple way.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others in a very simple way.
+- position: 6
+  theme_number: 6
+  title: Life In The City & The World
+  hours: 11
+  tymm_unit_id: 776
+  tymm_url: https://tymm.meb.gov.tr/x/unite/776
+  summary: null
+  content_framework:
+  - LIFE IN THE CITY & THE WORLD
+  - 'Sub-themes: Basic food types, items, and meals'
+  - 'Target Vocabulary in Use (with revisional vocabulary):'
+  - 'Liquids: Water, milk, ayran, tea, coffee.'
+  - 'Fruits: Tomatoes, bananas, apples, oranges, pears, strawberries, grapes, cherries.'
+  - 'Vegetables: Potatoes, carrots, beans, peppers, lettuce, cucumbers, spinach, broccoli, garlic, cauliflower, courgette.'
+  - 'Basic food: Chicken, fish, bread, meat, eggs.'
+  - 'Quantifiers: Some (to be used naturally and automatically with all food items, without explaining its grammatical function, with language chunks “I’ve/have got some beans. She’s/has got some bread”.'
+  - '*National and Religious Days, Festivals, and Celebrations: “29 October Republic Day”, “23 April National Sovereignty and Children’s Day”, “19 May Commemoration of Atatürk, Youth and Sports Day”, “15 July Democracy and National Unity Day”, “30 August Victory Day”, “Eid al-Fitr (Eid-al-Ramadan)”, “Festival of Sacrifice (Eid-al-Adha)”.'
+  - '*(Relevant language content and (communicative) activities related to these national and religious days, festivals, and celebrations will be developed and integrated across all themes and in all appropriate sections wherever and whenever possible.)'
+  - '*Local Cultural, Social, and Moral Considerations of the Theme'
+  - In this theme, specific examples, cases, situations, events, and practices reflecting Turkish social, cultural, and moral customs, traditions, and heritage will be included across all sub-themes. This consideration will be age-and-level appropriate and selected with the Turkish learners’ social and cultural context in mind. A table for this section is provided in the introduction to the whole English Language Curriculum.
+  - 'Target Language Chunks in Use:'
+  - Structures will be introduced and used through language chunks rather than explicit rule teaching (no rules will be taught).
+  - '“The Simple Present Tense”:'
+  - Do you like bread? Yes, I do.
+  - Do you like beans? No, I don’t.
+  - 'Function: Telling preferences for food.'
+  - '“There is/ There are” (with only countable nouns):'
+  - (Is there a banana in the kitchen?) Yes, there is. No, there isn’t).
+  - (Are there any bananas in the kitchen? Yes, there are. No there aren’t).
+  - 'Function: Talking about the existence of food.'
+  - 'Can for possibility: Can I have bread? Yes, you can. No, you can’t.'
+  - 'Function: Making polite requests.'
+  - 'Target Social Language in Use:'
+  - I’m hungry!
+  - I’m thirsty!
+  - Yummy!
+  - It’s delicious!
+  - Time for breakfast/lunch/dinner!
+  - Thanks for breakfast/lunch/dinner!
+  - Enjoy your meal!
+  - Let’s go and meet them!
+  - 'Target Phonological Sounds in Use:'
+  - 'Vowels: u'
+  - 'Consonants: w, x, y, z'
+  - 'Vowel: u: (/juː/, /ʌ/, /juː/)'
+  - 'w: (/w/); x: (/ɛks/, /ks/, /gz/); y: (/waɪ/, /j/, /ɪ/, /iː/); z: / (zed/ (Br), /ziː/ (AmE.), /z/)'
+  - '*No pronunciation symbols will be provided in any material written for the pupils, only the sounds in the words including them will be practised through pronunciation activities in the theme.'
+  outcomes:
+  - official_code: ENG.2.6.L1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences related to the current theme and content, by recalling it in her/his own language in their minds.
+    - b) Pupils recognise concrete and simple relationships between the previous knowledge and experience and the clues to the current content, by responding to simple questions with physical actions without speaking Turkish or without having a translation.
+    - c) Pupils make simple predictions about the current content, by using pre-existing knowledge and experience based on the realia, pictures, and context.
+  - official_code: ENG.2.6.L2
+    components:
+    - a) Pupils make simple predictions about the current content based on the surrounding audio/ visual elements scattered around the classroom in relation to the current theme.
+    - b) Pupils comprehend the topic of the current content by listening (to)/watching it as a whole without having intervals.
+    - c) Pupils recognise concrete/simple/basic details and components within the whole introductory content by watching and listening to it by noticing the basic components.
+  - official_code: ENG.2.6.L3
+    components:
+    - a) Pupils check all initial predictions related to the current content by being aware of the commonalities between self-predictions and clues provided as visuals about the concept.
+    - b) Pupils locate the components of the current content within the whole by listening and watching it.
+    - c) Pupils make simple and basic classifications of the current content when necessary by grouping components, words, and other aspects with the help of visuals.
+    - d) Pupils make very simple comparisons of the current content when necessary to be aware of the differences between components, words, and other aspects with the help of visuals.
+    - e) Pupils recognise very concrete/simple/basic horizontal and vertical relationships within the current content by being aware that some vocabulary relates to one set of components while another set relates to other components.
+    - f) Pupils internalise the current content personally in an age- and level-appropriate manner, recognising that it is about her/his present life at school.
+  - official_code: ENG.2.6.L4
+    components:
+    - a) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content in a very simple way.
+    - b) Pupils convey their personal knowledge, experiences, thoughts, and feelings in relation to the listening/watching-comprehension process about the current content by sharing them with others in a very simple way.
+  - official_code: ENG.2.6.P1
+    components:
+    - a) Pupils listen to/watch the current content by paying attention to the target phonological aspects including pronunciation and intonation of utterances.
+    - b) Pupils reinforce the target phonological elements by repeating them after the source several times as a whole class, in groups, and individually.
+    - c) Pupils recognise the target phonological elements of the current content when they are heard in different contexts.
+    - d) Pupils recognise target phonological elements specific to the current content when they are heard in different contexts and use them accurately, authentically, and naturally through spontaneous decision-making processes.
+    - e) Pupils use the target theme-specific phonological elements of the current content appropriately, spontaneously, and effectively when communicating with others.
+  - official_code: ENG.2.6.R1
+    components:
+    - a) Pupils activate their pre-existing knowledge and past experiences related to the current theme and content.
+    - b) Pupils recognise simple and basic relationships between their pre-existing knowledge, past experiences, and clues to the current content.
+    - c) Pupils make simple preliminary predictions about the current content based on recognised relationships.
+  - official_code: ENG.2.6.R2
+    components:
+    - a) Pupils make simple predictions about the topic of the current content by exploring the audiovisual clues surrounding it.
+    - b) Pupils grasp the topic of the current content generally by looking at the surrounding audio/visual materials quickly through skimming.
+    - c) Pupils recognise simple and basic details through major components by reading the content very quickly and silently through scanning.
+  - official_code: ENG.2.6.R3
+    components:
+    - a) Pupils check the current content in detail for the accuracy of initial predictions that are made earlier.
+    - b) Pupils classify the basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - c) Pupils compare basic elements of the current content that contribute to the perception of it in a simple and meaningful way.
+    - d) Pupils recognise basic horizontal/vertical relationships within the current content that contribute to the perception of it in a simple and meaningful way.
+    - e) Pupils make simple, basic, and meaningful inferences from the information in the current content by examining it.
+    - f) Pupils internalise the information in the current content in an individualised and appropriate way according to their age and language level.
+  - official_code: ENG.2.6.R4
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current reading-comprehension content and process by sharing them with others very simply.
+  - official_code: ENG.2.6.V1
+    components:
+    - a) Pupils hear/view target vocabulary in the current content as a whole in context.
+    - b) Pupils repeat the target vocabulary of the current content as a whole class and in groups after hearing/watching the target material and source, together with pointing to the pictures displayed in class.
+    - c) Pupils recognise the use of the target words in the target material and source, by listening/watching it several times and seeing how and where the target words are used to describe the current concept.
+    - d) Pupils associate the contextual meanings of target words reinforced and recognised through whole class, group and individual repetition, with pre-existing conceptual meanings in mind.
+    - e) Pupils recognise the meaning of the target vocabulary whose use is noticed and which are repeated through whole class, group and individual repetition.
+    - f) Pupils make use of the semantically related target vocabulary in a spontaneous, authentic and natural way in various contextual activities and exercises without analysis with the help of recalling their background knowledge (in Turkish in his/her mind).
+    - g) Pupils use the target words spontaneously and appropriately in different communicative contexts such as peers at school and friends, family and other people outside the school by being aware of their differences.
+  - official_code: ENG.2.6.G1
+    components:
+    - a) Pupils become familiar with the current content by listening, viewing, and reading it several times.
+    - b) Pupils reinforce familiarity with the target content by listening to/watching it several more times if necessary, through the recognition of actions involved in it.
+    - c) Pupils listen to/watch an audio/visual/written presentation of current content with target language chunks representing target language use, narrated through body language and verbal repetition.
+    - d) Pupils gain auditory/visual awareness by listening/watching/reading the presentation of the content containing similar language chunks with common structures through body language and verbal repetition.
+    - e) Pupils repeat target language chunks many times in the current auditory/visual/written context many times, without knowing, analysing, or thinking about their rules, verbally, automatically and by pointing.
+    - f) Pupils repeat the auditory/visual/written content containing target language chunks many times automatically, naturally, and verbally within short, simple, and meaningful sentences without knowing, analysing, or thinking about their rules.
+    - g) Pupils act out physically the language chunks in the heard/viewed/seen content without knowing, analysing, or thinking about their rules.
+    - h) Pupils repeat the language chunks in the auditory/visual/written content automatically and act them out simultaneously and physically without knowing, analysing, or thinking about their rules.
+    - i) Pupils automatically select and use similar target language chunks related to the current content heard/seen/read in oral communication without knowing, analysing, or thinking about their rules.
+  - official_code: ENG.2.6.W1
+    components:
+    - a) Pupils activate their pre-existing knowledge and experiences used in the initial processes of listening/viewing (and/or reading) and associate it with the current content in a simple way.
+    - b) Pupils understand correctly what the current writing task is as guided and assigned.
+  - official_code: ENG.2.6.W2
+    components:
+    - a) Pupils rewrite model/example content and some similar content by imitating it in order to gain familiarity with the content to be produced and to develop manual copying skills.
+  - official_code: ENG.2.6.W3
+    components:
+    - a) Pupils organise a very simple, short, and meaningful content for a prepared and/or unprepared writing task related to the current theme with suitable materials appropriate to the assigned writing type, age, and language level.
+  - official_code: ENG.2.6.W4
+    components:
+    - a) Pupils use materials, structural features, discourse forms, and punctuation appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task.
+    - b) Pupils select and use target words, language chunks, and social language expressions appropriate to the assigned writing type, age, and language level for a prepared and/or unprepared writing task related to the theme.
+    - c) Pupils express simple messages clearly for a prepared and/or unprepared writing task related to the current theme.
+  - official_code: ENG.2.6.W5
+    components:
+    - a) Pupils use similar information from the current content in different contexts by simply, meaningfully, and individually reorganising it.
+    - b) Pupils engage in simple written communication by sharing reconstructed meaningful information related to the current theme with others.
+  - official_code: ENG.2.6.W6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process very simply.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others very simply.
+  - official_code: ENG.2.6.S1
+    components:
+    - a) Pupils become familiar with model/example content through repetition and imitation after completing the stage of recalling pre-existing knowledge and experience used during the initial processes of listening/watching/reading and associating it with the current content.
+  - official_code: ENG.2.6.S2
+    components:
+    - a) Pupils become familiar with the model/sample content through repetition and imitation in context while and after listening (to)/watching it with the help of audio-visual aids.
+  - official_code: ENG.2.6.S3
+    components:
+    - a) Pupils design simple new verbal content by imitating model/sample content for prepared and/or unprepared speaking situations based on the model/sample that was listened (to)/watched earlier.
+    - b) Pupils organise simple new verbal content by imitating model/sample content for prepared/unprepared speaking situations, appropriate to the model/sample, context, age, and language level.
+  - official_code: ENG.2.6.S4
+    components:
+    - a) Pupils select and use accurate pronunciation, discourse forms, target words and language chunks for prepared and/or unprepared speaking situations, by imitating model/example content, appropriate to age and language level.
+    - b) Pupils select simple and contextually appropriate content/information quickly for impromptu speaking situations and present it in a natural and authentic way with appropriate and accurate materials and appropriate to the model/sample, age, language level, and context (questionanswer, pointing and saying, selecting and saying, etc.) within the given (thinking) time.
+    - c) Pupils organise simple and contextually appropriate content for prepared speaking situations with accurate and appropriate materials and present it in a natural and authentic way (short monologues, dialogues, show and tell, pantomime drama, etc.).
+    - d) Pupils express messages in a concrete, simple and clear way for the listener in prepared and/or unprepared speaking situations together with mimics, gestures, and body language.
+  - official_code: ENG.2.6.S5
+    components:
+    - a) Pupils use the presented information in different contexts in a simple, natural, accurate, and necessary way by reorganising it individually and verbally.
+    - b) Pupils engage in verbal communication by sharing the reconstructed meaningful information with others.
+  - official_code: ENG.2.6.S6
+    components:
+    - a) Pupils convey individually the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process in a very simple way.
+    - b) Pupils convey the knowledge, experiences, thoughts, and feelings that have been in relation to the current writing-expression content and process by sharing them with others in a very simple way.

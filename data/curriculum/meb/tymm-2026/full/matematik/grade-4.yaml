@@ -1,0 +1,394 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: mat_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 34
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: mat_mat_4_1_1
+  official_code: MAT.4.1.1
+  description: Niceliklerin büyüklükleri için en fazla altı basamaklı olan sayıların temsillerinden yararlanabilme
+- position: 2
+  code: mat_mat_4_1_2
+  official_code: MAT.4.1.2
+  description: En fazla altı basamaklı sayıları çözümleyebilme
+- position: 3
+  code: mat_mat_4_1_3
+  official_code: MAT.4.1.3
+  description: Sayıları sıralayabilme
+- position: 4
+  code: mat_mat_4_1_4
+  official_code: MAT.4.1.4
+  description: İleriye ve geriye doğru ritmik saymayı yapılandırabilme
+- position: 5
+  code: mat_mat_4_1_5
+  official_code: MAT.4.1.5
+  description: Artan azalan sayı örüntüleri ve şekil örüntülerindeki değişimi genelleyebilme
+- position: 6
+  code: mat_mat_4_1_6
+  official_code: MAT.4.1.6
+  description: Basit, bileşik ve tam sayılı kesirleri kullanmak için matematiksel temsillerden yararlanabilme
+- position: 7
+  code: mat_mat_4_1_7
+  official_code: MAT.4.1.7
+  description: Denk kesirleri kullanmak için matematiksel temsillerden yararlanabilme
+- position: 8
+  code: mat_mat_4_1_8
+  official_code: MAT.4.1.8
+  description: Birim kesirlerin büyüklük küçüklük ilişkilerini çözümleyebilme
+- position: 9
+  code: mat_mat_4_1_9
+  official_code: MAT.4.1.9
+  description: Paydaları eşit olan kesirlerin büyüklük küçüklük ilişkilerini çözümleyebilme
+- position: 10
+  code: mat_mat_4_1_10
+  official_code: MAT.4.1.10
+  description: Bir çokluğun basit kesir kadarını ve bir basit kesir kadarı verilen çokluğun tamamını çözümleyebilme
+- position: 11
+  code: mat_mat_4_1_11
+  official_code: MAT.4.1.11
+  description: Paydaları eşit kesirlerle toplama ve çıkarma işlemini yapılandırabilme
+- position: 12
+  code: mat_mat_4_1_12
+  official_code: MAT.4.1.12
+  description: Paydaları eşit kesirlerle toplama ve çıkarma işlemi gerektiren günlük yaşam problemlerine çözüm geliştirebilme
+- position: 13
+  code: mat_mat_4_1_13
+  official_code: MAT.4.1.13
+  description: Uzunluk ve kütle birimlerinin kendi içerisindeki dönüşümlerini yorumlayabilme
+- position: 14
+  code: mat_mat_4_2_1
+  official_code: MAT.4.2.1
+  description: Toplama ve çıkarma işlemlerini zihinden yaparak çözümleyebilme
+- position: 15
+  code: mat_mat_4_2_2
+  official_code: MAT.4.2.2
+  description: En çok dört basamaklı sayılarla toplama ve çıkarma işlemlerini yapılandırabilme
+- position: 16
+  code: mat_mat_4_2_3
+  official_code: MAT.4.2.3
+  description: Çarpma ve bölme işlemlerinin sonucunu tahmin edebilme
+- position: 17
+  code: mat_mat_4_2_4
+  official_code: MAT.4.2.4
+  description: Zihinden çözümlenen çarpma ve bölme işlemleri ile bu işlemlerin kısa yollarını yapılandırabilme
+- position: 18
+  code: mat_mat_4_2_5
+  official_code: MAT.4.2.5
+  description: Çarpma ve bölme işlemlerini çözümleyebilme
+- position: 19
+  code: mat_mat_4_2_6
+  official_code: MAT.4.2.6
+  description: Dört işlem içeren yönergeler oluşturarak süreci yorumlayabilme
+- position: 20
+  code: mat_mat_4_2_7
+  official_code: MAT.4.2.7
+  description: Dört işlem gerektiren problemleri çözebilme
+- position: 21
+  code: mat_mat_4_2_8
+  official_code: MAT.4.2.8
+  description: Dört işlem gerektiren problem durumlarını yapılandırabilme
+- position: 22
+  code: mat_mat_4_2_9
+  official_code: MAT.4.2.9
+  description: Dört işlem bağlamında eşitliğin farklı anlamlarını yorumlayabilme
+- position: 23
+  code: mat_mat_4_3_1
+  official_code: MAT.4.3.1
+  description: Geometrik cisimlerin açınımlarını yapılandırabilme
+- position: 24
+  code: mat_mat_4_3_2
+  official_code: MAT.4.3.2
+  description: Geometrik şekilleri kenar ve köşelerine göre yorumlayabilme
+- position: 25
+  code: mat_mat_4_3_3
+  official_code: MAT.4.3.3
+  description: Geometrik şekillerin çevre uzunluğunu ölçmede matematiksel araç ve teknolojiden yararlanabilme
+- position: 26
+  code: mat_mat_4_3_4
+  official_code: MAT.4.3.4
+  description: Standart olmayan ölçü birimleri cinsinden şekillerin alanlarını tahmin edebilme
+- position: 27
+  code: mat_mat_4_3_5
+  official_code: MAT.4.3.5
+  description: Günlük yaşamdan örneklerle açıyı bir dönme miktarı olarak yorumlayabilme
+- position: 28
+  code: mat_mat_4_3_6
+  official_code: MAT.4.3.6
+  description: Açı ölçümüne ilişkin standart ölçme araçlarının gerekliliğini değerlendirebilme
+- position: 29
+  code: mat_mat_4_3_7
+  official_code: MAT.4.3.7
+  description: Dik açıyı referans alarak açıları dar ve geniş olarak sınıflandırabilme
+- position: 30
+  code: mat_mat_4_3_8
+  official_code: MAT.4.3.8
+  description: Geometrik nesneler ve şekiller üzerinden doğruya göre simetriyi yorumlayabilme
+- position: 31
+  code: mat_mat_4_3_9
+  official_code: MAT.4.3.9
+  description: Bir şeklin doğruya göre simetrisini yapılandırabilme
+- position: 32
+  code: mat_mat_4_3_10
+  official_code: MAT.4.3.10
+  description: Geometrik şekillere dayalı bir yapı oluşturabilmek için kodlama stratejilerini yapılandırabilme
+- position: 33
+  code: mat_mat_4_4_1
+  official_code: MAT.4.4.1
+  description: Günlük yaşamdan herhangi bir olayın olasılığını “imkânsız, olabilir, kesin” olarak belirleyebilme
+- position: 34
+  code: mat_mat_4_4_2
+  official_code: MAT.4.4.2
+  description: Kategorik veriye ve sayma ile elde edilen nicel veriye dayalı en çok iki veri grubu ile çalışabilme ve veriye dayalı karar verebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sayılar Ve Nicelikler (1)
+  hours: 23
+  tymm_unit_id: 294
+  tymm_url: https://tymm.meb.gov.tr/x/unite/294
+  summary: Yüzlük, onluk ve birliklerin dört, beş ve altı basamaklı sayıları çözümlerken yeterli olamayacağı; binlik, on binlik ve yüz binlik kavramlarının ve binler, on binler, yüz binler basamaklarının da gerekli olduğunun fark edilmesi sağlanır. Bunun için sırasıyla, nesne sayısı dört, beş ve altı basamaklı sayı kadar olan çokluklar öğrencilere modellerle gösterilir. Dört, beş ve altı basamaklı sayı kadar olan bir çokluğu yüzlük, onluk ve birliklerine göre çözümlemeyi denemeleri istenir. Burada amaç binlik, on binlik ve yüz binlik kavramının gerekliliği ile birlikte ilgili basamaklardaki sayı değerinin anlaşılmasıdır. Bu ihtiyacın öğrenciler tarafından hissedilmesi ve öğrenmeye yönelik motivasyonun sağlanması amaçlanır (SDB1.2, OB1). Gereklilik anlaşıldıktan sonra modeller aracılığıyla veya sayı temsilleri üzerinden bu basamaklar öğrencilere tanıtılır. Basamaklar ve bölükler arasındaki ilişki vurgulanır. Sırasıyla dört, beş ve altı basamaklı sayıları çözümlemelerine yönelik etkinlikler
+    yapılır. Süreç sonunda öğrencinin basamak ve bölük ilişkisini anlamı değiştirmeyecek bir şekilde yeniden ifade etmesi sağlanır (KB2.14).Çözümlenen çokluklar tekrar birleştirilerek ilk hâline getirilip üzerine eklenerek farklı çokluklar oluşturulur. Oluşan yeni çoklukların tekrar çözümlenmesi istenir. Önce daha küçük sonra daha büyük sayılarla çalışılır. Çözümleme ve birleştirme ile ilgili uygulamalar yapılarak konu pekiştirilir. Öğrenciler basamakları esas alarak çözümleme ve birleştirme yaptığı sürece farklı çözümlemeler yapabilmeleri kısıtlanmaz (E3.3). Çözümleme ve birleştirmeyi takiben yapılan çözümlemedeki basamaklar ve basamak değerleri modeller yardımıyla gruplanarak gösterilir. Basamaklardaki sayıların kendi içlerinde bir bütün olarak basamak değerini oluşturduğu ifade edilir. Basamak değerlerinin basamaklarla olan ilişkisini belirlemelerine yönelik olarak yapılandırılmış grid kullanılabilir. Olanaklar dâhilinde çalışma kâğıtları ile birlikte öğrencilere çevrim içi araçlar yardımıyla
+    içerikler oluşturularak sunulabilir. Bireysel ya da grup olarak içerikler hakkında birbirleri ile iletişim kurmaları sağlanır. İş birliğiyle çalışmaları ve dijital araçlar ile etkileşime girmeleri beklenir (OB2, SDB2.2).
+  content_framework:
+  - Sayılar, Sayıları Çözümleme, Sayıları Sıralama, Ritmik Sayma, Sayı ve Şekil Örüntüleri
+  outcomes:
+  - official_code: MAT.4.1.1
+    components:
+    - a) Niceliklerin büyüklüklerinin temsillerini tanır.
+    - b) Niceliklerin büyüklüklerine uygun sayı temsillerini belirler.
+    - c) Niceliklerin büyüklüklerine karşılık gelen uygun sayıları okur ve yazar.
+  - official_code: MAT.4.1.2
+    components:
+    - a) En fazla altı basamaklı sayıların basamaklarını ve bölüklerini belirler.
+    - b) En fazla altı basamaklı sayıların basamak, bölük ile basamak ve sayı değerleri arasındaki ilişkileri belirler.
+  - official_code: MAT.4.1.3
+    components:
+    - a) En fazla altı basamaklı sayıları öncelik/sonralık ilişkisine göre sembol kullanarak belirler.
+    - b) En fazla altı basamaklı sayıları onluklara, yüzlüklere ve binliklere göre basamaklarına ayırır.
+    - c) En fazla dört basamaklı sayıları en yakın onluğa, yüzlüğe ve binliğe göre yuvarlayarak tasnif eder.
+    - ç) Tasnif edilen sayı gruplarını birler ve binler bölüğü şeklinde ifade eder.
+  - official_code: MAT.4.1.4
+    components:
+    - a) Sayıları ileriye ve geriye doğru ritmik sayarken hiyerarşik ilişkiler ortaya koyar.
+    - b) Ritmik saymaya ilişkin öz bilgisine dayanarak yüzer ve biner ileriye ve geriye doğru hedeflenen sayıya ulaşır.
+  - official_code: MAT.4.1.5
+    components:
+    - a) Verilen örüntünün adımı ve örüntüde kullanılan sayılar ya da şekiller arasındaki ilişkiye yönelik bilgi toplar.
+    - b) Verilen örüntüde kullanılan sayıların ya da şekillerin ortak olan özelliklerini belirler.
+    - c) Verilen örüntüde kullanılan sayıların ya da şekillerin ortak olmayan özelliklerini belirler.
+    - ç) Karşılaştırılan sayı ve şekil örüntülerindeki artma, azalma ve tekrar etme durumlarını sözlü olarak ifade eder.
+- position: 2
+  theme_number: 2
+  title: Sayılar Ve Nicelikler (2)
+  hours: 43
+  tymm_unit_id: 299
+  tymm_url: https://tymm.meb.gov.tr/x/unite/299
+  summary: null
+  content_framework:
+  - Basit, Bileşik ve Tam Sayılı Kesirler, Denk Kesirler, Birim Kesirlerde Büyüklük ve Küçüklük İlişkisi, Paydaları Eşit Kesirlerde Büyüklük ve Küçüklük İlişkisi, Kesirlerde Çözümleme, Kesirlerle Toplama ve Çıkarma İşlemi, Kesirlerle Problemler, Uzunluk ve Kütle Ölçü Birimlerini Dönüştürme
+  outcomes:
+  - official_code: MAT.4.1.6
+    components:
+    - a) Basit, bileşik ve tam sayılı kesirlerin temsillerini tanır.
+    - b) Günlük yaşam durumuna uygun basit, bileşik ve tam sayılı kesir temsillerini belirler.
+    - c) Belirlediği basit, bileşik ve tam sayılı kesirlerin temsillerini kullanır.
+  - official_code: MAT.4.1.7
+    components:
+    - a) Denk kesirlerin temsillerini tanır.
+    - b) Denk kesirlere uygun temsilleri belirler.
+    - c) Belirlediği denk kesirlerin temsillerini kullanır.
+  - official_code: MAT.4.1.8
+    components:
+    - a) Birim kesirleri büyüklük küçüklük bağlamında ifade eder.
+    - b) Birim kesirler arasındaki büyüklük küçüklük ilişkisini belirler.
+  - official_code: MAT.4.1.9
+    components:
+    - a) Paydaları eşit kesirleri büyüklük küçüklük bağlamında ifade eder.
+    - b) Paydaları eşit kesirler arasındaki büyüklük küçüklük ilişkisini belirler.
+  - official_code: MAT.4.1.10
+    components:
+    - a) Bir çokluğu oluşturan eş parçaları ve eş parçaları verilen bir çokluğu kesire uygun olacak şekilde belirler.
+    - b) Çokluk ile eş parçalar ve eş parçalar ile çokluk arasındaki ilişkiyi belirler.
+  - official_code: MAT.4.1.11
+    components:
+    - a) Paydaları eşit kesirlerle toplama ve çıkarma işleminde mantıksal ilişkileri ortaya koyar.
+    - b) Paydaları eşit kesirlerle toplama ve çıkarma işleminde kendi öz bilgisi ile elde ettiği ilişkilere dayalı bir bütün oluşturur.
+  - official_code: MAT.4.1.12
+    components:
+    - a) Problemin çözümü için uygun stratejiyi oluşturur.
+    - b) Problemi çözmek için uygun stratejiyi kullanır.
+    - c) Problemin çözümünü kontrol eder.
+  - official_code: MAT.4.1.13
+    components:
+    - a) Uzunluk ve kütle birimlerinin kendi içindeki ilişkileri inceler.
+    - b) Uzunluk ve kütle birimlerini kendi içinde birbirine dönüştürür.
+    - c) Uzunluk ve kütle birimlerini kendi içinde farklı birim cinsinden yeniden ifade eder.
+- position: 3
+  theme_number: 3
+  title: İşlemlerden Cebirsel Düşünmeye
+  hours: 50
+  tymm_unit_id: 300
+  tymm_url: https://tymm.meb.gov.tr/x/unite/300
+  summary: null
+  content_framework:
+  - Toplama ve Çıkarma İşlemlerinde Zihinden İşlem, Toplama ve Çıkarma İşlemlerini Yapılandırma, Çarpma ve Bölme İşlemlerinde Tahmin, Kısa Yoldan Çarpma ve Bölme İşlemleri, Çarpma ve Bölme İşlemlerini Çözümleme, Dört İşlem İçeren Yönergeler, Dört İşlem Gerektiren Problemleri Çözme, Dört İşlem Gerektiren Problemleri Yapılandırma, Dört İşlemde Eşitlik
+  outcomes:
+  - official_code: MAT.4.2.1
+    components:
+    - a) Zihinden toplama ve çıkarma işlemlerinde sayıların uygun bir biçimde parçalarını belirler.
+    - b) Sayıların parçalarına ait özellikleri ilişkilendirir.
+  - official_code: MAT.4.2.2
+    components:
+    - a) Toplama ve çıkarma işlemlerinin algoritmasına yönelik hiyerarşik, nedensel ya da mantıksal ilişkiler ortaya koyar.
+    - b) Toplama ve çıkarma işlemlerinin algoritmasına yönelik kendi öz bilgisi ile elde ettiği ilişkilere dayalı bir bütün oluşturur.
+  - official_code: MAT.4.2.3
+    components:
+    - a) Çarpma ve bölme işlemlerinin sonucunu deneyimleri ile ilişkilendirir.
+    - b) Çarpma ve bölme işlemlerinin sonucuna ilişkin çıkarım yapar.
+    - c) Çarpma ve bölme işlemlerinin sonucuna ilişkin yargıda bulunur.
+  - official_code: MAT.4.2.4
+    components:
+    - a) Zihinden çözümlenen çarpma ve bölme işlemlerinin algoritmasına yönelik hiyerarşik, nedensel ya da mantıksal ilişkiler ortaya koyar.
+    - b) Zihinden çözümlenen çarpma ve bölme işlemlerinin algoritmasına yönelik kendi öz bilgisi ile elde ettiği ilişkilere dayalı bir bütün oluşturur.
+  - official_code: MAT.4.2.5
+    components:
+    - a) Çarpma ve bölme işlemlerini fark eder.
+    - b) Çarpma ve bölme işlemlerini birbiri ile ilişkilendirir.
+  - official_code: MAT.4.2.6
+    components:
+    - a) Dört işlem içeren durumları inceler.
+    - b) İncelediği durumları yönergelere dönüştürür.
+    - c) Oluşturduğu yönergeyi yeniden ifade eder.
+  - official_code: MAT.4.2.7
+    components:
+    - a) Problemi anlayarak verilenleri ve istenilenleri belirler.
+    - b) Problemde verilenlerin ve istenilenlerin gerektirdiği işlemler arasındaki ilişkiyi belirler.
+    - c) Probleme ilişkin verilenleri belirleyerek uygun matematiksel temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Problemlerin sonucuna ilişkin tahminde bulunarak işlemleri gerçekleştirmek için stratejiler geliştirir.
+    - e) Belirlenen strateji ya da stratejileri çözüm için uygular.
+    - f) Çözüm yollarını kontrol ederek çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı veya geliştirdiği stratejileri gözden geçirerek kısa yolları değerlendirir.
+    - ğ) Çözüme ulaştıran stratejilerin hangi problemlere uygulanabileceğini geneller.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+  - official_code: MAT.4.2.8
+    components:
+    - a) Dört işlem gerektiren problem durumlarına yönelik hiyerarşik, nedensel ya da mantıksal ilişkiler ortaya koyar.
+    - b) Dört işlem gerektiren problemleri kendi öz bilgisi ile elde ettiği ilişkilere dayalı olarak oluşturur.
+  - official_code: MAT.4.2.9
+    components:
+    - a) Dört işlem bağlamında eşitlik kavramını inceler.
+    - b) Günlük yaşam durumlarını dört işleme dönüştürür.
+    - c) Dört işlem içeren günlük yaşam durumunu eşitlik kavramı bağlamında ifade eder.
+- position: 4
+  theme_number: 4
+  title: Nesnelerin Geometrisi (1)
+  hours: 17
+  tymm_unit_id: 301
+  tymm_url: https://tymm.meb.gov.tr/x/unite/301
+  summary: null
+  content_framework:
+  - Geometrik Cisimlerin Açınımları, Geometrik Şekiller, Geometrik Şekillerin Çevre Uzunluğu, Geometrik Şekillerin Alanlarını Tahmin Etme
+  outcomes:
+  - official_code: MAT.4.3.1
+    components:
+    - a) Geometrik cisimlerin açınımlarını inceleyerek yüzler arasında mantıksal ilişkiler ortaya koyar.
+    - b) Ortaya koyduğu ilişkilerden yola çıkarak geometrik cismi oluşturur.
+  - official_code: MAT.4.3.2
+    components:
+    - a) Üçgen, kare ve dikdörtgenin kenar ve köşelerini belirler.
+    - b) Üçgen, kare ve dikdörtgenin kenar ve köşeleri arasında ilişki kurar.
+    - c) Kenarlarına göre üçgen çeşitlerini ve kare ile dikdörtgen ilişkisini ifade eder.
+  - official_code: MAT.4.3.3
+    components:
+    - a) Geometrik şekillerin çevre uzunluğunu ölçmede kullanılabilecek matematiksel araç ve teknolojiyi tanır.
+    - b) Üçgen, kare ve dikdörtgenin çevre uzunluğunu ölçmede kullanılabilecek matematiksel araç ve teknolojiyi belirler.
+    - c) Üçgen, kare ve dikdörtgenin çevre uzunluğunu ölçmek için ilgili matematiksel araç ve teknolojiyi kullanır.
+  - official_code: MAT.4.3.4
+    components:
+    - a) Standart olmayan ölçü birimlerine ilişkin deneyimini, tahmine konu olan şeklin alanıyla ilişkilendirir.
+    - b) Belirlenen standart olmayan ölçü birimini kullanarak şeklin alanına ilişkin tahminde bulunur.
+    - c) Tahminini ölçüm sonuçlarıyla karşılaştırarak tahminine ilişkin yargıda bulunur.
+- position: 5
+  theme_number: 5
+  title: Nesnelerin Geometrisi (2)
+  hours: 11
+  tymm_unit_id: 302
+  tymm_url: https://tymm.meb.gov.tr/x/unite/302
+  summary: null
+  content_framework:
+  - Açı, Açı Ölçümü, Dar ve Geniş Açı
+  outcomes:
+  - official_code: MAT.4.3.5
+    components:
+    - a) Günlük hayattan örneklerle açıyı belirler.
+    - b) Açıları bağlamından koparmadan günlük yaşam durumlarına dönüştürür.
+    - c) Açıyı bir dönme miktarı olarak yeniden ifade eder.
+  - official_code: MAT.4.3.6
+    components:
+    - a) Açı ölçümü için bir ölçüt belirler.
+    - b) Ölçüte uygun olarak standart olmayan ölçü birimlerini kullanarak ölçme yapar.
+    - c) Standart olmayan ölçü birimlerine dayalı olarak elde ettiği sonuçları ölçüt ile karşılaştırır.
+    - ç) Karşılaştırmalarına ilişkin olarak standart ölçme araçlarının gerekliliğine ilişkin yargıda bulunur.
+  - official_code: MAT.4.3.7
+    components:
+    - a) Dik açının özelliklerini belirler.
+    - b) Dik açıyı referans alarak açı çeşitlerini dar ve geniş açı olarak ayırır.
+    - c) Dar ve geniş açının özelliklerini tasnif eder.
+    - ç) Dar ve geniş açıyı adlandırır.
+- position: 6
+  theme_number: 6
+  title: Nesnelerin Geometrisi (3)
+  hours: 13
+  tymm_unit_id: 303
+  tymm_url: https://tymm.meb.gov.tr/x/unite/303
+  summary: null
+  content_framework:
+  - Doğruya Göre Simetriyi Yorumlama, Doğruya Göre Simetriyi Yapılandırma, Geometrik Şekil ve Yapı
+  outcomes:
+  - official_code: MAT.4.3.8
+    components:
+    - a) Geometrik şekiller ve modeller üzerinden aynaya göre simetrinin özelliklerini inceler.
+    - b) Aynaya göre simetri ile doğruya göre simetri arasındaki ilişkiyi fark eder.
+    - c) Aynaya göre simetriyi, anlamını değiştirmeden kendi ifadeleriyle doğruya göre simetri olarak yeniden ifade eder.
+  - official_code: MAT.4.3.9
+    components:
+    - a) Simetri doğrusunun özelliklerini inceleyerek doğruya göre simetriye ilişkin mantıksal ilişkiler ortaya koyar.
+    - b) Ortaya koyduğu ilişkilerden yola çıkarak şeklin doğruya göre simetrisini oluşturur.
+  - official_code: MAT.4.3.10
+    components:
+    - a) Geometrik şekil ve yapı bilgisi arasında mantıksal ilişkiler ortaya koyar.
+    - b) Ortaya koyduğu ilişkilerden yola çıkarak kodlama stratejisi oluşturur.
+- position: 7
+  theme_number: 7
+  title: Olayların Olasılığı Ve Veriye Dayalı Araştırma
+  hours: 15
+  tymm_unit_id: 304
+  tymm_url: https://tymm.meb.gov.tr/x/unite/304
+  summary: null
+  content_framework:
+  - Olasılık, Veriyle Çalışma ve Veriye Dayalı Karar Verme
+  outcomes:
+  - official_code: MAT.4.4.1
+    components: []
+  - official_code: MAT.4.4.2
+    components:
+    - a) Kategorik ve nicel veriye dayalı istatistiksel araştırma gerektiren günlük yaşam ile ilgili bir problem belirler.
+    - b) Kategorik ve nicel veriye dayalı betimleme veya karşılaştırma gerektirebilecek araştırma soruları oluşturur.
+    - c) Kategorik ve nicel verileri toplamak için plan yapar.
+    - ç) Kategorik verileri toplar ve analize hazırlar.
+    - d) Toplanan verileri analiz etmek için uygun görselleştirme araçlarını (çetele ve sıklık tablosu ile nesne, şekil ve nokta grafiği) seçer.
+    - e) Seçtiği araçlarla verileri görselleştirerek analiz eder.
+    - f) Araştırma sonuçlarını yorumlar.
+    - g) Araştırma sonuçlarını araştırma sorularına göre değerlendirir.

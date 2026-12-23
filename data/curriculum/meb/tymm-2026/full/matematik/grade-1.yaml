@@ -1,0 +1,248 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: mat_grade1_tymm
+  version: TYMM-2026
+  grade_level: 1
+expected_outcome_count: 19
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: mat_mat_1_1_1
+  official_code: MAT.1.1.1
+  description: Rakamları ve 20’ye kadar olan sayıları (20 dâhil), niceliklerin büyüklüklerini temsil etmek için kullanabilme
+- position: 2
+  code: mat_mat_1_1_2
+  official_code: MAT.1.1.2
+  description: Ögeleri dağınık veya düzenli bir şekilde bulunan bir nesne grubunu sayarken parçalar arasında ilişkileri çözümleyebilme
+- position: 3
+  code: mat_mat_1_1_3
+  official_code: MAT.1.1.3
+  description: Nesnelerin sıra sayısını gösterebilme
+- position: 4
+  code: mat_mat_1_1_4
+  official_code: MAT.1.1.4
+  description: İki niceliğin büyüklüğünü “çok”, “daha çok”, “az”, “daha az” veya “eşit” terimleriyle karşılaştırabilme
+- position: 5
+  code: mat_mat_1_1_5
+  official_code: MAT.1.1.5
+  description: 100’e kadar ileriye ve 20’den geriye doğru ritmik sayabilme
+- position: 6
+  code: mat_mat_1_1_6
+  official_code: MAT.1.1.6
+  description: Artan veya azalan sayı ve şekil örüntülerini çözümleyebilme
+- position: 7
+  code: mat_mat_1_1_7
+  official_code: MAT.1.1.7
+  description: Verilen bir çokluktaki ilişkilerden yararlanarak 20’ye kadar (20 dâhil) olan nesnelerin sayısını tahmin edebilme
+- position: 8
+  code: mat_mat_1_1_8
+  official_code: MAT.1.1.8
+  description: Standart olmayan uygun ölçme araçları ile nesnelerin uzunluğunu ve tartacağı kütlenin ölçüm sonuçlarını tahmin edebilme
+- position: 9
+  code: mat_mat_1_1_9
+  official_code: MAT.1.1.9
+  description: Paraların (1 TL, 5 TL, 10 TL, 20 TL, 50 TL, 100 TL ve 200 TL) temsil ettiği büyüklükleri tanıyabilme
+- position: 10
+  code: mat_mat_1_2_1
+  official_code: MAT.1.2.1
+  description: Günlük yaşamın içerdiği toplama ve çıkarma işlemlerini çözümleyebilme
+- position: 11
+  code: mat_mat_1_2_2
+  official_code: MAT.1.2.2
+  description: Toplama ve çıkarma işlemlerinin sonuçlarını tahminde bulunarak ve zihinden işlem yaparak muhakeme edebilme
+- position: 12
+  code: mat_mat_1_2_3
+  official_code: MAT.1.2.3
+  description: Eşit işaretinin anlamını toplama ve çıkarma işlemi bağlamında yorumlayabilme
+- position: 13
+  code: mat_mat_1_2_4
+  official_code: MAT.1.2.4
+  description: Toplama ve çıkarma işlemlerinin ilişkisini yorumlayabilme
+- position: 14
+  code: mat_mat_1_3_1
+  official_code: MAT.1.3.1
+  description: Hedefe ulaşmak için mesafeleri ve yönleri içeren yönergeleri çözümleyebilme
+- position: 15
+  code: mat_mat_1_3_2
+  official_code: MAT.1.3.2
+  description: Nesnelerin eşliğini değerlendirebilme
+- position: 16
+  code: mat_mat_1_3_3
+  official_code: MAT.1.3.3
+  description: Günlük yaşamdaki nesneleri biçimsel özelliklerine göre ayırt edebilme
+- position: 17
+  code: mat_mat_1_3_4
+  official_code: MAT.1.3.4
+  description: Günlük yaşamda karşılaşılan geometrik yapılardaki geometrik şekilleri çözümleyebilme
+- position: 18
+  code: mat_mat_1_3_5
+  official_code: MAT.1.3.5
+  description: Biçimsel özelliklerine göre geometrik şekilleri sınıflandırabilme
+- position: 19
+  code: mat_mat_1_4_1
+  official_code: MAT.1.4.1
+  description: Kategorik veriye dayalı temel veri grubu ile çalışabilme ve veriye dayalı karar verebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sayılar Ve Nicelikler (1)
+  hours: 57
+  tymm_unit_id: 45
+  tymm_url: https://tymm.meb.gov.tr/x/unite/45
+  summary: null
+  content_framework:
+  - Rakamlar ve Sayılar, Sayıları Çözümleme, Sıra Sayıları, Büyüklükleri Karşılaştırma, Ritmik Sayma, Sayı ve Şekil Örüntüleri, Nesne Sayısını Tahmin Etme
+  outcomes:
+  - official_code: MAT.1.1.1
+    components:
+    - a) Niceliklerin büyüklüklerinin farklı temsillerini tanır.
+    - b) Karşılaştığı niceliklerin büyüklüklerini, farklı temsilleri bağlamında belirler.
+    - c) Karşılaştığı niceliklerin büyüklüklerini rakam ve sayılarla okur ve yazar.
+  - official_code: MAT.1.1.2
+    components:
+    - a) Ögeleri dağınık veya düzenli bir şekilde bulunan bir nesne grubunun parçalarını belirler.
+    - b) Ögeleri dağınık veya düzenli bir şekilde bulunan bir nesne grubunu sayarken parçalar arasındaki ilişkileri belirler.
+  - official_code: MAT.1.1.3
+    components: []
+  - official_code: MAT.1.1.4
+    components:
+    - a) İki niceliğin büyüklüğünü “çok”, “daha çok”, “az”, “daha az” veya “eşit” terimleriyle ifade eder.
+    - b) İfade edilen büyüklüklere ilişkin benzerlikleri listeler.
+    - c) İfade edilen büyüklüklere ilişkin farklılıkları listeler.
+  - official_code: MAT.1.1.5
+    components: []
+  - official_code: MAT.1.1.6
+    components:
+    - a) Sayı ve şekil örüntülerinin ardışık ögelerini belirler.
+    - b) Sayı ve şekil örüntülerinin ardışık ögeleri arasındaki ilişkiyi belirler.
+  - official_code: MAT.1.1.7
+    components:
+    - a) Verilen bir çokluktaki ilişkileri gözlem ve deneyimleri ile ilişkilendirir.
+    - b) Bir çokluğun büyüklüğünü stratejiye dayanarak tahmin eder.
+    - c) Tahmin edilen sonuç ile sayma sonucunu karşılaştırarak yargıda bulunur.
+- position: 2
+  theme_number: 2
+  title: Sayılar Ve Nicelikler (2)
+  hours: 18
+  tymm_unit_id: 86
+  tymm_url: https://tymm.meb.gov.tr/x/unite/86
+  summary: null
+  content_framework:
+  - Uzunluk ve Kütle Ölçme
+  outcomes:
+  - official_code: MAT.1.1.8
+    components:
+    - a) Ölçeceği uzunluğa ve kütleye uygun standart olmayan ölçme aracını belirler.
+    - b) Ölçeceği uzunluğun ve tartacağı kütlenin ölçüm sonuçlarını belirlenen standart olmayan ölçü birimi cinsinden tahmin eder.
+    - c) Tahmininin doğruluğuna ilişkin yargıda bulunur.
+- position: 3
+  theme_number: 3
+  title: Sayılar Ve Nicelikler (3)
+  hours: 7
+  tymm_unit_id: 95
+  tymm_url: https://tymm.meb.gov.tr/x/unite/95
+  summary: null
+  content_framework:
+  - Paralarımız
+  outcomes:
+  - official_code: MAT.1.1.9
+    components: []
+- position: 4
+  theme_number: 4
+  title: İşlemlerden Cebirsel Düşünmeye
+  hours: 50
+  tymm_unit_id: 99
+  tymm_url: https://tymm.meb.gov.tr/x/unite/99
+  summary: Ön değerlendirme sürecinde öğrencilerin temel sayı kavramlarını, sıralama becerilerini ve artma ile azalma kavramlarını anlama düzeylerinin ölçülmesi amaçlanabilir. Bu düzeyde günlük yaşam problemleri ve oyun tabanlı etkinlikler kullanılabilir. Öğrencilerin toplama ve çıkarma işlemleri ile eşitlik kavramına yönelik hazır bulunuşluklarını belirlemeye yönelik etkinlikler yapılabilir.
+  content_framework:
+  - Toplama ve Çıkarma İşlemlerini Çözümleme, Toplama ve Çıkarma İşlemlerinin Sonuçlarını Tahmin Etme ve Zihinden İşlem, Toplama ve Çıkarma İşlemlerinde Eşitlik, Toplama ve Çıkarma İşlemlerinin İlişkisi
+  outcomes:
+  - official_code: MAT.1.2.1
+    components:
+    - a) Günlük yaşam durumunun toplama ve çıkarma işlemlerinden hangisini gerektirdiğini fark eder.
+    - b) Günlük yaşam durumuna karşılık gelen toplama ve çıkarma işlemlerini birbiri ile ilişkilendirir.
+  - official_code: MAT.1.2.2
+    components:
+    - a) Toplama ve çıkarma işlemlerine ilişkin ögeleri belirler.
+    - b) Toplama ve çıkarma işlemlerine ilişkin ögeler arasındaki ilişkileri belirler.
+    - c) Toplama ve çıkarma işlemlerine yönelik tahmin ve zihinden işlem sonuçları arasında ilişki kurar.
+    - ç) Tahmin ve zihinden işlem sonuçlarının tutarlılığını ifade eder.
+  - official_code: MAT.1.2.3
+    components:
+    - a) Toplama ve çıkarma işlemlerinde eşit işaretinin kullanımını inceler.
+    - b) Eşit işaretinin anlamını kullanarak bir toplama ya da çıkarma işlemini dönüştürür.
+    - c) Dönüştürdüğü toplama ve çıkarma işlemlerini kendi cümleleriyle ifade eder.
+  - official_code: MAT.1.2.4
+    components:
+    - a) Toplama ve çıkarma işlemlerinin ilişkisini inceler.
+    - b) Toplama ve çıkarma işlemlerini tersine dönüştürür.
+    - c) Toplama ve çıkarma işlemlerinin ilişkisini yeniden ifade eder.
+- position: 5
+  theme_number: 5
+  title: Nesnelerin Geometrisi (1)
+  hours: 15
+  tymm_unit_id: 109
+  tymm_url: https://tymm.meb.gov.tr/x/unite/109
+  summary: null
+  content_framework:
+  - Uzamsal İlişkiler, Eş Nesneler
+  outcomes:
+  - official_code: MAT.1.3.1
+    components:
+    - a) Yönergede yer alan mesafe ve yönleri içeren kavramları belirler.
+    - b) Yönergeleri kullanarak başlangıç noktası ve hedef arasında ilişki kurar.
+  - official_code: MAT.1.3.2
+    components:
+    - a) Nesnelerin eşliği için bir ölçüt belirler.
+    - b) Ölçüte uygun bilgileri kullanarak ölçme yapar.
+    - c) Yapılan ölçmeye dayalı olarak elde ettiği sonuçları ölçüt ile karşılaştırır.
+    - ç) Karşılaştırmalarına ilişkin olarak yargıda bulunur.
+- position: 6
+  theme_number: 6
+  title: Nesnelerin Geometrisi (2)
+  hours: 15
+  tymm_unit_id: 113
+  tymm_url: https://tymm.meb.gov.tr/x/unite/113
+  summary: null
+  content_framework:
+  - Nesnelerin Biçimsel Özellikleri, Geometrik Yapılardaki Geometrik Şekiller, Geometrik Şekilleri Sınıflandırma
+  outcomes:
+  - official_code: MAT.1.3.3
+    components: []
+  - official_code: MAT.1.3.4
+    components:
+    - a) Geometrik yapılardaki şekilleri belirler.
+    - b) Şekiller arasında ilişki kurar.
+  - official_code: MAT.1.3.5
+    components:
+    - a) Geometrik şekillerin biçimsel özelliklerini belirler.
+    - b) Geometrik şekilleri biçimsel özelliklerine göre ayırır.
+    - c) Geometrik şekilleri tasnif eder.
+    - ç) Geometrik şekilleri adlandırır.
+- position: 7
+  theme_number: 7
+  title: Veriye Dayalı Araştırma
+  hours: 10
+  tymm_unit_id: 115
+  tymm_url: https://tymm.meb.gov.tr/x/unite/115
+  summary: null
+  content_framework:
+  - Veriyle Çalışma ve Veriye Dayalı Karar Verme
+  outcomes:
+  - official_code: MAT.1.4.1
+    components:
+    - a) Kategorik veriye dayalı istatiksel araştırma gerektiren günlük yaşam durumu belirler.
+    - b) Kategorik veriye dayalı betimleme gerektirebilecek araştırma soruları oluşturur.
+    - c) Kategorik verileri toplamak için plan yapar. ç) Kategorik verileri toplar ve analize hazırlar.
+    - d) Toplanan verileri analiz etmek için görselleştirme araçlarından çetele, sıklık tablosu ve nesne grafiğini seçer.
+    - e) Seçtiği araçlarla verileri görselleştirerek analiz eder.
+    - f) Araştırma sonuçlarını yorumlar.
+    - g) Araştırma sonuçlarını araştırma sorularına göre değerlendirir.

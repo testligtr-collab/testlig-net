@@ -1,0 +1,346 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: fen_bilimleri
+subject_name: Fen Bilimleri
+program:
+  code: fen_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 27
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: fen_fb_5_1_1
+  official_code: FB.5.1.1
+  description: Güneş’in yapısı ve dönme hareketi ile ilgili bilgi toplayabilme
+- position: 2
+  code: fen_fb_5_1_2
+  official_code: FB.5.1.2
+  description: Ay’ın özellikleri, dönme ve dolanma hareketleri ile ilgili bilimsel çıkarım yapabilme
+- position: 3
+  code: fen_fb_5_1_3
+  official_code: FB.5.1.3
+  description: Ay’ın evrelerini temsil eden bilimsel model oluşturabilme
+- position: 4
+  code: fen_fb_5_1_4
+  official_code: FB.5.1.4
+  description: Güneş, Dünya ve Ay’ın birbirlerine göre hareketlerini ve hacimsel büyüklüklerini temsil eden bilimsel model oluşturabilme
+- position: 5
+  code: fen_fb_5_2_1
+  official_code: FB.5.2.1
+  description: Kuvveti büyüklüğü ile operasyonel tanımlayabilme
+- position: 6
+  code: fen_fb_5_2_2
+  official_code: FB.5.2.2
+  description: Basit araç gereçle bilimsel bir dinamometre modeli oluşturabilme
+- position: 7
+  code: fen_fb_5_2_3
+  official_code: FB.5.2.3
+  description: Kütle ve ağırlık kavramlarını karşılaştırabilme
+- position: 8
+  code: fen_fb_5_2_4
+  official_code: FB.5.2.4
+  description: Sürtünme kuvvetinin çeşitli ortamlardaki etkilerine yönelik tümevarımsal akıl yürütebilme
+- position: 9
+  code: fen_fb_5_3_1
+  official_code: FB.5.3.1
+  description: Bitki ve hayvan hücrelerini temel kısımları ve özellikleri açısından karşılaştırabilme
+- position: 10
+  code: fen_fb_5_3_2
+  official_code: FB.5.3.2
+  description: Hücre-doku-organ-sistem-organizma kavramlarını yapılandırabilme
+- position: 11
+  code: fen_fb_5_3_3
+  official_code: FB.5.3.3
+  description: Destek ve hareket sistemine ait yapıları sınıflandırabilme
+- position: 12
+  code: fen_fb_5_3_4
+  official_code: FB.5.3.4
+  description: Destek ve hareket sisteminin sağlığı için yapılması gerekenler konusunda bilgi toplayabilme
+- position: 13
+  code: fen_fb_5_4_1
+  official_code: FB.5.4.1
+  description: Bir kaynaktan çıkan ışığın her yönde doğrusal bir yol izlediğini bilimsel olarak gözlemleyebilme
+- position: 14
+  code: fen_fb_5_4_2
+  official_code: FB.5.4.2
+  description: Maddeleri ışığı geçirme durumlarına göre sınıflandırabilme
+- position: 15
+  code: fen_fb_5_4_3
+  official_code: FB.5.4.3
+  description: Tam gölgeyi bilimsel olarak gözlemleyebilme
+- position: 16
+  code: fen_fb_5_5_1
+  official_code: FB.5.5.1
+  description: Maddeleri tanecikli, boşluklu ve hareketli yapısına göre sınıflandırabilme
+- position: 17
+  code: fen_fb_5_5_2
+  official_code: FB.5.5.2
+  description: Isı ve sıcaklık kavramlarını karşılaştırabilme
+- position: 18
+  code: fen_fb_5_5_3
+  official_code: FB.5.5.3
+  description: Sıcaklığı farklı olan sıvıların karıştırılması sonucu ısı alışverişi olduğuna yönelik bilimsel çıkarım yapabilme
+- position: 19
+  code: fen_fb_5_5_4
+  official_code: FB.5.5.4
+  description: Maddenin ısı etkisiyle hâl değiştirebileceğini bilimsel gözleme dayalı tahmin edebilme
+- position: 20
+  code: fen_fb_5_5_5
+  official_code: FB.5.5.5
+  description: Maddeleri ısı iletimi bakımından sınıflandırabilme
+- position: 21
+  code: fen_fb_5_5_6
+  official_code: FB.5.5.6
+  description: Isı yalıtımını gösteren bilimsel model oluşturabilme
+- position: 22
+  code: fen_fb_5_6_1
+  official_code: FB.5.6.1
+  description: Bir elektrik devresindeki elemanları sembollerinin olup olmamasına göre sınıflandırabilme
+- position: 23
+  code: fen_fb_5_6_2
+  official_code: FB.5.6.2
+  description: Şemasını çizdiği elektrik devresine uygun deney yapabilme
+- position: 24
+  code: fen_fb_5_6_3
+  official_code: FB.5.6.3
+  description: Bir elektrik devresindeki ampul parlaklığını etkileyen değişkenlerin neler olduğuna ilişkin hipotez oluşturabilme
+- position: 25
+  code: fen_fb_5_7_1
+  official_code: FB.5.7.1
+  description: Evsel atıklarda geri dönüştürülebilen ve dönüştürülemeyen maddeleri sınıflandırabilme
+- position: 26
+  code: fen_fb_5_7_2
+  official_code: FB.5.7.2
+  description: Kaynakların etkili kullanımı konusunda geri dönüşümün önemli olduğuna yönelik bilimsel çıkarım yapabilme
+- position: 27
+  code: fen_fb_5_7_3
+  official_code: FB.5.7.3
+  description: Yakın çevresinde atık yönetiminin uygulanabilirliğine ilişkin deneyimlerini yansıtabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Gökyüzündeki Komşularımız Ve Biz
+  hours: 20
+  tymm_unit_id: 367
+  tymm_url: https://tymm.meb.gov.tr/x/unite/367
+  summary: null
+  content_framework:
+  - 'Gökyüzündeki Komşumuz: Güneş'
+  - 'Gökyüzündeki Komşumuz: Ay'
+  - Dünya’mız ve Gökyüzündeki Komşularımız
+  outcomes:
+  - official_code: FB.5.1.1
+    components:
+    - a) Güneş’in yapısı ve dönme hareketi ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak Güneş’in yapısı ve dönme hareketi hakkında bilgileri bulur.
+    - c) Güneş’in yapısı ve dönme hareketi hakkında bulduğu bilgileri doğrular.
+    - ç) Güneş’in yapısı ve dönme hareketi hakkında ulaşılan bilgileri kaydeder.
+  - official_code: FB.5.1.2
+    components:
+    - a) Ay’ın özellikleri, dönme ve dolanma hareketleri ile ilgili nitelikleri tanımlar.
+    - b) Ay’ın özellikleri, dönme ve dolanma hareketleri ile ilgili topladığı verileri kaydeder.
+    - c) Ay’ın özellikleri, dönme ve dolanma hareketleri ile ilgili verileri yorumlar ve değerlendirir.
+  - official_code: FB.5.1.3
+    components:
+    - a) Ay’ın evrelerini temsil eden bir model önerir.
+    - b) Ay’ın evrelerini temsil eden modelini yeni kanıtlara bağlı olarak yeniler.
+  - official_code: FB.5.1.4
+    components:
+    - a) Güneş, Dünya ve Ay’ın birbirlerine göre hareketlerini ve büyüklüklerini temsil eden bir model önerir.
+    - b) Güneş, Dünya ve Ay’ın birbirlerine göre hareketlerini ve büyüklüklerini temsil eden modelini yeni kanıtlara göre yeniler.
+- position: 2
+  theme_number: 2
+  title: Kuvveti Tanıyalım
+  hours: 22
+  tymm_unit_id: 368
+  tymm_url: https://tymm.meb.gov.tr/x/unite/368
+  summary: null
+  content_framework:
+  - Kuvvet ve Kuvvetin Ölçülmesi
+  - Kütle ve Ağırlık İlişkisi
+  - Sürtünme Kuvveti
+  outcomes:
+  - official_code: FB.5.2.1
+    components:
+    - a) Kuvvetin niteliklerini tanımlar.
+    - b) Kuvvetin büyüklüğünü dinamometre ile ölçer.
+    - c) Kuvvetin büyüklüğünü Newton (N) birimi ile tanımlar.
+  - official_code: FB.5.2.2
+    components:
+    - a) Basit araç gereçle bir dinamometre modeli önerir.
+    - b) Tasarladığı dinamometre modelini yeni kanıtlara göre yeniler.
+  - official_code: FB.5.2.3
+    components:
+    - a) Kütle ve ağırlığa ilişkin özellikleri belirler.
+    - b) Belirlenen özelliklere ilişkin benzerlikleri listeler.
+    - c) Belirlenen özelliklere ilişkin farklılıkları listeler.
+  - official_code: FB.5.2.4
+    components:
+    - a) Sürtünme kuvveti ile ilgili günlük yaşamdan ön bilgilerini kullanarak örüntü oluşturur.
+    - b) Sürtünme kuvvetinin çeşitli ortamlardaki etkilerine yönelik genelleme yapar.
+- position: 3
+  theme_number: 3
+  title: Canlıların Yapısına Yolculuk
+  hours: 26
+  tymm_unit_id: 388
+  tymm_url: https://tymm.meb.gov.tr/x/unite/388
+  summary: null
+  content_framework:
+  - Hücre ve Organelleri
+  - Destek ve Hareket Sistemi
+  outcomes:
+  - official_code: FB.5.3.1
+    components:
+    - a) Bitki ve hayvan hücrelerinin özelliklerini belirler.
+    - b) Bitki ve hayvan hücrelerinin benzer özelliklerini listeler.
+    - c) Bitki ve hayvan hücrelerinin farklı özelliklerini listeler.
+  - official_code: FB.5.3.2
+    components:
+    - a) Hücre-doku-organ-sistem-organizma kavramlarına ilişkin hiyerarşik ilişkileri ortaya koyar.
+    - b) Hücre-doku-organ-sistem-organizma kavramlarına ilişkin elde ettiği bilgileri uyumlu bir bütün olarak ortaya koyar.
+  - official_code: FB.5.3.3
+    components:
+    - a) Destek ve hareket sistemine ait yapıların niteliklerini tanımlar.
+    - b) Destek ve hareket sistemine ait yapıları niteliklerine göre ayrıştırır.
+    - c) Destek ve hareket sistemine ait yapıları gruplandırır.
+    - ç) Destek ve hareket sistemine ait yapıları etiketler.
+  - official_code: FB.5.3.4
+    components:
+    - a) Destek ve hareket sisteminin sağlığı ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak destek ve hareket sisteminin sağlığı hakkında bilgiler bulur.
+    - c) Destek ve hareket sisteminin sağlığı hakkında bulduğu bilgileri doğrular.
+    - ç) Ulaştığı bilgileri kaydeder.
+- position: 4
+  theme_number: 4
+  title: Işığın Dünyası
+  hours: 14
+  tymm_unit_id: 399
+  tymm_url: https://tymm.meb.gov.tr/x/unite/399
+  summary: null
+  content_framework:
+  - Işığın Yayılması
+  - Maddenin Işık Geçirgenliği
+  - Tam Gölgenin Oluşumu
+  outcomes:
+  - official_code: FB.5.4.1
+    components:
+    - a) Bir kaynaktan çıkan ışığın izlediği yolu gözlemleyerek niteliklerini tanımlar.
+    - b) Gözlemleri sonucunda ışığın izlediği yola ilişkin elde edilen verileri kaydeder.
+    - c) Işığın her yönde doğrusal bir yol izlediğini açıklar.
+  - official_code: FB.5.4.2
+    components:
+    - a) Maddelerin ışığı geçirme durumlarına göre niteliklerini belirler.
+    - b) Maddeleri ışığı geçirme durumlarına göre ayrıştırır.
+    - c) Maddeleri ışığı geçirme durumlarına göre gruplandırır.
+    - ç) Maddeleri ışığı geçirme durumlarına göre etiketler.
+  - official_code: FB.5.4.3
+    components:
+    - a) Tam gölgenin niteliklerini tanımlar.
+    - b) Tam gölgeye ait elde ettiği verileri kaydeder.
+    - c) Tam gölgeyi etkileyen değişkenleri açıklar.
+- position: 5
+  theme_number: 5
+  title: Maddenin Doğası
+  hours: 26
+  tymm_unit_id: 404
+  tymm_url: https://tymm.meb.gov.tr/x/unite/404
+  summary: null
+  content_framework:
+  - Maddenin Tanecikli Yapısı
+  - Isı ve Sıcaklık
+  - Maddenin Hâl Değişimi
+  - Madde ve Isı
+  outcomes:
+  - official_code: FB.5.5.1
+    components:
+    - a) Maddelerin tanecikli, boşluklu ve hareketli yapısının niteliklerini belirler.
+    - b) Maddeleri tanecikli, boşluklu ve hareketli yapısına göre ayrıştırır.
+    - c) Maddeleri tanecikli, boşluklu ve hareketli yapısına göre katı, sıvı ve gaz olarak gruplandırır.
+    - ç) Maddeleri tanecikli, boşluklu ve hareketli yapılarına göre farklı gruplar altında etiketler.
+  - official_code: FB.5.5.2
+    components:
+    - a) Isı ve sıcaklık kavramlarının özelliklerini belirler.
+    - b) Isı ve sıcaklık kavramlarının özelliklerine ilişkin benzerlikleri listeler.
+    - c) Isı ve sıcaklık kavramlarının özelliklerine ilişkin farklılıkları listeler.
+  - official_code: FB.5.5.3
+    components:
+    - a) Sıvılar arasındaki ısı alışverişinin niteliklerini tanımlar.
+    - b) Sıvıların karıştırılmadan önceki ve sonraki sıcaklıklarına dair verileri toplar ve kaydeder.
+    - c) Karıştırılan sıvılar arasında ısı alışverişi olduğunu yorumlayarak değerlendirir.
+  - official_code: FB.5.5.4
+    components:
+    - a) Maddenin ısı etkisiyle hâl değiştirebileceğine ilişkin ön bilgi ve deneyimlerine dayalı önerme oluşturur.
+    - b) Gözleme dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Maddenin ısı etkisiyle hâl değiştirebileceğini temellendirebilmek için gözlem verilerinden sonuç çıkarır.
+    - ç) Gözlemlenmemiş duruma ilişkin tahminde bulunur.
+    - d) Tahminlerinin geçerliğini sorgular.
+  - official_code: FB.5.5.5
+    components:
+    - a) Maddelerin ısı iletimi bakımından niteliklerini belirler.
+    - b) Maddeleri ısı iletkeni veya yalıtkanı olarak ayrıştırır.
+    - c) Maddeleri ısı iletkeni veya yalıtkanı olarak gruplandırır.
+    - ç) Maddeleri ısı iletkeni veya yalıtkanı olarak etiketler.
+  - official_code: FB.5.5.6
+    components:
+    - a) Isı yalıtımı ile ilgili model önerir.
+    - b) Yeni kanıtlarla modeli yeniler.
+- position: 6
+  theme_number: 6
+  title: Yaşamımızdaki Elektrik
+  hours: 14
+  tymm_unit_id: 407
+  tymm_url: https://tymm.meb.gov.tr/x/unite/407
+  summary: null
+  content_framework:
+  - Devre Elemanlarının Sembolleri ve Devre Şeması
+  - Basit Bir Elektrik Devresinde Ampul Parlaklığını Etkileyen Değişkenler
+  outcomes:
+  - official_code: FB.5.6.1
+    components:
+    - a) Bir elektrik devresindeki elemanların sembollerini belirler.
+    - b) Bir elektrik devresindeki elemanları sembollerinin olup olmamasına göre ayrıştırır.
+    - c) Bir elektrik devresindeki elemanları sembollerinin olup olmamasına göre gruplandırır.
+    - ç) Bir elektrik devresindeki elemanların sembollerini niteliklerine göre etiketler.
+  - official_code: FB.5.6.2
+    components:
+    - a) Çizdiği elektrik devresine uygun deney düzeneği tasarlar.
+    - b) Deney ile ilgili ölçme ve veri analizi yapar.
+  - official_code: FB.5.6.3
+    components:
+    - a) Elektrik devrelerindeki ampul parlaklığını etkileyen değişkenleri tanımlar.
+    - b) Pil ve ampul sayısını değiştirerek ampul parlaklığındaki değişimi neden-sonuç ilişkisi bağlamında belirler.
+    - c) Ampul parlaklığındaki bağımlı, bağımsız ve kontrol edilen değişkenleri belirler.
+    - ç) Bağımsız değişken olarak pil sayısı ve ampul sayısını kontrol eder.
+    - d) Farklı elektrik devreleri üzerinden ampul parlaklığının pil sayısı ve ampul sayısına bağlı olarak değiştiğine yönelik önermelerde bulunur.
+- position: 7
+  theme_number: 7
+  title: Sürdürülebilir Yaşam Ve Geri Dönüşüm
+  hours: 12
+  tymm_unit_id: 408
+  tymm_url: https://tymm.meb.gov.tr/x/unite/408
+  summary: null
+  content_framework:
+  - Evsel Atıklar ve Geri Dönüşüm
+  outcomes:
+  - official_code: FB.5.7.1
+    components:
+    - a) Evsel atıkların niteliklerini tanımlar.
+    - b) Evsel atıkları geri dönüştürülebilen ve dönüştürülemeyen olarak ayrıştırır.
+    - c) Evsel atıkları geri dönüştürülebilen ve dönüştürülemeyen olarak gruplandırır.
+    - ç) Evsel atıkları geri dönüştürülebilen ve dönüştürülemeyen olarak etiketler.
+  - official_code: FB.5.7.2
+    components:
+    - a) Kaynakların etkili kullanımı ve geri dönüşüme ait nitelikleri tanımlar.
+    - b) Kaynakların etkili kullanımı konusunda geri dönüşümün önemine ilişkin topladığı verileri kaydeder.
+    - c) Kaynakların etkili kullanımı konusunda geri dönüşümün önemine ilişkin verileri değerlendirir.
+  - official_code: FB.5.7.3
+    components:
+    - a) Yakın çevresinde atık yönetimine ilişkin deneyimlerini gözden geçirir.
+    - b) Yakın çevresinde atık yönetimine ilişkin deneyimlerine dayalı çıkarım yapar.
+    - c) Yakın çevresinde atık yönetimine ilişkin ulaşılan çıkarımları değerlendirir.

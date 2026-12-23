@@ -1,0 +1,340 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-23T13:14:13.862Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: mat_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 23
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: mat_mat_8_1_1
+  official_code: MAT.8.1.1
+  description: Farklı bağlamlardaki üslü ifadelere, özelliklerine ve üslü ifadelerle yapılan işlemlere ilişkin çıkarım yapabilme
+- position: 2
+  code: mat_mat_8_1_2
+  official_code: MAT.8.1.2
+  description: Karşılaştığı problem durumlarında kareköklü ifadeler ile ilgili muhakeme yapabilme
+- position: 3
+  code: mat_mat_8_1_3
+  official_code: MAT.8.1.3
+  description: Sayıların rasyonel ya da irrasyonelliğini değerlendirebilme
+- position: 4
+  code: mat_mat_8_1_4
+  official_code: MAT.8.1.4
+  description: Gerçek sayıları ve aralıklarını sayı doğrusunda yorumlayabilme
+- position: 5
+  code: mat_mat_8_2_1
+  official_code: MAT.8.2.1
+  description: Gerçek yaşam durumları üzerinden dik koordinat sistemini çözümleyebilme
+- position: 6
+  code: mat_mat_8_2_2
+  official_code: MAT.8.2.2
+  description: Gerçek yaşam durumlarındaki doğrusal ilişkileri doğrusal fonksiyonlarla temsil edebilme
+- position: 7
+  code: mat_mat_8_2_3
+  official_code: MAT.8.2.3
+  description: Dik koordinat sisteminde iki doğrusal fonksiyonun birbirine göre durumuna ilişkin çıkarım yapabilme
+- position: 8
+  code: mat_mat_8_2_4
+  official_code: MAT.8.2.4
+  description: Doğrusal fonksiyonlara ilişkin problemlerin çözümlerini algoritma ifade yöntemlerini kullanarak yapılandırabilme
+- position: 9
+  code: mat_mat_8_3_1
+  official_code: MAT.8.3.1
+  description: Matematiksel araç ve teknoloji yardımıyla üçgenin kenarları ve açıları arasındaki ilişkiyi yorumlayabilme
+- position: 10
+  code: mat_mat_8_3_2
+  official_code: MAT.8.3.2
+  description: Matematiksel araç ve teknoloji yardımıyla üçgenin kenar uzunlukları arasındaki ilişkiye yönelik çıkarım yapabilme
+- position: 11
+  code: mat_mat_8_3_3
+  official_code: MAT.8.3.3
+  description: Bir üçgene eş üçgen oluşturmak için üçgenle ilgili bilinmesi yeterli olan elemanlara dair çıkarım yapabilme
+- position: 12
+  code: mat_mat_8_3_4
+  official_code: MAT.8.3.4
+  description: Bir üçgene benzer üçgen oluşturmak için üçgenle ilgili bilinmesi yeterli olan elemanlara dair çıkarım yapabilme
+- position: 13
+  code: mat_mat_8_3_5
+  official_code: MAT.8.3.5
+  description: Kenar uzunlukları a²+ b²= c² eşitliğini sağlayan üçgenleri oluşturarak dik üçgen olduklarını; dik üçgenlerde dik kenar uzunluklarının kareleri toplamının hipotenüs uzunluğunun karesine eşit olduğunu yorumlayabilme
+- position: 14
+  code: mat_mat_8_3_6
+  official_code: MAT.8.3.6
+  description: Üçgende açı-kenar ilişkisi, üçgen eşitsizliği ve Pisagor bağıntısını içeren problemleri çözebilme
+- position: 15
+  code: mat_mat_8_4_1
+  official_code: MAT.8.4.1
+  description: Dik prizmalar, dikdörtgen dik piramit, dik dairesel silindir ve dik dairesel koninin yüzey açınımlarını çözümleyebilme
+- position: 16
+  code: mat_mat_8_4_2
+  official_code: MAT.8.4.2
+  description: Dik dairesel silindirin yüzey açınımına ilişkin deneyimlerini dik dairesel silindirin yüzey alanına yansıtabilme
+- position: 17
+  code: mat_mat_8_4_3
+  official_code: MAT.8.4.3
+  description: Dairenin alan bağıntısının oluşturulma sürecinden hareketle dik dairesel silindirin hacim bağıntısına yönelik analojik akıl yürütebilme
+- position: 18
+  code: mat_mat_8_5_1
+  official_code: MAT.8.5.1
+  description: Matematiksel araç ve teknoloji yardımıyla öteleme dönüşümünü çözümleyebilme
+- position: 19
+  code: mat_mat_8_5_2
+  official_code: MAT.8.5.2
+  description: Dik koordinat sisteminde geometrik şekillere ait noktaların apsis ve ordinatlarının öteleme dönüşümündeki değişimlerine ve eksenlere göre yansıma dönüşümündeki değişimlerine ilişkin çıkarım yapabilme
+- position: 20
+  code: mat_mat_8_5_3
+  official_code: MAT.8.5.3
+  description: Öteleme ve yansıma dönüşümlerini içeren problemleri çözebilme
+- position: 21
+  code: mat_mat_8_6_1
+  official_code: MAT.8.6.1
+  description: Kategorik veya nicel (kesikli-sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme
+- position: 22
+  code: mat_mat_8_6_2
+  official_code: MAT.8.6.2
+  description: Başkaları tarafından oluşturulan kategorik veya nicel (kesikli-sürekli) veriye dayalı istatistiksel sonuç veya yorumları tartışabilme
+- position: 23
+  code: mat_mat_8_7_1
+  official_code: MAT.8.7.1
+  description: Gerçek yaşamda karşılaşabileceği bir olayın olasılığına ilişkin farklı olasılık yaklaşımlarından (öznel, deneysel, teorik) uygun olanı belirleyerek karar verebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sayılar Ve Nicelikler
+  hours: 38
+  tymm_unit_id: 472
+  tymm_url: https://tymm.meb.gov.tr/x/unite/472
+  summary: null
+  content_framework:
+  - 'Gerçek Sayılar:'
+  - Üslü İfadeler, Özellikleri ve İşlemler
+  - Kareköklü İfadeler
+  - İrrasyonel Sayılar
+  - Gerçek Sayılar ve Sayı Aralıkları
+  outcomes:
+  - official_code: MAT.8.1.1
+    components:
+    - a) Karşılaştığı bağlamlardaki üslü ifadeler, özellikleri ve üslü ifadelerle yapılan işlemlere yönelik varsayımlarda bulunur.
+    - b) Üslü ifadeleri, özelliklerini ve üslü ifadelerle yapılan işlemleri inceleyerek genellemeleri belirler.
+    - c) Ulaştığı genellemelerin varsayımını karşılayıp karşılamadığını örnekler ve çeşitli temsiller (şekil ve tablo gibi) ile sınar.
+    - ç) Üslü ifadelere, özelliklere ve üslü ifadelerle işlem yapmaya ilişkin önermeleri sözel ve cebirsel olarak ifade eder.
+    - d) Sunduğu önermelerin matematiksel süreçlere katkısını sözel olarak açıklar.
+  - official_code: MAT.8.1.2
+    components:
+    - a) Bir karenin alanı ile kenar uzunluğu arasındaki ilişkiyi belirler.
+    - b) Karenin alanından hareketle tam kare pozitif tam sayılar ile kareköklerini ilişkilendirir.
+    - c) Tam kare olmayan pozitif bir sayının karekökünün hangi iki doğal sayı arasında olduğunu ve yaklaşık değerini matematiksel temsillerle (sayı doğrusu, şekil, tablo gibi) ifade eder.
+    - ç) Bir sayının karekökünü kendi ifadeleri ile açıklar.
+  - official_code: MAT.8.1.3
+    components:
+    - a) Sayıların rasyonel ya da irrasyonel sayılar olup olmadığına ilişkin ondalık gösterimlerini ölçüt olarak belirler.
+    - b) Sayıların ondalık gösterimlerini bölme işlemi ya da hesap makinesi kullanarak elde eder.
+    - c) Elde ettiği ondalık gösterimi ölçütü ile karşılaştırır.
+    - ç) Karşılaştırmalarından hareketle bir sayının rasyonel olup olmadığına yönelik yargıda bulunur.
+  - official_code: MAT.8.1.4
+    components:
+    - a) Doğal sayılardan başlamak üzere tüm gerçek sayıları ve sayılar arası ilişkileri inceler.
+    - b) Gerçek sayıları sayı doğrusuna yerleştirir.
+    - c) Gerçek sayı aralıkları arasındaki ilişkiyi açıklar.
+- position: 2
+  theme_number: 2
+  title: Cebirsel Düşünme Ve Değişimler
+  hours: 42
+  tymm_unit_id: 473
+  tymm_url: https://tymm.meb.gov.tr/x/unite/473
+  summary: null
+  content_framework:
+  - 'Doğrusal Fonksiyonlar:'
+  - Dik Koordinat Sistemi
+  - Doğrusal İlişkiden Doğrusal Fonksiyonlara
+  - Doğrusal Fonksiyonların Grafikleri
+  - Doğrusal Fonksiyonlar ve Algoritma
+  outcomes:
+  - official_code: MAT.8.2.1
+    components:
+    - a) Dik koordinat sisteminin bileşenlerini (düzlem, eksenler, sayı ikilileri gibi) belirler.
+    - b) Dik koordinat sisteminde bileşenler arasındaki ilişkileri belirler.
+  - official_code: MAT.8.2.2
+    components:
+    - a) Doğrusal fonksiyonların cebirsel, tablo ve grafik temsillerini tanır.
+    - b) Gerçek yaşam durumlarındaki doğrusal ilişkileri incelemek için doğrusal fonksiyonların temsillerinden uygun olanını belirler.
+    - c) Belirlediği temsili gerçek yaşam durumunu modellemek veya problemi çözmek için gerektiğinde temsiller arası geçiş yaparak kullanır.
+    - ç) Kullandığı temsilin problem durumuna uygunluğunu değerlendirir.
+    - d) Aynı durumda kullanılabilecek farklı temsilleri ekonomiklik ve kullanışlılık açısından karşılaştırır.
+    - e) Karşılaştırdığı temsillerin ekonomikliğine ve kullanışlılığına ilişkin karar verir.
+  - official_code: MAT.8.2.3
+    components:
+    - a) Dik koordinat sisteminde iki doğrusal fonksiyonun birbirine göre durumuna ilişkin varsayım oluşturur.
+    - b) Dik koordinat sisteminde farklı doğrusal fonksiyonların birbirlerine göre durumlarını inceleyerek genellemeler yapar.
+    - c) Genellemeleri ile varsayımlarını karşılaştırır.
+    - ç) Bulmuş olduğu ilişkilere yönelik önermeler sunar.
+    - d) Dik koordinat sisteminde verilen doğruların konumlarını değerlendirir.
+  - official_code: MAT.8.2.4
+    components:
+    - a) Doğrusal fonksiyonlara ilişkin problemlerin çözümlerindeki adımları ve ilişkileri açıklar.
+    - b) Algoritma ifade yöntemlerini kullanarak incelediği adımlar ve ilişkilerden uyumlu bir bütün oluşturur.
+- position: 3
+  theme_number: 3
+  title: Geometrik Şekiller
+  hours: 39
+  tymm_unit_id: 474
+  tymm_url: https://tymm.meb.gov.tr/x/unite/474
+  summary: null
+  content_framework:
+  - Üçgende Açı-Kenar İlişkisi
+  - Üçgen Eşitsizliği
+  - Üçgenlerde Eşlik ve Benzerlik
+  - Pisagor Bağıntısı
+  outcomes:
+  - official_code: MAT.8.3.1
+    components:
+    - a) Üçgenin kenar ve açı özelliklerini inceler.
+    - b) Üçgenin kenar uzunluklarının büyüklüğüne göre açıların ölçülerini, açıların ölçülerinin büyüklüğüne göre kenar uzunluklarını sıralar.
+    - c) Üçgenin kenar uzunlukları ve açı ölçüleri arasındaki ilişkiyi ifade eder.
+  - official_code: MAT.8.3.2
+    components:
+    - a) Üçgen oluşturabilen üç doğru parçasının uzunluklarına dair varsayımda bulunur.
+    - b) Varsayımda bulunduğu doğru parçaları ile oluşturduğu üçgenleri listeler.
+    - c) Üçgen oluşturan doğru parçalarının uzunlukları ile varsayımlarını karşılaştırır.
+    - ç) Üçgen oluşturan doğru parçalarının uzunlukları arasındaki ilişkiye dair önerme sunar.
+    - d) Sunduğu önermenin katkısına yönelik gerekçeler sunar.
+  - official_code: MAT.8.3.3
+    components:
+    - a) Bir üçgene eş üçgen oluşturmak için üçgenle ilgili bilinmesi yeterli olan elemanlara dair varsayımda bulunur.
+    - b) Matematiksel araç ve teknoloji yardımıyla varsayımlarına uygun üçgenler oluşturur.
+    - c) Oluşturduğu üçgenleri varsayımları ile karşılaştırır.
+    - ç) Bir üçgene eş üçgen oluşturmak için üçgenle ilgili bilinmesi yeterli olan elemanlara dair önerme sunar.
+    - d) Önermesinin iki üçgenin eş olup olmadığını incelemeye yönelik katkısını değerlendirir.
+  - official_code: MAT.8.3.4
+    components:
+    - a) Bir üçgene benzer üçgen oluşturmak için üçgenle ilgili bilinmesi yeterli olan elemanlara dair varsayımda bulunur.
+    - b) Matematiksel araç ve teknoloji yardımıyla varsayımlarına uygun benzer üçgenler oluşturur.
+    - c) Oluşturduğu üçgenleri varsayımları ile karşılaştırır.
+    - ç) Bir üçgene benzer üçgen oluşturmak için üçgenle ilgili bilinmesi yeterli olan elemanlara dair önerme sunar.
+    - d) Önermesinin iki üçgenin benzer olup olmadığını incelemeye yönelik katkısını değerlendirir.
+  - official_code: MAT.8.3.5
+    components:
+    - a) a²+ b²= c² eşitliğini sağlayan rasyonel sayıları inceler.
+    - b) Kenar uzunlukları a²+ b²= c² eşitliğini sağlayan üçgeni oluşturarak dik üçgen olduğunu; dik üçgenlerde hipotenüs uzunluğunun karesinin diğer iki kenarın uzunluklarının kareleri toplamına eşit olduğunu belirler.
+    - c) Pisagor bağıntısını üçgende açı-kenar ilişkisi ve üçgen eşitsizliği ile ilişkilendirerek dar açılı ve geniş açılı üçgenlerdeki kenar uzunluklarının ilişkisini ifade eder.
+  - official_code: MAT.8.3.6
+    components:
+    - a) Üçgende açı-kenar ilişkisi, üçgen eşitsizliği ve Pisagor bağıntısını içeren problemlerde ilgili matematiksel bileşenleri (açıların ölçüsü, kenarların uzunluğu, şekil gibi) belirler.
+    - b) Matematiksel bileşenler arasındaki ilişkileri belirler.
+    - c) Problem bağlamındaki temsilleri farklı temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Problemin çözümünü gerçekleştirmek için stratejiler geliştirir.
+    - e) Belirlenen stratejileri çözüm için uygular.
+    - f) Çözüm yollarını kontrol eder ve çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı stratejileri gözden geçirerek kısa yolları değerlendirir.
+    - ğ) Kullandığı strateji veya stratejileri farklı problemlerin çözümlerine geneller.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+- position: 4
+  theme_number: 4
+  title: Geometrik Nicelikler
+  hours: 15
+  tymm_unit_id: 475
+  tymm_url: https://tymm.meb.gov.tr/x/unite/475
+  summary: null
+  content_framework:
+  - Dik Prizmalar, Dikdörtgen Dik Piramit, Dik Dairesel Silindir ve Dik Dairesel Koninin Yüzey Açınımları, Dik Dairesel Silindirin Yüzey Alanı ve Hacmi
+  outcomes:
+  - official_code: MAT.8.4.1
+    components:
+    - a) Dik prizmalar, dikdörtgen dik piramit, dik dairesel silindir ve dik dairesel koninin yüzey açınımlarında yer alan şekilleri belirler.
+    - b) Dik prizmalar, dikdörtgen dik piramit, dik dairesel silindir ve dik dairesel koninin yüzey açınımlarında yer alan şekiller arasındaki ilişkileri belirler.
+  - official_code: MAT.8.4.2
+    components:
+    - a) Dik dairesel silindirin yüzey açınımına ilişkin deneyimlerini gözden geçirir.
+    - b) Dik dairesel silindirin yüzey alanına yönelik çıkarım yapar.
+    - c) Çıkarımını farklı örnekler üzerinden değerlendirir.
+  - official_code: MAT.8.4.3
+    components:
+    - a) Dairenin alan bağıntısının oluşturulma sürecini ve daire ile dik dairesel silindir arasındaki ilişkiyi gözden geçirir.
+    - b) Dairenin alan bağıntısının oluşturulma süreci ile dik dairesel silindirin hacim bağıntısının oluşturulma süreci arasındaki ilişkileri belirler.
+    - c) İlişkilerden hareketle dik dairesel silindirin hacmine yönelik çıkarım yapar.
+- position: 5
+  theme_number: 5
+  title: Dönüşüm
+  hours: 9
+  tymm_unit_id: 476
+  tymm_url: https://tymm.meb.gov.tr/x/unite/476
+  summary: null
+  content_framework:
+  - Dik Koordinat Sisteminde Öteleme ve Yansıma Dönüşümü
+  outcomes:
+  - official_code: MAT.8.5.1
+    components:
+    - a) Matematiksel araç ve teknoloji yardımıyla düzlemde geometrik şekillerin öteleme dönüşümü altındaki görüntülerinin kenar ve açı özelliklerini belirler.
+    - b) Geometrik şekiller ile öteleme dönüşümü altındaki görüntüleri arasındaki ilişkileri belirler.
+  - official_code: MAT.8.5.2
+    components:
+    - a) Geometrik şekillere ait noktaların apsis ve ordinatlarının öteleme dönüşümündeki değişimlerine ve eksenlere göre yansıma dönüşümündeki değişimlerine dair varsayımlarda bulunur.
+    - b) Geometrik şekillerin öteleme dönüşümü altındaki görüntülerini ve koordinat eksenlerine göre yansıma dönüşümü altındaki görüntülerini oluşturur.
+    - c) Oluşturduğu görüntülere ait noktaların apsis ve ordinatlarını varsayımları ile karşılaştırır.
+    - ç) Geometrik şekillere ait noktaların apsis ve ordinatlarının öteleme dönüşümündeki değişimlerine ve koordinat eksenlerine göre yansıma dönüşümündeki değişimlerine dair önermeler sunar.
+    - d) Sundukları önermelerinin dik koordinat sisteminde konumları verilen iki geometrik şekil arasında öteleme veya eksenlere göre yansıma dönüşümüne dayalı bir ilişkinin bulunup bulunmadığını incelemeye sağladığı katkıyı değerlendirir.
+  - official_code: MAT.8.5.3
+    components:
+    - a) Öteleme ve yansıma dönüşümlerine ilişkin problemlerde ilgili matematiksel bileşenleri (eşlik, uzaklık, diklik, paralellik, koordinatlar gibi ) belirler.
+    - b) Matematiksel bileşenler arasındaki ilişkileri belirler.
+    - c) Problem bağlamındaki temsilleri farklı temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Öteleme ve yansıma dönüşümlerini içeren problemlerin sonucuna ilişkin tahminde bulunur ve işlemleri gerçekleştirmek için stratejiler geliştirir.
+    - e) Belirlenen stratejileri çözüm için uygular.
+    - f) Çözüm yollarını kontrol eder ve çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı veya geliştirdiği stratejileri gözden geçirerek kısa yolları değerlendirir.
+    - ğ) Kullandığı strateji veya stratejileri farklı problemlerin çözümlerine geneller.
+    - h) Genellemenin geçerliliğini matematiksel örneklerle değerlendirir.
+- position: 6
+  theme_number: 6
+  title: İstatistiksel Araştırma Süreci
+  hours: 20
+  tymm_unit_id: 477
+  tymm_url: https://tymm.meb.gov.tr/x/unite/477
+  summary: null
+  content_framework:
+  - Kategorik ve Nicel (Kesikli-Sürekli) Veri Dağılımları
+  outcomes:
+  - official_code: MAT.8.6.1
+    components:
+    - a) Kategorik veya nicel (kesikli-sürekli) veriye dayanan istatistiksel araştırma gerektiren durumları fark eder.
+    - b) Kategorik veya nicel (kesikli-sürekli) veriye dayanan betimleme veya karşılaştırma gerektirebilecek araştırma soruları oluşturur.
+    - c) Kategorik veya nicel (kesikli-sürekli) veriye ulaşmak için plan yapar.
+    - ç) Araştırma sorusuna uygun hazırlanan anket sorularını kullanarak veri toplar veya hazır veriye ulaşır.
+    - d) Veri görselleştirme (çizgi grafiği, nokta grafiği gibi) ve özetleme (aritmetik ortalama, ortanca, tepe değer, açıklık veya ortalama mutlak sapma) araçlarını seçme gerekçelerini belirtir.
+    - e) Toplanan veriyi uygun araçlarla analiz eder.
+    - f) Araştırmada ulaştığı sonuçlara yönelik gerekçeler sunar.
+    - g) Araştırma sonuçlarının araştırma sorusuna ne düzeyde cevap verdiğini değerlendirerek araştırma sürecine uygun olmayan adımları yeniden planlar.
+  - official_code: MAT.8.6.2
+    components:
+    - a) Başkaları tarafından oluşturulan kategorik veya nicel (kesikli-sürekli) veriye dayalı istatistiksel sonuç veya yorumlara yönelik istatistiksel temellendirme yapar.
+    - b) Başkaları tarafından oluşturulan kategorik veya nicel (kesikli-sürekli) veriye dayalı istatistiksel sonuç veya yorumlara yönelik hataları ya da yanlılıkları tespit eder.
+    - c) Başkaları tarafından oluşturulan kategorik veya nicel (kesikli-sürekli) veriye dayalı istatistiksel sonuç veya yorumları çürütür ya da kabul eder.
+- position: 7
+  theme_number: 7
+  title: Veriden Olasılığa
+  hours: 9
+  tymm_unit_id: 478
+  tymm_url: https://tymm.meb.gov.tr/x/unite/478
+  summary: null
+  content_framework:
+  - Öznel, Deneysel ve Teorik Olasılık İlişkisi
+  outcomes:
+  - official_code: MAT.8.7.1
+    components:
+    - a) Bir olayın olasılığına ilişkin karar vermeye yönelik amacı belirler.
+    - b) Karara ilişkin bilgi toplar.
+    - c) Karara ilişkin olasılık yaklaşımlarına yönelik önermeler oluşturur.
+    - ç) Karara ilişkin oluşturduğu önermeleri sorgular.
+    - d) Ulaştığı sonuca göre olasılık yaklaşımlarına ilişkin seçim yapar.
+    - e) Olasılık yaklaşımına ilişkin seçimini verdiği karara yansıtır.
