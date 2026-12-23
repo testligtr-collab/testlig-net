@@ -130,6 +130,7 @@ trait AssessmentDeliveryTestFixtures
         $user->markEmailVerified(new \DateTimeImmutable('now'));
         $user->transitionTo(UserStatus::Active);
         $this->users->save($user);
+        SchoolListFixtures::completeTeacher($this->em, $user);
 
         return $user;
     }

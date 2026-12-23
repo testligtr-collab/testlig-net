@@ -134,12 +134,9 @@ final class HomepageLevelCardsTest extends WebTestCase
         self::assertStringContainsString('6. sınıf', $crawler->filter('.catalog-grid')->text());
         self::assertStringNotContainsString('1. sınıf', $crawler->filter('.catalog-grid')->text());
 
-        // A known level without published content is a controlled preparation page, never the full catalog.
-        $crawler = $client->request('GET', '/dersler?kademe=lise');
-        self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Lise dersleri');
-        self::assertSelectorTextContains('.catalog-empty', 'Lise için içerikler hazırlanıyor');
-        self::assertCount(0, $crawler->filter('.catalog-grid'));
+        // high_school is off by default: the Lise catalog is not reachable.
+        $client->request('GET', '/dersler?kademe=lise');
+        self::assertResponseStatusCodeSame(404);
     }
 
     public function testInvalidLevelFilterIsAControlled404AndExistingUrlsStayBackwardCompatible(): void

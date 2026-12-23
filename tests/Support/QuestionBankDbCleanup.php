@@ -47,6 +47,16 @@ final class QuestionBankDbCleanup
             $connection->executeStatement('DELETE FROM questions');
         }
 
+        // Teacher profiles RESTRICT subjects. Fixture profiles must go before subject deletes.
+        if (\in_array('subjects', $tablesAfterQuestions, true) || \in_array('users', $tablesAfterQuestions, true)) {
+            if ($schema->tablesExist(['teacher_professional_profile_subjects'])) {
+                $connection->executeStatement('DELETE FROM teacher_professional_profile_subjects');
+            }
+            if ($schema->tablesExist(['teacher_professional_profiles'])) {
+                $connection->executeStatement('DELETE FROM teacher_professional_profiles');
+            }
+        }
+
         foreach ($tablesAfterQuestions as $table) {
             if ('questions' === $table
                 || str_starts_with($table, 'question_revision')

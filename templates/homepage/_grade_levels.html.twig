@@ -9,6 +9,9 @@
                     <span class="hp-shelf__group hp-shelf__group--ilkokul">İlkokul</span>
                     <span class="hp-shelf__group hp-shelf__group--ortaokul">Ortaokul</span>
                     <span class="hp-shelf__group hp-shelf__group--lgs">LGS</span>
+                    {% if view.gradeBooks|filter(book => book.grade > 8) is not empty %}
+                        <span class="hp-shelf__group hp-shelf__group--lise">Lise</span>
+                    {% endif %}
                 </div>
                 <div
                     class="hp-books"
@@ -16,7 +19,7 @@
                     aria-label="Sınıf seçimi"
                 >
                     {% for book in view.gradeBooks %}
-                        {% set stage = book.grade <= 4 ? 'ilkokul' : (book.grade <= 7 ? 'ortaokul' : 'lgs') %}
+                        {% set stage = book.grade <= 4 ? 'ilkokul' : (book.grade <= 7 ? 'ortaokul' : (book.grade == 8 ? 'lgs' : 'lise')) %}
                         <button
                             type="button"
                             class="hp-book hp-book--{{ stage }}{% if not book.ready %} hp-book--soon{% endif %}"

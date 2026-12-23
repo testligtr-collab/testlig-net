@@ -110,7 +110,7 @@ final class PublicCatalogController extends AbstractController
         $query = $request->query->all();
         if (!\array_key_exists('kademe', $query)) {
             return $this->page('public_catalog/index.html.twig', [
-                'grades' => $this->catalog->grades(),
+                'grades' => $this->visibleGrades($this->catalog->grades()),
                 'stage_label' => null,
             ], 'Dersleri keşfet', 'Yayımlanmış sınıf ve dersleri giriş yapmadan inceleyin.', 'app_public_catalog');
         }
@@ -119,9 +119,12 @@ final class PublicCatalogController extends AbstractController
         if (!\is_string($stage) || !isset(self::STAGE_LABELS[$stage])) {
             throw $this->createNotFoundException();
         }
+        if ('lise' === $stage && !$this->highSchoolOpen()) {
+            throw $this->createNotFoundException();
+        }
         $withContent = $this->catalog->gradesWithContent();
         $grades = array_values(array_filter(
-            $this->catalog->grades(),
+            $this->visibleGrades($this->catalog->grades()),
             static fn (PublicCatalogGradeCard $card): bool => GradeLevel::tryFrom($card->grade)?->stageKey() === $stage
                 && isset($withContent[$card->grade]),
         ));
@@ -209,6 +212,9 @@ final class PublicCatalogController extends AbstractController
             $urls[] = ['loc' => $this->generateUrl('app_blog_index', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null];
         }
         foreach ($this->catalog->sitemapEntries() as $entry) {
+            if (!$this->highSchoolOpen() && 1 === preg_match('#^/dersler/(9|10|11|12)(/|$)#', $entry->path)) {
+                continue;
+            }
             $urls[] = [
                 'loc' => $this->absolute($entry->path),
                 'lastmod' => $entry->lastModified?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'),
@@ -270,11 +276,30 @@ final class PublicCatalogController extends AbstractController
     private function level(string $grade): GradeLevel
     {
         $level = GradeLevel::tryFrom((int) $grade);
-        if (!$level instanceof GradeLevel) {
+        if (!$level instanceof GradeLevel || ($level->value >= 9 && !$this->highSchoolOpen())) {
             throw $this->createNotFoundException();
         }
 
         return $level;
+    }
+
+    private function highSchoolOpen(): bool
+    {
+        return $this->featureFlags->isEnabled(FeatureFlag::HighSchool);
+    }
+
+    /**
+     * @param list<PublicCatalogGradeCard> $grades
+     *
+     * @return list<PublicCatalogGradeCard>
+     */
+    private function visibleGrades(array $grades): array
+    {
+        if ($this->highSchoolOpen()) {
+            return $grades;
+        }
+
+        return array_values(array_filter($grades, static fn (PublicCatalogGradeCard $card): bool => $card->grade < 9));
     }
 
     private function summary(string $text): string

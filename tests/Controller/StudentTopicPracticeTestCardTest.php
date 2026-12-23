@@ -900,6 +900,9 @@ final class StudentTopicPracticeTestCardTest extends WebTestCase
         $dto = new StudentProfileRequest();
         $dto->gradeLevel = $grade;
         $profiles->completeOnboarding($user, $dto);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $user);
         self::ensureKernelShutdown();
     }
 

@@ -248,6 +248,9 @@ final class AdminClassroomPanelHttpTest extends WebTestCase
             $user->addGlobalRole($role);
         }
         $this->save($user);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $user);
 
         return $user;
     }

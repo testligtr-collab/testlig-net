@@ -371,6 +371,8 @@ final class AdminTeacherDirectoryHttpTest extends WebTestCase
             $connection->executeStatement('DELETE FROM locations WHERE name = ?', ['Tdir Okulu']);
             $connection->executeStatement('DELETE FROM locations WHERE name = ?', ['Tdir Ilcesi']);
             $connection->executeStatement('DELETE FROM locations WHERE name = ?', ['Tdir Ili']);
+            $connection->executeStatement('DELETE FROM teacher_professional_profile_subjects WHERE subject_id IN (SELECT id FROM subjects WHERE code = ?)', ['tdir_mat']);
+            $connection->executeStatement('DELETE FROM teacher_professional_profiles WHERE subject_id IN (SELECT id FROM subjects WHERE code = ?)', ['tdir_mat']);
             $connection->executeStatement('DELETE FROM subjects WHERE code = ?', ['tdir_mat']);
         });
     }

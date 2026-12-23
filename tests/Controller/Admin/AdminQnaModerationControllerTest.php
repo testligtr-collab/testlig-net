@@ -430,6 +430,9 @@ final class AdminQnaModerationControllerTest extends WebTestCase
             $dto = new StudentProfileRequest();
             $dto->gradeLevel = GradeLevel::Grade1;
             $profiles->completeOnboarding($st, $dto);
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $st);
         }
 
         $subjects = static::getContainer()->get(SubjectManager::class);
@@ -581,6 +584,9 @@ final class AdminQnaModerationControllerTest extends WebTestCase
         $users = static::getContainer()->get(UserRepository::class);
         self::assertInstanceOf(UserRepository::class, $users);
         $users->save($user);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $user);
 
         return $user;
     }

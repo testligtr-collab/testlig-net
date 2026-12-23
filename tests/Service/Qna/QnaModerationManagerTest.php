@@ -52,6 +52,7 @@ use App\Tests\Support\AccessEntitlementDbCleanup;
 use App\Tests\Support\LearningContentDbCleanup;
 use App\Tests\Support\QnaDbCleanup;
 use App\Tests\Support\QuestionBankDbCleanup;
+use App\Tests\Support\SchoolListFixtures;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -602,6 +603,7 @@ final class QnaModerationManagerTest extends KernelTestCase
             $dto = new StudentProfileRequest();
             $dto->gradeLevel = GradeLevel::Grade1;
             $profiles->completeOnboarding($st, $dto);
+            SchoolListFixtures::assignStudentSchool($this->em, $st);
         }
 
         $subjects = static::getContainer()->get(SubjectManager::class);

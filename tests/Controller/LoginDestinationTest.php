@@ -125,6 +125,9 @@ final class LoginDestinationTest extends WebTestCase
         $profile = new StudentProfileRequest();
         $profile->gradeLevel = GradeLevel::Grade1;
         $profiles->completeOnboarding($fresh, $profile);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $fresh);
         self::ensureKernelShutdown();
     }
 
@@ -168,6 +171,9 @@ final class LoginDestinationTest extends WebTestCase
         $users = static::getContainer()->get(UserRepository::class);
         self::assertInstanceOf(UserRepository::class, $users);
         $users->save($user);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $user);
         self::ensureKernelShutdown();
 
         return $user;

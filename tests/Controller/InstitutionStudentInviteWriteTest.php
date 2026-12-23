@@ -196,9 +196,16 @@ final class InstitutionStudentInviteWriteTest extends WebTestCase
         self::assertNull($this->clientScalar($anon, 'SELECT consumed_at FROM institution_student_invitations WHERE normalized_email = ?', ['yeni.ogrenci@example.com']));
 
         $setup = $anon->request('GET', '/ogrenci/kurulum');
-        $anon->submit($setup->selectButton('Profilimi tamamla')->form([
-            'student_profile[gradeLevel]' => (string) GradeLevel::Grade5->value,
-        ]));
+        $places = $this->schoolPlacesForOnboarding();
+        $anon->request('POST', '/ogrenci/kurulum', [
+            '_token' => (string) $setup->filter('[data-testid="student-onboarding-form"] input[name="_token"]')->attr('value'),
+            'grade' => (string) GradeLevel::Grade5->value,
+            'school_mode' => 'suggestion',
+            'province' => $places['province'],
+            'district' => $places['district'],
+            'suggestion_name' => 'Davet Okulu',
+            'suggestion_type' => 'devlet',
+        ]);
         self::assertResponseRedirects('/ogrenci');
 
         $accept = $anon->request('GET', '/davet/ogrenci');
@@ -470,6 +477,30 @@ final class InstitutionStudentInviteWriteTest extends WebTestCase
         $this->activateYear('ada-owner@example.com', 'Ada Donemi');
     }
 
+    /**
+     * @return array{province: string, district: string}
+     */
+    private function schoolPlacesForOnboarding(): array
+    {
+        $ids = ['province' => '', 'district' => ''];
+        $this->withKernel(static function () use (&$ids): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $now = new \DateTimeImmutable('2026-12-22 12:00:00');
+            $province = \App\Entity\Location::create(\App\Enum\LocationLevel::Province, 'Davet Ili', null, $now);
+            $district = \App\Entity\Location::create(\App\Enum\LocationLevel::District, 'Davet Ilcesi', $province, $now);
+            $em->persist($province);
+            $em->persist($district);
+            $em->flush();
+            $ids = [
+                'province' => $province->getId()->toRfc4122(),
+                'district' => $district->getId()->toRfc4122(),
+            ];
+        });
+
+        return $ids;
+    }
+
     private function createReadyStudent(string $email, GradeLevel $grade): void
     {
         $this->createActive($email, UserRole::Student, 'Ece', 'Ak');
@@ -478,7 +509,11 @@ final class InstitutionStudentInviteWriteTest extends WebTestCase
             self::assertInstanceOf(StudentProfileManager::class, $profiles);
             $request = new StudentProfileRequest();
             $request->gradeLevel = $grade;
-            $profiles->completeOnboarding($this->user($email), $request);
+            $student = $this->user($email);
+            $profiles->completeOnboarding($student, $request);
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $student);
         });
     }
 
@@ -758,6 +793,9 @@ final class InstitutionStudentInviteWriteTest extends WebTestCase
             self::bootKernel();
             $em = static::getContainer()->get(EntityManagerInterface::class);
             self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $em->getConnection()->executeStatement("DELETE FROM school_suggestions WHERE name = 'Davet Okulu'");
+            $em->getConnection()->executeStatement("DELETE FROM locations WHERE name = 'Davet Ilcesi' AND level = 'district'");
+            $em->getConnection()->executeStatement("DELETE FROM locations WHERE name = 'Davet Ili' AND level = 'province'");
             QuestionBankDbCleanup::deleteTables($em->getConnection(), [
                 'institution_student_invite_pending_guards',
                 'institution_student_invitations',

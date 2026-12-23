@@ -112,6 +112,9 @@ final class InstitutionStudentInviteConcurrencyTest extends KernelTestCase
             $request = new StudentProfileRequest();
             $request->gradeLevel = GradeLevel::Grade5;
             $profiles->completeOnboarding($user, $request);
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $user);
             $dispatch = $invites->issue($owner, $institution, $reference, $address, '');
             $users[] = $user;
             $tokens[] = $dispatch->plainToken;

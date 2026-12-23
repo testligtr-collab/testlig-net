@@ -9,12 +9,18 @@ use App\Entity\Location;
 use App\Entity\Subject;
 use App\Entity\TeacherProfessionalProfile;
 use App\Entity\User;
+use App\Enum\ExamTarget;
 use App\Enum\GradeLevel;
 use App\Enum\SubjectStatus;
+use App\Enum\TeachingKind;
 use App\Enum\UserRole;
 use App\Exception\TeacherProfessionalProfileException;
 use App\Repository\LocationRepository;
+use App\Repository\SubjectRepository;
 use App\Repository\TeacherProfessionalProfileRepository;
+use App\School\SchoolChoice;
+use App\School\SchoolListException;
+use App\School\TeacherSubjectSelection;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -40,7 +46,163 @@ final class TeacherProfessionalProfileManager
         private readonly ActiveVerifiedUserPolicy $activeVerifiedUsers,
         private readonly RoleHierarchyInterface $roleHierarchy,
         private readonly ClockInterface $clock,
+        private readonly SchoolChoice $schoolChoice,
+        private readonly TeacherSubjectSelection $subjectSelection,
+        private readonly SubjectRepository $subjects,
     ) {
+    }
+
+    public function needsFirstLogin(User $user): bool
+    {
+        return $this->schoolChoice->teacherNeedsSchool($user, $this->findForUser($user));
+    }
+
+    /**
+     * @return list<Subject>
+     */
+    public function selectedSubjects(?TeacherProfessionalProfile $profile): array
+    {
+        return $this->subjectSelection->forProfile($profile);
+    }
+
+    /**
+     * Saves the teacher first-login / professional profile form: school or suggestion,
+     * teaching kind, subjects, taught grades and exam targets.
+     *
+     * @param array<string, mixed> $input
+     */
+    public function saveFirstLogin(User $actor, array $input): TeacherProfessionalProfile
+    {
+        $kindValue = $input['teaching_kind'] ?? null;
+        $kind = \is_string($kindValue) ? TeachingKind::tryFrom($kindValue) : null;
+        if (!$kind instanceof TeachingKind) {
+            throw TeacherProfessionalProfileException::invalidInput('Sınıf öğretmeni ya da branş öğretmeni seçin.');
+        }
+
+        if ($this->locations->hasActiveSchoolChain()) {
+            try {
+                $choice = $this->schoolChoice->resolve($input);
+            } catch (SchoolListException $exception) {
+                throw TeacherProfessionalProfileException::invalidInput($exception->getMessage());
+            }
+        } else {
+            $choice = ['school' => $this->findForUser($actor)?->getSchoolLocation(), 'suggestion' => null];
+        }
+
+        $active = [];
+        foreach ($this->subjects->findActiveOrdered() as $subject) {
+            $active[$subject->getId()->toRfc4122()] = $subject;
+        }
+
+        $selected = [];
+        $subjectInput = $input['subjects'] ?? [];
+        if (\is_array($subjectInput)) {
+            foreach ($subjectInput as $id) {
+                if (\is_string($id) && isset($active[$id])) {
+                    $selected[$id] = $active[$id];
+                } elseif (\is_string($id) && '' !== $id) {
+                    throw TeacherProfessionalProfileException::invalidSubject();
+                }
+            }
+        }
+        $selected = array_values($selected);
+
+        $existing = $this->findForUser($actor);
+        if (TeachingKind::Sinif === $kind && [] === $selected) {
+            if ($existing instanceof TeacherProfessionalProfile) {
+                $selected = [$existing->getSubject()];
+            } else {
+                foreach ($active as $subject) {
+                    if (str_contains(mb_strtolower($subject->getName(), 'UTF-8'), 'sınıf öğretmen')) {
+                        $selected = [$subject];
+                        break;
+                    }
+                }
+                if ([] === $selected && [] !== $active) {
+                    $selected = [array_values($active)[0]];
+                }
+            }
+        }
+        if ([] === $selected) {
+            throw TeacherProfessionalProfileException::invalidSubject();
+        }
+
+        $grades = [];
+        $gradeInput = $input['grade_levels'] ?? [];
+        if (\is_array($gradeInput)) {
+            foreach ($gradeInput as $value) {
+                $grade = \is_string($value) && ctype_digit($value) ? GradeLevel::tryFrom((int) $value) : null;
+                if (!$grade instanceof GradeLevel) {
+                    throw TeacherProfessionalProfileException::invalidGrades();
+                }
+                $allowed = TeachingKind::Sinif === $kind ? $grade->value <= 4 : $grade->value >= 5;
+                if (!$allowed) {
+                    throw TeacherProfessionalProfileException::invalidInput(TeachingKind::Sinif === $kind
+                        ? 'Sınıf öğretmeni 1–4. sınıflardan seçim yapar.'
+                        : 'Branş öğretmeni 5–12. sınıflardan seçim yapar.');
+                }
+                $grades[$grade->value] = $grade;
+            }
+        }
+        if ([] === $grades) {
+            throw TeacherProfessionalProfileException::invalidGrades();
+        }
+        ksort($grades);
+
+        $targets = [];
+        $targetInput = TeachingKind::Brans === $kind ? ($input['exam_targets'] ?? []) : [];
+        if (\is_array($targetInput)) {
+            foreach ($targetInput as $value) {
+                $target = \is_string($value) ? ExamTarget::tryFrom($value) : null;
+                if (!$target instanceof ExamTarget) {
+                    throw TeacherProfessionalProfileException::invalidInput('Sınav hedefi LGS, TYT veya AYT olmalı.');
+                }
+                $targets[$target->value] = $target;
+            }
+        }
+
+        $primary = $selected[0];
+        try {
+            return $this->em->wrapInTransaction(function () use ($actor, $primary, $selected, $grades, $choice, $kind, $targets): TeacherProfessionalProfile {
+                $lockedActor = $this->freshUsers->findFreshLockedUser($actor->getId(), LockMode::PESSIMISTIC_WRITE);
+                if (!$lockedActor instanceof User || !$this->canMaintainProfile($lockedActor)) {
+                    throw TeacherProfessionalProfileException::unauthorized();
+                }
+                $subject = $this->lockSubject($primary->getId());
+                if (!$subject instanceof Subject || (SubjectStatus::Active !== $subject->getStatus() && TeachingKind::Brans === $kind)) {
+                    throw TeacherProfessionalProfileException::invalidSubject();
+                }
+
+                $profile = $this->lockProfileForUser($lockedActor);
+                $now = \DateTimeImmutable::createFromInterface($this->clock->now());
+                $school = $choice['school'];
+                if (!$profile instanceof TeacherProfessionalProfile) {
+                    $profile = TeacherProfessionalProfile::create($lockedActor, $subject, array_values($grades), $now, $school);
+                    $this->em->persist($profile);
+                    $this->em->flush();
+                } else {
+                    $profile->apply($subject, array_values($grades), $school, $now);
+                }
+                $profile->applyTeachingDetails($kind, array_values($targets), $now);
+                if (null !== $choice['suggestion']) {
+                    $this->schoolChoice->storeSuggestion($lockedActor, $choice['suggestion'], $now);
+                }
+                $this->subjectSelection->replace($profile, $selected);
+                $this->em->flush();
+
+                return $profile;
+            });
+        } catch (TeacherProfessionalProfileException $exception) {
+            throw $exception;
+        } catch (UniqueConstraintViolationException|DeadlockException|LockWaitTimeoutException) {
+            throw TeacherProfessionalProfileException::conflict();
+        }
+    }
+
+    public function markTeachingKind(TeacherProfessionalProfile $profile, TeachingKind $kind): void
+    {
+        $profile->applyTeachingDetails($kind, $profile->getExamTargets(), \DateTimeImmutable::createFromInterface($this->clock->now()));
+        $this->em->flush();
     }
 
     public function findForUser(User $user): ?TeacherProfessionalProfile

@@ -15,6 +15,7 @@ use App\Repository\UserRepository;
 use App\Service\StudentProfileManager;
 use App\Service\UserAccountLifecycle;
 use App\Service\UserFactory;
+use App\Tests\Support\SchoolListFixtures;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -33,7 +34,7 @@ final class StudentOnboardingFlowTest extends WebTestCase
         ]));
         self::assertResponseRedirects('/ogrenci/kurulum');
         $client->followRedirect();
-        self::assertSelectorTextContains('h1', 'Seni biraz tanıyalım');
+        self::assertSelectorTextContains('h1', 'Hoş geldin Ayşe');
     }
 
     public function testCompletedOnboardingGoesToDashboardAndSkipsSetup(): void
@@ -70,33 +71,41 @@ final class StudentOnboardingFlowTest extends WebTestCase
         self::assertResponseRedirects('/ogrenci');
     }
 
-    public function testOnboardingAcceptsGradeBoundsAndOptionalFields(): void
+    public function testOnboardingAcceptsGradeBoundsAndRequiresSchool(): void
     {
+        $places = $this->schoolPlaces();
         $client = static::createClient();
         $this->loginStudent($client, 'bounds@example.com');
 
         $crawler = $client->request('GET', '/ogrenci/kurulum');
-        $form = $crawler->selectButton('Profilimi tamamla')->form([
-            'student_profile[gradeLevel]' => (string) GradeLevel::Grade1->value,
-            'student_profile[schoolName]' => '',
-            'student_profile[city]' => '',
-            'student_profile[learningGoal]' => '',
+        $client->request('POST', '/ogrenci/kurulum', [
+            '_token' => $this->onboardingToken($crawler),
+            'grade' => (string) GradeLevel::Grade1->value,
+            'school_mode' => 'list',
         ]);
-        $client->submit($form);
+        self::assertResponseStatusCodeSame(422);
+
+        $client->request('POST', '/ogrenci/kurulum', [
+            '_token' => $this->onboardingToken($crawler),
+            'grade' => (string) GradeLevel::Grade1->value,
+            'school_mode' => 'list',
+            'school' => $places['school'],
+        ]);
         self::assertResponseRedirects('/ogrenci');
 
+        // high_school is off by default: grade 12 cannot be chosen.
         $client = static::createClient();
         $this->loginStudent($client, 'bounds12@example.com');
         $crawler = $client->request('GET', '/ogrenci/kurulum');
-        $client->submit($crawler->selectButton('Profilimi tamamla')->form([
-            'student_profile[gradeLevel]' => (string) GradeLevel::Grade12->value,
-            'student_profile[schoolName]' => 'Test Ortaokulu',
-            'student_profile[city]' => 'Ankara',
-            'student_profile[learningGoal]' => 'Matematik çalışmak',
-        ]));
-        self::assertResponseRedirects('/ogrenci');
-        $client->followRedirect();
-        self::assertSelectorTextContains('body', '12. sınıf');
+        self::assertSelectorExists('input[name="grade"][value="12"][disabled]');
+        $client->request('POST', '/ogrenci/kurulum', [
+            '_token' => $this->onboardingToken($crawler),
+            'grade' => (string) GradeLevel::Grade12->value,
+            'school_mode' => 'list',
+            'school' => $places['school'],
+        ]);
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('body', 'Lise (9–12) sınıfları yakında');
     }
 
     public function testInvalidGradeLevelsRejected(): void
@@ -106,16 +115,15 @@ final class StudentOnboardingFlowTest extends WebTestCase
 
         foreach (['0', '13'] as $invalid) {
             $crawler = $client->request('GET', '/ogrenci/kurulum');
-            $form = $crawler->selectButton('Profilimi tamamla')->form();
-            $form->disableValidation();
-            $values = $form->getPhpValues();
-            $values['student_profile']['gradeLevel'] = $invalid;
-            $client->request($form->getMethod(), $form->getUri(), $values);
+            $client->request('POST', '/ogrenci/kurulum', [
+                '_token' => $this->onboardingToken($crawler),
+                'grade' => $invalid,
+            ]);
             self::assertTrue(
                 $client->getResponse()->isSuccessful() || 422 === $client->getResponse()->getStatusCode(),
                 'Invalid grade should not complete onboarding.',
             );
-            self::assertSelectorExists('form[name="student_profile"]');
+            self::assertSelectorExists('[data-testid="student-onboarding-form"]');
             /** @var StudentProfileRepository $profiles */
             $profiles = static::getContainer()->get(StudentProfileRepository::class);
             /** @var UserRepository $users */
@@ -126,22 +134,23 @@ final class StudentOnboardingFlowTest extends WebTestCase
         }
     }
 
-    public function testTooLongOptionalFieldsRejected(): void
+    public function testTooLongSuggestionNameRejected(): void
     {
+        $places = $this->schoolPlaces();
         $client = static::createClient();
         $this->loginStudent($client, 'toolong@example.com');
 
         $crawler = $client->request('GET', '/ogrenci/kurulum');
-        $client->submit($crawler->selectButton('Profilimi tamamla')->form([
-            'student_profile[gradeLevel]' => (string) GradeLevel::Grade3->value,
-            'student_profile[schoolName]' => str_repeat('a', 161),
-            'student_profile[city]' => str_repeat('b', 101),
-            'student_profile[learningGoal]' => str_repeat('c', 501),
-        ]));
-        self::assertTrue(
-            $client->getResponse()->isSuccessful() || 422 === $client->getResponse()->getStatusCode(),
-        );
-        self::assertSelectorExists('#student_profile_schoolName_error1, .form-errors, ul li');
+        $client->request('POST', '/ogrenci/kurulum', [
+            '_token' => $this->onboardingToken($crawler),
+            'grade' => (string) GradeLevel::Grade3->value,
+            'school_mode' => 'suggestion',
+            'province' => $places['province'],
+            'district' => $places['district'],
+            'suggestion_name' => str_repeat('a', 161),
+        ]);
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorExists('.onboarding-alert');
 
         /** @var UserRepository $users */
         $users = static::getContainer()->get(UserRepository::class);
@@ -157,11 +166,14 @@ final class StudentOnboardingFlowTest extends WebTestCase
         $client = static::createClient();
         $user = $this->loginStudent($client, 'double@example.com');
 
+        $places = $this->schoolPlaces();
         $crawler = $client->request('GET', '/ogrenci/kurulum');
-        $form = $crawler->selectButton('Profilimi tamamla')->form([
-            'student_profile[gradeLevel]' => (string) GradeLevel::Grade4->value,
+        $client->request('POST', '/ogrenci/kurulum', [
+            '_token' => $this->onboardingToken($crawler),
+            'grade' => (string) GradeLevel::Grade4->value,
+            'school_mode' => 'list',
+            'school' => $places['school'],
         ]);
-        $client->submit($form);
         self::assertResponseRedirects('/ogrenci');
 
         $client->request('GET', '/ogrenci/kurulum');
@@ -211,9 +223,11 @@ final class StudentOnboardingFlowTest extends WebTestCase
         $client = static::createClient();
         $owner = $this->createActiveUser('owner@example.com', UserRole::Student);
         $this->completeOnboarding($owner, GradeLevel::Grade6, schoolName: 'Sahip Okulu');
+        $this->assignFixtureSchool($owner);
 
         $intruder = $this->createActiveUser('intruder@example.com', UserRole::Student);
         $this->completeOnboarding($intruder, GradeLevel::Grade7, schoolName: 'İzinsiz Okul');
+        $this->assignFixtureSchool($intruder);
 
         $crawler = $client->request('GET', '/giris');
         $client->submit($crawler->selectButton('Giriş yap')->form([
@@ -252,12 +266,10 @@ final class StudentOnboardingFlowTest extends WebTestCase
         $client->request('GET', '/ogrenci/kurulum');
 
         $client->request('POST', '/ogrenci/kurulum', [
-            'student_profile' => [
-                'gradeLevel' => (string) GradeLevel::Grade2->value,
-                '_token' => 'invalid',
-            ],
+            'grade' => (string) GradeLevel::Grade2->value,
+            '_token' => 'invalid',
         ]);
-        self::assertResponseStatusCodeSame(422);
+        self::assertResponseStatusCodeSame(403);
 
         /** @var UserRepository $users */
         $users = static::getContainer()->get(UserRepository::class);
@@ -333,7 +345,54 @@ final class StudentOnboardingFlowTest extends WebTestCase
         $dto->gradeLevel = $grade;
         $dto->schoolName = $schoolName;
         $manager->completeOnboarding($fresh, $dto);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        if (null === $schoolName) {
+            SchoolListFixtures::assignStudentSchool($em, $fresh);
+        }
         self::ensureKernelShutdown();
+    }
+
+    private function assignFixtureSchool(User $user): void
+    {
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        SchoolListFixtures::assignStudentSchool($em, $user);
+        self::ensureKernelShutdown();
+    }
+
+    private function onboardingToken(\Symfony\Component\DomCrawler\Crawler $crawler): string
+    {
+        return (string) $crawler->filter('[data-testid="student-onboarding-form"] input[name="_token"]')->attr('value');
+    }
+
+    /**
+     * @return array{province: string, district: string, school: string}
+     */
+    private function schoolPlaces(): array
+    {
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $now = new \DateTimeImmutable('2026-12-22 12:00:00');
+        $province = \App\Entity\Location::create(\App\Enum\LocationLevel::Province, 'Akis Ili', null, $now);
+        $district = \App\Entity\Location::create(\App\Enum\LocationLevel::District, 'Akis Ilcesi', $province, $now);
+        $school = \App\Entity\Location::create(\App\Enum\LocationLevel::School, 'Akis Okulu', $district, $now);
+        $em->persist($province);
+        $em->persist($district);
+        $em->persist($school);
+        $em->flush();
+        $ids = [
+            'province' => $province->getId()->toRfc4122(),
+            'district' => $district->getId()->toRfc4122(),
+            'school' => $school->getId()->toRfc4122(),
+        ];
+        self::ensureKernelShutdown();
+
+        return $ids;
     }
 
     protected function tearDown(): void
@@ -344,6 +403,14 @@ final class StudentOnboardingFlowTest extends WebTestCase
             $sm = $em->getConnection()->createSchemaManager();
             if ($sm->tablesExist(['student_profiles'])) {
                 $em->getConnection()->executeStatement('DELETE FROM student_profiles');
+            }
+            if ($sm->tablesExist(['school_suggestions'])) {
+                $em->getConnection()->executeStatement('DELETE FROM school_suggestions WHERE suggested_by_user_id IN (SELECT id FROM users)');
+            }
+            if ($sm->tablesExist(['locations'])) {
+                $em->getConnection()->executeStatement("DELETE FROM locations WHERE name IN ('Akis Okulu', 'Akis Ilcesi', 'Akis Ili') AND level = 'school'");
+                $em->getConnection()->executeStatement("DELETE FROM locations WHERE name = 'Akis Ilcesi' AND level = 'district'");
+                $em->getConnection()->executeStatement("DELETE FROM locations WHERE name = 'Akis Ili' AND level = 'province'");
             }
             if ($sm->tablesExist(['users'])) {
                 $em->getConnection()->executeStatement('DELETE FROM users');

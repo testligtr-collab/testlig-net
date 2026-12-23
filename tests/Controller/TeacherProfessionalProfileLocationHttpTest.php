@@ -632,6 +632,8 @@ final class TeacherProfessionalProfileLocationHttpTest extends WebTestCase
                 );
                 $connection->executeStatement('DELETE FROM users WHERE email LIKE ?', ['tloc-%']);
             }
+            $connection->executeStatement("DELETE FROM teacher_professional_profile_subjects WHERE subject_id IN (SELECT id FROM subjects WHERE code LIKE 'tloc-%')");
+            $connection->executeStatement("DELETE FROM teacher_professional_profiles WHERE subject_id IN (SELECT id FROM subjects WHERE code LIKE 'tloc-%')");
             $connection->executeStatement("DELETE FROM subjects WHERE code LIKE 'tloc-%'");
             $connection->executeStatement(
                 "DELETE p FROM teacher_professional_profiles p INNER JOIN locations l ON l.id = p.school_location_id WHERE l.name LIKE 'tloc %'",
@@ -640,6 +642,7 @@ final class TeacherProfessionalProfileLocationHttpTest extends WebTestCase
             $connection->executeStatement("DELETE FROM locations WHERE name LIKE 'tloc %' AND level = 'school'");
             $connection->executeStatement("DELETE FROM locations WHERE name LIKE 'tloc %' AND level = 'district'");
             $connection->executeStatement("DELETE FROM locations WHERE name LIKE 'tloc %' AND level = 'province'");
+            \App\Tests\Support\SchoolListFixtures::removeFixtureSchools($em);
         });
     }
 }

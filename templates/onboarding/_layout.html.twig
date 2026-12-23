@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}İlk giriş — Testlig{% endblock %}</title>
+        <meta name="robots" content="noindex">
+        <link rel="stylesheet" href="{{ mapped_asset('styles/tokens.css') }}">
+        <link rel="stylesheet" href="{{ mapped_asset('styles/app.css') }}">
+        <link rel="stylesheet" href="{{ mapped_asset('styles/onboarding.css') }}">
+        {{ importmap('app', { nonce: csp_nonce() }) }}
+    </head>
+    <body class="onboarding-page">
+        <a class="skip-link" href="#main-content">İçeriğe geç</a>
+        {% include 'components/platform_notices.html.twig' %}
+        <header class="onboarding-header">
+            {% include 'components/brand.html.twig' with { variant: 'public' } %}
+            <form method="post" action="{{ path('app_logout') }}" class="onboarding-logout">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                <button type="submit">Çıkış yap</button>
+            </form>
+        </header>
+        <main id="main-content" class="onboarding-main">
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="onboarding-alert flash flash-{{ label }}" role="status">{{ message }}</div>
+                {% endfor %}
+            {% endfor %}
+            {% block body %}{% endblock %}
+        </main>
+    </body>
+</html>

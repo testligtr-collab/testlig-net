@@ -1,40 +1,52 @@
-{% extends 'student/layout.html.twig' %}
+{% extends 'onboarding/_layout.html.twig' %}
 
-{% block title %}Kurulum — Öğrenci — Testlig{% endblock %}
+{% block title %}İlk giriş — Öğrenci — Testlig{% endblock %}
 
-{% block student_content %}
-<section class="student-form-card">
-    <h1>Seni biraz tanıyalım</h1>
-    <p class="muted">İçerikleri sana uygun hazırlayabilmemiz için birkaç bilgi seç.</p>
+{% block body %}
+<section class="onboarding-card" data-testid="student-onboarding">
+    <div class="onboarding-progress" aria-hidden="true">
+        <span class="is-done"></span><span class="is-done"></span><span></span>
+    </div>
+    <p class="onboarding-step">ADIM 2 / 3</p>
+    <h1>Hoş geldin {{ user.firstName }}! <span aria-hidden="true">👋</span></h1>
+    <p class="onboarding-lead">{% if school_catalog_open %}Sana uygun dersleri ve testleri gösterebilmemiz için sınıfını ve okulunu seç.{% else %}Sana uygun dersleri ve testleri gösterebilmemiz için sınıfını seç.{% endif %}</p>
 
-    {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'student-setup__form'}}) }}
-        {{ form_errors(form) }}
+    {% for message in errors %}
+        <div class="onboarding-alert" role="alert">{{ message }}</div>
+    {% endfor %}
+    {% if old_school_name and school_catalog_open %}
+        <p class="onboarding-alert onboarding-alert--info">Daha önce yazdığın okul: <strong>{{ old_school_name }}</strong>. Devam etmek için okulunu listeden seç.</p>
+    {% endif %}
 
-        <div class="form-row">
-            {{ form_label(form.gradeLevel) }}
-            {{ form_widget(form.gradeLevel) }}
-            {{ form_errors(form.gradeLevel) }}
+    <form method="post" action="{{ path('app_student_onboarding') }}" class="onboarding-form" novalidate data-testid="student-onboarding-form">
+        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+
+        <fieldset class="onboarding-grades">
+            <legend>Kaçıncı sınıftasın?</legend>
+            <div class="onboarding-chips">
+                {% for grade in grades %}
+                    <label class="onboarding-chip{% if not grade.selectable %} onboarding-chip--soon{% endif %}">
+                        <input type="radio" name="grade" value="{{ grade.value }}"{% if selected_grade == grade.value ~ '' %} checked{% endif %}{% if not grade.selectable %} disabled{% endif %}>
+                        <span>{{ grade.label }}</span>
+                        {% if not grade.selectable %}<small>yakında</small>{% endif %}
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <fieldset class="onboarding-school">
+            <legend>Okulun</legend>
+            {% if school_catalog_open %}
+                {% include 'school/_picker.html.twig' with { id_prefix: 'student' } %}
+            {% else %}
+                <p class="onboarding-alert onboarding-alert--info" data-testid="school-catalog-closed">Okul listesi henüz yüklenmedi, okulunu sonra seçebilirsin.</p>
+            {% endif %}
+        </fieldset>
+
+        <div class="onboarding-actions">
+            <a class="onboarding-back" href="{{ path('app_home') }}">← Geri</a>
+            <button type="submit" class="onboarding-submit">Devam et <span aria-hidden="true">→</span></button>
         </div>
-
-        <div class="form-row">
-            {{ form_label(form.schoolName) }}
-            {{ form_widget(form.schoolName) }}
-            {{ form_errors(form.schoolName) }}
-        </div>
-
-        <div class="form-row">
-            {{ form_label(form.city) }}
-            {{ form_widget(form.city) }}
-            {{ form_errors(form.city) }}
-        </div>
-
-        <div class="form-row">
-            {{ form_label(form.learningGoal) }}
-            {{ form_widget(form.learningGoal) }}
-            {{ form_errors(form.learningGoal) }}
-        </div>
-
-        <button type="submit" class="btn btn--cta">Profilimi tamamla</button>
-    {{ form_end(form) }}
+    </form>
 </section>
 {% endblock %}
