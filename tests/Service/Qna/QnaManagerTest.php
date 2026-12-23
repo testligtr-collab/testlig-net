@@ -61,6 +61,7 @@ use App\Tests\Support\AccessEntitlementDbCleanup;
 use App\Tests\Support\LearningContentDbCleanup;
 use App\Tests\Support\QnaDbCleanup;
 use App\Tests\Support\QuestionBankDbCleanup;
+use App\Tests\Support\SchoolListFixtures;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
@@ -208,7 +209,12 @@ final class QnaManagerTest extends KernelTestCase
         $req = new TeacherProfessionalProfileRequest();
         $req->subject = $world['subject'];
         $req->gradeLevels = [GradeLevel::Grade1];
+        $chain = SchoolListFixtures::schoolChainIds($this->em);
+        $req->provinceId = $chain['province'];
+        $req->districtId = $chain['district'];
+        $req->schoolId = $chain['school'];
         $profileManager->save($expert, $req);
+        SchoolListFixtures::completeTeacher($this->em, $expert);
 
         $memberships = static::getContainer()->get(InstitutionMembershipManager::class);
         self::assertInstanceOf(InstitutionMembershipManager::class, $memberships);
@@ -628,6 +634,7 @@ final class QnaManagerTest extends KernelTestCase
         $dto = new StudentProfileRequest();
         $dto->gradeLevel = GradeLevel::Grade1;
         $profiles->completeOnboarding($student, $dto);
+        SchoolListFixtures::assignStudentSchool($this->em, $student);
 
         $subjects = static::getContainer()->get(SubjectManager::class);
         self::assertInstanceOf(SubjectManager::class, $subjects);

@@ -33,7 +33,7 @@ final class AuthenticationFlowTest extends WebTestCase
         $client->submit($form);
         self::assertResponseRedirects('/ogrenci/kurulum');
         $client->followRedirect();
-        self::assertSelectorTextContains('h1', 'Seni biraz tanıyalım');
+        self::assertSelectorTextContains('h1', 'Hoş geldin Test');
         self::assertSelectorNotExists('body:contains("$2")');
         self::assertSelectorNotExists('body:contains("ROLE_")');
 

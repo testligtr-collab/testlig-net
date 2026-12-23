@@ -250,6 +250,9 @@ trait HomeworkTestFixtures
             $dto = new StudentProfileRequest();
             $dto->gradeLevel = $ctx['classroom']->getGradeLevel();
             $profiles->completeOnboarding($student, $dto);
+            $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+            self::assertInstanceOf(\Doctrine\ORM\EntityManagerInterface::class, $em);
+            SchoolListFixtures::assignStudentSchool($em, $student);
             $memberships[] = $membership;
         }
 
@@ -266,6 +269,9 @@ trait HomeworkTestFixtures
         $dto = new StudentProfileRequest();
         $dto->gradeLevel = $classroom->getGradeLevel();
         $profiles->completeOnboarding($user, $dto);
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        self::assertInstanceOf(\Doctrine\ORM\EntityManagerInterface::class, $em);
+        SchoolListFixtures::assignStudentSchool($em, $user);
     }
 
     /**

@@ -53,6 +53,7 @@ use App\Tests\Support\AccessEntitlementDbCleanup;
 use App\Tests\Support\LearningContentDbCleanup;
 use App\Tests\Support\QnaDbCleanup;
 use App\Tests\Support\QuestionBankDbCleanup;
+use App\Tests\Support\SchoolListFixtures;
 use App\Time\UtcInstant;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManagerInterface;
@@ -447,6 +448,7 @@ final class QnaPublicPublicationManagerTest extends KernelTestCase
         $dto = new StudentProfileRequest();
         $dto->gradeLevel = GradeLevel::Grade1;
         $profiles->completeOnboarding($student, $dto);
+        SchoolListFixtures::assignStudentSchool($this->em, $student);
 
         $subjects = static::getContainer()->get(SubjectManager::class);
         self::assertInstanceOf(SubjectManager::class, $subjects);

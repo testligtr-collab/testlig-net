@@ -159,6 +159,7 @@ final class TeacherProfessionalProfileController extends AbstractController
             'first_login' => $firstLogin,
             'errors' => $errors,
             'catalog_open' => [] !== $activeSubjects,
+            'school_catalog_open' => $this->profiles->hasActiveSchoolChain(),
             'subjects' => $activeSubjects,
             'selected_subjects' => $selectedSubjects,
             'selected_grades' => $selectedGrades,

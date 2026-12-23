@@ -414,11 +414,6 @@ when@test:
             autowire: true
             autoconfigure: true
 
-        # Görev 78: older test fixtures finish school selection before the request (test environment only).
-        App\Tests\Support\CompletedSchoolSelectionSubscriber:
-            autowire: true
-            autoconfigure: true
-
         App\Service\UserFactory:
             public: true
             autowire: true

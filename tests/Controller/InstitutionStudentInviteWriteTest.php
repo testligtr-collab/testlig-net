@@ -509,7 +509,11 @@ final class InstitutionStudentInviteWriteTest extends WebTestCase
             self::assertInstanceOf(StudentProfileManager::class, $profiles);
             $request = new StudentProfileRequest();
             $request->gradeLevel = $grade;
-            $profiles->completeOnboarding($this->user($email), $request);
+            $student = $this->user($email);
+            $profiles->completeOnboarding($student, $request);
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $student);
         });
     }
 

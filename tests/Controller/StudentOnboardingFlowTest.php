@@ -15,6 +15,7 @@ use App\Repository\UserRepository;
 use App\Service\StudentProfileManager;
 use App\Service\UserAccountLifecycle;
 use App\Service\UserFactory;
+use App\Tests\Support\SchoolListFixtures;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -222,9 +223,11 @@ final class StudentOnboardingFlowTest extends WebTestCase
         $client = static::createClient();
         $owner = $this->createActiveUser('owner@example.com', UserRole::Student);
         $this->completeOnboarding($owner, GradeLevel::Grade6, schoolName: 'Sahip Okulu');
+        $this->assignFixtureSchool($owner);
 
         $intruder = $this->createActiveUser('intruder@example.com', UserRole::Student);
         $this->completeOnboarding($intruder, GradeLevel::Grade7, schoolName: 'İzinsiz Okul');
+        $this->assignFixtureSchool($intruder);
 
         $crawler = $client->request('GET', '/giris');
         $client->submit($crawler->selectButton('Giriş yap')->form([
@@ -342,6 +345,21 @@ final class StudentOnboardingFlowTest extends WebTestCase
         $dto->gradeLevel = $grade;
         $dto->schoolName = $schoolName;
         $manager->completeOnboarding($fresh, $dto);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        if (null === $schoolName) {
+            SchoolListFixtures::assignStudentSchool($em, $fresh);
+        }
+        self::ensureKernelShutdown();
+    }
+
+    private function assignFixtureSchool(User $user): void
+    {
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        SchoolListFixtures::assignStudentSchool($em, $user);
         self::ensureKernelShutdown();
     }
 

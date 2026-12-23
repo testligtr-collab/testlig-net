@@ -448,6 +448,9 @@ final class ParentPanelControllerTest extends WebTestCase
         $dto->city = $city;
         $dto->learningGoal = $learningGoal;
         $manager->completeOnboarding($fresh, $dto);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $fresh);
         self::ensureKernelShutdown();
     }
 

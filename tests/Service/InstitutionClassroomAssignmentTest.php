@@ -490,7 +490,11 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
         $profile->gradeLevel = GradeLevel::Grade9;
         $profiles = static::getContainer()->get(StudentProfileManager::class);
         self::assertInstanceOf(StudentProfileManager::class, $profiles);
-        $profiles->completeOnboarding($this->fresh($ctx['student']), $profile);
+        $student = $this->fresh($ctx['student']);
+        $profiles->completeOnboarding($student, $profile);
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        self::assertInstanceOf(\Doctrine\ORM\EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $student);
         $institutionName = $ctx['institution']->getName();
         self::ensureKernelShutdown();
 
@@ -952,7 +956,11 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
         $profile->gradeLevel = GradeLevel::Grade9;
         $profiles = static::getContainer()->get(StudentProfileManager::class);
         self::assertInstanceOf(StudentProfileManager::class, $profiles);
-        $profiles->completeOnboarding($this->fresh($started['ctx']['student']), $profile);
+        $student = $this->fresh($started['ctx']['student']);
+        $profiles->completeOnboarding($student, $profile);
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        self::assertInstanceOf(\Doctrine\ORM\EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $student);
         $email = $started['ctx']['student']->getEmail();
         $deliveryId = $started['delivery']->getId();
         self::ensureKernelShutdown();
@@ -1313,6 +1321,9 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
         $user->markEmailVerified(new \DateTimeImmutable('now'));
         $user->transitionTo(UserStatus::Active);
         $this->users->save($user);
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        self::assertInstanceOf(\Doctrine\ORM\EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $user);
 
         return $user;
     }

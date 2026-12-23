@@ -190,6 +190,9 @@ final class PublicQnaControllerTest extends WebTestCase
         $dto = new StudentProfileRequest();
         $dto->gradeLevel = GradeLevel::Grade1;
         $profiles->completeOnboarding($student, $dto);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $student);
 
         $subjects = static::getContainer()->get(SubjectManager::class);
         self::assertInstanceOf(SubjectManager::class, $subjects);
@@ -361,6 +364,9 @@ final class PublicQnaControllerTest extends WebTestCase
         $users = static::getContainer()->get(UserRepository::class);
         self::assertInstanceOf(UserRepository::class, $users);
         $users->save($user);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $user);
 
         return $user;
     }

@@ -46,7 +46,7 @@ final class HomepageViewLevelCardsTest extends TestCase
             3 => new PublicCatalogGradeSummary(3, 2, 4),
             6 => new PublicCatalogGradeSummary(6, 1, 1),
             10 => new PublicCatalogGradeSummary(10, 1, 3),
-        ]));
+        ], true));
 
         self::assertSame('/dersler?kademe=ilkokul', $cards['ilkokul']['actionHref']);
         self::assertSame('Sınıfları keşfet', $cards['ilkokul']['actionLabel']);

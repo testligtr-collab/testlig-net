@@ -67,7 +67,7 @@ final class TeacherProfessionalProfileHttpTest extends WebTestCase
         $this->login($client, 'tprof-teacher@example.com');
         $client->request('GET', '/ogretmen/profil');
         self::assertResponseIsSuccessful();
-        self::assertStringContainsString('Mesleki profil', (string) $client->getResponse()->getContent());
+        self::assertStringContainsString('Hoş geldiniz Ayşe', (string) $client->getResponse()->getContent());
         self::assertStringContainsString('no-store', (string) $client->getResponse()->headers->get('Cache-Control'));
         self::assertNull($this->profileOf('tprof-teacher@example.com'));
 
@@ -109,11 +109,20 @@ final class TeacherProfessionalProfileHttpTest extends WebTestCase
         $this->login($other, 'tprof-b@example.com');
         $other->request('GET', '/ogretmen/profil');
         $token = $this->csrf($other, 'teacher_professional_profile');
+        $chain = $this->withKernel(static function (): array {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+
+            return \App\Tests\Support\SchoolListFixtures::schoolChainIds($em);
+        });
         $other->request('POST', '/ogretmen/profil', [
             'teacher_profile' => [
                 '_token' => $token,
                 'subject' => $science,
                 'gradeLevels' => ['8'],
+                'provinceId' => $chain['province'],
+                'districtId' => $chain['district'],
+                'schoolId' => $chain['school'],
                 'user_id' => $owner,
             ],
         ]);
@@ -396,11 +405,20 @@ final class TeacherProfessionalProfileHttpTest extends WebTestCase
     {
         $client->request('GET', '/ogretmen/profil');
         $token = $this->csrf($client, 'teacher_professional_profile');
+        $chain = $this->withKernel(static function (): array {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+
+            return \App\Tests\Support\SchoolListFixtures::schoolChainIds($em);
+        });
         $client->request('POST', '/ogretmen/profil', [
             'teacher_profile' => [
                 '_token' => $token,
                 'subject' => $subjectId,
                 'gradeLevels' => $grades,
+                'provinceId' => $chain['province'],
+                'districtId' => $chain['district'],
+                'schoolId' => $chain['school'],
             ],
         ]);
     }
@@ -651,6 +669,8 @@ final class TeacherProfessionalProfileHttpTest extends WebTestCase
                 );
                 $connection->executeStatement('DELETE FROM users WHERE email LIKE ?', ['tprof-%']);
             }
+            $connection->executeStatement("DELETE FROM teacher_professional_profile_subjects WHERE subject_id IN (SELECT id FROM subjects WHERE code LIKE 'tprof-%')");
+            $connection->executeStatement("DELETE FROM teacher_professional_profiles WHERE subject_id IN (SELECT id FROM subjects WHERE code LIKE 'tprof-%')");
             $connection->executeStatement("DELETE FROM subjects WHERE code LIKE 'tprof-%'");
             $connection->executeStatement(
                 "DELETE p FROM teacher_professional_profiles p INNER JOIN locations l ON l.id = p.school_location_id WHERE l.name LIKE 'tloc %'",
@@ -659,6 +679,7 @@ final class TeacherProfessionalProfileHttpTest extends WebTestCase
             $connection->executeStatement("DELETE FROM locations WHERE name LIKE 'tloc %' AND level = 'school'");
             $connection->executeStatement("DELETE FROM locations WHERE name LIKE 'tloc %' AND level = 'district'");
             $connection->executeStatement("DELETE FROM locations WHERE name LIKE 'tloc %' AND level = 'province'");
+            \App\Tests\Support\SchoolListFixtures::removeFixtureSchools($em);
         });
     }
 }

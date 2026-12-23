@@ -28,6 +28,9 @@
         <fieldset class="onboarding-school">
             <legend>Okulunuz</legend>
             {% include 'school/_picker.html.twig' with { id_prefix: 'teacher' } %}
+            {% if not (school_catalog_open ?? true) %}
+                <p>Seçilebilecek aktif okul yok. Branş ve sınıf kaydı okul seçimi olmadan sürer.</p>
+            {% endif %}
         </fieldset>
 
         <fieldset class="onboarding-kind">

@@ -288,6 +288,9 @@ final class CatalogLoginReturnTest extends WebTestCase
         $request = new StudentProfileRequest();
         $request->gradeLevel = $grade;
         $profiles->completeOnboarding($fresh, $request);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $fresh);
         self::ensureKernelShutdown();
     }
 
@@ -307,6 +310,9 @@ final class CatalogLoginReturnTest extends WebTestCase
         $users = static::getContainer()->get(UserRepository::class);
         self::assertInstanceOf(UserRepository::class, $users);
         $users->save($user);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $user);
         self::ensureKernelShutdown();
 
         return $user;

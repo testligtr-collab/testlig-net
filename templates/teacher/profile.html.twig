@@ -7,7 +7,11 @@
 {% endblock %}
 
 {% block body %}
-    {% include 'teacher/_profile_form.html.twig' %}
+    {% if first_login and not is_granted('ROLE_ADMIN') %}
+        {% include 'teacher/_profile_form.html.twig' %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
 {% endblock %}
 
 {% block teacher_content %}

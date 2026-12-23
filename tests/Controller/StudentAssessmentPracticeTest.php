@@ -1074,6 +1074,9 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         $dto = new StudentProfileRequest();
         $dto->gradeLevel = $grade;
         $manager->completeOnboarding($fresh, $dto);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $fresh);
         self::ensureKernelShutdown();
     }
 

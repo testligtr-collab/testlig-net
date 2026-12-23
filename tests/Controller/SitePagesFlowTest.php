@@ -368,6 +368,9 @@ final class SitePagesFlowTest extends WebTestCase
         /** @var UserRepository $users */
         $users = static::getContainer()->get(UserRepository::class);
         $users->save($user);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $user);
         self::ensureKernelShutdown();
     }
 
