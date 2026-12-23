@@ -63,9 +63,11 @@ final class InteractiveImportCommandTest extends KernelTestCase
             $source.\DIRECTORY_SEPARATOR.'icerik'.\DIRECTORY_SEPARATOR.'sinif-3'.\DIRECTORY_SEPARATOR.'ornek.json',
             json_encode(['sablon' => 'balon', 'veri' => ['title' => 'Örnek balon', 'subject' => 'Matematik G81']], \JSON_UNESCAPED_UNICODE),
         );
-        copy(
-            \dirname(__DIR__, 2).'/resources/interactive/engines/sim/kesir-pizza.html',
+        $simulationHtml = (string) file_get_contents(\dirname(__DIR__, 2).'/resources/interactive/engines/sim/kesir-pizza.html');
+        $simulationHtml = str_replace('· Matematik —', '· Matematik G81 —', $simulationHtml);
+        file_put_contents(
             $source.\DIRECTORY_SEPARATOR.'simulasyonlar'.\DIRECTORY_SEPARATOR.'kesir-pizza'.\DIRECTORY_SEPARATOR.'index.html',
+            $simulationHtml,
         );
         file_put_contents(
             $source.\DIRECTORY_SEPARATOR.'icerik'.\DIRECTORY_SEPARATOR.'simgorev'.\DIRECTORY_SEPARATOR.'sinif-3'.\DIRECTORY_SEPARATOR.'ornek-gorev.json',
@@ -80,6 +82,7 @@ final class InteractiveImportCommandTest extends KernelTestCase
         ]);
         self::assertSame(0, $tester->getStatusCode(), $tester->getDisplay());
         self::assertStringContainsString('olusturulan: 3', $tester->getDisplay());
+        self::assertStringContainsString('eslesmeyen ders: yok', $tester->getDisplay());
 
         $tester->execute([
             '--source' => $source,
