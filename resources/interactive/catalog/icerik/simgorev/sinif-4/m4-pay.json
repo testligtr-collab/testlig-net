@@ -1,0 +1,39 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "m4-pay",
+  "title": "Kalanı Bul",
+  "q": "25 şekeri 4 çocuğa paylaştır. Kişi başı kaç?",
+  "a": [
+   "6"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "25 şekeri 4 çocuğa paylaştır. Kişi başı kaç?",
+    "a": [
+     "6"
+    ],
+    "h": null
+   },
+   {
+    "q": "Kaç şeker arttı?",
+    "a": [
+     "1"
+    ],
+    "h": null
+   },
+   {
+    "q": "Kontrol: 4 × 6 + 1 = ?",
+    "a": [
+     "25"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "simulasyon": "yuvarlama",
+ "gorev": {
+  "key": "m3-yuv",
+  "title": "Yuvarlama Yolculuğu",
+  "q": "35’i en yakın onluğa yuvarla.",
+  "a": [
+   "40"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "35’i en yakın onluğa yuvarla.",
+    "a": [
+     "40"
+    ],
+    "h": null
+   },
+   {
+    "q": "34’ü yuvarla.",
+    "a": [
+     "30"
+    ],
+    "h": null
+   },
+   {
+    "q": "Birler basamağı kaç ve üstü olunca yukarı yuvarlarız?",
+    "a": [
+     "5"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

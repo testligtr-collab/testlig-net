@@ -1,0 +1,40 @@
+{
+ "simulasyon": "yansima",
+ "gorev": {
+  "key": "m7-yans",
+  "title": "Işın Takibi",
+  "q": "Gelme açısı 35° iken yansıma açısı?",
+  "a": [
+   "35"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Gelme açısı 35° iken yansıma açısı?",
+    "a": [
+     "35"
+    ],
+    "h": null
+   },
+   {
+    "q": "Gelen ve yansıyan ışın arası kaç derece?",
+    "a": [
+     "70"
+    ],
+    "h": null
+   },
+   {
+    "q": "Gelme açısı 0° olursa ışın nereye yansır? (geri / yana)",
+    "a": [
+     "geri",
+     "kendi üzerine"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

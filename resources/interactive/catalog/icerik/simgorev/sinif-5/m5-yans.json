@@ -1,0 +1,40 @@
+{
+ "simulasyon": "yansima",
+ "gorev": {
+  "key": "m5-yans",
+  "title": "Ayna Dedektifi",
+  "q": "Gelme açısını 20° yap. Yansıma açısı kaç?",
+  "a": [
+   "20"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Gelme açısını 20° yap. Yansıma açısı kaç?",
+    "a": [
+     "20"
+    ],
+    "h": null
+   },
+   {
+    "q": "Gelme açısını 60° yap. Yansıma açısı kaç?",
+    "a": [
+     "60"
+    ],
+    "h": null
+   },
+   {
+    "q": "Pürüzlü yüzeyi seç. Yansıma nasıl oldu? (düzgün / dağınık)",
+    "a": [
+     "dağınık",
+     "daginik"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

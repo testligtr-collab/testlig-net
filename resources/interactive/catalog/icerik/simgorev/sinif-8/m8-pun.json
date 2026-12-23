@@ -1,0 +1,41 @@
+{
+ "simulasyon": "punnett",
+ "gorev": {
+  "key": "m8-pun",
+  "title": "Bezelye Çaprazlaması",
+  "q": "SS × ss seç. Yavruların genotipi?",
+  "a": [
+   "Ss"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "SS × ss seç. Yavruların genotipi?",
+    "a": [
+     "Ss"
+    ],
+    "h": null
+   },
+   {
+    "q": "Yavrular ne renk? (sarı / yeşil)",
+    "a": [
+     "sarı",
+     "sari"
+    ],
+    "h": null
+   },
+   {
+    "q": "İki Ss yavru çaprazlanırsa yeşil olasılığı yüzde kaç?",
+    "a": [
+     "25",
+     "%25"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

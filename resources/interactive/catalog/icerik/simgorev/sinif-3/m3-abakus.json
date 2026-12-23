@@ -1,0 +1,39 @@
+{
+ "simulasyon": "abakus",
+ "gorev": {
+  "key": "m3-abakus",
+  "title": "Eldeli Sayma",
+  "q": "Birler çubuğuna 9 boncuk koy. Sayı kaç?",
+  "a": [
+   "9"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Birler çubuğuna 9 boncuk koy. Sayı kaç?",
+    "a": [
+     "9"
+    ],
+    "h": null
+   },
+   {
+    "q": "Bir boncuk daha ekle. Sayı kaç oldu?",
+    "a": [
+     "10"
+    ],
+    "h": "10. boncukta onlara geçer."
+   },
+   {
+    "q": "Onlar çubuğunda kaç boncuk var?",
+    "a": [
+     "1"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

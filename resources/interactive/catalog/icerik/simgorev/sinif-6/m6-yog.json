@@ -1,0 +1,40 @@
+{
+ "simulasyon": "yogunluk",
+ "gorev": {
+  "key": "m6-yog",
+  "title": "Yoğunluk Avı",
+  "q": "Alüminyum seç, hacmi 20 cm³ yap. Kütle kaç g?",
+  "a": [
+   "54"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Alüminyum seç, hacmi 20 cm³ yap. Kütle kaç g?",
+    "a": [
+     "54"
+    ],
+    "h": null
+   },
+   {
+    "q": "Hacmi 40 cm³ yap. Kütle kaç g?",
+    "a": [
+     "108"
+    ],
+    "h": null
+   },
+   {
+    "q": "Yoğunluk değişti mi? Kaç g/cm³?",
+    "a": [
+     "2.7",
+     "2,7"
+    ],
+    "h": null
+   }
+  ]
+ }
+}
