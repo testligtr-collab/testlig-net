@@ -1,0 +1,39 @@
+{
+ "simulasyon": "silindir",
+ "gorev": {
+  "key": "m8-sil",
+  "title": "Silindir Ustası",
+  "q": "r = 2, h = 5 yap. Taban alanı kaç? (π = 3)",
+  "a": [
+   "12"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "r = 2, h = 5 yap. Taban alanı kaç? (π = 3)",
+    "a": [
+     "12"
+    ],
+    "h": null
+   },
+   {
+    "q": "Hacim kaç?",
+    "a": [
+     "60"
+    ],
+    "h": null
+   },
+   {
+    "q": "h’yi 10 yap. Hacim kaç olur?",
+    "a": [
+     "120"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "simulasyon": "sayi-dogrusu",
+ "gorev": {
+  "key": "m1-sd",
+  "title": "Kurbağa Yolculuğu",
+  "q": "Kurbağayı 5’ten başlat, 3 adım ileri zıplat. Nerede durdu?",
+  "a": [
+   "8"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Kurbağayı 5’ten başlat, 3 adım ileri zıplat. Nerede durdu?",
+    "a": [
+     "8"
+    ],
+    "h": "Başlangıcı 5, adım sayısını 3 yap ve Zıpla’ya bas."
+   },
+   {
+    "q": "Şimdi oradan 2 adım geri zıplat. Nerede durdu?",
+    "a": [
+     "6"
+    ],
+    "h": "− düğmesini seç, başlangıcı 8, adımı 2 yap."
+   },
+   {
+    "q": "Başladığı yere (5) dönmek için kaç adım daha geri gitmeli?",
+    "a": [
+     "1"
+    ],
+    "h": "6’dan 5’e kaç adım?"
+   }
+  ]
+ }
+}

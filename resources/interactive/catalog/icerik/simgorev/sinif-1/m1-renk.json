@@ -1,0 +1,40 @@
+{
+ "simulasyon": "renk-karistirma",
+ "gorev": {
+  "key": "m1-renk",
+  "title": "Renk Ustası",
+  "q": "Kırmızı ve sarıyı karıştır. Hangi renk oldu?",
+  "a": [
+   "turuncu"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Kırmızı ve sarıyı karıştır. Hangi renk oldu?",
+    "a": [
+     "turuncu"
+    ],
+    "h": null
+   },
+   {
+    "q": "Kabı boşalt; mavi ve sarıyı karıştır. Hangi renk?",
+    "a": [
+     "yeşil",
+     "yesil"
+    ],
+    "h": null
+   },
+   {
+    "q": "Kabı boşalt; kırmızı ve maviyi karıştır. Hangi renk?",
+    "a": [
+     "mor"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

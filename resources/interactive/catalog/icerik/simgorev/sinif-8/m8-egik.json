@@ -1,0 +1,39 @@
+{
+ "simulasyon": "egik-duzlem",
+ "gorev": {
+  "key": "m8-egik",
+  "title": "Rampa Tasarımı",
+  "q": "Rampa 2 m, yük 400 N. Kuvvet kaç N?",
+  "a": [
+   "400"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Rampa 2 m, yük 400 N. Kuvvet kaç N?",
+    "a": [
+     "400"
+    ],
+    "h": null
+   },
+   {
+    "q": "Rampa 4 m yap. Kuvvet kaç N?",
+    "a": [
+     "200"
+    ],
+    "h": null
+   },
+   {
+    "q": "Rampa 8 m olursa kuvvet kaç N?",
+    "a": [
+     "100"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

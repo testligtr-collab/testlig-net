@@ -1,0 +1,39 @@
+{
+ "simulasyon": "terazi",
+ "gorev": {
+  "key": "m1-terazi",
+  "title": "Teraziyi Dengele",
+  "q": "Sol kefeye 1 kitap koy. Kaç birim?",
+  "a": [
+   "5"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Sol kefeye 1 kitap koy. Kaç birim?",
+    "a": [
+     "5"
+    ],
+    "h": null
+   },
+   {
+    "q": "Sağ kefeye 1 top (3) koy. Dengelemek için sağa kaç birim daha gerekir?",
+    "a": [
+     "2"
+    ],
+    "h": "5 − 3 = ?"
+   },
+   {
+    "q": "Sağa 2 kalem koyunca terazi dengede mi? (evet / hayır)",
+    "a": [
+     "evet"
+    ],
+    "h": "2 kalem = 2 birim."
+   }
+  ]
+ }
+}

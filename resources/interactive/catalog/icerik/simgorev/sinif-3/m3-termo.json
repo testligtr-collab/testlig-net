@@ -1,0 +1,39 @@
+{
+ "simulasyon": "termometre",
+ "gorev": {
+  "key": "m3-termo",
+  "title": "Isınan Su",
+  "q": "Sıcaklığı 0 °C yap. Su hangi hâlde? (buz / su / buhar)",
+  "a": [
+   "buz"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Sıcaklığı 0 °C yap. Su hangi hâlde? (buz / su / buhar)",
+    "a": [
+     "buz"
+    ],
+    "h": null
+   },
+   {
+    "q": "Sıcaklığı 50 °C yap. Su hangi hâlde?",
+    "a": [
+     "su"
+    ],
+    "h": null
+   },
+   {
+    "q": "Kaç °C’de kaynar?",
+    "a": [
+     "100"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

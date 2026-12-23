@@ -1,0 +1,39 @@
+{
+ "simulasyon": "surat",
+ "gorev": {
+  "key": "m6-surat",
+  "title": "Yarış Analizi",
+  "q": "Turuncu araç 10 m/s ise 100 m’yi kaç saniyede bitirir?",
+  "a": [
+   "10"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Turuncu araç 10 m/s ise 100 m’yi kaç saniyede bitirir?",
+    "a": [
+     "10"
+    ],
+    "h": null
+   },
+   {
+    "q": "Mavi araç 5 m/s ise kaç saniyede?",
+    "a": [
+     "20"
+    ],
+    "h": null
+   },
+   {
+    "q": "Turuncu araç mavi araçtan kaç kat hızlı?",
+    "a": [
+     "2"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

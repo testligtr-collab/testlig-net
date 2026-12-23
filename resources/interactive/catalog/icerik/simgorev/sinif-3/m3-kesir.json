@@ -1,0 +1,39 @@
+{
+ "simulasyon": "kesir-pizza",
+ "gorev": {
+  "key": "m3-kesir",
+  "title": "Pizza Paylaşımı",
+  "q": "1. pizzayı 4’e böl ve 2 dilim seç. Hangi kesir?",
+  "a": [
+   "2/4"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "1. pizzayı 4’e böl ve 2 dilim seç. Hangi kesir?",
+    "a": [
+     "2/4"
+    ],
+    "h": null
+   },
+   {
+    "q": "2. pizzayı 2’ye böl ve 1 dilim seç. Hangi kesir?",
+    "a": [
+     "1/2"
+    ],
+    "h": null
+   },
+   {
+    "q": "İki kesir eşit mi? (evet / hayır)",
+    "a": [
+     "evet"
+    ],
+    "h": "2/4 = 1/2"
+   }
+  ]
+ }
+}

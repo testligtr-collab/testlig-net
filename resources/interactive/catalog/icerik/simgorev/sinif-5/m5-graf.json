@@ -1,0 +1,40 @@
+{
+ "simulasyon": "sutun-grafik",
+ "gorev": {
+  "key": "m5-graf",
+  "title": "Anket Yorumla",
+  "q": "Bütün sütunların toplamı kaç?",
+  "a": [
+   "26"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Bütün sütunların toplamı kaç?",
+    "a": [
+     "26"
+    ],
+    "h": null
+   },
+   {
+    "q": "En çok seçilen meyve kaç kişi?",
+    "a": [
+     "8"
+    ],
+    "h": null
+   },
+   {
+    "q": "Ortalama kaç? (Toplam ÷ 5)",
+    "a": [
+     "5.2",
+     "5,2"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

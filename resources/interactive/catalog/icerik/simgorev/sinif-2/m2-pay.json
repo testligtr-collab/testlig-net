@@ -1,0 +1,40 @@
+{
+ "simulasyon": "paylastirma",
+ "gorev": {
+  "key": "m2-pay",
+  "title": "Adil Paylaşım",
+  "q": "12 şekeri 3 çocuğa paylaştır. Kişi başı kaç?",
+  "a": [
+   "4"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "12 şekeri 3 çocuğa paylaştır. Kişi başı kaç?",
+    "a": [
+     "4"
+    ],
+    "h": "Şeker 12, çocuk 3 yap; Paylaştır."
+   },
+   {
+    "q": "Şimdi 4 çocuğa paylaştır. Kişi başı kaç oldu?",
+    "a": [
+     "3"
+    ],
+    "h": null
+   },
+   {
+    "q": "Çocuk sayısı artınca kişi başı şeker artar mı, azalır mı?",
+    "a": [
+     "azalır",
+     "azalir"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

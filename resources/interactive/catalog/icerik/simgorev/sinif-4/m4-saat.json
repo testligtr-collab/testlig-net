@@ -1,0 +1,44 @@
+{
+ "simulasyon": "analog-saat",
+ "gorev": {
+  "key": "m4-saat",
+  "title": "Zaman Hesabı",
+  "q": "Saati 2.40’a getir. Yelkovan hangi sayıda?",
+  "a": [
+   "8"
+  ],
+  "set": {
+   "m": 160
+  },
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Saati 2.40’a getir. Yelkovan hangi sayıda?",
+    "a": [
+     "8"
+    ],
+    "h": null
+   },
+   {
+    "q": "35 dakika ilerlet. Saat kaç?",
+    "a": [
+     "3.15",
+     "3:15",
+     "03:15",
+     "03.15"
+    ],
+    "h": null
+   },
+   {
+    "q": "Toplam kaç dakika geçti?",
+    "a": [
+     "35"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

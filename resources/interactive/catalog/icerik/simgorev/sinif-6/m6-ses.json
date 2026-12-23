@@ -1,0 +1,45 @@
+{
+ "simulasyon": "ses-ortam",
+ "gorev": {
+  "key": "m6-ses",
+  "title": "Ses Yarışı",
+  "q": "Ses gönder. İlk hangi ortamda ulaştı? (katı / sıvı / gaz)",
+  "a": [
+   "katı",
+   "kati",
+   "çelik"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Ses gönder. İlk hangi ortamda ulaştı? (katı / sıvı / gaz)",
+    "a": [
+     "katı",
+     "kati",
+     "çelik"
+    ],
+    "h": null
+   },
+   {
+    "q": "En son hangi ortamda ulaştı?",
+    "a": [
+     "gaz",
+     "hava"
+    ],
+    "h": null
+   },
+   {
+    "q": "Boşlukta ses ulaştı mı? (evet / hayır)",
+    "a": [
+     "hayır",
+     "hayir"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

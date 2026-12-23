@@ -1,0 +1,39 @@
+{
+ "simulasyon": "seri-paralel",
+ "gorev": {
+  "key": "m7-devre",
+  "title": "Devre Mühendisi",
+  "q": "Seri bağla, 3 ampul yap. Bir ampulü sök. Kaç ampul yanıyor?",
+  "a": [
+   "0"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Seri bağla, 3 ampul yap. Bir ampulü sök. Kaç ampul yanıyor?",
+    "a": [
+     "0"
+    ],
+    "h": null
+   },
+   {
+    "q": "Paralel bağla, 3 ampul. Bir ampulü sök. Kaç ampul yanıyor?",
+    "a": [
+     "2"
+    ],
+    "h": null
+   },
+   {
+    "q": "Evdeki prizler hangi bağlamayla bağlıdır?",
+    "a": [
+     "paralel"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

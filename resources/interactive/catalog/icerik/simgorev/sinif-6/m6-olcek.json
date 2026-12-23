@@ -1,0 +1,41 @@
+{
+ "simulasyon": "olcek",
+ "gorev": {
+  "key": "m6-olcek",
+  "title": "Harita Okuma",
+  "q": "1:1 000 000 ölçeği seç. Haritada 1 cm kaç km?",
+  "a": [
+   "10"
+  ],
+  "set": {},
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "1:1 000 000 ölçeği seç. Haritada 1 cm kaç km?",
+    "a": [
+     "10"
+    ],
+    "h": null
+   },
+   {
+    "q": "1:500 000 seç. 1 cm kaç km?",
+    "a": [
+     "5"
+    ],
+    "h": null
+   },
+   {
+    "q": "Hangisi daha ayrıntılı gösterir? (1:500000 / 1:1000000)",
+    "a": [
+     "1:500000",
+     "1:500 000",
+     "1:500.000"
+    ],
+    "h": null
+   }
+  ]
+ }
+}

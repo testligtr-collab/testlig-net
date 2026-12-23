@@ -1,0 +1,44 @@
+{
+ "simulasyon": "analog-saat",
+ "gorev": {
+  "key": "m1-saat",
+  "title": "Saati Kur",
+  "q": "Saati 3.00’e getir. Akrep hangi sayının üzerinde?",
+  "a": [
+   "3"
+  ],
+  "set": {
+   "m": 0
+  },
+  "click": [],
+  "h": null,
+  "note": null,
+  "hide": [],
+  "steps": [
+   {
+    "q": "Saati 3.00’e getir. Akrep hangi sayının üzerinde?",
+    "a": [
+     "3"
+    ],
+    "h": "+1 saat düğmesini kullan."
+   },
+   {
+    "q": "Saati yarım saat ilerlet. Yelkovan hangi sayının üzerinde?",
+    "a": [
+     "6"
+    ],
+    "h": "+15 dk’ya iki kez bas."
+   },
+   {
+    "q": "Şimdi saat kaç? (Örnek: 3.30)",
+    "a": [
+     "3.30",
+     "3:30",
+     "03:30",
+     "03.30"
+    ],
+    "h": null
+   }
+  ]
+ }
+}
