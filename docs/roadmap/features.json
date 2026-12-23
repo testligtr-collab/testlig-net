@@ -993,7 +993,8 @@
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/224",
         "https://github.com/testligtr-collab/testlig-net/pull/226",
-        "https://github.com/testligtr-collab/testlig-net/pull/314"
+        "https://github.com/testligtr-collab/testlig-net/pull/314",
+        "https://github.com/testligtr-collab/testlig-net/pull/316"
       ],
       "acceptance": "Durum partial: platform simülasyon taslak listeleme/oluşturma ve Görev 81 PR A motor dosyası, {engine, task} belgesi, /etkinlik/{id}/oynat sandbox CSP ve dry-run import komutu kodda. Yayın, öğrenci kataloğu ve skor açık kalır. CI/preview production kabulü değildir. M18-cloud-storage depends_on korunur.",
       "scope_decision": null
@@ -1010,7 +1011,8 @@
         "2026-12-23 kod (Görev 81 PR A): 13 oyun şablonu resources/interactive/engines/game altında repoya alındı. LearningContent educational_game belgesi {engine, data} biçimini tanır. GET /etkinlik/{id}/oynat yayımlanmış oyunu sandbox CSP ile sunar ve oyun JSON'unu </ kaçışıyla gömer. app:interactive:import dry-run 434 oyun paketini sayar; --apply yalnız taslak oluşturur ve aynı anahtarı ikinci kez kopyalamaz. Öğrenci kataloğu ve skor kaydı PR B kapsamındadır. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/314"
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/314"
+        "https://github.com/testligtr-collab/testlig-net/pull/314",
+        "https://github.com/testligtr-collab/testlig-net/pull/316"
       ],
       "acceptance": "Durum partial: Görev 81 PR A 13 oyun motoru, {engine, data} belgesi, sandbox oynatma rotası ve dry-run import kodda. Öğrenci kataloğu, skor kaydı ve yönetim ekranı açık kalır. CI/preview production kabulü değildir.",
       "scope_decision": null
