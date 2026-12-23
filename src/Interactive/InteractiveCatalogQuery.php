@@ -1,0 +1,134 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Interactive;
+
+use App\Entity\LearningContent;
+use App\Enum\GradeLevel;
+use App\Enum\LearningContentScope;
+use App\Enum\LearningContentStatus;
+use App\Enum\LearningContentType;
+use App\LearningContent\Content\LearningContentDocument;
+use App\Repository\LearningContentRepository;
+use App\Repository\SubjectRepository;
+
+/**
+ * Published platform games and simulations for the student and guest catalogs.
+ */
+final class InteractiveCatalogQuery
+{
+    public function __construct(
+        private readonly LearningContentRepository $contents,
+        private readonly SubjectRepository $subjects,
+    ) {
+    }
+
+    /**
+     * @return list<array{title: string, subject: string, grade: int, label: string, href: string}>
+     */
+    public function list(LearningContentType $type, ?GradeLevel $grade, ?string $subjectCode, bool $guestOnly): array
+    {
+        $qb = $this->contents->createQueryBuilder('content')
+            ->addSelect('subject', 'revision')
+            ->innerJoin('content.subject', 'subject')
+            ->innerJoin('content.publishedRevision', 'revision')
+            ->andWhere('content.scope = :scope')
+            ->andWhere('content.status = :status')
+            ->andWhere('content.contentType = :type')
+            ->setParameter('scope', LearningContentScope::Platform)
+            ->setParameter('status', LearningContentStatus::Published)
+            ->setParameter('type', $type)
+            ->orderBy('content.title', 'ASC')
+            ->addOrderBy('content.id', 'ASC');
+        if ($grade instanceof GradeLevel) {
+            $qb->andWhere('content.gradeLevel = :grade')->setParameter('grade', $grade);
+        }
+        if (\is_string($subjectCode) && '' !== $subjectCode) {
+            $qb->andWhere('subject.code = :subject')->setParameter('subject', $subjectCode);
+        }
+
+        /** @var list<LearningContent> $rows */
+        $rows = $qb->getQuery()->getResult();
+        $cards = [];
+        foreach ($rows as $content) {
+            $revision = $content->getPublishedRevision();
+            if (null === $revision) {
+                continue;
+            }
+            try {
+                $document = LearningContentDocument::fromArray($revision->getStructuredContent());
+            } catch (\InvalidArgumentException) {
+                continue;
+            }
+            if (!$document->isInteractive()) {
+                continue;
+            }
+            if ($guestOnly && !$this->guestAllowed($content->getContentType(), $document)) {
+                continue;
+            }
+            $cards[] = [
+                'title' => $content->getTitle(),
+                'subject' => $content->getSubject()->getName(),
+                'grade' => $content->getGradeLevel()->value,
+                'label' => $this->label($document),
+                'href' => '/etkinlik/'.$content->getId()->toRfc4122(),
+            ];
+        }
+
+        return $cards;
+    }
+
+    /**
+     * @return list<array{code: string, name: string}>
+     */
+    public function subjects(): array
+    {
+        $rows = [];
+        foreach ($this->subjects->findActiveOrdered() as $subject) {
+            $rows[] = [
+                'code' => $subject->getCode(),
+                'name' => $subject->getName(),
+            ];
+        }
+
+        return $rows;
+    }
+
+    public function guestAllowed(LearningContentType $type, LearningContentDocument $document): bool
+    {
+        if (!$document->isInteractive()) {
+            return false;
+        }
+        if (LearningContentType::EducationalGame === $type) {
+            return true === ($document->interactivePayload['guest'] ?? false);
+        }
+
+        return LearningContentType::Simulation === $type;
+    }
+
+    public function label(LearningContentDocument $document): string
+    {
+        $engine = $document->engine ?? '';
+        if (str_starts_with($engine, 'sim:')) {
+            return null === $document->interactivePayload ? 'Simülasyon' : 'Simülasyon görevi';
+        }
+
+        return match ($engine) {
+            'game:balon' => 'Balon patlatma',
+            'game:hiz-yarisi' => 'Hız yarışı',
+            'game:eslestirme' => 'Eşleştirme',
+            'game:dogru-yanlis' => 'Doğru yanlış',
+            'game:bosluk' => 'Boşluk doldurma',
+            'game:siralama' => 'Sıralama',
+            'game:kategori' => 'Kategori',
+            'game:kelime' => 'Kelime',
+            'game:kelime-tahmin' => 'Kelime tahmini',
+            'game:saat' => 'Saat',
+            'game:alisveris' => 'Alışveriş',
+            'game:hedef-sayi' => 'Hedef sayı',
+            'game:xox' => 'XOX',
+            default => 'Oyun',
+        };
+    }
+}

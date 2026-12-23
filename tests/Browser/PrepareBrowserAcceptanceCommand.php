@@ -240,6 +240,23 @@ final class PrepareBrowserAcceptanceCommand extends Command
         $lesson = $this->placements->create($admin, $topic->getId(), $published->getId(), 'Toplama anlatimi', null, 0, 'browser_place', 'toplama-anlatimi');
         $this->placements->publish($admin, $lesson->getId(), 'browser_publish');
 
+        $game = $this->contents->createDraft(
+            $teacher,
+            LearningContentScope::Platform,
+            null,
+            $subject,
+            GradeLevel::Grade1,
+            LearningContentType::EducationalGame,
+            'browser_balon',
+            'Tarayici balon oyunu',
+            null,
+            ['engine' => 'game:balon', 'data' => ['title' => 'Tarayici balon', 'guest' => true, 'signupUrl' => '/kayit']],
+            [],
+            'browser_game_create',
+        );
+        $this->contents->submitForReview($game, $teacher, 'browser_game_submit');
+        $this->contents->publish($game, $admin, 'browser_game_publish');
+
         // Inventory-only Vimeo row: owned by Admin so teacher workspace draft count stays 1.
         // Kept off the student topic lesson so that page still has a single YouTube player.
         $this->contents->createDraft(
@@ -1114,6 +1131,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
                 'questionOutcomeCode' => 'browser_lo',
                 'classroomName' => 'Sinif A',
                 'contentTitle' => 'Toplama anlatimi',
+                'interactiveGame' => '/etkinlik/'.$game->getId()->toRfc4122(),
                 'testTitle' => 'Toplama testi',
                 'testDraftEdit' => '/yonetim/testler/'.$longDraft->getId()->toRfc4122().'/duzenle',
                 'testDraft' => '/yonetim/testler/'.$longDraft->getId()->toRfc4122(),

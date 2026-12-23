@@ -17,7 +17,7 @@ final class ContentSecurityPolicy
         }
 
         $scriptSrc = "script-src 'self' 'nonce-".$nonce."'";
-        $frameSrc = 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com';
+        $frameSrc = 'frame-src \'self\' https://www.youtube-nocookie.com https://player.vimeo.com';
         $connectSrc = "connect-src 'self'";
         if ($allowTurnstile) {
             $scriptSrc .= ' https://challenges.cloudflare.com';

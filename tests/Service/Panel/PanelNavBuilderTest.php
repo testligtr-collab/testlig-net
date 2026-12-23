@@ -17,7 +17,7 @@ final class PanelNavBuilderTest extends TestCase
         $nav = $this->builder('app_student_test_solve')->build('student');
 
         self::assertSame(
-            ['Panelim', 'Derslerim', 'Testlerim', 'Ödevlerim', 'Soru-Cevap', 'Geçmişim', 'Bildirimler', 'Destek', 'Profil'],
+            ['Panelim', 'Derslerim', 'Oyunlar', 'Simülasyonlar', 'Testlerim', 'Ödevlerim', 'Soru-Cevap', 'Geçmişim', 'Bildirimler', 'Destek', 'Profil'],
             array_column($nav['items'], 'label'),
         );
         self::assertSame(['tests'], $this->currentIds($nav['items']));

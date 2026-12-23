@@ -144,12 +144,14 @@ final class PanelNavBuilder
                 'primary' => ['dashboard', 'courses', 'tests', 'homeworks'],
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
-                    ['label' => 'Öğren', 'items' => ['courses', 'tests', 'homeworks', 'qna']],
+                    ['label' => 'Öğren', 'items' => ['courses', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
                     ['label' => 'Ben', 'items' => ['history', 'notifications', 'support', 'profile']],
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_student_dashboard', 'icon' => 'dashboard', 'routes' => ['app_student_dashboard']],
                     ['id' => 'courses', 'label' => 'Derslerim', 'route' => 'app_student_courses', 'icon' => 'catalog', 'routes' => ['app_student_courses', 'app_student_course_subject', 'app_student_course_unit', 'app_student_course_topic']],
+                    ['id' => 'games', 'label' => 'Oyunlar', 'route' => 'app_student_games', 'icon' => 'catalog', 'routes' => ['app_student_games']],
+                    ['id' => 'simulations', 'label' => 'Simülasyonlar', 'route' => 'app_student_simulations', 'icon' => 'flask', 'routes' => ['app_student_simulations']],
                     ['id' => 'tests', 'label' => 'Testlerim', 'route' => 'app_student_tests', 'icon' => 'tests', 'routes' => ['app_student_tests', 'app_student_test_show', 'app_student_test_solve', 'app_student_test_result']],
                     ['id' => 'homeworks', 'label' => 'Ödevlerim', 'route' => 'app_student_homeworks', 'icon' => 'learning_contents', 'routes' => ['app_student_homeworks', 'app_student_homework_show', 'app_student_homework_draft', 'app_student_homework_submit']],
                     ['id' => 'qna', 'label' => 'Soru-Cevap', 'route' => 'app_student_qna_index', 'icon' => 'questions', 'routes' => ['app_student_qna_index', 'app_student_qna_new', 'app_student_qna_show']],

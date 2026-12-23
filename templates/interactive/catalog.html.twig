@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }} — Testlig{% endblock %}
+
+{% block body %}
+<div class="page interactive-catalog">
+    <h1>{{ title }}</h1>
+    <p>Misafir olarak oynayabilirsin. Sonuçlar kaydedilmez.</p>
+    <form class="interactive-filters" method="get" action="{{ filter_action }}">
+        <label>Sınıf
+            <select name="sinif">
+                <option value="">Tümü</option>
+                {% for level in 1..12 %}
+                    <option value="{{ level }}" {{ grade and grade.value == level ? 'selected' : '' }}>{{ level }}. sınıf</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Ders
+            <select name="ders">
+                <option value="">Tümü</option>
+                {% for item in subjects %}
+                    <option value="{{ item.code }}" {{ subject == item.code ? 'selected' : '' }}>{{ item.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit">Filtrele</button>
+    </form>
+    {% if cards is empty %}
+        <p>Bu seçimde oynanabilir etkinlik yok.</p>
+    {% else %}
+        <div class="pui-catalog-grid" data-interactive-catalog>
+            {% for card in cards %}
+                <article class="interactive-card">
+                    <h2>{{ card.title }}</h2>
+                    <p>{{ card.grade }}. sınıf · {{ card.subject }} · {{ card.label }}</p>
+                    <a href="{{ card.href }}">Başla</a>
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <p><a href="{{ path('app_register') }}">Sonuçların için ücretsiz kayıt ol</a></p>
+</div>
+{% endblock %}

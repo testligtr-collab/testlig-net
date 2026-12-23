@@ -30,7 +30,8 @@ final class ContentSecurityPolicyTest extends TestCase
         $turnstile = ContentSecurityPolicy::header(str_repeat('ef', 16), false, true);
         self::assertStringContainsString('script-src \'self\'', $turnstile);
         self::assertStringContainsString('https://challenges.cloudflare.com', $turnstile);
-        self::assertStringContainsString('frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://challenges.cloudflare.com', $turnstile);
+        self::assertStringContainsString('frame-src \'self\' https://www.youtube-nocookie.com https://player.vimeo.com https://challenges.cloudflare.com', $turnstile);
+        self::assertStringContainsString('frame-src \'self\' https://www.youtube-nocookie.com https://player.vimeo.com', $header);
         self::assertStringContainsString('connect-src \'self\' https://challenges.cloudflare.com', $turnstile);
 
         $production = ContentSecurityPolicy::header(str_repeat('cd', 16), true);
