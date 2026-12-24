@@ -489,6 +489,30 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
         );
     }
 
+    /**
+     * M33 KVKK: removes everything that identifies the person. The row stays so results and
+     * audit references keep pointing at a (now anonymous) account; it can never sign in again.
+     *
+     * @internal prefer UserAnonymizer
+     */
+    public function anonymize(string $placeholderEmail, string $unusableHashedPassword, \DateTimeImmutable $now): void
+    {
+        $this->email = $placeholderEmail;
+        $this->normalizedEmail = $placeholderEmail;
+        $this->firstName = 'Silinmiş';
+        $this->lastName = 'kullanıcı';
+        $this->phone = null;
+        $this->normalizedPhone = null;
+        $this->phoneVerifiedAt = null;
+        $this->username = null;
+        $this->password = $unusableHashedPassword;
+        $this->globalRoles = [];
+        if (UserStatus::Archived !== $this->status) {
+            $this->transitionTo(UserStatus::Archived);
+        }
+        $this->touch();
+    }
+
     public function eraseCredentials(): void
     {
         // No transient plain-text credentials are stored on the entity.
