@@ -55,3 +55,8 @@
 .mistake-item__correct strong { color: #15803d; }
 .mistake-item__explanation { margin-top: .5rem; border-top: 1px dashed #e2e8f0; padding-top: .5rem; }
 .mistake-item__explanation > summary { cursor: pointer; font-weight: 600; color: #334155; width: fit-content; }
+.mistake-retry { margin-top: .6rem; display: grid; gap: .5rem; }
+.mistake-retry__options { border: 1px solid #e2e8f0; border-radius: .6rem; padding: .5rem .75rem .65rem; margin: 0; display: grid; gap: .35rem; }
+.mistake-retry__options > legend { padding: 0 .3rem; }
+.mistake-retry__option { display: flex; gap: .5rem; align-items: baseline; cursor: pointer; }
+.mistake-retry .pui-btn { justify-self: start; }
