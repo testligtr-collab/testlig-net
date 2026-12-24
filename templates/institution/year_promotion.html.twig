@@ -1,0 +1,70 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Yıl sonu geçişi — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-qbank.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<section class="iqb">
+    <header class="iqb__head">
+        <div>
+            <h1>Yıl sonu geçişi</h1>
+            <p class="iqb__lead">Bu yılın sınıfları bir üst sınıf olarak yeni döneme kopyalanır, öğrenciler oraya kaydedilir. Bu yılın sınıfları ve sonuçları olduğu gibi kalır. 12. sınıflar mezun olur. Yeni dönemi okul açılınca Eğitim dönemleri sayfasından aktifleştirirsin.</p>
+        </div>
+        <a class="btn btn--ghost" href="{{ path('app_institution_academic_years') }}">← Eğitim dönemleri</a>
+    </header>
+
+    {% if source is null %}
+        <p class="iqb-empty" data-testid="promotion-no-source">Aktif bir eğitim dönemi yok. Önce bu yılın dönemini aktifleştir.</p>
+    {% elseif targets is empty %}
+        <p class="iqb-empty" data-testid="promotion-no-target">Geçiş için önce gelecek yılın dönemini oluştur (örneğin "{{ 'now'|date('Y') }}-{{ ('now'|date('Y')) + 1 }} eğitim yılı"). <a href="{{ path('app_institution_academic_years') }}">Dönem oluştur</a></p>
+    {% else %}
+        {% if targets|length > 1 %}
+            <form method="get" class="iqb__filters">
+                <label for="promo-target">Yeni dönem</label>
+                <select id="promo-target" name="hedef">
+                    {% for t in targets %}<option value="{{ t.reference }}"{% if t.reference == target_reference %} selected{% endif %}>{{ t.name }}</option>{% endfor %}
+                </select>
+                <button type="submit" class="btn btn--ghost">Göster</button>
+            </form>
+        {% endif %}
+        {% if target %}
+            <p><strong>{{ source.name }}</strong> → <strong>{{ target.name }}</strong></p>
+            {% if plan is empty %}
+                <p class="iqb-empty">Bu dönemde etkin sınıf yok.</p>
+            {% else %}
+                <form method="post" data-testid="promotion-form">
+                    <input type="hidden" name="_token" value="{{ csrf_token('institution_year_promotion') }}">
+                    <input type="hidden" name="target" value="{{ target_reference }}">
+                    <div class="table-scroll">
+                        <table class="institution-table">
+                            <thead><tr><th>Taşı</th><th>Bu yıl</th><th>Öğrenci</th><th>Yeni dönemde</th></tr></thead>
+                            <tbody>
+                                {% for row in plan %}
+                                    <tr>
+                                        <td data-label="Taşı"><input type="checkbox" name="classrooms[]" value="{{ row.reference }}" checked aria-label="{{ row.name }} taşınsın"></td>
+                                        <td data-label="Bu yıl">{{ row.name }} ({{ row.grade }}. sınıf)</td>
+                                        <td data-label="Öğrenci">{{ row.students }}</td>
+                                        <td data-label="Yeni dönemde">
+                                            {% if row.target_name is null %}
+                                                Mezun
+                                            {% else %}
+                                                {{ row.target_name }} ({{ row.target_grade }}. sınıf){% if row.target_exists %} · var olan sınıfa eklenir{% endif %}
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="question-license"><label><input type="checkbox" name="confirm" value="1" required> Seçili sınıfların yeni döneme taşınmasını onaylıyorum.</label></p>
+                    <button type="submit" class="btn btn--cta" data-testid="promotion-apply">Geçişi başlat</button>
+                </form>
+            {% endif %}
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}

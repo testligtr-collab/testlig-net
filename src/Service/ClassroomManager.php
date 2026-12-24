@@ -103,7 +103,7 @@ final class ClassroomManager
                     throw ClassroomException::conflict();
                 }
                 if (PersonalTeacherWorkspace::isPersonal($lockedInstitution)
-                    && $this->activeClassroomCount($lockedInstitution) >= PersonalTeacherWorkspace::MAX_CLASSROOMS) {
+                    && $this->activeClassroomCount($lockedYear) >= PersonalTeacherWorkspace::MAX_CLASSROOMS) {
                     throw ClassroomException::invalidInput(\sprintf('Kişisel sınıflarda en çok %d etkin sınıf açılabilir.', PersonalTeacherWorkspace::MAX_CLASSROOMS));
                 }
 
@@ -541,12 +541,16 @@ final class ClassroomManager
         }
     }
 
-    private function activeClassroomCount(Institution $institution): int
+    /**
+     * Personal workspace cap counts one academic year, so next year's classes can be prepared
+     * while this year's are still open.
+     */
+    private function activeClassroomCount(AcademicYear $year): int
     {
         return (int) $this->entityManager->createQueryBuilder()
             ->select('COUNT(c.id)')
             ->from(Classroom::class, 'c')
-            ->andWhere('c.institution = :i')->setParameter('i', $institution->getId(), 'uuid')
+            ->andWhere('c.academicYear = :y')->setParameter('y', $year->getId(), 'uuid')
             ->andWhere('c.status = :s')->setParameter('s', ClassroomStatus::Active)
             ->getQuery()
             ->getSingleScalarResult();

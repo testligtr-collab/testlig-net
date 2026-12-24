@@ -285,4 +285,5 @@ enum SecurityAuditAction: string
     case QuestionReported = 'question_reported';
     case QuestionReportClosed = 'question_report_closed';
     case PersonalWorkspacePurged = 'personal_workspace_purged';
+    case YearEndPromotionApplied = 'year_end_promotion_applied';
 }
