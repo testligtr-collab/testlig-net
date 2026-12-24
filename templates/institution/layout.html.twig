@@ -13,10 +13,11 @@
 
 {% block panel_stylesheets %}
     <link rel="stylesheet" href="{{ mapped_asset('styles/workspace.css') }}">
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-ui.css') }}">
 {% endblock %}
 
 {% block panel_content %}
-    <div class="workspace-page">
+    <div class="workspace-page inst-page">
         {% block institution_content %}{% endblock %}
     </div>
 {% endblock %}

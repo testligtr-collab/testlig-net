@@ -5,6 +5,7 @@
 {% block institution_content %}
 <section>
     <h1>Kurum testleri</h1>
+    <p class="inst-lead">Kurumuna özel sorular yaz, test hazırla ve sınıflarına ata.</p>
     <p>
         <a class="btn btn--cta" href="{{ path('app_institution_question_new') }}">Soru yaz</a>
         <a class="btn btn--cta" href="{{ path('app_institution_test_new') }}">Yeni test</a>
@@ -29,7 +30,7 @@
                         <tr>
                             <td data-label="Test"><a href="{{ path('app_institution_test', {reference: test.reference}) }}">{{ test.title }}</a></td>
                             <td data-label="Seviye">{{ test.gradeLabel }}</td>
-                            <td data-label="Durum">{{ test.statusLabel }}</td>
+                            <td data-label="Durum">{% set st = test.statusLabel %}<span class="inst-pill{{ st in ['Aktif', 'Yayında', 'Tamamlandı', 'Kabul edildi'] ? ' inst-pill--ok' : (st in ['Planlandı', 'Bekliyor', 'Taslak', 'İncelemede', 'Devam ediyor'] ? ' inst-pill--warn' : ' inst-pill--muted') }}">{{ st }}</span></td>
                             <td data-label="Soru">{{ test.itemCount }}</td>
                             <td data-label="Yayın">{{ test.publishedAtLabel|default('—') }}</td>
                             <td data-label="Teslimat">{{ test.deliveryLabel|default('—') }}</td>

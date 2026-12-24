@@ -40,7 +40,7 @@
                     {% for student in report.students %}
                         <tr>
                             <td data-label="Öğrenci">{{ student.name }}</td>
-                            <td data-label="Durum">{{ student.statusLabel }}</td>
+                            <td data-label="Durum">{% set st = student.statusLabel %}<span class="inst-pill{{ st in ['Aktif', 'Yayında', 'Tamamlandı', 'Kabul edildi'] ? ' inst-pill--ok' : (st in ['Planlandı', 'Bekliyor', 'Taslak', 'İncelemede', 'Devam ediyor'] ? ' inst-pill--warn' : ' inst-pill--muted') }}">{{ st }}</span></td>
                             <td data-label="Başlangıç">{{ student.startedAt|default('—') }}</td>
                             <td data-label="Bitiş">{{ student.completedAt|default('—') }}</td>
                             <td data-label="Doğru">{{ student.correct is null ? '—' : student.correct }}</td>

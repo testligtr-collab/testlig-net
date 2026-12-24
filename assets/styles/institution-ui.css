@@ -1,0 +1,328 @@
+/*
+ * Kurum paneli sayfa düzeni (Görev 88).
+ * Genel bakış zaten pui-* bileşenleriyle çizilir; diğer kurum sayfaları (sınıflar, öğretmenler,
+ * öğrenciler, eğitim dönemleri, testler, formlar) aynı görünüme bu dosyayla getirilir.
+ * Kapsam: yalnız .inst-page (institution/layout.html.twig).
+ */
+
+.inst-page {
+    --inst-ink: #14213f;
+    --inst-muted: #5b6478;
+    --inst-line: #e6e8ef;
+    --inst-soft: #f5f7fb;
+    --inst-accent: #f97316;
+    --inst-accent-ink: #c2410c;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Sayfa başlığı */
+.inst-page > section > h1,
+.inst-page > .inst-head h1 {
+    margin: 0 0 4px;
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--inst-ink);
+}
+
+.inst-page > section > h2,
+.inst-page .student-form-card > h2 {
+    margin: 22px 0 10px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--inst-ink);
+}
+
+.inst-page > section > h1 + p,
+.inst-page > section > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 14px;
+}
+
+/* Başlık altındaki eylem ve geçiş bağlantıları düğme gibi görünür */
+.inst-page > section > p > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--inst-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--inst-ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.inst-page > section > p > a:hover {
+    border-color: #f9b583;
+    color: var(--inst-ink);
+}
+
+.inst-page > section > p > a.btn--cta,
+.inst-page > section > p > a.btn:first-child {
+    border-color: var(--inst-ink);
+    background: var(--inst-ink);
+    color: #fff;
+}
+
+.inst-page > section > p > a.btn--cta:hover,
+.inst-page > section > p > a.btn:first-child:hover {
+    background: #1d2d55;
+    color: #fff;
+}
+
+/* Tablolar kart içinde */
+.inst-page .table-scroll {
+    border: 1px solid var(--inst-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(20, 33, 63, 0.04);
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+.inst-page .institution-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.inst-page .institution-table thead th {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--inst-line);
+    background: #fafbfd;
+    color: var(--inst-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.inst-page .institution-table tbody td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #eef0f5;
+    color: #263450;
+    vertical-align: middle;
+}
+
+.inst-page .institution-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.inst-page .institution-table tbody tr:hover td {
+    background: #fafbfd;
+}
+
+.inst-page .institution-table td:first-child {
+    font-weight: 600;
+    color: var(--inst-ink);
+}
+
+.inst-page .institution-table a {
+    min-height: 0;
+    color: var(--inst-ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.inst-page .institution-table td:first-child a:hover {
+    color: var(--inst-accent-ink);
+}
+
+/* İşlem sütunundaki bağlantılar küçük düğme */
+.inst-page .institution-table td[data-label="İşlem"] {
+    white-space: nowrap;
+}
+
+.inst-page .institution-table td[data-label="İşlem"] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    margin-right: 4px;
+    border: 1px solid var(--inst-line);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+}
+
+.inst-page .institution-table td[data-label="İşlem"] a:hover {
+    border-color: #f9b583;
+}
+
+/* Durum hücresi rozet */
+.inst-page .institution-table td[data-label="Durum"] {
+    white-space: nowrap;
+}
+
+.inst-page .inst-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.inst-page .inst-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.inst-page .inst-pill--ok { background: #e9f7ee; color: #15803d; }
+.inst-page .inst-pill--warn { background: #fef3e2; color: #b45309; }
+.inst-page .inst-pill--muted { background: #f1f3f7; color: #64748b; }
+
+/* Boş durum ve form kartları */
+.inst-page .student-form-card {
+    width: 100%;
+    max-width: 640px;
+    margin: 0;
+    padding: 20px 22px;
+    border: 1px solid var(--inst-line);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(20, 33, 63, 0.04);
+    color: var(--inst-muted);
+}
+
+.inst-page > section > p.student-form-card,
+.inst-page p.student-form-card {
+    display: block;
+    max-width: none;
+    padding: 28px 22px;
+    border-style: dashed;
+    background: #fff;
+    text-align: center;
+    font-size: 14px;
+}
+
+.inst-page .student-form-card > h2 {
+    margin-top: 0;
+}
+
+.inst-page .student-form-card form > p,
+.inst-page .student-form-card form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 0 14px;
+}
+
+.inst-page .student-form-card label {
+    margin: 0;
+    color: var(--inst-ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.inst-page .student-form-card input:not([type="checkbox"]):not([type="radio"]),
+.inst-page .student-form-card select,
+.inst-page .student-form-card textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #d6dbe6;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--inst-ink);
+    font-size: 14.5px;
+}
+
+.inst-page .student-form-card input:focus,
+.inst-page .student-form-card select:focus,
+.inst-page .student-form-card textarea:focus {
+    outline: none;
+    border-color: var(--inst-accent);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+.inst-page button[type="submit"]:not(.pui-btn):not(.btn-link) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--inst-ink);
+    border-radius: 10px;
+    background: var(--inst-ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.inst-page button[type="submit"]:not(.pui-btn):not(.btn-link):hover {
+    background: #1d2d55;
+}
+
+/* Tablo içindeki küçük onay formları (ör. dönemi aktifleştir) */
+.inst-page .institution-table form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.inst-page .institution-table form label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--inst-muted);
+}
+
+.inst-page .institution-table form button[type="submit"] {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+}
+
+.inst-page .form-error {
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid #f3c7c7;
+    border-radius: 10px;
+    background: #fff5f5;
+    color: #991b1b;
+    font-size: 14px;
+}
+
+@media (max-width: 767px) {
+    .inst-page .table-scroll {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .inst-page .institution-table tbody tr {
+        margin-bottom: 10px;
+        border: 1px solid var(--inst-line);
+        border-radius: 12px;
+        background: #fff;
+        overflow: hidden;
+    }
+}
+
+.inst-page > section > p.inst-lead {
+    display: block;
+    margin: -2px 0 14px;
+    color: var(--inst-muted);
+    font-size: 15px;
+}
