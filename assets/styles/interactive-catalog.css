@@ -1,0 +1,51 @@
+/* Öğrenci paneli: Oyunlar / Simülasyonlar katalog ve oynatıcı */
+.icat-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: stretch; margin-bottom: 1rem; }
+.icat-filters { margin: 0; padding: .8rem 1rem; align-items: end; }
+.icat-filters label { font-weight: 600; font-size: .85rem; color: #334155; }
+.icat-filters select { min-height: 40px; min-width: 9rem; padding: .35rem .6rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; font: inherit; }
+.icat-stats { display: flex; gap: .6rem; }
+.icat-stat { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: .7rem 1rem; display: grid; align-content: center; min-width: 7rem; }
+.icat-stat strong { font-size: 1.5rem; color: #1e3a8a; line-height: 1.1; }
+.icat-stat span { color: #64748b; font-size: .8rem; }
+.icat-stat--best strong { color: #c2410c; }
+.icat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.icat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; transition: transform .15s, box-shadow .15s; }
+.icat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, .08); }
+.icat-card__cover { position: relative; height: 7.5rem; display: grid; place-items: center; text-decoration: none; }
+.icat-card__emoji { font-size: 2.6rem; filter: drop-shadow(0 4px 6px rgba(0,0,0,.12)); }
+.icat-card__type { position: absolute; left: .6rem; bottom: .5rem; background: rgba(255,255,255,.85); color: #0f172a; font-size: .72rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; }
+.icat-tone-0 { background: linear-gradient(135deg, #fed7aa, #fdba74); }
+.icat-tone-1 { background: linear-gradient(135deg, #bfdbfe, #93c5fd); }
+.icat-tone-2 { background: linear-gradient(135deg, #bbf7d0, #86efac); }
+.icat-tone-3 { background: linear-gradient(135deg, #ddd6fe, #c4b5fd); }
+.icat-tone-4 { background: linear-gradient(135deg, #fecdd3, #fda4af); }
+.icat-tone-5 { background: linear-gradient(135deg, #a5f3fc, #67e8f9); }
+.icat-card__body { padding: .8rem .9rem 1rem; display: grid; gap: .45rem; align-content: start; }
+.icat-card__chip { justify-self: start; font-size: .75rem; font-weight: 700; color: #1d4ed8; background: #eff6ff; border-radius: 999px; padding: .1rem .55rem; }
+.icat-card__body h2 { margin: 0; font-size: 1rem; line-height: 1.3; }
+.icat-card__cta { justify-self: start; margin-top: .25rem; }
+.icat-recent h2 { margin: 0 0 .6rem; font-size: 1.1rem; }
+.icat-recent .interactive-recent { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.icat-recent .interactive-recent li { padding: .5rem .7rem; border-radius: 10px; background: #f8fafc; font-weight: 600; }
+.icat-recent .interactive-recent strong { color: #1e3a8a; white-space: nowrap; }
+.interactive-player-bar { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: .5rem .75rem; }
+.interactive-player iframe { border-radius: 14px; }
+@media (max-width: 760px) {
+    .icat-top { grid-template-columns: 1fr; }
+    .icat-filters select { min-width: 0; }
+    .icat-stat { flex: 1; }
+    .icat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+    .icat-card__cover { height: 5.5rem; }
+    .icat-card__emoji { font-size: 2rem; }
+}
+@media (max-width: 380px) { .icat-grid { grid-template-columns: 1fr; } }
+
+/* Öğrenci Profilim üst kartı */
+.sprof-hero { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; padding: 1.1rem 1.25rem; background: linear-gradient(135deg, #eff6ff, #fff 65%); }
+.sprof-hero__avatar { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #2563eb; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; }
+.sprof-hero__text { display: grid; gap: .2rem; min-width: 0; }
+.sprof-hero__name { font-size: 1.2rem; }
+.sprof-hero__meta { color: #64748b; font-size: .88rem; overflow-wrap: anywhere; }
+.sprof-hero__chips { list-style: none; margin: .25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.sprof-hero__chips li { background: #fff; border: 1px solid #dbeafe; color: #1e3a8a; font-size: .8rem; font-weight: 600; border-radius: 999px; padding: .15rem .6rem; }
+@media (max-width: 640px) { .sprof-hero { grid-template-columns: auto 1fr; } .sprof-hero .pui-btn { grid-column: 1 / -1; justify-self: start; } }
