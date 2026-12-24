@@ -1,0 +1,62 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-managed.css') }}">
+{% endblock %}
+
+{% block title %}Önizleme — Excel ile öğrenci ekle — Testlig{% endblock %}
+
+{% block institution_content %}
+<section class="student-form-card inst-managed">
+    <p class="inst-managed__crumb"><a href="{{ path('app_institution_student_import') }}">← Başka dosya yükle</a></p>
+    <h1>Önizleme</h1>
+    {% if error is defined and error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    {% if plan %}
+        <p class="inst-lead" data-testid="import-summary"><strong>{{ plan.valid|length }}</strong> öğrenci eklenmeye hazır{% if plan.errors is not empty %}, <strong>{{ plan.errors|length }}</strong> satır eklenemeyecek{% endif %}. Henüz hiçbir hesap açılmadı.</p>
+        {% for group in groups %}
+            <h2 class="inst-import__group">{{ group.classroom.name }} <span>· {{ group.inputs|length }} öğrenci</span></h2>
+            <div class="table-scroll" tabindex="0">
+                <table class="institution-table">
+                    <thead><tr><th scope="col">Satır</th><th scope="col">Ad soyad</th><th scope="col">Okul no</th></tr></thead>
+                    <tbody>
+                    {% for input in group.inputs %}
+                        <tr><td data-label="Satır">{{ input.row }}</td><td data-label="Ad soyad">{{ input.firstName }} {{ input.lastName }}</td><td data-label="Okul no">{{ input.schoolNumber }}</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endfor %}
+        {% if plan.errors is not empty %}
+            <h2 class="inst-managed__errhead">Eklenemeyecek satırlar ({{ plan.errors|length }})</h2>
+            <ul class="inst-managed__errors" data-testid="managed-errors">
+                {% for e in plan.errors %}
+                    <li><strong>{{ e.row }}. satır{% if e.name %} · {{ e.name }}{% endif %}:</strong> {{ e.message }}</li>
+                {% endfor %}
+            </ul>
+            <p class="inst-managed__hint">Dosyayı düzeltip yeniden yükleyebilir ya da hazır olanlarla devam edebilirsin.</p>
+        {% endif %}
+        {% if plan.valid is not empty %}
+            <form method="post" action="{{ path('app_institution_student_import_confirm') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('institution_student_import_confirm') }}">
+                {% for item in plan.valid %}
+                    <input type="hidden" name="rows[{{ loop.index0 }}][row]" value="{{ item.input.row }}">
+                    <input type="hidden" name="rows[{{ loop.index0 }}][ad]" value="{{ item.input.firstName }}">
+                    <input type="hidden" name="rows[{{ loop.index0 }}][soyad]" value="{{ item.input.lastName }}">
+                    <input type="hidden" name="rows[{{ loop.index0 }}][okul_no]" value="{{ item.input.schoolNumber }}">
+                    <input type="hidden" name="rows[{{ loop.index0 }}][sinif]" value="{{ item.grade }}">
+                    <input type="hidden" name="rows[{{ loop.index0 }}][sube]" value="{{ item.section }}">
+                {% endfor %}
+                <label class="inst-managed__notice">
+                    <input type="checkbox" name="parent_notice" value="1" required>
+                    <span>Bu öğrencilerin velilerine kişisel verilerin işlenmesine ilişkin aydınlatma metnini verdim. <small>(Metin hukuk onayından sonra burada yayımlanacak.)</small></span>
+                </label>
+                <div class="inst-managed__actions">
+                    <button type="submit" class="btn">{{ plan.valid|length }} hesabı oluştur</button>
+                    <a class="btn btn--ghost" href="{{ path('app_institution_student_import') }}">Vazgeç</a>
+                </div>
+            </form>
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}

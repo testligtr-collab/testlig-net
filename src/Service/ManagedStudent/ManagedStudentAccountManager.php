@@ -100,6 +100,99 @@ final class ManagedStudentAccountManager
             throw ManagedStudentException::noticeRequired();
         }
         $classroom = $this->assertCanManage($actor, $institution, $classroomReference);
+
+        return $this->createInClassroom($actor, $institution, $classroom, $inputs);
+    }
+
+    /**
+     * Same as create() for a classroom already resolved by importTargets().
+     *
+     * @param list<ManagedStudentInput> $inputs
+     */
+    public function createForImport(User $actor, Institution $institution, Classroom $classroom, array $inputs, bool $parentNoticeConfirmed): ManagedStudentBatchResult
+    {
+        if (!$parentNoticeConfirmed) {
+            throw ManagedStudentException::noticeRequired();
+        }
+        $this->assertLeader($actor, $institution);
+        if (!$classroom->getInstitution()->getId()->equals($institution->getId())) {
+            throw ManagedStudentException::notFound();
+        }
+
+        return $this->createInClassroom($actor, $institution, $classroom, $inputs);
+    }
+
+    /**
+     * Open classrooms of the institution's active academic year, keyed "grade|SECTION".
+     * A key used by two classrooms maps to null (ambiguous).
+     *
+     * @return array<string, Classroom|null>
+     */
+    public function importTargets(User $actor, Institution $institution): array
+    {
+        $this->assertLeader($actor, $institution);
+        /** @var list<Classroom> $classrooms */
+        $classrooms = $this->entityManager->createQueryBuilder()
+            ->select('c', 'y')
+            ->from(Classroom::class, 'c')
+            ->innerJoin('c.academicYear', 'y')
+            ->andWhere('c.institution = :institution')
+            ->andWhere('c.status = :open')
+            ->andWhere('y.status = :active')
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('open', ClassroomStatus::Active)
+            ->setParameter('active', AcademicYearStatus::Active)
+            ->getQuery()
+            ->getResult();
+        $targets = [];
+        foreach ($classrooms as $classroom) {
+            $key = self::targetKey($classroom->getGradeLevel()->value, (string) $classroom->getSectionCode());
+            $targets[$key] = \array_key_exists($key, $targets) ? null : $classroom;
+        }
+
+        return $targets;
+    }
+
+    public static function targetKey(int $grade, string $section): string
+    {
+        return $grade.'|'.mb_strtoupper(trim($section), 'UTF-8');
+    }
+
+    /**
+     * School numbers from the list that the institution already uses.
+     *
+     * @param list<string> $numbers normalized numbers
+     *
+     * @return array<string, true>
+     */
+    public function takenSchoolNumbers(Institution $institution, array $numbers): array
+    {
+        if ([] === $numbers) {
+            return [];
+        }
+        /** @var list<array{n: string}> $rows */
+        $rows = $this->entityManager->createQueryBuilder()
+            ->select('m.schoolNumber AS n')
+            ->from(InstitutionMembership::class, 'm')
+            ->andWhere('m.institution = :institution')
+            ->andWhere('m.schoolNumber IN (:numbers)')
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('numbers', $numbers)
+            ->getQuery()
+            ->getArrayResult();
+        $taken = [];
+        foreach ($rows as $row) {
+            $taken[$row['n']] = true;
+        }
+
+        return $taken;
+    }
+
+    /**
+     * @param list<ManagedStudentInput> $inputs
+     */
+    private function createInClassroom(User $actor, Institution $institution, Classroom $classroom, array $inputs): ManagedStudentBatchResult
+    {
         $rows = array_values(array_filter($inputs, static fn (ManagedStudentInput $i): bool => !$i->isBlank()));
         if ([] === $rows) {
             throw ManagedStudentException::invalid('En az bir öğrenci yaz.');
@@ -113,7 +206,7 @@ final class ManagedStudentAccountManager
         $seenNumbers = [];
         foreach ($rows as $input) {
             $name = trim($input->firstName.' '.$input->lastName);
-            $number = $this->schoolNumber($input->schoolNumber);
+            $number = self::normalizeSchoolNumber($input->schoolNumber);
             try {
                 if (null === $number) {
                     throw ManagedStudentException::invalid('Okul numarası yalnız harf, rakam ve tire içerebilir (en çok 20 karakter).');
@@ -297,7 +390,7 @@ final class ManagedStudentAccountManager
         return \strlen($code) >= 2 ? $code : 'k'.$code.'x';
     }
 
-    private function schoolNumber(string $raw): ?string
+    public static function normalizeSchoolNumber(string $raw): ?string
     {
         $value = mb_strtoupper(trim($raw), 'UTF-8');
         if ('' === $value || mb_strlen($value) > self::SCHOOL_NUMBER_MAX || 1 !== preg_match('/^[0-9A-Z][0-9A-Z-]*$/', $value)) {

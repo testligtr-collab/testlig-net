@@ -1,0 +1,31 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-managed.css') }}">
+{% endblock %}
+
+{% block title %}Excel ile öğrenci ekle — Testlig{% endblock %}
+
+{% block institution_content %}
+<section class="student-form-card inst-managed">
+    <p class="inst-managed__crumb"><a href="{{ path('app_institution_students') }}">← Öğrenciler</a></p>
+    <h1>Excel ile öğrenci ekle</h1>
+    <p class="inst-lead">Tüm okulun öğrenci listesini tek dosyayla yükle. Önce bir önizleme görürsün; onaylamadan hiçbir hesap açılmaz. Her öğrenciye kullanıcı adı ve kolay okunur şifre üretilir, giriş kartları sınıf sınıf yazdırılır.</p>
+    <ol class="inst-import__steps">
+        <li><strong>Şablonu indir:</strong>
+            <a href="{{ path('app_institution_student_import_template', {format: 'xlsx'}) }}" data-testid="import-template-xlsx">Excel (.xlsx)</a> ·
+            <a href="{{ path('app_institution_student_import_template', {format: 'csv'}) }}">CSV</a>
+        </li>
+        <li><strong>Doldur:</strong> sütunlar <code>{{ headers|join(', ') }}</code>. <em>sinif</em> 1–12 arası sayı, <em>sube</em> sınıfın şubesi (A, B…). Sınıf ve şube, bu eğitim yılında açık bir sınıfla eşleşmeli.</li>
+        <li><strong>Yükle:</strong> en çok {{ max_rows }} öğrenci, 2 MB.</li>
+    </ol>
+    {% if error %}<p class="form-error" role="alert" data-testid="import-error">{{ error }}</p>{% endif %}
+    <form method="post" enctype="multipart/form-data" class="inst-import__form">
+        <input type="hidden" name="_token" value="{{ csrf_token('institution_student_import') }}">
+        <label for="import-file">Öğrenci listesi (.xlsx veya .csv)</label>
+        <input id="import-file" type="file" name="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+        <div class="inst-managed__actions"><button type="submit" class="btn">Önizle</button></div>
+    </form>
+</section>
+{% endblock %}
