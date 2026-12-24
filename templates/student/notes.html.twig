@@ -1,0 +1,26 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Öğretmen notları — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/student-notes.css') }}">
+{% endblock %}
+
+{% block student_content %}
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with { title: 'Öğretmen notları', description: 'Öğretmenlerinin sana yazdığı geri bildirimler.' } only %}
+    {% if notes is empty %}
+        <section class="pui-card pui-card--pad" data-testid="student-notes-empty"><p class="pui-copy">Henüz bir not yok.</p></section>
+    {% else %}
+        <ul class="snote__list" data-testid="student-notes">
+            {% for n in notes %}
+                <li>
+                    <p class="snote__meta"><strong>{{ n.author.firstName }} {{ n.author.lastName }}</strong> · {{ n.classroom.name }} · {{ n.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</p>
+                    <p class="snote__body">{{ n.body|nl2br }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+{% endblock %}

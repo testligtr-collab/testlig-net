@@ -299,6 +299,7 @@ final class SecurityAuditListLabels
         'privacy_erasure_requested' => 'Kullanıcı hesap silme talebi oluşturdu',
         'privacy_request_completed' => 'Hesap silme talebi tamamlandı (anonimleştirildi)',
         'privacy_request_rejected' => 'Hesap silme talebi reddedildi',
+        'student_note_written' => 'Öğrenciye not yazıldı',
         'institution_event_created' => 'Kurum etkinliği eklendi',
         'institution_event_cancelled' => 'Kurum etkinliği iptal edildi',
     ];

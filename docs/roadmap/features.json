@@ -383,11 +383,12 @@
       "id": "M07-student-notes",
       "module": "M07",
       "title": "Öğrenciye öğretmen notu ve geri bildirim",
-      "status": "planned",
-      "source": "V1: StudentTeacherNote",
+      "status": "partial",
+      "source": "src/StudentNote/StudentNoteManager.php",
       "depends_on": [],
       "evidence": [
-        "V1: StudentTeacherNote"
+        "V1: StudentTeacherNote",
+        "24.12.2026: öğretmen kendi sınıfının öğrencisine not yazar (/ogretmen/siniflar/{ref}/notlar), kurum liderliği aynı sınıf için yazar ve sınıfın tüm notlarını görür (/kurum/siniflar/{ref}/notlar), öğrenci 'Öğretmen notları' sayfasında okur (açınca okundu). Başka sınıf/öğrenci reddedilir; denetim student_note_written. Veli görünümü, cevap yazma ve bildirim yok."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
