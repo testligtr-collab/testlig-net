@@ -274,6 +274,12 @@ final class AdminAuthorization
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
     }
 
+    public function canManageTigi(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor)
+            || $this->modulePermissions->allows($actor, ModeratorModuleGrant::TigiManage);
+    }
+
     public function canManageQnaExpertAssignments(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);

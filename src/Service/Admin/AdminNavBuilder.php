@@ -38,7 +38,7 @@ final class AdminNavBuilder
         ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo']],
         ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses']],
         ['id' => 'finance', 'label' => 'Finans', 'tone' => 'finance', 'ids' => ['payments', 'webhooks', 'reconciliations']],
-        ['id' => 'support', 'label' => 'Destek', 'tone' => 'support', 'ids' => ['support', 'notifications', 'contact_support']],
+        ['id' => 'support', 'label' => 'Destek', 'tone' => 'support', 'ids' => ['support', 'tigi', 'notifications', 'contact_support']],
         ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'school_list', 'platform_settings', 'reports', 'audit']],
     ];
 
@@ -97,7 +97,8 @@ final class AdminNavBuilder
         $canContent = $this->adminAuthorization->canViewLearningContentWorkspace($actor);
         $classroomCount = $this->workspaceSummary->activeClassroomCount($actor);
         $canCurriculum = $this->adminAuthorization->canViewCurriculum($actor);
-        $workspaceShell = !$canShell && ($canContent || $canCurriculum || $classroomCount > 0);
+        $canTigi = $this->adminAuthorization->canManageTigi($actor);
+        $workspaceShell = !$canShell && ($canContent || $canCurriculum || $canTigi || $classroomCount > 0);
 
         $canUsers = $this->adminAuthorization->canViewUsers($actor);
         $canInstitutions = $this->adminAuthorization->canViewInstitutions($actor);
@@ -243,6 +244,9 @@ final class AdminNavBuilder
             $items[] = $this->item('notifications', 'Bildirimler', 'app_admin_notifications_overview', $currentPath, '/yonetim/bolum/bildirimler', false, 'bell');
             $items[] = $this->item('contact_support', 'İletişim ayarları', 'app_admin_contact_support', $currentPath, '/yonetim/bolum/iletisim', false, 'support');
         }
+        if ($canTigi) {
+            $items[] = $this->item('tigi', 'Tigi', 'app_admin_tigi', $currentPath, '/yonetim/tigi', false, 'support');
+        }
 
         $items[] = $this->item('account', 'Hesabım', 'app_account', $currentPath);
         $items = $this->singleCurrent($items);
@@ -278,7 +282,7 @@ final class AdminNavBuilder
             $groups = [
                 ['id' => 'general', 'label' => 'Genel', 'tone' => 'panel', 'ids' => ['dashboard', 'system']],
                 ['id' => 'management', 'label' => 'Yönetim', 'tone' => 'people', 'ids' => ['users', 'teacher_applications', 'institution_applications', 'institutions']],
-                ['id' => 'education', 'label' => 'Eğitim', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'qna', 'classrooms', 'teacher_profile']],
+                ['id' => 'education', 'label' => 'Eğitim', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'qna', 'classrooms', 'teacher_profile', 'tigi']],
                 ['id' => 'operations', 'label' => 'Operasyon', 'tone' => 'pay', 'ids' => ['payments', 'webhooks', 'reconciliations', 'audit']],
             ];
 

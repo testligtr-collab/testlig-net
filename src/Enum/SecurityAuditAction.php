@@ -272,4 +272,9 @@ enum SecurityAuditAction: string
     case FeedbackReviewed = 'feedback_reviewed';
     case FeedbackMarkedSpam = 'feedback_marked_spam';
     case FeedbackSpamRestored = 'feedback_spam_restored';
+    case TigiAnswerCreated = 'tigi_answer_created';
+    case TigiAnswerUpdated = 'tigi_answer_updated';
+    case TigiChipsUpdated = 'tigi_chips_updated';
+    case TigiSettingsUpdated = 'tigi_settings_updated';
+    case TigiWhatsappUpdated = 'tigi_whatsapp_updated';
 }

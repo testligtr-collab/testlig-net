@@ -33,4 +33,30 @@ class TigiChipRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+
+    /**
+     * @return list<TigiChip>
+     */
+    public function findBySectionOrdered(TigiSection $section): array
+    {
+        /** @var list<TigiChip> $rows */
+        $rows = $this->createQueryBuilder('chip')
+            ->andWhere('chip.section = :section')
+            ->setParameter('section', $section)
+            ->orderBy('chip.position', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        return $rows;
+    }
+
+    public function deleteBySection(TigiSection $section): void
+    {
+        $this->createQueryBuilder('chip')
+            ->delete()
+            ->andWhere('chip.section = :section')
+            ->setParameter('section', $section)
+            ->getQuery()
+            ->execute();
+    }
 }

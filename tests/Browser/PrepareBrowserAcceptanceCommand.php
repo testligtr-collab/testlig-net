@@ -87,6 +87,7 @@ use App\Service\TeacherApplicationManager;
 use App\Service\TeacherProfessionalProfileManager;
 use App\Service\UserFactory;
 use App\Service\UserModulePermissionManager;
+use App\Tigi\TigiSeedService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Clock\Clock;
 use Symfony\Component\Clock\MockClock;
@@ -165,6 +166,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
         private readonly OfficialTymmImportService $tymmImport,
         private readonly SubjectRepository $subjectRecords,
         private readonly CurriculumProgramRepository $programRecords,
+        private readonly TigiSeedService $tigiSeed,
     ) {
         parent::__construct();
     }
@@ -178,6 +180,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
         }
 
         $superAdmin = $this->account('browser-sa@example.test', 'Deneme', 'Ust', UserRole::SuperAdmin);
+        $this->tigiSeed->run($this->tigiSeed->defaultFile(), true, $superAdmin);
         $admin = $this->account('browser-admin@example.test', 'Deneme', 'Yonetici', UserRole::Admin);
         $this->account('browser-admin-2@example.test', 'Deneme', 'YoneticiIki', UserRole::Admin);
         $teacher = $this->account('browser-teacher@example.test', 'Deneme', 'Ogretmen', UserRole::Teacher);
