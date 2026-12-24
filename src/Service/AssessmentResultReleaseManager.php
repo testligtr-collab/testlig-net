@@ -14,6 +14,7 @@ use App\Enum\SecurityAuditAction;
 use App\Enum\SecurityAuditActorType;
 use App\Enum\SecurityAuditOutcome;
 use App\Exception\AssessmentScoringException;
+use App\Report\OutcomeMasteryProjector;
 use App\Repository\AssessmentResultReleaseRepository;
 use App\Scoring\ScoringContentPolicy;
 use App\Time\UtcInstant;
@@ -45,6 +46,7 @@ final class AssessmentResultReleaseManager
         private readonly InstitutionalFreshEntityLoader $freshEntities,
         private readonly EntityManagerInterface $entityManager,
         private readonly ClockInterface $clock,
+        private readonly OutcomeMasteryProjector $mastery,
     ) {
     }
 
@@ -58,7 +60,7 @@ final class AssessmentResultReleaseManager
         $actorId = $actor->getId();
 
         try {
-            return $this->entityManager->wrapInTransaction(function () use (
+            $release = $this->entityManager->wrapInTransaction(function () use (
                 $runId,
                 $actorId,
                 $reasonCode,
@@ -144,6 +146,9 @@ final class AssessmentResultReleaseManager
 
                 return $release;
             });
+            $this->mastery->refreshQuietly($release->getAttempt()->getUser()->getId());
+
+            return $release;
         } catch (AssessmentScoringException $e) {
             throw $e;
         } catch (UniqueConstraintViolationException|DeadlockException|LockWaitTimeoutException) {
@@ -165,6 +170,7 @@ final class AssessmentResultReleaseManager
         $releaseId = $release->getId();
         $actorId = $actor->getId();
 
+        $studentId = $release->getAttempt()->getUser()->getId();
         try {
             $this->entityManager->wrapInTransaction(function () use (
                 $releaseId,
@@ -211,6 +217,7 @@ final class AssessmentResultReleaseManager
 
                 $this->entityManager->flush();
             });
+            $this->mastery->refreshQuietly($studentId);
         } catch (AssessmentScoringException $e) {
             throw $e;
         } catch (UniqueConstraintViolationException|DeadlockException|LockWaitTimeoutException) {

@@ -252,6 +252,9 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertStringNotContainsString($seed['hidden'], $page);
         self::assertStringNotContainsString('correctStableKey', $page);
         self::assertSame(1, $this->countRows('assessment_scoring_runs'));
+        // Görev 84: the finished practice is projected into the outcome mastery snapshot.
+        self::assertSame(3, $this->snapshotSum('total_count', 'practice-score@example.com'));
+        self::assertSame(1, $this->snapshotSum('correct_count', 'practice-score@example.com'));
 
         $client->request('POST', '/ogrenci/testler/'.$seed['main'].'/bitir', [
             '_token' => $finishToken,
@@ -827,6 +830,18 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertStringContainsString('uniq_platform_practice_user_assessment', $source);
         self::assertStringContainsString('FK_C126490DA76ED395', $source);
         self::assertStringContainsString('ON DELETE RESTRICT', $source);
+    }
+
+    private function snapshotSum(string $column, string $email): int
+    {
+        self::assertContains($column, ['total_count', 'correct_count']);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+
+        return (int) $em->getConnection()->fetchOne(
+            'SELECT COALESCE(SUM(s.'.$column.'), 0) FROM outcome_mastery_snapshots s INNER JOIN users u ON u.id = s.user_id WHERE u.email = ?',
+            [$email],
+        );
     }
 
     /**
