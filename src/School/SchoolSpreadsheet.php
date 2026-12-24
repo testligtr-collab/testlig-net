@@ -71,6 +71,31 @@ final class SchoolSpreadsheet
     }
 
     /**
+     * Writes any small table as XLSX (first row is the header). Used by other imports.
+     *
+     * @param list<list<string>> $rows
+     */
+    public function xlsxFromRows(array $rows): string
+    {
+        return $this->xlsx($rows);
+    }
+
+    /**
+     * Writes any small table as semicolon CSV with a UTF-8 BOM (opens correctly in Excel).
+     *
+     * @param list<list<string>> $rows
+     */
+    public function csvFromRows(array $rows): string
+    {
+        $out = "\xEF\xBB\xBF";
+        foreach ($rows as $row) {
+            $out .= implode(';', array_map(self::csvCell(...), $row))."\n";
+        }
+
+        return $out;
+    }
+
+    /**
      * @return list<list<string>>
      */
     private function readCsv(string $path): array

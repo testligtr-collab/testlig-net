@@ -19,6 +19,13 @@
 .inst-managed__errors li { margin: .25rem 0; }
 .inst-cards { display: none; }
 .inst-managed__reset { display: inline; }
+.inst-import__steps { padding-left: 1.2rem; color: #334155; line-height: 1.7; }
+.inst-import__steps a { font-weight: 600; }
+.inst-import__form label { display: block; font-weight: 600; margin: 1rem 0 .4rem; }
+.inst-import__form input[type=file] { display: block; padding: .6rem; border: 1.5px dashed #94a3b8; border-radius: 10px; width: 100%; max-width: 32rem; background: #f8fafc; }
+.inst-import__group { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+.inst-import__group span { color: #64748b; font-weight: 500; }
+.inst-student-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 @media (max-width: 640px) {
     .inst-managed__grid { grid-template-columns: 1.4rem 1fr 1fr; }
@@ -31,6 +38,7 @@
     body * { visibility: hidden; }
     .inst-cards, .inst-cards * { visibility: visible; }
     .inst-cards { display: grid; position: absolute; inset: 0 auto auto 0; width: 100%; grid-template-columns: 1fr 1fr; gap: 6mm; }
+    .inst-cards__break { grid-column: 1 / -1; break-after: page; height: 0; }
     .inst-card { break-inside: avoid; border: 1.5px dashed #64748b; border-radius: 4mm; padding: 5mm; font-family: system-ui, sans-serif; color: #0f172a; height: 50mm; box-sizing: border-box; }
     .inst-card__head { display: flex; justify-content: space-between; font-size: 9pt; color: #475569; border-bottom: 1px solid #e2e8f0; padding-bottom: 2mm; }
     .inst-card__brand { font-weight: 800; color: #1e3a8a; font-size: 11pt; }

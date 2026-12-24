@@ -59,6 +59,7 @@
     {% if detail.classroom.canEdit %}
         <p class="inst-student-actions">
             <a class="btn" href="{{ path('app_institution_managed_student_new', {reference: detail.classroom.reference}) }}" data-testid="managed-student-new">Öğrenci hesabı aç</a>
+            <a class="btn btn--ghost" href="{{ path('app_institution_student_import') }}">Excel ile toplu ekle</a>
             <a class="btn btn--ghost" href="{{ path('app_institution_student_invite', {reference: detail.classroom.reference}) }}">Öğrenci davet et</a>
         </p>
     {% endif %}

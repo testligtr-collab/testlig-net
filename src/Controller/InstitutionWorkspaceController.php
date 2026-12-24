@@ -13,6 +13,7 @@ use App\Enum\ClassroomStatus;
 use App\Enum\ClassroomStudentFailureReason;
 use App\Enum\ClassroomTeacherFailureReason;
 use App\Enum\GradeLevel;
+use App\Enum\InstitutionMembershipRole;
 use App\Enum\InstitutionStudentInviteFailureReason;
 use App\Enum\InstitutionTeacherInviteFailureReason;
 use App\Exception\AcademicYearException;
@@ -527,8 +528,11 @@ final class InstitutionWorkspaceController extends AbstractController
     public function students(Request $request): Response
     {
         $institution = $this->institution();
+        $decision = $this->gate->resolve($this->account());
+        $role = $decision->selected?->getRole();
 
-        return $this->render('institution/people.html.twig', $this->frame($this->gate->resolve($this->account()), 'students', [
+        return $this->render('institution/people.html.twig', $this->frame($decision, 'students', [
+            'can_import_students' => \in_array($role, [InstitutionMembershipRole::Owner, InstitutionMembershipRole::Manager], true),
             'heading' => 'Öğrenciler',
             'empty_message' => 'Henüz öğrenci yok.',
             'people' => $this->query->students($institution, $this->pageNumber($request)),

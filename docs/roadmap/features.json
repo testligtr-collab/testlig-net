@@ -169,14 +169,21 @@
       "id": "M03-bulk-import",
       "module": "M03",
       "title": "Toplu kullanıcı aktarımı",
-      "status": "planned",
+      "status": "partial",
       "source": "V1: BulkUserImporter",
       "depends_on": [],
       "evidence": [
-        "V1: BulkUserImporter"
+        "V1: BulkUserImporter",
+        "Görev 82 PR A (#334): kurum yönetimli öğrenci hesabı, kullanıcı adıyla giriş, yer tutucu .invalid posta + gönderim koruması",
+        "Görev 82 PR B (#335): kurum sınıf sayfasından öğrenci hesabı açma, okul no benzersizliği, tek seferlik şifre, yazdırılabilir giriş kartı, şifre yenileme, denetim kaydı",
+        "Görev 82 PR C: Excel/CSV şablon, önizleme, onay, sınıf+şube eşleştirme, kısmi başarı, hata raporu CSV",
+        "Kod + yerel test; main merge, deploy ve production kabulü ayrı kanıt bekliyor. Öğretmen paneli kısmı M06-independent-classes kararına bağlı."
       ],
-      "pr_links": [],
-      "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/334",
+        "https://github.com/testligtr-collab/testlig-net/pull/335"
+      ],
+      "acceptance": "Kurum yöneticisi tek tek ve Excel ile öğrenci hesabı açar; öğrenci kartla kullanıcı adıyla girer; e-posta akışları regresyonsuz; başka kurum erişemez.",
       "scope_decision": null
     },
     {

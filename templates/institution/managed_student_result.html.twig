@@ -10,20 +10,22 @@
 {% block institution_content %}
 <section class="student-form-card inst-managed inst-managed--result" data-controller="print-page">
     <div class="inst-managed__screen">
-        <p class="inst-managed__crumb"><a href="{{ path('app_institution_classroom', {reference: classroom_reference}) }}">← {{ classroom_name }}</a></p>
+        {% set back_url = classroom_reference ? path('app_institution_classroom', {reference: classroom_reference}) : path('app_institution_students') %}
+        <p class="inst-managed__crumb"><a href="{{ back_url }}">← {{ classroom_name }}</a></p>
         <h1>{% if is_reset ?? false %}Yeni şifre hazır{% else %}Öğrenci hesapları hazır{% endif %}</h1>
         {% if credentials is not empty %}
             <p class="inst-lead"><strong>Şifreler yalnız şimdi görünür.</strong> Bu sayfadan çıkınca bir daha gösterilemez; unutulan şifre için "Şifre yenile" kullanılır.</p>
             <div class="inst-managed__actions">
                 <button type="button" class="btn" data-action="print-page#print" data-testid="managed-print">Giriş kartlarını yazdır / PDF kaydet</button>
-                <a class="btn btn--ghost" href="{{ path('app_institution_classroom', {reference: classroom_reference}) }}">Sınıfa dön</a>
+                <a class="btn btn--ghost" href="{{ back_url }}">{{ classroom_reference ? 'Sınıfa dön' : 'Öğrencilere dön' }}</a>
             </div>
             <div class="table-scroll" tabindex="0">
                 <table class="institution-table" data-testid="managed-credentials">
-                    <thead><tr><th scope="col">Öğrenci</th><th scope="col">Okul no</th><th scope="col">Kullanıcı adı</th><th scope="col">Şifre</th></tr></thead>
+                    <thead><tr>{% if is_import ?? false %}<th scope="col">Sınıf</th>{% endif %}<th scope="col">Öğrenci</th><th scope="col">Okul no</th><th scope="col">Kullanıcı adı</th><th scope="col">Şifre</th></tr></thead>
                     <tbody>
                     {% for c in credentials %}
                         <tr>
+                            {% if is_import ?? false %}<td data-label="Sınıf">{{ c.classroomName }}</td>{% endif %}
                             <td data-label="Öğrenci">{{ c.fullName }}</td>
                             <td data-label="Okul no">{{ c.schoolNumber }}</td>
                             <td data-label="Kullanıcı adı"><code>{{ c.username }}</code></td>
@@ -41,7 +43,18 @@
                     <li><strong>{{ e.row }}. satır{% if e.name %} · {{ e.name }}{% endif %}{% if e.schoolNumber %} ({{ e.schoolNumber }}){% endif %}:</strong> {{ e.message }}</li>
                 {% endfor %}
             </ul>
-            {% if credentials is empty %}
+            {% if is_import ?? false %}
+                <form method="post" action="{{ path('app_institution_student_import_errors') }}" class="inst-managed__actions">
+                    <input type="hidden" name="_token" value="{{ csrf_token('institution_student_import_errors') }}">
+                    {% for e in errors %}
+                        <input type="hidden" name="errors[{{ loop.index0 }}][row]" value="{{ e.row }}">
+                        <input type="hidden" name="errors[{{ loop.index0 }}][name]" value="{{ e.name }}">
+                        <input type="hidden" name="errors[{{ loop.index0 }}][number]" value="{{ e.schoolNumber }}">
+                        <input type="hidden" name="errors[{{ loop.index0 }}][message]" value="{{ e.message }}">
+                    {% endfor %}
+                    <button type="submit" class="btn btn--ghost" data-testid="import-error-report">Eklenemeyenleri indir (CSV)</button>
+                </form>
+            {% elseif credentials is empty and classroom_reference %}
                 <p><a class="btn" href="{{ path('app_institution_managed_student_new', {reference: classroom_reference}) }}">Tekrar dene</a></p>
             {% endif %}
         {% endif %}
@@ -50,6 +63,7 @@
     {% if credentials is not empty %}
     <div class="inst-cards" aria-hidden="true">
         {% for c in credentials %}
+            {% if not loop.first and c.classroomName != credentials[loop.index0 - 1].classroomName %}<div class="inst-cards__break"></div>{% endif %}
             <article class="inst-card">
                 <header class="inst-card__head"><span class="inst-card__brand">testlig.</span><span>{{ c.classroomName }}</span></header>
                 <p class="inst-card__name">{{ c.fullName }}{% if c.schoolNumber %} · {{ c.schoolNumber }}{% endif %}</p>
