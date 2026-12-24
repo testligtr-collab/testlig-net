@@ -405,6 +405,100 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         self::assertStringContainsString($hyphen($sourceAsset), $sourceStem);
     }
 
+    public function testClosedPersonalWorkspaceCanBeReopenedThenIsPurgedAfterNinetyDays(): void
+    {
+        $this->bootPeople();
+        $refs = $this->seedCurriculum();
+        $this->withKernel(function (): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $this->user('q-global-teacher@example.com'));
+        });
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-global-teacher@example.com');
+        $crawler = $teacher->request('GET', '/ogretmen/kisisel-siniflarim');
+        $teacher->submit($crawler->filter('[data-testid="personal-workspace-open"]')->form());
+        $crawler = $teacher->followRedirect();
+        self::assertSelectorExists('[data-testid="personal-workspace-settings"]');
+        $crawler = $teacher->request('GET', '/kurum/sorular/yeni?ders='.$refs['subject'].'&sinif=1');
+        $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
+        $teacher->request('POST', '/kurum/sorular/yeni', array_merge($values, [
+            'stem' => 'Silinecek kisisel soru',
+            'content_license' => '1',
+            'option_1' => 'Bir',
+            'option_2' => 'Iki',
+            'correct' => '1',
+            'outcome_ref' => $refs['outcome'],
+        ]));
+        self::assertResponseRedirects();
+        self::assertSame(1, $this->countTable('questions'));
+
+        // Without the confirmation box nothing changes.
+        $teacher->request('GET', '/ogretmen/kisisel-siniflarim/ayarlar');
+        $teacher->request('POST', '/ogretmen/kisisel-siniflarim/kapat', ['_token' => $this->csrf($teacher, 'teacher_personal_workspace_close')]);
+        self::assertResponseRedirects('/ogretmen/kisisel-siniflarim/ayarlar');
+        self::assertSame('active', (string) $this->scalar("SELECT status FROM institutions WHERE type = 'personal_teacher'"));
+
+        $crawler = $teacher->request('GET', '/ogretmen/kisisel-siniflarim/ayarlar');
+        $teacher->submit($crawler->filter('form.tpw-close-form')->form(['confirm' => '1']));
+        self::assertResponseRedirects('/ogretmen/kisisel-siniflarim');
+        $teacher->followRedirect();
+        self::assertSelectorExists('[data-testid="personal-workspace-closed"]');
+        self::assertSame('suspended', (string) $this->scalar("SELECT status FROM institutions WHERE type = 'personal_teacher'"));
+        $teacher->request('GET', '/kurum/soru-bankasi');
+        self::assertResponseStatusCodeSame(403);
+        $teacher->request('GET', '/ogretmen/soru-bankasi/kisisel');
+        self::assertResponseRedirects('/ogretmen/kisisel-siniflarim');
+
+        // Reopen within the period, then close again.
+        $teacher->request('GET', '/ogretmen/kisisel-siniflarim');
+        $teacher->submit($teacher->getCrawler()->filter('[data-testid="personal-workspace-reopen"]')->form());
+        self::assertSame('active', (string) $this->scalar("SELECT status FROM institutions WHERE type = 'personal_teacher'"));
+        self::assertSame(0, (int) $this->scalar('SELECT COUNT(*) FROM institutions WHERE closure_purge_after IS NOT NULL'));
+        $crawler = $teacher->request('GET', '/ogretmen/kisisel-siniflarim/ayarlar');
+        $teacher->submit($crawler->filter('form.tpw-close-form')->form(['confirm' => '1']));
+        self::assertSame('suspended', (string) $this->scalar("SELECT status FROM institutions WHERE type = 'personal_teacher'"));
+
+        // Not due yet: the command lists nothing and deletes nothing.
+        $this->withKernel(static function (): void {
+            $purger = static::getContainer()->get(\App\Service\PersonalWorkspace\PersonalWorkspacePurger::class);
+            self::assertInstanceOf(\App\Service\PersonalWorkspace\PersonalWorkspacePurger::class, $purger);
+            self::assertSame([], $purger->due());
+        });
+        self::assertSame(1, $this->countTable('questions'));
+
+        // 90 days later.
+        $this->withKernel(static function (): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $em->getConnection()->executeStatement("UPDATE institutions SET closure_purge_after = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 1 MINUTE) WHERE type = 'personal_teacher'");
+        });
+        $this->withKernel(static function (): void {
+            $kernel = static::$kernel;
+            self::assertNotNull($kernel);
+            $tester = new \Symfony\Component\Console\Tester\CommandTester((new \Symfony\Bundle\FrameworkBundle\Console\Application($kernel))->find('app:personal-workspace:purge'));
+            $tester->execute([]);
+            self::assertStringContainsString('1 workspaces are due', $tester->getDisplay());
+        });
+        self::assertSame(1, $this->countTable('questions'), 'Dry run deletes nothing.');
+        $this->withKernel(static function (): void {
+            $kernel = static::$kernel;
+            self::assertNotNull($kernel);
+            $tester = new \Symfony\Component\Console\Tester\CommandTester((new \Symfony\Bundle\FrameworkBundle\Console\Application($kernel))->find('app:personal-workspace:purge'));
+            $tester->execute(['--apply' => true]);
+            self::assertStringContainsString('questions=1 kept=0', $tester->getDisplay());
+        });
+        self::assertSame(0, $this->countTable('questions'));
+        self::assertSame('archived', (string) $this->scalar("SELECT status FROM institutions WHERE type = 'personal_teacher'"));
+        self::assertSame(1, $this->auditCount('personal_workspace_purged'));
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM institutions WHERE name = 'Ada Koleji' AND status = 'active'"), 'Other institutions are untouched.');
+
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-global-teacher@example.com');
+        $teacher->request('POST', '/ogretmen/kisisel-siniflarim/yeniden-ac', ['_token' => $this->csrf($teacher, 'teacher_personal_workspace_reopen')]);
+        self::assertSame('archived', (string) $this->scalar("SELECT status FROM institutions WHERE type = 'personal_teacher'"));
+    }
+
     public function testRejectedWritesLeaveRecordsUnchanged(): void
     {
         $this->bootPeople();

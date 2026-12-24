@@ -56,5 +56,8 @@
             </table>
         </div>
     {% endif %}
+    {% if is_personal|default(false) %}
+        <p class="tpw-settings-link"><a href="{{ path('app_teacher_personal_workspace_settings') }}" data-testid="personal-workspace-settings">Kişisel alan ayarları</a></p>
+    {% endif %}
 </section>
 {% endblock %}

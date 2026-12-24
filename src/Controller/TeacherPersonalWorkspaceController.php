@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\Institution;
 use App\Entity\User;
+use App\Enum\InstitutionStatus;
 use App\Security\AdminAuthorization;
 use App\Service\InstitutionWorkspaceGate;
 use App\Service\InvitationCodeDigestHasher;
@@ -52,6 +53,11 @@ final class TeacherPersonalWorkspaceController extends AbstractController
             }
             $this->addFlash('success', 'Kişisel sınıfların hazır. İlk sınıfını oluşturabilirsin.');
         }
+        if ($workspace instanceof Institution && InstitutionStatus::Suspended === $workspace->getStatus()) {
+            return $this->render('teacher/personal_workspace_closed.html.twig', [
+                'purge_after' => $workspace->getClosurePurgeAfter(),
+            ]);
+        }
         if ($workspace instanceof Institution) {
             return $this->enter($teacher, $workspace, 'app_institution_classrooms');
         }
@@ -69,6 +75,9 @@ final class TeacherPersonalWorkspaceController extends AbstractController
         $teacher = $this->teacher();
         $workspace = $this->workspaces->find($teacher);
         $platform = $this->adminAuthorization->canViewQuestionBank($teacher);
+        if ($workspace instanceof Institution && InstitutionStatus::Active !== $workspace->getStatus()) {
+            $workspace = null;
+        }
         if ($workspace instanceof Institution && !$platform) {
             return $this->enter($teacher, $workspace, 'app_institution_question_bank');
         }
@@ -85,11 +94,64 @@ final class TeacherPersonalWorkspaceController extends AbstractController
     {
         $teacher = $this->teacher();
         $workspace = $this->workspaces->find($teacher);
-        if (!$workspace instanceof Institution) {
+        if (!$workspace instanceof Institution || InstitutionStatus::Active !== $workspace->getStatus()) {
             return $this->redirectToRoute('app_teacher_personal_workspace');
         }
 
         return $this->enter($teacher, $workspace, 'app_institution_question_bank');
+    }
+
+    #[Route('/kisisel-siniflarim/ayarlar', name: 'app_teacher_personal_workspace_settings', methods: ['GET'])]
+    public function settings(): Response
+    {
+        $workspace = $this->workspaces->find($this->teacher());
+        if (!$workspace instanceof Institution || InstitutionStatus::Active !== $workspace->getStatus()) {
+            return $this->redirectToRoute('app_teacher_personal_workspace');
+        }
+
+        return $this->render('teacher/personal_workspace_settings.html.twig', [
+            'name' => $workspace->getName(),
+            'purge_days' => PersonalTeacherWorkspace::PURGE_AFTER_DAYS,
+        ]);
+    }
+
+    #[Route('/kisisel-siniflarim/kapat', name: 'app_teacher_personal_workspace_close', methods: ['POST'])]
+    public function close(Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('teacher_personal_workspace_close', $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('Geçersiz istek.');
+        }
+        if ('1' !== $request->request->getString('confirm')) {
+            $this->addFlash('error', 'Kapatmak için onay kutusunu işaretle.');
+
+            return $this->redirectToRoute('app_teacher_personal_workspace_settings');
+        }
+        try {
+            $purgeAfter = $this->workspaces->close($this->teacher());
+        } catch (PersonalWorkspaceException $exception) {
+            $this->addFlash('error', $exception->getMessage());
+
+            return $this->redirectToRoute('app_teacher_personal_workspace');
+        }
+        $this->addFlash('success', 'Kişisel alanın kapatıldı. '.$purgeAfter->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('d.m.Y').' tarihine kadar yeniden açabilirsin.');
+
+        return $this->redirectToRoute('app_teacher_personal_workspace');
+    }
+
+    #[Route('/kisisel-siniflarim/yeniden-ac', name: 'app_teacher_personal_workspace_reopen', methods: ['POST'])]
+    public function reopen(Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('teacher_personal_workspace_reopen', $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('Geçersiz istek.');
+        }
+        try {
+            $this->workspaces->reopen($this->teacher());
+            $this->addFlash('success', 'Kişisel alanın yeniden açıldı.');
+        } catch (PersonalWorkspaceException $exception) {
+            $this->addFlash('error', $exception->getMessage());
+        }
+
+        return $this->redirectToRoute('app_teacher_personal_workspace');
     }
 
     private function enter(User $teacher, Institution $workspace, string $route): Response

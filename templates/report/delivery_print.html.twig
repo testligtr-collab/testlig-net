@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ report.title }} — sonuçlar — Testlig{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-print.css') }}">
+{% endblock %}
+
+{% block body_class %}report-print-page{% endblock %}
+{% block platform_notices %}{% endblock %}
+{% block site_chrome %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block body %}
+<article class="rprint" data-controller="print-page">
+    <div class="rprint__actions no-print">
+        <a class="btn btn--ghost" href="{{ back_url }}">← Sonuçlara dön</a>
+        <button type="button" class="btn btn--cta" data-action="print-page#print" data-testid="results-print">Yazdır / PDF olarak kaydet</button>
+    </div>
+    <header class="rprint__head">
+        <p class="rprint__brand">Testlig</p>
+        <h1>{{ report.title }}</h1>
+        <p>{{ report.classroomName }}{% if report.windowLabel %} · {{ report.windowLabel }}{% endif %}</p>
+    </header>
+    <dl class="rprint__stats">
+        <div><dt>Öğrenci</dt><dd>{{ report.recipientCount }}</dd></div>
+        <div><dt>Tamamlandı</dt><dd>{{ report.completed }}</dd></div>
+        <div><dt>Tamamlanma</dt><dd>{{ report.completionRate }}</dd></div>
+        <div><dt>Ortalama</dt><dd>{{ report.averagePercentage|default('—') }}</dd></div>
+        <div><dt>En yüksek</dt><dd>{{ report.highestPercentage|default('—') }}</dd></div>
+        <div><dt>En düşük</dt><dd>{{ report.lowestPercentage|default('—') }}</dd></div>
+    </dl>
+    <table class="rprint__table" data-testid="results-print-table">
+        <thead>
+            <tr><th>#</th><th>Öğrenci</th><th>Durum</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Puan</th><th>Yüzde</th></tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.statusLabel }}</td>
+                    <td>{{ student.correct ?? '—' }}</td>
+                    <td>{{ student.incorrect ?? '—' }}</td>
+                    <td>{{ student.unanswered ?? '—' }}</td>
+                    <td>{{ student.earned is null ? '—' : student.earned ~ ' / ' ~ student.maximum }}</td>
+                    <td>{{ student.percentage|default('—') }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="8">Gösterilecek öğrenci yok.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="rprint__foot">Oluşturulma: {{ 'now'|date('d.m.Y H:i', 'Europe/Istanbul') }}</p>
+</article>
+{% endblock %}

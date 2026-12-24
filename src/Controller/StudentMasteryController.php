@@ -6,9 +6,11 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Report\StudentMasteryQuery;
+use App\Report\StudentMistakeNotebook;
 use App\Service\ParentLinkQuery;
 use App\Service\StudentProfileManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -22,6 +24,7 @@ final class StudentMasteryController extends AbstractController
         private readonly StudentMasteryQuery $mastery,
         private readonly StudentProfileManager $profiles,
         private readonly ParentLinkQuery $parents,
+        private readonly StudentMistakeNotebook $mistakes,
     ) {
     }
 
@@ -41,6 +44,26 @@ final class StudentMasteryController extends AbstractController
             'report' => $this->mastery->forStudent($user->getId()),
             'weak_below' => StudentMasteryQuery::WEAK_BELOW,
             'min_questions' => StudentMasteryQuery::MIN_QUESTIONS,
+        ]);
+    }
+
+    #[Route('/ogrenci/yanlislarim', name: 'app_student_mistakes', methods: ['GET'])]
+    #[IsGranted('ROLE_STUDENT')]
+    public function mistakes(Request $request): Response
+    {
+        $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+        if (!$this->profiles->isOnboardingCompleted($user)) {
+            return $this->redirectToRoute('app_student_onboarding');
+        }
+        $subject = mb_substr(trim($request->query->getString('ders')), 0, 80);
+
+        return $this->render('student/mistakes.html.twig', [
+            'notebook' => $this->mistakes->forStudent($user, '' === $subject ? null : $subject),
+            'subject' => $subject,
+            'attempt_limit' => StudentMistakeNotebook::ATTEMPT_LIMIT,
         ]);
     }
 

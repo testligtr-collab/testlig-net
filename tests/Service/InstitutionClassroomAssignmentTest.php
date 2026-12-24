@@ -774,8 +774,41 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
         self::assertStringNotContainsString('storageKey', $html);
         self::assertStringNotContainsString('ciphertext', $html);
         self::assertDoesNotMatchRegularExpression('/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i', $html);
+        // M13: Excel and printable downloads carry the same rows, no more.
+        self::assertSelectorExists('[data-testid="results-xlsx"]');
+        $client->request('GET', '/ogretmen/atamalar/'.$deliveryReference.'/sonuclar.xlsx');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('spreadsheetml', (string) $client->getResponse()->headers->get('Content-Type'));
+        $zipPath = tempnam(sys_get_temp_dir(), 'xlsx');
+        self::assertIsString($zipPath);
+        file_put_contents($zipPath, (string) $client->getResponse()->getContent());
+        $zip = new \ZipArchive();
+        self::assertTrue(true === $zip->open($zipPath));
+        $sheet = '';
+        for ($i = 0; $i < $zip->numFiles; ++$i) {
+            $name = (string) $zip->getNameIndex($i);
+            if (str_starts_with($name, 'xl/worksheets/')) {
+                $sheet .= (string) $zip->getFromIndex($i);
+            }
+        }
+        $zip->close();
+        unlink($zipPath);
+        self::assertStringContainsString('A U', $sheet);
+        self::assertStringContainsString('Bos Ogrenci', $sheet);
+        self::assertStringNotContainsString($studentEmail, $sheet);
+        $client->request('GET', '/ogretmen/atamalar/'.$deliveryReference.'/sonuclar/yazdir');
+        self::assertResponseIsSuccessful();
+        $print = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('Bos Ogrenci', $print);
+        self::assertStringContainsString('data-testid="results-print"', $print);
+        self::assertStringNotContainsString($studentEmail, $print);
+        self::assertStringNotContainsString('correctStableKey', $print);
         foreach ([$wideReference, $practiceReference, $otherReference, str_repeat('a', 20)] as $hidden) {
             $client->request('GET', '/ogretmen/atamalar/'.$hidden.'/sonuclar');
+            self::assertResponseStatusCodeSame(404);
+            $client->request('GET', '/ogretmen/atamalar/'.$hidden.'/sonuclar.xlsx');
+            self::assertResponseStatusCodeSame(404);
+            $client->request('GET', '/ogretmen/atamalar/'.$hidden.'/sonuclar/yazdir');
             self::assertResponseStatusCodeSame(404);
         }
         $client->request('GET', '/yonetim/testler/'.$practiceAssessmentId.'/sonuclar');
@@ -793,6 +826,8 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
             $client = static::createClient();
             $this->login($client, $email);
             $client->request('GET', '/ogretmen/atamalar/'.$deliveryReference.'/sonuclar');
+            self::assertResponseStatusCodeSame(404, $email);
+            $client->request('GET', '/ogretmen/atamalar/'.$deliveryReference.'/sonuclar.xlsx');
             self::assertResponseStatusCodeSame(404, $email);
             $client->request('GET', '/yonetim/testler/'.$practiceAssessmentId.'/sonuclar');
             self::assertResponseStatusCodeSame(403, $email);

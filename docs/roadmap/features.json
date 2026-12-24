@@ -328,7 +328,8 @@
       "evidence": [
         "V1: TeacherClass / TeacherClassJoinService",
         "Görev 83 PR T1 (24.12.2026): InstitutionType::Personal, PersonalTeacherWorkspace (açılış, aktif eğitim yılı), sınıf/öğrenci sınırı, öğretmen paneli 'Kişisel sınıflarım'. Katılım kodu ayrı PR. Kod + yerel test.",
-        "Görev 83 PR T2 (24.12.2026): sınıf katılım kodu (classroom_join_codes; 6 karakter, karışan harf yok), öğretmen kodu görür/yeniler, öğrenci /ogrenci/sinifa-katil ile katılır (sınıf düzeyi eşleşmesi, hız sınırı, denetim), giriş sonrası koda dönüş. Kod + yerel test."
+        "Görev 83 PR T2 (24.12.2026): sınıf katılım kodu (classroom_join_codes; 6 karakter, karışan harf yok), öğretmen kodu görür/yeniler, öğrenci /ogrenci/sinifa-katil ile katılır (sınıf düzeyi eşleşmesi, hız sınırı, denetim), giriş sonrası koda dönüş. Kod + yerel test.",
+        "Görev 83 (24.12.2026): öğretmen kişisel alanını kapatır (90 gün içinde yeniden açılabilir); süre dolunca app:personal-workspace:purge --apply kullanılmayan test/soru/görselleri siler, öğrenci sonuçlarına bağlı satırları korur, alanı arşivler. Sunucuda zamanlanmış çalıştırma ayrı onaylı deploy işi."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -443,11 +444,12 @@
       "id": "M08-lesson-progress",
       "module": "M08",
       "title": "Ders etkinliği, son ders ve ilerleme",
-      "status": "planned",
-      "source": "V1: StudentContentActivity; V2 test kartı ayrı",
+      "status": "partial",
+      "source": "src/Learning/StudentTopicProgressTracker.php",
       "depends_on": [],
       "evidence": [
-        "V1: StudentContentActivity; V2 test kartı ayrı"
+        "V1: StudentContentActivity; V2 test kartı ayrı",
+        "24.12.2026: öğrencinin açtığı konu kaydedilir; konu sayfasında 'Konuyu bitirdim' / 'Yeniden aç'; ünite sayfasında 'Başladın' / '✓ Bitti'; panelde devam eden test yoksa 'Kaldığın yerden devam et' son açılan konuyu gösterir (student_topic_progress, tek SQL upsert). Ders etkinliği/süre ölçümü ve öğretmen görünümü yok."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -742,11 +744,12 @@
       "id": "M13-export",
       "module": "M13",
       "title": "Yetkili PDF/Excel sonuç dışa aktarma",
-      "status": "planned",
-      "source": "5 Ekim devir hedefi",
+      "status": "partial",
+      "source": "src/Report/DeliveryResultExport.php",
       "depends_on": [],
       "evidence": [
-        "5 Ekim devir hedefi"
+        "5 Ekim devir hedefi",
+        "24.12.2026: öğretmen ve kurum test atama sonuçları Excel (.xlsx) ve yazdırılabilir sayfa (tarayıcıdan PDF) olarak indirilir; sütunlar sonuç sayfasıyla aynı, aynı erişim kontrolü (InstitutionDeliveryReport::export). Kazanım raporu CSV zaten var. Sunucuda üretilen PDF dosyası yok (kütüphane eklenmedi)."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -1367,11 +1370,12 @@
       "id": "X02-study-tools",
       "module": "X02",
       "title": "Günlük plan, yanlış defteri, favori/not, adaptif tekrar",
-      "status": "planned",
+      "status": "partial",
       "source": "5 Ekim devir hedefi",
       "depends_on": [],
       "evidence": [
-        "5 Ekim devir hedefi"
+        "5 Ekim devir hedefi",
+        "Yanlışlarım (24.12.2026): öğrenci son 30 bitmiş testindeki yanlış/boş soruları doğru cevap ve çözümle görür, derse göre süzer (/ogrenci/yanlislarim, StudentMistakeNotebook; sonuç sayfasıyla aynı okuyucu, aynı erişim). Günlük plan, favori/not ve adaptif tekrar yok."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",

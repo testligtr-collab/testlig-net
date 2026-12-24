@@ -71,6 +71,44 @@ final class StudentTestHistoryQuery
     }
 
     /**
+     * The student's finished owned tests (same scope as {@see listFor()}), newest first,
+     * with the code that opens each result page.
+     *
+     * @return list<array{attempt: AssessmentAttempt, code: string}>
+     */
+    public function finishedAttempts(User $student, int $limit): array
+    {
+        /** @var list<mixed> $rows */
+        $rows = $this->base($student)
+            ->select('a', 'rev', 'ass', 'subj')
+            ->addSelect('COALESCE(a.submittedAt, a.expiredAt, a.startedAt) AS HIDDEN sortAt')
+            ->andWhere('a.status <> :inProgress')
+            ->setParameter('inProgress', AssessmentAttemptStatus::InProgress)
+            ->orderBy('sortAt', 'DESC')
+            ->addOrderBy('a.id', 'DESC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+        $out = [];
+        foreach ($rows as $row) {
+            $attempt = $this->attemptFrom($row);
+            if (!$attempt instanceof AssessmentAttempt) {
+                continue;
+            }
+            $assessment = $attempt->getAssessment();
+            $delivery = $attempt->getDelivery();
+            $institutionTest = AssessmentDeliveryAudienceType::Classroom === $delivery->getAudienceType()
+                && AssessmentScope::Institution === $assessment->getScope();
+            $out[] = [
+                'attempt' => $attempt,
+                'code' => $institutionTest ? $this->hasher->studentAssignmentCode($delivery->getId()) : $assessment->getCode(),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
      * @param array<mixed> $attempts
      *
      * @return list<StudentTestHistoryCard>

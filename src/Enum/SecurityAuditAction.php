@@ -284,6 +284,7 @@ enum SecurityAuditAction: string
     case TigiWhatsappUpdated = 'tigi_whatsapp_updated';
     case QuestionReported = 'question_reported';
     case QuestionReportClosed = 'question_report_closed';
+    case PersonalWorkspacePurged = 'personal_workspace_purged';
     case InstitutionEventCreated = 'institution_event_created';
     case InstitutionEventCancelled = 'institution_event_cancelled';
 }

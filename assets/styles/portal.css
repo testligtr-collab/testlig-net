@@ -599,3 +599,6 @@ body.is-student-surface {
 .question-report__note { flex-direction: column; align-items: stretch !important; }
 .question-report__note textarea { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: 8px; padding: .45rem .6rem; font: inherit; }
 .question-report__form .btn { justify-self: start; }
+
+/* M08: konu ilerlemesi */
+.topic-progress { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 1.25rem; }

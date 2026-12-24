@@ -107,6 +107,10 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         $client = static::createClient();
         $this->login($client, 'practice-grade@example.com');
 
+        $client->request('GET', '/ogrenci/yanlislarim');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-testid="mistakes-empty"]');
+
         $client->request('GET', '/ogrenci/testler');
         self::assertResponseIsSuccessful();
         $cache = (string) $client->getResponse()->headers->get('Cache-Control');
@@ -255,6 +259,14 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         // Görev 84: the finished practice is projected into the outcome mastery snapshot.
         self::assertSame(3, $this->snapshotSum('total_count', 'practice-score@example.com'));
         self::assertSame(1, $this->snapshotSum('correct_count', 'practice-score@example.com'));
+
+        // Yanlışlarım: only the wrong and the blank question, with the correct answer.
+        $crawler = $client->request('GET', '/ogrenci/yanlislarim');
+        self::assertResponseIsSuccessful();
+        self::assertCount(2, $crawler->filter('[data-testid="mistakes-list"] .mistake-item'));
+        self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 yanlış');
+        self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 boş');
+        self::assertStringNotContainsString('correctStableKey', (string) $client->getResponse()->getContent());
 
         // Görev 83: the student reports a question from the result page; the platform team closes it.
         $crawler = $client->request('GET', '/ogrenci/testler/'.$seed['main'].'/sonuc');

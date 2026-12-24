@@ -41,6 +41,12 @@
                     <span class="pui-pill pui-pill--soft">{{ continue_test.stateLabel }}</span>
                 </div>
                 <a class="pui-btn pui-btn--solid pui-btn--footer" href="{{ path('app_student_test_solve', {code: continue_test.code}) }}">Teste devam et</a>
+            {% elseif continue_topic %}
+                <div class="pui-stack pui-stack--tight" data-testid="continue-topic">
+                    <span class="pui-copy">{{ continue_topic.topicName }}</span>
+                    <span class="pui-copy--muted">{{ continue_topic.subjectName }}{% if continue_topic.completedAt %} · bitirdin{% endif %}</span>
+                </div>
+                <a class="pui-btn pui-btn--solid pui-btn--footer" href="{{ path('app_student_course_topic', {subjectSlug: continue_topic.subjectSlug, unitSlug: continue_topic.unitSlug, topicSlug: continue_topic.topicSlug}) }}">Konuya devam et</a>
             {% else %}
                 <p class="pui-muted-copy">Şu anda devam eden bir testin yok.</p>
                 <a class="pui-btn pui-btn--ghost pui-btn--footer" href="{{ path('app_student_tests') }}">Testlere git</a>

@@ -388,7 +388,7 @@ body.is-admin-panel:not(.is-workspace) .panel-topbar__meta {
     min-width: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-topbar-tools,
+body.is-admin-panel .aui-topbar-tools,
 body.is-admin-panel:not(.is-workspace) .tl-topbar-tools {
     margin-left: auto;
     display: flex;
@@ -399,14 +399,14 @@ body.is-admin-panel:not(.is-workspace) .tl-topbar-tools {
     max-width: 100%;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-menu-search,
+body.is-admin-panel .aui-menu-search,
 body.is-admin-panel:not(.is-workspace) .tl-menu-search {
     flex: 1 1 240px;
     max-width: 420px;
     position: relative;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-menu-search__input,
+body.is-admin-panel .aui-menu-search__input,
 body.is-admin-panel:not(.is-workspace) .tl-menu-search .form-control {
     min-height: 40px;
 }
@@ -447,8 +447,8 @@ body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl.aui-page.a
 }
 
 /* Tabler .row negative gutters must not widen the document past the viewport. */
-body.is-admin-panel:not(.is-workspace) .aui-page-header > .row,
-body.is-admin-panel:not(.is-workspace) .page-header > .row {
+body.is-admin-panel .aui-page-header > .row,
+body.is-admin-panel .page-header > .row {
     --tblr-gutter-x: 0;
     margin-left: 0;
     margin-right: 0;
@@ -467,19 +467,19 @@ body.is-admin-panel:not(.is-workspace) .panel-topbar.navbar {
     flex-wrap: wrap;
 }
 
-body.is-admin-panel:not(.is-workspace) .card,
-body.is-admin-panel:not(.is-workspace) .table-responsive,
-body.is-admin-panel:not(.is-workspace) .aui-table-scroll,
-body.is-admin-panel:not(.is-workspace) .aui-filter,
-body.is-admin-panel:not(.is-workspace) .aui-page-header {
+body.is-admin-panel .card,
+body.is-admin-panel .table-responsive,
+body.is-admin-panel .aui-table-scroll,
+body.is-admin-panel .aui-filter,
+body.is-admin-panel .aui-page-header {
     min-width: 0;
     max-width: 100%;
 }
 
 /* Legacy aui-stat-row used CSS grid; keep Bootstrap row/cols so cards stay 4 equal columns. */
-body.is-admin-panel:not(.is-workspace) .aui-stat-row.row,
-body.is-admin-panel:not(.is-workspace) .row.aui-stat-row,
-body.is-admin-panel:not(.is-workspace) .aui-stat-row {
+body.is-admin-panel .aui-stat-row.row,
+body.is-admin-panel .row.aui-stat-row,
+body.is-admin-panel .aui-stat-row {
     display: flex !important;
     flex-wrap: wrap !important;
     grid-template-columns: none !important;
@@ -493,7 +493,7 @@ body.is-admin-panel:not(.is-workspace) .aui-stat-row {
     width: calc(100% + var(--tblr-gutter-x));
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat-row > [class*="col-"] {
+body.is-admin-panel .aui-stat-row > [class*="col-"] {
     flex: 0 0 auto;
     min-width: 0;
     max-width: 100%;
@@ -503,19 +503,19 @@ body.is-admin-panel:not(.is-workspace) .aui-stat-row > [class*="col-"] {
 }
 
 @media (min-width: 576px) {
-    body.is-admin-panel:not(.is-workspace) .aui-stat-row > .col-sm-6 {
+    body.is-admin-panel .aui-stat-row > .col-sm-6 {
         width: 50%;
     }
 }
 
 @media (min-width: 992px) {
-    body.is-admin-panel:not(.is-workspace) .aui-stat-row > .col-lg-3 {
+    body.is-admin-panel .aui-stat-row > .col-lg-3 {
         width: 25%;
     }
 }
 
-body.is-admin-panel:not(.is-workspace) .card.aui-stat,
-body.is-admin-panel:not(.is-workspace) .aui-stat.card {
+body.is-admin-panel .card.aui-stat,
+body.is-admin-panel .aui-stat.card {
     display: block !important;
     align-items: stretch;
     gap: 0;
@@ -528,11 +528,11 @@ body.is-admin-panel:not(.is-workspace) .aui-stat.card {
     height: 100%;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat .card-body {
+body.is-admin-panel .aui-stat .card-body {
     padding: 1rem 1.25rem;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat .row {
+body.is-admin-panel .aui-stat .row {
     --tblr-gutter-x: 0.75rem;
     margin-left: 0;
     margin-right: 0;
@@ -540,14 +540,14 @@ body.is-admin-panel:not(.is-workspace) .aui-stat .row {
     flex-wrap: nowrap;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat .col,
-body.is-admin-panel:not(.is-workspace) .aui-stat .aui-stat__text {
+body.is-admin-panel .aui-stat .col,
+body.is-admin-panel .aui-stat .aui-stat__text {
     min-width: 0;
     flex: 1 1 auto;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat .avatar,
-body.is-admin-panel:not(.is-workspace) .aui-stat__icon.avatar {
+body.is-admin-panel .aui-stat .avatar,
+body.is-admin-panel .aui-stat__icon.avatar {
     width: 2.5rem;
     height: 2.5rem;
     flex: 0 0 auto;
@@ -556,23 +556,23 @@ body.is-admin-panel:not(.is-workspace) .aui-stat__icon.avatar {
     justify-content: center;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat__icon svg {
+body.is-admin-panel .aui-stat__icon svg {
     display: block;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-lead-card.card {
+body.is-admin-panel .aui-lead-card.card {
     display: block;
     padding: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat__value {
+body.is-admin-panel .aui-stat__value {
     font-size: 22px;
     font-weight: 700;
     line-height: 1.2;
     overflow-wrap: anywhere;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat__value[data-compact="1"] {
+body.is-admin-panel .aui-stat__value[data-compact="1"] {
     font-size: 15px;
     white-space: nowrap;
     overflow: hidden;
@@ -580,32 +580,32 @@ body.is-admin-panel:not(.is-workspace) .aui-stat__value[data-compact="1"] {
     overflow-wrap: normal;
 }
 
-body.is-admin-panel:not(.is-workspace) .card-header,
-body.is-admin-panel:not(.is-workspace) .card-title,
-body.is-admin-panel:not(.is-workspace) .aui-card__title,
-body.is-admin-panel:not(.is-workspace) .aui-form-section__head,
-body.is-admin-panel:not(.is-workspace) .aui-side-card__title {
+body.is-admin-panel .card-header,
+body.is-admin-panel .card-title,
+body.is-admin-panel .aui-card__title,
+body.is-admin-panel .aui-form-section__head,
+body.is-admin-panel .aui-side-card__title {
     text-align: left;
 }
 
-body.is-admin-panel:not(.is-workspace) .card-header {
+body.is-admin-panel .card-header {
     justify-content: flex-start;
 }
 
 /* Tabler .card-header is a row flex with align-items:center. Form heads are columns, so that centers the title. */
-body.is-admin-panel:not(.is-workspace) .card-header.aui-form-section__head {
+body.is-admin-panel .card-header.aui-form-section__head {
     align-items: stretch;
     flex-direction: column;
 }
 
-body.is-admin-panel:not(.is-workspace) .card-header.aui-form-section__head .card-title {
+body.is-admin-panel .card-header.aui-form-section__head .card-title {
     width: 100%;
     text-align: left;
 }
 
-body.is-admin-panel:not(.is-workspace) .btn-primary,
-body.is-admin-panel:not(.is-workspace) .aui-btn--primary,
-body.is-admin-panel:not(.is-workspace) .aui-btn--create {
+body.is-admin-panel .btn-primary,
+body.is-admin-panel .aui-btn--primary,
+body.is-admin-panel .aui-btn--create {
     --tblr-btn-bg: #F97316;
     --tblr-btn-border-color: #F97316;
     --tblr-btn-hover-bg: #EA580C;
@@ -616,40 +616,40 @@ body.is-admin-panel:not(.is-workspace) .aui-btn--create {
     color: #fff;
 }
 
-body.is-admin-panel:not(.is-workspace) .btn-primary:hover,
-body.is-admin-panel:not(.is-workspace) .btn-primary:focus-visible,
-body.is-admin-panel:not(.is-workspace) .aui-btn--primary:hover,
-body.is-admin-panel:not(.is-workspace) .aui-btn--create:hover {
+body.is-admin-panel .btn-primary:hover,
+body.is-admin-panel .btn-primary:focus-visible,
+body.is-admin-panel .aui-btn--primary:hover,
+body.is-admin-panel .aui-btn--create:hover {
     background: #EA580C;
     border-color: #EA580C;
     color: #fff;
 }
 
-body.is-admin-panel:not(.is-workspace) .btn-primary:disabled,
-body.is-admin-panel:not(.is-workspace) .btn-primary.disabled,
-body.is-admin-panel:not(.is-workspace) .aui-btn--primary:disabled {
+body.is-admin-panel .btn-primary:disabled,
+body.is-admin-panel .btn-primary.disabled,
+body.is-admin-panel .aui-btn--primary:disabled {
     background: #E5E7EB;
     border-color: #E5E7EB;
     color: #6B7280;
     cursor: not-allowed;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-role-badge.aui-tag--student {
+body.is-admin-panel .aui-role-badge.aui-tag--student {
     background: #FFEDD5;
     color: #C2410C;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-role-badge.aui-tag--teacher {
+body.is-admin-panel .aui-role-badge.aui-tag--teacher {
     background: #DCFCE7;
     color: #166534;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-role-badge.aui-tag--parent {
+body.is-admin-panel .aui-role-badge.aui-tag--parent {
     background: #DBEAFE;
     color: #1D4ED8;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-role-badge.aui-tag--institution {
+body.is-admin-panel .aui-role-badge.aui-tag--institution {
     background: #F3E8FF;
     color: #6B21A8;
 }
@@ -681,7 +681,7 @@ body.is-admin-panel:not(.is-workspace) .admin-brand__dot {
     color: #F97316;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat__label {
+body.is-admin-panel .aui-stat__label {
     font-size: 13px;
     color: var(--tblr-secondary, #6c7a91);
     overflow-wrap: anywhere;
@@ -697,16 +697,16 @@ body.is-admin-panel:not(.is-workspace) *::-webkit-scrollbar {
     height: 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qe-option .q-fallback-label:not(.visually-hidden) {
+body.is-admin-panel .aui-qe-option .q-fallback-label:not(.visually-hidden) {
     display: block;
     width: 100%;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qe-option .q-surface {
+body.is-admin-panel .aui-qe-option .q-surface {
     margin-bottom: 0.5rem;
 }
 
-body.is-admin-panel:not(.is-workspace) .admin-flash {
+body.is-admin-panel .admin-flash {
     max-width: 1320px;
     margin: 0 auto 16px;
     padding-inline: 24px;
@@ -714,11 +714,11 @@ body.is-admin-panel:not(.is-workspace) .admin-flash {
 }
 
 /* aui page header → Tabler page-header look when legacy wrappers remain */
-body.is-admin-panel:not(.is-workspace) .aui-page-header {
+body.is-admin-panel .aui-page-header {
     margin-bottom: 20px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page-title {
+body.is-admin-panel .aui-page-title {
     font-size: 26px;
     font-weight: 700;
 }
@@ -862,63 +862,63 @@ body.is-admin-panel:not(.is-workspace) .tl-user-copy {
     min-width: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-fs-12 {
+body.is-admin-panel .tl-fs-12 {
     font-size: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-fs-13 {
+body.is-admin-panel .tl-fs-13 {
     font-size: 13px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-pending-link {
+body.is-admin-panel .tl-pending-link {
     min-height: 52px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-integrations-body {
+body.is-admin-panel .tl-integrations-body {
     padding-top: 6px;
     padding-bottom: 6px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-integrations-row {
+body.is-admin-panel .tl-integrations-row {
     border-bottom: 1px solid #EEF0F5;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-integrations-row:last-child {
+body.is-admin-panel .tl-integrations-row:last-child {
     border-bottom: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-content-metric {
+body.is-admin-panel .tl-content-metric {
     font-size: 24px;
     font-weight: 700;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-roadmap-note {
+body.is-admin-panel .tl-roadmap-note {
     font-size: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-crumb.page-pretitle {
+body.is-admin-panel .aui-crumb.page-pretitle {
     margin: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow {
+body.is-admin-panel .aui-filter__field--grow {
     flex: 1 1 12rem;
     min-width: 0;
     max-width: 100%;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-filter select.aui-control,
-body.is-admin-panel:not(.is-workspace) .aui-filter .form-select {
+body.is-admin-panel .aui-filter select.aui-control,
+body.is-admin-panel .aui-filter .form-select {
     width: 100%;
     max-width: 100%;
     min-width: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-timeline__at,
-body.is-admin-panel:not(.is-workspace) .aui-timeline__at-wrap {
+body.is-admin-panel .aui-timeline__at,
+body.is-admin-panel .aui-timeline__at-wrap {
     font-size: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qb__name {
+body.is-admin-panel .aui-qb__name {
     font-weight: 600;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -926,142 +926,142 @@ body.is-admin-panel:not(.is-workspace) .aui-qb__name {
     overflow: hidden;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qb__code {
+body.is-admin-panel .aui-qb__code {
     font-size: 12px;
     margin-top: 2px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qb-tabs-header {
+body.is-admin-panel .aui-qb-tabs-header {
     border-bottom: 0;
     padding-bottom: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .q-surface.form-control {
+body.is-admin-panel .q-surface.form-control {
     min-height: 6rem;
     font-size: 15px;
     line-height: 1.6;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qe-option {
+body.is-admin-panel .aui-qe-option {
     border: 1px solid #E6E8EF;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qe-option.bg-green-lt,
-body.is-admin-panel:not(.is-workspace) .aui-qe-option.is-correct {
+body.is-admin-panel .aui-qe-option.bg-green-lt,
+body.is-admin-panel .aui-qe-option.is-correct {
     border-color: #2FB344;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qletter.admin-question-option__letter {
+body.is-admin-panel .aui-qletter.admin-question-option__letter {
     font-weight: 700;
     margin-top: 4px;
 }
 
 /* Progress fill widths 0–100 (dynamic pct without style=). */
-body.is-admin-panel:not(.is-workspace) .aui-w-0 { width: 0%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-1 { width: 1%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-2 { width: 2%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-3 { width: 3%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-4 { width: 4%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-5 { width: 5%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-6 { width: 6%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-7 { width: 7%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-8 { width: 8%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-9 { width: 9%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-10 { width: 10%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-11 { width: 11%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-12 { width: 12%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-13 { width: 13%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-14 { width: 14%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-15 { width: 15%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-16 { width: 16%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-17 { width: 17%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-18 { width: 18%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-19 { width: 19%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-20 { width: 20%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-21 { width: 21%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-22 { width: 22%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-23 { width: 23%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-24 { width: 24%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-25 { width: 25%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-26 { width: 26%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-27 { width: 27%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-28 { width: 28%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-29 { width: 29%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-30 { width: 30%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-31 { width: 31%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-32 { width: 32%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-33 { width: 33%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-34 { width: 34%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-35 { width: 35%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-36 { width: 36%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-37 { width: 37%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-38 { width: 38%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-39 { width: 39%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-40 { width: 40%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-41 { width: 41%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-42 { width: 42%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-43 { width: 43%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-44 { width: 44%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-45 { width: 45%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-46 { width: 46%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-47 { width: 47%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-48 { width: 48%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-49 { width: 49%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-50 { width: 50%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-51 { width: 51%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-52 { width: 52%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-53 { width: 53%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-54 { width: 54%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-55 { width: 55%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-56 { width: 56%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-57 { width: 57%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-58 { width: 58%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-59 { width: 59%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-60 { width: 60%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-61 { width: 61%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-62 { width: 62%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-63 { width: 63%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-64 { width: 64%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-65 { width: 65%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-66 { width: 66%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-67 { width: 67%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-68 { width: 68%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-69 { width: 69%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-70 { width: 70%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-71 { width: 71%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-72 { width: 72%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-73 { width: 73%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-74 { width: 74%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-75 { width: 75%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-76 { width: 76%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-77 { width: 77%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-78 { width: 78%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-79 { width: 79%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-80 { width: 80%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-81 { width: 81%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-82 { width: 82%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-83 { width: 83%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-84 { width: 84%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-85 { width: 85%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-86 { width: 86%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-87 { width: 87%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-88 { width: 88%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-89 { width: 89%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-90 { width: 90%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-91 { width: 91%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-92 { width: 92%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-93 { width: 93%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-94 { width: 94%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-95 { width: 95%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-96 { width: 96%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-97 { width: 97%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-98 { width: 98%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-99 { width: 99%; }
-body.is-admin-panel:not(.is-workspace) .aui-w-100 { width: 100%; }
+body.is-admin-panel .aui-w-0 { width: 0%; }
+body.is-admin-panel .aui-w-1 { width: 1%; }
+body.is-admin-panel .aui-w-2 { width: 2%; }
+body.is-admin-panel .aui-w-3 { width: 3%; }
+body.is-admin-panel .aui-w-4 { width: 4%; }
+body.is-admin-panel .aui-w-5 { width: 5%; }
+body.is-admin-panel .aui-w-6 { width: 6%; }
+body.is-admin-panel .aui-w-7 { width: 7%; }
+body.is-admin-panel .aui-w-8 { width: 8%; }
+body.is-admin-panel .aui-w-9 { width: 9%; }
+body.is-admin-panel .aui-w-10 { width: 10%; }
+body.is-admin-panel .aui-w-11 { width: 11%; }
+body.is-admin-panel .aui-w-12 { width: 12%; }
+body.is-admin-panel .aui-w-13 { width: 13%; }
+body.is-admin-panel .aui-w-14 { width: 14%; }
+body.is-admin-panel .aui-w-15 { width: 15%; }
+body.is-admin-panel .aui-w-16 { width: 16%; }
+body.is-admin-panel .aui-w-17 { width: 17%; }
+body.is-admin-panel .aui-w-18 { width: 18%; }
+body.is-admin-panel .aui-w-19 { width: 19%; }
+body.is-admin-panel .aui-w-20 { width: 20%; }
+body.is-admin-panel .aui-w-21 { width: 21%; }
+body.is-admin-panel .aui-w-22 { width: 22%; }
+body.is-admin-panel .aui-w-23 { width: 23%; }
+body.is-admin-panel .aui-w-24 { width: 24%; }
+body.is-admin-panel .aui-w-25 { width: 25%; }
+body.is-admin-panel .aui-w-26 { width: 26%; }
+body.is-admin-panel .aui-w-27 { width: 27%; }
+body.is-admin-panel .aui-w-28 { width: 28%; }
+body.is-admin-panel .aui-w-29 { width: 29%; }
+body.is-admin-panel .aui-w-30 { width: 30%; }
+body.is-admin-panel .aui-w-31 { width: 31%; }
+body.is-admin-panel .aui-w-32 { width: 32%; }
+body.is-admin-panel .aui-w-33 { width: 33%; }
+body.is-admin-panel .aui-w-34 { width: 34%; }
+body.is-admin-panel .aui-w-35 { width: 35%; }
+body.is-admin-panel .aui-w-36 { width: 36%; }
+body.is-admin-panel .aui-w-37 { width: 37%; }
+body.is-admin-panel .aui-w-38 { width: 38%; }
+body.is-admin-panel .aui-w-39 { width: 39%; }
+body.is-admin-panel .aui-w-40 { width: 40%; }
+body.is-admin-panel .aui-w-41 { width: 41%; }
+body.is-admin-panel .aui-w-42 { width: 42%; }
+body.is-admin-panel .aui-w-43 { width: 43%; }
+body.is-admin-panel .aui-w-44 { width: 44%; }
+body.is-admin-panel .aui-w-45 { width: 45%; }
+body.is-admin-panel .aui-w-46 { width: 46%; }
+body.is-admin-panel .aui-w-47 { width: 47%; }
+body.is-admin-panel .aui-w-48 { width: 48%; }
+body.is-admin-panel .aui-w-49 { width: 49%; }
+body.is-admin-panel .aui-w-50 { width: 50%; }
+body.is-admin-panel .aui-w-51 { width: 51%; }
+body.is-admin-panel .aui-w-52 { width: 52%; }
+body.is-admin-panel .aui-w-53 { width: 53%; }
+body.is-admin-panel .aui-w-54 { width: 54%; }
+body.is-admin-panel .aui-w-55 { width: 55%; }
+body.is-admin-panel .aui-w-56 { width: 56%; }
+body.is-admin-panel .aui-w-57 { width: 57%; }
+body.is-admin-panel .aui-w-58 { width: 58%; }
+body.is-admin-panel .aui-w-59 { width: 59%; }
+body.is-admin-panel .aui-w-60 { width: 60%; }
+body.is-admin-panel .aui-w-61 { width: 61%; }
+body.is-admin-panel .aui-w-62 { width: 62%; }
+body.is-admin-panel .aui-w-63 { width: 63%; }
+body.is-admin-panel .aui-w-64 { width: 64%; }
+body.is-admin-panel .aui-w-65 { width: 65%; }
+body.is-admin-panel .aui-w-66 { width: 66%; }
+body.is-admin-panel .aui-w-67 { width: 67%; }
+body.is-admin-panel .aui-w-68 { width: 68%; }
+body.is-admin-panel .aui-w-69 { width: 69%; }
+body.is-admin-panel .aui-w-70 { width: 70%; }
+body.is-admin-panel .aui-w-71 { width: 71%; }
+body.is-admin-panel .aui-w-72 { width: 72%; }
+body.is-admin-panel .aui-w-73 { width: 73%; }
+body.is-admin-panel .aui-w-74 { width: 74%; }
+body.is-admin-panel .aui-w-75 { width: 75%; }
+body.is-admin-panel .aui-w-76 { width: 76%; }
+body.is-admin-panel .aui-w-77 { width: 77%; }
+body.is-admin-panel .aui-w-78 { width: 78%; }
+body.is-admin-panel .aui-w-79 { width: 79%; }
+body.is-admin-panel .aui-w-80 { width: 80%; }
+body.is-admin-panel .aui-w-81 { width: 81%; }
+body.is-admin-panel .aui-w-82 { width: 82%; }
+body.is-admin-panel .aui-w-83 { width: 83%; }
+body.is-admin-panel .aui-w-84 { width: 84%; }
+body.is-admin-panel .aui-w-85 { width: 85%; }
+body.is-admin-panel .aui-w-86 { width: 86%; }
+body.is-admin-panel .aui-w-87 { width: 87%; }
+body.is-admin-panel .aui-w-88 { width: 88%; }
+body.is-admin-panel .aui-w-89 { width: 89%; }
+body.is-admin-panel .aui-w-90 { width: 90%; }
+body.is-admin-panel .aui-w-91 { width: 91%; }
+body.is-admin-panel .aui-w-92 { width: 92%; }
+body.is-admin-panel .aui-w-93 { width: 93%; }
+body.is-admin-panel .aui-w-94 { width: 94%; }
+body.is-admin-panel .aui-w-95 { width: 95%; }
+body.is-admin-panel .aui-w-96 { width: 96%; }
+body.is-admin-panel .aui-w-97 { width: 97%; }
+body.is-admin-panel .aui-w-98 { width: 98%; }
+body.is-admin-panel .aui-w-99 { width: 99%; }
+body.is-admin-panel .aui-w-100 { width: 100%; }
 
 /* Pagination / status chip / news form — Browser contract after Tabler _ui swap. */
-body.is-admin-panel:not(.is-workspace) .aui-pagination__links .page-link.aui-btn,
-body.is-admin-panel:not(.is-workspace) .aui-pagination__links .aui-btn {
+body.is-admin-panel .aui-pagination__links .page-link.aui-btn,
+body.is-admin-panel .aui-pagination__links .aui-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1069,8 +1069,8 @@ body.is-admin-panel:not(.is-workspace) .aui-pagination__links .aui-btn {
     padding: 0 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .badge.aui-chip,
-body.is-admin-panel:not(.is-workspace) .aui-chip.badge {
+body.is-admin-panel .badge.aui-chip,
+body.is-admin-panel .aui-chip.badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1084,37 +1084,37 @@ body.is-admin-panel:not(.is-workspace) .aui-chip.badge {
     vertical-align: middle;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-news-form,
-body.is-admin-panel:not(.is-workspace) .aui-news-form .aui-split__main,
-body.is-admin-panel:not(.is-workspace) .aui-news-form .aui-field,
-body.is-admin-panel:not(.is-workspace) .aui-news-form .aui-control,
-body.is-admin-panel:not(.is-workspace) .aui-news-form .form-control,
-body.is-admin-panel:not(.is-workspace) .aui-news-form textarea {
+body.is-admin-panel .aui-news-form,
+body.is-admin-panel .aui-news-form .aui-split__main,
+body.is-admin-panel .aui-news-form .aui-field,
+body.is-admin-panel .aui-news-form .aui-control,
+body.is-admin-panel .aui-news-form .form-control,
+body.is-admin-panel .aui-news-form textarea {
     min-width: 0;
     max-width: 100%;
 }
 
-body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv {
+body.is-admin-panel .datagrid.aui-kv {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     gap: 0.75rem 1.25rem;
 }
 
-body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv .aui-kv__item {
+body.is-admin-panel .datagrid.aui-kv .aui-kv__item {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     margin: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv dt.datagrid-title {
+body.is-admin-panel .datagrid.aui-kv dt.datagrid-title {
     margin: 0;
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--tblr-secondary, #6c7a91);
 }
 
-body.is-admin-panel:not(.is-workspace) .datagrid.aui-kv dd.datagrid-content {
+body.is-admin-panel .datagrid.aui-kv dd.datagrid-content {
     margin: 0;
 }
 
@@ -1141,31 +1141,31 @@ body.is-admin-panel:not(.is-workspace) .panel-topbar__meta nav {
     white-space: nowrap;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-blog,
-body.is-admin-panel:not(.is-workspace) .aui-blog-form,
-body.is-admin-panel:not(.is-workspace) .aui-blog-show,
-body.is-admin-panel:not(.is-workspace) .aui-blog-preview {
+body.is-admin-panel .aui-blog,
+body.is-admin-panel .aui-blog-form,
+body.is-admin-panel .aui-blog-show,
+body.is-admin-panel .aui-blog-preview {
     max-width: 100%;
     min-width: 0;
     box-sizing: border-box;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-blog .aui-split,
-body.is-admin-panel:not(.is-workspace) .aui-blog .table-responsive,
-body.is-admin-panel:not(.is-workspace) .aui-blog .aui-table-scroll,
-body.is-admin-panel:not(.is-workspace) .aui-blog .aui-filter,
-body.is-admin-panel:not(.is-workspace) .aui-blog .aui-filter__field,
-body.is-admin-panel:not(.is-workspace) .aui-blog .card {
+body.is-admin-panel .aui-blog .aui-split,
+body.is-admin-panel .aui-blog .table-responsive,
+body.is-admin-panel .aui-blog .aui-table-scroll,
+body.is-admin-panel .aui-blog .aui-filter,
+body.is-admin-panel .aui-blog .aui-filter__field,
+body.is-admin-panel .aui-blog .card {
     max-width: 100%;
     min-width: 0;
 }
 
 /* Long <select> option labels must not expand the blog filter past the column. */
-body.is-admin-panel:not(.is-workspace) .aui-blog .aui-filter__field {
+body.is-admin-panel .aui-blog .aui-filter__field {
     overflow: hidden;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-blog .aui-pages__action-links {
+body.is-admin-panel .aui-blog .aui-pages__action-links {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
@@ -1173,24 +1173,24 @@ body.is-admin-panel:not(.is-workspace) .aui-blog .aui-pages__action-links {
 }
 
 /* Tabler nav-tabs stay nowrap by default; long blog status labels must wrap. */
-body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs,
-body.is-admin-panel:not(.is-workspace) .nav.nav-tabs.aui-tabs {
+body.is-admin-panel .aui-tabs.nav-tabs,
+body.is-admin-panel .nav.nav-tabs.aui-tabs {
     flex-wrap: wrap !important;
     row-gap: 4px;
     max-width: 100%;
     overflow-x: visible;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-item {
+body.is-admin-panel .aui-tabs.nav-tabs .nav-item {
     max-width: 100%;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-link {
+body.is-admin-panel .aui-tabs.nav-tabs .nav-link {
     white-space: normal;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page-header__row.row,
-body.is-admin-panel:not(.is-workspace) .aui-page-header > .row {
+body.is-admin-panel .aui-page-header__row.row,
+body.is-admin-panel .aui-page-header > .row {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -1198,12 +1198,12 @@ body.is-admin-panel:not(.is-workspace) .aui-page-header > .row {
     gap: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page-header__text {
+body.is-admin-panel .aui-page-header__text {
     min-width: 0;
     flex: 1 1 16rem;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page-header__actions {
+body.is-admin-panel .aui-page-header__actions {
     flex: 0 0 auto;
     flex-wrap: wrap;
     max-width: 100%;
@@ -1212,7 +1212,7 @@ body.is-admin-panel:not(.is-workspace) .aui-page-header__actions {
 }
 
 @media (max-width: 767.98px) {
-    body.is-admin-panel:not(.is-workspace) .aui-page-header__actions {
+    body.is-admin-panel .aui-page-header__actions {
         flex: 1 1 100%;
         width: 100%;
         justify-content: flex-end;
@@ -1312,7 +1312,7 @@ body.is-admin-panel .tl-users-table td {
     padding-bottom: 10px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow {
+body.is-admin-panel .aui-filter__field--grow {
     flex: 1 1 12rem;
     min-width: 0;
     max-width: 100%;
@@ -1365,7 +1365,7 @@ body.is-admin-panel:not(.is-workspace) .admin-topbar-avatar .text-secondary {
 }
 
 /* Question image slots: hide empty preview; compact icon pick; preview max 160px. */
-body.is-admin-panel:not(.is-workspace) .aui-qimg {
+body.is-admin-panel .aui-qimg {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1373,7 +1373,7 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg {
     margin: 8px 0 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qimg__toolbar {
+body.is-admin-panel .aui-qimg__toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1381,18 +1381,18 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg__toolbar {
     width: 100%;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qimg__preview {
+body.is-admin-panel .aui-qimg__preview {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qimg__preview[hidden],
-body.is-admin-panel:not(.is-workspace) .aui-qimg [data-image-clear][hidden] {
+body.is-admin-panel .aui-qimg__preview[hidden],
+body.is-admin-panel .aui-qimg [data-image-clear][hidden] {
     display: none;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qimg__frame {
+body.is-admin-panel .aui-qimg__frame {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1406,20 +1406,20 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg__frame {
     border-radius: 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qimg__frame p {
+body.is-admin-panel .aui-qimg__frame p {
     margin: 0;
     padding: 8px;
     font-size: 12px;
     text-align: center;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qimg__frame img {
+body.is-admin-panel .aui-qimg__frame img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qimg__pick {
+body.is-admin-panel .aui-qimg__pick {
     position: relative;
     min-width: 44px;
     min-height: 44px;
@@ -1429,25 +1429,25 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg__pick {
     border-radius: 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qimg__name {
+body.is-admin-panel .aui-qimg__name {
     flex: 1 1 8rem;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-choice--state .form-check-input {
+body.is-admin-panel .aui-choice--state .form-check-input {
     margin-right: 6px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-choice--state .aui-choice__state {
+body.is-admin-panel .aui-choice--state .aui-choice__state {
     display: none;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-choice--state:has(.aui-choice__input:checked) .aui-choice__state {
+body.is-admin-panel .aui-choice--state:has(.aui-choice__input:checked) .aui-choice__state {
     display: inline;
     margin-left: 6px;
     font-size: 11px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qimg__caption {
+body.is-admin-panel .aui-qimg__caption {
     display: block;
     margin: 0;
     font-size: 12px;
@@ -1455,12 +1455,12 @@ body.is-admin-panel:not(.is-workspace) .aui-qimg__caption {
     width: 100%;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qe-option .aui-qimg {
+body.is-admin-panel .aui-qe-option .aui-qimg {
     flex: 0 0 auto;
     margin-left: auto;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-table__end .btn-icon {
+body.is-admin-panel .aui-table__end .btn-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1473,169 +1473,169 @@ body.is-admin-panel:not(.is-workspace) .aui-table__end .btn-icon {
 }
 
 @media (min-width: 1200px) {
-    body.is-admin-panel:not(.is-workspace) .aui-filter > .d-flex {
+    body.is-admin-panel .aui-filter > .d-flex {
         flex-wrap: nowrap !important;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-filter__field,
-    body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow {
+    body.is-admin-panel .aui-filter__field,
+    body.is-admin-panel .aui-filter__field--grow {
         flex: 1 1 8rem;
         min-width: 0;
     }
 }
 
 /* Parti 1 eğitim ve medya düzeni */
-body.is-admin-panel:not(.is-workspace) .tl-catalog__layout,
-body.is-admin-panel:not(.is-workspace) .tl-qbank__layout,
-body.is-admin-panel:not(.is-workspace) .tl-docs-layout {
+body.is-admin-panel .tl-catalog__layout,
+body.is-admin-panel .tl-qbank__layout,
+body.is-admin-panel .tl-docs-layout {
     display: grid;
     gap: 16px;
     align-items: start;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-catalog__layout {
+body.is-admin-panel .tl-catalog__layout {
     grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-docs-layout {
+body.is-admin-panel .tl-docs-layout {
     grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qbank__layout {
+body.is-admin-panel .tl-qbank__layout {
     grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qbank.is-preview-open .tl-qbank__layout {
+body.is-admin-panel .tl-qbank.is-preview-open .tl-qbank__layout {
     grid-template-columns: minmax(180px, 220px) minmax(0, 1fr) minmax(260px, 320px);
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree summary,
-body.is-admin-panel:not(.is-workspace) .tl-tree__topics {
+body.is-admin-panel .tl-tree summary,
+body.is-admin-panel .tl-tree__topics {
     list-style: none;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree a,
-body.is-admin-panel:not(.is-workspace) .tl-tree-link {
+body.is-admin-panel .tl-tree a,
+body.is-admin-panel .tl-tree-link {
     color: inherit;
     text-decoration: none;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree a.is-current,
-body.is-admin-panel:not(.is-workspace) .tl-tree-link.is-current {
+body.is-admin-panel .tl-tree a.is-current,
+body.is-admin-panel .tl-tree-link.is-current {
     color: #C2410C;
     font-weight: 600;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree-link,
-body.is-admin-panel:not(.is-workspace) .tl-tree__unit,
-body.is-admin-panel:not(.is-workspace) .tl-tree__subject {
+body.is-admin-panel .tl-tree-link,
+body.is-admin-panel .tl-tree__unit,
+body.is-admin-panel .tl-tree__subject {
     display: block;
     margin: 4px 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree__subject {
+body.is-admin-panel .tl-tree__subject {
     padding-left: 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree__unit {
+body.is-admin-panel .tl-tree__unit {
     padding-left: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree__count {
+body.is-admin-panel .tl-tree__count {
     float: right;
     color: #6c7a91;
     font-size: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree__topics {
+body.is-admin-panel .tl-tree__topics {
     padding-left: 12px;
     margin: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-stat-grid {
+body.is-admin-panel .tl-stat-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-test-pick {
+body.is-admin-panel .tl-test-pick {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
     gap: 16px;
     align-items: start;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-test-pick__basket {
+body.is-admin-panel .tl-test-pick__basket {
     position: sticky;
     top: 16px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-stat {
+body.is-admin-panel .tl-stat {
     border: 1px solid #e6e8ef;
     border-radius: 10px;
     padding: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-stat span {
+body.is-admin-panel .tl-stat span {
     display: block;
     color: #6c7a91;
     font-size: 13px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-stat strong {
+body.is-admin-panel .tl-stat strong {
     font-size: 22px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-topic-row {
+body.is-admin-panel .tl-topic-row {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     align-items: center;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qrow {
+body.is-admin-panel .tl-qrow {
     cursor: pointer;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qrow__stem {
+body.is-admin-panel .tl-qrow__stem {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-diff-row,
-body.is-admin-panel:not(.is-workspace) .tl-status-links,
-body.is-admin-panel:not(.is-workspace) .tl-grade-list {
+body.is-admin-panel .tl-diff-row,
+body.is-admin-panel .tl-status-links,
+body.is-admin-panel .tl-grade-list {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qbank .aui-page-header,
-body.is-admin-panel:not(.is-workspace) .tl-qbank .page-header {
+body.is-admin-panel .tl-qbank .aui-page-header,
+body.is-admin-panel .tl-qbank .page-header {
     margin-bottom: 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree-link.is-current,
-body.is-admin-panel:not(.is-workspace) .tl-tree a.is-current {
+body.is-admin-panel .tl-tree-link.is-current,
+body.is-admin-panel .tl-tree a.is-current {
     background: #fff7ed;
     border-radius: 8px;
     padding: 4px 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-tree-link--child {
+body.is-admin-panel .tl-tree-link--child {
     display: block;
     padding-left: 18px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcards {
+body.is-admin-panel .tl-qcards {
     display: flex;
     flex-direction: column;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard {
+body.is-admin-panel .tl-qcard {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px 12px;
@@ -1643,7 +1643,7 @@ body.is-admin-panel:not(.is-workspace) .tl-qcard {
     border-top: 1px solid #e6e8ef;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard__meta {
+body.is-admin-panel .tl-qcard__meta {
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
@@ -1651,11 +1651,11 @@ body.is-admin-panel:not(.is-workspace) .tl-qcard__meta {
     align-items: center;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard__outcome {
+body.is-admin-panel .tl-qcard__outcome {
     font-size: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard__correct {
+body.is-admin-panel .tl-qcard__correct {
     display: inline-block;
     max-width: 100%;
     overflow: hidden;
@@ -1664,50 +1664,50 @@ body.is-admin-panel:not(.is-workspace) .tl-qcard__correct {
     vertical-align: middle;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-grade-node summary {
+body.is-admin-panel .tl-grade-node summary {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-grade-node .tl-tree__count,
-body.is-admin-panel:not(.is-workspace) .tl-tree-link .tl-tree__count {
+body.is-admin-panel .tl-grade-node .tl-tree__count,
+body.is-admin-panel .tl-tree-link .tl-tree__count {
     float: none;
     margin-left: auto;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-test-pick-row {
+body.is-admin-panel .tl-test-pick-row {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-layout {
+body.is-admin-panel .tl-video-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
     align-items: start;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-layout:has(.tl-video-panel:not([hidden])) {
+body.is-admin-panel .tl-video-layout:has(.tl-video-panel:not([hidden])) {
     grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-search {
+body.is-admin-panel .tl-video-search {
     max-width: 280px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-drop {
+body.is-admin-panel .tl-video-drop {
     border-style: dashed;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-videos__open {
+body.is-admin-panel .aui-videos__open {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-steps {
+body.is-admin-panel .tl-steps {
     display: flex;
     gap: 12px;
     list-style: none;
@@ -1718,7 +1718,7 @@ body.is-admin-panel:not(.is-workspace) .tl-steps {
     border-radius: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-steps .btn-link {
+body.is-admin-panel .tl-steps .btn-link {
     color: inherit;
     text-decoration: none;
     display: inline-flex;
@@ -1726,14 +1726,14 @@ body.is-admin-panel:not(.is-workspace) .tl-steps .btn-link {
     gap: 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-steps li {
+body.is-admin-panel .tl-steps li {
     display: flex;
     align-items: center;
     gap: 8px;
     color: #6c7a91;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-steps span {
+body.is-admin-panel .tl-steps span {
     width: 24px;
     height: 24px;
     border-radius: 50%;
@@ -1743,18 +1743,18 @@ body.is-admin-panel:not(.is-workspace) .tl-steps span {
     background: #eef1f6;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-steps .is-current,
-body.is-admin-panel:not(.is-workspace) .tl-steps .is-done {
+body.is-admin-panel .tl-steps .is-current,
+body.is-admin-panel .tl-steps .is-done {
     color: #1d273b;
     font-weight: 600;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-steps .is-current span {
+body.is-admin-panel .tl-steps .is-current span {
     background: #F97316;
     color: #fff;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-phone {
+body.is-admin-panel .tl-phone {
     border: 8px solid #14213F;
     border-radius: 28px;
     padding: 16px 14px 20px;
@@ -1762,33 +1762,33 @@ body.is-admin-panel:not(.is-workspace) .tl-phone {
     background: #fff;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-phone__stem {
+body.is-admin-panel .tl-phone__stem {
     font-weight: 600;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-phone__options {
+body.is-admin-panel .tl-phone__options {
     list-style: none;
     padding: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-phone__options li {
+body.is-admin-panel .tl-phone__options li {
     border: 1px solid #e6e8ef;
     border-radius: 10px;
     padding: 8px 10px;
     margin-bottom: 8px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-phone__options li.is-correct {
+body.is-admin-panel .tl-phone__options li.is-correct {
     background: #e8f6ee;
     border-color: #2fb344;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qedit__side {
+body.is-admin-panel .tl-qedit__side {
     position: sticky;
     top: 16px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-media-toolbar {
+body.is-admin-panel .tl-media-toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1796,30 +1796,30 @@ body.is-admin-panel:not(.is-workspace) .tl-media-toolbar {
     margin-bottom: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-videos [data-media-view-target="list"][hidden],
-body.is-admin-panel:not(.is-workspace) .aui-videos [data-media-view-target="grid"][hidden] {
+body.is-admin-panel .aui-videos [data-media-view-target="list"][hidden],
+body.is-admin-panel .aui-videos [data-media-view-target="grid"][hidden] {
     display: none !important;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-grid {
+body.is-admin-panel .tl-video-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 16px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-card {
+body.is-admin-panel .tl-video-card {
     text-decoration: none;
     color: inherit;
     overflow: hidden;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-card:focus-visible {
+body.is-admin-panel .tl-video-card:focus-visible {
     outline: 2px solid #14213F;
     outline-offset: 2px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-card__thumb {
+body.is-admin-panel .tl-video-card__thumb {
     height: 120px;
     display: flex;
     align-items: center;
@@ -1827,12 +1827,12 @@ body.is-admin-panel:not(.is-workspace) .tl-video-card__thumb {
     position: relative;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-card__thumb--0 { background: linear-gradient(135deg, #fdba74, #f97316); }
-body.is-admin-panel:not(.is-workspace) .tl-video-card__thumb--1 { background: linear-gradient(135deg, #86efac, #16a34a); }
-body.is-admin-panel:not(.is-workspace) .tl-video-card__thumb--2 { background: linear-gradient(135deg, #93c5fd, #2563eb); }
-body.is-admin-panel:not(.is-workspace) .tl-video-card__thumb--3 { background: linear-gradient(135deg, #d8b4fe, #7c3aed); }
+body.is-admin-panel .tl-video-card__thumb--0 { background: linear-gradient(135deg, #fdba74, #f97316); }
+body.is-admin-panel .tl-video-card__thumb--1 { background: linear-gradient(135deg, #86efac, #16a34a); }
+body.is-admin-panel .tl-video-card__thumb--2 { background: linear-gradient(135deg, #93c5fd, #2563eb); }
+body.is-admin-panel .tl-video-card__thumb--3 { background: linear-gradient(135deg, #d8b4fe, #7c3aed); }
 
-body.is-admin-panel:not(.is-workspace) .tl-video-card__play {
+body.is-admin-panel .tl-video-card__play {
     width: 42px;
     height: 42px;
     border-radius: 50%;
@@ -1842,14 +1842,14 @@ body.is-admin-panel:not(.is-workspace) .tl-video-card__play {
     justify-content: center;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-doc-tabs {
+body.is-admin-panel .tl-doc-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-docs-preview__sheet {
+body.is-admin-panel .tl-docs-preview__sheet {
     height: 280px;
     border-radius: 8px;
     background: linear-gradient(#fff, #f8fafc);
@@ -1857,25 +1857,25 @@ body.is-admin-panel:not(.is-workspace) .tl-docs-preview__sheet {
 }
 
 @media (max-width: 991px) {
-    body.is-admin-panel:not(.is-workspace) .tl-catalog__layout,
-    body.is-admin-panel:not(.is-workspace) .tl-qbank__layout,
-    body.is-admin-panel:not(.is-workspace) .tl-qbank.is-preview-open .tl-qbank__layout,
-    body.is-admin-panel:not(.is-workspace) .tl-docs-layout,
-    body.is-admin-panel:not(.is-workspace) .tl-video-grid,
-    body.is-admin-panel:not(.is-workspace) .tl-test-pick,
-    body.is-admin-panel:not(.is-workspace) .tl-stat-grid {
+    body.is-admin-panel .tl-catalog__layout,
+    body.is-admin-panel .tl-qbank__layout,
+    body.is-admin-panel .tl-qbank.is-preview-open .tl-qbank__layout,
+    body.is-admin-panel .tl-docs-layout,
+    body.is-admin-panel .tl-video-grid,
+    body.is-admin-panel .tl-test-pick,
+    body.is-admin-panel .tl-stat-grid {
         grid-template-columns: 1fr;
     }
 
-    body.is-admin-panel:not(.is-workspace) .tl-test-pick__basket {
+    body.is-admin-panel .tl-test-pick__basket {
         position: static;
     }
 
-    body.is-admin-panel:not(.is-workspace) .tl-qedit__side {
+    body.is-admin-panel .tl-qedit__side {
         position: static;
     }
 
-    body.is-admin-panel:not(.is-workspace) .tl-qbank.is-preview-open .tl-qbank__preview {
+    body.is-admin-panel .tl-qbank.is-preview-open .tl-qbank__preview {
         position: fixed;
         inset: 0;
         z-index: 40;
@@ -1884,50 +1884,50 @@ body.is-admin-panel:not(.is-workspace) .tl-docs-preview__sheet {
     }
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-doc-tabs {
+body.is-admin-panel .tl-doc-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 12px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-doc-tabs .is-current {
+body.is-admin-panel .tl-doc-tabs .is-current {
     border-color: #F97316;
     color: #C2410C;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qedit .btn-group {
+body.is-admin-panel .tl-qedit .btn-group {
     display: flex;
     flex-wrap: wrap;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qedit .btn-group .btn {
+body.is-admin-panel .tl-qedit .btn-group .btn {
     flex: 1 1 5.5rem;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-docs__open:focus,
-body.is-admin-panel:not(.is-workspace) .aui-docs__open:focus-visible,
-body.is-admin-panel:not(.is-workspace) .aui-videos__open:focus,
-body.is-admin-panel:not(.is-workspace) .aui-videos__open:focus-visible,
-body.is-admin-panel:not(.is-workspace) .tl-doc-tabs a:focus,
-body.is-admin-panel:not(.is-workspace) .tl-doc-tabs a:focus-visible,
-body.is-admin-panel:not(.is-workspace) .tl-media-toolbar a:focus,
-body.is-admin-panel:not(.is-workspace) .tl-media-toolbar a:focus-visible {
+body.is-admin-panel .aui-docs__open:focus,
+body.is-admin-panel .aui-docs__open:focus-visible,
+body.is-admin-panel .aui-videos__open:focus,
+body.is-admin-panel .aui-videos__open:focus-visible,
+body.is-admin-panel .tl-doc-tabs a:focus,
+body.is-admin-panel .tl-doc-tabs a:focus-visible,
+body.is-admin-panel .tl-media-toolbar a:focus,
+body.is-admin-panel .tl-media-toolbar a:focus-visible {
     outline: 2px solid #14213F;
     outline-offset: 2px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard {
+body.is-admin-panel .tl-qcard {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr) auto;
     align-items: center;
     padding: 8px 14px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard__meta {
+body.is-admin-panel .tl-qcard__meta {
     grid-column: auto;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard .aui-qb__action {
+body.is-admin-panel .tl-qcard .aui-qb__action {
     align-self: center;
 }
 
@@ -2019,11 +2019,11 @@ body.is-admin-panel .aui-qchoices li.tl-preview-correct .aui-qletter {
 }
 
 @media (max-width: 767.98px) {
-    body.is-admin-panel:not(.is-workspace) .tl-qcard {
+    body.is-admin-panel .tl-qcard {
         grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    body.is-admin-panel:not(.is-workspace) .tl-qcard__meta {
+    body.is-admin-panel .tl-qcard__meta {
         grid-column: 1 / -1;
     }
 
@@ -5463,19 +5463,19 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
 }
 
 @media (max-width: 1023.98px) {
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll:has(> .aui-table--stack) {
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll:has(> .aui-table--stack) {
         overflow-x: visible;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody {
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody {
         display: block !important;
         width: 100% !important;
         min-width: 0 !important;
         max-width: 100% !important;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > thead {
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > thead {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -5483,7 +5483,7 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         clip: rect(0 0 0 0);
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr {
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr {
         display: block !important;
         margin: 12px;
         padding: 12px 14px;
@@ -5492,11 +5492,11 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         background: #fff;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__action-cell,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__actor-cell,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__outcome,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__meta-cell {
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__action-cell,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__actor-cell,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__outcome,
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td.admin-audit__meta-cell {
         display: block !important;
         width: 100% !important;
         min-width: 0;
@@ -5508,7 +5508,7 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         word-break: normal;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td[data-label]::before {
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td[data-label]::before {
         content: attr(data-label);
         display: block;
         margin-bottom: 2px;
@@ -5519,7 +5519,7 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         line-height: 1.6;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td:first-child {
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td:first-child {
         display: block !important;
         padding-bottom: 8px;
         margin-bottom: 4px;
@@ -5527,7 +5527,7 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
         font-weight: 600;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll > table.admin-audit-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
         content: none;
     }
 
@@ -5634,43 +5634,43 @@ body.is-admin-panel .aui-page.admin-audit-list .admin-audit__when-cell {
 }
 
 /* İkincil yumuşak düğme: beyaz zemin, gri kenarlık, koyu metin; hover'da turuncu kenarlık */
-body.is-admin-panel:not(.is-workspace) .aui-btn--soft {
+body.is-admin-panel .aui-btn--soft {
     background: #fff;
     border: 1px solid #d5dce8;
     color: #1f2937;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-btn--soft:hover,
-body.is-admin-panel:not(.is-workspace) .aui-btn--soft:focus-visible {
+body.is-admin-panel .aui-btn--soft:hover,
+body.is-admin-panel .aui-btn--soft:focus-visible {
     background: #fff;
     border-color: #f97316;
     color: #1f2937;
 }
 
 /* Bağlantılar: koyu lacivert, hover turuncu */
-body.is-admin-panel:not(.is-workspace) .aui-page a:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge) {
+body.is-admin-panel .aui-page a:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge) {
     color: #0f1a3d;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page a:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge):hover {
+body.is-admin-panel .aui-page a:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge):hover {
     color: #c2410c;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page .aui-link-strong {
+body.is-admin-panel .aui-page .aui-link-strong {
     color: #0f1a3d;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page .aui-link-strong:hover {
+body.is-admin-panel .aui-page .aui-link-strong:hover {
     color: #c2410c;
 }
 
 /* Kalan mavi rozetler nötr / marka renklerine */
-body.is-admin-panel:not(.is-workspace) .aui-page .aui-chip--info,
-body.is-admin-panel:not(.is-workspace) .aui-page .badge.bg-azure-lt:not(.aui-tag--type),
-body.is-admin-panel:not(.is-workspace) .aui-page .aui-tag--student:not(.aui-tag--type),
-body.is-admin-panel:not(.is-workspace) .aui-page .aui-role-badge.aui-tag--admin,
-body.is-admin-panel:not(.is-workspace) .aui-page .aui-role-badge.aui-tag--parent,
-body.is-admin-panel:not(.is-workspace) .aui-page .badge.bg-blue-lt.aui-tag {
+body.is-admin-panel .aui-page .aui-chip--info,
+body.is-admin-panel .aui-page .badge.bg-azure-lt:not(.aui-tag--type),
+body.is-admin-panel .aui-page .aui-tag--student:not(.aui-tag--type),
+body.is-admin-panel .aui-page .aui-role-badge.aui-tag--admin,
+body.is-admin-panel .aui-page .aui-role-badge.aui-tag--parent,
+body.is-admin-panel .aui-page .badge.bg-blue-lt.aui-tag {
     background: #eef1f6 !important;
     color: #3a465c !important;
 }
@@ -5691,7 +5691,7 @@ body.is-admin-panel:not(.is-workspace) .aui-page .badge.bg-blue-lt.aui-tag {
     }
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page .aui-avatar--blue {
+body.is-admin-panel .aui-page .aui-avatar--blue {
     background: #fff0e6;
     color: #c2410c;
 }
@@ -6300,14 +6300,14 @@ body.is-admin-panel .admin-school-form__checks {
 
 /* Görev 80: mobil sekme şeridi ve tam genişlik filtre */
 @media (max-width: 767.98px) {
-    body.is-admin-panel:not(.is-workspace) .card-header:has(> .aui-tabs) {
+    body.is-admin-panel .card-header:has(> .aui-tabs) {
         max-width: 100%;
         overflow: hidden;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-tabs,
-    body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs,
-    body.is-admin-panel:not(.is-workspace) .nav.nav-tabs.aui-tabs {
+    body.is-admin-panel .aui-tabs,
+    body.is-admin-panel .aui-tabs.nav-tabs,
+    body.is-admin-panel .nav.nav-tabs.aui-tabs {
         display: flex;
         flex-wrap: nowrap !important;
         align-items: stretch;
@@ -6320,57 +6320,57 @@ body.is-admin-panel .admin-school-form__checks {
         -webkit-overflow-scrolling: touch;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-tabs .nav-item,
-    body.is-admin-panel:not(.is-workspace) .aui-tabs .nav-link,
-    body.is-admin-panel:not(.is-workspace) .aui-tabs .aui-tabs__link {
+    body.is-admin-panel .aui-tabs .nav-item,
+    body.is-admin-panel .aui-tabs .nav-link,
+    body.is-admin-panel .aui-tabs .aui-tabs__link {
         flex: 0 0 auto;
         width: auto;
         max-width: none;
         white-space: nowrap;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-filter > .d-flex,
-    body.is-admin-panel:not(.is-workspace) .aui-filter--compact > .d-flex {
+    body.is-admin-panel .aui-filter > .d-flex,
+    body.is-admin-panel .aui-filter--compact > .d-flex {
         flex-direction: column;
         flex-wrap: nowrap !important;
         align-items: stretch;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-filter__field,
-    body.is-admin-panel:not(.is-workspace) .aui-filter__field--grow,
-    body.is-admin-panel:not(.is-workspace) .aui-filter--compact .aui-filter__field,
-    body.is-admin-panel:not(.is-workspace) .aui-filter--compact .aui-filter__field--grow,
-    body.is-admin-panel:not(.is-workspace) .aui-filter--compact .aui-filter__field:not(.aui-filter__field--grow) {
+    body.is-admin-panel .aui-filter__field,
+    body.is-admin-panel .aui-filter__field--grow,
+    body.is-admin-panel .aui-filter--compact .aui-filter__field,
+    body.is-admin-panel .aui-filter--compact .aui-filter__field--grow,
+    body.is-admin-panel .aui-filter--compact .aui-filter__field:not(.aui-filter__field--grow) {
         flex: 1 1 auto;
         width: 100%;
         min-width: 0;
         max-width: 100%;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-filter__actions {
+    body.is-admin-panel .aui-filter__actions {
         width: 100%;
         flex-direction: column;
         align-items: stretch;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-filter__actions .btn,
-    body.is-admin-panel:not(.is-workspace) .aui-filter__actions a,
-    body.is-admin-panel:not(.is-workspace) .aui-filter__actions button[type="submit"]:not([hidden]) {
+    body.is-admin-panel .aui-filter__actions .btn,
+    body.is-admin-panel .aui-filter__actions a,
+    body.is-admin-panel .aui-filter__actions button[type="submit"]:not([hidden]) {
         width: 100%;
         justify-content: center;
     }
 
     /* Ödeme ve webhook tabloları, admin-ui sabit sütununu 768 px altında karta çevirir. */
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll:has(> table.admin-payment-table.aui-table--stack),
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll:has(> table.admin-webhook-table.aui-table--stack) {
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll:has(> table.admin-payment-table.aui-table--stack),
+    body.is-admin-panel .aui-page.admin-webhook-page .aui-table-scroll:has(> table.admin-webhook-table.aui-table--stack) {
         overflow-x: visible;
         max-width: 100%;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody {
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack,
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody,
+    body.is-admin-panel .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack,
+    body.is-admin-panel .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody {
         display: block !important;
         width: 100% !important;
         min-width: 0 !important;
@@ -6378,8 +6378,8 @@ body.is-admin-panel .admin-school-form__checks {
         table-layout: auto !important;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > thead,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > thead {
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > thead,
+    body.is-admin-panel .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > thead {
         position: absolute;
         display: block !important;
         width: 1px;
@@ -6389,8 +6389,8 @@ body.is-admin-panel .admin-school-form__checks {
         white-space: nowrap;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr {
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr,
+    body.is-admin-panel .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr {
         display: block !important;
         width: auto;
         margin: 12px;
@@ -6401,9 +6401,9 @@ body.is-admin-panel .admin-school-form__checks {
         overflow: visible;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td.admin-payment__reference-cell {
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td,
+    body.is-admin-panel .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td,
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td.admin-payment__reference-cell {
         display: grid !important;
         grid-template-columns: minmax(88px, 34%) minmax(0, 1fr);
         align-items: start;
@@ -6419,8 +6419,8 @@ body.is-admin-panel .admin-school-form__checks {
         word-break: normal;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td[data-label]::before,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td[data-label]::before {
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td[data-label]::before,
+    body.is-admin-panel .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td[data-label]::before {
         content: attr(data-label);
         color: #6b7280;
         font-size: 12px;
@@ -6430,8 +6430,8 @@ body.is-admin-panel .admin-school-form__checks {
         line-height: 1.6;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td:first-child,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td:first-child {
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td:first-child,
+    body.is-admin-panel .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td:first-child {
         display: block !important;
         padding: 0 0 8px;
         margin-bottom: 4px;
@@ -6439,14 +6439,14 @@ body.is-admin-panel .admin-school-form__checks {
         font-weight: 600;
     }
 
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before,
-    body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
+    body.is-admin-panel .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before,
+    body.is-admin-panel .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
         content: none;
     }
 }
 
 /* Görev 87 PR A: bozuk yerleşim düzeltmeleri */
-body.is-admin-panel:not(.is-workspace) .aui-page-header {
+body.is-admin-panel .aui-page-header {
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
@@ -6465,41 +6465,41 @@ body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl.aui-page >
     min-height: max-content;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page-header > .aui-back {
+body.is-admin-panel .aui-page-header > .aui-back {
     align-self: flex-start;
     margin-bottom: 4px;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-page-lead {
+body.is-admin-panel .aui-page-lead {
     white-space: normal;
     overflow-wrap: break-word;
 }
 
 /* Sekme şeritleri her genişlikte tek satır; sığmazsa yatay kayar (iki satıra kırılmaz). */
-body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs,
-body.is-admin-panel:not(.is-workspace) .nav.nav-tabs.aui-tabs {
+body.is-admin-panel .aui-tabs.nav-tabs,
+body.is-admin-panel .nav.nav-tabs.aui-tabs {
     flex-wrap: nowrap !important;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: thin;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-item {
+body.is-admin-panel .aui-tabs.nav-tabs .nav-item {
     flex: 0 0 auto;
     max-width: none;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-link {
+body.is-admin-panel .aui-tabs.nav-tabs .nav-link {
     white-space: nowrap;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-qb-tabs-header .nav-tabs .nav-link {
+body.is-admin-panel .aui-qb-tabs-header .nav-tabs .nav-link {
     padding: 8px 12px;
 }
 
 /* Soru havuzu: arama gömülü, kart iki satır */
 
-body.is-admin-panel:not(.is-workspace) .tl-qbank__list > .tl-qbank__search {
+body.is-admin-panel .tl-qbank__list > .tl-qbank__search {
     border: 0;
     border-bottom: 1px solid #e6e8ef;
     border-radius: 0;
@@ -6507,24 +6507,24 @@ body.is-admin-panel:not(.is-workspace) .tl-qbank__list > .tl-qbank__search {
     margin: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard {
+body.is-admin-panel .tl-qcard {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
     padding: 12px 16px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard .aui-qb__identity {
+body.is-admin-panel .tl-qcard .aui-qb__identity {
     min-width: 0;
     grid-column: 1;
     grid-row: 1;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard .aui-qb__action {
+body.is-admin-panel .tl-qcard .aui-qb__action {
     grid-column: 2;
     grid-row: 1 / span 2;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard__meta {
+body.is-admin-panel .tl-qcard__meta {
     grid-column: 1;
     grid-row: 2;
     gap: 6px 10px;
@@ -6532,41 +6532,41 @@ body.is-admin-panel:not(.is-workspace) .tl-qcard__meta {
     color: #5b6478;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard .aui-qb__usage {
+body.is-admin-panel .tl-qcard .aui-qb__usage {
     min-width: 0;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qcard__correct {
+body.is-admin-panel .tl-qcard__correct {
     max-width: 18rem;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qbank__filters .tl-diff-row {
+body.is-admin-panel .tl-qbank__filters .tl-diff-row {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 6px;
 }
 
-body.is-admin-panel:not(.is-workspace) .tl-qbank__filters .tl-diff-row .badge {
+body.is-admin-panel .tl-qbank__filters .tl-diff-row .badge {
     font-size: 12px;
     padding: 5px 10px;
     text-decoration: none;
 }
 
 @media (max-width: 767.98px) {
-    body.is-admin-panel:not(.is-workspace) .tl-qcard .aui-qb__action {
+    body.is-admin-panel .tl-qcard .aui-qb__action {
         grid-row: 1;
     }
 }
 
 /* Sayı kartı etiketleri kelime ortasından bölünmesin. */
-body.is-admin-panel:not(.is-workspace) .aui-stat__label {
+body.is-admin-panel .aui-stat__label {
     overflow-wrap: normal;
     word-break: normal;
     hyphens: none;
     line-height: 1.3;
 }
 
-body.is-admin-panel:not(.is-workspace) .aui-stat__text {
+body.is-admin-panel .aui-stat__text {
     min-width: 0;
 }
 
@@ -6634,7 +6634,7 @@ body.is-admin-panel .tl-home-row__title-line .aui-home-section-row__title {
 
 /* Beş sayı kartlı satırlar tek sırada kalsın (beşinci kart tek başına alta düşmesin). */
 @media (min-width: 992px) {
-    body.is-admin-panel:not(.is-workspace) .aui-stat-row.row:has(> :nth-child(5):last-child) > * {
+    body.is-admin-panel .aui-stat-row.row:has(> :nth-child(5):last-child) > * {
         flex: 0 0 20%;
         max-width: 20%;
         width: 20%;
