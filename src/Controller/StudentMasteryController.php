@@ -67,6 +67,38 @@ final class StudentMasteryController extends AbstractController
         ]);
     }
 
+    #[Route('/ogrenci/yanlislarim/tekrar-coz', name: 'app_student_mistake_retry', methods: ['POST'])]
+    #[IsGranted('ROLE_STUDENT')]
+    public function retryMistake(Request $request): Response
+    {
+        $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+        if (!$this->isCsrfTokenValid('mistake-retry', $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+        $subject = mb_substr(trim($request->request->getString('ders')), 0, 80);
+        $back = $this->generateUrl('app_student_mistakes', '' === $subject ? [] : ['ders' => $subject]);
+        $key = mb_substr($request->request->getString('key'), 0, 64);
+        $choice = $request->request->get('choice');
+        if (!\is_string($choice) || !ctype_digit($choice)) {
+            $this->addFlash('error', 'Önce bir seçenek işaretle.');
+
+            return $this->redirect($back);
+        }
+        $result = $this->mistakes->answer($user, $key, (int) $choice);
+        if (null === $result) {
+            $this->addFlash('error', 'Bu soru artık listende değil.');
+        } elseif ($result['correct']) {
+            $this->addFlash('success', 'Doğru! Bu soruyu öğrendin, listenden çıkardık.');
+        } else {
+            $this->addFlash('error', 'Olmadı. Doğru cevap: '.$result['correct_answer'].'. Çözüme bakıp sonra yeniden dene.');
+        }
+
+        return $this->redirect($back);
+    }
+
     #[Route('/veli/cocuk/{reference}/eksik-konular', name: 'app_parent_child_gaps', methods: ['GET'], requirements: ['reference' => '[a-f0-9]{20}'])]
     #[IsGranted('ROLE_PARENT')]
     public function parent(string $reference): Response
