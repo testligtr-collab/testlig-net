@@ -1,0 +1,10 @@
+/* M07: öğretmen notları */
+.snote__form { display: grid; gap: .45rem; max-width: 40rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
+.snote__form select, .snote__form textarea { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: 8px; padding: .45rem .6rem; font: inherit; }
+.snote__form .btn { justify-self: start; }
+.snote__title { font-size: 1.05rem; margin: 1.25rem 0 .5rem; }
+.snote__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.snote__list li { padding: .75rem 1rem; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; min-width: 0; overflow-wrap: anywhere; }
+.snote__meta { margin: 0 0 .3rem; color: #64748b; font-size: .85rem; }
+.snote__body { margin: 0; }
+.snote__unread { border-left: 4px solid var(--panel-accent, #2563eb) !important; }

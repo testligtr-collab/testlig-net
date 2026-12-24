@@ -290,4 +290,5 @@ enum SecurityAuditAction: string
     case PrivacyErasureRequested = 'privacy_erasure_requested';
     case PrivacyRequestCompleted = 'privacy_request_completed';
     case PrivacyRequestRejected = 'privacy_request_rejected';
+    case StudentNoteWritten = 'student_note_written';
 }

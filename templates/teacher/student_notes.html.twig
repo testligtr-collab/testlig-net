@@ -1,0 +1,21 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Öğrenci notları — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/student-notes.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<article class="workspace-card">
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        <a href="{{ path('app_teacher_classrooms') }}">Sınıflarım</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ classroom.name }} · Notlar</span>
+    </nav>
+    <h1>{{ classroom.name }} · öğrenci notları</h1>
+    <p>Öğrencine kısa bir geri bildirim yaz. Notu yalnız o öğrenci, sen ve kurum yöneticileri görür.</p>
+    {% include 'report/_student_notes.html.twig' with { action: path('app_teacher_student_notes', {reference: reference}), students: students, notes: notes } only %}
+</article>
+{% endblock %}
