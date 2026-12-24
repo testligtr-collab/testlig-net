@@ -1820,13 +1820,14 @@
       "id": "M33-privacy-requests",
       "module": "M33",
       "title": "KVKK veri talepleri: dışa aktarma, anonimleştirme, silme",
-      "status": "planned",
-      "source": "5 Ekim 2026 proje devir belgesi §8.14; 2026-12-09 kullanıcı kararıyla eklendi",
+      "status": "partial",
+      "source": "src/Privacy/PrivacyRequestManager.php",
       "depends_on": [
         "M03-user-admin"
       ],
       "evidence": [
-        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
+        "24.12.2026: Hesabım → Kişisel verilerim: kullanıcı verisini JSON indirir (denetim: privacy_data_exported) ve hesap silme talebi gönderir. Süper admin /yonetim/bolum/kvkk-talepleri ekranında anonimleştirir (ad/e-posta/telefon/kullanıcı adı/okul bilgisi/okul no silinir, üyelikler biter, giriş kapanır, sonuçlar adsız kalır) ya da gerekçeyle reddeder. Saklama süresi politikası ve sonuç e-postası yok; hukuk incelemesi ayrı."
       ],
       "pr_links": [],
       "acceptance": "Yetkili operatör kullanıcı veri dışa aktarma, anonimleştirme ve silme taleplerini kuyruklayıp sonuçlandırabilir; işlem denetim kaydıyla izlenir. Canlı kabul ayrı kanıt ister.",

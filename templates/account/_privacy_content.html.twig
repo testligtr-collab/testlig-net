@@ -1,0 +1,35 @@
+<div class="pui-page account-summary-page">
+    <div class="pui-page-head account-summary__head">
+        <div class="pui-page-head__text">
+            <h1>Kişisel verilerim</h1>
+            <p class="account-summary__lede">Kişisel verilerinin bir kopyasını indirebilir ya da hesabının silinmesini isteyebilirsin. Ayrıntılar <a href="{{ path('app_legal_privacy') }}">Gizlilik</a> metnindedir.</p>
+        </div>
+    </div>
+
+    <section class="pui-card pui-card--pad pui-stack">
+        <h2 class="pui-title-sm">Verilerimi indir</h2>
+        <p class="pui-copy">Hesap bilgilerin, profilin, kurum üyeliklerin ve test sonuçların tek bir dosyada (JSON) iner.</p>
+        <form method="post" action="{{ path('app_account_privacy_export') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('account_privacy_export') }}">
+            <button type="submit" class="pui-btn pui-btn--solid" data-testid="privacy-export">Verilerimi indir</button>
+        </form>
+    </section>
+
+    <section class="pui-card pui-card--pad pui-stack">
+        <h2 class="pui-title-sm">Hesabımın silinmesini istiyorum</h2>
+        {% if latest and latest.status.value == 'open' %}
+            <p class="pui-copy" data-testid="privacy-erasure-open">Silme talebin {{ latest.createdAt|date('d.m.Y', 'Europe/Istanbul') }} tarihinde alındı ve inceleniyor.</p>
+        {% else %}
+            {% if latest and latest.status.value == 'rejected' %}
+                <p class="pui-copy">Önceki talebin reddedildi: {{ latest.resolution }}</p>
+            {% endif %}
+            <p class="pui-copy">Talep onaylanınca adın, e-postan, telefonun, kullanıcı adın ve okul bilgilerin silinir; hesabına bir daha giriş yapılamaz. Öğretmenlerinin sınıf istatistikleri bozulmasın diye çözdüğün testlerin sonuçları adın olmadan saklanır.</p>
+            <form method="post" action="{{ path('app_account_privacy_erasure') }}" class="pui-stack">
+                <input type="hidden" name="_token" value="{{ csrf_token('account_privacy_erasure') }}">
+                <label>Not (isteğe bağlı)<br><textarea name="note" rows="2" maxlength="500"></textarea></label>
+                <label><input type="checkbox" name="confirm" value="1" required> Hesabımın silinmesini istediğimi onaylıyorum.</label>
+                <button type="submit" class="pui-btn pui-btn--warn" data-testid="privacy-erasure">Silme talebi gönder</button>
+            </form>
+        {% endif %}
+    </section>
+</div>

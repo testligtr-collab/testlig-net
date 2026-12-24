@@ -68,7 +68,7 @@ final class AdminNavBuilderTest extends WebTestCase
             'sales' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses'],
             'finance' => ['payments', 'webhooks', 'reconciliations'],
             'support' => ['support', 'tigi', 'notifications', 'contact_support'],
-            'system' => ['system', 'school_list', 'platform_settings', 'reports', 'audit'],
+            'system' => ['system', 'school_list', 'platform_settings', 'reports', 'audit', 'privacy_requests'],
         ];
 
         $seen = [];
@@ -220,7 +220,6 @@ final class AdminNavBuilderTest extends WebTestCase
     public function testRemainingNewPlannedSectionsReachableForSuperAdminOnly(): void
     {
         $keys = [
-            'kvkk-talepleri',
             'api-istemcileri',
             'duyurular',
             'kotuye-kullanim',
