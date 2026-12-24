@@ -57,6 +57,7 @@ use App\Enum\StudentEnrollmentStatus;
 use App\Enum\TeacherAssignmentRole;
 use App\Enum\TeacherAssignmentStatus;
 use App\Repository\InstitutionApplicationRepository;
+use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\QueryBuilder;
@@ -455,7 +456,7 @@ final class InstitutionWorkspaceQuery
             'can_submit' => $assessment instanceof Assessment && AssessmentStatus::Draft === $assessment->getStatus(),
             'can_publish' => $assessment instanceof Assessment
                 && AssessmentStatus::InReview === $assessment->getStatus()
-                && !$isAuthor,
+                && (!$isAuthor || PersonalTeacherWorkspace::isPersonal($institution)),
         ];
     }
 
@@ -1479,6 +1480,7 @@ final class InstitutionWorkspaceQuery
             InstitutionType::CourseCenter => 'Kurs',
             InstitutionType::TutoringCenter => 'Etüt merkezi',
             InstitutionType::Other => 'Diğer',
+            InstitutionType::Personal => 'Kişisel sınıflar',
         };
     }
 

@@ -52,6 +52,7 @@ use App\Repository\AssessmentSectionRepository;
 use App\Repository\QuestionAnswerKeyRepository;
 use App\Security\InstitutionAuthorizationCacheInvalidator;
 use App\Security\UserModulePermissionPolicy;
+use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
@@ -537,7 +538,10 @@ final class AssessmentManager
                 if (!$revisionAuthor instanceof User) {
                     throw AssessmentException::userNotFound();
                 }
-                if ($freshActor->getId()->equals($revisionAuthor->getId())) {
+                // Same exception as questions: a personal teacher workspace publishes only to
+                // that teacher's own classes (Görev 83).
+                if ($freshActor->getId()->equals($revisionAuthor->getId())
+                    && !PersonalTeacherWorkspace::isPersonal($lockedAssessment->getInstitution())) {
                     throw AssessmentException::reviewSeparation();
                 }
 

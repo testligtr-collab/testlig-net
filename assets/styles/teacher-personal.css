@@ -1,0 +1,11 @@
+/* Görev 83: öğretmenin kişisel sınıfları ve soru bankası giriş sayfaları */
+.tpw { display: grid; gap: 1rem; max-width: 1000px; }
+.tpw h1 { margin: 0 0 .3rem; }
+.tpw__lead { margin: 0; color: #64748b; max-width: 70ch; }
+.tpw-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.1rem 1.25rem; display: grid; gap: .75rem; align-content: start; }
+.tpw-card h2 { margin: 0; font-size: 1.1rem; }
+.tpw-muted { margin: 0; color: #64748b; }
+.tpw-steps { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; color: #334155; }
+.tpw-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+.tpw-card .pui-btn { justify-self: start; }
+.tpw-card-inner { display: grid; gap: .75rem; }

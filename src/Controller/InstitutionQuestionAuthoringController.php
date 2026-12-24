@@ -34,6 +34,7 @@ use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\InstitutionWorkspaceGate;
 use App\Service\InstitutionWorkspaceQuery;
 use App\Service\InvitationCodeDigestHasher;
+use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
 use App\Service\QuestionManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -289,7 +290,8 @@ final class InstitutionQuestionAuthoringController extends AbstractController
             'can_scan_image' => $this->actors->isActiveVerifiedSuperAdmin($this->account())
                 && null !== $this->pendingImages->sole($question, $revision),
             'can_submit' => QuestionStatus::Draft === $question->getStatus(),
-            'can_publish' => QuestionStatus::InReview === $question->getStatus() && !$authorId->equals($this->account()->getId()),
+            'can_publish' => QuestionStatus::InReview === $question->getStatus()
+                && (!$authorId->equals($this->account()->getId()) || PersonalTeacherWorkspace::isPersonal($question->getInstitution())),
             'show_answer' => $showKey,
         ];
     }

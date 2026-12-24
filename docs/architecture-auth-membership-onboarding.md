@@ -173,6 +173,12 @@ soruları ayrıca listelenir.
     `ROLE_MODERATOR`) üretmez.
 16. Public öğretmen kaydı doğrudan `ROLE_TEACHER` atamaz; ayrı pending başvuru gerekir.
 17. Öğretmen ve kurum yetkileri doğrulanmadan aktif kurumsal yetkiye dönüşmez.
+18a. **Öğretmenin kişisel sınıfları (Görev 83, 24.12.2026).** Kuruma bağlı olmayan, onaylı
+    öğretmen rolündeki kullanıcı kendi `personal_teacher` türündeki kurumunu açabilir; tek
+    sahip odur, en çok 5 etkin sınıf ve 200 etkin öğrenci. Bu çalışma alanında yazar kendi
+    sorusunu ve testini yayımlayabilir: yayın yalnız o öğretmenin kendi sınıflarında kullanım
+    demektir. Platform ve gerçek kurumlarda yazar/yayıncı ayrılığı aynen geçerlidir. Platform
+    Soru havuzuna geçiş yalnız süper admin kopyasıyla olur.
 18. **Kurum yönetimli öğrenci hesabı (Görev 82, 24.12.2026).** Kurum yöneticisi ya da
     öğretmen, tek bir öğrenci için **kişisel** hesap açabilir. Bu bir public self-service
     hesap değildir (madde 11 aynen geçerli) ve ortak hesap değildir (madde 9 aynen

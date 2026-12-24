@@ -27,7 +27,7 @@ final class AdminInstitutionCreateFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $typeChoices = [];
-        foreach (InstitutionType::cases() as $type) {
+        foreach (InstitutionType::organizational() as $type) {
             $typeChoices[$type->value] = $type;
         }
 
@@ -44,6 +44,7 @@ final class AdminInstitutionCreateFormType extends AbstractType
                     InstitutionType::CourseCenter => 'Kurs',
                     InstitutionType::TutoringCenter => 'Etüt merkezi',
                     InstitutionType::Other => 'Diğer',
+                    InstitutionType::Personal => 'Öğretmenin kişisel sınıfları',
                 },
                 'placeholder' => 'Tür seçin',
             ])

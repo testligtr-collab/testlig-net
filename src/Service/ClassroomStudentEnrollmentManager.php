@@ -26,6 +26,7 @@ use App\Repository\AcademicYearStudentEnrollmentGuardRepository;
 use App\Repository\ClassroomRepository;
 use App\Repository\ClassroomStudentEnrollmentRepository;
 use App\Security\InstitutionAuthorizationCacheInvalidator;
+use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -532,6 +533,19 @@ final class ClassroomStudentEnrollmentManager
 
     private function assertCapacityAvailable(Classroom $classroom): void
     {
+        $institution = $classroom->getInstitution();
+        if (PersonalTeacherWorkspace::isPersonal($institution)) {
+            $students = (int) $this->entityManager->createQueryBuilder()
+                ->select('COUNT(e.id)')
+                ->from(ClassroomStudentEnrollment::class, 'e')
+                ->andWhere('e.institution = :i')->setParameter('i', $institution->getId(), 'uuid')
+                ->andWhere('e.status = :s')->setParameter('s', StudentEnrollmentStatus::Active)
+                ->getQuery()
+                ->getSingleScalarResult();
+            if ($students >= PersonalTeacherWorkspace::MAX_STUDENTS) {
+                throw ClassroomStudentEnrollmentException::capacityExceeded();
+            }
+        }
         $capacity = $classroom->getCapacity();
         if (null === $capacity) {
             return;

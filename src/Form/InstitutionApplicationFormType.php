@@ -27,6 +27,7 @@ final class InstitutionApplicationFormType extends AbstractType
             ])
             ->add('proposedType', EnumType::class, [
                 'class' => InstitutionType::class,
+                'choices' => InstitutionType::organizational(),
                 'label' => 'Kurum türü',
                 'placeholder' => 'Seçiniz',
                 'choice_label' => static fn (InstitutionType $type): string => match ($type) {
@@ -34,6 +35,7 @@ final class InstitutionApplicationFormType extends AbstractType
                     InstitutionType::CourseCenter => 'Kurs merkezi',
                     InstitutionType::TutoringCenter => 'Dershane / etüt',
                     InstitutionType::Other => 'Diğer',
+                    InstitutionType::Personal => 'Öğretmenin kişisel sınıfları',
                 },
             ])
             ->add('acknowledgePendingReview', CheckboxType::class, [

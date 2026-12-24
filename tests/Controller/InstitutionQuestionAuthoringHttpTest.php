@@ -166,6 +166,80 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         self::assertStringNotContainsString('Kurum toplama', $other);
     }
 
+    public function testTeacherOpensPersonalWorkspaceAndPublishesOwnQuestionForOwnClasses(): void
+    {
+        $this->bootPeople();
+        $refs = $this->seedCurriculum();
+        $this->withKernel(function (): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $this->user('q-global-teacher@example.com'));
+        });
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-global-teacher@example.com');
+        $crawler = $teacher->request('GET', '/ogretmen/kisisel-siniflarim');
+        self::assertResponseIsSuccessful();
+        $teacher->submit($crawler->filter('[data-testid="personal-workspace-open"]')->form());
+        self::assertResponseRedirects('/kurum/siniflar');
+        $again = $this->csrf($teacher, 'teacher_personal_workspace_open');
+        $teacher->request('POST', '/ogretmen/kisisel-siniflarim', ['_token' => $again]);
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM institutions WHERE type = 'personal_teacher'"));
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM academic_years y INNER JOIN institutions i ON i.id = y.institution_id WHERE i.type = 'personal_teacher' AND y.status = 'active'"));
+
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-global-teacher@example.com');
+        $teacher->request('GET', '/ogretmen/soru-bankasi');
+        if ($teacher->getResponse()->isRedirect()) {
+            self::assertResponseRedirects('/kurum/soru-bankasi');
+        } else {
+            self::assertSelectorExists('[data-testid="teacher-bank-personal"]');
+        }
+        $teacher->request('GET', '/ogretmen/soru-bankasi/kisisel');
+        self::assertResponseRedirects('/kurum/soru-bankasi');
+        $crawler = $teacher->request('GET', '/kurum/sorular/yeni?ders='.$refs['subject'].'&sinif=1');
+        $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
+        $teacher->request('POST', '/kurum/sorular/yeni', array_merge($values, [
+            'stem' => 'Ogretmenin kendi sorusu',
+            'option_1' => 'Bir',
+            'option_2' => 'Iki',
+            'correct' => '1',
+            'outcome_ref' => $refs['outcome'],
+        ]));
+        self::assertResponseRedirects();
+        $teacher->followRedirect();
+        $teacher->submit($teacher->getCrawler()->selectButton('İncelemeye gönder')->form());
+        $teacher->followRedirect();
+        $teacher->submit($teacher->getCrawler()->selectButton('Yayınla')->form());
+        self::assertResponseRedirects();
+        self::assertSame('published', (string) $this->scalar("SELECT q.status FROM questions q INNER JOIN institutions i ON i.id = q.institution_id WHERE i.type = 'personal_teacher'"));
+
+        // Classroom cap of the personal workspace.
+        $this->withKernel(function (): void {
+            $years = static::getContainer()->get(\App\Repository\AcademicYearRepository::class);
+            self::assertInstanceOf(\App\Repository\AcademicYearRepository::class, $years);
+            $classrooms = static::getContainer()->get(\App\Service\ClassroomManager::class);
+            self::assertInstanceOf(\App\Service\ClassroomManager::class, $classrooms);
+            $year = $years->findOneBy([]);
+            self::assertInstanceOf(\App\Entity\AcademicYear::class, $year);
+            $actor = $this->user('q-global-teacher@example.com');
+            for ($i = 1; $i <= \App\Service\PersonalWorkspace\PersonalTeacherWorkspace::MAX_CLASSROOMS; ++$i) {
+                $classrooms->create($year, $actor, 'Kisisel '.$i, GradeLevel::Grade1, 'panel_create', 'A'.$i);
+            }
+            try {
+                $classrooms->create($year, $actor, 'Fazla sinif', GradeLevel::Grade1, 'panel_create', 'Z');
+                self::fail('Sixth classroom must be rejected.');
+            } catch (\App\Exception\ClassroomException) {
+            }
+        });
+
+        $student = $this->browser();
+        $this->login($student, 'q-student@example.com');
+        $crawler = $student->request('GET', '/ogretmen/kisisel-siniflarim');
+        self::assertSelectorNotExists('[data-testid="personal-workspace-open"]');
+        $student->request('POST', '/ogretmen/kisisel-siniflarim', ['_token' => $this->csrf($student, 'teacher_personal_workspace_open')]);
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM institutions WHERE type = 'personal_teacher'"));
+    }
+
     public function testRejectedWritesLeaveRecordsUnchanged(): void
     {
         $this->bootPeople();
