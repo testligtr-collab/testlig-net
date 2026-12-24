@@ -16,6 +16,7 @@
     {% set event_type_label = admin_webhook_event_type(event.eventType.value) %}
     <div class="container-xl aui-page admin-webhook-detail tl-p4 tl-p4-detail">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Finans',
             title: 'Ödeme bildirimi detayı',
             description: 'Bildirimin durumunu ve zamanını buradan görürsün.',
             back_href: path('app_admin_webhooks'),

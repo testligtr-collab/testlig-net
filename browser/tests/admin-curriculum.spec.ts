@@ -58,7 +58,7 @@ test('curriculum program tree, create error, delete block, and moderator view', 
     await page.getByRole('link', { name: 'İlkokul', exact: true }).click();
     await expect(page.getByRole('link', { name: '1. sınıf Aktif', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Yeni program', exact: true })).toBeVisible();
-    await expect(page.getByText('Sınıf düzeyi silinmez')).toBeVisible();
+    await expect(page.getByText('sınıf düzeyi silinmez')).toBeVisible();
     await expect(page.getByText(programName)).toBeVisible();
     await expect(page.getByText('Tarayici taslak')).toBeVisible();
     await expect(page.getByText('Örnek program')).toHaveCount(0);

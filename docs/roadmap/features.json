@@ -576,7 +576,8 @@
         "Production kurum sorusu yazılmadı. X08-classroom-pilot uygulanmadı. 390/768 kabulü açık.",
         "Kurum soru resmi yükleme altyapısı oluşturma sırasında JPEG, PNG veya WebP bağlar. Kurum ekranında mevcut taslağa yeni revision yüzeyi yoktur. Varlık pending ve scan pending kalır. Öğrenci görsel sunumu ve temiz tarama açıktır. M18-cloud-storage bağımlılığı açık kalır. PR https://github.com/testligtr-collab/testlig-net/pull/128",
         "src/Question/Image/Scan/QuestionImageScanner.php kurum görselini yalnız aynı kurum anahtarından okur. PR #129 sırasında canlı kurulum ve tarama kabulü açıktı. 2026-10-15 izole kurulum geçti; uygulama soketi ve production varlık taraması açık kaldı. Öğrenci görsel sunumu açık kalır. PR https://github.com/testligtr-collab/testlig-net/pull/129",
-        "Kurum soru ayrıntısındaki SuperAdmin POST yalnız güncel revision’a bağlı tek pending görseli tarar. Kurum üyeliği olmayan SuperAdmin bu ekranı açamaz. Owner veya manager tarama formu görmez ve POST reddedilir. Doğrulanmayan DNS yanıtı clean/ready yazmaz. Production varlık taraması ve öğrenci görsel sunumu açık kalır."
+        "Kurum soru ayrıntısındaki SuperAdmin POST yalnız güncel revision’a bağlı tek pending görseli tarar. Kurum üyeliği olmayan SuperAdmin bu ekranı açamaz. Owner veya manager tarama formu görmez ve POST reddedilir. Doğrulanmayan DNS yanıtı clean/ready yazmaz. Production varlık taraması ve öğrenci görsel sunumu açık kalır.",
+        "Görev 83 PR A (24.12.2026): kurum panelinde 'Soru bankası' listesi (/kurum/soru-bankasi): yalnız bu kurumun soruları, durum sekmeleri ve sayıları, sınıf süzgeci, arama, sayfalama; menüde Ölçme altında. Kod + yerel test; merge/deploy/production ayrı kanıt."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/114",
@@ -706,7 +707,8 @@
       "source": "src/Service/AssessmentAnalyticsReader.php",
       "depends_on": [],
       "evidence": [
-        "src/Service/AssessmentAnalyticsReader.php"
+        "src/Service/AssessmentAnalyticsReader.php",
+        "Görev 84 PR A (24.12.2026): outcome_mastery_snapshots (öğrenci × kazanım; yalnız aktif yayımlanmış kurum sonuçları + öğrencinin kendi platform pratiği; birincil hizalama, hizasız sorular ders bazında ayrı satır). Yayın/geri çekme ve pratik bitişinde öğrenci için yeniden hesap; app:reports:rebuild [--dry-run]. Sunucuda gece zamanlaması ayrı onay ister. Kod + yerel test."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -1642,7 +1644,12 @@
         "2026-12-21 kod (Görev 75, feature/x10-admin-design-p4): Admin Parti 4 satış, finans, destek ve sistem ekranları admin-v2 kart diline alındı. Paketler kart ızgarasıdır. Ödeme ve diğer satış/finans detaylarında Ne oldu? zaman çizelgesi vardır. Destek talepleri masaüstünde solda sekmeli liste, ortada konuşma ve mevcut yanıt formu, sağda talep sahibi kartıdır; mobilde liste ve konuşma ayrı ekrandır. Platform ayarlarında sekme listesi soldadır ve seçim satırları anahtar görünümündedir. Gizli anahtar alanları maskeli kalır. Kullanılmayan eski admin CSS kuralları silindi. Yanıt akışı, CSRF, form alan adları, rota ve yetki aynıdır. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır.",
         "2026-12-21 kod (Görev 77, fix/x10-admin-p4-rotus): Ödeme detayında Ne oldu? zaman çizelgesi hata kodu adımını yalnız hata kodu varken son adım olarak kırmızı gösterir. Uzlaştırma kaydı yoksa sağ kartta Henüz uzlaştırılmadı yazar. Platform ayarlarında Teknik bilgiler kartı yalnız içeriği varken basılır; ayar sürümü 0 içeriktir ve kart kapalı, kenarlıklı küçük kutu olarak kalır. Sistem durumu başlığı diğer sayfa başlıklarıyla aynı page-title aui-page-title sınıfını kullanır. Destek talepleri başlığı listede ve detayda zaten bu sınıf ve Space Grotesk yazı tipindedir. Geri bildirimler sayfasında seçili sekme turuncudur. Sol menüdeki bütün bağlantılar 1440 ve 390 px genişlikte görüntülendi. Denetim kayıtları, rol kartları ve mobil tablo sütunlarındaki düzen sorunları büyük olarak kayda bırakıldı. Ödeme, iade ve webhook mantığı, controller, servis ve testler değişmedi. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/308",
         "2026-12-22 kod (Görev 77b, fix/x10-admin-tables-mobile): Denetim kayıtları tablosunda sütunlara alt genişlik verildi; masaüstünde uzun aksiyon, aktör ve metadata değerleri tek satırda üç nokta ile kısaltılır ve tam metin title niteliğindedir. 1024 px altında denetim satırları etiketli kartlara döner. Rol kartları repeat(auto-fill, minmax(260px, 1fr)) ızgarasındadır; moderatör hesap adı ve e-postası title niteliği taşır. Bildirimler, Müfredat Yönetimi ve moderatör hesapları tabloları 768 px altında ortak aui-table--stack kalıbıyla kart listesine döner. Şubeler ve Akademik yıllar tabloları mevcut tarayıcı testinin ilk hücreyi table-cell olarak beklemesi nedeniyle 768 px altında aui-table--scroll-mobile ile tablo düzenini korur; birincil sütun en az 180 px genişliktedir ve tablo kendi kapsayıcısında yatay kayar. Mobil denetim kartında alan etiketi değerin üstündedir ve uzun metadata değeri kartın içinde kırılır. Ortak aui-btn--soft düğmesi beyaz zemin, gri kenarlık ve koyu metin kullanır; hover'da kenarlık turuncudur. Yönetim içeriğindeki bağlantılar koyu lacivert, hover'da turuncudur. Kalan mavi bilgi rozetleri ve rol rozetleri nötr renktedir; kurum detayındaki tür rozeti açık mavi kalır. Yalnız şablon ve CSS değişti. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/309",
-        "2026-12-23 kod (Görev 80, fix/x10-admin-mobile-small): Şube ve akademik yıl listeleri 768 px altında ortak aui-table--stack kalıbıyla kart olur; başlık, etiketli alanlar ve işlem düğmeleri kartın içindedir. Durum sekmeleri mobilde tek satır yatay şeritte kayar ve seçili sekme görünür alana gelir. Filtre seçimleri, arama kutusu ve Filtrele düğmesi 768 px altında tam genişliktedir. Ödeme ve webhook listeleri 768 px altında etiketli kart olur; sütun metni kartın içinde kırılır. Rota, yetki ve form alanları aynıdır. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/313"
+        "2026-12-23 kod (Görev 80, fix/x10-admin-mobile-small): Şube ve akademik yıl listeleri 768 px altında ortak aui-table--stack kalıbıyla kart olur; başlık, etiketli alanlar ve işlem düğmeleri kartın içindedir. Durum sekmeleri mobilde tek satır yatay şeritte kayar ve seçili sekme görünür alana gelir. Filtre seçimleri, arama kutusu ve Filtrele düğmesi 768 px altında tam genişliktedir. Ödeme ve webhook listeleri 768 px altında etiketli kart olur; sütun metni kartın içinde kırılır. Rota, yetki ve form alanları aynıdır. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/313",
+        "2026-12-24 kod (Görev 87 PR A, claude/g87-admin-layout): Canlı yönetim panelinde menüdeki bütün sayfalar 1077 px genişlikte gezildi; bozuk yerleşimler düzeltildi. Ortak sayfa başlığı dikey flex kapta sıkışıp üstten kırpılmaz; geri bağlantısı başlığın üstünde ayrı satırdadır ve açıklama kırılır. Sekme şeritleri her genişlikte tek satırdır ve sığmazsa kendi içinde yatay kayar. Soru havuzunda soru metni ilk satırda, rozetler ikinci satırda ve Düzenle sağdadır; zorluk düğmeleri yan yanadır. Sayı kartı etiketleri kelime ortasından bölünmez; beş kartlı satırlar tek sırada kalır. Destek gelen kutusunda liste sütunu sekmelere yetecek genişliktedir ve özet yatay durur. Hero kartında başlık görselin üstünde okunur kalır. Ana sayfa bölümlerinde 1280 px altında önizleme listenin altına iner. Yalnız CSS değişti; rota, yetki ve şablon aynıdır. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır; X10 partial kalır.",
+        "2026-12-24 kod (Görev 87 PR C, claude/g87-admin-text): Yönetim panelindeki teknik metinler sade Türkçeye çevrildi: oyun ve simülasyon sayfa açıklamaları, oyun ayrıntısındaki motor notu, Müfredat Yönetimi bilgi kutusu ve kademe kartları, sınıf ve akademik yıl bilgi kutuları, blog açıklaması, medya, video ve doküman boş durumları. Menü ve footer, SEO ve İletişim sayfalarındaki uzun kural listeleri varsayılan kapalı Ayrıntıları göster alanındadır. Kullanıcı filtrelerinde boş seçenekler Tüm durumlar, Tüm roller ve Doğrulama: tümü olarak okunur. Ödeme ve webhook metinleri bu PR'da değişmedi. Rota, yetki ve iş kuralı aynıdır. CI, merge ve production kabulü ayrıdır; X10 partial kalır.",
+        "2026-12-24 kod (Görev 87 PR B, claude/g87-admin-tables): Kullanıcılar tablosunda sütun genişlikleri içeriğe göre ayarlandı; rol rozeti kırpılmaz. Öğretmenler ve Sınıflar tablolarında kişi hücresi 240 px ile sınırlıdır, uzun e-posta üç noktayla kısalır, Detay ile aynı yere giden ⋯ simgesi 1400 px altında gizlenir. Öğrenme içeriklerinde Sürüm ve Yazar sütunları 1400 px altında gizlenir. Denetim kayıtları tablosu 1400 px altında 900 px alt genişliğe zorlanmaz; başlık Denetim kayıtları, sütunlar Zaman, İşlem, Kim, Sonuç, Ayrıntı olarak okunur. Öğretmen ve kurum başvuru sayfalarının başlıkları ayrıdır; Kurum başvuruları menüde Kurumlar grubundadır. Öğrenci kataloğu sayfasında menüde doğru öğe seçili görünür. Raporlarda uzun bağlantı yerine Sonuçları aç düğmesi vardır. Öğretmen rolü zaten olan başvuruda rol verme formu kapalı Rolü yeniden uygula alanındadır. Sistem durumu, Raporlar ve Denetim sayfalarında üst etiket Sistem görünür. Satış ve finans sayfaları, haber filtreleri ve yeni sayaçlar bu PR'da yoktur. CI, merge ve production kabulü ayrıdır; X10 partial kalır.",
+        "2026-12-24 kod (Görev 87 sol menü, claude/g87-admin-sidebar): Hüseyin'in okulblog yönetim paneli örneğiyle sol menü masaüstünde (992 px ve üstü) büyütüldü: bağlantılar 14,5 px yazı ve 40 px satır yüksekliğinde, simgeler 20 px, grup başlıkları 11,5 px ve 32 px yüksekliktedir; seçili öğe açık zeminli ve ince çerçevelidir. Menü artık tek açık grupta ekrana sığmak zorunda değildir; kendi içinde kayar. admin-menu-v2 tarayıcı testi açık grubun son bağlantısına kaydırarak ulaşıldığını ve sayfada yatay taşma olmadığını doğrular. Mobil menü değişmedi. CI, merge ve production kabulü ayrıdır; X10 partial kalır.",
+        "2026-12-24 kod (Görev 87 satış, finans ve haberler, claude/g87-sales-finance): Siparişler, Lisanslar, Teklifler ve Abonelikler sayfalarında üst etiket Satış; Ödemeler, Uzlaştırma ve ödeme bildirimi sayfalarında Finans görünür. Ödemeler filtresinde Durum ve Ortam serbest metin yerine Türkçe seçenekli listedir (Başlatıldı, Yetkilendirildi, Tahsil edildi, Başarısız, İptal; Test ortamı, Canlı); sunucu doğrulaması ve sorgu değişmedi. Ödeme bildirimlerinde Ölü mektup etiketi İşlenemedi olarak okunur; durum değeri aynıdır. Haberler sayfasında Toplam, Taslak, İncelemede ve Yayında sayı kartları ile Tümü, Taslak, İncelemede, Yayında, Arşiv sekmeleri vardır; sekme durum filtresi uygular, bilinmeyen değer Tümü sayılır. Ödeme, iade, webhook işleme mantığı değişmedi. CI, merge ve production kabulü ayrıdır; X10 partial kalır."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/313",
@@ -1900,6 +1907,40 @@
       ],
       "pr_links": [],
       "acceptance": "Kurum yöneticisi veya yetkili öğretmen sınıf etkinliği ekleyip yoklama kaydı tutabilir; öğrenci paneli yalnız kendi sınıfına ait kayıtları görür. Canlı kabul ayrı kanıt ister.",
+      "scope_decision": null
+    },
+    {
+      "id": "M11-teacher-question-bank",
+      "module": "M11",
+      "title": "Öğretmenin kendi Soru bankası ve kendi sınıflarına testleri",
+      "status": "planned",
+      "source": "Görev 83 (.cursor/tasks/2026-12-23-83-ogretmen-kendi-sorulari.md); 2026-12-24 Hüseyin kararı: öğretmen ve kurumda 'Soru bankası', admin'de 'Soru havuzu'",
+      "depends_on": [
+        "M11-platform-questions",
+        "M12-classroom-delivery"
+      ],
+      "evidence": [
+        "2026-12-24 kayıt: teacher kapsamı, öğretmen paneli Soru bankası ve yalnız kendi sınıflarına test planlandı; kod yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Öğretmen yalnız kendi sorularını görür/düzenler; testlerini yalnız atandığı sınıflara verir; öğrenci cevap anahtarı göremez; rol × kapsam × işlem yetki testleri yeşil.",
+      "scope_decision": null
+    },
+    {
+      "id": "M11-pool-copy-move",
+      "module": "M11",
+      "title": "Admin Soru havuzuna öğretmen/kurum sorusu kopyalama ve taşıma",
+      "status": "planned",
+      "source": "Görev 83 PR D; 2026-12-24 Hüseyin kararı",
+      "depends_on": [
+        "M11-teacher-question-bank",
+        "M11-institution-questions"
+      ],
+      "evidence": [
+        "2026-12-24 kayıt: süper admin için kaynak bilgisi korunan kopyala/taşı, onay penceresi ve denetim kaydı planlandı; kod yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Kopyalamada kaynak yerinde kalır ve bağlantı tutulur; taşımada sahibi düzenleyemez, testleri sabit revizyonla çalışır; ikisi de denetim kaydında.",
       "scope_decision": null
     }
   ]

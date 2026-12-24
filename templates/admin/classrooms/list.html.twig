@@ -53,7 +53,7 @@
 
         {% include 'admin/_ui/notice.html.twig' with {
             tone: 'info',
-            body: 'Öğretmen atanmamış sayacı yalnız aktif sınıfları kapsar. Sonlanmış öğretmen ataması atanmış sayılmaz. Öğrenci sayısı aktif kayıtlardır. Sayaçlar seçili filtreden bağımsızdır.'
+            body: 'Öğretmen atanmamış: aktif sınıflardan şu an öğretmeni olmayanlar. Öğrenci sayısı yalnız aktif kayıtları sayar. Üstteki sayılar filtreye göre değişmez.'
         } only %}
 
         <div class="card">

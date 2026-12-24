@@ -30,8 +30,8 @@ final class AdminNavBuilder
      */
     private const ADMIN_GROUPS = [
         ['id' => 'overview', 'label' => 'Panel', 'tone' => 'panel', 'ids' => ['dashboard']],
-        ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'institution_applications', 'role_permissions', 'teacher_profile']],
-        ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'branches', 'academic_years', 'classes', 'classrooms']],
+        ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile']],
+        ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes', 'classrooms']],
         ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'games', 'simulations']],
         ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'videos', 'storage']],
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
@@ -155,12 +155,13 @@ final class AdminNavBuilder
             $items[] = $this->item('classes', 'Sınıflar', 'app_admin_classrooms', $currentPath, '/yonetim/siniflar', false, 'classrooms');
         }
 
-        if ($this->adminAuthorization->canViewCatalog($actor)) {
+        $canCatalog = $this->adminAuthorization->canViewCatalog($actor);
+        if ($canCatalog) {
             $items[] = $this->item('catalog', 'Öğrenci kataloğu', 'app_admin_catalog', $currentPath, '/yonetim/mufredat', false, 'catalog');
         }
         if ($canCurriculum) {
             $item = $this->item('curriculum', 'Müfredat Yönetimi', 'app_admin_curriculum', $currentPath, '/yonetim/programlar', false, 'catalog');
-            if (!$item['current'] && ('/yonetim/mufredat' === $currentPath || str_starts_with($currentPath, '/yonetim/mufredat/'))) {
+            if (!$canCatalog && !$item['current'] && ('/yonetim/mufredat' === $currentPath || str_starts_with($currentPath, '/yonetim/mufredat/'))) {
                 $item['current'] = true;
             }
             $items[] = $item;

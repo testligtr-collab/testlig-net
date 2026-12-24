@@ -21,7 +21,7 @@
         {% if rows is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {
                 title: 'Gösterilecek platform dokümanı yok',
-                body: 'Platform ders içeriğinin güncel sürümüne bağlı bir PDF olduğunda burada görünür. Kurum kayıtları ve içeriğe bağlanmamış dosyalar listelenmez.',
+                body: 'Platform ders içeriğinin güncel sürümüne bağlı bir PDF olduğunda burada görünür. İçeriğe bağlanmamış dosyalar listelenmez.',
                 count_label: '0 kayıt'
             } only %}
         {% else %}

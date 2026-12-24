@@ -2,33 +2,43 @@
 
 {% block title %}{{ title }} — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/interactive-catalog.css') }}">
+{% endblock %}
+
 {% block student_content %}
+{% set is_sim = title == 'Simülasyonlar' %}
 <div class="pui-page interactive-catalog">
     {% include 'panel/_pui_page_head.html.twig' with {
         title: title,
         description: 'Sınıfına uygun etkinlikler. Sonuçlar hesabına kaydedilir.',
     } only %}
 
-    <form class="pui-card interactive-filters" method="get" action="{{ filter_action }}">
-        <label>Sınıf
-            <select name="sinif">
-                {% for level in 1..12 %}
-                    <option value="{{ level }}" {{ grade and grade.value == level ? 'selected' : '' }}>{{ level }}. sınıf</option>
-                {% endfor %}
-            </select>
-        </label>
-        <label>Ders
-            <select name="ders">
-                <option value="">Tümü</option>
-                {% for item in subjects %}
-                    <option value="{{ item.code }}" {{ subject == item.code ? 'selected' : '' }}>{{ item.name }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        <button class="pui-btn pui-btn--solid" type="submit">Filtrele</button>
-    </form>
-
-    <p class="interactive-best">Bu alandaki en iyi skorun: <strong data-interactive-best>{{ best_score is null ? '—' : best_score }}</strong></p>
+    <div class="icat-top">
+        <form class="pui-card interactive-filters icat-filters" method="get" action="{{ filter_action }}">
+            <label>Sınıf
+                <select name="sinif">
+                    {% for level in 1..12 %}
+                        <option value="{{ level }}" {{ grade and grade.value == level ? 'selected' : '' }}>{{ level }}. sınıf</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Ders
+                <select name="ders">
+                    <option value="">Tümü</option>
+                    {% for item in subjects %}
+                        <option value="{{ item.code }}" {{ subject == item.code ? 'selected' : '' }}>{{ item.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button class="pui-btn pui-btn--solid" type="submit">Filtrele</button>
+        </form>
+        <div class="icat-stats" aria-label="Özet">
+            <div class="icat-stat"><strong>{{ cards|length }}</strong><span>{{ is_sim ? 'simülasyon' : 'oyun' }}</span></div>
+            <div class="icat-stat icat-stat--best"><strong data-interactive-best>{{ best_score is null ? '—' : best_score }}</strong><span>en iyi skorun</span></div>
+        </div>
+    </div>
 
     {% if cards is empty %}
         {% include 'panel/_empty_state.html.twig' with {
@@ -39,24 +49,28 @@
             icon: 'questions',
         } only %}
     {% else %}
-        <div class="pui-catalog-grid" data-interactive-catalog>
+        <div class="icat-grid" data-interactive-catalog>
             {% for card in cards %}
-                <article class="pui-card interactive-card">
-                    <div class="pui-catalog-cover pui-catalog-cover--fallback">{{ card.subject }}</div>
-                    <div class="pui-catalog-body">
+                {% set tone = card.subject|length % 6 %}
+                <article class="interactive-card icat-card">
+                    <a class="icat-card__cover icat-tone-{{ tone }}" href="{{ card.href }}" tabindex="-1" aria-hidden="true">
+                        <span class="icat-card__emoji">{{ is_sim ? '🧪' : '🎮' }}</span>
+                        <span class="icat-card__type">{{ card.label }}</span>
+                    </a>
+                    <div class="icat-card__body">
+                        <span class="icat-card__chip">{{ card.grade }}. sınıf · {{ card.subject }}</span>
                         <h2>{{ card.title }}</h2>
-                        <p class="pui-muted">{{ card.grade }}. sınıf · {{ card.subject }} · {{ card.label }}</p>
-                        <a class="pui-btn pui-btn--solid" href="{{ card.href }}">Başla</a>
+                        <a class="pui-btn pui-btn--solid icat-card__cta" href="{{ card.href }}">Başla</a>
                     </div>
                 </article>
             {% endfor %}
         </div>
     {% endif %}
 
-    <section class="pui-card" aria-labelledby="interactive-recent-title">
+    <section class="pui-card pui-card--pad icat-recent" aria-labelledby="interactive-recent-title">
         <h2 id="interactive-recent-title">Son oynadıkların</h2>
         {% if recent is empty %}
-            <p>Henüz kayıtlı sonuç yok.</p>
+            <p class="pui-muted-copy">Henüz kayıtlı sonuç yok. Bir {{ is_sim ? 'simülasyon' : 'oyun' }} bitirdiğinde skorun burada görünür.</p>
         {% else %}
             <ul class="interactive-recent">
                 {% for attempt in recent %}

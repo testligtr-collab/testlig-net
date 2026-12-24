@@ -788,6 +788,68 @@ body.is-admin-panel:not(.is-workspace) .admin-sidebar__close {
     }
 }
 
+/* Görev 87: sol menü daha okunur (okulblog örneği) — büyük yazı, ferah satır, belirgin seçili öğe */
+@media (min-width: 992px) {
+    body.is-admin-panel:not(.is-workspace) .panel-sidebar__nav {
+        padding: 8px 12px 12px;
+        gap: 2px;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-link,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-link,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-link--flat,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel .panel-nav-link {
+        min-height: 40px !important;
+        padding: 0 12px !important;
+        gap: 12px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        font-weight: 500;
+        letter-spacing: 0;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-link .admin-icon,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-link .admin-icon {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-link.is-active,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"] {
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-link.is-active::before,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-link[aria-current="page"]::before {
+        top: 9px;
+        bottom: 9px;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-group,
+    body.is-admin-panel:not(.is-workspace) .panel-nav-group__toggle {
+        min-height: 32px !important;
+        padding: 0 12px;
+        margin-top: 4px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .panel-nav-group__chevron {
+        width: 8px;
+        height: 8px;
+    }
+
+    body.is-admin-panel:not(.is-workspace) .tl-sub:not([hidden]),
+    body.is-admin-panel:not(.is-workspace) .panel-nav-group__panel:not([hidden]) {
+        gap: 2px;
+        padding: 2px 0 6px;
+    }
+}
+
 /* CSP-safe replacements for former inline style= attributes (style-src 'self'). */
 body.is-admin-panel:not(.is-workspace) .tl-avatar-primary {
     background: #F97316;
@@ -3544,6 +3606,444 @@ body.is-admin-panel .tl-hero-grid {
     }
 }
 
+/* Görev 87: Müfredat kataloğu yeni tasarım (tl-cat2) */
+body.is-admin-panel .tl-cat2 {
+    --cat-line: #e6e8ef;
+    --cat-ink: #14213f;
+    --cat-muted: #5b6478;
+}
+
+body.is-admin-panel .tl-cat2-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 8px 12px;
+    border: 1px solid #dbe3f4;
+    border-radius: 10px;
+    background: #f5f8ff;
+    color: #334155;
+    font-size: 13.5px;
+}
+
+body.is-admin-panel .tl-cat2-hint a {
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-cat2 .tl-cat2-layout {
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+}
+
+/* Ağaç */
+body.is-admin-panel .tl-cat2-tree {
+    position: sticky;
+    top: 80px;
+    max-height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+body.is-admin-panel .tl-cat2-tree__search {
+    position: relative;
+    padding: 12px;
+    border-bottom: 1px solid var(--cat-line);
+    background: #fafbfd;
+}
+
+body.is-admin-panel .tl-cat2-tree__search-icon {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a94a8;
+    pointer-events: none;
+}
+
+body.is-admin-panel .tl-cat2-tree__search .form-control {
+    min-height: 38px;
+    padding-left: 34px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+body.is-admin-panel .tl-cat2-tree__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 8px 8px 12px;
+    scrollbar-width: thin;
+}
+
+body.is-admin-panel .tl-cat2 details > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+body.is-admin-panel .tl-cat2 details > summary::-webkit-details-marker {
+    display: none;
+}
+
+body.is-admin-panel .tl-cat2-grade + .tl-cat2-grade {
+    margin-top: 8px;
+}
+
+body.is-admin-panel .tl-cat2-grade__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cat-muted);
+}
+
+body.is-admin-panel .tl-cat2-grade__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--cat-ink);
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+body.is-admin-panel .tl-cat2-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+body.is-admin-panel .tl-cat2-row:hover {
+    background: #f4f6fa;
+}
+
+body.is-admin-panel .tl-cat2-chevron {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    border-right: 1.75px solid #8a94a8;
+    border-bottom: 1.75px solid #8a94a8;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+    margin-right: 2px;
+}
+
+body.is-admin-panel .tl-cat2 details[open] > summary > .tl-cat2-chevron {
+    transform: rotate(45deg);
+}
+
+body.is-admin-panel .tl-cat2-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    background: #f97316;
+}
+
+body.is-admin-panel .tl-cat2-icon[data-color="1"] { background: #2563eb; }
+body.is-admin-panel .tl-cat2-icon[data-color="2"] { background: #16a34a; }
+body.is-admin-panel .tl-cat2-icon[data-color="3"] { background: #7c3aed; }
+body.is-admin-panel .tl-cat2-icon[data-color="4"] { background: #db2777; }
+body.is-admin-panel .tl-cat2-icon[data-color="5"] { background: #0d9488; }
+body.is-admin-panel .tl-cat2-icon[data-color="6"] { background: #ca8a04; }
+body.is-admin-panel .tl-cat2-icon[data-color="7"] { background: #475569; }
+
+body.is-admin-panel .tl-cat2-row__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--cat-ink);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+body.is-admin-panel .tl-cat2-row--subject .tl-cat2-row__label {
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-cat2-row--unit .tl-cat2-row__label {
+    font-size: 13.5px;
+    color: #263450;
+}
+
+body.is-admin-panel .tl-cat2-row__label.is-current,
+body.is-admin-panel .tl-cat2-topic.is-current {
+    color: #c2410c;
+    font-weight: 700;
+}
+
+body.is-admin-panel .tl-cat2-row:has(> .tl-cat2-row__label.is-current) {
+    background: #fff4ec;
+}
+
+body.is-admin-panel .tl-cat2 .tl-cat2-count {
+    flex: 0 0 auto;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: var(--cat-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+body.is-admin-panel .tl-cat2-children {
+    margin-left: 20px;
+    padding-left: 8px;
+    border-left: 1px dashed #d6dbe6;
+}
+
+body.is-admin-panel .tl-cat2-topics {
+    list-style: none;
+    margin: 2px 0 6px 20px;
+    padding: 0 0 0 10px;
+    border-left: 1px solid #e3e7ef;
+}
+
+body.is-admin-panel .tl-cat2-topic {
+    position: relative;
+    display: block;
+    padding: 5px 8px;
+    border-radius: 6px;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+body.is-admin-panel .tl-cat2-topic:hover {
+    background: #f4f6fa;
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-topic.is-current {
+    background: #fff4ec;
+}
+
+/* Sağ ana alan */
+body.is-admin-panel .tl-cat2-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 16px;
+    padding: 18px 20px;
+    border-radius: 12px;
+}
+
+body.is-admin-panel .tl-cat2-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: var(--cat-muted);
+}
+
+body.is-admin-panel .tl-cat2-crumb {
+    color: var(--cat-muted);
+    text-decoration: none;
+}
+
+body.is-admin-panel a.tl-cat2-crumb:hover {
+    color: #c2410c;
+}
+
+body.is-admin-panel .tl-cat2-hero__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+body.is-admin-panel .tl-cat2-hero__title .card-title {
+    margin: 0;
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-kind {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #eef1f6;
+    color: var(--cat-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+body.is-admin-panel .tl-cat2-hero__actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+body.is-admin-panel .tl-cat2-stats {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+body.is-admin-panel .tl-cat2-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--cat-line);
+    border-radius: 10px;
+    background: #fafbfd;
+}
+
+body.is-admin-panel .tl-cat2-stat strong {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-stat span {
+    font-size: 12.5px;
+    color: var(--cat-muted);
+}
+
+body.is-admin-panel .tl-cat2-units {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    padding: 14px;
+}
+
+body.is-admin-panel .tl-cat2-unitcard {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--cat-line);
+    border-radius: 10px;
+    color: var(--cat-ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.is-admin-panel .tl-cat2-unitcard:hover {
+    border-color: #f9b583;
+    box-shadow: 0 4px 12px rgba(20, 33, 63, 0.06);
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-unitcard__num,
+body.is-admin-panel .tl-cat2-topicrow__num {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #fff4ec;
+    color: #c2410c;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+body.is-admin-panel .tl-cat2-unitcard__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-cat2-unitcard__text strong {
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+body.is-admin-panel .tl-cat2-unitcard__text small {
+    font-size: 12.5px;
+    color: var(--cat-muted);
+}
+
+body.is-admin-panel .tl-cat2-topiclist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.is-admin-panel .tl-cat2-topiclist li + li {
+    border-top: 1px solid var(--cat-line);
+}
+
+body.is-admin-panel .tl-cat2-topicrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--cat-ink);
+    text-decoration: none;
+}
+
+body.is-admin-panel .tl-cat2-topicrow:hover {
+    background: #fafbfd;
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-topicrow__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-cat2-topicrow__open {
+    font-size: 13px;
+    font-weight: 600;
+    color: #c2410c;
+    white-space: nowrap;
+}
+
+@media (max-width: 1199.98px) {
+    body.is-admin-panel .tl-cat2 .tl-cat2-layout {
+        grid-template-columns: minmax(250px, 290px) minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-cat2-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.is-admin-panel .tl-cat2 .tl-cat2-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-cat2-tree {
+        position: static;
+        max-height: 420px;
+    }
+
+    body.is-admin-panel .tl-cat2-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 /* Görev 75: Admin Parti 4 — satış, finans, destek ve sistem kartları. */
 body.is-admin-panel .tl-p4 .card,
 body.is-admin-panel .tl-p4 .aui-form-section,
@@ -4495,6 +4995,128 @@ body.is-admin-panel:not(.is-workspace) .aui-page .aui-avatar--blue {
     color: #c2410c;
 }
 
+/* Görev 87 PR B: tablolar masaüstünde sığsın */
+@media (min-width: 1024px) {
+    body.is-admin-panel .tl-users-table th:nth-child(1),
+    body.is-admin-panel .tl-users-table td:nth-child(1) { width: 27%; }
+    body.is-admin-panel .tl-users-table th:nth-child(2),
+    body.is-admin-panel .tl-users-table td:nth-child(2) { width: 16%; }
+    body.is-admin-panel .tl-users-table th:nth-child(3),
+    body.is-admin-panel .tl-users-table td:nth-child(3) { width: 23%; }
+    body.is-admin-panel .tl-users-table th:nth-child(4),
+    body.is-admin-panel .tl-users-table td:nth-child(4) { width: 11%; }
+    body.is-admin-panel .tl-users-table th:nth-child(5),
+    body.is-admin-panel .tl-users-table td:nth-child(5) { width: 13%; }
+    body.is-admin-panel .tl-users-table th:nth-child(6),
+    body.is-admin-panel .tl-users-table td:nth-child(6) { width: 8%; }
+
+    body.is-admin-panel .tl-users-table td .badge {
+        white-space: normal;
+        max-width: 100%;
+        text-align: left;
+    }
+}
+
+/* Öğretmenler ve Sınıflar: kişi hücresi dar kalsın, uzun e-posta üç noktayla kısalsın. */
+body.is-admin-panel .tl-people-cards .aui-table td:first-child {
+    max-width: 240px;
+}
+
+body.is-admin-panel .tl-people-cards .aui-table td:first-child .aui-person {
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-people-cards .aui-table td:first-child .aui-person__text {
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.is-admin-panel .tl-people-cards .aui-table td:first-child .aui-person__name,
+body.is-admin-panel .tl-people-cards .aui-table td:first-child .aui-person__sub {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1399.98px) and (min-width: 768px) {
+    /* Öğrenme içerikleri: Sürüm ve Yazar sütunları geniş ekranda görünür */
+    body.is-admin-panel .aui-lc-table {
+        min-width: 0;
+    }
+
+    body.is-admin-panel .aui-lc-table th:nth-child(4),
+    body.is-admin-panel .aui-lc-table td:nth-child(4),
+    body.is-admin-panel .aui-lc-table th:nth-child(7),
+    body.is-admin-panel .aui-lc-table td:nth-child(7) {
+        display: none;
+    }
+
+    body.is-admin-panel .aui-lc-table td:first-child {
+        min-width: 180px;
+    }
+
+    body.is-admin-panel .tl-people-cards .aui-table.aui-table--wide {
+        min-width: 0;
+    }
+
+    body.is-admin-panel .tl-people-cards .aui-table td .badge {
+        white-space: normal;
+        text-align: left;
+    }
+
+    body.is-admin-panel .tl-people-cards .aui-table th.aui-table__end,
+    body.is-admin-panel .tl-people-cards .aui-table td.aui-table__end {
+        width: 1%;
+    }
+
+    body.is-admin-panel .tl-people-cards .aui-table th,
+    body.is-admin-panel .tl-people-cards .aui-table td,
+    body.is-admin-panel .aui-lc-table th,
+    body.is-admin-panel .aui-lc-table td {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    /* Detay düğmesiyle aynı yere giden ⋯ simgesi dar ekranda gizlenir. */
+    body.is-admin-panel .tl-people-cards .aui-table td.aui-table__end .btn-list > .btn-icon[href] {
+        display: none;
+    }
+
+    /* İşlem sütunu: düğmeler yan yana sıkışmadan alt satıra geçebilir. */
+    body.is-admin-panel .tl-people-cards .aui-table td.aui-table__end .btn-list,
+    body.is-admin-panel .aui-lc-table td:last-child .btn-list {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    /* Denetim kayıtları: sütun alt genişlikleri dar ekrana göre */
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll .admin-audit-table { min-width: 0 !important; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(1),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__when-cell { min-width: 110px; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(4),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__outcome { min-width: 80px; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(2),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__action-cell { min-width: 120px; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(3),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__actor-cell { min-width: 80px; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(5),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__meta-cell { min-width: 140px; }
+}
+
+/* Görev 87: kapalı ayrıntı alanları (kural listeleri, rolü yeniden uygula) */
+body.is-admin-panel .tl-rules-details > summary {
+    cursor: pointer;
+    color: #14213f;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 0;
+}
+
+body.is-admin-panel .tl-rules-details[open] > summary {
+    margin-bottom: 8px;
+}
+
 /* Görev 78: Sistem → Okul listesi */
 body.is-admin-panel .admin-school-list .admin-school-suggestions {
     margin-bottom: 16px;
@@ -4991,5 +5613,640 @@ body.is-admin-panel .admin-school-form__checks {
     body.is-admin-panel:not(.is-workspace) .aui-page.admin-payment-page .aui-table-scroll > table.admin-payment-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before,
     body.is-admin-panel:not(.is-workspace) .aui-page.admin-webhook-page .aui-table-scroll > table.admin-webhook-table.aui-table--stack > tbody > tr > td:first-child[data-label]::before {
         content: none;
+    }
+}
+
+/* Görev 87 PR A: bozuk yerleşim düzeltmeleri */
+body.is-admin-panel:not(.is-workspace) .aui-page-header {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    height: auto;
+}
+
+/* Sayfa kabı dikey flex olduğunda kartlar ve başlıklar sıkışıp üstten kırpılmasın. */
+body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl.aui-page > * {
+    flex-shrink: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .panel-content > .container-xl.aui-page > .aui-tabs {
+    flex: 0 0 auto;
+    min-height: max-content;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page-header > .aui-back {
+    align-self: flex-start;
+    margin-bottom: 4px;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-page-lead {
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+/* Sekme şeritleri her genişlikte tek satır; sığmazsa yatay kayar (iki satıra kırılmaz). */
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs,
+body.is-admin-panel:not(.is-workspace) .nav.nav-tabs.aui-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-item {
+    flex: 0 0 auto;
+    max-width: none;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-tabs.nav-tabs .nav-link {
+    white-space: nowrap;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-qb-tabs-header .nav-tabs .nav-link {
+    padding: 8px 12px;
+}
+
+/* Soru havuzu: arama gömülü, kart iki satır */
+
+body.is-admin-panel:not(.is-workspace) .tl-qbank__list > .tl-qbank__search {
+    border: 0;
+    border-bottom: 1px solid #e6e8ef;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-qcard {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    padding: 12px 16px;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-qcard .aui-qb__identity {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-qcard .aui-qb__action {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-qcard__meta {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 6px 10px;
+    font-size: 13px;
+    color: #5b6478;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-qcard .aui-qb__usage {
+    min-width: 0;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-qcard__correct {
+    max-width: 18rem;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-qbank__filters .tl-diff-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+body.is-admin-panel:not(.is-workspace) .tl-qbank__filters .tl-diff-row .badge {
+    font-size: 12px;
+    padding: 5px 10px;
+    text-decoration: none;
+}
+
+@media (max-width: 767.98px) {
+    body.is-admin-panel:not(.is-workspace) .tl-qcard .aui-qb__action {
+        grid-row: 1;
+    }
+}
+
+/* Sayı kartı etiketleri kelime ortasından bölünmesin. */
+body.is-admin-panel:not(.is-workspace) .aui-stat__label {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    line-height: 1.3;
+}
+
+body.is-admin-panel:not(.is-workspace) .aui-stat__text {
+    min-width: 0;
+}
+
+/* Destek gelen kutusu: liste sütunu sekmelere yetecek genişlikte, özet yatay. */
+@media (max-width: 1399.98px) and (min-width: 992px) {
+    body.is-admin-panel .tl-inbox {
+        grid-template-columns: minmax(290px, 330px) minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-inbox__side .tl-datagrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+body.is-admin-panel .tl-inbox__tabs {
+    flex-wrap: wrap;
+    gap: 2px 4px;
+    padding: 8px 10px;
+}
+
+/* Hero kartı: başlık görselin üstünde okunur kalsın. */
+body.is-admin-panel .tl-hero-card__preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.75) 42%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+body.is-admin-panel .tl-hero-card__copy {
+    top: 40px;
+    max-width: 52%;
+}
+
+body.is-admin-panel .tl-hero-card__title {
+    overflow-wrap: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+body.is-admin-panel .tl-hero-card__bar {
+    justify-content: space-between;
+}
+
+body.is-admin-panel .tl-hero-card__target {
+    flex: 1 1 100%;
+    order: -1;
+}
+
+/* Ana sayfa bölümleri: dar ekranda önizleme alta insin, bölüm adları sıkışmasın. */
+@media (max-width: 1279.98px) {
+    body.is-admin-panel .tl-home-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+body.is-admin-panel .tl-home-row__title-line .aui-home-section-row__title {
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* Beş sayı kartlı satırlar tek sırada kalsın (beşinci kart tek başına alta düşmesin). */
+@media (min-width: 992px) {
+    body.is-admin-panel:not(.is-workspace) .aui-stat-row.row:has(> :nth-child(5):last-child) > * {
+        flex: 0 0 20%;
+        max-width: 20%;
+        width: 20%;
+    }
+}
+
+/* Görev 87: Soru Havuzu yeni tasarım (tl-qb2) */
+body.is-admin-panel .tl-qb2 {
+    --qb-line: #e6e8ef;
+    --qb-muted: #5b6478;
+    --qb-ink: #14213f;
+    --qb-orange: #f97316;
+}
+
+body.is-admin-panel .tl-qb2-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+body.is-admin-panel .tl-qb2-stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px 12px;
+    border: 1px solid var(--qb-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--qb-ink);
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(20, 33, 63, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    overflow: hidden;
+}
+
+body.is-admin-panel .tl-qb2-stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #cbd2e1;
+}
+
+body.is-admin-panel .tl-qb2-stat--all::before { background: var(--qb-ink); }
+body.is-admin-panel .tl-qb2-stat--published::before { background: #16a34a; }
+body.is-admin-panel .tl-qb2-stat--review::before { background: #f59e0b; }
+body.is-admin-panel .tl-qb2-stat--draft::before { background: #64748b; }
+body.is-admin-panel .tl-qb2-stat--archived::before { background: #94a3b8; }
+
+body.is-admin-panel .tl-qb2-stat:hover {
+    border-color: #cfd5e3;
+    box-shadow: 0 4px 12px rgba(20, 33, 63, 0.08);
+    color: var(--qb-ink);
+}
+
+body.is-admin-panel .tl-qb2-stat.is-current {
+    border-color: var(--qb-orange);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+body.is-admin-panel .tl-qb2-stat__value {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+body.is-admin-panel .tl-qb2-stat__label {
+    font-size: 13px;
+    color: var(--qb-muted);
+    font-weight: 500;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qbank__layout {
+    grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
+}
+
+body.is-admin-panel .tl-qb2.is-preview-open .tl-qbank__layout {
+    grid-template-columns: minmax(200px, 230px) minmax(0, 1fr) minmax(280px, 340px);
+}
+
+/* Sol filtre paneli */
+body.is-admin-panel .tl-qb2-filters {
+    position: sticky;
+    top: 80px;
+    border-radius: 12px;
+}
+
+body.is-admin-panel .tl-qb2-filters__title {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--qb-muted);
+}
+
+body.is-admin-panel .tl-qb2-filters .tl-grade-list {
+    gap: 2px;
+}
+
+body.is-admin-panel .tl-qb2-filters .tl-grade-node > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+body.is-admin-panel .tl-qb2-filters .tl-grade-node > summary::-webkit-details-marker {
+    display: none;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 34px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--qb-ink);
+    text-decoration: none;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link:hover {
+    background: #f4f6fa;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link.tl-tree-link--child {
+    padding-left: 24px;
+    font-size: 13.5px;
+    color: #334155;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link.is-current {
+    background: #fff4ec;
+    color: #c2410c;
+    font-weight: 600;
+    padding: 6px 10px;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link.tl-tree-link--child.is-current {
+    padding-left: 24px;
+}
+
+body.is-admin-panel .tl-qb2 .tl-tree__count {
+    min-width: 24px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: var(--qb-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link.is-current .tl-tree__count {
+    background: #fed7aa;
+    color: #9a3412;
+}
+
+body.is-admin-panel .tl-qb2-filters .form-select {
+    min-height: 38px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+body.is-admin-panel .tl-qb2-clear {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c2410c;
+    text-decoration: none;
+}
+
+body.is-admin-panel .tl-qb2-clear:hover {
+    text-decoration: underline;
+}
+
+/* Liste kartı ve arama çubuğu */
+body.is-admin-panel .tl-qb2-list {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+body.is-admin-panel .tl-qb2-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--qb-line);
+    background: #fafbfd;
+}
+
+body.is-admin-panel .tl-qb2-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-qb2-search__icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a94a8;
+    pointer-events: none;
+}
+
+body.is-admin-panel .tl-qb2-search .form-control {
+    min-height: 40px;
+    padding-left: 38px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+body.is-admin-panel .tl-qb2-search__btn {
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: var(--qb-ink);
+    color: #fff;
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-qb2-search__btn:hover {
+    background: #1d2d55;
+    color: #fff;
+}
+
+body.is-admin-panel .tl-qb2-toolbar__count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--qb-muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Soru satırı */
+body.is-admin-panel .tl-qb2 .tl-qcards {
+    display: flex;
+    flex-direction: column;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+    align-items: center;
+    padding: 14px 16px 14px 20px;
+    border-top: 0;
+    border-bottom: 1px solid var(--qb-line);
+    background: #fff;
+    transition: background 0.12s ease;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row:hover {
+    background: #fafbfd;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: #cbd2e1;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row--easy::before { background: #14b8a6; }
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row--mid::before { background: #f59e0b; }
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row--hard::before { background: #ef4444; }
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row .aui-qb__identity {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row__stem {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--qb-ink);
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row__path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--qb-muted);
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-dot {
+    color: #b6bfd0;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard__meta.tl-qb2-row__meta {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    font-size: 12.5px;
+    color: var(--qb-muted);
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row .aui-qb__action {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-preview-btn {
+    border: 1px solid var(--qb-line);
+    color: var(--qb-ink);
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row .aui-qb__action .btn {
+    min-height: 36px;
+    border-radius: 8px;
+}
+
+body.is-admin-panel .tl-qb2-diff {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #eef1f6;
+    color: #334155;
+}
+
+body.is-admin-panel .tl-qb2-diff::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.8;
+}
+
+body.is-admin-panel .tl-qb2-diff--easy { background: #e6f7f4; color: #0f766e; }
+body.is-admin-panel .tl-qb2-diff--mid { background: #fef3e2; color: #b45309; }
+body.is-admin-panel .tl-qb2-diff--hard { background: #fdecec; color: #b91c1c; }
+
+body.is-admin-panel .tl-qb2-answer {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #e9f7ee;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+body.is-admin-panel .tl-qb2 .aui-usage {
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-qb2 .aui-usage__empty {
+    font-size: 12px;
+}
+
+/* Önizleme paneli */
+body.is-admin-panel .tl-qb2 .tl-qbank__preview {
+    position: sticky;
+    top: 80px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(20, 33, 63, 0.08);
+}
+
+@media (max-width: 991.98px) {
+    body.is-admin-panel .tl-qb2-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1199.98px) {
+    body.is-admin-panel .tl-qb2-stat {
+        padding: 12px 12px 10px 14px;
+    }
+
+    body.is-admin-panel .tl-qb2-stat__value {
+        font-size: 22px;
+    }
+
+    body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-qb2 .tl-qb2-row .aui-qb__action {
+        grid-column: 1;
+        grid-row: 3;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.is-admin-panel .tl-qb2 .tl-qbank__layout,
+    body.is-admin-panel .tl-qb2.is-preview-open .tl-qbank__layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-qb2-filters,
+    body.is-admin-panel .tl-qb2 .tl-qbank__preview {
+        position: static;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body.is-admin-panel .tl-qb2-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.is-admin-panel .tl-qb2-stat__value {
+        font-size: 22px;
+    }
+
+    body.is-admin-panel .tl-qb2-toolbar__count {
+        margin-left: 0;
     }
 }

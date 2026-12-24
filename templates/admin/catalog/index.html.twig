@@ -17,14 +17,18 @@
             {% set header_actions = [{ kind: 'create', label: 'Yeni ders', href: path('app_admin_catalog_subject_new') }] %}
         {% endif %}
     {% endif %}
-    <div class="container-xl aui-page tl-catalog" data-controller="catalog-tree">
+    {% set subject_palette = ['#f97316', '#2563eb', '#16a34a', '#7c3aed', '#db2777', '#0d9488', '#ca8a04', '#475569'] %}
+    <div class="container-xl aui-page tl-catalog tl-cat2" data-controller="catalog-tree">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Eğitim içeriği',
             title: 'Müfredat kataloğu',
-            description: 'Sınıf, ders, ünite ve konu. Soldan seç, sağda düzenle.',
+            description: 'Öğrencinin gördüğü sınıf, ders, ünite ve konu ağacı. Soldan seç, sağda incele ve düzenle.',
             actions: header_actions
         } only %}
-        <p class="text-secondary">Program sürümü ve kazanım <a href="{{ path('app_admin_curriculum') }}">Müfredat Yönetimi</a> ekranındadır.</p>
+        <p class="tl-cat2-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v4h1"></path></svg>
+            <span>Program sürümleri ve kazanımlar ayrı ekranda: <a href="{{ path('app_admin_curriculum') }}">Müfredat Yönetimi</a></span>
+        </p>
 
         {% if subjects is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {
@@ -33,102 +37,144 @@
                 count_label: '0 kayıt'
             } only %}
         {% else %}
-            <div class="tl-catalog__layout">
-                <aside class="card tl-catalog__tree" aria-label="Müfredat ağacı">
-                    <div class="card-body">
+            <div class="tl-catalog__layout tl-cat2-layout">
+                <aside class="card tl-catalog__tree tl-cat2-tree" aria-label="Müfredat ağacı">
+                    <div class="tl-cat2-tree__search">
+                        <svg class="tl-cat2-tree__search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
                         <label class="visually-hidden" for="catalog-tree-q">Konu ara</label>
-                        <input class="form-control" id="catalog-tree-q" type="search" placeholder="Konu ara…" data-catalog-tree-target="query" data-action="input->catalog-tree#filter" value="{{ search }}">
-                        <nav class="tl-tree mt-3">
-                            {% for grade, rows in tree %}
-                                <details class="tl-tree__grade" open data-catalog-tree-target="node" data-label="{{ grade }}. sınıf">
-                                    <summary>{{ grade }}. sınıf</summary>
-                                    {% for row in rows %}
-                                        {% set subject = row.subject %}
-                                        {% set subject_open = selected and selected.subject and selected.subject.id.toRfc4122 == subject.id.toRfc4122 %}
-                                        <details class="tl-tree__subject" {% if subject_open %}open{% endif %} data-catalog-tree-target="node" data-label="{{ subject.name }}">
-                                            <summary>
-                                                <a href="{{ path('app_admin_catalog', { ders: subject.id.toRfc4122 }) }}" class="{{ subject_open and selected.kind == 'subject' ? 'is-current' : '' }}">{{ subject.name }}</a>
-                                                <span class="tl-tree__count">{{ row.unit_count }} ünite</span>
-                                            </summary>
+                        <input class="form-control" id="catalog-tree-q" type="search" placeholder="Ders, ünite veya konu ara…" data-catalog-tree-target="query" data-action="input->catalog-tree#filter" value="{{ search }}">
+                    </div>
+                    <nav class="tl-tree tl-cat2-tree__body">
+                        {% for grade, rows in tree %}
+                            <details class="tl-tree__grade tl-cat2-grade" open data-catalog-tree-target="node" data-label="{{ grade }}. sınıf">
+                                <summary class="tl-cat2-grade__head"><span class="tl-cat2-grade__pill">{{ grade }}</span> {{ grade }}. sınıf</summary>
+                                {% for row in rows %}
+                                    {% set subject = row.subject %}
+                                    {% set subject_open = selected and selected.subject and selected.subject.id.toRfc4122 == subject.id.toRfc4122 %}
+                                    <details class="tl-tree__subject tl-cat2-subject" {% if subject_open %}open{% endif %} data-catalog-tree-target="node" data-label="{{ subject.name }}">
+                                        <summary class="tl-cat2-row tl-cat2-row--subject">
+                                            <span class="tl-cat2-chevron" aria-hidden="true"></span>
+                                            <span class="tl-cat2-icon" data-color="{{ loop.index0 % subject_palette|length }}" aria-hidden="true">{{ subject.name|slice(0, 1)|upper }}</span>
+                                            <a href="{{ path('app_admin_catalog', { ders: subject.id.toRfc4122 }) }}" class="tl-cat2-row__label {{ subject_open and selected.kind == 'subject' ? 'is-current' : '' }}">{{ subject.name }}</a>
+                                            <span class="tl-tree__count tl-cat2-count">{{ row.unit_count }} ünite</span>
+                                        </summary>
+                                        <div class="tl-cat2-children">
                                             {% for unit_row in row.units %}
                                                 {% set unit = unit_row.unit %}
                                                 {% set unit_open = selected and selected.unit and selected.unit.id.toRfc4122 == unit.id.toRfc4122 %}
-                                                <details class="tl-tree__unit" {% if unit_open or subject_open %}open{% endif %} data-catalog-tree-target="node" data-label="{{ unit.name }}">
-                                                    <summary>
-                                                        <a href="{{ path('app_admin_catalog', { unite: unit.id.toRfc4122 }) }}" class="{{ unit_open and selected.kind == 'unit' ? 'is-current' : '' }}">{{ unit.name }}</a>
-                                                        <span class="tl-tree__count">{{ unit_row.topics|length }} konu</span>
+                                                <details class="tl-tree__unit tl-cat2-unit" {% if unit_open %}open{% endif %} data-catalog-tree-target="node" data-label="{{ unit.name }}">
+                                                    <summary class="tl-cat2-row tl-cat2-row--unit">
+                                                        <span class="tl-cat2-chevron" aria-hidden="true"></span>
+                                                        <a href="{{ path('app_admin_catalog', { unite: unit.id.toRfc4122 }) }}" class="tl-cat2-row__label {{ unit_open and selected.kind == 'unit' ? 'is-current' : '' }}">{{ unit.name }}</a>
+                                                        <span class="tl-tree__count tl-cat2-count">{{ unit_row.topics|length }}</span>
                                                     </summary>
-                                                    <ul class="tl-tree__topics">
+                                                    <ul class="tl-tree__topics tl-cat2-topics">
                                                         {% for topic in unit_row.topics %}
                                                             <li data-catalog-tree-target="node" data-label="{{ topic.name }}">
-                                                                <a href="{{ path('app_admin_catalog', { konu: topic.id.toRfc4122 }) }}" class="{{ selected and selected.topic and selected.topic.id.toRfc4122 == topic.id.toRfc4122 ? 'is-current' : '' }}">{{ topic.name }}</a>
+                                                                <a href="{{ path('app_admin_catalog', { konu: topic.id.toRfc4122 }) }}" class="tl-cat2-topic {{ selected and selected.topic and selected.topic.id.toRfc4122 == topic.id.toRfc4122 ? 'is-current' : '' }}">{{ topic.name }}</a>
                                                             </li>
                                                         {% endfor %}
                                                     </ul>
                                                 </details>
                                             {% endfor %}
-                                        </details>
-                                    {% endfor %}
-                                </details>
-                            {% endfor %}
-                        </nav>
-                    </div>
+                                        </div>
+                                    </details>
+                                {% endfor %}
+                            </details>
+                        {% endfor %}
+                    </nav>
                 </aside>
 
-                <section class="tl-catalog__main">
+                <section class="tl-catalog__main tl-cat2-main">
                     {% if selected %}
                         {% set subject = selected.subject %}
                         {% set title = selected.kind == 'topic' ? selected.topic.name : (selected.kind == 'unit' ? selected.unit.name : subject.name) %}
                         {% set status = selected.kind == 'topic' ? selected.topic.status : (selected.kind == 'unit' ? selected.unit.status : subject.status) %}
-                        <div class="card">
-                            <div class="card-header">
-                                <div>
-                                    <div class="page-pretitle mb-1">
-                                        {{ subject.gradeLevel.value }}. sınıf › {{ subject.name }}
-                                        {% if selected.unit %} › {{ selected.unit.name }}{% endif %}
-                                    </div>
+                        {% set kind_label = selected.kind == 'topic' ? 'Konu' : (selected.kind == 'unit' ? 'Ünite' : 'Ders') %}
+                        {% set detail_href = selected.kind == 'subject' ? path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) : (selected.kind == 'unit' ? path('app_admin_catalog_unit', {id: selected.unit.id.toRfc4122}) : path('app_admin_catalog_topic', {id: selected.topic.id.toRfc4122})) %}
+                        <div class="card tl-cat2-hero">
+                            <div class="tl-cat2-hero__body">
+                                <nav class="tl-cat2-crumbs" aria-label="Seçim yolu">
+                                    <span class="tl-cat2-crumb">{{ subject.gradeLevel.value }}. sınıf</span>
+                                    <span class="tl-cat2-crumb__sep" aria-hidden="true">›</span>
+                                    <a class="tl-cat2-crumb" href="{{ path('app_admin_catalog', { ders: subject.id.toRfc4122 }) }}">{{ subject.name }}</a>
+                                    {% if selected.unit %}
+                                        <span class="tl-cat2-crumb__sep" aria-hidden="true">›</span>
+                                        <a class="tl-cat2-crumb" href="{{ path('app_admin_catalog', { unite: selected.unit.id.toRfc4122 }) }}">{{ selected.unit.name }}</a>
+                                    {% endif %}
+                                </nav>
+                                <div class="tl-cat2-hero__title">
+                                    <span class="tl-cat2-kind">{{ kind_label }}</span>
                                     <h2 class="card-title">{{ title }}</h2>
                                 </div>
-                                <div class="card-actions">
-                                    {% include 'admin/_ui/status_chip.html.twig' with { code: status.value, label: status.labelTr } only %}
-                                    {% if selected.kind == 'subject' %}
-                                        <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_catalog_subject', {id: subject.id.toRfc4122}) }}">Detay</a>
-                                    {% elseif selected.kind == 'unit' %}
-                                        <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_catalog_unit', {id: selected.unit.id.toRfc4122}) }}">Detay</a>
-                                    {% else %}
-                                        <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_catalog_topic', {id: selected.topic.id.toRfc4122}) }}">Detay</a>
-                                    {% endif %}
-                                </div>
                             </div>
-                            <div class="card-body">
-                                <div class="tl-stat-grid">
-                                    <div class="tl-stat"><span>Konu</span><strong>{{ selected.topic_count }}</strong></div>
-                                    <div class="tl-stat"><span>Ünite</span><strong>{{ selected.unit_count }}</strong></div>
-                                    <div class="tl-stat"><span>İçerik</span><strong>{{ selected.content_count|default(0) }}</strong></div>
-                                    <div class="tl-stat"><span>Test</span><strong>{{ selected.test_count|default(0) }}</strong></div>
-                                </div>
+                            <div class="tl-cat2-hero__actions">
+                                {% include 'admin/_ui/status_chip.html.twig' with { code: status.value, label: status.labelTr } only %}
+                                <a class="btn btn-outline-secondary" href="{{ detail_href }}">Detay</a>
+                            </div>
+                            <div class="tl-cat2-stats">
+                                <div class="tl-cat2-stat"><strong>{{ selected.unit_count }}</strong><span>Ünite</span></div>
+                                <div class="tl-cat2-stat"><strong>{{ selected.topic_count }}</strong><span>Konu</span></div>
+                                <div class="tl-cat2-stat"><strong>{{ selected.content_count|default(0) }}</strong><span>İçerik</span></div>
+                                <div class="tl-cat2-stat"><strong>{{ selected.test_count|default(0) }}</strong><span>Test</span></div>
                             </div>
                         </div>
+
+                        {% if selected.kind == 'subject' %}
+                            {% set subject_units = [] %}
+                            {% for grade, rows in tree %}
+                                {% for row in rows %}
+                                    {% if row.subject.id.toRfc4122 == subject.id.toRfc4122 %}
+                                        {% set subject_units = row.units %}
+                                    {% endif %}
+                                {% endfor %}
+                            {% endfor %}
+                            {% if subject_units is not empty %}
+                                <div class="card mt-3">
+                                    <div class="card-header"><h2 class="card-title">Üniteler</h2></div>
+                                    <div class="tl-cat2-units">
+                                        {% for unit_row in subject_units %}
+                                            <a class="tl-cat2-unitcard" href="{{ path('app_admin_catalog', { unite: unit_row.unit.id.toRfc4122 }) }}">
+                                                <span class="tl-cat2-unitcard__num">{{ loop.index }}</span>
+                                                <span class="tl-cat2-unitcard__text">
+                                                    <strong>{{ unit_row.unit.name }}</strong>
+                                                    <small>{{ unit_row.topics|length }} konu · {{ unit_row.unit.status.labelTr }}</small>
+                                                </span>
+                                            </a>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endif %}
 
                         <div class="card mt-3">
                             <div class="card-header">
                                 <h2 class="card-title">Konular</h2>
+                                <div class="card-actions"><span class="tl-cat2-count">{{ selected.topics|length }}</span></div>
                             </div>
                             {% if selected.topics is empty %}
                                 <div class="card-body text-secondary">Bu seçimde konu yok.</div>
                             {% else %}
-                                <div class="list-group list-group-flush">
+                                <ol class="tl-cat2-topiclist">
                                     {% for topic in selected.topics %}
-                                        <a class="list-group-item list-group-item-action tl-topic-row" href="{{ path('app_admin_catalog_topic', {id: topic.id.toRfc4122}) }}">
-                                            <span>
-                                                <strong>{{ topic.name }}</strong>
-                                                <small class="d-block text-secondary">{{ topic.status.labelTr }}</small>
-                                            </span>
-                                            <span class="btn btn-sm btn-ghost-secondary">Aç</span>
-                                        </a>
+                                        <li>
+                                            <a class="tl-topic-row tl-cat2-topicrow" href="{{ path('app_admin_catalog_topic', {id: topic.id.toRfc4122}) }}">
+                                                <span class="tl-cat2-topicrow__num">{{ loop.index }}</span>
+                                                <strong class="tl-cat2-topicrow__name">{{ topic.name }}</strong>
+                                                {% include 'admin/_ui/status_chip.html.twig' with { code: topic.status.value, label: topic.status.labelTr } only %}
+                                                <span class="tl-cat2-topicrow__open">Aç <span aria-hidden="true">→</span></span>
+                                            </a>
+                                        </li>
                                     {% endfor %}
-                                </div>
+                                </ol>
                             {% endif %}
+                        </div>
+                    {% else %}
+                        <div class="card tl-cat2-empty">
+                            <div class="card-body">
+                                <h2 class="card-title">Bir ders seç</h2>
+                                <p class="text-secondary mb-0">Soldaki ağaçtan bir ders, ünite veya konu seçtiğinde ayrıntılar burada görünür.</p>
+                            </div>
                         </div>
                     {% endif %}
                 </section>

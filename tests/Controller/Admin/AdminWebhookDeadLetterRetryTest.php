@@ -261,7 +261,7 @@ final class AdminWebhookDeadLetterRetryTest extends WebTestCase
         }
 
         $client->request('GET', '/yonetim/webhook/'.$event->getId()->toRfc4122());
-        self::assertSelectorTextContains('body', 'Ölü mektup');
+        self::assertSelectorTextContains('body', 'İşlenemedi');
         self::assertSelectorTextContains('body', (string) $event->getAttemptCount());
         self::assertSelectorTextContains('body', 'conflict');
         self::assertSelectorExists('form[name="admin_webhook_dead_letter_requeue"]');

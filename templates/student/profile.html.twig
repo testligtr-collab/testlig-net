@@ -2,6 +2,11 @@
 
 {% block title %}Profilim — Öğrenci — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/interactive-catalog.css') }}">
+{% endblock %}
+
 {% block student_content %}
 <div class="pui-page">
     {% include 'panel/_pui_page_head.html.twig' with {
@@ -9,16 +14,23 @@
         description: 'Sınıf ve öğrenme bilgilerini buradan güncelleyebilirsin. E-posta ve parola için Hesabım sayfasını kullan.',
     } only %}
 
-    {% if institution_memberships is not empty %}
-        <section class="pui-card pui-card--pad" aria-labelledby="institution-heading">
-            <h2 id="institution-heading" class="pui-title-sm">Kurum ve sınıf</h2>
-            <ul class="pui-stack">
-                {% for membership in institution_memberships %}
-                    <li>{{ membership.institutionName }} · {{ membership.roleLabel }} · {{ membership.statusLabel }}{% if membership.classroomNames is not empty %} · {{ membership.classroomNames|join(', ') }}{% endif %}</li>
-                {% endfor %}
-            </ul>
-        </section>
-    {% endif %}
+    {% set me = app.user %}
+    <section class="pui-card sprof-hero" aria-labelledby="institution-heading">
+        <span class="sprof-hero__avatar" aria-hidden="true">{{ (me.firstName|slice(0, 1) ~ me.lastName|slice(0, 1))|upper }}</span>
+        <div class="sprof-hero__text">
+            <strong class="sprof-hero__name">{{ me.firstName }} {{ me.lastName }}</strong>
+            {% if not (me.email ends with ".invalid") %}<span class="sprof-hero__meta">{{ me.email }}</span>{% endif %}
+            <h2 id="institution-heading" class="sr-only">Kurum ve sınıf</h2>
+            {% if institution_memberships is not empty %}
+                <ul class="sprof-hero__chips">
+                    {% for membership in institution_memberships %}
+                        <li>{{ membership.institutionName }}{% if membership.classroomNames is not empty %} · {{ membership.classroomNames|join(', ') }}{% endif %} · {{ membership.statusLabel }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+        <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_student_test_history') }}">Geçmişim</a>
+    </section>
 
     <section class="pui-card pui-card--pad">
         {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'pui-form'}}) }}
