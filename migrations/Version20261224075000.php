@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Görev 85 PR C: user hide flags and per-account Tigi visibility.
  */
-final class Version20261224070000 extends AbstractMigration
+final class Version20261224075000 extends AbstractMigration
 {
     public function getDescription(): string
     {
