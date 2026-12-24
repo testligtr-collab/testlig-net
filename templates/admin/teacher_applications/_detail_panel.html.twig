@@ -81,6 +81,8 @@
                 <h3 class="tl-application-label">Öğretmen rolü</h3>
                 {% if row.holdsTeacherRole() %}
                     {% include 'admin/_ui/notice.html.twig' with { tone: 'success', body: 'Bu hesapta öğretmen rolü zaten var.', role: 'status' } only %}
+                    <details class="tl-rules-details">
+                        <summary>Rolü yeniden uygula</summary>
                 {% endif %}
                 <form class="aui-stack" method="post" action="{{ path('app_admin_teacher_application_grant_role', { id: application.id }) }}">
                     <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_grant_role') }}">
@@ -92,6 +94,9 @@
                         <button class="aui-btn aui-btn--primary" type="submit">Öğretmen rolü ver</button>
                     </div>
                 </form>
+                {% if row.holdsTeacherRole() %}
+                    </details>
+                {% endif %}
             </div>
         {% endif %}
     </div>

@@ -1,6 +1,6 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Başvurular — Testlig{% endblock %}
+{% block title %}Kurum başvuruları — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Kurum başvuruları' } only %}
@@ -12,12 +12,12 @@
     {% set institution_href_selected = selected_application and selected_application.createdInstitution and is_granted('ADMIN_INSTITUTIONS_VIEW') ? path('app_admin_institution_detail', { id: selected_application.createdInstitution.id }) : null %}
     <div class="container-xl aui-page" data-testid="institution-app-page">
         {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kişiler',
-            title: 'Başvurular',
-            description: 'Öğretmen ve kurum başvuruları. Soldan seç, sağda incele, tek tıkla karar ver.',
+            pretitle: 'Kurumlar',
+            title: 'Kurum başvuruları',
+            description: 'Başvuruyu soldan seç, sağda incele, tek tıkla karar ver.',
             actions: [{ kind: 'secondary', label: 'Öğretmen başvuruları', href: path('app_admin_teacher_applications') }]
         } only %}
-        <p class="text-secondary">Kurum başvuruları. Başvuru onayı kurum, üyelik veya rol vermez.</p>
+        <p class="text-secondary small">Başvuru onayı kurum, üyelik veya rol vermez.</p>
 
         <span class="visually-hidden" data-institution-app-summary="total">{{ summary.total }}</span>
         <span class="visually-hidden" data-institution-app-summary="pending">{{ summary.pending }}</span>

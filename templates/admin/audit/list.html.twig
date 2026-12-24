@@ -1,6 +1,6 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Denetim — Testlig{% endblock %}
+{% block title %}Denetim kayıtları — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Denetim' } only %}
@@ -9,8 +9,9 @@
 {% block panel_content %}
     <div class="container-xl aui-page admin-audit-list tl-p4 tl-p4-listpage">
         {% include 'admin/_ui/page_header.html.twig' with {
-            title: 'Güvenlik denetim olayları',
-            description: 'Sistem güvenlik olaylarını buradan görürsün.'
+            pretitle: 'Sistem',
+            title: 'Denetim kayıtları',
+            description: 'Giriş, yetki ve yönetim işlemlerinin kaydını buradan görürsün.'
         } only %}
 
         {% if webRuntimeIdentityEnabled and webRuntimeIdentityNonce %}
@@ -37,10 +38,10 @@
                     <thead>
                         <tr>
                             <th scope="col">Zaman</th>
-                            <th scope="col">Aksiyon</th>
-                            <th scope="col">Aktör</th>
+                            <th scope="col">İşlem</th>
+                            <th scope="col">Kim</th>
                             <th scope="col">Sonuç</th>
-                            <th scope="col">Metadata</th>
+                            <th scope="col">Ayrıntı</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -50,8 +51,8 @@
                             {% set outcome = admin_audit_outcome(row.outcome.value) %}
                             <tr>
                                 <td class="admin-audit__when-cell" data-label="Zaman">{{ row.occurredAt|utc_present }}</td>
-                                <td class="admin-audit__action-cell" data-label="Aksiyon"><span class="admin-audit__action" title="{{ action_label }}">{{ action_label }}</span></td>
-                                <td class="admin-audit__actor-cell" data-label="Aktör"><span class="admin-audit__actor" title="{{ actor_label }}">{{ actor_label }}</span></td>
+                                <td class="admin-audit__action-cell" data-label="İşlem"><span class="admin-audit__action" title="{{ action_label }}">{{ action_label }}</span></td>
+                                <td class="admin-audit__actor-cell" data-label="Kim"><span class="admin-audit__actor" title="{{ actor_label }}">{{ actor_label }}</span></td>
                                 <td class="admin-audit__outcome" data-label="Sonuç">
                                     {% include 'admin/_ui/status_chip.html.twig' with {
                                         code: row.outcome.value,
@@ -59,7 +60,7 @@
                                         variant: outcome.variant
                                     } only %}
                                 </td>
-                                <td class="admin-audit__meta-cell" data-label="Metadata">
+                                <td class="admin-audit__meta-cell" data-label="Ayrıntı">
                                     {% if row.metadata is empty %}
                                         <span class="admin-audit__meta-empty">—</span>
                                     {% else %}

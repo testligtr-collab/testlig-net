@@ -4993,3 +4993,125 @@ body.is-admin-panel .admin-school-form__checks {
         content: none;
     }
 }
+
+/* Görev 87 PR B: tablolar masaüstünde sığsın */
+@media (min-width: 1024px) {
+    body.is-admin-panel .tl-users-table th:nth-child(1),
+    body.is-admin-panel .tl-users-table td:nth-child(1) { width: 27%; }
+    body.is-admin-panel .tl-users-table th:nth-child(2),
+    body.is-admin-panel .tl-users-table td:nth-child(2) { width: 16%; }
+    body.is-admin-panel .tl-users-table th:nth-child(3),
+    body.is-admin-panel .tl-users-table td:nth-child(3) { width: 23%; }
+    body.is-admin-panel .tl-users-table th:nth-child(4),
+    body.is-admin-panel .tl-users-table td:nth-child(4) { width: 11%; }
+    body.is-admin-panel .tl-users-table th:nth-child(5),
+    body.is-admin-panel .tl-users-table td:nth-child(5) { width: 13%; }
+    body.is-admin-panel .tl-users-table th:nth-child(6),
+    body.is-admin-panel .tl-users-table td:nth-child(6) { width: 8%; }
+
+    body.is-admin-panel .tl-users-table td .badge {
+        white-space: normal;
+        max-width: 100%;
+        text-align: left;
+    }
+}
+
+/* Öğretmenler ve Sınıflar: kişi hücresi dar kalsın, uzun e-posta üç noktayla kısalsın. */
+body.is-admin-panel .tl-people-cards .aui-table td:first-child {
+    max-width: 240px;
+}
+
+body.is-admin-panel .tl-people-cards .aui-table td:first-child .aui-person {
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-people-cards .aui-table td:first-child .aui-person__text {
+    min-width: 0;
+    overflow: hidden;
+}
+
+body.is-admin-panel .tl-people-cards .aui-table td:first-child .aui-person__name,
+body.is-admin-panel .tl-people-cards .aui-table td:first-child .aui-person__sub {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1399.98px) and (min-width: 768px) {
+    /* Öğrenme içerikleri: Sürüm ve Yazar sütunları geniş ekranda görünür */
+    body.is-admin-panel .aui-lc-table {
+        min-width: 0;
+    }
+
+    body.is-admin-panel .aui-lc-table th:nth-child(4),
+    body.is-admin-panel .aui-lc-table td:nth-child(4),
+    body.is-admin-panel .aui-lc-table th:nth-child(7),
+    body.is-admin-panel .aui-lc-table td:nth-child(7) {
+        display: none;
+    }
+
+    body.is-admin-panel .aui-lc-table td:first-child {
+        min-width: 180px;
+    }
+
+    body.is-admin-panel .tl-people-cards .aui-table.aui-table--wide {
+        min-width: 0;
+    }
+
+    body.is-admin-panel .tl-people-cards .aui-table td .badge {
+        white-space: normal;
+        text-align: left;
+    }
+
+    body.is-admin-panel .tl-people-cards .aui-table th.aui-table__end,
+    body.is-admin-panel .tl-people-cards .aui-table td.aui-table__end {
+        width: 1%;
+    }
+
+    body.is-admin-panel .tl-people-cards .aui-table th,
+    body.is-admin-panel .tl-people-cards .aui-table td,
+    body.is-admin-panel .aui-lc-table th,
+    body.is-admin-panel .aui-lc-table td {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    /* Detay düğmesiyle aynı yere giden ⋯ simgesi dar ekranda gizlenir. */
+    body.is-admin-panel .tl-people-cards .aui-table td.aui-table__end .btn-list > .btn-icon[href] {
+        display: none;
+    }
+
+    /* İşlem sütunu: düğmeler yan yana sıkışmadan alt satıra geçebilir. */
+    body.is-admin-panel .tl-people-cards .aui-table td.aui-table__end .btn-list,
+    body.is-admin-panel .aui-lc-table td:last-child .btn-list {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    /* Denetim kayıtları: sütun alt genişlikleri dar ekrana göre */
+    body.is-admin-panel .aui-page.admin-audit-list .aui-table-scroll .admin-audit-table { min-width: 0 !important; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(1),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__when-cell { min-width: 110px; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(4),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__outcome { min-width: 80px; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(2),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__action-cell { min-width: 120px; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(3),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__actor-cell { min-width: 80px; }
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table th:nth-child(5),
+    body.is-admin-panel .aui-page.admin-audit-list .admin-audit-table .admin-audit__meta-cell { min-width: 140px; }
+}
+
+/* Görev 87: kapalı ayrıntı alanları (kural listeleri, rolü yeniden uygula) */
+body.is-admin-panel .tl-rules-details > summary {
+    cursor: pointer;
+    color: #14213f;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 4px 0;
+}
+
+body.is-admin-panel .tl-rules-details[open] > summary {
+    margin-bottom: 8px;
+}

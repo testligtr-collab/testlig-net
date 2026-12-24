@@ -30,8 +30,8 @@ test('admin audit list layout, outcomes, long metadata, pagination', async ({ pa
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto(listPath);
-    await expect(page.getByRole('heading', { level: 1, name: 'Güvenlik denetim olayları' })).toBeVisible();
-    await expect(page.getByText('Sistem güvenlik olaylarını buradan görürsün.')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Denetim kayıtları' })).toBeVisible();
+    await expect(page.getByText('Giriş, yetki ve yönetim işlemlerinin kaydını buradan görürsün.')).toBeVisible();
     if (viewport.width >= 1024) {
       await expect(page.getByRole('link', { name: 'Denetim kayıtları', exact: true })).toBeVisible();
     }
