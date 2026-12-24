@@ -593,6 +593,62 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
         self::assertSelectorTextContains('section[aria-labelledby="continue-heading"]', 'Şu anda devam eden bir testin yok.');
     }
 
+    public function testMasteryReportsStayInsideTeacherAndInstitutionScope(): void
+    {
+        $ctx = $this->institutionClass('mrep');
+        $refs = $this->references($ctx['assessment'], $ctx['classroom']);
+        $em = static::getContainer()->get(\Doctrine\ORM\EntityManagerInterface::class);
+        self::assertInstanceOf(\Doctrine\ORM\EntityManagerInterface::class, $em);
+        $subjectId = $ctx['subject']->getId();
+        $em->getConnection()->executeStatement(
+            'INSERT INTO outcome_mastery_snapshots (user_id, outcome_key, subject_id, learning_outcome_id, correct_count, total_count, awarded_points, maximum_points, last_attempt_at, updated_at)
+             VALUES (?, ?, ?, NULL, 2, 8, 2, 8, UTC_TIMESTAMP(), UTC_TIMESTAMP())',
+            [$ctx['student']->getId()->toBinary(), 'u'.bin2hex($subjectId->toBinary()), $subjectId->toBinary()],
+        );
+        $studentName = $ctx['student']->getFirstName();
+        $teacherEmail = $ctx['teacher']->getEmail();
+        $ownerEmail = $ctx['owner']->getEmail();
+        $studentEmail = $ctx['student']->getEmail();
+        self::ensureKernelShutdown();
+
+        $client = static::createClient();
+        $this->login($client, $teacherEmail);
+        $client->request('GET', '/ogretmen/siniflarim');
+        self::assertSelectorExists('[data-testid="teacher-class-report"]');
+        $client->request('GET', '/ogretmen/siniflar/'.$refs['classroom'].'/rapor');
+        self::assertResponseIsSuccessful();
+        $html = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString($studentName, $html);
+        self::assertStringContainsString('Yeterli veri yok', $html);
+        self::assertStringNotContainsString($studentEmail, $html);
+        $client->request('GET', '/ogretmen/siniflar/'.$refs['classroom'].'/rapor.csv');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString($studentName, (string) $client->getResponse()->getContent());
+        $client->request('GET', '/ogretmen/siniflar/'.str_repeat('b', 20).'/rapor');
+        self::assertResponseStatusCodeSame(404);
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->login($client, $ownerEmail);
+        $client->request('GET', '/kurum/raporlar/kazanimlar');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-testid="report-classrooms"]');
+        $client->request('GET', '/kurum/raporlar/kazanimlar?sinif='.$refs['classroom']);
+        self::assertStringContainsString($studentName, (string) $client->getResponse()->getContent());
+        $client->request('GET', '/kurum/raporlar/kazanimlar?sinif='.$refs['classroom'].'&bicim=csv');
+        self::assertStringContainsString('text/csv', (string) $client->getResponse()->headers->get('Content-Type'));
+        $client->request('GET', '/kurum/raporlar/kazanimlar?sinif='.str_repeat('c', 20));
+        self::assertResponseStatusCodeSame(404);
+        $client->request('GET', '/ogretmen/siniflar/'.$refs['classroom'].'/rapor');
+        self::assertResponseStatusCodeSame(404);
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->login($client, $teacherEmail);
+        $client->request('GET', '/kurum/raporlar/kazanimlar');
+        self::assertResponseStatusCodeSame(403);
+    }
+
     public function testTeacherClassroomResultHttpDoesNotLeakOrWrite(): void
     {
         $ctx = $this->institutionClass('httpr');

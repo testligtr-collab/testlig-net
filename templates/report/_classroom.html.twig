@@ -1,0 +1,55 @@
+{# Görev 84 PR C/D: classroom outcome report. Vars: report, min_group, weak_below, csv_href #}
+{% set r = report %}
+<section class="gap-summary" aria-label="Özet">
+    <div class="gap-summary__item"><strong>{{ r.studentCount }}</strong><span>öğrenci</span></div>
+    <div class="gap-summary__item"><strong>{{ r.studentsWithData }}</strong><span>sonucu olan</span></div>
+    <div class="gap-summary__item"><strong>{{ r.outcomes|length }}</strong><span>kazanım satırı</span></div>
+</section>
+<p class="gap-note">Yalnız yayımlanmış sonuçlar ve öğrencilerin kendi pratikleri sayılır. {{ min_group }}'dan az öğrencinin verisi olan kazanımlarda sınıf ortalaması gösterilmez. <a href="{{ csv_href }}" data-testid="report-csv">CSV indir</a></p>
+
+<section class="pui-card pui-card--pad gap-subject">
+    <h2>Kazanımlara göre sınıf</h2>
+    {% if r.outcomes is empty %}
+        <p class="pui-muted-copy">Bu sınıf için henüz yayımlanmış sonuç yok.</p>
+    {% else %}
+        <ul class="gap-rows" data-testid="report-outcomes">
+            {% for o in r.outcomes %}
+                <li class="gap-row{% if o.suppressed %} gap-row--few{% elseif o.percent < weak_below %} gap-row--weak{% endif %}">
+                    <span class="gap-row__label">
+                        {% if o.code %}<span class="gap-row__code">{{ o.code }}</span>{% endif %}
+                        <span>{{ o.subject }} — {{ o.description }}</span>
+                    </span>
+                    {% if o.suppressed %}
+                        <span class="gap-row__muted">Yeterli veri yok</span>
+                        <span class="gap-row__val"><small>{{ o.students }} öğrenci</small></span>
+                    {% else %}
+                        <meter class="gap-row__bar" min="0" max="100" low="{{ weak_below }}" high="80" optimum="100" value="{{ o.percent ?? 0 }}" aria-label="%{{ o.percent }} doğru">%{{ o.percent }}</meter>
+                        <span class="gap-row__val">%{{ o.percent }} <small>{{ o.students }} öğr.</small></span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>
+
+<section class="pui-card pui-card--pad gap-subject">
+    <h2>Öğrenciler</h2>
+    {% if r.students is empty %}
+        <p class="pui-muted-copy">Bu sınıfta etkin öğrenci yok.</p>
+    {% else %}
+        <ul class="gap-rows" data-testid="report-students">
+            {% for s in r.students %}
+                <li class="gap-row{% if s.weak > 0 %} gap-row--weak{% endif %}">
+                    <span class="gap-row__label"><span>{{ s.name }}</span></span>
+                    {% if s.percent is null %}
+                        <span class="gap-row__muted">Henüz sonuç yok</span>
+                        <span class="gap-row__val"></span>
+                    {% else %}
+                        <meter class="gap-row__bar" min="0" max="100" low="{{ weak_below }}" high="80" optimum="100" value="{{ s.percent }}" aria-label="%{{ s.percent }} doğru">%{{ s.percent }}</meter>
+                        <span class="gap-row__val">%{{ s.percent }} <small>{{ s.weak }} zayıf</small></span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>

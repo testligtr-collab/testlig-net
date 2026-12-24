@@ -1,0 +1,16 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}{{ classroom.name }} — Kazanım raporu — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-gaps.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<div class="pui-page gap-page">
+    <a class="pui-back" href="{{ path('app_teacher_classrooms') }}">← Sınıflarım</a>
+    <h1>{{ classroom.name }} · Kazanım raporu</h1>
+    {% include 'report/_classroom.html.twig' with {report: report, min_group: min_group, weak_below: weak_below, csv_href: path('app_teacher_classroom_report', {reference: reference, _format: 'csv'})} only %}
+</div>
+{% endblock %}
