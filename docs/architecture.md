@@ -243,6 +243,10 @@ HTML indeks, CSP ve çerçeve kararı `ResponseSecurityPolicySubscriber` içinde
 
 Kurum sınıfı ödev atama, metin teslimi ve öğretmen değerlendirmesi için **önerilen** ürün/mimari karar: `docs/architecture-homework.md`. Uygulama, entity ve HTTP yüzeyi henüz yoktur. `AssessmentType::HomeworkBlueprint` ve `/yonetim/bolum/odevler` yer tutucusu ödev ürünü değildir. İlk dilim metin tabanlıdır (dosya yok; `M18-local-pdf` sonraki dilimde kalır); teslim gövdesi yalnız öğrenci sahibi ve güncel yetkili atayan öğretmenedir; değerlendirme sayısal puansız etiket + metindir; Admin/SA/owner otomatik gövde okumaz.
 
+## Tigi bilgi tabanı (Görev 85 PR A)
+
+Hazır yanıtlı Tigi asistanının kaynağı veri tabanıdır. `tigi_answers` bölüm, kanal, soru, anahtar kelimeler, düz metin yanıt (en fazla 1.000 karakter), en fazla üç `{etiket, route}` düğmesi, sıra, aktiflik ve onay bekliyor bayrağını tutar. Düğme yalnız izin verilen Symfony route adını kabul eder. `tigi_chips` bölüm başına hazır soru düğmelerini sıralar. `tigi_settings` tek satırda aç/kapa ve karşılama, bilinmeyen, konu dışı, kişisel bilgi uyarı metinlerini tutar. `app:tigi:seed` varsayılan olarak dry-run çalışır; `--apply` yalnız eksik `source_id` satırlarını ekler ve mevcut kaydı ezmez. Widget, yönetim ekranı ve WhatsApp bu dilimde yoktur.
+
 ## Sonraki aşamalar
 
 Davet akışları, paneller, gerçek ödeme sağlayıcı entegrasyonu + checkout yüzeyi (2.17 domain temeli üzerine) ve ders/öğrenci deneyimi ayrı görevlerle eklenecektir.
