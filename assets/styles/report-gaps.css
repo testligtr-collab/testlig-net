@@ -36,3 +36,10 @@
     .gap-row__label > span:last-child { white-space: normal; }
     .gap-row__code { display: inline-block; margin-right: .35rem; }
 }
+.gap-row__muted { color: #94a3b8; font-size: .85rem; }
+.gap-row--weak .gap-row__val { color: #c2410c; }
+.rep-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .6rem; }
+.rep-card { display: grid; gap: .2rem; padding: .8rem 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; color: inherit; }
+.rep-card span { color: #64748b; font-size: .85rem; }
+.rep-card .rep-card__pct { color: #1e3a8a; font-weight: 800; font-size: 1rem; }
+.rep-card.is-active { border-color: #1e3a8a; box-shadow: 0 0 0 2px rgba(30,58,138,.15); }

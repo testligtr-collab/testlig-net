@@ -1,0 +1,34 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Kazanım raporu — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-gaps.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<div class="pui-page gap-page">
+    <h1>Kazanım raporu</h1>
+    <p class="gap-note">Sınıf seç; kazanım kazanım sınıf başarısını ve öğrencilerin zayıf kazanım sayısını gör.</p>
+    {% if cards is empty %}
+        <p class="student-form-card">Etkin sınıf yok.</p>
+    {% else %}
+        <ul class="rep-cards" data-testid="report-classrooms">
+            {% for c in cards %}
+                <li>
+                    <a class="rep-card{% if c.reference == selected_reference %} is-active{% endif %}" href="{{ path('app_institution_mastery_report', {sinif: c.reference}) }}">
+                        <strong>{{ c.name }}</strong>
+                        <span>{{ c.grade }}. sınıf · {{ c.students }} öğrenci</span>
+                        <span class="rep-card__pct">{{ c.percent is null ? 'Yeterli veri yok' : '%' ~ c.percent }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {% if report %}
+        <h2>{{ selected.name }}</h2>
+        {% include 'report/_classroom.html.twig' with {report: report, min_group: min_group, weak_below: weak_below, csv_href: path('app_institution_mastery_report', {sinif: selected_reference, bicim: 'csv'})} only %}
+    {% endif %}
+</div>
+{% endblock %}

@@ -240,7 +240,7 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['overview']],
                     ['label' => 'Okul', 'items' => ['classrooms', 'teachers', 'students', 'years']],
-                    ['label' => 'Ölçme', 'items' => ['question_bank', 'tests']],
+                    ['label' => 'Ölçme', 'items' => ['question_bank', 'tests', 'mastery_report']],
                     ['label' => 'Hesap', 'items' => ['notifications', 'support']],
                 ],
                 'items' => [
@@ -251,6 +251,7 @@ final class PanelNavBuilder
                     ['id' => 'years', 'label' => 'Eğitim dönemleri', 'route' => 'app_institution_academic_years', 'icon' => 'calendar'],
                     ['id' => 'question_bank', 'label' => 'Soru bankası', 'route' => 'app_institution_question_bank', 'icon' => 'questions', 'routes' => ['app_institution_question_bank', 'app_institution_question_new', 'app_institution_question_show']],
                     ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_institution_tests', 'icon' => 'tests'],
+                    ['id' => 'mastery_report', 'label' => 'Kazanım raporu', 'route' => 'app_institution_mastery_report', 'icon' => 'audit', 'routes' => ['app_institution_mastery_report']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
                 ],

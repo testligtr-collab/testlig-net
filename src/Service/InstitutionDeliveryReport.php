@@ -207,6 +207,48 @@ final class InstitutionDeliveryReport
         return $cards;
     }
 
+    /**
+     * The active classroom behind a reference, only when the actor teaches it now (Görev 84).
+     */
+    public function teacherClassroom(User $actor, string $classroomReference): ?Classroom
+    {
+        foreach ($this->teacherClassroomsRaw($actor) as $classroom) {
+            if (hash_equals($this->hasher->workspaceReference('classroom', $classroom->getId()), strtolower($classroomReference))) {
+                return $classroom;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @return list<Classroom>
+     */
+    private function teacherClassroomsRaw(User $actor): array
+    {
+        /** @var list<ClassroomTeacherAssignment> $assignments */
+        $assignments = $this->entityManager->createQueryBuilder()
+            ->select('assignment', 'classroom', 'institution')
+            ->from(ClassroomTeacherAssignment::class, 'assignment')
+            ->innerJoin('assignment.classroom', 'classroom')
+            ->innerJoin('classroom.institution', 'institution')
+            ->innerJoin('assignment.teacherMembership', 'membership')
+            ->andWhere('membership.user = :actor')
+            ->andWhere('membership.role = :role')
+            ->andWhere('membership.status = :membershipStatus')
+            ->andWhere('assignment.status = :assignmentStatus')
+            ->andWhere('classroom.status = :classroomStatus')
+            ->setParameter('actor', $actor->getId(), 'uuid')
+            ->setParameter('role', InstitutionMembershipRole::Teacher)
+            ->setParameter('membershipStatus', InstitutionMembershipStatus::Active)
+            ->setParameter('assignmentStatus', TeacherAssignmentStatus::Active)
+            ->setParameter('classroomStatus', ClassroomStatus::Active)
+            ->getQuery()
+            ->getResult();
+
+        return array_map(static fn (ClassroomTeacherAssignment $a): Classroom => $a->getClassroom(), $assignments);
+    }
+
     public function teacherInstitution(User $actor, string $classroomReference): ?Institution
     {
         $classroomReference = strtolower($classroomReference);
