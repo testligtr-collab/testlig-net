@@ -1,0 +1,60 @@
+{# Görev 84 PR B: shared outcome mastery body for student and parent. Vars: report, weak_below, min_questions, viewer ('student'|'parent') #}
+{% set t = report.totals %}
+{% if t.total == 0 %}
+    {% include 'panel/_empty_state.html.twig' with {
+        title: viewer == 'parent' ? 'Henüz yeterli sonuç yok.' : 'Henüz yeterli sonuç yok.',
+        description: viewer == 'parent' ? 'Çocuğun test çözdükçe ve sonuçları yayımlandıkça burada kazanım kazanım başarısı görünür.' : 'Test çözdükçe hangi konularda iyi olduğunu ve nereye çalışman gerektiğini burada görürsün.',
+        action_href: viewer == 'student' ? path('app_student_tests') : null,
+        action_label: viewer == 'student' ? 'Testlere git' : null,
+        icon: 'tests',
+    } only %}
+{% else %}
+    <section class="gap-summary" aria-label="Özet">
+        <div class="gap-summary__item"><strong>{{ t.total }}</strong><span>soru çözüldü</span></div>
+        <div class="gap-summary__item"><strong>%{{ t.total > 0 ? ((100 * t.correct / t.total)|round) : 0 }}</strong><span>doğru</span></div>
+        <div class="gap-summary__item gap-summary__item--weak"><strong>{{ report.weak|length }}</strong><span>çalışılacak kazanım</span></div>
+    </section>
+
+    <section class="pui-card pui-card--pad gap-weak" data-testid="gaps-weak">
+        <h2>{% if viewer == 'parent' %}Çalışması gereken konular{% else %}Önce bunlara çalış{% endif %}</h2>
+        {% if report.weak is empty %}
+            <p class="pui-muted-copy">Şu an %{{ weak_below }}'ın altında kalan, en az {{ min_questions }} soru çözülmüş bir kazanım yok. 👏</p>
+        {% else %}
+            <ol class="gap-weak__list">
+                {% for w in report.weak|slice(0, 8) %}
+                    <li class="gap-weak__item">
+                        <span class="gap-weak__pct">%{{ w.percent }}</span>
+                        <span class="gap-weak__text">
+                            <strong>{{ w.description }}</strong>
+                            <small>{{ w.subject }}{% if w.topic %} · {{ w.topic }}{% endif %} · {{ w.code }} · {{ w.correct }}/{{ w.total }} doğru</small>
+                        </span>
+                        {% if viewer == 'student' %}<a class="pui-btn pui-btn--ghost pui-btn--sm" href="{{ path('app_student_courses') }}">Konuyu tekrar et</a>{% endif %}
+                    </li>
+                {% endfor %}
+            </ol>
+            <p class="pui-muted-copy gap-note">Bu kazanımlara özel pratik testler yakında burada önerilecek.</p>
+        {% endif %}
+    </section>
+
+    {% for subject in report.subjects %}
+        <section class="pui-card pui-card--pad gap-subject">
+            <header class="gap-subject__head">
+                <h2>{{ subject.name }}</h2>
+                <span class="gap-subject__pct">%{{ subject.percent }} <small>({{ subject.correct }}/{{ subject.total }})</small></span>
+            </header>
+            <ul class="gap-rows">
+                {% for r in subject.rows %}
+                    <li class="gap-row gap-row--{{ r.state }}">
+                        <span class="gap-row__label">
+                            {% if r.code %}<span class="gap-row__code">{{ r.code }}</span>{% endif %}
+                            <span>{{ r.topic ? r.topic ~ ' — ' : '' }}{{ r.description }}</span>
+                        </span>
+                        <meter class="gap-row__bar" min="0" max="100" low="{{ weak_below }}" high="80" optimum="100" value="{{ r.percent }}" aria-label="%{{ r.percent }} doğru">%{{ r.percent }}</meter>
+                        <span class="gap-row__val">%{{ r.percent }} <small>{{ r.correct }}/{{ r.total }}</small>{% if r.state == 'few' %} <em>az soru</em>{% endif %}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endfor %}
+    <p class="pui-muted-copy gap-note">Yalnız yayımlanmış test sonuçları ve kendi pratiklerin sayılır. Bir kazanım en az {{ min_questions }} soruyla değerlendirilir.</p>
+{% endif %}

@@ -1,0 +1,19 @@
+{% extends 'parent/layout.html.twig' %}
+
+{% block title %}{{ child_name }} — Eksik konular — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-gaps.css') }}">
+{% endblock %}
+
+{% block parent_content %}
+<div class="pui-page gap-page">
+    <a class="pui-back" href="{{ path('app_parent_child', {reference: child_reference}) }}">← {{ child_name }}</a>
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Eksik konular',
+        description: child_name ~ ' için kazanım kazanım başarı ve çalışılması gereken konular.',
+    } only %}
+    {% include 'report/_gaps.html.twig' with {report: report, weak_below: weak_below, min_questions: min_questions, viewer: 'parent'} only %}
+</div>
+{% endblock %}

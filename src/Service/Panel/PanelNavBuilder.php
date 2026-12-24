@@ -155,7 +155,7 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Öğren', 'items' => ['courses', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
-                    ['label' => 'Ben', 'items' => ['history', 'notifications', 'support', 'profile']],
+                    ['label' => 'Ben', 'items' => ['gaps', 'history', 'notifications', 'support', 'profile']],
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_student_dashboard', 'icon' => 'dashboard', 'routes' => ['app_student_dashboard']],
@@ -165,6 +165,7 @@ final class PanelNavBuilder
                     ['id' => 'tests', 'label' => 'Testlerim', 'route' => 'app_student_tests', 'icon' => 'tests', 'routes' => ['app_student_tests', 'app_student_test_show', 'app_student_test_solve', 'app_student_test_result']],
                     ['id' => 'homeworks', 'label' => 'Ödevlerim', 'route' => 'app_student_homeworks', 'icon' => 'learning_contents', 'routes' => ['app_student_homeworks', 'app_student_homework_show', 'app_student_homework_draft', 'app_student_homework_submit']],
                     ['id' => 'qna', 'label' => 'Soru-Cevap', 'route' => 'app_student_qna_index', 'icon' => 'questions', 'routes' => ['app_student_qna_index', 'app_student_qna_new', 'app_student_qna_show']],
+                    ['id' => 'gaps', 'label' => 'Eksik konularım', 'route' => 'app_student_gaps', 'icon' => 'audit', 'routes' => ['app_student_gaps']],
                     ['id' => 'history', 'label' => 'Geçmişim', 'route' => 'app_student_test_history', 'icon' => 'clock', 'routes' => ['app_student_test_history']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
@@ -189,7 +190,7 @@ final class PanelNavBuilder
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_parent_dashboard', 'icon' => 'dashboard', 'routes' => ['app_parent_dashboard']],
-                    ['id' => 'children', 'label' => 'Çocuklarım', 'route' => 'app_parent_children', 'icon' => 'users', 'routes' => ['app_parent_children', 'app_parent_child', 'app_parent_link']],
+                    ['id' => 'children', 'label' => 'Çocuklarım', 'route' => 'app_parent_children', 'icon' => 'users', 'routes' => ['app_parent_children', 'app_parent_child', 'app_parent_child_gaps', 'app_parent_link']],
                     ['id' => 'tests', 'label' => 'Test sonuçları', 'route' => 'app_parent_tests', 'icon' => 'tests', 'routes' => ['app_parent_tests']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],

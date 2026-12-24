@@ -151,6 +151,15 @@ final class ParentLinkQuery
         ));
     }
 
+    /**
+     * The linked child behind a parent's child reference, or null when the link does not
+     * hold. Same rule as the child page.
+     */
+    public function studentForParent(User $parent, string $reference): ?User
+    {
+        return $this->linkForParentReference($parent, $reference)?->getStudent();
+    }
+
     private function linkForParentReference(User $parent, string $reference): ?ParentStudentLink
     {
         foreach ($this->verifiedLinksForParent($parent) as $link) {

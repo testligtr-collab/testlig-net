@@ -1,0 +1,18 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Eksik konularım — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-gaps.css') }}">
+{% endblock %}
+
+{% block student_content %}
+<div class="pui-page gap-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Eksik konularım',
+        description: 'Çözdüğün testlere göre kazanım kazanım başarın ve önce çalışman gereken konular.',
+    } only %}
+    {% include 'report/_gaps.html.twig' with {report: report, weak_below: weak_below, min_questions: min_questions, viewer: 'student'} only %}
+</div>
+{% endblock %}
