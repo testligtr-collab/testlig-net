@@ -443,11 +443,12 @@
       "id": "M08-lesson-progress",
       "module": "M08",
       "title": "Ders etkinliği, son ders ve ilerleme",
-      "status": "planned",
-      "source": "V1: StudentContentActivity; V2 test kartı ayrı",
+      "status": "partial",
+      "source": "src/Learning/StudentTopicProgressTracker.php",
       "depends_on": [],
       "evidence": [
-        "V1: StudentContentActivity; V2 test kartı ayrı"
+        "V1: StudentContentActivity; V2 test kartı ayrı",
+        "24.12.2026: öğrencinin açtığı konu kaydedilir; konu sayfasında 'Konuyu bitirdim' / 'Yeniden aç'; ünite sayfasında 'Başladın' / '✓ Bitti'; panelde devam eden test yoksa 'Kaldığın yerden devam et' son açılan konuyu gösterir (student_topic_progress, tek SQL upsert). Ders etkinliği/süre ölçümü ve öğretmen görünümü yok."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",

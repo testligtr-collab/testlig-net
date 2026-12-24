@@ -26,6 +26,9 @@
                     <li>
                         <a class="pui-catalog-card student-catalog-card" href="{{ path('app_student_course_topic', {subjectSlug: subject.slug, unitSlug: unit.slug, topicSlug: topic.slug}) }}">
                             <span class="pui-catalog-card__title student-catalog-card__title">{{ topic.name }}</span>
+                            {% if progress[topic.id] is defined %}
+                                <span class="pui-pill pui-pill--soft" data-testid="topic-state">{{ progress[topic.id] ? '✓ Bitti' : 'Başladın' }}</span>
+                            {% endif %}
                             {% if topic.summary %}
                                 <span class="pui-catalog-card__meta">{{ topic.summary|length > 160 ? topic.summary|slice(0, 160) ~ '…' : topic.summary }}</span>
                             {% endif %}
