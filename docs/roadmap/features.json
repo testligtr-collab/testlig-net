@@ -576,7 +576,8 @@
         "Production kurum sorusu yazılmadı. X08-classroom-pilot uygulanmadı. 390/768 kabulü açık.",
         "Kurum soru resmi yükleme altyapısı oluşturma sırasında JPEG, PNG veya WebP bağlar. Kurum ekranında mevcut taslağa yeni revision yüzeyi yoktur. Varlık pending ve scan pending kalır. Öğrenci görsel sunumu ve temiz tarama açıktır. M18-cloud-storage bağımlılığı açık kalır. PR https://github.com/testligtr-collab/testlig-net/pull/128",
         "src/Question/Image/Scan/QuestionImageScanner.php kurum görselini yalnız aynı kurum anahtarından okur. PR #129 sırasında canlı kurulum ve tarama kabulü açıktı. 2026-10-15 izole kurulum geçti; uygulama soketi ve production varlık taraması açık kaldı. Öğrenci görsel sunumu açık kalır. PR https://github.com/testligtr-collab/testlig-net/pull/129",
-        "Kurum soru ayrıntısındaki SuperAdmin POST yalnız güncel revision’a bağlı tek pending görseli tarar. Kurum üyeliği olmayan SuperAdmin bu ekranı açamaz. Owner veya manager tarama formu görmez ve POST reddedilir. Doğrulanmayan DNS yanıtı clean/ready yazmaz. Production varlık taraması ve öğrenci görsel sunumu açık kalır."
+        "Kurum soru ayrıntısındaki SuperAdmin POST yalnız güncel revision’a bağlı tek pending görseli tarar. Kurum üyeliği olmayan SuperAdmin bu ekranı açamaz. Owner veya manager tarama formu görmez ve POST reddedilir. Doğrulanmayan DNS yanıtı clean/ready yazmaz. Production varlık taraması ve öğrenci görsel sunumu açık kalır.",
+        "Görev 83 PR A (24.12.2026): kurum panelinde 'Soru bankası' listesi (/kurum/soru-bankasi): yalnız bu kurumun soruları, durum sekmeleri ve sayıları, sınıf süzgeci, arama, sayfalama; menüde Ölçme altında. Kod + yerel test; merge/deploy/production ayrı kanıt."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/114",
@@ -1904,6 +1905,40 @@
       ],
       "pr_links": [],
       "acceptance": "Kurum yöneticisi veya yetkili öğretmen sınıf etkinliği ekleyip yoklama kaydı tutabilir; öğrenci paneli yalnız kendi sınıfına ait kayıtları görür. Canlı kabul ayrı kanıt ister.",
+      "scope_decision": null
+    },
+    {
+      "id": "M11-teacher-question-bank",
+      "module": "M11",
+      "title": "Öğretmenin kendi Soru bankası ve kendi sınıflarına testleri",
+      "status": "planned",
+      "source": "Görev 83 (.cursor/tasks/2026-12-23-83-ogretmen-kendi-sorulari.md); 2026-12-24 Hüseyin kararı: öğretmen ve kurumda 'Soru bankası', admin'de 'Soru havuzu'",
+      "depends_on": [
+        "M11-platform-questions",
+        "M12-classroom-delivery"
+      ],
+      "evidence": [
+        "2026-12-24 kayıt: teacher kapsamı, öğretmen paneli Soru bankası ve yalnız kendi sınıflarına test planlandı; kod yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Öğretmen yalnız kendi sorularını görür/düzenler; testlerini yalnız atandığı sınıflara verir; öğrenci cevap anahtarı göremez; rol × kapsam × işlem yetki testleri yeşil.",
+      "scope_decision": null
+    },
+    {
+      "id": "M11-pool-copy-move",
+      "module": "M11",
+      "title": "Admin Soru havuzuna öğretmen/kurum sorusu kopyalama ve taşıma",
+      "status": "planned",
+      "source": "Görev 83 PR D; 2026-12-24 Hüseyin kararı",
+      "depends_on": [
+        "M11-teacher-question-bank",
+        "M11-institution-questions"
+      ],
+      "evidence": [
+        "2026-12-24 kayıt: süper admin için kaynak bilgisi korunan kopyala/taşı, onay penceresi ve denetim kaydı planlandı; kod yok."
+      ],
+      "pr_links": [],
+      "acceptance": "Kopyalamada kaynak yerinde kalır ve bağlantı tutulur; taşımada sahibi düzenleyemez, testleri sabit revizyonla çalışır; ikisi de denetim kaydında.",
       "scope_decision": null
     }
   ]

@@ -121,6 +121,51 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         self::assertStringNotContainsString($this->adaQuestionId(), $list);
     }
 
+    public function testQuestionBankListsOnlyThisInstitutionsQuestions(): void
+    {
+        $this->bootPeople();
+        $refs = $this->seedCurriculum();
+        $this->seedForeignQuestion($refs['outcome_id']);
+        $owner = $this->browser();
+        $this->login($owner, 'q-owner@example.com');
+        $owner->request('GET', '/kurum/soru-bankasi');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-testid="iqb-empty"]');
+        self::assertSelectorTextContains('.panel-sidebar, nav', 'Soru bankası');
+
+        $crawler = $owner->request('GET', '/kurum/sorular/yeni?ders='.$refs['subject'].'&sinif=1');
+        $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
+        $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
+            'stem' => 'Kurum toplama',
+            'option_1' => 'Bir',
+            'option_2' => 'Iki',
+            'correct' => '2',
+            'outcome_ref' => $refs['outcome'],
+        ]));
+        self::assertResponseRedirects();
+
+        $owner->request('GET', '/kurum/soru-bankasi');
+        $page = (string) $owner->getResponse()->getContent();
+        self::assertSelectorExists('[data-testid="iqb-list"]');
+        self::assertStringContainsString('Kurum toplama', $page);
+        self::assertStringNotContainsString('Yabanci soru', $page);
+        self::assertStringNotContainsString('Platform sorusu', $page);
+        self::assertStringNotContainsString('correctStableKey', $page);
+
+        $owner->request('GET', '/kurum/soru-bankasi?durum=published');
+        self::assertSelectorExists('[data-testid="iqb-empty"]');
+        $owner->request('GET', '/kurum/soru-bankasi?durum=draft&q=toplama&sinif=1');
+        self::assertStringContainsString('Kurum toplama', (string) $owner->getResponse()->getContent());
+        $owner->request('GET', '/kurum/soru-bankasi?q=yokboyle');
+        self::assertSelectorTextContains('[data-testid="iqb-empty"]', 'Süzgeçleri temizle');
+
+        $bora = $this->browser();
+        $this->login($bora, 'q-bora@example.com');
+        $bora->request('GET', '/kurum/soru-bankasi');
+        $other = (string) $bora->getResponse()->getContent();
+        self::assertStringNotContainsString('Kurum toplama', $other);
+    }
+
     public function testRejectedWritesLeaveRecordsUnchanged(): void
     {
         $this->bootPeople();

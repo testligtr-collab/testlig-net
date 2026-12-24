@@ -1,0 +1,78 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Soru bankası — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-qbank.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<section class="iqb">
+    <header class="iqb__head">
+        <div>
+            <h1>Soru bankası</h1>
+            <p class="iqb__lead">Kurumunun soruları. Yalnız senin kurumunda görünür; yayındaki sorular testlerde kullanılır.</p>
+        </div>
+        <a class="btn btn--cta" href="{{ path('app_institution_question_new') }}" data-testid="iqb-new">+ Soru yaz</a>
+    </header>
+
+    {% set tabs = [{key: null, label: 'Tümü', n: bank.counts.all ?? 0}] %}
+    {% for key, label in status_labels %}{% set tabs = tabs|merge([{key: key, label: label, n: bank.counts[key] ?? 0}]) %}{% endfor %}
+    <nav class="iqb__tabs" aria-label="Duruma göre">
+        {% for t in tabs %}
+            <a href="{{ path('app_institution_question_bank', {durum: t.key, sinif: filter.sinif, q: filter.q ?: null}) }}" class="iqb__tab{% if filter.durum == t.key %} is-active{% endif %}"{% if filter.durum == t.key %} aria-current="page"{% endif %}>
+                {{ t.label }} <span class="iqb__count">{{ t.n }}</span>
+            </a>
+        {% endfor %}
+    </nav>
+
+    <form method="get" class="iqb__filters" role="search">
+        {% if filter.durum %}<input type="hidden" name="durum" value="{{ filter.durum }}">{% endif %}
+        <label class="visually-hidden" for="iqb-q">Ara</label>
+        <input id="iqb-q" type="search" name="q" value="{{ filter.q }}" placeholder="Kod, ders ya da soru metni ara…" maxlength="80">
+        <label class="visually-hidden" for="iqb-grade">Sınıf</label>
+        <select id="iqb-grade" name="sinif">
+            <option value="">Tüm sınıflar</option>
+            {% for g in grades %}<option value="{{ g }}"{% if filter.sinif == g %} selected{% endif %}>{{ g }}. sınıf</option>{% endfor %}
+        </select>
+        <button type="submit" class="btn btn--ghost">Süz</button>
+    </form>
+
+    {% if bank.rows is empty %}
+        <div class="iqb__empty" data-testid="iqb-empty">
+            {% if (bank.counts.all ?? 0) == 0 %}
+                <h2>Henüz soru yok</h2>
+                <p>İlk sorunu yaz; yayımladığın sorular kurum testlerinde seçilebilir.</p>
+                <a class="btn btn--cta" href="{{ path('app_institution_question_new') }}">Soru yaz</a>
+            {% else %}
+                <h2>Bu süzgeçle soru bulunamadı</h2>
+                <p><a href="{{ path('app_institution_question_bank') }}">Süzgeçleri temizle</a></p>
+            {% endif %}
+        </div>
+    {% else %}
+        <ul class="iqb__list" data-testid="iqb-list">
+            {% for q in bank.rows %}
+                <li class="iqb__row iqb__row--{{ q.status }}">
+                    <a class="iqb__link" href="{{ path('app_institution_question_show', {reference: q.reference}) }}">
+                        <span class="iqb__meta">
+                            <span class="iqb__code">{{ q.code }}</span>
+                            <span class="iqb__pill">{{ q.grade }}. sınıf · {{ q.subjectName }}</span>
+                            <span class="iqb__status iqb__status--{{ q.status }}">{{ status_labels[q.status] ?? q.status }}</span>
+                        </span>
+                        <span class="iqb__stem">{{ q.stem ?: '(metinsiz soru)' }}</span>
+                        <span class="iqb__foot">{{ q.author }} · {{ q.updatedAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if bank.pages > 1 %}
+            <nav class="iqb__pager" aria-label="Sayfalar">
+                {% if bank.page > 1 %}<a href="{{ path('app_institution_question_bank', {durum: filter.durum, sinif: filter.sinif, q: filter.q ?: null, sayfa: bank.page - 1}) }}">← Önceki</a>{% endif %}
+                <span>{{ bank.page }} / {{ bank.pages }} · {{ bank.total }} soru</span>
+                {% if bank.page < bank.pages %}<a href="{{ path('app_institution_question_bank', {durum: filter.durum, sinif: filter.sinif, q: filter.q ?: null, sayfa: bank.page + 1}) }}">Sonraki →</a>{% endif %}
+            </nav>
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}
