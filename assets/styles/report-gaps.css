@@ -1,0 +1,38 @@
+/* Görev 84 PR B: Eksik konularım (öğrenci + veli) */
+.gap-page { display: grid; gap: 1rem; }
+.gap-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.gap-summary__item { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: .9rem 1rem; display: grid; gap: .15rem; }
+.gap-summary__item strong { font-size: 1.6rem; color: #1e3a8a; line-height: 1.1; }
+.gap-summary__item span { color: #64748b; font-size: .85rem; }
+.gap-summary__item--weak strong { color: #c2410c; }
+.gap-weak h2, .gap-subject h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.gap-weak__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.gap-weak__item { display: grid; grid-template-columns: 3.6rem 1fr auto; gap: .75rem; align-items: center; padding: .6rem .75rem; border-radius: 12px; background: #fff7ed; border: 1px solid #fed7aa; }
+.gap-weak__pct { font-weight: 800; color: #c2410c; font-size: 1.15rem; text-align: center; }
+.gap-weak__text { display: grid; gap: .1rem; min-width: 0; }
+.gap-weak__text strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gap-weak__text small { color: #9a3412; }
+.gap-subject__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.gap-subject__pct { font-weight: 800; color: #1e3a8a; }
+.gap-subject__pct small { color: #64748b; font-weight: 500; }
+.gap-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.gap-row { display: grid; grid-template-columns: minmax(0, 1fr) 10rem 6.5rem; gap: .75rem; align-items: center; font-size: .92rem; }
+.gap-row__label { display: flex; gap: .4rem; min-width: 0; align-items: flex-start; }
+.gap-row__label > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gap-row__code { font-family: ui-monospace, monospace; font-size: .78rem; color: #475569; background: #f1f5f9; border-radius: 6px; padding: .05rem .35rem; flex: 0 0 auto; }
+.gap-row__bar { width: 100%; height: .6rem; }
+.gap-row__val { text-align: right; font-weight: 700; color: #0f172a; }
+.gap-row__val small { color: #64748b; font-weight: 500; }
+.gap-row__val em { display: block; font-style: normal; font-size: .72rem; color: #94a3b8; font-weight: 600; }
+.gap-row--unknown { color: #64748b; }
+.gap-note { font-size: .85rem; }
+@media (max-width: 640px) {
+    .gap-summary__item strong { font-size: 1.3rem; }
+    .gap-weak__item { grid-template-columns: 3rem 1fr; }
+    .gap-weak__item .pui-btn { grid-column: 1 / -1; justify-self: start; }
+    .gap-row { grid-template-columns: 1fr auto; }
+    .gap-row__bar { grid-column: 1 / -1; grid-row: 2; }
+    .gap-row__label { display: block; }
+    .gap-row__label > span:last-child { white-space: normal; }
+    .gap-row__code { display: inline-block; margin-right: .35rem; }
+}

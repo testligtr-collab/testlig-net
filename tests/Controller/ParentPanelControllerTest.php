@@ -251,6 +251,78 @@ final class ParentPanelControllerTest extends WebTestCase
         self::assertNotEmpty($remaining);
     }
 
+    public function testStudentAndLinkedParentSeeOnlyThatChildsGaps(): void
+    {
+        $student = $this->createActive('gaps-linked-student@example.com', UserRole::Student, 'Ada', 'Yılmaz');
+        $this->completeOnboarding($student, GradeLevel::Grade5, 'Gizli Okul');
+        $other = $this->createActive('gaps-other@example.com', UserRole::Student, 'Bora', 'Kaya');
+        $this->completeOnboarding($other, GradeLevel::Grade5, 'Başka Okul');
+        $this->createActive('gaps-parent@example.com', UserRole::Parent, 'Murat', 'Demir');
+        $this->link('gaps-linked-student@example.com', 'gaps-parent@example.com', '203.0.113.91');
+        $this->snapshot('gaps-linked-student@example.com', 'Gizli Ders', 3, 10);
+        $this->snapshot('gaps-other@example.com', 'Yabanci Ders', 9, 10);
+
+        $client = static::createClient();
+        $this->login($client, 'gaps-linked-student@example.com');
+        $client->request('GET', '/ogrenci/eksik-konularim');
+        self::assertResponseIsSuccessful();
+        $page = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('Gizli Ders', $page);
+        self::assertStringContainsString('Kazanımı belirsiz sorular', $page);
+        self::assertStringContainsString('3/10', $page);
+        self::assertStringNotContainsString('Yabanci Ders', $page);
+
+        self::ensureKernelShutdown();
+        $ref = $this->referenceFor('gaps-parent@example.com', 'gaps-linked-student@example.com');
+        $parent = static::createClient();
+        $this->login($parent, 'gaps-parent@example.com');
+        $parent->request('GET', '/veli/cocuk/'.$ref);
+        self::assertSelectorExists('[data-testid="parent-child-gaps"]');
+        $parent->request('GET', '/veli/cocuk/'.$ref.'/eksik-konular');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Gizli Ders', (string) $parent->getResponse()->getContent());
+        $parent->request('GET', '/veli/cocuk/'.str_repeat('a', 20).'/eksik-konular');
+        self::assertResponseStatusCodeSame(404);
+
+        self::ensureKernelShutdown();
+        $staff = static::createClient();
+        $this->login($staff, 'gaps-parent@example.com');
+        $staff->request('GET', '/ogrenci/eksik-konularim');
+        self::assertResponseStatusCodeSame(403);
+    }
+
+    public function testGapsEmptyStateWithoutResults(): void
+    {
+        $student = $this->createActive('gaps-empty@example.com', UserRole::Student, 'Ada', 'Yılmaz');
+        $this->completeOnboarding($student, GradeLevel::Grade5, 'Okul');
+        $client = static::createClient();
+        $this->login($client, 'gaps-empty@example.com');
+        $client->request('GET', '/ogrenci/eksik-konularim');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Henüz yeterli sonuç yok', (string) $client->getResponse()->getContent());
+    }
+
+    private function snapshot(string $email, string $subjectName, int $correct, int $total): void
+    {
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $connection = $em->getConnection();
+        $subjectId = \Symfony\Component\Uid\Uuid::v7();
+        $code = 'gaps_'.bin2hex(random_bytes(3));
+        $connection->executeStatement(
+            "INSERT INTO subjects (id, code, name, normalized_name, slug, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, 'active', UTC_TIMESTAMP(), UTC_TIMESTAMP())",
+            [$subjectId->toBinary(), $code, $subjectName, mb_strtolower($subjectName), $code],
+        );
+        $connection->executeStatement(
+            'INSERT INTO outcome_mastery_snapshots (user_id, outcome_key, subject_id, learning_outcome_id, correct_count, total_count, awarded_points, maximum_points, last_attempt_at, updated_at)
+             SELECT u.id, ?, ?, NULL, ?, ?, ?, ?, UTC_TIMESTAMP(), UTC_TIMESTAMP() FROM users u WHERE u.email = ?',
+            ['u'.bin2hex($subjectId->toBinary()), $subjectId->toBinary(), $correct, $total, $correct, $total, $email],
+        );
+        self::ensureKernelShutdown();
+    }
+
     public function testSummaryTemplateShowsPublishedCountsOnly(): void
     {
         self::bootKernel();
@@ -464,6 +536,10 @@ final class ParentPanelControllerTest extends WebTestCase
             $connection = $em->getConnection();
             ParentStudentLinkDbCleanup::deleteAll($connection);
             $schema = $connection->createSchemaManager();
+            if ($schema->tablesExist(['outcome_mastery_snapshots'])) {
+                $connection->executeStatement('DELETE FROM outcome_mastery_snapshots');
+                $connection->executeStatement("DELETE FROM subjects WHERE code LIKE 'gaps\\_%'");
+            }
             foreach (['student_profiles', 'security_audit_events', 'users'] as $table) {
                 if ($schema->tablesExist([$table])) {
                     $connection->executeStatement('DELETE FROM '.$table);
