@@ -1,0 +1,17 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Katılım kodu — {{ classroom.name }} — Testlig{% endblock %}
+
+{% block institution_content %}
+<section class="student-form-card">
+    <p><a href="{{ path('app_institution_classroom', {reference: reference}) }}">← {{ classroom.name }}</a></p>
+    <h1>Katılım kodu</h1>
+    <p>Öğrencilerin bu kodla {{ classroom.name }} sınıfına ({{ classroom.gradeLevel.value }}. sınıf) katılır. Ücretsiz öğrenci hesabı açıp kodu girmeleri yeterli.</p>
+    <p class="join-code" data-testid="join-code"><strong>{{ code }}</strong></p>
+    <p>Paylaşım bağlantısı: <code data-testid="join-link">{{ link }}</code></p>
+    <form method="post" action="{{ path('app_institution_classroom_join_code_rotate', {reference: reference}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Yeni kod üretilsin mi? Eski kod hemen çalışmaz olur; sınıftaki öğrenciler etkilenmez.">
+        <input type="hidden" name="_token" value="{{ csrf_token('institution_classroom_join_code_rotate') }}">
+        <button type="submit" class="btn btn--ghost">Kodu yenile</button>
+    </form>
+</section>
+{% endblock %}

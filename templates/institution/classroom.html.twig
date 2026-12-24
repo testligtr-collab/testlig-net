@@ -58,6 +58,9 @@
     <p>Kayıtlı {{ detail.classroom.studentCount }}{% if detail.classroom.capacityLabel %} / {{ detail.classroom.capacityLabel }}{% endif %}</p>
     {% if detail.classroom.canEdit %}
         <p class="inst-student-actions">
+            {% if is_personal|default(false) %}
+                <a class="btn" href="{{ path('app_institution_classroom_join_code', {reference: detail.classroom.reference}) }}" data-testid="classroom-join-code">Katılım kodu</a>
+            {% endif %}
             <a class="btn" href="{{ path('app_institution_managed_student_new', {reference: detail.classroom.reference}) }}" data-testid="managed-student-new">Öğrenci hesabı aç</a>
             <a class="btn btn--ghost" href="{{ path('app_institution_student_invite', {reference: detail.classroom.reference}) }}">Öğrenci davet et</a>
         </p>

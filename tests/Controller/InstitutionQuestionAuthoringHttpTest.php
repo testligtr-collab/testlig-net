@@ -232,6 +232,52 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
             }
         });
 
+        // Join code: the teacher shares it, a grade-1 student joins, a rotated code stops working.
+        $this->withKernel(function (): void {
+            $profiles = static::getContainer()->get(\App\Service\StudentProfileManager::class);
+            self::assertInstanceOf(\App\Service\StudentProfileManager::class, $profiles);
+            $request = new \App\Dto\StudentProfileRequest();
+            $request->gradeLevel = GradeLevel::Grade1;
+            $profiles->completeOnboarding($this->user('q-student@example.com'), $request);
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $this->user('q-student@example.com'));
+        });
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-global-teacher@example.com');
+        $teacher->request('GET', '/ogretmen/kisisel-siniflarim');
+        $crawler = $teacher->followRedirect();
+        $classLink = $crawler->filter('a[href^="/kurum/siniflar/"]')->reduce(static fn ($a): bool => 1 === preg_match('#/kurum/siniflar/[0-9a-f]{20}$#', (string) $a->attr('href')))->first()->attr('href') ?? '';
+        $page = $teacher->request('GET', $classLink);
+        $teacher->click($page->filter('[data-testid="classroom-join-code"]')->link());
+        self::assertResponseIsSuccessful();
+        $code = trim($teacher->getCrawler()->filter('[data-testid="join-code"]')->text());
+        self::assertMatchesRegularExpression('/^[A-Z2-9]{3}-[A-Z2-9]{3}$/', $code);
+
+        $student = $this->browser();
+        $this->login($student, 'q-student@example.com');
+        $form = $student->request('GET', '/ogrenci/sinifa-katil?kod='.$code);
+        self::assertSelectorExists('[data-testid="join-preview"]');
+        $student->submit($form->selectButton('Sınıfa katıl')->form());
+        self::assertResponseRedirects('/ogrenci/testler');
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM classroom_student_enrollments e INNER JOIN institutions i ON i.id = e.institution_id WHERE i.type = 'personal_teacher' AND e.status = 'active'"));
+        $form = $student->request('GET', '/ogrenci/sinifa-katil?kod='.$code);
+        $student->submit($form->selectButton('Sınıfa katıl')->form());
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('[data-testid="join-error"]', 'Zaten');
+        $form = $student->request('GET', '/ogrenci/sinifa-katil?kod=ZZZ-ZZZ');
+        $student->submit($form->selectButton('Sınıfa katıl')->form());
+        self::assertSelectorTextContains('[data-testid="join-error"]', 'bulunamadı');
+
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-global-teacher@example.com');
+        $codePage = $teacher->request('GET', $classLink.'/katilim-kodu');
+        $teacher->submit($codePage->selectButton('Kodu yenile')->form());
+        $teacher->followRedirect();
+        self::assertNotSame($code, trim($teacher->getCrawler()->filter('[data-testid="join-code"]')->text()));
+        self::assertSame(1, $this->auditCount('classroom_join_code_rotated'));
+        self::assertSame(1, $this->auditCount('classroom_join_code_used'));
+
         $student = $this->browser();
         $this->login($student, 'q-student@example.com');
         $crawler = $student->request('GET', '/ogretmen/kisisel-siniflarim');

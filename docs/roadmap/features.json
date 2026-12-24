@@ -320,7 +320,8 @@
       "depends_on": [],
       "evidence": [
         "V1: TeacherClass / TeacherClassJoinService",
-        "Görev 83 PR T1 (24.12.2026): InstitutionType::Personal, PersonalTeacherWorkspace (açılış, aktif eğitim yılı), sınıf/öğrenci sınırı, öğretmen paneli 'Kişisel sınıflarım'. Katılım kodu ayrı PR. Kod + yerel test."
+        "Görev 83 PR T1 (24.12.2026): InstitutionType::Personal, PersonalTeacherWorkspace (açılış, aktif eğitim yılı), sınıf/öğrenci sınırı, öğretmen paneli 'Kişisel sınıflarım'. Katılım kodu ayrı PR. Kod + yerel test.",
+        "Görev 83 PR T2 (24.12.2026): sınıf katılım kodu (classroom_join_codes; 6 karakter, karışan harf yok), öğretmen kodu görür/yeniler, öğrenci /ogrenci/sinifa-katil ile katılır (sınıf düzeyi eşleşmesi, hız sınırı, denetim), giriş sonrası koda dönüş. Kod + yerel test."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
