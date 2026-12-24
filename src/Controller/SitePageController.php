@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Legal\LegalTextCatalog;
 use App\Repository\SitePageRepository;
 use App\Service\SitePage\SitePageText;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -34,6 +35,14 @@ final class SitePageController extends AbstractController
     )]
     public function show(string $slug): Response
     {
+        $legalKey = LegalTextCatalog::keyForSlug($slug);
+        if (null !== $legalKey) {
+            $legal = LegalTextCatalog::find($legalKey);
+            \assert(null !== $legal);
+
+            return $this->redirectToRoute($legal['route'], [], Response::HTTP_MOVED_PERMANENTLY);
+        }
+
         $page = $this->pages->findPublishedBySlug($slug);
         if (null === $page) {
             throw $this->createNotFoundException('Sayfa bulunamadı.');

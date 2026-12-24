@@ -8,6 +8,7 @@ use App\Entity\SitePage;
 use App\Enum\SitePageFailureReason;
 use App\Enum\SitePageStatus;
 use App\Exception\SitePageException;
+use App\Legal\LegalTextCatalog;
 use App\Repository\SitePageRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
@@ -19,6 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
+use Twig\Environment;
 
 /**
  * SuperAdmin-only management for general site pages (M29-cms).
@@ -36,6 +38,7 @@ final class AdminSitePagesController extends AdminBaseController
         AdminNavBuilder $adminNavBuilder,
         private readonly SitePageManager $manager,
         private readonly SitePageRepository $pages,
+        private readonly Environment $twig,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -58,7 +61,21 @@ final class AdminSitePagesController extends AdminBaseController
         $pageNumber = $this->positivePageParam($query, 'sayfa');
         $listPage = $this->pages->listAdminPage($pageNumber, self::PAGE_SIZE, $statusFilter);
 
+        $legalTexts = [];
+        foreach (LegalTextCatalog::all() as $key => $item) {
+            $slug = LegalTextCatalog::slugFor($key);
+            $existing = $this->pages->findOneBySlug($slug);
+            $legalTexts[] = [
+                'key' => $key,
+                'title' => $item['title'],
+                'route' => $item['route'],
+                'page_id' => null !== $existing ? $existing->getId()->toRfc4122() : null,
+                'status' => null !== $existing ? $existing->getStatus()->labelTr() : null,
+            ];
+        }
+
         return $this->renderAdmin('admin/pages/index.html.twig', [
+            'legal_texts' => $legalTexts,
             'page' => $listPage,
             'active_status' => $statusParam,
             'has_active_filters' => '' !== $statusParam,
@@ -67,14 +84,20 @@ final class AdminSitePagesController extends AdminBaseController
 
     #[Route('/yeni', name: 'app_admin_pages_new', methods: ['GET'], priority: 10)]
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
-    public function new(): Response
+    public function new(Request $request): Response
     {
+        $legalKey = $request->query->getString('hukuki');
+        $legal = '' !== $legalKey ? LegalTextCatalog::find($legalKey) : null;
+        if ('' !== $legalKey && null === $legal) {
+            throw $this->createNotFoundException('Bilinmeyen hukuki metin.');
+        }
+
         return $this->renderForm(
             page: null,
-            title: '',
-            slug: '',
-            summary: '',
-            body: '',
+            title: null !== $legal ? $legal['title'] : '',
+            slug: null !== $legal ? LegalTextCatalog::slugFor($legalKey) : '',
+            summary: null !== $legal ? 'Testlig '.$legal['title'].' metni.' : '',
+            body: null !== $legal ? $this->legalTemplateText($legal['template']) : '',
             createToken: Uuid::v7()->toRfc4122(),
             seoTitle: '',
             seoDescription: '',
@@ -411,6 +434,20 @@ final class AdminSitePagesController extends AdminBaseController
         }
 
         return AdminPagination::normalizePage((int) $raw);
+    }
+
+    /**
+     * Turns the legal page template in code into plain paragraphs, as a starting draft.
+     */
+    private function legalTemplateText(string $template): string
+    {
+        $html = $this->twig->load($template)->renderBlock('legal_body', []);
+        $html = (string) preg_replace('~</(p|h2|h3|li)>~i', "\n\n", $html);
+        $text = html_entity_decode(strip_tags($html), \ENT_QUOTES | \ENT_HTML5, 'UTF-8');
+        $lines = array_map('trim', explode("\n", $text));
+        $text = (string) preg_replace("~\n{3,}~", "\n\n", implode("\n", $lines));
+
+        return trim($text);
     }
 
     private function renderForm(

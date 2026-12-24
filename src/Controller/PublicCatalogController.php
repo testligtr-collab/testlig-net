@@ -8,6 +8,7 @@ use App\Dto\PublicCatalogGradeCard;
 use App\Enum\GradeLevel;
 use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\FeatureFlags;
+use App\Legal\LegalTextCatalog;
 use App\Repository\BlogPostRepository;
 use App\Repository\SitePageRepository;
 use App\Service\PublicCatalogQuery;
@@ -227,8 +228,12 @@ final class PublicCatalogController extends AbstractController
             ];
         }
         foreach ($this->sitePages->findPublishedSitemapEntries() as $sitePage) {
+            $legalKey = LegalTextCatalog::keyForSlug($sitePage->getSlug());
+            $legal = null !== $legalKey ? LegalTextCatalog::find($legalKey) : null;
             $urls[] = [
-                'loc' => $this->generateUrl('app_public_page_show', ['slug' => $sitePage->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL),
+                'loc' => null !== $legal
+                    ? $this->generateUrl($legal['route'], [], UrlGeneratorInterface::ABSOLUTE_URL)
+                    : $this->generateUrl('app_public_page_show', ['slug' => $sitePage->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL),
                 'lastmod' => ($sitePage->getPublishedAt() ?? $sitePage->getUpdatedAt())->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'),
             ];
         }

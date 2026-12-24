@@ -38,6 +38,7 @@ final class SitePageText
         'kullanim-kosullari',
         'cerez-politikasi',
         'cocuk-ve-veli-bilgilendirmesi',
+        'icerik-lisans-kosullari',
         'sayfalar',
         'dersler',
         'haberler',

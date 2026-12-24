@@ -15,7 +15,7 @@
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Site ve yayın',
             title: 'Sayfalar',
-            description: 'Site sayfalarını taslak olarak oluştur, önizle ve yayımla; yasal sayfalar kodda sabittir.',
+            description: 'Site sayfalarını taslak olarak oluştur, önizle ve yayımla. Hukuki metinleri de buradan düzenleyebilirsin.',
             actions: [{ kind: 'create', label: '+ Yeni sayfa', href: path('app_admin_pages_new') }]
         } only %}
 
@@ -28,6 +28,32 @@
                 { id: 'unpublished', label: 'Yayından kaldırıldı (' ~ page.unpublishedCount ~ ')', href: path('app_admin_pages', {durum: 'yayindan-kaldirildi'}), current: active_status == 'yayindan-kaldirildi' }
             ]
         } only %}
+
+
+        <section class="card legal-texts-card" aria-labelledby="legal-texts-title" data-testid="legal-texts">
+            <div class="card-header">
+                <h2 class="card-title" id="legal-texts-title">Hukuki metinler</h2>
+            </div>
+            <div class="card-body">
+                <p class="text-secondary">Metni düzenleyip yayımladığında sitedeki sayfa (adresi değişmeden) senin metninle gösterilir. Yayımlanmamışsa koddaki ilk metin görünür. Taslağı oluşturunca mevcut metin hazır gelir.</p>
+                <ul class="legal-texts-list">
+                    {% for item in legal_texts %}
+                        <li>
+                            <span class="legal-texts-list__name">{{ item.title }}</span>
+                            <span class="legal-texts-list__status">{{ item.status ?? 'Koddaki metin' }}</span>
+                            <span class="legal-texts-list__actions">
+                                <a class="btn btn--ghost" href="{{ path(item.route) }}" target="_blank" rel="noopener">Sitede gör</a>
+                                {% if item.page_id %}
+                                    <a class="btn" href="{{ path('app_admin_pages_edit', {id: item.page_id}) }}">Düzenle</a>
+                                {% else %}
+                                    <a class="btn" href="{{ path('app_admin_pages_new', {hukuki: item.key}) }}">Düzenlemeye başla</a>
+                                {% endif %}
+                            </span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
 
         {% include 'admin/_ui/filter_bar.html.twig' with {
             action: path('app_admin_pages'),

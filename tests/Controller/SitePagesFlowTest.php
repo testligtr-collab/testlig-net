@@ -374,6 +374,51 @@ final class SitePagesFlowTest extends WebTestCase
         self::ensureKernelShutdown();
     }
 
+    public function testSuperAdminReplacesALegalTextWithoutChangingItsAddress(): void
+    {
+        $this->createPrivilegedUser('page_flow_legal@example.com', UserRole::SuperAdmin);
+        $sa = $this->browser();
+        $this->submitLogin($sa, 'page_flow_legal@example.com');
+
+        $sa->request('GET', '/icerik-lisans-kosullari');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'İçerik Lisans Koşulları');
+
+        $sa->request('GET', '/yonetim/bolum/sayfalar');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="legal-texts"]', 'Kullanım Koşulları');
+
+        $sa->request('GET', '/yonetim/bolum/sayfalar/yeni?hukuki=nope');
+        self::assertResponseStatusCodeSame(404);
+
+        $crawler = $sa->request('GET', '/yonetim/bolum/sayfalar/yeni?hukuki=kullanim-kosullari');
+        self::assertResponseIsSuccessful();
+        $form = $crawler->selectButton('Taslağı kaydet')->form();
+        $values = $form->getValues();
+        self::assertSame('hukuk-kullanim-kosullari', $values['slug'] ?? null);
+        self::assertIsString($values['body'] ?? null);
+        self::assertStringContainsString('Hesap ve roller', $values['body']);
+
+        $sa->submit($form, ['body' => "Hesap ve roller\n\nCANARY_LEGAL_BODY_77 avukat tarafından yazılan metin."]);
+        self::assertResponseStatusCodeSame(303);
+        $sa->followRedirect();
+        $sa->submit($sa->getCrawler()->selectButton('Yayımla')->form());
+        self::assertResponseStatusCodeSame(303);
+
+        $sa->request('GET', '/kullanim-kosullari');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'CANARY_LEGAL_BODY_77');
+        self::assertSelectorTextNotContains('body', 'Davet ekranı doğum tarihi');
+
+        $sa->request('GET', '/sayfalar/hukuk-kullanim-kosullari');
+        self::assertResponseStatusCodeSame(301);
+        self::assertResponseRedirects('/kullanim-kosullari');
+
+        $sa->request('GET', '/gizlilik');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextNotContains('body', 'CANARY_LEGAL_BODY_77');
+    }
+
     private function cleanup(): void
     {
         try {
