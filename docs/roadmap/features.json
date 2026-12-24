@@ -499,7 +499,8 @@
         "2026-10-27 yönetim menüsünde tek Müfredat Yönetimi girişi vardır. /yonetim/programlar ve /yonetim/mufredat durur. Seçilen kademenin sınıfları, o sınıfın programları ve aynı sınıfın öğrenci kataloğu ayrı kayıtlar olarak görünür. Katalog yayını programı yayınlamaz. Resmî doğrulama, import, toplu işlem ve canlı kabul ayrı açık işlerdir.",
         "2026-10-28 seçili sınıf düğmesi belirgindir. 1. sınıf yalnız kendi programını ve katalog kayıtlarını gösterir. 2. sınıfa geçince önceki kayıtlar karışmaz. Programı veya kataloğu olmayan sınıfta boş durum vardır. Detaydan dönüş seçili sınıfı korur. Durum partial kalır.",
         "2026-12-23 kod (Görev 86 PR A): tymm.meb.gov.tr tema sayfalarından otomatik çekilen 1–8. sınıf TYMM-2026 öğrenme çıktıları data/curriculum/meb/tymm-2026/full altına alındı: 48 program, 314 tema, 2.393 tekil çıktı. Biçim düzeltmeleri duzeltmeler.md dosyasında kayıtlı. 1. sınıf Matematik, doğrulanmış PDF fixture ile 19/19 aynı. app:curriculum:import-official-tymm yalnız dry-run planı üretir; veri tabanına yazmaz. Kullanıcı metin doğrulaması, import, yayın, deploy ve production kabulü açıktır. Durum partial kalır.",
-        "2026-12-24 kod (Görev 86 PR B): app:curriculum:import-official-tymm --apply --plan ile 47 program taslak olarak yazılır (tema=ünite, tema başına bir konu, ilk temaya bağlı kazanım, curriculum_outcome_theme_links ile tüm tema geçişleri, resmî kod ve süreç bileşenleri). Yerel MariaDB üzerinde --all apply: 47 program, 307 ünite, 2.374 kazanım, 2.960 bağ; ikinci apply 47 mevcut, yazım yok. Yayın yok; production apply, yayın, deploy ve kabul açıktır. Durum partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/318"
+        "2026-12-24 kod (Görev 86 PR B): app:curriculum:import-official-tymm --apply --plan ile 47 program taslak olarak yazılır (tema=ünite, tema başına bir konu, ilk temaya bağlı kazanım, curriculum_outcome_theme_links ile tüm tema geçişleri, resmî kod ve süreç bileşenleri). Yerel MariaDB üzerinde --all apply: 47 program, 307 ünite, 2.374 kazanım, 2.960 bağ; ikinci apply 47 mevcut, yazım yok. Yayın yok; production apply, yayın, deploy ve kabul açıktır. Durum partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/318",
+        "2026-12-24 kod (Görev 86 PR C): /yonetim/programlar listesinde otomatik TYMM kaynağı rozeti ve kazanım sayısı vardır. Program detayında tema altında resmî kod, ayrıca: Tema N etiketi ve katlanabilir süreç bileşenleri görünür. Kazanım seçicileri yalnız yayımlı programın aktif kazanımlarını listeler. Durum partial; production apply, yayın, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/320"
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/173",
@@ -507,7 +508,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/175",
         "https://github.com/testligtr-collab/testlig-net/pull/176",
         "https://github.com/testligtr-collab/testlig-net/pull/315",
-        "https://github.com/testligtr-collab/testlig-net/pull/318"
+        "https://github.com/testligtr-collab/testlig-net/pull/318",
+        "https://github.com/testligtr-collab/testlig-net/pull/320"
       ],
       "acceptance": "Mevcut program modelinde liste, oluşturma, taslak düzenleme, yayın, ders ve program öğrenci erişimi, sabit kademe ve sınıf kapısı, ünite/konu/kazanım pasifliği, arşiv ve bağımlılığı olmayan aktif kayıt silme çalışır. Kademe ve sınıf düzeyi oluşturulmaz veya silinmez. Kullanıcı 1-12 kaynağı dosyada durur ve resmî müfredat değildir. Resmî doğrulama, import, toplu işlem ve production kabulü ayrı kanıt ister.",
       "scope_decision": {

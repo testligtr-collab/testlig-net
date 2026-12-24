@@ -78,6 +78,7 @@ type Manifest = {
     curriculumNew: string;
     curriculumProgram: string;
     curriculumDraft: string;
+    curriculumTymmTurkce5: string;
     homeworkList: string;
     homeworkNew: string;
     homeworkDetail: string;

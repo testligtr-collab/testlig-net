@@ -88,3 +88,7 @@ Diğer kurallar:
 - İkinci apply hiçbir şey yazmaz.
 
 Production'da apply ayrı kullanıcı onayı ister. Bu dilim production'a veri yazmaz.
+
+### Yönetimde görüntüleme (Görev 86 PR C, 2026-12-24)
+
+`/yonetim/programlar` listesinde tema-kazanım bağı olan programlar "Kaynak: TYMM-2026 (otomatik)" rozeti ve kazanım sayısı gösterir. Program detayında her temanın altında kazanımlar resmî kodlarıyla listelenir. Kazanım başka temadan geliyorsa "ayrıca: Tema N" etiketi görünür. Süreç bileşenleri katlanabilir listededir. Soru, içerik ve simülasyon kazanım seçicileri yalnız yayımlı programın aktif kazanımlarını gösterir; taslak programlar yayınlanana kadar seçicide yoktur.

@@ -50,6 +50,10 @@
                     <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Sürüm</dt><dd class="datagrid-content">{{ program.version }}</dd></div>
                     <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Yayın</dt><dd class="datagrid-content">{{ program_labels[program.status.value] }}</dd></div>
                     <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Öğrenci erişimi</dt><dd class="datagrid-content">{{ program.studentAccess.value == 'active' ? 'Aktif' : 'Pasif' }}</dd></div>
+                    <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kazanım</dt><dd class="datagrid-content" data-outcome-count>{{ outcome_count }} kazanım</dd></div>
+                    {% if tymm_automatic %}
+                        <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kaynak</dt><dd class="datagrid-content" data-tymm-source>Kaynak: TYMM-2026 (otomatik)</dd></div>
+                    {% endif %}
                 </dl>
                 <p class="aui-help">{{ access_note }}</p>
                 <p class="aui-help">Pasif yapmak öğrenciyi kapatır ve geri alınır. Yayın ile alt kayıtların kendi durumu değişmez. Arşiv ayrıdır ve geri açılmaz. Emekliye ayırma da geri açılmaz.</p>
@@ -118,6 +122,31 @@
                         <p class="aui-help">Bu ünite arşivde. Arşiv geri açılmaz.</p>
                     {% elseif closed_by_parent %}
                         <p class="aui-help">Üst program nedeniyle öğrenciye kapalı. Bu ünitenin kendi durumu değişmedi.</p>
+                    {% endif %}
+                    {% set theme_outcomes = theme_outcomes_by_unit[unit.id.toRfc4122]|default([]) %}
+                    {% if theme_outcomes is not empty %}
+                        <p class="aui-help">Tema · {{ theme_outcomes|length }} kazanım</p>
+                        <ul class="aui-theme-outcomes">
+                            {% for item in theme_outcomes %}
+                                <li class="aui-theme-outcomes__item" data-official-code="{{ item.officialCode }}">
+                                    <span class="aui-theme-outcomes__code">{{ item.officialCode }}</span>
+                                    <span class="aui-theme-outcomes__text">{{ item.description }}</span>
+                                    {% if item.alsoThemeLabel %}
+                                        <span class="aui-theme-outcomes__also">{{ item.alsoThemeLabel }}</span>
+                                    {% endif %}
+                                    {% if item.components is not empty %}
+                                        <details class="aui-theme-outcomes__components">
+                                            <summary>Süreç bileşenleri</summary>
+                                            <ol>
+                                                {% for component in item.components %}
+                                                    <li>{{ component }}</li>
+                                                {% endfor %}
+                                            </ol>
+                                        </details>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
                     {% endif %}
                     {% if can_manage or can_availability or can_archive %}
                         <details class="aui-fold">

@@ -8,6 +8,7 @@ use App\Entity\CurriculumOutcomeThemeLink;
 use App\Entity\CurriculumProgram;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * @extends ServiceEntityRepository<CurriculumOutcomeThemeLink>
@@ -27,6 +28,38 @@ class CurriculumOutcomeThemeLinkRepository extends ServiceEntityRepository
             ->setParameter('program', $program->getId(), 'uuid')
             ->getQuery()
             ->getSingleScalarResult();
+    }
+
+    /**
+     * @param list<CurriculumProgram> $programs
+     *
+     * @return array<string, int>
+     */
+    public function countByPrograms(array $programs): array
+    {
+        if ([] === $programs) {
+            return [];
+        }
+
+        $ids = [];
+        foreach ($programs as $program) {
+            $ids[] = $program->getId()->toBinary();
+        }
+        $placeholders = implode(',', array_fill(0, \count($ids), '?'));
+        $rows = $this->getEntityManager()->getConnection()->fetchAllAssociative(
+            'SELECT curriculum_program_id AS program_id, COUNT(*) AS total FROM curriculum_outcome_theme_links WHERE curriculum_program_id IN ('.$placeholders.') GROUP BY curriculum_program_id',
+            $ids,
+        );
+        $counts = [];
+        foreach ($rows as $row) {
+            $raw = $row['program_id'];
+            if (!\is_string($raw)) {
+                continue;
+            }
+            $counts[Uuid::fromBinary($raw)->toRfc4122()] = (int) $row['total'];
+        }
+
+        return $counts;
     }
 
     /**

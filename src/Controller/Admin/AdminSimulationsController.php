@@ -241,7 +241,7 @@ final class AdminSimulationsController extends AdminBaseController
     {
         $choices = [];
         foreach ($this->subjects->findActiveOrdered() as $subject) {
-            foreach ($this->outcomes->findActiveOrderedForSubject($subject) as $outcome) {
+            foreach ($this->outcomes->findActivePublishedOrderedForSubject($subject) as $outcome) {
                 $label = \sprintf(
                     '[%s] %s — %s',
                     $subject->getCode(),

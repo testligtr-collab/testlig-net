@@ -2267,6 +2267,59 @@ a.aui-table__title:hover {
     overflow-wrap: anywhere;
 }
 
+.aui-curriculum-program__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 6px 0 0;
+}
+
+.aui-theme-outcomes {
+    list-style: none;
+    margin: 8px 0 12px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.aui-theme-outcomes__item {
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--aui-line-soft);
+    border-radius: 10px;
+}
+
+.aui-theme-outcomes__code {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-weight: 600;
+    margin-right: 8px;
+    overflow-wrap: anywhere;
+}
+
+.aui-theme-outcomes__text,
+.aui-theme-outcomes__also {
+    overflow-wrap: anywhere;
+}
+
+.aui-theme-outcomes__also {
+    display: inline-block;
+    margin-left: 8px;
+    color: var(--aui-muted, #5c6b7a);
+}
+
+.aui-theme-outcomes__components {
+    margin-top: 6px;
+}
+
+.aui-theme-outcomes__components ol {
+    margin: 6px 0 0;
+    padding-left: 1.2rem;
+}
+
 /* Müfredat ağacı */
 
 .aui-tree {
