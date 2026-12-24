@@ -2,6 +2,11 @@
 
 {% block title %}{{ title }} — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/interactive-catalog.css') }}">
+{% endblock %}
+
 {% block student_content %}
 <div
     class="interactive-player"
@@ -12,9 +17,9 @@
     data-guest="0"
 >
     <div class="interactive-player-bar">
-        <a href="{{ back_url }}">Geri</a>
+        <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ back_url }}">← Geri</a>
         <h1>{{ title }}</h1>
-        <button type="button" data-interactive-fullscreen>Tam ekran</button>
+        <button class="pui-btn pui-btn--ghost pui-btn--compact" type="button" data-interactive-fullscreen>⛶ Tam ekran</button>
     </div>
     <p class="interactive-save-status" data-interactive-status hidden></p>
     <iframe
