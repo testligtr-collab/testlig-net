@@ -8,47 +8,48 @@
     <meta property="og:description" content="{{ catalog_description }}">
     <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
-{% block body_class %}public-catalog public-v3{% endblock %}
+{% block body_class %}public-catalog public-v3 catv2{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/public-catalog-v2.css') }}">{% endblock %}
 {% block flashes %}{% endblock %}
 {% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
 {% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
 
 {% block body %}
-    <div class="catalog-wrap">
-        <nav class="catalog-crumbs" aria-label="Konum">
+    {% set tones = ['orange', 'blue', 'green', 'purple', 'pink', 'teal'] %}
+    {% set tone = tones[subject.name|length % 6] %}
+    <div class="catalog-wrap catv2-wrap">
+        <nav class="catalog-crumbs catv2-crumbs" aria-label="Konum">
             <a href="{{ path('app_public_catalog') }}">Dersler</a>
             <a href="{{ path('app_public_catalog_grade', {grade: grade}) }}">{{ grade_label }}</a>
             <a href="{{ path('app_public_catalog_subject', {grade: grade, subjectSlug: subject.slug}) }}">{{ subject.name }}</a>
             <span aria-current="page">{{ unit.name }}</span>
         </nav>
-        <p class="catalog-kicker">{{ subject.name }}</p>
-        <h1>{{ unit.name }}</h1>
+        <header class="catv2-band catv2-tone--{{ tone }}">
+            <span class="catv2-band__num" aria-hidden="true">{{ subject.name|slice(0, 1)|upper }}</span>
+            <div>
+                <p class="catalog-kicker">{{ grade_label }} · {{ subject.name }}</p>
+                <h1>{{ unit.name }}</h1>
+                <p>{{ topics|length }} konu{% if unit.sourceUrl %} · <a class="catv2-source" href="{{ unit.sourceUrl }}" rel="noopener noreferrer">MEB kaynağı ↗</a>{% endif %}</p>
+            </div>
+        </header>
         {% if unit.description %}
             <p class="catalog-lead">{{ unit.description }}</p>
         {% endif %}
-        {% if unit.sourceUrl %}
-            <p><a href="{{ unit.sourceUrl }}" rel="noopener noreferrer">Kaynak</a></p>
-        {% endif %}
+        {% include 'public_catalog/_cta.html.twig' with {login_params: {sinif: grade, ders: subject.slug, unite: unit.slug}} %}
         {% if topics is empty %}
-            <p>Bu ünitede yayımlanmış konu yok.</p>
+            <p class="catv2-empty">Bu ünitede yayımlanmış konu yok.</p>
         {% else %}
-            <ul class="catalog-list">
+            <ul class="catalog-list catv2-topics">
                 {% for topic in topics %}
-                    <li class="catalog-panel">
+                    <li class="catalog-panel catv2-topic">
+                        <span class="catv2-topic__no" aria-hidden="true">{{ loop.index }}</span>
+                        <span class="catv2-topic__lock" title="Giriş yapınca açılır" aria-hidden="true">🔒</span>
                         <h2>{{ topic.name }}</h2>
-                        {% if topic.summary %}
-                            <p>{{ topic.summary }}</p>
-                        {% endif %}
-                        <div class="catalog-cta__actions">
-                            {% if feature_enabled('registration') %}
-                                <a class="btn btn--cta" href="{{ path('app_register') }}">Ücretsiz hesap oluştur</a>
-                            {% endif %}
-                            <a class="btn btn--ghost" href="{{ path('app_login', {sinif: grade, ders: subject.slug, unite: unit.slug, konu: topic.slug}) }}">Giriş yap</a>
-                        </div>
+                        {% if topic.summary %}<p>{{ topic.summary }}</p>{% endif %}
+                        <a class="btn btn--ghost btn--sm catv2-topic__login" href="{{ path('app_login', {sinif: grade, ders: subject.slug, unite: unit.slug, konu: topic.slug}) }}">Giriş yap</a>
                     </li>
                 {% endfor %}
             </ul>
         {% endif %}
-        {% include 'public_catalog/_cta.html.twig' with {login_params: {sinif: grade, ders: subject.slug, unite: unit.slug}} %}
     </div>
 {% endblock %}

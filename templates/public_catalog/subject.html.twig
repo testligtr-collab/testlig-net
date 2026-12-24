@@ -8,41 +8,48 @@
     <meta property="og:description" content="{{ catalog_description }}">
     <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
-{% block body_class %}public-catalog public-v3{% endblock %}
+{% block body_class %}public-catalog public-v3 catv2{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/public-catalog-v2.css') }}">{% endblock %}
 {% block flashes %}{% endblock %}
 {% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
 {% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
 
 {% block body %}
-    <div class="catalog-wrap">
-        <nav class="catalog-crumbs" aria-label="Konum">
+    {% set tones = ['orange', 'blue', 'green', 'purple', 'pink', 'teal'] %}
+    {% set tone = tones[subject.name|length % 6] %}
+    <div class="catalog-wrap catv2-wrap">
+        <nav class="catalog-crumbs catv2-crumbs" aria-label="Konum">
             <a href="{{ path('app_public_catalog') }}">Dersler</a>
             <a href="{{ path('app_public_catalog_grade', {grade: grade}) }}">{{ grade_label }}</a>
             <span aria-current="page">{{ subject.name }}</span>
         </nav>
-        <p class="catalog-kicker">{{ grade_label }}</p>
-        <h1>{{ subject.name }}</h1>
+        <header class="catv2-band catv2-tone--{{ tone }}">
+            <span class="catv2-band__num" aria-hidden="true">{{ subject.name|slice(0, 1)|upper }}</span>
+            <div>
+                <p class="catalog-kicker">{{ grade_label }}</p>
+                <h1>{{ subject.name }}</h1>
+                <p>{{ subject.unitCount }} ünite · {{ subject.topicCount }} konu</p>
+            </div>
+        </header>
         {% if subject.description %}
             <p class="catalog-lead">{{ subject.description }}</p>
         {% endif %}
         {% if units is empty %}
-            <p>Bu derste yayımlanmış ünite yok.</p>
+            <p class="catv2-empty">Bu derste yayımlanmış ünite yok.</p>
         {% else %}
-            <ul class="catalog-list">
+            <ol class="catalog-list catv2-units">
                 {% for unit in units %}
-                    <li class="catalog-panel">
-                        <h2>{{ unit.name }}</h2>
-                        {% if unit.description %}
-                            <p>{{ unit.description }}</p>
-                        {% endif %}
-                        <p class="catalog-card__meta">{{ unit.topicCount }} konu</p>
-                        {% if unit.sourceUrl %}
-                            <p><a href="{{ unit.sourceUrl }}" rel="noopener noreferrer">Kaynak</a></p>
-                        {% endif %}
-                        <a class="btn btn--ghost" href="{{ path('app_public_catalog_unit', {grade: grade, subjectSlug: subject.slug, unitSlug: unit.slug}) }}">Üniteyi incele</a>
+                    <li class="catalog-panel catv2-unit">
+                        <span class="catv2-unit__no" aria-hidden="true">{{ loop.index }}</span>
+                        <div class="catv2-unit__text">
+                            <h2>{{ unit.name }}</h2>
+                            {% if unit.description %}<p>{{ unit.description }}</p>{% endif %}
+                            <p class="catalog-card__meta">{{ unit.topicCount }} konu{% if unit.sourceUrl %} · <a class="catv2-source" href="{{ unit.sourceUrl }}" rel="noopener noreferrer">MEB kaynağı ↗</a>{% endif %}</p>
+                        </div>
+                        <a class="catv2-link" href="{{ path('app_public_catalog_unit', {grade: grade, subjectSlug: subject.slug, unitSlug: unit.slug}) }}">Üniteyi incele</a>
                     </li>
                 {% endfor %}
-            </ul>
+            </ol>
         {% endif %}
         {% include 'public_catalog/_cta.html.twig' %}
     </div>
