@@ -3,7 +3,7 @@
 {% endif %}
 {% extends workspace_shell|default(false) ? 'teacher/layout.html.twig' : 'base.html.twig' %}
 
-{% block body_class %}{{ workspace_shell|default(false) ? 'is-workspace' : 'is-admin-panel' }}{% endblock %}
+{% block body_class %}{{ workspace_shell|default(false) ? 'is-workspace is-admin-panel is-ws-admin' : 'is-admin-panel' }}{% endblock %}
 
 {% block body_attributes %}{% if workspace_shell|default(false) %} data-panel-role="teacher"{% endif %}{% endblock %}
 
@@ -25,6 +25,12 @@
 
 {% block stylesheets %}
     {{ parent() }}
+    {% if workspace_shell|default(false) %}
+        {# Öğretmen çalışma alanında açılan yönetim içerik sayfaları (soru havuzu, testler, içerikler) aynı bileşen stillerini kullanır; kabuk stilleri kapsam dışıdır. #}
+        <link rel="stylesheet" href="{{ mapped_asset('vendor/tabler/tabler.min.css') }}">
+        <link rel="stylesheet" href="{{ mapped_asset('styles/workspace.css') }}">
+        <link rel="stylesheet" href="{{ mapped_asset('styles/admin-tabler.css') }}">
+    {% endif %}
     {% if not workspace_shell|default(false) %}
         <link rel="stylesheet" href="{{ mapped_asset('vendor/tabler/tabler.min.css') }}">
         {# Keep aui bridge while remaining admin pages migrate via _ui components. #}
