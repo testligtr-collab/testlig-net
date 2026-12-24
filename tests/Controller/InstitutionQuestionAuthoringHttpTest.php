@@ -19,6 +19,7 @@ use App\Enum\QuestionDifficulty;
 use App\Enum\QuestionReportReason;
 use App\Enum\QuestionScope;
 use App\Enum\QuestionType;
+use App\Enum\StoredMediaScanStatus;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Exception\QuestionException;
@@ -290,6 +291,118 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         self::assertSelectorNotExists('[data-testid="personal-workspace-open"]');
         $student->request('POST', '/ogretmen/kisisel-siniflarim', ['_token' => $this->csrf($student, 'teacher_personal_workspace_open')]);
         self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM institutions WHERE type = 'personal_teacher'"));
+    }
+
+    public function testSuperAdminCopiesAPublishedInstitutionQuestionIntoThePool(): void
+    {
+        $this->bootPeople();
+        $refs = $this->seedCurriculum();
+        $owner = $this->browser();
+        $this->login($owner, 'q-owner@example.com');
+        $crawler = $owner->request('GET', '/kurum/sorular/yeni?ders='.$refs['subject'].'&sinif=1');
+        $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
+        $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
+            'stem' => 'Havuza aday soru',
+            'content_license' => '1',
+            'option_1' => 'Bir',
+            'option_2' => 'Iki',
+            'correct' => '2',
+            'outcome_ref' => $refs['outcome'],
+        ]));
+        $location = (string) $owner->getResponse()->headers->get('Location');
+        $owner->followRedirect();
+        $owner->submit($owner->getCrawler()->selectButton('İncelemeye gönder')->form());
+
+        $sa = $this->browser();
+        $this->login($sa, 'q-sa@example.com');
+        $sa->request('GET', '/yonetim/sorular/kurum-sorulari');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-testid="pool-empty"]');
+
+        $manager = $this->browser();
+        $this->login($manager, 'q-manager@example.com');
+        $manager->request('GET', $location);
+        $manager->submit($manager->getCrawler()->selectButton('Yayınla')->form());
+        self::assertSame('published', $this->questionColumn('status'));
+
+        $before = $this->countTable('questions');
+        $sa = $this->browser();
+        $this->login($sa, 'q-sa@example.com');
+        $crawler = $sa->request('GET', '/yonetim/sorular/kurum-sorulari');
+        self::assertStringContainsString('Havuza aday soru', (string) $sa->getResponse()->getContent());
+        $sa->request('POST', (string) $crawler->filter('[data-testid="pool-list"] form')->attr('action'), ['_token' => 'bad']);
+        self::assertResponseStatusCodeSame(403);
+        $sa->submit($crawler->filter('[data-testid="pool-list"] form')->form());
+        self::assertResponseRedirects();
+        self::assertSame($before + 1, $this->countTable('questions'));
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM questions WHERE scope = 'platform' AND status = 'draft'"));
+        self::assertSame(1, $this->auditCount('question_copied_to_pool'));
+        self::assertSame('published', $this->questionColumn('status'), 'Source stays published.');
+
+        $sa->request('GET', '/yonetim/sorular/kurum-sorulari');
+        self::assertSelectorExists('[data-testid="pool-copied"]');
+
+        $head = $this->browser();
+        $this->login($head, 'q-head@example.com');
+        $head->request('GET', '/yonetim/sorular/kurum-sorulari');
+        self::assertResponseStatusCodeSame(403);
+    }
+
+    public function testSuperAdminCopiesAnImageQuestionWithItsOwnPlatformImage(): void
+    {
+        if (!\function_exists('imagepng')) {
+            self::markTestSkipped('GD PNG support is required.');
+        }
+        $this->bootPeople();
+        $refs = $this->seedCurriculum();
+        $owner = $this->browser();
+        $this->login($owner, 'q-owner@example.com');
+        $owner->request('GET', '/kurum/sorular/yeni?ders='.$refs['subject'].'&sinif=1');
+        $path = tempnam(sys_get_temp_dir(), 'qimg');
+        self::assertIsString($path);
+        file_put_contents($path, $this->pngBytes());
+        $owner->request('POST', '/kurum/sorular/yeni', $this->validCreatePayload($owner, $refs), [
+            'question_image' => new UploadedFile($path, 'soru.png', 'image/png', null, true),
+        ]);
+        self::assertResponseRedirects();
+        $location = (string) $owner->getResponse()->headers->get('Location');
+
+        // The scan worker is not part of this test: mark the institution image ready and clean.
+        $this->withKernel(static function (): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $asset = $em->createQuery('SELECT a FROM '.StoredMediaAsset::class.' a')->getOneOrNullResult();
+            self::assertInstanceOf(StoredMediaAsset::class, $asset);
+            $now = new \DateTimeImmutable();
+            $asset->markScanStatus(StoredMediaScanStatus::Clean, $now);
+            $asset->markReady($now);
+            $em->flush();
+        });
+        $owner->request('GET', $location);
+        $owner->submit($owner->getCrawler()->selectButton('İncelemeye gönder')->form());
+        $manager = $this->browser();
+        $this->login($manager, 'q-manager@example.com');
+        $manager->request('GET', $location);
+        $manager->submit($manager->getCrawler()->selectButton('Yayınla')->form());
+        self::assertSame('published', $this->questionColumn('status'));
+        $sourceAsset = (string) $this->scalar("SELECT LOWER(HEX(id)) FROM stored_media_assets WHERE scope = 'institution'");
+
+        $sa = $this->browser();
+        $this->login($sa, 'q-sa@example.com');
+        $crawler = $sa->request('GET', '/yonetim/sorular/kurum-sorulari');
+        $sa->submit($crawler->filter('[data-testid="pool-list"] form')->form());
+        self::assertResponseRedirects();
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM questions WHERE scope = 'platform' AND status = 'draft'"));
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM stored_media_assets WHERE scope = 'institution'"));
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM stored_media_assets WHERE scope = 'platform' AND institution_id IS NULL"));
+        $copyAsset = (string) $this->scalar("SELECT LOWER(HEX(id)) FROM stored_media_assets WHERE scope = 'platform'");
+        self::assertNotSame($sourceAsset, $copyAsset);
+        $copyStem = (string) $this->scalar("SELECT CAST(r.stem_content AS CHAR) FROM question_revisions r JOIN questions q ON q.id = r.question_id WHERE q.scope = 'platform'");
+        $sourceStem = (string) $this->scalar("SELECT CAST(r.stem_content AS CHAR) FROM question_revisions r JOIN questions q ON q.id = r.question_id WHERE q.scope = 'institution'");
+        $hyphen = static fn (string $hex): string => substr($hex, 0, 8).'-'.substr($hex, 8, 4).'-'.substr($hex, 12, 4).'-'.substr($hex, 16, 4).'-'.substr($hex, 20);
+        self::assertStringContainsString($hyphen($copyAsset), $copyStem);
+        self::assertStringNotContainsString($hyphen($sourceAsset), $copyStem);
+        self::assertStringContainsString($hyphen($sourceAsset), $sourceStem);
     }
 
     public function testRejectedWritesLeaveRecordsUnchanged(): void

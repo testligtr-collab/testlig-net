@@ -151,6 +151,7 @@ final class AdminQuestionController extends AdminBaseController
         );
 
         return $this->renderAdmin('admin/questions/list.html.twig', [
+            'can_copy_pool' => $this->adminAuthorization->canManagePlatformSettings($this->requireActorUser()),
             'rows' => $paged->items,
             'pager' => $paged,
             'counts' => $this->questions->countPlatformVisibleByStatus($actor, $seeAll),

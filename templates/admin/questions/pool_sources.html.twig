@@ -1,0 +1,79 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Kurum soruları — Soru Havuzu — Testlig{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-pool.css') }}">{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Kurum soruları' } only %}
+{% endblock %}
+
+{% block panel_content %}
+<div class="container-xl aui-page tl-pool">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        pretitle: 'Soru havuzu',
+        title: 'Kurum soruları',
+        description: 'Kurumların yayımladığı sorular. Beğendiğini havuza kopyala: kurumdaki soru yerinde kalır, havuzda taslak bir kopya açılır.',
+        actions: [{ kind: 'secondary', label: '← Soru havuzu', href: path('app_admin_questions') }]
+    } only %}
+
+    <form method="get" class="card card-body tl-pool__filters" role="search">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label" for="pool-q">Ara</label>
+                <input id="pool-q" class="form-control" type="search" name="q" value="{{ filter.q }}" placeholder="Kod, ders ya da soru metni" maxlength="80">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="pool-inst">Kurum</label>
+                <select id="pool-inst" class="form-select" name="kurum">
+                    <option value="">Tüm kurumlar</option>
+                    {% for i in institutions %}<option value="{{ i.id }}"{% if filter.kurum == i.id %} selected{% endif %}>{{ i.name }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="pool-grade">Sınıf</label>
+                <select id="pool-grade" class="form-select" name="sinif">
+                    <option value="">Tümü</option>
+                    {% for g in 1..12 %}<option value="{{ g }}"{% if filter.sinif == g %} selected{% endif %}>{{ g }}. sınıf</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Süz</button></div>
+        </div>
+    </form>
+
+    {% if items is empty %}
+        <div class="card card-body text-center text-secondary mt-3" data-testid="pool-empty">Bu süzgeçle yayımlanmış kurum sorusu yok.</div>
+    {% else %}
+        <p class="text-secondary mt-3 mb-2">{{ total }} yayımlanmış kurum sorusu</p>
+        <ul class="tl-pool__list" data-testid="pool-list">
+            {% for it in items %}
+                <li class="card tl-pool__row">
+                    <div class="tl-pool__meta">
+                        <span class="badge bg-azure-lt">{{ it.grade }}. sınıf · {{ it.subject }}</span>
+                        <span class="text-secondary">{{ it.institution }}</span>
+                        <code>{{ it.code }}</code>
+                    </div>
+                    <p class="tl-pool__stem">{{ it.stem ?: '(metinsiz soru)' }}</p>
+                    <div class="tl-pool__actions">
+                        {% if it.copied %}
+                            <span class="badge bg-green-lt" data-testid="pool-copied">Havuzda kopyası var</span>
+                        {% else %}
+                            <form method="post" action="{{ path('app_admin_question_pool_copy', {id: it.id}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu soru Soru havuzuna taslak olarak kopyalansın mı? Kurumdaki soru değişmez.">
+                                <input type="hidden" name="_token" value="{{ csrf_token('admin_question_pool_copy') }}">
+                                <button type="submit" class="btn btn-primary btn-sm">Havuza kopyala</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if pages > 1 %}
+            <nav class="d-flex justify-content-center gap-3 mt-3" aria-label="Sayfalar">
+                {% if page > 1 %}<a href="{{ path('app_admin_question_pool_sources', filter|merge({sayfa: page - 1})|filter(v => v is not null and v != '')) }}">← Önceki</a>{% endif %}
+                <span>{{ page }} / {{ pages }}</span>
+                {% if page < pages %}<a href="{{ path('app_admin_question_pool_sources', filter|merge({sayfa: page + 1})|filter(v => v is not null and v != '')) }}">Sonraki →</a>{% endif %}
+            </nav>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
