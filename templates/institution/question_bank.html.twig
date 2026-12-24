@@ -14,7 +14,10 @@
             <h1>Soru bankası</h1>
             <p class="iqb__lead">Kurumunun soruları. Yalnız senin kurumunda görünür; yayındaki sorular testlerde kullanılır.</p>
         </div>
-        <a class="btn btn--cta" href="{{ path('app_institution_question_new') }}" data-testid="iqb-new">+ Soru yaz</a>
+        <div class="iqb__head-actions">
+            <a class="btn btn--ghost" href="{{ path('app_institution_question_reports') }}" data-testid="iqb-reports">Bildirimler{% if open_report_count > 0 %} <span class="iqb__badge">{{ open_report_count }}</span>{% endif %}</a>
+            <a class="btn btn--cta" href="{{ path('app_institution_question_new') }}" data-testid="iqb-new">+ Soru yaz</a>
+        </div>
     </header>
 
     {% set tabs = [{key: null, label: 'Tümü', n: bank.counts.all ?? 0}] %}

@@ -35,7 +35,7 @@
             </div>
             <div class="pui-stack">
                 {% for question in result.questions %}
-                    <article class="pui-card pui-card--pad student-review-item">
+                    <article class="pui-card pui-card--pad student-review-item" id="soru-{{ question.position }}">
                         <h3 class="pui-title-sm">Soru {{ question.position }}</h3>
                         {% if question.stem_blocks|default([]) is not empty %}
                             {% include 'components/question_blocks.html.twig' with { blocks: question.stem_blocks } only %}
@@ -58,6 +58,22 @@
                                 {% endif %}
                             </div>
                         {% endif %}
+                        <details class="question-report">
+                            <summary>Bu soruyu bildir</summary>
+                            <form method="post" action="{{ path('app_student_test_question_report', {code: code, position: question.position}) }}" class="question-report__form">
+                                <input type="hidden" name="_token" value="{{ csrf_token('student_question_report') }}">
+                                <fieldset>
+                                    <legend>Sorun ne?</legend>
+                                    {% for reason in report_reasons %}
+                                        <label><input type="radio" name="reason" value="{{ reason.value }}" required> {{ reason.label }}</label>
+                                    {% endfor %}
+                                </fieldset>
+                                <label class="question-report__note">Kısa not (isteğe bağlı)
+                                    <textarea name="note" maxlength="500" rows="2"></textarea>
+                                </label>
+                                <button class="btn" type="submit">Bildir</button>
+                            </form>
+                        </details>
                     </article>
                 {% endfor %}
             </div>

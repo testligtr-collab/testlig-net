@@ -281,4 +281,6 @@ enum SecurityAuditAction: string
     case TigiChipsUpdated = 'tigi_chips_updated';
     case TigiSettingsUpdated = 'tigi_settings_updated';
     case TigiWhatsappUpdated = 'tigi_whatsapp_updated';
+    case QuestionReported = 'question_reported';
+    case QuestionReportClosed = 'question_report_closed';
 }

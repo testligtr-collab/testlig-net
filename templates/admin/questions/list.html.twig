@@ -25,6 +25,9 @@
             { kind: 'create', label: 'Yeni soru', href: path('app_admin_question_new') }
         ] %}
     {% endif %}
+    {% if open_report_count is not null %}
+        {% set header_actions = [{ kind: 'secondary', label: 'Bildirilen sorular (' ~ open_report_count ~ ')', href: path('app_admin_question_reports') }]|merge(header_actions) %}
+    {% endif %}
     {% set status_cards = [
         { key: 'total', status: '', label: 'Tüm sorular', tone: 'all' },
         { key: 'published', status: 'published', label: 'Yayında', tone: 'published' },

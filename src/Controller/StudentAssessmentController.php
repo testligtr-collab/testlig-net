@@ -7,8 +7,11 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Enum\AssessmentAttemptFailureReason;
 use App\Enum\GradeLevel;
+use App\Enum\QuestionReportReason;
 use App\Exception\AssessmentAttemptException;
 use App\Exception\StudentPracticeException;
+use App\Question\Report\QuestionReportException;
+use App\Question\Report\QuestionReportManager;
 use App\Service\StudentAssessmentPractice;
 use App\Service\StudentProfileManager;
 use App\Service\StudentTestHistoryQuery;
@@ -29,6 +32,7 @@ final class StudentAssessmentController extends AbstractController
         private readonly StudentProfileManager $profiles,
         private readonly StudentAssessmentPractice $practice,
         private readonly StudentTestHistoryQuery $historyQuery,
+        private readonly QuestionReportManager $questionReports,
     ) {
     }
 
@@ -215,8 +219,45 @@ final class StudentAssessmentController extends AbstractController
 
         return $this->render('student/tests/result.html.twig', [
             'result' => $view,
+            'report_reasons' => QuestionReportReason::cases(),
             'code' => strtolower($code),
         ]);
+    }
+
+    #[Route('/{code}/soru/{position}/bildir', name: 'app_student_test_question_report', methods: ['POST'], requirements: ['code' => '[a-f0-9]{32}', 'position' => '\d{1,3}'])]
+    public function reportQuestion(Request $request, string $code, int $position): Response
+    {
+        $grade = $this->grade();
+        if ($grade instanceof Response) {
+            return $grade;
+        }
+        $target = $this->redirectToRoute('app_student_test_result', ['code' => strtolower($code), '_fragment' => 'soru-'.$position]);
+        if (!$this->isCsrfTokenValid('student_question_report', $request->request->getString('_token'))) {
+            $this->addFlash('error', 'İstek doğrulanamadı. Sayfayı yenileyip yeniden deneyin.');
+
+            return $target;
+        }
+        $user = $this->student();
+        try {
+            $attempt = $this->practice->finishedAttempt($user, $grade, $code);
+        } catch (StudentPracticeException $exception) {
+            if ('not_found' === $exception->getReason()) {
+                throw new NotFoundHttpException();
+            }
+            $this->addFlash('error', 'Bu testteki soruları test bitince bildirebilirsin.');
+
+            return $target;
+        } catch (AssessmentAttemptException) {
+            throw new NotFoundHttpException();
+        }
+        try {
+            $this->questionReports->report($user, $attempt, $position, $request->request->getString('reason'), $request->request->getString('note'));
+            $this->addFlash('success', 'Bildirimin alındı. Soruyu inceleyeceğiz, teşekkürler!');
+        } catch (QuestionReportException $exception) {
+            $this->addFlash('error', $exception->getMessage());
+        }
+
+        return $target;
     }
 
     private function grade(): GradeLevel|Response

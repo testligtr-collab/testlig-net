@@ -587,3 +587,15 @@ body.is-student-surface {
 .is-student-surface .student-topic-qna { margin-top: 1.5rem; }
 .is-student-surface .student-topic-qna .empty-state { padding: 1rem 1.1rem; }
 .is-student-surface .student-topic-qna .btn { min-height: 2.75rem; }
+
+/* Görev 83: öğrenci soru bildirimi */
+.question-report { margin-top: .75rem; border-top: 1px dashed #e2e8f0; padding-top: .6rem; font-size: .92rem; }
+.question-report > summary { cursor: pointer; color: #64748b; font-weight: 600; width: fit-content; }
+.question-report > summary:hover { color: #b45309; }
+.question-report__form { display: grid; gap: .6rem; margin-top: .6rem; max-width: 34rem; }
+.question-report__form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .3rem; }
+.question-report__form legend { font-weight: 600; margin-bottom: .2rem; }
+.question-report__form label { display: flex; gap: .45rem; align-items: center; }
+.question-report__note { flex-direction: column; align-items: stretch !important; }
+.question-report__note textarea { width: 100%; min-width: 0; border: 1px solid #cbd5e1; border-radius: 8px; padding: .45rem .6rem; font: inherit; }
+.question-report__form .btn { justify-self: start; }

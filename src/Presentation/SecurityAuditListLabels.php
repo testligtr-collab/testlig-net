@@ -290,6 +290,8 @@ final class SecurityAuditListLabels
         'tigi_chips_updated' => 'Tigi hazır soruları güncellendi',
         'tigi_settings_updated' => 'Tigi ayarları güncellendi',
         'tigi_whatsapp_updated' => 'Tigi WhatsApp ayarları güncellendi',
+        'question_reported' => 'Öğrenci bir soruyu bildirdi',
+        'question_report_closed' => 'Soru bildirimi kapatıldı',
     ];
 
     /**

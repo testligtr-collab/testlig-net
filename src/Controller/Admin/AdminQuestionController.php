@@ -34,6 +34,7 @@ use App\Question\Image\StagedQuestionImage;
 use App\Question\Usage\QuestionTestUsage;
 use App\Repository\CurriculumLearningOutcomeRepository;
 use App\Repository\QuestionAnswerKeyRepository;
+use App\Repository\QuestionReportRepository;
 use App\Repository\QuestionRepository;
 use App\Repository\QuestionRevisionAlignmentRepository;
 use App\Repository\QuestionRevisionOptionRepository;
@@ -76,6 +77,7 @@ final class AdminQuestionController extends AdminBaseController
         private readonly QuestionImageScanAction $imageScans,
         private readonly QuestionTestUsage $testUsage,
         private readonly ActiveVerifiedUserPolicy $actors,
+        private readonly QuestionReportRepository $questionReports,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -162,6 +164,7 @@ final class AdminQuestionController extends AdminBaseController
                 'difficulty' => $filters['bucket'],
             ],
             'can_author' => $this->adminAuthorization->canAuthorQuestions($actor),
+            'open_report_count' => $seeAll ? $this->questionReports->countOpenForPlatform() : null,
             'can_view_tests' => $canViewTests,
             'capped' => 100 === $totalRows,
         ]);
