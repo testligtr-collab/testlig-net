@@ -47,17 +47,46 @@ class NewsArticleRepository extends ServiceEntityRepository
     /**
      * @return list<NewsArticle>
      */
-    public function findRecent(int $limit): array
+    public function findRecent(int $limit, ?NewsArticleStatus $status = null): array
     {
-        /** @var list<NewsArticle> $articles */
-        $articles = $this->createQueryBuilder('article')
+        $qb = $this->createQueryBuilder('article')
             ->leftJoin('article.category', 'category')->addSelect('category')
             ->orderBy('article.updatedAt', 'DESC')
-            ->setMaxResults($limit)
-            ->getQuery()
-            ->getResult();
+            ->setMaxResults($limit);
+        if (null !== $status) {
+            $qb->andWhere('article.status = :status')->setParameter('status', $status);
+        }
+
+        /** @var list<NewsArticle> $articles */
+        $articles = $qb->getQuery()->getResult();
 
         return $articles;
+    }
+
+    /**
+     * Haber sayısı, durum değerine göre (draft, in_review, published, archived).
+     *
+     * @return array<string, int>
+     */
+    public function countByStatus(): array
+    {
+        /** @var list<array{status: NewsArticleStatus|string, total: int|string}> $rows */
+        $rows = $this->createQueryBuilder('article')
+            ->select('article.status AS status, COUNT(article.id) AS total')
+            ->groupBy('article.status')
+            ->getQuery()
+            ->getArrayResult();
+
+        $counts = [];
+        foreach (NewsArticleStatus::cases() as $case) {
+            $counts[$case->value] = 0;
+        }
+        foreach ($rows as $row) {
+            $key = $row['status'] instanceof NewsArticleStatus ? $row['status']->value : (string) $row['status'];
+            $counts[$key] = (int) $row['total'];
+        }
+
+        return $counts;
     }
 
     /**

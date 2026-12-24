@@ -33,11 +33,24 @@ final class AdminNewsController extends AdminBaseController
 
     #[Route('', name: 'app_admin_news', methods: ['GET'])]
     #[IsGranted(AdminPermission::ADMIN_NEWS_MANAGE)]
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $filters = [
+            'taslak' => NewsArticleStatus::Draft,
+            'incelemede' => NewsArticleStatus::InReview,
+            'yayinda' => NewsArticleStatus::Published,
+            'arsiv' => NewsArticleStatus::Archived,
+        ];
+        $active = $request->query->getString('durum');
+        if (!isset($filters[$active])) {
+            $active = '';
+        }
+
         return $this->renderAdmin('admin/news/index.html.twig', [
-            'articles' => $this->articles->findRecent(100),
+            'articles' => $this->articles->findRecent(100, '' === $active ? null : $filters[$active]),
             'categories' => $this->categories->findAllOrdered(),
+            'status_counts' => $this->articles->countByStatus(),
+            'active_status' => $active,
         ]);
     }
 

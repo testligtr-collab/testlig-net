@@ -97,6 +97,24 @@ final class AdminNewsListHttpTest extends WebTestCase
         self::assertSelectorTextContains('a[href="/yonetim/haberler/'.$draft->getId()->toRfc4122().'"]', 'İncele');
         self::assertStringNotContainsString('Uzun ozet metni listeye basilmaz.', (string) $client->getResponse()->getContent());
         self::assertStringNotContainsString('news_list_admin@example.com', (string) $client->getResponse()->getContent());
+        self::assertSelectorTextContains('.aui-tabs a[aria-current="page"]', 'Tümü');
+
+        $client->request('GET', '/yonetim/haberler', ['durum' => 'incelemede']);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.aui-tabs a[aria-current="page"]', 'İncelemede');
+        self::assertSelectorTextContains('.aui-news-table', 'Inceleme haber basligi');
+        self::assertSelectorTextNotContains('.aui-news-table', 'Taslak haber basligi');
+        self::assertSelectorTextNotContains('.aui-news-table', 'Yayin haber basligi');
+
+        $client->request('GET', '/yonetim/haberler', ['durum' => 'arsiv']);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.aui-news-table', 'Arsiv haber basligi');
+        self::assertSelectorTextNotContains('.aui-news-table', 'Inceleme haber basligi');
+
+        $client->request('GET', '/yonetim/haberler', ['durum' => '<script>']);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.aui-tabs a[aria-current="page"]', 'Tümü');
+
         self::assertSame($auditsBefore, $this->auditCount());
         self::assertSame($articlesBefore, $this->tableCount('news_articles'));
         self::assertSame($categoriesBefore, $this->tableCount('news_categories'));

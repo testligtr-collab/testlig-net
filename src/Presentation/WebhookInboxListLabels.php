@@ -25,7 +25,7 @@ final class WebhookInboxListLabels
         AdminWebhookQueueQuery::TAB_RETRY_PENDING => 'Yeniden deneme bekliyor',
         AdminWebhookQueueQuery::TAB_PROCESSING => 'İşleniyor',
         AdminWebhookQueueQuery::TAB_STALE_LEASE => 'Süresi dolmuş kilitleme',
-        AdminWebhookQueueQuery::TAB_DEAD_LETTER => 'Ölü mektup',
+        AdminWebhookQueueQuery::TAB_DEAD_LETTER => 'İşlenemedi',
         AdminWebhookQueueQuery::TAB_REJECTED => 'Reddedildi',
         AdminWebhookQueueQuery::TAB_PROCESSED => 'İşlendi',
     ];
@@ -39,7 +39,7 @@ final class WebhookInboxListLabels
         PaymentWebhookInboxStatus::RetryPending->value => ['Yeniden deneme bekliyor', 'warning'],
         PaymentWebhookInboxStatus::Processed->value => ['İşlendi', 'success'],
         PaymentWebhookInboxStatus::Rejected->value => ['Reddedildi', 'danger'],
-        PaymentWebhookInboxStatus::DeadLetter->value => ['Ölü mektup', 'danger'],
+        PaymentWebhookInboxStatus::DeadLetter->value => ['İşlenemedi', 'danger'],
     ];
 
     /**
