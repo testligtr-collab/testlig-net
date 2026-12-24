@@ -83,6 +83,7 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
         $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
             'stem' => 'Kurum toplama',
+            'content_license' => '1',
             'option_1' => 'Bir',
             'option_2' => 'Iki',
             'correct' => '2',
@@ -140,6 +141,7 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
         $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
             'stem' => 'Kurum toplama',
+            'content_license' => '1',
             'option_1' => 'Bir',
             'option_2' => 'Iki',
             'correct' => '2',
@@ -203,6 +205,7 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
         $teacher->request('POST', '/kurum/sorular/yeni', array_merge($values, [
             'stem' => 'Ogretmenin kendi sorusu',
+            'content_license' => '1',
             'option_1' => 'Bir',
             'option_2' => 'Iki',
             'correct' => '1',
@@ -348,7 +351,17 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         $crawler = $owner->request('GET', '/kurum/sorular/yeni?ders='.$refs['subject'].'&sinif=1');
         $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
         $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
+            'stem' => 'Lisanssiz soru',
+            'option_1' => 'Bir',
+            'option_2' => 'Iki',
+            'correct' => '1',
+            'outcome_ref' => $refs['outcome'],
+        ]));
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.form-error', 'içerik beyanını onaylamalısın');
+        $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
             'stem' => 'Eksik',
+            'content_license' => '1',
             'option_1' => 'Bir',
             'correct' => '1',
             'outcome_ref' => $refs['outcome'],
@@ -356,6 +369,7 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
             'stem' => 'Isaretli <b>soru</b>',
+            'content_license' => '1',
             'option_1' => 'Bir',
             'option_2' => 'Iki',
             'correct' => '1',
@@ -364,6 +378,7 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
             'stem' => 'Yanlis kazanım',
+            'content_license' => '1',
             'option_1' => 'Bir',
             'option_2' => 'Iki',
             'correct' => '1',
@@ -431,6 +446,7 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
         $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
             'stem' => 'Bildirilen kurum sorusu',
+            'content_license' => '1',
             'option_1' => 'Bir',
             'option_2' => 'Iki',
             'correct' => '1',
@@ -598,6 +614,7 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
             'subject_ref' => $refs['subject'],
             'grade' => '1',
             'stem' => 'Yetkisiz gorsel',
+            'content_license' => '1',
             'option_1' => 'Bir',
             'option_2' => 'Iki',
             'correct' => '1',
@@ -942,6 +959,7 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
             'subject_ref' => $refs['subject'],
             'grade' => '1',
             'stem' => 'Gecerli soru',
+            'content_license' => '1',
             'option_1' => 'Bir',
             'option_2' => 'Iki',
             'correct' => '1',

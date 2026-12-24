@@ -74,6 +74,12 @@
                         </p>
                     {% endfor %}
                 </fieldset>
+                <p class="question-license">
+                    <label>
+                        <input type="checkbox" name="content_license" value="1" required>
+                        Oluşturduğum sorunun özgün olduğunu ve telif haklarını ihlal etmediğini beyan eder; içeriğin platformda kullanılmasını <a href="{{ path('app_legal_terms') }}#icerik-lisansi" target="_blank" rel="noopener">İçerik Lisans Koşulları</a> kapsamında onaylarım.
+                    </label>
+                </p>
                 <button class="btn btn--cta" type="submit">Taslağı oluştur</button>
             </form>
         {% endif %}
