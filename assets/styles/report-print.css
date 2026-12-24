@@ -1,0 +1,27 @@
+/* M13: yazdırılabilir sonuç sayfası (tarayıcıdan "PDF olarak kaydet"). */
+.report-print-page { background: #f1f5f9; }
+.rprint { max-width: 210mm; margin: 1.5rem auto; padding: 1.5rem 1.75rem; background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); font-size: 14px; color: #0f172a; }
+.rprint__actions { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.rprint__brand { margin: 0; font-weight: 800; color: #1e3a8a; letter-spacing: .02em; }
+.rprint__head h1 { margin: .2rem 0; font-size: 1.4rem; }
+.rprint__head p { margin: 0; color: #475569; }
+.rprint__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .5rem; margin: 1rem 0; }
+.rprint__stats div { border: 1px solid #e2e8f0; border-radius: 8px; padding: .4rem .6rem; }
+.rprint__stats dt { font-size: .75rem; color: #64748b; }
+.rprint__stats dd { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.rprint__table { width: 100%; border-collapse: collapse; }
+.rprint__table th, .rprint__table td { border-bottom: 1px solid #e2e8f0; padding: .35rem .4rem; text-align: left; }
+.rprint__table th { font-size: .75rem; text-transform: uppercase; color: #64748b; }
+.rprint__foot { margin-top: 1rem; color: #94a3b8; font-size: .75rem; }
+
+@media (max-width: 640px) {
+    .rprint { margin: 0; border-radius: 0; padding: 1rem; overflow-x: auto; }
+}
+
+@media print {
+    @page { size: A4; margin: 12mm; }
+    .no-print, .skip-link, [data-controller="tigi"], .confirm-dialog { display: none !important; }
+    .report-print-page { background: #fff; }
+    .rprint { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+    .rprint__table tr { break-inside: avoid; }
+}

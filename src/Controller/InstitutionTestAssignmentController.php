@@ -27,6 +27,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class InstitutionTestAssignmentController extends AbstractController
 {
     public function __construct(
+        private readonly \App\Report\DeliveryResultExport $resultExport,
         private readonly InstitutionWorkspaceGate $gate,
         private readonly InstitutionWorkspaceQuery $query,
         private readonly InstitutionClassroomTestAssigner $assigner,
@@ -125,6 +126,40 @@ final class InstitutionTestAssignmentController extends AbstractController
             'reference' => strtolower($reference),
             'report' => $page,
         ]));
+    }
+
+    #[Route('/test-atamalari/{reference}/sonuclar.xlsx', name: 'app_institution_test_results_xlsx', methods: ['GET'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function resultsXlsx(string $reference): Response
+    {
+        $delivery = $this->report->deliveryForInstitution($this->institution(), strtolower($reference));
+        if (null === $delivery) {
+            throw new NotFoundHttpException('Not Found');
+        }
+        $export = $this->report->export($this->account(), $delivery);
+        if (null === $export) {
+            throw new NotFoundHttpException('Not Found');
+        }
+
+        return $this->resultExport->xlsxResponse($export['page'], $export['students']);
+    }
+
+    #[Route('/test-atamalari/{reference}/sonuclar/yazdir', name: 'app_institution_test_results_print', methods: ['GET'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function resultsPrint(string $reference): Response
+    {
+        $delivery = $this->report->deliveryForInstitution($this->institution(), strtolower($reference));
+        if (null === $delivery) {
+            throw new NotFoundHttpException('Not Found');
+        }
+        $export = $this->report->export($this->account(), $delivery);
+        if (null === $export) {
+            throw new NotFoundHttpException('Not Found');
+        }
+
+        return $this->render('report/delivery_print.html.twig', [
+            'report' => $export['page'],
+            'students' => $export['students'],
+            'back_url' => $this->generateUrl('app_institution_test_results', ['reference' => strtolower($reference)]),
+        ]);
     }
 
     private function assessment(Institution $institution, string $reference): Assessment

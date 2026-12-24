@@ -12,6 +12,10 @@
     <h1>{{ report.title }}</h1>
     <p>{{ report.classroomName }}</p>
     <p>{{ report.windowLabel }}</p>
+    <p class="results-downloads">
+        <a class="btn" href="{{ path('app_teacher_test_results_xlsx', {reference: reference}) }}" data-testid="results-xlsx">Excel indir</a>
+        <a class="btn btn--ghost" href="{{ path('app_teacher_test_results_print', {reference: reference}) }}" data-testid="results-print-link">Yazdır / PDF</a>
+    </p>
     <ul class="workspace-metrics">
         <li class="workspace-metric"><h3>Öğrenci</h3><p>{{ report.recipientCount }}</p></li>
         <li class="workspace-metric"><h3>Başlamadı</h3><p>{{ report.notStarted }}</p></li>
