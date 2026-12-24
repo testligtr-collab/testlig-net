@@ -32,6 +32,7 @@ final class ResponseSecurityPolicySubscriber implements EventSubscriberInterface
         'app_legal_terms',
         'app_legal_cookies',
         'app_legal_children',
+        'app_legal_content_license',
         'app_public_catalog',
         'app_public_catalog_grade',
         'app_public_catalog_subject',
