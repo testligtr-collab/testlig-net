@@ -27,8 +27,8 @@
 
         <form method="post" action="{{ path('app_login') }}" novalidate>
             <div class="form-row">
-                <label for="username">E-posta</label>
-                <input id="username" type="email" name="_username" value="{{ last_username }}" required autocomplete="username">
+                <label for="username">E-posta veya kullanıcı adı</label>
+                <input id="username" type="text" inputmode="email" autocapitalize="none" spellcheck="false" name="_username" value="{{ last_username }}" required autocomplete="username">
             </div>
             <div class="form-row">
                 <div class="auth-label-row">

@@ -67,6 +67,11 @@ final class PasswordManager
             return;
         }
 
+        // Institution-managed accounts without a real mailbox are reset by their institution or teacher.
+        if (!$user->hasDeliverableEmail()) {
+            return;
+        }
+
         try {
             $resetToken = $this->entityManager->wrapInTransaction(function () use ($user): ResetPasswordToken {
                 $locked = $this->lockUser($user);

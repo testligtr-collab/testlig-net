@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use App\Enum\UserAccountOrigin;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Exception\InvalidUserTransitionException;
@@ -37,6 +38,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Table(name: 'users')]
 #[ORM\UniqueConstraint(name: 'uniq_users_normalized_email', columns: ['normalized_email'])]
 #[ORM\UniqueConstraint(name: 'uniq_users_normalized_phone', columns: ['normalized_phone'])]
+#[ORM\UniqueConstraint(name: 'uniq_users_username', columns: ['username'])]
 #[ORM\Index(name: 'idx_users_email', columns: ['email'])]
 #[ORM\HasLifecycleCallbacks]
 #[UniqueEntity(fields: ['normalizedEmail'], message: 'This email is already registered.')]
@@ -126,6 +128,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     #[Assert\Timezone]
     private string $timezone = 'Europe/Istanbul';
 
+    /**
+     * Placeholder mailbox domain for institution-managed accounts. The .invalid TLD is
+     * reserved (RFC 2606) and never routable; mail to it is dropped before sending.
+     */
+    public const MANAGED_EMAIL_DOMAIN = 'ogrenci.testlig.invalid';
+
+    #[ORM\Column(length: 64, nullable: true)]
+    private ?string $username = null;
+
+    #[ORM\Column(name: 'account_origin', length: 32, enumType: UserAccountOrigin::class, options: ['default' => 'self_service'])]
+    private UserAccountOrigin $accountOrigin = UserAccountOrigin::SelfService;
+
     private function __construct(
         string $email,
         string $normalizedEmail,
@@ -167,6 +181,49 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
         ?Uuid $id = null,
     ): self {
         return new self($email, $normalizedEmail, $firstName, $lastName, $passwordHash, $initialRole, $id);
+    }
+
+    public static function managedEmailFor(string $normalizedUsername): string
+    {
+        return $normalizedUsername.'@'.self::MANAGED_EMAIL_DOMAIN;
+    }
+
+    public static function isManagedPlaceholderEmail(string $email): bool
+    {
+        return str_ends_with(mb_strtolower($email, 'UTF-8'), '@'.self::MANAGED_EMAIL_DOMAIN);
+    }
+
+    public function getUsername(): ?string
+    {
+        return $this->username;
+    }
+
+    public function getAccountOrigin(): UserAccountOrigin
+    {
+        return $this->accountOrigin;
+    }
+
+    public function isInstitutionManaged(): bool
+    {
+        return UserAccountOrigin::InstitutionManaged === $this->accountOrigin;
+    }
+
+    /**
+     * False for institution-managed accounts that still use the placeholder mailbox.
+     */
+    public function hasDeliverableEmail(): bool
+    {
+        return !self::isManagedPlaceholderEmail($this->email);
+    }
+
+    /**
+     * @internal UserFactory only
+     */
+    public function markInstitutionManaged(string $normalizedUsername): void
+    {
+        $this->username = $normalizedUsername;
+        $this->accountOrigin = UserAccountOrigin::InstitutionManaged;
+        $this->touch();
     }
 
     public function getId(): Uuid

@@ -18,9 +18,15 @@
                     <dt>Soyad</dt>
                     <dd class="account-summary__value">{{ user.lastName }}</dd>
                 </div>
+                {% if user.institutionManaged %}
+                    <div class="account-summary__field">
+                        <dt>Kullanıcı adı</dt>
+                        <dd class="account-summary__value account-summary__value--wrap" data-testid="account-username">{{ user.username }}</dd>
+                    </div>
+                {% endif %}
                 <div class="account-summary__field">
                     <dt>E-posta</dt>
-                    <dd class="account-summary__value account-summary__value--wrap">{{ user.email }}</dd>
+                    <dd class="account-summary__value account-summary__value--wrap">{% if user.hasDeliverableEmail %}{{ user.email }}{% else %}<span class="pui-muted">Yok · şifreni kurumun ya da öğretmenin yeniler</span>{% endif %}</dd>
                 </div>
             </dl>
         </section>
