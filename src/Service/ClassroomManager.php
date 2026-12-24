@@ -24,6 +24,7 @@ use App\Exception\ClassroomException;
 use App\Exception\InstitutionOperationException;
 use App\Repository\ClassroomRepository;
 use App\Security\InstitutionAuthorizationCacheInvalidator;
+use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -100,6 +101,10 @@ final class ClassroomManager
 
                 if ($this->classrooms->existsWithNormalizedName($lockedYear, $names['normalizedName'])) {
                     throw ClassroomException::conflict();
+                }
+                if (PersonalTeacherWorkspace::isPersonal($lockedInstitution)
+                    && $this->activeClassroomCount($lockedInstitution) >= PersonalTeacherWorkspace::MAX_CLASSROOMS) {
+                    throw ClassroomException::invalidInput(\sprintf('Kişisel sınıflarda en çok %d etkin sınıf açılabilir.', PersonalTeacherWorkspace::MAX_CLASSROOMS));
                 }
 
                 $now = \DateTimeImmutable::createFromInterface($this->clock->now());
@@ -534,5 +539,16 @@ final class ClassroomManager
         if ($guardCount !== $activeCount || $activeWithoutGuard > 0 || $guardNotActive > 0) {
             throw ClassroomException::conflict();
         }
+    }
+
+    private function activeClassroomCount(Institution $institution): int
+    {
+        return (int) $this->entityManager->createQueryBuilder()
+            ->select('COUNT(c.id)')
+            ->from(Classroom::class, 'c')
+            ->andWhere('c.institution = :i')->setParameter('i', $institution->getId(), 'uuid')
+            ->andWhere('c.status = :s')->setParameter('s', ClassroomStatus::Active)
+            ->getQuery()
+            ->getSingleScalarResult();
     }
 }

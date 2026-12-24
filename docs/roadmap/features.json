@@ -315,15 +315,16 @@
       "id": "M06-independent-classes",
       "module": "M06",
       "title": "Bağımsız öğretmen sınıfı ve katılım kodu",
-      "status": "decision_needed",
+      "status": "partial",
       "source": "V1: TeacherClass / TeacherClassJoinService",
       "depends_on": [],
       "evidence": [
-        "V1: TeacherClass / TeacherClassJoinService"
+        "V1: TeacherClass / TeacherClassJoinService",
+        "Görev 83 PR T1 (24.12.2026): InstitutionType::Personal, PersonalTeacherWorkspace (açılış, aktif eğitim yılı), sınıf/öğrenci sınırı, öğretmen paneli 'Kişisel sınıflarım'. Katılım kodu ayrı PR. Kod + yerel test."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
-      "scope_decision": null
+      "scope_decision": "2026-12-24 Hüseyin: kuruma bağlı olmayan öğretmen kendi kişisel sınıflarını açar (personal_teacher kurum türü, tek sahip), en çok 5 sınıf / 200 öğrenci; öğrenciler katılım koduyla gelir; öğretmenin soru ve testleri yalnız kendi sınıflarında 'kişisel kullanım'."
     },
     {
       "id": "M07-teacher-workspace",
@@ -1911,14 +1912,15 @@
       "id": "M11-teacher-question-bank",
       "module": "M11",
       "title": "Öğretmenin kendi Soru bankası ve kendi sınıflarına testleri",
-      "status": "planned",
+      "status": "partial",
       "source": "Görev 83 (.cursor/tasks/2026-12-23-83-ogretmen-kendi-sorulari.md); 2026-12-24 Hüseyin kararı: öğretmen ve kurumda 'Soru bankası', admin'de 'Soru havuzu'",
       "depends_on": [
         "M11-platform-questions",
         "M12-classroom-delivery"
       ],
       "evidence": [
-        "2026-12-24 kayıt: teacher kapsamı, öğretmen paneli Soru bankası ve yalnız kendi sınıflarına test planlandı; kod yok."
+        "2026-12-24 kayıt: teacher kapsamı, öğretmen paneli Soru bankası ve yalnız kendi sınıflarına test planlandı; kod yok.",
+        "Görev 83 PR T1 (24.12.2026): öğretmen paneli 'Soru bankası' (kişisel çalışma alanındaki kurum soru bankasına girer; platform yetkisi olana Soru havuzu bağlantısı). Kişisel çalışma alanında yazar kendi sorusunu ve testini yayımlayabilir (yalnız kendi sınıfları); platform ve gerçek kurumlarda yazar/yayıncı ayrılığı aynen. Kod + yerel test."
       ],
       "pr_links": [],
       "acceptance": "Öğretmen yalnız kendi sorularını görür/düzenler; testlerini yalnız atandığı sınıflara verir; öğrenci cevap anahtarı göremez; rol × kapsam × işlem yetki testleri yeşil.",

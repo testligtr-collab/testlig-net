@@ -49,7 +49,7 @@ final class PanelNavBuilderTest extends TestCase
         $nav = $this->builder('app_teacher_homework_show')->build('teacher');
 
         self::assertSame(
-            ['Panelim', 'Sınıflarım', 'Ödevlerim', 'İçeriklerim', 'Soru havuzu', 'Testler', 'Soru-Cevap', 'Mesleki profil', 'Bildirimler', 'Destek'],
+            ['Panelim', 'Sınıflarım', 'Ödevlerim', 'İçeriklerim', 'Kişisel sınıflarım', 'Soru bankası', 'Testler', 'Soru-Cevap', 'Mesleki profil', 'Bildirimler', 'Destek'],
             array_column($nav['items'], 'label'),
         );
         self::assertSame(['homeworks'], $this->currentIds($nav['items']));

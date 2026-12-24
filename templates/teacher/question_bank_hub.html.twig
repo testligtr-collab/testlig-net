@@ -1,0 +1,42 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Soru bankası — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-personal.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<section class="tpw">
+    <header>
+        <h1>Soru bankası</h1>
+        <p class="tpw__lead">Kendi soruların yalnız senin testlerinde kullanılır. Testlig ekibi beğendiği soruları Soru havuzuna alabilir.</p>
+    </header>
+    <div class="tpw-hub">
+        <article class="tpw-card">
+            <div class="tpw-card-inner">
+                <h2>Kişisel soru bankam</h2>
+                {% if has_workspace %}
+                    <p class="tpw-muted">Sorularını yaz, düzenle ve kendi testlerinde kullan.</p>
+                    <a class="pui-btn pui-btn--solid" href="{{ path('app_teacher_question_bank_personal') }}" data-testid="teacher-bank-personal">Soru bankamı aç</a>
+                {% elseif can_open %}
+                    <p class="tpw-muted">Önce kişisel sınıflarını aç; soru bankan da onunla birlikte gelir.</p>
+                    <a class="pui-btn pui-btn--solid" href="{{ path('app_teacher_personal_workspace') }}">Kişisel sınıflarımı aç</a>
+                {% else %}
+                    <p class="tpw-muted">Onaylı öğretmen hesabıyla açılır.</p>
+                {% endif %}
+            </div>
+        </article>
+        {% if platform %}
+            <article class="tpw-card">
+                <div class="tpw-card-inner">
+                    <h2>Testlig Soru havuzu</h2>
+                    <p class="tpw-muted">Platform sorularını yazma ve inceleme yetkin var.</p>
+                    <a class="pui-btn pui-btn--ghost" href="{{ path('app_admin_questions') }}" data-testid="teacher-bank-platform">Soru havuzunu aç</a>
+                </div>
+            </article>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

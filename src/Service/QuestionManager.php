@@ -55,6 +55,7 @@ use App\Repository\QuestionRevisionPrimaryAlignmentGuardRepository;
 use App\Repository\QuestionRevisionRepository;
 use App\Security\InstitutionAuthorizationCacheInvalidator;
 use App\Security\UserModulePermissionPolicy;
+use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
@@ -908,7 +909,11 @@ final class QuestionManager
             }
         }
 
-        if ($publisher->getId()->equals($revision->getCreatedBy()->getId())) {
+        // Author/publisher separation guards everything students outside the author's own
+        // classes can see. A personal teacher workspace is the exception: publishing there
+        // only makes the question usable in that teacher's own tests (Görev 83).
+        if ($publisher->getId()->equals($revision->getCreatedBy()->getId())
+            && !PersonalTeacherWorkspace::isPersonal($question->getInstitution())) {
             throw QuestionException::reviewSeparation();
         }
     }

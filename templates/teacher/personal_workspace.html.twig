@@ -1,0 +1,35 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Kişisel sınıflarım — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-personal.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<section class="tpw">
+    <header>
+        <h1>Kişisel sınıflarım</h1>
+        <p class="tpw__lead">Bir kuruma bağlı olmadan kendi sınıflarını aç: öğrencilerin katılım koduyla gelir, kendi sorularını yazar, kendi testini hazırlar ve sınıfına verirsin.</p>
+    </header>
+    <article class="tpw-card">
+        <div class="tpw-card-inner">
+            <ul class="tpw-steps">
+                <li><strong>1. Sınıfını aç</strong> — en çok {{ max_classrooms }} sınıf, toplam {{ max_students }} öğrenci.</li>
+                <li><strong>2. Öğrencilerini davet et</strong> — sınıfın katılım kodunu paylaş; öğrenciler ücretsiz üye olup katılır.</li>
+                <li><strong>3. Soru bankanı doldur</strong> — sorular yalnız senin testlerinde ve senin öğrencilerine görünür.</li>
+                <li><strong>4. Test hazırla, sınıfına ver</strong> — sonuçları ve kazanım raporunu gör.</li>
+            </ul>
+            {% if can_open %}
+                <form method="post">
+                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_personal_workspace_open') }}">
+                    <button type="submit" class="pui-btn pui-btn--solid" data-testid="personal-workspace-open">Kişisel sınıflarımı aç</button>
+                </form>
+            {% else %}
+                <p class="tpw-muted">Kişisel sınıf açmak için onaylı bir öğretmen hesabı gerekir. Öğretmen başvurun onaylandığında bu düğme açılır.</p>
+            {% endif %}
+        </div>
+    </article>
+</section>
+{% endblock %}
