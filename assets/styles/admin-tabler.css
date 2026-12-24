@@ -5189,3 +5189,442 @@ body.is-admin-panel .tl-home-row__title-line .aui-home-section-row__title {
         width: 20%;
     }
 }
+
+/* Görev 87: Soru Havuzu yeni tasarım (tl-qb2) */
+body.is-admin-panel .tl-qb2 {
+    --qb-line: #e6e8ef;
+    --qb-muted: #5b6478;
+    --qb-ink: #14213f;
+    --qb-orange: #f97316;
+}
+
+body.is-admin-panel .tl-qb2-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+body.is-admin-panel .tl-qb2-stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px 12px;
+    border: 1px solid var(--qb-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--qb-ink);
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgba(20, 33, 63, 0.04);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    overflow: hidden;
+}
+
+body.is-admin-panel .tl-qb2-stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #cbd2e1;
+}
+
+body.is-admin-panel .tl-qb2-stat--all::before { background: var(--qb-ink); }
+body.is-admin-panel .tl-qb2-stat--published::before { background: #16a34a; }
+body.is-admin-panel .tl-qb2-stat--review::before { background: #f59e0b; }
+body.is-admin-panel .tl-qb2-stat--draft::before { background: #64748b; }
+body.is-admin-panel .tl-qb2-stat--archived::before { background: #94a3b8; }
+
+body.is-admin-panel .tl-qb2-stat:hover {
+    border-color: #cfd5e3;
+    box-shadow: 0 4px 12px rgba(20, 33, 63, 0.08);
+    color: var(--qb-ink);
+}
+
+body.is-admin-panel .tl-qb2-stat.is-current {
+    border-color: var(--qb-orange);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15);
+}
+
+body.is-admin-panel .tl-qb2-stat__value {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+body.is-admin-panel .tl-qb2-stat__label {
+    font-size: 13px;
+    color: var(--qb-muted);
+    font-weight: 500;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qbank__layout {
+    grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
+}
+
+body.is-admin-panel .tl-qb2.is-preview-open .tl-qbank__layout {
+    grid-template-columns: minmax(200px, 230px) minmax(0, 1fr) minmax(280px, 340px);
+}
+
+/* Sol filtre paneli */
+body.is-admin-panel .tl-qb2-filters {
+    position: sticky;
+    top: 80px;
+    border-radius: 12px;
+}
+
+body.is-admin-panel .tl-qb2-filters__title {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--qb-muted);
+}
+
+body.is-admin-panel .tl-qb2-filters .tl-grade-list {
+    gap: 2px;
+}
+
+body.is-admin-panel .tl-qb2-filters .tl-grade-node > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+body.is-admin-panel .tl-qb2-filters .tl-grade-node > summary::-webkit-details-marker {
+    display: none;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 34px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--qb-ink);
+    text-decoration: none;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link:hover {
+    background: #f4f6fa;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link.tl-tree-link--child {
+    padding-left: 24px;
+    font-size: 13.5px;
+    color: #334155;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link.is-current {
+    background: #fff4ec;
+    color: #c2410c;
+    font-weight: 600;
+    padding: 6px 10px;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link.tl-tree-link--child.is-current {
+    padding-left: 24px;
+}
+
+body.is-admin-panel .tl-qb2 .tl-tree__count {
+    min-width: 24px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: var(--qb-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-tree-link.is-current .tl-tree__count {
+    background: #fed7aa;
+    color: #9a3412;
+}
+
+body.is-admin-panel .tl-qb2-filters .form-select {
+    min-height: 38px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+body.is-admin-panel .tl-qb2-clear {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #c2410c;
+    text-decoration: none;
+}
+
+body.is-admin-panel .tl-qb2-clear:hover {
+    text-decoration: underline;
+}
+
+/* Liste kartı ve arama çubuğu */
+body.is-admin-panel .tl-qb2-list {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+body.is-admin-panel .tl-qb2-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--qb-line);
+    background: #fafbfd;
+}
+
+body.is-admin-panel .tl-qb2-search {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-qb2-search__icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a94a8;
+    pointer-events: none;
+}
+
+body.is-admin-panel .tl-qb2-search .form-control {
+    min-height: 40px;
+    padding-left: 38px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+body.is-admin-panel .tl-qb2-search__btn {
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: var(--qb-ink);
+    color: #fff;
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-qb2-search__btn:hover {
+    background: #1d2d55;
+    color: #fff;
+}
+
+body.is-admin-panel .tl-qb2-toolbar__count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--qb-muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Soru satırı */
+body.is-admin-panel .tl-qb2 .tl-qcards {
+    display: flex;
+    flex-direction: column;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+    align-items: center;
+    padding: 14px 16px 14px 20px;
+    border-top: 0;
+    border-bottom: 1px solid var(--qb-line);
+    background: #fff;
+    transition: background 0.12s ease;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row:hover {
+    background: #fafbfd;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: #cbd2e1;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row--easy::before { background: #14b8a6; }
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row--mid::before { background: #f59e0b; }
+body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row--hard::before { background: #ef4444; }
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row .aui-qb__identity {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row__stem {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--qb-ink);
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row__path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--qb-muted);
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-dot {
+    color: #b6bfd0;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qcard__meta.tl-qb2-row__meta {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    font-size: 12.5px;
+    color: var(--qb-muted);
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row .aui-qb__action {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-preview-btn {
+    border: 1px solid var(--qb-line);
+    color: var(--qb-ink);
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-qb2 .tl-qb2-row .aui-qb__action .btn {
+    min-height: 36px;
+    border-radius: 8px;
+}
+
+body.is-admin-panel .tl-qb2-diff {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #eef1f6;
+    color: #334155;
+}
+
+body.is-admin-panel .tl-qb2-diff::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.8;
+}
+
+body.is-admin-panel .tl-qb2-diff--easy { background: #e6f7f4; color: #0f766e; }
+body.is-admin-panel .tl-qb2-diff--mid { background: #fef3e2; color: #b45309; }
+body.is-admin-panel .tl-qb2-diff--hard { background: #fdecec; color: #b91c1c; }
+
+body.is-admin-panel .tl-qb2-answer {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #e9f7ee;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+body.is-admin-panel .tl-qb2 .aui-usage {
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-qb2 .aui-usage__empty {
+    font-size: 12px;
+}
+
+/* Önizleme paneli */
+body.is-admin-panel .tl-qb2 .tl-qbank__preview {
+    position: sticky;
+    top: 80px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(20, 33, 63, 0.08);
+}
+
+@media (max-width: 991.98px) {
+    body.is-admin-panel .tl-qb2-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1199.98px) {
+    body.is-admin-panel .tl-qb2-stat {
+        padding: 12px 12px 10px 14px;
+    }
+
+    body.is-admin-panel .tl-qb2-stat__value {
+        font-size: 22px;
+    }
+
+    body.is-admin-panel .tl-qb2 .tl-qcard.tl-qb2-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-qb2 .tl-qb2-row .aui-qb__action {
+        grid-column: 1;
+        grid-row: 3;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.is-admin-panel .tl-qb2 .tl-qbank__layout,
+    body.is-admin-panel .tl-qb2.is-preview-open .tl-qbank__layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-qb2-filters,
+    body.is-admin-panel .tl-qb2 .tl-qbank__preview {
+        position: static;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body.is-admin-panel .tl-qb2-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.is-admin-panel .tl-qb2-stat__value {
+        font-size: 22px;
+    }
+
+    body.is-admin-panel .tl-qb2-toolbar__count {
+        margin-left: 0;
+    }
+}
