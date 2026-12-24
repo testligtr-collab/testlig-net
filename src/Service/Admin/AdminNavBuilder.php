@@ -39,7 +39,7 @@ final class AdminNavBuilder
         ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses']],
         ['id' => 'finance', 'label' => 'Finans', 'tone' => 'finance', 'ids' => ['payments', 'webhooks', 'reconciliations']],
         ['id' => 'support', 'label' => 'Destek', 'tone' => 'support', 'ids' => ['support', 'tigi', 'notifications', 'contact_support']],
-        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'school_list', 'platform_settings', 'reports', 'audit']],
+        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'school_list', 'platform_settings', 'reports', 'audit', 'privacy_requests']],
     ];
 
     /** @var array<string, string> */
@@ -206,6 +206,9 @@ final class AdminNavBuilder
         }
         if ($canAudit) {
             $items[] = $this->item('audit', 'Denetim kayıtları', 'app_admin_audit', $currentPath);
+        }
+        if ($isSa) {
+            $items[] = $this->item('privacy_requests', 'KVKK veri talepleri', 'app_admin_privacy_requests', $currentPath, '/yonetim/bolum/kvkk-talepleri', false, 'users');
         }
         if ($this->adminAuthorization->canViewSystemSummary($actor)) {
             $items[] = $this->item('system', 'Sistem', 'app_admin_system', $currentPath);

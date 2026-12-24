@@ -1,0 +1,56 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}KVKK veri talepleri — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'KVKK veri talepleri'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page tl-qreports">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Sistem',
+            title: 'KVKK veri talepleri',
+            description: 'Kullanıcıların hesap silme talepleri. Kullanıcılar verilerini Hesabım → Kişisel verilerim sayfasından kendileri indirir. Anonimleştirme geri alınamaz: ad, e-posta, telefon, kullanıcı adı ve okul bilgileri silinir, kurum üyelikleri biter, giriş kapanır; test sonuçları adsız kalır.'
+        } only %}
+
+        {% if requests is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with { title: 'Talep yok', body: 'Kullanıcılar hesap silme talebi gönderdiğinde burada görünür.', count_label: '0 talep' } only %}
+        {% else %}
+            <ul class="tl-qreports__list" data-testid="privacy-requests">
+                {% for r in requests %}
+                    <li class="card tl-qreports__item">
+                        <div class="card-body">
+                            <div class="tl-qreports__head">
+                                <div class="tl-qreports__meta">
+                                    <strong>{{ r.user.firstName }} {{ r.user.lastName }}</strong>
+                                    <span>{{ r.user.hasDeliverableEmail ? r.user.email : (r.user.username ?? '—') }} · {{ r.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }} · {{ r.status.label }}</span>
+                                </div>
+                            </div>
+                            {% if r.note %}<p class="tl-qreports__stem">“{{ r.note }}”</p>{% endif %}
+                            {% if r.resolution %}<p class="tl-qreports__stem">Sonuç: {{ r.resolution }}</p>{% endif %}
+                            {% if r.status.value == 'open' %}
+                                <div class="tl-qreports__actions">
+                                    <form method="post" action="{{ path('app_admin_privacy_request_close', {id: r.id.toRfc4122, action: 'anonimlestir'}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('privacy_request_close') }}">
+                                        <label><input type="checkbox" name="confirm" value="1" required> Geri alınamaz, onaylıyorum</label>
+                                        <button class="btn btn-danger" type="submit">Anonimleştir</button>
+                                    </form>
+                                    <form method="post" action="{{ path('app_admin_privacy_request_close', {id: r.id.toRfc4122, action: 'reddet'}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('privacy_request_close') }}">
+                                        <input type="text" name="reason" maxlength="500" required placeholder="Ret gerekçesi" aria-label="Ret gerekçesi">
+                                        <button class="btn btn-ghost-secondary" type="submit">Reddet</button>
+                                    </form>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+{% endblock %}
