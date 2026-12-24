@@ -268,6 +268,31 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 boş');
         self::assertStringNotContainsString('correctStableKey', (string) $client->getResponse()->getContent());
 
+        // X02: re-solving a wrong question; a correct answer moves it out of the notebook.
+        $retry = $crawler->filter('[data-testid="mistake-retry"]')->first();
+        $retryToken = (string) $retry->filter('input[name="_token"]')->attr('value');
+        $retryKey = (string) $retry->filter('input[name="key"]')->attr('value');
+        $correctText = trim($crawler->filter('.mistake-item')->first()->filter('.mistake-item__correct strong')->text());
+        $labels = $retry->filter('.mistake-retry__option')->each(static fn ($label): string => trim($label->text()));
+        $correctIndex = array_search($correctText, $labels, true);
+        self::assertIsInt($correctIndex);
+        $wrongIndex = 0 === $correctIndex ? 1 : 0;
+        $client->request('POST', '/ogrenci/yanlislarim/tekrar-coz', ['_token' => 'bad', 'key' => $retryKey, 'choice' => (string) $correctIndex]);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', '/ogrenci/yanlislarim/tekrar-coz', ['_token' => $retryToken, 'key' => $retryKey, 'choice' => (string) $wrongIndex]);
+        $crawler = $client->followRedirect();
+        self::assertStringContainsString('Olmadı.', (string) $client->getResponse()->getContent());
+        self::assertCount(2, $crawler->filter('[data-testid="mistakes-list"] .mistake-item'));
+        $client->request('POST', '/ogrenci/yanlislarim/tekrar-coz', ['_token' => $retryToken, 'key' => 'zzzz:9', 'choice' => '0']);
+        $client->followRedirect();
+        self::assertStringContainsString('artık listende değil', (string) $client->getResponse()->getContent());
+        $client->request('POST', '/ogrenci/yanlislarim/tekrar-coz', ['_token' => $retryToken, 'key' => $retryKey, 'choice' => (string) $correctIndex]);
+        $crawler = $client->followRedirect();
+        self::assertStringContainsString('Bu soruyu öğrendin', (string) $client->getResponse()->getContent());
+        self::assertCount(1, $crawler->filter('[data-testid="mistakes-list"] .mistake-item'));
+        self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 öğrenildi');
+        self::assertSame(1, $this->countRows('student_mistake_mastery'));
+
         // Görev 83: the student reports a question from the result page; the platform team closes it.
         $crawler = $client->request('GET', '/ogrenci/testler/'.$seed['main'].'/sonuc');
         $reportForm = $crawler->filter('#soru-1 form.question-report__form');

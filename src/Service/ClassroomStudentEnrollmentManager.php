@@ -538,7 +538,7 @@ final class ClassroomStudentEnrollmentManager
             $students = (int) $this->entityManager->createQueryBuilder()
                 ->select('COUNT(e.id)')
                 ->from(ClassroomStudentEnrollment::class, 'e')
-                ->andWhere('e.institution = :i')->setParameter('i', $institution->getId(), 'uuid')
+                ->andWhere('e.academicYear = :y')->setParameter('y', $classroom->getAcademicYear()->getId(), 'uuid')
                 ->andWhere('e.status = :s')->setParameter('s', StudentEnrollmentStatus::Active)
                 ->getQuery()
                 ->getSingleScalarResult();

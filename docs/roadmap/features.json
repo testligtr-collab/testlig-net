@@ -190,11 +190,12 @@
       "id": "M03-group-transition",
       "module": "M03",
       "title": "Öğrenci grupları ve geçiş yönetimi",
-      "status": "planned",
-      "source": "V1: StudentGroup / GroupTransition",
+      "status": "partial",
+      "source": "src/Service/AcademicYear/YearEndPromotion.php",
       "depends_on": [],
       "evidence": [
-        "V1: StudentGroup / GroupTransition"
+        "V1: StudentGroup / GroupTransition",
+        "Yıl sonu geçişi (24.12.2026): /kurum/akademik-yillar/gecis — aktif dönemin seçili sınıfları planlanmış sonraki dönemde bir üst sınıf olarak açılır (var olan aynı şube/ad yeniden kullanılır), etkin öğrenciler kaydedilir, 12. sınıf mezun sayılır, profil sınıfı eski sınıfa eşitse bir artar; tekrar çalıştırmak çift kayıt üretmez. Öğrenci grupları (sınıf dışı grup) ve tek tek öğrenci geçiş istisnaları yok."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -1919,7 +1920,7 @@
       "evidence": [
         "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
         "2026-12-24 kod (Görev 89): institution_events tablosu, /kurum/takvim ekleme ve iptal, /ogrenci/takvim ve /ogretmen/takvim okuma. İptal satırı silmez. Öğrenci ve öğretmen yalnız kendi kurumunun genel etkinliğini ve kendi sınıfını görür. Yoklama bu dilimde yok; PR #361 ayrıdır. Durum partial. Main merge, deploy ve production kabulü yoktur.",
-        "2026-12-24 PR: https://github.com/testligtr-collab/testlig-net/pull/364 (Görev 89 takvim dilimi). CI henüz sonuçlanmadı; merge, deploy ve production kabulü yoktur."
+        "2026-12-24 PR: https://github.com/testligtr-collab/testlig-net/pull/364 (Görev 89 takvim dilimi). Dal başı e05637a üzerinde Quality & tests, Browser acceptance ve Roadmap coverage geçti. Merge, deploy ve production kabulü yoktur."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/364"

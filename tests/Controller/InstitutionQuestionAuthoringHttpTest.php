@@ -499,6 +499,77 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         self::assertSame('archived', (string) $this->scalar("SELECT status FROM institutions WHERE type = 'personal_teacher'"));
     }
 
+    public function testLeadershipPromotesClassesIntoThePlannedNextYear(): void
+    {
+        $this->bootPeople();
+        $this->withKernel(function (): void {
+            $c = static::getContainer();
+            $years = $c->get(\App\Service\AcademicYearManager::class);
+            $classrooms = $c->get(\App\Service\ClassroomManager::class);
+            $enrollments = $c->get(\App\Service\ClassroomStudentEnrollmentManager::class);
+            $profiles = $c->get(\App\Service\StudentProfileManager::class);
+            $em = $c->get(EntityManagerInterface::class);
+            self::assertInstanceOf(\App\Service\AcademicYearManager::class, $years);
+            self::assertInstanceOf(\App\Service\ClassroomManager::class, $classrooms);
+            self::assertInstanceOf(\App\Service\ClassroomStudentEnrollmentManager::class, $enrollments);
+            self::assertInstanceOf(\App\Service\StudentProfileManager::class, $profiles);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $owner = $this->user('q-owner@example.com');
+            $ada = $this->institution('Ada Koleji');
+            $current = $years->createPlanned($ada, $owner, '2026-2027', new \DateTimeImmutable('2026-09-01'), new \DateTimeImmutable('2027-06-30'), 'setup');
+            $years->activate($current, $owner, 'setup');
+            $years->createPlanned($ada, $owner, '2027-2028', new \DateTimeImmutable('2027-09-01'), new \DateTimeImmutable('2028-06-30'), 'setup');
+            $fifth = $classrooms->create($current, $owner, '5-A', GradeLevel::Grade5, 'setup', 'A');
+            $classrooms->create($current, $owner, '12-B', GradeLevel::Grade12, 'setup', 'B');
+            $request = new \App\Dto\StudentProfileRequest();
+            $request->gradeLevel = GradeLevel::Grade5;
+            $profiles->completeOnboarding($this->user('q-student@example.com'), $request);
+            $membership = $em->getRepository(\App\Entity\InstitutionMembership::class)->findOneBy(['user' => $this->user('q-student@example.com'), 'institution' => $ada]);
+            self::assertInstanceOf(\App\Entity\InstitutionMembership::class, $membership);
+            $enrollments->enroll($fifth, $owner, $membership, 'setup');
+        });
+
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-teacher@example.com');
+        $teacher->request('GET', '/kurum/akademik-yillar/gecis');
+        self::assertResponseStatusCodeSame(403);
+
+        $owner = $this->browser();
+        $this->login($owner, 'q-owner@example.com');
+        $owner->request('GET', '/kurum/akademik-yillar');
+        self::assertSelectorExists('[data-testid="year-promotion-link"]');
+        $crawler = $owner->request('GET', '/kurum/akademik-yillar/gecis');
+        self::assertResponseIsSuccessful();
+        $page = (string) $owner->getResponse()->getContent();
+        self::assertStringContainsString('6-A (6. sınıf)', $page);
+        self::assertStringContainsString('Mezun', $page);
+
+        $form = $crawler->filter('[data-testid="promotion-form"]')->form();
+        $values = $form->getPhpValues();
+        unset($values['confirm']);
+        $owner->request('POST', '/kurum/akademik-yillar/gecis', $values);
+        self::assertResponseRedirects();
+        self::assertSame(0, (int) $this->scalar("SELECT COUNT(*) FROM classrooms c JOIN academic_years y ON y.id = c.academic_year_id WHERE y.name = '2027-2028'"));
+
+        $owner->submit($form, ['confirm' => '1']);
+        self::assertResponseRedirects('/kurum/akademik-yillar');
+        $owner->followRedirect();
+        self::assertStringContainsString('1 yeni sınıf açıldı, 1 öğrenci yeni döneme taşındı.', (string) $owner->getResponse()->getContent());
+        self::assertSame('6-A', (string) $this->scalar("SELECT c.name FROM classrooms c JOIN academic_years y ON y.id = c.academic_year_id WHERE y.name = '2027-2028'"));
+        self::assertSame(6, (int) $this->scalar("SELECT c.grade_level FROM classrooms c JOIN academic_years y ON y.id = c.academic_year_id WHERE y.name = '2027-2028'"));
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM classroom_student_enrollments e JOIN academic_years y ON y.id = e.academic_year_id WHERE y.name = '2027-2028' AND e.status = 'active'"));
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM classroom_student_enrollments e JOIN academic_years y ON y.id = e.academic_year_id WHERE y.name = '2026-2027' AND e.status = 'active'"), 'This year stays as it was.');
+        self::assertSame(6, (int) $this->scalar("SELECT p.grade_level FROM student_profiles p JOIN users u ON u.id = p.user_id WHERE u.normalized_email = 'q-student@example.com'"));
+        self::assertSame(1, $this->auditCount('year_end_promotion_applied'));
+
+        // Running it again adds nothing twice.
+        $crawler = $owner->request('GET', '/kurum/akademik-yillar/gecis');
+        self::assertStringContainsString('var olan sınıfa eklenir', (string) $owner->getResponse()->getContent());
+        $owner->submit($crawler->filter('[data-testid="promotion-form"]')->form(), ['confirm' => '1']);
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM classrooms c JOIN academic_years y ON y.id = c.academic_year_id WHERE y.name = '2027-2028'"));
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM classroom_student_enrollments e JOIN academic_years y ON y.id = e.academic_year_id WHERE y.name = '2027-2028' AND e.status = 'active'"));
+    }
+
     public function testRejectedWritesLeaveRecordsUnchanged(): void
     {
         $this->bootPeople();
