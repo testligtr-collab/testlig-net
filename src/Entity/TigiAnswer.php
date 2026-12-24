@@ -232,6 +232,34 @@ class TigiAnswer
         return $this->updatedAt;
     }
 
+    /**
+     * @param list<string>     $keywords
+     * @param list<TigiButton> $buttons
+     */
+    public function revise(
+        TigiChannel $channel,
+        string $question,
+        array $keywords,
+        string $answer,
+        array $buttons,
+        int $position,
+        bool $active,
+        bool $needsReview,
+        User $actor,
+        \DateTimeImmutable $now,
+    ): void {
+        $this->channel = $channel;
+        $this->question = self::requireQuestion($question);
+        $this->keywords = self::requireKeywords($keywords);
+        $this->answer = self::requireAnswer($answer);
+        $this->buttons = self::requireButtons($buttons);
+        $this->position = self::requirePosition($position);
+        $this->active = $active;
+        $this->needsReview = $needsReview;
+        $this->updatedBy = $actor;
+        $this->updatedAt = UtcInstant::ensure($now);
+    }
+
     private static function requireSourceId(string $sourceId): string
     {
         $sourceId = trim($sourceId);

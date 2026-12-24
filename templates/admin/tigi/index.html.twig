@@ -1,0 +1,124 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Tigi — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Tigi' } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Destek',
+            title: 'Tigi',
+            description: 'Hazır yanıtları, soru düğmelerini ve Tigi ayarlarını bölüm bölüm yönetirsin.',
+            actions: [
+                { kind: 'create', label: 'Yeni yanıt', href: path('app_admin_tigi_answer_new', { bolum: section.value }) }
+            ]
+        } only %}
+
+        <nav class="aui-curriculum-filter aui-stack" aria-label="Tigi bölümleri">
+            {% for item in sections %}
+                <a class="btn {{ item == section ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_admin_tigi', { bolum: item.value, sekme: tab }) }}">{{ item.label }}</a>
+            {% endfor %}
+        </nav>
+
+        <nav class="aui-stack" aria-label="Tigi sekmeleri">
+            <a class="btn {{ tab == 'yanitlar' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_admin_tigi', { bolum: section.value, sekme: 'yanitlar' }) }}">Yanıtlar</a>
+            <a class="btn {{ tab == 'cipler' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_admin_tigi', { bolum: section.value, sekme: 'cipler' }) }}">Hazır sorular</a>
+            <a class="btn {{ tab == 'ayarlar' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_admin_tigi', { bolum: section.value, sekme: 'ayarlar' }) }}">Ayarlar</a>
+            <a class="btn {{ tab == 'whatsapp' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_admin_tigi', { bolum: section.value, sekme: 'whatsapp' }) }}">WhatsApp</a>
+        </nav>
+
+        {% if tab == 'yanitlar' %}
+            <form class="card card-body aui-stack" method="get" action="{{ path('app_admin_tigi') }}">
+                <input type="hidden" name="bolum" value="{{ section.value }}">
+                <input type="hidden" name="sekme" value="yanitlar">
+                <label>Ara <input class="form-control" type="search" name="q" value="{{ query }}"></label>
+                <label>Durum
+                    <select class="form-select" name="durum">
+                        <option value="">Tümü</option>
+                        <option value="aktif" {{ durum == 'aktif' ? 'selected' : '' }}>Aktif</option>
+                        <option value="pasif" {{ durum == 'pasif' ? 'selected' : '' }}>Pasif</option>
+                    </select>
+                </label>
+                <label><input type="checkbox" name="onay" value="1" {{ onay == '1' ? 'checked' : '' }}> Onay bekleyen</label>
+                <button class="btn btn-primary" type="submit">Filtrele</button>
+            </form>
+
+            <form class="card card-body aui-stack" method="post" action="{{ path('app_admin_tigi', { bolum: section.value, sekme: 'yanitlar' }) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin_tigi_preview') }}">
+                <label>Önizleme sorusu <input class="form-control" type="text" name="soru" value="{{ preview_question }}" maxlength="200"></label>
+                <button class="btn btn-primary" type="submit">Hangi yanıt çıkar?</button>
+                {% if preview %}
+                    <div class="aui-stack" data-testid="tigi-preview">
+                        <p>Sonuç: {{ preview.kind }}{% if preview.source_id %} · {{ preview.source_id }}{% endif %}</p>
+                        {% if preview.question %}<p>{{ preview.question }}</p>{% endif %}
+                        {% if preview.answer %}<p>{{ preview.answer }}</p>{% endif %}
+                    </div>
+                {% endif %}
+            </form>
+
+            {% if answers is empty %}
+                {% include 'admin/_ui/empty_state.html.twig' with { title: 'Bu bölümde yanıt yok', body: 'Yeni yanıt ekleyebilir veya seed komutunu çalıştırabilirsin.' } only %}
+            {% else %}
+                <div class="admin-table-wrap">
+                    <table class="table admin-table">
+                        <thead><tr><th>Sıra</th><th>Soru</th><th>Durum</th><th>İşlem</th></tr></thead>
+                        <tbody>
+                        {% for answer in answers %}
+                            <tr>
+                                <td>{{ answer.position }}</td>
+                                <td>{{ answer.question }}{% if answer.needsReview %} <span class="badge">Onay bekliyor</span>{% endif %}</td>
+                                <td>{{ answer.active ? 'Aktif' : 'Pasif' }}</td>
+                                <td><a href="{{ path('app_admin_tigi_answer', { id: answer.id.toRfc4122() }) }}">Düzenle</a></td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        {% elseif tab == 'cipler' %}
+            <form class="card card-body aui-stack" method="post" action="{{ path('app_admin_tigi_chips') }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin_tigi_chips') }}">
+                <input type="hidden" name="bolum" value="{{ section.value }}">
+                {% for chip in chips %}
+                    <label>Sıra {{ chip.position }} <input class="form-control" type="text" name="cip[]" value="{{ chip.label }}" maxlength="80"></label>
+                {% endfor %}
+                <label>Yeni hazır soru <input class="form-control" type="text" name="cip[]" value="" maxlength="80"></label>
+                <p>Boş satır çıkarılır. Sıra, listedeki görünüm sırasıdır.</p>
+                <button class="btn btn-primary" type="submit">Hazır soruları kaydet</button>
+            </form>
+        {% elseif tab == 'ayarlar' %}
+            {% if settings %}
+                <form class="card card-body aui-stack" method="post" action="{{ path('app_admin_tigi_settings') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('admin_tigi_settings') }}">
+                    <label><input type="checkbox" name="aktif" value="1" {{ settings.enabled ? 'checked' : '' }}> Tigi açık</label>
+                    <label>Karşılama <textarea class="form-control" name="karsilama" maxlength="500">{{ settings.greetingText }}</textarea></label>
+                    <label>Bilmiyorum <textarea class="form-control" name="bilinmeyen" maxlength="500">{{ settings.unknownText }}</textarea></label>
+                    <label>Konu dışı <textarea class="form-control" name="konu_disi" maxlength="500">{{ settings.offTopicText }}</textarea></label>
+                    <label>Kişisel bilgi uyarısı <textarea class="form-control" name="kisisel" maxlength="500">{{ settings.personalWarningText }}</textarea></label>
+                    <button class="btn btn-primary" type="submit">Ayarları kaydet</button>
+                </form>
+            {% else %}
+                {% include 'admin/_ui/empty_state.html.twig' with { title: 'Tigi ayarları yok', body: 'Önce app:tigi:seed komutunu uygulayın.' } only %}
+            {% endif %}
+        {% else %}
+            <div class="card card-body aui-stack">
+                <p>WhatsApp Tigi veli, öğretmen ve kurum içindir. Öğrencilerle WhatsApp üzerinden iletişim önerilmez.</p>
+                <p>WhatsApp Tigi için Meta doğrulaması gerekli. Bu seçenek şimdilik kapalıdır.</p>
+                {% if settings %}
+                    <form class="aui-stack" method="post" action="{{ path('app_admin_tigi_whatsapp') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('admin_tigi_whatsapp') }}">
+                        <label>İş numarası <input class="form-control" type="text" name="numara" value="{{ settings.whatsappNumber }}" maxlength="15" inputmode="numeric"></label>
+                        <label><input type="checkbox" name="dugme" value="1" {{ settings.whatsappButtonEnabled ? 'checked' : '' }}> WhatsApp’tan yaz düğmesi</label>
+                        <label><input type="checkbox" disabled> WhatsApp Tigi (Meta doğrulaması gerekli)</label>
+                        <button class="btn btn-primary" type="submit">WhatsApp ayarlarını kaydet</button>
+                    </form>
+                {% else %}
+                    {% include 'admin/_ui/empty_state.html.twig' with { title: 'Tigi ayarları yok', body: 'Önce app:tigi:seed komutunu uygulayın.' } only %}
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

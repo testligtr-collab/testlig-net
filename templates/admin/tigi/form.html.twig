@@ -1,0 +1,52 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ answer ? 'Tigi yanıtı' : 'Yeni Tigi yanıtı' }} — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: answer ? 'Tigi yanıtı' : 'Yeni Tigi yanıtı' } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Destek',
+            title: answer ? 'Tigi yanıtı' : 'Yeni Tigi yanıtı',
+            description: 'Düğmeler yalnız izin verilen sayfa adlarından seçilir.',
+            back_href: path('app_admin_tigi', { bolum: section.value }),
+            back_label: '← Tigi listesine dön'
+        } only %}
+
+        <form class="card card-body aui-stack" method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_tigi_answer_save') }}">
+            <input type="hidden" name="bolum" value="{{ section.value }}">
+            <p>Bölüm: {{ section.label }}</p>
+            {% if answer %}<p>Kimlik: {{ answer.sourceId }}</p>{% endif %}
+            <label>Soru <input class="form-control" type="text" name="soru" value="{{ answer ? answer.question : '' }}" maxlength="180" required></label>
+            <label>Anahtar kelimeler <textarea class="form-control" name="anahtar" required>{{ answer ? answer.keywords|join("\n") : '' }}</textarea></label>
+            <label>Yanıt <textarea class="form-control" name="yanit" maxlength="1000" required>{{ answer ? answer.answer : '' }}</textarea></label>
+            <label>Kanal
+                <select class="form-select" name="kanal">
+                    {% for channel in channels %}
+                        <option value="{{ channel.value }}" {{ answer and answer.channel == channel ? 'selected' : (not answer and channel.value == 'ikisi' ? 'selected' : '') }}>{{ channel.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Sıra <input class="form-control" type="number" name="sira" min="1" value="{{ answer ? answer.position : 1 }}"></label>
+            <label><input type="checkbox" name="aktif" value="1" {{ not answer or answer.active ? 'checked' : '' }}> Aktif</label>
+            <label><input type="checkbox" name="kontrol" value="1" {{ answer and answer.needsReview ? 'checked' : '' }}> Onay bekliyor</label>
+            {% for i in 0..2 %}
+                {% set button = answer ? answer.buttons[i]|default(null) : null %}
+                <label>Düğme {{ i + 1 }} etiketi <input class="form-control" type="text" name="dugme_etiket[]" value="{{ button ? button.etiket : '' }}" maxlength="80"></label>
+                <label>Düğme {{ i + 1 }} route
+                    <select class="form-select" name="dugme_route[]">
+                        <option value="">Yok</option>
+                        {% for route in routes %}
+                            <option value="{{ route }}" {{ button and button.route == route ? 'selected' : '' }}>{{ route }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            {% endfor %}
+            <button class="btn btn-primary" type="submit">Kaydet</button>
+        </form>
+    </div>
+{% endblock %}

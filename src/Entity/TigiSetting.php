@@ -46,6 +46,15 @@ class TigiSetting
     #[ORM\Column(name: 'personal_warning_text', length: self::TEXT_MAX)]
     private string $personalWarningText;
 
+    #[ORM\Column(name: 'whatsapp_number', length: 20, options: ['default' => ''])]
+    private string $whatsappNumber = '';
+
+    #[ORM\Column(name: 'whatsapp_button_enabled', options: ['default' => false])]
+    private bool $whatsappButtonEnabled = false;
+
+    #[ORM\Column(name: 'whatsapp_tigi_enabled', options: ['default' => false])]
+    private bool $whatsappTigiEnabled = false;
+
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'updated_by_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     private ?User $updatedBy;
@@ -125,6 +134,59 @@ class TigiSetting
     public function getPersonalWarningText(): string
     {
         return $this->personalWarningText;
+    }
+
+    public function getWhatsappNumber(): string
+    {
+        return $this->whatsappNumber;
+    }
+
+    public function isWhatsappButtonEnabled(): bool
+    {
+        return $this->whatsappButtonEnabled;
+    }
+
+    public function isWhatsappTigiEnabled(): bool
+    {
+        return $this->whatsappTigiEnabled;
+    }
+
+    public function revise(
+        bool $enabled,
+        string $greetingText,
+        string $unknownText,
+        string $offTopicText,
+        string $personalWarningText,
+        User $actor,
+        \DateTimeImmutable $now,
+    ): void {
+        $this->enabled = $enabled;
+        $this->greetingText = self::requireText($greetingText);
+        $this->unknownText = self::requireText($unknownText);
+        $this->offTopicText = self::requireText($offTopicText);
+        $this->personalWarningText = self::requireText($personalWarningText);
+        $this->updatedBy = $actor;
+        $this->updatedAt = UtcInstant::ensure($now);
+    }
+
+    public function reviseWhatsapp(
+        string $whatsappNumber,
+        bool $whatsappButtonEnabled,
+        User $actor,
+        \DateTimeImmutable $now,
+    ): void {
+        $whatsappNumber = trim($whatsappNumber);
+        if ('' !== $whatsappNumber && 1 !== preg_match('/^[0-9]{10,15}$/', $whatsappNumber)) {
+            throw new \InvalidArgumentException('WhatsApp numarası geçersiz.');
+        }
+        if ($whatsappButtonEnabled && '' === $whatsappNumber) {
+            throw new \InvalidArgumentException('WhatsApp düğmesi için iş numarası gerekli.');
+        }
+        $this->whatsappNumber = $whatsappNumber;
+        $this->whatsappButtonEnabled = $whatsappButtonEnabled;
+        $this->whatsappTigiEnabled = false;
+        $this->updatedBy = $actor;
+        $this->updatedAt = UtcInstant::ensure($now);
     }
 
     public function getUpdatedBy(): ?User

@@ -281,6 +281,11 @@ final class SecurityAuditListLabels
         'feedback_reviewed' => 'Geri bildirim incelendi',
         'feedback_marked_spam' => 'Geri bildirim spam olarak işaretlendi',
         'feedback_spam_restored' => 'Geri bildirim spamdan geri alındı',
+        'tigi_answer_created' => 'Tigi yanıtı oluşturuldu',
+        'tigi_answer_updated' => 'Tigi yanıtı güncellendi',
+        'tigi_chips_updated' => 'Tigi hazır soruları güncellendi',
+        'tigi_settings_updated' => 'Tigi ayarları güncellendi',
+        'tigi_whatsapp_updated' => 'Tigi WhatsApp ayarları güncellendi',
     ];
 
     /**

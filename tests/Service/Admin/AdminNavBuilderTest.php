@@ -67,7 +67,7 @@ final class AdminNavBuilderTest extends WebTestCase
             'site' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo'],
             'sales' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses'],
             'finance' => ['payments', 'webhooks', 'reconciliations'],
-            'support' => ['support', 'notifications', 'contact_support'],
+            'support' => ['support', 'tigi', 'notifications', 'contact_support'],
             'system' => ['system', 'school_list', 'platform_settings', 'reports', 'audit'],
         ];
 
@@ -111,7 +111,8 @@ final class AdminNavBuilderTest extends WebTestCase
         }
         self::assertNotNull($supportSection);
         self::assertSame('Destek talepleri', $supportSection['items'][0]['label']);
-        self::assertSame('Bildirimler', $supportSection['items'][1]['label']);
+        self::assertSame('Tigi', $supportSection['items'][1]['label']);
+        self::assertSame('Bildirimler', $supportSection['items'][2]['label']);
 
         // Platform settings left the planned catalog and became a working System item (SuperAdmin only).
         self::assertNull(AdminSectionCatalog::find('ayarlar'));

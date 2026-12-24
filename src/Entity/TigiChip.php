@@ -86,4 +86,12 @@ class TigiChip
     {
         return $this->createdAt;
     }
+
+    public function moveTo(int $position): void
+    {
+        if ($position < 1) {
+            throw new \InvalidArgumentException('Tigi chip position must be positive.');
+        }
+        $this->position = $position;
+    }
 }
