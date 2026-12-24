@@ -94,13 +94,13 @@ final class AdminHomeworkOverviewTest extends WebTestCase
         self::assertCount(2, $rows);
 
         $first = $this->rowByTitle($crawler, 'İkinci sınıf ödevi');
-        self::assertSame($ctx['institution']->getName(), $first->filter('td')->eq(1)->text());
-        self::assertSame('İkinci Sınıf', $first->filter('td')->eq(2)->text());
-        self::assertSame('Atandı', trim($first->filter('td')->eq(3)->text()));
+        self::assertSame($ctx['institution']->getName(), $first->filter('.tl-hw2-row__inst')->text());
+        self::assertSame('İkinci Sınıf', $first->filter('.tl-hw2-row__class')->text());
+        self::assertSame('Atandı', trim($first->filter('.tl-hw2-row__status')->text()));
         self::assertSame('1', trim($first->filter('[data-testid="admin-homework-submissions"]')->text()));
 
         $secondRow = $this->rowByTitle($crawler, 'Kesirler ödevi');
-        self::assertSame($ctx['classroom']->getName(), $secondRow->filter('td')->eq(2)->text());
+        self::assertSame($ctx['classroom']->getName(), $secondRow->filter('.tl-hw2-row__class')->text());
         self::assertSame('1', trim($secondRow->filter('[data-testid="admin-homework-submissions"]')->text()));
 
         foreach ([

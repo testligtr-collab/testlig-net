@@ -15,11 +15,6 @@
             description: 'Sınıflara atanmış ödevlerin kurum, sınıf, durum ve teslim özetini buradan izle.'
         } only %}
 
-        {% include 'admin/_ui/notice.html.twig' with {
-            tone: 'info',
-            body: 'Teslim metni ve öğrenci bilgisi burada açılmaz. Saatler Türkiye saatine göre gösterilir. Teslim sayısı yalnız gönderilmiş kayıtları sayar; taslaklar dahil değildir.'
-        } only %}
-
         {% if rows is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {
                 title: 'Henüz atanmış ödev yok.',
@@ -27,55 +22,76 @@
                 count_label: '0 kayıt'
             } only %}
         {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Atanmış ödevler',
-                heading_id: 'homework-list-heading',
-                count_label: total ~ ' kayıt',
-                count_testid: 'admin-homework-count',
-                table_class: ' aui-table--wide aui-hw-table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Ödev</th>
-                            <th scope="col">Kurum</th>
-                            <th scope="col">Sınıf</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Son teslim</th>
-                            <th scope="col" class="aui-table__num">Teslim sayısı</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+            {% set now_ts = 'now'|date('U') %}
+            <section class="card tl-hw2" aria-labelledby="homework-list-heading">
+                <div class="tl-hw2__head">
+                    <h2 class="card-title" id="homework-list-heading">Atanmış ödevler</h2>
+                    <span class="tl-hw2__count" data-testid="admin-homework-count">{{ total }} kayıt</span>
+                </div>
+                <div class="aui-table-scroll tl-hw2__scroll" tabindex="0" role="region" aria-labelledby="homework-list-heading">
+                    <ul class="tl-hw2__list">
                         {% for row in rows %}
-                            <tr data-testid="admin-homework-row" data-status="{{ row.statusValue }}" data-submissions="{{ row.submissionCount }}">
-                                <td data-label="Ödev"><span class="aui-table__title aui-hw__title">{{ row.title }}</span></td>
-                                <td data-label="Kurum">{{ row.institutionName }}</td>
-                                <td data-label="Sınıf">{{ row.classroomName }}</td>
-                                <td data-label="Durum" class="aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.statusLabel, variant: status_variants[row.statusValue]|default('neutral') } only %}</td>
-                                <td data-label="Son teslim" class="aui-nowrap">
-                                    <time datetime="{{ row.dueAt|date('c') }}">{{ row.dueAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</time>
-                                </td>
-                                <td data-label="Teslim sayısı" class="aui-table__num" data-testid="admin-homework-submissions">{{ row.submissionCount }}</td>
-                            </tr>
+                            {% set due_ts = row.dueAt|date('U') %}
+                            {% set days_left = ((due_ts - now_ts) / 86400)|round(0, 'floor') %}
+                            {% if due_ts < now_ts %}
+                                {% set due_tone = 'past' %}
+                                {% set due_label = 'Süresi doldu' %}
+                            {% elseif days_left < 1 %}
+                                {% set due_tone = 'soon' %}
+                                {% set due_label = 'Bugün bitiyor' %}
+                            {% elseif days_left <= 3 %}
+                                {% set due_tone = 'soon' %}
+                                {% set due_label = days_left ~ ' gün kaldı' %}
+                            {% else %}
+                                {% set due_tone = 'open' %}
+                                {% set due_label = days_left ~ ' gün kaldı' %}
+                            {% endif %}
+                            <li class="tl-hw2-row" data-testid="admin-homework-row" data-status="{{ row.statusValue }}" data-submissions="{{ row.submissionCount }}">
+                                <span class="tl-hw2-row__icon" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg>
+                                </span>
+                                <div class="tl-hw2-row__main">
+                                    <span class="aui-table__title aui-hw__title tl-hw2-row__title">{{ row.title }}</span>
+                                    <span class="tl-hw2-row__where">
+                                        <span class="tl-hw2-row__inst">{{ row.institutionName }}</span>
+                                        <span class="tl-hw2-dot" aria-hidden="true">·</span>
+                                        <span class="tl-hw2-row__class">{{ row.classroomName }}</span>
+                                    </span>
+                                </div>
+                                <div class="tl-hw2-row__status">
+                                    {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.statusLabel, variant: status_variants[row.statusValue]|default('neutral') } only %}
+                                </div>
+                                <div class="tl-hw2-row__due">
+                                    <span class="tl-hw2-due tl-hw2-due--{{ due_tone }}">{{ due_label }}</span>
+                                    <time class="tl-hw2-row__date" datetime="{{ row.dueAt|date('c') }}">{{ row.dueAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</time>
+                                </div>
+                                <div class="tl-hw2-row__subs">
+                                    <strong data-testid="admin-homework-submissions">{{ row.submissionCount }}</strong>
+                                    <span>teslim</span>
+                                </div>
+                            </li>
                         {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% if last_page > 1 %}
-                        <nav class="aui-pagination" aria-label="Ödev listesi sayfaları" data-testid="admin-homework-pagination">
-                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
-                            <div class="aui-pagination__links">
-                                {% if page > 1 %}
-                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page - 1}) }}">Önceki</a>
-                                {% endif %}
-                                {% if page < last_page %}
-                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page + 1}) }}">Sonraki</a>
-                                {% endif %}
-                            </div>
-                        </nav>
-                    {% endif %}
-                {% endblock %}
-            {% endembed %}
+                    </ul>
+                </div>
+                {% if last_page > 1 %}
+                    <nav class="aui-pagination tl-hw2__pager" aria-label="Ödev listesi sayfaları" data-testid="admin-homework-pagination">
+                        <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
+                        <div class="aui-pagination__links">
+                            {% if page > 1 %}
+                                <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page - 1}) }}">Önceki</a>
+                            {% endif %}
+                            {% if page < last_page %}
+                                <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_homework_overview', {page: page + 1}) }}">Sonraki</a>
+                            {% endif %}
+                        </div>
+                    </nav>
+                {% endif %}
+            </section>
         {% endif %}
+
+        <p class="tl-hw2-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            <span>Teslim metni ve öğrenci bilgisi burada açılmaz. Saatler Türkiye saatine göre gösterilir. Teslim sayısı yalnız gönderilmiş kayıtları sayar; taslaklar dahil değildir.</span>
+        </p>
     </div>
 {% endblock %}
