@@ -113,6 +113,8 @@ final class AdminTigiHttpTest extends WebTestCase
         $em = static::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $em);
         $connection = $em->getConnection();
+        $connection->executeStatement('DELETE FROM tigi_unanswered_days');
+        $connection->executeStatement('DELETE FROM user_tigi_preferences');
         $connection->executeStatement('DELETE FROM tigi_answers');
         $connection->executeStatement('DELETE FROM tigi_chips');
         $connection->executeStatement('DELETE FROM tigi_settings');

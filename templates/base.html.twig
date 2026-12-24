@@ -10,6 +10,7 @@
             <link rel="stylesheet" href="{{ mapped_asset('styles/tokens.css') }}">
             <link rel="stylesheet" href="{{ mapped_asset('styles/app.css') }}">
             <link rel="stylesheet" href="{{ mapped_asset('styles/public-v3.css') }}">
+            <link rel="stylesheet" href="{{ mapped_asset('styles/tigi.css') }}">
         {% endblock %}
         {% block javascripts %}
             {% block importmap %}{{ importmap('app', { nonce: csp_nonce() }) }}{% endblock %}
@@ -42,5 +43,6 @@
             {% include 'components/public_footer.html.twig' %}
         {% endblock %}
         {% include 'components/confirm_dialog.html.twig' %}
+        {% include 'components/tigi_widget.html.twig' %}
     </body>
 </html>

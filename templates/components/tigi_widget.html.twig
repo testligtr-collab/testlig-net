@@ -1,0 +1,35 @@
+{% set tigi = tigi_widget() %}
+{% if tigi %}
+<div data-controller="tigi">
+    <template id="tigi-kb">{{ tigi|json_encode|e('html') }}</template>
+    <div class="tg-dock" data-tigi-target="dock">
+        {% if tigi.whatsapp %}
+            <a class="tg-wa" data-tigi-target="wa" href="{{ tigi.whatsapp }}" rel="noopener noreferrer" aria-label="WhatsApp’tan yaz">WhatsApp</a>
+        {% endif %}
+        <button class="tg-fab" type="button" data-tigi-target="fab" data-action="tigi#toggle" aria-label="Tigi’ye sor: yardım penceresini aç" aria-expanded="false" aria-controls="tg-win">🐯</button>
+        {% if tigi.gizlenebilir %}
+            <button class="tg-hide" type="button" data-tigi-target="hide" data-action="tigi#hideDock" aria-label="Yardım düğmelerini gizle">Gizle</button>
+        {% endif %}
+    </div>
+    {% if tigi.gizlenebilir %}
+        <button class="tg-tab" type="button" data-tigi-target="tab" data-action="tigi#showDock" aria-label="Yardım düğmelerini göster" hidden>?</button>
+    {% endif %}
+    <div class="tg-win" id="tg-win" data-tigi-target="win" role="dialog" aria-modal="false" aria-labelledby="tg-title" hidden>
+        <div class="tg-head">
+            <div class="tg-av" aria-hidden="true">🐯</div>
+            <div>
+                <b id="tg-title">Tigi’ye sor</b>
+                <small>Testlig yardım asistanı · hazır yanıtlar</small>
+            </div>
+            <button class="tg-x" type="button" data-action="tigi#close" aria-label="Pencereyi kapat">×</button>
+        </div>
+        <div class="tg-body" data-tigi-target="body" aria-live="polite"></div>
+        <form class="tg-foot" data-tigi-target="form" data-action="submit->tigi#submit" autocomplete="off">
+            <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="tg-hp" aria-hidden="true" aria-label="Web sitesi">
+            <input data-tigi-target="input" maxlength="200" placeholder="Sorunu yaz…" aria-label="Tigi sorusu">
+            <button type="submit" aria-label="Gönder">➤</button>
+        </form>
+        <div class="tg-note">Tigi bir otomatik yardım asistanıdır. Kişisel bilgilerini (şifre, telefon, TC no) buraya yazma.</div>
+    </div>
+</div>
+{% endif %}

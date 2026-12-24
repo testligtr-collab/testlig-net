@@ -39,6 +39,7 @@ final class TigiAdminManager
         private readonly TigiMatcher $matcher,
         private readonly TigiSeedService $seed,
         private readonly SecurityAuditRecorder $audit,
+        private readonly TigiWidgetCache $widgetCache,
     ) {
     }
 
@@ -99,7 +100,7 @@ final class TigiAdminManager
         bool $active,
         bool $needsReview,
     ): TigiAnswer {
-        return $this->em->wrapInTransaction(function () use ($actorId, $section, $channel, $question, $keywords, $answerText, $buttons, $position, $active, $needsReview): TigiAnswer {
+        $created = $this->em->wrapInTransaction(function () use ($actorId, $section, $channel, $question, $keywords, $answerText, $buttons, $position, $active, $needsReview): TigiAnswer {
             $actor = $this->requireManager($actorId);
             $this->assertButtons($buttons);
             $sourceId = 'manual-'.bin2hex(random_bytes(6));
@@ -125,6 +126,9 @@ final class TigiAdminManager
 
             return $answer;
         });
+        $this->widgetCache->invalidate();
+
+        return $created;
     }
 
     /**
@@ -151,6 +155,7 @@ final class TigiAdminManager
             $this->auditChange($actor, SecurityAuditAction::TigiAnswerUpdated, 'tigi_answer', $answer->getId()->toRfc4122(), $answer->getSection()->value);
             $this->em->flush();
         });
+        $this->widgetCache->invalidate();
     }
 
     /**
@@ -179,6 +184,7 @@ final class TigiAdminManager
             $this->auditChange($actor, SecurityAuditAction::TigiChipsUpdated, 'tigi_chip', $section->value, $section->value);
             $this->em->flush();
         });
+        $this->widgetCache->invalidate();
     }
 
     public function saveSettings(
@@ -188,17 +194,20 @@ final class TigiAdminManager
         string $unknown,
         string $offTopic,
         string $personalWarning,
+        bool $allowUserHide = true,
+        bool $mobileHiddenDefault = false,
     ): void {
-        $this->em->wrapInTransaction(function () use ($actorId, $enabled, $greeting, $unknown, $offTopic, $personalWarning): void {
+        $this->em->wrapInTransaction(function () use ($actorId, $enabled, $greeting, $unknown, $offTopic, $personalWarning, $allowUserHide, $mobileHiddenDefault): void {
             $actor = $this->requireManager($actorId);
             $setting = $this->settings->findCurrent();
             if (!$setting instanceof TigiSetting) {
                 throw new NotFoundHttpException('Tigi ayarları yok. Önce app:tigi:seed çalıştırın.');
             }
-            $setting->revise($enabled, $greeting, $unknown, $offTopic, $personalWarning, $actor, new \DateTimeImmutable('now'));
+            $setting->revise($enabled, $greeting, $unknown, $offTopic, $personalWarning, $actor, new \DateTimeImmutable('now'), $allowUserHide, $mobileHiddenDefault);
             $this->auditChange($actor, SecurityAuditAction::TigiSettingsUpdated, 'tigi_setting', $setting->getId()->toRfc4122(), 'settings');
             $this->em->flush();
         });
+        $this->widgetCache->invalidate();
     }
 
     public function saveWhatsapp(Uuid $actorId, string $number, bool $buttonEnabled): void
@@ -213,6 +222,7 @@ final class TigiAdminManager
             $this->auditChange($actor, SecurityAuditAction::TigiWhatsappUpdated, 'tigi_setting', $setting->getId()->toRfc4122(), 'whatsapp');
             $this->em->flush();
         });
+        $this->widgetCache->invalidate();
     }
 
     /**

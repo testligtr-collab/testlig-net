@@ -108,6 +108,7 @@
         {% if teacher_classrooms_href %}
             <a class="pui-btn pui-btn--solid account-summary__action account-summary__action--primary" href="{{ teacher_classrooms_href }}">Sınıflarım</a>
         {% endif %}
+        <a class="pui-btn pui-btn--ghost account-summary__action account-summary__action--outline" href="{{ path('app_account_preferences') }}">Tercihler</a>
         <a class="pui-btn pui-btn--ghost account-summary__action account-summary__action--outline" href="{{ path('app_account_change_password') }}">Parola değiştir</a>
         <a class="pui-btn pui-btn--ghost account-summary__action account-summary__action--outline" href="{{ path('app_support_index') }}" data-testid="account-support-link">Destek taleplerim</a>
         <a class="pui-btn pui-btn--ghost account-summary__action account-summary__action--outline" href="{{ path('app_feedback_index') }}" data-testid="account-feedback-link">Geri bildirimlerim</a>
