@@ -1,0 +1,2082 @@
+{
+ "surum": "2026-12-24",
+ "not": "Tigi tam bilgi tabanı. Admin paneline ilk yükleme (app:tigi:seed) için. kontrol:true yanıtlar panelde \"onay bekliyor\" olarak gelir. Düğmeler route adıdır; erişilemeyen route gizlenir.",
+ "metinler": {
+  "karsilama": "Merhaba, ben Tigi! 🐯 Testlig’i kullanmanla ilgili sorularına yardımcı olurum. Aşağıdaki sorulardan birini seç ya da kendi sorunu yaz.",
+  "bilinmeyen": "Bunu henüz bilmiyorum. Sorunu destek ekibine iletebilirsin; en kısa sürede yanıtlarlar.",
+  "konu_disi": "Ben ödev ya da ders sorusu çözmüyorum. 😊 Bunun için öğretmenine ya da Soru-Cevap bölümüne yazabilirsin. Siteyle ilgili bir sorunda yardımcı olabilirim.",
+  "kisisel_bilgi_uyarisi": "Lütfen parola, telefon, adres ya da kimlik numarası gibi kişisel bilgileri buraya yazma. Bana yazdıkların saklanmaz ama yine de güvende olmak önemli."
+ },
+ "genel": {
+  "cipler": [
+   "Testlig nedir?",
+   "Ücretli mi?",
+   "Nasıl üye olurum?",
+   "Şifremi unuttum",
+   "Veli olarak ne görürüm?",
+   "Kurum olarak nasıl başvururum?"
+  ],
+  "yanitlar": [
+   {
+    "id": "nedir",
+    "soru": "Testlig nedir?",
+    "anahtar": [
+     "testlig nedir",
+     "ne işe yarar",
+     "site ne",
+     "nedir bu",
+     "hakkında",
+     "ne yapıyorsunuz"
+    ],
+    "yanit": "Testlig, 1–8. sınıf öğrencileri için konu anlatımları, testler, ödevler, eğitici oyunlar ve simülasyonlar sunan bir eğitim platformu. Öğrenci, veli, öğretmen ve kurumlar aynı yerde buluşur: öğretmen ödev ve test verir, öğrenci çözer, veli gelişimi izler.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Ücretsiz kayıt ol",
+      "route": "app_register"
+     },
+     {
+      "etiket": "Dersleri gör",
+      "route": "app_public_catalog"
+     }
+    ]
+   },
+   {
+    "id": "kimler",
+    "soru": "Kimler kullanabilir?",
+    "anahtar": [
+     "kimler",
+     "kim kullanır",
+     "roller",
+     "kimin için"
+    ],
+    "yanit": "Dört tür hesap var: öğrenci, veli, öğretmen ve kurum (okul, kurs, etüt merkezi). Öğrenci ve veli hesabı hemen açılır. Öğretmen ve kurum hesaplarında erişim, başvuru incelendikten sonra açılır.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Kayıt ol",
+      "route": "app_register"
+     }
+    ]
+   },
+   {
+    "id": "ucret",
+    "soru": "Ücretli mi?",
+    "anahtar": [
+     "ücret",
+     "ucret",
+     "para",
+     "fiyat",
+     "bedava",
+     "ücretsiz",
+     "paket",
+     "abonelik"
+    ],
+    "yanit": "Kayıt ücretsiz; öğrenci, veli, öğretmen ya da kurum olarak ücretsiz hesap açabilirsin. Ek içerik paketleri ve kurum lisansları hakkında güncel bilgi için bize yaz.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Ücretsiz kayıt ol",
+      "route": "app_register"
+     },
+     {
+      "etiket": "İletişim",
+      "route": "app_contact"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "siniflar",
+    "soru": "Hangi sınıflar var?",
+    "anahtar": [
+     "sınıf",
+     "sinif",
+     "kaçıncı sınıf",
+     "lise",
+     "ilkokul",
+     "ortaokul",
+     "tyt",
+     "ayt",
+     "9. sınıf"
+    ],
+    "yanit": "Şu an 1. sınıftan 8. sınıfa kadar içerik var. 9–12. sınıflar ve TYT/AYT yakında geliyor.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Dersleri gör",
+      "route": "app_public_catalog"
+     }
+    ]
+   },
+   {
+    "id": "dersler",
+    "soru": "Hangi dersler var?",
+    "anahtar": [
+     "ders",
+     "dersler",
+     "matematik",
+     "türkçe",
+     "fen",
+     "sosyal",
+     "ingilizce",
+     "hayat bilgisi"
+    ],
+    "yanit": "Sınıfına göre Türkçe, Matematik, Hayat Bilgisi, Fen Bilimleri, Sosyal Bilgiler, İngilizce ve diğer derslerin konuları MEB’in güncel öğretim programına (Türkiye Yüzyılı Maarif Modeli) göre düzenleniyor.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Dersler",
+      "route": "app_public_catalog"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "mufredat",
+    "soru": "Müfredata uygun mu?",
+    "anahtar": [
+     "müfredat",
+     "mufredat",
+     "meb",
+     "kazanım",
+     "maarif",
+     "program"
+    ],
+    "yanit": "İçerikler MEB’in Türkiye Yüzyılı Maarif Modeli öğretim programındaki kazanımlara göre hazırlanıyor. Kazanım kodları resmî programdan alınıyor.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Dersler",
+      "route": "app_public_catalog"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "lgs",
+    "soru": "LGS’ye hazırlık var mı?",
+    "anahtar": [
+     "lgs",
+     "liseye geçiş",
+     "sınav hazırlık",
+     "deneme"
+    ],
+    "yanit": "8. sınıf içerikleri ve testleri LGS konularını kapsıyor. Öğretmeninin ya da kurumunun atadığı testleri çözüp sonuçlarını görebilirsin.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Dersler",
+      "route": "app_public_catalog"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "oyun",
+    "soru": "Oyun ve simülasyon var mı?",
+    "anahtar": [
+     "oyun",
+     "simülasyon",
+     "simulasyon",
+     "eğlenceli",
+     "etkinlik"
+    ],
+    "yanit": "Evet! Sınıfına ve dersine göre eğitici oyunlar ve simülasyonlar var. Bir kısmını üye olmadan deneyebilirsin; üye olunca hepsine erişir, puanlarını kaydedersin.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Oyunlar",
+      "route": "app_public_games"
+     },
+     {
+      "etiket": "Simülasyonlar",
+      "route": "app_public_simulations"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "misafir",
+    "soru": "Üye olmadan ne görebilirim?",
+    "anahtar": [
+     "üye olmadan",
+     "misafir",
+     "kayıtsız",
+     "giriş yapmadan"
+    ],
+    "yanit": "Üye olmadan ders kataloğunu, herkese açık Soru-Cevap arşivini, haberleri ve bazı oyunları görebilirsin. Test çözmek, ödev teslim etmek ve sonuç kaydetmek için ücretsiz üye ol.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Dersler",
+      "route": "app_public_catalog"
+     },
+     {
+      "etiket": "Soru-Cevap",
+      "route": "app_public_qna_index"
+     },
+     {
+      "etiket": "Kayıt ol",
+      "route": "app_register"
+     }
+    ]
+   },
+   {
+    "id": "uyelik",
+    "soru": "Nasıl üye olurum?",
+    "anahtar": [
+     "üye ol",
+     "uye",
+     "kayıt",
+     "kayit",
+     "hesap aç",
+     "kaydol"
+    ],
+    "yanit": "Kayıt sayfasında rolünü (öğrenci, veli, öğretmen, kurum) seç, bilgilerini gir ve e-postana gelen doğrulama bağlantısına tıkla. 18 yaşından küçüksen kayıt sırasında velinin bilgisi de gerekebilir.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Kayıt ol",
+      "route": "app_register"
+     },
+     {
+      "etiket": "Giriş yap",
+      "route": "app_login"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "eposta-gelmedi",
+    "soru": "Doğrulama e-postası gelmedi",
+    "anahtar": [
+     "doğrulama",
+     "dogrulama",
+     "e-posta gelmedi",
+     "mail gelmedi",
+     "onay maili",
+     "aktivasyon"
+    ],
+    "yanit": "Önce gereksiz (spam) klasörüne bak. Gelmediyse “Doğrulama e-postasını yeniden gönder” sayfasını kullan. Birkaç dakika bekleyip yine gelmezse destek talebi oluştur.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Yeniden gönder",
+      "route": "app_resend_verification"
+     },
+     {
+      "etiket": "Destek",
+      "route": "app_support_index"
+     }
+    ]
+   },
+   {
+    "id": "sifre",
+    "soru": "Şifremi unuttum",
+    "anahtar": [
+     "şifre",
+     "sifre",
+     "parola",
+     "unuttum",
+     "giremiyorum şifre"
+    ],
+    "yanit": "Giriş sayfasındaki “Şifremi unuttum” bağlantısından e-posta adresini yaz; parola yenileme bağlantısı gönderilir. Bağlantı belirli bir süre geçerlidir.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Şifremi unuttum",
+      "route": "app_forgot_password_request"
+     }
+    ]
+   },
+   {
+    "id": "giris-sorun",
+    "soru": "Giriş yapamıyorum",
+    "anahtar": [
+     "giriş yapamıyorum",
+     "giremiyorum",
+     "hata veriyor",
+     "açılmıyor",
+     "login"
+    ],
+    "yanit": "E-posta ve parolayı kontrol et; Caps Lock açık olmasın. E-postanı doğrulamadıysan önce doğrulama bağlantısına tıkla. Çok sayıda hatalı denemeden sonra bir süre beklemen gerekebilir. Olmazsa parolanı yenile.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Giriş yap",
+      "route": "app_login"
+     },
+     {
+      "etiket": "Şifremi unuttum",
+      "route": "app_forgot_password_request"
+     },
+     {
+      "etiket": "Yeniden doğrulama",
+      "route": "app_resend_verification"
+     }
+    ]
+   },
+   {
+    "id": "parola-degistir",
+    "soru": "Parolamı nasıl değiştiririm?",
+    "anahtar": [
+     "şifremi değiştir",
+     "parolamı değiştir",
+     "şifre değiştirmek",
+     "parola değiştir",
+     "şifre değiştir",
+     "yeni şifre"
+    ],
+    "yanit": "Giriş yaptıktan sonra Hesabım > “Parola değiştir”. Mevcut parolanı ve yeni parolanı gir.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Parola değiştir",
+      "route": "app_account_change_password"
+     },
+     {
+      "etiket": "Hesabım",
+      "route": "app_account"
+     }
+    ]
+   },
+   {
+    "id": "hesabim",
+    "soru": "Hesap bilgilerimi nerede görürüm?",
+    "anahtar": [
+     "hesabım",
+     "hesabim",
+     "bilgilerim",
+     "profil",
+     "adım",
+     "e-postam"
+    ],
+    "yanit": "Hesabım sayfasında ad, soyad, e-posta ve kurum üyeliklerin görünür. Buradan parola değiştirebilir, destek taleplerine ve geri bildirimlerine ulaşabilirsin.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Hesabım",
+      "route": "app_account"
+     }
+    ]
+   },
+   {
+    "id": "eposta-degistir",
+    "soru": "E-posta adresimi değiştirebilir miyim?",
+    "anahtar": [
+     "adresimi değiştir",
+     "e-posta adresimi",
+     "mail adresimi",
+     "e-posta değiştir",
+     "mail değiştir",
+     "eposta değiş"
+    ],
+    "yanit": "E-posta değişikliği için destek talebi oluştur; hesabının sana ait olduğunu doğruladıktan sonra yardımcı oluruz.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Destek talebi",
+      "route": "app_support_new"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "hesap-sil",
+    "soru": "Hesabımı nasıl silerim?",
+    "anahtar": [
+     "hesap sil",
+     "hesabımı sil",
+     "üyelik iptal",
+     "kapat",
+     "verilerimi sil"
+    ],
+    "yanit": "Hesap silme ve kişisel veri talepleri için destek talebi oluştur; ekibimiz süreci başlatır. Bir kuruma bağlıysan bazı kayıtlar kurumun yükümlülükleri nedeniyle belirli süre saklanabilir.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Destek talebi",
+      "route": "app_support_new"
+     },
+     {
+      "etiket": "Gizlilik",
+      "route": "app_legal_privacy"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "google",
+    "soru": "Google ile giriş var mı?",
+    "anahtar": [
+     "google",
+     "microsoft",
+     "apple",
+     "sosyal giriş",
+     "gmail ile"
+    ],
+    "yanit": "Şu an e-posta adresinle kayıt olup giriş yapabilirsin. Google, Microsoft ve Apple ile giriş seçenekleri planlarımızda.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Kayıt ol",
+      "route": "app_register"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "mobil",
+    "soru": "Mobil uygulama var mı?",
+    "anahtar": [
+     "mobil",
+     "uygulama",
+     "app",
+     "telefon",
+     "tablet",
+     "android",
+     "ios"
+    ],
+    "yanit": "Testlig telefon ve tablette tarayıcıdan rahatça kullanılır; ayrıca bir şey kurman gerekmez. Mobil uygulama hazır olduğunda duyuracağız.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Giriş yap",
+      "route": "app_login"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "cihaz",
+    "soru": "Hangi cihaz ve tarayıcıyla çalışır?",
+    "anahtar": [
+     "tarayıcı",
+     "chrome",
+     "safari",
+     "bilgisayar",
+     "cihaz",
+     "çalışmıyor"
+    ],
+    "yanit": "Güncel Chrome, Edge, Firefox ve Safari ile bilgisayar, tablet ve telefonda çalışır. Bir sayfa düzgün açılmıyorsa sayfayı yenile ya da tarayıcını güncelle.",
+    "kanal": "ikisi",
+    "dugmeler": [],
+    "kontrol": true
+   },
+   {
+    "id": "veli",
+    "soru": "Veli olarak ne görürüm?",
+    "anahtar": [
+     "veli",
+     "anne",
+     "baba",
+     "ebeveyn",
+     "çocuğum"
+    ],
+    "yanit": "Veli hesabıyla bağlı çocuklarının test sonuçlarını ve özetini izlersin. Bağlamak için çocuğun kendi Profil sayfasında “bağlantı kodu” oluşturur; sen bu kodu veli panelinde girersin. Kod 15 dakika geçerli ve tek kullanımlıktır.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Veli olarak kayıt ol",
+      "route": "app_register"
+     },
+     {
+      "etiket": "Çocuk ve veli bilgilendirmesi",
+      "route": "app_legal_children"
+     }
+    ]
+   },
+   {
+    "id": "cocuk-guvenlik",
+    "soru": "Çocuğumun bilgileri güvende mi?",
+    "anahtar": [
+     "güvende mi",
+     "bilgileri güvende",
+     "çocuk güvenliği",
+     "çocuğun bilgisi",
+     "reşit olmayan",
+     "kvkk çocuk"
+    ],
+    "yanit": "Çocukların verileri KVKK’ya uygun ve en az veriyle işlenir; e-posta gibi bilgiler başkalarına gösterilmez. Veli bağlantısı yalnız çocuğun oluşturduğu tek kullanımlık kodla yapılır. Ayrıntılar Çocuk ve Veli Bilgilendirmesi sayfasında.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Çocuk ve veli bilgilendirmesi",
+      "route": "app_legal_children"
+     }
+    ]
+   },
+   {
+    "id": "ogretmen",
+    "soru": "Öğretmen olarak ne yapabilirim?",
+    "anahtar": [
+     "öğretmen",
+     "ogretmen",
+     "hoca",
+     "eğitmen"
+    ],
+    "yanit": "Öğretmen olarak atandığın sınıflara ödev ve test verebilir, sonuçları görebilir, öğrencilerin Soru-Cevap sorularını yanıtlayabilirsin. Öğretmen hesabında erişim, başvurun incelendikten sonra açılır.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Öğretmen başvurusu",
+      "route": "app_teacher_application"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "ogretmen-basvuru",
+    "soru": "Öğretmen başvurusu nasıl yapılır?",
+    "anahtar": [
+     "öğretmen başvurusu",
+     "öğretmen olmak",
+     "başvuru"
+    ],
+    "yanit": "Öğretmen başvuru formunu doldur. Başvurun incelenir; onaylanınca e-postayla bilgilendirilirsin ve öğretmen paneline erişirsin. Bir kurumda çalışıyorsan kurumun seni davet ederek de ekleyebilir.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Öğretmen başvurusu",
+      "route": "app_teacher_application"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "kurum",
+    "soru": "Kurum olarak nasıl başvururum?",
+    "anahtar": [
+     "kurum",
+     "okul",
+     "kurs",
+     "dershane",
+     "etüt",
+     "kurum başvurusu"
+    ],
+    "yanit": "Okul, kurs ya da etüt merkezi olarak kurum başvuru formunu doldur. Başvurunu inceledikten sonra seninle iletişime geçiyoruz; onaylanınca kurum panelinden sınıf açıp öğretmen ve öğrenci davet edebilirsin.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Kurum başvurusu",
+      "route": "app_institution_application"
+     },
+     {
+      "etiket": "İletişim",
+      "route": "app_contact"
+     }
+    ]
+   },
+   {
+    "id": "basvuru-sure",
+    "soru": "Başvurum ne zaman sonuçlanır?",
+    "anahtar": [
+     "ne zaman onay",
+     "onaylanır",
+     "ne zaman sonuç",
+     "başvuru ne zaman",
+     "onay ne zaman",
+     "bekliyorum",
+     "başvuru durumu"
+    ],
+    "yanit": "Başvurular sırayla inceleniyor; sonuç e-postayla bildirilir. Uzun süre haber alamadıysan destek talebi oluştur.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Destek talebi",
+      "route": "app_support_new"
+     }
+    ],
+    "kontrol": true
+   },
+   {
+    "id": "davet",
+    "soru": "Bana davet geldi, ne yapmalıyım?",
+    "anahtar": [
+     "davet",
+     "davetiye",
+     "davet linki",
+     "davet geldi"
+    ],
+    "yanit": "Davet e-postasındaki bağlantıya tıkla, hesabınla giriş yap (yoksa ücretsiz hesap aç) ve daveti kabul et. Davetler 72 saat geçerli ve tek kullanımlıktır; süresi dolduysa kurumdan yeniden göndermesini iste.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Giriş yap",
+      "route": "app_login"
+     },
+     {
+      "etiket": "Kayıt ol",
+      "route": "app_register"
+     }
+    ]
+   },
+   {
+    "id": "iletisim",
+    "soru": "Size nasıl ulaşırım?",
+    "anahtar": [
+     "iletişim",
+     "iletisim",
+     "ulaş",
+     "telefon",
+     "adres",
+     "bize yaz"
+    ],
+    "yanit": "Üyeysen Destek sayfasından talep oluşturabilirsin; üye değilsen İletişim sayfasından bize yazabilirsin.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Destek",
+      "route": "app_support_index"
+     },
+     {
+      "etiket": "İletişim",
+      "route": "app_contact"
+     }
+    ]
+   },
+   {
+    "id": "destek-geri",
+    "soru": "Destek talebi ile geri bildirim farkı ne?",
+    "anahtar": [
+     "geri bildirim",
+     "öneri",
+     "şikayet",
+     "destek talebi",
+     "fark"
+    ],
+    "yanit": "Yanıt bekliyorsan destek talebi oluştur; ekibimiz yanıtlar. Öneri ya da sorun bildirmek istiyorsan geri bildirim gönder; geri bildirimlere tek tek yanıt verilmez ama hepsi okunur. İkisinde de parola veya ödeme bilgisi yazma.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Destek talebi",
+      "route": "app_support_new"
+     },
+     {
+      "etiket": "Geri bildirim",
+      "route": "app_feedback_new"
+     }
+    ]
+   },
+   {
+    "id": "hata",
+    "soru": "Bir hata buldum",
+    "anahtar": [
+     "hata",
+     "bug",
+     "çalışmıyor",
+     "bozuk",
+     "sorun var"
+    ],
+    "yanit": "Hangi sayfada ne olduğunu kısaca yazıp destek talebi oluştur; mümkünse ekran görüntüsü ekle. Parola veya kişisel bilgi paylaşma.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Destek talebi",
+      "route": "app_support_new"
+     }
+    ]
+   },
+   {
+    "id": "soru-cevap",
+    "soru": "Takıldığım soruyu sorabilir miyim?",
+    "anahtar": [
+     "soru sor",
+     "takıldım",
+     "anlamadım",
+     "soru-cevap",
+     "yardım et"
+    ],
+    "yanit": "Üye olunca Soru-Cevap bölümünden takıldığın konuyu sorabilirsin; öğretmenler yanıtlar. Herkese açık Soru-Cevap arşivinde daha önce yanıtlanmış sorulara da bakabilirsin. Ben ödev çözmüyorum ama seni doğru yere yönlendiririm.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Soru-Cevap arşivi",
+      "route": "app_public_qna_index"
+     }
+    ]
+   },
+   {
+    "id": "haberler",
+    "soru": "Duyurular nerede?",
+    "anahtar": [
+     "duyuru",
+     "haber",
+     "blog",
+     "yenilik"
+    ],
+    "yanit": "Duyurular Haberler sayfasında, eğitim yazıları Blog’da.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Haberler",
+      "route": "app_news_index"
+     },
+     {
+      "etiket": "Blog",
+      "route": "app_blog_index"
+     }
+    ]
+   },
+   {
+    "id": "gizlilik",
+    "soru": "Verilerim güvende mi?",
+    "anahtar": [
+     "gizlilik",
+     "kvkk",
+     "veri",
+     "güvenlik",
+     "kişisel bilgi"
+    ],
+    "yanit": "Kişisel verilerini KVKK’ya uygun şekilde işliyoruz. Ayrıntılar Gizlilik Politikası, Çerez Politikası ve Çocuk ve Veli Bilgilendirmesi sayfalarında.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Gizlilik",
+      "route": "app_legal_privacy"
+     },
+     {
+      "etiket": "Çerezler",
+      "route": "app_legal_cookies"
+     },
+     {
+      "etiket": "Çocuk ve veli",
+      "route": "app_legal_children"
+     }
+    ]
+   },
+   {
+    "id": "kosullar",
+    "soru": "Kullanım koşulları nerede?",
+    "anahtar": [
+     "kullanım koşulları",
+     "sözleşme",
+     "şartlar",
+     "kurallar"
+    ],
+    "yanit": "Kullanım koşulları sayfasında platformun kullanım kuralları yer alıyor.",
+    "kanal": "ikisi",
+    "dugmeler": [
+     {
+      "etiket": "Kullanım koşulları",
+      "route": "app_legal_terms"
+     }
+    ]
+   },
+   {
+    "id": "tigi",
+    "soru": "Sen kimsin?",
+    "anahtar": [
+     "sen kimsin",
+     "tigi",
+     "bot",
+     "robot",
+     "yapay zeka",
+     "kimsin"
+    ],
+    "yanit": "Ben Tigi, Testlig’in yardım asistanıyım. Siteyi kullanmayla ilgili sorularını yanıtlarım ve seni doğru sayfaya yönlendiririm. Ödev ya da ders sorusu çözmem; onlar için öğretmenine ya da Soru-Cevap bölümüne yazabilirsin.",
+    "kanal": "ikisi",
+    "dugmeler": []
+   },
+   {
+    "id": "tigi-kayit",
+    "soru": "Yazdıklarım kaydediliyor mu?",
+    "anahtar": [
+     "kaydediliyor mu",
+     "gizli mi",
+     "yazdıklarım",
+     "mesajlarım"
+    ],
+    "yanit": "Hayır. Bana yazdıkların sunucuya gönderilmez ve saklanmaz; yalnızca kaç kez yardım istendiği gibi isimsiz bir sayaç tutulur. Yine de parola, telefon ya da kimlik numarası yazma.",
+    "kanal": "ikisi",
+    "dugmeler": []
+   }
+  ]
+ },
+ "roller": {
+  "ogrenci": {
+   "cipler": [
+    "Ödevim nerede?",
+    "Test nasıl çözerim?",
+    "Velimi nasıl bağlarım?",
+    "Oyunlar nerede?"
+   ],
+   "yanitlar": [
+    {
+     "id": "o-panel",
+     "soru": "Panelimde neler var?",
+     "anahtar": [
+      "panel",
+      "menü",
+      "neler var",
+      "ne yapabilirim",
+      "başlangıç"
+     ],
+     "yanit": "Panelim sayfasında bekleyen ödevlerin, devam eden testin ve son sonucun görünür. Menüde Derslerim, Testlerim, Ödevlerim, Soru-Cevap, Geçmişim, Bildirimler, Destek ve Profil var.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Panelim",
+       "route": "app_student_dashboard"
+      }
+     ]
+    },
+    {
+     "id": "o-odev",
+     "soru": "Ödevim nerede?",
+     "anahtar": [
+      "ödev",
+      "odev",
+      "ödevim",
+      "ödevlerim"
+     ],
+     "yanit": "Ödevlerim sayfasında öğretmeninin verdiği ödevler ve son teslim tarihleri var. Panelinde en yakın teslim tarihli ödev de gösterilir.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Ödevlerim",
+       "route": "app_student_homeworks"
+      }
+     ]
+    },
+    {
+     "id": "o-odev-teslim",
+     "soru": "Ödevimi nasıl teslim ederim?",
+     "anahtar": [
+      "nasıl gönder",
+      "gönderirim",
+      "teslim ederim",
+      "teslim",
+      "gönder",
+      "ödev gönder",
+      "ödev yükle"
+     ],
+     "yanit": "Ödevi aç, “Yanıtın” alanına yaz. “Taslak kaydet” ödevi göndermez; sonra devam edebilirsin. İstersen en fazla 25 MB tek bir PDF ekleyebilirsin. Hazır olunca onay kutusunu işaretleyip “Ödevi gönder”e bas. Ödevi bir kez gönderebilirsin, sonra değiştiremezsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Ödevlerim",
+       "route": "app_student_homeworks"
+      }
+     ]
+    },
+    {
+     "id": "o-odev-gec",
+     "soru": "Son teslim tarihini kaçırdım",
+     "anahtar": [
+      "süresi geçti",
+      "süre geçti",
+      "teslim süresi",
+      "geç kaldım",
+      "süre doldu",
+      "kaçırdım",
+      "son teslim geçti"
+     ],
+     "yanit": "Son teslim tarihinden sonra kaydetme ve gönderme kapanır. Durumu öğretmenine anlat; yeni bir ödev vermek ya da süreyi değerlendirmek öğretmeninin kararı.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Ödevlerim",
+       "route": "app_student_homeworks"
+      }
+     ]
+    },
+    {
+     "id": "o-odev-not",
+     "soru": "Ödevimin değerlendirmesini nerede görürüm?",
+     "anahtar": [
+      "yorumu",
+      "öğretmenin yorumu",
+      "ödev notu",
+      "değerlendirme",
+      "öğretmen yorumu",
+      "ödev puanı"
+     ],
+     "yanit": "Ödevi açınca “Öğretmen değerlendirmesi” bölümünde görünür. Henüz değerlendirilmediyse orada yazar. Değerlendirme yeniden teslim hakkı vermez.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Ödevlerim",
+       "route": "app_student_homeworks"
+      }
+     ]
+    },
+    {
+     "id": "o-test",
+     "soru": "Test nasıl çözerim?",
+     "anahtar": [
+      "test",
+      "çöz",
+      "coz",
+      "sınav",
+      "teste başla"
+     ],
+     "yanit": "Testlerim sayfasından testi seç ve “Teste başla”ya bas. Soruları cevapla, bitince testi bitir. Çoğu testte tek deneme hakkın var; başlamadan önce hazır olduğundan emin ol. Yarıda kalırsa “Devam et” ile kaldığın yerden sürdürebilirsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Testlerim",
+       "route": "app_student_tests"
+      }
+     ]
+    },
+    {
+     "id": "o-test-yok",
+     "soru": "Testlerimde test yok",
+     "anahtar": [
+      "test yok",
+      "test görünmüyor",
+      "boş",
+      "atanmamış"
+     ],
+     "yanit": "Testler öğretmenin ya da kurumun sınıfına atadığında görünür. Başlangıç zamanı gelmemiş ya da süresi bitmiş olabilir. Sınıfına bağlı olduğundan emin olmak için Profil’e bak.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Testlerim",
+       "route": "app_student_tests"
+      },
+      {
+       "etiket": "Profil",
+       "route": "app_student_profile"
+      }
+     ]
+    },
+    {
+     "id": "o-sonuc",
+     "soru": "Test sonucumu nerede görürüm?",
+     "anahtar": [
+      "sonuç",
+      "sonuc",
+      "puan",
+      "kaç yaptım",
+      "doğru cevap"
+     ],
+     "yanit": "Testi bitirince “Sonucu gör” ile doğru, yanlış ve boş sayını ve her sorudaki cevabını görürsün. Bazı testlerde sonuçlar öğretmen açtığında görünür. Eski sonuçların Geçmişim sayfasında.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Geçmişim",
+       "route": "app_student_test_history"
+      },
+      {
+       "etiket": "Testlerim",
+       "route": "app_student_tests"
+      }
+     ]
+    },
+    {
+     "id": "o-ders",
+     "soru": "Konu anlatımları nerede?",
+     "anahtar": [
+      "ders",
+      "konu",
+      "anlatım",
+      "video",
+      "derslerim",
+      "çalışmak"
+     ],
+     "yanit": "Derslerim sayfasında sınıfına göre dersler, üniteler ve konular var. Bir konuya girince anlatımı, varsa video ve dokümanları görürsün.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Derslerim",
+       "route": "app_student_courses"
+      }
+     ]
+    },
+    {
+     "id": "o-oyun",
+     "soru": "Oyunlar ve simülasyonlar nerede?",
+     "anahtar": [
+      "oyun",
+      "simülasyon",
+      "simulasyon",
+      "etkinlik",
+      "oyna"
+     ],
+     "yanit": "Oyunlar ve Simülasyonlar sayfalarında sınıfına ve dersine göre etkinlikler var. Oyunu bitirince puanın kaydedilir; kartta en iyi skorunu görürsün. Tam ekran düğmesiyle daha rahat oynayabilirsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Oyunlar",
+       "route": "app_student_games"
+      },
+      {
+       "etiket": "Simülasyonlar",
+       "route": "app_student_simulations"
+      }
+     ]
+    },
+    {
+     "id": "o-qna",
+     "soru": "Öğretmene nasıl soru sorarım?",
+     "anahtar": [
+      "soru sor",
+      "soru-cevap",
+      "anlamadım",
+      "yardım",
+      "öğretmene sor"
+     ],
+     "yanit": "Soru-Cevap > “Yeni soru”. Konuyu seç (kendi sınıf seviyendeki açık konular listelenir) ve sorunu yaz. Yanıt gelince bildirim alırsın. Telefon, adres gibi kişisel bilgi yazma.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Soru-Cevap",
+       "route": "app_student_qna_index"
+      }
+     ]
+    },
+    {
+     "id": "o-veli",
+     "soru": "Velimi nasıl bağlarım?",
+     "anahtar": [
+      "veli",
+      "anne",
+      "baba",
+      "bağlantı kodu",
+      "velimi bağla"
+     ],
+     "yanit": "Profil > Velilerim > “Yeni bağlantı kodu oluştur”. Kodu hemen kopyala, bir daha gösterilmez. Kodu velinize uygulama dışında (yüz yüze ya da mesajla) ilet; veli kodu kendi panelinde girer. Kod 15 dakika geçerli ve tek kullanımlık. Bağlı veliyi aynı yerden kaldırabilirsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Profil",
+       "route": "app_student_profile"
+      }
+     ]
+    },
+    {
+     "id": "o-sinif",
+     "soru": "Sınıfım yanlış görünüyor",
+     "anahtar": [
+      "sınıfım yanlış",
+      "sınıf değiştir",
+      "okul değiştir",
+      "şube"
+     ],
+     "yanit": "Profil sayfasında kurum ve sınıf bilgin görünür. Bir okula bağlıysan sınıfını okul yöneticisi değiştirir; ona haber ver. Okula bağlı değilsen Profil’den düzenleyebilirsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Profil",
+       "route": "app_student_profile"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "o-davet",
+     "soru": "Okulumdan davet geldi",
+     "anahtar": [
+      "davet",
+      "okul daveti",
+      "sınıf daveti"
+     ],
+     "yanit": "Davet e-postasındaki bağlantıyla giriş yap ve daveti kabul et; sınıfına eklenirsin. Davet 72 saat geçerli. Süresi dolduysa öğretmeninden ya da okul yönetiminden yeniden göndermesini iste.",
+     "kanal": "ikisi",
+     "dugmeler": []
+    },
+    {
+     "id": "o-bildirim",
+     "soru": "Bildirimlerim nerede?",
+     "anahtar": [
+      "bildirim",
+      "zil",
+      "mesaj"
+     ],
+     "yanit": "Üstteki zil simgesinde ve Bildirimler sayfasında yeni ödev, sonuç ve yanıt bildirimlerin görünür.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Bildirimler",
+       "route": "app_notifications"
+      }
+     ]
+    }
+   ]
+  },
+  "veli": {
+   "cipler": [
+    "Çocuğumu nasıl bağlarım?",
+    "Test sonuçları nerede?",
+    "Kod çalışmıyor"
+   ],
+   "yanitlar": [
+    {
+     "id": "v-panel",
+     "soru": "Veli panelinde neler var?",
+     "anahtar": [
+      "panel",
+      "menü",
+      "neler var"
+     ],
+     "yanit": "Panelim, Çocuklarım (bağlı çocuklar ve onların özeti), Test sonuçları, Bildirimler ve Destek.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Panelim",
+       "route": "app_parent_dashboard"
+      }
+     ]
+    },
+    {
+     "id": "v-bagla",
+     "soru": "Çocuğumu nasıl bağlarım?",
+     "anahtar": [
+      "bağla",
+      "bagla",
+      "çocuk ekle",
+      "eşleştir",
+      "bağlantı kodu"
+     ],
+     "yanit": "Çocuğun kendi hesabında Profil > Velilerim bölümünden bir bağlantı kodu oluşturur ve sana iletir. Sen de Çocuklarım > “Çocuğumu bağla” sayfasına kodu girersin. E-posta veya adla arama yapılmaz; yalnız kod geçerlidir.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Çocuğumu bağla",
+       "route": "app_parent_link"
+      },
+      {
+       "etiket": "Çocuklarım",
+       "route": "app_parent_children"
+      }
+     ]
+    },
+    {
+     "id": "v-kod",
+     "soru": "Bağlantı kodu çalışmıyor",
+     "anahtar": [
+      "kod çalışmıyor",
+      "geçersiz kod",
+      "kod hata",
+      "süresi doldu"
+     ],
+     "yanit": "Kod 15 dakika geçerli ve yalnız bir kez kullanılabilir. Süresi geçtiyse ya da kullanıldıysa çocuğundan yeni kod oluşturmasını iste ve kodu boşluksuz gir.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Çocuğumu bağla",
+       "route": "app_parent_link"
+      }
+     ]
+    },
+    {
+     "id": "v-sonuc",
+     "soru": "Test sonuçlarını nerede görürüm?",
+     "anahtar": [
+      "sonuç",
+      "sonuc",
+      "test",
+      "puan",
+      "başarı",
+      "karne"
+     ],
+     "yanit": "Test sonuçları sayfasında bağlı çocuklarının testleri ve sonuçları listelenir. Çocuklarım’da bir çocuğa tıklayınca onun özetini görürsün.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Test sonuçları",
+       "route": "app_parent_tests"
+      },
+      {
+       "etiket": "Çocuklarım",
+       "route": "app_parent_children"
+      }
+     ]
+    },
+    {
+     "id": "v-odev",
+     "soru": "Çocuğumun ödevlerini görebilir miyim?",
+     "anahtar": [
+      "ödev",
+      "odev",
+      "ödevleri"
+     ],
+     "yanit": "Çocuğunun özet sayfasında görebildiğin bilgiler yer alır. Ödev ayrıntıları için çocuğunla birlikte onun hesabından bakabilirsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Çocuklarım",
+       "route": "app_parent_children"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "v-kaldir",
+     "soru": "Bağlantıyı nasıl kaldırırım?",
+     "anahtar": [
+      "kaldırmak",
+      "bağlantıyı kaldır",
+      "bağlantı kaldır",
+      "çocuğu çıkar",
+      "ayır"
+     ],
+     "yanit": "Bağlantı çocuğun Profil > Velilerim bölümünden kaldırılabilir. Sorun yaşarsan destek talebi oluştur.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Destek talebi",
+       "route": "app_support_new"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "v-coklu",
+     "soru": "Birden fazla çocuğumu bağlayabilir miyim?",
+     "anahtar": [
+      "iki çocuğum",
+      "çocuğum var",
+      "iki çocuk",
+      "kardeş",
+      "birden fazla",
+      "çocuklarım"
+     ],
+     "yanit": "Evet. Her çocuk kendi hesabından ayrı bir kod oluşturur, sen her kodu ayrı girersin; hepsi Çocuklarım sayfasında listelenir.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Çocuklarım",
+       "route": "app_parent_children"
+      }
+     ]
+    },
+    {
+     "id": "v-bildirim",
+     "soru": "Bildirimleri nasıl takip ederim?",
+     "anahtar": [
+      "bildirim",
+      "haber",
+      "uyarı"
+     ],
+     "yanit": "Üstteki zil simgesi ve Bildirimler sayfasında yeni sonuç ve duyurular görünür.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Bildirimler",
+       "route": "app_notifications"
+      }
+     ]
+    }
+   ]
+  },
+  "ogretmen": {
+   "cipler": [
+    "Ödev nasıl veririm?",
+    "Testi sınıfa nasıl atarım?",
+    "Soru nasıl eklerim?",
+    "Sonuçlar nerede?"
+   ],
+   "yanitlar": [
+    {
+     "id": "t-panel",
+     "soru": "Panelimde neler var?",
+     "anahtar": [
+      "panel",
+      "menü",
+      "neler var",
+      "ne yapabilirim"
+     ],
+     "yanit": "Menü üç bölüm: Sınıf (Sınıflarım, Ödevlerim), Üretim (İçeriklerim, Soru havuzu, Testler, Soru-Cevap) ve Hesap (Mesleki profil, Bildirimler, Destek). Gördüğün bölümler yetkine göre değişebilir.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Panelim",
+       "route": "app_workspace_dashboard"
+      }
+     ]
+    },
+    {
+     "id": "t-sinif-yok",
+     "soru": "Sınıflarım boş görünüyor",
+     "anahtar": [
+      "sınıf yok",
+      "sınıfım yok",
+      "atanmış sınıf yok",
+      "boş"
+     ],
+     "yanit": "Sınıflar kurum tarafından açılır ve öğretmen ataması kurum panelinden yapılır. Kurum yöneticinden seni ilgili sınıfa atamasını iste; atandıktan sonra sınıf Sınıflarım’da görünür.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Sınıflarım",
+       "route": "app_teacher_classrooms"
+      }
+     ]
+    },
+    {
+     "id": "t-odev",
+     "soru": "Ödev nasıl veririm?",
+     "anahtar": [
+      "ödev ver",
+      "odev",
+      "ödev oluştur",
+      "yeni ödev"
+     ],
+     "yanit": "Ödevlerim > “Yeni ödev”. Başlığı, açıklamayı, sınıfı ve son teslim tarih-saatini (Türkiye saati) gir, “Taslak kaydet”. Taslak öğrencilere görünmez. Hazır olunca ödevi yayımla; yayımladıktan sonra ödev metni değiştirilemez.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Yeni ödev",
+       "route": "app_teacher_homework_new"
+      },
+      {
+       "etiket": "Ödevlerim",
+       "route": "app_teacher_homeworks"
+      }
+     ]
+    },
+    {
+     "id": "t-odev-degerlendir",
+     "soru": "Ödev teslimlerini nasıl değerlendiririm?",
+     "anahtar": [
+      "teslim",
+      "değerlendir",
+      "ödev oku",
+      "not ver"
+     ],
+     "yanit": "Ödevlerim > ödevi aç > teslimler listesi. Bir teslimi açıp yanıtı ve varsa PDF’i incele, değerlendirmeni yaz ve kaydet. Öğrenci değerlendirmeni kendi ödev sayfasında görür.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Ödevlerim",
+       "route": "app_teacher_homeworks"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "t-ata",
+     "soru": "Testi sınıfıma nasıl atarım?",
+     "anahtar": [
+      "ata",
+      "atama",
+      "sınıfa ver",
+      "test ver",
+      "test gönder"
+     ],
+     "yanit": "Sınıflarım > sınıfın altında “Sınıfa ata”. Yayımlanmış bir testi seç, istersen başlangıç ve bitiş zamanı gir, “Etkinleştir” ile öğrencilere aç. Süre bitince ya da istediğinde “Kapat”. Her öğrencinin tek deneme hakkı var.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Sınıflarım",
+       "route": "app_teacher_classrooms"
+      }
+     ]
+    },
+    {
+     "id": "t-sonuc",
+     "soru": "Test sonuçlarını nerede görürüm?",
+     "anahtar": [
+      "sonuç",
+      "sonuc",
+      "rapor",
+      "başarı",
+      "puan",
+      "analiz"
+     ],
+     "yanit": "Sınıflarım > ilgili atama > “Sonuçlar”. Öğrenci bazında puanları ve soru bazında doğru-yanlış dağılımını görürsün.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Sınıflarım",
+       "route": "app_teacher_classrooms"
+      }
+     ]
+    },
+    {
+     "id": "t-soru",
+     "soru": "Soru nasıl eklerim?",
+     "anahtar": [
+      "soru ekle",
+      "soru yaz",
+      "yeni soru",
+      "soru havuzu",
+      "soru oluştur"
+     ],
+     "yanit": "Soru havuzu > “Yeni soru”. Ders, sınıf ve kazanımı seç; soru kökünü, seçenekleri, doğru cevabı ve istersen çözüm açıklamasını gir. Kaydedince taslak olur; “İncelemeye gönder” ile onaya yollarsın, onaylanınca yayına girer. Soru havuzu menüsü yetkine göre görünür.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Yeni soru",
+       "route": "app_admin_question_new"
+      },
+      {
+       "etiket": "Soru havuzu",
+       "route": "app_admin_questions"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "t-soru-toplu",
+     "soru": "Çok sayıda soruyu nasıl yüklerim?",
+     "anahtar": [
+      "toplu soru",
+      "excel",
+      "içe aktar",
+      "şablon"
+     ],
+     "yanit": "Soru havuzu > “İçe aktar”. Önce şablonu indir, soruları şablona göre doldur ve yükle. Önizlemede hataları gör, sorun yoksa uygula.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "İçe aktar",
+       "route": "app_admin_question_import"
+      },
+      {
+       "etiket": "Şablon",
+       "route": "app_admin_question_import_template"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "t-soru-gorsel",
+     "soru": "Soruya görsel ekleyebilir miyim?",
+     "anahtar": [
+      "görsel",
+      "resim",
+      "şekil",
+      "fotoğraf"
+     ],
+     "yanit": "Evet, soru düzenleme ekranında görsel ekleyebilirsin (JPEG, PNG, WebP). Görseller yayından önce güvenlik taramasından geçer.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Soru havuzu",
+       "route": "app_admin_questions"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "t-test",
+     "soru": "Test nasıl oluştururum?",
+     "anahtar": [
+      "test oluştur",
+      "yeni test",
+      "test hazırla",
+      "deneme hazırla"
+     ],
+     "yanit": "Testler > “Yeni test”. Başlık, ders ve sınıfı gir; soru havuzundan soruları ekleyip sırala. Önizlemeyle kontrol et, incelemeye gönder. Yayımlanan testi sınıfına atayabilirsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Yeni test",
+       "route": "app_admin_test_new"
+      },
+      {
+       "etiket": "Testler",
+       "route": "app_admin_tests"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "t-icerik",
+     "soru": "Konu anlatımı (içerik) nasıl eklerim?",
+     "anahtar": [
+      "içerik",
+      "icerik",
+      "konu anlatımı",
+      "doküman",
+      "video ekle",
+      "pdf"
+     ],
+     "yanit": "İçeriklerim > “Yeni içerik”. Başlık, ders, sınıf ve kazanımı seç; metin blokları, video ya da PDF ekle. Taslağı önizle ve incelemeye gönder; onaylanınca yayınlanır.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Yeni içerik",
+       "route": "app_admin_learning_content_new"
+      },
+      {
+       "etiket": "İçeriklerim",
+       "route": "app_admin_learning_contents"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "t-inceleme",
+     "soru": "Gönderdiğim içerik neden yayınlanmadı?",
+     "anahtar": [
+      "yayınlanmadı",
+      "onay bekliyor",
+      "inceleme",
+      "taslağa döndü"
+     ],
+     "yanit": "İçerik, soru ve testler önce incelemeye gider; onaylanınca yayımlanır. Düzeltme gerekirse taslağa geri döner; açıp düzeltip yeniden gönderebilirsin. Hesabım sayfasında taslaklarını ve inceleme bekleyenleri görürsün.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Hesabım",
+       "route": "app_account"
+      }
+     ]
+    },
+    {
+     "id": "t-qna",
+     "soru": "Öğrenci sorularını nasıl yanıtlarım?",
+     "anahtar": [
+      "soru-cevap",
+      "soru cevap",
+      "yanıtla",
+      "öğrenci sorusu"
+     ],
+     "yanit": "Soru-Cevap sayfasında sana açık sorular listelenir; bir soruyu açıp “Yanıtla” ile cevap yaz.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Soru-Cevap",
+       "route": "app_workspace_qna_index"
+      }
+     ]
+    },
+    {
+     "id": "t-profil",
+     "soru": "Mesleki profilimi nasıl düzenlerim?",
+     "anahtar": [
+      "profil",
+      "branş",
+      "mesleki",
+      "okulum"
+     ],
+     "yanit": "Mesleki profil sayfasında branşını ve okul bilgilerini güncelleyebilirsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Mesleki profil",
+       "route": "app_teacher_profile"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "t-davet",
+     "soru": "Kurumdan öğretmen daveti geldi",
+     "anahtar": [
+      "davet",
+      "kurum daveti",
+      "okul daveti"
+     ],
+     "yanit": "Davet e-postasındaki bağlantıyla giriş yap ve kabul et; kurumun öğretmeni olursun. Davet 72 saat geçerli ve tek kullanımlık. Sınıflara atanmak için kurum yöneticisinin ayrıca atama yapması gerekir.",
+     "kanal": "ikisi",
+     "dugmeler": []
+    }
+   ]
+  },
+  "kurum": {
+   "cipler": [
+    "Nereden başlamalıyım?",
+    "Sınıf nasıl açarım?",
+    "Öğretmen nasıl eklerim?",
+    "Öğrenci nasıl eklerim?"
+   ],
+   "yanitlar": [
+    {
+     "id": "k-baslangic",
+     "soru": "Nereden başlamalıyım?",
+     "anahtar": [
+      "başla",
+      "ilk adım",
+      "kurulum",
+      "nasıl kullanırım",
+      "nereden"
+     ],
+     "yanit": "Sırayla: 1) Eğitim dönemi oluştur ve aktifleştir. 2) Sınıfları aç. 3) Öğretmenleri davet et ve sınıflara ata. 4) Her sınıfa öğrencileri davet et. 5) Testleri sınıflara ata ve sonuçları izle.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Eğitim dönemleri",
+       "route": "app_institution_academic_years"
+      },
+      {
+       "etiket": "Sınıflar",
+       "route": "app_institution_classrooms"
+      }
+     ]
+    },
+    {
+     "id": "k-panel",
+     "soru": "Kurum panelinde neler var?",
+     "anahtar": [
+      "panel",
+      "menü",
+      "neler var"
+     ],
+     "yanit": "Genel bakış; Okul bölümünde Sınıflar, Öğretmenler, Öğrenciler, Eğitim dönemleri; Ölçme bölümünde Testler; ayrıca Bildirimler ve Destek.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Genel bakış",
+       "route": "app_institution_overview"
+      }
+     ]
+    },
+    {
+     "id": "k-donem",
+     "soru": "Eğitim dönemi nasıl açılır?",
+     "anahtar": [
+      "dönem",
+      "donem",
+      "akademik yıl",
+      "eğitim yılı",
+      "yeni yıl"
+     ],
+     "yanit": "Eğitim dönemleri sayfasında dönemi oluştur ve “Aktifleştir”e bas. Sınıf açmak için kurumda açık bir eğitim dönemi gerekir.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Eğitim dönemleri",
+       "route": "app_institution_academic_years"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "k-sinif",
+     "soru": "Sınıf nasıl açarım?",
+     "anahtar": [
+      "sınıf aç",
+      "sinif",
+      "yeni sınıf",
+      "şube"
+     ],
+     "yanit": "Sınıflar > “Yeni sınıf”. Sınıf adı, eğitim dönemi, sınıf seviyesi, isteğe bağlı şube ve kontenjanı (1–500) gir. Aynı dönemde sınıf adı benzersiz olmalı.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Yeni sınıf",
+       "route": "app_institution_classroom_new"
+      },
+      {
+       "etiket": "Sınıflar",
+       "route": "app_institution_classrooms"
+      }
+     ]
+    },
+    {
+     "id": "k-ogretmen",
+     "soru": "Öğretmen nasıl eklerim?",
+     "anahtar": [
+      "öğretmen nasıl eklerim",
+      "öğretmen ekle",
+      "ogretmen",
+      "öğretmen davet"
+     ],
+     "yanit": "Öğretmenler > “Davet et”. Öğretmenin e-postasını gir; isteğe bağlı not yalnız listede görünür. Davet 72 saat geçerli ve tek kullanımlık. Öğretmen kabul edince Sınıflar > sınıf > öğretmen atama ile sınıfa ata.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Öğretmen davet et",
+       "route": "app_institution_teacher_invite"
+      },
+      {
+       "etiket": "Öğretmenler",
+       "route": "app_institution_teachers"
+      }
+     ]
+    },
+    {
+     "id": "k-ogretmen-ata",
+     "soru": "Öğretmeni sınıfa nasıl atarım?",
+     "anahtar": [
+      "öğretmeni sınıfa",
+      "öğretmen atamak",
+      "öğretmen ata",
+      "sınıfa öğretmen",
+      "ders öğretmeni"
+     ],
+     "yanit": "Sınıflar > sınıfı aç > öğretmen atama. Kurumdaki öğretmenlerden seç ve kaydet. Atamayı aynı sayfadan sonlandırabilirsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Sınıflar",
+       "route": "app_institution_classrooms"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "k-ogrenci",
+     "soru": "Öğrenci nasıl eklerim?",
+     "anahtar": [
+      "öğrenci ekle",
+      "ogrenci",
+      "öğrenci davet",
+      "kayıt"
+     ],
+     "yanit": "Sınıflar > ilgili sınıf > “Öğrenci davet et”. Öğrencinin e-postasını gir. Davet o sınıf içindir, 72 saat geçerli ve tek kullanımlık. Davet veli izni anlamına gelmez.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Sınıflar",
+       "route": "app_institution_classrooms"
+      },
+      {
+       "etiket": "Öğrenciler",
+       "route": "app_institution_students"
+      }
+     ]
+    },
+    {
+     "id": "k-davet-yeniden",
+     "soru": "Davetin süresi doldu",
+     "anahtar": [
+      "davet süresi",
+      "yeniden gönder",
+      "davet gitmedi",
+      "iptal"
+     ],
+     "yanit": "Sınıfın davet listesinden daveti yeniden gönderebilir ya da iptal edebilirsin. Öğretmen davetleri Öğretmenler sayfasındaki listede.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Sınıflar",
+       "route": "app_institution_classrooms"
+      },
+      {
+       "etiket": "Öğretmenler",
+       "route": "app_institution_teachers"
+      }
+     ]
+    },
+    {
+     "id": "k-aktar",
+     "soru": "Öğrenciyi başka sınıfa nasıl aktarırım?",
+     "anahtar": [
+      "aktar",
+      "sınıf değiştir",
+      "nakil",
+      "kaydı sonlandır"
+     ],
+     "yanit": "Sınıflar > öğrencinin sınıfı > öğrenci satırında “Aktar” ile yeni sınıfı seç. Okuldan ayrılan öğrencinin kaydını aynı yerden “Sonlandır”.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Sınıflar",
+       "route": "app_institution_classrooms"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "k-test",
+     "soru": "Test nasıl oluşturup atarım?",
+     "anahtar": [
+      "test",
+      "ata",
+      "sınav",
+      "deneme",
+      "yeni test"
+     ],
+     "yanit": "Testler > “Yeni test” ile kurum testini hazırla ve yayımla. Sonra testte “Sınıfa ata”: sınıfı, isteğe bağlı başlangıç-bitiş ve öğrenciye yönergeyi gir, atamayı etkinleştir. Maksimum deneme 1.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Testler",
+       "route": "app_institution_tests"
+      },
+      {
+       "etiket": "Yeni test",
+       "route": "app_institution_test_new"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "k-sonuc",
+     "soru": "Sonuçları nerede görürüm?",
+     "anahtar": [
+      "sonuç",
+      "sonuc",
+      "rapor",
+      "başarı",
+      "analiz"
+     ],
+     "yanit": "Testler > test > atamalar listesinde “Sonuçlar”. Sınıf ve öğrenci bazında sonuçları görürsün.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Testler",
+       "route": "app_institution_tests"
+      }
+     ]
+    },
+    {
+     "id": "k-arsiv",
+     "soru": "Sınıfı nasıl kapatırım?",
+     "anahtar": [
+      "sınıfı kapat",
+      "kapatmak",
+      "sınıf kapat",
+      "arşivle",
+      "sınıf sil"
+     ],
+     "yanit": "Sınıf sayfasından sınıfı arşivleyebilirsin. Geçmiş sonuçlar ve kayıtlar korunur.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Sınıflar",
+       "route": "app_institution_classrooms"
+      }
+     ],
+     "kontrol": true
+    }
+   ]
+  },
+  "admin": {
+   "cipler": [
+    "İçerik nasıl yayımlarım?",
+    "Müfredat nerede?",
+    "Kurum başvuruları",
+    "Tigi’yi nasıl düzenlerim?"
+   ],
+   "yanitlar": [
+    {
+     "id": "a-panel",
+     "soru": "Yönetim panelinde neler var?",
+     "anahtar": [
+      "panel",
+      "menü",
+      "yönetim",
+      "neler var"
+     ],
+     "yanit": "Yönetim panelinde içerik ve ölçme (içerikler, soru havuzu, testler), müfredat, kurumlar ve başvurular, kullanıcılar, ticaret, site içeriği (haber, blog, ana sayfa) ve sistem (yetkiler, denetim, ayarlar) bölümleri var.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Yönetim",
+       "route": "app_admin_dashboard"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "a-icerik",
+     "soru": "İçerik nasıl yayımlarım?",
+     "anahtar": [
+      "içerik",
+      "yayımla",
+      "yayınla",
+      "onay",
+      "inceleme"
+     ],
+     "yanit": "İçerik, soru ve testler aynı akışla ilerler: taslak > incelemeye gönder > yayımla. Yayımlanan içeriğin öğrenciye görünmesi için katalogda bir konuya yerleştirilmesi gerekir. Yazar ile yayımlayan aynı kişi olamaz.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "İçerikler",
+       "route": "app_admin_learning_contents"
+      },
+      {
+       "etiket": "Soru havuzu",
+       "route": "app_admin_questions"
+      },
+      {
+       "etiket": "Testler",
+       "route": "app_admin_tests"
+      }
+     ]
+    },
+    {
+     "id": "a-mufredat",
+     "soru": "Müfredat nerede yönetilir?",
+     "anahtar": [
+      "müfredat",
+      "mufredat",
+      "program",
+      "kazanım",
+      "ünite"
+     ],
+     "yanit": "Programlar sayfasında ders, sınıf, ünite, konu ve kazanımlar; Müfredat (katalog) sayfasında öğrencinin gördüğü ders-ünite-konu ağacı yönetilir. Program yayımlamak kataloğu yayımlamaz; ikisi ayrıdır.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Programlar",
+       "route": "app_admin_curriculum"
+      },
+      {
+       "etiket": "Katalog",
+       "route": "app_admin_catalog"
+      }
+     ]
+    },
+    {
+     "id": "a-meb",
+     "soru": "MEB programları nasıl yüklendi?",
+     "anahtar": [
+      "meb program",
+      "meb programları",
+      "meb",
+      "tymm",
+      "resmî program",
+      "import",
+      "içe aktar"
+     ],
+     "yanit": "1–8. sınıf TYMM-2026 programları taslak olarak içe aktarılır ve Programlar sayfasında taslak görünür. Kontrol edip uygun gördüğün programı yayımlarsın; yayımlanmadan öğrenciye ve kazanım seçicilere açılmaz.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Programlar",
+       "route": "app_admin_curriculum"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "a-kurum",
+     "soru": "Kurum başvurularını nasıl onaylarım?",
+     "anahtar": [
+      "başvurusu onay",
+      "onaylama",
+      "kurum",
+      "başvuru",
+      "basvuru",
+      "okul başvurusu"
+     ],
+     "yanit": "Kurum başvuruları sayfasında başvuruyu aç; uygunsa “Onayla” ve “Kurum oluştur”, değilse “Reddet”. Kurum detayından üyeleri ve durumu yönetirsin.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Kurum başvuruları",
+       "route": "app_admin_institution_applications"
+      },
+      {
+       "etiket": "Kurumlar",
+       "route": "app_admin_institutions"
+      }
+     ]
+    },
+    {
+     "id": "a-ogretmen-basvuru",
+     "soru": "Öğretmen başvurularını nerede onaylarım?",
+     "anahtar": [
+      "öğretmen başvurusu onay",
+      "öğretmen başvurusu",
+      "öğretmen onay"
+     ],
+     "yanit": "Öğretmen başvuruları sayfasında başvuruyu aç; uygunsa onayla ve öğretmen rolünü ver, değilse reddet.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Öğretmen başvuruları",
+       "route": "app_admin_teacher_applications"
+      }
+     ]
+    },
+    {
+     "id": "a-yetki",
+     "soru": "Moderatör yetkileri nerede?",
+     "anahtar": [
+      "yetki",
+      "moderatör",
+      "rol",
+      "izin"
+     ],
+     "yanit": "Rol yetkileri sayfasında moderatörlere modül bazında izin verirsin. Her izin ayrıdır; içerik izni müfredat izni vermez.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Rol yetkileri",
+       "route": "app_admin_module_permissions"
+      }
+     ]
+    },
+    {
+     "id": "a-denetim",
+     "soru": "Kim neyi değiştirdi?",
+     "anahtar": [
+      "denetim",
+      "log",
+      "kayıt",
+      "kim değiştirdi",
+      "audit"
+     ],
+     "yanit": "Denetim sayfasında yönetim işlemlerinin kaydı (kim, ne zaman, hangi işlem) tutulur.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Denetim",
+       "route": "app_admin_audit"
+      }
+     ]
+    },
+    {
+     "id": "a-sinif",
+     "soru": "Platform sınıflarını nerede yönetirim?",
+     "anahtar": [
+      "sınıflar",
+      "dönem",
+      "şube",
+      "akademik yıl"
+     ],
+     "yanit": "Yönetim panelinde Sınıflar, Şubeler ve Akademik yıllar sayfaları var.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Sınıflar",
+       "route": "app_admin_classrooms"
+      },
+      {
+       "etiket": "Şubeler",
+       "route": "app_admin_branches"
+      },
+      {
+       "etiket": "Akademik yıllar",
+       "route": "app_admin_academic_years"
+      }
+     ]
+    },
+    {
+     "id": "a-ticaret",
+     "soru": "Paket ve siparişler nerede?",
+     "anahtar": [
+      "paket",
+      "teklif",
+      "sipariş",
+      "satış",
+      "lisans"
+     ],
+     "yanit": "Paketler, Teklifler, Siparişler ve Lisanslar sayfalarından yönetilir. Satışa açma/durdurma işlemleri onay ister.",
+     "kanal": "ikisi",
+     "dugmeler": [
+      {
+       "etiket": "Paketler",
+       "route": "app_admin_packages"
+      },
+      {
+       "etiket": "Siparişler",
+       "route": "app_admin_orders"
+      },
+      {
+       "etiket": "Lisanslar",
+       "route": "app_admin_licenses"
+      }
+     ],
+     "kontrol": true
+    },
+    {
+     "id": "a-tigi",
+     "soru": "Tigi’yi nasıl düzenlerim?",
+     "anahtar": [
+      "tigi",
+      "bot",
+      "asistan",
+      "yardım botu",
+      "cevap ekle"
+     ],
+     "yanit": "Tigi yönetim ekranında bölüm bölüm (genel, öğrenci, veli, öğretmen, kurum, admin) yanıtları ekler, düzenler, açar-kapatırsın. Önizlemeyle hangi soruya hangi yanıtın çıkacağını görürsün. WhatsApp sekmesinden iş numarası ve WhatsApp ayarları yönetilir.",
+     "kanal": "ikisi",
+     "dugmeler": [],
+     "kontrol": true
+    }
+   ]
+  }
+ }
+}
