@@ -144,6 +144,15 @@ class StudentProfile
         return null !== $this->onboardingCompletedAt;
     }
 
+    /**
+     * @internal prefer YearEndPromotion
+     */
+    public function promoteGrade(GradeLevel $gradeLevel, \DateTimeImmutable $now): void
+    {
+        $this->gradeLevel = $gradeLevel;
+        $this->updatedAt = $now;
+    }
+
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;

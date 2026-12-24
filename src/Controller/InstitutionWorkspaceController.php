@@ -8,6 +8,7 @@ use App\Dto\InstitutionWorkspaceDecision;
 use App\Entity\Institution;
 use App\Entity\User;
 use App\Enum\AcademicYearFailureReason;
+use App\Enum\AcademicYearStatus;
 use App\Enum\ClassroomFailureReason;
 use App\Enum\ClassroomStatus;
 use App\Enum\ClassroomStudentFailureReason;
@@ -22,6 +23,9 @@ use App\Exception\ClassroomStudentEnrollmentException;
 use App\Exception\ClassroomTeacherAssignmentException;
 use App\Exception\InstitutionStudentInviteException;
 use App\Exception\InstitutionTeacherInviteException;
+use App\Repository\AcademicYearRepository;
+use App\Service\AcademicYear\YearEndPromotion;
+use App\Service\AcademicYear\YearEndPromotionException;
 use App\Service\AcademicYearManager;
 use App\Service\InstitutionClassroomEditor;
 use App\Service\InstitutionClassroomStudentEditor;
@@ -30,6 +34,7 @@ use App\Service\InstitutionStudentInvitationManager;
 use App\Service\InstitutionTeacherInvitationManager;
 use App\Service\InstitutionWorkspaceGate;
 use App\Service\InstitutionWorkspaceQuery;
+use App\Service\InvitationCodeDigestHasher;
 use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -52,6 +57,9 @@ final class InstitutionWorkspaceController extends AbstractController
         private readonly InstitutionStudentInvitationManager $studentInvites,
         private readonly InstitutionClassroomStudentEditor $studentEnrollments,
         private readonly AcademicYearManager $academicYearManager,
+        private readonly YearEndPromotion $promotion,
+        private readonly AcademicYearRepository $academicYearRepository,
+        private readonly InvitationCodeDigestHasher $hasher,
     ) {
     }
 
@@ -634,6 +642,73 @@ final class InstitutionWorkspaceController extends AbstractController
         }
 
         return $this->redirectToRoute('app_institution_academic_years');
+    }
+
+    #[Route('/akademik-yillar/gecis', name: 'app_institution_year_promotion', methods: ['GET', 'POST'])]
+    public function yearPromotion(Request $request): Response
+    {
+        $institution = $this->institution();
+        $years = $this->academicYearRepository->findOperableForInstitution($institution);
+        $source = null;
+        $targets = [];
+        foreach ($years as $year) {
+            if (AcademicYearStatus::Active === $year->getStatus()) {
+                $source = $year;
+            } elseif (AcademicYearStatus::Planned === $year->getStatus()) {
+                $targets[$this->hasher->workspaceReference('academic_year', $year->getId())] = $year;
+            }
+        }
+        $targetRef = strtolower($request->isMethod('POST') ? $request->request->getString('target') : $request->query->getString('hedef'));
+        $target = $targets[$targetRef] ?? (1 === \count($targets) ? array_values($targets)[0] : null);
+
+        if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid('institution_year_promotion', $request->request->getString('_token'))) {
+                throw new AccessDeniedHttpException('Geçersiz istek.');
+            }
+            if (null === $source || null === $target) {
+                throw new NotFoundHttpException('Not Found');
+            }
+            if ('1' !== $request->request->getString('confirm')) {
+                $this->addFlash('error', 'Geçişi başlatmak için onay kutusunu işaretle.');
+
+                return $this->redirectToRoute('app_institution_year_promotion', ['hedef' => $targetRef]);
+            }
+            /** @var list<string> $selected */
+            $selected = array_values(array_filter(array_map('strval', $request->request->all('classrooms')), static fn (string $r): bool => 1 === preg_match('/^[0-9a-f]{20}$/', $r)));
+            try {
+                $result = $this->promotion->apply($this->account(), $institution, $source, $target, $selected);
+            } catch (YearEndPromotionException $exception) {
+                $this->addFlash('error', $exception->getMessage());
+
+                return $this->redirectToRoute('app_institution_year_promotion');
+            }
+            $message = \sprintf('%d yeni sınıf açıldı, %d öğrenci yeni döneme taşındı.', $result['classrooms'], $result['students']);
+            if ($result['graduated'] > 0) {
+                $message .= \sprintf(' %d öğrenci mezun.', $result['graduated']);
+            }
+            if ($result['skipped'] > 0) {
+                $message .= \sprintf(' %d öğrenci taşınamadı (zaten kayıtlı ya da kontenjan dolu).', $result['skipped']);
+            }
+            if ([] !== $result['failed_classrooms']) {
+                $message .= ' Açılamayan sınıflar: '.implode(', ', $result['failed_classrooms']).'.';
+            }
+            $this->addFlash('success', $message);
+
+            return $this->redirectToRoute('app_institution_academic_years');
+        }
+
+        $targetOptions = [];
+        foreach ($targets as $ref => $year) {
+            $targetOptions[] = ['reference' => $ref, 'name' => $year->getName()];
+        }
+
+        return $this->render('institution/year_promotion.html.twig', $this->frame($this->gate->resolve($this->account()), 'classrooms', [
+            'source' => $source,
+            'target' => $target,
+            'target_reference' => null !== $target ? $this->hasher->workspaceReference('academic_year', $target->getId()) : null,
+            'targets' => $targetOptions,
+            'plan' => null !== $source && null !== $target ? $this->promotion->plan($source, $target) : [],
+        ]));
     }
 
     #[Route('/baglam', name: 'app_institution_context', methods: ['POST'])]

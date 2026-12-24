@@ -190,11 +190,12 @@
       "id": "M03-group-transition",
       "module": "M03",
       "title": "Öğrenci grupları ve geçiş yönetimi",
-      "status": "planned",
-      "source": "V1: StudentGroup / GroupTransition",
+      "status": "partial",
+      "source": "src/Service/AcademicYear/YearEndPromotion.php",
       "depends_on": [],
       "evidence": [
-        "V1: StudentGroup / GroupTransition"
+        "V1: StudentGroup / GroupTransition",
+        "Yıl sonu geçişi (24.12.2026): /kurum/akademik-yillar/gecis — aktif dönemin seçili sınıfları planlanmış sonraki dönemde bir üst sınıf olarak açılır (var olan aynı şube/ad yeniden kullanılır), etkin öğrenciler kaydedilir, 12. sınıf mezun sayılır, profil sınıfı eski sınıfa eşitse bir artar; tekrar çalıştırmak çift kayıt üretmez. Öğrenci grupları (sınıf dışı grup) ve tek tek öğrenci geçiş istisnaları yok."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",

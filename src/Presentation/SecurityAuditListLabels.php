@@ -294,6 +294,7 @@ final class SecurityAuditListLabels
         'question_reported' => 'Öğrenci bir soruyu bildirdi',
         'question_report_closed' => 'Soru bildirimi kapatıldı',
         'personal_workspace_purged' => 'Kapalı kişisel öğretmen alanı temizlendi',
+        'year_end_promotion_applied' => 'Yıl sonu sınıf geçişi yapıldı',
     ];
 
     /**
