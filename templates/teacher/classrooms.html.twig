@@ -2,59 +2,95 @@
 
 {% block title %}Sınıflarım — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-classrooms.css') }}">
+{% endblock %}
+
 {% block teacher_content %}
-<section>
-    <h1>Sınıflarım</h1>
-    <p class="muted">Atandığın sınıflar ve onların test atamaları.</p>
+<section class="tcl">
+    <header class="tcl__head">
+        <h1>Sınıflarım</h1>
+        <p class="tcl__lead">Derse girdiğin sınıflar. Buradan sınıfa test atar, atamayı etkinleştirir ya da kapatır ve sonuçları görürsün.</p>
+    </header>
+
     {% for classroom in classrooms %}
-        <article class="workspace-card">
-            <h2>{{ classroom.label }}</h2>
-            <p>{{ classroom.institutionName }}</p>
-            {% if classroom.assignments is empty %}
-                <p>Bu sınıfa atanmış test yok.</p>
-            {% else %}
-                <ul>
-                    {% for assignment in classroom.assignments %}
-                        <li>
-                            {{ assignment.title }} · {{ assignment.statusLabel }}
-                            · {{ assignment.recipientCount }} öğrenci
-                            {% if assignment.canActivate %}
-                                <form method="post" action="{{ path('app_teacher_test_activate', {reference: assignment.reference}) }}">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_test_activate') }}">
-                                    <button class="btn" type="submit">Etkinleştir</button>
-                                </form>
-                            {% endif %}
-                            {% if assignment.canClose %}
-                                <form method="post" action="{{ path('app_teacher_test_close', {reference: assignment.reference}) }}">
-                                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_test_close') }}">
-                                    <button class="btn" type="submit">Kapat</button>
-                                </form>
-                            {% endif %}
-                            <a href="{{ path('app_teacher_test_results', {reference: assignment.reference}) }}">Sonuçlar</a>
-                        </li>
-                    {% endfor %}
+        {% set active_count = classroom.assignments|filter(a => a.canClose)|length %}
+        <article class="tcl-card">
+            <header class="tcl-card__head">
+                <span class="tcl-card__icon" aria-hidden="true">{{ classroom.label|slice(0, 2)|upper }}</span>
+                <div class="tcl-card__title">
+                    <h2>{{ classroom.label }}</h2>
+                    <p>{{ classroom.institutionName }}</p>
+                </div>
+                <ul class="tcl-card__stats" aria-label="Özet">
+                    <li><strong>{{ classroom.assignments|length }}</strong> atama</li>
+                    <li><strong>{{ active_count }}</strong> açık</li>
                 </ul>
-            {% endif %}
-            {% if classroom.tests is not empty %}
-                <form method="post" action="{{ path('app_teacher_test_assign', {reference: classroom.reference}) }}" class="stack-sm">
-                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_test_assign') }}">
-                    <label>Yayımlanmış test
-                        <select name="assessment" required>
-                            {% for test in classroom.tests %}
-                                <option value="{{ test.reference }}">{{ test.label }}</option>
-                            {% endfor %}
-                        </select>
-                    </label>
-                    <label>Başlangıç
-                        <input type="datetime-local" name="opens_at">
-                    </label>
-                    <label>Bitiş
-                        <input type="datetime-local" name="closes_at">
-                    </label>
-                    <p>Maksimum deneme: 1</p>
-                    <button class="btn btn--cta" type="submit">Sınıfa ata</button>
-                </form>
-            {% endif %}
+            </header>
+
+            <div class="tcl-card__body">
+                <h3 class="tcl-card__sub">Test atamaları</h3>
+                {% if classroom.assignments is empty %}
+                    <p class="tcl-empty">Bu sınıfa henüz test atanmadı.{% if classroom.tests is not empty %} Aşağıdan ilk testi ata.{% endif %}</p>
+                {% else %}
+                    <ul class="tcl-assign">
+                        {% for assignment in classroom.assignments %}
+                            <li class="tcl-assign__row">
+                                <div class="tcl-assign__main">
+                                    <strong>{{ assignment.title ?: 'Test' }}</strong>
+                                    <span class="tcl-assign__meta">
+                                        <span class="tcl-pill{% if assignment.canClose %} tcl-pill--live{% elseif assignment.canActivate %} tcl-pill--draft{% endif %}">{{ assignment.statusLabel }}</span>
+                                        {{ assignment.recipientCount }} öğrenci
+                                        {% if assignment.opensLabel or assignment.closesLabel %} · {{ assignment.opensLabel }}{% if assignment.closesLabel %} – {{ assignment.closesLabel }}{% endif %}{% endif %}
+                                    </span>
+                                </div>
+                                <div class="tcl-assign__actions">
+                                    {% if assignment.canActivate %}
+                                        <form method="post" action="{{ path('app_teacher_test_activate', {reference: assignment.reference}) }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('teacher_test_activate') }}">
+                                            <button class="pui-btn pui-btn--solid pui-btn--compact" type="submit">Etkinleştir</button>
+                                        </form>
+                                    {% endif %}
+                                    {% if assignment.canClose %}
+                                        <form method="post" action="{{ path('app_teacher_test_close', {reference: assignment.reference}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu atama kapatılsın mı? Öğrenciler artık başlayamaz.">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('teacher_test_close') }}">
+                                            <button class="pui-btn pui-btn--ghost pui-btn--compact" type="submit">Kapat</button>
+                                        </form>
+                                    {% endif %}
+                                    <a class="pui-btn pui-btn--ghost pui-btn--compact" href="{{ path('app_teacher_test_results', {reference: assignment.reference}) }}">Sonuçlar</a>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                {% if classroom.tests is not empty %}
+                    <details class="tcl-assign-form"{% if classroom.assignments is empty %} open{% endif %}>
+                        <summary>+ Sınıfa test ata</summary>
+                        <form method="post" action="{{ path('app_teacher_test_assign', {reference: classroom.reference}) }}" class="tcl-form">
+                            <input type="hidden" name="_token" value="{{ csrf_token('teacher_test_assign') }}">
+                            <label class="tcl-form__wide">Yayımlanmış test
+                                <select name="assessment" required>
+                                    {% for test in classroom.tests %}
+                                        <option value="{{ test.reference }}">{{ test.label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                            <label>Başlangıç
+                                <input type="datetime-local" name="opens_at">
+                            </label>
+                            <label>Bitiş
+                                <input type="datetime-local" name="closes_at">
+                            </label>
+                            <p class="tcl-form__note">Maksimum deneme: 1. Atama taslak olarak kaydedilir; "Etkinleştir" ile öğrencilere açılır.</p>
+                            <button class="pui-btn pui-btn--solid" type="submit">Sınıfa ata</button>
+                        </form>
+                    </details>
+                {% else %}
+                    <p class="tcl-empty">Bu sınıf düzeyinde atanabilecek yayımlanmış kurum testi yok.</p>
+                {% endif %}
+            </div>
         </article>
     {% else %}
         <p class="empty-state" role="status">Atanmış sınıf yok.</p>
