@@ -14,7 +14,7 @@
     {% if tigi.gizlenebilir %}
         <button class="tg-tab" type="button" data-tigi-target="tab" data-action="tigi#showDock" aria-label="Yardım düğmelerini göster" hidden>?</button>
     {% endif %}
-    <section class="tg-win" id="tg-win" data-tigi-target="win" role="dialog" aria-modal="false" aria-labelledby="tg-title" hidden>
+    <div class="tg-win" id="tg-win" data-tigi-target="win" role="dialog" aria-modal="false" aria-labelledby="tg-title" hidden>
         <div class="tg-head">
             <div class="tg-av" aria-hidden="true">🐯</div>
             <div>
@@ -30,6 +30,6 @@
             <button type="submit" aria-label="Gönder">➤</button>
         </form>
         <div class="tg-note">Tigi bir otomatik yardım asistanıdır. Kişisel bilgilerini (şifre, telefon, TC no) buraya yazma.</div>
-    </section>
+    </div>
 </div>
 {% endif %}
