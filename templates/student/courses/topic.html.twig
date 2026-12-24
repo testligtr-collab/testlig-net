@@ -10,6 +10,18 @@
         description: topic.summary|default(''),
     } only %}
 
+    <form method="post" action="{{ path('app_student_course_topic_complete', {subjectSlug: subject.slug, unitSlug: unit.slug, topicSlug: topic.slug}) }}" class="topic-progress" data-testid="topic-progress">
+        <input type="hidden" name="_token" value="{{ csrf_token('student_topic_complete') }}">
+        {% if completed %}
+            <span class="pui-pill pui-pill--soft" data-testid="topic-completed">✓ Bu konuyu bitirdin</span>
+            <input type="hidden" name="completed" value="0">
+            <button type="submit" class="pui-btn pui-btn--ghost">Yeniden aç</button>
+        {% else %}
+            <input type="hidden" name="completed" value="1">
+            <button type="submit" class="pui-btn pui-btn--solid" data-testid="topic-complete">Konuyu bitirdim</button>
+        {% endif %}
+    </form>
+
     <section>
         <div class="pui-section-head pui-section-head--flush">
             <h2>Öğrenme adımları</h2>

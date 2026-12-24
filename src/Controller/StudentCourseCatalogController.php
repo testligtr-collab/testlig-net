@@ -6,12 +6,15 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Enum\GradeLevel;
+use App\Learning\StudentTopicProgressTracker;
 use App\Service\Qna\QnaStudentTopicResolver;
 use App\Service\StudentCatalogQuery;
 use App\Service\StudentProfileManager;
 use App\Service\StudentTopicContentQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -25,6 +28,7 @@ final class StudentCourseCatalogController extends AbstractController
         private readonly StudentCatalogQuery $catalog,
         private readonly StudentTopicContentQuery $topicContent,
         private readonly QnaStudentTopicResolver $qnaTopics,
+        private readonly StudentTopicProgressTracker $progress,
     ) {
     }
 
@@ -78,11 +82,15 @@ final class StudentCourseCatalogController extends AbstractController
             throw new NotFoundHttpException();
         }
 
+        $user = $this->getUser();
+        \assert($user instanceof User);
+
         return $this->render('student/courses/unit.html.twig', [
             'gradeLevel' => $grade,
             'subject' => $detail['subject'],
             'unit' => $detail['unit'],
             'topics' => $detail['topics'],
+            'progress' => $this->progress->states($user, array_map(static fn ($topic): string => $topic->id, $detail['topics'])),
         ]);
     }
 
@@ -113,8 +121,10 @@ final class StudentCourseCatalogController extends AbstractController
         if (null === $detail) {
             throw new NotFoundHttpException();
         }
+        $this->progress->seen($user, $detail);
 
         return $this->render('student/courses/topic.html.twig', [
+            'completed' => $this->progress->states($user, [$detail->topic->id])[$detail->topic->id] ?? false,
             'gradeLevel' => $grade,
             'subject' => $detail->subject,
             'unit' => $detail->unit,
@@ -129,6 +139,35 @@ final class StudentCourseCatalogController extends AbstractController
                 ])
                 : null,
         ]);
+    }
+
+    #[Route('/{subjectSlug}/{unitSlug}/{topicSlug}/tamamla', name: 'app_student_course_topic_complete', methods: ['POST'], requirements: [
+        'subjectSlug' => '[a-z0-9]+(?:-[a-z0-9]+)*',
+        'unitSlug' => '[a-z0-9]+(?:-[a-z0-9]+)*',
+        'topicSlug' => '[a-z0-9]+(?:-[a-z0-9]+)*',
+    ])]
+    public function completeTopic(Request $request, string $subjectSlug, string $unitSlug, string $topicSlug): Response
+    {
+        $grade = $this->resolveGradeLevel();
+        if ($grade instanceof Response) {
+            return $grade;
+        }
+        $user = $this->getUser();
+        if (!$user instanceof User) {
+            throw $this->createAccessDeniedException();
+        }
+        if (!$this->isCsrfTokenValid('student_topic_complete', $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('Geçersiz istek.');
+        }
+        $detail = $this->topicContent->getPublishedTopicDetail($grade, $subjectSlug, $unitSlug, $topicSlug, $user);
+        if (null === $detail) {
+            throw new NotFoundHttpException();
+        }
+        $completed = '1' === $request->request->getString('completed');
+        $this->progress->setCompleted($user, $detail, $completed);
+        $this->addFlash('success', $completed ? 'Konu bitirildi olarak işaretlendi.' : 'Konu yeniden açık.');
+
+        return $this->redirectToRoute('app_student_course_topic', ['subjectSlug' => $subjectSlug, 'unitSlug' => $unitSlug, 'topicSlug' => $topicSlug]);
     }
 
     private function resolveGradeLevel(): GradeLevel|Response

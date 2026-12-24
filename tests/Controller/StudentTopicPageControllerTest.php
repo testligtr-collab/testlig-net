@@ -118,6 +118,25 @@ final class StudentTopicPageControllerTest extends WebTestCase
         $client->request('GET', '/ogrenci/dersler/matematik/nesnelerin-geometrisi-1');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('a[href="/ogrenci/dersler/matematik/nesnelerin-geometrisi-1/uzamsal-iliskiler"]');
+        self::assertSelectorTextContains('[data-testid="topic-state"]', 'Başladın');
+
+        // M08: mark a topic finished; the unit shows it and the dashboard offers to continue there.
+        $crawler = $client->request('GET', '/ogrenci/dersler/matematik/nesnelerin-geometrisi-1/uzamsal-iliskiler');
+        $client->request('POST', '/ogrenci/dersler/matematik/nesnelerin-geometrisi-1/uzamsal-iliskiler/tamamla', ['_token' => 'bad', 'completed' => '1']);
+        self::assertResponseStatusCodeSame(403);
+        $client->submit($crawler->filter('[data-testid="topic-progress"]')->form());
+        self::assertResponseRedirects('/ogrenci/dersler/matematik/nesnelerin-geometrisi-1/uzamsal-iliskiler');
+        $client->followRedirect();
+        self::assertSelectorExists('[data-testid="topic-completed"]');
+        $client->request('GET', '/ogrenci/dersler/matematik/nesnelerin-geometrisi-1');
+        self::assertSelectorTextContains('body', '✓ Bitti');
+        $client->request('GET', '/ogrenci');
+        self::assertResponseIsSuccessful();
+        // All topics above were opened within the same second, so any of them may be "latest".
+        self::assertSelectorExists('[data-testid="continue-topic"]');
+        self::assertSelectorTextContains('body', 'Konuya devam et');
+        $client->request('POST', '/ogrenci/dersler/matematik/yanlis-unite/uzamsal-iliskiler/tamamla', ['_token' => 'x', 'completed' => '1']);
+        self::assertResponseStatusCodeSame(403);
     }
 
     public function testWrongSlugCombinationsAndOtherGradeAreOpaque404(): void
