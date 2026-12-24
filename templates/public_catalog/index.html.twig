@@ -8,13 +8,14 @@
     <meta property="og:description" content="{{ catalog_description }}">
     <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
-{% block body_class %}public-catalog public-v3{% endblock %}
+{% block body_class %}public-catalog public-v3 catv2{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/public-catalog-v2.css') }}">{% endblock %}
 {% block flashes %}{% endblock %}
 {% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
 {% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
 
 {% block body %}
-    <div class="catalog-wrap">
+    <div class="catalog-wrap catv2-wrap">
         <h1>{{ catalog_title }}</h1>
         <p class="catalog-lead">Yayımlanmış sınıfları ve ders adlarını buradan inceleyebilirsin. Ders içeriği öğrenci hesabıyla açılır.</p>
         {% if grades is empty %}
@@ -25,7 +26,7 @@
                 <p>Yayımlanmış ders henüz yok.</p>
             {% endif %}
         {% else %}
-            <ul class="catalog-grid">
+            <ul class="catalog-grid catv2-grades">
                 {% for grade in grades %}
                     <li>
                         <a class="catalog-card catalog-tone-{{ grade.tone }}" href="{{ path('app_public_catalog_grade', {grade: grade.grade}) }}">

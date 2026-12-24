@@ -8,27 +8,37 @@
     <meta property="og:description" content="{{ catalog_description }}">
     <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
-{% block body_class %}public-catalog public-v3{% endblock %}
+{% block body_class %}public-catalog public-v3 catv2{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/public-catalog-v2.css') }}">{% endblock %}
 {% block flashes %}{% endblock %}
 {% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
 {% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
 
 {% block body %}
-    <div class="catalog-wrap">
-        <nav class="catalog-crumbs" aria-label="Konum">
+    {% set tones = ['orange', 'blue', 'green', 'purple', 'pink', 'teal'] %}
+    {% set unit_total = 0 %}{% set topic_total = 0 %}
+    {% for subject in subjects %}{% set unit_total = unit_total + subject.unitCount %}{% set topic_total = topic_total + subject.topicCount %}{% endfor %}
+    <div class="catalog-wrap catv2-wrap">
+        <nav class="catalog-crumbs catv2-crumbs" aria-label="Konum">
             <a href="{{ path('app_public_catalog') }}">Dersler</a>
             <span aria-current="page">{{ grade_label }}</span>
         </nav>
-        <h1>{{ grade_label }} dersleri</h1>
-        <ul class="catalog-list">
+        <header class="catv2-band catv2-band--g{{ grade }}">
+            <span class="catv2-band__num" aria-hidden="true">{{ grade }}</span>
+            <div>
+                <h1>{{ grade_label }} dersleri</h1>
+                <p>{{ subjects|length }} ders · {{ unit_total }} ünite · {{ topic_total }} konu</p>
+            </div>
+        </header>
+        <ul class="catalog-list catv2-grid">
             {% for subject in subjects %}
-                <li class="catalog-panel">
+                {% set tone = tones[subject.name|length % 6] %}
+                <li class="catalog-panel catv2-subject catv2-tone--{{ tone }}">
+                    <span class="catv2-subject__icon" aria-hidden="true">{{ subject.name|slice(0, 1)|upper }}</span>
                     <h2>{{ subject.name }}</h2>
-                    {% if subject.description %}
-                        <p>{{ subject.description }}</p>
-                    {% endif %}
+                    {% if subject.description %}<p class="catv2-subject__desc">{{ subject.description }}</p>{% endif %}
                     <p class="catalog-card__meta">{{ subject.unitCount }} ünite · {{ subject.topicCount }} konu</p>
-                    <a class="btn btn--ghost" href="{{ path('app_public_catalog_subject', {grade: grade, subjectSlug: subject.slug}) }}">Dersi incele</a>
+                    <a class="catv2-link catv2-stretch" href="{{ path('app_public_catalog_subject', {grade: grade, subjectSlug: subject.slug}) }}">Dersi incele</a>
                 </li>
             {% endfor %}
         </ul>
