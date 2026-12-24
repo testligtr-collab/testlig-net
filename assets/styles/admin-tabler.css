@@ -4993,16 +4993,3 @@ body.is-admin-panel .admin-school-form__checks {
         content: none;
     }
 }
-
-/* Görev 87 PR C: uzun kural listeleri varsayılan kapalı */
-body.is-admin-panel .tl-rules-details > summary {
-    cursor: pointer;
-    color: #14213f;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 4px 0;
-}
-
-body.is-admin-panel .tl-rules-details[open] > summary {
-    margin-bottom: 8px;
-}
