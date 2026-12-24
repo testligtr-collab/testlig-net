@@ -1,0 +1,27 @@
+{# Shared: write a note to one student of the class, and the notes already written. #}
+<section class="snote">
+    <form method="post" action="{{ action }}" class="snote__form" data-testid="student-note-form">
+        <input type="hidden" name="_token" value="{{ csrf_token('student_note_write') }}">
+        <label for="snote-student">Öğrenci</label>
+        <select id="snote-student" name="student" required>
+            <option value="">Seç…</option>
+            {% for s in students %}<option value="{{ s.reference }}">{{ s.name }}</option>{% endfor %}
+        </select>
+        <label for="snote-body">Not</label>
+        <textarea id="snote-body" name="body" rows="3" maxlength="1000" required placeholder="Örneğin: Kesirlerde çok ilerledin, bu hafta ondalık sayılara da bakalım."></textarea>
+        <button type="submit" class="btn btn--cta">Notu gönder</button>
+    </form>
+    <h2 class="snote__title">Yazılan notlar</h2>
+    {% if notes is empty %}
+        <p class="snote__empty" data-testid="student-notes-empty">Henüz not yok.</p>
+    {% else %}
+        <ul class="snote__list" data-testid="student-notes">
+            {% for n in notes %}
+                <li>
+                    <p class="snote__meta"><strong>{{ n.student.firstName }} {{ n.student.lastName }}</strong> · {{ n.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }} · {{ n.author.firstName }} {{ n.author.lastName }}{% if n.readAt %} · okundu{% endif %}</p>
+                    <p class="snote__body">{{ n.body|nl2br }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>

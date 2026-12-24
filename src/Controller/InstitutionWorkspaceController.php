@@ -24,6 +24,7 @@ use App\Exception\ClassroomTeacherAssignmentException;
 use App\Exception\InstitutionStudentInviteException;
 use App\Exception\InstitutionTeacherInviteException;
 use App\Repository\AcademicYearRepository;
+use App\Repository\StudentNoteRepository;
 use App\Service\AcademicYear\YearEndPromotion;
 use App\Service\AcademicYear\YearEndPromotionException;
 use App\Service\AcademicYearManager;
@@ -36,6 +37,8 @@ use App\Service\InstitutionWorkspaceGate;
 use App\Service\InstitutionWorkspaceQuery;
 use App\Service\InvitationCodeDigestHasher;
 use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
+use App\StudentNote\StudentNoteException;
+use App\StudentNote\StudentNoteManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -60,6 +63,8 @@ final class InstitutionWorkspaceController extends AbstractController
         private readonly YearEndPromotion $promotion,
         private readonly AcademicYearRepository $academicYearRepository,
         private readonly InvitationCodeDigestHasher $hasher,
+        private readonly StudentNoteManager $studentNotes,
+        private readonly StudentNoteRepository $studentNoteRepository,
     ) {
     }
 
@@ -708,6 +713,36 @@ final class InstitutionWorkspaceController extends AbstractController
             'target_reference' => null !== $target ? $this->hasher->workspaceReference('academic_year', $target->getId()) : null,
             'targets' => $targetOptions,
             'plan' => null !== $source && null !== $target ? $this->promotion->plan($source, $target) : [],
+        ]));
+    }
+
+    #[Route('/siniflar/{reference}/notlar', name: 'app_institution_student_notes', methods: ['GET', 'POST'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function studentNotes(Request $request, string $reference): Response
+    {
+        $institution = $this->institution();
+        $classroom = $this->studentNotes->institutionClassroom($institution, $reference);
+        if (null === $classroom) {
+            throw new NotFoundHttpException('Not Found');
+        }
+        if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid('student_note_write', $request->request->getString('_token'))) {
+                throw new AccessDeniedHttpException('Geçersiz istek.');
+            }
+            try {
+                $this->studentNotes->write($this->account(), $classroom, strtolower($request->request->getString('student')), $request->request->getString('body'));
+                $this->addFlash('success', 'Not öğrenciye gönderildi.');
+            } catch (StudentNoteException $exception) {
+                $this->addFlash('error', $exception->getMessage());
+            }
+
+            return $this->redirectToRoute('app_institution_student_notes', ['reference' => strtolower($reference)]);
+        }
+
+        return $this->render('institution/student_notes.html.twig', $this->frame($this->gate->resolve($this->account()), 'classrooms', [
+            'classroom' => $classroom,
+            'reference' => strtolower($reference),
+            'students' => $this->studentNotes->students($classroom),
+            'notes' => $this->studentNoteRepository->forClassroom($classroom, null),
         ]));
     }
 

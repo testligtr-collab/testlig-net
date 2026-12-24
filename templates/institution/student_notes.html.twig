@@ -1,0 +1,17 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Öğrenci notları — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/student-notes.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<section>
+    <h1>{{ classroom.name }} · öğrenci notları</h1>
+    <p class="inst-lead">Öğrenciye kısa bir geri bildirim yaz. Notu o öğrenci, yazan kişi ve kurum yöneticileri görür. Bu sınıfın öğretmenlerinin notları da burada listelenir.</p>
+    <p><a href="{{ path('app_institution_classroom', {reference: reference}) }}">← Sınıfa dön</a></p>
+    {% include 'report/_student_notes.html.twig' with { action: path('app_institution_student_notes', {reference: reference}), students: students, notes: notes } only %}
+</section>
+{% endblock %}
