@@ -96,6 +96,7 @@ final class InstitutionWorkspaceController extends AbstractController
         return $this->render('institution/classrooms.html.twig', $this->frame($opened, 'classrooms', [
             'classrooms' => $this->query->classrooms($selected->getInstitution(), $this->pageNumber($request), $status),
             'archive_view' => ClassroomStatus::Archived === $status,
+            'is_personal' => PersonalTeacherWorkspace::isPersonal($selected->getInstitution()),
         ]));
     }
 

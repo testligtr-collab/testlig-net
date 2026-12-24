@@ -38,6 +38,8 @@ final class PersonalTeacherWorkspace
 {
     public const MAX_CLASSROOMS = 5;
     public const MAX_STUDENTS = 200;
+    /** Görev 83 (Hüseyin, 24.12.2026): a closed workspace can be reopened for 90 days, then it is purged. */
+    public const PURGE_AFTER_DAYS = 90;
 
     private const TEACHER_ROLES = [UserRole::Teacher, UserRole::ExpertTeacher, UserRole::HeadTeacher];
 
@@ -149,6 +151,72 @@ final class PersonalTeacherWorkspace
         $this->academicYears->activate($year, $teacher, 'personal_workspace_open');
 
         return $institution;
+    }
+
+    /**
+     * Closes the teacher's workspace: classes, questions and tests stop being visible at once.
+     * It stays reopenable for PURGE_AFTER_DAYS days; after that app:personal-workspace:purge removes it.
+     *
+     * @throws PersonalWorkspaceException
+     */
+    public function close(User $teacher): \DateTimeImmutable
+    {
+        $institution = $this->find($teacher);
+        if (!$institution instanceof Institution || InstitutionStatus::Active !== $institution->getStatus()) {
+            throw new PersonalWorkspaceException('Açık bir kişisel alanın yok.');
+        }
+        $now = \DateTimeImmutable::createFromInterface($this->clock->now());
+        $purgeAfter = $now->modify('+'.self::PURGE_AFTER_DAYS.' days');
+        $this->changeStatus($teacher, $institution, InstitutionStatus::Suspended, $purgeAfter, 'personal_workspace_close', $now);
+
+        return $purgeAfter;
+    }
+
+    /**
+     * @throws PersonalWorkspaceException
+     */
+    public function reopen(User $teacher): void
+    {
+        $institution = $this->find($teacher);
+        $now = \DateTimeImmutable::createFromInterface($this->clock->now());
+        $purgeAfter = $institution?->getClosurePurgeAfter();
+        if (!$institution instanceof Institution
+            || InstitutionStatus::Suspended !== $institution->getStatus()
+            || null === $purgeAfter
+            || $purgeAfter <= $now) {
+            throw new PersonalWorkspaceException('Kişisel alanın yeniden açılamıyor.');
+        }
+        if (!$this->canOpen($teacher)) {
+            throw new PersonalWorkspaceException('Kişisel alanı açmak için onaylı öğretmen hesabı gerekir.');
+        }
+        $this->changeStatus($teacher, $institution, InstitutionStatus::Active, null, 'personal_workspace_reopen', $now);
+    }
+
+    private function changeStatus(User $teacher, Institution $institution, InstitutionStatus $target, ?\DateTimeImmutable $purgeAfter, string $reason, \DateTimeImmutable $now): void
+    {
+        $this->entityManager->wrapInTransaction(function () use ($teacher, $institution, $target, $purgeAfter, $reason, $now): void {
+            $previous = $institution->getStatus();
+            $institution->transitionTo($target, $now);
+            $institution->scheduleClosurePurge($purgeAfter, $now);
+            $this->audit->record(new SecurityAuditContext(
+                action: SecurityAuditAction::InstitutionStatusChanged,
+                actorType: SecurityAuditActorType::User,
+                outcome: SecurityAuditOutcome::Success,
+                actorUser: $teacher,
+                metadata: [
+                    'source' => 'personal_teacher_workspace',
+                    'reason_code' => $reason,
+                    'institution_id' => $institution->getId()->toRfc4122(),
+                    'institution_type' => InstitutionType::Personal->value,
+                    'previous_status' => $previous->value,
+                    'new_status' => $target->value,
+                ],
+                captureRequestHashes: false,
+            ), false);
+            $this->entityManager->flush();
+        });
+        $this->authCache->invalidateInstitution($institution->getId());
+        $this->authCache->invalidateMembership($teacher->getId(), $institution->getId());
     }
 
     public static function isPersonal(?Institution $institution): bool

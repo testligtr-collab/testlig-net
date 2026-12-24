@@ -1,0 +1,30 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Kişisel sınıflarım — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-personal.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<section class="tpw">
+    <header>
+        <h1>Kişisel sınıflarım</h1>
+    </header>
+    <article class="tpw-card" data-testid="personal-workspace-closed">
+        <div class="tpw-card-inner">
+            <h2>Kişisel alanın kapalı</h2>
+            {% if purge_after %}
+                <p>Sınıfların, soruların ve testlerin <strong>{{ purge_after|date('d.m.Y', 'Europe/Istanbul') }}</strong> tarihinde kalıcı olarak silinecek. O güne kadar yeniden açarsan her şey kaldığı yerden devam eder.</p>
+                <form method="post" action="{{ path('app_teacher_personal_workspace_reopen') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_personal_workspace_reopen') }}">
+                    <button type="submit" class="pui-btn pui-btn--solid" data-testid="personal-workspace-reopen">Kişisel alanımı yeniden aç</button>
+                </form>
+            {% else %}
+                <p>Kişisel alanın yönetim tarafından kapatıldı. Bilgi için destek talebi açabilirsin.</p>
+            {% endif %}
+        </div>
+    </article>
+</section>
+{% endblock %}
