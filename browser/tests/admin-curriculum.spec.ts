@@ -131,8 +131,9 @@ test('curriculum program tree, create error, delete block, and moderator view', 
   await expect(page.getByText('Sürüm gerekli.')).toBeVisible();
   await assertLayout(page);
   await capture(page, info, 'admin-program-yeni-hata-1440.png');
-  await page.getByRole('button', { name: 'İşlemler', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Dersi pasif yap' })).toBeVisible();
+  const browserSubject = page.locator('article.aui-curriculum-subject').filter({ has: page.getByRole('heading', { name: 'Tarayici dersi', exact: true }) });
+  await browserSubject.getByRole('button', { name: 'İşlemler', exact: true }).click();
+  await expect(browserSubject.getByRole('button', { name: 'Dersi pasif yap' })).toBeVisible();
 
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
