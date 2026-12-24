@@ -5,6 +5,7 @@
 {% block institution_content %}
 <section>
     <h1>Öğretmenler</h1>
+    <p class="inst-lead">Kurumundaki öğretmenler ve bekleyen davetler.</p>
     <p><a class="btn" href="{{ path('app_institution_teacher_invite') }}">Öğretmen davet et</a></p>
     <p>
         {% if history_view %}
@@ -32,7 +33,7 @@
                         <tr>
                             <td data-label="Ad soyad">{{ person.name }}</td>
                             <td data-label="Kurum rolü">{{ person.roleLabel }}</td>
-                            <td data-label="Durum">{{ person.statusLabel }}</td>
+                            <td data-label="Durum">{% set st = person.statusLabel %}<span class="inst-pill{{ st in ['Aktif', 'Yayında', 'Tamamlandı', 'Kabul edildi'] ? ' inst-pill--ok' : (st in ['Planlandı', 'Bekliyor', 'Taslak', 'İncelemede', 'Devam ediyor'] ? ' inst-pill--warn' : ' inst-pill--muted') }}">{{ st }}</span></td>
                             <td data-label="Atanmış sınıf">{{ person.assignedClassroomCount }}</td>
                         </tr>
                     {% endfor %}
@@ -60,7 +61,7 @@
                     {% for invite in invites %}
                         <tr>
                             <td data-label="E-posta">{{ invite.maskedEmail }}</td>
-                            <td data-label="Durum">{{ invite.statusLabel }}</td>
+                            <td data-label="Durum">{% set st = invite.statusLabel %}<span class="inst-pill{{ st in ['Aktif', 'Yayında', 'Tamamlandı', 'Kabul edildi'] ? ' inst-pill--ok' : (st in ['Planlandı', 'Bekliyor', 'Taslak', 'İncelemede', 'Devam ediyor'] ? ' inst-pill--warn' : ' inst-pill--muted') }}">{{ st }}</span></td>
                             <td data-label="Davet">{{ invite.createdAtLabel }}</td>
                             <td data-label="Son geçerlilik">{{ invite.expiresAtLabel }}</td>
                             <td>

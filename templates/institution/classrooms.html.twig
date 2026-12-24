@@ -5,6 +5,7 @@
 {% block institution_content %}
 <section>
     <h1>Sınıflar</h1>
+    <p class="inst-lead">Kurumundaki sınıflar, öğretmen ve öğrenci sayılarıyla. Bir sınıfa tıklayınca öğretmen atar, öğrenci davet edersin.</p>
     <p>
         <a class="btn btn--cta" href="{{ path('app_institution_classroom_new') }}">Yeni sınıf</a>
         <a href="{{ path('app_institution_academic_years') }}">Eğitim dönemleri</a>
@@ -41,7 +42,7 @@
                             <td data-label="Şube">{{ classroom.sectionCode|default('—') }}</td>
                             <td data-label="Öğretmen">{{ classroom.teacherCount }}</td>
                             <td data-label="Öğrenci">{{ classroom.studentCount }}</td>
-                            <td data-label="Durum">{{ classroom.statusLabel }}</td>
+                            <td data-label="Durum">{% set st = classroom.statusLabel %}<span class="inst-pill{{ st in ['Aktif', 'Yayında', 'Tamamlandı', 'Kabul edildi'] ? ' inst-pill--ok' : (st in ['Planlandı', 'Bekliyor', 'Taslak', 'İncelemede', 'Devam ediyor'] ? ' inst-pill--warn' : ' inst-pill--muted') }}">{{ st }}</span></td>
                             <td data-label="Güncellendi">{{ classroom.updatedAtLabel }}</td>
                             <td data-label="İşlem">
                                 <a href="{{ path('app_institution_classroom', {reference: classroom.reference}) }}">Detay</a>

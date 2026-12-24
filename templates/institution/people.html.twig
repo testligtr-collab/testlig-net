@@ -24,7 +24,7 @@
                         <tr>
                             <td data-label="Ad soyad">{{ person.name }}</td>
                             <td data-label="Kurum rolü">{{ person.roleLabel }}</td>
-                            <td data-label="Durum">{{ person.statusLabel }}</td>
+                            <td data-label="Durum">{% set st = person.statusLabel %}<span class="inst-pill{{ st in ['Aktif', 'Yayında', 'Tamamlandı', 'Kabul edildi'] ? ' inst-pill--ok' : (st in ['Planlandı', 'Bekliyor', 'Taslak', 'İncelemede', 'Devam ediyor'] ? ' inst-pill--warn' : ' inst-pill--muted') }}">{{ st }}</span></td>
                             {% if show_grade %}
                                 <td data-label="Sınıf seviyesi">{{ person.gradeLabel|default('—') }}</td>
                                 <td data-label="Sınıf">{{ person.classroomName|default('—') }}</td>

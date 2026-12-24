@@ -5,6 +5,7 @@
 {% block institution_content %}
 <section>
     <h1>Eğitim dönemleri</h1>
+    <p class="inst-lead">Sınıflar bir eğitim dönemine bağlıdır. Aynı anda tek dönem aktif olur.</p>
     <p><a href="{{ path('app_institution_classroom_new') }}">Sınıf oluşturmaya dön</a></p>
     {% if error %}
         <p class="form-error" role="alert">{{ error }}</p>
@@ -29,7 +30,7 @@
                             <td data-label="Dönem">{{ year.name }}</td>
                             <td data-label="Başlangıç">{{ year.startsOn }}</td>
                             <td data-label="Bitiş">{{ year.endsOn }}</td>
-                            <td data-label="Durum">{{ year.statusLabel }}</td>
+                            <td data-label="Durum">{% set st = year.statusLabel %}<span class="inst-pill{{ st in ['Aktif', 'Yayında', 'Tamamlandı', 'Kabul edildi'] ? ' inst-pill--ok' : (st in ['Planlandı', 'Bekliyor', 'Taslak', 'İncelemede', 'Devam ediyor'] ? ' inst-pill--warn' : ' inst-pill--muted') }}">{{ st }}</span></td>
                             <td data-label="İşlem">
                                 {% if year.canActivate %}
                                     <form method="post" action="{{ path('app_institution_academic_year_activate', {reference: year.reference}) }}">
