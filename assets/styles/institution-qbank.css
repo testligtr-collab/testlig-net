@@ -1,0 +1,35 @@
+/* Görev 83: kurum Soru bankası listesi */
+.iqb { max-width: 1100px; }
+.iqb__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.iqb__head h1 { margin: 0 0 .25rem; }
+.iqb__lead { margin: 0; color: #64748b; }
+.iqb__tabs { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .25rem; margin-bottom: .75rem; }
+.iqb__tab { white-space: nowrap; padding: .45rem .85rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #334155; text-decoration: none; font-weight: 600; font-size: .9rem; }
+.iqb__tab.is-active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+.iqb__count { display: inline-block; min-width: 1.4rem; text-align: center; margin-left: .25rem; padding: 0 .35rem; border-radius: 999px; background: rgba(148,163,184,.25); font-size: .8rem; }
+.iqb__tab.is-active .iqb__count { background: rgba(255,255,255,.25); }
+.iqb__filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.iqb__filters input[type=search] { flex: 1 1 18rem; min-height: 40px; padding: .45rem .75rem; border: 1px solid #cbd5e1; border-radius: 10px; }
+.iqb__filters select { min-height: 40px; padding: .4rem .6rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; }
+.iqb__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.iqb__row { background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid #94a3b8; border-radius: 12px; transition: box-shadow .15s, transform .15s; }
+.iqb__row--published { border-left-color: #16a34a; }
+.iqb__row--in_review { border-left-color: #f59e0b; }
+.iqb__row--draft { border-left-color: #64748b; }
+.iqb__row--archived { border-left-color: #cbd5e1; opacity: .8; }
+.iqb__row:hover { box-shadow: 0 6px 18px rgba(15,23,42,.08); transform: translateY(-1px); }
+.iqb__link { display: grid; gap: .35rem; padding: .85rem 1rem; color: inherit; text-decoration: none; }
+.iqb__meta { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .82rem; }
+.iqb__code { font-family: ui-monospace, monospace; color: #475569; font-weight: 600; }
+.iqb__pill { padding: .1rem .5rem; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+.iqb__status { padding: .1rem .5rem; border-radius: 999px; font-weight: 700; }
+.iqb__status--published { background: #dcfce7; color: #166534; }
+.iqb__status--in_review { background: #fef3c7; color: #92400e; }
+.iqb__status--draft { background: #f1f5f9; color: #334155; }
+.iqb__status--archived { background: #f1f5f9; color: #64748b; }
+.iqb__stem { color: #0f172a; font-weight: 500; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.iqb__foot { color: #94a3b8; font-size: .8rem; }
+.iqb__empty { text-align: center; padding: 2.5rem 1rem; background: #fff; border: 1px dashed #cbd5e1; border-radius: 14px; }
+.iqb__empty h2 { margin: 0 0 .4rem; font-size: 1.15rem; }
+.iqb__empty p { color: #64748b; }
+.iqb__pager { display: flex; justify-content: center; gap: 1rem; align-items: center; margin-top: 1rem; color: #64748b; }

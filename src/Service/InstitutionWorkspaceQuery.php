@@ -502,6 +502,85 @@ final class InstitutionWorkspaceQuery
     }
 
     /**
+     * Institution "Soru bankası" list (Görev 83): every question of this institution,
+     * any status, newest first. Never includes platform or other institutions' questions.
+     *
+     * @return array{rows: list<array{reference: string, code: string, grade: int, subjectName: string, status: string, stem: string, author: string, updatedAt: \DateTimeImmutable}>, total: int, counts: array<string, int>, page: int, pages: int}
+     */
+    public function questionBank(Institution $institution, ?QuestionStatus $status, ?GradeLevel $grade, string $search, int $page, int $perPage = 25): array
+    {
+        $base = $this->entityManager->createQueryBuilder()
+            ->from(Question::class, 'q')
+            ->innerJoin('q.subject', 's')
+            ->innerJoin('q.createdBy', 'u')
+            ->innerJoin(QuestionRevision::class, 'r', 'WITH', 'r.question = q AND r.revisionNumber = q.currentRevisionNumber')
+            ->andWhere('q.scope = :scope')
+            ->andWhere('q.institution = :institution')
+            ->setParameter('scope', QuestionScope::Institution)
+            ->setParameter('institution', $institution->getId(), 'uuid');
+
+        /** @var list<array{status: mixed, n: mixed}> $countRows */
+        $countRows = (clone $base)->select('q.status AS status', 'COUNT(q.id) AS n')->groupBy('q.status')->getQuery()->getArrayResult();
+        $counts = ['all' => 0];
+        foreach ($countRows as $row) {
+            $key = $row['status'] instanceof QuestionStatus ? $row['status']->value : (string) $row['status'];
+            $counts[$key] = (int) $row['n'];
+            $counts['all'] += (int) $row['n'];
+        }
+
+        if ($status instanceof QuestionStatus) {
+            $base->andWhere('q.status = :status')->setParameter('status', $status);
+        }
+        if ($grade instanceof GradeLevel) {
+            $base->andWhere('q.gradeLevel = :grade')->setParameter('grade', $grade);
+        }
+        $search = trim($search);
+        if ('' !== $search) {
+            $like = '%'.addcslashes(mb_substr($search, 0, 80), '%_\\').'%';
+            $base->andWhere('q.code LIKE :q OR r.stemContent LIKE :q OR s.name LIKE :q')->setParameter('q', $like);
+        }
+        $total = (int) (clone $base)->select('COUNT(q.id)')->getQuery()->getSingleScalarResult();
+        $pages = max(1, (int) ceil($total / $perPage));
+        $page = min(max(1, $page), $pages);
+
+        /** @var list<array<string, mixed>> $rows */
+        $rows = $base
+            ->select('q.id AS id', 'q.code AS code', 'q.gradeLevel AS grade', 'q.status AS status', 'q.updatedAt AS updatedAt', 's.name AS subjectName', 'r.stemContent AS stemContent', 'u.firstName AS firstName', 'u.lastName AS lastName')
+            ->orderBy('q.updatedAt', 'DESC')
+            ->addOrderBy('q.code', 'ASC')
+            ->setFirstResult(($page - 1) * $perPage)
+            ->setMaxResults($perPage)
+            ->getQuery()
+            ->getArrayResult();
+        $out = [];
+        foreach ($rows as $row) {
+            $id = self::uuid($row['id'] ?? null);
+            $gradeValue = self::gradeValue($row['grade'] ?? null);
+            if (!$id instanceof Uuid || null === $gradeValue || !$row['updatedAt'] instanceof \DateTimeImmutable) {
+                continue;
+            }
+            $stemContent = $row['stemContent'] ?? null;
+            if (\is_string($stemContent)) {
+                $decoded = json_decode($stemContent, true);
+                $stemContent = \is_array($decoded) ? $decoded : null;
+            }
+            $statusValue = $row['status'] instanceof QuestionStatus ? $row['status']->value : (string) $row['status'];
+            $out[] = [
+                'reference' => $this->hasher->workspaceReference('question', $id),
+                'code' => (string) $row['code'],
+                'grade' => $gradeValue,
+                'subjectName' => (string) $row['subjectName'],
+                'status' => $statusValue,
+                'stem' => \is_array($stemContent) ? self::stemLine($stemContent) : '',
+                'author' => trim((string) $row['firstName'].' '.(string) $row['lastName']),
+                'updatedAt' => $row['updatedAt'],
+            ];
+        }
+
+        return ['rows' => $out, 'total' => $total, 'counts' => $counts, 'page' => $page, 'pages' => $pages];
+    }
+
+    /**
      * @return list<InstitutionQuestionOption>
      */
     public function selectableQuestions(Institution $institution, GradeLevel $grade): array

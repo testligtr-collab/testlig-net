@@ -67,6 +67,28 @@ final class InstitutionQuestionAuthoringController extends AbstractController
     ) {
     }
 
+    #[Route('/soru-bankasi', name: 'app_institution_question_bank', methods: ['GET'])]
+    public function bank(Request $request): Response
+    {
+        $institution = $this->institution();
+        $status = QuestionStatus::tryFrom($request->query->getString('durum'));
+        $grade = GradeLevel::tryFrom($request->query->getInt('sinif'));
+        $search = mb_substr(trim($request->query->getString('q')), 0, 80);
+        $bank = $this->query->questionBank($institution, $status, $grade, $search, max(1, $request->query->getInt('sayfa', 1)));
+        $labels = [];
+        foreach (QuestionStatus::cases() as $case) {
+            $labels[$case->value] = self::statusLabel($case);
+        }
+
+        return $this->render('institution/question_bank.html.twig', $this->frame([
+            'nav' => 'question_bank',
+            'bank' => $bank,
+            'status_labels' => $labels,
+            'filter' => ['durum' => $status?->value, 'sinif' => $grade?->value, 'q' => $search],
+            'grades' => array_map(static fn (GradeLevel $g): int => $g->value, GradeLevel::cases()),
+        ]));
+    }
+
     #[Route('/sorular/yeni', name: 'app_institution_question_new', methods: ['GET', 'POST'])]
     public function new(Request $request): Response
     {
@@ -536,7 +558,7 @@ final class InstitutionQuestionAuthoringController extends AbstractController
         }
 
         return $extra + [
-            'nav' => 'tests',
+            'nav' => 'question_bank',
             'institution_name' => $selected->getInstitution()->getName(),
             'role_label' => InstitutionWorkspaceGate::roleLabel($selected->getRole()->value),
             'can_switch' => \count($decision->options) > 1,
