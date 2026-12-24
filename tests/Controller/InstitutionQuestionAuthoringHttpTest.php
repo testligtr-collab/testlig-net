@@ -7,6 +7,9 @@ namespace App\Tests\Controller;
 use App\Entity\CurriculumLearningOutcome;
 use App\Entity\Institution;
 use App\Entity\Question;
+use App\Enum\QuestionReportReason;
+use App\Entity\QuestionRevision;
+use App\Entity\QuestionReport;
 use App\Entity\StoredMediaAsset;
 use App\Entity\Subject;
 use App\Entity\User;
@@ -295,6 +298,76 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
 
         self::assertGreaterThan(0, $small);
         self::assertSame($small, $large);
+    }
+
+    public function testInstitutionLeadershipReviewsStudentReportsOnItsOwnQuestionsOnly(): void
+    {
+        $this->bootPeople();
+        $refs = $this->seedCurriculum();
+        $foreign = $this->seedForeignQuestion($refs['outcome_id']);
+        $owner = $this->browser();
+        $this->login($owner, 'q-owner@example.com');
+        $crawler = $owner->request('GET', '/kurum/sorular/yeni?ders='.$refs['subject'].'&sinif=1');
+        $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
+        $owner->request('POST', '/kurum/sorular/yeni', array_merge($values, [
+            'stem' => 'Bildirilen kurum sorusu',
+            'option_1' => 'Bir',
+            'option_2' => 'Iki',
+            'correct' => '1',
+            'outcome_ref' => $refs['outcome'],
+        ]));
+        self::assertResponseRedirects();
+        $adaId = $this->adaQuestionId();
+
+        $this->withKernel(function () use ($adaId): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $student = $this->user('q-student@example.com');
+            foreach ($em->createQuery('SELECT q FROM '.Question::class.' q')->getResult() as $question) {
+                self::assertInstanceOf(Question::class, $question);
+                $revision = $em->createQuery('SELECT r FROM '.QuestionRevision::class.' r WHERE r.question = :q')
+                    ->setParameter('q', $question->getId(), 'uuid')
+                    ->setMaxResults(1)
+                    ->getOneOrNullResult();
+                self::assertInstanceOf(QuestionRevision::class, $revision);
+                $note = $question->getId()->toRfc4122() === $adaId ? 'Ada icin not' : 'Baska kurum notu';
+                $em->persist(QuestionReport::open($revision, $student, QuestionReportReason::BrokenQuestion, $note, new \DateTimeImmutable()));
+            }
+            $em->flush();
+        });
+
+        $owner->request('GET', '/kurum/soru-bankasi');
+        self::assertSelectorTextContains('[data-testid="iqb-reports"]', '1');
+        $crawler = $owner->request('GET', '/kurum/soru-bildirimleri');
+        self::assertResponseIsSuccessful();
+        $page = (string) $owner->getResponse()->getContent();
+        self::assertStringContainsString('Bildirilen kurum sorusu', $page);
+        self::assertStringContainsString('Ada icin not', $page);
+        self::assertStringNotContainsString('Baska kurum notu', $page);
+        self::assertStringNotContainsString('Yabanci soru', $page);
+        self::assertStringNotContainsString('Platform sorusu', $page);
+        self::assertStringNotContainsString('q-student@example.com', $page);
+
+        foreach ([$foreign['foreign'], $foreign['platform']] as $reference) {
+            $owner->request('POST', '/kurum/sorular/'.$reference.'/bildirimleri-kapat', [
+                '_token' => $this->csrf($owner, 'institution_question_report_close'),
+                'outcome' => 'resolve',
+            ]);
+            self::assertResponseStatusCodeSame(404);
+        }
+
+        $crawler = $owner->request('GET', '/kurum/soru-bildirimleri');
+        $owner->submit($crawler->filter('[data-testid="institution-question-reports"] form')->selectButton('Yersiz, kapat')->form());
+        self::assertResponseRedirects('/kurum/soru-bildirimleri');
+        $owner->followRedirect();
+        self::assertSelectorExists('[data-testid="iqr-empty"]');
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM question_reports WHERE status = 'dismissed'"));
+        self::assertSame(2, (int) $this->scalar("SELECT COUNT(*) FROM question_reports WHERE status = 'open'"));
+
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-teacher@example.com');
+        $teacher->request('GET', '/kurum/soru-bildirimleri');
+        self::assertResponseStatusCodeSame(403);
     }
 
     private function outcomeQueries(GradeLevel $grade): int

@@ -256,6 +256,54 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertSame(3, $this->snapshotSum('total_count', 'practice-score@example.com'));
         self::assertSame(1, $this->snapshotSum('correct_count', 'practice-score@example.com'));
 
+        // Görev 83: the student reports a question from the result page; the platform team closes it.
+        $crawler = $client->request('GET', '/ogrenci/testler/'.$seed['main'].'/sonuc');
+        $reportForm = $crawler->filter('#soru-1 form.question-report__form');
+        self::assertCount(1, $reportForm);
+        $reportToken = (string) $reportForm->filter('input[name="_token"]')->attr('value');
+        $reportUrl = '/ogrenci/testler/'.$seed['main'].'/soru/1/bildir';
+        $client->request('POST', $reportUrl, ['_token' => $reportToken, 'reason' => 'nope']);
+        $client->followRedirect();
+        self::assertStringContainsString('Bir bildirim nedeni seç.', (string) $client->getResponse()->getContent());
+        $client->request('POST', '/ogrenci/testler/'.$seed['main'].'/soru/99/bildir', ['_token' => $reportToken, 'reason' => 'wrong_answer']);
+        $client->followRedirect();
+        self::assertStringContainsString('Soru bulunamadı.', (string) $client->getResponse()->getContent());
+        $client->request('POST', $reportUrl, ['_token' => $reportToken, 'reason' => 'wrong_answer', 'note' => 'B şıkkı da doğru olabilir']);
+        $client->followRedirect();
+        self::assertStringContainsString('Bildirimin alındı', (string) $client->getResponse()->getContent());
+        $client->request('POST', $reportUrl, ['_token' => $reportToken, 'reason' => 'other']);
+        $client->followRedirect();
+        self::assertStringContainsString('zaten bildirdin', (string) $client->getResponse()->getContent());
+        self::assertSame(1, $this->countRows('question_reports'));
+
+        self::ensureKernelShutdown();
+        $this->createPrivileged('practice-report-admin@example.com', UserRole::Admin);
+        $reviewer = static::createClient();
+        $this->login($reviewer, 'practice-report-admin@example.com');
+        $reviewer->request('GET', '/yonetim/sorular');
+        self::assertStringContainsString('Bildirilen sorular (1)', (string) $reviewer->getResponse()->getContent());
+        $crawler = $reviewer->request('GET', '/yonetim/sorular/bildirimler');
+        self::assertResponseIsSuccessful();
+        $list = (string) $reviewer->getResponse()->getContent();
+        self::assertStringContainsString('Doğru cevap yanlış görünüyor', $list);
+        self::assertStringContainsString('B şıkkı da doğru olabilir', $list);
+        self::assertStringNotContainsString('practice-score@example.com', $list);
+        $reviewer->submit($crawler->filter('[data-testid="question-reports"] form')->selectButton('Düzeltildi')->form());
+        self::assertResponseRedirects('/yonetim/sorular/bildirimler');
+        $reviewer->followRedirect();
+        self::assertStringContainsString('Açık bildirim yok', (string) $reviewer->getResponse()->getContent());
+
+        self::ensureKernelShutdown();
+        $this->createActive('practice-report-plain@example.com', UserRole::Teacher);
+        $editor = static::createClient();
+        $this->login($editor, 'practice-report-plain@example.com');
+        $editor->request('GET', '/yonetim/sorular/bildirimler');
+        self::assertResponseStatusCodeSame(403);
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->login($client, 'practice-score@example.com');
+
         $client->request('POST', '/ogrenci/testler/'.$seed['main'].'/bitir', [
             '_token' => $finishToken,
             'confirm' => '1',

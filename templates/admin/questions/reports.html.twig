@@ -1,0 +1,63 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Bildirilen sorular — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Bildirilen sorular'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page tl-qreports">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
+            title: 'Bildirilen sorular',
+            description: 'Öğrencilerin test sonucundan bildirdiği platform soruları. Soruyu düzeltip "Düzeltildi" de ya da bildirim yersizse kapat. Bildirenlerin adı gösterilmez.',
+            actions: [{ kind: 'secondary', label: '← Soru Havuzu', href: path('app_admin_questions') }]
+        } only %}
+
+        {% if groups is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Açık bildirim yok',
+                body: 'Öğrenciler bir soruyu bildirdiğinde burada görünür.',
+                count_label: '0 soru'
+            } only %}
+        {% else %}
+            <ul class="tl-qreports__list" data-testid="question-reports">
+                {% for g in groups %}
+                    <li class="card tl-qreports__item">
+                        <div class="card-body">
+                            <div class="tl-qreports__head">
+                                <span class="tl-qreports__count" title="Bildirim sayısı">{{ g.count }}</span>
+                                <div class="tl-qreports__meta">
+                                    <a href="{{ path('app_admin_question_show', {id: g.question.id.toRfc4122}) }}"><strong>{{ g.code }}</strong></a>
+                                    <span>{{ g.grade }}. sınıf · {{ g.subject }} · son bildirim {{ g.latest }}</span>
+                                </div>
+                            </div>
+                            <p class="tl-qreports__stem">{{ g.stem }}</p>
+                            <ul class="tl-qreports__reasons">
+                                {% for label, n in g.reasons %}<li>{{ label }} <b>{{ n }}</b></li>{% endfor %}
+                            </ul>
+                            {% if g.notes is not empty %}
+                                <ul class="tl-qreports__notes">
+                                    {% for note in g.notes %}<li>“{{ note }}”</li>{% endfor %}
+                                </ul>
+                            {% endif %}
+                            <div class="tl-qreports__actions">
+                                <a class="btn btn-outline-primary" href="{{ path('app_admin_question_edit', {id: g.question.id.toRfc4122}) }}">Soruyu düzenle</a>
+                                <form method="post" action="{{ path('app_admin_question_reports_close', {id: g.question.id.toRfc4122}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('question_report_close') }}">
+                                    <button class="btn btn-primary" type="submit" name="outcome" value="resolve">Düzeltildi</button>
+                                    <button class="btn btn-ghost-secondary" type="submit" name="outcome" value="dismiss">Yersiz, kapat</button>
+                                </form>
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+{% endblock %}

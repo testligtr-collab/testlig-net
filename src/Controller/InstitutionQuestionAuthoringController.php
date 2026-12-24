@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Enum\QuestionReportStatus;
+use App\Question\Report\QuestionReportException;
+use App\Question\Report\QuestionReportManager;
+use App\Question\Report\QuestionReportView;
+use App\Repository\QuestionReportRepository;
 use App\Entity\CurriculumLearningOutcome;
 use App\Entity\Institution;
 use App\Entity\Question;
@@ -64,6 +69,8 @@ final class InstitutionQuestionAuthoringController extends AbstractController
         private readonly QuestionRevisionPendingImage $pendingImages,
         private readonly QuestionImageScanAction $imageScans,
         private readonly ActiveVerifiedUserPolicy $actors,
+        private readonly QuestionReportRepository $reports,
+        private readonly QuestionReportManager $reportManager,
     ) {
     }
 
@@ -83,10 +90,44 @@ final class InstitutionQuestionAuthoringController extends AbstractController
         return $this->render('institution/question_bank.html.twig', $this->frame([
             'nav' => 'question_bank',
             'bank' => $bank,
+            'open_report_count' => $this->reports->countOpenForInstitution($institution),
             'status_labels' => $labels,
             'filter' => ['durum' => $status?->value, 'sinif' => $grade?->value, 'q' => $search],
             'grades' => array_map(static fn (GradeLevel $g): int => $g->value, GradeLevel::cases()),
         ]));
+    }
+
+    #[Route('/soru-bildirimleri', name: 'app_institution_question_reports', methods: ['GET'])]
+    public function reports(): Response
+    {
+        $groups = QuestionReportView::groups($this->reports->openForInstitution($this->institution()));
+        $references = [];
+        foreach ($groups as $group) {
+            $references[$group['question']->getId()->toRfc4122()] = $this->hasher->workspaceReference('question', $group['question']->getId());
+        }
+
+        return $this->render('institution/question_reports.html.twig', $this->frame([
+            'groups' => $groups,
+            'references' => $references,
+        ]));
+    }
+
+    #[Route('/sorular/{reference}/bildirimleri-kapat', name: 'app_institution_question_reports_close', methods: ['POST'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function closeReports(Request $request, string $reference): Response
+    {
+        if (!$this->isCsrfTokenValid('institution_question_report_close', $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('Geçersiz istek.');
+        }
+        $question = $this->requireQuestion($reference);
+        $status = 'dismiss' === $request->request->getString('outcome') ? QuestionReportStatus::Dismissed : QuestionReportStatus::Resolved;
+        try {
+            $this->reportManager->closeAll($this->account(), $question, $this->institution(), $status);
+            $this->addFlash('success', 'Bildirimler kapatıldı.');
+        } catch (QuestionReportException) {
+            throw new NotFoundHttpException('Not Found');
+        }
+
+        return $this->redirectToRoute('app_institution_question_reports');
     }
 
     #[Route('/sorular/yeni', name: 'app_institution_question_new', methods: ['GET', 'POST'])]

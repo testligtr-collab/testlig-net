@@ -390,6 +390,23 @@ final class StudentAssessmentPractice implements ResetInterface
     }
 
     /**
+     * The student's own finished attempt for a test code, with the same access checks as result().
+     */
+    public function finishedAttempt(User $student, GradeLevel $grade, string $code): AssessmentAttempt
+    {
+        if (!$this->isPlatform($student, $grade, $code)) {
+            $attempt = $this->assignedAttempt($student, $this->requireAssigned($student, $code));
+        } else {
+            $attempt = $this->requireAttempt($student, $this->visible($student, $grade, $code));
+        }
+        if (!$attempt instanceof AssessmentAttempt || AssessmentAttemptStatus::InProgress === $attempt->getStatus()) {
+            throw StudentPracticeException::rejected('in_progress');
+        }
+
+        return $attempt;
+    }
+
+    /**
      * @param array<string, mixed>|null $view
      *
      * @return array<string, mixed>|null

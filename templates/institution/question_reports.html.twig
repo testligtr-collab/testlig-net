@@ -1,0 +1,51 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Soru bildirimleri — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-qbank.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<section class="iqb">
+    <header class="iqb__head">
+        <div>
+            <h1>Soru bildirimleri</h1>
+            <p class="iqb__lead">Öğrencilerin test sonucundan bildirdiği sorular. Soruyu kontrol et; düzelttiysen "Düzeltildi", sorun yoksa "Yersiz" de. Bildirenlerin adı gösterilmez.</p>
+        </div>
+        <a class="btn btn--ghost" href="{{ path('app_institution_question_bank') }}">← Soru bankası</a>
+    </header>
+
+    {% if groups is empty %}
+        <p class="iqb-empty" data-testid="iqr-empty">Açık bildirim yok.</p>
+    {% else %}
+        <ul class="iqr-list" data-testid="institution-question-reports">
+            {% for g in groups %}
+                {% set ref = references[g.question.id.toRfc4122] %}
+                <li class="iqr-item">
+                    <div class="iqr-item__head">
+                        <span class="iqr-item__count" title="Bildirim sayısı">{{ g.count }}</span>
+                        <div>
+                            <a href="{{ path('app_institution_question_show', {reference: ref}) }}"><strong>{{ g.code }}</strong></a>
+                            <span class="iqr-item__meta">{{ g.grade }}. sınıf · {{ g.subject }} · son bildirim {{ g.latest }}</span>
+                        </div>
+                    </div>
+                    <p class="iqr-item__stem">{{ g.stem }}</p>
+                    <ul class="iqr-item__reasons">
+                        {% for label, n in g.reasons %}<li>{{ label }} <b>{{ n }}</b></li>{% endfor %}
+                    </ul>
+                    {% if g.notes is not empty %}
+                        <ul class="iqr-item__notes">{% for note in g.notes %}<li>“{{ note }}”</li>{% endfor %}</ul>
+                    {% endif %}
+                    <form method="post" action="{{ path('app_institution_question_reports_close', {reference: ref}) }}" class="iqr-item__actions">
+                        <input type="hidden" name="_token" value="{{ csrf_token('institution_question_report_close') }}">
+                        <button class="btn" type="submit" name="outcome" value="resolve">Düzeltildi</button>
+                        <button class="btn btn--ghost" type="submit" name="outcome" value="dismiss">Yersiz, kapat</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>
+{% endblock %}
