@@ -25,6 +25,7 @@ use App\Exception\LearningContentException;
 use App\Exception\SubjectException;
 use App\Form\LearningContentCreateFormType;
 use App\Form\SubjectCreateFormType;
+use App\Interactive\InteractiveAdminWorkbench;
 use App\LearningContent\Content\LearningContentDocument;
 use App\LearningContent\Document\VideoUrlParser;
 use App\Presentation\ContentWorkflowProgress;
@@ -252,9 +253,9 @@ final class AdminLearningContentController extends AdminBaseController
                 'has_published_placement' => $hasPublishedPlacement,
                 'can_manage' => $this->isGranted(AdminPermission::ADMIN_LEARNING_CONTENT_MANAGE)
                     || $this->isGranted(LearningContentPermission::MANAGE, $content),
-                'can_submit_review' => LearningContentType::Simulation !== $content->getContentType()
+                'can_submit_review' => InteractiveAdminWorkbench::simulationLifecycleOpen($content)
                     && $this->isGranted(LearningContentPermission::SUBMIT_REVIEW, $content),
-                'can_publish' => LearningContentType::Simulation !== $content->getContentType()
+                'can_publish' => InteractiveAdminWorkbench::simulationLifecycleOpen($content)
                     && $this->isGranted(LearningContentPermission::PUBLISH, $content),
                 'can_set_policy' => $this->isGranted(AdminPermission::ADMIN_CATALOG_MAP_CANONICAL),
                 'can_create_placement' => $this->isGranted(CatalogTopicLessonPermission::CREATE)
@@ -270,10 +271,10 @@ final class AdminLearningContentController extends AdminBaseController
             'reason_placement_archive' => ContentWorkflowReason::PLACEMENT_ARCHIVE,
             'can_manage' => $this->isGranted(AdminPermission::ADMIN_LEARNING_CONTENT_MANAGE),
             'can_set_policy' => $this->isGranted(AdminPermission::ADMIN_CATALOG_MAP_CANONICAL),
-            'can_submit_review' => LearningContentType::Simulation !== $content->getContentType()
+            'can_submit_review' => InteractiveAdminWorkbench::simulationLifecycleOpen($content)
                 && $this->isGranted(LearningContentPermission::SUBMIT_REVIEW, $content),
             'can_return_draft' => $this->isGranted(LearningContentPermission::RETURN_DRAFT, $content),
-            'can_publish' => LearningContentType::Simulation !== $content->getContentType()
+            'can_publish' => InteractiveAdminWorkbench::simulationLifecycleOpen($content)
                 && $this->isGranted(LearningContentPermission::PUBLISH, $content),
             'can_archive' => $this->isGranted(LearningContentPermission::ARCHIVE, $content),
             'can_create_placement' => $this->isGranted(CatalogTopicLessonPermission::CREATE)

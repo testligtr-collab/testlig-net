@@ -138,6 +138,53 @@ class LearningContentRepository extends ServiceEntityRepository
         return $rows;
     }
 
+    public function countPlatformInteractiveForAdmin(LearningContentType $type): int
+    {
+        return (int) $this->createQueryBuilder('content')
+            ->select('COUNT(content.id)')
+            ->andWhere('content.scope = :scope')
+            ->andWhere('content.contentType = :type')
+            ->andWhere('content.status != :archived')
+            ->setParameter('scope', LearningContentScope::Platform)
+            ->setParameter('type', $type)
+            ->setParameter('archived', LearningContentStatus::Archived)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * @return list<LearningContent>
+     */
+    public function listPlatformInteractiveForAdmin(LearningContentType $type, int $offset, int $limit): array
+    {
+        if ($offset < 0) {
+            $offset = 0;
+        }
+        if ($limit < 1) {
+            return [];
+        }
+
+        /** @var list<LearningContent> $contents */
+        $contents = $this->createQueryBuilder('content')
+            ->select('content', 'subject', 'revision')
+            ->innerJoin('content.subject', 'subject')
+            ->leftJoin('content.currentRevision', 'revision')
+            ->andWhere('content.scope = :scope')
+            ->andWhere('content.contentType = :type')
+            ->andWhere('content.status != :archived')
+            ->setParameter('scope', LearningContentScope::Platform)
+            ->setParameter('type', $type)
+            ->setParameter('archived', LearningContentStatus::Archived)
+            ->orderBy('content.updatedAt', 'DESC')
+            ->addOrderBy('content.id', 'DESC')
+            ->setFirstResult($offset)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+
+        return $contents;
+    }
+
     public function countPlatformLinkedVideosForAdmin(): int
     {
         return \count($this->platformLinkedVideoInventoryRows());

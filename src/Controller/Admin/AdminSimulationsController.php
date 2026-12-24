@@ -11,16 +11,15 @@ use App\Enum\GradeLevel;
 use App\Enum\LearningContentScope;
 use App\Enum\LearningContentType;
 use App\Enum\SubjectStatus;
+use App\Exception\AccessEntitlementException;
 use App\Exception\LearningContentException;
 use App\Form\AdminSimulationDraftCreateFormType;
+use App\Interactive\InteractiveAdminWorkbench;
 use App\LearningContent\Content\LearningContentDocument;
-use App\Presentation\AdminSimulationsDraftLabels;
 use App\Repository\CurriculumLearningOutcomeRepository;
-use App\Repository\LearningContentRepository;
 use App\Repository\SubjectRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
-use App\Service\Admin\AdminPagination;
 use App\Service\LearningContentManager;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,16 +28,16 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * SuperAdmin-only platform simulation draft list and create (no motor/publish).
+ * SuperAdmin-only platform simulation list, paragraph draft create, and engine publish.
  */
 final class AdminSimulationsController extends AdminBaseController
 {
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
-        private readonly LearningContentRepository $contents,
         private readonly LearningContentManager $contentManager,
         private readonly SubjectRepository $subjects,
         private readonly CurriculumLearningOutcomeRepository $outcomes,
+        private readonly InteractiveAdminWorkbench $workbench,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -47,26 +46,125 @@ final class AdminSimulationsController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function index(Request $request): Response
     {
-        $total = $this->contents->countPlatformSimulationDraftsForAdmin();
-        $pageSize = AdminPagination::DEFAULT_PAGE_SIZE;
-        $lastPage = max(1, intdiv(max(0, $total - 1), $pageSize) + 1);
-        $page = min($lastPage, AdminPagination::normalizePage($request->query->getInt('page', 1)));
-        $rows = [];
-        foreach ($this->contents->listPlatformSimulationDraftsForAdmin(AdminPagination::offset($page, $pageSize), $pageSize) as $row) {
-            $rows[] = [
-                'content_id' => $row['content_id'],
-                'content_title' => $row['content_title'],
-                'subject_name' => $row['subject_name'],
-                'updated_at_label' => AdminSimulationsDraftLabels::updatedAt($row['updated_at']),
-            ];
+        $list = $this->workbench->list(LearningContentType::Simulation, $request->query->getInt('page', 1));
+
+        return $this->renderAdmin('admin/interactive/index.html.twig', $list + [
+            'kind' => 'simulations',
+            'heading' => 'Simülasyonlar',
+            'description' => 'Platform simülasyonları. Motorlu kayıt yayımlanabilir; paragraf taslakları kapalı kalır.',
+            'list_route' => 'app_admin_simulations',
+            'detail_route' => 'app_admin_simulation',
+            'create_href' => $this->generateUrl('app_admin_simulations_new'),
+        ]);
+    }
+
+    #[Route('/yonetim/bolum/simulasyonlar/{id}', name: 'app_admin_simulation', methods: ['GET'], priority: 10, requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    public function detail(string $id): Response
+    {
+        try {
+            $content = $this->workbench->requireInteractive($id, LearningContentType::Simulation);
+        } catch (LearningContentException) {
+            throw $this->createNotFoundException();
         }
 
-        return $this->renderAdmin('admin/simulations/index.html.twig', [
-            'rows' => $rows,
-            'total' => $total,
-            'page' => $page,
-            'last_page' => $lastPage,
+        return $this->renderAdmin('admin/interactive/detail.html.twig', [
+            'kind' => 'simulations',
+            'heading' => 'Simülasyon paketi',
+            'list_route' => 'app_admin_simulations',
+            'detail_route' => 'app_admin_simulation',
+            'row' => $this->workbench->detail($content),
+            'csrf_id' => 'interactive_admin_'.$id,
         ]);
+    }
+
+    #[Route('/yonetim/bolum/simulasyonlar/{id}/json', name: 'app_admin_simulation_json', methods: ['POST'], priority: 10, requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    public function saveJson(Request $request, string $id): Response
+    {
+        return $this->mutate($request, $id, function (string $id) use ($request): void {
+            $content = $this->workbench->requireInteractive($id, LearningContentType::Simulation);
+            $this->workbench->savePayload($content, $this->requireActorUser(), (string) $request->request->get('payload_json', ''));
+            $this->addFlash('success', 'Paket kaydedildi.');
+        });
+    }
+
+    #[Route('/yonetim/bolum/simulasyonlar/{id}/klonla', name: 'app_admin_simulation_clone', methods: ['POST'], priority: 10, requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    public function cloneRevision(Request $request, string $id): Response
+    {
+        return $this->mutate($request, $id, function (string $id): void {
+            $content = $this->workbench->requireInteractive($id, LearningContentType::Simulation);
+            $this->workbench->cloneDraft($content, $this->requireActorUser());
+            $this->addFlash('success', 'Yeni taslak sürüm açıldı.');
+        });
+    }
+
+    #[Route('/yonetim/bolum/simulasyonlar/{id}/incelemeye-gonder', name: 'app_admin_simulation_submit', methods: ['POST'], priority: 10, requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    public function submit(Request $request, string $id): Response
+    {
+        return $this->mutate($request, $id, function (string $id): void {
+            $content = $this->workbench->requireInteractive($id, LearningContentType::Simulation);
+            $this->workbench->submit($content, $this->requireActorUser());
+            $this->addFlash('success', 'İncelemeye gönderildi.');
+        });
+    }
+
+    #[Route('/yonetim/bolum/simulasyonlar/{id}/yayimla', name: 'app_admin_simulation_publish', methods: ['POST'], priority: 10, requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    public function publish(Request $request, string $id): Response
+    {
+        return $this->mutate($request, $id, function (string $id): void {
+            $content = $this->workbench->requireInteractive($id, LearningContentType::Simulation);
+            $this->workbench->publish($content, $this->requireActorUser());
+            $this->addFlash('success', 'Yayımlandı.');
+        });
+    }
+
+    #[Route('/yonetim/bolum/simulasyonlar/{id}/geri-cek', name: 'app_admin_simulation_unpublish', methods: ['POST'], priority: 10, requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    public function unpublish(Request $request, string $id): Response
+    {
+        return $this->mutate($request, $id, function (string $id): void {
+            $content = $this->workbench->requireInteractive($id, LearningContentType::Simulation);
+            $this->workbench->unpublish($content, $this->requireActorUser());
+            $this->addFlash('success', 'Yayından çekildi.');
+        });
+    }
+
+    #[Route('/yonetim/bolum/simulasyonlar/{id}/kazanim', name: 'app_admin_simulation_outcome', methods: ['POST'], priority: 10, requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    public function bindOutcome(Request $request, string $id): Response
+    {
+        return $this->mutate($request, $id, function (string $id) use ($request): void {
+            $content = $this->workbench->requireInteractive($id, LearningContentType::Simulation);
+            $code = (string) $request->request->get('outcome_code', '');
+            $bound = '' === $code
+                ? $this->workbench->applySuggestedOutcome($content, $this->requireActorUser())
+                : $this->workbench->applyOutcomeCode($content, $this->requireActorUser(), $code);
+            $this->addFlash($bound ? 'success' : 'error', $bound ? 'Kazanım bağlandı.' : 'Bağlanabilir yayımlı kazanım yok.');
+        });
+    }
+
+    /**
+     * @param callable(string): void $action
+     */
+    private function mutate(Request $request, string $id, callable $action): Response
+    {
+        if (!$this->isCsrfTokenValid('interactive_admin_'.$id, (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
+        }
+        try {
+            $this->workbench->requireInteractive($id, LearningContentType::Simulation);
+            $action($id);
+        } catch (LearningContentException $e) {
+            $this->addFlash('error', $e->getMessage());
+        } catch (AccessEntitlementException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
+
+        return $this->redirectToRoute('app_admin_simulation', ['id' => $id]);
     }
 
     #[Route('/yonetim/bolum/simulasyonlar/yeni', name: 'app_admin_simulations_new', methods: ['GET', 'POST'], priority: 10)]

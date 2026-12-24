@@ -32,7 +32,7 @@ final class AdminNavBuilder
         ['id' => 'overview', 'label' => 'Panel', 'tone' => 'panel', 'ids' => ['dashboard']],
         ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'institution_applications', 'role_permissions', 'teacher_profile']],
         ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'branches', 'academic_years', 'classes', 'classrooms']],
-        ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'simulations']],
+        ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'games', 'simulations']],
         ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'videos', 'storage']],
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
         ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo']],
@@ -220,6 +220,7 @@ final class AdminNavBuilder
             $items[] = $this->item('documents', 'Dokümanlar', 'app_admin_documents_inventory', $currentPath, null, false, 'media_pdf');
             $items[] = $this->item('videos', 'Videolar', 'app_admin_videos_inventory', $currentPath, null, false, 'media_play');
             $items[] = $this->item('storage', 'Depolama', 'app_admin_media_inventory', $currentPath, null, false, 'media_cloud');
+            $items[] = $this->item('games', 'Oyunlar', 'app_admin_games', $currentPath, null, false, 'catalog');
             $items[] = $this->item('simulations', 'Simülasyonlar', 'app_admin_simulations', $currentPath, null, false, 'flask');
             $items[] = $this->item('qna', 'Gelen sorular', 'app_admin_qna', $currentPath, null, false, 'questions');
             if ($this->adminAuthorization->canManageQnaModeration($actor)) {

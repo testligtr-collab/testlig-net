@@ -1585,11 +1585,23 @@ final class LearningContentManager
     }
 
     /**
-     * Simulation drafts stay out of review/publish until a later M21 motor slice.
+     * Paragraph simulation drafts stay closed. Engine documents may enter review and publish.
      */
     private function assertSimulationLifecycleClosed(LearningContent $content): void
     {
-        if (LearningContentType::Simulation === $content->getContentType()) {
+        if (LearningContentType::Simulation !== $content->getContentType()) {
+            return;
+        }
+        $revision = $content->getCurrentRevision();
+        if (!$revision instanceof LearningContentRevision) {
+            throw LearningContentException::invalidInput('Simülasyon taslakları henüz incelemeye veya yayına alınamaz.');
+        }
+        try {
+            $document = LearningContentDocument::fromArray($revision->getStructuredContent());
+        } catch (\InvalidArgumentException) {
+            throw LearningContentException::invalidInput('Simülasyon taslakları henüz incelemeye veya yayına alınamaz.');
+        }
+        if (!$document->isInteractive()) {
             throw LearningContentException::invalidInput('Simülasyon taslakları henüz incelemeye veya yayına alınamaz.');
         }
     }

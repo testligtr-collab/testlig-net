@@ -1,0 +1,4642 @@
+{
+ "kaynak": "data/curriculum/meb/tymm-2026/full (TYMM-2026)",
+ "oyunlar": {
+  "sinif-1/aile-dy": {
+   "kazanimlar": [
+    "HB.1.3.1",
+    "HB.1.3.3"
+   ]
+  },
+  "sinif-1/alisveris": {
+   "kazanimlar": [
+    "MAT.1.1.9"
+   ]
+  },
+  "sinif-1/az-cok": {
+   "kazanimlar": [
+    "MAT.1.1.4"
+   ]
+  },
+  "sinif-1/beden-dy": {
+   "kazanimlar": [
+    "HB.1.1.4",
+    "HB.1.2.1"
+   ]
+  },
+  "sinif-1/bosluk-hayat": {
+   "kazanimlar": [
+    "HB.1.2.1",
+    "HB.1.1.3"
+   ]
+  },
+  "sinif-1/boyut-sirala": {
+   "kazanimlar": [
+    "MAT.1.1.8"
+   ]
+  },
+  "sinif-1/buyuk-kucuk-harf": {
+   "kazanimlar": [
+    "T.O.1.1",
+    "T.Y.1.3"
+   ]
+  },
+  "sinif-1/buyuk-kucuk": {
+   "kazanimlar": [
+    "MAT.1.1.4",
+    "MAT.1.1.1"
+   ]
+  },
+  "sinif-1/canli-cansiz": {
+   "kazanimlar": [
+    "HB.1.5.1"
+   ]
+  },
+  "sinif-1/cikarma-20-balon": {
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/cikarma-balon": {
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/cikarma-yaris": {
+   "kazanimlar": [
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/evcil-vahsi": {
+   "kazanimlar": [
+    "HB.1.5.1"
+   ]
+  },
+  "sinif-1/geometri": {
+   "kazanimlar": [
+    "MAT.1.3.4",
+    "MAT.1.3.3"
+   ]
+  },
+  "sinif-1/harf-sirala": {
+   "kazanimlar": [
+    "T.O.1.1"
+   ]
+  },
+  "sinif-1/hayvan-sesleri": {
+   "kazanimlar": [
+    "HB.1.5.1"
+   ]
+  },
+  "sinif-1/hece": {
+   "kazanimlar": [
+    "T.O.1.1",
+    "T.Y.1.3"
+   ]
+  },
+  "sinif-1/hedef-sayi": {
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.2.3"
+   ]
+  },
+  "sinif-1/ikiser-say": {
+   "kazanimlar": [
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/ingilizce-renk": {
+   "kazanimlar": [],
+   "not": "MEB İngilizce dersi 2. sınıfta başlar; 1. sınıfta İngilizce kazanımı yok."
+  },
+  "sinif-1/kelime-aile": {
+   "kazanimlar": [
+    "HB.1.3.1"
+   ]
+  },
+  "sinif-1/kelime-hayvan": {
+   "kazanimlar": [
+    "T.O.1.1"
+   ]
+  },
+  "sinif-1/kelime-renk": {
+   "kazanimlar": [
+    "T.O.1.1"
+   ]
+  },
+  "sinif-1/kucuk-buyuk-harf": {
+   "kazanimlar": [
+    "T.O.1.1",
+    "T.Y.1.3"
+   ]
+  },
+  "sinif-1/matematik-xox": {
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/meslek-arac": {
+   "kazanimlar": [
+    "HB.1.3.3"
+   ]
+  },
+  "sinif-1/mevsim-giysi": {
+   "kazanimlar": [
+    "HB.1.5.1",
+    "HB.1.2.1"
+   ]
+  },
+  "sinif-1/nesne-renk": {
+   "kazanimlar": [
+    "HB.1.5.1"
+   ]
+  },
+  "sinif-1/okul-dy": {
+   "kazanimlar": [
+    "HB.1.1.2",
+    "HB.1.1.3"
+   ]
+  },
+  "sinif-1/okul-esyalari": {
+   "kazanimlar": [
+    "HB.1.1.2",
+    "T.O.1.1"
+   ]
+  },
+  "sinif-1/onluk-toplama-balon": {
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/rakam-yazi": {
+   "kazanimlar": [
+    "MAT.1.1.1"
+   ]
+  },
+  "sinif-1/renkler": {
+   "kazanimlar": [
+    "T.O.1.1"
+   ]
+  },
+  "sinif-1/ritmik-sayma": {
+   "kazanimlar": [
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/roket-esya": {
+   "kazanimlar": [
+    "HB.1.3.1",
+    "T.Y.1.3"
+   ]
+  },
+  "sinif-1/roket-meyve": {
+   "kazanimlar": [
+    "T.Y.1.3"
+   ]
+  },
+  "sinif-1/roket-renk": {
+   "kazanimlar": [
+    "T.Y.1.3"
+   ]
+  },
+  "sinif-1/saat-tam": {
+   "kazanimlar": [],
+   "not": "1. sınıf Matematik programında saat okuma kazanımı yok (2. sınıfta)."
+  },
+  "sinif-1/saat": {
+   "kazanimlar": [],
+   "not": "1. sınıf programında saat okuma yok."
+  },
+  "sinif-1/saglik-dy": {
+   "kazanimlar": [
+    "HB.1.2.1",
+    "HB.1.1.3"
+   ]
+  },
+  "sinif-1/saglikli-besin": {
+   "kazanimlar": [
+    "HB.1.2.1"
+   ]
+  },
+  "sinif-1/sayi-nokta": {
+   "kazanimlar": [
+    "MAT.1.1.1",
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/sesli-sessiz": {
+   "kazanimlar": [
+    "T.O.1.1"
+   ]
+  },
+  "sinif-1/sira-sayi": {
+   "kazanimlar": [
+    "MAT.1.1.3"
+   ]
+  },
+  "sinif-1/siralama": {
+   "kazanimlar": [
+    "MAT.1.1.6",
+    "MAT.1.1.3"
+   ]
+  },
+  "sinif-1/temiz-kirli": {
+   "kazanimlar": [
+    "HB.1.2.1"
+   ]
+  },
+  "sinif-1/toplama-10": {
+   "kazanimlar": [
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/toplama-20": {
+   "kazanimlar": [
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/toplama-5": {
+   "kazanimlar": [
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/toplama-balon-20": {
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/toplama-balon": {
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.2.2"
+   ]
+  },
+  "sinif-1/trafik": {
+   "kazanimlar": [
+    "HB.1.2.3"
+   ]
+  },
+  "sinif-1/yavru-hayvan": {
+   "kazanimlar": [
+    "HB.1.5.1"
+   ]
+  },
+  "sinif-1/zit-anlam": {
+   "kazanimlar": [
+    "T.O.1.2"
+   ]
+  },
+  "sinif-2/alisveris-kurus": {
+   "kazanimlar": [
+    "MAT.2.1.8",
+    "MAT.2.2.1"
+   ]
+  },
+  "sinif-2/alisveris": {
+   "kazanimlar": [
+    "MAT.2.1.8",
+    "MAT.2.2.1"
+   ]
+  },
+  "sinif-2/aylar": {
+   "kazanimlar": [
+    "MAT.2.1.9",
+    "HB.2.5.1"
+   ]
+  },
+  "sinif-2/beslenme-dy": {
+   "kazanimlar": [
+    "HB.2.2.1"
+   ]
+  },
+  "sinif-2/bolme-giris": {
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/bosluk-hayat": {
+   "kazanimlar": [
+    "HB.2.4.2",
+    "HB.2.4.4"
+   ]
+  },
+  "sinif-2/bosluk-matematik": {
+   "kazanimlar": [
+    "MAT.2.1.9",
+    "MAT.2.1.10"
+   ]
+  },
+  "sinif-2/bosluk-turkce": {
+   "kazanimlar": [
+    "T.Y.2.2",
+    "T.O.2.2"
+   ]
+  },
+  "sinif-2/carpma-1-5": {
+   "kazanimlar": [
+    "MAT.2.2.4",
+    "MAT.2.2.5"
+   ]
+  },
+  "sinif-2/carpma-6-10": {
+   "kazanimlar": [
+    "MAT.2.2.4",
+    "MAT.2.2.5"
+   ]
+  },
+  "sinif-2/carpma-balon": {
+   "kazanimlar": [
+    "MAT.2.2.5"
+   ]
+  },
+  "sinif-2/carpma-sonuc": {
+   "kazanimlar": [
+    "MAT.2.2.5"
+   ]
+  },
+  "sinif-2/cevre-dy": {
+   "kazanimlar": [
+    "HB.2.5.4",
+    "HB.2.4.1"
+   ]
+  },
+  "sinif-2/cikarma-balon": {
+   "kazanimlar": [
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/cikarma-yaris": {
+   "kazanimlar": [
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/cikarma-zor-balon": {
+   "kazanimlar": [
+    "MAT.2.2.2",
+    "MAT.2.1.2"
+   ]
+  },
+  "sinif-2/dogal-yapay": {
+   "kazanimlar": [
+    "HB.2.4.1",
+    "HB.2.5.4"
+   ]
+  },
+  "sinif-2/duygular-dy": {
+   "kazanimlar": [
+    "HB.2.1.2",
+    "HB.2.1.3"
+   ]
+  },
+  "sinif-2/es-anlam-2": {
+   "kazanimlar": [
+    "T.O.2.2"
+   ]
+  },
+  "sinif-2/es-anlam": {
+   "kazanimlar": [
+    "T.O.2.2"
+   ]
+  },
+  "sinif-2/es-sesli": {
+   "kazanimlar": [
+    "T.O.2.2"
+   ]
+  },
+  "sinif-2/geometri": {
+   "kazanimlar": [
+    "MAT.2.3.3",
+    "MAT.2.3.4"
+   ]
+  },
+  "sinif-2/guvenlik": {
+   "kazanimlar": [
+    "HB.2.2.2",
+    "HB.2.2.4"
+   ]
+  },
+  "sinif-2/hayat-xox": {
+   "kazanimlar": [
+    "HB.2.4.4",
+    "HB.2.4.3"
+   ]
+  },
+  "sinif-2/hedef-sayi-2": {
+   "kazanimlar": [
+    "MAT.2.2.1",
+    "MAT.2.2.6"
+   ]
+  },
+  "sinif-2/hedef-sayi": {
+   "kazanimlar": [
+    "MAT.2.2.1",
+    "MAT.2.2.6"
+   ]
+  },
+  "sinif-2/ikilemeler": {
+   "kazanimlar": [
+    "T.O.2.2",
+    "T.Y.2.2"
+   ]
+  },
+  "sinif-2/ingilizce-hayvan": {
+   "kazanimlar": [
+    "ENG.2.5.V1"
+   ]
+  },
+  "sinif-2/ingilizce-sayilar": {
+   "kazanimlar": [
+    "ENG.2.2.V1"
+   ]
+  },
+  "sinif-2/isik-ses": {
+   "kazanimlar": [],
+   "not": "2. sınıfta Fen dersi yok; Hayat Bilgisi 2 programında ışık/ses kaynağı kazanımı yok."
+  },
+  "sinif-2/kelime-ev": {
+   "kazanimlar": [
+    "HB.2.3.1"
+   ]
+  },
+  "sinif-2/kelime-meslek": {
+   "kazanimlar": [
+    "HB.2.3.3"
+   ]
+  },
+  "sinif-2/kelime-tasit": {
+   "kazanimlar": [
+    "HB.2.2.3"
+   ]
+  },
+  "sinif-2/kisaltmalar": {
+   "kazanimlar": [
+    "MAT.2.1.10"
+   ]
+  },
+  "sinif-2/matematik-dy": {
+   "kazanimlar": [
+    "MAT.2.2.1",
+    "MAT.2.1.2"
+   ]
+  },
+  "sinif-2/matematik-xox": {
+   "kazanimlar": [
+    "MAT.2.2.1",
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/nokta-soru": {
+   "kazanimlar": [
+    "T.Y.2.3"
+   ]
+  },
+  "sinif-2/onar-balon": {
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/roket-hayvan": {
+   "kazanimlar": [
+    "T.Y.2.3"
+   ]
+  },
+  "sinif-2/roket-meslekler": {
+   "kazanimlar": [
+    "HB.2.3.3",
+    "T.Y.2.3"
+   ]
+  },
+  "sinif-2/roket-mevsim": {
+   "kazanimlar": [
+    "HB.2.5.1"
+   ]
+  },
+  "sinif-2/saat-tam": {
+   "kazanimlar": [
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/saat-yarim": {
+   "kazanimlar": [
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/saat": {
+   "kazanimlar": [
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/siralama": {
+   "kazanimlar": [
+    "MAT.2.1.3",
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/tasarruf": {
+   "kazanimlar": [
+    "HB.2.5.4"
+   ]
+  },
+  "sinif-2/tek-cift": {
+   "kazanimlar": [
+    "MAT.2.1.5"
+   ]
+  },
+  "sinif-2/tekil-cogul": {
+   "kazanimlar": [
+    "T.Y.2.3"
+   ]
+  },
+  "sinif-2/toplama-100": {
+   "kazanimlar": [
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/toplama-balon": {
+   "kazanimlar": [
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/toplama-onluk": {
+   "kazanimlar": [
+    "MAT.2.1.2",
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/toplama-zor": {
+   "kazanimlar": [
+    "MAT.2.2.1",
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/uzunluk-kutle": {
+   "kazanimlar": [
+    "MAT.2.1.10",
+    "MAT.2.3.5"
+   ]
+  },
+  "sinif-2/zaman-sirala": {
+   "kazanimlar": [
+    "MAT.2.1.9",
+    "HB.2.1.1"
+   ]
+  },
+  "sinif-2/zit-anlam": {
+   "kazanimlar": [
+    "T.O.2.2"
+   ]
+  },
+  "sinif-3/alisveris-butce": {
+   "kazanimlar": [
+    "MAT.3.1.16",
+    "MAT.3.2.6"
+   ]
+  },
+  "sinif-3/alisveris": {
+   "kazanimlar": [
+    "MAT.3.1.16",
+    "MAT.3.2.6"
+   ]
+  },
+  "sinif-3/bolme-balon": {
+   "kazanimlar": [
+    "MAT.3.2.3"
+   ]
+  },
+  "sinif-3/bolme-yaris": {
+   "kazanimlar": [
+    "MAT.3.2.3",
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/bosluk-fen": {
+   "kazanimlar": [
+    "FB.3.5.2",
+    "FB.3.4.1"
+   ]
+  },
+  "sinif-3/bosluk-turkce": {
+   "kazanimlar": [
+    "T.Y.3.3"
+   ]
+  },
+  "sinif-3/canli-cansiz": {
+   "kazanimlar": [
+    "FB.3.2.1"
+   ]
+  },
+  "sinif-3/carpim-tablosu": {
+   "kazanimlar": [
+    "MAT.3.2.3"
+   ]
+  },
+  "sinif-3/carpma-10-100": {
+   "kazanimlar": [
+    "MAT.3.2.3"
+   ]
+  },
+  "sinif-3/carpma-6-9": {
+   "kazanimlar": [
+    "MAT.3.2.3"
+   ]
+  },
+  "sinif-3/carpma-balon": {
+   "kazanimlar": [
+    "MAT.3.2.3"
+   ]
+  },
+  "sinif-3/carpma-eslestir": {
+   "kazanimlar": [
+    "MAT.3.2.3"
+   ]
+  },
+  "sinif-3/cevre-sorun": {
+   "kazanimlar": [
+    "FB.3.8.3",
+    "FB.3.4.3"
+   ]
+  },
+  "sinif-3/cikarma-balon": {
+   "kazanimlar": [
+    "MAT.3.2.1",
+    "MAT.3.2.2"
+   ]
+  },
+  "sinif-3/cikarma-yaris": {
+   "kazanimlar": [
+    "MAT.3.2.1"
+   ]
+  },
+  "sinif-3/duyu-organlari": {
+   "kazanimlar": [
+    "FB.3.2.2"
+   ]
+  },
+  "sinif-3/es-anlam": {
+   "kazanimlar": [
+    "T.O.3.2"
+   ]
+  },
+  "sinif-3/es-sesli": {
+   "kazanimlar": [
+    "T.O.3.2"
+   ]
+  },
+  "sinif-3/fen-dy": {
+   "kazanimlar": [
+    "FB.3.2.1",
+    "FB.3.4.1"
+   ]
+  },
+  "sinif-3/fen-xox": {
+   "kazanimlar": [
+    "FB.3.6.1",
+    "FB.3.4.1"
+   ]
+  },
+  "sinif-3/gezegenimiz-dy": {
+   "kazanimlar": [
+    "FB.3.3.1",
+    "FB.3.7.1"
+   ]
+  },
+  "sinif-3/hayat-dy": {
+   "kazanimlar": [
+    "HB.3.2.1",
+    "HB.3.4.2"
+   ]
+  },
+  "sinif-3/hece-3": {
+   "kazanimlar": [
+    "T.Y.3.3"
+   ]
+  },
+  "sinif-3/hedef-sayi-orta": {
+   "kazanimlar": [
+    "MAT.3.2.5",
+    "MAT.3.2.8"
+   ]
+  },
+  "sinif-3/hedef-sayi": {
+   "kazanimlar": [
+    "MAT.3.2.5",
+    "MAT.3.2.8"
+   ]
+  },
+  "sinif-3/ingilizce-aile": {
+   "kazanimlar": [
+    "ENG.3.4.V1"
+   ]
+  },
+  "sinif-3/ingilizce-oyuncak": {
+   "kazanimlar": [
+    "ENG.3.3.V1"
+   ]
+  },
+  "sinif-3/ingilizce-renkler": {
+   "kazanimlar": [
+    "ENG.3.2.V1"
+   ]
+  },
+  "sinif-3/ingilizce-sayilar": {
+   "kazanimlar": [
+    "ENG.3.1.V1"
+   ]
+  },
+  "sinif-3/isik-kaynaklari": {
+   "kazanimlar": [],
+   "not": "3. sınıf Fen programında ışık kaynakları teması yok."
+  },
+  "sinif-3/kati-sivi-gaz": {
+   "kazanimlar": [
+    "FB.3.4.1"
+   ]
+  },
+  "sinif-3/kelime-duyu": {
+   "kazanimlar": [
+    "FB.3.2.2"
+   ]
+  },
+  "sinif-3/kelime-meyve": {
+   "kazanimlar": [
+    "FB.3.7.2"
+   ]
+  },
+  "sinif-3/kelime-sehir": {
+   "kazanimlar": [],
+   "not": "3. sınıfta Sosyal Bilgiler yok; Hayat Bilgisi 3’te şehir adları kazanımı yok."
+  },
+  "sinif-3/kesir-dy": {
+   "kazanimlar": [
+    "MAT.3.1.9",
+    "MAT.3.1.10"
+   ]
+  },
+  "sinif-3/kesir-kategori": {
+   "kazanimlar": [
+    "MAT.3.1.9"
+   ]
+  },
+  "sinif-3/kesir-model": {
+   "kazanimlar": [
+    "MAT.3.1.9",
+    "MAT.3.1.10"
+   ]
+  },
+  "sinif-3/kuvvet-hareket": {
+   "kazanimlar": [
+    "FB.3.5.1"
+   ]
+  },
+  "sinif-3/madde-ozellik": {
+   "kazanimlar": [
+    "FB.3.4.1"
+   ]
+  },
+  "sinif-3/matematik-dy": {
+   "kazanimlar": [
+    "MAT.3.1.2",
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/matematik-xox": {
+   "kazanimlar": [
+    "MAT.3.2.3",
+    "MAT.3.2.1"
+   ]
+  },
+  "sinif-3/olcu-esleme": {
+   "kazanimlar": [
+    "MAT.3.1.15",
+    "MAT.3.3.5"
+   ]
+  },
+  "sinif-3/roket-fen": {
+   "kazanimlar": [
+    "FB.3.2.1",
+    "FB.3.6.1"
+   ]
+  },
+  "sinif-3/roket-ingilizce": {
+   "kazanimlar": [
+    "ENG.3.5.V1"
+   ]
+  },
+  "sinif-3/roket-kelime": {
+   "kazanimlar": [
+    "HB.3.4.2"
+   ]
+  },
+  "sinif-3/saat-dakika": {
+   "kazanimlar": [
+    "MAT.3.1.12"
+   ]
+  },
+  "sinif-3/saat": {
+   "kazanimlar": [
+    "MAT.3.1.12"
+   ]
+  },
+  "sinif-3/sayi-sirala": {
+   "kazanimlar": [
+    "MAT.3.1.3",
+    "MAT.3.1.13"
+   ]
+  },
+  "sinif-3/siralama": {
+   "kazanimlar": [
+    "FB.3.2.3",
+    "MAT.3.1.3"
+   ]
+  },
+  "sinif-3/tek-cift": {
+   "kazanimlar": [
+    "MAT.3.1.5"
+   ]
+  },
+  "sinif-3/toplama-balon": {
+   "kazanimlar": [
+    "MAT.3.2.1"
+   ]
+  },
+  "sinif-3/toplama-yaris": {
+   "kazanimlar": [
+    "MAT.3.2.1",
+    "MAT.3.2.2"
+   ]
+  },
+  "sinif-3/yasam-dongusu": {
+   "kazanimlar": [
+    "FB.3.2.3"
+   ]
+  },
+  "sinif-3/zit-anlam": {
+   "kazanimlar": [
+    "T.O.3.2"
+   ]
+  },
+  "sinif-4/aci-turu": {
+   "kazanimlar": [
+    "MAT.4.3.7"
+   ]
+  },
+  "sinif-4/alisveris-kurus": {
+   "kazanimlar": [
+    "MAT.4.2.7"
+   ]
+  },
+  "sinif-4/atasozu": {
+   "kazanimlar": [
+    "T.O.4.2"
+   ]
+  },
+  "sinif-4/besin-icerik": {
+   "kazanimlar": [
+    "FB.4.2.2",
+    "FB.4.2.1"
+   ]
+  },
+  "sinif-4/besin-icerikleri": {
+   "kazanimlar": [
+    "FB.4.2.1",
+    "FB.4.2.3"
+   ]
+  },
+  "sinif-4/bolme-balon": {
+   "kazanimlar": [
+    "MAT.4.2.4"
+   ]
+  },
+  "sinif-4/bolme-kalan": {
+   "kazanimlar": [
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/bolme": {
+   "kazanimlar": [
+    "MAT.4.2.4",
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/bosluk-fen": {
+   "kazanimlar": [
+    "FB.4.2.3",
+    "FB.4.4.1"
+   ]
+  },
+  "sinif-4/bosluk-matematik": {
+   "kazanimlar": [
+    "MAT.4.3.7",
+    "MAT.4.1.13"
+   ]
+  },
+  "sinif-4/buyukten-sirala": {
+   "kazanimlar": [
+    "MAT.4.1.3"
+   ]
+  },
+  "sinif-4/carpma-3bas": {
+   "kazanimlar": [
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/carpma-balon-2": {
+   "kazanimlar": [
+    "MAT.4.2.4"
+   ]
+  },
+  "sinif-4/carpma-balon": {
+   "kazanimlar": [
+    "MAT.4.2.4"
+   ]
+  },
+  "sinif-4/carpma-yaris": {
+   "kazanimlar": [
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/cikarma-4bas": {
+   "kazanimlar": [
+    "MAT.4.2.2"
+   ]
+  },
+  "sinif-4/duygular": {
+   "kazanimlar": [
+    "T.O.4.2"
+   ]
+  },
+  "sinif-4/elektrik-kaynak": {
+   "kazanimlar": [
+    "FB.4.6.1",
+    "FB.4.6.2"
+   ]
+  },
+  "sinif-4/fen-dy": {
+   "kazanimlar": [
+    "FB.4.3.1",
+    "FB.4.5.1"
+   ]
+  },
+  "sinif-4/fen-sirala": {
+   "kazanimlar": [
+    "FB.4.3.2",
+    "FB.4.4.1"
+   ]
+  },
+  "sinif-4/fen-xox": {
+   "kazanimlar": [
+    "FB.4.7.2",
+    "FB.4.5.2"
+   ]
+  },
+  "sinif-4/hedef-sayi-orta": {
+   "kazanimlar": [
+    "MAT.4.2.6",
+    "MAT.4.2.9"
+   ]
+  },
+  "sinif-4/hedef-sayi": {
+   "kazanimlar": [
+    "MAT.4.2.6",
+    "MAT.4.2.9"
+   ]
+  },
+  "sinif-4/ingilizce-giysiler": {
+   "kazanimlar": [
+    "ENG.4.3.V1"
+   ]
+  },
+  "sinif-4/ingilizce-hayvanlar": {
+   "kazanimlar": [
+    "ENG.4.5.V1"
+   ]
+  },
+  "sinif-4/ingilizce-meslek": {
+   "kazanimlar": [
+    "ENG.4.4.V1"
+   ]
+  },
+  "sinif-4/ingilizce-yiyecek": {
+   "kazanimlar": [
+    "ENG.4.6.V1"
+   ]
+  },
+  "sinif-4/ingilizce-yon": {
+   "kazanimlar": [
+    "ENG.4.1.V1"
+   ]
+  },
+  "sinif-4/itme-cekme": {
+   "kazanimlar": [],
+   "not": "4. sınıf Fen programında kuvvet teması yok (3. ve 5. sınıfta var)."
+  },
+  "sinif-4/kare-balon": {
+   "kazanimlar": [
+    "MAT.4.2.4"
+   ]
+  },
+  "sinif-4/kelime-besin": {
+   "kazanimlar": [
+    "FB.4.2.2"
+   ]
+  },
+  "sinif-4/kelime-ingilizce": {
+   "kazanimlar": [
+    "ENG.4.5.V1"
+   ]
+  },
+  "sinif-4/kelime-kuvvet": {
+   "kazanimlar": [],
+   "not": "4. sınıf Fen programında kuvvet teması yok."
+  },
+  "sinif-4/kelime-ulkemiz": {
+   "kazanimlar": [
+    "SB.4.4.2"
+   ],
+   "not": "En yakın kazanım verildi; ülke/şehir bilgisi doğrudan yok."
+  },
+  "sinif-4/kesir-eslestir": {
+   "kazanimlar": [
+    "MAT.4.1.6"
+   ]
+  },
+  "sinif-4/kesir-tur": {
+   "kazanimlar": [
+    "MAT.4.1.6"
+   ]
+  },
+  "sinif-4/madde-isi": {
+   "kazanimlar": [
+    "FB.4.4.2",
+    "FB.4.4.1"
+   ]
+  },
+  "sinif-4/matematik-dy": {
+   "kazanimlar": [
+    "MAT.4.1.2",
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/matematik-xox": {
+   "kazanimlar": [
+    "MAT.4.2.5",
+    "MAT.4.2.2"
+   ]
+  },
+  "sinif-4/olculer": {
+   "kazanimlar": [
+    "MAT.4.1.13",
+    "MAT.4.1.3"
+   ]
+  },
+  "sinif-4/roket-ingilizce": {
+   "kazanimlar": [
+    "ENG.4.1.V1"
+   ]
+  },
+  "sinif-4/roket-sosyal": {
+   "kazanimlar": [
+    "SB.4.3.3",
+    "SB.4.1.3"
+   ]
+  },
+  "sinif-4/saat-dakika": {
+   "kazanimlar": [],
+   "not": "4. sınıf Matematik programında saat okuma kazanımı yok (3. sınıfta)."
+  },
+  "sinif-4/sosyal-dy": {
+   "kazanimlar": [
+    "SB.4.2.1",
+    "SB.4.4.2"
+   ]
+  },
+  "sinif-4/sosyal-dy2": {
+   "kazanimlar": [
+    "SB.4.2.1",
+    "SB.4.2.2"
+   ]
+  },
+  "sinif-4/sosyal-kategori": {
+   "kazanimlar": [
+    "İHVD.4.3.1",
+    "İHVD.4.3.2"
+   ]
+  },
+  "sinif-4/sosyal-xox": {
+   "kazanimlar": [
+    "SB.4.4.1",
+    "SB.4.2.1"
+   ]
+  },
+  "sinif-4/tarih-sirala": {
+   "kazanimlar": [
+    "SB.4.4.1",
+    "SB.4.4.2"
+   ]
+  },
+  "sinif-4/toplama-4bas": {
+   "kazanimlar": [
+    "MAT.4.2.2"
+   ]
+  },
+  "sinif-4/turkce-xox": {
+   "kazanimlar": [
+    "T.O.4.2",
+    "T.Y.4.3"
+   ]
+  },
+  "sinif-4/uzunluk-dy": {
+   "kazanimlar": [
+    "MAT.4.1.13",
+    "MAT.4.3.3"
+   ]
+  },
+  "sinif-4/yer-kabugu": {
+   "kazanimlar": [
+    "FB.4.3.2"
+   ]
+  },
+  "sinif-4/zaman-olcu": {
+   "kazanimlar": [],
+   "not": "4. sınıf programında zaman ölçüsü kazanımı yok."
+  },
+  "sinif-4/zihinden-toplama": {
+   "kazanimlar": [
+    "MAT.4.2.1"
+   ]
+  },
+  "sinif-5/aci-olc": {
+   "kazanimlar": [
+    "MAT.5.3.3",
+    "MAT.5.3.4"
+   ]
+  },
+  "sinif-5/alisveris-kurus": {
+   "kazanimlar": [
+    "MAT.5.1.2",
+    "SB.5.5.2"
+   ]
+  },
+  "sinif-5/biyocesitlilik": {
+   "kazanimlar": [],
+   "not": "5. sınıf Fen programında biyoçeşitlilik/nesli tehlikedeki canlılar yok."
+  },
+  "sinif-5/bolme-balon": {
+   "kazanimlar": [
+    "MAT.5.2.4"
+   ]
+  },
+  "sinif-5/bolme-yaris": {
+   "kazanimlar": [
+    "MAT.5.2.4",
+    "MAT.5.1.2"
+   ]
+  },
+  "sinif-5/bosluk-matematik": {
+   "kazanimlar": [
+    "MAT.5.3.6"
+   ]
+  },
+  "sinif-5/canlilar-alem": {
+   "kazanimlar": [],
+   "not": "5. sınıf Fen programında canlıların sınıflandırılması yok."
+  },
+  "sinif-5/carpma-balon": {
+   "kazanimlar": [
+    "MAT.5.2.4"
+   ]
+  },
+  "sinif-5/carpma-yaris": {
+   "kazanimlar": [
+    "MAT.5.2.4"
+   ]
+  },
+  "sinif-5/cikarma-buyuk": {
+   "kazanimlar": [
+    "MAT.5.1.2"
+   ]
+  },
+  "sinif-5/devre-eleman": {
+   "kazanimlar": [
+    "FB.5.6.1"
+   ]
+  },
+  "sinif-5/fen-bosluk": {
+   "kazanimlar": [
+    "FB.5.1.1",
+    "FB.5.1.2"
+   ]
+  },
+  "sinif-5/fen-sirala": {
+   "kazanimlar": [
+    "FB.5.3.2",
+    "FB.5.1.4"
+   ]
+  },
+  "sinif-5/fen-xox": {
+   "kazanimlar": [
+    "FB.5.1.2",
+    "FB.5.4.2"
+   ]
+  },
+  "sinif-5/fiziksel-degisim": {
+   "kazanimlar": [
+    "FB.5.5.4",
+    "FB.5.5.2"
+   ]
+  },
+  "sinif-5/gunes-dunya-ay": {
+   "kazanimlar": [
+    "FB.5.1.4",
+    "FB.5.1.2"
+   ]
+  },
+  "sinif-5/hedef-sayi-zor": {
+   "kazanimlar": [
+    "MAT.5.2.2",
+    "MAT.5.2.1"
+   ]
+  },
+  "sinif-5/hedef-sayi": {
+   "kazanimlar": [
+    "MAT.5.2.2",
+    "MAT.5.2.1"
+   ]
+  },
+  "sinif-5/ingilizce-ev": {
+   "kazanimlar": [
+    "ENG.5.4.V1"
+   ]
+  },
+  "sinif-5/ingilizce-film": {
+   "kazanimlar": [
+    "ENG.5.3.V1"
+   ]
+  },
+  "sinif-5/ingilizce-saglik": {
+   "kazanimlar": [
+    "ENG.5.3.V1"
+   ]
+  },
+  "sinif-5/ingilizce-sehir": {
+   "kazanimlar": [
+    "ENG.5.5.V1"
+   ]
+  },
+  "sinif-5/ingilizce-tatil": {
+   "kazanimlar": [
+    "ENG.5.6.V1"
+   ]
+  },
+  "sinif-5/ingilizce-xox": {
+   "kazanimlar": [
+    "ENG.5.1.V1"
+   ]
+  },
+  "sinif-5/isik-dy": {
+   "kazanimlar": [
+    "FB.5.4.1",
+    "FB.5.4.3"
+   ]
+  },
+  "sinif-5/isik-madde": {
+   "kazanimlar": [
+    "FB.5.4.2"
+   ]
+  },
+  "sinif-5/kelime-canli": {
+   "kazanimlar": [
+    "FB.5.3.1"
+   ]
+  },
+  "sinif-5/kelime-gunes": {
+   "kazanimlar": [
+    "FB.5.1.1",
+    "FB.5.1.2"
+   ]
+  },
+  "sinif-5/kelime-matematik": {
+   "kazanimlar": [
+    "MAT.5.3.1",
+    "MAT.5.3.5"
+   ]
+  },
+  "sinif-5/kelime-tahmin-mat": {
+   "kazanimlar": [
+    "MAT.5.1.3",
+    "MAT.5.3.5"
+   ]
+  },
+  "sinif-5/kesir-karsilastir": {
+   "kazanimlar": [
+    "MAT.5.1.4"
+   ]
+  },
+  "sinif-5/kesir-ondalik-esle": {
+   "kazanimlar": [
+    "MAT.5.1.3"
+   ]
+  },
+  "sinif-5/kesir-ondalik": {
+   "kazanimlar": [
+    "MAT.5.1.4",
+    "MAT.5.1.3"
+   ]
+  },
+  "sinif-5/kup-balon": {
+   "kazanimlar": [
+    "MAT.5.2.4"
+   ]
+  },
+  "sinif-5/madde-halleri": {
+   "kazanimlar": [
+    "FB.5.5.1",
+    "FB.5.5.4"
+   ]
+  },
+  "sinif-5/matematik-dy": {
+   "kazanimlar": [
+    "MAT.5.2.2",
+    "MAT.5.3.6"
+   ]
+  },
+  "sinif-5/matematik-xox": {
+   "kazanimlar": [
+    "MAT.5.1.4",
+    "MAT.5.2.2"
+   ]
+  },
+  "sinif-5/ondalik-toplama": {
+   "kazanimlar": [
+    "MAT.5.1.2"
+   ]
+  },
+  "sinif-5/roket-fen": {
+   "kazanimlar": [
+    "FB.5.3.1",
+    "FB.5.1.1"
+   ]
+  },
+  "sinif-5/roket-ingilizce": {
+   "kazanimlar": [
+    "ENG.5.3.V1"
+   ]
+  },
+  "sinif-5/roket-sosyal": {
+   "kazanimlar": [
+    "SB.5.3.2"
+   ]
+  },
+  "sinif-5/sayi-sirala": {
+   "kazanimlar": [
+    "MAT.5.1.1",
+    "MAT.5.1.4"
+   ]
+  },
+  "sinif-5/sosyal-bolge": {
+   "kazanimlar": [
+    "SB.5.2.1"
+   ]
+  },
+  "sinif-5/sosyal-dy": {
+   "kazanimlar": [
+    "SB.5.4.1",
+    "SB.5.2.4"
+   ]
+  },
+  "sinif-5/sosyal-siralama": {
+   "kazanimlar": [
+    "SB.5.4.3",
+    "SB.5.3.3"
+   ]
+  },
+  "sinif-5/toplama-buyuk": {
+   "kazanimlar": [
+    "MAT.5.1.2"
+   ]
+  },
+  "sinif-5/turkce-dy": {
+   "kazanimlar": [
+    "T.O.5.5",
+    "T.Y.5.16"
+   ]
+  },
+  "sinif-5/turkce-soz": {
+   "kazanimlar": [
+    "T.O.5.5",
+    "T.O.5.20"
+   ]
+  },
+  "sinif-5/turkce-xox": {
+   "kazanimlar": [
+    "T.O.5.5",
+    "T.O.5.20"
+   ]
+  },
+  "sinif-5/turkiye-xox": {
+   "kazanimlar": [
+    "SB.5.2.1",
+    "SB.5.2.4"
+   ]
+  },
+  "sinif-5/ucgen-tur": {
+   "kazanimlar": [
+    "MAT.5.3.6"
+   ]
+  },
+  "sinif-5/uslu-giris": {
+   "kazanimlar": [
+    "MAT.5.2.4"
+   ]
+  },
+  "sinif-5/yuzde-esleme": {
+   "kazanimlar": [
+    "MAT.5.1.3"
+   ]
+  },
+  "sinif-5/zihinden-carpma": {
+   "kazanimlar": [
+    "MAT.5.2.1",
+    "MAT.5.2.4"
+   ]
+  },
+  "sinif-6/alan-dy": {
+   "kazanimlar": [
+    "MAT.6.4.2",
+    "MAT.6.4.3"
+   ]
+  },
+  "sinif-6/asal-bilesik": {
+   "kazanimlar": [
+    "MAT.6.1.3"
+   ]
+  },
+  "sinif-6/bolme-balon": {
+   "kazanimlar": [
+    "MAT.6.1.6"
+   ]
+  },
+  "sinif-6/bolunebilme": {
+   "kazanimlar": [
+    "MAT.6.1.2"
+   ]
+  },
+  "sinif-6/bosluk-fen": {
+   "kazanimlar": [
+    "FB.6.2.3",
+    "FB.6.5.3"
+   ]
+  },
+  "sinif-6/carpma-zor": {
+   "kazanimlar": [
+    "MAT.6.1.1"
+   ]
+  },
+  "sinif-6/deyimler": {
+   "kazanimlar": [
+    "T.O.6.5",
+    "T.O.6.21"
+   ]
+  },
+  "sinif-6/ebob-ekok": {
+   "kazanimlar": [
+    "MAT.6.1.4"
+   ]
+  },
+  "sinif-6/fen-dy": {
+   "kazanimlar": [
+    "FB.6.2.2",
+    "FB.6.5.1"
+   ]
+  },
+  "sinif-6/fen-esleme": {
+   "kazanimlar": [],
+   "not": "6. sınıf TYMM Fen programında destek/dolaşım/sindirim sistemleri yok (denetleyici, üreme sistemleri var)."
+  },
+  "sinif-6/fen-sirala": {
+   "kazanimlar": [
+    "FB.6.1.1",
+    "FB.6.3.2"
+   ]
+  },
+  "sinif-6/fen-xox": {
+   "kazanimlar": [
+    "FB.6.2.3",
+    "FB.6.1.1"
+   ]
+  },
+  "sinif-6/hedef-sayi-zor": {
+   "kazanimlar": [
+    "MAT.6.2.1"
+   ]
+  },
+  "sinif-6/hedef-sayi": {
+   "kazanimlar": [
+    "MAT.6.2.1"
+   ]
+  },
+  "sinif-6/ingilizce-hava": {
+   "kazanimlar": [
+    "ENG.6.8.V1"
+   ]
+  },
+  "sinif-6/ingilizce-hobi": {
+   "kazanimlar": [
+    "ENG.6.3.V1"
+   ]
+  },
+  "sinif-6/ingilizce-meslek": {
+   "kazanimlar": [
+    "ENG.6.4.V1"
+   ]
+  },
+  "sinif-6/ingilizce-roket": {
+   "kazanimlar": [
+    "ENG.6.4.V1"
+   ]
+  },
+  "sinif-6/isim-fiil": {
+   "kazanimlar": [
+    "T.O.6.21"
+   ],
+   "not": "TYMM Türkçe’de dil bilgisi ayrı kazanım değil; söz varlığı çözümlemesi ile ilişkilendirildi."
+  },
+  "sinif-6/kelime-dilbilgisi": {
+   "kazanimlar": [
+    "T.O.6.21"
+   ],
+   "not": "Aynı yaklaşım."
+  },
+  "sinif-6/kelime-ingilizce": {
+   "kazanimlar": [
+    "ENG.6.5.V1"
+   ]
+  },
+  "sinif-6/kelime-sistemler": {
+   "kazanimlar": [],
+   "not": "Aynı neden: dolaşım/sindirim sistemleri 6. sınıf programında yok."
+  },
+  "sinif-6/kesir-carpma": {
+   "kazanimlar": [
+    "MAT.6.1.7"
+   ]
+  },
+  "sinif-6/kok-ek": {
+   "kazanimlar": [
+    "T.O.6.21"
+   ],
+   "not": "Aynı yaklaşım."
+  },
+  "sinif-6/kuvvet-dy": {
+   "kazanimlar": [
+    "FB.6.2.1",
+    "FB.6.2.2"
+   ]
+  },
+  "sinif-6/madde-isi": {
+   "kazanimlar": [],
+   "not": "Isı iletkenliği 5. sınıfta (FB.5.5.5); 6. sınıf programında yok."
+  },
+  "sinif-6/matematik-dy": {
+   "kazanimlar": [
+    "MAT.6.1.3",
+    "MAT.6.1.2"
+   ]
+  },
+  "sinif-6/matematik-xox": {
+   "kazanimlar": [
+    "MAT.6.1.3",
+    "MAT.6.1.4"
+   ]
+  },
+  "sinif-6/ondalik-carpma": {
+   "kazanimlar": [
+    "MAT.6.1.7",
+    "MAT.6.1.5"
+   ]
+  },
+  "sinif-6/oran-yaris": {
+   "kazanimlar": [
+    "MAT.6.1.6"
+   ]
+  },
+  "sinif-6/roket-fen": {
+   "kazanimlar": [
+    "FB.6.2.3",
+    "FB.6.1.1"
+   ]
+  },
+  "sinif-6/roket-sosyal": {
+   "kazanimlar": [
+    "SB.6.3.4"
+   ]
+  },
+  "sinif-6/ses-yalitim": {
+   "kazanimlar": [],
+   "not": "6. sınıf TYMM Fen programında ses teması yok."
+  },
+  "sinif-6/sistemler": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/sosyal-dy": {
+   "kazanimlar": [
+    "SB.6.3.1",
+    "SB.6.2.1"
+   ]
+  },
+  "sinif-6/sosyal-kelime": {
+   "kazanimlar": [
+    "SB.6.3.1"
+   ]
+  },
+  "sinif-6/sosyal-sirala": {
+   "kazanimlar": [
+    "SB.6.3.1",
+    "SB.6.3.4"
+   ]
+  },
+  "sinif-6/sosyal-xox": {
+   "kazanimlar": [
+    "SB.6.3.1",
+    "SB.6.3.3"
+   ]
+  },
+  "sinif-6/tamsayi-balon": {
+   "kazanimlar": [],
+   "not": "Tam sayılar TYMM 6. sınıf Matematik programında yok (7. sınıfta)."
+  },
+  "sinif-6/tamsayi-cikarma": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/tamsayi-isaret": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/tamsayi-sirala": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/tamsayi-toplama-balon": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/tamsayi-toplama": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/tamsayi-yaris-zor": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/tarih-esleme": {
+   "kazanimlar": [
+    "SB.6.3.1"
+   ]
+  },
+  "sinif-6/turk-tarihi": {
+   "kazanimlar": [
+    "SB.6.3.1",
+    "SB.6.3.3"
+   ]
+  },
+  "sinif-6/turkce-anlam": {
+   "kazanimlar": [
+    "T.O.6.5",
+    "T.O.6.21"
+   ]
+  },
+  "sinif-6/turkce-dy": {
+   "kazanimlar": [
+    "T.O.6.21",
+    "T.Y.6.21"
+   ]
+  },
+  "sinif-6/turkce-xox": {
+   "kazanimlar": [
+    "T.O.6.21"
+   ]
+  },
+  "sinif-6/us-balon-2": {
+   "kazanimlar": [],
+   "not": "Üslü ifadeler TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/us-yaris": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/veri-grafik": {
+   "kazanimlar": [
+    "MAT.6.5.1",
+    "MAT.6.5.2"
+   ]
+  },
+  "sinif-6/vucut-sistem": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-7/aci-iliski": {
+   "kazanimlar": [],
+   "not": "Açı ilişkileri TYMM 7. sınıf Matematik programında yok (6. sınıfta)."
+  },
+  "sinif-7/ayirma": {
+   "kazanimlar": [
+    "FB.7.5.10"
+   ]
+  },
+  "sinif-7/ayna-mercek": {
+   "kazanimlar": [
+    "FB.7.4.2",
+    "FB.7.4.3"
+   ]
+  },
+  "sinif-7/bolme-balon": {
+   "kazanimlar": [
+    "MAT.7.1.4"
+   ]
+  },
+  "sinif-7/bosluk-fen": {
+   "kazanimlar": [
+    "FB.7.2.1",
+    "FB.7.5.4"
+   ]
+  },
+  "sinif-7/bosluk-matematik": {
+   "kazanimlar": [
+    "MAT.7.1.6",
+    "MAT.7.1.5"
+   ]
+  },
+  "sinif-7/bosluk-turkce": {
+   "kazanimlar": [
+    "T.O.7.21"
+   ],
+   "not": "Aynı yaklaşım."
+  },
+  "sinif-7/cokgen": {
+   "kazanimlar": [],
+   "not": "Çokgenler TYMM 7. sınıf programında yok (5. sınıfta)."
+  },
+  "sinif-7/denklem-xox": {
+   "kazanimlar": [
+    "MAT.7.2.2",
+    "MAT.7.2.1"
+   ]
+  },
+  "sinif-7/din-dy": {
+   "kazanimlar": [
+    "DKAB.7.1.1",
+    "DKAB.7.2.1"
+   ]
+  },
+  "sinif-7/fen-birim": {
+   "kazanimlar": [
+    "FB.7.2.1"
+   ]
+  },
+  "sinif-7/fen-dy": {
+   "kazanimlar": [
+    "FB.7.5.1",
+    "FB.7.3.1"
+   ]
+  },
+  "sinif-7/fen-xox": {
+   "kazanimlar": [
+    "FB.7.5.4",
+    "FB.7.4.2"
+   ]
+  },
+  "sinif-7/fiil-zaman": {
+   "kazanimlar": [
+    "T.O.7.21"
+   ],
+   "not": "TYMM Türkçe’de dil bilgisi ayrı kazanım değil; söz varlığı ile ilişkilendirildi."
+  },
+  "sinif-7/hedef-sayi-zor2": {
+   "kazanimlar": [
+    "MAT.7.2.4"
+   ]
+  },
+  "sinif-7/hedef-sayi": {
+   "kazanimlar": [
+    "MAT.7.2.4"
+   ]
+  },
+  "sinif-7/hucre-organel": {
+   "kazanimlar": [],
+   "not": "Hücre TYMM 7. sınıf Fen programında yok (5. sınıfta)."
+  },
+  "sinif-7/hucre": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-7/ingilizce-cevre": {
+   "kazanimlar": [
+    "ENG.7.7.V1"
+   ]
+  },
+  "sinif-7/ingilizce-kisilik": {
+   "kazanimlar": [
+    "ENG.7.3.V1"
+   ]
+  },
+  "sinif-7/ingilizce-roket": {
+   "kazanimlar": [
+    "ENG.7.3.V1"
+   ]
+  },
+  "sinif-7/ingilizce-spor": {
+   "kazanimlar": [
+    "ENG.7.5.V1"
+   ]
+  },
+  "sinif-7/ingilizce-xox": {
+   "kazanimlar": [
+    "ENG.7.3.V1"
+   ]
+  },
+  "sinif-7/isik-dy": {
+   "kazanimlar": [
+    "FB.7.4.1",
+    "FB.7.4.2"
+   ]
+  },
+  "sinif-7/kelime-atom": {
+   "kazanimlar": [
+    "FB.7.5.1",
+    "FB.7.5.4"
+   ]
+  },
+  "sinif-7/kelime-sosyal": {
+   "kazanimlar": [
+    "SB.7.3.3"
+   ]
+  },
+  "sinif-7/kok-giris": {
+   "kazanimlar": [],
+   "not": "Karekök TYMM 7. sınıf programında yok (8. sınıfta)."
+  },
+  "sinif-7/kuvvet-enerji": {
+   "kazanimlar": [
+    "FB.7.2.2"
+   ]
+  },
+  "sinif-7/maddeler-eslestir": {
+   "kazanimlar": [
+    "FB.7.5.5"
+   ]
+  },
+  "sinif-7/matematik-dy": {
+   "kazanimlar": [
+    "MAT.7.1.4",
+    "MAT.7.1.6"
+   ]
+  },
+  "sinif-7/matematik-xox": {
+   "kazanimlar": [
+    "MAT.7.1.4",
+    "MAT.7.1.1"
+   ]
+  },
+  "sinif-7/oranti-tur": {
+   "kazanimlar": [
+    "MAT.7.1.6",
+    "MAT.7.1.7"
+   ]
+  },
+  "sinif-7/osmanli-sirala": {
+   "kazanimlar": [
+    "SB.7.3.1",
+    "SB.7.3.2"
+   ]
+  },
+  "sinif-7/osmanli": {
+   "kazanimlar": [
+    "SB.7.3.1",
+    "SB.7.4.1"
+   ]
+  },
+  "sinif-7/ozel-ucgen": {
+   "kazanimlar": [
+    "MAT.7.4.7",
+    "MAT.7.4.9"
+   ]
+  },
+  "sinif-7/rasyonel-sirala": {
+   "kazanimlar": [
+    "MAT.7.1.3"
+   ]
+  },
+  "sinif-7/rasyonel-tur": {
+   "kazanimlar": [
+    "MAT.7.1.2"
+   ]
+  },
+  "sinif-7/rasyonel": {
+   "kazanimlar": [
+    "MAT.7.1.3"
+   ]
+  },
+  "sinif-7/roket-fen": {
+   "kazanimlar": [],
+   "not": "Kelimeler (mayoz vb.) 7. sınıf programında karşılık bulmuyor."
+  },
+  "sinif-7/roket-matematik": {
+   "kazanimlar": [
+    "MAT.7.1.1",
+    "MAT.7.1.6"
+   ]
+  },
+  "sinif-7/roket-sosyal": {
+   "kazanimlar": [
+    "SB.7.3.2"
+   ]
+  },
+  "sinif-7/saf-karisim": {
+   "kazanimlar": [
+    "FB.7.5.4",
+    "FB.7.5.8"
+   ]
+  },
+  "sinif-7/sosyal-dy": {
+   "kazanimlar": [
+    "SB.7.3.1",
+    "SB.7.3.3"
+   ]
+  },
+  "sinif-7/sosyal-dy2": {
+   "kazanimlar": [
+    "SB.7.3.2",
+    "SB.7.4.1"
+   ]
+  },
+  "sinif-7/tamsayi-bolme": {
+   "kazanimlar": [
+    "MAT.7.1.4"
+   ]
+  },
+  "sinif-7/tamsayi-carpma-balon": {
+   "kazanimlar": [
+    "MAT.7.1.4"
+   ]
+  },
+  "sinif-7/tamsayi-carpma": {
+   "kazanimlar": [
+    "MAT.7.1.4"
+   ]
+  },
+  "sinif-7/tamsayi-toplama": {
+   "kazanimlar": [
+    "MAT.7.1.4",
+    "MAT.7.1.1"
+   ]
+  },
+  "sinif-7/tarih-7": {
+   "kazanimlar": [
+    "SB.7.3.1"
+   ]
+  },
+  "sinif-7/turkce-kelime": {
+   "kazanimlar": [
+    "T.O.7.21"
+   ],
+   "not": "Aynı yaklaşım."
+  },
+  "sinif-7/us-balon": {
+   "kazanimlar": [],
+   "not": "Üslü ifadeler TYMM 7. sınıf programında yok (8. sınıfta)."
+  },
+  "sinif-7/us-yaris": {
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-7/uzay-dy": {
+   "kazanimlar": [
+    "FB.7.1.4",
+    "FB.7.1.5"
+   ]
+  },
+  "sinif-7/yuzde-dy": {
+   "kazanimlar": [
+    "MAT.7.1.5",
+    "MAT.7.1.7"
+   ]
+  },
+  "sinif-8/asit-baz": {
+   "kazanimlar": [
+    "FB.8.5.5",
+    "FB.8.5.6"
+   ]
+  },
+  "sinif-8/basinc-kategori": {
+   "kazanimlar": [],
+   "not": "Basınç TYMM 8. sınıf Fen programında yok."
+  },
+  "sinif-8/basit-makine": {
+   "kazanimlar": [
+    "FB.8.2.1"
+   ]
+  },
+  "sinif-8/bilimsel-us": {
+   "kazanimlar": [
+    "MAT.8.1.1"
+   ]
+  },
+  "sinif-8/bolme-yaris": {
+   "kazanimlar": [],
+   "not": "Genel işlem pratiği; 8. sınıf programında doğrudan kazanım yok."
+  },
+  "sinif-8/bosluk-fen": {
+   "kazanimlar": [
+    "FB.8.1.1",
+    "FB.8.3.1"
+   ]
+  },
+  "sinif-8/carpan": {
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/carpanlar-xox": {
+   "kazanimlar": [
+    "MAT.8.1.1"
+   ]
+  },
+  "sinif-8/din-8": {
+   "kazanimlar": [
+    "DKAB.8.1.2"
+   ]
+  },
+  "sinif-8/dna": {
+   "kazanimlar": [
+    "FB.8.3.1",
+    "FB.8.3.2"
+   ]
+  },
+  "sinif-8/dogru-egim": {
+   "kazanimlar": [
+    "MAT.8.2.2",
+    "MAT.8.2.3"
+   ]
+  },
+  "sinif-8/dogrusal-yaris": {
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/enerji-kaynak": {
+   "kazanimlar": [
+    "FB.8.6.8",
+    "FB.8.6.9"
+   ]
+  },
+  "sinif-8/fen-dy": {
+   "kazanimlar": [
+    "FB.8.1.1",
+    "FB.8.5.2"
+   ]
+  },
+  "sinif-8/fen-sirala": {
+   "kazanimlar": [
+    "FB.8.3.1",
+    "FB.8.7.4"
+   ]
+  },
+  "sinif-8/fen-xox": {
+   "kazanimlar": [
+    "FB.8.1.1",
+    "FB.8.2.1"
+   ]
+  },
+  "sinif-8/fiilimsi": {
+   "kazanimlar": [
+    "T.O.8.21"
+   ],
+   "not": "TYMM Türkçe’de dil bilgisi ayrı kazanım değil; söz varlığı ile ilişkilendirildi."
+  },
+  "sinif-8/hedef-sayi-zor": {
+   "kazanimlar": [],
+   "not": "Genel işlem pratiği; doğrudan kazanım yok."
+  },
+  "sinif-8/ingilizce-arkadaslik": {
+   "kazanimlar": [
+    "ENG.8.3.V1"
+   ]
+  },
+  "sinif-8/ingilizce-bilim": {
+   "kazanimlar": [
+    "ENG.8.8.V1",
+    "ENG.8.6.V1"
+   ]
+  },
+  "sinif-8/ingilizce-eslestir": {
+   "kazanimlar": [
+    "ENG.8.2.V1"
+   ]
+  },
+  "sinif-8/ingilizce-roket": {
+   "kazanimlar": [
+    "ENG.8.4.V1"
+   ]
+  },
+  "sinif-8/ingilizce-sef": {
+   "kazanimlar": [
+    "ENG.8.4.V1"
+   ]
+  },
+  "sinif-8/ingilizce-xox": {
+   "kazanimlar": [
+    "ENG.8.5.V1"
+   ]
+  },
+  "sinif-8/inkilap-dy": {
+   "kazanimlar": [
+    "İTA.8.3.3",
+    "İTA.8.4.2"
+   ]
+  },
+  "sinif-8/inkilap-eslestir": {
+   "kazanimlar": [
+    "İTA.8.3.2",
+    "İTA.8.3.3"
+   ]
+  },
+  "sinif-8/inkilap-sirala": {
+   "kazanimlar": [
+    "İTA.8.3.2",
+    "İTA.8.3.3"
+   ]
+  },
+  "sinif-8/inkilap-xox": {
+   "kazanimlar": [
+    "İTA.8.3.3",
+    "İTA.8.4.1"
+   ]
+  },
+  "sinif-8/inkilap": {
+   "kazanimlar": [
+    "İTA.8.3.3",
+    "İTA.8.4.2"
+   ]
+  },
+  "sinif-8/inkilaplar": {
+   "kazanimlar": [
+    "İTA.8.4.2",
+    "İTA.8.4.3"
+   ]
+  },
+  "sinif-8/kalitim": {
+   "kazanimlar": [
+    "FB.8.3.4"
+   ]
+  },
+  "sinif-8/karekok-balon": {
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/kelime-dna": {
+   "kazanimlar": [
+    "FB.8.3.1",
+    "FB.8.3.4"
+   ]
+  },
+  "sinif-8/kelime-fen": {
+   "kazanimlar": [
+    "FB.8.1.1",
+    "FB.8.1.2"
+   ]
+  },
+  "sinif-8/kelime-ingilizce": {
+   "kazanimlar": [
+    "ENG.8.3.V1"
+   ]
+  },
+  "sinif-8/kelime-inkilap": {
+   "kazanimlar": [
+    "İTA.8.3.2"
+   ]
+  },
+  "sinif-8/kimyasal-fiziksel": {
+   "kazanimlar": [
+    "FB.8.5.2"
+   ]
+  },
+  "sinif-8/kok-balon": {
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/kok-yaris": {
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/kongre-karar": {
+   "kazanimlar": [
+    "İTA.8.3.2"
+   ]
+  },
+  "sinif-8/lgs-matematik": {
+   "kazanimlar": [
+    "MAT.8.1.1",
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/lgs-turkce": {
+   "kazanimlar": [
+    "T.O.8.21"
+   ],
+   "not": "Aynı yaklaşım."
+  },
+  "sinif-8/matematik-dy": {
+   "kazanimlar": [
+    "MAT.8.1.1",
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/matematik-sirala": {
+   "kazanimlar": [
+    "MAT.8.1.4"
+   ]
+  },
+  "sinif-8/matematik-xox2": {
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/olasilik-dy": {
+   "kazanimlar": [
+    "MAT.8.7.1"
+   ]
+  },
+  "sinif-8/rasyonel-irrasyonel": {
+   "kazanimlar": [
+    "MAT.8.1.3"
+   ]
+  },
+  "sinif-8/roket-fen": {
+   "kazanimlar": [
+    "FB.8.1.1",
+    "FB.8.3.1"
+   ]
+  },
+  "sinif-8/roket-inkilap": {
+   "kazanimlar": [
+    "İTA.8.4.1",
+    "İTA.8.4.2"
+   ]
+  },
+  "sinif-8/tamsayi-carpma": {
+   "kazanimlar": [],
+   "not": "Tam sayılarla çarpma 7. sınıfta (MAT.7.1.4)."
+  },
+  "sinif-8/turkce-dy": {
+   "kazanimlar": [
+    "T.O.8.21",
+    "T.Y.8.21"
+   ]
+  },
+  "sinif-8/turkce-xox": {
+   "kazanimlar": [
+    "T.O.8.21"
+   ],
+   "not": "Aynı yaklaşım."
+  },
+  "sinif-8/us-balon": {
+   "kazanimlar": [
+    "MAT.8.1.1"
+   ]
+  },
+  "sinif-8/us-yaris": {
+   "kazanimlar": [
+    "MAT.8.1.1"
+   ]
+  },
+  "sinif-8/uslu": {
+   "kazanimlar": [
+    "MAT.8.1.1"
+   ]
+  }
+ },
+ "simulasyon_gorevleri": {
+  "sinif-1/m1-renk": {
+   "simulasyon": "renk-karistirma",
+   "kazanimlar": [
+    "HB.1.6.3"
+   ]
+  },
+  "sinif-1/s1-renk-0": {
+   "simulasyon": "renk-karistirma",
+   "kazanimlar": [
+    "HB.1.6.3"
+   ]
+  },
+  "sinif-1/s1-renk-1": {
+   "simulasyon": "renk-karistirma",
+   "kazanimlar": [
+    "HB.1.6.3"
+   ]
+  },
+  "sinif-1/s1-renk-2": {
+   "simulasyon": "renk-karistirma",
+   "kazanimlar": [
+    "HB.1.6.3"
+   ]
+  },
+  "sinif-1/s1-renk-3": {
+   "simulasyon": "renk-karistirma",
+   "kazanimlar": [
+    "HB.1.6.3"
+   ]
+  },
+  "sinif-1/m1-saat": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "1. sınıf programında saat okuma yok."
+  },
+  "sinif-1/s1-saat-0": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "1. sınıf programında saat okuma yok."
+  },
+  "sinif-1/s1-saat-1": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "1. sınıf programında saat okuma yok."
+  },
+  "sinif-1/s1-saat-2": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "1. sınıf programında saat okuma yok."
+  },
+  "sinif-1/s1-saat-3": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "1. sınıf programında saat okuma yok."
+  },
+  "sinif-1/s1-saat-4": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "1. sınıf programında saat okuma yok."
+  },
+  "sinif-1/s1-saat-5": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "1. sınıf programında saat okuma yok."
+  },
+  "sinif-1/m1-sd": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-geri-0": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-geri-1": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-geri-2": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-geri-3": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-ileri-0": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-ileri-1": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-ileri-2": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-ileri-3": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-ileri-4": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-ileri-5": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.1.2.1",
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/m1-terazi": {
+   "simulasyon": "terazi",
+   "kazanimlar": [
+    "MAT.1.2.3"
+   ]
+  },
+  "sinif-1/s1-terazi-0": {
+   "simulasyon": "terazi",
+   "kazanimlar": [
+    "MAT.1.2.3"
+   ]
+  },
+  "sinif-1/s1-terazi-1": {
+   "simulasyon": "terazi",
+   "kazanimlar": [
+    "MAT.1.2.3"
+   ]
+  },
+  "sinif-1/s1-terazi-2": {
+   "simulasyon": "terazi",
+   "kazanimlar": [
+    "MAT.1.2.3"
+   ]
+  },
+  "sinif-1/s1-terazi-3": {
+   "simulasyon": "terazi",
+   "kazanimlar": [
+    "MAT.1.2.3"
+   ]
+  },
+  "sinif-1/s1-abakus-0": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.1.1.1",
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-ceyrek-0": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [],
+   "not": "1. sınıf programında kesir yok (bütün-yarım-çeyrek 2. sınıfta)."
+  },
+  "sinif-1/s1-yarim-0": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [],
+   "not": "1. sınıf programında kesir yok (bütün-yarım-çeyrek 2. sınıfta)."
+  },
+  "sinif-1/s1-gece-0": {
+   "simulasyon": "gece-gunduz",
+   "kazanimlar": [
+    "HB.1.5.2"
+   ]
+  },
+  "sinif-1/s1-gece-1": {
+   "simulasyon": "gece-gunduz",
+   "kazanimlar": [
+    "HB.1.5.2"
+   ]
+  },
+  "sinif-1/s1-gece-2": {
+   "simulasyon": "gece-gunduz",
+   "kazanimlar": [
+    "HB.1.5.2"
+   ]
+  },
+  "sinif-1/s1-miknatis-0": {
+   "simulasyon": "miknatis",
+   "kazanimlar": [
+    "HB.1.6.1"
+   ]
+  },
+  "sinif-1/s1-miknatis-1": {
+   "simulasyon": "miknatis",
+   "kazanimlar": [
+    "HB.1.6.1"
+   ]
+  },
+  "sinif-1/s1-miknatis-2": {
+   "simulasyon": "miknatis",
+   "kazanimlar": [
+    "HB.1.6.1"
+   ]
+  },
+  "sinif-1/s1-miknatis-3": {
+   "simulasyon": "miknatis",
+   "kazanimlar": [
+    "HB.1.6.1"
+   ]
+  },
+  "sinif-1/s1-onluk-0": {
+   "simulasyon": "onluk-bloklar",
+   "kazanimlar": [
+    "MAT.1.1.1",
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-onluk-1": {
+   "simulasyon": "onluk-bloklar",
+   "kazanimlar": [
+    "MAT.1.1.1",
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-onluk-2": {
+   "simulasyon": "onluk-bloklar",
+   "kazanimlar": [
+    "MAT.1.1.1",
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-onluk-3": {
+   "simulasyon": "onluk-bloklar",
+   "kazanimlar": [
+    "MAT.1.1.1",
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-paylas-0": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-paylas-1": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-paylas-2": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-paylas-3": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-paylas-4": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.1.1.2"
+   ]
+  },
+  "sinif-1/s1-ritmik-10": {
+   "simulasyon": "ritmik-kurbaga",
+   "kazanimlar": [
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-ritmik-2": {
+   "simulasyon": "ritmik-kurbaga",
+   "kazanimlar": [
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-ritmik-5": {
+   "simulasyon": "ritmik-kurbaga",
+   "kazanimlar": [
+    "MAT.1.1.5"
+   ]
+  },
+  "sinif-1/s1-termo-0": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "HB.1.6.1"
+   ]
+  },
+  "sinif-1/s1-termo-1": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "HB.1.6.1"
+   ]
+  },
+  "sinif-1/s1-termo-2": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "HB.1.6.1"
+   ]
+  },
+  "sinif-2/m2-alan": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-alan-0": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-alan-1": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-alan-2": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-alan-3": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/m2-onluk": {
+   "simulasyon": "onluk-bloklar",
+   "kazanimlar": [
+    "MAT.2.1.2"
+   ]
+  },
+  "sinif-2/s2-onluk-0": {
+   "simulasyon": "onluk-bloklar",
+   "kazanimlar": [
+    "MAT.2.1.2"
+   ]
+  },
+  "sinif-2/s2-onluk-1": {
+   "simulasyon": "onluk-bloklar",
+   "kazanimlar": [
+    "MAT.2.1.2"
+   ]
+  },
+  "sinif-2/s2-onluk-2": {
+   "simulasyon": "onluk-bloklar",
+   "kazanimlar": [
+    "MAT.2.1.2"
+   ]
+  },
+  "sinif-2/s2-onluk-3": {
+   "simulasyon": "onluk-bloklar",
+   "kazanimlar": [
+    "MAT.2.1.2"
+   ]
+  },
+  "sinif-2/m2-pay": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-paylas-0": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-paylas-1": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-paylas-2": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-paylas-3": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-paylas-4": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-paylas-5": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/m2-ritmik": {
+   "simulasyon": "ritmik-kurbaga",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-ritmik-10": {
+   "simulasyon": "ritmik-kurbaga",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-ritmik-2": {
+   "simulasyon": "ritmik-kurbaga",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-ritmik-3": {
+   "simulasyon": "ritmik-kurbaga",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-ritmik-4": {
+   "simulasyon": "ritmik-kurbaga",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-ritmik-5": {
+   "simulasyon": "ritmik-kurbaga",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.4"
+   ]
+  },
+  "sinif-2/s2-bitki-0": {
+   "simulasyon": "bitki-buyutme",
+   "kazanimlar": [
+    "HB.2.6.1"
+   ],
+   "not": "Hayat Bilgisi 2 programında bitki büyümesi doğrudan yok; en yakın bilim kazanımı verildi."
+  },
+  "sinif-2/s2-bitki-1": {
+   "simulasyon": "bitki-buyutme",
+   "kazanimlar": [
+    "HB.2.6.1"
+   ],
+   "not": "Hayat Bilgisi 2 programında bitki büyümesi doğrudan yok; en yakın bilim kazanımı verildi."
+  },
+  "sinif-2/s2-grafik-0": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.2.4.1"
+   ]
+  },
+  "sinif-2/s2-grafik-1": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.2.4.1"
+   ]
+  },
+  "sinif-2/s2-onar-0": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/s2-onar-1": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/s2-onar-2": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/s2-onar-3": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/s2-onar-4": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.2.1.4",
+    "MAT.2.2.2"
+   ]
+  },
+  "sinif-2/s2-renk-0": {
+   "simulasyon": "renk-karistirma",
+   "kazanimlar": [
+    "HB.2.6.3"
+   ]
+  },
+  "sinif-2/s2-renk-1": {
+   "simulasyon": "renk-karistirma",
+   "kazanimlar": [
+    "HB.2.6.3"
+   ]
+  },
+  "sinif-2/s2-saat-0": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/s2-saat-1": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/s2-saat-2": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/s2-saat-3": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/s2-saat-4": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/s2-saat-5": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.2.1.9"
+   ]
+  },
+  "sinif-2/s2-simetri-0": {
+   "simulasyon": "simetri",
+   "kazanimlar": [
+    "MAT.2.3.7"
+   ]
+  },
+  "sinif-2/s2-simetri-1": {
+   "simulasyon": "simetri",
+   "kazanimlar": [
+    "MAT.2.3.7"
+   ]
+  },
+  "sinif-2/s2-terazi-0": {
+   "simulasyon": "terazi",
+   "kazanimlar": [
+    "MAT.2.2.6"
+   ]
+  },
+  "sinif-2/s2-terazi-1": {
+   "simulasyon": "terazi",
+   "kazanimlar": [
+    "MAT.2.2.6"
+   ]
+  },
+  "sinif-2/s2-terazi-2": {
+   "simulasyon": "terazi",
+   "kazanimlar": [
+    "MAT.2.2.6"
+   ]
+  },
+  "sinif-2/s2-termo-0": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "HB.2.5.1"
+   ]
+  },
+  "sinif-2/s2-termo-1": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "HB.2.5.1"
+   ]
+  },
+  "sinif-3/m3-abakus": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.3.1.2"
+   ]
+  },
+  "sinif-3/s3-abakus-0": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.3.1.2"
+   ]
+  },
+  "sinif-3/s3-abakus-1": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.3.1.2"
+   ]
+  },
+  "sinif-3/s3-abakus-2": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.3.1.2"
+   ]
+  },
+  "sinif-3/s3-abakus-3": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.3.1.2"
+   ]
+  },
+  "sinif-3/s3-abakus-4": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.3.1.2"
+   ]
+  },
+  "sinif-3/m3-kesir": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.3.1.10",
+    "MAT.3.1.11"
+   ]
+  },
+  "sinif-3/s3-kesir-0": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.3.1.10",
+    "MAT.3.1.11"
+   ]
+  },
+  "sinif-3/s3-kesir-1": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.3.1.10",
+    "MAT.3.1.11"
+   ]
+  },
+  "sinif-3/s3-kesir-2": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.3.1.10",
+    "MAT.3.1.11"
+   ]
+  },
+  "sinif-3/s3-kesir-3": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.3.1.10",
+    "MAT.3.1.11"
+   ]
+  },
+  "sinif-3/m3-mik": {
+   "simulasyon": "miknatis",
+   "kazanimlar": [
+    "FB.3.5.2"
+   ]
+  },
+  "sinif-3/s3-mik-0": {
+   "simulasyon": "miknatis",
+   "kazanimlar": [
+    "FB.3.5.2"
+   ]
+  },
+  "sinif-3/s3-mik-1": {
+   "simulasyon": "miknatis",
+   "kazanimlar": [
+    "FB.3.5.2"
+   ]
+  },
+  "sinif-3/m3-termo": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "FB.3.4.1"
+   ],
+   "not": "Sıcaklık ölçümü doğrudan yok; maddenin hâlleri ile ilişkilendirildi."
+  },
+  "sinif-3/s3-termo-0": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "FB.3.4.1"
+   ],
+   "not": "Sıcaklık ölçümü doğrudan yok; maddenin hâlleri ile ilişkilendirildi."
+  },
+  "sinif-3/s3-termo-1": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "FB.3.4.1"
+   ],
+   "not": "Sıcaklık ölçümü doğrudan yok; maddenin hâlleri ile ilişkilendirildi."
+  },
+  "sinif-3/s3-termo-2": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "FB.3.4.1"
+   ],
+   "not": "Sıcaklık ölçümü doğrudan yok; maddenin hâlleri ile ilişkilendirildi."
+  },
+  "sinif-3/m3-yuv": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.3.2.1"
+   ],
+   "not": "Yuvarlama kazanımı TYMM 3. sınıfta ayrı yok; tahmin ederek toplama/çıkarma ile ilişkilendirildi."
+  },
+  "sinif-3/s3-yuv-0": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.3.2.1"
+   ],
+   "not": "Yuvarlama kazanımı TYMM 3. sınıfta ayrı yok; tahmin ederek toplama/çıkarma ile ilişkilendirildi."
+  },
+  "sinif-3/s3-yuv-1": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.3.2.1"
+   ],
+   "not": "Yuvarlama kazanımı TYMM 3. sınıfta ayrı yok; tahmin ederek toplama/çıkarma ile ilişkilendirildi."
+  },
+  "sinif-3/s3-yuv-2": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.3.2.1"
+   ],
+   "not": "Yuvarlama kazanımı TYMM 3. sınıfta ayrı yok; tahmin ederek toplama/çıkarma ile ilişkilendirildi."
+  },
+  "sinif-3/s3-yuv-3": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.3.2.1"
+   ],
+   "not": "Yuvarlama kazanımı TYMM 3. sınıfta ayrı yok; tahmin ederek toplama/çıkarma ile ilişkilendirildi."
+  },
+  "sinif-3/s3-yuv-4": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.3.2.1"
+   ],
+   "not": "Yuvarlama kazanımı TYMM 3. sınıfta ayrı yok; tahmin ederek toplama/çıkarma ile ilişkilendirildi."
+  },
+  "sinif-3/s3-alan-0": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-alan-1": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-alan-2": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-alan-3": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-alan-4": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-alan-5": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-gece-0": {
+   "simulasyon": "gece-gunduz",
+   "kazanimlar": [],
+   "not": "3. sınıf Fen programında Dünya’nın dönmesi yok (5. sınıfta)."
+  },
+  "sinif-3/s3-kalan-0": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-kalan-1": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-kalan-2": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-kalan-3": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-kalan-4": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-kalan-5": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.3.2.4"
+   ]
+  },
+  "sinif-3/s3-saat-0": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.3.1.12"
+   ]
+  },
+  "sinif-3/s3-saat-1": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.3.1.12"
+   ]
+  },
+  "sinif-3/s3-saat-2": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.3.1.12"
+   ]
+  },
+  "sinif-3/s3-saat-3": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.3.1.12"
+   ]
+  },
+  "sinif-3/s3-saat-4": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [
+    "MAT.3.1.12"
+   ]
+  },
+  "sinif-3/s3-sd-0": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.3.1.4",
+    "MAT.3.2.1"
+   ]
+  },
+  "sinif-3/s3-sd-1": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.3.1.4",
+    "MAT.3.2.1"
+   ]
+  },
+  "sinif-3/s3-sd-2": {
+   "simulasyon": "sayi-dogrusu",
+   "kazanimlar": [
+    "MAT.3.1.4",
+    "MAT.3.2.1"
+   ]
+  },
+  "sinif-4/m4-aci": {
+   "simulasyon": "acilar",
+   "kazanimlar": [
+    "MAT.4.3.6",
+    "MAT.4.3.7"
+   ]
+  },
+  "sinif-4/m4-din": {
+   "simulasyon": "dinamometre",
+   "kazanimlar": [],
+   "not": "4. sınıf Fen programında kuvvet ölçümü yok (5. sınıfta)."
+  },
+  "sinif-4/s4-din-0": {
+   "simulasyon": "dinamometre",
+   "kazanimlar": [],
+   "not": "4. sınıf Fen programında kuvvet ölçümü yok (5. sınıfta)."
+  },
+  "sinif-4/s4-din-1": {
+   "simulasyon": "dinamometre",
+   "kazanimlar": [],
+   "not": "4. sınıf Fen programında kuvvet ölçümü yok (5. sınıfta)."
+  },
+  "sinif-4/s4-din-2": {
+   "simulasyon": "dinamometre",
+   "kazanimlar": [],
+   "not": "4. sınıf Fen programında kuvvet ölçümü yok (5. sınıfta)."
+  },
+  "sinif-4/s4-din-3": {
+   "simulasyon": "dinamometre",
+   "kazanimlar": [],
+   "not": "4. sınıf Fen programında kuvvet ölçümü yok (5. sınıfta)."
+  },
+  "sinif-4/m4-ilet": {
+   "simulasyon": "iletken-yalitkan",
+   "kazanimlar": [
+    "FB.4.6.1"
+   ]
+  },
+  "sinif-4/s4-ilet-0": {
+   "simulasyon": "iletken-yalitkan",
+   "kazanimlar": [
+    "FB.4.6.1"
+   ]
+  },
+  "sinif-4/s4-ilet-1": {
+   "simulasyon": "iletken-yalitkan",
+   "kazanimlar": [
+    "FB.4.6.1"
+   ]
+  },
+  "sinif-4/s4-ilet-2": {
+   "simulasyon": "iletken-yalitkan",
+   "kazanimlar": [
+    "FB.4.6.1"
+   ]
+  },
+  "sinif-4/s4-ilet-3": {
+   "simulasyon": "iletken-yalitkan",
+   "kazanimlar": [
+    "FB.4.6.1"
+   ]
+  },
+  "sinif-4/m4-pay": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-bolme-0": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-bolme-1": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-bolme-2": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-bolme-3": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-bolme-4": {
+   "simulasyon": "paylastirma",
+   "kazanimlar": [
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/m4-saat": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "4. sınıf programında saat kazanımı yok."
+  },
+  "sinif-4/s4-saat-0": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "4. sınıf programında saat kazanımı yok."
+  },
+  "sinif-4/s4-saat-1": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "4. sınıf programında saat kazanımı yok."
+  },
+  "sinif-4/s4-saat-2": {
+   "simulasyon": "analog-saat",
+   "kazanimlar": [],
+   "not": "4. sınıf programında saat kazanımı yok."
+  },
+  "sinif-4/s4-abakus-0": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.4.1.2"
+   ]
+  },
+  "sinif-4/s4-abakus-1": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.4.1.2"
+   ]
+  },
+  "sinif-4/s4-abakus-2": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.4.1.2"
+   ]
+  },
+  "sinif-4/s4-abakus-3": {
+   "simulasyon": "abakus",
+   "kazanimlar": [
+    "MAT.4.1.2"
+   ]
+  },
+  "sinif-4/s4-alan-0": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.4.2.4",
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-alan-1": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.4.2.4",
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-alan-2": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.4.2.4",
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-alan-3": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.4.2.4",
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-alan-4": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.4.2.4",
+    "MAT.4.2.5"
+   ]
+  },
+  "sinif-4/s4-grafik-0": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.4.4.2"
+   ]
+  },
+  "sinif-4/s4-grafik-1": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.4.4.2"
+   ]
+  },
+  "sinif-4/s4-grafik-2": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.4.4.2"
+   ]
+  },
+  "sinif-4/s4-kesir-0": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.4.1.7",
+    "MAT.4.1.11"
+   ]
+  },
+  "sinif-4/s4-kesir-1": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.4.1.7",
+    "MAT.4.1.11"
+   ]
+  },
+  "sinif-4/s4-kesir-2": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.4.1.7",
+    "MAT.4.1.11"
+   ]
+  },
+  "sinif-4/s4-kesir-3": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.4.1.7",
+    "MAT.4.1.11"
+   ]
+  },
+  "sinif-4/s4-mik-0": {
+   "simulasyon": "miknatis",
+   "kazanimlar": [
+    "FB.4.5.2"
+   ]
+  },
+  "sinif-4/s4-mik-1": {
+   "simulasyon": "miknatis",
+   "kazanimlar": [
+    "FB.4.5.2"
+   ]
+  },
+  "sinif-4/s4-termo-0": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "FB.4.4.2"
+   ]
+  },
+  "sinif-4/s4-termo-1": {
+   "simulasyon": "termometre",
+   "kazanimlar": [
+    "FB.4.4.2"
+   ]
+  },
+  "sinif-4/s4-yuv-0": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.4.2.3"
+   ]
+  },
+  "sinif-4/s4-yuv-1": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.4.2.3"
+   ]
+  },
+  "sinif-4/s4-yuv-2": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.4.2.3"
+   ]
+  },
+  "sinif-4/s4-yuv-3": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.4.2.3"
+   ]
+  },
+  "sinif-4/s4-yuv-4": {
+   "simulasyon": "yuvarlama",
+   "kazanimlar": [
+    "MAT.4.2.3"
+   ]
+  },
+  "sinif-5/m5-graf": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.5.5.1",
+    "MAT.5.5.2"
+   ]
+  },
+  "sinif-5/s5-grafik-0": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.5.5.1",
+    "MAT.5.5.2"
+   ]
+  },
+  "sinif-5/s5-grafik-1": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.5.5.1",
+    "MAT.5.5.2"
+   ]
+  },
+  "sinif-5/s5-grafik-2": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.5.5.1",
+    "MAT.5.5.2"
+   ]
+  },
+  "sinif-5/m5-hacim": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "5. sınıf Matematik programında hacim yok (6. sınıfta)."
+  },
+  "sinif-5/s5-hacim-0": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "5. sınıf Matematik programında hacim yok (6. sınıfta)."
+  },
+  "sinif-5/s5-hacim-1": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "5. sınıf Matematik programında hacim yok (6. sınıfta)."
+  },
+  "sinif-5/s5-hacim-2": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "5. sınıf Matematik programında hacim yok (6. sınıfta)."
+  },
+  "sinif-5/s5-hacim-3": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "5. sınıf Matematik programında hacim yok (6. sınıfta)."
+  },
+  "sinif-5/s5-hacim-4": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "5. sınıf Matematik programında hacim yok (6. sınıfta)."
+  },
+  "sinif-5/m5-kesir": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.5.1.4",
+    "MAT.5.1.3"
+   ]
+  },
+  "sinif-5/s5-kesir-0": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.5.1.4",
+    "MAT.5.1.3"
+   ]
+  },
+  "sinif-5/s5-kesir-1": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.5.1.4",
+    "MAT.5.1.3"
+   ]
+  },
+  "sinif-5/s5-kesir-2": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.5.1.4",
+    "MAT.5.1.3"
+   ]
+  },
+  "sinif-5/s5-kesir-3": {
+   "simulasyon": "kesir-pizza",
+   "kazanimlar": [
+    "MAT.5.1.4",
+    "MAT.5.1.3"
+   ]
+  },
+  "sinif-5/m5-tut": {
+   "simulasyon": "tutulma",
+   "kazanimlar": [
+    "FB.5.1.4",
+    "FB.5.4.3"
+   ]
+  },
+  "sinif-5/s5-tutulma-0": {
+   "simulasyon": "tutulma",
+   "kazanimlar": [
+    "FB.5.1.4",
+    "FB.5.4.3"
+   ]
+  },
+  "sinif-5/s5-tutulma-1": {
+   "simulasyon": "tutulma",
+   "kazanimlar": [
+    "FB.5.1.4",
+    "FB.5.4.3"
+   ]
+  },
+  "sinif-5/s5-tutulma-2": {
+   "simulasyon": "tutulma",
+   "kazanimlar": [
+    "FB.5.1.4",
+    "FB.5.4.3"
+   ]
+  },
+  "sinif-5/m5-yans": {
+   "simulasyon": "yansima",
+   "kazanimlar": [
+    "FB.5.4.1"
+   ],
+   "not": "Yansıma kanunu 5. sınıfta yok; ışığın doğrusal yayılması ile ilişkilendirildi."
+  },
+  "sinif-5/s5-yansima-0": {
+   "simulasyon": "yansima",
+   "kazanimlar": [
+    "FB.5.4.1"
+   ],
+   "not": "Yansıma kanunu 5. sınıfta yok; ışığın doğrusal yayılması ile ilişkilendirildi."
+  },
+  "sinif-5/s5-yansima-1": {
+   "simulasyon": "yansima",
+   "kazanimlar": [
+    "FB.5.4.1"
+   ],
+   "not": "Yansıma kanunu 5. sınıfta yok; ışığın doğrusal yayılması ile ilişkilendirildi."
+  },
+  "sinif-5/s5-yansima-2": {
+   "simulasyon": "yansima",
+   "kazanimlar": [
+    "FB.5.4.1"
+   ],
+   "not": "Yansıma kanunu 5. sınıfta yok; ışığın doğrusal yayılması ile ilişkilendirildi."
+  },
+  "sinif-5/m5-yuzde": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.5.1.3"
+   ],
+   "not": "Yüzde ayrı kazanım değil; kesrin farklı temsilleri ile ilişkilendirildi."
+  },
+  "sinif-5/s5-yuzde-0": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.5.1.3"
+   ],
+   "not": "Yüzde ayrı kazanım değil; kesrin farklı temsilleri ile ilişkilendirildi."
+  },
+  "sinif-5/s5-yuzde-1": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.5.1.3"
+   ],
+   "not": "Yüzde ayrı kazanım değil; kesrin farklı temsilleri ile ilişkilendirildi."
+  },
+  "sinif-5/s5-yuzde-2": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.5.1.3"
+   ],
+   "not": "Yüzde ayrı kazanım değil; kesrin farklı temsilleri ile ilişkilendirildi."
+  },
+  "sinif-5/s5-yuzde-3": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.5.1.3"
+   ],
+   "not": "Yüzde ayrı kazanım değil; kesrin farklı temsilleri ile ilişkilendirildi."
+  },
+  "sinif-5/s5-yuzde-4": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.5.1.3"
+   ],
+   "not": "Yüzde ayrı kazanım değil; kesrin farklı temsilleri ile ilişkilendirildi."
+  },
+  "sinif-5/s5-alan-0": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.5.2.4"
+   ]
+  },
+  "sinif-5/s5-alan-1": {
+   "simulasyon": "carpma-alan",
+   "kazanimlar": [
+    "MAT.5.2.4"
+   ]
+  },
+  "sinif-5/s5-din-0": {
+   "simulasyon": "dinamometre",
+   "kazanimlar": [
+    "FB.5.2.1",
+    "FB.5.2.2"
+   ]
+  },
+  "sinif-5/s5-din-1": {
+   "simulasyon": "dinamometre",
+   "kazanimlar": [
+    "FB.5.2.1",
+    "FB.5.2.2"
+   ]
+  },
+  "sinif-5/s5-gece-0": {
+   "simulasyon": "gece-gunduz",
+   "kazanimlar": [
+    "FB.5.1.4"
+   ]
+  },
+  "sinif-5/s5-gece-1": {
+   "simulasyon": "gece-gunduz",
+   "kazanimlar": [
+    "FB.5.1.4"
+   ]
+  },
+  "sinif-5/s5-ilet-0": {
+   "simulasyon": "iletken-yalitkan",
+   "kazanimlar": [
+    "FB.5.6.2"
+   ]
+  },
+  "sinif-5/s5-ilet-1": {
+   "simulasyon": "iletken-yalitkan",
+   "kazanimlar": [
+    "FB.5.6.2"
+   ]
+  },
+  "sinif-5/s5-su-0": {
+   "simulasyon": "su-dongusu",
+   "kazanimlar": [
+    "FB.5.5.4"
+   ]
+  },
+  "sinif-5/s5-su-1": {
+   "simulasyon": "su-dongusu",
+   "kazanimlar": [
+    "FB.5.5.4"
+   ]
+  },
+  "sinif-5/s5-ucgen-0": {
+   "simulasyon": "ucgen-acilar",
+   "kazanimlar": [
+    "MAT.5.3.6"
+   ]
+  },
+  "sinif-5/s5-ucgen-1": {
+   "simulasyon": "ucgen-acilar",
+   "kazanimlar": [
+    "MAT.5.3.6"
+   ]
+  },
+  "sinif-5/s5-ucgen-2": {
+   "simulasyon": "ucgen-acilar",
+   "kazanimlar": [
+    "MAT.5.3.6"
+   ]
+  },
+  "sinif-6/m6-hacim": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "Hacim TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/s6-hacim-0": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "Hacim TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/s6-hacim-1": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "Hacim TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/s6-hacim-2": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "Hacim TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/s6-hacim-3": {
+   "simulasyon": "hacim-kup",
+   "kazanimlar": [],
+   "not": "Hacim TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/m6-koor": {
+   "simulasyon": "koordinat",
+   "kazanimlar": [],
+   "not": "Koordinat sistemi TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/s6-koor-0": {
+   "simulasyon": "koordinat",
+   "kazanimlar": [],
+   "not": "Koordinat sistemi TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/s6-koor-1": {
+   "simulasyon": "koordinat",
+   "kazanimlar": [],
+   "not": "Koordinat sistemi TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/s6-koor-2": {
+   "simulasyon": "koordinat",
+   "kazanimlar": [],
+   "not": "Koordinat sistemi TYMM 6. sınıf programında yok."
+  },
+  "sinif-6/m6-olcek": {
+   "simulasyon": "olcek",
+   "kazanimlar": [
+    "MAT.6.1.8"
+   ],
+   "not": "Ölçek ayrı kazanım değil; uzunluk birimleri ile ilişkilendirildi."
+  },
+  "sinif-6/s6-olcek-0": {
+   "simulasyon": "olcek",
+   "kazanimlar": [
+    "MAT.6.1.8"
+   ],
+   "not": "Ölçek ayrı kazanım değil; uzunluk birimleri ile ilişkilendirildi."
+  },
+  "sinif-6/s6-olcek-1": {
+   "simulasyon": "olcek",
+   "kazanimlar": [
+    "MAT.6.1.8"
+   ],
+   "not": "Ölçek ayrı kazanım değil; uzunluk birimleri ile ilişkilendirildi."
+  },
+  "sinif-6/s6-olcek-2": {
+   "simulasyon": "olcek",
+   "kazanimlar": [
+    "MAT.6.1.8"
+   ],
+   "not": "Ölçek ayrı kazanım değil; uzunluk birimleri ile ilişkilendirildi."
+  },
+  "sinif-6/m6-ses": {
+   "simulasyon": "ses-ortam",
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/s6-ses-0": {
+   "simulasyon": "ses-ortam",
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/s6-ses-1": {
+   "simulasyon": "ses-ortam",
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/s6-ses-2": {
+   "simulasyon": "ses-ortam",
+   "kazanimlar": [],
+   "not": "Aynı neden."
+  },
+  "sinif-6/m6-surat": {
+   "simulasyon": "surat",
+   "kazanimlar": [
+    "FB.6.2.3"
+   ]
+  },
+  "sinif-6/s6-surat-0": {
+   "simulasyon": "surat",
+   "kazanimlar": [
+    "FB.6.2.3"
+   ]
+  },
+  "sinif-6/s6-surat-1": {
+   "simulasyon": "surat",
+   "kazanimlar": [
+    "FB.6.2.3"
+   ]
+  },
+  "sinif-6/s6-surat-2": {
+   "simulasyon": "surat",
+   "kazanimlar": [
+    "FB.6.2.3"
+   ]
+  },
+  "sinif-6/m6-yog": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-bat-0": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-bat-1": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-bat-2": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-bat-3": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-yog-0": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-yog-1": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-yog-2": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-yog-3": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-yog-4": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [
+    "FB.6.5.3",
+    "FB.6.5.4",
+    "FB.6.5.5"
+   ]
+  },
+  "sinif-6/s6-din-0": {
+   "simulasyon": "dinamometre",
+   "kazanimlar": [
+    "FB.6.2.1"
+   ]
+  },
+  "sinif-6/s6-grafik-0": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.6.5.1",
+    "MAT.6.5.2"
+   ]
+  },
+  "sinif-6/s6-grafik-1": {
+   "simulasyon": "sutun-grafik",
+   "kazanimlar": [
+    "MAT.6.5.1",
+    "MAT.6.5.2"
+   ]
+  },
+  "sinif-6/s6-su-0": {
+   "simulasyon": "su-dongusu",
+   "kazanimlar": [
+    "FB.6.5.2"
+   ]
+  },
+  "sinif-6/s6-ucgen-0": {
+   "simulasyon": "ucgen-acilar",
+   "kazanimlar": [
+    "MAT.6.3.4"
+   ]
+  },
+  "sinif-6/s6-ucgen-1": {
+   "simulasyon": "ucgen-acilar",
+   "kazanimlar": [
+    "MAT.6.3.4"
+   ]
+  },
+  "sinif-6/s6-yuzde-0": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.6.1.7"
+   ]
+  },
+  "sinif-6/s6-yuzde-1": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.6.1.7"
+   ]
+  },
+  "sinif-6/s6-yuzde-2": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.6.1.7"
+   ]
+  },
+  "sinif-6/s6-yuzde-3": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.6.1.7"
+   ]
+  },
+  "sinif-7/m7-denk": {
+   "simulasyon": "denklem-terazi",
+   "kazanimlar": [
+    "MAT.7.2.2"
+   ]
+  },
+  "sinif-7/s7-denk-0": {
+   "simulasyon": "denklem-terazi",
+   "kazanimlar": [
+    "MAT.7.2.2"
+   ]
+  },
+  "sinif-7/s7-denk-1": {
+   "simulasyon": "denklem-terazi",
+   "kazanimlar": [
+    "MAT.7.2.2"
+   ]
+  },
+  "sinif-7/s7-denk-2": {
+   "simulasyon": "denklem-terazi",
+   "kazanimlar": [
+    "MAT.7.2.2"
+   ]
+  },
+  "sinif-7/s7-denk-3": {
+   "simulasyon": "denklem-terazi",
+   "kazanimlar": [
+    "MAT.7.2.2"
+   ]
+  },
+  "sinif-7/s7-denk-4": {
+   "simulasyon": "denklem-terazi",
+   "kazanimlar": [
+    "MAT.7.2.2"
+   ]
+  },
+  "sinif-7/m7-devre": {
+   "simulasyon": "seri-paralel",
+   "kazanimlar": [],
+   "not": "Seri/paralel devre TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-devre-0": {
+   "simulasyon": "seri-paralel",
+   "kazanimlar": [],
+   "not": "Seri/paralel devre TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-devre-1": {
+   "simulasyon": "seri-paralel",
+   "kazanimlar": [],
+   "not": "Seri/paralel devre TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-devre-2": {
+   "simulasyon": "seri-paralel",
+   "kazanimlar": [],
+   "not": "Seri/paralel devre TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-devre-3": {
+   "simulasyon": "seri-paralel",
+   "kazanimlar": [],
+   "not": "Seri/paralel devre TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-devre-4": {
+   "simulasyon": "seri-paralel",
+   "kazanimlar": [],
+   "not": "Seri/paralel devre TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/m7-foto": {
+   "simulasyon": "fotosentez",
+   "kazanimlar": [],
+   "not": "Fotosentez TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-foto-0": {
+   "simulasyon": "fotosentez",
+   "kazanimlar": [],
+   "not": "Fotosentez TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-foto-1": {
+   "simulasyon": "fotosentez",
+   "kazanimlar": [],
+   "not": "Fotosentez TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-foto-2": {
+   "simulasyon": "fotosentez",
+   "kazanimlar": [],
+   "not": "Fotosentez TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/m7-pi": {
+   "simulasyon": "pi-cember",
+   "kazanimlar": [
+    "MAT.7.4.7"
+   ]
+  },
+  "sinif-7/s7-pi-0": {
+   "simulasyon": "pi-cember",
+   "kazanimlar": [
+    "MAT.7.4.7"
+   ]
+  },
+  "sinif-7/s7-pi-1": {
+   "simulasyon": "pi-cember",
+   "kazanimlar": [
+    "MAT.7.4.7"
+   ]
+  },
+  "sinif-7/s7-pi-2": {
+   "simulasyon": "pi-cember",
+   "kazanimlar": [
+    "MAT.7.4.7"
+   ]
+  },
+  "sinif-7/s7-pi-3": {
+   "simulasyon": "pi-cember",
+   "kazanimlar": [
+    "MAT.7.4.7"
+   ]
+  },
+  "sinif-7/s7-pi-4": {
+   "simulasyon": "pi-cember",
+   "kazanimlar": [
+    "MAT.7.4.7"
+   ]
+  },
+  "sinif-7/s7-pi-5": {
+   "simulasyon": "pi-cember",
+   "kazanimlar": [
+    "MAT.7.4.7"
+   ]
+  },
+  "sinif-7/m7-yans": {
+   "simulasyon": "yansima",
+   "kazanimlar": [
+    "MAT.7.3.1"
+   ],
+   "not": "Fen’de yansıma 6. sınıfta; Matematik yansıma dönüşümü ile ilişkilendirildi."
+  },
+  "sinif-7/s7-yansima-0": {
+   "simulasyon": "yansima",
+   "kazanimlar": [
+    "MAT.7.3.1"
+   ],
+   "not": "Fen’de yansıma 6. sınıfta; Matematik yansıma dönüşümü ile ilişkilendirildi."
+  },
+  "sinif-7/s7-yansima-1": {
+   "simulasyon": "yansima",
+   "kazanimlar": [
+    "MAT.7.3.1"
+   ],
+   "not": "Fen’de yansıma 6. sınıfta; Matematik yansıma dönüşümü ile ilişkilendirildi."
+  },
+  "sinif-7/s7-yansima-2": {
+   "simulasyon": "yansima",
+   "kazanimlar": [
+    "MAT.7.3.1"
+   ],
+   "not": "Fen’de yansıma 6. sınıfta; Matematik yansıma dönüşümü ile ilişkilendirildi."
+  },
+  "sinif-7/m7-yog": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [],
+   "not": "Yoğunluk 6. sınıfta (FB.6.5.x)."
+  },
+  "sinif-7/s7-yog-0": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [],
+   "not": "Yoğunluk 6. sınıfta (FB.6.5.x)."
+  },
+  "sinif-7/s7-yog-1": {
+   "simulasyon": "yogunluk",
+   "kazanimlar": [],
+   "not": "Yoğunluk 6. sınıfta (FB.6.5.x)."
+  },
+  "sinif-7/s7-aci-0": {
+   "simulasyon": "ucgen-acilar",
+   "kazanimlar": [],
+   "not": "Çokgen iç açıları TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-aci-1": {
+   "simulasyon": "ucgen-acilar",
+   "kazanimlar": [],
+   "not": "Çokgen iç açıları TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-aci-2": {
+   "simulasyon": "ucgen-acilar",
+   "kazanimlar": [],
+   "not": "Çokgen iç açıları TYMM 7. sınıf programında yok."
+  },
+  "sinif-7/s7-koor-0": {
+   "simulasyon": "koordinat",
+   "kazanimlar": [
+    "MAT.7.3.1"
+   ],
+   "not": "Koordinat düzlemi ayrı kazanım değil; yansıma dönüşümü ile ilişkilendirildi."
+  },
+  "sinif-7/s7-koor-1": {
+   "simulasyon": "koordinat",
+   "kazanimlar": [
+    "MAT.7.3.1"
+   ],
+   "not": "Koordinat düzlemi ayrı kazanım değil; yansıma dönüşümü ile ilişkilendirildi."
+  },
+  "sinif-7/s7-koor-2": {
+   "simulasyon": "koordinat",
+   "kazanimlar": [
+    "MAT.7.3.1"
+   ],
+   "not": "Koordinat düzlemi ayrı kazanım değil; yansıma dönüşümü ile ilişkilendirildi."
+  },
+  "sinif-7/s7-kutle-0": {
+   "simulasyon": "kutle-agirlik",
+   "kazanimlar": [],
+   "not": "Kütle-ağırlık 5. sınıfta (FB.5.2.3)."
+  },
+  "sinif-7/s7-kutle-1": {
+   "simulasyon": "kutle-agirlik",
+   "kazanimlar": [],
+   "not": "Kütle-ağırlık 5. sınıfta (FB.5.2.3)."
+  },
+  "sinif-7/s7-kutle-2": {
+   "simulasyon": "kutle-agirlik",
+   "kazanimlar": [],
+   "not": "Kütle-ağırlık 5. sınıfta (FB.5.2.3)."
+  },
+  "sinif-7/s7-olcek-0": {
+   "simulasyon": "olcek",
+   "kazanimlar": [
+    "MAT.7.1.6",
+    "MAT.7.1.7"
+   ]
+  },
+  "sinif-7/s7-olcek-1": {
+   "simulasyon": "olcek",
+   "kazanimlar": [
+    "MAT.7.1.6",
+    "MAT.7.1.7"
+   ]
+  },
+  "sinif-7/s7-yuzde-0": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.7.1.5",
+    "MAT.7.1.7"
+   ]
+  },
+  "sinif-7/s7-yuzde-1": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.7.1.5",
+    "MAT.7.1.7"
+   ]
+  },
+  "sinif-7/s7-yuzde-2": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.7.1.5",
+    "MAT.7.1.7"
+   ]
+  },
+  "sinif-7/s7-yuzde-3": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.7.1.5",
+    "MAT.7.1.7"
+   ]
+  },
+  "sinif-7/s7-yuzde-4": {
+   "simulasyon": "yuzde-izgara",
+   "kazanimlar": [
+    "MAT.7.1.5",
+    "MAT.7.1.7"
+   ]
+  },
+  "sinif-8/m8-disli": {
+   "simulasyon": "disliler",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/s8-disli-0": {
+   "simulasyon": "disliler",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/s8-disli-1": {
+   "simulasyon": "disliler",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/s8-disli-2": {
+   "simulasyon": "disliler",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/s8-disli-3": {
+   "simulasyon": "disliler",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/s8-disli-4": {
+   "simulasyon": "disliler",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/m8-dog": {
+   "simulasyon": "dogrusal-grafik",
+   "kazanimlar": [
+    "MAT.8.2.2",
+    "MAT.8.2.3"
+   ]
+  },
+  "sinif-8/s8-dog-0": {
+   "simulasyon": "dogrusal-grafik",
+   "kazanimlar": [
+    "MAT.8.2.2",
+    "MAT.8.2.3"
+   ]
+  },
+  "sinif-8/s8-dog-1": {
+   "simulasyon": "dogrusal-grafik",
+   "kazanimlar": [
+    "MAT.8.2.2",
+    "MAT.8.2.3"
+   ]
+  },
+  "sinif-8/s8-dog-2": {
+   "simulasyon": "dogrusal-grafik",
+   "kazanimlar": [
+    "MAT.8.2.2",
+    "MAT.8.2.3"
+   ]
+  },
+  "sinif-8/s8-dog-3": {
+   "simulasyon": "dogrusal-grafik",
+   "kazanimlar": [
+    "MAT.8.2.2",
+    "MAT.8.2.3"
+   ]
+  },
+  "sinif-8/s8-dog-4": {
+   "simulasyon": "dogrusal-grafik",
+   "kazanimlar": [
+    "MAT.8.2.2",
+    "MAT.8.2.3"
+   ]
+  },
+  "sinif-8/m8-egik": {
+   "simulasyon": "egik-duzlem",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/s8-egik-0": {
+   "simulasyon": "egik-duzlem",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/s8-egik-1": {
+   "simulasyon": "egik-duzlem",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/s8-egik-2": {
+   "simulasyon": "egik-duzlem",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/s8-egik-3": {
+   "simulasyon": "egik-duzlem",
+   "kazanimlar": [
+    "FB.8.2.1",
+    "FB.8.2.2"
+   ]
+  },
+  "sinif-8/m8-kok": {
+   "simulasyon": "karekok-kare",
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/s8-kok-0": {
+   "simulasyon": "karekok-kare",
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/s8-kok-1": {
+   "simulasyon": "karekok-kare",
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/s8-kok-2": {
+   "simulasyon": "karekok-kare",
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/s8-kok-3": {
+   "simulasyon": "karekok-kare",
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/s8-kok-4": {
+   "simulasyon": "karekok-kare",
+   "kazanimlar": [
+    "MAT.8.1.2"
+   ]
+  },
+  "sinif-8/m8-olas": {
+   "simulasyon": "olasilik-torba",
+   "kazanimlar": [
+    "MAT.8.7.1"
+   ]
+  },
+  "sinif-8/s8-olas-0": {
+   "simulasyon": "olasilik-torba",
+   "kazanimlar": [
+    "MAT.8.7.1"
+   ]
+  },
+  "sinif-8/s8-olas-1": {
+   "simulasyon": "olasilik-torba",
+   "kazanimlar": [
+    "MAT.8.7.1"
+   ]
+  },
+  "sinif-8/s8-olas-2": {
+   "simulasyon": "olasilik-torba",
+   "kazanimlar": [
+    "MAT.8.7.1"
+   ]
+  },
+  "sinif-8/s8-olas-3": {
+   "simulasyon": "olasilik-torba",
+   "kazanimlar": [
+    "MAT.8.7.1"
+   ]
+  },
+  "sinif-8/m8-pis": {
+   "simulasyon": "pisagor",
+   "kazanimlar": [
+    "MAT.8.3.5",
+    "MAT.8.3.6"
+   ]
+  },
+  "sinif-8/s8-pis-0": {
+   "simulasyon": "pisagor",
+   "kazanimlar": [
+    "MAT.8.3.5",
+    "MAT.8.3.6"
+   ]
+  },
+  "sinif-8/s8-pis-1": {
+   "simulasyon": "pisagor",
+   "kazanimlar": [
+    "MAT.8.3.5",
+    "MAT.8.3.6"
+   ]
+  },
+  "sinif-8/s8-pis-2": {
+   "simulasyon": "pisagor",
+   "kazanimlar": [
+    "MAT.8.3.5",
+    "MAT.8.3.6"
+   ]
+  },
+  "sinif-8/s8-pis-3": {
+   "simulasyon": "pisagor",
+   "kazanimlar": [
+    "MAT.8.3.5",
+    "MAT.8.3.6"
+   ]
+  },
+  "sinif-8/s8-pis-4": {
+   "simulasyon": "pisagor",
+   "kazanimlar": [
+    "MAT.8.3.5",
+    "MAT.8.3.6"
+   ]
+  },
+  "sinif-8/s8-pis-5": {
+   "simulasyon": "pisagor",
+   "kazanimlar": [
+    "MAT.8.3.5",
+    "MAT.8.3.6"
+   ]
+  },
+  "sinif-8/m8-pun": {
+   "simulasyon": "punnett",
+   "kazanimlar": [
+    "FB.8.3.5"
+   ]
+  },
+  "sinif-8/s8-pun-0": {
+   "simulasyon": "punnett",
+   "kazanimlar": [
+    "FB.8.3.5"
+   ]
+  },
+  "sinif-8/s8-pun-1": {
+   "simulasyon": "punnett",
+   "kazanimlar": [
+    "FB.8.3.5"
+   ]
+  },
+  "sinif-8/s8-pun-2": {
+   "simulasyon": "punnett",
+   "kazanimlar": [
+    "FB.8.3.5"
+   ]
+  },
+  "sinif-8/s8-pun-3": {
+   "simulasyon": "punnett",
+   "kazanimlar": [
+    "FB.8.3.5"
+   ]
+  },
+  "sinif-8/m8-sil": {
+   "simulasyon": "silindir",
+   "kazanimlar": [
+    "MAT.8.4.3",
+    "MAT.8.4.2"
+   ]
+  },
+  "sinif-8/s8-sil-0": {
+   "simulasyon": "silindir",
+   "kazanimlar": [
+    "MAT.8.4.3",
+    "MAT.8.4.2"
+   ]
+  },
+  "sinif-8/s8-sil-1": {
+   "simulasyon": "silindir",
+   "kazanimlar": [
+    "MAT.8.4.3",
+    "MAT.8.4.2"
+   ]
+  },
+  "sinif-8/s8-sil-2": {
+   "simulasyon": "silindir",
+   "kazanimlar": [
+    "MAT.8.4.3",
+    "MAT.8.4.2"
+   ]
+  },
+  "sinif-8/s8-sil-3": {
+   "simulasyon": "silindir",
+   "kazanimlar": [
+    "MAT.8.4.3",
+    "MAT.8.4.2"
+   ]
+  },
+  "sinif-8/s8-esit-0": {
+   "simulasyon": "esitsizlik",
+   "kazanimlar": [
+    "MAT.8.1.4"
+   ],
+   "not": "Doğrusal eşitsizlik 7. sınıfta (MAT.7.2.2); 8. sınıfta aralıkların sayı doğrusunda gösterimi ile ilişkilendirildi."
+  },
+  "sinif-8/s8-esit-1": {
+   "simulasyon": "esitsizlik",
+   "kazanimlar": [
+    "MAT.8.1.4"
+   ],
+   "not": "Doğrusal eşitsizlik 7. sınıfta (MAT.7.2.2); 8. sınıfta aralıkların sayı doğrusunda gösterimi ile ilişkilendirildi."
+  },
+  "sinif-8/s8-esit-2": {
+   "simulasyon": "esitsizlik",
+   "kazanimlar": [
+    "MAT.8.1.4"
+   ],
+   "not": "Doğrusal eşitsizlik 7. sınıfta (MAT.7.2.2); 8. sınıfta aralıkların sayı doğrusunda gösterimi ile ilişkilendirildi."
+  },
+  "sinif-8/s8-esit-3": {
+   "simulasyon": "esitsizlik",
+   "kazanimlar": [
+    "MAT.8.1.4"
+   ],
+   "not": "Doğrusal eşitsizlik 7. sınıfta (MAT.7.2.2); 8. sınıfta aralıkların sayı doğrusunda gösterimi ile ilişkilendirildi."
+  }
+ }
+}

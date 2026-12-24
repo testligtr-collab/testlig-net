@@ -54,6 +54,20 @@ test('student catalog player ignores a forged result message', async ({ page }) 
   await assertClean(page);
 });
 
+test('admin games list keeps a sandbox preview without same-origin', async ({ page }) => {
+  await watch(page);
+  const data = manifest();
+  await login(page, data.users.superadmin);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/yonetim/bolum/oyunlar');
+  await assertLayout(page);
+  await expect(page.getByRole('heading', { level: 1, name: 'Oyunlar' })).toBeVisible();
+  const preview = page.locator('iframe.aui-interactive-preview').first();
+  await expect(preview).toHaveAttribute('sandbox', 'allow-scripts allow-top-navigation-by-user-activation');
+  await expect(preview).not.toHaveAttribute('sandbox', /allow-same-origin/);
+  await assertClean(page);
+});
+
 test('guest can open the published guest catalog without saving', async ({ page }) => {
   await watch(page);
   await page.setViewportSize({ width: 390, height: 844 });

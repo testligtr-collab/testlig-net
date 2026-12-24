@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Service\Panel;
 
+use App\FeatureFlag\FeatureFlag;
+use App\FeatureFlag\FeatureFlags;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
@@ -19,6 +21,7 @@ final class PanelNavBuilder
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly RequestStack $requestStack,
+        private readonly ?FeatureFlags $featureFlags = null,
     ) {
     }
 
@@ -53,6 +56,13 @@ final class PanelNavBuilder
         /** @var array<string, array{id: string, label: string, href: string, current: bool, icon: string}> $items */
         $items = [];
         foreach ($config['items'] as $spec) {
+            if (
+                \in_array($spec['id'], ['games', 'simulations'], true)
+                && $this->featureFlags instanceof FeatureFlags
+                && !$this->featureFlags->isEnabled(FeatureFlag::InteractiveCatalog)
+            ) {
+                continue;
+            }
             $items[$spec['id']] = [
                 'id' => $spec['id'],
                 'label' => $spec['label'],
