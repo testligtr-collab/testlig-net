@@ -40,14 +40,12 @@ test('admin menu v2 accordion fits viewport and account menu logs out', async ({
       await openAdminNavGroup(page, groupId);
       await expect(page.locator('#panel-sidebar .panel-nav-group.is-open')).toHaveCount(1);
       await expect(group).toHaveClass(/is-open/);
-      const metrics = await nav.evaluate((node) => ({
-        scrollHeight: node.scrollHeight,
-        clientHeight: node.clientHeight,
-      }));
-      expect(
-        metrics.scrollHeight,
-        `${viewport.width}x${viewport.height} ${groupId} scrollHeight`,
-      ).toBeLessThanOrEqual(metrics.clientHeight + 1);
+      // Görev 87: menü yazıları büyüdü; menü kendi içinde kayar. Açık grubun son bağlantısına kaydırarak ulaşılır.
+      const lastLink = group.locator('.panel-nav-link').last();
+      await lastLink.scrollIntoViewIfNeeded();
+      await expect(lastLink, `${viewport.width}x${viewport.height} ${groupId} last link`).toBeInViewport();
+      const pageOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(pageOverflow).toBeLessThanOrEqual(1);
     }
 
     await openAdminNavGroup(page, 'learning');
@@ -65,10 +63,9 @@ test('admin menu v2 accordion fits viewport and account menu logs out', async ({
   await search.fill('');
   await expect(page.locator('#panel-sidebar .panel-nav-group.is-open')).toHaveCount(1);
   const cleared = await page.locator('#panel-sidebar .panel-sidebar__nav').evaluate((node) => ({
-    scrollHeight: node.scrollHeight,
-    clientHeight: node.clientHeight,
+    overflowY: getComputedStyle(node).overflowY,
   }));
-  expect(cleared.scrollHeight).toBeLessThanOrEqual(cleared.clientHeight + 1);
+  expect(cleared.overflowY).toBe('auto');
 
   await page.goto('/yonetim');
   await page.keyboard.press('Control+k');
