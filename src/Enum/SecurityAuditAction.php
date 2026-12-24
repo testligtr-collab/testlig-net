@@ -35,6 +35,8 @@ enum SecurityAuditAction: string
     case InstitutionStudentInviteResent = 'institution_student_invite_resent';
     case InstitutionStudentInviteRevoked = 'institution_student_invite_revoked';
     case InstitutionStudentInviteAccepted = 'institution_student_invite_accepted';
+    case InstitutionManagedStudentCreated = 'institution_managed_student_created';
+    case InstitutionManagedStudentPasswordReset = 'institution_managed_student_password_reset';
     case AcademicYearCreated = 'academic_year_created';
     case AcademicYearActivated = 'academic_year_activated';
     case AcademicYearClosed = 'academic_year_closed';

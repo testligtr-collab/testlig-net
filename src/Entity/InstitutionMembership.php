@@ -23,6 +23,7 @@ use Symfony\Component\Uid\UuidV7;
 #[ORM\UniqueConstraint(name: 'uniq_institution_membership_user', columns: ['institution_id', 'user_id'])]
 #[ORM\UniqueConstraint(name: 'uniq_membership_id_institution', columns: ['id', 'institution_id'])]
 #[ORM\UniqueConstraint(name: 'uniq_membership_id_institution_user', columns: ['id', 'institution_id', 'user_id'])]
+#[ORM\UniqueConstraint(name: 'uniq_membership_school_number', columns: ['institution_id', 'school_number'])]
 #[ORM\Index(name: 'idx_membership_institution_status', columns: ['institution_id', 'status'])]
 #[ORM\Index(name: 'idx_membership_user_status', columns: ['user_id', 'status'])]
 #[ORM\Index(name: 'idx_membership_institution_role_status', columns: ['institution_id', 'role', 'status'])]
@@ -45,6 +46,12 @@ class InstitutionMembership
 
     #[ORM\Column(length: 32, enumType: InstitutionMembershipStatus::class)]
     private InstitutionMembershipStatus $status;
+
+    /**
+     * Student number inside the institution (Görev 82). Unique per institution.
+     */
+    #[ORM\Column(name: 'school_number', length: 20, nullable: true)]
+    private ?string $schoolNumber = null;
 
     #[ORM\Column(name: 'joined_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $joinedAt;
@@ -91,6 +98,17 @@ class InstitutionMembership
         ?Uuid $id = null,
     ): self {
         return new self($institution, $user, $role, InstitutionMembershipStatus::Active, $now, $now, $id);
+    }
+
+    public function getSchoolNumber(): ?string
+    {
+        return $this->schoolNumber;
+    }
+
+    public function assignSchoolNumber(?string $schoolNumber, \DateTimeImmutable $now): void
+    {
+        $this->schoolNumber = $schoolNumber;
+        $this->updatedAt = $now;
     }
 
     public function getId(): Uuid

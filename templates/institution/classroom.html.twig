@@ -57,7 +57,10 @@
     <h2>Öğrenciler</h2>
     <p>Kayıtlı {{ detail.classroom.studentCount }}{% if detail.classroom.capacityLabel %} / {{ detail.classroom.capacityLabel }}{% endif %}</p>
     {% if detail.classroom.canEdit %}
-        <p><a class="btn" href="{{ path('app_institution_student_invite', {reference: detail.classroom.reference}) }}">Öğrenci davet et</a></p>
+        <p class="inst-student-actions">
+            <a class="btn" href="{{ path('app_institution_managed_student_new', {reference: detail.classroom.reference}) }}" data-testid="managed-student-new">Öğrenci hesabı aç</a>
+            <a class="btn btn--ghost" href="{{ path('app_institution_student_invite', {reference: detail.classroom.reference}) }}">Öğrenci davet et</a>
+        </p>
     {% endif %}
     {% if detail.students is empty %}
         <p>Bu sınıfta öğrenci yok.</p>
@@ -65,7 +68,14 @@
         <ul>
             {% for person in detail.students %}
                 <li>
-                    {{ person.name }}{% if person.gradeLabel %} · {{ person.gradeLabel }}{% endif %}
+                    {{ person.name }}{% if person.schoolNumber %} · No {{ person.schoolNumber }}{% endif %}{% if person.gradeLabel %} · {{ person.gradeLabel }}{% endif %}
+                    {% if person.username %}
+                        <span class="inst-username">· <code>{{ person.username }}</code></span>
+                        <form method="post" action="{{ path('app_institution_managed_student_reset', {reference: detail.classroom.reference, enrollment: person.enrollmentReference}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="{{ person.name }} için yeni şifre üretilsin mi? Eski şifre çalışmaz olur.">
+                            <input type="hidden" name="_token" value="{{ csrf_token('institution_managed_student_reset') }}">
+                            <button type="submit" class="btn btn--ghost">Şifre yenile</button>
+                        </form>
+                    {% endif %}
                     <form method="post" action="{{ path('app_institution_student_enrollment_end', {reference: detail.classroom.reference, enrollment: person.enrollmentReference}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('institution_student_enrollment_end') }}">
                         <button type="submit" class="btn btn--ghost">Kaydı sonlandır</button>
