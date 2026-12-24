@@ -1914,13 +1914,14 @@
       "id": "M06-calendar-attendance",
       "module": "M06",
       "title": "Kurum takvimi, etkinlik ve yoklama",
-      "status": "planned",
-      "source": "5 Ekim 2026 proje devir belgesi §8.5; 2026-12-09 kullanıcı kararıyla eklendi",
+      "status": "partial",
+      "source": "src/Attendance/AttendanceManager.php",
       "depends_on": [
         "M06-institution-classrooms"
       ],
       "evidence": [
-        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
+        "24.12.2026: yoklama — sınıfın öğretmeni (/ogretmen/siniflar/{ref}/yoklama) ve kurum liderliği (/kurum/siniflar/{ref}/yoklama) gün seçip Geldi/Gelmedi/Geç kaldı/İzinli kaydeder (gelecek gün yok, en çok 60 gün geriye düzeltme, gün başına tek kayıt); öğrenci 'Devamsızlığım' sayfasında sayıları ve günleri görür. Kurum takvimi/etkinlik, veli görünümü ve dönem raporu yok."
       ],
       "pr_links": [],
       "acceptance": "Kurum yöneticisi veya yetkili öğretmen sınıf etkinliği ekleyip yoklama kaydı tutabilir; öğrenci paneli yalnız kendi sınıfına ait kayıtları görür. Canlı kabul ayrı kanıt ister.",

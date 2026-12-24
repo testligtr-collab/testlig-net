@@ -1,0 +1,28 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Devamsızlığım — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/attendance.css') }}">
+{% endblock %}
+
+{% block student_content %}
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with { title: 'Devamsızlığım', description: 'Okulunun aldığı yoklamalara göre gelmediğin ve geç kaldığın günler.' } only %}
+    <ul class="att-summary" data-testid="attendance-summary">
+        <li><strong>{{ summary.absent }}</strong> gün gelmedin</li>
+        <li><strong>{{ summary.late }}</strong> kez geç kaldın</li>
+        <li><strong>{{ summary.excused }}</strong> gün izinli</li>
+    </ul>
+    {% if summary.records is empty %}
+        <section class="pui-card pui-card--pad" data-testid="attendance-clean"><p class="pui-copy">Kayıtlı devamsızlığın yok.</p></section>
+    {% else %}
+        <ul class="att-list" data-testid="attendance-records">
+            {% for r in summary.records %}
+                <li><span>{{ r.attendedOn|date('d.m.Y', false) }}</span> · {{ r.classroom.name }} · <strong>{{ r.status.label }}</strong></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+{% endblock %}

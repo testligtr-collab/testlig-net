@@ -66,6 +66,85 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         parent::tearDown();
     }
 
+    public function testTeacherTakesAttendanceAndTheStudentSeesIt(): void
+    {
+        $this->bootPeople();
+        $refs = $this->withKernel(function (): array {
+            $c = static::getContainer();
+            $years = $c->get(\App\Service\AcademicYearManager::class);
+            $classrooms = $c->get(\App\Service\ClassroomManager::class);
+            $enrollments = $c->get(\App\Service\ClassroomStudentEnrollmentManager::class);
+            $teachers = $c->get(\App\Service\ClassroomTeacherAssignmentManager::class);
+            $profiles = $c->get(\App\Service\StudentProfileManager::class);
+            $hasher = $c->get(InvitationCodeDigestHasher::class);
+            $em = $c->get(EntityManagerInterface::class);
+            self::assertInstanceOf(\App\Service\AcademicYearManager::class, $years);
+            self::assertInstanceOf(\App\Service\ClassroomManager::class, $classrooms);
+            self::assertInstanceOf(\App\Service\ClassroomStudentEnrollmentManager::class, $enrollments);
+            self::assertInstanceOf(\App\Service\ClassroomTeacherAssignmentManager::class, $teachers);
+            self::assertInstanceOf(\App\Service\StudentProfileManager::class, $profiles);
+            self::assertInstanceOf(InvitationCodeDigestHasher::class, $hasher);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $owner = $this->user('q-owner@example.com');
+            $ada = $this->institution('Ada Koleji');
+            $year = $years->createPlanned($ada, $owner, '2026-2027', new \DateTimeImmutable('2026-09-01'), new \DateTimeImmutable('2027-06-30'), 'setup');
+            $years->activate($year, $owner, 'setup');
+            $classroom = $classrooms->create($year, $owner, '4-A', GradeLevel::Grade4, 'setup', 'A');
+            $other = $classrooms->create($year, $owner, '4-B', GradeLevel::Grade4, 'setup', 'B');
+            $request = new \App\Dto\StudentProfileRequest();
+            $request->gradeLevel = GradeLevel::Grade4;
+            $profiles->completeOnboarding($this->user('q-student@example.com'), $request);
+            $repo = $em->getRepository(\App\Entity\InstitutionMembership::class);
+            $student = $repo->findOneBy(['user' => $this->user('q-student@example.com'), 'institution' => $ada]);
+            $teacher = $repo->findOneBy(['user' => $this->user('q-teacher@example.com'), 'institution' => $ada]);
+            self::assertInstanceOf(\App\Entity\InstitutionMembership::class, $student);
+            self::assertInstanceOf(\App\Entity\InstitutionMembership::class, $teacher);
+            $enrollment = $enrollments->enroll($classroom, $owner, $student, 'setup');
+            $teachers->assign($classroom, $owner, $teacher, \App\Enum\TeacherAssignmentRole::cases()[0], 'setup');
+            \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $this->user('q-teacher@example.com'));
+            \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $this->user('q-student@example.com'));
+
+            return [
+                'classroom' => $hasher->workspaceReference('classroom', $classroom->getId()),
+                'other' => $hasher->workspaceReference('classroom', $other->getId()),
+                'enrollment' => $hasher->workspaceReference('student_enrollment', $enrollment->getId()),
+            ];
+        });
+        $today = (new \DateTimeImmutable('now', new \DateTimeZone('Europe/Istanbul')))->format('Y-m-d');
+        $yesterday = (new \DateTimeImmutable('yesterday', new \DateTimeZone('Europe/Istanbul')))->format('Y-m-d');
+
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-teacher@example.com');
+        $teacher->request('GET', '/ogretmen/siniflar/'.$refs['other'].'/yoklama');
+        self::assertResponseStatusCodeSame(404);
+        $crawler = $teacher->request('GET', '/ogretmen/siniflar/'.$refs['classroom'].'/yoklama?tarih=2099-01-01');
+        self::assertResponseIsSuccessful();
+        self::assertSame($today, $crawler->filter('input[name="day"]')->attr('value'), 'A future day falls back to today.');
+        $teacher->submit($crawler->filter('[data-testid="attendance-form"]')->form(['status['.$refs['enrollment'].']' => 'absent']));
+        self::assertResponseRedirects();
+        $crawler = $teacher->request('GET', '/ogretmen/siniflar/'.$refs['classroom'].'/yoklama?tarih='.$yesterday);
+        $teacher->submit($crawler->filter('[data-testid="attendance-form"]')->form(['status['.$refs['enrollment'].']' => 'late']));
+        // Correcting today's record keeps one row per day.
+        $crawler = $teacher->request('GET', '/ogretmen/siniflar/'.$refs['classroom'].'/yoklama?tarih='.$today);
+        self::assertSame('absent', $crawler->filter('input[name="status['.$refs['enrollment'].']"]:checked')->attr('value'));
+        self::assertSame(2, $this->countTable('attendance_records'));
+
+        $owner = $this->browser();
+        $this->login($owner, 'q-owner@example.com');
+        $crawler = $owner->request('GET', '/kurum/siniflar/'.$refs['classroom'].'/yoklama?tarih='.$yesterday);
+        self::assertResponseIsSuccessful();
+        self::assertSame('late', $crawler->filter('input[name="status['.$refs['enrollment'].']"]:checked')->attr('value'));
+
+        $student = $this->browser();
+        $this->login($student, 'q-student@example.com');
+        $student->request('GET', '/ogrenci/devamsizligim');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="attendance-summary"]', '1 gün gelmedin');
+        self::assertSelectorTextContains('[data-testid="attendance-summary"]', '1 kez geç kaldın');
+        $student->request('GET', '/ogretmen/siniflar/'.$refs['classroom'].'/yoklama');
+        self::assertResponseStatusCodeSame(404);
+    }
+
     public function testTeacherAndLeadershipWriteNotesTheStudentReads(): void
     {
         $this->bootPeople();

@@ -1,0 +1,29 @@
+<form method="get" class="att-day">
+    <label for="att-day">Tarih</label>
+    <input id="att-day" type="date" name="tarih" value="{{ day|date('Y-m-d', false) }}" max="{{ 'now'|date('Y-m-d', 'Europe/Istanbul') }}">
+    <button type="submit" class="btn btn--ghost">Göster</button>
+</form>
+{% if rows is empty %}
+    <p data-testid="attendance-empty">Bu sınıfta kayıtlı öğrenci yok.</p>
+{% else %}
+    <form method="post" data-testid="attendance-form">
+        <input type="hidden" name="_token" value="{{ csrf_token('attendance_save') }}">
+        <input type="hidden" name="day" value="{{ day|date('Y-m-d', false) }}">
+        <div class="table-scroll">
+            <table class="institution-table att-table">
+                <thead><tr><th>Öğrenci</th>{% for s in statuses %}<th>{{ s.label }}</th>{% endfor %}</tr></thead>
+                <tbody>
+                    {% for row in rows %}
+                        <tr>
+                            <td data-label="Öğrenci">{{ row.name }}</td>
+                            {% for s in statuses %}
+                                <td data-label="{{ s.label }}"><input type="radio" name="status[{{ row.reference }}]" value="{{ s.value }}" aria-label="{{ row.name }}: {{ s.label }}"{% if (row.status ? row.status.value : 'present') == s.value %} checked{% endif %}></td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <button type="submit" class="btn btn--cta" data-testid="attendance-save">Yoklamayı kaydet</button>
+    </form>
+{% endif %}

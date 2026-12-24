@@ -155,7 +155,7 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Öğren', 'items' => ['courses', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
-                    ['label' => 'Ben', 'items' => ['gaps', 'mistakes', 'notes', 'history', 'notifications', 'support', 'profile']],
+                    ['label' => 'Ben', 'items' => ['gaps', 'mistakes', 'notes', 'history', 'attendance', 'notifications', 'support', 'profile']],
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_student_dashboard', 'icon' => 'dashboard', 'routes' => ['app_student_dashboard']],
@@ -169,6 +169,7 @@ final class PanelNavBuilder
                     ['id' => 'mistakes', 'label' => 'Yanlışlarım', 'route' => 'app_student_mistakes', 'icon' => 'questions', 'routes' => ['app_student_mistakes']],
                     ['id' => 'notes', 'label' => 'Öğretmen notları', 'route' => 'app_student_notes', 'icon' => 'support', 'routes' => ['app_student_notes']],
                     ['id' => 'history', 'label' => 'Geçmişim', 'route' => 'app_student_test_history', 'icon' => 'clock', 'routes' => ['app_student_test_history']],
+                    ['id' => 'attendance', 'label' => 'Devamsızlığım', 'route' => 'app_student_attendance', 'icon' => 'calendar', 'routes' => ['app_student_attendance']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
                     ['id' => 'profile', 'label' => 'Profil', 'route' => 'app_student_profile', 'icon' => 'users', 'routes' => ['app_student_profile', 'app_student_onboarding']],

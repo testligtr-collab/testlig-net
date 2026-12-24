@@ -65,6 +65,7 @@
             <a class="btn btn--ghost" href="{{ path('app_institution_student_import') }}">Excel ile toplu ekle</a>
             <a class="btn btn--ghost" href="{{ path('app_institution_student_invite', {reference: detail.classroom.reference}) }}">Öğrenci davet et</a>
             <a class="btn btn--ghost" href="{{ path('app_institution_student_notes', {reference: detail.classroom.reference}) }}" data-testid="institution-student-notes">Öğrenci notları</a>
+            <a class="btn btn--ghost" href="{{ path('app_institution_attendance', {reference: detail.classroom.reference}) }}" data-testid="institution-attendance">Yoklama</a>
         </p>
     {% endif %}
     {% if detail.students is empty %}
