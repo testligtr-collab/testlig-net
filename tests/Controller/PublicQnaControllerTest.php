@@ -119,6 +119,17 @@ final class PublicQnaControllerTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="public-qna-card"]', $seed['fenPubTitle']);
         self::assertStringNotContainsString($seed['draftTitle'], (string) $client->getResponse()->getContent());
 
+        // Search, grade and sort filters stay inside the published scope.
+        $found = $client->request('GET', '/soru-cevap', ['q' => $seed['fenPubTitle']]);
+        self::assertCount(1, $found->filter('[data-testid="public-qna-card"]'));
+        $client->request('GET', '/soru-cevap', ['q' => $seed['draftTitle']]);
+        self::assertSelectorExists('[data-testid="public-qna-empty"]');
+        $client->request('GET', '/soru-cevap', ['q' => 'kesinlikle-yok-boyle-bir-soru']);
+        self::assertSelectorTextContains('[data-testid="public-qna-empty"]', 'Süzgeçleri temizle');
+        $graded = $client->request('GET', '/soru-cevap', ['ders' => $seed['fenSubjectSlug'], 'sinif' => '12', 'sirala' => 'eski']);
+        self::assertResponseIsSuccessful();
+        self::assertCount(1, $graded->filter('[data-testid="public-qna-card"]'), 'Out-of-range grade is ignored.');
+
         $client->request('GET', '/soru-cevap', ['ders' => 'gizli-veya-olmayan-ders']);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('[data-testid="public-qna-empty"]', 'Henüz yayımlanmış soru-cevap yok.');

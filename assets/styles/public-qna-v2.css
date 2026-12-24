@@ -1,0 +1,33 @@
+/* Herkese açık Soru-Cevap vitrini: süzgeç paneli + kart düzeni */
+.qnav2-layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 1rem; }
+.qnav2-side { position: sticky; top: 5.5rem; display: grid; gap: 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 1rem; }
+.qnav2-search { display: grid; grid-template-columns: 1fr; gap: .5rem; }
+.qnav2-search input[type=search], .qnav2-search select { min-height: 42px; padding: .45rem .75rem; border: 1px solid #cbd5e1; border-radius: 12px; font: inherit; background: #fff; }
+.qnav2-search input[type=search]:focus { outline: 2px solid #f97316; outline-offset: 1px; }
+.qnav2-group h2 { margin: 0 0 .5rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: #64748b; }
+.qnav2-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+.qnav2-chips .public-qna-filter-chip { padding: .35rem .7rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #f8fafc; color: #334155; font-size: .88rem; font-weight: 600; text-decoration: none; }
+.qnav2-chips .public-qna-filter-chip.is-active { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+.qnav2-clear { font-size: .88rem; color: #ea580c; font-weight: 600; }
+.qnav2-main { min-width: 0; }
+.qnav2 .public-qna-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.qnav2 .public-qna-card { height: 100%; display: grid; grid-template-rows: auto auto 1fr auto; gap: .5rem; padding: 1.1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; transition: transform .15s, box-shadow .15s; }
+.qnav2 .public-qna-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15,23,42,.08); }
+.qnav2 .public-qna-card__meta { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: 0; font-size: .8rem; color: #64748b; }
+.qnav2 .public-qna-tag { background: #eff6ff; color: #1d4ed8; font-weight: 700; border-radius: 999px; padding: .1rem .55rem; }
+.qnav2 .public-qna-card__title { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.qnav2 .public-qna-card__link { color: #0f172a; text-decoration: none; }
+.qnav2 .public-qna-card__excerpt { margin: 0; color: #475569; font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.qnav2 .public-qna-card__foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .82rem; color: #94a3b8; border-top: 1px solid #f1f5f9; padding-top: .6rem; }
+.qnav2 .public-qna-card__cta { color: #ea580c; font-weight: 700; text-decoration: none; }
+.qnav2 .public-qna-count { margin: 0 0 .75rem; color: #64748b; }
+@media (max-width: 900px) {
+    .qnav2-layout { grid-template-columns: 1fr; gap: 1rem; }
+    .qnav2-side { position: static; padding: .75rem; }
+    .qnav2-search { grid-template-columns: 1fr auto; }
+    .qnav2-search input[type=search] { grid-column: 1 / -1; }
+    .qnav2-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .25rem; scrollbar-width: thin; }
+    .qnav2-chips .public-qna-filter-chip { white-space: nowrap; }
+}
+.qnav2 .public-qna-page > *, .qnav2-layout > * { min-width: 0; }
+.qnav2-side > *, .qnav2-search > * { min-width: 0; }

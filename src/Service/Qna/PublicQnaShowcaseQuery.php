@@ -43,8 +43,13 @@ final class PublicQnaShowcaseQuery
      *
      * @phpstan-impure
      */
-    public function listPublished(int $requestedPage = 1, ?string $subjectSlug = null): PublicQnaShowcasePage
+    /**
+     * @param 'new'|'old' $sort
+     */
+    public function listPublished(int $requestedPage = 1, ?string $subjectSlug = null, ?GradeLevel $grade = null, string $search = '', string $sort = 'new'): PublicQnaShowcasePage
     {
+        $search = mb_substr(trim($search), 0, 80);
+        $like = '' === $search ? null : '%'.addcslashes($search, '%_\\').'%';
         $normalizedSubjectSlug = null !== $subjectSlug && '' !== trim($subjectSlug)
             ? mb_strtolower(trim($subjectSlug), 'UTF-8')
             : null;
@@ -60,6 +65,7 @@ final class PublicQnaShowcaseQuery
             $countQb->andWhere('sub.slug = :subjectSlug')
                 ->setParameter('subjectSlug', $normalizedSubjectSlug);
         }
+        $this->applyShowcaseFilters($countQb, $grade, $like);
 
         $total = (int) $countQb->getQuery()
             ->setHint(Query::HINT_REFRESH, true)
@@ -83,8 +89,8 @@ final class PublicQnaShowcaseQuery
             ->innerJoin('p.question', 'q')
             ->innerJoin('q.canonicalSubject', 'sub')
             ->innerJoin('q.catalogTopic', 'ct')
-            ->orderBy('p.publishedAt', 'DESC')
-            ->addOrderBy('p.id', 'DESC')
+            ->orderBy('p.publishedAt', 'old' === $sort ? 'ASC' : 'DESC')
+            ->addOrderBy('p.id', 'old' === $sort ? 'ASC' : 'DESC')
             ->setFirstResult(AdminPagination::offset($page, self::PAGE_SIZE))
             ->setMaxResults(self::PAGE_SIZE);
         $this->applyPublishableScope($listQb);
@@ -93,6 +99,7 @@ final class PublicQnaShowcaseQuery
             $listQb->andWhere('sub.slug = :subjectSlug')
                 ->setParameter('subjectSlug', $normalizedSubjectSlug);
         }
+        $this->applyShowcaseFilters($listQb, $grade, $like);
 
         /** @var list<array<string, mixed>> $rawRows */
         $rawRows = $listQb->getQuery()
@@ -131,6 +138,16 @@ final class PublicQnaShowcaseQuery
             rows: $rows,
             subjectOptions: $this->loadPublishableSubjectOptions(),
         );
+    }
+
+    private function applyShowcaseFilters(QueryBuilder $qb, ?GradeLevel $grade, ?string $like): void
+    {
+        if ($grade instanceof GradeLevel) {
+            $qb->andWhere('q.gradeLevel = :showcaseGrade')->setParameter('showcaseGrade', $grade);
+        }
+        if (null !== $like) {
+            $qb->andWhere('p.publicTitle LIKE :showcaseQ OR p.publicQuestionText LIKE :showcaseQ')->setParameter('showcaseQ', $like);
+        }
     }
 
     /**

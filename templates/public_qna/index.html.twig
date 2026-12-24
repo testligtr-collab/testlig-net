@@ -8,7 +8,8 @@
     <meta property="og:description" content="Uzman öğretmenler tarafından yanıtlanmış ve editoryal olarak derlenmiş herkese açık Testlig Soru-Cevap vitrini.">
     <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
-{% block body_class %}public-catalog public-v3{% endblock %}
+{% block body_class %}public-catalog public-v3 qnav2{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/public-qna-v2.css') }}">{% endblock %}
 {% block flashes %}{% endblock %}
 {% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
 {% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
@@ -21,29 +22,62 @@
             <p class="catalog-lead public-qna-lead">Kişisel verilerden arındırılmış, uzman öğretmenlerce yanıtlanan örnek platform soru ve çözümlerini sınıf ve konu bağlamıyla inceleyin.</p>
         </header>
 
-        {% if page.subjectOptions is not empty %}
-            <nav class="public-qna-filters" aria-label="Ders filtresi">
-                <a
-                    class="public-qna-filter-chip{{ active_subject == '' ? ' is-active' : '' }}"
-                    href="{{ path('app_public_qna_index') }}"
-                    {% if active_subject == '' %}aria-current="page"{% endif %}
-                >Tüm dersler</a>
-                {% for subject in page.subjectOptions %}
-                    <a
-                        class="public-qna-filter-chip{{ active_subject == subject.slug ? ' is-active' : '' }}"
-                        href="{{ path('app_public_qna_index', {ders: subject.slug}) }}"
-                        {% if active_subject == subject.slug %}aria-current="page"{% endif %}
-                    >{{ subject.label }}</a>
-                {% endfor %}
-            </nav>
-        {% endif %}
+        {% set base = {ders: active_subject != '' ? active_subject : null, sinif: active_grade, q: search != '' ? search : null, sirala: sort == 'eski' ? 'eski' : null} %}
+        <div class="qnav2-layout">
+        <aside class="qnav2-side" aria-label="Süzgeçler">
+            <form method="get" action="{{ path('app_public_qna_index') }}" class="qnav2-search" role="search">
+                {% if active_subject != '' %}<input type="hidden" name="ders" value="{{ active_subject }}">{% endif %}
+                {% if active_grade %}<input type="hidden" name="sinif" value="{{ active_grade }}">{% endif %}
+                <label class="sr-only" for="qna-q">Soru ara</label>
+                <input id="qna-q" type="search" name="q" value="{{ search }}" placeholder="Soru ara…" maxlength="80">
+                <select name="sirala" aria-label="Sıralama">
+                    <option value="yeni"{% if sort == 'yeni' %} selected{% endif %}>En yeni</option>
+                    <option value="eski"{% if sort == 'eski' %} selected{% endif %}>En eski</option>
+                </select>
+                <button type="submit" class="btn btn--ghost">Ara</button>
+            </form>
+
+            <div class="qnav2-group">
+                <h2>Sınıf</h2>
+                <nav class="qnav2-chips" aria-label="Sınıf filtresi">
+                    <a class="public-qna-filter-chip{{ active_grade is null ? ' is-active' : '' }}" href="{{ path('app_public_qna_index', base|merge({sinif: null})) }}"{% if active_grade is null %} aria-current="page"{% endif %}>Tümü</a>
+                    {% for g in 1..8 %}
+                        <a class="public-qna-filter-chip{{ active_grade == g ? ' is-active' : '' }}" href="{{ path('app_public_qna_index', base|merge({sinif: g})) }}"{% if active_grade == g %} aria-current="page"{% endif %}>{{ g }}{% if g == 8 %} · LGS{% endif %}</a>
+                    {% endfor %}
+                </nav>
+            </div>
+
+            {% if page.subjectOptions is not empty %}
+                <div class="qnav2-group">
+                    <h2>Ders</h2>
+                    <nav class="public-qna-filters qnav2-chips" aria-label="Ders filtresi">
+                        <a
+                            class="public-qna-filter-chip{{ active_subject == '' ? ' is-active' : '' }}"
+                            href="{{ path('app_public_qna_index', base|merge({ders: null})) }}"
+                            {% if active_subject == '' %}aria-current="page"{% endif %}
+                        >Tüm dersler</a>
+                        {% for subject in page.subjectOptions %}
+                            <a
+                                class="public-qna-filter-chip{{ active_subject == subject.slug ? ' is-active' : '' }}"
+                                href="{{ path('app_public_qna_index', base|merge({ders: subject.slug})) }}"
+                                {% if active_subject == subject.slug %}aria-current="page"{% endif %}
+                            >{{ subject.label }}</a>
+                        {% endfor %}
+                    </nav>
+                </div>
+            {% endif %}
+            {% if active_subject != '' or active_grade or search != '' %}
+                <a class="qnav2-clear" href="{{ path('app_public_qna_index') }}">Süzgeçleri temizle</a>
+            {% endif %}
+        </aside>
+        <div class="qnav2-main">
 
         {% if page.rows is empty %}
             <section class="public-qna-empty" role="status" data-testid="public-qna-empty">
                 <h2>Henüz yayımlanmış soru-cevap yok.</h2>
                 <p>Yayımlanan soru-cevap içerikleri hazır olduğunda bu alanda görüntülenecektir.</p>
-                {% if active_subject != '' %}
-                    <p><a class="public-qna-back-link" href="{{ path('app_public_qna_index') }}">Tüm dersleri görüntüle</a></p>
+                {% if active_subject != '' or active_grade or search != '' %}
+                    <p><a class="public-qna-back-link" href="{{ path('app_public_qna_index') }}">Süzgeçleri temizle</a></p>
                 {% endif %}
             </section>
         {% else %}
@@ -74,21 +108,18 @@
             {% if page.lastPage > 1 %}
                 <nav class="public-qna-pagination" aria-label="Soru-cevap vitrin sayfaları">
                     {% if page.page > 1 %}
-                        <a class="public-qna-pagination__link" href="{{ path('app_public_qna_index', {
-                            sayfa: page.page - 1,
-                            ders: active_subject != '' ? active_subject : null
-                        }) }}">Önceki</a>
+                        <a class="public-qna-pagination__link" href="{{ path('app_public_qna_index', base|merge({sayfa: page.page - 1})) }}">Önceki</a>
                     {% endif %}
                     <span class="public-qna-pagination__status">Sayfa {{ page.page }} / {{ page.lastPage }}</span>
                     {% if page.page < page.lastPage %}
-                        <a class="public-qna-pagination__link" href="{{ path('app_public_qna_index', {
-                            sayfa: page.page + 1,
-                            ders: active_subject != '' ? active_subject : null
-                        }) }}">Sonraki</a>
+                        <a class="public-qna-pagination__link" href="{{ path('app_public_qna_index', base|merge({sayfa: page.page + 1})) }}">Sonraki</a>
                     {% endif %}
                 </nav>
             {% endif %}
         {% endif %}
+
+        </div>
+        </div>
 
         {% include 'public_catalog/_cta.html.twig' %}
     </div>
