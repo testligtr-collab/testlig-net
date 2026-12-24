@@ -1914,9 +1914,12 @@
       ],
       "evidence": [
         "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
-        "2026-12-24 kod (Görev 89): institution_events tablosu, /kurum/takvim ekleme ve iptal, /ogrenci/takvim ve /ogretmen/takvim okuma. İptal satırı silmez. Öğrenci ve öğretmen yalnız kendi kurumunun genel etkinliğini ve kendi sınıfını görür. Yoklama bu dilimde yok; PR #361 ayrıdır. Durum partial. Main merge, deploy ve production kabulü yoktur."
+        "2026-12-24 kod (Görev 89): institution_events tablosu, /kurum/takvim ekleme ve iptal, /ogrenci/takvim ve /ogretmen/takvim okuma. İptal satırı silmez. Öğrenci ve öğretmen yalnız kendi kurumunun genel etkinliğini ve kendi sınıfını görür. Yoklama bu dilimde yok; PR #361 ayrıdır. Durum partial. Main merge, deploy ve production kabulü yoktur.",
+        "2026-12-24 PR: https://github.com/testligtr-collab/testlig-net/pull/364 (Görev 89 takvim dilimi). CI henüz sonuçlanmadı; merge, deploy ve production kabulü yoktur."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/364"
+      ],
       "acceptance": "Kurum yöneticisi veya yetkili öğretmen sınıf etkinliği ekleyip yoklama kaydı tutabilir; öğrenci paneli yalnız kendi sınıfına ait kayıtları görür. Canlı kabul ayrı kanıt ister.",
       "scope_decision": null
     },
