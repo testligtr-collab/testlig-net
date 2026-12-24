@@ -326,3 +326,16 @@
     color: var(--inst-muted);
     font-size: 15px;
 }
+
+/* Görev 83: içerik lisans beyanı */
+.question-license {
+    margin: 1rem 0;
+    padding: .75rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: .92rem;
+    line-height: 1.5;
+}
+.question-license label { display: flex; gap: .6rem; align-items: flex-start; }
+.question-license input { margin-top: .25rem; flex: none; }

@@ -153,6 +153,11 @@ final class InstitutionQuestionAuthoringController extends AbstractController
         foreach (['stem', 'option_1', 'option_2', 'option_3', 'option_4', 'option_5', 'option_6', 'correct', 'outcome_ref', 'subject_ref', 'grade'] as $field) {
             $values[$field] = trim($request->request->getString($field));
         }
+        if ('1' !== $request->request->getString('content_license')) {
+            $outcomesForError = $subject instanceof Subject && $grade instanceof GradeLevel ? $this->query->publishedOutcomeChoices($subject, $grade) : [];
+
+            return $this->form($grade ?? GradeLevel::Grade1, $subjects, $outcomesForError, 'Soruyu kaydetmek için içerik beyanını onaylamalısın.', $values);
+        }
         if (!$subject instanceof Subject) {
             return $this->form($grade ?? GradeLevel::Grade1, $subjects, [], 'Ders geçerli olmalıdır.', $values);
         }
