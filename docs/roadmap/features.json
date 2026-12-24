@@ -1367,11 +1367,12 @@
       "id": "X02-study-tools",
       "module": "X02",
       "title": "Günlük plan, yanlış defteri, favori/not, adaptif tekrar",
-      "status": "planned",
+      "status": "partial",
       "source": "5 Ekim devir hedefi",
       "depends_on": [],
       "evidence": [
-        "5 Ekim devir hedefi"
+        "5 Ekim devir hedefi",
+        "Yanlışlarım (24.12.2026): öğrenci son 30 bitmiş testindeki yanlış/boş soruları doğru cevap ve çözümle görür, derse göre süzer (/ogrenci/yanlislarim, StudentMistakeNotebook; sonuç sayfasıyla aynı okuyucu, aynı erişim). Günlük plan, favori/not ve adaptif tekrar yok."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
