@@ -1,0 +1,16 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Duyurular — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/announcements.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<article class="workspace-card">
+    <h1>Duyurular</h1>
+    <p>Çalıştığın kurumların ve derse girdiğin sınıfların duyuruları.</p>
+    {% include 'announcement/_list.html.twig' with { announcements: announcements } only %}
+</article>
+{% endblock %}

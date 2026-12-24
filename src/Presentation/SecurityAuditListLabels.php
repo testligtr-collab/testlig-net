@@ -301,6 +301,7 @@ final class SecurityAuditListLabels
         'privacy_request_rejected' => 'Hesap silme talebi reddedildi',
         'student_note_written' => 'Öğrenciye not yazıldı',
         'attendance_recorded' => 'Yoklama kaydedildi',
+        'announcement_published' => 'Kurum duyurusu yayımlandı',
     ];
 
     /**

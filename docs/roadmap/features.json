@@ -1853,13 +1853,14 @@
       "id": "M25-announcements",
       "module": "M25",
       "title": "Duyurular ve hedefli iletişim",
-      "status": "planned",
-      "source": "5 Ekim 2026 proje devir belgesi §8.12; 2026-12-09 kullanıcı kararıyla eklendi",
+      "status": "partial",
+      "source": "src/Announcement/AnnouncementManager.php",
       "depends_on": [
         "M25-notifications"
       ],
       "evidence": [
-        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
+        "24.12.2026: kurum liderliği /kurum/duyurular ekranından tüm kuruma ya da tek sınıfa, öğrencilere/öğretmenlere/ikisine süreli duyuru yayımlar ve kaldırır; öğrenci /ogrenci/duyurular, öğretmen /ogretmen/duyurular sayfasında yalnız kendi kurum/sınıfına ve rolüne uygun duyuruları görür. Platform geneli duyuru mevcut site bandıyla; veli görünümü ve bildirim gönderimi yok."
       ],
       "pr_links": [],
       "acceptance": "Yetkili yönetici rol veya kurum hedefine duyuru yayımlayabilir; alıcılar bildirim merkezinde görür. E-posta/push kanalı bu dilimde zorunlu değildir; canlı kabul ayrıdır.",

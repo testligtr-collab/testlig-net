@@ -1,0 +1,15 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Duyurular — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/announcements.css') }}">
+{% endblock %}
+
+{% block student_content %}
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with { title: 'Duyurular', description: 'Okulunun ve sınıfının duyuruları.' } only %}
+    {% include 'announcement/_list.html.twig' with { announcements: announcements } only %}
+</div>
+{% endblock %}

@@ -66,6 +66,105 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         parent::tearDown();
     }
 
+    public function testAnnouncementsReachTheRightStudentsAndTeachers(): void
+    {
+        $this->bootPeople();
+        $refs = $this->withKernel(function (): array {
+            $c = static::getContainer();
+            $years = $c->get(\App\Service\AcademicYearManager::class);
+            $classrooms = $c->get(\App\Service\ClassroomManager::class);
+            $enrollments = $c->get(\App\Service\ClassroomStudentEnrollmentManager::class);
+            $teachers = $c->get(\App\Service\ClassroomTeacherAssignmentManager::class);
+            $profiles = $c->get(\App\Service\StudentProfileManager::class);
+            $hasher = $c->get(InvitationCodeDigestHasher::class);
+            $em = $c->get(EntityManagerInterface::class);
+            self::assertInstanceOf(\App\Service\AcademicYearManager::class, $years);
+            self::assertInstanceOf(\App\Service\ClassroomManager::class, $classrooms);
+            self::assertInstanceOf(\App\Service\ClassroomStudentEnrollmentManager::class, $enrollments);
+            self::assertInstanceOf(\App\Service\ClassroomTeacherAssignmentManager::class, $teachers);
+            self::assertInstanceOf(\App\Service\StudentProfileManager::class, $profiles);
+            self::assertInstanceOf(InvitationCodeDigestHasher::class, $hasher);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $owner = $this->user('q-owner@example.com');
+            $ada = $this->institution('Ada Koleji');
+            $year = $years->createPlanned($ada, $owner, '2026-2027', new \DateTimeImmutable('2026-09-01'), new \DateTimeImmutable('2027-06-30'), 'setup');
+            $years->activate($year, $owner, 'setup');
+            $a = $classrooms->create($year, $owner, '3-A', GradeLevel::Grade3, 'setup', 'A');
+            $b = $classrooms->create($year, $owner, '3-B', GradeLevel::Grade3, 'setup', 'B');
+            $request = new \App\Dto\StudentProfileRequest();
+            $request->gradeLevel = GradeLevel::Grade3;
+            $profiles->completeOnboarding($this->user('q-student@example.com'), $request);
+            $repo = $em->getRepository(\App\Entity\InstitutionMembership::class);
+            $student = $repo->findOneBy(['user' => $this->user('q-student@example.com'), 'institution' => $ada]);
+            $teacher = $repo->findOneBy(['user' => $this->user('q-teacher@example.com'), 'institution' => $ada]);
+            self::assertInstanceOf(\App\Entity\InstitutionMembership::class, $student);
+            self::assertInstanceOf(\App\Entity\InstitutionMembership::class, $teacher);
+            $enrollments->enroll($a, $owner, $student, 'setup');
+            $teachers->assign($b, $owner, $teacher, \App\Enum\TeacherAssignmentRole::cases()[0], 'setup');
+            \App\Tests\Support\SchoolListFixtures::completeTeacher($em, $this->user('q-teacher@example.com'));
+            \App\Tests\Support\SchoolListFixtures::assignStudentSchool($em, $this->user('q-student@example.com'));
+
+            return ['a' => $hasher->workspaceReference('classroom', $a->getId()), 'b' => $hasher->workspaceReference('classroom', $b->getId())];
+        });
+
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-teacher@example.com');
+        $teacher->request('GET', '/kurum/duyurular');
+        self::assertResponseStatusCodeSame(403);
+
+        $owner = $this->browser();
+        $this->login($owner, 'q-owner@example.com');
+        foreach ([
+            ['Veli toplantisi Cuma', '', 'everyone'],
+            ['3-A gezisi', $refs['a'], 'students'],
+            ['Ogretmenler kurulu', '', 'teachers'],
+            ['3-B sinavi', $refs['b'], 'students'],
+        ] as [$title, $classroom, $audience]) {
+            $crawler = $owner->request('GET', '/kurum/duyurular');
+            self::assertResponseIsSuccessful();
+            $owner->submit($crawler->filter('[data-testid="announcement-form"]')->form(['title' => $title, 'body' => $title.' ayrintilari', 'classroom' => $classroom, 'audience' => $audience]));
+            self::assertResponseRedirects('/kurum/duyurular');
+        }
+        self::assertSame(4, $this->countTable('announcements'));
+
+        $student = $this->browser();
+        $this->login($student, 'q-student@example.com');
+        $student->request('GET', '/ogrenci/duyurular');
+        self::assertResponseIsSuccessful();
+        $page = (string) $student->getResponse()->getContent();
+        self::assertStringContainsString('Veli toplantisi Cuma', $page);
+        self::assertStringContainsString('3-A gezisi', $page);
+        self::assertStringNotContainsString('Ogretmenler kurulu', $page);
+        self::assertStringNotContainsString('3-B sinavi', $page);
+
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-teacher@example.com');
+        $teacher->request('GET', '/ogretmen/duyurular');
+        self::assertResponseIsSuccessful();
+        $page = (string) $teacher->getResponse()->getContent();
+        self::assertStringContainsString('Veli toplantisi Cuma', $page);
+        self::assertStringContainsString('Ogretmenler kurulu', $page);
+        self::assertStringNotContainsString('3-A gezisi', $page);
+        self::assertStringNotContainsString('3-B sinavi', $page);
+
+        $bora = $this->browser();
+        $this->login($bora, 'q-bora@example.com');
+        $bora->request('GET', '/kurum/duyurular');
+        self::assertStringNotContainsString('Veli toplantisi Cuma', (string) $bora->getResponse()->getContent());
+
+        $owner = $this->browser();
+        $this->login($owner, 'q-owner@example.com');
+        $crawler = $owner->request('GET', '/kurum/duyurular');
+        $item = $crawler->filter('[data-testid="institution-announcements"] li')->reduce(static fn ($li): bool => str_contains($li->text(), 'Veli toplantisi Cuma'));
+        $owner->submit($item->filter('form')->form());
+        self::assertResponseRedirects('/kurum/duyurular');
+        $student = $this->browser();
+        $this->login($student, 'q-student@example.com');
+        $student->request('GET', '/ogrenci/duyurular');
+        self::assertStringNotContainsString('Veli toplantisi Cuma', (string) $student->getResponse()->getContent());
+        self::assertSame(4, $this->auditCount('announcement_published'));
+    }
+
     public function testSuperAdminSeesPerTeacherContentProduction(): void
     {
         $this->bootPeople();
