@@ -6,7 +6,9 @@ namespace App\Service;
 
 use App\Entity\User;
 use App\Enum\UserRole;
+use App\Enum\UserStatus;
 use App\Exception\DuplicateEmailException;
+use App\Exception\DuplicateUsernameException;
 use App\Exception\InvalidUserTransitionException;
 use App\Repository\UserRepository;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -25,6 +27,7 @@ final class UserFactory
         private readonly EmailNormalizer $emailNormalizer,
         private readonly PersonNameNormalizer $nameNormalizer,
         private readonly UserPasswordHasherInterface $passwordHasher,
+        private readonly UsernameNormalizer $usernameNormalizer,
     ) {
     }
 
@@ -76,6 +79,43 @@ final class UserFactory
     ): User {
         $user = $this->create($email, $plainPassword, $firstName, $lastName, $initialRole, $id);
         $this->users->save($user);
+
+        return $user;
+    }
+
+    /**
+     * Creates an institution-managed student account (Görev 82): username login, no
+     * deliverable email, active immediately. Never reachable from public registration.
+     */
+    public function createInstitutionManagedStudent(
+        string $username,
+        string $plainPassword,
+        string $firstName,
+        string $lastName,
+        ?Uuid $id = null,
+    ): User {
+        $normalizedUsername = $this->usernameNormalizer->normalize($username);
+        if ($this->users->existsWithUsername($normalizedUsername)) {
+            throw new DuplicateUsernameException($normalizedUsername);
+        }
+
+        $email = User::managedEmailFor($normalizedUsername);
+        if ($this->users->existsWithNormalizedEmail($email)) {
+            throw new DuplicateUsernameException($normalizedUsername);
+        }
+
+        $user = User::create(
+            email: $email,
+            normalizedEmail: $email,
+            firstName: $this->nameNormalizer->normalize($firstName, 'firstName'),
+            lastName: $this->nameNormalizer->normalize($lastName, 'lastName'),
+            passwordHash: '!',
+            initialRole: UserRole::Student,
+            id: $id ?? new UuidV7(),
+        );
+        $user->markInstitutionManaged($normalizedUsername);
+        $user->transitionTo(UserStatus::Active);
+        $user->setPassword($this->passwordHasher->hashPassword($user, $plainPassword));
 
         return $user;
     }

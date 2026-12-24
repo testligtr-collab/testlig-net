@@ -173,6 +173,20 @@ soruları ayrıca listelenir.
     `ROLE_MODERATOR`) üretmez.
 16. Public öğretmen kaydı doğrudan `ROLE_TEACHER` atamaz; ayrı pending başvuru gerekir.
 17. Öğretmen ve kurum yetkileri doğrulanmadan aktif kurumsal yetkiye dönüşmez.
+18. **Kurum yönetimli öğrenci hesabı (Görev 82, 24.12.2026).** Kurum yöneticisi ya da
+    öğretmen, tek bir öğrenci için **kişisel** hesap açabilir. Bu bir public self-service
+    hesap değildir (madde 11 aynen geçerli) ve ortak hesap değildir (madde 9 aynen
+    geçerli: her öğrenciye ayrı hesap). Kurallar:
+    - `User::$accountOrigin = institution_managed`; giriş benzersiz, küçük harfli
+      `username` ile. Kullanıcı adıyla giriş yalnız bu hesap türünde çalışır.
+    - Hesabın teslim edilebilir e-postası yoktur. Kimlik (`normalizedEmail`) için ayrılmış
+      `.invalid` alanında yer tutucu adres saklanır
+      (`<kullanıcıadı>@ogrenci.testlig.invalid`); bu adrese hiçbir e-posta gönderilmez
+      (`ManagedAccountMailGuardSubscriber`), kullanıcıya gösterilmez.
+    - E-posta ile şifre sıfırlama bu hesapta çalışmaz; şifreyi kurum/öğretmen yeniler.
+    - Hesap yalnız `UserFactory::createInstitutionManagedStudent()` ile, yetkili kurum ya
+      da öğretmen akışından açılır; public kayıt formu bu türü üretemez.
+    - Giriş güvenliği (hız sınırı, kilitleme, CSRF) e-posta girişiyle aynıdır.
 
 ---
 

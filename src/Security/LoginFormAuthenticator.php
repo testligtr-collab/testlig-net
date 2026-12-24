@@ -7,6 +7,7 @@ namespace App\Security;
 use App\Entity\User;
 use App\Repository\UserRepository;
 use App\Service\EmailNormalizer;
+use App\Service\UsernameNormalizer;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -22,7 +23,8 @@ use Symfony\Component\Security\Http\SecurityRequestAttributes;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
 
 /**
- * Form login with normalized-email identifier and safe local redirects only.
+ * Form login with normalized-email identifier (or an institution-managed username)
+ * and safe local redirects only.
  */
 final class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
 {
@@ -36,6 +38,7 @@ final class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
         private readonly UserRepository $users,
         private readonly PostLoginDestinationResolver $postLoginDestination,
         private readonly CatalogLoginReturn $catalogReturn,
+        private readonly UsernameNormalizer $usernameNormalizer,
     ) {
     }
 
@@ -47,11 +50,7 @@ final class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
 
         $request->getSession()->set(SecurityRequestAttributes::LAST_USERNAME, $email);
 
-        try {
-            $normalized = $this->emailNormalizer->normalize($email);
-        } catch (\InvalidArgumentException) {
-            $normalized = mb_strtolower($email, 'UTF-8');
-        }
+        $normalized = $this->resolveIdentifier($email);
 
         return new Passport(
             new UserBadge($normalized, function (string $userIdentifier): ?UserInterface {
@@ -63,6 +62,33 @@ final class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
                 new PasswordUpgradeBadge($password, $this->users),
             ],
         );
+    }
+
+    /**
+     * Email input resolves to the normalized email. Input without "@" is a username of an
+     * institution-managed student account (Görev 82); it resolves to that account's
+     * identifier so throttling and the session keep using one identifier per account.
+     * An unknown username resolves to a value that matches no account.
+     */
+    private function resolveIdentifier(string $input): string
+    {
+        if (!str_contains($input, '@')) {
+            $username = $this->usernameNormalizer->slug($input);
+            if ($this->usernameNormalizer->isValid($username)) {
+                $user = $this->users->findOneByUsername($username);
+                if (null !== $user && $user->isInstitutionManaged()) {
+                    return $user->getUserIdentifier();
+                }
+            }
+
+            return 'username:'.('' !== $username ? $username : mb_strtolower($input, 'UTF-8'));
+        }
+
+        try {
+            return $this->emailNormalizer->normalize($input);
+        } catch (\InvalidArgumentException) {
+            return mb_strtolower($input, 'UTF-8');
+        }
     }
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): RedirectResponse
