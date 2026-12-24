@@ -1,0 +1,26 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Sınıfa katıl — Testlig{% endblock %}
+
+{% block student_content %}
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Sınıfa katıl',
+        description: 'Öğretmeninin verdiği katılım kodunu yaz. Kod 6 harf ve rakamdan oluşur (ör. ABC-234).',
+    } only %}
+    <section class="pui-card pui-card--pad">
+        {% if error %}<p class="form-error" role="alert" data-testid="join-error">{{ error }}</p>{% endif %}
+        {% if preview %}
+            <p class="pui-muted-copy" data-testid="join-preview"><strong>{{ preview.institution.name }}</strong> · {{ preview.name }} · {{ preview.gradeLevel.value }}. sınıf</p>
+        {% endif %}
+        <form method="post" class="pui-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('student_classroom_join') }}">
+            <div class="pui-field">
+                <label for="join-code">Katılım kodu</label>
+                <input id="join-code" name="kod" value="{{ code }}" required maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+            </div>
+            <button type="submit" class="pui-btn pui-btn--solid">Sınıfa katıl</button>
+        </form>
+    </section>
+</div>
+{% endblock %}

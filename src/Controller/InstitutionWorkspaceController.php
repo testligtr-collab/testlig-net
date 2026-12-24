@@ -30,6 +30,7 @@ use App\Service\InstitutionStudentInvitationManager;
 use App\Service\InstitutionTeacherInvitationManager;
 use App\Service\InstitutionWorkspaceGate;
 use App\Service\InstitutionWorkspaceQuery;
+use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -110,6 +111,7 @@ final class InstitutionWorkspaceController extends AbstractController
         return $this->render('institution/classroom.html.twig', $this->frame($this->gate->resolve($this->account()), 'classrooms', [
             'detail' => $detail,
             'assign_teachers' => $this->teacherAssignments->candidates($this->account(), $institution, strtolower($reference)),
+            'is_personal' => PersonalTeacherWorkspace::isPersonal($institution),
         ]));
     }
 

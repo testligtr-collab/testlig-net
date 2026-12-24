@@ -191,6 +191,10 @@ framework:
             policy: 'sliding_window'
             limit: 10
             interval: '15 minutes'
+        classroom_join_code:
+            policy: 'sliding_window'
+            limit: 10
+            interval: '15 minutes'
 
         qna_question_create:
             policy: 'sliding_window'
@@ -391,6 +395,10 @@ when@test:
             institution_student_invite_resend:
                 policy: 'no_limit'
             institution_student_invite_accept:
+                policy: 'fixed_window'
+                limit: 40
+                interval: '15 minutes'
+            classroom_join_code:
                 policy: 'fixed_window'
                 limit: 40
                 interval: '15 minutes'

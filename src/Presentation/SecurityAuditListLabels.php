@@ -46,6 +46,8 @@ final class SecurityAuditListLabels
         'institution_student_invite_accepted' => 'Kurum öğrenci daveti kabul edildi',
         'institution_managed_student_created' => 'Kurum öğrenci hesabı açtı',
         'institution_managed_student_password_reset' => 'Kurum öğrenci şifresini yeniledi',
+        'classroom_join_code_used' => 'Öğrenci katılım koduyla sınıfa katıldı',
+        'classroom_join_code_rotated' => 'Sınıf katılım kodu yenilendi',
         'academic_year_created' => 'Akademik yıl oluşturuldu',
         'academic_year_activated' => 'Akademik yıl etkinleştirildi',
         'academic_year_closed' => 'Akademik yıl kapatıldı',
