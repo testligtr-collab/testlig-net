@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Enum\GradeLevel;
 use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\RequiresFeature;
 use App\Service\Admin\AdminPagination;
@@ -35,7 +36,13 @@ final class PublicQnaController extends AbstractController
         $subjectParam = trim($request->query->getString('ders'));
         $activeSubjectSlug = '' !== $subjectParam ? mb_strtolower($subjectParam, 'UTF-8') : null;
 
-        $page = $this->showcaseQuery->listPublished($pageNumber, $activeSubjectSlug);
+        $grade = GradeLevel::tryFrom($request->query->getInt('sinif'));
+        if (null !== $grade && $grade->value > 8) {
+            $grade = null;
+        }
+        $search = mb_substr(trim($request->query->getString('q')), 0, 80);
+        $sort = 'eski' === $request->query->getString('sirala') ? 'old' : 'new';
+        $page = $this->showcaseQuery->listPublished($pageNumber, $activeSubjectSlug, $grade, $search, $sort);
         $canonical = null !== $activeSubjectSlug
             ? $this->generateUrl('app_public_qna_index', ['ders' => $activeSubjectSlug], UrlGeneratorInterface::ABSOLUTE_URL)
             : $this->generateUrl('app_public_qna_index', [], UrlGeneratorInterface::ABSOLUTE_URL);
@@ -43,6 +50,9 @@ final class PublicQnaController extends AbstractController
         $response = $this->render('public_qna/index.html.twig', [
             'page' => $page,
             'active_subject' => $activeSubjectSlug ?? '',
+            'active_grade' => $grade?->value,
+            'search' => $search,
+            'sort' => 'old' === $sort ? 'eski' : 'yeni',
             'canonical_url' => $canonical,
         ]);
 
