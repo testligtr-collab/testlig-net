@@ -20,6 +20,7 @@
     {% set recon_value = filters.needs_reconciliation is same as(true) ? '1' : (filters.needs_reconciliation is same as(false) ? '0' : '') %}
     <div class="container-xl aui-page admin-payment-page tl-p4 tl-p4-listpage">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Finans',
             title: 'Ödemeler',
             description: 'Ödeme denemelerini durum ve tutarlarıyla buradan görürsün.'
         } only %}
@@ -31,9 +32,18 @@
             active: filtering,
             clear_href: path('app_admin_payments'),
             fields: [
-                { kind: 'text', id: 'payment-filter-status', name: 'status', label: 'Durum', value: filters.status|default(''), placeholder: 'initiated' },
+                { kind: 'select', id: 'payment-filter-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Tüm durumlar', options: [
+                    { value: 'initiated', label: 'Başlatıldı' },
+                    { value: 'authorized', label: 'Yetkilendirildi' },
+                    { value: 'captured', label: 'Tahsil edildi' },
+                    { value: 'failed', label: 'Başarısız' },
+                    { value: 'cancelled', label: 'İptal' }
+                ] },
                 { kind: 'text', id: 'payment-filter-provider', name: 'provider', label: 'Sağlayıcı', value: filters.provider|default('') },
-                { kind: 'text', id: 'payment-filter-environment', name: 'environment', label: 'Ortam', value: filters.environment|default(''), placeholder: 'sandbox' },
+                { kind: 'select', id: 'payment-filter-environment', name: 'environment', label: 'Ortam', value: filters.environment|default(''), blank_label: 'Tüm ortamlar', options: [
+                    { value: 'sandbox', label: 'Test ortamı' },
+                    { value: 'production', label: 'Canlı' }
+                ] },
                 { kind: 'date', id: 'payment-filter-from', name: 'created_from', label: 'Başlangıç', value: filters.created_from|default('') },
                 { kind: 'date', id: 'payment-filter-to', name: 'created_to', label: 'Bitiş', value: filters.created_to|default('') },
                 { kind: 'text', id: 'payment-filter-order', name: 'order_public_reference', label: 'Sipariş referansı', value: filters.order_public_reference|default('') },

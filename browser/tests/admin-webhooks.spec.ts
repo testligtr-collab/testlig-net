@@ -73,8 +73,8 @@ test('admin webhook list layout, tabs, empty rejected, long event type, paginati
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/webhook?tab=dead_letter');
-    await expect(page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'Ölü mektup' })).toHaveAttribute('aria-current', 'page');
-    await expect(page.locator('.aui-chip:visible', { hasText: 'Ölü mektup' }).first()).toBeVisible();
+    await expect(page.locator('.admin-webhook-tabs .aui-tabs__link', { hasText: 'İşlenemedi' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('.aui-chip:visible', { hasText: 'İşlenemedi' }).first()).toBeVisible();
     await expect(page.getByRole('heading', { level: 2, name: 'Bildirim listesi' })).toBeVisible();
     await expect(page.getByText('payload_hash')).toHaveCount(0);
     await assertTabsReachable(page, viewport.width);

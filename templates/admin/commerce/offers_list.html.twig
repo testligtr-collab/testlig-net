@@ -12,6 +12,7 @@
 {% set billing_labels = { one_time: 'Tek sefer', recurring: 'Yinelenen' } %}
 <div class="container-xl aui-page tl-p4 tl-p4-listpage">
     {% include 'admin/_ui/page_header.html.twig' with {
+        pretitle: 'Satış',
         title: 'Teklifler',
         description: 'Satışa sunulan teklifleri ve fiyatlarını buradan görürsün.'
     } only %}

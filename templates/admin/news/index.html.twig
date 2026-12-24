@@ -19,9 +19,37 @@
             actions: [{ kind: 'create', label: 'Yeni haber', href: path('app_admin_news_new') }]
         } only %}
 
+        {% set news_total = status_counts|reduce((sum, n) => sum + n, 0) %}
+        {% include 'admin/_ui/stat_row.html.twig' with {
+            aria_label: 'Haber durumları',
+            items: [
+                { label: 'Toplam', value: news_total, tone: 'info', icon: 'clipboard' },
+                { label: 'Taslak', value: status_counts.draft|default(0), tone: 'neutral', icon: 'clipboard' },
+                { label: 'İncelemede', value: status_counts.in_review|default(0), tone: 'warning', icon: 'clipboard' },
+                { label: 'Yayında', value: status_counts.published|default(0), tone: 'success', icon: 'clipboard' }
+            ]
+        } only %}
+
+        {% include 'admin/_ui/tabs.html.twig' with {
+            aria_label: 'Haber durumu filtresi',
+            items: [
+                { id: 'all', label: 'Tümü', href: path('app_admin_news'), current: active_status == '', count: news_total },
+                { id: 'draft', label: 'Taslak', href: path('app_admin_news', {durum: 'taslak'}), current: active_status == 'taslak', count: status_counts.draft|default(0) },
+                { id: 'in_review', label: 'İncelemede', href: path('app_admin_news', {durum: 'incelemede'}), current: active_status == 'incelemede', count: status_counts.in_review|default(0) },
+                { id: 'published', label: 'Yayında', href: path('app_admin_news', {durum: 'yayinda'}), current: active_status == 'yayinda', count: status_counts.published|default(0) },
+                { id: 'archived', label: 'Arşiv', href: path('app_admin_news', {durum: 'arsiv'}), current: active_status == 'arsiv', count: status_counts.archived|default(0) }
+            ]
+        } only %}
+
         <div class="aui-split">
             <div class="aui-split__main aui-news-list">
-                {% if articles is empty %}
+                {% if articles is empty and active_status != '' %}
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: 'Bu durumda haber yok',
+                        body: 'Başka bir sekme seçebilir veya tüm haberlere dönebilirsin.',
+                        count_label: '0 kayıt'
+                    } only %}
+                {% elseif articles is empty %}
                     {% include 'admin/_ui/empty_state.html.twig' with {
                         title: 'Henüz haber yok',
                         body: 'İlk haberi taslak olarak kaydedebilirsin.',

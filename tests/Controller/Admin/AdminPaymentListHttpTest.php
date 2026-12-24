@@ -143,9 +143,9 @@ final class AdminPaymentListHttpTest extends WebTestCase
         self::assertSelectorTextContains('body', $failedLaterRef);
         self::assertSelectorExists('a.aui-link-strong[href="/yonetim/odemeler"]');
         $crawler = $client->getCrawler();
-        self::assertSame('failed', $crawler->filter('#payment-filter-status')->attr('value'));
+        self::assertSame('failed', $crawler->filter('#payment-filter-status option[selected]')->attr('value'));
         self::assertSame('sandbox_provider', $crawler->filter('#payment-filter-provider')->attr('value'));
-        self::assertSame('sandbox', $crawler->filter('#payment-filter-environment')->attr('value'));
+        self::assertSame('sandbox', $crawler->filter('#payment-filter-environment option[selected]')->attr('value'));
         self::assertSelectorTextContains('.aui-pagination', '25/sayfa');
         self::assertSelectorTextContains('.aui-pagination', 'içinden');
         self::assertSelectorNotExists('.aui-pagination a');
@@ -171,7 +171,7 @@ final class AdminPaymentListHttpTest extends WebTestCase
         $client->request('GET', $nextHref);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('.aui-pagination', 'içinden');
-        self::assertSame('failed', $client->getCrawler()->filter('#payment-filter-status')->attr('value'));
+        self::assertSame('failed', $client->getCrawler()->filter('#payment-filter-status option[selected]')->attr('value'));
         self::assertSelectorExists('a[href="/yonetim/odemeler/'.$failedEarlierId.'"]');
         self::assertSelectorNotExists('a[href="/yonetim/odemeler/'.$failedLaterId.'"]');
         self::assertSelectorTextContains('body', $failedEarlierRef);

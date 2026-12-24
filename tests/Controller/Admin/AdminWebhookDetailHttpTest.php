@@ -186,7 +186,7 @@ final class AdminWebhookDetailHttpTest extends WebTestCase
 
         $client->request('GET', '/yonetim/webhook/'.$dead->getId()->toRfc4122());
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-webhook-detail__status', 'Ölü mektup');
+        self::assertSelectorTextContains('.admin-webhook-detail__status', 'İşlenemedi');
         self::assertSelectorExists('form[name="admin_webhook_dead_letter_requeue"]');
         self::assertSelectorExists('form[action$="/yeniden-dene"]');
         self::assertSelectorExists('input[name="admin_webhook_dead_letter_requeue[_token]"]');

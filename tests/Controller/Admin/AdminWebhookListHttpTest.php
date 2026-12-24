@@ -155,8 +155,8 @@ final class AdminWebhookListHttpTest extends WebTestCase
 
         $client->request('GET', '/yonetim/webhook', ['tab' => 'dead_letter']);
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.admin-webhook-tabs a[aria-current="page"]', 'Ölü mektup');
-        self::assertSelectorTextContains('body', 'Ölü mektup');
+        self::assertSelectorTextContains('.admin-webhook-tabs a[aria-current="page"]', 'İşlenemedi');
+        self::assertSelectorTextContains('body', 'İşlenemedi');
         self::assertSelectorExists('a[href="/yonetim/webhook/'.$deadId.'"]');
         self::assertSelectorNotExists('a[href="/yonetim/webhook/'.$receivedId.'"]');
         self::assertStringNotContainsString($deadRef, (string) $client->getResponse()->getContent());
