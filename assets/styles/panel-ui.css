@@ -1820,3 +1820,42 @@ body[data-panel-role] .pui-card {
         display: none;
     }
 }
+
+/* Düğme renk birliği (24.12): panellerde birincil düğme her zaman rolün vurgu rengi,
+   ikincil düğme beyaz çerçeveli. Eski .btn / .btn--cta / .btn--primary (panel içeriğinde)
+   ve .pui-btn--solid / .pui-btn--primary aynı görünür; tehlikeli işlem (.btn--danger,
+   .pui-btn--warn) kendi renginde kalır. */
+body[data-panel-role] .pui-content .btn:not(.btn--ghost):not(.btn--danger):not(.btn--link),
+body[data-panel-role] .pui-btn--solid,
+body[data-panel-role] .pui-btn--primary {
+    background: var(--pui-accent);
+    border-color: var(--pui-accent);
+    color: #fff;
+}
+body[data-panel-role] .pui-content .btn:not(.btn--ghost):not(.btn--danger):not(.btn--link):hover,
+body[data-panel-role] .pui-content .btn:not(.btn--ghost):not(.btn--danger):not(.btn--link):focus-visible,
+body[data-panel-role] .pui-btn--solid:hover,
+body[data-panel-role] .pui-btn--solid:focus-visible,
+body[data-panel-role] .pui-btn--primary:hover,
+body[data-panel-role] .pui-btn--primary:focus-visible {
+    background: var(--pui-accent-strong);
+    border-color: var(--pui-accent-strong);
+    color: #fff;
+}
+body[data-panel-role] .pui-content .btn--ghost {
+    background: #fff;
+    border: 1px solid #D5DCEB;
+    color: var(--pui-ink);
+}
+body[data-panel-role] .pui-content .btn--ghost:hover,
+body[data-panel-role] .pui-content .btn--ghost:focus-visible,
+body[data-panel-role] .pui-btn--ghost:hover,
+body[data-panel-role] .pui-btn--ghost:focus-visible {
+    background: var(--pui-accent-soft);
+    border-color: var(--pui-accent);
+    color: var(--pui-accent-ink);
+}
+body[data-panel-role] .pui-content .btn {
+    border-radius: var(--pui-radius-sm);
+    font-weight: 600;
+}
