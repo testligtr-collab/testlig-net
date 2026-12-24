@@ -18,8 +18,9 @@
         label: selected_help_page.title ~ ' — yayında değil (kaydetmeden önce temizleyin veya yeniden yayımlayın)'
     }]) %}
 {% endif %}
-<div class="container-xl aui-page admin-contact-page tl-p4 tl-p4-detail">
+<div class="container-xl aui-page admin-contact-page tl-set">
     {% include 'admin/_ui/page_header.html.twig' with {
+        pretitle: 'Destek',
         title: 'İletişim ve Destek',
         description: 'Ziyaretçilere gösterilecek herkese açık destek kanalını tek kayıt işlemiyle yönetirsin.',
         actions: [
@@ -35,157 +36,148 @@
         } only %}
     {% endif %}
 
-    {% embed 'admin/_ui/form_section.html.twig' with { title: 'Mevcut yayın durumu', heading_id: 'contact-status-heading' } %}
-        {% block content %}
-            <dl class="aui-kv">
-                <div class="aui-kv__item">
-                    <dt>Yapılandırma durumu</dt>
-                    <dd>
-                        {% include 'admin/_ui/status_chip.html.twig' with {
-                            code: resolved.isCustomActive() ? 'active' : 'draft',
-                            label: resolved.isCustomActive() ? 'Özel iletişim bilgileri etkin' : 'Kayıt yok — boş durum',
-                            variant: resolved.isCustomActive() ? 'success' : 'neutral',
-                            testid: 'contact-settings-state'
-                        } only %}
-                    </dd>
-                </div>
-                {% if updated_at_local is not null %}
-                    <div class="aui-kv__item">
-                        <dt>Son güncelleme</dt>
-                        <dd>{{ updated_at_local }}</dd>
-                    </div>
-                {% endif %}
-            </dl>
-            {% if not resolved.hasSavedRecord %}
-                <p class="aui-help">Henüz kayıt yok. Destek adresi girilmeden kaydetmek güvenlidir; ziyaretçiler boş durumu görmeye devam eder. Gerçek bir adres yazılmadıkça örnek adres üretilmez.</p>
-            {% endif %}
-        {% endblock %}
-    {% endembed %}
+    <div class="tl-set-status">
+        <h2 class="visually-hidden" id="contact-status-heading">Mevcut yayın durumu</h2>
+        <span class="tl-set-status__item">
+            <span class="tl-set-status__label">Durum</span>
+            {% include 'admin/_ui/status_chip.html.twig' with {
+                code: resolved.isCustomActive() ? 'active' : 'draft',
+                label: resolved.isCustomActive() ? 'Özel iletişim bilgileri etkin' : 'Kayıt yok — boş durum',
+                variant: resolved.isCustomActive() ? 'success' : 'neutral',
+                testid: 'contact-settings-state'
+            } only %}
+        </span>
+        {% if updated_at_local is not null %}
+            <span class="tl-set-status__item">
+                <span class="tl-set-status__label">Son güncelleme</span>
+                <span class="tl-set-status__value">{{ updated_at_local }}</span>
+            </span>
+        {% endif %}
+        <span class="tl-set-status__tech">
+            {% include 'admin/_ui/tech_details.html.twig' with {
+                items: [
+                    { label: 'Yapılandırma sürümü', value: resolved.version, testid: 'contact-version' }
+                ]
+            } only %}
+        </span>
+    </div>
+    {% if not resolved.hasSavedRecord %}
+        <p class="tl-set-hint">Henüz kayıt yok. Destek adresi girilmeden kaydetmek güvenlidir; ziyaretçiler boş durumu görmeye devam eder.</p>
+    {% endif %}
 
-    {% embed 'admin/_ui/form_section.html.twig' with {
-        title: 'Kurallar ve korunan alanlar',
-        heading_id: 'contact-rules-heading',
-        description: 'Bu ayarlar yalnız ziyaretçi iletişim bilgisini etkiler.'
-    } %}
-        {% block content %}
-            <details class="tl-rules-details">
-                <summary>Ayrıntıları göster</summary>
-                <ul class="aui-list">
-                    <li><strong>Destek e-posta adresi herkese açık gösterilir.</strong> Bu alan hesap e-postası, sistem gönderici adresi veya SMTP ayarı değildir; otomatik kopyalanmaz.</li>
-                    <li>Tek bir e-posta adresi kabul edilir. Satır sonu, birden çok alıcı, mailto parametresi, HTML ve serbest URL reddedilir.</li>
-                    <li>Açıklama düz metindir; HTML veya kontrol karakteri girilemez. Yardım bağlantısı yalnız yayındaki bir CMS sayfasından seçilir; adres sunucuda üretilir.</li>
-                    <li>E-posta gönderici yapılandırması, SMTP, giriş ve parola sıfırlama akışları değişmez.</li>
-                    <li>İletişim formu, destek talebi kuyruğu, otomatik e-posta gönderimi ve canlı sohbet bu ekranın kapsamında değildir.</li>
-                </ul>
-            </details>
-        {% endblock %}
-    {% endembed %}
-
-    {% embed 'admin/_ui/form_section.html.twig' with {
-        title: 'Herkese açık destek bilgileri',
-        heading_id: 'contact-form-heading',
-        description: 'Boş alanlar ziyaretçi sayfasında gösterilmez. Yardım sayfası seçiliyken kaydetme anında hâlâ yayında olması gerekir.'
-    } %}
-        {% block content %}
-            <form method="post" action="{{ path('app_admin_contact_support_save') }}" class="aui-form admin-contact-form" novalidate>
+    <div class="tl-set-grid">
+        <div class="tl-set-main">
+            <form method="post" action="{{ path('app_admin_contact_support_save') }}" class="aui-form admin-contact-form" novalidate aria-labelledby="contact-form-heading">
                 <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
                 <input type="hidden" name="expected_version" value="{{ resolved.version }}">
 
-                {% include 'admin/_ui/field.html.twig' with {
-                    kind: 'email',
-                    id: 'contact-support-email',
-                    name: 'support_email',
-                    label: 'Destek e-posta adresi (isteğe bağlı)',
-                    value: stored.support_email,
-                    placeholder: 'ornek@destek.example',
-                    help: 'Bu adres ziyaretçilere açık gösterilir. Hesap veya sistem gönderici adresi buraya kopyalanmaz.',
-                    attrs: { maxlength: 180, autocomplete: 'off', inputmode: 'email', 'data-testid': 'contact-support-email' }
-                } only %}
+                <section class="card tl-set-card">
+                    <header class="tl-set-card__head">
+                        <span class="tl-set-card__icon tl-set-card__icon--mail" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="tl-set-card__title" id="contact-form-heading">Herkese açık destek bilgileri</h2>
+                            <p class="tl-set-card__desc">İletişim sayfasında ve footer'daki "Yardım" bağlantısında görünür. Boş alanlar gösterilmez.</p>
+                        </div>
+                    </header>
+                    <div class="tl-set-card__body">
+                        <div class="aui-field tl-set-field">
+                            <div class="tl-set-field__top">
+                                <label class="aui-label" for="contact-support-email">Destek e-posta adresi</label>
+                                <span class="tl-set-field__meta">İsteğe bağlı</span>
+                            </div>
+                            <input class="aui-control" id="contact-support-email" type="email" name="support_email" value="{{ stored.support_email }}" placeholder="destek@testlig.net" maxlength="180" autocomplete="off" inputmode="email" data-testid="contact-support-email">
+                            <p class="aui-help">Ziyaretçilere açık gösterilir. Tek bir adres yazılır.</p>
+                        </div>
+                        <div class="aui-field tl-set-field">
+                            <div class="tl-set-field__top">
+                                <label class="aui-label" for="contact-support-description">Destek açıklaması</label>
+                                <span class="tl-set-field__meta">İsteğe bağlı · en çok {{ limits.description }} karakter</span>
+                            </div>
+                            <textarea class="aui-control" id="contact-support-description" name="support_description" rows="3" maxlength="{{ limits.description }}" placeholder="Örn. Hafta içi 09:00–18:00 arasında yanıt veriyoruz." data-testid="contact-support-description">{{ stored.description }}</textarea>
+                            <p class="aui-help">Düz metin; HTML kabul edilmez.</p>
+                        </div>
+                        <div class="aui-field tl-set-field">
+                            <div class="tl-set-field__top">
+                                <label class="aui-label" for="contact-help-page">Yardım sayfası</label>
+                                <span class="tl-set-field__meta">İsteğe bağlı · yalnız yayındaki sayfalar</span>
+                            </div>
+                            <select class="aui-control" id="contact-help-page" name="help_page_id" data-testid="contact-help-page">
+                                {% for option in help_options %}
+                                    <option value="{{ option.value }}"{% if stored.help_page_id|default('') == option.value %} selected{% endif %}>{{ option.label }}</option>
+                                {% endfor %}
+                            </select>
+                            <p class="aui-help">Footer'daki "Yardım" bağlantısı da bu sayfaya gider. Sayfa yayından kalkarsa bağlantı gizlenir.</p>
+                        </div>
+                    </div>
+                </section>
 
-                {% include 'admin/_ui/field.html.twig' with {
-                    kind: 'textarea',
-                    id: 'contact-support-description',
-                    name: 'support_description',
-                    label: 'Destek açıklaması (isteğe bağlı, en fazla ' ~ limits.description ~ ' karakter)',
-                    value: stored.description,
-                    placeholder: 'Kısa ve düz metin destek notu',
-                    help: 'Düz metin; HTML kabul edilmez.',
-                    rows: 3,
-                    attrs: { maxlength: limits.description, 'data-testid': 'contact-support-description' }
-                } only %}
-
-                {% include 'admin/_ui/field.html.twig' with {
-                    kind: 'select',
-                    id: 'contact-help-page',
-                    name: 'help_page_id',
-                    label: 'Yardım sayfası (isteğe bağlı, yalnız yayındaki CMS sayfaları)',
-                    value: stored.help_page_id|default(''),
-                    options: help_options,
-                    help: 'Sayfa kimliği saklanır; ziyaretçi adresi mevcut /sayfalar/{slug} rotasından üretilir. Form açıldıktan sonra yayından kaldırılan sayfa yeni hedef olarak kabul edilmez. Bu seçim aynı zamanda ana sayfa footer’daki “Yardım” bağlantısını besler.',
-                    attrs: { 'data-testid': 'contact-help-page' }
-                } only %}
-
-                {% include 'admin/_ui/form_actions.html.twig' with {
-                    actions: [
-                        { kind: 'primary', label: 'İletişim bilgilerini kaydet', type: 'submit' },
-                        { kind: 'secondary', label: 'İletişim sayfasını aç', href: path('app_contact') }
-                    ]
-                } only %}
+                <div class="tl-set-actions">
+                    {% include 'admin/_ui/button.html.twig' with { kind: 'primary', label: 'İletişim bilgilerini kaydet', type: 'submit' } only %}
+                    {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', label: 'İletişim sayfasını aç', href: path('app_contact') } only %}
+                </div>
             </form>
-        {% endblock %}
-    {% endembed %}
 
-    {% embed 'admin/_ui/form_section.html.twig' with {
-        title: 'Ziyaretçi önizlemesi (kaydedilmiş değerlerle)',
-        heading_id: 'contact-preview-heading',
-        description: 'Bu önizleme gerçek çözüm değerlerini gösterir ve kayıt yapmaz.',
-        testid: 'contact-preview'
-    } %}
-        {% block content %}
-            {% if resolved.isEmpty() %}
-                <p class="aui-help" data-testid="contact-preview-empty">Şu anda herkese açık bir destek iletişim bilgisi yayımlanmamış.</p>
-            {% else %}
-                <div class="aui-preview">
-                    {% if resolved.description is not empty %}
-                        <p data-testid="contact-preview-description">{{ resolved.description }}</p>
-                    {% endif %}
-                    {% if resolved.hasSupportEmail() %}
-                        <p><a href="mailto:{{ resolved.supportEmail }}" data-testid="contact-preview-email">{{ resolved.supportEmail }}</a></p>
-                    {% endif %}
-                    {% if resolved.hasHelpLink() %}
-                        <p><a href="{{ resolved.helpPageUrl }}" data-testid="contact-preview-help">{{ resolved.helpPageTitle }}</a></p>
+            <details class="card tl-set-more">
+                <summary class="tl-set-more__head" id="contact-rules-heading">Kurallar ve korunan alanlar</summary>
+                <ul class="aui-list tl-set-more__body">
+                    <li><strong>Destek e-posta adresi herkese açık gösterilir.</strong> Hesap e-postası, sistem gönderici adresi veya SMTP ayarı değildir; otomatik kopyalanmaz.</li>
+                    <li>Tek bir e-posta adresi kabul edilir. Satır sonu, birden çok alıcı, mailto parametresi, HTML ve serbest adres reddedilir.</li>
+                    <li>Açıklama düz metindir. Yardım bağlantısı yalnız yayındaki bir sayfadan seçilir; adres sunucuda üretilir.</li>
+                    <li>E-posta gönderici ayarları, giriş ve parola sıfırlama akışları bu ekrandan değişmez.</li>
+                    <li>İletişim formu, destek talepleri ve canlı sohbet bu ekranın kapsamında değildir.</li>
+                </ul>
+            </details>
+
+            {% if resolved.hasSavedRecord %}
+                <section class="card tl-set-danger" aria-labelledby="contact-reset-heading">
+                    <div>
+                        <h2 class="tl-set-danger__title" id="contact-reset-heading">Varsayılana dön</h2>
+                        <p class="tl-set-danger__desc">Kaydedilmiş iletişim bilgileri silinir; ziyaretçi sayfası boş duruma döner. Diğer site ayarları etkilenmez.</p>
+                    </div>
+                    <form
+                        method="post"
+                        action="{{ path('app_admin_contact_support_reset') }}"
+                        data-controller="confirm-submit"
+                        data-action="submit->confirm-submit#submit"
+                        data-confirm-submit-message-value="Kaydedilmiş iletişim bilgileri silinsin ve varsayılana dönülsün mü?"
+                    >
+                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
+                        <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+                        {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', label: 'Varsayılana dön', type: 'submit' } only %}
+                    </form>
+                </section>
+            {% endif %}
+        </div>
+
+        <aside class="tl-set-side" data-testid="contact-preview" aria-labelledby="contact-preview-heading">
+            <div class="card tl-set-preview">
+                <div class="tl-set-preview__head">
+                    <h2 class="tl-set-preview__title" id="contact-preview-heading">Ziyaretçi önizlemesi</h2>
+                    <span class="tl-set-preview__note">Kaydedilmiş değerler</span>
+                </div>
+                <div class="tl-set-preview__block">
+                    <span class="tl-set-preview__label">İletişim sayfası</span>
+                    {% if resolved.isEmpty() %}
+                        <p class="tl-contact-prev__empty" data-testid="contact-preview-empty">Şu anda herkese açık bir destek iletişim bilgisi yayımlanmamış.</p>
+                    {% else %}
+                        <div class="tl-contact-prev">
+                            <strong class="tl-contact-prev__title">Bize ulaşın</strong>
+                            {% if resolved.description is not empty %}
+                                <p class="tl-contact-prev__desc" data-testid="contact-preview-description">{{ resolved.description }}</p>
+                            {% endif %}
+                            {% if resolved.hasSupportEmail() %}
+                                <span class="tl-contact-prev__row"><span class="tl-contact-prev__ico" aria-hidden="true">@</span><a href="mailto:{{ resolved.supportEmail }}" data-testid="contact-preview-email">{{ resolved.supportEmail }}</a></span>
+                            {% endif %}
+                            {% if resolved.hasHelpLink() %}
+                                <span class="tl-contact-prev__row"><span class="tl-contact-prev__ico" aria-hidden="true">?</span><a href="{{ resolved.helpPageUrl }}" data-testid="contact-preview-help">{{ resolved.helpPageTitle }}</a></span>
+                            {% endif %}
+                        </div>
                     {% endif %}
                 </div>
-            {% endif %}
-        {% endblock %}
-    {% endembed %}
-
-    {% if resolved.hasSavedRecord %}
-        {% embed 'admin/_ui/form_section.html.twig' with {
-            title: 'Varsayılana dön',
-            heading_id: 'contact-reset-heading',
-            description: 'Kaydedilmiş iletişim bilgileri silinir; ziyaretçi sayfası boş duruma döner. Menü/footer, SEO, yasal bağlantılar ve diğer site ayarları etkilenmez.'
-        } %}
-            {% block content %}
-                <form
-                    method="post"
-                    action="{{ path('app_admin_contact_support_reset') }}"
-                    data-controller="confirm-submit"
-                    data-action="submit->confirm-submit#submit"
-                    data-confirm-submit-message-value="Kaydedilmiş iletişim bilgileri silinsin ve varsayılana dönülsün mü?"
-                >
-                    <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
-                    <input type="hidden" name="expected_version" value="{{ resolved.version }}">
-                    {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', label: 'Varsayılana dön', type: 'submit' } only %}
-                </form>
-            {% endblock %}
-        {% endembed %}
-    {% endif %}
-
-    {% include 'admin/_ui/tech_details.html.twig' with {
-        items: [
-            { label: 'Yapılandırma sürümü', value: resolved.version, testid: 'contact-version' }
-        ]
-    } only %}
+            </div>
+        </aside>
+    </div>
 </div>
 {% endblock %}

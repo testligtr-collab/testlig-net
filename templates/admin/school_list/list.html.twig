@@ -118,6 +118,50 @@
             </section>
         {% endif %}
 
+        {% if tree.total == 0 and pending_count == 0 %}
+            <section class="card tl-school-start" aria-labelledby="school-start-heading" data-testid="school-start">
+                <div class="tl-school-start__intro">
+                    <span class="tl-school-start__icon" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10 12 5l9 5-9 5z"></path><path d="M7 12v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"></path><path d="M21 10v5"></path></svg>
+                    </span>
+                    <div>
+                        <h2 class="tl-school-start__title" id="school-start-heading">Okul listesini doldur</h2>
+                        <p class="tl-school-start__desc">Öğrenci ve öğretmenler üye olurken okullarını bu listeden seçer. MEB okul listesini Excel ile bir kerede yükleyebilirsin.</p>
+                    </div>
+                </div>
+                <ol class="tl-school-start__steps">
+                    <li class="tl-school-step">
+                        <span class="tl-school-step__num">1</span>
+                        <div class="tl-school-step__text">
+                            <strong>Şablonu indir</strong>
+                            <span>İl · İlçe · Okul adı · Tür · Kademe · MEB kodu sütunları hazır gelir.</span>
+                            <span class="tl-school-step__links">
+                                <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_school_template', { format: 'xlsx' }) }}">Excel şablonu</a>
+                                <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_school_template', { format: 'csv' }) }}">CSV şablonu</a>
+                            </span>
+                        </div>
+                    </li>
+                    <li class="tl-school-step">
+                        <span class="tl-school-step__num">2</span>
+                        <div class="tl-school-step__text">
+                            <strong>Okulları doldur</strong>
+                            <span>Aynı MEB kodu tekrar yüklenirse kayıt güncellenir, yoksa eklenir.</span>
+                        </div>
+                    </li>
+                    <li class="tl-school-step">
+                        <span class="tl-school-step__num">3</span>
+                        <div class="tl-school-step__text">
+                            <strong>Yükle</strong>
+                            <span>Önce önizleme gösterilir; onaylayınca kaydedilir.</span>
+                            <span class="tl-school-step__links">
+                                <a class="btn btn-sm btn-primary aui-btn aui-btn--primary aui-btn--small" href="{{ path('app_admin_school_import') }}">Excel ile yükle</a>
+                            </span>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+        {% endif %}
+
         <div class="admin-school-layout">
             <aside class="admin-school-side">
                 <nav class="card admin-school-tree" aria-label="İl ve ilçe ağacı" data-testid="school-tree" data-controller="school-tree-search">

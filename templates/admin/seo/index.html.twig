@@ -11,7 +11,7 @@
 {% endblock %}
 
 {% block panel_content %}
-    <div class="container-xl aui-page aui-seo tl-p3-cards tl-seo-layout">
+    <div class="container-xl aui-page aui-seo tl-set">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Site ve yayın',
             title: 'SEO',
@@ -23,157 +23,190 @@
             {% include 'admin/_ui/notice.html.twig' with { tone: error_tone == 'success' ? 'success' : 'error', body: error_message, testid: 'seo-error' } only %}
         {% endif %}
 
-        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Mevcut yayın durumu', heading_id: 'seo-status-heading' } %}
-            {% block content %}
-                <dl class="aui-kv aui-seo-meta">
-                    <div class="aui-kv__item">
-                        <dt>Yapılandırma durumu</dt>
-                        <dd>
-                            <span data-testid="seo-settings-state">
-                                {% include 'admin/_ui/status_chip.html.twig' with {
-                                    code: '',
-                                    label: resolved.isCustomActive() ? 'Özel SEO bilgileri etkin' : 'Varsayılan düzen etkin',
-                                    variant: resolved.isCustomActive() ? 'success' : 'neutral'
-                                } only %}
-                            </span>
-                        </dd>
-                    </div>
-                    {% if updated_at_local is not null %}
-                        <div class="aui-kv__item">
-                            <dt>Son güncelleme</dt>
-                            <dd>{{ updated_at_local }}</dd>
-                        </div>
-                    {% endif %}
-                </dl>
+        <div class="tl-set-status" aria-labelledby="seo-status-heading">
+            <h2 class="visually-hidden" id="seo-status-heading">Mevcut yayın durumu</h2>
+            <span class="tl-set-status__item">
+                <span class="tl-set-status__label">Durum</span>
+                <span data-testid="seo-settings-state">
+                    {% include 'admin/_ui/status_chip.html.twig' with {
+                        code: '',
+                        label: resolved.isCustomActive() ? 'Özel SEO bilgileri etkin' : 'Varsayılan düzen etkin',
+                        variant: resolved.isCustomActive() ? 'success' : 'neutral'
+                    } only %}
+                </span>
+            </span>
+            {% if updated_at_local is not null %}
+                <span class="tl-set-status__item">
+                    <span class="tl-set-status__label">Son güncelleme</span>
+                    <span class="tl-set-status__value">{{ updated_at_local }}</span>
+                </span>
+            {% endif %}
+            <span class="tl-set-status__tech">
                 {% include 'admin/_ui/tech_details.html.twig' with { items: [{ label: 'Düzen numarası', value: resolved.version, testid: 'seo-version' }] } only %}
-                {% if not resolved.hasSavedRecord %}
-                    <p class="aui-text-muted">Henüz kayıt yok; ziyaretçiler yerleşik varsayılanları görmeye devam eder. Formu olduğu gibi kaydetmek de güvenlidir; boş alanlar varsayılanlarla çözülür.</p>
-                {% endif %}
-            {% endblock %}
-        {% endembed %}
+            </span>
+        </div>
+        {% if not resolved.hasSavedRecord %}
+            <p class="tl-set-hint">Henüz kayıt yok; ziyaretçiler yerleşik varsayılanları görür. Boş bıraktığın her alan varsayılan değerle doldurulur.</p>
+        {% endif %}
 
-        {% embed 'admin/_ui/form_section.html.twig' with { title: 'Kurallar ve korunan alanlar', heading_id: 'seo-rules-heading' } %}
-            {% block content %}
-                <details class="tl-rules-details">
-                    <summary>Ayrıntıları göster</summary>
-                    <ul class="aui-list">
-                        <li>Başlık ve açıklamalar düz metindir; HTML veya betik girilemez. Uzunluk sınırları sunucuda doğrulanır.</li>
-                        <li>Paylaşım görseli yalnız kodda kayıtlı, herkese açık yerel varlıklardan seçilir; yükleme, uzaktan görsel veya serbest adres yoktur.</li>
-                        <li>Canonical adresi, robots kuralları, site haritası ve yapılandırılmış veri bu ekrandan değişmez; mevcut sözleşmelerinde kalır.</li>
-                        <li>Bu bilgiler yalnız ana sayfaya uygulanır; dersler, haberler, blog, soru-cevap, sayfalar ve yasal sayfaların bilgileri etkilenmez.</li>
-                        <li>Arama başlığı ana sayfadaki Hero başlığını (H1) değiştirmez; Hero / Vitrin ayarı bu kayıttan ayrıdır.</li>
-                    </ul>
-                </details>
-            {% endblock %}
-        {% endembed %}
-
-        {% embed 'admin/_ui/form_section.html.twig' with {
-            title: 'Ana sayfa bilgileri',
-            heading_id: 'seo-form-heading',
-            description: 'Boş bıraktığınız alan, karşısındaki varsayılan değeri kullanır.'
-        } %}
-            {% block content %}
-                <form method="post" action="{{ path('app_admin_seo_save') }}" class="aui-seo-form aui-stack" novalidate>
+        <div class="tl-set-grid">
+            <div class="tl-set-main">
+                <form method="post" action="{{ path('app_admin_seo_save') }}" class="aui-seo-form" novalidate aria-labelledby="seo-form-heading">
                     <input type="hidden" name="_token" value="{{ csrf_token(csrf_save_id) }}">
                     <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+                    <h2 class="visually-hidden" id="seo-form-heading">Ana sayfa bilgileri</h2>
 
-                    <div class="aui-field">
-                        <label class="aui-label" for="seo-title">Arama başlığı (isteğe bağlı, en fazla {{ limits.title }} karakter)</label>
-                        <input class="aui-control" id="seo-title" type="text" name="seo_title" value="{{ stored.title }}" maxlength="{{ limits.title }}" autocomplete="off" placeholder="Boşsa: {{ default_title }}" data-testid="seo-title">
-                        <p class="aui-help">Boş bırakılırsa yerleşik varsayılan: “{{ default_title }}”</p>
-                    </div>
-
-                    <div class="aui-field">
-                        <label class="aui-label" for="seo-description">Meta açıklaması (isteğe bağlı, en fazla {{ limits.description }} karakter)</label>
-                        <textarea class="aui-control" id="seo-description" name="seo_description" rows="3" maxlength="{{ limits.description }}" placeholder="Boşsa: {{ default_description }}" data-testid="seo-description">{{ stored.description }}</textarea>
-                        <p class="aui-help">Boş bırakılırsa yerleşik varsayılan kullanılır.</p>
-                    </div>
-
-                    <div class="aui-field">
-                        <label class="aui-label" for="seo-social-title">Sosyal paylaşım başlığı (isteğe bağlı, en fazla {{ limits.social_title }} karakter)</label>
-                        <input class="aui-control" id="seo-social-title" type="text" name="seo_social_title" value="{{ stored.social_title }}" maxlength="{{ limits.social_title }}" autocomplete="off" placeholder="Boşsa arama başlığından beslenir" data-testid="seo-social-title">
-                        <p class="aui-help">Boş bırakılırsa <strong>arama başlığından</strong> beslenir (şu an: “{{ resolved.title }}”).</p>
-                    </div>
-
-                    <div class="aui-field">
-                        <label class="aui-label" for="seo-social-description">Sosyal paylaşım açıklaması (isteğe bağlı, en fazla {{ limits.social_description }} karakter)</label>
-                        <textarea class="aui-control" id="seo-social-description" name="seo_social_description" rows="3" maxlength="{{ limits.social_description }}" placeholder="Boşsa meta açıklamasından beslenir" data-testid="seo-social-description">{{ stored.social_description }}</textarea>
-                        <p class="aui-help">Boş bırakılırsa <strong>meta açıklamasından</strong> beslenir (şu an: “{{ resolved.description }}”).</p>
-                    </div>
-
-                    <div class="aui-field">
-                        <span class="aui-label" id="seo-social-image-label">Paylaşım görseli (kayıtlı yerel varlıklar)</span>
-                        <div class="aui-seo-image-row">
-                            <select class="aui-control" name="seo_social_image" data-testid="seo-social-image" aria-labelledby="seo-social-image-label">
-                                {% for image in image_options %}
-                                    <option value="{{ image.key }}"{% if stored.social_image == image.key %} selected{% endif %}>{{ image.label }} — {{ image.path }}{% if image.key == default_image.key %} (varsayılan){% endif %}</option>
-                                {% endfor %}
-                            </select>
-                            <img class="aui-seo-thumb" src="{{ resolved.socialImage.path }}" alt="" width="106" height="62" loading="lazy">
+                    <section class="card tl-set-card">
+                        <header class="tl-set-card__head">
+                            <span class="tl-set-card__icon tl-set-card__icon--search" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                            </span>
+                            <div>
+                                <h3 class="tl-set-card__title">Google arama sonucu</h3>
+                                <p class="tl-set-card__desc">Arama motorlarında ana sayfanın başlığı ve altındaki açıklama.</p>
+                            </div>
+                        </header>
+                        <div class="tl-set-card__body">
+                            <div class="aui-field tl-set-field">
+                                <div class="tl-set-field__top">
+                                    <label class="aui-label" for="seo-title">Arama başlığı</label>
+                                    <span class="tl-set-field__meta">İsteğe bağlı · en çok {{ limits.title }} karakter</span>
+                                </div>
+                                <input class="aui-control" id="seo-title" type="text" name="seo_title" value="{{ stored.title }}" maxlength="{{ limits.title }}" autocomplete="off" placeholder="{{ default_title }}" data-testid="seo-title">
+                                <p class="aui-help">Boş kalırsa: “{{ default_title }}”</p>
+                            </div>
+                            <div class="aui-field tl-set-field">
+                                <div class="tl-set-field__top">
+                                    <label class="aui-label" for="seo-description">Meta açıklaması</label>
+                                    <span class="tl-set-field__meta">İsteğe bağlı · en çok {{ limits.description }} karakter</span>
+                                </div>
+                                <textarea class="aui-control" id="seo-description" name="seo_description" rows="3" maxlength="{{ limits.description }}" placeholder="{{ default_description }}" data-testid="seo-description">{{ stored.description }}</textarea>
+                                <p class="aui-help">Boş kalırsa yerleşik açıklama kullanılır.</p>
+                            </div>
                         </div>
-                        <p class="aui-help">Mutlak adres uygulamanın adres üreticisinden türetilir: <code>{{ resolved.socialImageUrl }}</code></p>
-                    </div>
+                    </section>
 
-                    <div class="aui-form-actions aui-form-actions--inline">
+                    <section class="card tl-set-card">
+                        <header class="tl-set-card__head">
+                            <span class="tl-set-card__icon tl-set-card__icon--share" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"></path></svg>
+                            </span>
+                            <div>
+                                <h3 class="tl-set-card__title">Sosyal paylaşım</h3>
+                                <p class="tl-set-card__desc">Bağlantı WhatsApp, Facebook veya X'te paylaşıldığında görünen kart.</p>
+                            </div>
+                        </header>
+                        <div class="tl-set-card__body">
+                            <div class="aui-field tl-set-field">
+                                <div class="tl-set-field__top">
+                                    <label class="aui-label" for="seo-social-title">Paylaşım başlığı</label>
+                                    <span class="tl-set-field__meta">İsteğe bağlı · en çok {{ limits.social_title }} karakter</span>
+                                </div>
+                                <input class="aui-control" id="seo-social-title" type="text" name="seo_social_title" value="{{ stored.social_title }}" maxlength="{{ limits.social_title }}" autocomplete="off" placeholder="Boşsa arama başlığı kullanılır" data-testid="seo-social-title">
+                                <p class="aui-help">Boş kalırsa arama başlığı kullanılır (şu an: “{{ resolved.title }}”).</p>
+                            </div>
+                            <div class="aui-field tl-set-field">
+                                <div class="tl-set-field__top">
+                                    <label class="aui-label" for="seo-social-description">Paylaşım açıklaması</label>
+                                    <span class="tl-set-field__meta">İsteğe bağlı · en çok {{ limits.social_description }} karakter</span>
+                                </div>
+                                <textarea class="aui-control" id="seo-social-description" name="seo_social_description" rows="3" maxlength="{{ limits.social_description }}" placeholder="Boşsa meta açıklaması kullanılır" data-testid="seo-social-description">{{ stored.social_description }}</textarea>
+                                <p class="aui-help">Boş kalırsa meta açıklaması kullanılır.</p>
+                            </div>
+                            <div class="aui-field tl-set-field">
+                                <div class="tl-set-field__top">
+                                    <span class="aui-label" id="seo-social-image-label">Paylaşım görseli</span>
+                                </div>
+                                <div class="tl-set-image">
+                                    <img class="aui-seo-thumb tl-set-image__thumb" src="{{ resolved.socialImage.path }}" alt="" width="160" height="84" loading="lazy">
+                                    <div class="tl-set-image__pick">
+                                        <select class="aui-control" name="seo_social_image" data-testid="seo-social-image" aria-labelledby="seo-social-image-label">
+                                            {% for image in image_options %}
+                                                <option value="{{ image.key }}"{% if stored.social_image == image.key %} selected{% endif %}>{{ image.label }}{% if image.key == default_image.key %} (varsayılan){% endif %}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <p class="aui-help">Sitedeki hazır görsellerden seçilir. Adres: <code>{{ resolved.socialImageUrl }}</code></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="tl-set-actions">
                         <button type="submit" class="aui-btn aui-btn--primary">SEO bilgilerini kaydet</button>
                         <a class="aui-btn aui-btn--secondary" href="{{ path('app_home') }}">Ana sayfayı aç</a>
                     </div>
                 </form>
-            {% endblock %}
-        {% endembed %}
 
-        {% embed 'admin/_ui/form_section.html.twig' with {
-            title: 'Önizleme (kaydedilmiş değerlerle)',
-            heading_id: 'seo-preview-heading',
-            description: 'Bu önizleme gerçek çözüm değerlerini gösterir ve kayıt yapmaz.',
-            testid: 'seo-preview'
-        } %}
-            {% block content %}
-                <div class="aui-seo-preview__grid">
-                    <div class="aui-seo-preview-card">
-                        <h3>Arama sonucu</h3>
-                        <p class="aui-seo-preview-card__url">{{ resolved.pageUrl }}</p>
-                        <p class="aui-seo-preview-card__title" data-testid="preview-search-title">{{ resolved.title }}</p>
-                        <p class="aui-seo-preview-card__desc" data-testid="preview-search-description">{{ resolved.description }}</p>
-                    </div>
-                    <div class="aui-seo-preview-card">
-                        <h3>Sosyal paylaşım kartı</h3>
-                        <img
-                            class="aui-seo-preview-card__image"
-                            src="{{ resolved.socialImage.path }}"
-                            alt="{{ resolved.socialImage.alt }}"
-                            width="{{ resolved.socialImage.width }}"
-                            height="{{ resolved.socialImage.height }}"
-                            loading="lazy"
+                <details class="card tl-set-more">
+                    <summary class="tl-set-more__head" id="seo-rules-heading">Kurallar ve korunan alanlar</summary>
+                    <ul class="aui-list tl-set-more__body">
+                        <li>Başlık ve açıklamalar düz metindir; HTML veya betik girilemez. Uzunluk sınırları sunucuda doğrulanır.</li>
+                        <li>Paylaşım görseli yalnız sitede kayıtlı hazır görsellerden seçilir; yükleme ya da dış adres yoktur.</li>
+                        <li>Canonical adresi, robots kuralları, site haritası ve yapılandırılmış veri bu ekrandan değişmez.</li>
+                        <li>Bu bilgiler yalnız ana sayfaya uygulanır; dersler, haberler, blog, soru-cevap ve diğer sayfalar etkilenmez.</li>
+                        <li>Arama başlığı ana sayfadaki Hero başlığını değiştirmez; Hero / Vitrin ayrı yönetilir.</li>
+                    </ul>
+                </details>
+
+                {% if resolved.hasSavedRecord %}
+                    <section class="card tl-set-danger" aria-labelledby="seo-reset-heading">
+                        <div>
+                            <h2 class="tl-set-danger__title" id="seo-reset-heading">Varsayılanlara dön</h2>
+                            <p class="tl-set-danger__desc">Kaydedilmiş SEO bilgileri silinir ve ana sayfa yerleşik varsayılanlara döner.</p>
+                        </div>
+                        <form
+                            method="post"
+                            action="{{ path('app_admin_seo_reset') }}"
+                            data-controller="confirm-submit"
+                            data-action="submit->confirm-submit#submit"
+                            data-confirm-submit-message-value="Kaydedilmiş SEO bilgileri silinsin ve varsayılanlara dönülsün mü?"
                         >
-                        <p class="aui-seo-preview-card__title" data-testid="preview-social-title">{{ resolved.socialTitle }}</p>
-                        <p class="aui-seo-preview-card__desc" data-testid="preview-social-description">{{ resolved.socialDescription }}</p>
-                        <p class="aui-seo-preview-card__url">{{ resolved.pageUrl }}</p>
+                            <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
+                            <input type="hidden" name="expected_version" value="{{ resolved.version }}">
+                            <button type="submit" class="aui-btn aui-btn--secondary">Varsayılanlara dön</button>
+                        </form>
+                    </section>
+                {% endif %}
+            </div>
+
+            <aside class="tl-set-side" data-testid="seo-preview" aria-labelledby="seo-preview-heading">
+                <div class="card tl-set-preview">
+                    <div class="tl-set-preview__head">
+                        <h2 class="tl-set-preview__title" id="seo-preview-heading">Önizleme</h2>
+                        <span class="tl-set-preview__note">Kaydedilmiş değerler</span>
+                    </div>
+                    <div class="tl-set-preview__block">
+                        <span class="tl-set-preview__label">Google</span>
+                        <div class="tl-serp">
+                            <div class="tl-serp__site">
+                                <span class="tl-serp__fav" aria-hidden="true">t</span>
+                                <span class="tl-serp__url">{{ resolved.pageUrl }}</span>
+                            </div>
+                            <p class="tl-serp__title" data-testid="preview-search-title">{{ resolved.title }}</p>
+                            <p class="tl-serp__desc" data-testid="preview-search-description">{{ resolved.description }}</p>
+                        </div>
+                    </div>
+                    <div class="tl-set-preview__block">
+                        <span class="tl-set-preview__label">Paylaşım kartı</span>
+                        <div class="tl-og">
+                            <img
+                                class="tl-og__image"
+                                src="{{ resolved.socialImage.path }}"
+                                alt="{{ resolved.socialImage.alt }}"
+                                width="{{ resolved.socialImage.width }}"
+                                height="{{ resolved.socialImage.height }}"
+                                loading="lazy"
+                            >
+                            <div class="tl-og__body">
+                                <span class="tl-og__url">{{ resolved.pageUrl|replace({'https://': '', 'http://': ''})|trim('/') }}</span>
+                                <p class="tl-og__title" data-testid="preview-social-title">{{ resolved.socialTitle }}</p>
+                                <p class="tl-og__desc" data-testid="preview-social-description">{{ resolved.socialDescription }}</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            {% endblock %}
-        {% endembed %}
-
-        {% if resolved.hasSavedRecord %}
-            {% embed 'admin/_ui/form_section.html.twig' with {
-                title: 'Varsayılanlara dön',
-                heading_id: 'seo-reset-heading',
-                description: 'Kaydedilmiş SEO bilgileri silinir ve ana sayfa yerleşik varsayılanlara döner.'
-            } %}
-                {% block content %}
-                    <form
-                        method="post"
-                        action="{{ path('app_admin_seo_reset') }}"
-                        data-controller="confirm-submit"
-                        data-action="submit->confirm-submit#submit"
-                        data-confirm-submit-message-value="Kaydedilmiş SEO bilgileri silinsin ve varsayılanlara dönülsün mü?"
-                    >
-                        <input type="hidden" name="_token" value="{{ csrf_token(csrf_reset_id) }}">
-                        <input type="hidden" name="expected_version" value="{{ resolved.version }}">
-                        <button type="submit" class="aui-btn aui-btn--secondary">Varsayılanlara dön</button>
-                    </form>
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+            </aside>
+        </div>
     </div>
 {% endblock %}
