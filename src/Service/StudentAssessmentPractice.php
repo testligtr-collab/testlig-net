@@ -38,6 +38,7 @@ use App\Exception\StudentPracticeException;
 use App\Presentation\ResultPresentation;
 use App\Question\Content\QuestionContentView;
 use App\Question\Content\QuestionPlainText;
+use App\Report\OutcomeMasteryProjector;
 use App\Repository\AssessmentAttemptAnswerRepository;
 use App\Repository\AssessmentAttemptItemRepository;
 use App\Repository\AssessmentAttemptRepository;
@@ -102,6 +103,7 @@ final class StudentAssessmentPractice implements ResetInterface
         private readonly StudentAssignedTestCatalog $assignedTests,
         private readonly ResultPresentation $presentation,
         private readonly EntitlementAccessGate $entitlementAccessGate,
+        private readonly OutcomeMasteryProjector $mastery,
     ) {
     }
 
@@ -1286,5 +1288,6 @@ SQL;
         } catch (AssessmentScoringException) {
             throw StudentPracticeException::rejected('score');
         }
+        $this->mastery->refreshQuietly($student->getId());
     }
 }
