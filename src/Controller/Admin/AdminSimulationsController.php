@@ -51,7 +51,7 @@ final class AdminSimulationsController extends AdminBaseController
         return $this->renderAdmin('admin/interactive/index.html.twig', $list + [
             'kind' => 'simulations',
             'heading' => 'Simülasyonlar',
-            'description' => 'Platform simülasyonları. Motorlu kayıt yayımlanabilir; paragraf taslakları kapalı kalır.',
+            'description' => 'Platform simülasyonları. Çalışan simülasyonlar yayımlanabilir; yalnız yazıdan oluşan taslaklar öğrenciye açılmaz.',
             'list_route' => 'app_admin_simulations',
             'detail_route' => 'app_admin_simulation',
             'create_href' => $this->generateUrl('app_admin_simulations_new'),

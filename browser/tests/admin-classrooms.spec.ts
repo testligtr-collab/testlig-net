@@ -28,7 +28,7 @@ test('superadmin classroom list, create, detail and error follow the reference',
     await expect(page.getByRole('link', { name: 'Yeni sınıf', exact: true })).toBeVisible();
     await expect(page.locator('[data-classroom-summary]')).toHaveCount(4);
     await expect(page.getByText('Öğretmen atanmamış', { exact: true }).first()).toBeVisible();
-    await expect(page.locator('.aui-notice__body').filter({ hasText: 'Öğretmen atanmamış sayacı' })).toHaveText('Öğretmen atanmamış sayacı yalnız aktif sınıfları kapsar. Sonlanmış öğretmen ataması atanmış sayılmaz. Öğrenci sayısı aktif kayıtlardır. Sayaçlar seçili filtreden bağımsızdır.');
+    await expect(page.locator('.aui-notice__body').filter({ hasText: 'Öğretmen atanmamış:' })).toHaveText('Öğretmen atanmamış: aktif sınıflardan şu an öğretmeni olmayanlar. Öğrenci sayısı yalnız aktif kayıtları sayar. Üstteki sayılar filtreye göre değişmez.');
     await expect(page.getByPlaceholder('Sınıf adı veya kod')).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Kurum' })).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Akademik yıl' })).toBeVisible();

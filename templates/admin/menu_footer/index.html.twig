@@ -51,19 +51,22 @@
         <section class="aui-card aui-form-section aui-menu-footer-fixed" aria-labelledby="menu-footer-fixed-heading">
             <h2 id="menu-footer-fixed-heading">Sabit tutulan alanlar ve korunan bağlantılar</h2>
             <p class="aui-text-muted">Aşağıdaki kabuk bileşenleri, oturumlu hesap eylemleri ve yasal bağlantılar kodda tanımlıdır; gizlenemez veya serbest URL ile değiştirilemez.</p>
-            <ul class="aui-menu-footer-fixed__list">
-                {% for area in fixed_chrome_areas %}
-                    <li class="aui-menu-footer-fixed__item">
-                        <div class="aui-menu-footer-fixed__head">
-                            <strong>{{ area.label }}</strong>
-                            <span class="aui-chip aui-chip--info">
-                                <span class="aui-chip__dot" aria-hidden="true"></span><span>Kilitli</span>
-                            </span>
-                        </div>
-                        <p class="aui-text-muted">{{ area.detail }}</p>
-                    </li>
-                {% endfor %}
-            </ul>
+            <details class="tl-rules-details">
+                <summary>Ayrıntıları göster</summary>
+                <ul class="aui-menu-footer-fixed__list">
+                    {% for area in fixed_chrome_areas %}
+                        <li class="aui-menu-footer-fixed__item">
+                            <div class="aui-menu-footer-fixed__head">
+                                <strong>{{ area.label }}</strong>
+                                <span class="aui-chip aui-chip--info">
+                                    <span class="aui-chip__dot" aria-hidden="true"></span><span>Kilitli</span>
+                                </span>
+                            </div>
+                            <p class="aui-text-muted">{{ area.detail }}</p>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </details>
         </section>
 
         <section class="aui-card aui-form-section" aria-labelledby="menu-footer-form-heading">

@@ -54,13 +54,16 @@
 
         {% embed 'admin/_ui/form_section.html.twig' with { title: 'Kurallar ve korunan alanlar', heading_id: 'seo-rules-heading' } %}
             {% block content %}
-                <ul class="aui-list">
-                    <li>Başlık ve açıklamalar düz metindir; HTML veya betik girilemez. Uzunluk sınırları sunucuda doğrulanır.</li>
-                    <li>Paylaşım görseli yalnız kodda kayıtlı, herkese açık yerel varlıklardan seçilir; yükleme, uzaktan görsel veya serbest adres yoktur.</li>
-                    <li>Canonical adresi, robots kuralları, site haritası ve yapılandırılmış veri bu ekrandan değişmez; mevcut sözleşmelerinde kalır.</li>
-                    <li>Bu bilgiler yalnız ana sayfaya uygulanır; dersler, haberler, blog, soru-cevap, sayfalar ve yasal sayfaların bilgileri etkilenmez.</li>
-                    <li>Arama başlığı ana sayfadaki Hero başlığını (H1) değiştirmez; Hero / Vitrin ayarı bu kayıttan ayrıdır.</li>
-                </ul>
+                <details class="tl-rules-details">
+                    <summary>Ayrıntıları göster</summary>
+                    <ul class="aui-list">
+                        <li>Başlık ve açıklamalar düz metindir; HTML veya betik girilemez. Uzunluk sınırları sunucuda doğrulanır.</li>
+                        <li>Paylaşım görseli yalnız kodda kayıtlı, herkese açık yerel varlıklardan seçilir; yükleme, uzaktan görsel veya serbest adres yoktur.</li>
+                        <li>Canonical adresi, robots kuralları, site haritası ve yapılandırılmış veri bu ekrandan değişmez; mevcut sözleşmelerinde kalır.</li>
+                        <li>Bu bilgiler yalnız ana sayfaya uygulanır; dersler, haberler, blog, soru-cevap, sayfalar ve yasal sayfaların bilgileri etkilenmez.</li>
+                        <li>Arama başlığı ana sayfadaki Hero başlığını (H1) değiştirmez; Hero / Vitrin ayarı bu kayıttan ayrıdır.</li>
+                    </ul>
+                </details>
             {% endblock %}
         {% endembed %}
 

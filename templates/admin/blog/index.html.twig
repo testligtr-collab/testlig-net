@@ -15,7 +15,7 @@
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Site ve yayın',
             title: 'Blog',
-            description: 'Blog yazılarını, kategorilerini ve çift yetkili yayın akışını yönetin.',
+            description: 'Blog yazılarını ve kategorilerini yönet. Bir yazıyı, yazan kişi değil başka bir yetkili yayımlar.',
             actions: [
                 { kind: 'secondary', label: 'Herkese açık blog', href: path('app_blog_index') },
                 { kind: 'create', label: '+ Yeni yazı', href: path('app_admin_blog_new') }
