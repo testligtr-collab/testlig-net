@@ -3606,6 +3606,444 @@ body.is-admin-panel .tl-hero-grid {
     }
 }
 
+/* Görev 87: Müfredat kataloğu yeni tasarım (tl-cat2) */
+body.is-admin-panel .tl-cat2 {
+    --cat-line: #e6e8ef;
+    --cat-ink: #14213f;
+    --cat-muted: #5b6478;
+}
+
+body.is-admin-panel .tl-cat2-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 8px 12px;
+    border: 1px solid #dbe3f4;
+    border-radius: 10px;
+    background: #f5f8ff;
+    color: #334155;
+    font-size: 13.5px;
+}
+
+body.is-admin-panel .tl-cat2-hint a {
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-cat2 .tl-cat2-layout {
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+}
+
+/* Ağaç */
+body.is-admin-panel .tl-cat2-tree {
+    position: sticky;
+    top: 80px;
+    max-height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+body.is-admin-panel .tl-cat2-tree__search {
+    position: relative;
+    padding: 12px;
+    border-bottom: 1px solid var(--cat-line);
+    background: #fafbfd;
+}
+
+body.is-admin-panel .tl-cat2-tree__search-icon {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8a94a8;
+    pointer-events: none;
+}
+
+body.is-admin-panel .tl-cat2-tree__search .form-control {
+    min-height: 38px;
+    padding-left: 34px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+body.is-admin-panel .tl-cat2-tree__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 8px 8px 12px;
+    scrollbar-width: thin;
+}
+
+body.is-admin-panel .tl-cat2 details > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+body.is-admin-panel .tl-cat2 details > summary::-webkit-details-marker {
+    display: none;
+}
+
+body.is-admin-panel .tl-cat2-grade + .tl-cat2-grade {
+    margin-top: 8px;
+}
+
+body.is-admin-panel .tl-cat2-grade__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cat-muted);
+}
+
+body.is-admin-panel .tl-cat2-grade__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--cat-ink);
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+body.is-admin-panel .tl-cat2-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+body.is-admin-panel .tl-cat2-row:hover {
+    background: #f4f6fa;
+}
+
+body.is-admin-panel .tl-cat2-chevron {
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    border-right: 1.75px solid #8a94a8;
+    border-bottom: 1.75px solid #8a94a8;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+    margin-right: 2px;
+}
+
+body.is-admin-panel .tl-cat2 details[open] > summary > .tl-cat2-chevron {
+    transform: rotate(45deg);
+}
+
+body.is-admin-panel .tl-cat2-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    background: #f97316;
+}
+
+body.is-admin-panel .tl-cat2-icon[data-color="1"] { background: #2563eb; }
+body.is-admin-panel .tl-cat2-icon[data-color="2"] { background: #16a34a; }
+body.is-admin-panel .tl-cat2-icon[data-color="3"] { background: #7c3aed; }
+body.is-admin-panel .tl-cat2-icon[data-color="4"] { background: #db2777; }
+body.is-admin-panel .tl-cat2-icon[data-color="5"] { background: #0d9488; }
+body.is-admin-panel .tl-cat2-icon[data-color="6"] { background: #ca8a04; }
+body.is-admin-panel .tl-cat2-icon[data-color="7"] { background: #475569; }
+
+body.is-admin-panel .tl-cat2-row__label {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--cat-ink);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+body.is-admin-panel .tl-cat2-row--subject .tl-cat2-row__label {
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-cat2-row--unit .tl-cat2-row__label {
+    font-size: 13.5px;
+    color: #263450;
+}
+
+body.is-admin-panel .tl-cat2-row__label.is-current,
+body.is-admin-panel .tl-cat2-topic.is-current {
+    color: #c2410c;
+    font-weight: 700;
+}
+
+body.is-admin-panel .tl-cat2-row:has(> .tl-cat2-row__label.is-current) {
+    background: #fff4ec;
+}
+
+body.is-admin-panel .tl-cat2 .tl-cat2-count {
+    flex: 0 0 auto;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: var(--cat-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+body.is-admin-panel .tl-cat2-children {
+    margin-left: 20px;
+    padding-left: 8px;
+    border-left: 1px dashed #d6dbe6;
+}
+
+body.is-admin-panel .tl-cat2-topics {
+    list-style: none;
+    margin: 2px 0 6px 20px;
+    padding: 0 0 0 10px;
+    border-left: 1px solid #e3e7ef;
+}
+
+body.is-admin-panel .tl-cat2-topic {
+    position: relative;
+    display: block;
+    padding: 5px 8px;
+    border-radius: 6px;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+body.is-admin-panel .tl-cat2-topic:hover {
+    background: #f4f6fa;
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-topic.is-current {
+    background: #fff4ec;
+}
+
+/* Sağ ana alan */
+body.is-admin-panel .tl-cat2-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 16px;
+    padding: 18px 20px;
+    border-radius: 12px;
+}
+
+body.is-admin-panel .tl-cat2-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: var(--cat-muted);
+}
+
+body.is-admin-panel .tl-cat2-crumb {
+    color: var(--cat-muted);
+    text-decoration: none;
+}
+
+body.is-admin-panel a.tl-cat2-crumb:hover {
+    color: #c2410c;
+}
+
+body.is-admin-panel .tl-cat2-hero__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+body.is-admin-panel .tl-cat2-hero__title .card-title {
+    margin: 0;
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-kind {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #eef1f6;
+    color: var(--cat-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+body.is-admin-panel .tl-cat2-hero__actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+body.is-admin-panel .tl-cat2-stats {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+body.is-admin-panel .tl-cat2-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 1px solid var(--cat-line);
+    border-radius: 10px;
+    background: #fafbfd;
+}
+
+body.is-admin-panel .tl-cat2-stat strong {
+    font-family: "Space Grotesk", Inter, sans-serif;
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-stat span {
+    font-size: 12.5px;
+    color: var(--cat-muted);
+}
+
+body.is-admin-panel .tl-cat2-units {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    padding: 14px;
+}
+
+body.is-admin-panel .tl-cat2-unitcard {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--cat-line);
+    border-radius: 10px;
+    color: var(--cat-ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.is-admin-panel .tl-cat2-unitcard:hover {
+    border-color: #f9b583;
+    box-shadow: 0 4px 12px rgba(20, 33, 63, 0.06);
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-unitcard__num,
+body.is-admin-panel .tl-cat2-topicrow__num {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #fff4ec;
+    color: #c2410c;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+body.is-admin-panel .tl-cat2-unitcard__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+body.is-admin-panel .tl-cat2-unitcard__text strong {
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+body.is-admin-panel .tl-cat2-unitcard__text small {
+    font-size: 12.5px;
+    color: var(--cat-muted);
+}
+
+body.is-admin-panel .tl-cat2-topiclist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+body.is-admin-panel .tl-cat2-topiclist li + li {
+    border-top: 1px solid var(--cat-line);
+}
+
+body.is-admin-panel .tl-cat2-topicrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: var(--cat-ink);
+    text-decoration: none;
+}
+
+body.is-admin-panel .tl-cat2-topicrow:hover {
+    background: #fafbfd;
+    color: var(--cat-ink);
+}
+
+body.is-admin-panel .tl-cat2-topicrow__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+body.is-admin-panel .tl-cat2-topicrow__open {
+    font-size: 13px;
+    font-weight: 600;
+    color: #c2410c;
+    white-space: nowrap;
+}
+
+@media (max-width: 1199.98px) {
+    body.is-admin-panel .tl-cat2 .tl-cat2-layout {
+        grid-template-columns: minmax(250px, 290px) minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-cat2-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.is-admin-panel .tl-cat2 .tl-cat2-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-cat2-tree {
+        position: static;
+        max-height: 420px;
+    }
+
+    body.is-admin-panel .tl-cat2-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 /* Görev 75: Admin Parti 4 — satış, finans, destek ve sistem kartları. */
 body.is-admin-panel .tl-p4 .card,
 body.is-admin-panel .tl-p4 .aui-form-section,
