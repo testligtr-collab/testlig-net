@@ -91,6 +91,7 @@ final class SecurityAuditListLabels
         'curriculum_learning_outcome_archived' => 'Müfredat kazanımı arşivlendi',
         'curriculum_official_program_reconciled' => 'Resmî müfredat programı uzlaştırıldı',
         'question_created' => 'Soru oluşturuldu',
+        'question_copied_to_pool' => 'Kurum sorusu havuza kopyalandı',
         'questions_bulk_imported' => 'Sorular toplu içe aktarıldı',
         'question_revision_created' => 'Soru sürümü oluşturuldu',
         'question_submitted_for_review' => 'Soru incelemeye gönderildi',

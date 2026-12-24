@@ -82,6 +82,7 @@ enum SecurityAuditAction: string
     case CurriculumLearningOutcomeArchived = 'curriculum_learning_outcome_archived';
     case CurriculumOfficialProgramReconciled = 'curriculum_official_program_reconciled';
     case QuestionCreated = 'question_created';
+    case QuestionCopiedToPool = 'question_copied_to_pool';
     case QuestionsBulkImported = 'questions_bulk_imported';
     case QuestionRevisionCreated = 'question_revision_created';
     case QuestionSubmittedForReview = 'question_submitted_for_review';

@@ -1,0 +1,8 @@
+/* Görev 83 PR D: Soru havuzu → Kurum soruları */
+.tl-pool__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.tl-pool__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta actions" "stem actions"; gap: .35rem 1rem; padding: .85rem 1rem; border-left: 4px solid #16a34a; }
+.tl-pool__meta { grid-area: meta; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .85rem; }
+.tl-pool__stem { grid-area: stem; margin: 0; color: #0f172a; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tl-pool__actions { grid-area: actions; align-self: center; }
+.tl-pool__actions form { margin: 0; }
+@media (max-width: 640px) { .tl-pool__row { grid-template-columns: 1fr; grid-template-areas: "meta" "stem" "actions"; } }

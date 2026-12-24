@@ -63,6 +63,7 @@ final class SecurityAuditMetadataSanitizer
         'new_curriculum_id',
         'question_id',
         'closed_reports',
+        'source_question_id',
         'revision_id',
         'revision_number',
         'learning_outcome_id',
