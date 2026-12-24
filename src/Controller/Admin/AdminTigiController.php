@@ -10,6 +10,7 @@ use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Tigi\TigiAdminManager;
 use App\Tigi\TigiRouteAllowlist;
+use App\Tigi\TigiWidgetPresenter;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -28,6 +29,7 @@ final class AdminTigiController extends AdminBaseController
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly TigiAdminManager $tigi,
+        private readonly TigiWidgetPresenter $widget,
         private readonly CsrfTokenManagerInterface $csrf,
     ) {
         parent::__construct($adminNavBuilder);
@@ -67,6 +69,7 @@ final class AdminTigiController extends AdminBaseController
             'preview' => $preview,
             'preview_question' => $request->request->getString('soru'),
             'routes' => TigiRouteAllowlist::ROUTES,
+            'unanswered_30' => $this->widget->unansweredLast30Days(),
         ]);
     }
 
@@ -178,6 +181,8 @@ final class AdminTigiController extends AdminBaseController
                 $request->request->getString('bilinmeyen'),
                 $request->request->getString('konu_disi'),
                 $request->request->getString('kisisel'),
+                $request->request->getBoolean('gizlenebilir'),
+                $request->request->getBoolean('mobil_gizli'),
             );
         } catch (\InvalidArgumentException $exception) {
             $this->addFlash('danger', $exception->getMessage());

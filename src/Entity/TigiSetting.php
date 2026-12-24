@@ -55,6 +55,12 @@ class TigiSetting
     #[ORM\Column(name: 'whatsapp_tigi_enabled', options: ['default' => false])]
     private bool $whatsappTigiEnabled = false;
 
+    #[ORM\Column(name: 'allow_user_hide', options: ['default' => true])]
+    private bool $allowUserHide = true;
+
+    #[ORM\Column(name: 'mobile_hidden_default', options: ['default' => false])]
+    private bool $mobileHiddenDefault = false;
+
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'updated_by_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
     private ?User $updatedBy;
@@ -151,6 +157,16 @@ class TigiSetting
         return $this->whatsappTigiEnabled;
     }
 
+    public function allowsUserHide(): bool
+    {
+        return $this->allowUserHide;
+    }
+
+    public function isMobileHiddenDefault(): bool
+    {
+        return $this->mobileHiddenDefault;
+    }
+
     public function revise(
         bool $enabled,
         string $greetingText,
@@ -159,12 +175,16 @@ class TigiSetting
         string $personalWarningText,
         User $actor,
         \DateTimeImmutable $now,
+        bool $allowUserHide = true,
+        bool $mobileHiddenDefault = false,
     ): void {
         $this->enabled = $enabled;
         $this->greetingText = self::requireText($greetingText);
         $this->unknownText = self::requireText($unknownText);
         $this->offTopicText = self::requireText($offTopicText);
         $this->personalWarningText = self::requireText($personalWarningText);
+        $this->allowUserHide = $allowUserHide;
+        $this->mobileHiddenDefault = $mobileHiddenDefault;
         $this->updatedBy = $actor;
         $this->updatedAt = UtcInstant::ensure($now);
     }

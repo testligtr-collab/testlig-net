@@ -1,0 +1,17 @@
+<div class="pui-page account-summary-page">
+    <div class="pui-page-head account-summary__head">
+        <div class="pui-page-head__text">
+            <h1>Tercihler</h1>
+            <p class="account-summary__lede">Yardım düğmelerinin hesabındaki görünümünü buradan seçersin. Kayıt, tarayıcıdaki gizleme tercihinin önüne geçer.</p>
+        </div>
+    </div>
+
+    <form class="pui-card pui-card--pad pui-stack" method="post" action="{{ path('app_account_preferences') }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('account_tigi_preferences') }}">
+        <label><input type="checkbox" name="tigi" value="1" {{ show_tigi ? 'checked' : '' }}> Yardım asistanını göster</label>
+        <label><input type="checkbox" name="whatsapp" value="1" {{ show_whatsapp ? 'checked' : '' }}> WhatsApp düğmesini göster</label>
+        <button class="pui-btn pui-btn--solid" type="submit">Tercihleri kaydet</button>
+    </form>
+
+    <p><a href="{{ path('app_account') }}">Hesabıma dön</a></p>
+</div>
