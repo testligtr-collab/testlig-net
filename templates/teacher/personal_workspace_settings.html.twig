@@ -1,0 +1,30 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Kişisel alan ayarları — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-personal.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<section class="tpw">
+    <header>
+        <h1>Kişisel alan ayarları</h1>
+        <p class="tpw__lead">{{ name }}</p>
+    </header>
+    <article class="tpw-card tpw-card--danger">
+        <div class="tpw-card-inner">
+            <h2>Kişisel alanı kapat</h2>
+            <p>Kapattığında sınıfların, soruların ve testlerin hemen görünmez olur; öğrencilerin de sınıflarına giremez.</p>
+            <p><strong>{{ purge_days }} gün</strong> içinde fikrini değiştirirsen tek tıkla yeniden açabilirsin. Bu süre dolunca soruların, görsellerin ve kullanılmamış testlerin kalıcı olarak silinir. Öğrencilerin daha önce çözdüğü testlerin sonuçları, onların geçmişi için saklanır.</p>
+            <form method="post" action="{{ path('app_teacher_personal_workspace_close') }}" class="tpw-close-form">
+                <input type="hidden" name="_token" value="{{ csrf_token('teacher_personal_workspace_close') }}">
+                <label><input type="checkbox" name="confirm" value="1" required> Kişisel alanımı kapatmak istediğimi onaylıyorum.</label>
+                <button type="submit" class="pui-btn pui-btn--warn" data-testid="personal-workspace-close">Kişisel alanımı kapat</button>
+            </form>
+        </div>
+    </article>
+    <p><a href="{{ path('app_institution_classrooms') }}">← Sınıflarıma dön</a></p>
+</section>
+{% endblock %}

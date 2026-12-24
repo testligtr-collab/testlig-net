@@ -179,6 +179,11 @@ soruları ayrıca listelenir.
     sorusunu ve testini yayımlayabilir: yayın yalnız o öğretmenin kendi sınıflarında kullanım
     demektir. Platform ve gerçek kurumlarda yazar/yayıncı ayrılığı aynen geçerlidir. Platform
     Soru havuzuna geçiş yalnız süper admin kopyasıyla olur.
+    Öğretmen alanını kendisi kapatabilir: kurum `suspended` olur, `closure_purge_after`
+    kapatmadan 90 gün sonrasıdır ve bu süre içinde yeniden açılabilir. Süre dolunca
+    `app:personal-workspace:purge --apply` öğrencinin hiç başlamadığı testleri, soruları ve
+    artık kullanılmayan soru görsellerini siler. Öğrenci sonucunun bağlı olduğu satırlar RESTRICT
+    yabancı anahtarla korunur ve atlanır. Alan `archived` olur ve geri açılamaz.
 18. **Kurum yönetimli öğrenci hesabı (Görev 82, 24.12.2026).** Kurum yöneticisi ya da
     öğretmen, tek bir öğrenci için **kişisel** hesap açabilir. Bu bir public self-service
     hesap değildir (madde 11 aynen geçerli) ve ortak hesap değildir (madde 9 aynen

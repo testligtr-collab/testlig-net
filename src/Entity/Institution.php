@@ -56,6 +56,10 @@ class Institution
     #[ORM\Column(name: 'updated_at', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $updatedAt;
 
+    /** Görev 83: a closed personal workspace is purged after this instant unless reopened. */
+    #[ORM\Column(name: 'closure_purge_after', type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $closurePurgeAfter = null;
+
     private function __construct(
         string $name,
         string $normalizedName,
@@ -147,6 +151,18 @@ class Institution
             throw InstitutionOperationException::invalidTransition();
         }
         $this->status = $target;
+        $this->updatedAt = $now;
+    }
+
+    public function getClosurePurgeAfter(): ?\DateTimeImmutable
+    {
+        return $this->closurePurgeAfter;
+    }
+
+    #[Ignore]
+    public function scheduleClosurePurge(?\DateTimeImmutable $purgeAfter, \DateTimeImmutable $now): void
+    {
+        $this->closurePurgeAfter = $purgeAfter;
         $this->updatedAt = $now;
     }
 }

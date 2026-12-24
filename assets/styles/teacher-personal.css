@@ -9,3 +9,10 @@
 .tpw-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
 .tpw-card .pui-btn { justify-self: start; }
 .tpw-card-inner { display: grid; gap: .75rem; }
+
+/* Kişisel alanı kapat */
+.tpw-card--danger { border-color: #fecaca; }
+.tpw-card--danger h2 { color: #b91c1c; }
+.tpw-close-form { display: grid; gap: .75rem; margin-top: 1rem; }
+.tpw-close-form label { display: flex; gap: .5rem; align-items: flex-start; }
+.tpw-settings-link { margin-top: 1.5rem; font-size: .9rem; }
