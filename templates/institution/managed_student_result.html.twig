@@ -1,0 +1,67 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Giriş kartları — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-managed.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<section class="student-form-card inst-managed inst-managed--result" data-controller="print-page">
+    <div class="inst-managed__screen">
+        <p class="inst-managed__crumb"><a href="{{ path('app_institution_classroom', {reference: classroom_reference}) }}">← {{ classroom_name }}</a></p>
+        <h1>{% if is_reset ?? false %}Yeni şifre hazır{% else %}Öğrenci hesapları hazır{% endif %}</h1>
+        {% if credentials is not empty %}
+            <p class="inst-lead"><strong>Şifreler yalnız şimdi görünür.</strong> Bu sayfadan çıkınca bir daha gösterilemez; unutulan şifre için "Şifre yenile" kullanılır.</p>
+            <div class="inst-managed__actions">
+                <button type="button" class="btn" data-action="print-page#print" data-testid="managed-print">Giriş kartlarını yazdır / PDF kaydet</button>
+                <a class="btn btn--ghost" href="{{ path('app_institution_classroom', {reference: classroom_reference}) }}">Sınıfa dön</a>
+            </div>
+            <div class="table-scroll" tabindex="0">
+                <table class="institution-table" data-testid="managed-credentials">
+                    <thead><tr><th scope="col">Öğrenci</th><th scope="col">Okul no</th><th scope="col">Kullanıcı adı</th><th scope="col">Şifre</th></tr></thead>
+                    <tbody>
+                    {% for c in credentials %}
+                        <tr>
+                            <td data-label="Öğrenci">{{ c.fullName }}</td>
+                            <td data-label="Okul no">{{ c.schoolNumber }}</td>
+                            <td data-label="Kullanıcı adı"><code>{{ c.username }}</code></td>
+                            <td data-label="Şifre"><code>{{ c.plainPassword }}</code></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+        {% if errors is not empty %}
+            <h2 class="inst-managed__errhead">Eklenemeyen satırlar ({{ errors|length }})</h2>
+            <ul class="inst-managed__errors" data-testid="managed-errors">
+                {% for e in errors %}
+                    <li><strong>{{ e.row }}. satır{% if e.name %} · {{ e.name }}{% endif %}{% if e.schoolNumber %} ({{ e.schoolNumber }}){% endif %}:</strong> {{ e.message }}</li>
+                {% endfor %}
+            </ul>
+            {% if credentials is empty %}
+                <p><a class="btn" href="{{ path('app_institution_managed_student_new', {reference: classroom_reference}) }}">Tekrar dene</a></p>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    {% if credentials is not empty %}
+    <div class="inst-cards" aria-hidden="true">
+        {% for c in credentials %}
+            <article class="inst-card">
+                <header class="inst-card__head"><span class="inst-card__brand">testlig.</span><span>{{ c.classroomName }}</span></header>
+                <p class="inst-card__name">{{ c.fullName }}{% if c.schoolNumber %} · {{ c.schoolNumber }}{% endif %}</p>
+                <dl class="inst-card__creds">
+                    <dt>Adres</dt><dd>{{ site_host }}/giris</dd>
+                    <dt>Kullanıcı adı</dt><dd>{{ c.username }}</dd>
+                    <dt>Şifre</dt><dd>{{ c.plainPassword }}</dd>
+                </dl>
+                <p class="inst-card__tip">"Giriş yap"a bas, kullanıcı adını ve şifreni yaz. Şifreni kimseyle paylaşma.</p>
+            </article>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

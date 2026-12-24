@@ -1,0 +1,41 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Öğrenci hesabı aç — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-managed.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<section class="student-form-card inst-managed">
+    <p class="inst-managed__crumb"><a href="{{ path('app_institution_classroom', {reference: classroom_reference}) }}">← {{ classroom_name }}</a></p>
+    <h1>Öğrenci hesabı aç</h1>
+    <p class="inst-lead">E-postası olmayan öğrenciler için kullanıcı adı ve kolay okunur şifre üretilir. Şifreler yalnız bir kez gösterilir; giriş kartlarını hemen yazdır ya da PDF olarak kaydet.</p>
+    {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" class="inst-managed__form" data-testid="managed-student-form">
+        <input type="hidden" name="_token" value="{{ csrf_token('institution_managed_student_new') }}">
+        <div class="inst-managed__grid" role="group" aria-label="Öğrenciler">
+            <span class="inst-managed__head" aria-hidden="true">#</span>
+            <span class="inst-managed__head" aria-hidden="true">Ad</span>
+            <span class="inst-managed__head" aria-hidden="true">Soyad</span>
+            <span class="inst-managed__head" aria-hidden="true">Okul no</span>
+            {% for row in rows %}
+                <span class="inst-managed__num">{{ loop.index }}</span>
+                <input name="first_name[]" value="{{ row.first }}" maxlength="100" autocomplete="off" aria-label="{{ loop.index }}. öğrencinin adı"{% if loop.first %} required{% endif %}>
+                <input name="last_name[]" value="{{ row.last }}" maxlength="100" autocomplete="off" aria-label="{{ loop.index }}. öğrencinin soyadı"{% if loop.first %} required{% endif %}>
+                <input name="school_number[]" value="{{ row.number }}" maxlength="20" inputmode="numeric" autocomplete="off" aria-label="{{ loop.index }}. öğrencinin okul numarası"{% if loop.first %} required{% endif %}>
+            {% endfor %}
+        </div>
+        <p class="inst-managed__hint">Boş satırlar atlanır. Daha uzun listeler için Excel ile toplu ekleme yakında.</p>
+        <label class="inst-managed__notice">
+            <input type="checkbox" name="parent_notice" value="1" required{% if parent_notice %} checked{% endif %}>
+            <span>Bu öğrencilerin velilerine kişisel verilerin işlenmesine ilişkin aydınlatma metnini verdim. <small>(Metin hukuk onayından sonra burada yayımlanacak.)</small></span>
+        </label>
+        <div class="inst-managed__actions">
+            <button type="submit" class="btn">Hesapları oluştur</button>
+            <a class="btn btn--ghost" href="{{ path('app_institution_classroom', {reference: classroom_reference}) }}">Vazgeç</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1068,9 +1068,9 @@ final class InstitutionWorkspaceQuery
      */
     private function classroomStudents(Institution $institution, Classroom $classroom): array
     {
-        /** @var list<array{enrollmentId: mixed, firstName: string, lastName: string, gradeLevel: mixed}> $rows */
+        /** @var list<array{enrollmentId: mixed, firstName: string, lastName: string, gradeLevel: mixed, username: ?string, schoolNumber: ?string}> $rows */
         $rows = $this->entityManager->createQueryBuilder()
-            ->select('e.id AS enrollmentId', 'u.firstName AS firstName', 'u.lastName AS lastName', 'p.gradeLevel AS gradeLevel')
+            ->select('e.id AS enrollmentId', 'u.firstName AS firstName', 'u.lastName AS lastName', 'p.gradeLevel AS gradeLevel', 'u.username AS username', 'm.schoolNumber AS schoolNumber')
             ->from(ClassroomStudentEnrollment::class, 'e')
             ->innerJoin('e.studentMembership', 'm')
             ->innerJoin('m.user', 'u')
@@ -1104,6 +1104,8 @@ final class InstitutionWorkspaceQuery
                 null === $gradeValue ? null : $gradeValue.'. sınıf',
                 $this->hasher->workspaceReference('student_enrollment', $id),
                 $eligible,
+                $row['username'],
+                $row['schoolNumber'],
             );
         }
 

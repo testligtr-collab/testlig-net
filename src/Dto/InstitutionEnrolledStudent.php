@@ -14,6 +14,8 @@ final readonly class InstitutionEnrolledStudent
         public ?string $gradeLabel,
         public string $enrollmentReference,
         public array $transferTargets,
+        public ?string $username = null,
+        public ?string $schoolNumber = null,
     ) {
     }
 }
