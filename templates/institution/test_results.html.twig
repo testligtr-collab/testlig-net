@@ -7,6 +7,10 @@
     <h1>{{ report.title }}</h1>
     <p>{{ report.classroomName }}</p>
     <p>{{ report.windowLabel }}</p>
+    <p class="results-downloads">
+        <a class="btn" href="{{ path('app_institution_test_results_xlsx', {reference: reference}) }}" data-testid="results-xlsx">Excel indir</a>
+        <a class="btn btn--ghost" href="{{ path('app_institution_test_results_print', {reference: reference}) }}" data-testid="results-print-link">Yazdır / PDF</a>
+    </p>
     <ul>
         <li>Öğrenci sayısı: {{ report.recipientCount }}</li>
         <li>Başlamadı: {{ report.notStarted }}</li>

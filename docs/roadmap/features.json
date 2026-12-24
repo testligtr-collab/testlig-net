@@ -742,11 +742,12 @@
       "id": "M13-export",
       "module": "M13",
       "title": "Yetkili PDF/Excel sonuç dışa aktarma",
-      "status": "planned",
-      "source": "5 Ekim devir hedefi",
+      "status": "partial",
+      "source": "src/Report/DeliveryResultExport.php",
       "depends_on": [],
       "evidence": [
-        "5 Ekim devir hedefi"
+        "5 Ekim devir hedefi",
+        "24.12.2026: öğretmen ve kurum test atama sonuçları Excel (.xlsx) ve yazdırılabilir sayfa (tarayıcıdan PDF) olarak indirilir; sütunlar sonuç sayfasıyla aynı, aynı erişim kontrolü (InstitutionDeliveryReport::export). Kazanım raporu CSV zaten var. Sunucuda üretilen PDF dosyası yok (kütüphane eklenmedi)."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",

@@ -156,6 +156,25 @@ final class InstitutionDeliveryReport
         );
     }
 
+    /**
+     * Every student row of the delivery for a download, with the same access check as result().
+     *
+     * @return array{page: InstitutionDeliveryResultPage, students: list<InstitutionDeliveryStudentResult>}|null
+     */
+    public function export(User $actor, AssessmentDelivery $delivery): ?array
+    {
+        $first = $this->result($actor, $delivery, 1);
+        if (null === $first) {
+            return null;
+        }
+        $students = $first->students;
+        for ($page = 2; $page <= $first->pageCount; ++$page) {
+            $students = [...$students, ...$this->students($delivery, $page)];
+        }
+
+        return ['page' => $first, 'students' => $students];
+    }
+
     public function deliveryForInstitution(Institution $institution, string $reference): ?AssessmentDelivery
     {
         return $this->matchDelivery($reference, $institution, null);

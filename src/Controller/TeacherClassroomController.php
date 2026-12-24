@@ -21,6 +21,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class TeacherClassroomController extends AbstractController
 {
     public function __construct(
+        private readonly \App\Report\DeliveryResultExport $resultExport,
         private readonly InstitutionDeliveryReport $report,
         private readonly InstitutionClassroomTestAssigner $assigner,
     ) {
@@ -106,6 +107,40 @@ final class TeacherClassroomController extends AbstractController
         return $this->render('teacher/test_results.html.twig', [
             'reference' => strtolower($reference),
             'report' => $page,
+        ]);
+    }
+
+    #[Route('/atamalar/{reference}/sonuclar.xlsx', name: 'app_teacher_test_results_xlsx', methods: ['GET'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function resultsXlsx(string $reference): Response
+    {
+        $delivery = $this->report->deliveryForTeacher($this->account(), strtolower($reference));
+        if (null === $delivery) {
+            throw new NotFoundHttpException('Not Found');
+        }
+        $export = $this->report->export($this->account(), $delivery);
+        if (null === $export) {
+            throw new NotFoundHttpException('Not Found');
+        }
+
+        return $this->resultExport->xlsxResponse($export['page'], $export['students']);
+    }
+
+    #[Route('/atamalar/{reference}/sonuclar/yazdir', name: 'app_teacher_test_results_print', methods: ['GET'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function resultsPrint(string $reference): Response
+    {
+        $delivery = $this->report->deliveryForTeacher($this->account(), strtolower($reference));
+        if (null === $delivery) {
+            throw new NotFoundHttpException('Not Found');
+        }
+        $export = $this->report->export($this->account(), $delivery);
+        if (null === $export) {
+            throw new NotFoundHttpException('Not Found');
+        }
+
+        return $this->render('report/delivery_print.html.twig', [
+            'report' => $export['page'],
+            'students' => $export['students'],
+            'back_url' => $this->generateUrl('app_teacher_test_results', ['reference' => strtolower($reference)]),
         ]);
     }
 
