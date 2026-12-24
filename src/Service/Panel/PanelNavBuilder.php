@@ -155,7 +155,7 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Öğren', 'items' => ['courses', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
-                    ['label' => 'Ben', 'items' => ['gaps', 'history', 'notifications', 'support', 'profile']],
+                    ['label' => 'Ben', 'items' => ['gaps', 'calendar', 'history', 'notifications', 'support', 'profile']],
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_student_dashboard', 'icon' => 'dashboard', 'routes' => ['app_student_dashboard']],
@@ -166,6 +166,7 @@ final class PanelNavBuilder
                     ['id' => 'homeworks', 'label' => 'Ödevlerim', 'route' => 'app_student_homeworks', 'icon' => 'learning_contents', 'routes' => ['app_student_homeworks', 'app_student_homework_show', 'app_student_homework_draft', 'app_student_homework_submit']],
                     ['id' => 'qna', 'label' => 'Soru-Cevap', 'route' => 'app_student_qna_index', 'icon' => 'questions', 'routes' => ['app_student_qna_index', 'app_student_qna_new', 'app_student_qna_show']],
                     ['id' => 'gaps', 'label' => 'Eksik konularım', 'route' => 'app_student_gaps', 'icon' => 'audit', 'routes' => ['app_student_gaps']],
+                    ['id' => 'calendar', 'label' => 'Takvim', 'route' => 'app_student_calendar', 'icon' => 'calendar', 'routes' => ['app_student_calendar']],
                     ['id' => 'history', 'label' => 'Geçmişim', 'route' => 'app_student_test_history', 'icon' => 'clock', 'routes' => ['app_student_test_history']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
@@ -209,7 +210,7 @@ final class PanelNavBuilder
                 'primary' => ['dashboard', 'classrooms', 'homeworks', 'contents'],
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
-                    ['label' => 'Sınıf', 'items' => ['classrooms', 'personal', 'homeworks']],
+                    ['label' => 'Sınıf', 'items' => ['classrooms', 'personal', 'homeworks', 'calendar']],
                     ['label' => 'Üretim', 'items' => ['contents', 'questions', 'tests', 'qna']],
                     ['label' => 'Hesap', 'items' => ['profile', 'notifications', 'support']],
                 ],
@@ -217,6 +218,7 @@ final class PanelNavBuilder
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_workspace_dashboard', 'icon' => 'dashboard', 'routes' => ['app_workspace_dashboard']],
                     ['id' => 'classrooms', 'label' => 'Sınıflarım', 'route' => 'app_teacher_classrooms', 'icon' => 'classrooms', 'prefixes' => ['app_teacher_classroom', 'app_teacher_test']],
                     ['id' => 'homeworks', 'label' => 'Ödevlerim', 'route' => 'app_teacher_homeworks', 'icon' => 'calendar', 'prefixes' => ['app_teacher_homework']],
+                    ['id' => 'calendar', 'label' => 'Takvim', 'route' => 'app_teacher_calendar', 'icon' => 'calendar', 'routes' => ['app_teacher_calendar']],
                     ['id' => 'contents', 'label' => 'İçeriklerim', 'route' => 'app_admin_learning_contents', 'icon' => 'learning_contents', 'prefixes' => ['app_admin_learning_content']],
                     ['id' => 'personal', 'label' => 'Kişisel sınıflarım', 'route' => 'app_teacher_personal_workspace', 'icon' => 'classrooms', 'routes' => ['app_teacher_personal_workspace']],
                     ['id' => 'questions', 'label' => 'Soru bankası', 'route' => 'app_teacher_question_bank', 'icon' => 'questions', 'prefixes' => ['app_teacher_question_bank', 'app_admin_question']],
@@ -240,7 +242,7 @@ final class PanelNavBuilder
                 'primary' => ['overview', 'teachers', 'students', 'classrooms'],
                 'groups' => [
                     ['label' => null, 'items' => ['overview']],
-                    ['label' => 'Okul', 'items' => ['classrooms', 'teachers', 'students', 'years']],
+                    ['label' => 'Okul', 'items' => ['classrooms', 'teachers', 'students', 'years', 'calendar']],
                     ['label' => 'Ölçme', 'items' => ['question_bank', 'tests', 'mastery_report']],
                     ['label' => 'Hesap', 'items' => ['notifications', 'support']],
                 ],
@@ -250,6 +252,7 @@ final class PanelNavBuilder
                     ['id' => 'teachers', 'label' => 'Öğretmenler', 'route' => 'app_institution_teachers', 'icon' => 'users'],
                     ['id' => 'students', 'label' => 'Öğrenciler', 'route' => 'app_institution_students', 'icon' => 'users'],
                     ['id' => 'years', 'label' => 'Eğitim dönemleri', 'route' => 'app_institution_academic_years', 'icon' => 'calendar'],
+                    ['id' => 'calendar', 'label' => 'Takvim', 'route' => 'app_institution_calendar', 'icon' => 'calendar', 'routes' => ['app_institution_calendar']],
                     ['id' => 'question_bank', 'label' => 'Soru bankası', 'route' => 'app_institution_question_bank', 'icon' => 'questions', 'routes' => ['app_institution_question_bank', 'app_institution_question_new', 'app_institution_question_show']],
                     ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_institution_tests', 'icon' => 'tests'],
                     ['id' => 'mastery_report', 'label' => 'Kazanım raporu', 'route' => 'app_institution_mastery_report', 'icon' => 'audit', 'routes' => ['app_institution_mastery_report']],

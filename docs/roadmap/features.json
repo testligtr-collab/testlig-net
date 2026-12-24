@@ -1907,13 +1907,14 @@
       "id": "M06-calendar-attendance",
       "module": "M06",
       "title": "Kurum takvimi, etkinlik ve yoklama",
-      "status": "planned",
+      "status": "partial",
       "source": "5 Ekim 2026 proje devir belgesi §8.5; 2026-12-09 kullanıcı kararıyla eklendi",
       "depends_on": [
         "M06-institution-classrooms"
       ],
       "evidence": [
-        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
+        "2026-12-24 kod (Görev 89): institution_events tablosu, /kurum/takvim ekleme ve iptal, /ogrenci/takvim ve /ogretmen/takvim okuma. İptal satırı silmez. Öğrenci ve öğretmen yalnız kendi kurumunun genel etkinliğini ve kendi sınıfını görür. Yoklama bu dilimde yok; PR #361 ayrıdır. Durum partial. Main merge, deploy ve production kabulü yoktur."
       ],
       "pr_links": [],
       "acceptance": "Kurum yöneticisi veya yetkili öğretmen sınıf etkinliği ekleyip yoklama kaydı tutabilir; öğrenci paneli yalnız kendi sınıfına ait kayıtları görür. Canlı kabul ayrı kanıt ister.",

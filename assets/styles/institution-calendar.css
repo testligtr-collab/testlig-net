@@ -1,0 +1,77 @@
+.ical {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 760px;
+}
+
+.ical h1,
+.ical h2,
+.ical h3,
+.ical p {
+    overflow-wrap: anywhere;
+}
+
+.ical-month h2 {
+    margin: 8px 0;
+    font-size: 1.05rem;
+}
+
+.ical-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ical-item {
+    border: 1px solid #e6e8ef;
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #fff;
+}
+
+.ical-item h3 {
+    margin: 4px 0;
+    font-size: 1rem;
+}
+
+.ical-item__meta,
+.ical-item__desc,
+.ical-empty,
+.ical-item__flag {
+    margin: 0;
+    color: #5b6478;
+}
+
+.ical-item--past,
+.ical-item--cancelled {
+    opacity: 0.62;
+}
+
+.ical-item form {
+    margin-top: 8px;
+}
+
+.ical-flash--ok {
+    color: #166534;
+}
+
+.ical input,
+.ical select,
+.ical textarea,
+.ical button {
+    max-width: 100%;
+}
+
+@media (max-width: 390px) {
+    .ical {
+        max-width: 100%;
+    }
+
+    .ical-item {
+        padding: 10px;
+    }
+}
