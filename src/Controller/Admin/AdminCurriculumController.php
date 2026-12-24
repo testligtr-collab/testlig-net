@@ -34,6 +34,7 @@ use App\Repository\CurriculumUnitRepository;
 use App\Repository\SubjectRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
+use App\Service\Admin\CurriculumProgramAdminView;
 use App\Service\CurriculumAccessGateManager;
 use App\Service\CurriculumDraftDeletion;
 use App\Service\CurriculumLearningOutcomeManager;
@@ -64,6 +65,7 @@ final class AdminCurriculumController extends AdminBaseController
         private readonly CurriculumUnitRepository $units,
         private readonly CurriculumTopicRepository $topics,
         private readonly CurriculumLearningOutcomeRepository $outcomes,
+        private readonly CurriculumProgramAdminView $programView,
         private readonly SubjectRepository $subjects,
         private readonly CurriculumAccessGateRepository $gates,
         private readonly CatalogSubjectRepository $catalogSubjects,
@@ -681,6 +683,9 @@ final class AdminCurriculumController extends AdminBaseController
             'units' => $units,
             'topics_by_unit' => $topicsByUnit,
             'outcomes_by_topic' => $outcomesByTopic,
+            'theme_outcomes_by_unit' => $this->programView->themeOutcomesByUnit($program),
+            'tymm_automatic' => $this->programView->isAutomaticTymm($program),
+            'outcome_count' => \count($outcomes),
             'child_topics' => $childTopics,
             'linked_outcomes' => $this->linkedOutcomeIds($program),
             'course_count' => $this->dependencyCount('classroom_courses', 'curriculum_program_id', $program->getId()),
@@ -976,6 +981,7 @@ final class AdminCurriculumController extends AdminBaseController
 
         return $this->renderAdmin('admin/curriculum/list.html.twig', [
             'rows' => $result['rows'],
+            'program_meta' => $this->programView->listMeta($result['rows']),
             'summary' => $this->programs->countByStatus(),
             'subjects' => $this->subjects->findActiveOrdered(),
             'gates' => $this->gates->findOrdered(),

@@ -278,6 +278,31 @@ function boxesOverlap(a: { x: number; y: number; width: number; height: number }
   return a.x < b.x + b.width - 1 && a.x + a.width > b.x + 1 && a.y < b.y + b.height - 1 && a.y + a.height > b.y + 1;
 }
 
+test('TYMM Türkçe 5 first theme lists official outcomes without overflow', async ({ page }) => {
+  test.setTimeout(120_000);
+  const data = manifest();
+  installVideoAbort(page);
+  await watch(page);
+  await login(page, data.users.superadmin);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/yonetim/programlar?sinif=5');
+  await expect(page.getByText('Kaynak: TYMM-2026 (otomatik)').first()).toBeVisible();
+  await expect(page.getByText('80 kazanım').first()).toBeVisible();
+  await assertLayout(page);
+
+  await page.goto(data.paths.curriculumTymmTurkce5);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('[data-tymm-source]')).toHaveText('Kaynak: TYMM-2026 (otomatik)');
+  const theme = page.locator('details.aui-node').filter({ hasText: 'Oyun Dünyası' }).first();
+  await theme.locator(':scope > summary').click();
+  await expect(theme.locator('[data-official-code]')).toHaveCount(24);
+  expect(await theme.locator('[data-official-code]').count()).toBeGreaterThanOrEqual(20);
+  await expect(theme.locator('[data-official-code="T.D.5.3"]')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await assertLayout(page);
+});
+
 async function captureElement(locator: Locator, info: TestInfo, name: string): Promise<void> {
   expect(name).not.toMatch(/@|[0-9a-f]{8}-[0-9a-f]{4}-/i);
   const file = path.join('artifacts', 'screenshots', name);

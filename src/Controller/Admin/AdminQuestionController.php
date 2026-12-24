@@ -11,7 +11,6 @@ use App\Entity\QuestionRevision;
 use App\Entity\Subject;
 use App\Entity\User;
 use App\Enum\CurriculumContentStatus;
-use App\Enum\CurriculumStatus;
 use App\Enum\GradeLevel;
 use App\Enum\QuestionDifficulty;
 use App\Enum\QuestionFailureReason;
@@ -665,11 +664,8 @@ final class AdminQuestionController extends AdminBaseController
     private function activeOutcomes(Subject $subject, GradeLevel $grade): array
     {
         $rows = [];
-        foreach ($this->outcomes->findActiveOrderedForSubject($subject) as $outcome) {
+        foreach ($this->outcomes->findActivePublishedOrderedForSubject($subject) as $outcome) {
             $program = $outcome->getCurriculumProgram();
-            if (CurriculumStatus::Published !== $program->getStatus()) {
-                continue;
-            }
             if ($program->getGradeLevel() !== $grade) {
                 continue;
             }

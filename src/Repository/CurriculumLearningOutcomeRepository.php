@@ -9,6 +9,7 @@ use App\Entity\CurriculumProgram;
 use App\Entity\CurriculumTopic;
 use App\Entity\Subject;
 use App\Enum\CurriculumContentStatus;
+use App\Enum\CurriculumStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Component\Uid\Uuid;
@@ -143,6 +144,63 @@ class CurriculumLearningOutcomeRepository extends ServiceEntityRepository
             ->getResult();
 
         return $rows;
+    }
+
+    /**
+     * Active outcomes that belong to a published program. Draft TYMM imports stay hidden.
+     *
+     * @return list<CurriculumLearningOutcome>
+     */
+    public function findActivePublishedOrderedForSubject(Subject $subject): array
+    {
+        /** @var list<CurriculumLearningOutcome> $rows */
+        $rows = $this->createQueryBuilder('o')
+            ->innerJoin('o.curriculumProgram', 'p')
+            ->addSelect('p')
+            ->andWhere('IDENTITY(p.subject) = :subjectId')
+            ->andWhere('o.status = :status')
+            ->andWhere('p.status = :programStatus')
+            ->setParameter('subjectId', $subject->getId(), 'uuid')
+            ->setParameter('status', CurriculumContentStatus::Active)
+            ->setParameter('programStatus', CurriculumStatus::Published)
+            ->orderBy('o.code', 'ASC')
+            ->addOrderBy('o.id', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        return $rows;
+    }
+
+    /**
+     * @param list<CurriculumProgram> $programs
+     *
+     * @return array<string, int>
+     */
+    public function countByPrograms(array $programs): array
+    {
+        if ([] === $programs) {
+            return [];
+        }
+
+        $ids = [];
+        foreach ($programs as $program) {
+            $ids[] = $program->getId()->toBinary();
+        }
+        $placeholders = implode(',', array_fill(0, \count($ids), '?'));
+        $rows = $this->getEntityManager()->getConnection()->fetchAllAssociative(
+            'SELECT curriculum_program_id AS program_id, COUNT(*) AS total FROM curriculum_learning_outcomes WHERE curriculum_program_id IN ('.$placeholders.') GROUP BY curriculum_program_id',
+            $ids,
+        );
+        $counts = [];
+        foreach ($rows as $row) {
+            $raw = $row['program_id'];
+            if (!\is_string($raw)) {
+                continue;
+            }
+            $counts[Uuid::fromBinary($raw)->toRfc4122()] = (int) $row['total'];
+        }
+
+        return $counts;
     }
 
     public function save(CurriculumLearningOutcome $outcome, bool $flush = true): void

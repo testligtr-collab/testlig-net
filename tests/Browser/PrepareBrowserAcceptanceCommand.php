@@ -8,6 +8,7 @@ use App\Dto\HomeworkDraftInput;
 use App\Dto\StudentProfileRequest;
 use App\Dto\TeacherProfessionalProfileRequest;
 use App\Entity\CurriculumLearningOutcome;
+use App\Entity\CurriculumProgram;
 use App\Entity\HomeworkSubmission;
 use App\Entity\HomeworkSubmissionAttachment;
 use App\Entity\LearningDocumentAsset;
@@ -45,7 +46,9 @@ use App\Enum\UserStatus;
 use App\Homework\Pdf\HomeworkPdfDurableStore;
 use App\LearningContent\Content\LearningContentDocument;
 use App\Question\Content\QuestionContentDocument;
+use App\Repository\CurriculumProgramRepository;
 use App\Repository\QuestionRevisionRepository;
+use App\Repository\SubjectRepository;
 use App\Repository\UserRepository;
 use App\Service\AcademicYearManager;
 use App\Service\AccessPackageManager;
@@ -58,6 +61,8 @@ use App\Service\CatalogWriteService;
 use App\Service\ClassroomManager;
 use App\Service\ClassroomStudentEnrollmentManager;
 use App\Service\ClassroomTeacherAssignmentManager;
+use App\Service\CurriculumImport\OfficialTymmImportService;
+use App\Service\CurriculumImport\OfficialTymmProgramYamlLoader;
 use App\Service\CurriculumLearningOutcomeManager;
 use App\Service\CurriculumProgramManager;
 use App\Service\CurriculumTopicManager;
@@ -156,6 +161,10 @@ final class PrepareBrowserAcceptanceCommand extends Command
         private readonly BrowserAccountSummarySeeder $accountSummarySeeder,
         private readonly StoredMediaAssetManager $storedMedia,
         private readonly HomeworkPdfDurableStore $homeworkPdfStore,
+        private readonly OfficialTymmProgramYamlLoader $tymmLoader,
+        private readonly OfficialTymmImportService $tymmImport,
+        private readonly SubjectRepository $subjectRecords,
+        private readonly CurriculumProgramRepository $programRecords,
     ) {
         parent::__construct();
     }
@@ -198,6 +207,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
         $outcome = $this->outcomes->create($curriculumTopic, $superAdmin, 'browser_lo', 'Tarayici kazanimi', 1, 'browser_create');
         $this->programs->publish($program, $superAdmin, 'browser_publish');
         $draftProgram = $this->programs->createDraft($subject, $superAdmin, GradeLevel::Grade2, 'browser_draft', 'Tarayici taslak', '1.0', 'browser_create');
+        $tymmTurkce5 = $this->importTurkceGrade5();
         $curriculumModerator = $this->account('browser-curriculum-moderator@example.test', 'Deneme', 'Mufredat', UserRole::Moderator);
         $this->modulePermissions->replace($superAdmin->getId(), $curriculumModerator->getId(), 0, [ModeratorModuleGrant::CurriculumView->value]);
 
@@ -1176,6 +1186,7 @@ final class PrepareBrowserAcceptanceCommand extends Command
                 'curriculumNew' => '/yonetim/programlar/yeni',
                 'curriculumProgram' => '/yonetim/programlar/'.$program->getId()->toRfc4122(),
                 'curriculumDraft' => '/yonetim/programlar/'.$draftProgram->getId()->toRfc4122(),
+                'curriculumTymmTurkce5' => '/yonetim/programlar/'.$tymmTurkce5->getId()->toRfc4122(),
                 'modulePermissions' => '/yonetim/rol-yetkileri',
                 'modulePermission' => '/yonetim/rol-yetkileri/'.$permissionModerator->getId()->toRfc4122(),
                 'newsList' => '/yonetim/haberler',
@@ -1593,5 +1604,26 @@ final class PrepareBrowserAcceptanceCommand extends Command
                 ['type' => 'document', 'assetId' => $assetId, 'label' => 'Calisma notu'],
             ],
         ]);
+    }
+
+    private function importTurkceGrade5(): CurriculumProgram
+    {
+        $path = $this->kernel->getProjectDir().'/'.OfficialTymmProgramYamlLoader::RELATIVE_DIR.'/turkce/grade-5.yaml';
+        $document = $this->tymmLoader->loadFile($path);
+        $key = 'turkce/grade-5.yaml';
+        $plan = $this->tymmImport->plan([$key => $document], [$path]);
+        if (OfficialTymmImportService::STATE_NEW === $plan['rows'][0]['state']) {
+            $this->tymmImport->apply([$key => $document], [$path], $plan['plan']);
+        }
+        $subject = $this->subjectRecords->findOneByCode('turkce');
+        if (!$subject instanceof Subject) {
+            throw new \RuntimeException('Türkçe dersi TYMM içe aktarımından sonra bulunamadı.');
+        }
+        $program = $this->programRecords->findOneByIdentity($subject, GradeLevel::Grade5, 'tur_grade5_tymm', 'TYMM-2026');
+        if (!$program instanceof CurriculumProgram) {
+            throw new \RuntimeException('Türkçe 5. sınıf TYMM programı bulunamadı.');
+        }
+
+        return $program;
     }
 }

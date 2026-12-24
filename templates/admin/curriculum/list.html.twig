@@ -205,6 +205,13 @@
                                 <tr>
                                     <td id="curriculum-program-{{ row.id }}" data-label="Program">
                                         <span class="aui-table__title aui-curriculum-program__name">{{ row.name }}</span>
+                                        {% set meta = program_meta[row.id.toRfc4122]|default({ outcomeCount: 0, automaticTymm: false }) %}
+                                        <p class="aui-help aui-curriculum-program__meta">
+                                            {% if meta.automaticTymm %}
+                                                <span class="aui-chip" data-tymm-source>{{ 'Kaynak: TYMM-2026 (otomatik)' }}</span>
+                                            {% endif %}
+                                            <span data-outcome-count>{{ meta.outcomeCount }} kazanım</span>
+                                        </p>
                                         <details class="aui-tech aui-tech--inline">
                                             <summary>Teknik bilgiler</summary>
                                             <dl class="datagrid aui-kv aui-kv--tight">
