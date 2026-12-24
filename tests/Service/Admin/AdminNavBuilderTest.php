@@ -59,7 +59,7 @@ final class AdminNavBuilderTest extends WebTestCase
 
         $expectedGroupItems = [
             'overview' => ['dashboard'],
-            'people' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile'],
+            'people' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile', 'content_production'],
             'campus' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes'],
             'learning' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'games', 'simulations'],
             'media' => ['documents', 'videos', 'storage'],

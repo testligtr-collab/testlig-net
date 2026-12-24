@@ -402,7 +402,8 @@
       "source": "V1: panel_head / panel_expert; V2 ortak workspace",
       "depends_on": [],
       "evidence": [
-        "V1: panel_head / panel_expert; V2 ortak workspace"
+        "V1: panel_head / panel_expert; V2 ortak workspace",
+        "24.12.2026 (Hüseyin: ödeme planı için): süper admin Kişiler → 'İçerik üretimi' (/yonetim/icerik-uretimi): seçilen tarih aralığında kişi başına platform sorusu/testi/içeriği yazma, yayına girme ve başkasının içeriğini onaylama sayıları, toplamlar ve Excel indirme (ContentProductionReport). Kurum içi içerik sayılmaz."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -1890,7 +1891,7 @@
       ],
       "pr_links": [],
       "acceptance": "Kritik SuperAdmin işlemleri ikinci onay ister; kurtarma/rotasyon adımları denetim kaydı bırakır. Tek kişilik bypass yolu yoktur; production kabulü ayrıdır.",
-      "scope_decision": null
+      "scope_decision": "Hüseyin, 24.12.2026: canlıya çıkıştan sonra yapılacak (şu an tek süper admin var; ikinci onaylayıcı o zaman belirlenecek)."
     },
     {
       "id": "X13-bot-protection",

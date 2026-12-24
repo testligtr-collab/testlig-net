@@ -66,6 +66,55 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         parent::tearDown();
     }
 
+    public function testSuperAdminSeesPerTeacherContentProduction(): void
+    {
+        $this->bootPeople();
+        $refs = $this->seedCurriculum();
+        $this->seedForeignQuestion($refs['outcome_id']);
+        $this->withKernel(function (): void {
+            $questions = static::getContainer()->get(QuestionManager::class);
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(QuestionManager::class, $questions);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $platform = $em->createQuery('SELECT q FROM '.Question::class." q WHERE q.scope = 'platform'")->getSingleResult();
+            self::assertInstanceOf(Question::class, $platform);
+            $questions->submitForReview($platform, $this->user('q-head@example.com'), 'review');
+            $platform = $em->find(Question::class, $platform->getId());
+            self::assertInstanceOf(Question::class, $platform);
+            $questions->publish($platform, $this->user('q-sa@example.com'), 'publish');
+        });
+
+        $head = $this->browser();
+        $this->login($head, 'q-head@example.com');
+        $head->request('GET', '/yonetim/icerik-uretimi');
+        self::assertResponseStatusCodeSame(403);
+
+        $sa = $this->browser();
+        $this->login($sa, 'q-sa@example.com');
+        $crawler = $sa->request('GET', '/yonetim/icerik-uretimi');
+        self::assertResponseIsSuccessful();
+        $rows = [];
+        foreach ($crawler->filter('[data-testid="content-production-table"] tbody tr') as $tr) {
+            self::assertInstanceOf(\DOMElement::class, $tr);
+            $cells = [];
+            foreach ($tr->getElementsByTagName('td') as $td) {
+                $cells[] = trim((string) preg_replace('/\s+/', ' ', $td->textContent));
+            }
+            $rows[$cells[1]] = $cells;
+        }
+        self::assertArrayHasKey('Baş öğretmen', $rows);
+        self::assertSame(['1', '1', '0', '0', '0', '0', '0', '0', '0'], \array_slice($rows['Baş öğretmen'], 2), 'Head teacher wrote and got one question published.');
+        self::assertArrayHasKey('Süper admin', $rows);
+        self::assertSame('1', $rows['Süper admin'][8], 'Super admin approved one question.');
+        self::assertStringNotContainsString('Yabanci soru', (string) $sa->getResponse()->getContent());
+
+        $sa->request('GET', '/yonetim/icerik-uretimi.xlsx?baslangic=2000-01-01&bitis=2000-01-31');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('spreadsheetml', (string) $sa->getResponse()->headers->get('Content-Type'));
+        $sa->request('GET', '/yonetim/icerik-uretimi?baslangic=2000-01-01&bitis=2000-01-31');
+        self::assertSelectorTextContains('body', 'Bu aralıkta üretim yok');
+    }
+
     public function testTeacherTakesAttendanceAndTheStudentSeesIt(): void
     {
         $this->bootPeople();
