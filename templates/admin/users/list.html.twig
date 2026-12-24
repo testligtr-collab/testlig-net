@@ -118,14 +118,14 @@
                 clear_label: 'Filtreleri temizle',
                 fields: [
                     { kind: 'search', id: 'user-filter-q', name: 'q', label: 'Ara', value: user_filters.q, placeholder: 'Ad veya e-posta ile ara' },
-                    { kind: 'select', id: 'user-filter-status', name: 'status', label: 'Durum', value: user_filters.status, blank_label: 'Hepsi', options: [
+                    { kind: 'select', id: 'user-filter-status', name: 'status', label: 'Durum', value: user_filters.status, blank_label: 'Tüm durumlar', options: [
                         { value: 'pending_verification', label: status_labels.pending_verification },
                         { value: 'active', label: status_labels.active },
                         { value: 'suspended', label: status_labels.suspended },
                         { value: 'archived', label: status_labels.archived }
                     ] },
-                    { kind: 'select', id: 'user-filter-role', name: 'role', label: 'Rol', value: user_filters.role, blank_label: 'Hepsi', options: role_options },
-                    { kind: 'select', id: 'user-filter-verified', name: 'verified', label: 'Doğrulama', value: user_filters.verified, blank_label: 'Hepsi', options: [
+                    { kind: 'select', id: 'user-filter-role', name: 'role', label: 'Rol', value: user_filters.role, blank_label: 'Tüm roller', options: role_options },
+                    { kind: 'select', id: 'user-filter-verified', name: 'verified', label: 'Doğrulama', value: user_filters.verified, blank_label: 'Doğrulama: tümü', options: [
                         { value: '1', label: 'Doğrulanmış' },
                         { value: '0', label: 'Doğrulanmamış' }
                     ] }

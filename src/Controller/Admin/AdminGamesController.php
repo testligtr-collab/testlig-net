@@ -33,7 +33,7 @@ final class AdminGamesController extends AdminBaseController
         return $this->renderAdmin('admin/interactive/index.html.twig', $list + [
             'kind' => 'games',
             'heading' => 'Oyunlar',
-            'description' => 'Platform oyun paketleri. Satırda sandbox önizleme vardır; HTML alanı yoktur.',
+            'description' => 'Platform oyunları. Bir oyunu aç; önizle ve ayarlarını düzenle.',
             'list_route' => 'app_admin_games',
             'detail_route' => 'app_admin_game',
             'create_href' => null,

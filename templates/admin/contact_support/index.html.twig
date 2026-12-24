@@ -68,13 +68,16 @@
         description: 'Bu ayarlar yalnız ziyaretçi iletişim bilgisini etkiler.'
     } %}
         {% block content %}
-            <ul class="aui-list">
-                <li><strong>Destek e-posta adresi herkese açık gösterilir.</strong> Bu alan hesap e-postası, sistem gönderici adresi veya SMTP ayarı değildir; otomatik kopyalanmaz.</li>
-                <li>Tek bir e-posta adresi kabul edilir. Satır sonu, birden çok alıcı, mailto parametresi, HTML ve serbest URL reddedilir.</li>
-                <li>Açıklama düz metindir; HTML veya kontrol karakteri girilemez. Yardım bağlantısı yalnız yayındaki bir CMS sayfasından seçilir; adres sunucuda üretilir.</li>
-                <li>E-posta gönderici yapılandırması, SMTP, giriş ve parola sıfırlama akışları değişmez.</li>
-                <li>İletişim formu, destek talebi kuyruğu, otomatik e-posta gönderimi ve canlı sohbet bu ekranın kapsamında değildir.</li>
-            </ul>
+            <details class="tl-rules-details">
+                <summary>Ayrıntıları göster</summary>
+                <ul class="aui-list">
+                    <li><strong>Destek e-posta adresi herkese açık gösterilir.</strong> Bu alan hesap e-postası, sistem gönderici adresi veya SMTP ayarı değildir; otomatik kopyalanmaz.</li>
+                    <li>Tek bir e-posta adresi kabul edilir. Satır sonu, birden çok alıcı, mailto parametresi, HTML ve serbest URL reddedilir.</li>
+                    <li>Açıklama düz metindir; HTML veya kontrol karakteri girilemez. Yardım bağlantısı yalnız yayındaki bir CMS sayfasından seçilir; adres sunucuda üretilir.</li>
+                    <li>E-posta gönderici yapılandırması, SMTP, giriş ve parola sıfırlama akışları değişmez.</li>
+                    <li>İletişim formu, destek talebi kuyruğu, otomatik e-posta gönderimi ve canlı sohbet bu ekranın kapsamında değildir.</li>
+                </ul>
+            </details>
         {% endblock %}
     {% endembed %}
 

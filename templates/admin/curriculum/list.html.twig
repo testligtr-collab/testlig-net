@@ -52,7 +52,7 @@
         {% endif %}
 
         <div class="aui-notice aui-notice--info">
-            <p class="aui-notice__body">Kazanımlar programın içindedir. Öğrenci kataloğu ayrı bir yayın zinciridir. Operasyonel sınıf adı, örneğin 5-A, bu listedeki sınıf düzeyi değildir. Kademe ve sınıf düzeyi sabittir. Yeni düzey eklenmez. Sınıf düzeyi silinmez. Pasif kayıt öğrenci erişimini kapatır; yeniden açmak alt kayıtların kendi durumunu değiştirmez. Arşiv ve emekli ayrıdır, geri açılmaz. Sayaçlar seçili filtreden bağımsızdır.</p>
+            <p class="aui-notice__body">Kazanımlar programın içinde durur. Öğrencinin gördüğü katalog ayrıca yayımlanır. Kademe ve sınıf düzeyleri sabittir; buradaki 5. sınıf, okuldaki 5-A şubesi değildir. Pasif yapılan program öğrenciye kapanır; arşivlenen program geri açılmaz.</p>
         </div>
 
         <section class="aui-stage-grid" aria-label="Kademe">
@@ -64,7 +64,7 @@
                         </h2>
                         {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: gate.status.value == 'active' ? 'Aktif' : 'Pasif', variant: gate.status.value == 'active' ? 'success' : 'warning' } only %}
                     </div>
-                    <p class="aui-card-hint">Sabit kademe. Oluşturulmaz ve silinmez.</p>
+                    <p class="aui-card-hint">Kademe sabittir.</p>
                 </article>
             {% endfor %}
         </section>
