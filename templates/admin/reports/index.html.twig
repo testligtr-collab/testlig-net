@@ -9,6 +9,7 @@
 {% block panel_content %}
     <div class="container-xl aui-page admin-reports-page tl-p4 tl-p4-detail">
         {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Sistem',
             title: 'Raporlar',
             description: 'Platform testlerinin sonuç ekranına buradan geçebilirsin. Kurum testleri bu listede yer almaz.'
         } only %}
@@ -39,7 +40,7 @@
                                     <span class="aui-table__title">{{ row.title }}</span>
                                 </th>
                                 <td class="aui-table__end">
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small admin-reports-page__open" href="{{ path('app_admin_test_results', {id: row.id}) }}">{{ row.title }} sonuçlarını aç</a>
+                                    <a class="aui-btn aui-btn--secondary aui-btn--small admin-reports-page__open" href="{{ path('app_admin_test_results', {id: row.id}) }}" aria-label="{{ row.title }} sonuçlarını aç">Sonuçları aç<span class="visually-hidden"> — {{ row.title }}</span></a>
                                 </td>
                             </tr>
                         {% endfor %}

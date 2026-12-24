@@ -98,7 +98,7 @@ final class AdminWebRuntimeIdentityHttpTest extends WebTestCase
         WebRuntimeIdentityReader::resetReadCount();
         $closed->request('GET', '/yonetim/denetim');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Güvenlik denetim olayları');
+        self::assertSelectorTextContains('h1', 'Denetim kayıtları');
         self::assertSelectorNotExists('form[action="/yonetim/calisma-kimligi"]');
         self::assertStringNotContainsString('/yonetim/calisma-kimligi', (string) $closed->getResponse()->getContent());
         self::assertStringNotContainsString('name="nonce"', (string) $closed->getResponse()->getContent());
@@ -185,7 +185,7 @@ final class AdminWebRuntimeIdentityHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSame(0, WebRuntimeIdentityReader::readCount());
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
-        self::assertSelectorTextContains('h1', 'Güvenlik denetim olayları');
+        self::assertSelectorTextContains('h1', 'Denetim kayıtları');
         $form = $crawler->filter('form[action="/yonetim/calisma-kimligi"]');
         self::assertCount(1, $form);
         $nonce = $form->filter('input[name="nonce"]')->attr('value');

@@ -1,6 +1,6 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}{{ row.displayName() }} — Başvurular — Testlig{% endblock %}
+{% block title %}{{ row.displayName() }} — Öğretmen başvuruları — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
@@ -15,7 +15,7 @@
     <div class="container-xl aui-page" data-testid="teacher-app-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Kişiler',
-            title: 'Başvurular',
+            title: 'Öğretmen başvuruları',
             description: 'Öğretmen ve kurum başvuruları. Soldan seç, sağda incele, tek tıkla karar ver.',
             back_href: path('app_admin_teacher_applications', { status: queue_status }),
             back_label: 'Listeye dön',

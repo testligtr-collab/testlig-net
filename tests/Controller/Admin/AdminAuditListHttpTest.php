@@ -113,8 +113,8 @@ final class AdminAuditListHttpTest extends WebTestCase
 
         $client->request('GET', '/yonetim/denetim');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Güvenlik denetim olayları');
-        self::assertSelectorTextContains('body', 'Sistem güvenlik olaylarını buradan görürsün');
+        self::assertSelectorTextContains('h1', 'Denetim kayıtları');
+        self::assertSelectorTextContains('body', 'Giriş, yetki ve yönetim işlemlerinin kaydını buradan görürsün');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/denetim"][aria-current="page"]');
         self::assertSelectorTextContains('body', 'Olay yok');
         self::assertSelectorTextContains('body', 'Gösterilecek denetim kaydı bulunamadı.');
