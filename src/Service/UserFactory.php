@@ -114,6 +114,9 @@ final class UserFactory
             id: $id ?? new UuidV7(),
         );
         $user->markInstitutionManaged($normalizedUsername);
+        // The creating institution vouches for the account; existing "active and verified"
+        // gates keep working without an email round-trip the student cannot do.
+        $user->markEmailVerified();
         $user->transitionTo(UserStatus::Active);
         $user->setPassword($this->passwordHasher->hashPassword($user, $plainPassword));
 

@@ -183,6 +183,9 @@ soruları ayrıca listelenir.
       `.invalid` alanında yer tutucu adres saklanır
       (`<kullanıcıadı>@ogrenci.testlig.invalid`); bu adrese hiçbir e-posta gönderilmez
       (`ManagedAccountMailGuardSubscriber`), kullanıcıya gösterilmez.
+    - Hesap açılışta doğrulanmış sayılır (`emailVerifiedAt` dolu): kimliğe hesabı açan
+      doğrulanmış kurum yöneticisi kefil olur; mevcut "etkin ve doğrulanmış" kapıları aynen
+      çalışır.
     - E-posta ile şifre sıfırlama bu hesapta çalışmaz; şifreyi kurum/öğretmen yeniler.
     - Hesap yalnız `UserFactory::createInstitutionManagedStudent()` ile, yetkili kurum ya
       da öğretmen akışından açılır; public kayıt formu bu türü üretemez.
