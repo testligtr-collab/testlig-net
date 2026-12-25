@@ -489,7 +489,9 @@
         "V1: parent report/activity; V2 sınav özeti",
         "2026-12-25 kod (Görev 90): bağlı veli /veli/cocuk/{reference}/haftalik sayfasında çocuğun Istanbul haftasındaki bitirilen platform test sayılarını, yayımlanmış doğru/yanlış/boş toplamını, tamamlanan konuları, ilk 3 dersi, gün gün çubukları ve geçen hafta kıyasını görür. Soru metni ve doğru cevap yoktur. Bağlı olmayan veli 404, öğrenci 403. Durum partial. Main merge, deploy ve production kabulü yoktur."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/365"
+      ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
     },
