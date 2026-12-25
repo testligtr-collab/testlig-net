@@ -80,6 +80,56 @@
 
             <div class="aui-split__side">
                 {% embed 'admin/_ui/form_section.html.twig' with {
+                    title: 'Sınıflar',
+                    heading_id: 'branch-classrooms',
+                    description: 'Bu şubeye bağlı sınıflar. Bağ yalnız gruplama içindir; üyelik, rol veya erişim vermez.'
+                } %}
+                    {% block content %}
+                        {% if branch_classrooms is empty %}
+                            <p class="aui-text-muted" data-testid="branch-classrooms-empty">Bu şubeye bağlı sınıf yok.</p>
+                        {% else %}
+                            <ul class="aui-relations" data-testid="branch-classrooms">
+                                {% for row in branch_classrooms %}
+                                    <li>
+                                        <strong>{{ row.name }}</strong>
+                                        <span>{{ row.grade }}. sınıf · {{ row.year }}</span>
+                                        {% if can_link_classrooms %}
+                                            <form method="post" action="{{ path('app_admin_branch_classrooms', {id: branch.id}) }}">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('branch_classrooms') }}">
+                                                <input type="hidden" name="classroom" value="{{ row.id }}">
+                                                <input type="hidden" name="action" value="remove">
+                                                <button type="submit" class="aui-btn aui-btn--ghost">Şubeden çıkar</button>
+                                            </form>
+                                        {% endif %}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        {% if can_link_classrooms %}
+                            {% if branch.status.value != 'active' %}
+                                <p class="aui-help">Sınıf eklemek için şubeyi aktifleştir.</p>
+                            {% elseif assignable_classrooms is empty %}
+                                <p class="aui-help">Kurumda şubesiz aktif sınıf yok.</p>
+                            {% else %}
+                                <form method="post" action="{{ path('app_admin_branch_classrooms', {id: branch.id}) }}" class="aui-stack" data-testid="branch-classroom-add">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('branch_classrooms') }}">
+                                    <input type="hidden" name="action" value="add">
+                                    <label class="aui-label" for="branch-classroom-select">Sınıf ekle</label>
+                                    <select id="branch-classroom-select" name="classroom" class="aui-input" required>
+                                        {% for row in assignable_classrooms %}
+                                            <option value="{{ row.id }}">{{ row.name }} ({{ row.grade }}. sınıf · {{ row.year }})</option>
+                                        {% endfor %}
+                                    </select>
+                                    <div class="aui-form-actions aui-form-actions--inline">
+                                        <button type="submit" class="aui-btn aui-btn--primary">Ekle</button>
+                                    </div>
+                                </form>
+                            {% endif %}
+                        {% endif %}
+                    {% endblock %}
+                {% endembed %}
+
+                {% embed 'admin/_ui/form_section.html.twig' with {
                     title: 'Durumu güncelle',
                     heading_id: 'branch-status',
                     description: 'Aktifleştirme, bağlı kurum aktifse uygulanır.'

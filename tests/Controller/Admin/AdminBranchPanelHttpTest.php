@@ -180,6 +180,91 @@ final class AdminBranchPanelHttpTest extends WebTestCase
         self::assertSame(0, $this->auditCount('institution_branch_status_changed', $branch->getId()->toRfc4122()));
     }
 
+    public function testSuperAdminLinksClassroomsOfTheSameInstitutionToAnActiveBranch(): void
+    {
+        $client = static::createClient();
+        $actor = $this->user('branch_http_class_sa@example.com', UserRole::SuperAdmin);
+        $admin = $this->user('branch_http_class_admin@example.com', UserRole::Admin);
+        $owner = $this->user('branch_http_class_owner@example.com', UserRole::Teacher);
+        $otherOwner = $this->user('branch_http_class_owner2@example.com', UserRole::Teacher);
+        $institution = $this->institution($actor, $owner, 'Branch Http Class');
+        $other = $this->institution($actor, $otherOwner, 'Branch Http Other');
+        $branch = $this->creator()->create($actor, $institution->getId(), 'Sinif Sube', 'CLS-01', InstitutionBranchKind::Campus, 'institution_onboarding');
+
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $container = static::getContainer();
+        $statuses = $container->get(\App\Service\InstitutionStatusManager::class);
+        $years = $container->get(\App\Service\AcademicYearManager::class);
+        $classrooms = $container->get(\App\Service\ClassroomManager::class);
+        $branchStatus = $container->get(\App\Service\InstitutionBranchStatusManager::class);
+        self::assertInstanceOf(\App\Service\InstitutionStatusManager::class, $statuses);
+        self::assertInstanceOf(\App\Service\AcademicYearManager::class, $years);
+        self::assertInstanceOf(\App\Service\ClassroomManager::class, $classrooms);
+        self::assertInstanceOf(\App\Service\InstitutionBranchStatusManager::class, $branchStatus);
+        $em = $container->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $actorFresh = $em->find(User::class, $actor->getId());
+        $institutionFresh = $em->find(Institution::class, $institution->getId());
+        $otherFresh = $em->find(Institution::class, $other->getId());
+        self::assertInstanceOf(User::class, $actorFresh);
+        self::assertInstanceOf(Institution::class, $institutionFresh);
+        self::assertInstanceOf(Institution::class, $otherFresh);
+        $statuses->activate($institutionFresh, $actorFresh, 'platform_setup');
+        $statuses->activate($otherFresh, $actorFresh, 'platform_setup');
+        $year = $years->createPlanned($institutionFresh, $actorFresh, 'Sube Yili', new \DateTimeImmutable('2026-09-01'), new \DateTimeImmutable('2027-06-15'), 'platform_setup');
+        $otherYear = $years->createPlanned($otherFresh, $actorFresh, 'Diger Yil', new \DateTimeImmutable('2026-09-01'), new \DateTimeImmutable('2027-06-15'), 'platform_setup');
+        $classA = $classrooms->create($year, $actorFresh, 'Sube 5-A', \App\Enum\GradeLevel::Grade5, 'platform_setup', 'A', 20);
+        $foreign = $classrooms->create($otherYear, $actorFresh, 'Yabanci 5-A', \App\Enum\GradeLevel::Grade5, 'platform_setup', 'A', 20);
+        $classAId = $classA->getId()->toRfc4122();
+        $foreignId = $foreign->getId()->toRfc4122();
+        $branchId = $branch->getId()->toRfc4122();
+        $path = '/yonetim/subeler/'.$branchId;
+
+        // Pending branch: no add form yet.
+        $this->authenticate($client, $actor->getEmail());
+        $page = $client->request('GET', $path);
+        self::assertSelectorExists('[data-testid="branch-classrooms-empty"]');
+        self::assertSelectorNotExists('[data-testid="branch-classroom-add"]');
+        $branchStatus->activate($branch->getId(), $actorFresh, 'lifecycle_change');
+
+        $page = $client->request('GET', $path);
+        $form = $page->filter('[data-testid="branch-classroom-add"]');
+        self::assertCount(1, $form);
+        self::assertCount(1, $form->filter('option'), 'Only the institution\'s own classroom is offered.');
+        $token = (string) $form->filter('input[name="_token"]')->attr('value');
+        $client->request('POST', $path.'/siniflar', ['_token' => 'bad', 'classroom' => $classAId, 'action' => 'add']);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', $path.'/siniflar', ['_token' => $token, 'classroom' => $foreignId, 'action' => 'add']);
+        $client->followRedirect();
+        self::assertSelectorTextContains('body', 'Sınıf bu şubenin kurumunda bulunamadı.');
+        $client->request('POST', $path.'/siniflar', ['_token' => $token, 'classroom' => $classAId, 'action' => 'add']);
+        self::assertResponseRedirects($path, 303);
+        $client->followRedirect();
+        self::assertSelectorTextContains('[data-testid="branch-classrooms"]', 'Sube 5-A');
+        $client->request('POST', $path.'/siniflar', ['_token' => $token, 'classroom' => $classAId, 'action' => 'add']);
+        $client->followRedirect();
+        self::assertSelectorTextContains('body', 'zaten bir şubeye bağlı');
+        self::assertSame(1, $this->auditCount('branch_classroom_assigned', $branchId));
+
+        // A plain admin can look but not change.
+        self::ensureKernelShutdown();
+        $adminClient = static::createClient();
+        $this->authenticate($adminClient, $admin->getEmail());
+        $adminClient->request('POST', $path.'/siniflar', ['_token' => $token, 'classroom' => $classAId, 'action' => 'remove']);
+        self::assertContains($adminClient->getResponse()->getStatusCode(), [403]);
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->authenticate($client, $actor->getEmail());
+        $page = $client->request('GET', $path);
+        $remove = $page->filter('[data-testid="branch-classrooms"] form');
+        $client->request('POST', $path.'/siniflar', ['_token' => (string) $remove->filter('input[name="_token"]')->attr('value'), 'classroom' => $classAId, 'action' => 'remove']);
+        $client->followRedirect();
+        self::assertSelectorExists('[data-testid="branch-classrooms-empty"]');
+        self::assertSame(1, $this->auditCount('branch_classroom_removed', $branchId));
+    }
+
     private function authenticate(KernelBrowser $client, string $email): void
     {
         $crawler = $client->request('GET', '/giris');
