@@ -1,0 +1,16 @@
+.achievements-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.achievements-level, .achievements-streak { display: grid; gap: .35rem; align-content: start; }
+.achievements-label { color: #64748b; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
+.achievements-big { font-size: 2rem; line-height: 1.1; color: #0f172a; }
+.achievements-progress { width: 100%; height: .6rem; accent-color: var(--panel-accent, #2563eb); }
+.achievements-badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .75rem; }
+.achievements-badge { display: grid; gap: .2rem; padding: .8rem; border: 1px dashed #cbd5e1; border-radius: .75rem; background: #f8fafc; color: #64748b; min-width: 0; overflow-wrap: anywhere; }
+.achievements-badge.is-earned { border-style: solid; border-color: #fcd34d; background: #fffbeb; color: #334155; }
+.achievements-badge.is-new { box-shadow: 0 0 0 2px #f59e0b; }
+.achievements-badge__mark { font-size: 1.5rem; line-height: 1; color: #94a3b8; }
+.achievements-badge.is-earned .achievements-badge__mark { color: #d97706; }
+.achievements-badge__title { font-weight: 700; color: inherit; }
+.achievements-badge__desc { font-size: .88rem; }
+.achievements-badge__meta { font-size: .8rem; color: #64748b; }
+.achievements-rules { margin: .5rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: #334155; }
+.achievements-mini { margin: 1rem 0; display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: baseline; }

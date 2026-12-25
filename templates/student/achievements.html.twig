@@ -1,0 +1,66 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Rozetlerim — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/achievements.css') }}">
+{% endblock %}
+
+{% block student_content %}
+{% set a = achievements %}
+<div class="pui-page achievements-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Rozetlerim',
+        description: 'Çalıştıkça puan toplar, seviye atlar ve rozet kazanırsın. Burayı yalnız sen görürsün.',
+    } only %}
+
+    <section class="achievements-summary">
+        <div class="pui-card pui-card--pad achievements-level" data-testid="achievements-level">
+            <span class="achievements-label">Seviye</span>
+            <strong class="achievements-big">{{ a.level }}</strong>
+            <progress class="achievements-progress" max="{{ a.next_level_at - a.level_floor }}" value="{{ a.points - a.level_floor }}" aria-label="Sonraki seviyeye ilerleme"></progress>
+            <span class="pui-copy--muted"><strong data-testid="achievements-points">{{ a.points }}</strong> puan · sonraki seviye {{ a.next_level_at }} puanda</span>
+        </div>
+        <div class="pui-card pui-card--pad achievements-streak" data-testid="achievements-streak">
+            <span class="achievements-label">Günlük seri</span>
+            <strong class="achievements-big">{{ a.streak.current }} gün</strong>
+            <span class="pui-copy--muted">
+                {% if a.streak.active_today %}Bugün çalıştın, serin devam ediyor.{% elseif a.streak.current > 0 %}Seriyi bozmamak için bugün bir test bitir ya da bir konuyu tamamla.{% else %}Bugün bir test bitirerek seriye başla.{% endif %}
+            </span>
+            <span class="pui-copy--muted">En uzun serin: {{ a.streak.best }} gün</span>
+        </div>
+    </section>
+
+    <section class="pui-card pui-card--pad">
+        <div class="pui-section-head">
+            <h2>Rozetler</h2>
+            <span class="pui-count" data-testid="achievements-earned">{{ a.earned_count }} / {{ a.badges|length }}</span>
+        </div>
+        <ul class="achievements-badges" data-testid="achievements-badges">
+            {% for badge in a.badges %}
+                <li class="achievements-badge{% if badge.earned %} is-earned{% endif %}{% if badge.new %} is-new{% endif %}" data-badge="{{ badge.key }}">
+                    <span class="achievements-badge__mark" aria-hidden="true">{% if badge.earned %}★{% else %}☆{% endif %}</span>
+                    <span class="achievements-badge__title">{{ badge.title }}{% if badge.new %} <span class="pui-pill pui-pill--soft">Yeni</span>{% endif %}</span>
+                    <span class="achievements-badge__desc">{{ badge.description }}</span>
+                    {% if badge.earned %}
+                        <span class="achievements-badge__meta">{{ badge.awarded_at|date('d.m.Y', 'Europe/Istanbul') }} tarihinde kazandın</span>
+                    {% else %}
+                        <span class="achievements-badge__meta">{{ badge.progress }} / {{ badge.goal }}</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="pui-card pui-card--pad">
+        <h2 class="pui-title-sm">Puan nasıl toplanır?</h2>
+        <ul class="achievements-rules">
+            <li>Bitirdiğin her test: <strong>{{ points.test }}</strong> puan (bitirdiğin testlerin sayısı: {{ a.counters.tests }})</li>
+            <li>Her doğru cevap: <strong>{{ points.correct }}</strong> puan (toplam doğru: {{ a.counters.correct }})</li>
+            <li>Tamamladığın her konu: <strong>{{ points.topic }}</strong> puan (biten konu: {{ a.counters.topics }})</li>
+            <li>Yanlışlarım'da tekrar çözüp öğrendiğin her soru: <strong>{{ points.mistake }}</strong> puan (öğrenilen: {{ a.counters.mistakes }})</li>
+        </ul>
+    </section>
+</div>
+{% endblock %}
