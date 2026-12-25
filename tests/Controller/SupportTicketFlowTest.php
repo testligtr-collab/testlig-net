@@ -122,6 +122,46 @@ final class SupportTicketFlowTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testOwnerWritesAgainAfterTheAnswerAndClosesTheTicket(): void
+    {
+        $owner = $this->createUser('support_flow_thread@example.com', UserRole::Student);
+        $sa = $this->createUser('support_flow_thread_sa@example.com', UserRole::SuperAdmin);
+        $client = $this->browser();
+        $this->submitLogin($client, $owner->getEmail());
+        $crawler = $client->request('GET', '/destek/yeni');
+        $client->submit($crawler->selectButton('Talebi gönder')->form(['subject' => self::SUBJECT, 'body' => self::BODY]));
+        $showPath = (string) $client->getResponse()->headers->get('Location');
+        $crawler = $client->request('GET', $showPath);
+        self::assertSelectorNotExists('[data-testid="support-follow-up-form"]', 'Writing again waits for the first answer.');
+        self::assertSelectorExists('[data-testid="support-close-form"]');
+
+        $manager = static::getContainer()->get(\App\Service\Support\SupportTicketManager::class);
+        self::assertInstanceOf(\App\Service\Support\SupportTicketManager::class, $manager);
+        $ticketId = Uuid::fromString(substr($showPath, \strlen('/destek/')));
+        $manager->reply($sa->getId(), $ticketId, 0, \App\Enum\SupportTicketStatus::Awaiting, 'Oturumu kapatıp yeniden dene lütfen.');
+
+        $crawler = $client->request('GET', $showPath);
+        $form = $crawler->filter('[data-testid="support-follow-up-form"]');
+        self::assertCount(1, $form);
+        $token = (string) $form->filter('input[name="_token"]')->attr('value');
+        $client->request('POST', $showPath.'/yaz', ['_token' => 'bad', 'expected_version' => '1', 'message' => 'Hâlâ olmuyor, yardım eder misiniz?']);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', $showPath.'/yaz', ['_token' => $token, 'expected_version' => '1', 'message' => 'Hâlâ olmuyor, yardım eder misiniz?']);
+        self::assertResponseStatusCodeSame(303);
+        $client->followRedirect();
+        self::assertSelectorTextSame('[data-testid="support-status"]', 'Yanıt bekliyor');
+        self::assertSelectorTextContains('[data-testid="support-message"]', 'Hâlâ olmuyor');
+
+        $client->request('POST', $showPath.'/kapat', ['_token' => $token, 'expected_version' => '0']);
+        $client->followRedirect();
+        self::assertStringContainsString('güncellendi', (string) $client->getResponse()->getContent(), 'A stale close is a conflict.');
+        $client->request('POST', $showPath.'/kapat', ['_token' => $token, 'expected_version' => '2']);
+        $client->followRedirect();
+        self::assertSelectorTextSame('[data-testid="support-status"]', 'Kapandı');
+        self::assertSelectorExists('[data-testid="support-closed"]');
+        self::assertSelectorNotExists('[data-testid="support-follow-up-form"]');
+    }
+
     public function testDoubleSubmitCsrfValidationAndPagination(): void
     {
         $owner = $this->createUser('support_flow_retry@example.com', UserRole::Parent);
@@ -340,11 +380,14 @@ final class SupportTicketFlowTest extends WebTestCase
             self::assertInstanceOf(EntityManagerInterface::class, $em);
             $conn = $em->getConnection();
             $schema = $conn->createSchemaManager();
+            if ($schema->tablesExist(['user_notifications'])) {
+                $conn->executeStatement("DELETE FROM user_notifications WHERE recipient_id IN (SELECT id FROM users WHERE normalized_email LIKE 'support_flow_%@example.com')");
+            }
             if ($schema->tablesExist(['support_tickets'])) {
                 $conn->executeStatement("DELETE FROM support_tickets WHERE owner_id IN (SELECT id FROM users WHERE normalized_email LIKE 'support_flow_%@example.com')");
             }
             if ($schema->tablesExist(['security_audit_events'])) {
-                $conn->executeStatement("DELETE FROM security_audit_events WHERE action IN ('support_ticket_created', 'support_ticket_replied')");
+                $conn->executeStatement("DELETE FROM security_audit_events WHERE action IN ('support_ticket_created', 'support_ticket_replied', 'support_ticket_followed_up', 'support_ticket_closed')");
             }
             if ($schema->tablesExist(['users'])) {
                 $conn->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'support_flow_%@example.com'");

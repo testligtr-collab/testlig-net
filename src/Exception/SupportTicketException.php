@@ -15,6 +15,8 @@ final class SupportTicketException extends \RuntimeException
     public const REASON_ALREADY_REPLIED = 'already_replied';
     public const REASON_CONFLICT = 'conflict';
     public const REASON_RATE_LIMITED = 'rate_limited';
+    public const REASON_CLOSED = 'closed';
+    public const REASON_NOT_ANSWERED = 'not_answered';
 
     private function __construct(
         string $message,
@@ -60,12 +62,22 @@ final class SupportTicketException extends \RuntimeException
 
     public static function alreadyReplied(): self
     {
-        return new self('Bu destek talebi daha önce yanıtlandı; ikinci yanıt eklenemez.', self::REASON_ALREADY_REPLIED);
+        return new self('Bu destek talebi yanıtlandı. Talep sahibi yeniden yazarsa tekrar yanıtlayabilirsin.', self::REASON_ALREADY_REPLIED);
     }
 
     public static function conflict(): self
     {
         return new self('Destek talebi siz formu açtıktan sonra güncellendi. Sayfa güncel durumla yenilendi; lütfen kontrol edip tekrar deneyin.', self::REASON_CONFLICT);
+    }
+
+    public static function closed(): self
+    {
+        return new self('Bu destek talebi kapandı; yeni bir mesaj eklenemez. Gerekirse yeni bir talep aç.', self::REASON_CLOSED);
+    }
+
+    public static function notAnsweredYet(): self
+    {
+        return new self('Talebin henüz yanıtlanmadı. Destek ekibinin yanıtından sonra yeniden yazabilirsin.', self::REASON_NOT_ANSWERED);
     }
 
     public static function rateLimited(): self

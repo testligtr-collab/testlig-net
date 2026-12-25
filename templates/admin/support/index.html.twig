@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block panel_content %}
-    {% set total_all = counts.awaiting + counts.answered %}
+    {% set total_all = counts.awaiting + counts.answered + counts.closed|default(0) %}
     <div class="container-xl aui-page admin-support-page tl-p4 tl-support">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Destek',
@@ -25,6 +25,7 @@
                     <a class="tl-inbox__tab{{ active_filter == 'all' ? ' is-current' : '' }}" href="{{ path('app_admin_support') }}" {% if active_filter == 'all' %}aria-current="page"{% endif %}>Tümü <span class="badge bg-secondary-lt">{{ total_all }}</span></a>
                     <a class="tl-inbox__tab{{ active_filter == 'awaiting' ? ' is-current' : '' }}" href="{{ path('app_admin_support', {status: 'awaiting'}) }}" {% if active_filter == 'awaiting' %}aria-current="page"{% endif %} data-testid="admin-support-filter-awaiting">Yanıt bekliyor <span class="badge bg-yellow-lt">{{ counts.awaiting }}</span></a>
                     <a class="tl-inbox__tab{{ active_filter == 'answered' ? ' is-current' : '' }}" href="{{ path('app_admin_support', {status: 'answered'}) }}" {% if active_filter == 'answered' %}aria-current="page"{% endif %} data-testid="admin-support-filter-answered">Yanıtlandı <span class="badge bg-green-lt">{{ counts.answered }}</span></a>
+                    <a class="tl-inbox__tab{{ active_filter == 'closed' ? ' is-current' : '' }}" href="{{ path('app_admin_support', {status: 'closed'}) }}" {% if active_filter == 'closed' %}aria-current="page"{% endif %} data-testid="admin-support-filter-closed">Kapandı <span class="badge bg-secondary-lt">{{ counts.closed|default(0) }}</span></a>
                 </nav>
 
                 {% if page.rows is empty %}
@@ -93,6 +94,7 @@
                         <div><dt>Tümü</dt><dd>{{ total_all }}</dd></div>
                         <div><dt>Yanıt bekliyor</dt><dd>{{ counts.awaiting }}</dd></div>
                         <div><dt>Yanıtlandı</dt><dd>{{ counts.answered }}</dd></div>
+                        <div><dt>Kapandı</dt><dd>{{ counts.closed|default(0) }}</dd></div>
                     </dl>
                 </div>
             </aside>
