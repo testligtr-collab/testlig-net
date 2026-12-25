@@ -109,9 +109,6 @@ class SupportTicketRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return array{awaiting: int, answered: int}
-     */
-    /**
      * @return list<\App\Entity\SupportTicketMessage>
      */
     public function messagesFor(SupportTicket $ticket): array
@@ -131,6 +128,9 @@ class SupportTicketRepository extends ServiceEntityRepository
         return $rows;
     }
 
+    /**
+     * @return array{awaiting: int, answered: int, closed: int}
+     */
     public function countByStatus(): array
     {
         /** @var list<array{status: mixed, total: mixed}> $rows */
