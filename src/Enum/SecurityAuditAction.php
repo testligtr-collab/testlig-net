@@ -286,6 +286,7 @@ enum SecurityAuditAction: string
     case QuestionReportClosed = 'question_report_closed';
     case PersonalWorkspacePurged = 'personal_workspace_purged';
     case YearEndPromotionApplied = 'year_end_promotion_applied';
+    case TrialSettingsUpdated = 'trial_settings_updated';
     case PrivacyDataExported = 'privacy_data_exported';
     case PrivacyErasureRequested = 'privacy_erasure_requested';
     case PrivacyRequestCompleted = 'privacy_request_completed';
