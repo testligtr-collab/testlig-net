@@ -402,7 +402,8 @@
       "source": "V1: panel_head / panel_expert; V2 ortak workspace",
       "depends_on": [],
       "evidence": [
-        "V1: panel_head / panel_expert; V2 ortak workspace"
+        "V1: panel_head / panel_expert; V2 ortak workspace",
+        "24.12.2026 (Hüseyin: ödeme planı için): süper admin Kişiler → 'İçerik üretimi' (/yonetim/icerik-uretimi): seçilen tarih aralığında kişi başına platform sorusu/testi/içeriği yazma, yayına girme ve başkasının içeriğini onaylama sayıları, toplamlar ve Excel indirme (ContentProductionReport). Kurum içi içerik sayılmaz."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -1852,13 +1853,14 @@
       "id": "M25-announcements",
       "module": "M25",
       "title": "Duyurular ve hedefli iletişim",
-      "status": "planned",
-      "source": "5 Ekim 2026 proje devir belgesi §8.12; 2026-12-09 kullanıcı kararıyla eklendi",
+      "status": "partial",
+      "source": "src/Announcement/AnnouncementManager.php",
       "depends_on": [
         "M25-notifications"
       ],
       "evidence": [
-        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
+        "24.12.2026: kurum liderliği /kurum/duyurular ekranından tüm kuruma ya da tek sınıfa, öğrencilere/öğretmenlere/ikisine süreli duyuru yayımlar ve kaldırır; öğrenci /ogrenci/duyurular, öğretmen /ogretmen/duyurular sayfasında yalnız kendi kurum/sınıfına ve rolüne uygun duyuruları görür. Platform geneli duyuru mevcut site bandıyla; veli görünümü ve bildirim gönderimi yok."
       ],
       "pr_links": [],
       "acceptance": "Yetkili yönetici rol veya kurum hedefine duyuru yayımlayabilir; alıcılar bildirim merkezinde görür. E-posta/push kanalı bu dilimde zorunlu değildir; canlı kabul ayrıdır.",
@@ -1890,7 +1892,7 @@
       ],
       "pr_links": [],
       "acceptance": "Kritik SuperAdmin işlemleri ikinci onay ister; kurtarma/rotasyon adımları denetim kaydı bırakır. Tek kişilik bypass yolu yoktur; production kabulü ayrıdır.",
-      "scope_decision": null
+      "scope_decision": "Hüseyin, 24.12.2026: canlıya çıkıştan sonra yapılacak (şu an tek süper admin var; ikinci onaylayıcı o zaman belirlenecek)."
     },
     {
       "id": "X13-bot-protection",
@@ -1914,13 +1916,14 @@
       "id": "M06-calendar-attendance",
       "module": "M06",
       "title": "Kurum takvimi, etkinlik ve yoklama",
-      "status": "planned",
-      "source": "5 Ekim 2026 proje devir belgesi §8.5; 2026-12-09 kullanıcı kararıyla eklendi",
+      "status": "partial",
+      "source": "src/Attendance/AttendanceManager.php",
       "depends_on": [
         "M06-institution-classrooms"
       ],
       "evidence": [
-        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok."
+        "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
+        "24.12.2026: yoklama — sınıfın öğretmeni (/ogretmen/siniflar/{ref}/yoklama) ve kurum liderliği (/kurum/siniflar/{ref}/yoklama) gün seçip Geldi/Gelmedi/Geç kaldı/İzinli kaydeder (gelecek gün yok, en çok 60 gün geriye düzeltme, gün başına tek kayıt); öğrenci 'Devamsızlığım' sayfasında sayıları ve günleri görür. Kurum takvimi/etkinlik, veli görünümü ve dönem raporu yok."
       ],
       "pr_links": [],
       "acceptance": "Kurum yöneticisi veya yetkili öğretmen sınıf etkinliği ekleyip yoklama kaydı tutabilir; öğrenci paneli yalnız kendi sınıfına ait kayıtları görür. Canlı kabul ayrı kanıt ister.",

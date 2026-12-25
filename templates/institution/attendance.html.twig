@@ -1,0 +1,16 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Yoklama — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/attendance.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<section>
+    <h1>{{ classroom.name }} · yoklama</h1>
+    <p><a href="{{ path('app_institution_classroom', {reference: reference}) }}">← Sınıfa dön</a></p>
+    {% include 'attendance/_sheet.html.twig' %}
+</section>
+{% endblock %}

@@ -17,7 +17,7 @@ final class PanelNavBuilderTest extends TestCase
         $nav = $this->builder('app_student_test_solve')->build('student');
 
         self::assertSame(
-            ['Panelim', 'Derslerim', 'Oyunlar', 'Simülasyonlar', 'Testlerim', 'Ödevlerim', 'Soru-Cevap', 'Eksik konularım', 'Yanlışlarım', 'Öğretmen notları', 'Geçmişim', 'Bildirimler', 'Destek', 'Profil'],
+            ['Panelim', 'Derslerim', 'Oyunlar', 'Simülasyonlar', 'Testlerim', 'Ödevlerim', 'Soru-Cevap', 'Eksik konularım', 'Yanlışlarım', 'Öğretmen notları', 'Geçmişim', 'Devamsızlığım', 'Duyurular', 'Bildirimler', 'Destek', 'Profil'],
             array_column($nav['items'], 'label'),
         );
         self::assertSame(['tests'], $this->currentIds($nav['items']));
@@ -49,7 +49,7 @@ final class PanelNavBuilderTest extends TestCase
         $nav = $this->builder('app_teacher_homework_show')->build('teacher');
 
         self::assertSame(
-            ['Panelim', 'Sınıflarım', 'Ödevlerim', 'İçeriklerim', 'Kişisel sınıflarım', 'Soru bankası', 'Testler', 'Soru-Cevap', 'Mesleki profil', 'Bildirimler', 'Destek'],
+            ['Panelim', 'Sınıflarım', 'Ödevlerim', 'İçeriklerim', 'Kişisel sınıflarım', 'Soru bankası', 'Testler', 'Soru-Cevap', 'Mesleki profil', 'Duyurular', 'Bildirimler', 'Destek'],
             array_column($nav['items'], 'label'),
         );
         self::assertSame(['homeworks'], $this->currentIds($nav['items']));

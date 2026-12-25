@@ -5363,3 +5363,9 @@ a.aui-table__title:hover {
 .aui-pages .legal-texts-list__name { font-weight: 600; flex: 1 1 14rem; min-width: 0; }
 .aui-pages .legal-texts-list__status { font-size: .85rem; color: #64748b; }
 .aui-pages .legal-texts-list__actions { display: flex; gap: .4rem; }
+
+/* İçerik üretimi raporu */
+.cp-filter { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin-bottom: 1rem; }
+.cp-filter label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; color: #475569; }
+.cp-filter input { border: 1px solid #cbd5e1; border-radius: 8px; padding: .35rem .5rem; font: inherit; }
+.cp-table th { white-space: nowrap; font-size: .78rem; }
