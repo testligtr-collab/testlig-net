@@ -191,6 +191,85 @@ final class SupportTicketManagerTest extends KernelTestCase
         self::assertSame('answered', $decoded['status']);
     }
 
+    public function testOwnerWritesAgainSupportAnswersAgainAndClosingEndsTheThread(): void
+    {
+        $owner = $this->createUser('support_mgr_thread_owner@example.com', UserRole::Student);
+        $other = $this->createUser('support_mgr_thread_other@example.com', UserRole::Student);
+        $sa = $this->createUser('support_mgr_thread_sa@example.com', UserRole::SuperAdmin);
+        $manager = $this->manager();
+        $created = $manager->create($owner, Uuid::v4()->toRfc4122(), self::SUBJECT, self::BODY);
+        $manager->reply($sa->getId(), $created->ticketId, 0, SupportTicketStatus::Awaiting, self::REPLY);
+
+        try {
+            $manager->followUp($other, $created->ticketId, 1, 'Başkasının talebine yazmaya çalışıyorum.');
+            self::fail('Only the owner writes on a ticket.');
+        } catch (SupportTicketException $exception) {
+            self::assertSame(SupportTicketException::REASON_NOT_FOUND, $exception->getReason());
+        }
+        try {
+            $manager->followUp($owner, $created->ticketId, 0, 'Eski sürümle yazılan mesaj.');
+            self::fail('Stale version must conflict.');
+        } catch (SupportTicketException $exception) {
+            self::assertSame(SupportTicketException::REASON_CONFLICT, $exception->getReason());
+        }
+        try {
+            $manager->followUp($owner, $created->ticketId, 1, 'kısa');
+            self::fail('Too short message is rejected.');
+        } catch (SupportTicketException $exception) {
+            self::assertSame(SupportTicketException::REASON_INVALID_BODY, $exception->getReason());
+        }
+
+        $ticket = $manager->followUp($owner, $created->ticketId, 1, 'Hâlâ giriş yapamıyorum, ne yapmalıyım?');
+        self::assertSame(SupportTicketStatus::Awaiting, $ticket->getStatus());
+        self::assertSame(2, $ticket->getVersion());
+
+        $ticket = $manager->reply($sa->getId(), $created->ticketId, 2, SupportTicketStatus::Awaiting, 'Parolanı sıfırlayıp yeniden dene lütfen.');
+        self::assertSame(SupportTicketStatus::Answered, $ticket->getStatus());
+        self::assertSame(self::REPLY, $this->ticketRow($created->ticketId)['reply_body'], 'The first answer never changes.');
+        $messages = $this->repository()->messagesFor($ticket);
+        self::assertCount(2, $messages);
+        self::assertFalse($messages[0]->isFromStaff());
+        self::assertTrue($messages[1]->isFromStaff());
+
+        $ticket = $manager->close($owner, $created->ticketId, 3);
+        self::assertSame(SupportTicketStatus::Closed, $ticket->getStatus());
+        try {
+            $manager->followUp($owner, $created->ticketId, 4, 'Kapalı talebe yeni bir mesaj daha.');
+            self::fail('A closed ticket takes no messages.');
+        } catch (SupportTicketException $exception) {
+            self::assertSame(SupportTicketException::REASON_CLOSED, $exception->getReason());
+        }
+        try {
+            $manager->reply($sa->getId(), $created->ticketId, 4, SupportTicketStatus::Awaiting, 'Kapalı talebe destek yanıtı.');
+            self::fail('A closed ticket takes no answers.');
+        } catch (SupportTicketException $exception) {
+            self::assertSame(SupportTicketException::REASON_CLOSED, $exception->getReason());
+        }
+        self::assertCount(1, $this->auditMetadata(SecurityAuditAction::SupportTicketFollowedUp));
+        self::assertCount(1, $this->auditMetadata(SecurityAuditAction::SupportTicketClosed));
+        self::assertSame(1, $this->repository()->countByStatus()['closed']);
+    }
+
+    public function testModeratorAnswersOnlyWithTheSupportGrant(): void
+    {
+        $owner = $this->createUser('support_mgr_grant_owner@example.com', UserRole::Student);
+        $sa = $this->createUser('support_mgr_grant_sa@example.com', UserRole::SuperAdmin);
+        $moderator = $this->createUser('support_mgr_grant_mod@example.com', UserRole::Moderator);
+        $manager = $this->manager();
+        $created = $manager->create($owner, Uuid::v4()->toRfc4122(), self::SUBJECT, self::BODY);
+        try {
+            $manager->reply($moderator->getId(), $created->ticketId, 0, SupportTicketStatus::Awaiting, self::REPLY);
+            self::fail('A moderator without the grant cannot answer.');
+        } catch (SupportTicketException $exception) {
+            self::assertSame(SupportTicketException::REASON_UNAUTHORIZED, $exception->getReason());
+        }
+        $grants = static::getContainer()->get(\App\Service\UserModulePermissionManager::class);
+        self::assertInstanceOf(\App\Service\UserModulePermissionManager::class, $grants);
+        $grants->replace($sa->getId(), $moderator->getId(), 0, [\App\Enum\ModeratorModuleGrant::SupportManage->value]);
+        $ticket = $manager->reply($moderator->getId(), $created->ticketId, 0, SupportTicketStatus::Awaiting, self::REPLY);
+        self::assertSame(SupportTicketStatus::Answered, $ticket->getStatus());
+    }
+
     public function testConcurrentReplyCommittedMidTransactionFailsClosedViaLockingRead(): void
     {
         $owner = $this->createUser('support_mgr_conc_owner@example.com', UserRole::Student);
@@ -403,7 +482,7 @@ final class SupportTicketManagerTest extends KernelTestCase
             $conn->executeStatement("DELETE FROM support_tickets WHERE owner_id IN (SELECT id FROM users WHERE normalized_email LIKE 'support_mgr_%@example.com')");
         }
         if ($sm->tablesExist(['security_audit_events'])) {
-            $conn->executeStatement("DELETE FROM security_audit_events WHERE action IN ('support_ticket_created', 'support_ticket_replied')");
+            $conn->executeStatement("DELETE FROM security_audit_events WHERE action IN ('support_ticket_created', 'support_ticket_replied', 'support_ticket_followed_up', 'support_ticket_closed')");
         }
         if ($sm->tablesExist(['users'])) {
             $conn->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'support_mgr_%@example.com'");

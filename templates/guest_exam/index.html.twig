@@ -1,0 +1,26 @@
+{% extends 'guest_exam/_layout.html.twig' %}
+
+{% block title %}Misafir deneme sınavı — Testlig{% endblock %}
+
+{% block body %}
+<div class="catalog-wrap guest-exam__wrap">
+    <h1>Hesap açmadan deneme çöz</h1>
+    <p class="guest-exam__lead">Aşağıdaki ücretsiz testlerden birini misafir olarak çözüp puanını hemen gör. Sonra ücretsiz hesap açarsan deneme hesabına eklenir; doğru cevapları ve çözümleri orada görürsün.</p>
+    {% if tests is empty %}
+        <p class="guest-exam__empty" data-testid="guest-exam-empty">Şu anda misafir olarak çözülebilecek bir deneme yok.</p>
+    {% else %}
+        <ul class="guest-exam__list" data-testid="guest-exam-list">
+            {% for test in tests %}
+                <li class="guest-exam__card">
+                    <span class="guest-exam__meta">{{ test.grade }}. sınıf · {{ test.subject }} · {{ test.count }} soru</span>
+                    <strong class="guest-exam__title">{{ test.title }}</strong>
+                    <form method="post" action="{{ path('app_guest_exam_start', {code: test.code}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('guest-exam') }}">
+                        <button type="submit" class="btn btn--cta">Başla</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+{% endblock %}

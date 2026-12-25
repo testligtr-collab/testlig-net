@@ -33,4 +33,27 @@ class NewsCategoryRepository extends ServiceEntityRepository
     {
         return $this->findBy([], ['name' => 'ASC']);
     }
+
+    public function findOneBySlug(string $slug): ?NewsCategory
+    {
+        $category = $this->findOneBy(['slug' => $slug]);
+
+        return $category instanceof NewsCategory ? $category : null;
+    }
+
+    /**
+     * @return list<NewsCategory>
+     */
+    public function findWithPublishedArticles(): array
+    {
+        /** @var list<NewsCategory> $rows */
+        $rows = $this->createQueryBuilder('c')
+            ->andWhere(\sprintf('EXISTS (SELECT 1 FROM %s a WHERE a.category = c AND a.status = :published)', \App\Entity\NewsArticle::class))
+            ->setParameter('published', \App\Enum\NewsArticleStatus::Published)
+            ->orderBy('c.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        return $rows;
+    }
 }

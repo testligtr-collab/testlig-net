@@ -24,7 +24,7 @@ final class SupportNotificationFanout
             $ticket->getId(),
             'app_support_show',
             ['id' => $ticket->getId()->toRfc4122()],
-            'support_replied:'.$ticket->getId()->toRfc4122(),
+            'support_replied:'.$ticket->getId()->toRfc4122().':'.$ticket->getVersion(),
         );
     }
 }

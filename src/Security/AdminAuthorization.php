@@ -280,6 +280,15 @@ final class AdminAuthorization
             || $this->modulePermissions->allows($actor, ModeratorModuleGrant::TigiManage);
     }
 
+    /**
+     * M26 destek kuyruğu: SuperAdmin, or a moderator holding the support.manage grant.
+     */
+    public function canManageSupport(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor)
+            || $this->modulePermissions->allows($actor, ModeratorModuleGrant::SupportManage);
+    }
+
     public function canManageQnaExpertAssignments(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);

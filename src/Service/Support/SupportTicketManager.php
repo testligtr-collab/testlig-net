@@ -7,6 +7,7 @@ namespace App\Service\Support;
 use App\Dto\SecurityAuditContext;
 use App\Dto\SupportTicketCreateResult;
 use App\Entity\SupportTicket;
+use App\Entity\SupportTicketMessage;
 use App\Entity\User;
 use App\Enum\SecurityAuditAction;
 use App\Enum\SecurityAuditActorType;
@@ -161,7 +162,7 @@ final class SupportTicketManager
                 $rawReply,
             ): SupportTicket|SupportTicketException {
                 $freshActor = $this->freshUsers->findFreshLockedUser($actorId, LockMode::PESSIMISTIC_READ);
-                if (!$freshActor instanceof User || !$this->adminAuthorization->canViewPlannedAdminSections($freshActor)) {
+                if (!$freshActor instanceof User || !$this->adminAuthorization->canManageSupport($freshActor)) {
                     return SupportTicketException::unauthorized();
                 }
 
@@ -170,7 +171,10 @@ final class SupportTicketManager
                     return SupportTicketException::notFound();
                 }
 
-                if (SupportTicketStatus::Awaiting !== $ticket->getStatus() || null !== $ticket->getReplyBody()) {
+                if (SupportTicketStatus::Closed === $ticket->getStatus()) {
+                    return SupportTicketException::closed();
+                }
+                if (SupportTicketStatus::Awaiting !== $ticket->getStatus()) {
                     return SupportTicketException::alreadyReplied();
                 }
                 if ($ticket->getVersion() !== $expectedVersion) {
@@ -183,7 +187,13 @@ final class SupportTicketManager
                     return SupportTicketException::invalidReply($exception->getMessage());
                 }
 
-                $ticket->recordReply($freshActor, $replyBody, UtcInstant::ensure($this->clock->now()));
+                $now = UtcInstant::ensure($this->clock->now());
+                if (null === $ticket->getReplyBody()) {
+                    $ticket->recordReply($freshActor, $replyBody, $now);
+                } else {
+                    $this->entityManager->persist(new SupportTicketMessage($ticket, $freshActor, true, $replyBody, $now));
+                    $ticket->recordStaffMessage();
+                }
                 $this->entityManager->flush();
 
                 $this->recordAudit(SecurityAuditAction::SupportTicketReplied, $freshActor, $ticket);
@@ -205,6 +215,88 @@ final class SupportTicketManager
                 'ticket_id' => $result->getId()->toRfc4122(),
                 'exception' => $exception,
             ]);
+        }
+
+        return $result;
+    }
+
+    /**
+     * The owner writes again on their own ticket (not closed). An answered ticket goes back to
+     * "Yanıt bekliyor". Same locking and version rules as {@see reply()}.
+     */
+    public function followUp(User $actor, Uuid $ticketId, int $expectedVersion, string $rawMessage): SupportTicket
+    {
+        if ($expectedVersion < 0) {
+            throw SupportTicketException::invalidForm();
+        }
+        $actorId = $actor->getId();
+        $limit = $this->replyLimiter->create('owner-'.$actorId->toRfc4122())->consume();
+        if (!$limit->isAccepted()) {
+            throw SupportTicketException::rateLimited();
+        }
+
+        return $this->ownerChange($actorId, $ticketId, $expectedVersion, function (SupportTicket $ticket, User $owner) use ($rawMessage): ?SupportTicketException {
+            if (null === $ticket->getReplyBody()) {
+                return SupportTicketException::notAnsweredYet();
+            }
+            try {
+                $body = SupportTicketText::body($rawMessage);
+            } catch (\InvalidArgumentException $exception) {
+                return SupportTicketException::invalidBody($exception->getMessage());
+            }
+            $this->entityManager->persist(new SupportTicketMessage($ticket, $owner, false, $body, UtcInstant::ensure($this->clock->now())));
+            $ticket->recordFollowUp();
+            $this->entityManager->flush();
+            $this->recordAudit(SecurityAuditAction::SupportTicketFollowedUp, $owner, $ticket);
+
+            return null;
+        });
+    }
+
+    public function close(User $actor, Uuid $ticketId, int $expectedVersion): SupportTicket
+    {
+        if ($expectedVersion < 0) {
+            throw SupportTicketException::invalidForm();
+        }
+
+        return $this->ownerChange($actor->getId(), $ticketId, $expectedVersion, function (SupportTicket $ticket, User $owner): ?SupportTicketException {
+            $ticket->close();
+            $this->entityManager->flush();
+            $this->recordAudit(SecurityAuditAction::SupportTicketClosed, $owner, $ticket);
+
+            return null;
+        });
+    }
+
+    /**
+     * @param callable(SupportTicket, User): ?SupportTicketException $change
+     */
+    private function ownerChange(Uuid $actorId, Uuid $ticketId, int $expectedVersion, callable $change): SupportTicket
+    {
+        try {
+            $result = $this->entityManager->wrapInTransaction(function () use ($actorId, $ticketId, $expectedVersion, $change): SupportTicket|SupportTicketException {
+                $owner = $this->freshUsers->findFreshLockedUser($actorId, LockMode::PESSIMISTIC_READ);
+                if (!$owner instanceof User || !$this->activeUsers->isActiveAndVerified($owner)) {
+                    return SupportTicketException::unauthorized();
+                }
+                $ticket = $this->tickets->findForReplyLocked($ticketId);
+                if (!$ticket instanceof SupportTicket || !$ticket->getOwner()->getId()->equals($owner->getId())) {
+                    return SupportTicketException::notFound();
+                }
+                if (SupportTicketStatus::Closed === $ticket->getStatus()) {
+                    return SupportTicketException::closed();
+                }
+                if ($ticket->getVersion() !== $expectedVersion) {
+                    return SupportTicketException::conflict();
+                }
+
+                return $change($ticket, $owner) ?? $ticket;
+            });
+        } catch (DeadlockException|LockWaitTimeoutException) {
+            throw SupportTicketException::conflict();
+        }
+        if ($result instanceof SupportTicketException) {
+            throw $result;
         }
 
         return $result;

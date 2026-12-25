@@ -64,6 +64,9 @@
                     {% else %}
                         <p class="hw-muted">Geri bildirim yazılmadı.</p>
                     {% endif %}
+                    {% if detail.rubricScores %}
+                        {% include 'teacher/homework/_rubric_scores.html.twig' with { scores: detail.rubricScores } only %}
+                    {% endif %}
                     {% if detail.evaluatedAtLocal %}
                         <p class="hw-hint">Kaydedilme: {{ detail.evaluatedAtLocal }}</p>
                     {% endif %}
@@ -110,6 +113,20 @@
                     {% if errors.feedback is defined %}<p class="hw-error" id="hw-feedback-error">{{ errors.feedback }}</p>{% endif %}
                     <p class="hw-hint" id="hw-feedback-hint">"İncelendi" için isteğe bağlı; "Yeniden çalışılmalı" için zorunlu. En fazla {{ feedback_max|number_format(0, ',', '.') }} karakter.</p>
                 </div>
+
+                {% if detail.rubric %}
+                    <div class="hw-field{% if errors.rubric is defined %} hw-field--error{% endif %}" data-testid="hw-rubric-inputs">
+                        <p class="hw-fieldset__legend">Puanlama ölçütü</p>
+                        {% for criterion in detail.rubric %}
+                            {% set previous = rubric_input[loop.index0] ?? (detail.rubricScores.criteria[loop.index0].score ?? '') %}
+                            <label class="hw-rubric-row" for="hw-rubric-{{ loop.index0 }}">
+                                <span>{{ criterion.name }}</span>
+                                <span><input id="hw-rubric-{{ loop.index0 }}" type="number" name="rubric[{{ loop.index0 }}]" min="0" max="{{ criterion.max }}" step="1" value="{{ previous }}" required> / {{ criterion.max }}</span>
+                            </label>
+                        {% endfor %}
+                        {% if errors.rubric is defined %}<p class="hw-error" id="hw-rubric-error">{{ errors.rubric }}</p>{% endif %}
+                    </div>
+                {% endif %}
 
                 <p class="hw-note hw-note--strong">Bu değerlendirme yeniden teslim hakkı vermez.</p>
 

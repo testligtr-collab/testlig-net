@@ -1,0 +1,17 @@
+Merhaba {{ first_name }},
+{% if mistakes_due > 0 %}
+
+{{ mistakes_due }} yanlışının tekrar zamanı geldi: {{ mistakes_url }}
+{% endif %}
+{% if notifications is not empty %}
+
+Okumadığın yeni bildirimler:
+{% for item in notifications %}
+- {{ item.title }}: {{ item.body }}
+{% endfor %}
+{% if more %}Ve daha fazlası.
+{% endif %}
+Bildirimlerine git: {{ notifications_url }}
+{% endif %}
+
+Bu e-postayı günlük özeti açtığın için aldın. Kapatmak için: {{ settings_url }}

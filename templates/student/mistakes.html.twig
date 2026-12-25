@@ -11,22 +11,39 @@
 <div class="pui-page mistake-page">
     {% include 'panel/_pui_page_head.html.twig' with {
         title: 'Yanlışlarım',
-        description: 'Son ' ~ attempt_limit ~ ' testinde yanlış yaptığın ya da boş bıraktığın sorular; doğru cevabı ve çözümüyle. Her soruyu burada yeniden çözebilirsin; doğru bildiğin soru listeden çıkar.',
+        description: 'Son ' ~ attempt_limit ~ ' testinde yanlış yaptığın ya da boş bıraktığın sorular; doğru cevabı ve çözümüyle. Her soruyu burada yeniden çözebilirsin; doğru bildiğin soru listeden çıkar. Yanlış bildiğin soru 1, 2, 4 ve 7 gün arayla yeniden tekrar zamanına gelir.',
     } only %}
+
+    {% if notebook.due > 0 or due_only %}
+        <section class="pui-card pui-card--pad mistake-due" data-testid="mistakes-due">
+            {% if due_only %}
+                <span class="pui-copy"><strong>Tekrar zamanı gelen sorular</strong> gösteriliyor ({{ notebook.due }}).</span>
+                <a class="pui-btn pui-btn--outline" href="{{ path('app_student_mistakes', subject ? {ders: subject} : {}) }}">Tümünü göster</a>
+            {% else %}
+                <span class="pui-copy"><strong>{{ notebook.due }}</strong> sorunun tekrar zamanı geldi.</span>
+                <a class="pui-btn pui-btn--solid" href="{{ path('app_student_mistakes', subject ? {ders: subject, tekrar: 1} : {tekrar: 1}) }}" data-testid="mistakes-due-link">Şimdi tekrar et</a>
+            {% endif %}
+        </section>
+    {% endif %}
 
     {% if notebook.subjects|length > 1 %}
         <nav class="mistake-filter" aria-label="Derse göre">
-            <a href="{{ path('app_student_mistakes') }}" class="mistake-filter__chip{% if subject == '' %} is-active{% endif %}"{% if subject == '' %} aria-current="page"{% endif %}>Tümü</a>
+            <a href="{{ path('app_student_mistakes', due_only ? {tekrar: 1} : {}) }}" class="mistake-filter__chip{% if subject == '' %} is-active{% endif %}"{% if subject == '' %} aria-current="page"{% endif %}>Tümü</a>
             {% for name in notebook.subjects %}
-                <a href="{{ path('app_student_mistakes', {ders: name}) }}" class="mistake-filter__chip{% if subject == name %} is-active{% endif %}"{% if subject == name %} aria-current="page"{% endif %}>{{ name }}</a>
+                <a href="{{ path('app_student_mistakes', due_only ? {ders: name, tekrar: 1} : {ders: name}) }}" class="mistake-filter__chip{% if subject == name %} is-active{% endif %}"{% if subject == name %} aria-current="page"{% endif %}>{{ name }}</a>
             {% endfor %}
         </nav>
     {% endif %}
 
     {% if notebook.items is empty %}
         <section class="pui-card pui-card--pad" data-testid="mistakes-empty">
+            {% if due_only %}
+            <h2 class="pui-title-sm">Şu an tekrar zamanı gelen soru yok</h2>
+            <p class="pui-copy">Harika! Sıradaki sorular zamanı gelince burada görünür.</p>
+            {% else %}
             <h2 class="pui-title-sm">Burada henüz soru yok</h2>
             <p class="pui-copy">Bir test bitirdiğinde yanlış ya da boş bıraktığın sorular burada toplanır.</p>
+            {% endif %}
             <a class="pui-btn pui-btn--solid" href="{{ path('app_student_tests') }}">Testlerime git</a>
         </section>
     {% else %}
@@ -36,6 +53,7 @@
                 <article class="pui-card pui-card--pad mistake-item">
                     <header class="mistake-item__head">
                         <span class="pui-pill pui-pill--soft">{{ question.label }}</span>
+                        {% if question.due %}<span class="pui-pill mistake-item__due" data-testid="mistake-due-pill">Tekrar zamanı</span>{% else %}<span class="mistake-item__next">Tekrar: {{ question.next_review|date('d.m.Y', 'Europe/Istanbul') }}</span>{% endif %}
                         <span class="mistake-item__meta">{{ question.subject }} · <a href="{{ path('app_student_test_result', {code: question.test_code}) }}">{{ question.test_title }}</a> · Soru {{ question.position }}</span>
                     </header>
                     {% if question.stem_blocks|default([]) is not empty %}
@@ -48,6 +66,7 @@
                         <input type="hidden" name="_token" value="{{ csrf_token('mistake-retry') }}">
                         <input type="hidden" name="key" value="{{ question.key }}">
                         <input type="hidden" name="ders" value="{{ subject }}">
+                        {% if due_only %}<input type="hidden" name="tekrar" value="1">{% endif %}
                         <fieldset class="mistake-retry__options">
                             <legend class="pui-title-sm">Tekrar çöz</legend>
                             {% for option in question.options %}
