@@ -132,6 +132,14 @@ jobs:
             -C release-src .
           ls -lh /tmp/testlig-release/release.tgz
 
+      - name: Ask hosting firewall to unban runner IP
+        # BayiHosting's public CSF unban tool, once per deploy, for this runner's own IPv4 only; then waits
+        # for the rule to spread. Log-only on failure. Turn off with repository variable VDS_HOSTING_UNBAN=false.
+        if: ${{ vars.VDS_HOSTING_UNBAN != 'false' }}
+        continue-on-error: true
+        timeout-minutes: 4
+        run: bash workflow-src/deploy/vds/gha-hosting-unban.sh
+
       - name: Setup SSH
         uses: webfactory/ssh-agent@v0.9.0
         with:
