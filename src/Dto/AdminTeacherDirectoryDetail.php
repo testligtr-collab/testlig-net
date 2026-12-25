@@ -30,6 +30,8 @@ final class AdminTeacherDirectoryDetail
         public readonly bool $membershipsVisible,
         public readonly array $memberships,
         public readonly array $assignments,
+        public readonly bool $hasProfile = false,
+        public readonly ?\DateTimeImmutable $profileVerifiedAt = null,
     ) {
     }
 
