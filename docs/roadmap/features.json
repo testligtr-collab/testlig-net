@@ -94,11 +94,12 @@
       "id": "M02-member-code",
       "module": "M02",
       "title": "Üye koduyla giriş",
-      "status": "planned",
+      "status": "partial",
       "source": "V1: MemberCodeService",
       "depends_on": [],
       "evidence": [
-        "V1: MemberCodeService"
+        "V1: MemberCodeService",
+        "25.12.2026: her hesaba ilk /hesabim ziyaretinde değişmeyen üye kodu (TL-1234567, users.member_code UNIQUE, MemberCodeService) verilir ve hesap sayfasında gösterilir; giriş formu e-posta, kullanıcı adı veya üye kodu kabul eder (tire/boşluk/büyük-küçük harf fark etmez). Anonimleştirmede kod silinir. Kodla misafir sınav (M02-guest-claim) ayrı."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
