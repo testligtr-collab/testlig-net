@@ -1,0 +1,11 @@
+<table class="hw-rubric-table" data-testid="hw-rubric-scores">
+    <caption class="sr-only">Puanlama ölçütü</caption>
+    <tbody>
+        {% for row in scores.criteria %}
+            <tr><th scope="row">{{ row.name }}</th><td>{{ row.score }} / {{ row.max }}</td></tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr><th scope="row">Toplam</th><td data-testid="hw-rubric-total">{{ scores.total }} / {{ scores.max_total }}</td></tr>
+    </tfoot>
+</table>

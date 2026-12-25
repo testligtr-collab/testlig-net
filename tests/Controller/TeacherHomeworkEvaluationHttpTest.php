@@ -223,6 +223,51 @@ final class TeacherHomeworkEvaluationHttpTest extends WebTestCase
         $this->assertSubmissionUntouched($s['submissionId']);
     }
 
+    public function testRubricScoresAreRequiredStoredAsASnapshotAndShownToTheStudent(): void
+    {
+        $s = $this->scenario('hwev-rubric');
+        $this->db()->executeStatement(
+            'UPDATE homework_definitions SET rubric = :rubric',
+            ['rubric' => json_encode([['name' => 'Konu anlatımı', 'max' => 10], ['name' => 'Örnekler', 'max' => 5]], \JSON_THROW_ON_ERROR)],
+        );
+        $path = $this->submissionPath($s['submissionId']);
+        $client = $this->clientFor($s['teacherEmail']);
+        $crawler = $client->request('GET', $path);
+        self::assertCount(2, $crawler->filter('[data-testid="hw-rubric-inputs"] input[type="number"]'));
+        $token = $this->evalToken($crawler);
+
+        $client->request('POST', $path.'/degerlendir', [
+            '_token' => $token,
+            'expected_current_evaluation_id' => '',
+            'label' => 'reviewed',
+            'feedback' => '',
+            'rubric' => ['8', '6'],
+        ]);
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('Örnekler&quot; için 0 ile 5 arasında bir puan gir.', (string) $client->getResponse()->getContent());
+        self::assertSame(0, $this->rowCount('homework_evaluations'));
+
+        $client->request('POST', $path.'/degerlendir', [
+            '_token' => $token,
+            'expected_current_evaluation_id' => '',
+            'label' => 'reviewed',
+            'feedback' => '',
+            'rubric' => ['8', '4'],
+        ]);
+        self::assertResponseRedirects($path);
+        $crawler = $client->followRedirect();
+        self::assertSame('12 / 15', trim($crawler->filter('[data-testid="hw-current-evaluation"] [data-testid="hw-rubric-total"]')->text()));
+        $stored = json_decode((string) $this->db()->fetchOne('SELECT rubric_scores FROM homework_evaluations'), true, 512, \JSON_THROW_ON_ERROR);
+        self::assertIsArray($stored);
+        self::assertSame(12, $stored['total']);
+        self::assertSame('Konu anlatımı', $stored['criteria'][0]['name']);
+
+        $student = $this->clientFor($s['studentEmails'][0]);
+        $crawler = $student->request('GET', '/ogrenci/odevler/'.$s['assignmentId']);
+        self::assertSame('12 / 15', trim($crawler->filter('[data-testid="shw-evaluation"] [data-testid="hw-rubric-total"]')->text()));
+        self::assertSame(0, $crawler->filter('[data-testid="shw-rubric"]')->count());
+    }
+
     public function testCsrfIsRequiredAndAForgedExpectedIdIsABadRequest(): void
     {
         $s = $this->scenario('hwev-csrf');
