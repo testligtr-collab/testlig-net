@@ -1,0 +1,37 @@
+{% extends 'guest_exam/_layout.html.twig' %}
+
+{% block title %}{{ title }} — Misafir deneme — Testlig{% endblock %}
+
+{% block body %}
+<div class="catalog-wrap guest-exam__wrap">
+    <p class="guest-exam__meta">Misafir deneme · Soru {{ question.position }} / {{ question.count }}</p>
+    <h1 class="guest-exam__heading">{{ title }}</h1>
+    <nav class="guest-exam__progress" aria-label="Sorular">
+        {% for answered in question.answered %}
+            <a href="{{ path('app_guest_exam_solve', {code: code, s: loop.index}) }}" class="guest-exam__dot{% if answered %} is-answered{% endif %}{% if loop.index == question.position %} is-current{% endif %}"{% if loop.index == question.position %} aria-current="step"{% endif %}>{{ loop.index }}</a>
+        {% endfor %}
+    </nav>
+    <article class="guest-exam__question" data-testid="guest-exam-question">
+        {% if question.stem_blocks is not empty %}
+            {% include 'components/question_blocks.html.twig' with { blocks: question.stem_blocks } only %}
+        {% else %}
+            {% for line in question.stem %}<p>{{ line }}</p>{% endfor %}
+        {% endif %}
+        <form method="post" action="{{ path('app_guest_exam_answer', {code: code}) }}" data-testid="guest-exam-answer">
+            <input type="hidden" name="_token" value="{{ csrf_token('guest-exam') }}">
+            <input type="hidden" name="position" value="{{ question.position }}">
+            <fieldset class="guest-exam__options">
+                <legend class="sr-only">Seçenekler</legend>
+                {% for option in question.options %}
+                    <label class="guest-exam__option"><input type="radio" name="choice" value="{{ option.index }}"{% if option.selected %} checked{% endif %} required> {{ option.text }}</label>
+                {% endfor %}
+            </fieldset>
+            <button type="submit" class="btn btn--cta">Kaydet ve ilerle</button>
+        </form>
+    </article>
+    <form method="post" action="{{ path('app_guest_exam_finish', {code: code}) }}" class="guest-exam__finish" data-testid="guest-exam-finish">
+        <input type="hidden" name="_token" value="{{ csrf_token('guest-exam') }}">
+        <button type="submit" class="btn btn--ghost">Denemeyi bitir</button>
+    </form>
+</div>
+{% endblock %}

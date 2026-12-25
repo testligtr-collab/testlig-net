@@ -1,0 +1,7 @@
+{% extends 'base.html.twig' %}
+
+{% block body_class %}public-catalog public-v3 catv2 guest-exam{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/public-catalog-v2.css') }}"><link rel="stylesheet" href="{{ mapped_asset('styles/guest-exam.css') }}">{% endblock %}
+{% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
+{% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}

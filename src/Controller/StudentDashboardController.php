@@ -31,11 +31,12 @@ final class StudentDashboardController extends AbstractController
         private readonly \App\Learning\StudentTopicProgressTracker $topicProgress,
         private readonly \App\Gamification\StudentAchievements $achievements,
         private readonly \App\Learning\StudentDailyPlan $dailyPlan,
+        private readonly \App\GuestExam\GuestExamClaimer $guestExams,
     ) {
     }
 
     #[Route('', name: 'app_student_dashboard', methods: ['GET'])]
-    public function __invoke(): Response
+    public function __invoke(\Symfony\Component\HttpFoundation\Request $request): Response
     {
         $user = $this->getUser();
         if (!$user instanceof User) {
@@ -47,6 +48,12 @@ final class StudentDashboardController extends AbstractController
             return $this->redirectToRoute('app_student_onboarding');
         }
 
+        $guestToken = $request->cookies->get(\App\GuestExam\GuestExam::COOKIE);
+        $guestClaim = \is_string($guestToken) ? $this->guestExams->claim($user, $guestToken) : null;
+        if (null !== $guestClaim) {
+            $this->addFlash($guestClaim['type'], $guestClaim['message']);
+        }
+
         $pendingHomework = array_values(array_filter(
             $this->homework->listFor($user),
             static fn (HomeworkStudentListRow $row): bool => !$row->outsideCurrentScope
@@ -54,7 +61,7 @@ final class StudentDashboardController extends AbstractController
                 && \in_array($row->statusKey, ['none', 'draft'], true),
         ));
 
-        return $this->render('student/dashboard.html.twig', [
+        $response = $this->render('student/dashboard.html.twig', [
             'user' => $user,
             'profile' => $profile,
             'continue_test' => $this->practice->continueCard($user, $profile->getGradeLevel()),
@@ -92,5 +99,10 @@ final class StudentDashboardController extends AbstractController
             ],
             'institution_memberships' => $this->institutions->accountMemberships($user),
         ]);
+        if (null !== $guestClaim) {
+            $response->headers->clearCookie(\App\GuestExam\GuestExam::COOKIE, '/');
+        }
+
+        return $response;
     }
 }
