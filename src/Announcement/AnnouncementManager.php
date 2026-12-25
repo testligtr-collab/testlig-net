@@ -34,6 +34,8 @@ use Psr\Clock\ClockInterface;
 final class AnnouncementManager
 {
     public const READER_LIMIT = 20;
+    /** Notification fan-out stops at this many recipients per announcement. */
+    public const RECIPIENT_LIMIT = 3000;
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -195,6 +197,53 @@ final class AnnouncementManager
         usort($list, static fn (Announcement $a, Announcement $b): int => $b->getCreatedAt() <=> $a->getCreatedAt());
 
         return \array_slice($list, 0, self::READER_LIMIT);
+    }
+
+    /**
+     * Who gets a notification for a new announcement: active students and/or teachers of the
+     * institution (only those of the classroom when one is chosen), never the author.
+     *
+     * @return list<array{user: User, role: InstitutionMembershipRole}>
+     */
+    public function recipients(Announcement $announcement): array
+    {
+        $audience = $announcement->getAudience();
+        $roles = match ($audience) {
+            AnnouncementAudience::Students => [InstitutionMembershipRole::Student],
+            AnnouncementAudience::Teachers => [InstitutionMembershipRole::Teacher],
+            default => [InstitutionMembershipRole::Student, InstitutionMembershipRole::Teacher],
+        };
+        /** @var list<InstitutionMembership> $memberships */
+        $memberships = $this->entityManager->createQueryBuilder()
+            ->select('m', 'u')
+            ->from(InstitutionMembership::class, 'm')
+            ->innerJoin('m.user', 'u')
+            ->andWhere('m.institution = :i')->setParameter('i', $announcement->getInstitution()->getId(), 'uuid')
+            ->andWhere('m.status = :s')->setParameter('s', InstitutionMembershipStatus::Active)
+            ->andWhere('m.role IN (:r)')->setParameter('r', $roles)
+            ->setMaxResults(self::RECIPIENT_LIMIT)
+            ->getQuery()
+            ->getResult();
+        $classroom = $announcement->getClassroom();
+        $classroomId = $classroom?->getId()->toRfc4122();
+        $authorId = $announcement->getAuthor()->getId()->toRfc4122();
+        $out = [];
+        foreach ($memberships as $membership) {
+            $user = $membership->getUser();
+            if ($user->getId()->toRfc4122() === $authorId || isset($out[$user->getId()->toRfc4122()])) {
+                continue;
+            }
+            $role = $membership->getRole();
+            if (null !== $classroomId) {
+                $ids = InstitutionMembershipRole::Student === $role ? $this->studentClassroomIds($membership) : $this->teacherClassroomIds($membership);
+                if (!\in_array($classroomId, $ids, true)) {
+                    continue;
+                }
+            }
+            $out[$user->getId()->toRfc4122()] = ['user' => $user, 'role' => $role];
+        }
+
+        return array_values($out);
     }
 
     /**

@@ -2,18 +2,19 @@
     <div class="pui-page-head">
         <div class="pui-page-head__text">
             <h1>Bildirimler</h1>
-            <p>Ödev, soru-cevap ve destek hareketlerinin kısa bildirimleri.</p>
+            <p>Ödev, duyuru, öğretmen notu, rozet, soru-cevap ve destek hareketlerinin kısa bildirimleri.</p>
         </div>
+        <div class="pui-page-head__actions">
+            <a class="pui-btn pui-btn--ghost" href="{{ path('app_notification_settings') }}" data-testid="notification-settings-link">Tercihler</a>
         {% if unread_count > 0 %}
-            <div class="pui-page-head__actions">
                 <form method="post" action="{{ path('app_notifications_mark_all_read') }}">
                     <input type="hidden" name="_token" value="{{ csrf_token(csrf_intent) }}">
                     <input type="hidden" name="durum" value="{{ active_status }}">
                     <input type="hidden" name="page" value="{{ page }}">
                     <button class="pui-btn pui-btn--ghost" type="submit">Tümünü okundu işaretle</button>
                 </form>
-            </div>
         {% endif %}
+        </div>
     </div>
 
     <nav class="pui-filter-tabs" aria-label="Bildirim filtresi">

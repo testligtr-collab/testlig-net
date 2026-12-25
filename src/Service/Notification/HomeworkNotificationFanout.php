@@ -24,7 +24,7 @@ final class HomeworkNotificationFanout
         $recipients = $this->recipients->findBy(['assignment' => $assignment], ['id' => 'ASC']);
         foreach ($recipients as $recipient) {
             $user = $recipient->getStudentUser();
-            $this->publisher->publish(
+            $this->publisher->deliver(
                 $user,
                 NotificationType::HomeworkAssigned,
                 'Yeni ödev',
@@ -42,7 +42,7 @@ final class HomeworkNotificationFanout
     {
         $submission = $evaluation->getSubmission();
         $assignment = $submission->getAssignment();
-        $this->publisher->publish(
+        $this->publisher->deliver(
             $submission->getStudentUser(),
             NotificationType::HomeworkEvaluated,
             'Ödevin incelendi',

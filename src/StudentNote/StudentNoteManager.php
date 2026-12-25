@@ -31,6 +31,8 @@ final class StudentNoteManager
         private readonly InvitationCodeDigestHasher $hasher,
         private readonly SecurityAuditRecorder $audit,
         private readonly ClockInterface $clock,
+        private readonly \App\Service\Notification\StudentNotificationFanout $notificationFanout,
+        private readonly \Psr\Log\LoggerInterface $logger,
     ) {
     }
 
@@ -89,6 +91,11 @@ final class StudentNoteManager
             captureRequestHashes: false,
         ), false);
         $this->entityManager->flush();
+        try {
+            $this->notificationFanout->afterNote($note);
+        } catch (\Throwable $exception) {
+            $this->logger->error('Student note notification failed.', ['note_id' => $note->getId()->toRfc4122(), 'exception' => $exception]);
+        }
 
         return $note;
     }

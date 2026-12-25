@@ -31,7 +31,32 @@ final class NotificationController extends AbstractController
         private readonly NotificationInbox $inbox,
         private readonly NotificationTargetResolver $targets,
         private readonly ActiveVerifiedUserPolicy $activeUsers,
+        private readonly \App\Service\Notification\NotificationPreferences $preferences,
     ) {
+    }
+
+    #[Route('/ayarlar', name: 'app_notification_settings', methods: ['GET', 'POST'])]
+    public function settings(Request $request): Response
+    {
+        $actor = $this->actor();
+        if ($request->isMethod('POST')) {
+            if (!$this->isCsrfTokenValid('notification_settings', $request->request->getString('_token'))) {
+                throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
+            }
+            $raw = $request->request->all('types');
+            $values = array_values(array_filter($raw, 'is_string'));
+            $this->preferences->save($actor, $values);
+            $this->addFlash('success', 'Bildirim tercihlerin kaydedildi.');
+
+            return $this->noStore($this->redirectToRoute('app_notification_settings', [], Response::HTTP_SEE_OTHER));
+        }
+        $enabled = $this->preferences->forUser($actor);
+        $rows = [];
+        foreach ($this->preferences->typesFor($actor) as $type) {
+            $rows[] = ['type' => $type, 'enabled' => $enabled[$type->value] ?? true];
+        }
+
+        return $this->noStore($this->render('notification/settings.html.twig', ['rows' => $rows]));
     }
 
     #[Route('', name: 'app_notifications', methods: ['GET'])]

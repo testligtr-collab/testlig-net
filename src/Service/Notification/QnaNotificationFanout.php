@@ -16,7 +16,7 @@ final class QnaNotificationFanout
     public function afterAnswer(QnaAnswer $answer): void
     {
         $question = $answer->getQuestion();
-        $this->publisher->publish(
+        $this->publisher->deliver(
             $question->getStudent(),
             NotificationType::QnaAnswered,
             'Sorun yanıtlandı',

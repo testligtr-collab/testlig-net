@@ -126,6 +126,12 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
             self::assertResponseRedirects('/kurum/duyurular');
         }
         self::assertSame(4, $this->countTable('announcements'));
+        // Bildirim: student gets "everyone" + the 3-A notice; teacher gets "everyone" + teachers-only.
+        $notified = static fn (string $email): string => "SELECT COUNT(*) FROM user_notifications n JOIN users u ON u.id = n.recipient_id WHERE n.type = 'announcement_published' AND u.email = '".$email."'";
+        self::assertSame(2, (int) $this->scalar($notified('q-student@example.com')));
+        self::assertSame(2, (int) $this->scalar($notified('q-teacher@example.com')));
+        self::assertSame(0, (int) $this->scalar($notified('q-owner@example.com')));
+        self::assertSame(0, (int) $this->scalar($notified('q-bora@example.com')));
 
         $student = $this->browser();
         $this->login($student, 'q-student@example.com');
@@ -371,6 +377,8 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         $student->request('GET', '/ogretmen/siniflar/'.$refs['classroom'].'/notlar');
         self::assertResponseStatusCodeSame(404);
         self::assertSame(2, $this->auditCount('student_note_written'));
+        self::assertSame(2, (int) $this->scalar("SELECT COUNT(*) FROM user_notifications n JOIN users u ON u.id = n.recipient_id WHERE n.type = 'teacher_note_written' AND u.email = 'q-student@example.com'"));
+        self::assertSame(0, (int) $this->scalar("SELECT COUNT(*) FROM user_notifications WHERE body LIKE '%Carpim%'"));
     }
 
     public function testOwnerCreatesAndDifferentManagerPublishes(): void

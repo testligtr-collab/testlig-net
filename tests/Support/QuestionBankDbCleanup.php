@@ -47,6 +47,12 @@ final class QuestionBankDbCleanup
             $connection->executeStatement('DELETE FROM questions');
         }
 
+        // In-app notifications RESTRICT their recipient; announcements, teacher notes and badges
+        // now notify students and teachers, so purging users clears every notification first.
+        if (\in_array('users', $tablesAfterQuestions, true) && $schema->tablesExist(['user_notifications'])) {
+            $connection->executeStatement('DELETE FROM user_notifications');
+        }
+
         // Teacher profiles RESTRICT subjects. Fixture profiles must go before subject deletes.
         if (\in_array('subjects', $tablesAfterQuestions, true) || \in_array('users', $tablesAfterQuestions, true)) {
             if ($schema->tablesExist(['teacher_professional_profile_subjects'])) {

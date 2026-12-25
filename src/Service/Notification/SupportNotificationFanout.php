@@ -15,7 +15,7 @@ final class SupportNotificationFanout
 
     public function afterReply(SupportTicket $ticket): void
     {
-        $this->publisher->publish(
+        $this->publisher->deliver(
             $ticket->getOwner(),
             NotificationType::SupportReplied,
             'Destek talebin yanıtlandı',

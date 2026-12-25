@@ -20,7 +20,31 @@ final class NotificationPublisher
         private readonly EntityManagerInterface $entityManager,
         private readonly UserNotificationRepository $notifications,
         private readonly ClockInterface $clock,
+        private readonly NotificationPreferences $preferences,
     ) {
+    }
+
+    /**
+     * Fan-out entry point: publishes unless the recipient turned this notification type off.
+     *
+     * @param array<string, scalar>|null $targetParams
+     */
+    public function deliver(
+        User $recipient,
+        NotificationType $type,
+        string $title,
+        string $body,
+        string $sourceType,
+        Uuid $sourceId,
+        ?string $targetRoute,
+        ?array $targetParams,
+        string $idempotencyKey,
+    ): ?UserNotification {
+        if ($this->preferences->isMuted($recipient, $type)) {
+            return null;
+        }
+
+        return $this->publish($recipient, $type, $title, $body, $sourceType, $sourceId, $targetRoute, $targetParams, $idempotencyKey);
     }
 
     /**

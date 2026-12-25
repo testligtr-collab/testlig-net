@@ -19,6 +19,10 @@ final class NotificationTargetResolver
         'app_student_homework_show' => ['id'],
         'app_student_qna_show' => ['id'],
         'app_support_show' => ['id'],
+        'app_student_announcements' => [],
+        'app_teacher_announcements' => [],
+        'app_student_notes' => [],
+        'app_student_achievements' => [],
     ];
 
     public function __construct(private readonly UrlGeneratorInterface $urls)

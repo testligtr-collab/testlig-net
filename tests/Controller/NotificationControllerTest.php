@@ -109,6 +109,59 @@ final class NotificationControllerTest extends WebTestCase
         self::assertSelectorTextNotContains('body', 'notification_flow_owner@example.com');
     }
 
+    public function testStudentTurnsNotificationTypesOffAndOn(): void
+    {
+        $student = $this->user('notification_settings_student@example.com', UserRole::Student);
+        $teacher = $this->user('notification_settings_teacher@example.com', UserRole::Teacher);
+        self::ensureKernelShutdown();
+
+        $client = $this->clientFor($student);
+        $crawler = $client->request('GET', '/bildirimler/ayarlar');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertCount(\count(NotificationType::cases()), $crawler->filter('[data-testid="notification-settings-form"] input[type="checkbox"]:checked'));
+
+        $client->request('POST', '/bildirimler/ayarlar', ['_token' => 'bad', 'types' => []]);
+        self::assertResponseStatusCodeSame(403);
+
+        $token = (string) $crawler->filter('[data-testid="notification-settings-form"] input[name="_token"]')->attr('value');
+        $allButHomework = array_values(array_filter(array_map(static fn (NotificationType $t): string => $t->value, NotificationType::cases()), static fn (string $v): bool => 'homework_assigned' !== $v));
+        $client->request('POST', '/bildirimler/ayarlar', ['_token' => $token, 'types' => $allButHomework]);
+        self::assertResponseRedirects('/bildirimler/ayarlar', 303);
+        $crawler = $client->followRedirect();
+        self::assertCount(0, $crawler->filter('[data-testid="notification-setting-homework_assigned"]:checked'));
+        self::assertCount(1, $crawler->filter('[data-testid="notification-setting-badge_earned"]:checked'));
+
+        $publisher = static::getContainer()->get(NotificationPublisher::class);
+        self::assertInstanceOf(NotificationPublisher::class, $publisher);
+        $users = static::getContainer()->get(UserRepository::class);
+        self::assertInstanceOf(UserRepository::class, $users);
+        $fresh = $users->find($student->getId());
+        self::assertInstanceOf(User::class, $fresh);
+        $source = Uuid::v7();
+        self::assertNull($publisher->deliver($fresh, NotificationType::HomeworkAssigned, 'Yeni ödev', 'Ödev', 'homework_assignment', $source, null, null, 'settings-muted'));
+        self::assertNotNull($publisher->deliver($fresh, NotificationType::BadgeEarned, 'Yeni rozet', 'Rozet', 'student_badge', $source, 'app_student_achievements', null, 'settings-badge'));
+
+        // Turning it back on: the next homework notification arrives again.
+        $client->request('POST', '/bildirimler/ayarlar', ['_token' => $token, 'types' => array_map(static fn (NotificationType $t): string => $t->value, NotificationType::cases())]);
+        $fresh = $users->find($student->getId());
+        self::assertInstanceOf(User::class, $fresh);
+        self::assertNotNull($publisher->deliver($fresh, NotificationType::HomeworkAssigned, 'Yeni ödev', 'Ödev', 'homework_assignment', $source, null, null, 'settings-unmuted'));
+
+        // The badge notification links to the student's badges page.
+        $crawler = $client->request('GET', '/bildirimler');
+        self::assertResponseIsSuccessful();
+        self::assertGreaterThan(0, $crawler->filter('[data-type="badge_earned"] a[href="/ogrenci/rozetlerim"]')->count());
+
+        // A teacher only sees the types that can reach a teacher.
+        self::ensureKernelShutdown();
+        $client = $this->clientFor($teacher);
+        $crawler = $client->request('GET', '/bildirimler/ayarlar');
+        self::assertResponseIsSuccessful();
+        self::assertCount(2, $crawler->filter('[data-testid="notification-settings-form"] input[type="checkbox"]'));
+        self::assertCount(1, $crawler->filter('[data-testid="notification-setting-announcement_published"]'));
+    }
+
     private function publish(User $recipient, string $key): \App\Entity\UserNotification
     {
         $publisher = static::getContainer()->get(NotificationPublisher::class);
@@ -166,9 +219,9 @@ final class NotificationControllerTest extends WebTestCase
             self::assertInstanceOf(EntityManagerInterface::class, $em);
             $connection = $em->getConnection();
             if ($connection->createSchemaManager()->tablesExist(['user_notifications'])) {
-                $connection->executeStatement("DELETE FROM user_notifications WHERE idempotency_key LIKE 'notification-flow-%'");
+                $connection->executeStatement("DELETE FROM user_notifications WHERE idempotency_key LIKE 'notification-flow-%' OR idempotency_key LIKE 'settings-%'");
             }
-            $connection->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'notification_flow_%@example.com'");
+            $connection->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'notification_flow_%@example.com' OR normalized_email LIKE 'notification_settings_%@example.com'");
             $connection->close();
         } catch (\Throwable) {
         }

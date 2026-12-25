@@ -28,6 +28,8 @@ final class StudentAchievements
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly ClockInterface $clock,
+        private readonly \App\Service\Notification\StudentNotificationFanout $notificationFanout,
+        private readonly \Psr\Log\LoggerInterface $logger,
     ) {
     }
 
@@ -75,7 +77,7 @@ final class StudentAchievements
             $stored[$badge->getBadgeKey()] = $badge;
         }
         $badges = [];
-        $newlyEarned = false;
+        $newlyEarned = [];
         $earnedCount = 0;
         foreach (BadgeCatalog::all() as $definition) {
             $progress = $counters[$definition['counter']] ?? 0;
@@ -84,7 +86,7 @@ final class StudentAchievements
             if (null === $awarded && $progress >= $definition['goal']) {
                 $awarded = new StudentBadge($student, $definition['key'], $now);
                 $this->entityManager->persist($awarded);
-                $newlyEarned = true;
+                $newlyEarned[$definition['key']] = $definition['title'];
                 $new = true;
             }
             if (null !== $awarded) {
@@ -101,8 +103,15 @@ final class StudentAchievements
                 'new' => $new,
             ];
         }
-        if ($newlyEarned) {
+        if ([] !== $newlyEarned) {
             $this->entityManager->flush();
+            foreach ($newlyEarned as $key => $title) {
+                try {
+                    $this->notificationFanout->afterBadge($student, $key, $title);
+                } catch (\Throwable $exception) {
+                    $this->logger->error('Badge notification failed.', ['badge' => $key, 'exception' => $exception]);
+                }
+            }
         }
 
         return [

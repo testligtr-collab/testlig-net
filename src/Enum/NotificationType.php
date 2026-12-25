@@ -10,6 +10,9 @@ enum NotificationType: string
     case HomeworkEvaluated = 'homework_evaluated';
     case QnaAnswered = 'qna_answered';
     case SupportReplied = 'support_replied';
+    case AnnouncementPublished = 'announcement_published';
+    case TeacherNoteWritten = 'teacher_note_written';
+    case BadgeEarned = 'badge_earned';
 
     public function label(): string
     {
@@ -18,6 +21,25 @@ enum NotificationType: string
             self::HomeworkEvaluated => 'Ödev değerlendirildi',
             self::QnaAnswered => 'Soru yanıtlandı',
             self::SupportReplied => 'Destek yanıtlandı',
+            self::AnnouncementPublished => 'Yeni duyuru',
+            self::TeacherNoteWritten => 'Öğretmen notu',
+            self::BadgeEarned => 'Yeni rozet',
+        };
+    }
+
+    /**
+     * Shown on the notification settings page: when the user gets this notification.
+     */
+    public function settingDescription(): string
+    {
+        return match ($this) {
+            self::HomeworkAssigned => 'Öğretmenin sana yeni bir ödev verdiğinde',
+            self::HomeworkEvaluated => 'Teslim ettiğin ödev değerlendirildiğinde',
+            self::QnaAnswered => 'Sorduğun soruya yanıt geldiğinde',
+            self::SupportReplied => 'Destek talebine yanıt geldiğinde',
+            self::AnnouncementPublished => 'Okulun ya da sınıfın yeni bir duyuru yayınladığında',
+            self::TeacherNoteWritten => 'Öğretmenin sana not yazdığında',
+            self::BadgeEarned => 'Yeni bir rozet kazandığında',
         };
     }
 }

@@ -28,6 +28,8 @@ final class AnnouncementController extends AbstractController
         private readonly AnnouncementManager $announcements,
         private readonly InstitutionWorkspaceGate $gate,
         private readonly StudentProfileManager $profiles,
+        private readonly \App\Service\Notification\AnnouncementNotificationFanout $notificationFanout,
+        private readonly \Psr\Log\LoggerInterface $logger,
     ) {
     }
 
@@ -44,7 +46,7 @@ final class AnnouncementController extends AbstractController
                     $this->announcements->archive($this->account(), $institution, $request->request->getString('archive'));
                     $this->addFlash('success', 'Duyuru kaldırıldı.');
                 } else {
-                    $this->announcements->publish(
+                    $announcement = $this->announcements->publish(
                         $this->account(),
                         $institution,
                         $request->request->getString('classroom'),
@@ -53,6 +55,11 @@ final class AnnouncementController extends AbstractController
                         $request->request->getString('body'),
                         $request->request->getInt('days', 30),
                     );
+                    try {
+                        $this->notificationFanout->afterPublish($announcement);
+                    } catch (\Throwable $exception) {
+                        $this->logger->error('Announcement notification fan-out failed.', ['announcement_id' => $announcement->getId()->toRfc4122(), 'exception' => $exception]);
+                    }
                     $this->addFlash('success', 'Duyuru yayımlandı.');
                 }
             } catch (AnnouncementException $exception) {
