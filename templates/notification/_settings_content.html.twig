@@ -1,0 +1,25 @@
+<div class="pui-page" data-testid="notification-settings">
+    <div class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Bildirim tercihleri</h1>
+            <p>Hangi durumlarda bildirim almak istediğini seç. Kapattığın bildirimler bundan sonra gelmez.</p>
+        </div>
+        <div class="pui-page-head__actions">
+            <a class="pui-btn pui-btn--ghost" href="{{ path('app_notifications') }}">← Bildirimler</a>
+        </div>
+    </div>
+    <form method="post" class="pui-card pui-card--pad" data-testid="notification-settings-form">
+        <input type="hidden" name="_token" value="{{ csrf_token('notification_settings') }}">
+        <ul class="pui-list-cards pui-list-cards--stack">
+            {% for row in rows %}
+                <li class="pui-list-card">
+                    <label class="pui-check-row">
+                        <input type="checkbox" name="types[]" value="{{ row.type.value }}"{% if row.enabled %} checked{% endif %} data-testid="notification-setting-{{ row.type.value }}">
+                        <span><strong>{{ row.type.label() }}</strong><br><span class="pui-copy--muted">{{ row.type.settingDescription() }}</span></span>
+                    </label>
+                </li>
+            {% endfor %}
+        </ul>
+        <button class="pui-btn pui-btn--solid" type="submit" data-testid="notification-settings-save">Kaydet</button>
+    </form>
+</div>
