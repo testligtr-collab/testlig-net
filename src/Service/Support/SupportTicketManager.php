@@ -162,7 +162,7 @@ final class SupportTicketManager
                 $rawReply,
             ): SupportTicket|SupportTicketException {
                 $freshActor = $this->freshUsers->findFreshLockedUser($actorId, LockMode::PESSIMISTIC_READ);
-                if (!$freshActor instanceof User || !$this->adminAuthorization->canViewPlannedAdminSections($freshActor)) {
+                if (!$freshActor instanceof User || !$this->adminAuthorization->canManageSupport($freshActor)) {
                     return SupportTicketException::unauthorized();
                 }
 
