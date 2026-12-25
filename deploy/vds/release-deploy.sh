@@ -24,6 +24,8 @@ LSWSCTRL="${TESTLIG_RELEASE_LSWSCTRL:-/usr/local/lsws/bin/lswsctrl}"
 OLS_RELEASE_INTERVAL="${TESTLIG_RELEASE_OLS_INTERVAL:-2}"
 OLS_RELEASE_BUDGET="${TESTLIG_RELEASE_OLS_BUDGET:-30}"
 OLS_STOP_BUDGET="${TESTLIG_RELEASE_OLS_STOP_BUDGET:-15}"
+# TESTLIG_RELEASE_CRON_FILE is only for isolated PHPUnit deploy tests; production writes /etc/cron.d/testlig.
+CRON_FILE="${TESTLIG_RELEASE_CRON_FILE:-/etc/cron.d/testlig}"
 
 log() { printf '[deploy] %s\n' "$*"; }
 die() { printf '[deploy] ERROR: %s\n' "$*" >&2; exit 1; }
@@ -487,6 +489,36 @@ fi
 printf '%s\n' "$SHA" >"${SITE_ROOT}/shared/CURRENT_REVISION"
 printf '%s\n' "$RELEASE_NAME" >"${SITE_ROOT}/shared/CURRENT_RELEASE"
 chown "$APP_USER:$APP_GROUP" "${SITE_ROOT}/shared/CURRENT_REVISION" "${SITE_ROOT}/shared/CURRENT_RELEASE" || true
+
+# Scheduled jobs (user approved 25.12.2026): nightly report rebuild and the 90-day personal workspace purge.
+# The file is rewritten on every successful deploy, so it always matches the live release. It runs through the
+# app link, as the app user, with flock so a slow run never overlaps the next one. Missing cron.d only logs.
+install_scheduled_jobs() {
+  local cron_dir tmp console log_dir
+  cron_dir="$(dirname "$CRON_FILE")"
+  if [[ ! -d "$cron_dir" ]]; then
+    log "scheduled_jobs=skipped (no ${cron_dir})"
+    return 0
+  fi
+  console="cd ${APP_LINK} && ${PHP_BIN} bin/console"
+  log_dir="${SHARED_DIR}/var/log"
+  tmp="$(mktemp "${cron_dir}/.testlig.XXXXXX")" || { log "scheduled_jobs=failed (mktemp)"; return 0; }
+  cat >"$tmp" <<CRON
+# Managed by testlig release-deploy.sh. Do not edit by hand; the next deploy overwrites this file.
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+15 3 * * * ${APP_USER} flock -n /tmp/testlig-reports-rebuild.lock bash -c '${console} app:reports:rebuild --env=prod --no-interaction' >>${log_dir}/cron-reports-rebuild.log 2>&1
+45 3 * * * ${APP_USER} flock -n /tmp/testlig-personal-workspace-purge.lock bash -c '${console} app:personal-workspace:purge --apply --env=prod --no-interaction' >>${log_dir}/cron-personal-workspace-purge.log 2>&1
+CRON
+  chmod 0644 "$tmp"
+  if mv -f "$tmp" "$CRON_FILE"; then
+    log "scheduled_jobs=installed file=${CRON_FILE}"
+  else
+    rm -f "$tmp"
+    log "scheduled_jobs=failed (mv)"
+  fi
+}
+install_scheduled_jobs
 
 log "prune old releases (keep ${KEEP_RELEASES})"
 # shellcheck disable=SC2012
