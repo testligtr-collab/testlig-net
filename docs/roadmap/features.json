@@ -63,11 +63,12 @@
       "id": "M01-trial",
       "module": "M01",
       "title": "Süreli deneme üyeliği",
-      "status": "planned",
+      "status": "partial",
       "source": "V1: StudentRegistrationTrialApplicator",
       "depends_on": [],
       "evidence": [
-        "V1: StudentRegistrationTrialApplicator"
+        "V1: StudentRegistrationTrialApplicator",
+        "25.12.2026: Süper Yönetici /yonetim/deneme-uyeligi (Satış) ekranında bireysel bir paket ve 1–30 gün seçip denemeyi açar (trial_settings, denetim trial_settings_updated). Açıkken kendi kaydolan öğrenci ilk kurulumu bitirince bir kez Promotion kaynaklı, aktif, süreli kullanıcı lisansı alır (external_reference trial:<user>); okul hesapları ve öğrenci olmayanlar almaz. Öğrenci panelinde kalan gün görünür. Bitince ödeme/paket önerisi ve deneme hatırlatma e-postası yok."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",

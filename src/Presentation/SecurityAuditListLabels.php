@@ -297,6 +297,7 @@ final class SecurityAuditListLabels
         'question_report_closed' => 'Soru bildirimi kapatıldı',
         'personal_workspace_purged' => 'Kapalı kişisel öğretmen alanı temizlendi',
         'year_end_promotion_applied' => 'Yıl sonu sınıf geçişi yapıldı',
+        'trial_settings_updated' => 'Deneme üyeliği ayarı değişti',
         'privacy_data_exported' => 'Kullanıcı kendi verilerini indirdi',
         'privacy_erasure_requested' => 'Kullanıcı hesap silme talebi oluşturdu',
         'privacy_request_completed' => 'Hesap silme talebi tamamlandı (anonimleştirildi)',

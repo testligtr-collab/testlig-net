@@ -185,6 +185,7 @@ final class AdminCommerceCatalogHttpTest extends WebTestCase
             '/yonetim/siparisler',
             '/yonetim/abonelikler',
             '/yonetim/lisanslar',
+            '/yonetim/deneme-uyeligi',
         ], $salesHrefs);
         $financeHrefs = $client->getCrawler()->filter('#nav-group-finance a.panel-nav-link')->extract(['href']);
         self::assertSame([
