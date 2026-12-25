@@ -56,7 +56,7 @@ final class AdminNavBuilder
         'learning_contents' => 'Öğrenme içerikleri',
         'questions' => 'Soru havuzu',
         'tests' => 'Test ve sınavlar',
-        'review_queue' => 'İnceleme kuyruğu',
+        'review_queue' => 'Onay kuyruğu',
         'system' => 'Sistem durumu',
         'teacher_profile' => 'Öğretmen profilleri',
         'webhooks' => 'Webhook kuyruğu',
@@ -180,7 +180,7 @@ final class AdminNavBuilder
             $items[] = $this->item('tests', 'Test ve sınavlar', 'app_admin_tests', $currentPath, '/yonetim/testler');
         }
         if ($this->adminAuthorization->canViewReviewQueue($actor)) {
-            $items[] = $this->item('review_queue', 'İnceleme kuyruğu', 'app_admin_review_queue', $currentPath, '/yonetim/inceleme-kuyrugu', false, 'audit');
+            $items[] = $this->item('review_queue', 'Onay kuyruğu', 'app_admin_review_queue', $currentPath, '/yonetim/inceleme-kuyrugu', false, 'audit');
         }
         if ($workspaceShell && $this->adminAuthorization->canAccessExpertQnaQueue($actor)) {
             $items[] = $this->item('qna', 'Soru-Cevap', 'app_workspace_qna_index', $currentPath, '/calisma-alani/soru-cevap', false, 'questions');

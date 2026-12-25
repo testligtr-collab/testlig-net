@@ -175,7 +175,7 @@ final class ContentWorkspaceSummary
             if ($canReview) {
                 $cards[] = new WorkspaceDashboardCard(
                     'review',
-                    'İnceleme kuyruğu',
+                    'Onay kuyruğu',
                     $reviewCount,
                     'İnceleme veya iade yetkiniz olan kayıtlar.',
                     $this->urls->generate('app_admin_learning_contents', ['status' => 'in_review']),
@@ -218,7 +218,7 @@ final class ContentWorkspaceSummary
                     $reviewCount,
                     $canReview ? $this->pendingReview($now) : $this->ownByStatus($actor, LearningContentStatus::InReview, $now),
                     $this->urls->generate('app_admin_learning_contents', ['status' => 'in_review']),
-                    $canReview ? 'İnceleme kuyruğu.' : 'İncelemeye gönderdiğiniz içerikler.',
+                    $canReview ? 'Onay kuyruğu.' : 'İncelemeye gönderdiğiniz içerikler.',
                 ),
                 new WorkspaceFlowColumn(
                     'published',
@@ -525,7 +525,7 @@ final class ContentWorkspaceSummary
             return 'Atandığınız aktif sınıflar.';
         }
         if ($canReview && \in_array(UserRole::Moderator->value, $actor->getRoles(), true)) {
-            return 'İnceleme kuyruğu sizin kapsamdadır. Yeni kayıt oluşturma bu rolde kapalıdır.';
+            return 'Onay kuyruğu sizin kapsamdadır. Yeni kayıt oluşturma bu rolde kapalıdır.';
         }
         if ($canReview) {
             return 'İnceleme ve sahibi olduğunuz içerik.';

@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * M07 editör paneli: "İnceleme kuyruğu" for SuperAdmin, Admin, head/expert teachers and moderators.
+ * M07 editör paneli: "Onay kuyruğu" for SuperAdmin, Admin, head/expert teachers and moderators.
  */
 final class AdminReviewQueueController extends AdminBaseController
 {

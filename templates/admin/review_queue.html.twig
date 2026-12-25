@@ -1,12 +1,12 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}İnceleme kuyruğu — Testlig{% endblock %}
+{% block title %}Onay kuyruğu — Testlig{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with {
         sections: nav_sections|default([]),
         workspace: workspace_shell|default(false),
-        current_label: 'İnceleme kuyruğu'
+        current_label: 'Onay kuyruğu'
     } only %}
 {% endblock %}
 
@@ -15,7 +15,7 @@
     <div class="container-xl aui-page">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Eğitim içeriği',
-            title: 'İnceleme kuyruğu',
+            title: 'Onay kuyruğu',
             description: 'İncelemeye gönderilmiş platform soruları, testleri ve içerikleri; en uzun bekleyen en üstte. Yalnız inceleme yetkin olan kayıtlar görünür. Onaylama ya da taslağa döndürme kaydın kendi sayfasında yapılır.'
         } only %}
 
