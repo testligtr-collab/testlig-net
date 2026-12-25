@@ -250,6 +250,26 @@ final class SupportTicketManagerTest extends KernelTestCase
         self::assertSame(1, $this->repository()->countByStatus()['closed']);
     }
 
+    public function testModeratorAnswersOnlyWithTheSupportGrant(): void
+    {
+        $owner = $this->createUser('support_mgr_grant_owner@example.com', UserRole::Student);
+        $sa = $this->createUser('support_mgr_grant_sa@example.com', UserRole::SuperAdmin);
+        $moderator = $this->createUser('support_mgr_grant_mod@example.com', UserRole::Moderator);
+        $manager = $this->manager();
+        $created = $manager->create($owner, Uuid::v4()->toRfc4122(), self::SUBJECT, self::BODY);
+        try {
+            $manager->reply($moderator->getId(), $created->ticketId, 0, SupportTicketStatus::Awaiting, self::REPLY);
+            self::fail('A moderator without the grant cannot answer.');
+        } catch (SupportTicketException $exception) {
+            self::assertSame(SupportTicketException::REASON_UNAUTHORIZED, $exception->getReason());
+        }
+        $grants = static::getContainer()->get(\App\Service\UserModulePermissionManager::class);
+        self::assertInstanceOf(\App\Service\UserModulePermissionManager::class, $grants);
+        $grants->replace($sa->getId(), $moderator->getId(), 0, [\App\Enum\ModeratorModuleGrant::SupportManage->value]);
+        $ticket = $manager->reply($moderator->getId(), $created->ticketId, 0, SupportTicketStatus::Awaiting, self::REPLY);
+        self::assertSame(SupportTicketStatus::Answered, $ticket->getStatus());
+    }
+
     public function testConcurrentReplyCommittedMidTransactionFailsClosedViaLockingRead(): void
     {
         $owner = $this->createUser('support_mgr_conc_owner@example.com', UserRole::Student);

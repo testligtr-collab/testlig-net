@@ -105,4 +105,40 @@ class NewsArticleRepository extends ServiceEntityRepository
 
         return $articles;
     }
+
+    /**
+     * Public list page, newest first, optionally one category.
+     *
+     * @return array{total: int, page: int, lastPage: int, articles: list<NewsArticle>}
+     */
+    public function listPublicPage(int $requestedPage, int $pageSize, ?\App\Entity\NewsCategory $category): array
+    {
+        $countQb = $this->createQueryBuilder('a')
+            ->select('COUNT(a.id)')
+            ->andWhere('a.status = :status')
+            ->setParameter('status', NewsArticleStatus::Published);
+        if (null !== $category) {
+            $countQb->andWhere('IDENTITY(a.category) = :category')->setParameter('category', $category->getId(), 'uuid');
+        }
+        $total = (int) $countQb->getQuery()->getSingleScalarResult();
+        $size = max(1, min(50, $pageSize));
+        $lastPage = max(1, intdiv(max(0, $total - 1), $size) + 1);
+        $page = max(1, min($lastPage, $requestedPage));
+
+        $listQb = $this->createQueryBuilder('a')
+            ->leftJoin('a.category', 'c')->addSelect('c')
+            ->andWhere('a.status = :status')
+            ->setParameter('status', NewsArticleStatus::Published)
+            ->orderBy('a.publishedAt', 'DESC')
+            ->addOrderBy('a.id', 'DESC')
+            ->setFirstResult(($page - 1) * $size)
+            ->setMaxResults($size);
+        if (null !== $category) {
+            $listQb->andWhere('IDENTITY(a.category) = :category')->setParameter('category', $category->getId(), 'uuid');
+        }
+        /** @var list<NewsArticle> $articles */
+        $articles = $listQb->getQuery()->getResult();
+
+        return ['total' => $total, 'page' => $page, 'lastPage' => $lastPage, 'articles' => $articles];
+    }
 }

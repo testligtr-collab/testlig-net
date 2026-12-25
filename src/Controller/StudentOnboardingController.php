@@ -30,6 +30,8 @@ final class StudentOnboardingController extends AbstractController
         private readonly FeatureFlags $featureFlags,
         private readonly SchoolChoice $schoolChoice,
         private readonly \App\School\SchoolSearch $schoolSearch,
+        private readonly \App\Trial\TrialMembership $trial,
+        private readonly \Psr\Log\LoggerInterface $logger,
     ) {
     }
 
@@ -52,6 +54,14 @@ final class StudentOnboardingController extends AbstractController
             try {
                 $this->profiles->completeSchoolOnboarding($user, $grade, $input);
                 $this->addFlash('success', 'Profilin hazır. Öğrenmeye devam edebilirsin.');
+                try {
+                    $license = $this->trial->grantIfEligible($user);
+                    if (null !== $license) {
+                        $this->addFlash('success', 'Hoş geldin! '.$license->getPackage()->getName().' paketini '.$license->getValidUntil()->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('d.m.Y').' tarihine kadar ücretsiz deneyebilirsin.');
+                    }
+                } catch (\Throwable $exception) {
+                    $this->logger->error('Trial membership grant failed.', ['exception' => $exception]);
+                }
 
                 return $this->redirectToRoute('app_student_dashboard');
             } catch (StudentProfileException $exception) {
