@@ -32,6 +32,7 @@ final class NotificationController extends AbstractController
         private readonly NotificationTargetResolver $targets,
         private readonly ActiveVerifiedUserPolicy $activeUsers,
         private readonly \App\Service\Notification\NotificationPreferences $preferences,
+        private readonly \App\Service\Notification\EmailDigest $emailDigest,
     ) {
     }
 
@@ -46,6 +47,7 @@ final class NotificationController extends AbstractController
             $raw = $request->request->all('types');
             $values = array_values(array_filter($raw, 'is_string'));
             $this->preferences->save($actor, $values);
+            $this->emailDigest->setSubscribed($actor, '1' === $request->request->getString('email_digest'));
             $this->addFlash('success', 'Bildirim tercihlerin kaydedildi.');
 
             return $this->noStore($this->redirectToRoute('app_notification_settings', [], Response::HTTP_SEE_OTHER));
@@ -56,7 +58,7 @@ final class NotificationController extends AbstractController
             $rows[] = ['type' => $type, 'enabled' => $enabled[$type->value] ?? true];
         }
 
-        return $this->noStore($this->render('notification/settings.html.twig', ['rows' => $rows]));
+        return $this->noStore($this->render('notification/settings.html.twig', ['rows' => $rows, 'email_digest' => $this->emailDigest->isSubscribed($actor)]));
     }
 
     #[Route('', name: 'app_notifications', methods: ['GET'])]

@@ -166,6 +166,8 @@ final class AdminTeacherDirectoryQuery
             membershipsVisible: $membershipsVisible,
             memberships: $membershipsVisible ? $this->memberships($user) : [],
             assignments: $membershipsVisible ? $this->assignments($user) : [],
+            hasProfile: $profile instanceof TeacherProfessionalProfile,
+            profileVerifiedAt: $profile instanceof TeacherProfessionalProfile ? $profile->getVerifiedAt() : null,
         );
     }
 

@@ -14,6 +14,9 @@
     {% if school_label %}
         <p class="onboarding-current">Kayıtlı okul: {{ school_label }}</p>
     {% endif %}
+    {% if profile and profile.verified %}
+        <p class="onboarding-current" data-testid="teacher-profile-verified">✓ Mesleki profilin Testlig ekibi tarafından onaylandı. Branşını, sınıflarını ya da okulunu değiştirirsen onay yeniden incelenir.</p>
+    {% endif %}
 
     {% for message in errors %}
         <div class="onboarding-alert" role="alert">{{ message }}</div>

@@ -30,6 +30,7 @@ use Symfony\Component\Uid\Uuid;
 final class SupportTicketController extends AbstractController
 {
     private const CSRF_CREATE = 'support_ticket_create';
+    private const CSRF_THREAD = 'support_ticket_thread';
     private const ID = '[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
     private const PAGE_SIZE = 20;
 
@@ -125,7 +126,58 @@ final class SupportTicketController extends AbstractController
 
         return $this->noStore($this->render('support/show.html.twig', [
             'ticket' => $ticket,
+            'messages' => $this->tickets->messagesFor($ticket),
+            'csrf_thread_id' => self::CSRF_THREAD,
+            'body_min' => SupportTicketText::BODY_MIN,
+            'body_max' => SupportTicketText::BODY_MAX,
         ]));
+    }
+
+    #[Route('/{id}/yaz', name: 'app_support_follow_up', methods: ['POST'], requirements: ['id' => self::ID])]
+    public function followUp(Request $request, string $id): Response
+    {
+        $actor = $this->requireActiveUser();
+        if (!$this->isCsrfTokenValid(self::CSRF_THREAD, $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
+        }
+        $version = $request->request->getString('expected_version');
+        try {
+            $this->manager->followUp($actor, Uuid::fromString($id), ctype_digit($version) ? (int) $version : -1, $request->request->getString('message'));
+            $this->addFlash('success', 'Mesajın gönderildi. Destek ekibi yanıtlayınca bildirim alırsın.');
+        } catch (SupportTicketException $exception) {
+            $this->threadError($exception);
+        }
+
+        return $this->noStore($this->redirectToRoute('app_support_show', ['id' => $id], Response::HTTP_SEE_OTHER));
+    }
+
+    #[Route('/{id}/kapat', name: 'app_support_close', methods: ['POST'], requirements: ['id' => self::ID])]
+    public function close(Request $request, string $id): Response
+    {
+        $actor = $this->requireActiveUser();
+        if (!$this->isCsrfTokenValid(self::CSRF_THREAD, $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
+        }
+        $version = $request->request->getString('expected_version');
+        try {
+            $this->manager->close($actor, Uuid::fromString($id), ctype_digit($version) ? (int) $version : -1);
+            $this->addFlash('success', 'Talebin kapatıldı.');
+        } catch (SupportTicketException $exception) {
+            $this->threadError($exception);
+        }
+
+        return $this->noStore($this->redirectToRoute('app_support_show', ['id' => $id], Response::HTTP_SEE_OTHER));
+    }
+
+    private function threadError(SupportTicketException $exception): void
+    {
+        if (SupportTicketException::REASON_UNAUTHORIZED === $exception->getReason()) {
+            throw new AccessDeniedHttpException('Bu işlem için yetkiniz yok.', $exception);
+        }
+        if (SupportTicketException::REASON_NOT_FOUND === $exception->getReason()) {
+            throw new NotFoundHttpException('Not Found', $exception);
+        }
+        $this->addFlash('error', $exception->getMessage());
     }
 
     /**
