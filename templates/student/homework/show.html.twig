@@ -119,6 +119,15 @@
                 </article>
             {% endif %}
 
+            {% if detail.rubric and not detail.rubricScores %}
+                <article class="pui-card pui-card--pad" aria-labelledby="shw-rubric-heading" data-testid="shw-rubric">
+                    <h2 id="shw-rubric-heading">Puanlama ölçütü</h2>
+                    <ul class="pui-stack">
+                        {% for criterion in detail.rubric %}<li>{{ criterion.name }}: {{ criterion.max }} puan</li>{% endfor %}
+                    </ul>
+                </article>
+            {% endif %}
+
             {% if detail.submitted %}
                 <article class="pui-card pui-card--pad" aria-labelledby="shw-eval-heading" data-testid="shw-evaluation">
                     <h2 id="shw-eval-heading">Öğretmen değerlendirmesi</h2>
@@ -128,6 +137,9 @@
                         </p>
                         {% if detail.feedback %}
                             <div class="pui-body-copy">{{ detail.feedback|nl2br }}</div>
+                        {% endif %}
+                        {% if detail.rubricScores %}
+                            {% include 'teacher/homework/_rubric_scores.html.twig' with { scores: detail.rubricScores } only %}
                         {% endif %}
                         <p class="pui-field-help">Bu değerlendirme yeniden teslim hakkı vermez.</p>
                     {% else %}

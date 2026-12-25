@@ -122,6 +122,46 @@ class SupportTicket
         ++$this->version;
     }
 
+    /**
+     * The owner writes again after an answer: the ticket waits for support once more.
+     *
+     * @internal prefer SupportTicketManager; caller must hold PESSIMISTIC_WRITE on this row
+     */
+    public function recordFollowUp(): void
+    {
+        if (SupportTicketStatus::Closed === $this->status) {
+            throw new \LogicException('Closed support ticket cannot take messages.');
+        }
+        $this->status = SupportTicketStatus::Awaiting;
+        ++$this->version;
+    }
+
+    /**
+     * Support answers a follow-up (the first answer stays in reply_body).
+     *
+     * @internal prefer SupportTicketManager; caller must hold PESSIMISTIC_WRITE on this row
+     */
+    public function recordStaffMessage(): void
+    {
+        if (SupportTicketStatus::Awaiting !== $this->status || null === $this->replyBody) {
+            throw new \LogicException('Only an answered ticket with a follow-up takes another support message.');
+        }
+        $this->status = SupportTicketStatus::Answered;
+        ++$this->version;
+    }
+
+    /**
+     * @internal prefer SupportTicketManager; caller must hold PESSIMISTIC_WRITE on this row
+     */
+    public function close(): void
+    {
+        if (SupportTicketStatus::Closed === $this->status) {
+            return;
+        }
+        $this->status = SupportTicketStatus::Closed;
+        ++$this->version;
+    }
+
     public function getId(): Uuid
     {
         return $this->id;

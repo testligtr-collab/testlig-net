@@ -21,6 +21,7 @@ use App\Service\Homework\HomeworkDefinitionManager;
 use App\Service\Homework\HomeworkDefinitionQuery;
 use App\Service\Homework\HomeworkEvaluationManager;
 use App\Service\Homework\HomeworkPdfTeacherDownload;
+use App\Service\Homework\HomeworkRubric;
 use App\Service\Homework\HomeworkTeacherScope;
 use App\Service\Homework\HomeworkTeacherSubmissionQuery;
 use App\Service\Homework\HomeworkText;
@@ -236,8 +237,10 @@ final class TeacherHomeworkController extends AbstractController
             $expected = Uuid::fromString($values['expected_current_evaluation_id']);
         }
 
+        $rubricInput = $request->request->all()['rubric'] ?? [];
+        $rubricInput = \is_array($rubricInput) ? $rubricInput : [];
         try {
-            $this->evaluations->record($actor, $submissionId, $values['label'], $values['feedback'], $expected);
+            $this->evaluations->record($actor, $submissionId, $values['label'], $values['feedback'], $expected, $rubricInput);
             $this->addFlash('success', 'Değerlendirme kaydedildi. Bu değerlendirme yeniden teslim hakkı vermez.');
 
             return $this->redirectToRoute('app_teacher_homework_submission_show', ['id' => $id]);
@@ -266,7 +269,7 @@ final class TeacherHomeworkController extends AbstractController
         // A stale post must carry the fresh current evaluation id so a deliberate resubmit can succeed.
         $values['expected_current_evaluation_id'] = $detail->currentEvaluationId ?? '';
 
-        return $this->noStore($this->renderSubmission($detail, $values, $errors), $status);
+        return $this->noStore($this->renderSubmission($detail, $values, $errors, $rubricInput), $status);
     }
 
     #[Route('/{id}/duzenle', name: 'app_teacher_homework_edit', methods: ['GET', 'POST'], requirements: ['id' => self::ID])]
@@ -317,8 +320,9 @@ final class TeacherHomeworkController extends AbstractController
     /**
      * @param array<string, string> $values
      * @param array<string, string> $errors
+     * @param array<mixed>          $rubricInput
      */
-    private function renderSubmission(HomeworkTeacherSubmissionDetail $detail, array $values, array $errors): Response
+    private function renderSubmission(HomeworkTeacherSubmissionDetail $detail, array $values, array $errors, array $rubricInput = []): Response
     {
         return $this->render('teacher/homework/submission.html.twig', [
             'detail' => $detail,
@@ -326,6 +330,7 @@ final class TeacherHomeworkController extends AbstractController
             'errors' => $errors,
             'feedback_max' => HomeworkText::FEEDBACK_MAX,
             'csrf_evaluate' => self::CSRF_EVALUATE,
+            'rubric_input' => $rubricInput,
         ]);
     }
 
@@ -434,7 +439,7 @@ final class TeacherHomeworkController extends AbstractController
      */
     private function emptyValues(): array
     {
-        return ['title' => '', 'description' => '', 'classroom' => '', 'due_date' => '', 'due_time' => '', 'revision' => ''];
+        return ['title' => '', 'description' => '', 'classroom' => '', 'due_date' => '', 'due_time' => '', 'revision' => '', 'rubric' => ''];
     }
 
     /**
@@ -451,6 +456,7 @@ final class TeacherHomeworkController extends AbstractController
             'due_date' => $due->format('Y-m-d'),
             'due_time' => $due->format('H:i'),
             'revision' => (string) $definition->getRevisionNumber(),
+            'rubric' => HomeworkRubric::format($definition->getRubric()),
         ];
     }
 
@@ -480,6 +486,7 @@ final class TeacherHomeworkController extends AbstractController
             $values['due_date'],
             $values['due_time'],
             $revision,
+            $values['rubric'],
         );
     }
 
