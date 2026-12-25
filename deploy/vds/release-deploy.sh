@@ -511,6 +511,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 15 3 * * * ${APP_USER} flock -n /tmp/testlig-reports-rebuild.lock bash -c '${console} app:reports:rebuild --env=prod --no-interaction' >>${log_dir}/cron-reports-rebuild.log 2>&1
 45 3 * * * ${APP_USER} flock -n /tmp/testlig-personal-workspace-purge.lock bash -c '${console} app:personal-workspace:purge --apply --env=prod --no-interaction' >>${log_dir}/cron-personal-workspace-purge.log 2>&1
 10 4 * * * ${APP_USER} flock -n /tmp/testlig-db-backup.lock bash -c 'BACKUP_LOCAL_DIR=${SHARED_DIR}/var/backups ${console} app:backup:database --env=prod --no-interaction' >>${log_dir}/cron-db-backup.log 2>&1
+40 4 1 * * ${APP_USER} flock -n /tmp/testlig-db-backup-verify.lock bash -c '${console} app:backup:verify --env=prod --no-interaction' >>${log_dir}/cron-db-backup-verify.log 2>&1
 40 8 * * * ${APP_USER} flock -n /tmp/testlig-email-digest.lock bash -c '${console} app:notifications:email-digest --env=prod --no-interaction' >>${log_dir}/cron-email-digest.log 2>&1
 CRON
   chmod 0644 "$tmp"
