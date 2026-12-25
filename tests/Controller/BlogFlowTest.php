@@ -219,6 +219,12 @@ final class BlogFlowTest extends WebTestCase
 
         $anon->request('GET', '/blog/canary-blog-title-11-verimli-ders-plani');
         self::assertResponseIsSuccessful();
+        $ld = $anon->getCrawler()->filter('script[type="application/ld+json"]');
+        self::assertCount(1, $ld);
+        $data = json_decode($ld->text(), true, 512, \JSON_THROW_ON_ERROR);
+        self::assertIsArray($data);
+        self::assertSame('BlogPosting', $data['@type']);
+        self::assertArrayHasKey('datePublished', $data);
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         self::assertSelectorTextContains('h1', 'CANARY_BLOG_TITLE_11 Verimli Ders Planı');
         self::assertSelectorTextContains('[data-testid="public-blog-detail"]', 'Haftalık tekrar ve odak blokları');
