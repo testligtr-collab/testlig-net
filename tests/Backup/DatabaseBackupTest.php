@@ -89,4 +89,31 @@ final class DatabaseBackupTest extends KernelTestCase
         self::assertSame(1, $tester->execute(['--dry-run' => true]));
         self::assertStringContainsString('reason=bunny_not_configured', $tester->getDisplay());
     }
+
+    public function testVerifyAcceptsACompleteDumpAndRejectsABrokenOne(): void
+    {
+        $good = (string) gzencode("-- MariaDB dump\nCREATE TABLE `users` (id int);\nCREATE TABLE `doctrine_migration_versions` (v int);\nCREATE TABLE `assessments` (id int);\nCREATE TABLE `student_profiles` (id int);\nINSERT INTO `users` VALUES (1);\n-- Dump completed on 2026-12-25 04:10:01\n");
+        $broken = (string) gzencode("CREATE TABLE `users` (id int);\nINSERT INTO `users` VALUES (1);\n");
+        $clock = new MockClock(new \DateTimeImmutable('2026-12-25 05:00:00 UTC'));
+        $config = new BunnyStorageConfiguration('testlig', 'secret-key', BunnyStorageConfiguration::ENDPOINT);
+
+        $store = new BunnyBackupStore(new MockHttpClient(static fn (string $method, string $url): MockResponse => str_contains($url, 'db-2026-12-24')
+            ? new MockResponse($good, ['http_code' => 200])
+            : new MockResponse('', ['http_code' => 404])), $config);
+        $tester = new CommandTester(new \App\Command\DatabaseBackupVerifyCommand($store, $clock));
+        self::assertSame(0, $tester->execute([]));
+        self::assertStringContainsString('verify=ok name=db-2026-12-24.sql.gz', $tester->getDisplay());
+
+        $store = new BunnyBackupStore(new MockHttpClient(static fn (): MockResponse => new MockResponse($broken, ['http_code' => 200])), $config);
+        $tester = new CommandTester(new \App\Command\DatabaseBackupVerifyCommand($store, $clock));
+        self::assertSame(1, $tester->execute([]));
+        self::assertStringContainsString('missing_table_assessments', $tester->getDisplay());
+        self::assertStringContainsString('incomplete_dump', $tester->getDisplay());
+
+        $store = new BunnyBackupStore(new MockHttpClient(static fn (): MockResponse => new MockResponse('', ['http_code' => 404])), $config);
+        $tester = new CommandTester(new \App\Command\DatabaseBackupVerifyCommand($store, $clock));
+        self::assertSame(1, $tester->execute([]));
+        self::assertStringContainsString('reason=no_recent_backup', $tester->getDisplay());
+        self::assertSame([], glob(sys_get_temp_dir().'/testlig-verify-*') ?: [], 'The temporary download is removed.');
+    }
 }
