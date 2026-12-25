@@ -24,6 +24,7 @@ final class AdminPermission
     public const ADMIN_BRANCHES_VIEW = 'ADMIN_BRANCHES_VIEW';
     public const ADMIN_BRANCHES_CREATE = 'ADMIN_BRANCHES_CREATE';
     public const ADMIN_BRANCHES_MANAGE = 'ADMIN_BRANCHES_MANAGE';
+    public const ADMIN_REVIEW_QUEUE_VIEW = 'ADMIN_REVIEW_QUEUE_VIEW';
     public const ADMIN_ACADEMIC_YEARS_VIEW = 'ADMIN_ACADEMIC_YEARS_VIEW';
     public const ADMIN_ACADEMIC_YEARS_CREATE = 'ADMIN_ACADEMIC_YEARS_CREATE';
     public const ADMIN_ACADEMIC_YEARS_MANAGE = 'ADMIN_ACADEMIC_YEARS_MANAGE';
@@ -76,6 +77,7 @@ final class AdminPermission
             self::ADMIN_BRANCHES_VIEW,
             self::ADMIN_BRANCHES_CREATE,
             self::ADMIN_BRANCHES_MANAGE,
+            self::ADMIN_REVIEW_QUEUE_VIEW,
             self::ADMIN_ACADEMIC_YEARS_VIEW,
             self::ADMIN_ACADEMIC_YEARS_CREATE,
             self::ADMIN_ACADEMIC_YEARS_MANAGE,
