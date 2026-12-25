@@ -109,7 +109,27 @@ class SupportTicketRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return array{awaiting: int, answered: int}
+     * @return list<\App\Entity\SupportTicketMessage>
+     */
+    public function messagesFor(SupportTicket $ticket): array
+    {
+        /** @var list<\App\Entity\SupportTicketMessage> $rows */
+        $rows = $this->getEntityManager()->createQueryBuilder()
+            ->select('m')
+            ->from(\App\Entity\SupportTicketMessage::class, 'm')
+            ->andWhere('m.ticket = :ticket')
+            ->setParameter('ticket', $ticket->getId(), 'uuid')
+            ->orderBy('m.createdAt', 'ASC')
+            ->addOrderBy('m.id', 'ASC')
+            ->setMaxResults(200)
+            ->getQuery()
+            ->getResult();
+
+        return $rows;
+    }
+
+    /**
+     * @return array{awaiting: int, answered: int, closed: int}
      */
     public function countByStatus(): array
     {
@@ -120,7 +140,7 @@ class SupportTicketRepository extends ServiceEntityRepository
             ->getQuery()
             ->getArrayResult();
 
-        $counts = ['awaiting' => 0, 'answered' => 0];
+        $counts = ['awaiting' => 0, 'answered' => 0, 'closed' => 0];
         foreach ($rows as $row) {
             $status = $row['status'] instanceof SupportTicketStatus
                 ? $row['status']

@@ -275,6 +275,8 @@ enum SecurityAuditAction: string
     case SupportTicketReplied = 'support_ticket_replied';
     case BranchClassroomAssigned = 'branch_classroom_assigned';
     case BranchClassroomRemoved = 'branch_classroom_removed';
+    case SupportTicketFollowedUp = 'support_ticket_followed_up';
+    case SupportTicketClosed = 'support_ticket_closed';
     case FeedbackCreated = 'feedback_created';
     case FeedbackReviewed = 'feedback_reviewed';
     case FeedbackMarkedSpam = 'feedback_marked_spam';

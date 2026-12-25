@@ -270,6 +270,8 @@ final class HomeworkTeacherSubmissionQuery
                 : UtcInstant::formatForUser($evaluation->getRecordedAt(), 'Europe/Istanbul', 'd.m.Y H:i'),
             hasPdfAttachment: null !== $attachment,
             pdfDisplayName: $attachment?->getDisplayName(),
+            rubric: $submission->getAssignment()->getDefinition()->getRubric(),
+            rubricScores: $evaluation?->getRubricScores(),
         );
     }
 

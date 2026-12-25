@@ -30,6 +30,10 @@ final readonly class HomeworkStudentDetail
         public bool $pdfUploadOpen = false,
         public bool $hasPdfAttachment = false,
         public ?string $pdfDisplayName = null,
+        /** @var list<array{name: string, max: int}>|null */
+        public ?array $rubric = null,
+        /** @var array{criteria: list<array{name: string, max: int, score: int}>, total: int, max_total: int}|null */
+        public ?array $rubricScores = null,
     ) {
     }
 }

@@ -284,6 +284,8 @@ final class SecurityAuditListLabels
         'support_ticket_replied' => 'Destek talebi yanıtlandı',
         'branch_classroom_assigned' => 'Sınıf şubeye eklendi',
         'branch_classroom_removed' => 'Sınıf şubeden çıkarıldı',
+        'support_ticket_followed_up' => 'Destek talebine yeniden yazıldı',
+        'support_ticket_closed' => 'Destek talebi kapatıldı',
         'feedback_created' => 'Geri bildirim gönderildi',
         'feedback_reviewed' => 'Geri bildirim incelendi',
         'feedback_marked_spam' => 'Geri bildirim spam olarak işaretlendi',
