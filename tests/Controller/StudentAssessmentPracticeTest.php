@@ -58,6 +58,8 @@ use Symfony\Component\Clock\NativeClock;
 
 final class StudentAssessmentPracticeTest extends WebTestCase
 {
+    use \App\Tests\Support\PlatformSettingsTestSupport;
+
     protected function setUp(): void
     {
         Clock::set(new NativeClock());
@@ -924,6 +926,93 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertSelectorExists('section[aria-labelledby="continue-heading"] a[href="/ogrenci/testler/'.$expectedCode.'/coz"]');
         self::assertSelectorNotExists('section[aria-labelledby="continue-heading"] a[href="/ogrenci/testler/'.$hiddenCode.'/coz"]');
         Clock::set(new NativeClock());
+    }
+
+    public function testGuestSolvesAFreeTestAndTheRunMovesIntoTheNewAccount(): void
+    {
+        $this->cleanupPlatformSettings('guest-%@example.com');
+        $seed = $this->seed('guest');
+        $this->createActive('guest-claim@example.com', UserRole::Student);
+        $client = static::createClient();
+        $client->request('GET', '/deneme-sinavi');
+        self::assertResponseStatusCodeSame(404, 'The guest exam is off by default.');
+        $client->request('GET', '/giris');
+        self::assertSelectorNotExists('[data-testid="login-guest-exam"]');
+
+        $this->seedSettingsRow(['feature_flags' => json_encode(['guest_exam' => true], \JSON_THROW_ON_ERROR)]);
+        $client->request('GET', '/giris');
+        self::assertSelectorExists('[data-testid="login-guest-exam"]');
+        $crawler = $client->request('GET', '/deneme-sinavi');
+        self::assertResponseIsSuccessful();
+        $list = $crawler->filter('[data-testid="guest-exam-list"]')->text();
+        self::assertStringContainsString('Sinif testi', $list);
+        self::assertStringNotContainsString('Taslak testi', $list);
+        self::assertStringNotContainsString('Arsiv testi', $list);
+        $client->request('GET', '/deneme-sinavi/'.$seed['draft'].'/coz');
+        self::assertResponseStatusCodeSame(404);
+
+        $token = (string) $crawler->filter('[data-testid="guest-exam-list"] input[name="_token"]')->first()->attr('value');
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/basla', ['_token' => 'bad']);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/basla', ['_token' => $token]);
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/coz?s=1');
+        $guestCookie = $client->getCookieJar()->get('testlig_guest_exam');
+        self::assertNotNull($guestCookie);
+        $client->followRedirect();
+        self::assertSelectorTextContains('[data-testid="guest-exam-question"]', 'Bir nedir?');
+        self::assertStringNotContainsString('opt_', (string) $client->getResponse()->getContent());
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/cevap', ['_token' => $token, 'position' => '1', 'choice' => '2']);
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/coz?s=2');
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/cevap', ['_token' => $token, 'position' => '2', 'choice' => '1']);
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/cevap', ['_token' => $token, 'position' => '3', 'choice' => '9']);
+        $client->followRedirect();
+        self::assertStringContainsString('Önce bir seçenek işaretle.', (string) $client->getResponse()->getContent());
+
+        // Another visitor (no cookie) cannot reach the run.
+        $client->getCookieJar()->expire('testlig_guest_exam');
+        $client->request('GET', '/deneme-sinavi/'.$seed['main'].'/coz');
+        self::assertResponseRedirects('/deneme-sinavi');
+        $client->getCookieJar()->set($guestCookie);
+
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/bitir', ['_token' => $token]);
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/sonuc');
+        $client->followRedirect();
+        self::assertSelectorTextContains('[data-testid="guest-exam-score"]', '%33');
+        self::assertSelectorTextContains('[data-testid="guest-exam-score"]', '1 doğru · 1 yanlış · 1 boş');
+        self::assertSelectorExists('[data-testid="guest-exam-claim"]');
+        $page = (string) $client->getResponse()->getContent();
+        self::assertStringNotContainsString('Cozum metni', $page, 'Explanations stay behind sign-up.');
+        self::assertStringNotContainsString('Bir nedir? B', $page);
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/cevap', ['_token' => $token, 'position' => '3', 'choice' => '1']);
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/coz?s=3');
+        $client->followRedirect();
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/sonuc', null, 'A finished run cannot change.');
+
+        // Sign-up: the student picks grade 1 and opens the dashboard; the run becomes their attempt.
+        $this->completeOnboarding($this->freshUser('guest-claim@example.com'), GradeLevel::Grade1);
+        $this->login($client, 'guest-claim@example.com');
+        self::assertSame('/ogrenci', $client->getRequest()->getPathInfo());
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('denemesi hesabına eklendi', (string) $client->getResponse()->getContent());
+        self::assertNull($client->getCookieJar()->get('testlig_guest_exam'), 'The guest cookie is cleared after the claim.');
+        self::assertSame('imported', (string) $this->guestConnection()->fetchOne('SELECT claim_result FROM guest_exam_runs'));
+        $client->request('GET', '/ogrenci/testler/'.$seed['main'].'/sonuc');
+        self::assertResponseIsSuccessful();
+        $result = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('Cozum metni', $result);
+        self::assertStringContainsString('1 / 6', $result, 'Only the first question (1 point) was right.');
+        $client->request('GET', '/ogrenci');
+        self::assertStringNotContainsString('denemesi hesabına eklendi', (string) $client->getResponse()->getContent());
+        $this->guestConnection()->executeStatement('DELETE FROM guest_exam_runs');
+        $this->cleanupPlatformSettings('guest-%@example.com');
+    }
+
+    private function guestConnection(): \Doctrine\DBAL\Connection
+    {
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+
+        return $em->getConnection();
     }
 
     public function testMigrationDeclaresThePracticeBinding(): void

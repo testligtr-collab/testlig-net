@@ -21,12 +21,13 @@ test('admin commerce packages and orders lists render without horizontal overflo
   await sales.locator('[data-admin-nav-target="toggle"]').click();
   await expect(sales).toBeVisible();
   const salesLinks = page.locator('#nav-group-sales a.panel-nav-link');
-  await expect(salesLinks).toHaveCount(5);
+  await expect(salesLinks).toHaveCount(6);
   await expect(salesLinks.nth(0)).toHaveAttribute('href', '/yonetim/paketler');
   await expect(salesLinks.nth(1)).toHaveAttribute('href', '/yonetim/teklifler');
   await expect(salesLinks.nth(2)).toHaveAttribute('href', '/yonetim/siparisler');
   await expect(salesLinks.nth(3)).toHaveAttribute('href', '/yonetim/abonelikler');
   await expect(salesLinks.nth(4)).toHaveAttribute('href', '/yonetim/lisanslar');
+  await expect(salesLinks.nth(5)).toHaveAttribute('href', '/yonetim/deneme-uyeligi');
 
   const finance = page.locator('#nav-group-finance');
   await finance.locator('[data-admin-nav-target="toggle"]').click();
