@@ -383,14 +383,17 @@
       "id": "M07-student-notes",
       "module": "M07",
       "title": "Öğrenciye öğretmen notu ve geri bildirim",
-      "status": "partial",
+      "status": "present",
       "source": "src/StudentNote/StudentNoteManager.php",
       "depends_on": [],
       "evidence": [
         "V1: StudentTeacherNote",
-        "24.12.2026: öğretmen kendi sınıfının öğrencisine not yazar (/ogretmen/siniflar/{ref}/notlar), kurum liderliği aynı sınıf için yazar ve sınıfın tüm notlarını görür (/kurum/siniflar/{ref}/notlar), öğrenci 'Öğretmen notları' sayfasında okur (açınca okundu). Başka sınıf/öğrenci reddedilir; denetim student_note_written. Veli görünümü, cevap yazma ve bildirim yok."
+        "24.12.2026: öğretmen kendi sınıfının öğrencisine not yazar (/ogretmen/siniflar/{ref}/notlar), kurum liderliği aynı sınıf için yazar ve sınıfın tüm notlarını görür (/kurum/siniflar/{ref}/notlar), öğrenci 'Öğretmen notları' sayfasında okur (açınca okundu). Başka sınıf/öğrenci reddedilir; denetim student_note_written. Veli görünümü, cevap yazma ve bildirim yok.",
+        "Öğretmen/kurum yöneticisi öğrenciye not; öğrenci \"Öğretmen notları\" (#358), canlı"
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/358"
+      ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
     },
@@ -447,14 +450,17 @@
       "id": "M08-lesson-progress",
       "module": "M08",
       "title": "Ders etkinliği, son ders ve ilerleme",
-      "status": "partial",
+      "status": "present",
       "source": "src/Learning/StudentTopicProgressTracker.php",
       "depends_on": [],
       "evidence": [
         "V1: StudentContentActivity; V2 test kartı ayrı",
-        "24.12.2026: öğrencinin açtığı konu kaydedilir; konu sayfasında 'Konuyu bitirdim' / 'Yeniden aç'; ünite sayfasında 'Başladın' / '✓ Bitti'; panelde devam eden test yoksa 'Kaldığın yerden devam et' son açılan konuyu gösterir (student_topic_progress, tek SQL upsert). Ders etkinliği/süre ölçümü ve öğretmen görünümü yok."
+        "24.12.2026: öğrencinin açtığı konu kaydedilir; konu sayfasında 'Konuyu bitirdim' / 'Yeniden aç'; ünite sayfasında 'Başladın' / '✓ Bitti'; panelde devam eden test yoksa 'Kaldığın yerden devam et' son açılan konuyu gösterir (student_topic_progress, tek SQL upsert). Ders etkinliği/süre ölçümü ve öğretmen görünümü yok.",
+        "Konu tamamlama, ünite durumları, \"kaldığın yerden devam\" kartı (#359), canlı"
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/359"
+      ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
     },
@@ -617,7 +623,7 @@
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
-      "scope_decision": null
+      "scope_decision": "Hüseyin, 25.12.2026: diğer işler bitince en son birlikte karar verilecek; o zamana kadar başlanmaz."
     },
     {
       "id": "M12-platform-tests",
@@ -747,14 +753,17 @@
       "id": "M13-export",
       "module": "M13",
       "title": "Yetkili PDF/Excel sonuç dışa aktarma",
-      "status": "partial",
+      "status": "present",
       "source": "src/Report/DeliveryResultExport.php",
       "depends_on": [],
       "evidence": [
         "5 Ekim devir hedefi",
-        "24.12.2026: öğretmen ve kurum test atama sonuçları Excel (.xlsx) ve yazdırılabilir sayfa (tarayıcıdan PDF) olarak indirilir; sütunlar sonuç sayfasıyla aynı, aynı erişim kontrolü (InstitutionDeliveryReport::export). Kazanım raporu CSV zaten var. Sunucuda üretilen PDF dosyası yok (kütüphane eklenmedi)."
+        "24.12.2026: öğretmen ve kurum test atama sonuçları Excel (.xlsx) ve yazdırılabilir sayfa (tarayıcıdan PDF) olarak indirilir; sütunlar sonuç sayfasıyla aynı, aynı erişim kontrolü (InstitutionDeliveryReport::export). Kazanım raporu CSV zaten var. Sunucuda üretilen PDF dosyası yok (kütüphane eklenmedi).",
+        "Teslim sonuçları Excel ve yazdırılabilir PDF, öğretmen ve kurum (#356), canlı"
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/356"
+      ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
     },
@@ -772,7 +781,7 @@
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
-      "scope_decision": null
+      "scope_decision": "Hüseyin, 25.12.2026: diğer işler bitince en son birlikte karar verilecek; o zamana kadar başlanmaz."
     },
     {
       "id": "M15-commerce-core",
@@ -1089,7 +1098,7 @@
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
-      "scope_decision": null
+      "scope_decision": "Hüseyin, 25.12.2026: diğer işler bitince en son birlikte karar verilecek; o zamana kadar başlanmaz."
     },
     {
       "id": "M25-notifications",
@@ -1378,9 +1387,13 @@
       "depends_on": [],
       "evidence": [
         "5 Ekim devir hedefi",
-        "Yanlışlarım (24.12.2026): öğrenci son 30 bitmiş testindeki yanlış/boş soruları doğru cevap ve çözümle görür, derse göre süzer (/ogrenci/yanlislarim, StudentMistakeNotebook; sonuç sayfasıyla aynı okuyucu, aynı erişim). Günlük plan, favori/not ve adaptif tekrar yok."
+        "Yanlışlarım (24.12.2026): öğrenci son 30 bitmiş testindeki yanlış/boş soruları doğru cevap ve çözümle görür, derse göre süzer (/ogrenci/yanlislarim, StudentMistakeNotebook; sonuç sayfasıyla aynı okuyucu, aynı erişim). Günlük plan, favori/not ve adaptif tekrar yok.",
+        "Yanlışlarım defteri (#354) ve tekrar çöz/öğrenildi (#363); günlük plan ve adaptif tekrar eksik"
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/354",
+        "https://github.com/testligtr-collab/testlig-net/pull/363"
+      ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
     },
@@ -1822,16 +1835,19 @@
       "id": "M33-privacy-requests",
       "module": "M33",
       "title": "KVKK veri talepleri: dışa aktarma, anonimleştirme, silme",
-      "status": "partial",
+      "status": "present",
       "source": "src/Privacy/PrivacyRequestManager.php",
       "depends_on": [
         "M03-user-admin"
       ],
       "evidence": [
         "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
-        "24.12.2026: Hesabım → Kişisel verilerim: kullanıcı verisini JSON indirir (denetim: privacy_data_exported) ve hesap silme talebi gönderir. Süper admin /yonetim/bolum/kvkk-talepleri ekranında anonimleştirir (ad/e-posta/telefon/kullanıcı adı/okul bilgisi/okul no silinir, üyelikler biter, giriş kapanır, sonuçlar adsız kalır) ya da gerekçeyle reddeder. Saklama süresi politikası ve sonuç e-postası yok; hukuk incelemesi ayrı."
+        "24.12.2026: Hesabım → Kişisel verilerim: kullanıcı verisini JSON indirir (denetim: privacy_data_exported) ve hesap silme talebi gönderir. Süper admin /yonetim/bolum/kvkk-talepleri ekranında anonimleştirir (ad/e-posta/telefon/kullanıcı adı/okul bilgisi/okul no silinir, üyelikler biter, giriş kapanır, sonuçlar adsız kalır) ya da gerekçeyle reddeder. Saklama süresi politikası ve sonuç e-postası yok; hukuk incelemesi ayrı.",
+        "Kişisel veri indirme, silme talebi, SA anonimleştirme/ret ekranı (#357), canlı"
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/357"
+      ],
       "acceptance": "Yetkili operatör kullanıcı veri dışa aktarma, anonimleştirme ve silme taleplerini kuyruklayıp sonuçlandırabilir; işlem denetim kaydıyla izlenir. Canlı kabul ayrı kanıt ister.",
       "scope_decision": null
     },
@@ -1853,16 +1869,19 @@
       "id": "M25-announcements",
       "module": "M25",
       "title": "Duyurular ve hedefli iletişim",
-      "status": "partial",
+      "status": "present",
       "source": "src/Announcement/AnnouncementManager.php",
       "depends_on": [
         "M25-notifications"
       ],
       "evidence": [
         "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
-        "24.12.2026: kurum liderliği /kurum/duyurular ekranından tüm kuruma ya da tek sınıfa, öğrencilere/öğretmenlere/ikisine süreli duyuru yayımlar ve kaldırır; öğrenci /ogrenci/duyurular, öğretmen /ogretmen/duyurular sayfasında yalnız kendi kurum/sınıfına ve rolüne uygun duyuruları görür. Platform geneli duyuru mevcut site bandıyla; veli görünümü ve bildirim gönderimi yok."
+        "24.12.2026: kurum liderliği /kurum/duyurular ekranından tüm kuruma ya da tek sınıfa, öğrencilere/öğretmenlere/ikisine süreli duyuru yayımlar ve kaldırır; öğrenci /ogrenci/duyurular, öğretmen /ogretmen/duyurular sayfasında yalnız kendi kurum/sınıfına ve rolüne uygun duyuruları görür. Platform geneli duyuru mevcut site bandıyla; veli görünümü ve bildirim gönderimi yok.",
+        "Kurum duyurusu; öğrenci/öğretmen panelinde hedefli liste (#360), canlı"
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/360"
+      ],
       "acceptance": "Yetkili yönetici rol veya kurum hedefine duyuru yayımlayabilir; alıcılar bildirim merkezinde görür. E-posta/push kanalı bu dilimde zorunlu değildir; canlı kabul ayrıdır.",
       "scope_decision": null
     },
@@ -1916,7 +1935,7 @@
       "id": "M06-calendar-attendance",
       "module": "M06",
       "title": "Kurum takvimi, etkinlik ve yoklama",
-      "status": "partial",
+      "status": "present",
       "source": "src/Attendance/AttendanceManager.php",
       "depends_on": [
         "M06-institution-classrooms"
@@ -1925,10 +1944,12 @@
         "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
         "24.12.2026: yoklama — sınıfın öğretmeni (/ogretmen/siniflar/{ref}/yoklama) ve kurum liderliği (/kurum/siniflar/{ref}/yoklama) gün seçip Geldi/Gelmedi/Geç kaldı/İzinli kaydeder (gelecek gün yok, en çok 60 gün geriye düzeltme, gün başına tek kayıt); öğrenci 'Devamsızlığım' sayfasında sayıları ve günleri görür. Kurum takvimi/etkinlik, veli görünümü ve dönem raporu yok.",
         "2026-12-24 kod (Görev 89): institution_events tablosu, /kurum/takvim ekleme ve iptal, /ogrenci/takvim ve /ogretmen/takvim okuma. İptal satırı silmez. Öğrenci ve öğretmen yalnız kendi kurumunun genel etkinliğini ve kendi sınıfını görür. Yoklama bu dilimde yok; main'deki yoklama kaydı ayrıdır. Durum partial. Main merge, deploy ve production kabulü yoktur.",
-        "2026-12-25 PR: https://github.com/testligtr-collab/testlig-net/pull/364 (Görev 89 takvim dilimi). Merge, deploy ve production kabulü yoktur."
+        "2026-12-25 PR: https://github.com/testligtr-collab/testlig-net/pull/364 (Görev 89 takvim dilimi). Merge, deploy ve production kabulü yoktur.",
+        "Sınıf yoklaması ve devamsızlık (#361), kurum takvimi (#364), canlı"
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/364"
+        "https://github.com/testligtr-collab/testlig-net/pull/364",
+        "https://github.com/testligtr-collab/testlig-net/pull/361"
       ],
       "acceptance": "Kurum yöneticisi veya yetkili öğretmen sınıf etkinliği ekleyip yoklama kaydı tutabilir; öğrenci paneli yalnız kendi sınıfına ait kayıtları görür. Canlı kabul ayrı kanıt ister.",
       "scope_decision": null
@@ -1955,16 +1976,19 @@
       "id": "M11-pool-copy-move",
       "module": "M11",
       "title": "Admin Soru havuzuna öğretmen/kurum sorusu kopyalama ve taşıma",
-      "status": "planned",
+      "status": "present",
       "source": "Görev 83 PR D; 2026-12-24 Hüseyin kararı",
       "depends_on": [
         "M11-teacher-question-bank",
         "M11-institution-questions"
       ],
       "evidence": [
-        "2026-12-24 kayıt: süper admin için kaynak bilgisi korunan kopyala/taşı, onay penceresi ve denetim kaydı planlandı; kod yok."
+        "2026-12-24 kayıt: süper admin için kaynak bilgisi korunan kopyala/taşı, onay penceresi ve denetim kaydı planlandı; kod yok.",
+        "Admin Soru havuzuna kopyalama/taşıma, görselleriyle (#346), 24.12.2026 canlı"
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/346"
+      ],
       "acceptance": "Kopyalamada kaynak yerinde kalır ve bağlantı tutulur; taşımada sahibi düzenleyemez, testleri sabit revizyonla çalışır; ikisi de denetim kaydında.",
       "scope_decision": null
     }
