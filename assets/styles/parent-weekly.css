@@ -1,0 +1,30 @@
+/* Görev 90: veli haftalık rapor. Yükseklik sınıfları CSP için sabittir. */
+.weekly-page { display: grid; gap: 1rem; }
+.weekly-page h2 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.weekly-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.weekly-nav__label { margin: 0; font-weight: 700; }
+.weekly-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.weekly-summary__item { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: .9rem 1rem; display: grid; gap: .15rem; min-width: 0; }
+.weekly-summary__item strong { font-size: 1.5rem; color: #1e3a8a; line-height: 1.1; overflow-wrap: anywhere; }
+.weekly-summary__item span { color: #64748b; font-size: .85rem; }
+.weekly-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; align-items: end; min-height: 9rem; }
+.weekly-bars__day { display: grid; justify-items: center; gap: .25rem; min-width: 0; }
+.weekly-bar { display: block; width: 100%; max-width: 2.2rem; background: #3550E6; border-radius: 6px 6px 0 0; }
+.weekly-bar--0 { height: 4px; opacity: .28; }
+.weekly-bar--1 { height: 12px; }
+.weekly-bar--2 { height: 24px; }
+.weekly-bar--3 { height: 36px; }
+.weekly-bar--4 { height: 48px; }
+.weekly-bar--5 { height: 60px; }
+.weekly-bar--6 { height: 72px; }
+.weekly-bar--7 { height: 84px; }
+.weekly-bar--8 { height: 96px; }
+.weekly-bar--9 { height: 108px; }
+.weekly-bar--10 { height: 120px; }
+.weekly-bars__count { font-weight: 700; font-size: .85rem; }
+.weekly-bars__label { color: #64748b; font-size: .75rem; }
+.weekly-subjects, .weekly-topics { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+@media (max-width: 640px) {
+    .weekly-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .weekly-summary__item strong { font-size: 1.25rem; }
+}
