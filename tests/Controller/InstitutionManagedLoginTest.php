@@ -75,6 +75,43 @@ final class InstitutionManagedLoginTest extends WebTestCase
         self::assertResponseRedirects('/veli');
     }
 
+    public function testAnyAccountSignsInWithItsMemberCode(): void
+    {
+        self::bootKernel();
+        $factory = static::getContainer()->get(UserFactory::class);
+        self::assertInstanceOf(UserFactory::class, $factory);
+        $user = $factory->createAndPersist('g82test-code@example.com', self::PASSWORD, 'Ad', 'Soyad', UserRole::Parent);
+        $user->markEmailVerified();
+        $user->transitionTo(UserStatus::Active);
+        $users = static::getContainer()->get(UserRepository::class);
+        self::assertInstanceOf(UserRepository::class, $users);
+        $users->save($user);
+        self::assertNull($user->getMemberCode());
+        self::ensureKernelShutdown();
+
+        // The member code is given on the first account page visit and shown there.
+        $client = static::createClient();
+        $this->login($client, 'g82test-code@example.com', self::PASSWORD);
+        $client->request('GET', '/hesabim');
+        self::assertResponseIsSuccessful();
+        $shown = trim($client->getCrawler()->filter('[data-testid="account-member-code"] strong')->text());
+        self::assertMatchesRegularExpression('/^TL-\d{7}$/', $shown);
+        $client->request('GET', '/hesabim');
+        self::assertSame($shown, trim($client->getCrawler()->filter('[data-testid="account-member-code"] strong')->text()), 'The code never changes.');
+
+        $client = $this->newClient();
+        $this->login($client, strtolower(str_replace('-', ' ', $shown)), self::PASSWORD);
+        self::assertResponseRedirects('/veli');
+
+        $client = $this->newClient();
+        $this->login($client, $shown, 'yanlis-parola');
+        self::assertResponseRedirects('/giris');
+
+        $client = $this->newClient();
+        $this->login($client, 'TL-0000000' === $shown ? 'TL-0000001' : 'TL-0000000', self::PASSWORD);
+        self::assertResponseRedirects('/giris');
+    }
+
     public function testUsernameMustBeUnique(): void
     {
         $this->createManaged('g82test.tekil');

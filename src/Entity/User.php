@@ -39,6 +39,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\UniqueConstraint(name: 'uniq_users_normalized_email', columns: ['normalized_email'])]
 #[ORM\UniqueConstraint(name: 'uniq_users_normalized_phone', columns: ['normalized_phone'])]
 #[ORM\UniqueConstraint(name: 'uniq_users_username', columns: ['username'])]
+#[ORM\UniqueConstraint(name: 'uniq_users_member_code', columns: ['member_code'])]
 #[ORM\Index(name: 'idx_users_email', columns: ['email'])]
 #[ORM\HasLifecycleCallbacks]
 #[UniqueEntity(fields: ['normalizedEmail'], message: 'This email is already registered.')]
@@ -137,6 +138,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     #[ORM\Column(length: 64, nullable: true)]
     private ?string $username = null;
 
+    /** M02 üye kodu: "TL" + 7 digits, stored without the dash; shown as TL-1234567. */
+    #[ORM\Column(name: 'member_code', length: 12, nullable: true)]
+    private ?string $memberCode = null;
+
     #[ORM\Column(name: 'account_origin', length: 32, enumType: UserAccountOrigin::class, options: ['default' => 'self_service'])]
     private UserAccountOrigin $accountOrigin = UserAccountOrigin::SelfService;
 
@@ -196,6 +201,29 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     public function getUsername(): ?string
     {
         return $this->username;
+    }
+
+    public function getMemberCode(): ?string
+    {
+        return $this->memberCode;
+    }
+
+    /** Display form, e.g. TL-1234567. */
+    public function getMemberCodeDisplay(): ?string
+    {
+        return null === $this->memberCode ? null : substr($this->memberCode, 0, 2).'-'.substr($this->memberCode, 2);
+    }
+
+    /**
+     * @internal MemberCodeService only
+     */
+    public function assignMemberCode(string $code): void
+    {
+        if (null !== $this->memberCode) {
+            return;
+        }
+        $this->memberCode = $code;
+        $this->touch();
     }
 
     public function getAccountOrigin(): UserAccountOrigin
@@ -505,6 +533,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
         $this->normalizedPhone = null;
         $this->phoneVerifiedAt = null;
         $this->username = null;
+        $this->memberCode = null;
         $this->password = $unusableHashedPassword;
         $this->globalRoles = [];
         if (UserStatus::Archived !== $this->status) {

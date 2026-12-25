@@ -70,6 +70,10 @@ class HomeworkDefinition
     #[ORM\Column(length: 32, enumType: HomeworkDefinitionStatus::class)]
     private HomeworkDefinitionStatus $status;
 
+    /** @var list<array{name: string, max: int}>|null X01 puanlama ölçütü */
+    #[ORM\Column(type: Types::JSON, nullable: true)]
+    private ?array $rubric = null;
+
     #[ORM\Column(name: 'revision_number', type: Types::INTEGER, options: ['unsigned' => true, 'default' => 1])]
     private int $revisionNumber = 1;
 
@@ -143,6 +147,24 @@ class HomeworkDefinition
         $this->classroom = $classroom;
         $this->institution = $classroom->getInstitution();
         $this->academicYear = $classroom->getAcademicYear();
+    }
+
+    /**
+     * @internal prefer HomeworkDefinitionManager (draft only)
+     *
+     * @param list<array{name: string, max: int}>|null $rubric
+     */
+    public function setRubric(?array $rubric): void
+    {
+        $this->rubric = $rubric;
+    }
+
+    /**
+     * @return list<array{name: string, max: int}>|null
+     */
+    public function getRubric(): ?array
+    {
+        return $this->rubric;
     }
 
     public function getId(): Uuid

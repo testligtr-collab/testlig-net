@@ -21,6 +21,7 @@ final class AccountController extends AbstractController
         private readonly ContentWorkspaceSummary $workspaceSummary,
         private readonly InstitutionWorkspaceQuery $institutionQuery,
         private readonly InstitutionDeliveryReport $teacherReport,
+        private readonly \App\Service\MemberCodeService $memberCodes,
     ) {
     }
 
@@ -31,6 +32,12 @@ final class AccountController extends AbstractController
         $user = $this->getUser();
         if (!$user instanceof User) {
             throw $this->createAccessDeniedException();
+        }
+
+        try {
+            $this->memberCodes->ensure($user);
+        } catch (\RuntimeException) {
+            // Shown without a code; the next visit tries again.
         }
 
         return $this->render('account/show.html.twig', [

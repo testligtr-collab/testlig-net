@@ -85,6 +85,9 @@
         {% if daily_plan.done_count == daily_plan.items|length %}
             <p class="pui-copy daily-plan__all" data-testid="daily-plan-all-done">Bugünkü planın tamam, eline sağlık!</p>
         {% endif %}
+        {% if mistakes_due > 0 %}
+            <p class="pui-copy daily-plan__due" data-testid="dashboard-mistakes-due"><a href="{{ path('app_student_mistakes', {tekrar: 1}) }}"><strong>{{ mistakes_due }}</strong> yanlışının tekrar zamanı geldi</a></p>
+        {% endif %}
     </section>
 
     <section class="pui-card pui-card--pad achievements-mini" data-section="achievements">

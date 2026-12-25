@@ -158,8 +158,54 @@ final class NotificationControllerTest extends WebTestCase
         $client = $this->clientFor($teacher);
         $crawler = $client->request('GET', '/bildirimler/ayarlar');
         self::assertResponseIsSuccessful();
-        self::assertCount(2, $crawler->filter('[data-testid="notification-settings-form"] input[type="checkbox"]'));
+        self::assertCount(2, $crawler->filter('[data-testid="notification-settings-form"] input[name="types[]"]'));
         self::assertCount(1, $crawler->filter('[data-testid="notification-setting-announcement_published"]'));
+    }
+
+    public function testDailyEmailDigestIsOptInAndSentAtMostOncePerDay(): void
+    {
+        $student = $this->user('notification_digest_student@example.com', UserRole::Student);
+        $quiet = $this->user('notification_digest_quiet@example.com', UserRole::Student);
+        self::ensureKernelShutdown();
+
+        $client = $this->clientFor($student);
+        $crawler = $client->request('GET', '/bildirimler/ayarlar');
+        self::assertSelectorNotExists('[data-testid="notification-setting-email-digest"]:checked');
+        $token = (string) $crawler->filter('[data-testid="notification-settings-form"] input[name="_token"]')->attr('value');
+        $all = array_map(static fn (NotificationType $t): string => $t->value, NotificationType::cases());
+        $client->request('POST', '/bildirimler/ayarlar', ['_token' => $token, 'types' => $all, 'email_digest' => '1']);
+        $crawler = $client->followRedirect();
+        self::assertCount(1, $crawler->filter('[data-testid="notification-setting-email-digest"]:checked'));
+
+        $users = static::getContainer()->get(UserRepository::class);
+        self::assertInstanceOf(UserRepository::class, $users);
+        $fresh = $users->find($student->getId());
+        self::assertInstanceOf(User::class, $fresh);
+        $quietFresh = $users->find($quiet->getId());
+        self::assertInstanceOf(User::class, $quietFresh);
+        $this->publish($fresh, 'digest-one');
+        $this->publish($quietFresh, 'digest-quiet');
+
+        $digest = static::getContainer()->get(\App\Service\Notification\EmailDigest::class);
+        self::assertInstanceOf(\App\Service\Notification\EmailDigest::class, $digest);
+        self::assertSame(['sent' => 1, 'skipped' => 0, 'failed' => 0], $digest->sendDue(true), 'Dry run counts only.');
+        self::assertSame(['sent' => 1, 'skipped' => 0, 'failed' => 0], $digest->sendDue());
+        self::assertEmailCount(1);
+        $email = self::getMailerMessage();
+        self::assertNotNull($email);
+        self::assertEmailAddressContains($email, 'To', 'notification_digest_student@example.com');
+        self::assertEmailTextBodyContains($email, 'Yeni ödev');
+        self::assertEmailTextBodyContains($email, '/bildirimler/ayarlar');
+
+        // The same day: nothing more, even with a new notification.
+        $this->publish($fresh, 'digest-two');
+        self::assertSame(['sent' => 0, 'skipped' => 0, 'failed' => 0], $digest->sendDue());
+
+        // Turning it off removes the subscription.
+        $client->request('POST', '/bildirimler/ayarlar', ['_token' => $token, 'types' => $all]);
+        $connection = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $connection);
+        self::assertSame(0, (int) $connection->getConnection()->fetchOne('SELECT COUNT(*) FROM user_email_digests'));
     }
 
     private function publish(User $recipient, string $key): \App\Entity\UserNotification
@@ -219,9 +265,9 @@ final class NotificationControllerTest extends WebTestCase
             self::assertInstanceOf(EntityManagerInterface::class, $em);
             $connection = $em->getConnection();
             if ($connection->createSchemaManager()->tablesExist(['user_notifications'])) {
-                $connection->executeStatement("DELETE FROM user_notifications WHERE idempotency_key LIKE 'notification-flow-%' OR idempotency_key LIKE 'settings-%'");
+                $connection->executeStatement("DELETE FROM user_notifications WHERE idempotency_key LIKE 'notification-flow-%' OR idempotency_key LIKE 'settings-%' OR idempotency_key LIKE 'digest-%'");
             }
-            $connection->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'notification_flow_%@example.com' OR normalized_email LIKE 'notification_settings_%@example.com'");
+            $connection->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'notification_flow_%@example.com' OR normalized_email LIKE 'notification_settings_%@example.com' OR normalized_email LIKE 'notification_digest_%@example.com'");
             $connection->close();
         } catch (\Throwable) {
         }
