@@ -282,6 +282,8 @@ final class SecurityAuditListLabels
         'site_page_unpublished' => 'Site sayfası yayından kaldırıldı',
         'support_ticket_created' => 'Destek talebi oluşturuldu',
         'support_ticket_replied' => 'Destek talebi yanıtlandı',
+        'teacher_profile_verified' => 'Öğretmen profili onaylandı',
+        'teacher_profile_unverified' => 'Öğretmen profil onayı kaldırıldı',
         'feedback_created' => 'Geri bildirim gönderildi',
         'feedback_reviewed' => 'Geri bildirim incelendi',
         'feedback_marked_spam' => 'Geri bildirim spam olarak işaretlendi',

@@ -273,6 +273,8 @@ enum SecurityAuditAction: string
     case SitePageUnpublished = 'site_page_unpublished';
     case SupportTicketCreated = 'support_ticket_created';
     case SupportTicketReplied = 'support_ticket_replied';
+    case TeacherProfileVerified = 'teacher_profile_verified';
+    case TeacherProfileUnverified = 'teacher_profile_unverified';
     case FeedbackCreated = 'feedback_created';
     case FeedbackReviewed = 'feedback_reviewed';
     case FeedbackMarkedSpam = 'feedback_marked_spam';
