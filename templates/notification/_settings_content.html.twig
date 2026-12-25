@@ -20,6 +20,11 @@
                 </li>
             {% endfor %}
         </ul>
+        <h2 class="pui-title-sm">E-posta</h2>
+        <label class="pui-check-row">
+            <input type="checkbox" name="email_digest" value="1"{% if email_digest %} checked{% endif %} data-testid="notification-setting-email-digest">
+            <span><strong>Günlük e-posta özeti</strong><br><span class="pui-copy--muted">Okumadığın yeni bildirimler{% if is_granted('ROLE_STUDENT') %} ve tekrar zamanı gelen yanlışların{% endif %} günde en fazla bir kez e-postana gelir. Yeni bir şey yoksa e-posta gönderilmez.</span></span>
+        </label>
         <button class="pui-btn pui-btn--solid" type="submit" data-testid="notification-settings-save">Kaydet</button>
     </form>
 </div>

@@ -8,12 +8,14 @@ enum SupportTicketStatus: string
 {
     case Awaiting = 'awaiting';
     case Answered = 'answered';
+    case Closed = 'closed';
 
     public function label(): string
     {
         return match ($this) {
             self::Awaiting => 'Yanıt bekliyor',
             self::Answered => 'Yanıtlandı',
+            self::Closed => 'Kapandı',
         };
     }
 
@@ -22,6 +24,7 @@ enum SupportTicketStatus: string
         return match ($this) {
             self::Awaiting => 'warning',
             self::Answered => 'success',
+            self::Closed => 'secondary',
         };
     }
 }
