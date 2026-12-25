@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Entity\User;
 use App\Enum\CommerceFailureReason;
 use App\Exception\CommerceException;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminPagination;
 use App\Service\Admin\AdminTeacherDirectoryQuery;
+use App\Service\Teacher\TeacherProfileVerification;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -82,6 +85,31 @@ final class AdminTeacherDirectoryController extends AdminBaseController
             'audit_href' => $this->isGranted(AdminPermission::ADMIN_AUDIT_VIEW)
                 ? $this->generateUrl('app_admin_audit')
                 : null,
+            'can_verify' => $teacher->hasProfile && $this->isGranted('ROLE_SUPER_ADMIN'),
         ]);
+    }
+
+    #[Route('/yonetim/ogretmenler/{id}/profil-onayi', name: 'app_admin_teacher_profile_verification', methods: ['POST'], requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_USERS_VIEW)]
+    public function verification(Request $request, Uuid $id, TeacherProfileVerification $verification): Response
+    {
+        if (!$this->isCsrfTokenValid('teacher_profile_verification', $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
+        }
+        $actor = $this->getUser();
+        if (!$actor instanceof User) {
+            throw new AccessDeniedHttpException();
+        }
+        try {
+            $verification->set($actor, $id, '1' === $request->request->getString('verified'));
+            $this->addFlash('success', '1' === $request->request->getString('verified') ? 'Mesleki profil onaylandı.' : 'Profil onayı kaldırıldı.');
+        } catch (\DomainException $exception) {
+            if (!$this->isGranted('ROLE_SUPER_ADMIN')) {
+                throw new AccessDeniedHttpException($exception->getMessage(), $exception);
+            }
+            $this->addFlash('error', $exception->getMessage());
+        }
+
+        return $this->redirectToRoute('app_admin_teacher', ['id' => $id->toRfc4122()], Response::HTTP_SEE_OTHER);
     }
 }

@@ -69,6 +69,8 @@ final class SecurityAuditMetadataSanitizer
         'moved_students',
         'skipped_students',
         'graduated_students',
+        'enabled',
+        'trial_days',
         'repeated_students',
         'left_students',
         'request_id',

@@ -1,0 +1,49 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Deneme üyeliği — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Deneme üyeliği'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Satış',
+            title: 'Deneme üyeliği',
+            description: 'Açıkken, kendi kaydolan bir öğrenci ilk kurulumu bitirdiğinde seçtiğin paketten bir kez, belirttiğin gün kadar ücretsiz lisans alır. Okulların açtığı öğrenci hesapları deneme almaz. Kapatınca yeni deneme verilmez; verilmiş denemeler süresi dolana kadar sürer.'
+        } only %}
+
+        <form method="post" class="card card-body aui-stack" data-testid="trial-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_trial_settings') }}">
+            <label class="aui-choice">
+                <input class="aui-choice__input" type="checkbox" name="enabled" value="1"{% if settings.enabled %} checked{% endif %} data-testid="trial-enabled">
+                <span class="aui-choice__body"><span class="aui-choice__title">Deneme üyeliği açık</span></span>
+            </label>
+            <div>
+                <label class="form-label" for="trial-package">Paket</label>
+                {% if packages is empty %}
+                    <p class="aui-help" data-testid="trial-no-package">Deneme için uygun paket yok. Önce Paketler bölümünde bireysel bir paket oluşturup aktifleştir.</p>
+                {% endif %}
+                <select class="form-select" id="trial-package" name="package" data-testid="trial-package">
+                    <option value="">Paket seç</option>
+                    {% for p in packages %}
+                        <option value="{{ p.id.toRfc4122 }}"{% if settings.package and settings.package.id.toRfc4122 == p.id.toRfc4122 %} selected{% endif %}>{{ p.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="form-label" for="trial-days">Süre (gün)</label>
+                <input class="form-control" type="number" id="trial-days" name="days" min="1" max="30" value="{{ settings.days }}" data-testid="trial-days">
+            </div>
+            {% if settings.updatedAt %}
+                <p class="aui-help">Son değişiklik: {{ settings.updatedAt|date('d.m.Y H:i', 'Europe/Istanbul') }}{% if settings.configuredBy %} · {{ settings.configuredBy.firstName }} {{ settings.configuredBy.lastName }}{% endif %}</p>
+            {% endif %}
+            <div><button type="submit" class="btn btn-primary aui-btn aui-btn--primary" data-testid="trial-save">Kaydet</button></div>
+        </form>
+    </div>
+{% endblock %}

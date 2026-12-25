@@ -245,6 +245,63 @@ final class AdminTeacherDirectoryHttpTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
     }
 
+    public function testSuperAdminVerifiesTheProfileAndAChangeClearsTheMark(): void
+    {
+        $client = $this->browser();
+        $this->login($client, 'tdir-admin@example.com');
+        $crawler = $client->request('GET', '/yonetim/ogretmenler/'.$this->multiId);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists('[data-testid="teacher-profile-verification"]', 'Only a SuperAdmin sees the button.');
+        $client->request('POST', '/yonetim/ogretmenler/'.$this->multiId.'/profil-onayi', ['_token' => 'x', 'verified' => '1']);
+        self::assertResponseStatusCodeSame(403);
+
+        $client = $this->browser();
+        $this->login($client, 'tdir-sa@example.com');
+        $crawler = $client->request('GET', '/yonetim/ogretmenler/'.$this->multiId);
+        self::assertStringContainsString('Onaylanmadı', (string) $client->getResponse()->getContent());
+        $form = $crawler->filter('[data-testid="teacher-profile-verification"]');
+        self::assertCount(1, $form);
+        $token = (string) $form->filter('input[name="_token"]')->attr('value');
+        $client->request('POST', '/yonetim/ogretmenler/'.$this->multiId.'/profil-onayi', ['_token' => 'bad', 'verified' => '1']);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', '/yonetim/ogretmenler/'.$this->multiId.'/profil-onayi', ['_token' => $token, 'verified' => '1']);
+        self::assertResponseRedirects('/yonetim/ogretmenler/'.$this->multiId, 303);
+        $client->followRedirect();
+        self::assertStringContainsString('Mesleki profil onaylandı.', (string) $client->getResponse()->getContent());
+        self::assertStringContainsString('Onaylı (', (string) $client->getResponse()->getContent());
+        $client->request('POST', '/yonetim/ogretmenler/'.$this->studentId.'/profil-onayi', ['_token' => $token, 'verified' => '1']);
+        $client->followRedirect();
+        self::assertSame(1, $this->auditCount('teacher_profile_verified'));
+
+        $teacher = $this->browser();
+        $this->login($teacher, 'tdir-multi@example.com');
+        $teacher->request('GET', '/ogretmen/profil');
+        self::assertSelectorExists('[data-testid="teacher-profile-verified"]');
+
+        // A change of grades clears the mark.
+        $this->withKernel(function (): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $profile = $em->getRepository(\App\Entity\TeacherProfessionalProfile::class)->findOneBy(['user' => \Symfony\Component\Uid\Uuid::fromString($this->multiId)]);
+            self::assertInstanceOf(\App\Entity\TeacherProfessionalProfile::class, $profile);
+            self::assertTrue($profile->isVerified());
+            $profile->apply($profile->getSubject(), [GradeLevel::Grade7], $profile->getSchoolLocation(), new \DateTimeImmutable('2026-12-25 12:00:00 UTC'));
+            self::assertFalse($profile->isVerified());
+        });
+    }
+
+    private function auditCount(string $action): int
+    {
+        $count = 0;
+        $this->withKernel(static function () use ($action, &$count): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $count = (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM security_audit_events WHERE action = ?', [$action]);
+        });
+
+        return $count;
+    }
+
     private function seed(): void
     {
         $this->withKernel(function (): void {

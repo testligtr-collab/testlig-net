@@ -1,25 +1,68 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Haberler — Testlig{% endblock %}
-{% block meta_description %}Yayımlanmış Testlig haberleri.{% endblock %}
+{% set heading = selected_category ? 'Haberler: ' ~ selected_category.name : 'Haberler' %}
+{% block title %}{{ heading }} — Testlig{% endblock %}
+{% block meta_description %}Testlig'den duyurular ve haberler.{% endblock %}
+{% block head_extra %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:title" content="{{ heading }} — Testlig">
+    <meta property="og:description" content="Testlig'den duyurular ve haberler.">
+    <meta property="og:url" content="{{ canonical_url }}">
+{% endblock %}
 {% block body_class %}public-catalog public-v3{% endblock %}
+{% block flashes %}{% endblock %}
+{% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
+{% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
 
 {% block body %}
-    <div class="catalog-wrap">
-        <h1>Haberler</h1>
-        {% if articles is empty %}
-            <p>Yayımlanmış haber yok.</p>
+    <div class="catalog-wrap public-blog-page">
+        <header class="public-blog-hero">
+            <span class="public-blog-eyebrow">TESTLİG HABERLER</span>
+            <h1>{{ heading }}</h1>
+            <p class="catalog-lead public-blog-lead">Platformdaki yenilikler, duyurular ve haberler.</p>
+        </header>
+
+        {% if categories is not empty %}
+            <nav class="public-blog-filters" aria-label="Haber kategorisi filtresi" data-testid="news-filters">
+                <a class="public-blog-filter-chip{{ active_category_slug == '' ? ' is-active' : '' }}" href="{{ path('app_news_index') }}"{% if active_category_slug == '' %} aria-current="page"{% endif %}>Tüm haberler</a>
+                {% for category in categories %}
+                    <a class="public-blog-filter-chip{{ active_category_slug == category.slug ? ' is-active' : '' }}" href="{{ path('app_news_index', {kategori: category.slug}) }}"{% if active_category_slug == category.slug %} aria-current="page"{% endif %}>{{ category.name }}</a>
+                {% endfor %}
+            </nav>
+        {% endif %}
+
+        {% if page.articles is empty %}
+            <section class="public-blog-empty" role="status" data-testid="news-empty">
+                <h2>{% if selected_category %}Bu kategoride yayımlanmış haber yok.{% else %}Yayımlanmış haber yok.{% endif %}</h2>
+                {% if selected_category %}<p><a class="public-blog-back-link" href="{{ path('app_news_index') }}">Tüm haberleri gör</a></p>{% endif %}
+            </section>
         {% else %}
-            <ul class="catalog-grid">
-                {% for article in articles %}
-                    <li>
-                        <a href="{{ path('app_news_show', {slug: article.slug}) }}">
-                            <span>{{ article.title }}</span>
-                            <span>{{ article.summary }}</span>
-                        </a>
+            <p class="public-blog-count" role="status">{{ page.total }} yayımlanmış haber listeleniyor.</p>
+            <ul class="public-blog-grid" data-testid="news-list">
+                {% for article in page.articles %}
+                    <li class="public-blog-grid__item">
+                        <article class="public-blog-card">
+                            <p class="public-blog-card__meta">
+                                {% if article.category %}<span class="public-blog-tag">{{ article.category.name }}</span>{% endif %}
+                                {% if article.publishedAt %}<span>{{ article.publishedAt|date('d.m.Y', 'Europe/Istanbul') }}</span>{% endif %}
+                            </p>
+                            <h2 class="public-blog-card__title"><a class="public-blog-card__link" href="{{ path('app_news_show', {slug: article.slug}) }}">{{ article.title }}</a></h2>
+                            <p class="public-blog-card__excerpt">{{ article.summary }}</p>
+                        </article>
                     </li>
                 {% endfor %}
             </ul>
+            {% if page.lastPage > 1 %}
+                <nav class="public-blog-pagination" aria-label="Haber sayfaları">
+                    {% if page.page > 1 %}
+                        <a class="public-blog-pagination__link" href="{{ path('app_news_index', {sayfa: page.page - 1, kategori: active_category_slug != '' ? active_category_slug : null}) }}">Önceki</a>
+                    {% endif %}
+                    <span class="public-blog-pagination__status">Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                    {% if page.page < page.lastPage %}
+                        <a class="public-blog-pagination__link" href="{{ path('app_news_index', {sayfa: page.page + 1, kategori: active_category_slug != '' ? active_category_slug : null}) }}">Sonraki</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
         {% endif %}
     </div>
 {% endblock %}
