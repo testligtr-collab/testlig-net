@@ -16,7 +16,7 @@
     {% if error_message is not null %}
         {% set reply_field_attrs = reply_field_attrs|merge({ 'aria-invalid': 'true' }) %}
     {% endif %}
-    {% set total_all = counts.awaiting + counts.answered %}
+    {% set total_all = counts.awaiting + counts.answered + counts.closed|default(0) %}
     <div class="container-xl aui-page admin-support-detail-page tl-p4 tl-support">
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Destek',
@@ -40,6 +40,7 @@
                     <a class="tl-inbox__tab" href="{{ path('app_admin_support') }}">Tümü <span class="badge bg-secondary-lt">{{ total_all }}</span></a>
                     <a class="tl-inbox__tab" href="{{ path('app_admin_support', {status: 'awaiting'}) }}" data-testid="admin-support-filter-awaiting">Yanıt bekliyor <span class="badge bg-yellow-lt">{{ counts.awaiting }}</span></a>
                     <a class="tl-inbox__tab" href="{{ path('app_admin_support', {status: 'answered'}) }}" data-testid="admin-support-filter-answered">Yanıtlandı <span class="badge bg-green-lt">{{ counts.answered }}</span></a>
+                    <a class="tl-inbox__tab" href="{{ path('app_admin_support', {status: 'closed'}) }}" data-testid="admin-support-filter-closed">Kapandı <span class="badge bg-secondary-lt">{{ counts.closed|default(0) }}</span></a>
                 </nav>
                 <ul class="tl-inbox__items list-unstyled mb-0">
                     {% for row in queue.rows %}
@@ -90,10 +91,19 @@
                                 <div class="tl-bubble__time">Yanıtlandı: {{ ticket.repliedAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</div>
                             {% endif %}
                         </div>
-                        <p class="text-secondary small mb-0">Bu talebe tek yanıt verilebilir; yanıt değiştirilemez.</p>
+                    {% endif %}
+                    {% for message in messages %}
+                        <div class="tl-bubble {{ message.fromStaff ? 'tl-bubble--outgoing' : 'tl-bubble--incoming' }}" data-testid="admin-support-message">
+                            <div class="tl-bubble__meta">{{ message.fromStaff ? 'Destek yanıtı' : ticket.owner.email }}</div>
+                            <div class="tl-bubble__body">{{ message.body|nl2br }}</div>
+                            <div class="tl-bubble__time">{{ message.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</div>
+                        </div>
+                    {% endfor %}
+                    {% if ticket.replyBody is not null %}
+                        <p class="text-secondary small mb-0">{% if ticket.status.value == 'closed' %}Talep sahibi talebi kapattı.{% elseif ticket.status.value == 'answered' %}Talep sahibi yeniden yazarsa tekrar yanıtlayabilirsin.{% endif %} Gönderilen yanıtlar değiştirilemez.</p>
                     {% endif %}
                 </div>
-                {% if ticket.replyBody is null %}
+                {% if ticket.status.value == 'awaiting' %}
                     <div class="card-footer tl-inbox__reply">
                         <form method="post" action="{{ path('app_admin_support_reply', {id: ticket.id.toRfc4122()}) }}" class="aui-form" novalidate data-testid="admin-support-reply-form">
                             <input type="hidden" name="_token" value="{{ csrf_token(csrf_reply_id) }}">

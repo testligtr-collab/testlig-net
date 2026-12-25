@@ -68,6 +68,14 @@
                                   {% if errors.description is defined %}aria-invalid="true"{% endif %}>{{ values.description }}</textarea>
                         {% if errors.description is defined %}<p class="hw-error" id="hw-description-error">{{ errors.description }}</p>{% endif %}
                     </div>
+                    <div class="hw-field{% if errors.rubric is defined %} hw-field--error{% endif %}">
+                        <label for="hw-rubric">Puanlama ölçütü (isteğe bağlı)</label>
+                        <textarea id="hw-rubric" name="rubric" rows="4" placeholder="Konu anlatımı | 10&#10;Örnekler | 5"
+                                  aria-describedby="hw-rubric-hint{% if errors.rubric is defined %} hw-rubric-error{% endif %}"
+                                  {% if errors.rubric is defined %}aria-invalid="true"{% endif %}>{{ values.rubric|default('') }}</textarea>
+                        <p class="hw-hint" id="hw-rubric-hint">Her satıra bir ölçüt: "Ölçüt adı | en yüksek puan". En fazla 10 ölçüt, her biri en çok 100 puan. Değerlendirirken her ölçüte puan verirsin; öğrenci puanlarını görür.</p>
+                        {% if errors.rubric is defined %}<p class="hw-error" id="hw-rubric-error">{{ errors.rubric }}</p>{% endif %}
+                    </div>
                 </section>
 
                 <section class="hw-card" aria-labelledby="hw-due-heading">

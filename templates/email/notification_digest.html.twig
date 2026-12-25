@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Testlig günlük özetin</title>
+</head>
+<body>
+    <p>Merhaba {{ first_name }},</p>
+    {% if mistakes_due > 0 %}
+        <p><strong>{{ mistakes_due }}</strong> yanlışının tekrar zamanı geldi. <a href="{{ mistakes_url }}">Şimdi tekrar et</a></p>
+    {% endif %}
+    {% if notifications is not empty %}
+        <p>Okumadığın yeni bildirimler:</p>
+        <ul>
+            {% for item in notifications %}
+                <li><strong>{{ item.title }}</strong><br>{{ item.body }}</li>
+            {% endfor %}
+        </ul>
+        {% if more %}<p>Ve daha fazlası.</p>{% endif %}
+        <p><a href="{{ notifications_url }}">Bildirimlerine git</a></p>
+    {% endif %}
+    <p>Bu e-postayı günlük özeti açtığın için aldın. <a href="{{ settings_url }}">Bildirim tercihlerinden</a> istediğin zaman kapatabilirsin.</p>
+</body>
+</html>

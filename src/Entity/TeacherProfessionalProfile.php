@@ -64,6 +64,14 @@ class TeacherProfessionalProfile
     #[ORM\Column(name: 'exam_targets', type: Types::JSON, nullable: true)]
     private ?array $examTargets = null;
 
+    /** M07 profil onayı: a SuperAdmin checked branch, grades and school. Cleared when they change. */
+    #[ORM\Column(name: 'verified_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $verifiedAt = null;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: 'verified_by_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    private ?User $verifiedBy = null;
+
     #[ORM\Column(name: 'created_at', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $createdAt;
 
@@ -191,8 +199,36 @@ class TeacherProfessionalProfile
         if ($schoolLocation instanceof Location && \App\Enum\LocationLevel::School !== $schoolLocation->getLevel()) {
             throw new \InvalidArgumentException('The selected location must be a school.');
         }
+        if ($this->schoolLocation?->getId()->toRfc4122() !== $schoolLocation?->getId()->toRfc4122()) {
+            $this->clearVerification();
+        }
         $this->schoolLocation = $schoolLocation;
         $this->updatedAt = $now;
+    }
+
+    /**
+     * @internal prefer TeacherProfileVerification
+     */
+    public function verify(User $verifiedBy, \DateTimeImmutable $now): void
+    {
+        $this->verifiedBy = $verifiedBy;
+        $this->verifiedAt = \App\Time\UtcInstant::ensure($now);
+    }
+
+    public function clearVerification(): void
+    {
+        $this->verifiedBy = null;
+        $this->verifiedAt = null;
+    }
+
+    public function isVerified(): bool
+    {
+        return null !== $this->verifiedAt;
+    }
+
+    public function getVerifiedAt(): ?\DateTimeImmutable
+    {
+        return $this->verifiedAt;
     }
 
     public function getCreatedAt(): \DateTimeImmutable
@@ -212,6 +248,12 @@ class TeacherProfessionalProfile
      */
     public function apply(Subject $subject, array $gradeLevels, ?Location $schoolLocation, \DateTimeImmutable $now): void
     {
+        if (!$this->subject->getId()->equals($subject->getId())
+            || $this->schoolLocation?->getId()->toRfc4122() !== $schoolLocation?->getId()->toRfc4122()
+            || $this->gradeLevels !== self::normalizeGradeValues($gradeLevels)
+        ) {
+            $this->clearVerification();
+        }
         $this->subject = $subject;
         $this->schoolLocation = $schoolLocation;
         $this->gradeLevels = self::normalizeGradeValues($gradeLevels);

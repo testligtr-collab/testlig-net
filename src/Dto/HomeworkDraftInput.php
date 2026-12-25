@@ -17,6 +17,7 @@ final readonly class HomeworkDraftInput
         public string $dueDate = '',
         public string $dueTime = '',
         public ?int $expectedRevision = null,
+        public string $rubric = '',
     ) {
     }
 }

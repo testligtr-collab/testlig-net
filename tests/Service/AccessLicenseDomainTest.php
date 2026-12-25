@@ -126,6 +126,57 @@ final class AccessLicenseDomainTest extends KernelTestCase
         }
     }
 
+    public function testTrialMembershipGivesOneTimeLimitedLicenseToSelfRegisteredStudents(): void
+    {
+        [$sa, $version] = $this->activeIndividualVersion('trial');
+        $trial = static::getContainer()->get(\App\Trial\TrialMembership::class);
+        self::assertInstanceOf(\App\Trial\TrialMembership::class, $trial);
+        $student = $this->activeUser('trial-student@example.com');
+        self::assertNull($trial->grantIfEligible($student), 'Off by default.');
+
+        $teacher = $this->activeUser('trial-teacher@example.com', UserRole::Teacher);
+        $packageId = $version->getPackage()->getId()->toRfc4122();
+        try {
+            $trial->save($teacher, true, $packageId, 7);
+            self::fail('Only a SuperAdmin may change the trial.');
+        } catch (\App\Trial\TrialException) {
+        }
+        try {
+            $trial->save($sa, true, '', 7);
+            self::fail('Enabling needs a package.');
+        } catch (\App\Trial\TrialException) {
+        }
+        try {
+            $trial->save($sa, true, $packageId, 45);
+            self::fail('Days are limited to 30.');
+        } catch (\App\Trial\TrialException) {
+        }
+        $trial->save($sa, true, $packageId, 7);
+        self::assertSame(1, $this->events->countByAction(SecurityAuditAction::TrialSettingsUpdated->value));
+        self::assertCount(1, $trial->packageChoices());
+
+        $license = $trial->grantIfEligible($student);
+        self::assertNotNull($license);
+        self::assertSame(AccessLicenseStatus::Active, $license->getStatus());
+        self::assertSame(AccessLicenseSourceType::Promotion, $license->getSourceType());
+        self::assertSame('2026-09-19 12:00:00', $license->getValidUntil()->format('Y-m-d H:i:s'));
+        self::assertNull($trial->grantIfEligible($student), 'Only once per student.');
+        $status = $trial->status($student);
+        self::assertNotNull($status);
+        self::assertSame(7, $status['days_left']);
+
+        $managed = $this->factory->createInstitutionManagedStudent('trial.okul', 'Guclu-Parola-123!', 'A', 'U');
+        $this->users->save($managed);
+        self::assertNull($trial->grantIfEligible($managed), 'School-managed accounts get no trial.');
+        self::assertNull($trial->grantIfEligible($teacher), 'Only students.');
+
+        $this->clock->modify('2026-09-20 12:00:00');
+        self::assertNull($trial->status($student), 'Expired trial is not shown.');
+
+        $trial->save($sa, false, $packageId, 7);
+        self::assertNull($trial->grantIfEligible($this->activeUser('trial-late@example.com')), 'Turned off: no new trials.');
+    }
+
     /** @return array{0: User, 1: AccessPackageVersion} */
     private function activeIndividualVersion(string $suffix): array
     {
@@ -235,6 +286,9 @@ final class AccessLicenseDomainTest extends KernelTestCase
     private function cleanup(): void
     {
         $connection = $this->em->getConnection();
+        if ($connection->createSchemaManager()->tablesExist(['trial_settings'])) {
+            $connection->executeStatement('DELETE FROM trial_settings');
+        }
         AccessEntitlementDbCleanup::deleteAll($connection);
         if ($connection->createSchemaManager()->tablesExist(['curriculum_topics'])) {
             $connection->executeStatement('DELETE FROM curriculum_topics WHERE parent_id IS NOT NULL');
