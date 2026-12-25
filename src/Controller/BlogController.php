@@ -90,6 +90,17 @@ final class BlogController extends AbstractController
                 ? BlogText::formatIstanbul($post->getPublishedAt())
                 : '',
             'canonical_url' => $canonical,
+            'structured_data' => [
+                '@context' => 'https://schema.org',
+                '@type' => 'BlogPosting',
+                'headline' => mb_substr($post->getTitle(), 0, 110),
+                'description' => $post->getSummary(),
+                'datePublished' => $post->getPublishedAt()?->format(\DATE_ATOM),
+                'mainEntityOfPage' => $canonical,
+                'inLanguage' => 'tr',
+                'articleSection' => $post->getCategory()?->getName(),
+                'publisher' => ['@type' => 'Organization', 'name' => 'Testlig'],
+            ],
         ]);
 
         return $this->applyNoStore($response);
