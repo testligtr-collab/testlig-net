@@ -1,0 +1,9 @@
+/* M06 yoklama */
+.att-day { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .75rem 0 1rem; }
+.att-day input { border: 1px solid #cbd5e1; border-radius: 8px; padding: .35rem .5rem; font: inherit; }
+.att-table td, .att-table th { text-align: center; }
+.att-table td:first-child, .att-table th:first-child { text-align: left; }
+.att-summary { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.att-summary li { padding: .5rem .9rem; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
+.att-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.att-list li { padding: .5rem .8rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }

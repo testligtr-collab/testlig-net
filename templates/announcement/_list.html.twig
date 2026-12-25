@@ -1,0 +1,12 @@
+{% if announcements is empty %}
+    <section class="pui-card pui-card--pad" data-testid="reader-announcements-empty"><p class="pui-copy">Şu an duyuru yok.</p></section>
+{% else %}
+    <ul class="snote__list" data-testid="reader-announcements">
+        {% for a in announcements %}
+            <li>
+                <p class="snote__meta"><strong>{{ a.title }}</strong> · {{ a.institution.name }}{% if a.classroom %} · {{ a.classroom.name }}{% endif %} · {{ a.createdAt|date('d.m.Y', 'Europe/Istanbul') }}</p>
+                <p class="snote__body">{{ a.body|nl2br }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}

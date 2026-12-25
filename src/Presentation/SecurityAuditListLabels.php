@@ -300,6 +300,8 @@ final class SecurityAuditListLabels
         'privacy_request_completed' => 'Hesap silme talebi tamamlandı (anonimleştirildi)',
         'privacy_request_rejected' => 'Hesap silme talebi reddedildi',
         'student_note_written' => 'Öğrenciye not yazıldı',
+        'attendance_recorded' => 'Yoklama kaydedildi',
+        'announcement_published' => 'Kurum duyurusu yayımlandı',
         'institution_event_created' => 'Kurum etkinliği eklendi',
         'institution_event_cancelled' => 'Kurum etkinliği iptal edildi',
     ];

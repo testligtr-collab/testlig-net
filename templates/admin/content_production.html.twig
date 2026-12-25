@@ -1,0 +1,62 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}İçerik üretimi — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'İçerik üretimi'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kişiler',
+            title: 'İçerik üretimi',
+            description: 'Öğretmen, uzman ve baş öğretmenlerin seçilen tarih aralığında platform için hazırladığı ve onayladığı soru, test ve içerik sayıları. Kurum içi içerikler sayılmaz. Ödeme planı için Excel olarak indirebilirsin.',
+            actions: [{ kind: 'secondary', label: 'Excel indir', href: path('app_admin_content_production', {_format: 'xlsx', baslangic: from, bitis: to}) }]
+        } only %}
+
+        <form method="get" class="card card-body cp-filter" data-testid="content-production-filter">
+            <label>Başlangıç <input type="date" name="baslangic" value="{{ from }}"></label>
+            <label>Bitiş <input type="date" name="bitis" value="{{ to }}"></label>
+            <button type="submit" class="btn btn-primary">Göster</button>
+        </form>
+
+        {% if rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with { title: 'Bu aralıkta üretim yok', body: 'Seçilen tarihlerde platform için yazılan ya da yayına giren soru, test veya içerik bulunmuyor.', count_label: '0 kişi' } only %}
+        {% else %}
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table table-vcenter card-table cp-table" data-testid="content-production-table">
+                        <thead>
+                            <tr>
+                                <th>Öğretmen</th>
+                                <th>Rol</th>
+                                {% for label in columns %}<th class="text-end">{{ label }}</th>{% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in rows %}
+                                <tr>
+                                    <td><strong>{{ row.name }}</strong><div class="text-secondary small">{{ row.email }}</div></td>
+                                    <td>{{ row.role }}</td>
+                                    {% for key, label in columns %}<td class="text-end" data-label="{{ label }}">{{ row[key] }}</td>{% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="2">Toplam</th>
+                                {% for key, label in columns %}<th class="text-end">{{ totals[key] }}</th>{% endfor %}
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            <p class="text-secondary small mt-2">"Yayına giren" sayıları ödeme için temel alınabilir: yazarın içeriği bu aralıkta ilk kez yayına girdiyse sayılır. "Onayladığı" sütunları, kişinin başkasının hazırladığı içeriği yayımladığı sayılardır.</p>
+        {% endif %}
+    </div>
+{% endblock %}
