@@ -6,12 +6,14 @@ namespace App\Controller\Admin;
 
 use App\GoogleLogin\GoogleLogin;
 use App\GoogleLogin\GoogleLoginException;
+use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
  * M02: SuperAdmin saves the Google OAuth client and turns Google sign-in on or off.
@@ -24,6 +26,7 @@ final class AdminGoogleLoginController extends AdminBaseController
     }
 
     #[Route('/yonetim/google-giris', name: 'app_admin_google_login', methods: ['GET', 'POST'])]
+    #[IsGranted(AdminPermission::ADMIN_PLATFORM_SETTINGS_MANAGE)]
     public function __invoke(Request $request): Response
     {
         $actor = $this->requireActorUser();
