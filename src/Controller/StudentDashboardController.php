@@ -30,6 +30,7 @@ final class StudentDashboardController extends AbstractController
         private readonly StudentTestHistoryQuery $history,
         private readonly \App\Learning\StudentTopicProgressTracker $topicProgress,
         private readonly \App\Gamification\StudentAchievements $achievements,
+        private readonly \App\Learning\StudentDailyPlan $dailyPlan,
     ) {
     }
 
@@ -59,6 +60,7 @@ final class StudentDashboardController extends AbstractController
             'continue_test' => $this->practice->continueCard($user, $profile->getGradeLevel()),
             'continue_topic' => $this->topicProgress->latest($user),
             'achievements' => $this->achievements->forStudent($user),
+            'daily_plan' => $this->dailyPlan->forStudent($user),
             'pending_homework' => \array_slice($pendingHomework, 0, self::HOMEWORK_LIMIT),
             'pending_homework_total' => \count($pendingHomework),
             'last_result' => $this->history->latestCompletedFor($user),

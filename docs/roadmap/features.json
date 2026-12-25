@@ -1393,7 +1393,8 @@
       "evidence": [
         "5 Ekim devir hedefi",
         "Yanlışlarım (24.12.2026): öğrenci son 30 bitmiş testindeki yanlış/boş soruları doğru cevap ve çözümle görür, derse göre süzer (/ogrenci/yanlislarim, StudentMistakeNotebook; sonuç sayfasıyla aynı okuyucu, aynı erişim). Günlük plan, favori/not ve adaptif tekrar yok.",
-        "Yanlışlarım defteri (#354) ve tekrar çöz/öğrenildi (#363); günlük plan ve adaptif tekrar eksik"
+        "Yanlışlarım defteri (#354) ve tekrar çöz/öğrenildi (#363); günlük plan ve adaptif tekrar eksik",
+        "25.12.2026 günlük plan: öğrenci panelinde \"Bugünkü planın\" (bir test bitir, bir konu tamamla, 3 yanlışı tekrar çöz). İstanbul gününe göre bugünkü etkinlikten işaretlenir, en zayıf kazanımın dersi önerilir; tablo yok. Adaptif tekrar ve favori/not eksik."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/354",
