@@ -219,7 +219,8 @@
         "Kullanıcı 1-12 ağacı dosyaya alındı. İzin kataloğu değişmedi. Resmî doğrulama, import, toplu işlem ve canlı kabul ayrı açık işlerdir.",
         "Program ve katalog ekranlarının sadeleşmesi izin kataloğunu değiştirmez. curriculum.view, curriculum.manage, curriculum.publish, curriculum.availability ve curriculum.archive ayrı kalır. Resmî doğrulama, import, toplu işlem ve canlı kabul ayrı açık işlerdir.",
         "Tek Müfredat Yönetimi girişi izin kataloğunu değiştirmez. Katalog izni olmayan kullanıcı katalog satırlarını görmez. Beş müfredat izni ayrı kalır.",
-        "Liste, rol kartları, moderatör hesap paneli, arama ve boş durum düzenini kullanır. Hesap varsa gerçek satırlar görünür. Adres, katalog ve kayıt kuralları aynıdır. Ekran görüntüsü canlı görsel kabulü değildir."
+        "Liste, rol kartları, moderatör hesap paneli, arama ve boş durum düzenini kullanır. Hesap varsa gerçek satırlar görünür. Adres, katalog ve kayıt kuralları aynıdır. Ekran görüntüsü canlı görsel kabulü değildir.",
+        "25.12.2026: Yeni modül izni \"Destek\" (support.manage): Süper Yönetici bir moderatöre destek taleplerini görme ve yanıtlama izni verebilir. Destek kuyruğu, detay ve yanıt rotaları ADMIN_SECTION_ENTRY (yalnız SA) yerine yeni ADMIN_SUPPORT_MANAGE ile korunur (SA veya izinli moderatör); SupportTicketManager yanıtta aynı kuralı uygular; menüde Destek talepleri izinli moderatöre görünür. İletişim ayarları ve bildirim özeti SA'da kalır. Test: SupportTicketManagerTest::testModeratorAnswersOnlyWithTheSupportGrant."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/166",

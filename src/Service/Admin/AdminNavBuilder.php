@@ -246,9 +246,11 @@ final class AdminNavBuilder
             $items[] = $this->item('pages', 'Sayfalar', 'app_admin_pages', $currentPath, '/yonetim/bolum/sayfalar', false, 'media_page');
             $items[] = $this->item('hero_slider', 'Hero / Vitrin', 'app_admin_hero_slider', $currentPath, '/yonetim/bolum/vitrin', false, 'media_play');
             $items[] = $this->item('seo', 'SEO', 'app_admin_seo', $currentPath, '/yonetim/bolum/seo', false, 'globe');
-            $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'support');
             $items[] = $this->item('notifications', 'Bildirimler', 'app_admin_notifications_overview', $currentPath, '/yonetim/bolum/bildirimler', false, 'bell');
             $items[] = $this->item('contact_support', 'İletişim ayarları', 'app_admin_contact_support', $currentPath, '/yonetim/bolum/iletisim', false, 'support');
+        }
+        if ($this->adminAuthorization->canManageSupport($actor)) {
+            $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'support');
         }
         if ($canTigi) {
             $items[] = $this->item('tigi', 'Tigi', 'app_admin_tigi', $currentPath, '/yonetim/tigi', false, 'support');

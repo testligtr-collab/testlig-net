@@ -39,7 +39,7 @@ final class AdminSupportTicketController extends AdminBaseController
     }
 
     #[Route('', name: 'app_admin_support', methods: ['GET'], priority: 10)]
-    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    #[IsGranted(AdminPermission::ADMIN_SUPPORT_MANAGE)]
     public function index(Request $request): Response
     {
         $filter = trim($request->query->getString('status', 'all'));
@@ -64,14 +64,14 @@ final class AdminSupportTicketController extends AdminBaseController
     }
 
     #[Route('/{id}', name: 'app_admin_support_show', methods: ['GET'], requirements: ['id' => self::ID], priority: 10)]
-    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    #[IsGranted(AdminPermission::ADMIN_SUPPORT_MANAGE)]
     public function show(string $id): Response
     {
         return $this->renderDetail($id);
     }
 
     #[Route('/{id}/yanitla', name: 'app_admin_support_reply', methods: ['POST'], requirements: ['id' => self::ID], priority: 10)]
-    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    #[IsGranted(AdminPermission::ADMIN_SUPPORT_MANAGE)]
     public function reply(Request $request, string $id): Response
     {
         $this->requireCsrfTokenPresent($request->request->all());
