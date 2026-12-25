@@ -680,8 +680,14 @@ final class InstitutionWorkspaceController extends AbstractController
             }
             /** @var list<string> $selected */
             $selected = array_values(array_filter(array_map('strval', $request->request->all('classrooms')), static fn (string $r): bool => 1 === preg_match('/^[0-9a-f]{20}$/', $r)));
+            $exceptions = [];
+            foreach ($request->request->all('exceptions') as $ref => $choice) {
+                if (\is_string($ref) && 1 === preg_match('/^[0-9a-f]{20}$/', $ref) && \in_array($choice, [YearEndPromotion::REPEAT, YearEndPromotion::LEAVE], true)) {
+                    $exceptions[$ref] = $choice;
+                }
+            }
             try {
-                $result = $this->promotion->apply($this->account(), $institution, $source, $target, $selected);
+                $result = $this->promotion->apply($this->account(), $institution, $source, $target, $selected, $exceptions);
             } catch (YearEndPromotionException $exception) {
                 $this->addFlash('error', $exception->getMessage());
 
@@ -690,6 +696,12 @@ final class InstitutionWorkspaceController extends AbstractController
             $message = \sprintf('%d yeni sınıf açıldı, %d öğrenci yeni döneme taşındı.', $result['classrooms'], $result['students']);
             if ($result['graduated'] > 0) {
                 $message .= \sprintf(' %d öğrenci mezun.', $result['graduated']);
+            }
+            if ($result['repeated'] > 0) {
+                $message .= \sprintf(' %d öğrenci sınıf tekrarı ile aynı sınıf düzeyinde kaydedildi.', $result['repeated']);
+            }
+            if ($result['left'] > 0) {
+                $message .= \sprintf(' %d öğrenci yeni döneme taşınmadı.', $result['left']);
             }
             if ($result['skipped'] > 0) {
                 $message .= \sprintf(' %d öğrenci taşınamadı (zaten kayıtlı ya da kontenjan dolu).', $result['skipped']);

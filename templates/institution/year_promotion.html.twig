@@ -12,7 +12,7 @@
     <header class="iqb__head">
         <div>
             <h1>Yıl sonu geçişi</h1>
-            <p class="iqb__lead">Bu yılın sınıfları bir üst sınıf olarak yeni döneme kopyalanır, öğrenciler oraya kaydedilir. Bu yılın sınıfları ve sonuçları olduğu gibi kalır. 12. sınıflar mezun olur. Yeni dönemi okul açılınca Eğitim dönemleri sayfasından aktifleştirirsin.</p>
+            <p class="iqb__lead">Bu yılın sınıfları bir üst sınıf olarak yeni döneme kopyalanır, öğrenciler oraya kaydedilir. Bu yılın sınıfları ve sonuçları olduğu gibi kalır. 12. sınıflar mezun olur. Sınıf tekrarı yapacak ya da okuldan ayrılan öğrencileri her sınıfın "İstisna seç" bölümünden işaretleyebilirsin. Yeni dönemi okul açılınca Eğitim dönemleri sayfasından aktifleştirirsin.</p>
         </div>
         <a class="btn btn--ghost" href="{{ path('app_institution_academic_years') }}">← Eğitim dönemleri</a>
     </header>
@@ -47,7 +47,26 @@
                                     <tr>
                                         <td data-label="Taşı"><input type="checkbox" name="classrooms[]" value="{{ row.reference }}" checked aria-label="{{ row.name }} taşınsın"></td>
                                         <td data-label="Bu yıl">{{ row.name }} ({{ row.grade }}. sınıf)</td>
-                                        <td data-label="Öğrenci">{{ row.students }}</td>
+                                        <td data-label="Öğrenci">
+                                            {{ row.students }}
+                                            {% if row.student_rows is not empty %}
+                                                <details class="promo-students" data-testid="promotion-students">
+                                                    <summary>İstisna seç</summary>
+                                                    <ul class="promo-students__list">
+                                                        {% for st in row.student_rows %}
+                                                            <li>
+                                                                <label for="ex-{{ st.reference }}">{{ st.name }}</label>
+                                                                <select id="ex-{{ st.reference }}" name="exceptions[{{ st.reference }}]">
+                                                                    <option value="">{% if row.target_name is null %}Mezun olsun{% else %}Üst sınıfa geçsin{% endif %}</option>
+                                                                    <option value="tekrar">Sınıf tekrarı</option>
+                                                                    <option value="ayrildi">Taşınmasın (ayrıldı)</option>
+                                                                </select>
+                                                            </li>
+                                                        {% endfor %}
+                                                    </ul>
+                                                </details>
+                                            {% endif %}
+                                        </td>
                                         <td data-label="Yeni dönemde">
                                             {% if row.target_name is null %}
                                                 Mezun
