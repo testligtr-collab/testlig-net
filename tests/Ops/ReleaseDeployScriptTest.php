@@ -40,7 +40,7 @@ final class ReleaseDeployScriptTest extends TestCase
         $deployScript = (string) file_get_contents($root.'/deploy/vds/release-deploy.sh');
         self::assertStringNotContainsString('TESTLIG_RELEASE_SITE_ROOT', $deployYml);
         self::assertStringNotContainsString('TESTLIG_RELEASE_SITE_ROOT', $ghaOnce);
-        foreach (['TESTLIG_RELEASE_LSWSCTRL', 'TESTLIG_RELEASE_OLS_INTERVAL', 'TESTLIG_RELEASE_OLS_BUDGET', 'TESTLIG_RELEASE_OLS_STOP_BUDGET'] as $fixtureVar) {
+        foreach (['TESTLIG_RELEASE_LSWSCTRL', 'TESTLIG_RELEASE_OLS_INTERVAL', 'TESTLIG_RELEASE_OLS_BUDGET', 'TESTLIG_RELEASE_OLS_STOP_BUDGET', 'TESTLIG_RELEASE_CRON_FILE'] as $fixtureVar) {
             self::assertStringNotContainsString($fixtureVar, $deployYml);
             self::assertStringNotContainsString($fixtureVar, $ghaOnce);
         }
@@ -77,6 +77,7 @@ final class ReleaseDeployScriptTest extends TestCase
         self::assertTrue(mkdir($siteRoot.'/shared/var/log', 0755, true));
         self::assertTrue(mkdir($siteRoot.'/shared/public/uploads', 0755, true));
         self::assertTrue(mkdir($siteRoot.'/releases', 0755, true));
+        self::assertTrue(mkdir($siteRoot.'/cron.d', 0755, true));
         self::assertTrue(mkdir($binDir, 0755, true));
         self::assertTrue(mkdir($payloadDir.'/var', 0755, true));
         self::assertTrue(mkdir($payloadDir.'/public', 0755, true));
@@ -119,6 +120,7 @@ final class ReleaseDeployScriptTest extends TestCase
                 [
                     'PATH' => $effectivePath,
                     'TESTLIG_RELEASE_SITE_ROOT' => $siteRoot,
+                    'TESTLIG_RELEASE_CRON_FILE' => $siteRoot.'/cron.d/testlig',
                     'APP_USER' => $user,
                     'APP_GROUP' => $group,
                     'PHP_BIN' => $binDir.'/php',
@@ -145,6 +147,16 @@ final class ReleaseDeployScriptTest extends TestCase
                 chmod($durableRoot.'/'.$newSharedFile, 0600);
             }
         }
+
+        // Scheduled jobs are written once per deploy, through the app link, as APP_USER.
+        $cron = (string) file_get_contents($siteRoot.'/cron.d/testlig');
+        self::assertSame(0644, fileperms($siteRoot.'/cron.d/testlig') & 0777);
+        self::assertStringContainsString('15 3 * * * '.$user.' flock -n /tmp/testlig-reports-rebuild.lock', $cron);
+        self::assertStringContainsString('app:reports:rebuild --env=prod --no-interaction', $cron);
+        self::assertStringContainsString('45 3 * * * '.$user.' flock -n /tmp/testlig-personal-workspace-purge.lock', $cron);
+        self::assertStringContainsString('app:personal-workspace:purge --apply --env=prod --no-interaction', $cron);
+        self::assertStringContainsString('cd '.$siteRoot.'/app && ', $cron);
+        self::assertSame([], glob($siteRoot.'/cron.d/.testlig.*') ?: []);
 
         // Legacy release + early releases were pruned (only 5 kept).
         $remainingReleases = glob($siteRoot.'/releases/*', \GLOB_ONLYDIR) ?: [];
@@ -400,6 +412,7 @@ final class ReleaseDeployScriptTest extends TestCase
         return [$siteRoot, $tarball, [
             'PATH' => $binDir.':'.(\is_string($basePath) && '' !== $basePath ? $basePath : '/usr/local/bin:/usr/bin:/bin'),
             'TESTLIG_RELEASE_SITE_ROOT' => $siteRoot,
+            'TESTLIG_RELEASE_CRON_FILE' => $siteRoot.'/cron.d/testlig',
             'APP_USER' => trim((new Process(['id', '-un']))->mustRun()->getOutput()),
             'APP_GROUP' => trim((new Process(['id', '-gn']))->mustRun()->getOutput()),
             'PHP_BIN' => $binDir.'/php',
