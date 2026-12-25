@@ -48,3 +48,10 @@
 .iqr-item__reasons li { background: #f1f5f9; border-radius: 999px; padding: .15rem .6rem; font-size: .85rem; }
 .iqr-item__notes { flex-direction: column; color: #475569; font-size: .9rem; font-style: italic; }
 .iqr-item__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* Yıl sonu geçişi: öğrenci istisnaları. */
+.promo-students { margin-top: .35rem; }
+.promo-students summary { cursor: pointer; color: #1d4ed8; font-size: .88rem; }
+.promo-students__list { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.promo-students__list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; min-width: 0; }
+.promo-students__list label { min-width: 0; overflow-wrap: anywhere; }
+.promo-students__list select { max-width: 100%; }
