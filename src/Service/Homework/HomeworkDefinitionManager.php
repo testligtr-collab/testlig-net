@@ -60,6 +60,12 @@ final class HomeworkDefinitionManager
             }
             $now = UtcInstant::ensure($this->clock->now());
             [$title, $description, $dueAt, $errors] = $this->validateFields($input, $now);
+            $rubric = null;
+            try {
+                $rubric = HomeworkRubric::parse($input->rubric);
+            } catch (\InvalidArgumentException $exception) {
+                $errors['rubric'] = $exception->getMessage();
+            }
             $classroomId = $this->parseClassroomId($input->classroomId);
             $assignment = $classroomId instanceof Uuid
                 ? $this->scope->findAssignment($freshActor, $classroomId, true, true)
@@ -80,6 +86,7 @@ final class HomeworkDefinitionManager
                 $dueAt,
                 $now,
             );
+            $definition->setRubric($rubric);
             $this->entityManager->persist($definition);
             $this->entityManager->flush();
             $this->audit(SecurityAuditAction::HomeworkDefinitionDraftCreated, $freshActor, $definition);
@@ -123,6 +130,12 @@ final class HomeworkDefinitionManager
 
             $now = UtcInstant::ensure($this->clock->now());
             [$title, $description, $dueAt, $errors] = $this->validateFields($input, $now);
+            $rubric = null;
+            try {
+                $rubric = HomeworkRubric::parse($input->rubric);
+            } catch (\InvalidArgumentException $exception) {
+                $errors['rubric'] = $exception->getMessage();
+            }
             $classroomId = $this->parseClassroomId($input->classroomId);
             $target = null;
             if ($classroomId instanceof Uuid) {
@@ -138,6 +151,7 @@ final class HomeworkDefinitionManager
             }
 
             $definition->reviseDraft($target->getTeacherMembership(), $target->getClassroom(), $title, $description, $dueAt, $now);
+            $definition->setRubric($rubric);
             $this->entityManager->flush();
             $this->audit(SecurityAuditAction::HomeworkDefinitionDraftUpdated, $freshActor, $definition);
 

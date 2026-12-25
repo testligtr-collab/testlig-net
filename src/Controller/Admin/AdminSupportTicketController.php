@@ -28,7 +28,7 @@ final class AdminSupportTicketController extends AdminBaseController
 {
     private const CSRF_REPLY_ID = 'admin_support_reply';
     private const ID = '[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
-    private const FILTERS = ['all', 'awaiting', 'answered'];
+    private const FILTERS = ['all', 'awaiting', 'answered', 'closed'];
 
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
@@ -138,6 +138,7 @@ final class AdminSupportTicketController extends AdminBaseController
 
         return $this->renderAdmin('admin/support/show.html.twig', [
             'ticket' => $ticket,
+            'messages' => $this->tickets->messagesFor($ticket),
             'error_message' => $errorMessage,
             'reply_input' => $replyInput,
             'reply_min' => SupportTicketText::REPLY_MIN,

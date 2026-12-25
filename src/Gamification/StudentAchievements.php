@@ -28,6 +28,7 @@ final class StudentAchievements
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly ClockInterface $clock,
+        private readonly WeeklyQuests $weeklyQuests,
         private readonly \App\Service\Notification\StudentNotificationFanout $notificationFanout,
         private readonly \Psr\Log\LoggerInterface $logger,
     ) {
@@ -39,7 +40,9 @@ final class StudentAchievements
      *     counters: array{tests: int, correct: int, topics: int, mistakes: int, streak: int},
      *     streak: array{current: int, best: int, active_today: bool},
      *     badges: list<array{key: string, title: string, description: string, goal: int, progress: int, earned: bool, awarded_at: ?\DateTimeImmutable, new: bool}>,
-     *     earned_count: int
+     *     earned_count: int,
+     *     quests: array{week: string, ends: \DateTimeImmutable, quests: list<array{key: string, title: string, goal: int, progress: int, done: bool, new: bool}>},
+     *     quest_bonus: int
      * }
      */
     public function forStudent(User $student): array
@@ -69,7 +72,9 @@ final class StudentAchievements
         $streak = StreakCalculator::compute($moments, $now);
 
         $counters = ['tests' => $tests, 'correct' => $correct, 'topics' => $topics, 'mistakes' => $mistakes, 'streak' => $streak['best']];
-        $points = $tests * self::POINTS_PER_TEST + $correct * self::POINTS_PER_CORRECT + $topics * self::POINTS_PER_TOPIC + $mistakes * self::POINTS_PER_MISTAKE;
+        $quests = $this->weeklyQuests->thisWeek($student);
+        $questBonus = $this->weeklyQuests->completedCount($student) * WeeklyQuests::BONUS_POINTS;
+        $points = $questBonus + $tests * self::POINTS_PER_TEST + $correct * self::POINTS_PER_CORRECT + $topics * self::POINTS_PER_TOPIC + $mistakes * self::POINTS_PER_MISTAKE;
         $level = self::levelFor($points);
 
         $stored = [];
@@ -116,6 +121,8 @@ final class StudentAchievements
 
         return [
             'points' => $points,
+            'quests' => $quests,
+            'quest_bonus' => $questBonus,
             'level' => $level,
             'level_floor' => self::pointsForLevel($level),
             'next_level_at' => self::pointsForLevel($level + 1),

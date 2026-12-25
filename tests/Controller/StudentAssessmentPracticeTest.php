@@ -269,6 +269,10 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 yanlış');
         self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 boş');
         self::assertStringNotContainsString('correctStableKey', (string) $client->getResponse()->getContent());
+        // X02 aralıklı tekrar: a fresh mistake comes up for review one day after the test.
+        self::assertSelectorNotExists('[data-testid="mistakes-due"]');
+        self::assertSelectorNotExists('[data-testid="mistake-due-pill"]');
+        self::assertCount(2, $crawler->filter('.mistake-item__next'));
 
         // X02: re-solving a wrong question; a correct answer moves it out of the notebook.
         $retry = $crawler->filter('[data-testid="mistake-retry"]')->first();
@@ -284,7 +288,22 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         $client->request('POST', '/ogrenci/yanlislarim/tekrar-coz', ['_token' => $retryToken, 'key' => $retryKey, 'choice' => (string) $wrongIndex]);
         $crawler = $client->followRedirect();
         self::assertStringContainsString('Olmadı.', (string) $client->getResponse()->getContent());
+        self::assertStringContainsString('yeniden tekrar listene gelecek', (string) $client->getResponse()->getContent());
         self::assertCount(2, $crawler->filter('[data-testid="mistakes-list"] .mistake-item'));
+        self::assertSame(1, $this->countRows('student_mistake_reviews'));
+        $reviewConnection = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $reviewConnection);
+        self::assertSame('1', (string) $reviewConnection->getConnection()->fetchOne('SELECT wrong_retries FROM student_mistake_reviews'));
+        $reviewConnection->getConnection()->executeStatement("UPDATE student_mistake_reviews SET next_review_at = '2020-01-01 00:00:00'");
+        $crawler = $client->request('GET', '/ogrenci/yanlislarim');
+        self::assertSelectorTextContains('[data-testid="mistakes-due"]', '1 sorunun tekrar zamanı geldi');
+        self::assertCount(1, $crawler->filter('[data-testid="mistake-due-pill"]'));
+        $crawler = $client->request('GET', '/ogrenci/yanlislarim?tekrar=1');
+        self::assertCount(1, $crawler->filter('[data-testid="mistakes-list"] .mistake-item'));
+        self::assertSame($retryKey, (string) $crawler->filter('[data-testid="mistake-retry"] input[name="key"]')->attr('value'));
+        self::assertCount(1, $crawler->filter('[data-testid="mistake-retry"] input[name="tekrar"]'));
+        $client->request('GET', '/ogrenci');
+        self::assertSelectorTextContains('[data-testid="dashboard-mistakes-due"]', '1 yanlışının tekrar zamanı geldi');
         $client->request('POST', '/ogrenci/yanlislarim/tekrar-coz', ['_token' => $retryToken, 'key' => 'zzzz:9', 'choice' => '0']);
         $client->followRedirect();
         self::assertStringContainsString('artık listende değil', (string) $client->getResponse()->getContent());
@@ -294,6 +313,7 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertCount(1, $crawler->filter('[data-testid="mistakes-list"] .mistake-item'));
         self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 öğrenildi');
         self::assertSame(1, $this->countRows('student_mistake_mastery'));
+        self::assertSame(0, $this->countRows('student_mistake_reviews'), 'A learned question leaves the review schedule.');
 
         // Görev 83: the student reports a question from the result page; the platform team closes it.
         $crawler = $client->request('GET', '/ogrenci/testler/'.$seed['main'].'/sonuc');
