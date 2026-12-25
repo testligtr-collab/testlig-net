@@ -273,7 +273,7 @@
       "id": "M05-bank-data",
       "module": "M05",
       "title": "Kurum/şube banka bilgilerinin ihtiyaç ve mahremiyet kararı",
-      "status": "decision_needed",
+      "status": "retired",
       "source": "V1: BankAccount / BranchPii",
       "depends_on": [],
       "evidence": [
@@ -281,7 +281,11 @@
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
-      "scope_decision": null
+      "scope_decision": {
+        "date": "2026-12-25",
+        "source": "Hüseyin sohbet onayı (Claude önerisiyle)",
+        "user_decision": "Hüseyin, 25.12.2026 (Claude önerisi): kurum/şube banka hesabı (IBAN) tutulmaz. Ödemeler ödeme sağlayıcısında kalır; ticaret açılınca yalnız fatura bilgisi (unvan, vergi no, adres) ayrı kapsamda eklenir."
+      }
     },
     {
       "id": "M06-institution-classrooms",
@@ -957,7 +961,7 @@
       "id": "M18-personal-files",
       "module": "M18",
       "title": "Kişisel/kurumsal Dosyalarım, klasör/kota/paylaşım",
-      "status": "decision_needed",
+      "status": "planned",
       "source": "Kullanıcı kapsamı; V1 admin storage bunu kanıtlamıyor",
       "depends_on": [],
       "evidence": [
@@ -965,7 +969,7 @@
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
-      "scope_decision": null
+      "scope_decision": "Hüseyin, 25.12.2026 (Claude önerisi): Drive benzeri Dosyalarım yok. Bunny bağlantısı tamamlandıktan sonra yalnız öğretmen/kurum için kotalı, özel, virüs taramalı küçük bir dosya kütüphanesi (PDF/görsel; soru ve ödevde tekrar kullanım). Klasör paylaşımı, herkese açık bağlantı, çöp kutusu yok."
     },
     {
       "id": "M19-documents",
@@ -1285,7 +1289,7 @@
       "id": "M31-traffic-ads",
       "module": "M31",
       "title": "Site trafik analitiği ve reklam/slot yönetimi",
-      "status": "decision_needed",
+      "status": "planned",
       "source": "V1: SiteVisitLog / AdSlot / AdImpression; çocuk consent ayrı",
       "depends_on": [],
       "evidence": [
@@ -1293,7 +1297,7 @@
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
-      "scope_decision": null
+      "scope_decision": "Hüseyin, 25.12.2026 (Claude önerisi): reklam yok (çocuk platformu, KVKK, güven). Trafik ölçümü çerezsiz yapılır (sunucu tarafı sayım veya Cloudflare Web Analytics), kişi bazlı iz yok; adminde sayfa/içerik popülerliği. Reklam alanı yerine adminden yönetilen kendi tanıtım alanları (paket, duyuru)."
     },
     {
       "id": "X01-homework",
@@ -1415,7 +1419,7 @@
       "id": "X04-guidance",
       "module": "X04",
       "title": "Rehberlik ürün kapsamı",
-      "status": "decision_needed",
+      "status": "planned",
       "source": "5 Ekim devirde ana hedef, ayrıntı eksik",
       "depends_on": [],
       "evidence": [
@@ -1423,7 +1427,7 @@
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
-      "scope_decision": null
+      "scope_decision": "Hüseyin, 25.12.2026 (Claude önerisi): rehberlik akademik ve yönlendirici kalır: rehber öğretmen rolü kendi kurumunun öğrencilerinde salt okunur öğrenci kartı (eksik konular, devamsızlık, notlar, test gidişi), hedef (LGS/YKS) takibi, meslek/lise tanıtım içerikleri. Psikolojik değerlendirme, kişilik testi ve görüşme/sağlık kaydı tutulmaz (KVKK özel nitelikli veri)."
     },
     {
       "id": "X05-flutter",
