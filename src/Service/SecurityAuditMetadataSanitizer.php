@@ -15,6 +15,8 @@ final class SecurityAuditMetadataSanitizer
      * @var list<string>
      */
     private const ALLOWED_KEYS = [
+        'secret_changed',
+        'enabled',
         'reason',
         'source',
         'previous_roles',

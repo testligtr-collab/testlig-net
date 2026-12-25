@@ -273,6 +273,7 @@ enum SecurityAuditAction: string
     case SitePageUnpublished = 'site_page_unpublished';
     case SupportTicketCreated = 'support_ticket_created';
     case SupportTicketReplied = 'support_ticket_replied';
+    case GoogleLoginSettingsUpdated = 'google_login_settings_updated';
     case SupportTicketFollowedUp = 'support_ticket_followed_up';
     case SupportTicketClosed = 'support_ticket_closed';
     case FeedbackCreated = 'feedback_created';
