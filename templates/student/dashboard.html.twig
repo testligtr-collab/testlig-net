@@ -59,6 +59,29 @@
         </section>
     </section>
 
+    <section class="pui-card pui-card--pad daily-plan" data-section="daily-plan">
+        <div class="pui-section-head">
+            <h2>Bugünkü planın</h2>
+            <span class="pui-count" data-testid="daily-plan-count">{{ daily_plan.done_count }} / {{ daily_plan.items|length }}</span>
+        </div>
+        <ul class="daily-plan__list">
+            {% for item in daily_plan.items %}
+                {% set href = item.key == 'test' ? path('app_student_tests') : (item.key == 'mistakes' ? path('app_student_mistakes') : (continue_topic ? path('app_student_course_topic', {subjectSlug: continue_topic.subjectSlug, unitSlug: continue_topic.unitSlug, topicSlug: continue_topic.topicSlug}) : path('app_student_courses'))) %}
+                <li class="daily-plan__item{% if item.done %} is-done{% endif %}" data-plan="{{ item.key }}">
+                    <span class="daily-plan__mark" aria-hidden="true">{% if item.done %}✓{% else %}○{% endif %}</span>
+                    <span class="daily-plan__body">
+                        <a href="{{ href }}" class="daily-plan__title">{{ item.title }}</a>{% if item.progress %} <span class="pui-copy--muted">({{ item.progress }})</span>{% endif %}
+                        <span class="daily-plan__hint">{% if item.done %}Bugün tamam.{% else %}{{ item.hint }}{% endif %}</span>
+                    </span>
+                    <span class="sr-only">{% if item.done %}Tamamlandı{% else %}Bekliyor{% endif %}</span>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if daily_plan.done_count == daily_plan.items|length %}
+            <p class="pui-copy daily-plan__all" data-testid="daily-plan-all-done">Bugünkü planın tamam, eline sağlık!</p>
+        {% endif %}
+    </section>
+
     <section class="pui-card pui-card--pad achievements-mini" data-section="achievements">
         <span class="pui-copy">Seviye <strong>{{ achievements.level }}</strong></span>
         <span class="pui-copy"><strong>{{ achievements.points }}</strong> puan</span>

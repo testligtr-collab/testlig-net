@@ -108,6 +108,12 @@ final class StudentAchievementsHttpTest extends WebTestCase
         $em = static::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $em);
         self::assertSame(1, (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM student_quest_completions'), 'The quest is stored once.');
+        // X02 günlük plan: today's completed topic ticks "topic"; one mastered mistake is 1 / 3.
+        self::assertSelectorTextSame('[data-testid="daily-plan-count"]', '1 / 3');
+        self::assertSelectorExists('[data-plan="topic"].is-done');
+        self::assertSelectorNotExists('[data-plan="test"].is-done');
+        self::assertSelectorTextContains('[data-plan="mistakes"]', '1 / 3');
+        self::assertSelectorNotExists('[data-testid="daily-plan-all-done"]');
 
         // Another student starts from zero and sees none of it.
         $client->loginUser($this->fresh($other->getEmail()));
