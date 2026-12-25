@@ -32,7 +32,7 @@ final class AdminNavBuilder
         ['id' => 'overview', 'label' => 'Panel', 'tone' => 'panel', 'ids' => ['dashboard']],
         ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile', 'content_production']],
         ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes', 'classrooms']],
-        ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'games', 'simulations']],
+        ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'assignments', 'games', 'simulations']],
         ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'videos', 'storage']],
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
         ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo']],
@@ -56,6 +56,7 @@ final class AdminNavBuilder
         'learning_contents' => 'Öğrenme içerikleri',
         'questions' => 'Soru havuzu',
         'tests' => 'Test ve sınavlar',
+        'review_queue' => 'Onay kuyruğu',
         'system' => 'Sistem durumu',
         'teacher_profile' => 'Öğretmen profilleri',
         'webhooks' => 'Webhook kuyruğu',
@@ -178,6 +179,9 @@ final class AdminNavBuilder
         if ($this->adminAuthorization->canViewTestBank($actor)) {
             $items[] = $this->item('tests', 'Test ve sınavlar', 'app_admin_tests', $currentPath, '/yonetim/testler');
         }
+        if ($this->adminAuthorization->canViewReviewQueue($actor)) {
+            $items[] = $this->item('review_queue', 'Onay kuyruğu', 'app_admin_review_queue', $currentPath, '/yonetim/inceleme-kuyrugu', false, 'audit');
+        }
         if ($workspaceShell && $this->adminAuthorization->canAccessExpertQnaQueue($actor)) {
             $items[] = $this->item('qna', 'Soru-Cevap', 'app_workspace_qna_index', $currentPath, '/calisma-alani/soru-cevap', false, 'questions');
         }
@@ -290,7 +294,7 @@ final class AdminNavBuilder
             $groups = [
                 ['id' => 'general', 'label' => 'Genel', 'tone' => 'panel', 'ids' => ['dashboard', 'system']],
                 ['id' => 'management', 'label' => 'Yönetim', 'tone' => 'people', 'ids' => ['users', 'teacher_applications', 'institution_applications', 'institutions']],
-                ['id' => 'education', 'label' => 'Eğitim', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'qna', 'classrooms', 'teacher_profile', 'tigi']],
+                ['id' => 'education', 'label' => 'Eğitim', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'qna', 'classrooms', 'teacher_profile', 'tigi']],
                 ['id' => 'operations', 'label' => 'Operasyon', 'tone' => 'pay', 'ids' => ['payments', 'webhooks', 'reconciliations', 'audit']],
             ];
 

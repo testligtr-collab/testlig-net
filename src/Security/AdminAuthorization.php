@@ -513,6 +513,21 @@ final class AdminAuthorization
             ]);
     }
 
+    /**
+     * M07 editör paneli: people who review platform content (no plain teacher).
+     */
+    public function canViewReviewQueue(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
+            && $this->hasAnyRole($actor, [
+                UserRole::SuperAdmin,
+                UserRole::Admin,
+                UserRole::HeadTeacher,
+                UserRole::ExpertTeacher,
+                UserRole::Moderator,
+            ]);
+    }
+
     public function canViewQuestionBank(User $actor): bool
     {
         return $this->canViewLearningContentWorkspace($actor);

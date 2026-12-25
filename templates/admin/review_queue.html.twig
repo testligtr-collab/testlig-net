@@ -1,0 +1,52 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Onay kuyruğu — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Onay kuyruğu'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set total = queue.counts.question + queue.counts.test + queue.counts.content %}
+    <div class="container-xl aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Eğitim içeriği',
+            title: 'Onay kuyruğu',
+            description: 'İncelemeye gönderilmiş platform soruları, testleri ve içerikleri; en uzun bekleyen en üstte. Yalnız inceleme yetkin olan kayıtlar görünür. Onaylama ya da taslağa döndürme kaydın kendi sayfasında yapılır.'
+        } only %}
+
+        <nav class="tl-inbox__tabs" aria-label="Türe göre" data-testid="review-queue-filter">
+            <a class="tl-inbox__tab{{ kind == '' ? ' is-current' : '' }}" href="{{ path('app_admin_review_queue') }}"{% if kind == '' %} aria-current="page"{% endif %}>Tümü <span class="badge bg-secondary-lt">{{ total }}</span></a>
+            <a class="tl-inbox__tab{{ kind == 'question' ? ' is-current' : '' }}" href="{{ path('app_admin_review_queue', {tur: 'question'}) }}"{% if kind == 'question' %} aria-current="page"{% endif %}>Sorular <span class="badge bg-secondary-lt">{{ queue.counts.question }}</span></a>
+            <a class="tl-inbox__tab{{ kind == 'test' ? ' is-current' : '' }}" href="{{ path('app_admin_review_queue', {tur: 'test'}) }}"{% if kind == 'test' %} aria-current="page"{% endif %}>Testler <span class="badge bg-secondary-lt">{{ queue.counts.test }}</span></a>
+            <a class="tl-inbox__tab{{ kind == 'content' ? ' is-current' : '' }}" href="{{ path('app_admin_review_queue', {tur: 'content'}) }}"{% if kind == 'content' %} aria-current="page"{% endif %}>İçerikler <span class="badge bg-secondary-lt">{{ queue.counts.content }}</span></a>
+        </nav>
+
+        {% if queue.rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with { title: 'Bekleyen inceleme yok', body: 'İncelemeye gönderilen kayıtlar burada sıralanır.', count_label: '0 kayıt' } only %}
+        {% else %}
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="table table-vcenter card-table" data-testid="review-queue">
+                        <thead><tr><th>Tür</th><th>Başlık</th><th>Hazırlayan</th><th>Bekliyor</th><th></th></tr></thead>
+                        <tbody>
+                            {% for row in queue.rows %}
+                                <tr data-kind="{{ row.kind }}">
+                                    <td><span class="badge bg-blue-lt">{{ row.kind_label }}</span></td>
+                                    <td class="text-wrap">{{ row.title }}</td>
+                                    <td>{{ row.author }}{% if row.own %} <span class="badge bg-yellow-lt">Senin</span>{% endif %}</td>
+                                    <td>{{ row.waiting_since|date('d.m.Y H:i', 'Europe/Istanbul') }}</td>
+                                    <td><a class="btn btn-sm btn-outline-primary" href="{{ row.href }}">İncele</a></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

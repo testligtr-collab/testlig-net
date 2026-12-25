@@ -416,7 +416,8 @@
       "depends_on": [],
       "evidence": [
         "V1: panel_head / panel_expert; V2 ortak workspace",
-        "24.12.2026 (Hüseyin: ödeme planı için): süper admin Kişiler → 'İçerik üretimi' (/yonetim/icerik-uretimi): seçilen tarih aralığında kişi başına platform sorusu/testi/içeriği yazma, yayına girme ve başkasının içeriğini onaylama sayıları, toplamlar ve Excel indirme (ContentProductionReport). Kurum içi içerik sayılmaz."
+        "24.12.2026 (Hüseyin: ödeme planı için): süper admin Kişiler → 'İçerik üretimi' (/yonetim/icerik-uretimi): seçilen tarih aralığında kişi başına platform sorusu/testi/içeriği yazma, yayına girme ve başkasının içeriğini onaylama sayıları, toplamlar ve Excel indirme (ContentProductionReport). Kurum içi içerik sayılmaz.",
+        "25.12.2026: İnceleme kuyruğu (/yonetim/inceleme-kuyrugu, Eğitim içeriği menüsü): Süper Yönetici, yönetici, baş/uzman öğretmen ve moderatör incelemeye gönderilmiş platform soru, test ve öğrenme içeriklerini en uzun bekleyen üstte tek listede görür; tür süzgeci ve sayaçlar. Her satır mevcut voter ile süzülür (QuestionPermission::REVIEW, AssessmentPermission::REVIEW, LearningContentPermission::PUBLISH); onay/taslağa döndürme kaydın kendi sayfasında mevcut kurallarla yapılır. Kendi hazırladığı kayıt \"Senin\" etiketiyle işaretlenir. Düz öğretmen 403; no-store. Test: StudentAssessmentPracticeTest::testReviewQueueListsPlatformItemsWaitingForReviewOnlyToReviewers. Yok: atama/iş bölümü, kuyruk bildirimi."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
