@@ -279,6 +279,7 @@ fi
 mkdir -p "$SHARED_DIR/var/log" "$SHARED_DIR/public/uploads"
 # Private persistent homework PDF storage outside releases/ (never symlinked into release, never web-accessible).
 install -d -m 700 -o "$APP_USER" -g "$APP_GROUP" "$SHARED_DIR/var/homework-pdf"
+install -d -m 700 -o "$APP_USER" -g "$APP_GROUP" "$SHARED_DIR/var/backups"
 install -d -m 700 -o "$APP_USER" -g "$APP_GROUP" "$SHARED_DIR/var/homework-pdf-quarantine"
 # One-way, copy-only adoption of PDFs that older code kept inside a release directory (var/homework-pdf).
 # Every existing release is scanned, not only the previous one, because KEEP_RELEASES pruning below would otherwise
@@ -509,6 +510,8 @@ SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 15 3 * * * ${APP_USER} flock -n /tmp/testlig-reports-rebuild.lock bash -c '${console} app:reports:rebuild --env=prod --no-interaction' >>${log_dir}/cron-reports-rebuild.log 2>&1
 45 3 * * * ${APP_USER} flock -n /tmp/testlig-personal-workspace-purge.lock bash -c '${console} app:personal-workspace:purge --apply --env=prod --no-interaction' >>${log_dir}/cron-personal-workspace-purge.log 2>&1
+10 4 * * * ${APP_USER} flock -n /tmp/testlig-db-backup.lock bash -c 'BACKUP_LOCAL_DIR=${SHARED_DIR}/var/backups ${console} app:backup:database --env=prod --no-interaction' >>${log_dir}/cron-db-backup.log 2>&1
+40 8 * * * ${APP_USER} flock -n /tmp/testlig-email-digest.lock bash -c '${console} app:notifications:email-digest --env=prod --no-interaction' >>${log_dir}/cron-email-digest.log 2>&1
 CRON
   chmod 0644 "$tmp"
   if mv -f "$tmp" "$CRON_FILE"; then
