@@ -1,0 +1,75 @@
+{# Öğrenci karnesi gövdesi. card: StudentReportCard::build() #}
+<section class="rcard" data-testid="report-card">
+    <header class="rcard__head">
+        <div>
+            <p class="rcard__brand">Testlig · Öğrenci karnesi</p>
+            <h2 class="rcard__name" data-testid="report-card-name">{{ card.student_name }}</h2>
+        </div>
+        <p class="rcard__period" data-testid="report-card-period">{{ card.period.label }}</p>
+    </header>
+
+    <dl class="rcard__stats">
+        <div><dt>Bitirdiği test</dt><dd data-testid="report-card-tests">{{ card.tests.count }}</dd></div>
+        <div><dt>Test ortalaması</dt><dd data-testid="report-card-average">{% if card.tests.average is not null %}%{{ card.tests.average }}{% else %}—{% endif %}</dd></div>
+        <div><dt>Devamsızlık</dt><dd data-testid="report-card-absent">{{ card.attendance.absent }} gün</dd></div>
+        <div><dt>Geç / izinli</dt><dd>{{ card.attendance.late }} / {{ card.attendance.excused }}</dd></div>
+        <div><dt>Seviye</dt><dd data-testid="report-card-level">{{ card.level }} <small>({{ card.points }} puan)</small></dd></div>
+    </dl>
+
+    <h3 class="rcard__title">Ders başarısı <small>(çözdüğü bütün sorulara göre)</small></h3>
+    {% if card.subjects is empty %}
+        <p class="rcard__empty">Henüz kazanımı belli sorulardan sonuç yok.</p>
+    {% else %}
+        <table class="rcard__table" data-testid="report-card-subjects">
+            <thead><tr><th>Ders</th><th>Doğru / soru</th><th>Başarı</th></tr></thead>
+            <tbody>
+            {% for subject in card.subjects %}
+                <tr><td>{{ subject.name }}</td><td>{{ subject.correct }} / {{ subject.total }}</td><td><strong>%{{ subject.percent }}</strong></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <div class="rcard__cols">
+        <div>
+            <h3 class="rcard__title">En güçlü kazanımlar</h3>
+            {% if card.strong is empty %}<p class="rcard__empty">Henüz yok.</p>{% else %}
+            <ul class="rcard__list" data-testid="report-card-strong">
+                {% for o in card.strong %}<li><strong>{{ o.code }}</strong> {{ o.description }} <span class="rcard__muted">{{ o.subject }} · %{{ o.percent }}</span></li>{% endfor %}
+            </ul>{% endif %}
+        </div>
+        <div>
+            <h3 class="rcard__title">Çalışması gereken kazanımlar</h3>
+            {% if card.weak is empty %}<p class="rcard__empty">Belirgin bir eksik görünmüyor.</p>{% else %}
+            <ul class="rcard__list" data-testid="report-card-weak">
+                {% for o in card.weak %}<li><strong>{{ o.code }}</strong> {{ o.description }} <span class="rcard__muted">{{ o.subject }} · %{{ o.percent }}</span></li>{% endfor %}
+            </ul>{% endif %}
+        </div>
+    </div>
+
+    {% if card.tests.subjects is not empty %}
+        <h3 class="rcard__title">Bu dönemki testler</h3>
+        <table class="rcard__table">
+            <thead><tr><th>Ders</th><th>Test</th><th>Ortalama</th></tr></thead>
+            <tbody>
+            {% for s in card.tests.subjects %}<tr><td>{{ s.name }}</td><td>{{ s.count }}</td><td>%{{ s.average }}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <h3 class="rcard__title">Öğretmen notları</h3>
+    {% if card.notes is empty %}<p class="rcard__empty">Bu dönem not yok.</p>{% else %}
+        <ul class="rcard__notes" data-testid="report-card-notes">
+            {% for n in card.notes %}
+                <li><p>{{ n.body }}</p><span class="rcard__muted">{{ n.author }} · {{ n.classroom }} · {{ n.created_at|date('d.m.Y', 'Europe/Istanbul') }}</span></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <h3 class="rcard__title">Rozetler</h3>
+    {% if card.badges is empty %}<p class="rcard__empty">Henüz rozet yok.</p>{% else %}
+        <p class="rcard__badges" data-testid="report-card-badges">{% for b in card.badges %}<span class="rcard__badge">★ {{ b }}</span>{% endfor %}</p>
+    {% endif %}
+
+    <p class="rcard__foot">Oluşturma: {{ card.generated_at|date('d.m.Y H:i', 'Europe/Istanbul') }} · Bu karne Testlig'deki çalışmalara göre hazırlanır; okulun resmî karnesi değildir.</p>
+</section>

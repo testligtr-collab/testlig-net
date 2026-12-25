@@ -1,0 +1,35 @@
+/* Öğrenci karnesi: ekran ve yazdırma. */
+.rcard-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.rcard-periods { display: flex; flex-wrap: wrap; gap: .4rem; }
+.rcard-periods__chip { padding: .3rem .8rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #334155; text-decoration: none; font-size: .9rem; }
+.rcard-periods__chip.is-active { background: var(--panel-accent, #2563eb); border-color: transparent; color: #fff; }
+.rcard { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem 1.4rem; color: #0f172a; min-width: 0; overflow-wrap: anywhere; }
+.rcard__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: .5rem; border-bottom: 2px solid #1e3a8a; padding-bottom: .6rem; }
+.rcard__brand { margin: 0; font-size: .8rem; font-weight: 700; color: #1e3a8a; letter-spacing: .03em; }
+.rcard__name { margin: .15rem 0 0; font-size: 1.35rem; }
+.rcard__period { margin: 0; font-weight: 600; color: #334155; }
+.rcard__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; margin: 1rem 0; }
+.rcard__stats div { border: 1px solid #e2e8f0; border-radius: 8px; padding: .45rem .6rem; }
+.rcard__stats dt { font-size: .75rem; color: #64748b; }
+.rcard__stats dd { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.rcard__stats small { font-weight: 400; color: #64748b; }
+.rcard__title { margin: 1.1rem 0 .4rem; font-size: 1rem; }
+.rcard__title small { font-weight: 400; color: #64748b; font-size: .8rem; }
+.rcard__table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.rcard__table th, .rcard__table td { border-bottom: 1px solid #e2e8f0; padding: .35rem .4rem; text-align: left; }
+.rcard__table th { font-size: .75rem; text-transform: uppercase; color: #64748b; }
+.rcard__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 1.25rem; }
+.rcard__list, .rcard__notes { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .92rem; }
+.rcard__notes p { margin: 0; white-space: pre-line; }
+.rcard__muted { color: #64748b; font-size: .82rem; }
+.rcard__empty { margin: 0; color: #64748b; font-size: .9rem; }
+.rcard__badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+.rcard__badge { padding: .2rem .6rem; border: 1px solid #fcd34d; background: #fffbeb; border-radius: 999px; font-size: .85rem; color: #92400e; }
+.rcard__foot { margin: 1rem 0 0; color: #94a3b8; font-size: .75rem; }
+
+@media print {
+    .rcard { border: none; padding: 0; }
+    .rcard-page { break-after: page; }
+    .rcard-page:last-child { break-after: auto; }
+    .rcard__table tr, .rcard__list li, .rcard__notes li { break-inside: avoid; }
+}

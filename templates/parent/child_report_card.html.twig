@@ -1,0 +1,23 @@
+{% extends 'parent/layout.html.twig' %}
+
+{% block title %}{{ card.student_name }} — Karne — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-card.css') }}">
+{% endblock %}
+
+{% block parent_content %}
+<div class="pui-page">
+    <a class="pui-back" href="{{ path('app_parent_child', {reference: child_reference}) }}">← {{ card.student_name }}</a>
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Karne',
+        description: card.student_name ~ ' için ders başarısı, kazanımlar, devamsızlık, öğretmen notları ve rozetler.',
+    } only %}
+    <div class="rcard-toolbar">
+        {% include 'report/_report_card_periods.html.twig' with {periods: periods, current: card.period.key, route: 'app_parent_child_report_card', route_params: {reference: child_reference}} only %}
+        <a class="pui-btn pui-btn--solid" href="{{ path('app_parent_child_report_card_print', {reference: child_reference, donem: card.period.key}) }}" data-testid="report-card-print-link">Yazdır / PDF</a>
+    </div>
+    {% include 'report/_report_card.html.twig' with {card: card} only %}
+</div>
+{% endblock %}

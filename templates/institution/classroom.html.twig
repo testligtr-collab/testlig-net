@@ -66,6 +66,7 @@
             <a class="btn btn--ghost" href="{{ path('app_institution_student_invite', {reference: detail.classroom.reference}) }}">Öğrenci davet et</a>
             <a class="btn btn--ghost" href="{{ path('app_institution_student_notes', {reference: detail.classroom.reference}) }}" data-testid="institution-student-notes">Öğrenci notları</a>
             <a class="btn btn--ghost" href="{{ path('app_institution_attendance', {reference: detail.classroom.reference}) }}" data-testid="institution-attendance">Yoklama</a>
+            <a class="btn btn--ghost" href="{{ path('app_institution_report_cards', {reference: detail.classroom.reference}) }}" data-testid="institution-report-cards">Karneler</a>
         </p>
     {% endif %}
     {% if detail.students is empty %}

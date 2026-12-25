@@ -1,0 +1,5 @@
+<nav class="rcard-periods no-print" aria-label="Dönem">
+    {% for choice in periods %}
+        <a href="{{ path(route, route_params|merge({donem: choice.key})) }}" class="rcard-periods__chip{% if choice.key == current %} is-active{% endif %}"{% if choice.key == current %} aria-current="page"{% endif %}>{{ choice.label }}</a>
+    {% endfor %}
+</nav>

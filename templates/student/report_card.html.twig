@@ -1,0 +1,22 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Karnem — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-card.css') }}">
+{% endblock %}
+
+{% block student_content %}
+<div class="pui-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Karnem',
+        description: 'Ders başarın, güçlü ve zayıf kazanımların, devamsızlığın, öğretmen notların ve rozetlerin tek sayfada.',
+    } only %}
+    <div class="rcard-toolbar">
+        {% include 'report/_report_card_periods.html.twig' with {periods: periods, current: card.period.key, route: 'app_student_report_card', route_params: {}} only %}
+        <a class="pui-btn pui-btn--solid" href="{{ path('app_student_report_card_print', {donem: card.period.key}) }}" data-testid="report-card-print-link">Yazdır / PDF</a>
+    </div>
+    {% include 'report/_report_card.html.twig' with {card: card} only %}
+</div>
+{% endblock %}
