@@ -1,0 +1,55 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Kütüphanem — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-gaps.css') }}">
+{% endblock %}
+
+{% block student_content %}
+<div class="pui-page library-page">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Kütüphanem',
+        description: 'Derslerindeki dokümanlar ve videolar tek yerde. Bir dokümanı açabilir ya da videonun olduğu konuya gidebilirsin.',
+    } only %}
+
+    {% set base = {} %}
+    {% if subject %}{% set base = base|merge({ders: subject}) %}{% endif %}
+    <nav class="mistake-filter" aria-label="Türe göre" data-testid="library-type-filter">
+        <a href="{{ path('app_student_library', base) }}" class="mistake-filter__chip{% if type == '' %} is-active{% endif %}"{% if type == '' %} aria-current="page"{% endif %}>Tümü ({{ library.documents + library.videos }})</a>
+        <a href="{{ path('app_student_library', base|merge({tur: 'dokuman'})) }}" class="mistake-filter__chip{% if type == 'dokuman' %} is-active{% endif %}"{% if type == 'dokuman' %} aria-current="page"{% endif %}>Dokümanlar ({{ library.documents }})</a>
+        <a href="{{ path('app_student_library', base|merge({tur: 'video'})) }}" class="mistake-filter__chip{% if type == 'video' %} is-active{% endif %}"{% if type == 'video' %} aria-current="page"{% endif %}>Videolar ({{ library.videos }})</a>
+    </nav>
+    {% if library.subjects|length > 1 %}
+        {% set typeParam = type ? {tur: type} : {} %}
+        <nav class="mistake-filter" aria-label="Derse göre">
+            <a href="{{ path('app_student_library', typeParam) }}" class="mistake-filter__chip{% if subject == '' %} is-active{% endif %}"{% if subject == '' %} aria-current="page"{% endif %}>Tüm dersler</a>
+            {% for row in library.subjects %}
+                <a href="{{ path('app_student_library', typeParam|merge({ders: row.slug})) }}" class="mistake-filter__chip{% if subject == row.slug %} is-active{% endif %}"{% if subject == row.slug %} aria-current="page"{% endif %}>{{ row.name }}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+
+    {% if library.items is empty %}
+        <section class="pui-card pui-card--pad" data-testid="library-empty">
+            <h2 class="pui-title-sm">Burada henüz bir şey yok</h2>
+            <p class="pui-copy">Derslerine doküman ya da video eklendiğinde burada görünür.</p>
+            <a class="pui-btn pui-btn--solid" href="{{ path('app_student_courses') }}">Derslerime git</a>
+        </section>
+    {% else %}
+        <ul class="pui-stack library-list" data-testid="library-list">
+            {% for item in library.items %}
+                <li class="pui-card pui-card--pad library-item" data-type="{{ item.type }}">
+                    <span class="pui-pill pui-pill--soft">{{ item.type == 'video' ? 'Video' : 'Doküman' }}</span>
+                    <strong class="library-item__title">{{ item.title }}</strong>
+                    <span class="mistake-item__meta">{{ item.subject }} · <a href="{{ item.topic_url }}">{{ item.topic }}</a> · {{ item.lesson }}{% if item.meta %} · {{ item.meta }}{% endif %}</span>
+                    {% if item.description %}<p class="pui-copy">{{ item.description }}</p>{% endif %}
+                    <a class="pui-btn pui-btn--outline" href="{{ item.open }}"{% if item.type == 'dokuman' %} target="_blank" rel="noopener"{% endif %}>{{ item.type == 'video' ? 'Konuda izle' : 'Aç' }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if library.capped %}<p class="pui-copy--muted">Liste uzun olduğu için ilk {{ library.items|length }} kayıt gösteriliyor; derse göre süzebilirsin.</p>{% endif %}
+    {% endif %}
+</div>
+{% endblock %}
