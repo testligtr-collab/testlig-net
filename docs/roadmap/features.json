@@ -265,7 +265,8 @@
       "depends_on": [],
       "evidence": [
         "V1: InstitutionBranch / Hierarchy",
-        "Süper yönetici /yonetim/subeler, /yonetim/subeler/yeni, /yonetim/subeler/{id} ve /yonetim/subeler/{id}/durum ekranlarında tek InstitutionBranch kaydını kullanır. Kayıt zorunlu institution_id ile bir kuruma bağlıdır; kod aynı kurumda benzersizdir. Yeni kayıt beklemede oluşur ve üyelik, rol veya sınıf erişimi vermez. Aktifleştirme bağlı kurum aktif değilse reddedilir. Sınıf taşıma, öğrenci atama, üyelik delegasyonu, banka bilgisi, hiyerarşi ve production kabulü açıktır."
+        "Süper yönetici /yonetim/subeler, /yonetim/subeler/yeni, /yonetim/subeler/{id} ve /yonetim/subeler/{id}/durum ekranlarında tek InstitutionBranch kaydını kullanır. Kayıt zorunlu institution_id ile bir kuruma bağlıdır; kod aynı kurumda benzersizdir. Yeni kayıt beklemede oluşur ve üyelik, rol veya sınıf erişimi vermez. Aktifleştirme bağlı kurum aktif değilse reddedilir. Sınıf taşıma, öğrenci atama, üyelik delegasyonu, banka bilgisi, hiyerarşi ve production kabulü açıktır.",
+        "25.12.2026: Şube–sınıf bağı: Süper Yönetici /yonetim/subeler/{id} ekranında aktif şubeye aynı kurumun aktif (planlı/aktif yıl) ve şubesiz sınıflarını ekler, \"Şubeden çıkar\" ile çıkarır (POST /yonetim/subeler/{id}/siniflar, CSRF; ayrı institution_branch_classrooms tablosu, sınıf başına en çok bir şube; sınıf satırına dokunulmaz). Bağ üyelik, rol veya erişim vermez; başka kurumun sınıfı, arşiv sınıf, pasif şube reddedilir; denetim branch_classroom_assigned/removed. Test: AdminBranchPanelHttpTest::testSuperAdminLinksClassroomsOfTheSameInstitutionToAnActiveBranch. Yok: öğrenci atama, üyelik delegasyonu, hiyerarşi, kurum panelinde şube."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/171"
