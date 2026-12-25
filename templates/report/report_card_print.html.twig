@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }} — Testlig{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-print.css') }}">
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-card.css') }}">
+{% endblock %}
+
+{% block body_class %}report-print-page{% endblock %}
+{% block platform_notices %}{% endblock %}
+{% block site_chrome %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block body %}
+<article class="rprint" data-controller="print-page">
+    <div class="rprint__actions no-print">
+        <a class="btn btn--ghost" href="{{ back_url }}">← Geri dön</a>
+        <button type="button" class="btn btn--cta" data-action="print-page#print" data-testid="report-card-print">Yazdır / PDF olarak kaydet</button>
+    </div>
+    {% if cards is empty %}
+        <p data-testid="report-card-print-empty">Bu sınıfta etkin öğrenci yok.</p>
+    {% endif %}
+    {% for card in cards %}
+        <div class="rcard-page">
+            {% include 'report/_report_card.html.twig' with {card: card} only %}
+        </div>
+    {% endfor %}
+</article>
+{% endblock %}

@@ -109,6 +109,50 @@ final class StudentTestHistoryQuery
     }
 
     /**
+     * Report card: the student's finished, scored tests (same scope as {@see listFor()}) whose finish
+     * time falls in [from, to). Percentages are raw (0–100).
+     *
+     * @return list<array{subject: string, percent: float, finished_at: \DateTimeImmutable}>
+     */
+    public function scoresBetween(User $student, ?\DateTimeImmutable $from, ?\DateTimeImmutable $to): array
+    {
+        $qb = $this->base($student)
+            ->select('a', 'rev', 'ass', 'subj')
+            ->andWhere('a.submittedAt IS NOT NULL OR a.expiredAt IS NOT NULL')
+            ->orderBy('a.startedAt', 'DESC')
+            ->setMaxResults(500);
+        if (null !== $from) {
+            $qb->andWhere('COALESCE(a.submittedAt, a.expiredAt) >= :from')->setParameter('from', $from);
+        }
+        if (null !== $to) {
+            $qb->andWhere('COALESCE(a.submittedAt, a.expiredAt) < :to')->setParameter('to', $to);
+        }
+        $loaded = [];
+        foreach ($qb->getQuery()->getResult() as $row) {
+            $attempt = $this->attemptFrom($row);
+            if ($attempt instanceof AssessmentAttempt) {
+                $loaded[] = $attempt;
+            }
+        }
+        $runs = $this->latestRuns($loaded);
+        $out = [];
+        foreach ($loaded as $attempt) {
+            $run = $runs[$attempt->getId()->toRfc4122()] ?? null;
+            $finished = $attempt->getSubmittedAt() ?? $attempt->getExpiredAt();
+            if (!$run instanceof AssessmentScoringRun || null === $finished) {
+                continue;
+            }
+            $out[] = [
+                'subject' => $this->presentation->subjectName($attempt->getAssessment()->getSubject()),
+                'percent' => (float) $run->getPercentage(),
+                'finished_at' => $finished,
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
      * @param array<mixed> $attempts
      *
      * @return list<StudentTestHistoryCard>
