@@ -24,6 +24,12 @@
                         <dd class="account-summary__value account-summary__value--wrap" data-testid="account-username">{{ user.username }}</dd>
                     </div>
                 {% endif %}
+                {% if user.memberCodeDisplay %}
+                    <div class="account-summary__field">
+                        <dt>Üye kodu</dt>
+                        <dd class="account-summary__value" data-testid="account-member-code"><strong>{{ user.memberCodeDisplay }}</strong> <span class="pui-muted">· e-posta yerine bununla da giriş yapabilirsin</span></dd>
+                    </div>
+                {% endif %}
                 <div class="account-summary__field">
                     <dt>E-posta</dt>
                     <dd class="account-summary__value account-summary__value--wrap">{% if user.hasDeliverableEmail %}{{ user.email }}{% else %}<span class="pui-muted">Yok · şifreni kurumun ya da öğretmenin yeniler</span>{% endif %}</dd>

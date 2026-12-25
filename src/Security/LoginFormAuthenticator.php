@@ -68,11 +68,18 @@ final class LoginFormAuthenticator extends AbstractLoginFormAuthenticator
      * Email input resolves to the normalized email. Input without "@" is a username of an
      * institution-managed student account (Görev 82); it resolves to that account's
      * identifier so throttling and the session keep using one identifier per account.
-     * An unknown username resolves to a value that matches no account.
+     * An unknown username resolves to a value that matches no account. A member code
+     * (TL-1234567, M02) resolves the same way for any account that has one.
      */
     private function resolveIdentifier(string $input): string
     {
         if (!str_contains($input, '@')) {
+            $memberCode = \App\Service\MemberCodeService::normalize($input);
+            if (null !== $memberCode) {
+                $user = $this->users->findOneByMemberCode($memberCode);
+
+                return null !== $user ? $user->getUserIdentifier() : 'member:'.$memberCode;
+            }
             $username = $this->usernameNormalizer->slug($input);
             if ($this->usernameNormalizer->isValid($username)) {
                 $user = $this->users->findOneByUsername($username);

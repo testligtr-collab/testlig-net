@@ -36,6 +36,11 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->findOneBy(['username' => $normalizedUsername]);
     }
 
+    public function findOneByMemberCode(string $code): ?User
+    {
+        return $this->findOneBy(['memberCode' => $code]);
+    }
+
     public function existsWithUsername(string $normalizedUsername): bool
     {
         return null !== $this->findOneByUsername($normalizedUsername);
