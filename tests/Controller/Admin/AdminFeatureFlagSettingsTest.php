@@ -56,7 +56,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         $this->submit($client, ['features' => ['registration', 'teacher_application', 'institution_application', 'public_qna']]);
         self::assertResponseRedirects(self::PATH);
         self::assertSame(
-            ['registration' => true, 'teacher_application' => true, 'institution_application' => true, 'public_qna' => true, 'news' => false, 'bot_protection' => false, 'high_school' => false, 'interactive_catalog' => false],
+            ['registration' => true, 'teacher_application' => true, 'institution_application' => true, 'public_qna' => true, 'news' => false, 'bot_protection' => false, 'high_school' => false, 'interactive_catalog' => false, 'guest_exam' => false],
             $this->storedFlags(),
         );
         self::assertSame(1, (int) $this->row()['version']);
@@ -111,7 +111,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         self::assertResponseRedirects(self::PATH);
         $stored = $this->storedFlags();
         self::assertSame(FeatureFlag::keys(), array_keys($stored));
-        self::assertSame(['registration' => true, 'teacher_application' => false, 'institution_application' => false, 'public_qna' => false, 'news' => true, 'bot_protection' => false, 'high_school' => false, 'interactive_catalog' => false], $stored);
+        self::assertSame(['registration' => true, 'teacher_application' => false, 'institution_application' => false, 'public_qna' => false, 'news' => true, 'bot_protection' => false, 'high_school' => false, 'interactive_catalog' => false, 'guest_exam' => false], $stored);
         self::assertStringNotContainsString('made_up_flag', (string) $this->row()['feature_flags']);
     }
 
@@ -158,6 +158,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
         $expected['bot_protection'] = false;
         $expected['high_school'] = false;
         $expected['interactive_catalog'] = false;
+        $expected['guest_exam'] = false;
         self::assertSame($expected, $this->storedFlags());
         self::assertSame(1, (int) $this->row()['version']);
     }
@@ -209,7 +210,7 @@ final class AdminFeatureFlagSettingsTest extends WebTestCase
     {
         return array_values(array_filter(
             FeatureFlag::keys(),
-            static fn (string $key): bool => !\in_array($key, ['bot_protection', 'high_school', 'interactive_catalog'], true),
+            static fn (string $key): bool => !\in_array($key, ['bot_protection', 'high_school', 'interactive_catalog', 'guest_exam'], true),
         ));
     }
 

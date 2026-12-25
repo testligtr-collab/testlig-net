@@ -2,16 +2,37 @@
 
 {% block title %}{{ article.title }} — Testlig{% endblock %}
 {% block meta_description %}{{ article.summary }}{% endblock %}
+{% block head_extra %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ article.title }} — Testlig">
+    <meta property="og:description" content="{{ article.summary }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <script type="application/ld+json">{{ structured_data|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}</script>
+{% endblock %}
 {% block body_class %}public-catalog public-v3{% endblock %}
+{% block flashes %}{% endblock %}
+{% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
+{% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
 
 {% block body %}
-    <article class="catalog-wrap">
-        <p><a href="{{ path('app_news_index') }}">Haberler</a></p>
-        <h1>{{ article.title }}</h1>
-        {% if article.category %}
-            <p>{{ article.category.name }}</p>
-        {% endif %}
-        <p>{{ article.summary }}</p>
-        <div>{{ article.body|nl2br }}</div>
-    </article>
+    <div class="catalog-wrap public-blog-page">
+        <nav class="public-blog-breadcrumb" aria-label="Konum">
+            <a href="{{ path('app_home') }}">Ana Sayfa</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ path('app_news_index') }}">Haberler</a>
+            <span aria-hidden="true">/</span>
+            <span class="public-blog-wrap">{{ article.title }}</span>
+        </nav>
+        <article class="public-blog-detail" data-testid="news-article">
+            <p class="public-blog-card__meta">
+                {% if article.category %}<a class="public-blog-tag" href="{{ path('app_news_index', {kategori: article.category.slug}) }}">{{ article.category.name }}</a>{% endif %}
+                {% if article.publishedAt %}<time datetime="{{ article.publishedAt|date('c') }}">{{ article.publishedAt|date('d.m.Y', 'Europe/Istanbul') }}</time>{% endif %}
+            </p>
+            <h1>{{ article.title }}</h1>
+            <p class="catalog-lead">{{ article.summary }}</p>
+            <div class="public-blog-body">{{ article.body|nl2br }}</div>
+        </article>
+        <p class="public-blog-detail__back"><a class="public-blog-back-link" href="{{ path('app_news_index') }}">← Tüm haberlere dön</a></p>
+    </div>
 {% endblock %}
