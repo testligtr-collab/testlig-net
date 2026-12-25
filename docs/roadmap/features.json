@@ -138,11 +138,11 @@
       "id": "M02-guest-claim",
       "module": "M02",
       "title": "Misafir/kodla sınav ve hesaba attempt claim",
-      "status": "planned",
+      "status": "partial",
       "source": "V1: GuestExamLoginService / GuestAttemptClaimSubscriber",
       "depends_on": [],
       "evidence": [
-        "V1: GuestExamLoginService / GuestAttemptClaimSubscriber"
+        "25.12.2026: Misafir denemesi (bayrak guest_exam, varsayılan kapalı). /deneme-sinavi yalnız yayımlanmış, erişim politikası Ücretsiz olan platform testlerini listeler; ziyaretçi hesap açmadan çözer, puanını görür (doğru cevap ve çözüm gösterilmez). Çözüm guest_exam_runs tablosunda, çerezdeki rastgele anahtarın SHA-256 özetiyle tutulur (30 gün). Kaydolup aynı sınıfı seçen öğrenci panelini açınca cevaplar StudentAssessmentPractice::importGuestAnswers ile kendi gerçek denemesine (normal başlatma yetki ve hak denetimleriyle) aktarılır, puanlanır ve çerez silinir; başka sınıf veya önceden çözülmüş testte aktarılmaz. Giriş sayfası ve katalog çağrısında bağlantı. Test: StudentAssessmentPracticeTest::testGuestSolvesAFreeTestAndTheRunMovesIntoTheNewAccount. Yok: kodla sınav girişi, eski misafir kayıtlarını silen gece işi."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
