@@ -1,0 +1,89 @@
+{% extends 'parent/layout.html.twig' %}
+
+{% block title %}{{ child_name }} — Haftalık rapor — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/parent-weekly.css') }}">
+{% endblock %}
+
+{% block parent_content %}
+<div class="pui-page weekly-page">
+    <a class="pui-back" href="{{ path('app_parent_child', {reference: child_reference}) }}">← {{ child_name }}</a>
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Haftalık rapor',
+        description: child_name ~ ' için ' ~ report.label ~ ' çalışması. Yalnız sayılar gösterilir.',
+    } only %}
+
+    <nav class="weekly-nav" aria-label="Hafta seçimi">
+        {% if report.previousMonday %}
+            <a class="pui-btn pui-btn--ghost" href="{{ path('app_parent_child_weekly', {reference: child_reference, hafta: report.previousMonday}) }}">Önceki hafta</a>
+        {% endif %}
+        <p class="weekly-nav__label">{{ report.isCurrent ? 'Bu hafta' : report.label }}</p>
+        {% if report.nextMonday %}
+            <a class="pui-btn pui-btn--ghost" href="{{ path('app_parent_child_weekly', {reference: child_reference, hafta: report.nextMonday}) }}">Sonraki hafta</a>
+        {% elseif not report.isCurrent %}
+            <a class="pui-btn pui-btn--ghost" href="{{ path('app_parent_child_weekly', {reference: child_reference}) }}">Bu hafta</a>
+        {% endif %}
+    </nav>
+
+    {% if report.empty %}
+        <section class="pui-card pui-card--pad" data-testid="weekly-empty">
+            <p class="pui-muted-copy">Bu hafta tamamlanan test veya konu yok.</p>
+        </section>
+    {% else %}
+        <section class="weekly-summary" data-testid="weekly-summary">
+            <div class="weekly-summary__item"><strong>{{ report.finishedTests }}</strong><span>Bitirilen test</span></div>
+            <div class="weekly-summary__item"><strong>{{ report.questions }}</strong><span>Toplam soru</span></div>
+            <div class="weekly-summary__item"><strong>{{ report.correct }}</strong><span>Doğru</span></div>
+            <div class="weekly-summary__item"><strong>{{ report.incorrect }}</strong><span>Yanlış</span></div>
+            <div class="weekly-summary__item"><strong>{{ report.unanswered }}</strong><span>Boş</span></div>
+            <div class="weekly-summary__item"><strong>{{ report.averagePercent is null ? '—' : '%' ~ report.averagePercent }}</strong><span>Ortalama başarı</span></div>
+        </section>
+
+        <section class="pui-card pui-card--pad">
+            <h2>Geçen haftayla kıyas</h2>
+            <p data-testid="weekly-comparison">{{ report.comparison }}</p>
+        </section>
+
+        <section class="pui-card pui-card--pad">
+            <h2>Gün gün etkinlik</h2>
+            <ol class="weekly-bars" data-testid="weekly-bars">
+                {% for day in report.days %}
+                    <li class="weekly-bars__day">
+                        <span class="weekly-bar weekly-bar--{{ day.level }}" aria-hidden="true"></span>
+                        <span class="weekly-bars__count">{{ day.count }}</span>
+                        <span class="weekly-bars__label">{{ day.label }}</span>
+                    </li>
+                {% endfor %}
+            </ol>
+        </section>
+
+        <section class="pui-card pui-card--pad">
+            <h2>En çok çalıştığı dersler</h2>
+            {% if report.subjects is empty %}
+                <p class="pui-muted-copy">Bu hafta bitirilen test yok.</p>
+            {% else %}
+                <ol class="weekly-subjects">
+                    {% for subject in report.subjects %}
+                        <li>{{ subject.name }} · {{ subject.tests }} test</li>
+                    {% endfor %}
+                </ol>
+            {% endif %}
+        </section>
+
+        <section class="pui-card pui-card--pad">
+            <h2>Tamamlanan konular</h2>
+            {% if report.topics is empty %}
+                <p class="pui-muted-copy">Bu hafta tamamlanan konu yok.</p>
+            {% else %}
+                <ul class="weekly-topics">
+                    {% for topic in report.topics %}
+                        <li>{{ topic.subject }} · {{ topic.name }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    {% endif %}
+</div>
+{% endblock %}

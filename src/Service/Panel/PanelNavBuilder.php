@@ -197,7 +197,7 @@ final class PanelNavBuilder
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_parent_dashboard', 'icon' => 'dashboard', 'routes' => ['app_parent_dashboard']],
-                    ['id' => 'children', 'label' => 'Çocuklarım', 'route' => 'app_parent_children', 'icon' => 'users', 'routes' => ['app_parent_children', 'app_parent_child', 'app_parent_child_gaps', 'app_parent_link']],
+                    ['id' => 'children', 'label' => 'Çocuklarım', 'route' => 'app_parent_children', 'icon' => 'users', 'routes' => ['app_parent_children', 'app_parent_child', 'app_parent_child_gaps', 'app_parent_child_weekly', 'app_parent_child_report_card', 'app_parent_link']],
                     ['id' => 'tests', 'label' => 'Test sonuçları', 'route' => 'app_parent_tests', 'icon' => 'tests', 'routes' => ['app_parent_tests']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
