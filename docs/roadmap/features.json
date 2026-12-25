@@ -1412,7 +1412,8 @@
       "depends_on": [],
       "evidence": [
         "5 Ekim devir hedefi",
-        "25.12.2026: öğrenci puanı, seviye, günlük seri (İstanbul günü) ve 11 rozet (/ogrenci/rozetlerim, panel kartı). Mevcut etkinlikten türetilir (biten test, doğru, biten konu, öğrenilen yanlış); kazanılan rozet student_badges tablosunda kalır. Sıralama tablosu yok (çocuk mahremiyeti). Görev/ödül, veli/öğretmen görünümü kalan iş."
+        "25.12.2026: öğrenci puanı, seviye, günlük seri (İstanbul günü) ve 11 rozet (/ogrenci/rozetlerim, panel kartı). Mevcut etkinlikten türetilir (biten test, doğru, biten konu, öğrenilen yanlış); kazanılan rozet student_badges tablosunda kalır. Sıralama tablosu yok (çocuk mahremiyeti). Görev/ödül, veli/öğretmen görünümü kalan iş.",
+        "25.12.2026 haftalık görevler: her hafta (Pazartesi–Pazar, İstanbul) 4 görevlik havuzdan sırayla 3 görev (5 test, 3 konu, 10 öğrenilen yanlış, 4 farklı gün); ilerleme bu haftanın etkinliğinden, biten görev student_quest_completions tablosunda bir kez tutulur ve 30 puan ekler. Rozetlerim sayfasında gösterilir."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",

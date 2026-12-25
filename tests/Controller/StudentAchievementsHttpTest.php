@@ -16,6 +16,9 @@ use App\Tests\Support\QuestionBankDbCleanup;
 use App\Tests\Support\SchoolListFixtures;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Clock\Clock;
+use Symfony\Component\Clock\MockClock;
+use Symfony\Component\Clock\NativeClock;
 
 /**
  * X03 oyunlaştırma: the student sees only their own points, level, streak and badges.
@@ -29,6 +32,7 @@ final class StudentAchievementsHttpTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        Clock::set(new NativeClock());
         $this->purge();
         parent::tearDown();
     }
@@ -59,7 +63,9 @@ final class StudentAchievementsHttpTest extends WebTestCase
         self::assertInstanceOf(EntityManagerInterface::class, $em);
         $connection = $em->getConnection();
         $id = $this->fresh($student->getEmail())->getId()->toBinary();
-        $now = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+        // Thursday of ISO week 2026-W52: the week's quests are topics, mistakes and days (tests rests).
+        $now = new \DateTimeImmutable('2026-12-24 10:00:00', new \DateTimeZone('UTC'));
+        Clock::set(new MockClock($now));
         // Three completed topics on three consecutive days ending today, one mastered mistake.
         foreach ([0, 1, 2] as $daysAgo) {
             $at = $now->modify('-'.$daysAgo.' day')->format('Y-m-d H:i:s');
@@ -76,7 +82,13 @@ final class StudentAchievementsHttpTest extends WebTestCase
         $crawler = $client->request('GET', '/ogrenci/rozetlerim');
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('no-store', (string) $client->getResponse()->headers->get('Cache-Control'));
-        self::assertSelectorTextSame('[data-testid="achievements-points"]', '18');
+        // 3 topics × 5 + 1 mistake × 3 + the finished "3 konu" weekly quest (30).
+        self::assertSelectorTextSame('[data-testid="achievements-points"]', '48');
+        self::assertCount(3, $crawler->filter('[data-testid="weekly-quests"] [data-quest]'));
+        self::assertCount(0, $crawler->filter('[data-quest="tests"]'));
+        self::assertCount(1, $crawler->filter('[data-quest="topics"].is-done'));
+        self::assertSelectorTextContains('[data-quest="days"]', '3 / 4');
+        self::assertSelectorTextContains('[data-quest="mistakes"]', '1 / 10');
         self::assertSelectorTextContains('[data-testid="achievements-streak"]', '3 gün');
         self::assertSelectorTextContains('[data-testid="achievements-earned"]', '2 /');
         self::assertCount(1, $crawler->filter('[data-badge="topic_1"].is-earned.is-new'));
@@ -92,7 +104,10 @@ final class StudentAchievementsHttpTest extends WebTestCase
 
         $client->request('GET', '/ogrenci');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('[data-section="achievements"]', '18');
+        self::assertSelectorTextContains('[data-section="achievements"]', '48');
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        self::assertSame(1, (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM student_quest_completions'), 'The quest is stored once.');
 
         // Another student starts from zero and sees none of it.
         $client->loginUser($this->fresh($other->getEmail()));

@@ -43,6 +43,7 @@ final class StudentAchievementsController extends AbstractController
                 'topic' => StudentAchievements::POINTS_PER_TOPIC,
                 'mistake' => StudentAchievements::POINTS_PER_MISTAKE,
             ],
+            'quest_bonus_each' => \App\Gamification\WeeklyQuests::BONUS_POINTS,
         ]);
         $response->headers->set('Cache-Control', 'private, no-store');
 

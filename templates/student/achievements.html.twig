@@ -32,6 +32,22 @@
         </div>
     </section>
 
+    <section class="pui-card pui-card--pad" data-testid="weekly-quests">
+        <div class="pui-section-head">
+            <h2>Haftalık görevler</h2>
+            <span class="pui-copy--muted">Pazar gecesi yenilenir · her görev {{ quest_bonus_each }} puan</span>
+        </div>
+        <ul class="quests">
+            {% for q in a.quests.quests %}
+                <li class="quests__item{% if q.done %} is-done{% endif %}" data-quest="{{ q.key }}">
+                    <span class="quests__title">{% if q.done %}✓ {% endif %}{{ q.title }}{% if q.new %} <span class="pui-pill pui-pill--soft">Yeni tamamlandı</span>{% endif %}</span>
+                    <progress class="achievements-progress" max="{{ q.goal }}" value="{{ q.progress }}" aria-label="{{ q.title }}"></progress>
+                    <span class="quests__meta">{{ q.progress }} / {{ q.goal }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
     <section class="pui-card pui-card--pad">
         <div class="pui-section-head">
             <h2>Rozetler</h2>
@@ -60,6 +76,7 @@
             <li>Her doğru cevap: <strong>{{ points.correct }}</strong> puan (toplam doğru: {{ a.counters.correct }})</li>
             <li>Tamamladığın her konu: <strong>{{ points.topic }}</strong> puan (biten konu: {{ a.counters.topics }})</li>
             <li>Yanlışlarım'da tekrar çözüp öğrendiğin her soru: <strong>{{ points.mistake }}</strong> puan (öğrenilen: {{ a.counters.mistakes }})</li>
+            <li>Tamamladığın her haftalık görev: <strong>{{ quest_bonus_each }}</strong> puan (görevlerden: {{ a.quest_bonus }} puan)</li>
         </ul>
     </section>
 </div>
