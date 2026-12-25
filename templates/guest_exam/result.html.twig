@@ -1,0 +1,29 @@
+{% extends 'guest_exam/_layout.html.twig' %}
+
+{% block title %}Deneme sonucun — Testlig{% endblock %}
+
+{% block body %}
+<div class="catalog-wrap guest-exam__wrap">
+    <p class="guest-exam__meta">{{ result.grade }}. sınıf · {{ result.subject }}</p>
+    <h1 class="guest-exam__heading">{{ result.title }}</h1>
+    <section class="guest-exam__score" data-testid="guest-exam-score">
+        <strong class="guest-exam__percent">%{{ result.percent }}</strong>
+        <span>{{ result.correct }} doğru · {{ result.wrong }} yanlış · {{ result.blank }} boş ({{ result.count }} soru)</span>
+    </section>
+    {% if claimed %}
+        <p class="guest-exam__lead">Bu deneme bir hesaba aktarıldı.</p>
+    {% else %}
+        <section class="guest-exam__claim" data-testid="guest-exam-claim">
+            <h2>Doğru cevapları ve çözümleri gör</h2>
+            <p>Ücretsiz öğrenci hesabı aç ya da giriş yap. Sınıfını seçtiğinde bu deneme hesabına eklenir; yanlışların "Yanlışlarım"a düşer.</p>
+            <div class="catalog-cta__actions">
+                {% if feature_enabled('registration') %}
+                    <a class="btn btn--cta" href="{{ path('app_register') }}">Ücretsiz hesap oluştur</a>
+                {% endif %}
+                <a class="btn btn--ghost" href="{{ path('app_login') }}">Giriş yap</a>
+            </div>
+        </section>
+    {% endif %}
+    <p><a href="{{ path('app_guest_exam_index') }}">Başka bir deneme çöz</a></p>
+</div>
+{% endblock %}

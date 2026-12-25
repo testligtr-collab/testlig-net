@@ -123,9 +123,26 @@ final class NewsArticleFlowTest extends WebTestCase
         $published->request('GET', '/haberler');
         self::assertSelectorTextContains('body', 'Yayin Haber Basligi');
         self::assertStringNotContainsString('Taslak Haber Basligi', (string) $published->getResponse()->getContent());
+        // M27 categories on the public list: one chip per category with a published article.
+        $chip = $published->getCrawler()->filter('[data-testid="news-filters"] a')->eq(1);
+        self::assertCount(1, $chip);
+        $published->request('GET', (string) $chip->attr('href'));
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="news-list"]', 'Yayin Haber Basligi');
+        $published->request('GET', '/haberler?kategori=olmayan-kategori');
+        self::assertResponseStatusCodeSame(404);
+        $published->request('GET', '/haberler?kategori=<b>');
+        self::assertResponseStatusCodeSame(404);
         $published->request('GET', '/haberler/yayin-haber-basligi');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h1', 'Yayin Haber Basligi');
+        self::assertSelectorExists('link[rel="canonical"][href$="/haberler/yayin-haber-basligi"]');
+        $ld = $published->getCrawler()->filter('script[type="application/ld+json"]');
+        self::assertCount(1, $ld);
+        $data = json_decode($ld->text(), true, 512, \JSON_THROW_ON_ERROR);
+        self::assertIsArray($data);
+        self::assertSame('NewsArticle', $data['@type']);
+        self::assertSame('Yayin Haber Basligi', $data['headline']);
         $published->request('GET', '/');
         self::assertSelectorTextContains('#haberler', 'Yayin Haber Basligi');
         self::assertStringNotContainsString('Taslak Haber Basligi', (string) $published->getResponse()->getContent());

@@ -28,6 +28,7 @@ final class FeatureFlagsTest extends TestCase
         self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::BotProtection));
         self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::HighSchool));
         self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::InteractiveCatalog));
+        self::assertFalse($defaults->isFeatureEnabled(FeatureFlag::GuestExam));
         self::assertSame('Lise (9–12, TYT/AYT)', FeatureFlag::HighSchool->label());
         self::assertSame([], $defaults->featureFlags);
     }
@@ -35,7 +36,7 @@ final class FeatureFlagsTest extends TestCase
     public function testTheAgreedFlagsIncludeBotProtectionOffByDefault(): void
     {
         self::assertSame(
-            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news', 'bot_protection', 'high_school', 'interactive_catalog'],
+            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news', 'bot_protection', 'high_school', 'interactive_catalog', 'guest_exam'],
             FeatureFlag::keys(),
         );
         foreach (FeatureFlag::cases() as $flag) {

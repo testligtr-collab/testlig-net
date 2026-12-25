@@ -275,6 +275,8 @@ enum SecurityAuditAction: string
     case SupportTicketReplied = 'support_ticket_replied';
     case BranchClassroomAssigned = 'branch_classroom_assigned';
     case BranchClassroomRemoved = 'branch_classroom_removed';
+    case TeacherProfileVerified = 'teacher_profile_verified';
+    case TeacherProfileUnverified = 'teacher_profile_unverified';
     case SupportTicketFollowedUp = 'support_ticket_followed_up';
     case SupportTicketClosed = 'support_ticket_closed';
     case FeedbackCreated = 'feedback_created';
@@ -290,6 +292,7 @@ enum SecurityAuditAction: string
     case QuestionReportClosed = 'question_report_closed';
     case PersonalWorkspacePurged = 'personal_workspace_purged';
     case YearEndPromotionApplied = 'year_end_promotion_applied';
+    case TrialSettingsUpdated = 'trial_settings_updated';
     case PrivacyDataExported = 'privacy_data_exported';
     case PrivacyErasureRequested = 'privacy_erasure_requested';
     case PrivacyRequestCompleted = 'privacy_request_completed';
