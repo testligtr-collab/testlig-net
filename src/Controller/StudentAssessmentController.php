@@ -12,6 +12,7 @@ use App\Exception\AssessmentAttemptException;
 use App\Exception\StudentPracticeException;
 use App\Question\Report\QuestionReportException;
 use App\Question\Report\QuestionReportManager;
+use App\Report\StudentSavedQuestions;
 use App\Service\StudentAssessmentPractice;
 use App\Service\StudentProfileManager;
 use App\Service\StudentTestHistoryQuery;
@@ -33,6 +34,7 @@ final class StudentAssessmentController extends AbstractController
         private readonly StudentAssessmentPractice $practice,
         private readonly StudentTestHistoryQuery $historyQuery,
         private readonly QuestionReportManager $questionReports,
+        private readonly StudentSavedQuestions $savedQuestions,
     ) {
     }
 
@@ -221,6 +223,7 @@ final class StudentAssessmentController extends AbstractController
             'result' => $view,
             'report_reasons' => QuestionReportReason::cases(),
             'code' => strtolower($code),
+            'saved_keys' => $this->savedQuestions->keysFor($user),
         ]);
     }
 

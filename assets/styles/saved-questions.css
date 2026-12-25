@@ -1,0 +1,16 @@
+/* Görev 91: Kaydettiklerim */
+.saved-page { display: grid; gap: 1rem; }
+.saved-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.saved-filter__chip { padding: .3rem .8rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #334155; text-decoration: none; font-size: .9rem; }
+.saved-filter__chip.is-active { background: var(--panel-accent, #2563eb); border-color: transparent; color: #fff; }
+.saved-item { min-width: 0; overflow-wrap: anywhere; }
+.saved-item__head { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .5rem; }
+.saved-item__meta { color: #64748b; font-size: .88rem; }
+.saved-item__correct strong { color: #15803d; }
+.saved-item__explanation { margin-top: .5rem; border-top: 1px dashed #e2e8f0; padding-top: .5rem; }
+.saved-note { margin-top: .75rem; display: grid; gap: .45rem; }
+.saved-note label { display: grid; gap: .3rem; font-weight: 600; }
+.saved-note textarea { width: 100%; max-width: 40rem; border: 1px solid #e2e8f0; border-radius: 10px; padding: .55rem .7rem; font: inherit; }
+.saved-note .pui-btn { justify-self: start; }
+.saved-question-actions { margin-top: .6rem; }
+.saved-question-actions form { display: inline; }

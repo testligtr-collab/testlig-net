@@ -1397,6 +1397,7 @@
       "evidence": [
         "5 Ekim devir hedefi",
         "Yanlışlarım (24.12.2026): öğrenci son 30 bitmiş testindeki yanlış/boş soruları doğru cevap ve çözümle görür, derse göre süzer (/ogrenci/yanlislarim, StudentMistakeNotebook; sonuç sayfasıyla aynı okuyucu, aynı erişim). Günlük plan, favori/not ve adaptif tekrar yok.",
+        "2026-12-25 kod (Görev 91): öğrenci bitmiş sonuç sayfasında soruyu kaydeder, /ogrenci/kaydettiklerim üzerinde soru metni, kendi cevabı, doğru cevap, çözüm ve en fazla 300 karakter not görür. Kayıt student_saved_questions; soru kopyalanmaz. Başkasının kodu 404, CSRF hatalı 403, 301. kayıt reddedilir. Durum partial. Main merge, deploy ve production kabulü yoktur.",
         "Yanlışlarım defteri (#354) ve tekrar çöz/öğrenildi (#363); günlük plan ve adaptif tekrar eksik"
       ],
       "pr_links": [

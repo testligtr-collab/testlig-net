@@ -2,6 +2,11 @@
 
 {% block title %}Sonuç — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/saved-questions.css') }}">
+{% endblock %}
+
 {% block student_content %}
 <div class="pui-page">
     <a class="pui-back" href="{{ path('app_student_tests') }}">← Testlere dön</a>
@@ -47,6 +52,22 @@
                         <p class="pui-copy">Cevabın: {% if question.student_answer %}{{ question.student_answer }}{% else %}Boş{% endif %}</p>
                         <p class="pui-copy">Doğru cevap: {{ question.correct_answer }}</p>
                         <p class="pui-pill pui-pill--soft">{{ question.label }}</p>
+                        {% set saved_key = code ~ ':' ~ question.position %}
+                        <div class="saved-question-actions">
+                            {% if saved_keys[saved_key]|default(false) %}
+                                <form method="post" action="{{ path('app_student_saved_question_remove') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('saved_question') }}">
+                                    <input type="hidden" name="key" value="{{ saved_key }}">
+                                    <button class="pui-btn pui-btn--ghost" type="submit" data-testid="saved-question-remove">Kaydedildi · Kaldır</button>
+                                </form>
+                            {% else %}
+                                <form method="post" action="{{ path('app_student_saved_question_save') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('saved_question') }}">
+                                    <input type="hidden" name="key" value="{{ saved_key }}">
+                                    <button class="pui-btn pui-btn--solid" type="submit" data-testid="saved-question-save">Kaydet</button>
+                                </form>
+                            {% endif %}
+                        </div>
                         {% if question.explanation %}
                             <div class="student-test-explanation">
                                 {% if question.explanation_blocks|default([]) is not empty %}
