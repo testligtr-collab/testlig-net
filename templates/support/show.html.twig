@@ -32,5 +32,39 @@
             <p class="pui-muted-copy" role="status" data-testid="support-reply-empty">Talebin henüz yanıtlanmadı. Yanıt geldiğinde burada görünecek.</p>
         {% endif %}
     </section>
+
+    {% for message in messages %}
+        <section class="pui-card pui-card--pad support-message{% if message.fromStaff %} support-message--staff{% endif %}" data-testid="support-message">
+            <h2 class="pui-title-sm">{% if message.fromStaff %}Destek yanıtı{% else %}Mesajın{% endif %}</h2>
+            <div class="pui-body-copy">{{ message.body|nl2br }}</div>
+            <p class="pui-muted-copy">{{ message.createdAt|date('d.m.Y H:i', 'Europe/Istanbul') }}</p>
+        </section>
+    {% endfor %}
+
+    {% if ticket.status.value == 'closed' %}
+        <p class="pui-muted-copy" role="status" data-testid="support-closed">Bu talep kapandı. Yeni bir sorun için <a href="{{ path('app_support_new') }}">yeni talep aç</a>.</p>
+    {% else %}
+        <section class="pui-card pui-card--pad" aria-labelledby="support-follow-heading">
+            {% if ticket.replyBody is not null %}
+            <h2 id="support-follow-heading" class="pui-title-sm">Yeniden yaz</h2>
+            <form method="post" action="{{ path('app_support_follow_up', {id: ticket.id.toRfc4122()}) }}" data-testid="support-follow-up-form">
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_thread_id) }}">
+                <input type="hidden" name="expected_version" value="{{ ticket.version }}">
+                <label class="pui-field">
+                    <span class="sr-only">Mesaj</span>
+                    <textarea name="message" rows="4" minlength="{{ body_min }}" maxlength="{{ body_max }}" required></textarea>
+                </label>
+                <button type="submit" class="pui-btn pui-btn--solid">Gönder</button>
+            </form>
+            {% else %}
+            <h2 id="support-follow-heading" class="sr-only">Talep işlemleri</h2>
+            {% endif %}
+            <form method="post" action="{{ path('app_support_close', {id: ticket.id.toRfc4122()}) }}" class="support-close" data-testid="support-close-form">
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_thread_id) }}">
+                <input type="hidden" name="expected_version" value="{{ ticket.version }}">
+                <button type="submit" class="pui-btn pui-btn--ghost">Sorunum çözüldü, talebi kapat</button>
+            </form>
+        </section>
+    {% endif %}
 </div>
 {% endblock %}

@@ -284,6 +284,8 @@ final class SecurityAuditListLabels
         'support_ticket_replied' => 'Destek talebi yanıtlandı',
         'teacher_profile_verified' => 'Öğretmen profili onaylandı',
         'teacher_profile_unverified' => 'Öğretmen profil onayı kaldırıldı',
+        'support_ticket_followed_up' => 'Destek talebine yeniden yazıldı',
+        'support_ticket_closed' => 'Destek talebi kapatıldı',
         'feedback_created' => 'Geri bildirim gönderildi',
         'feedback_reviewed' => 'Geri bildirim incelendi',
         'feedback_marked_spam' => 'Geri bildirim spam olarak işaretlendi',

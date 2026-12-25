@@ -56,9 +56,16 @@ class HomeworkEvaluation
     #[ORM\Column(type: Types::TEXT, length: 16777215, nullable: true)]
     private ?string $feedback;
 
+    /** @var array{criteria: list<array{name: string, max: int, score: int}>, total: int, max_total: int}|null */
+    #[ORM\Column(name: 'rubric_scores', type: Types::JSON, nullable: true)]
+    private ?array $rubricScores = null;
+
     #[ORM\Column(name: 'recorded_at', type: Types::DATETIME_IMMUTABLE, options: ['comment' => 'UTC'])]
     private \DateTimeImmutable $recordedAt;
 
+    /**
+     * @param array{criteria: list<array{name: string, max: int, score: int}>, total: int, max_total: int}|null $rubricScores
+     */
     private function __construct(
         HomeworkSubmission $submission,
         User $evaluatedByUser,
@@ -67,7 +74,9 @@ class HomeworkEvaluation
         ?string $feedback,
         ?self $supersedes,
         \DateTimeImmutable $now,
+        ?array $rubricScores = null,
     ) {
+        $this->rubricScores = $rubricScores;
         $this->id = new UuidV7();
         $this->submission = $submission;
         $this->evaluatedByUser = $evaluatedByUser;
@@ -80,6 +89,8 @@ class HomeworkEvaluation
 
     /**
      * @internal prefer HomeworkEvaluationManager
+     *
+     * @param array{criteria: list<array{name: string, max: int, score: int}>, total: int, max_total: int}|null $rubricScores
      */
     public static function record(
         HomeworkSubmission $submission,
@@ -89,8 +100,17 @@ class HomeworkEvaluation
         ?string $feedback,
         ?self $supersedes,
         \DateTimeImmutable $now,
+        ?array $rubricScores = null,
     ): self {
-        return new self($submission, $evaluatedByUser, $evaluatedByMembership, $label, $feedback, $supersedes, $now);
+        return new self($submission, $evaluatedByUser, $evaluatedByMembership, $label, $feedback, $supersedes, $now, $rubricScores);
+    }
+
+    /**
+     * @return array{criteria: list<array{name: string, max: int, score: int}>, total: int, max_total: int}|null
+     */
+    public function getRubricScores(): ?array
+    {
+        return $this->rubricScores;
     }
 
     public function getId(): Uuid

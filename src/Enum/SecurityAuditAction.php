@@ -275,6 +275,8 @@ enum SecurityAuditAction: string
     case SupportTicketReplied = 'support_ticket_replied';
     case TeacherProfileVerified = 'teacher_profile_verified';
     case TeacherProfileUnverified = 'teacher_profile_unverified';
+    case SupportTicketFollowedUp = 'support_ticket_followed_up';
+    case SupportTicketClosed = 'support_ticket_closed';
     case FeedbackCreated = 'feedback_created';
     case FeedbackReviewed = 'feedback_reviewed';
     case FeedbackMarkedSpam = 'feedback_marked_spam';

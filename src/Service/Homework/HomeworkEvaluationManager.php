@@ -51,12 +51,16 @@ final class HomeworkEvaluationManager
     ) {
     }
 
+    /**
+     * @param array<mixed> $rawRubricScores posted score per rubric criterion (by index); required when the homework has a rubric
+     */
     public function record(
         User $actor,
         Uuid $submissionId,
         string $rawLabel,
         string $rawFeedback,
         ?Uuid $expectedCurrentEvaluationId,
+        array $rawRubricScores = [],
     ): HomeworkEvaluation {
         $actorId = $actor->getId();
 
@@ -67,6 +71,7 @@ final class HomeworkEvaluationManager
                 $rawLabel,
                 $rawFeedback,
                 $expectedCurrentEvaluationId,
+                $rawRubricScores,
             ): HomeworkEvaluation|HomeworkEvaluationException {
                 $peek = $this->entityManager->createQueryBuilder()
                     ->select('s', 'a', 'c', 'i', 'y')
@@ -167,6 +172,16 @@ final class HomeworkEvaluationManager
                     return HomeworkEvaluationException::invalidInput(['feedback' => $e->getMessage()]);
                 }
 
+                $rubricScores = null;
+                $rubric = $assignment->getDefinition()->getRubric();
+                if (null !== $rubric) {
+                    try {
+                        $rubricScores = HomeworkRubric::scores($rubric, $rawRubricScores);
+                    } catch (\InvalidArgumentException $e) {
+                        return HomeworkEvaluationException::invalidInput(['rubric' => $e->getMessage()]);
+                    }
+                }
+
                 $now = UtcInstant::ensure($this->clock->now());
                 $evaluation = HomeworkEvaluation::record(
                     $submission,
@@ -176,6 +191,7 @@ final class HomeworkEvaluationManager
                     $feedback,
                     $current,
                     $now,
+                    $rubricScores,
                 );
                 $this->entityManager->persist($evaluation);
                 $this->entityManager->flush();
