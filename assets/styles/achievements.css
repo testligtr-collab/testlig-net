@@ -32,3 +32,4 @@
 .daily-plan__item.is-done .daily-plan__title { color: #166534; }
 .daily-plan__hint { font-size: .85rem; color: #64748b; }
 .daily-plan__all { margin: .6rem 0 0; color: #166534; font-weight: 600; }
+.daily-plan__due { margin: .6rem 0 0; }
