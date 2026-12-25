@@ -293,4 +293,6 @@ enum SecurityAuditAction: string
     case StudentNoteWritten = 'student_note_written';
     case AttendanceRecorded = 'attendance_recorded';
     case AnnouncementPublished = 'announcement_published';
+    case InstitutionEventCreated = 'institution_event_created';
+    case InstitutionEventCancelled = 'institution_event_cancelled';
 }

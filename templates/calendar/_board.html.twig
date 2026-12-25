@@ -1,0 +1,30 @@
+{% if months is empty %}
+    <p class="ical-empty">{{ empty }}</p>
+{% else %}
+    {% for month in months %}
+        <section class="ical-month">
+            <h2>{{ month.label }}</h2>
+            <ul class="ical-list">
+                {% for event in month.events %}
+                    <li class="ical-item{{ event.past ? ' ical-item--past' : '' }}{{ event.cancelled ? ' ical-item--cancelled' : '' }}">
+                        <p class="ical-item__meta">{{ event.date_label }} · {{ event.kind }} · {{ event.classroom }}</p>
+                        <h3>{{ event.title }}</h3>
+                        {% if event.description %}
+                            <p class="ical-item__desc">{{ event.description }}</p>
+                        {% endif %}
+                        {% if event.cancelled %}
+                            <p class="ical-item__flag">İptal edildi</p>
+                        {% endif %}
+                        {% if event.can_cancel %}
+                            <form method="post" action="{{ path('app_institution_calendar') }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('institution_calendar') }}">
+                                <input type="hidden" name="cancel" value="{{ event.reference }}">
+                                <button type="submit">İptal et</button>
+                            </form>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endfor %}
+{% endif %}

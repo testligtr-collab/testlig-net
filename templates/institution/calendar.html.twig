@@ -1,0 +1,82 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Takvim — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-calendar.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<section class="ical">
+    <h1>Takvim</h1>
+    <p class="inst-lead">Kurum ve sınıf etkinliklerini buradan ekleyin. İptal edilen etkinlik silinmez; öğrenci ve öğretmen listesinde görünmez.</p>
+    {% for message in app.flashes('success') %}
+        <p class="ical-flash ical-flash--ok" role="status">{{ message }}</p>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <p class="form-error" role="alert">{{ message }}</p>
+    {% endfor %}
+
+    <section class="student-form-card">
+        <h2>Etkinlik ekle</h2>
+        <form method="post" action="{{ path('app_institution_calendar') }}" data-testid="calendar-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('institution_calendar') }}">
+            <p>
+                <label for="ical-title">Başlık</label>
+                <input id="ical-title" name="title" maxlength="120" required>
+            </p>
+            <p>
+                <label for="ical-kind">Tür</label>
+                <select id="ical-kind" name="kind" required>
+                    {% for kind in kinds %}
+                        <option value="{{ kind.value }}">{{ kind.label }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p>
+                <label for="ical-start">Başlangıç</label>
+                <input id="ical-start" type="date" name="starts_on" required>
+            </p>
+            <p>
+                <label for="ical-end">Bitiş (isteğe bağlı)</label>
+                <input id="ical-end" type="date" name="ends_on">
+            </p>
+            <p>
+                <label for="ical-classroom">Sınıf</label>
+                <select id="ical-classroom" name="classroom">
+                    <option value="">Tüm kurum</option>
+                    {% for classroom in classrooms %}
+                        <option value="{{ classroom.reference }}">{{ classroom.name }}</option>
+                    {% endfor %}
+                </select>
+            </p>
+            <p>
+                <label for="ical-description">Açıklama</label>
+                <textarea id="ical-description" name="description" maxlength="1000" rows="3"></textarea>
+            </p>
+            <button type="submit">Ekle</button>
+        </form>
+    </section>
+
+    <h2>Önümüzdeki etkinlikler</h2>
+    {% include 'calendar/_board.html.twig' with {months: upcoming, empty: 'Önümüzdeki etkinlik yok.'} only %}
+
+    <h2>Son 30 gün</h2>
+    {% if past is empty %}
+        <p class="ical-empty">Son 30 günde etkinlik yok.</p>
+    {% else %}
+        <ul class="ical-list">
+            {% for event in past %}
+                <li class="ical-item ical-item--past{{ event.cancelled ? ' ical-item--cancelled' : '' }}">
+                    <p class="ical-item__meta">{{ event.date_label }} · {{ event.kind }} · {{ event.classroom }}</p>
+                    <h3>{{ event.title }}</h3>
+                    {% if event.cancelled %}
+                        <p class="ical-item__flag">İptal edildi</p>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Takvim — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-calendar.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<section class="ical">
+    <h1>Takvim</h1>
+    <p>Kurumunun ve atandığın sınıfların önümüzdeki 60 gündeki etkinlikleri.</p>
+    {% include 'calendar/_board.html.twig' with {months: months, empty: 'Önümüzdeki 60 günde etkinlik yok.'} only %}
+</section>
+{% endblock %}
