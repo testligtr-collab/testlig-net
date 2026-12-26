@@ -8,6 +8,7 @@ use App\Entity\User;
 use App\Enum\UserRole;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\TeacherProfessionalProfileManager;
+use App\Repository\SubjectRepository;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -29,6 +30,7 @@ final class TeacherOnboardingSubscriber implements EventSubscriberInterface
         private readonly TeacherProfessionalProfileManager $profiles,
         private readonly ActiveVerifiedUserPolicy $activeVerifiedUsers,
         private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly ?SubjectRepository $subjects = null,
     ) {
     }
 
@@ -69,8 +71,17 @@ final class TeacherOnboardingSubscriber implements EventSubscriberInterface
             return;
         }
 
-        if ($this->profiles->needsFirstLogin($user)) {
+        if ($this->profiles->needsFirstLogin($user) && $this->catalogOpen()) {
             $event->setResponse(new RedirectResponse($this->urlGenerator->generate(self::PROFILE_ROUTE)));
         }
+    }
+
+    /**
+     * The first-login form needs at least one active subject. While the catalog is empty the
+     * form cannot be completed, so the workspace stays open instead of looping on the profile.
+     */
+    private function catalogOpen(): bool
+    {
+        return !$this->subjects instanceof SubjectRepository || [] !== $this->subjects->findActiveOrdered();
     }
 }

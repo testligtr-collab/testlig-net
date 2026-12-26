@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 namespace App\Service\Panel;
 
+use App\Calendar\InstitutionCalendarManager;
+use App\Entity\User;
 use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\FeatureFlags;
+use App\Security\AdminAuthorization;
+use App\Service\Admin\ContentWorkspaceSummary;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
@@ -22,6 +27,10 @@ final class PanelNavBuilder
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly RequestStack $requestStack,
         private readonly ?FeatureFlags $featureFlags = null,
+        private readonly ?Security $security = null,
+        private readonly ?AdminAuthorization $adminAuthorization = null,
+        private readonly ?ContentWorkspaceSummary $workspaceSummary = null,
+        private readonly ?InstitutionCalendarManager $calendar = null,
     ) {
     }
 
@@ -51,11 +60,15 @@ final class PanelNavBuilder
     public function build(string $role, ?string $current = null): array
     {
         $config = $this->roleConfig($role);
+        $hidden = 'teacher' === $role ? $this->hiddenWorkspaceItems() : [];
         $route = (string) ($this->requestStack->getCurrentRequest()?->attributes->get('_route') ?? '');
 
         /** @var array<string, array{id: string, label: string, href: string, current: bool, icon: string}> $items */
         $items = [];
         foreach ($config['items'] as $spec) {
+            if (\in_array($spec['id'], $hidden, true)) {
+                continue;
+            }
             if (
                 \in_array($spec['id'], ['games', 'simulations'], true)
                 && $this->featureFlags instanceof FeatureFlags
@@ -220,6 +233,7 @@ final class PanelNavBuilder
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Sınıf', 'items' => ['classrooms', 'personal', 'homeworks', 'calendar']],
                     ['label' => 'Üretim', 'items' => ['contents', 'questions', 'tests', 'qna']],
+                    ['label' => 'Yönetim', 'items' => ['curriculum', 'tigi', 'support_desk']],
                     ['label' => 'Hesap', 'items' => ['profile', 'announcements', 'notifications', 'support']],
                 ],
                 'items' => [
@@ -232,6 +246,9 @@ final class PanelNavBuilder
                     ['id' => 'questions', 'label' => 'Soru bankası', 'route' => 'app_teacher_question_bank', 'icon' => 'questions', 'prefixes' => ['app_teacher_question_bank', 'app_admin_question']],
                     ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_admin_tests', 'icon' => 'tests', 'prefixes' => ['app_admin_test']],
                     ['id' => 'qna', 'label' => 'Soru-Cevap', 'route' => 'app_workspace_qna_index', 'icon' => 'questions', 'prefixes' => ['app_workspace_qna']],
+                    ['id' => 'curriculum', 'label' => 'Programlar', 'route' => 'app_admin_curriculum', 'icon' => 'catalog', 'prefixes' => ['app_admin_curriculum']],
+                    ['id' => 'tigi', 'label' => 'Tigi', 'route' => 'app_admin_tigi', 'icon' => 'support', 'prefixes' => ['app_admin_tigi']],
+                    ['id' => 'support_desk', 'label' => 'Destek talepleri', 'route' => 'app_admin_support', 'icon' => 'support', 'prefixes' => ['app_admin_support']],
                     ['id' => 'profile', 'label' => 'Mesleki profil', 'route' => 'app_teacher_profile', 'icon' => 'users', 'routes' => ['app_teacher_profile']],
                     ['id' => 'announcements', 'label' => 'Duyurular', 'route' => 'app_teacher_announcements', 'icon' => 'bell', 'routes' => ['app_teacher_announcements']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
@@ -272,6 +289,54 @@ final class PanelNavBuilder
             ],
             default => throw new \InvalidArgumentException(\sprintf('Unknown panel role "%s".', $role)),
         };
+    }
+
+    /**
+     * Workspace (teacher shell) items the signed-in account cannot open.
+     *
+     * Presentation only: each controller still enforces its own access rule. Teacher-only
+     * pages are hidden from moderators, the expert Q&A queue from non-experts, and the
+     * platform modules (programs, Tigi, support desk) from accounts without that grant.
+     *
+     * @return list<string>
+     */
+    private function hiddenWorkspaceItems(): array
+    {
+        $user = $this->security?->getUser();
+        if (!$user instanceof User || !$this->adminAuthorization instanceof AdminAuthorization) {
+            return ['curriculum', 'tigi', 'support_desk'];
+        }
+        $hidden = [];
+        if (!$this->security->isGranted('ROLE_TEACHER')) {
+            array_push($hidden, 'classrooms', 'personal', 'homeworks', 'calendar', 'profile', 'announcements');
+        } else {
+            if ($this->workspaceSummary instanceof ContentWorkspaceSummary && 0 === $this->workspaceSummary->activeClassroomCount($user)) {
+                array_push($hidden, 'classrooms', 'homeworks');
+            }
+            if ($this->calendar instanceof InstitutionCalendarManager && !$this->calendar->teacherMayRead($user)) {
+                $hidden[] = 'calendar';
+            }
+        }
+        if (!$this->adminAuthorization->canAccessExpertQnaQueue($user)) {
+            $hidden[] = 'qna';
+        }
+        if (!$this->adminAuthorization->canViewLearningContentWorkspace($user)) {
+            $hidden[] = 'contents';
+        }
+        if (!$this->adminAuthorization->canViewTestBank($user)) {
+            $hidden[] = 'tests';
+        }
+        if (!$this->adminAuthorization->canViewCurriculum($user)) {
+            $hidden[] = 'curriculum';
+        }
+        if (!$this->adminAuthorization->canManageTigi($user)) {
+            $hidden[] = 'tigi';
+        }
+        if (!$this->adminAuthorization->canManageSupport($user)) {
+            $hidden[] = 'support_desk';
+        }
+
+        return $hidden;
     }
 
     /**

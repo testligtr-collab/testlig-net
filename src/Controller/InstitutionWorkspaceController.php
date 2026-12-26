@@ -719,7 +719,7 @@ final class InstitutionWorkspaceController extends AbstractController
             $targetOptions[] = ['reference' => $ref, 'name' => $year->getName()];
         }
 
-        return $this->render('institution/year_promotion.html.twig', $this->frame($this->gate->resolve($this->account()), 'classrooms', [
+        return $this->render('institution/year_promotion.html.twig', $this->frame($this->gate->resolve($this->account()), 'years', [
             'source' => $source,
             'target' => $target,
             'target_reference' => null !== $target ? $this->hasher->workspaceReference('academic_year', $target->getId()) : null,
@@ -845,7 +845,7 @@ final class InstitutionWorkspaceController extends AbstractController
      */
     private function yearPage(Institution $institution, ?string $error, array $values): Response
     {
-        return $this->render('institution/academic_years.html.twig', $this->frame($this->gate->resolve($this->account()), 'classrooms', [
+        return $this->render('institution/academic_years.html.twig', $this->frame($this->gate->resolve($this->account()), 'years', [
             'years' => $this->query->academicYears($institution),
             'error' => $error,
             'values' => $values,
