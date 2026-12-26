@@ -18,6 +18,37 @@
             <a href="{{ path('app_teacher_test_grading', {reference: reference}) }}">Puanla</a>
         </p>
     {% endif %}
+    {% if code_exam|default(null) is not null %}
+        <section class="workspace-card results-code-exam" data-testid="results-code-exam">
+            <h2>Kodla giriş</h2>
+            <p>Hesabı olmayan öğrenciler <strong>{{ url('app_code_exam_enter') }}</strong> adresinde bu kodu ve adlarını yazarak testi çözebilir. Sonuçları aşağıda adlarıyla görünür.</p>
+            {% if code_exam.code %}
+                <p class="results-code-exam__code" data-testid="exam-code">{{ code_exam.code }}</p>
+            {% endif %}
+            {% if code_exam.open %}
+                <form method="post" action="{{ path('app_teacher_exam_code_issue', {reference: reference}) }}" class="pui-inline-form">
+                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_exam_code') }}">
+                    <button class="btn" type="submit">{{ code_exam.code ? 'Kodu yenile' : 'Sınav kodu oluştur' }}</button>
+                </form>
+            {% endif %}
+            {% if code_exam.code %}
+                <form method="post" action="{{ path('app_teacher_exam_code_revoke', {reference: reference}) }}" class="pui-inline-form">
+                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_exam_code') }}">
+                    <button class="btn btn--ghost" type="submit">Kodu kapat</button>
+                </form>
+            {% endif %}
+            {% if code_exam.results is not empty %}
+                <table class="pui-table" data-testid="code-exam-results">
+                    <thead><tr><th>Ad</th><th>Doğru</th><th>Başarı</th></tr></thead>
+                    <tbody>
+                        {% for row in code_exam.results %}
+                            <tr><td>{{ row.name }}</td><td>{{ row.correct }} / {{ row.count }}</td><td>%{{ row.percent }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </section>
+    {% endif %}
     <p class="results-downloads">
         <a class="btn" href="{{ path('app_teacher_test_results_xlsx', {reference: reference}) }}" data-testid="results-xlsx">Excel indir</a>
         <a class="btn btn--ghost" href="{{ path('app_teacher_test_results_print', {reference: reference}) }}" data-testid="results-print-link">Yazdır / PDF</a>

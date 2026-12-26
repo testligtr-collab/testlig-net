@@ -36,7 +36,8 @@ final class GuestExamClaimer
     public function claim(User $student, ?string $token): ?array
     {
         $run = $this->guestExam->runFor($token);
-        if (!$run instanceof GuestExamRun || !$run->isFinished() || null !== $run->getClaimResult()) {
+        // A run started with a teacher's exam code belongs to that class assignment, not to practice.
+        if (!$run instanceof GuestExamRun || !$run->isFinished() || null !== $run->getClaimResult() || null !== $run->getAccessCode()) {
             return null;
         }
         $profile = $this->profiles->findForUser($student);

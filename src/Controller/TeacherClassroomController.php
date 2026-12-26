@@ -25,6 +25,8 @@ final class TeacherClassroomController extends AbstractController
         private readonly InstitutionDeliveryReport $report,
         private readonly InstitutionClassroomTestAssigner $assigner,
         private readonly \App\Assessment\ManualGrading\TeacherGradingQueue $grading,
+        private readonly \App\GuestExam\ExamCodeEntry $examCodes,
+        private readonly \App\FeatureFlag\FeatureFlags $featureFlags,
     ) {
     }
 
@@ -105,9 +107,20 @@ final class TeacherClassroomController extends AbstractController
             throw new NotFoundHttpException('Not Found');
         }
 
+        $codeExam = null;
+        if ($this->featureFlags->isEnabled(\App\FeatureFlag\FeatureFlag::CodeExam) && $this->examCodes->supports($delivery)) {
+            $active = $this->examCodes->activeFor($delivery);
+            $codeExam = [
+                'code' => null !== $active && $this->examCodes->isOpen($delivery) ? $active->getCode() : null,
+                'open' => $this->examCodes->isOpen($delivery),
+                'results' => $this->examCodes->resultsFor($delivery),
+            ];
+        }
+
         return $this->render('teacher/test_results.html.twig', [
             'reference' => strtolower($reference),
             'report' => $page,
+            'code_exam' => $codeExam,
             'pending_grades' => $this->grading->pendingCount($delivery),
         ]);
     }
@@ -153,6 +166,47 @@ final class TeacherClassroomController extends AbstractController
         }
 
         return $this->redirectToRoute('app_teacher_test_grading', ['reference' => strtolower($reference)]);
+    }
+
+    #[Route('/atamalar/{reference}/sinav-kodu', name: 'app_teacher_exam_code_issue', methods: ['POST'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function issueExamCode(Request $request, string $reference): Response
+    {
+        return $this->changeExamCode($request, $reference, true);
+    }
+
+    #[Route('/atamalar/{reference}/sinav-kodu/kapat', name: 'app_teacher_exam_code_revoke', methods: ['POST'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function revokeExamCode(Request $request, string $reference): Response
+    {
+        return $this->changeExamCode($request, $reference, false);
+    }
+
+    private function changeExamCode(Request $request, string $reference, bool $issue): Response
+    {
+        if (!$this->isCsrfTokenValid('teacher_exam_code', $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('Geçersiz istek.');
+        }
+        $actor = $this->account();
+        $delivery = $this->report->deliveryForTeacher($actor, strtolower($reference));
+        if (null === $delivery) {
+            throw new NotFoundHttpException('Not Found');
+        }
+        if ($issue) {
+            if (!$this->examCodes->isOpen($delivery)) {
+                $this->addFlash('error', 'Sınav kodu yalnız açık bir atama için verilebilir.');
+            } else {
+                try {
+                    $code = $this->examCodes->issue($actor, $delivery);
+                    $this->addFlash('success', 'Sınav kodu hazır: '.$code->getCode());
+                } catch (\App\GuestExam\GuestExamException $exception) {
+                    $this->addFlash('error', $exception->getMessage());
+                }
+            }
+        } else {
+            $this->examCodes->revoke($actor, $delivery);
+            $this->addFlash('success', 'Sınav kodu kapatıldı. Kodla yeni giriş yapılamaz.');
+        }
+
+        return $this->redirectToRoute('app_teacher_test_results', ['reference' => strtolower($reference)]);
     }
 
     #[Route('/atamalar/{reference}/sonuclar.xlsx', name: 'app_teacher_test_results_xlsx', methods: ['GET'], requirements: ['reference' => '[0-9a-f]{20}'])]

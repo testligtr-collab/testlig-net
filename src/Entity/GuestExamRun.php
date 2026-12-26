@@ -64,9 +64,19 @@ class GuestExamRun
     #[ORM\Column(name: 'claim_result', length: 16, nullable: true)]
     private ?string $claimResult = null;
 
-    public function __construct(string $tokenHash, Assessment $assessment, AssessmentRevision $revision, int $itemCount, \DateTimeImmutable $now)
+    /** Kodla sınav: the teacher's code this run was started with, and the name the pupil typed. */
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: 'access_code_id', referencedColumnName: 'id', nullable: true, onDelete: 'CASCADE')]
+    private ?ExamAccessCode $accessCode = null;
+
+    #[ORM\Column(name: 'display_name', length: 80, nullable: true)]
+    private ?string $displayName = null;
+
+    public function __construct(string $tokenHash, Assessment $assessment, AssessmentRevision $revision, int $itemCount, \DateTimeImmutable $now, ?ExamAccessCode $accessCode = null, ?string $displayName = null)
     {
         $this->id = Uuid::v7();
+        $this->accessCode = $accessCode;
+        $this->displayName = null === $displayName ? null : mb_substr($displayName, 0, 80);
         $this->tokenHash = $tokenHash;
         $this->assessment = $assessment;
         $this->revision = $revision;
@@ -101,6 +111,16 @@ class GuestExamRun
     public function getId(): Uuid
     {
         return $this->id;
+    }
+
+    public function getAccessCode(): ?ExamAccessCode
+    {
+        return $this->accessCode;
+    }
+
+    public function getDisplayName(): ?string
+    {
+        return $this->displayName;
     }
 
     public function getAssessment(): Assessment
