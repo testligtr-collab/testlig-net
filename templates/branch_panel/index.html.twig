@@ -1,0 +1,13 @@
+{% extends 'branch_panel/_layout.html.twig' %}
+
+{% block title %}Şube paneli — Testlig{% endblock %}
+
+{% block branch_content %}
+    <h1>Şube paneli</h1>
+    <p>Yöneticisi olduğun şubeler:</p>
+    <ul>
+        {% for branch in branches %}
+            <li><a href="{{ path('app_branch_panel_branch', {branch: branch.id}) }}">{{ branch.name }}</a> · {{ branch.institution.name }}</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

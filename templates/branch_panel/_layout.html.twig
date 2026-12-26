@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    <meta name="robots" content="noindex, nofollow">
+    {{ parent() }}
+{% endblock %}
+
+{% block body %}
+    <main class="catalog-wrap branch-panel" data-testid="branch-panel">
+        {% block branch_content %}{% endblock %}
+    </main>
+{% endblock %}
