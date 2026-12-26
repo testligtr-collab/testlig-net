@@ -1,0 +1,36 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Google ile giriş — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Google ile giriş' } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Sistem',
+            title: 'Google ile giriş',
+            description: 'Öğrenci, veli ve öğretmenler kayıtlı hesaplarına Google hesaplarıyla girebilir. Yeni hesap açılmaz; yönetici hesapları yine parola ile girer.'
+        } only %}
+
+        <div class="card card-body mb-3" data-testid="google-login-status">
+            <p class="mb-1"><strong>Durum:</strong> {{ available ? 'Açık' : 'Kapalı' }}</p>
+            <p class="mb-1"><strong>Google'a girilecek yönlendirme adresi:</strong> <code>{{ redirect_uri }}</code></p>
+            {% if settings and settings.secretLast4 %}<p class="mb-0 text-secondary">Kayıtlı gizli anahtar: ••••{{ settings.secretLast4 }}{% if settings.updatedAt %} · {{ settings.updatedAt|date('d.m.Y H:i', 'Europe/Istanbul') }}{% endif %}</p>{% endif %}
+        </div>
+
+        <form method="post" class="card card-body aui-stack" data-testid="google-login-form" autocomplete="off">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_google_login') }}">
+            <label class="aui-label" for="google-client-id">İstemci kimliği (Client ID)</label>
+            <input id="google-client-id" class="aui-input" name="client_id" value="{{ settings ? settings.clientId : '' }}" placeholder="1234567890-abc….apps.googleusercontent.com">
+            <label class="aui-label" for="google-client-secret">İstemci gizli anahtarı (Client secret)</label>
+            <input id="google-client-secret" class="aui-input" type="password" name="client_secret" value="" placeholder="{{ settings and settings.secretLast4 ? 'Değiştirmek için yeni anahtarı yaz' : 'Google\'ın verdiği gizli anahtar' }}">
+            <label class="aui-check"><input type="checkbox" name="enabled" value="1"{% if settings and settings.enabled %} checked{% endif %} data-testid="google-login-enabled"> Google ile giriş açık</label>
+            <label class="aui-label" for="google-current-password">Mevcut parolan (onay için)</label>
+            <input id="google-current-password" class="aui-input" type="password" name="current_password" required autocomplete="current-password">
+            <div class="aui-form-actions aui-form-actions--inline"><button type="submit" class="aui-btn aui-btn--primary">Kaydet</button></div>
+            <p class="aui-help mb-0">Gizli anahtar şifrelenerek saklanır ve bir daha gösterilmez; yalnız son 4 karakteri görünür.</p>
+        </form>
+    </div>
+{% endblock %}

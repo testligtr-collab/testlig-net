@@ -55,6 +55,10 @@
             {% include 'components/turnstile_widget.html.twig' with { action: 'login' } only %}
             <button class="btn btn--cta auth-submit" type="submit">Giriş yap</button>
         </form>
+        {% if google_login_available() %}
+            <p class="auth-divider" aria-hidden="true">ya da</p>
+            <a class="btn btn--ghost auth-google" href="{{ path('app_login_google') }}" data-testid="login-google">Google ile giriş yap</a>
+        {% endif %}
     </div>
 
     {% if feature_enabled('registration') %}

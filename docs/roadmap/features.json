@@ -124,11 +124,11 @@
       "id": "M02-oauth",
       "module": "M02",
       "title": "Sosyal OAuth giriş",
-      "status": "planned",
+      "status": "partial",
       "source": "V1: SocialAuth",
       "depends_on": [],
       "evidence": [
-        "V1: SocialAuth"
+        "25.12.2026: Google ile giriş (paket eklemeden OAuth 2.0 yetkilendirme kodu akışı). Süper Yönetici /yonetim/google-giris (Sistem) ekranında istemci kimliği ve gizli anahtarı mevcut parolasını doğrulayarak girer; gizli anahtar APP_SECRET türevli anahtarla şifreli saklanır, yalnız son 4 karakter görünür (google_login_settings, denetim google_login_settings_updated). Açıkken giriş sayfasında \"Google ile giriş yap\"; /giris/google state (10 dk, tek kullanımlık) ile Google'a yönlendirir, /giris/google/donus kodu takas edip userinfo alır. Yalnız Google'ın doğruladığı e-postaya sahip mevcut, aktif ve doğrulanmış hesap girer; hesap açılmaz; Süper Yönetici/Yönetici/Moderatör Google ile giremez; ilk girişte Google sub hesaba bağlanır, başka Google hesabı aynı hesabı alamaz (user_google_identities). Giriş Security::login ile mevcut UserChecker ve yönlendirme kurallarından geçer. Test: tests/GoogleLogin/GoogleLoginTest. Canlı Google istemcisi Hüseyin ile birlikte oluşturulacak."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
