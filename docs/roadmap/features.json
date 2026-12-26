@@ -1011,7 +1011,8 @@
         "26.12.2026 bağımsız doküman kütüphanesi: öğretmen /ogretmen/dokumanlar üzerinden PDF yükler; HOMEWORK_PDF_UPLOAD_ENABLED veya tarama hazır değilse yükleme kapalı kalır (X01 kapısı). Kayıt document_library_items, baytlar LearningDocumentAsset pending. Yönetim /yonetim/bolum/dokuman-kuyrugu (SuperAdmin/Admin): önce PDF onayı, sonra yayın; yükleyen kendi kaydını yayımlayamaz. Ders/sınıf/konu/durum süzgeci. Yayımlanan kayıt öğrencinin Kütüphanem listesine eklenir; kurum dokümanı yalnız o kurumun aktif öğrencisine açılır. Başka öğretmen, öğrenci ve yabancı kurum 404. Test: DocumentLibraryReviewTest. Ghostscript önizleme ve production kabulü açık."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/222"
+        "https://github.com/testligtr-collab/testlig-net/pull/222",
+        "https://github.com/testligtr-collab/testlig-net/pull/416"
       ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
