@@ -37,17 +37,19 @@ final class QuestionOpenEndedAnswerTest extends TestCase
     public function testManualGradingCannotCarryAcceptedAnswersAndMustBeBoolean(): void
     {
         $validator = new QuestionTypeAnswerValidator(new QuestionContentValidator());
-        foreach ([
+        $rejected = 0;
+        $specs = [
             ['manualGrading' => true, 'acceptedAnswers' => ['x']],
             ['manualGrading' => 'yes'],
             [],
-        ] as $spec) {
+        ];
+        foreach ($specs as $spec) {
             try {
                 $validator->validateAndNormalize(QuestionType::ShortAnswer, [], $spec);
-                self::fail('Rejected: '.json_encode($spec));
             } catch (QuestionException) {
-                self::assertTrue(true);
+                ++$rejected;
             }
         }
+        self::assertSame(\count($specs), $rejected);
     }
 }
