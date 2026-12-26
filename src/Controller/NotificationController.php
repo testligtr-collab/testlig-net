@@ -33,6 +33,7 @@ final class NotificationController extends AbstractController
         private readonly ActiveVerifiedUserPolicy $activeUsers,
         private readonly \App\Service\Notification\NotificationPreferences $preferences,
         private readonly \App\Service\Notification\EmailDigest $emailDigest,
+        private readonly \App\Parent\ParentWeeklyEmailer $parentWeekly,
     ) {
     }
 
@@ -48,6 +49,7 @@ final class NotificationController extends AbstractController
             $values = array_values(array_filter($raw, 'is_string'));
             $this->preferences->save($actor, $values);
             $this->emailDigest->setSubscribed($actor, '1' === $request->request->getString('email_digest'));
+            $this->parentWeekly->setSubscribed($actor, '1' === $request->request->getString('parent_weekly'));
             $this->addFlash('success', 'Bildirim tercihlerin kaydedildi.');
 
             return $this->noStore($this->redirectToRoute('app_notification_settings', [], Response::HTTP_SEE_OTHER));
@@ -58,7 +60,7 @@ final class NotificationController extends AbstractController
             $rows[] = ['type' => $type, 'enabled' => $enabled[$type->value] ?? true];
         }
 
-        return $this->noStore($this->render('notification/settings.html.twig', ['rows' => $rows, 'email_digest' => $this->emailDigest->isSubscribed($actor)]));
+        return $this->noStore($this->render('notification/settings.html.twig', ['rows' => $rows, 'email_digest' => $this->emailDigest->isSubscribed($actor), 'parent_weekly' => $this->parentWeekly->isSubscribed($actor)]));
     }
 
     #[Route('', name: 'app_notifications', methods: ['GET'])]

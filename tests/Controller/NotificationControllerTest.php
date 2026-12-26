@@ -119,7 +119,8 @@ final class NotificationControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/bildirimler/ayarlar');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
-        self::assertCount(\count(NotificationType::cases()), $crawler->filter('[data-testid="notification-settings-form"] input[type="checkbox"]:checked'));
+        // Başvuru sonucu is always delivered and not shown to students.
+        self::assertCount(\count(NotificationType::cases()) - 1, $crawler->filter('[data-testid="notification-settings-form"] input[type="checkbox"]:checked'));
 
         $client->request('POST', '/bildirimler/ayarlar', ['_token' => 'bad', 'types' => []]);
         self::assertResponseStatusCodeSame(403);

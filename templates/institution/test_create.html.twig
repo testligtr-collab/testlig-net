@@ -43,6 +43,11 @@
                     <label for="test-duration">Süre (dakika, isteğe bağlı)</label>
                     <input id="test-duration" name="duration_minutes" inputmode="numeric" value="{{ values.duration_minutes }}">
                 </p>
+                <fieldset data-testid="test-release">
+                    <legend>Sonuçlar öğrenciye ne zaman görünsün?</legend>
+                    <label><input type="radio" name="release" value="immediate" {% if values.release|default('immediate') != 'manual' %}checked{% endif %}> Test bitince hemen</label>
+                    <label><input type="radio" name="release" value="manual" {% if values.release|default('') == 'manual' %}checked{% endif %}> Kurum yöneticisi yayınlayınca</label>
+                </fieldset>
                 <p>
                     <label for="test-points">Soru puanı</label>
                     <input id="test-points" name="points" required value="{{ values.points }}">

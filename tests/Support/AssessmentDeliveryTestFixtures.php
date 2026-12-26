@@ -60,6 +60,9 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 trait AssessmentDeliveryTestFixtures
 {
+    /** Release policy of the fixture test; null means immediate. */
+    private ?ResultReleasePolicy $fixtureReleasePolicy = null;
+
     private EntityManagerInterface $em;
     private UserFactory $factory;
     private UserRepository $users;
@@ -275,7 +278,7 @@ trait AssessmentDeliveryTestFixtures
             NavigationMode::Free,
             QuestionOrderMode::Fixed,
             OptionOrderMode::Fixed,
-            ResultReleasePolicy::Immediate,
+            $this->fixtureReleasePolicy ?? ResultReleasePolicy::Immediate,
             null,
             [$this->sectionWithItem($question, $qRevision)],
             'create_a',
@@ -412,7 +415,7 @@ trait AssessmentDeliveryTestFixtures
             NavigationMode::Free,
             QuestionOrderMode::Shuffle,
             OptionOrderMode::Fixed,
-            ResultReleasePolicy::Immediate,
+            $this->fixtureReleasePolicy ?? ResultReleasePolicy::Immediate,
             null,
             [
                 [

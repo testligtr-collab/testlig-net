@@ -658,6 +658,9 @@ final class AdminIdentityHardeningTest extends WebTestCase
             }
             if ($conn->createSchemaManager()->tablesExist(['users'])) {
                 $conn->executeStatement(
+                    "DELETE n FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.normalized_email LIKE 'admin_id_harden_%@example.com'",
+                );
+                $conn->executeStatement(
                     "DELETE FROM users WHERE normalized_email LIKE 'admin_id_harden_%@example.com'",
                 );
             }

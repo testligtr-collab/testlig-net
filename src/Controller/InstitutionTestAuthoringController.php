@@ -56,6 +56,7 @@ final class InstitutionTestAuthoringController extends AbstractController
             'duration_minutes' => '',
             'points' => '1',
             'grade' => null === $grade ? '' : (string) $grade->value,
+            'release' => 'immediate',
         ];
         if (!$request->isMethod('POST')) {
             return $this->form($institution, $grade, null, $values);
@@ -69,6 +70,7 @@ final class InstitutionTestAuthoringController extends AbstractController
             'duration_minutes' => trim($request->request->getString('duration_minutes')),
             'points' => trim($request->request->getString('points')),
             'grade' => trim($request->request->getString('grade')),
+            'release' => 'manual' === $request->request->getString('release') ? 'manual' : 'immediate',
         ];
         $grade = GradeLevel::tryFrom((int) $values['grade']);
         if (!$grade instanceof GradeLevel || !\in_array($grade->value, $grades, true)) {
@@ -100,7 +102,7 @@ final class InstitutionTestAuthoringController extends AbstractController
                 NavigationMode::Free,
                 QuestionOrderMode::Fixed,
                 OptionOrderMode::Fixed,
-                ResultReleasePolicy::Immediate,
+                'manual' === $values['release'] ? ResultReleasePolicy::Manual : ResultReleasePolicy::Immediate,
                 null,
                 [[
                     'title' => 'Sorular',

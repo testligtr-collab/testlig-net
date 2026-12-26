@@ -1,0 +1,14 @@
+Merhaba {{ first_name }},
+
+{{ week_label }} haftasının çalışma özeti:
+{% for child in children %}
+
+{{ child.name }}
+- Bitirilen test: {{ child.report.finishedTests }}
+- Doğru / yanlış / boş: {{ child.report.correct }} / {{ child.report.incorrect }} / {{ child.report.unanswered }}
+{% if child.report.averagePercent is not null %}- Ortalama başarı: %{{ child.report.averagePercent }}
+{% endif %}- {{ child.report.comparison }}
+Ayrıntı: {{ child.url }}
+{% endfor %}
+
+Bu e-postayı haftalık raporu açtığın için aldın. Kapatmak için: {{ settings_url }}

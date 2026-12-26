@@ -74,7 +74,8 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
         Clock::set(new MockClock(new \DateTimeImmutable($this->previousMonday().' 12:00:00', new \DateTimeZone('Europe/Istanbul'))));
         $this->finishReleased($student, $seed['last'], $seed['releaser'], true, false);
         Clock::set(new NativeClock());
-        $this->finishReleased($student, $seed['current'], $seed['releaser'], true, true);
+        // Not released: a self-study practice shows its score to the child at once, so to the parent too.
+        $this->finishReleased($student, $seed['current'], $seed['releaser'], true, true, false);
         $this->completeTopic('weekly-student@example.com', 'Bu hafta konusu', 'Matematik');
 
         $reference = $this->referenceFor('weekly-parent@example.com', 'Ada Yılmaz');
@@ -120,6 +121,43 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('%100', (string) $client->getResponse()->getContent());
         self::assertStringContainsString('Bu hafta konusu', (string) $client->getResponse()->getContent());
+
+        // Haftalık e-posta: off by default, the parent turns it on in the notification settings.
+        $settings = $client->request('GET', '/bildirimler/ayarlar');
+        self::assertSelectorExists('[data-testid="notification-setting-parent-weekly"]');
+        $form = $settings->filter('[data-testid="notification-settings-save"]')->form();
+        $field = $form['parent_weekly'];
+        self::assertInstanceOf(\Symfony\Component\DomCrawler\Field\ChoiceFormField::class, $field);
+        $field->tick();
+        $client->submit($form);
+        self::assertSame(1, $this->countParentWeekly());
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $emailer = static::getContainer()->get(\App\Parent\ParentWeeklyEmailer::class);
+        self::assertInstanceOf(\App\Parent\ParentWeeklyEmailer::class, $emailer);
+        self::assertSame(['due' => 0, 'sent' => 0, 'skipped' => 0, 'failed' => 0], $emailer->sendDue(), 'The first e-mail is next Monday.');
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $em->getConnection()->executeStatement('UPDATE parent_weekly_emails SET last_week = DATE_SUB(last_week, INTERVAL 7 DAY)');
+        self::assertSame(['due' => 1, 'sent' => 0, 'skipped' => 0, 'failed' => 0], $emailer->sendDue(true));
+        self::assertSame(['due' => 1, 'sent' => 1, 'skipped' => 0, 'failed' => 0], $emailer->sendDue());
+        self::assertSame(['due' => 0, 'sent' => 0, 'skipped' => 0, 'failed' => 0], $emailer->sendDue(), 'Once per week.');
+
+        self::ensureKernelShutdown();
+        $student = static::createClient();
+        $this->login($student, 'weekly-student@example.com');
+        $student->request('GET', '/bildirimler/ayarlar');
+        self::assertSelectorNotExists('[data-testid="notification-setting-parent-weekly"]');
+    }
+
+    private function countParentWeekly(): int
+    {
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+
+        return (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM parent_weekly_emails');
     }
 
     public function testUnlinkedParentGets404AndStudentGets403(): void
@@ -301,7 +339,7 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
         return $assessment;
     }
 
-    private function finishReleased(User $student, string $code, string $releaserEmail, bool $firstCorrect, bool $secondCorrect): void
+    private function finishReleased(User $student, string $code, string $releaserEmail, bool $firstCorrect, bool $secondCorrect, bool $release = true): void
     {
         $client = static::createClient();
         $this->login($client, $student->getEmail());
@@ -348,7 +386,9 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
         self::assertNotNull($attempt);
         $run = $runs->findLatestForAttempt($attempt->getId());
         self::assertNotNull($run);
-        $releases->release($run, $releaser, 'weekly_seed_release');
+        if ($release) {
+            $releases->release($run, $releaser, 'weekly_seed_release');
+        }
         self::ensureKernelShutdown();
     }
 
@@ -474,6 +514,7 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
             if ($connection->createSchemaManager()->tablesExist(['student_topic_progress'])) {
                 $connection->executeStatement('DELETE FROM student_topic_progress');
             }
+            $connection->executeStatement('DELETE FROM parent_weekly_emails');
             QuestionBankDbCleanup::deleteTables($connection, [
                 'student_profiles',
                 'security_audit_events',

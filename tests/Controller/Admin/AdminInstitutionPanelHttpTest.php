@@ -280,6 +280,12 @@ final class AdminInstitutionPanelHttpTest extends WebTestCase
         $client->followRedirect();
         self::assertSelectorTextContains('body', 'Kurum durumu güncellendi.');
         self::assertSame(InstitutionStatus::Active->value, $this->institutionStatus($id));
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        self::assertSame(1, (int) $em->getConnection()->fetchOne(
+            "SELECT COUNT(*) FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.normalized_email = ? AND n.type = 'application_decided'",
+            ['admin_inst_panel_status_owner@example.com'],
+        ), 'The owner hears that the institution is active.');
 
         $client->request('POST', '/yonetim/kurumlar/'.$id.'/durum', [
             'admin_institution_status' => [
@@ -328,6 +334,9 @@ final class AdminInstitutionPanelHttpTest extends WebTestCase
                 );
             }
             if ($connection->createSchemaManager()->tablesExist(['users'])) {
+                $connection->executeStatement(
+                    "DELETE n FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.normalized_email LIKE 'admin_inst_panel_%@example.com'",
+                );
                 $connection->executeStatement(
                     "DELETE FROM users WHERE normalized_email LIKE 'admin_inst_panel_%@example.com'",
                 );

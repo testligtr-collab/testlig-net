@@ -44,6 +44,12 @@
                 <input type="hidden" name="_token" value="{{ csrf_token('student_test') }}">
                 <input type="hidden" name="position" value="{{ test.position }}">
                 <input type="hidden" name="expected_version" value="{{ test.expected_version }}">
+                {% if test.open_ended|default(false) %}
+                <p>
+                    <label for="student-test-text">Cevabın <small>(öğretmen puanlayacak)</small></label>
+                    <textarea id="student-test-text" name="text" rows="6" maxlength="{{ test.text_max }}" required data-testid="open-ended-answer">{{ test.text }}</textarea>
+                </p>
+                {% else %}
                 <fieldset>
                     <legend class="visually-hidden">Seçenekler</legend>
                     {% for option in test.options %}
@@ -59,6 +65,7 @@
                         </label>
                     {% endfor %}
                 </fieldset>
+                {% endif %}
                 <div class="pui-form__actions">
                     <button class="pui-btn pui-btn--ghost" type="submit">Kaydet</button>
                 </div>

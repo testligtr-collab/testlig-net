@@ -1034,6 +1034,21 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertStringContainsString('1 / 6', $result, 'Only the first question (1 point) was right.');
         $client->request('GET', '/ogrenci');
         self::assertStringNotContainsString('denemesi hesabına eklendi', (string) $client->getResponse()->getContent());
+
+        // Nightly purge: runs older than the 30-day cookie can never be claimed and are removed.
+        $purge = new \Symfony\Component\Console\Tester\CommandTester(
+            (new \Symfony\Bundle\FrameworkBundle\Console\Application(self::$kernel ?? self::bootKernel()))->find('app:guest-exam:purge'),
+        );
+        $purge->execute([]);
+        self::assertStringContainsString('older_than_30_days=0', $purge->getDisplay());
+        self::assertSame(1, (int) $this->guestConnection()->fetchOne('SELECT COUNT(*) FROM guest_exam_runs'));
+        $this->guestConnection()->executeStatement('UPDATE guest_exam_runs SET started_at = DATE_SUB(UTC_TIMESTAMP(), INTERVAL 31 DAY)');
+        $purge->execute(['--dry-run' => true]);
+        self::assertStringContainsString('older_than_30_days=1 dry_run=1', $purge->getDisplay());
+        self::assertSame(1, (int) $this->guestConnection()->fetchOne('SELECT COUNT(*) FROM guest_exam_runs'));
+        $purge->execute([]);
+        self::assertSame(0, (int) $this->guestConnection()->fetchOne('SELECT COUNT(*) FROM guest_exam_runs'));
+
         $this->guestConnection()->executeStatement('DELETE FROM guest_exam_runs');
         $this->cleanupPlatformSettings('guest-%@example.com');
     }

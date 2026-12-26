@@ -62,8 +62,8 @@ final class DeployTailscaleRouteTest extends TestCase
                 continue;
             }
             ++$seen;
-            self::assertSame($configs, substr_count($text, 'TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}'), $path);
-            self::assertSame($configs, substr_count($text, 'VDS_TAILSCALE_HOST: ${{ secrets.VDS_TAILSCALE_HOST }}'), $path);
+            self::assertGreaterThanOrEqual($configs, substr_count($text, 'TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}'), $path);
+            self::assertGreaterThanOrEqual($configs, substr_count($text, 'VDS_TAILSCALE_HOST: ${{ secrets.VDS_TAILSCALE_HOST }}'), $path);
         }
         self::assertGreaterThanOrEqual(19, $seen);
     }
@@ -120,5 +120,40 @@ final class DeployTailscaleRouteTest extends TestCase
         exec('rm -rf '.escapeshellarg($home));
 
         return ['code' => $code, 'output' => $output, 'ssh_config' => $sshConfig];
+    }
+
+    public function testHttpsChecksFollowTheTailscaleRouteOnlyWhenItIsUsed(): void
+    {
+        $workflow = (string) file_get_contents($this->root.'/.github/workflows/deploy.yml');
+        $route = strpos($workflow, 'gha-tailscale-hosts.sh');
+        $smoke = strpos($workflow, '- name: External smoke');
+        $revision = strpos($workflow, '- name: External revision');
+        self::assertNotFalse($route);
+        self::assertNotFalse($smoke);
+        self::assertNotFalse($revision);
+        self::assertLessThan($smoke, $route, 'The route is set before the HTTPS checks.');
+
+        $script = (string) file_get_contents($this->root.'/deploy/vds/gha-tailscale-hosts.sh');
+        self::assertStringContainsString('testlig.net www.testlig.net', $script);
+        self::assertStringContainsString('100\\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])', $script);
+        self::assertStringNotContainsString('-k', $script);
+        self::assertStringNotContainsString('--insecure', $script);
+        self::assertDoesNotMatchRegularExpression('/(echo|printf)[^\n]*TS_OAUTH_SECRET/', $script);
+
+        foreach ([[], ['TS_OAUTH_SECRET' => 'tskey-client-x', 'VDS_TAILSCALE_HOST' => '8.8.8.8']] as $env) {
+            $process = proc_open(['bash', $this->root.'/deploy/vds/gha-tailscale-hosts.sh'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, $env + ['PATH' => '/usr/bin:/bin']);
+            self::assertIsResource($process);
+            $out = (string) stream_get_contents($pipes[1]).(string) stream_get_contents($pipes[2]);
+            fclose($pipes[1]);
+            fclose($pipes[2]);
+            $code = proc_close($process);
+            if ([] === $env) {
+                self::assertSame(0, $code);
+                self::assertStringContainsString('https_route=direct', $out);
+            } else {
+                self::assertNotSame(0, $code, 'A non-Tailscale address is refused before touching /etc/hosts.');
+                self::assertStringNotContainsString('tskey-client-x', $out);
+            }
+        }
     }
 }
