@@ -33,7 +33,7 @@ final class AdminNavBuilder
         ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile', 'content_production']],
         ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes', 'classrooms']],
         ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'assignments', 'games', 'simulations']],
-        ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'document_queue', 'videos', 'storage']],
+        ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'document_queue', 'videos', 'video_catalog', 'storage']],
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
         ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'faq', 'site_cards', 'news', 'blog', 'seo']],
         ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'trial']],
@@ -232,6 +232,7 @@ final class AdminNavBuilder
             $items[] = $this->item('reports', 'Raporlar', 'app_admin_reports_overview', $currentPath, null, false, 'tests');
             $items[] = $this->item('documents', 'Dokümanlar', 'app_admin_documents_inventory', $currentPath, null, false, 'media_pdf');
             $items[] = $this->item('videos', 'Videolar', 'app_admin_videos_inventory', $currentPath, null, false, 'media_play');
+            $items[] = $this->item('video_catalog', 'Video kataloğu', 'app_admin_video_library', $currentPath, '/yonetim/bolum/video-katalog', false, 'media_play');
             $items[] = $this->item('storage', 'Depolama', 'app_admin_media_inventory', $currentPath, null, false, 'media_cloud');
             $items[] = $this->item('games', 'Oyunlar', 'app_admin_games', $currentPath, null, false, 'catalog');
             $items[] = $this->item('simulations', 'Simülasyonlar', 'app_admin_simulations', $currentPath, null, false, 'flask');

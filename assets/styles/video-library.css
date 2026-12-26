@@ -1,0 +1,25 @@
+.video-library-admin .video-library-form,
+.video-library-admin [data-testid="video-library-list"] {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 48rem;
+}
+
+.video-library-admin .video-library-form label,
+.topic-catalog-videos form {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.topic-video-progress {
+    margin: 0 0 1rem;
+}
+
+.topic-catalog-videos {
+    display: grid;
+    gap: 1rem;
+}
+
+.student-content-video .video-watch-form {
+    margin-top: 0.5rem;
+}

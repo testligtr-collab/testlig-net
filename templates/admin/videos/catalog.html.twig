@@ -1,0 +1,63 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Video kataloğu — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/video-library.css') }}">
+{% endblock %}
+
+{% block panel_content %}
+<div class="container-xl aui-page video-library-admin">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        pretitle: 'Medya',
+        title: 'Video kataloğu',
+        description: 'YouTube veya Vimeo bağlantısı yayımlanmış bir konuya bağlanır. Dosya yükleme yoktur. Taslak öğrenciye görünmez.',
+    } only %}
+
+    {% if error_message %}
+        <p data-testid="video-library-error">{{ error_message }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_admin_video_library_create') }}" class="video-library-form">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin_video_library_create') }}">
+        <label>Başlık <input name="title" required maxlength="180"></label>
+        <label>Açıklama <textarea name="description" maxlength="500"></textarea></label>
+        <label>YouTube veya Vimeo bağlantısı <input name="url" required maxlength="300"></label>
+        <label>Konu
+            <select name="topic_id" required>
+                <option value="">Konu seçin</option>
+                {% for topic in topics %}
+                    <option value="{{ topic.id }}">{{ topic.label }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit">Taslak ekle</button>
+    </form>
+
+    <ul data-testid="video-library-list">
+        {% for row in rows %}
+            <li>
+                <strong>{{ row.title }}</strong>
+                <span>{{ row.status_label }}</span>
+                <span>{{ row.provider_label }}</span>
+                <p>{{ row.topic_label }}</p>
+                {% if row.description %}<p>{{ row.description }}</p>{% endif %}
+                {% if row.status == 'draft' %}
+                    <form method="post" action="{{ path('app_admin_video_library_publish', {id: row.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('admin_video_library_publish') }}">
+                        <button type="submit" data-testid="video-library-publish">Yayımla</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{{ path('app_admin_video_library_unpublish', {id: row.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('admin_video_library_unpublish') }}">
+                        <button type="submit">Yayından kaldır</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% else %}
+            <li data-testid="video-library-empty">Henüz katalog videosu yok.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

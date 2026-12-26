@@ -33,7 +33,12 @@
         {% set tone_label = tone == 'warning' ? 'Uyarı' : (tone == 'tip' ? 'İpucu' : (tone == 'note' ? 'Not' : 'Bilgi')) %}
         <aside class="student-content-callout student-content-callout--{{ tone }}" role="note">
             <p class="student-content-callout__label">{{ tone_label }}</p>
-            {% include 'student/content/_blocks.html.twig' with {blocks: block.children} only %}
+            {% include 'student/content/_blocks.html.twig' with {
+                blocks: block.children,
+                lesson_watches: lesson_watches|default({}),
+                watched_keys: watched_keys|default({}),
+                watch_action: watch_action|default(''),
+            } only %}
         </aside>
     {% elseif block.type == 'video' %}
         <figure class="student-content-video">
@@ -42,6 +47,18 @@
             </div>
             {% if block.description %}
                 <figcaption>{{ block.description }}</figcaption>
+            {% endif %}
+            {% set watch_key = lesson_watches|default({})[block.embedSrc]|default(null) %}
+            {% if watch_key %}
+                {% if watched_keys[watch_key] is defined %}
+                    <span class="pui-pill pui-pill--soft" data-testid="video-watched">İzledin</span>
+                {% else %}
+                    <form method="post" action="{{ watch_action }}" class="video-watch-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token('student_video_watch') }}">
+                        <input type="hidden" name="watch_key" value="{{ watch_key }}">
+                        <button type="submit" class="pui-btn pui-btn--solid" data-testid="video-watch">İzledim</button>
+                    </form>
+                {% endif %}
             {% endif %}
         </figure>
     {% elseif block.type == 'document' %}
