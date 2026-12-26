@@ -28,7 +28,7 @@
                         <option value="{{ item }}" {% if grade == item %}selected{% endif %}>{{ item }}. sınıf</option>
                     {% endfor %}
                 </select>
-                <button type="submit">Kazanımları listele</button>
+                <button type="submit" class="pui-btn pui-btn--ghost">Kazanımları listele</button>
             </p>
         </form>
         {% if outcomes is empty %}

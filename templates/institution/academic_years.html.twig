@@ -39,7 +39,7 @@
                                             <input type="checkbox" name="confirm" value="1">
                                             Aktif yap. Kurumun açık aktif dönemi varsa kapanır.
                                         </label>
-                                        <button type="submit">Aktifleştir</button>
+                                        <button type="submit" class="pui-btn pui-btn--ghost">Aktifleştir</button>
                                     </form>
                                 {% else %}
                                     —
@@ -68,7 +68,7 @@
             <label for="year-ends">Bitiş</label>
             <input id="year-ends" name="ends_on" type="date" required value="{{ values.ends_on }}">
         </p>
-        <button type="submit">Dönemi oluştur</button>
+        <button type="submit" class="pui-btn pui-btn--solid">Dönemi oluştur</button>
     </form>
 </section>
 {% endblock %}
