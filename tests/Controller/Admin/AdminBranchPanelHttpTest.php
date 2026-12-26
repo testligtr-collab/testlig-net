@@ -247,6 +247,87 @@ final class AdminBranchPanelHttpTest extends WebTestCase
         self::assertSelectorTextContains('body', 'zaten bir şubeye bağlı');
         self::assertSame(1, $this->auditCount('branch_classroom_assigned', $branchId));
 
+        // Şube yöneticisi: a staff member of the institution sees only this branch, read-only.
+        $staff = $this->user('branch_http_class_staff@example.com', UserRole::Teacher);
+        $outsider = $this->user('branch_http_class_staff2@example.com', UserRole::Teacher);
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        $members = static::getContainer()->get(\App\Service\InstitutionMembershipManager::class);
+        self::assertInstanceOf(\App\Service\InstitutionMembershipManager::class, $members);
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $institutionFresh = $em->find(Institution::class, $institution->getId());
+        $actorFresh = $em->find(User::class, $actor->getId());
+        $staffFresh = $em->find(User::class, $staff->getId());
+        $outsiderFresh = $em->find(User::class, $outsider->getId());
+        self::assertInstanceOf(Institution::class, $institutionFresh);
+        self::assertInstanceOf(User::class, $actorFresh);
+        self::assertInstanceOf(User::class, $staffFresh);
+        self::assertInstanceOf(User::class, $outsiderFresh);
+        $staffMembership = $members->addMember($institutionFresh, $actorFresh, $staffFresh, \App\Enum\InstitutionMembershipRole::Staff, 'staff_onboarding');
+        $members->addMember($institutionFresh, $actorFresh, $outsiderFresh, \App\Enum\InstitutionMembershipRole::Staff, 'staff_onboarding');
+        $staffMembershipId = $staffMembership->getId()->toRfc4122();
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->authenticate($client, $actor->getEmail());
+        $page = $client->request('GET', $path);
+        self::assertSelectorExists('[data-testid="branch-managers-empty"]');
+        $managerForm = $page->filter('[data-testid="branch-manager-add"]');
+        self::assertCount(2, $managerForm->filter('option'));
+        $managerToken = (string) $managerForm->filter('input[name="_token"]')->attr('value');
+        $client->request('POST', $path.'/yoneticiler', ['_token' => 'bad', 'membership' => $staffMembershipId, 'action' => 'add']);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', $path.'/yoneticiler', ['_token' => $managerToken, 'membership' => $staffMembershipId, 'action' => 'add']);
+        self::assertResponseRedirects($path, 303);
+        $client->followRedirect();
+        self::assertSelectorTextContains('[data-testid="branch-managers"]', 'Personel');
+        self::assertSame(1, $this->auditCount('branch_manager_assigned', $branchId));
+
+        self::ensureKernelShutdown();
+        $staffClient = static::createClient();
+        $this->authenticate($staffClient, $staff->getEmail());
+        $staffClient->request('GET', '/sube-paneli');
+        self::assertResponseRedirects('/sube-paneli/'.$branchId);
+        $staffClient->followRedirect();
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('no-store', (string) $staffClient->getResponse()->headers->get('Cache-Control'));
+        self::assertSelectorTextContains('[data-testid="branch-panel-classrooms"]', 'Sube 5-A');
+        self::assertSelectorNotExists('[data-testid="branch-panel-classrooms"] form');
+        self::assertSelectorNotExists('main form[method="post"]');
+        $staffClient->request('GET', '/sube-paneli/'.$branchId.'/sinif/'.$classAId);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-testid="branch-panel-roster-empty"]');
+        $staffClient->request('GET', '/sube-paneli/'.$branchId.'/sinif/'.$foreignId);
+        self::assertResponseStatusCodeSame(404, 'A classroom of another institution.');
+        $staffClient->request('GET', '/sube-paneli/'.Uuid::v7()->toRfc4122());
+        self::assertResponseStatusCodeSame(404, 'An unknown branch.');
+        $staffClient->request('GET', '/kurum/siniflar');
+        self::assertNotSame(200, $staffClient->getResponse()->getStatusCode(), 'No institution-wide access.');
+
+        self::ensureKernelShutdown();
+        $outsiderClient = static::createClient();
+        $this->authenticate($outsiderClient, $outsider->getEmail());
+        $outsiderClient->request('GET', '/sube-paneli');
+        self::assertResponseStatusCodeSame(404, 'Staff without the link sees nothing.');
+        $outsiderClient->request('GET', '/sube-paneli/'.$branchId);
+        self::assertResponseStatusCodeSame(404);
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->authenticate($client, $actor->getEmail());
+        $page = $client->request('GET', $path);
+        $removeManager = $page->filter('[data-testid="branch-managers"] form');
+        $client->request('POST', $path.'/yoneticiler', ['_token' => (string) $removeManager->filter('input[name="_token"]')->attr('value'), 'membership' => $staffMembershipId, 'action' => 'remove']);
+        $client->followRedirect();
+        self::assertSelectorExists('[data-testid="branch-managers-empty"]');
+        self::assertSame(1, $this->auditCount('branch_manager_removed', $branchId));
+        self::ensureKernelShutdown();
+        $staffClient = static::createClient();
+        $this->authenticate($staffClient, $staff->getEmail());
+        $staffClient->request('GET', '/sube-paneli');
+        self::assertResponseStatusCodeSame(404, 'Removed manager loses the panel at once.');
+
         // A plain admin can look but not change.
         self::ensureKernelShutdown();
         $adminClient = static::createClient();

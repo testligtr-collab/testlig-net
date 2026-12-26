@@ -55,6 +55,7 @@ final class SitePageText
         'sitemap',
         'robots',
         'iletisim',
+        'sss',
     ];
 
     public static function plain(string $value, int $min, int $max, bool $multiline, string $fieldLabel): string

@@ -39,6 +39,8 @@ enum SecurityAuditAction: string
     case InstitutionManagedStudentPasswordReset = 'institution_managed_student_password_reset';
     case ClassroomJoinCodeUsed = 'classroom_join_code_used';
     case ClassroomJoinCodeRotated = 'classroom_join_code_rotated';
+    case ExamAccessCodeIssued = 'exam_access_code_issued';
+    case ExamAccessCodeRevoked = 'exam_access_code_revoked';
     case AcademicYearCreated = 'academic_year_created';
     case AcademicYearActivated = 'academic_year_activated';
     case AcademicYearClosed = 'academic_year_closed';
@@ -271,11 +273,17 @@ enum SecurityAuditAction: string
     case SitePageUpdated = 'site_page_updated';
     case SitePagePublished = 'site_page_published';
     case SitePageUnpublished = 'site_page_unpublished';
+    case SiteCmsCreated = 'site_cms_created';
+    case SiteCmsUpdated = 'site_cms_updated';
+    case SiteCmsPublished = 'site_cms_published';
+    case SiteCmsUnpublished = 'site_cms_unpublished';
     case SupportTicketCreated = 'support_ticket_created';
     case SupportTicketReplied = 'support_ticket_replied';
     case GoogleLoginSettingsUpdated = 'google_login_settings_updated';
     case BranchClassroomAssigned = 'branch_classroom_assigned';
     case BranchClassroomRemoved = 'branch_classroom_removed';
+    case BranchManagerAssigned = 'branch_manager_assigned';
+    case BranchManagerRemoved = 'branch_manager_removed';
     case TeacherProfileVerified = 'teacher_profile_verified';
     case TeacherProfileUnverified = 'teacher_profile_unverified';
     case SupportTicketFollowedUp = 'support_ticket_followed_up';

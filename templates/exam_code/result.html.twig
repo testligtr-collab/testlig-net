@@ -1,0 +1,15 @@
+{% extends 'guest_exam/_layout.html.twig' %}
+
+{% block title %}Sınav sonucun — Testlig{% endblock %}
+
+{% block body %}
+<div class="catalog-wrap guest-exam__wrap">
+    <p class="guest-exam__meta">{{ name }} · {{ result.grade }}. sınıf · {{ result.subject }}</p>
+    <h1 class="guest-exam__heading">{{ result.title }}</h1>
+    <section class="guest-exam__score" data-testid="code-exam-score">
+        <strong class="guest-exam__percent">%{{ result.percent }}</strong>
+        <span>{{ result.correct }} doğru · {{ result.wrong }} yanlış · {{ result.blank }} boş ({{ result.count }} soru)</span>
+    </section>
+    <p class="guest-exam__lead">Sınavın öğretmenine gönderildi. Doğru cevapları öğretmeninle birlikte inceleyebilirsin.</p>
+</div>
+{% endblock %}

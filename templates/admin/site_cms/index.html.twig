@@ -1,0 +1,74 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ kind.labelTr }} — Testlig{% endblock %}
+
+{% block panel_content %}
+<div class="container-xl aui-page">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        pretitle: 'Site ve yayın',
+        title: kind.labelTr,
+        description: 'Taslak kayıt ziyaretçiye görünmez. Görsel yüklenmez; bağlantı site içi yol veya https adresidir.',
+    } only %}
+
+    {% if kind.value != 'faq' %}
+        <p>
+            <a href="{{ path('app_admin_site_cards', {tur: 'footer'}) }}">Footer bağlantıları</a>
+            ·
+            <a href="{{ path('app_admin_site_cards', {tur: 'featured'}) }}">Öne çıkan kartlar</a>
+        </p>
+    {% endif %}
+
+    {% if error_message %}
+        <p data-testid="site-cms-error">{{ error_message }}</p>
+    {% endif %}
+
+    <form method="post" action="{{ kind.value == 'faq' ? path('app_admin_faq_create') : path('app_admin_site_cards_create', {tur: kind.value}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_create') }}">
+        <input type="hidden" name="tur" value="{{ kind.value }}">
+        <label>Başlık <input name="title" required maxlength="180"></label>
+        <label>Metin <textarea name="body" required maxlength="2000"></textarea></label>
+        {% if kind.needsHref %}
+            <label>Bağlantı <input name="href" required maxlength="300"></label>
+        {% endif %}
+        <button type="submit">Taslak ekle</button>
+    </form>
+
+    <ul data-testid="site-cms-list">
+        {% for item in items %}
+            <li>
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.status.labelTr }}</span>
+                <p>{{ item.body }}</p>
+                {% if item.href %}<p>{{ item.href }}</p>{% endif %}
+                <form method="post" action="{{ path('app_admin_site_cms_update', {id: item.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_update') }}">
+                    <input name="title" value="{{ item.title }}" required maxlength="180">
+                    <textarea name="body" required maxlength="2000">{{ item.body }}</textarea>
+                    {% if kind.needsHref %}
+                        <input name="href" value="{{ item.href }}" required maxlength="300">
+                    {% endif %}
+                    <button type="submit">Kaydet</button>
+                </form>
+                {% if item.status.value == 'draft' %}
+                    <form method="post" action="{{ path('app_admin_site_cms_publish', {id: item.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_publish') }}">
+                        <button type="submit" data-testid="site-cms-publish">Yayımla</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{{ path('app_admin_site_cms_unpublish', {id: item.id}) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_unpublish') }}">
+                        <button type="submit">Yayından kaldır</button>
+                    </form>
+                {% endif %}
+                <form method="post" action="{{ path('app_admin_site_cms_move', {id: item.id}) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_move') }}">
+                    <button type="submit" name="yon" value="yukari">Yukarı</button>
+                    <button type="submit" name="yon" value="asagi">Aşağı</button>
+                </form>
+            </li>
+        {% else %}
+            <li data-testid="site-cms-empty">Henüz kayıt yok.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

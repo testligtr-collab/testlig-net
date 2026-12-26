@@ -513,6 +513,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 10 4 * * * ${APP_USER} flock -n /tmp/testlig-db-backup.lock bash -c 'BACKUP_LOCAL_DIR=${SHARED_DIR}/var/backups ${console} app:backup:database --env=prod --no-interaction' >>${log_dir}/cron-db-backup.log 2>&1
 40 4 1 * * ${APP_USER} flock -n /tmp/testlig-db-backup-verify.lock bash -c '${console} app:backup:verify --env=prod --no-interaction' >>${log_dir}/cron-db-backup-verify.log 2>&1
 40 8 * * * ${APP_USER} flock -n /tmp/testlig-email-digest.lock bash -c '${console} app:notifications:email-digest --env=prod --no-interaction' >>${log_dir}/cron-email-digest.log 2>&1
+30 7 * * * ${APP_USER} flock -n /tmp/testlig-ops-health.lock bash -c 'BACKUP_LOCAL_DIR=${SHARED_DIR}/var/backups ${console} app:ops:health-check --notify --env=prod --no-interaction' >>${log_dir}/cron-ops-health.log 2>&1
 20 3 * * * ${APP_USER} flock -n /tmp/testlig-guest-exam-purge.lock bash -c '${console} app:guest-exam:purge --env=prod --no-interaction' >>${log_dir}/cron-guest-exam-purge.log 2>&1
 10 9 * * * ${APP_USER} flock -n /tmp/testlig-trial-remind.lock bash -c '${console} app:trial:remind --env=prod --no-interaction' >>${log_dir}/cron-trial-remind.log 2>&1
 10 9 * * 1 ${APP_USER} flock -n /tmp/testlig-parent-weekly.lock bash -c '${console} app:parent:weekly-email --env=prod --no-interaction' >>${log_dir}/cron-parent-weekly.log 2>&1
