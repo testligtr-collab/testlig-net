@@ -1048,7 +1048,8 @@
         "26.12.2026 bağımsız video kataloğu: SuperAdmin /yonetim/bolum/video-katalog üzerinden YouTube/Vimeo bağlantısıyla taslak ekler, yayımlanmış katalog konusuna bağlar ve yayımlar. VideoUrlParser dışında iframe/HTML reddedilir; dosya yükleme yok. Taslak öğrenciye görünmez. Yayımlanan kayıt konu sayfasında oynar, Kütüphanem listesine eklenir; öğrenci İzledim işaretler, konu sayfasında izlenen/toplam ilerleme görünür. Başka sınıf 404. Admin/öğretmen katalog yazamaz. Test: VideoLibraryCatalogTest. Dosya video/streaming ve production kabulü açık."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/223"
+        "https://github.com/testligtr-collab/testlig-net/pull/223",
+        "https://github.com/testligtr-collab/testlig-net/pull/420"
       ],
       "acceptance": "Dosya video yükleme, kütüphane ve yetkili streaming ayrıca tamamlanmalı. Partial mevcut YouTube/Vimeo bloklarını ifade eder.",
       "scope_decision": null
