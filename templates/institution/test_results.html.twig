@@ -7,6 +7,22 @@
     <h1>{{ report.title }}</h1>
     <p>{{ report.classroomName }}</p>
     <p>{{ report.windowLabel }}</p>
+    {% if manual_release|default(null) is not null %}
+        <section class="workspace-card results-release" data-testid="results-release">
+            <h2>Sonuç yayını</h2>
+            <p>Bu testin sonuçları öğrencilere sen yayınlayınca görünür. Yayında: {{ manual_release.released }} öğrenci · Yayına hazır: {{ manual_release.ready }} öğrenci.</p>
+            <form method="post" action="{{ path('app_institution_test_results_release', {reference: reference}) }}" class="pui-inline-form">
+                <input type="hidden" name="_token" value="{{ csrf_token('institution_test_results_release') }}">
+                <button class="btn" type="submit" {% if manual_release.ready == 0 %}disabled{% endif %}>Sonuçları yayınla</button>
+            </form>
+            {% if manual_release.released > 0 %}
+                <form method="post" action="{{ path('app_institution_test_results_withdraw', {reference: reference}) }}" class="pui-inline-form">
+                    <input type="hidden" name="_token" value="{{ csrf_token('institution_test_results_release') }}">
+                    <button class="btn btn--ghost" type="submit">Yayından kaldır</button>
+                </form>
+            {% endif %}
+        </section>
+    {% endif %}
     <p class="results-downloads">
         <a class="btn" href="{{ path('app_institution_test_results_xlsx', {reference: reference}) }}" data-testid="results-xlsx">Excel indir</a>
         <a class="btn btn--ghost" href="{{ path('app_institution_test_results_print', {reference: reference}) }}" data-testid="results-print-link">Yazdır / PDF</a>

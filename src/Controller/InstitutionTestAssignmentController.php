@@ -34,6 +34,7 @@ final class InstitutionTestAssignmentController extends AbstractController
         private readonly InstitutionDeliveryReport $report,
         private readonly EntityManagerInterface $entityManager,
         private readonly InvitationCodeDigestHasher $hasher,
+        private readonly \App\Assessment\Release\DeliveryResultRelease $release,
     ) {
     }
 
@@ -125,7 +126,44 @@ final class InstitutionTestAssignmentController extends AbstractController
         return $this->render('institution/test_results.html.twig', $this->frame('tests', [
             'reference' => strtolower($reference),
             'report' => $page,
+            'manual_release' => $this->release->isManual($delivery) ? $this->release->status($delivery) : null,
         ]));
+    }
+
+    #[Route('/test-atamalari/{reference}/sonuclari-yayinla', name: 'app_institution_test_results_release', methods: ['POST'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function releaseResults(Request $request, string $reference): Response
+    {
+        return $this->changeRelease($request, $reference, true);
+    }
+
+    #[Route('/test-atamalari/{reference}/yayini-geri-cek', name: 'app_institution_test_results_withdraw', methods: ['POST'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function withdrawResults(Request $request, string $reference): Response
+    {
+        return $this->changeRelease($request, $reference, false);
+    }
+
+    private function changeRelease(Request $request, string $reference, bool $release): Response
+    {
+        if (!$this->isCsrfTokenValid('institution_test_results_release', $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('Geçersiz istek.');
+        }
+        $delivery = $this->report->deliveryForInstitution($this->institution(), strtolower($reference));
+        if (null === $delivery || !$this->release->isManual($delivery)) {
+            throw new NotFoundHttpException('Not Found');
+        }
+        try {
+            $count = $release
+                ? $this->release->releaseAll($this->account(), $delivery)
+                : $this->release->withdrawAll($this->account(), $delivery);
+            $this->addFlash('success', $release ? $count.' öğrencinin sonucu yayınlandı.' : $count.' öğrencinin sonucu yayından kaldırıldı.');
+        } catch (\App\Exception\AssessmentScoringException $exception) {
+            if (\App\Enum\AssessmentScoringFailureReason::Unauthorized !== $exception->getReason()) {
+                throw $exception;
+            }
+            $this->addFlash('error', 'Sonuçları yalnız kurum sahibi veya yöneticisi yayınlayabilir.');
+        }
+
+        return $this->redirectToRoute('app_institution_test_results', ['reference' => strtolower($reference)]);
     }
 
     #[Route('/test-atamalari/{reference}/sonuclar.xlsx', name: 'app_institution_test_results_xlsx', methods: ['GET'], requirements: ['reference' => '[0-9a-f]{20}'])]

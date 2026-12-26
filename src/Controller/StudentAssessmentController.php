@@ -223,10 +223,11 @@ final class StudentAssessmentController extends AbstractController
             if ('not_found' === $exception->getReason()) {
                 throw new NotFoundHttpException();
             }
-            if ('pending_manual' === $exception->getReason()) {
+            if ('not_released' === $exception->getReason() || 'pending_manual' === $exception->getReason()) {
                 return $this->render('student/tests/result.html.twig', [
                     'result' => null,
-                    'pending_manual' => true,
+                    'not_released' => 'not_released' === $exception->getReason(),
+                    'pending_manual' => 'pending_manual' === $exception->getReason(),
                     'report_reasons' => [],
                     'code' => strtolower($code),
                 ]);

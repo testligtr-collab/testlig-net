@@ -16,7 +16,9 @@
             title: 'Sonuç',
             description: pending_manual|default(false)
                 ? 'Testin gönderildi. Açık uçlu cevaplarını öğretmenin puanlayınca sonucun burada görünecek.'
-                : 'Sonuç gösterilemiyor.',
+                : (not_released|default(false)
+                    ? 'Testin gönderildi. Sonuçlar okulun tarafından yayınlanınca burada görünecek.'
+                    : 'Sonuç gösterilemiyor.'),
         } only %}
     {% else %}
         <section class="pui-card pui-card--pad pui-detail-summary">

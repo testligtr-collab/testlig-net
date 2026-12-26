@@ -423,6 +423,9 @@ final class StudentAssessmentPractice implements ResetInterface
             if (null === $view && $this->results->isPendingManual($attempt)) {
                 throw StudentPracticeException::rejected('pending_manual');
             }
+            if ($this->results->isWithheld($attempt)) {
+                throw StudentPracticeException::rejected('not_released');
+            }
 
             return $this->withSubject($view, $delivery->getAssessment());
         }

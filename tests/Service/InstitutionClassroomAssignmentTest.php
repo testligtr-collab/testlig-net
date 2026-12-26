@@ -729,6 +729,7 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
         $teacherEmail = $ctx['teacher']->getEmail();
         $studentEmail = $ctx['student']->getEmail();
         $idleEmail = $idle->getEmail();
+        $ownerEmail = $ctx['owner']->getEmail();
         $practiceTitle = 'Bireysel Pratik Disi';
         $practiceReference = $this->hasher()->workspaceReference('delivery', $practiceDelivery->getId());
         $wideReference = $this->hasher()->workspaceReference('delivery', $wide->getId());
@@ -841,6 +842,15 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
             $client->request('GET', '/yonetim/testler/'.$practiceAssessmentId.'/sonuclar');
             self::assertResponseStatusCodeSame(403, $email);
         }
+        // Elle sonuç yayını: an immediate-policy assignment shows no release controls and refuses them.
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->login($client, $ownerEmail);
+        $client->request('GET', '/kurum/test-atamalari/'.$deliveryReference.'/sonuclar');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists('[data-testid="results-release"]');
+        $client->request('POST', '/kurum/test-atamalari/'.$deliveryReference.'/sonuclari-yayinla', ['_token' => 'bad']);
+        self::assertResponseStatusCodeSame(403);
         $this->rebindDeliveryFixtures();
         self::assertSame($before, $this->attemptScoreReleaseFingerprint());
     }

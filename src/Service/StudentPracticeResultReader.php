@@ -42,6 +42,7 @@ final class StudentPracticeResultReader
         private readonly AssessmentAttemptAnswerRepository $answers,
         private readonly QuestionAnswerKeyRepository $answerKeys,
         private readonly QuestionRevisionOptionRepository $options,
+        private readonly \App\Assessment\Release\ResultVisibility $visibility,
         private readonly QuestionAnswerIntegrityHasher $hasher,
         private readonly AttemptAnswerReader $answerReader,
         private readonly ResultPresentation $presentation,
@@ -78,8 +79,19 @@ final class StudentPracticeResultReader
         if (!$attempt->getUser()->getId()->equals($student->getId())) {
             return null;
         }
+        if ($this->visibility->isWithheld($attempt)) {
+            return null;
+        }
 
         return $this->readScored($attempt);
+    }
+
+    /**
+     * Elle yayın: the result exists but the school has not released it yet.
+     */
+    public function isWithheld(AssessmentAttempt $attempt): bool
+    {
+        return $this->visibility->isWithheld($attempt);
     }
 
     /**

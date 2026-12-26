@@ -28,6 +28,7 @@ final class StudentTestHistoryQuery
         private readonly EntityManagerInterface $entityManager,
         private readonly InvitationCodeDigestHasher $hasher,
         private readonly ResultPresentation $presentation,
+        private readonly \App\Assessment\Release\ResultVisibility $visibility,
     ) {
     }
 
@@ -139,7 +140,7 @@ final class StudentTestHistoryQuery
         foreach ($loaded as $attempt) {
             $run = $runs[$attempt->getId()->toRfc4122()] ?? null;
             $finished = $attempt->getSubmittedAt() ?? $attempt->getExpiredAt();
-            if (!$run instanceof AssessmentScoringRun || null === $finished) {
+            if (!$run instanceof AssessmentScoringRun || null === $finished || $this->visibility->isWithheld($attempt)) {
                 continue;
             }
             $out[] = [
@@ -171,7 +172,8 @@ final class StudentTestHistoryQuery
         $cards = [];
         foreach ($loaded as $attempt) {
             $run = $runs[$attempt->getId()->toRfc4122()] ?? null;
-            $scored = $run instanceof AssessmentScoringRun;
+            // Elle yayınlanacak sınavın puanı yayınlanana kadar gösterilmez.
+            $scored = $run instanceof AssessmentScoringRun && !$this->visibility->isWithheld($attempt);
             $inProgress = AssessmentAttemptStatus::InProgress === $attempt->getStatus();
             $assessment = $attempt->getAssessment();
             $delivery = $attempt->getDelivery();
