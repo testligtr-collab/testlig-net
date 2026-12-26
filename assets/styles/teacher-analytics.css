@@ -1,0 +1,6 @@
+.analytics-trend { width: 100%; max-width: 28rem; height: auto; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; }
+.analytics-trend__line { stroke: #1e3a8a; stroke-width: 2; }
+.analytics-trend__dot { fill: #1d4ed8; }
+.analytics-trend__list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .55rem; }
+.analytics-trend__list li { display: grid; grid-template-columns: 10rem 1fr; gap: .75rem; align-items: center; }
+.analytics-trend__list meter { width: 100%; height: .7rem; }

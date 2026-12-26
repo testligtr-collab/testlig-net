@@ -1,0 +1,38 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}{{ student_name }} gelişimi — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-analytics.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<article class="workspace-card" data-testid="teacher-student-progress">
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        <a href="{{ path('app_teacher_classroom_progress', {reference: reference}) }}">{{ classroom.name }} · Gelişim</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ student_name }}</span>
+    </nav>
+    <h1>{{ student_name }}</h1>
+    <p>Son {{ points|length }} sınıf testi</p>
+    {% if points is empty %}
+        <p class="pui-muted-copy">Bu öğrenci için henüz tamamlanmış sınıf testi yok.</p>
+    {% else %}
+        <svg class="analytics-trend" viewBox="0 0 320 120" role="img" aria-label="Puan eğilimi" data-testid="progress-chart">
+            <polyline class="analytics-trend__line" fill="none" points="{{ chart.polyline }}"></polyline>
+            {% for dot in chart.dots %}
+                <circle class="analytics-trend__dot" cx="{{ dot.x }}" cy="{{ dot.y }}" r="4"></circle>
+            {% endfor %}
+        </svg>
+        <ol class="analytics-trend__list" data-testid="progress-points">
+            {% for point in points %}
+                <li>
+                    <meter min="0" max="100" value="{{ point.value }}" aria-label="{{ point.title }} {{ point.percent }}"></meter>
+                    <span>{{ point.title }} · {{ point.percent }}</span>
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+</article>
+{% endblock %}

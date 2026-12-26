@@ -130,7 +130,8 @@
       "source": "V1: SocialAuth",
       "depends_on": [],
       "evidence": [
-        "25.12.2026: Google ile giriş (paket eklemeden OAuth 2.0 yetkilendirme kodu akışı). Süper Yönetici /yonetim/google-giris (Sistem) ekranında istemci kimliği ve gizli anahtarı mevcut parolasını doğrulayarak girer; gizli anahtar APP_SECRET türevli anahtarla şifreli saklanır, yalnız son 4 karakter görünür (google_login_settings, denetim google_login_settings_updated). Açıkken giriş sayfasında \"Google ile giriş yap\"; /giris/google state (10 dk, tek kullanımlık) ile Google'a yönlendirir, /giris/google/donus kodu takas edip userinfo alır. Yalnız Google'ın doğruladığı e-postaya sahip mevcut, aktif ve doğrulanmış hesap girer; hesap açılmaz; Süper Yönetici/Yönetici/Moderatör Google ile giremez; ilk girişte Google sub hesaba bağlanır, başka Google hesabı aynı hesabı alamaz (user_google_identities). Giriş Security::login ile mevcut UserChecker ve yönlendirme kurallarından geçer. Test: tests/GoogleLogin/GoogleLoginTest. Canlı Google istemcisi Hüseyin ile birlikte oluşturulacak."
+        "25.12.2026: Google ile giriş (paket eklemeden OAuth 2.0 yetkilendirme kodu akışı). Süper Yönetici /yonetim/google-giris (Sistem) ekranında istemci kimliği ve gizli anahtarı mevcut parolasını doğrulayarak girer; gizli anahtar APP_SECRET türevli anahtarla şifreli saklanır, yalnız son 4 karakter görünür (google_login_settings, denetim google_login_settings_updated). Açıkken giriş sayfasında \"Google ile giriş yap\"; /giris/google state (10 dk, tek kullanımlık) ile Google'a yönlendirir, /giris/google/donus kodu takas edip userinfo alır. Yalnız Google'ın doğruladığı e-postaya sahip mevcut, aktif ve doğrulanmış hesap girer; hesap açılmaz; Süper Yönetici/Yönetici/Moderatör Google ile giremez; ilk girişte Google sub hesaba bağlanır, başka Google hesabı aynı hesabı alamaz (user_google_identities). Giriş Security::login ile mevcut UserChecker ve yönlendirme kurallarından geçer. Test: tests/GoogleLogin/GoogleLoginTest. Canlı Google istemcisi Hüseyin ile birlikte oluşturulacak.",
+        "26.12.2026 canlı: testlig Google Cloud projesinde web istemcisi (dönüş https://testlig.net/giris/google/donus) oluşturuldu, gizli anahtar Süper Yönetici tarafından /yonetim/google-giris ekranına girildi ve ayar açıldı; canlı testlig.net/giris üzerinde kayıtlı öğrenci hesabı Google ile giriş yaptı ve öğrenci paneli açıldı. Sohbete düşen ilk anahtar devre dışı bırakılıp silindi; uygulama Google tarafında \"In production\" durumunda (yalnız temel e-posta/ad kapsamı)."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -750,9 +751,12 @@
       "evidence": [
         "src/Service/AssessmentAnalyticsReader.php",
         "Görev 84 PR A (24.12.2026): outcome_mastery_snapshots (öğrenci × kazanım; yalnız aktif yayımlanmış kurum sonuçları + öğrencinin kendi platform pratiği; birincil hizalama, hizasız sorular ders bazında ayrı satır). Yayın/geri çekme ve pratik bitişinde öğrenci için yeniden hesap; app:reports:rebuild [--dry-run]. Sunucuda gece zamanlaması ayrı onay ister. Kod + yerel test.",
-        "25.12.2026 öğrenci karnesi: /ogrenci/karnem, /veli/cocuk/{ref}/karne, sınıf toplu yazdırma /ogretmen|kurum/siniflar/{ref}/karneler. Dönem (1. dönem Eylül–Ocak, 2. dönem Şubat–Ağustos) test/devamsızlık/notu süzer; ders/kazanım başarısı mastery snapshot. Yazdır/PDF."
+        "25.12.2026 öğrenci karnesi: /ogrenci/karnem, /veli/cocuk/{ref}/karne, sınıf toplu yazdırma /ogretmen|kurum/siniflar/{ref}/karneler. Dönem (1. dönem Eylül–Ocak, 2. dönem Şubat–Ağustos) test/devamsızlık/notu süzer; ders/kazanım başarısı mastery snapshot. Yazdır/PDF.",
+        "26.12.2026 öğretmen analiz ekranları: /ogretmen/atamalar/{ref}/analiz kazanım başarı tablosu ve madde analizi (doğru oranı, boş oranı, en çok seçilen yanlış şık; şık harfi, bireysel cevap yok). /ogretmen/siniflar/{ref}/gelisim/{student} son 8 sınıf testi puan eğilimi (sunucu SVG + meter). Başka öğretmenin sınıfı/ataması ve yabancı öğrenci 404. Test: TeacherAnalyticsScreensTest. PR #415."
       ],
-      "pr_links": [],
+      "pr_links": [
+        "https://github.com/testligtr-collab/testlig-net/pull/415"
+      ],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
       "scope_decision": null
     },
