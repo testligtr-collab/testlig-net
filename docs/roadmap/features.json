@@ -1145,7 +1145,8 @@
         "2026-12-26 kod (Görev 92 madde 2): /bildirimler/ayarlar her tür için site içi ve e-posta özeti anahtarını ayrı tutar; e-posta mevcut app:notifications:email-digest ile gider, yeni anlık gönderici yok. Tek tek ve tümünü okundu vardı. app:notifications:prune 180 günden eski okunmuş bildirimleri siler; cron eklenmedi. Push, kuyruk ve production kabulü açık kaldığından M25-notifications partial kalır."
       ],
       "pr_links": [
-        "https://github.com/testligtr-collab/testlig-net/pull/261"
+        "https://github.com/testligtr-collab/testlig-net/pull/261",
+        "https://github.com/testligtr-collab/testlig-net/pull/409"
       ],
       "acceptance": "V1 uygulama içi ilk dilim: yalnız izinli alıcıya idempotent bildirim, sahipliğe bağlı liste/okundu mutasyonları, güvenli hedef allowlist'i ve PII içermeyen SA özet ekranı; PHPUnit + Playwright CI yeşili, PR/main merge, deploy ve production kabulü ayrı kanıt ister. Kullanıcı tercihleri, e-posta/web push/mobile push, kuyruk/outbox ve retention henüz yoktur; M25-notifications partial kalır.",
       "scope_decision": null
