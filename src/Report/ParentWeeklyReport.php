@@ -217,13 +217,18 @@ final class ParentWeeklyReport
         foreach ($attemptIds as $id) {
             $binaries[] = Uuid::fromString($id)->toBinary();
         }
+        // Self-study practices: the child sees the latest completed score at once, so the parent does
+        // too (practices are never "released"; a released run would be the same latest run).
         $rows = $this->connection->fetchAllAssociative(
-            'SELECT g.attempt_id AS attempt_id, r.correct_count AS correct_count, r.incorrect_count AS incorrect_count,
+            'SELECT r.attempt_id AS attempt_id, r.correct_count AS correct_count, r.incorrect_count AS incorrect_count,
                     r.unanswered_count AS unanswered_count, r.percentage AS percentage
-             FROM assessment_result_active_release_guards g
-             INNER JOIN assessment_result_releases rel ON rel.id = g.release_id
-             INNER JOIN assessment_scoring_runs r ON r.id = rel.scoring_run_id
-             WHERE g.attempt_id IN (:ids)',
+             FROM assessment_scoring_runs r
+             WHERE r.attempt_id IN (:ids)
+               AND r.status = \'completed\'
+               AND r.run_number = (
+                   SELECT MAX(r2.run_number) FROM assessment_scoring_runs r2
+                   WHERE r2.attempt_id = r.attempt_id AND r2.status = \'completed\'
+               )',
             ['ids' => $binaries],
             ['ids' => ArrayParameterType::BINARY],
         );

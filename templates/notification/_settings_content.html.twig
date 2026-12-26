@@ -25,6 +25,12 @@
             <input type="checkbox" name="email_digest" value="1"{% if email_digest %} checked{% endif %} data-testid="notification-setting-email-digest">
             <span><strong>Günlük e-posta özeti</strong><br><span class="pui-copy--muted">Okumadığın yeni bildirimler{% if is_granted('ROLE_STUDENT') %} ve tekrar zamanı gelen yanlışların{% endif %} günde en fazla bir kez e-postana gelir. Yeni bir şey yoksa e-posta gönderilmez.</span></span>
         </label>
+        {% if is_granted('ROLE_PARENT') %}
+            <label class="pui-check-row">
+                <input type="checkbox" name="parent_weekly" value="1"{% if parent_weekly|default(false) %} checked{% endif %} data-testid="notification-setting-parent-weekly">
+                <span><strong>Haftalık çalışma raporu</strong><br><span class="pui-copy--muted">Her pazartesi, bağlı çocuklarının geçen haftaki test ve doğru/yanlış özeti e-postana gelir.</span></span>
+            </label>
+        {% endif %}
         <button class="pui-btn pui-btn--solid" type="submit" data-testid="notification-settings-save">Kaydet</button>
     </form>
 </div>
