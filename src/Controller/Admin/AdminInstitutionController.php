@@ -67,6 +67,7 @@ final class AdminInstitutionController extends AdminBaseController
         private readonly RateLimiterFactory $institutionStatusLimiter,
         #[Autowire(service: 'limiter.admin_membership_mutate')]
         private readonly RateLimiterFactory $membershipLimiter,
+        private readonly \App\Service\Notification\OnboardingDecisionNotifier $notifier,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -268,6 +269,9 @@ final class AdminInstitutionController extends AdminBaseController
                 AdminInstitutionStatusRequest::ACTION_ARCHIVE => $this->institutionStatusManager->archive($entity, $actor, $dto->reasonCode),
                 default => throw InstitutionOperationException::invalidInput(),
             };
+            if (AdminInstitutionStatusRequest::ACTION_ACTIVATE === $dto->action) {
+                $this->notifier->institutionActivated($entity);
+            }
             $this->addFlash('success', 'Kurum durumu güncellendi.');
         } catch (InstitutionOperationException $e) {
             $this->handleInstitutionException($e);

@@ -85,6 +85,7 @@ final class AdminTeacherRoleGrantHttpTest extends WebTestCase
         self::assertSame($auditsBeforeGrant + 1, $this->auditCount('role_changed'));
         self::assertSame('teacher_application_'.$this->pendingA, $this->latestRoleReason());
         self::assertSame($before, $this->privilegeSnapshot());
+        self::assertSame(1, $this->decisionNotices('tgrant-a@example.com'), 'The applicant hears that the teacher account is open.');
 
         $again = $this->auditCount('role_changed');
         $client->request('GET', '/yonetim/ogretmen-basvurulari/'.$this->pendingA);
@@ -95,6 +96,13 @@ final class AdminTeacherRoleGrantHttpTest extends WebTestCase
         self::assertSame($rolesAfter, $this->roles('tgrant-a@example.com'));
         self::assertSame($again, $this->auditCount('role_changed'));
         self::assertSame($before, $this->privilegeSnapshot());
+        self::assertSame(1, $this->decisionNotices('tgrant-a@example.com'), 'No second notice when nothing changed.');
+        self::assertSame(0, $this->decisionNotices('tgrant-b@example.com'));
+    }
+
+    private function decisionNotices(string $email): int
+    {
+        return (int) $this->scalar("SELECT COUNT(*) FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.email = ? AND n.type = 'application_decided'", [$email]);
     }
 
     public function testPendingRejectedWithdrawnAndSupersededApplicationsAreRefused(): void
@@ -441,6 +449,7 @@ final class AdminTeacherRoleGrantHttpTest extends WebTestCase
             }
             $em->getConnection()->executeStatement('DELETE FROM teacher_applications WHERE user_id IN (?)', [$ids], [ArrayParameterType::BINARY]);
             $em->getConnection()->executeStatement('DELETE FROM security_audit_events WHERE actor_user_id IN (?)', [$ids], [ArrayParameterType::BINARY]);
+            $em->getConnection()->executeStatement('DELETE n FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.email LIKE ?', ['tgrant-%']);
             $em->getConnection()->executeStatement('DELETE FROM users WHERE email LIKE ?', ['tgrant-%']);
         });
     }

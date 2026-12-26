@@ -188,6 +188,7 @@ final class AdminInstitutionFromApplicationHttpTest extends WebTestCase
         self::assertSame(OnboardingApplicationStatus::Approved->value, $this->applicationStatus($this->pendingA));
         self::assertNull($this->linkedInstitutionId($this->pendingA));
         self::assertSame($before, $this->snapshot());
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.email = 'instc-a@example.com' AND n.type = 'application_decided'"), 'The applicant hears the approval.');
         self::assertNotContains(UserRole::InstitutionManager->value, $this->roles('instc-a@example.com'));
         $detail = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('Başvuru onayı kurum, üyelik veya rol vermez.', $detail);
@@ -601,6 +602,7 @@ final class AdminInstitutionFromApplicationHttpTest extends WebTestCase
                 $connection->executeStatement('DELETE FROM institutions WHERE id IN (?)', [$institutionIds], [ArrayParameterType::BINARY]);
             }
             $connection->executeStatement('DELETE FROM security_audit_events WHERE actor_user_id IN (?) OR subject_user_id IN (?)', [$ids, $ids], [ArrayParameterType::BINARY, ArrayParameterType::BINARY]);
+            $connection->executeStatement('DELETE n FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.email LIKE ?', ['instc-%']);
             $connection->executeStatement('DELETE FROM users WHERE email LIKE ?', ['instc-%']);
         });
     }

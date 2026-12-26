@@ -37,6 +37,7 @@ final class AdminInstitutionApplicationController extends AdminBaseController
         private readonly InstitutionApplicationRepository $applications,
         private readonly InstitutionApplicationManager $applicationManager,
         private readonly InstitutionApplicationInstitutionCreate $institutionCreate,
+        private readonly \App\Service\Notification\OnboardingDecisionNotifier $notifier,
         private readonly ActiveVerifiedUserPolicy $activeVerifiedUserPolicy,
         private readonly AdminInstitutionApplicationQuery $applicationQuery,
     ) {
@@ -130,6 +131,7 @@ final class AdminInstitutionApplicationController extends AdminBaseController
         } catch (OnboardingApplicationException $exception) {
             return $this->decisionFailure($id, $exception);
         }
+        $this->notifier->institutionApproved($this->application($id));
         $this->addFlash('success', 'Başvuru onaylandı. Kurum, üyelik veya rol verilmedi.');
 
         return $this->redirectToRoute('app_admin_institution_application', ['id' => $id]);
@@ -157,6 +159,7 @@ final class AdminInstitutionApplicationController extends AdminBaseController
         } catch (OnboardingApplicationException $exception) {
             return $this->decisionFailure($id, $exception);
         }
+        $this->notifier->institutionRejected($this->application($id));
         $this->addFlash('success', 'Başvuru reddedildi.');
 
         return $this->redirectToRoute('app_admin_institution_application', ['id' => $id]);
