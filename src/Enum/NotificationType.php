@@ -13,6 +13,7 @@ enum NotificationType: string
     case AnnouncementPublished = 'announcement_published';
     case TeacherNoteWritten = 'teacher_note_written';
     case BadgeEarned = 'badge_earned';
+    case ApplicationDecided = 'application_decided';
 
     public function label(): string
     {
@@ -24,6 +25,7 @@ enum NotificationType: string
             self::AnnouncementPublished => 'Yeni duyuru',
             self::TeacherNoteWritten => 'Öğretmen notu',
             self::BadgeEarned => 'Yeni rozet',
+            self::ApplicationDecided => 'Başvuru sonucu',
         };
     }
 
@@ -40,6 +42,7 @@ enum NotificationType: string
             self::AnnouncementPublished => 'Okulun ya da sınıfın yeni bir duyuru yayınladığında',
             self::TeacherNoteWritten => 'Öğretmenin sana not yazdığında',
             self::BadgeEarned => 'Yeni bir rozet kazandığında',
+            self::ApplicationDecided => 'Öğretmen ya da kurum başvurun sonuçlandığında',
         };
     }
 }

@@ -1,0 +1,13 @@
+<p>Merhaba {{ first_name }},</p>
+<p><strong>{{ week_label }}</strong> haftasının çalışma özeti:</p>
+{% for child in children %}
+    <h3>{{ child.name }}</h3>
+    <ul>
+        <li>Bitirilen test: {{ child.report.finishedTests }}</li>
+        <li>Doğru / yanlış / boş: {{ child.report.correct }} / {{ child.report.incorrect }} / {{ child.report.unanswered }}</li>
+        {% if child.report.averagePercent is not null %}<li>Ortalama başarı: %{{ child.report.averagePercent }}</li>{% endif %}
+        <li>{{ child.report.comparison }}</li>
+    </ul>
+    <p><a href="{{ child.url }}">Haftalık raporun ayrıntısı</a></p>
+{% endfor %}
+<p>Bu e-postayı haftalık raporu açtığın için aldın. <a href="{{ settings_url }}">Kapatmak için tıkla</a>.</p>

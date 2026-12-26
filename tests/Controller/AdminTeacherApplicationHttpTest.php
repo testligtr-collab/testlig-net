@@ -318,6 +318,7 @@ final class AdminTeacherApplicationHttpTest extends WebTestCase
             }
             $em->getConnection()->executeStatement('DELETE FROM teacher_applications WHERE user_id IN (?)', [$ids], [ArrayParameterType::BINARY]);
             $em->getConnection()->executeStatement('DELETE FROM security_audit_events WHERE actor_user_id IN (?)', [$ids], [ArrayParameterType::BINARY]);
+            $em->getConnection()->executeStatement('DELETE n FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.email LIKE ?', ['appq-%']);
             $em->getConnection()->executeStatement('DELETE FROM users WHERE email LIKE ?', ['appq-%']);
         });
     }

@@ -40,6 +40,7 @@ final class AdminTeacherApplicationController extends AdminBaseController
         private readonly ActiveVerifiedUserPolicy $activeVerifiedUserPolicy,
         private readonly AdminTeacherApplicationQuery $applicationQuery,
         private readonly \Doctrine\ORM\EntityManagerInterface $teacherProfiles,
+        private readonly \App\Service\Notification\OnboardingDecisionNotifier $notifier,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -153,6 +154,7 @@ final class AdminTeacherApplicationController extends AdminBaseController
         } catch (OnboardingApplicationException $exception) {
             return $this->decisionFailure($id, $exception);
         }
+        $this->notifier->teacherRejected($this->application($id));
         $this->addFlash('success', 'Başvuru reddedildi.');
 
         return $this->redirectToRoute('app_admin_teacher_application', ['id' => $id]);
@@ -179,6 +181,9 @@ final class AdminTeacherApplicationController extends AdminBaseController
             return $this->decisionFailure($id, $exception);
         } catch (InvalidUserTransitionException $exception) {
             return $this->roleGrantFailure($id, $exception);
+        }
+        if ($granted) {
+            $this->notifier->teacherRoleGranted($this->application($id));
         }
         $this->addFlash('success', $granted ? 'Öğretmen rolü verildi.' : 'Öğretmen rolü zaten var.');
 

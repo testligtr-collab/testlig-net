@@ -16,6 +16,7 @@ use App\Entity\AssessmentScoringRun;
 use App\Entity\ParentStudentLink;
 use App\Entity\User;
 use App\Enum\AssessmentAttemptStatus;
+use App\Enum\ScoringRunStatus;
 use App\Presentation\ResultPresentation;
 use App\Repository\CatalogSubjectRepository;
 use App\Repository\ParentStudentLinkCodeRepository;
@@ -368,6 +369,22 @@ final class ParentLinkQuery
                 continue;
             }
             $runs[$guard->getAttemptId()->toRfc4122()] = $guard->getRelease()->getScoringRun();
+        }
+        // These are the child's own self-study practices: the child sees their score as soon as the
+        // test is scored, so the linked parent does too. A practice is never released, so without
+        // this the parent would see "Sonuç henüz yayımlanmadı" forever.
+        foreach ($attempts as $attempt) {
+            $key = $attempt->getId()->toRfc4122();
+            if (isset($runs[$key])) {
+                continue;
+            }
+            $latest = $this->entityManager->getRepository(AssessmentScoringRun::class)->findOneBy(
+                ['attempt' => $attempt],
+                ['runNumber' => 'DESC'],
+            );
+            if ($latest instanceof AssessmentScoringRun && ScoringRunStatus::Completed === $latest->getStatus()) {
+                $runs[$key] = $latest;
+            }
         }
 
         return $runs;

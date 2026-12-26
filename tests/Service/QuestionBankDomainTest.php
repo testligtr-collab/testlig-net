@@ -275,6 +275,32 @@ final class QuestionBankDomainTest extends KernelTestCase
         self::assertSame(2, $rev2->getRevisionNumber());
     }
 
+    public function testOpenEndedQuestionsAreOnlyForInstitutionBanks(): void
+    {
+        [$sa, , $subject, , $lo] = $this->platformCurriculum('qopen');
+
+        try {
+            $this->questions()->createDraftQuestion(
+                $sa,
+                QuestionScope::Platform,
+                null,
+                $subject,
+                GradeLevel::Grade9,
+                QuestionType::ShortAnswer,
+                QuestionContentDocument::paragraph('Acikla'),
+                null,
+                [],
+                ['manualGrading' => true],
+                [['learningOutcome' => $lo, 'isPrimary' => true]],
+                QuestionDifficulty::Easy,
+                'create_open_platform',
+            );
+            self::fail('Open-ended (teacher-graded) questions are only for institution question banks.');
+        } catch (QuestionException $e) {
+            self::assertSame(QuestionFailureReason::AnswerInvalid, $e->getReason());
+        }
+    }
+
     public function testAnswerPoliciesAndContentSecurity(): void
     {
         /** @var QuestionTypeAnswerValidator $answers */
