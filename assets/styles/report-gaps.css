@@ -61,6 +61,10 @@
 .mistake-retry__option { display: flex; gap: .5rem; align-items: baseline; cursor: pointer; }
 .mistake-retry .pui-btn { justify-self: start; }
 
+/* M19/M20 Kütüphanem */
+.library-list { list-style: none; margin: 0; padding: 0; }
+.library-item { display: grid; gap: .35rem; justify-items: start; min-width: 0; overflow-wrap: anywhere; }
+.library-item__title { color: #0f172a; }
 /* X02 aralıklı tekrar */
 .mistake-due { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin: 0 0 1rem; background: #fff7ed; border-color: #fed7aa; }
 .mistake-item__due { background: #ffedd5; color: #9a3412; }
