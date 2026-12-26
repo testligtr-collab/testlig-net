@@ -9,7 +9,9 @@
     {% if result is null %}
         {% include 'panel/_pui_page_head.html.twig' with {
             title: 'Sonuç',
-            description: 'Sonuç gösterilemiyor.',
+            description: pending_manual|default(false)
+                ? 'Testin gönderildi. Açık uçlu cevaplarını öğretmenin puanlayınca sonucun burada görünecek.'
+                : 'Sonuç gösterilemiyor.',
         } only %}
     {% else %}
         <section class="pui-card pui-card--pad pui-detail-summary">
@@ -45,7 +47,11 @@
                             {% endfor %}
                         {% endif %}
                         <p class="pui-copy">Cevabın: {% if question.student_answer %}{{ question.student_answer }}{% else %}Boş{% endif %}</p>
-                        <p class="pui-copy">Doğru cevap: {{ question.correct_answer }}</p>
+                        {% if question.open_ended|default(false) %}
+                            <p class="pui-copy" data-testid="open-ended-points">Öğretmenin verdiği puan: {{ question.awarded }} / {{ question.points }}</p>
+                        {% else %}
+                            <p class="pui-copy">Doğru cevap: {{ question.correct_answer }}</p>
+                        {% endif %}
                         <p class="pui-pill pui-pill--soft">{{ question.label }}</p>
                         {% if question.explanation %}
                             <div class="student-test-explanation">

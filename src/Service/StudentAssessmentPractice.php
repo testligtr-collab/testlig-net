@@ -344,6 +344,47 @@ final class StudentAssessmentPractice implements ResetInterface
         }
     }
 
+    /**
+     * Açık uçlu soru: the student's written answer. Only class-assigned tests carry open-ended
+     * questions (a teacher grades them), so platform practice rejects it.
+     */
+    public function saveText(User $student, GradeLevel $grade, string $code, int $position, string $text, int $expectedVersion): void
+    {
+        if ($this->isPlatform($student, $grade, $code)) {
+            throw StudentPracticeException::rejected('choice');
+        }
+        $delivery = $this->requireAssigned($student, $code);
+        $attempt = $this->requireAssignedInProgress($student, $delivery);
+        $item = $this->itemAt($attempt, $position);
+        if (QuestionType::ShortAnswer !== $item->getQuestionRevision()->getType()) {
+            throw StudentPracticeException::rejected('choice');
+        }
+        $text = trim($text);
+        if ('' === $text || mb_strlen($text) > AttemptStudentAnswerValidator::SHORT_ANSWER_MAX_LENGTH) {
+            throw StudentPracticeException::rejected('text');
+        }
+        try {
+            $this->attemptManager->saveAnswer(
+                $attempt,
+                $item,
+                $student,
+                [
+                    'version' => AttemptStudentAnswerValidator::PAYLOAD_VERSION,
+                    'answerType' => QuestionType::ShortAnswer->value,
+                    'text' => $text,
+                ],
+                $expectedVersion,
+                'assignment_save',
+            );
+        } catch (AssessmentAttemptException $exception) {
+            if (AssessmentAttemptFailureReason::AttemptExpired === $exception->getReason()) {
+                $this->score($attempt);
+                throw StudentPracticeException::rejected('finished');
+            }
+            throw $exception;
+        }
+    }
+
     public function finish(User $student, GradeLevel $grade, string $code): void
     {
         if (!$this->isPlatform($student, $grade, $code)) {
@@ -378,7 +419,12 @@ final class StudentAssessmentPractice implements ResetInterface
                 throw StudentPracticeException::rejected('in_progress');
             }
 
-            return $this->withSubject($this->results->read($student, $attempt), $delivery->getAssessment());
+            $view = $this->results->read($student, $attempt);
+            if (null === $view && $this->results->isPendingManual($attempt)) {
+                throw StudentPracticeException::rejected('pending_manual');
+            }
+
+            return $this->withSubject($view, $delivery->getAssessment());
         }
         $assessment = $this->visible($student, $grade, $code);
         $attempt = $this->requireAttempt($student, $assessment);
@@ -1085,17 +1131,6 @@ SQL;
         return $rows;
     }
 
-    private function selectedKey(User $student, ?AssessmentAttemptAnswer $answer): ?string
-    {
-        if (!$answer instanceof AssessmentAttemptAnswer) {
-            return null;
-        }
-        $payload = $this->answerReader->readForOwner($answer, $student);
-        $key = $payload['selectedStableKey'] ?? null;
-
-        return \is_string($key) ? $key : null;
-    }
-
     private function state(?AssessmentAttempt $attempt): string
     {
         if (!$attempt instanceof AssessmentAttempt) {
@@ -1264,7 +1299,9 @@ SQL;
         $position = min(max(1, $requestedPosition), \count($items));
         $current = $items[$position - 1];
         $answer = $this->answers->findAnswer($attempt->getId(), $current->getId());
-        $selectedKey = $this->selectedKey($student, $answer);
+        $openEnded = QuestionType::ShortAnswer === $current->getQuestionRevision()->getType();
+        $savedPayload = $answer instanceof AssessmentAttemptAnswer ? $this->answerReader->readForOwner($answer, $student) : [];
+        $selectedKey = \is_string($savedPayload['selectedStableKey'] ?? null) ? $savedPayload['selectedStableKey'] : null;
         $revision = $attempt->getAssessmentRevision();
         $progress = [];
         foreach ($items as $item) {
@@ -1287,7 +1324,10 @@ SQL;
             'progress' => $progress,
             'stem' => QuestionPlainText::lines($current->getQuestionRevision()->getStemContent()),
             'stem_blocks' => QuestionContentView::blocks($current->getQuestionRevision()->getStemContent(), false),
-            'options' => $this->choiceRows($current, $selectedKey),
+            'options' => $openEnded ? [] : $this->choiceRows($current, $selectedKey),
+            'open_ended' => $openEnded,
+            'text' => $openEnded && \is_string($savedPayload['text'] ?? null) ? $savedPayload['text'] : '',
+            'text_max' => AttemptStudentAnswerValidator::SHORT_ANSWER_MAX_LENGTH,
             'answered' => $answer instanceof AssessmentAttemptAnswer,
             'expected_version' => $answer instanceof AssessmentAttemptAnswer ? $answer->getClientRevision() : 0,
         ];

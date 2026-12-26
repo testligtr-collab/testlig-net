@@ -758,7 +758,8 @@
       "source": "V2 scoring ve review domain",
       "depends_on": [],
       "evidence": [
-        "V2 scoring ve review domain"
+        "V2 scoring ve review domain",
+        "26.12.2026 PR A (açık uçlu soru): kurum/öğretmen soru editöründe 'Açık uçlu (cevabı öğretmen puanlar)' türü; short_answer + manualGrading, seçenek ve cevap anahtarı yok (QuestionTypeAnswerValidator). Platform kapsamında reddedilir (QuestionManager). Sınıfa atanabilir (InstitutionClassroomTestAssigner). Öğrenci çözme ekranında metin kutusu (en fazla 2000 karakter, StudentAssessmentPractice::saveText, yalnız sınıf testleri). Puanlama bekleyen sonuç öğrenciye 'öğretmenin puanlayınca görünecek' der; puanlanınca öğretmenin verdiği puan ve Doğru/Kısmen doğru/Yanlış görünür. Açık uçlu sorular Yanlışlarım defterine girmez. Öğretmen puanlama ekranı PR B, elle sonuç yayını PR C."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",

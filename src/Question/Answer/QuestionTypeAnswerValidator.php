@@ -186,6 +186,27 @@ final class QuestionTypeAnswerValidator
         }
         $accepted = $answerSpec['acceptedAnswers'] ?? null;
         $caseSensitive = $answerSpec['caseSensitive'] ?? false;
+        $manualGrading = $answerSpec['manualGrading'] ?? false;
+        if (!\is_bool($manualGrading)) {
+            throw QuestionException::answerInvalid('manualGrading must be boolean.');
+        }
+        if ($manualGrading) {
+            // Açık uçlu soru: no answer key; the teacher grades each answer (M13-manual-review).
+            if (null !== $accepted && [] !== $accepted) {
+                throw QuestionException::answerInvalid('manualGrading short_answer must not carry acceptedAnswers.');
+            }
+
+            return [
+                'options' => [],
+                'answerPayload' => [
+                    'version' => self::ANSWER_PAYLOAD_VERSION,
+                    'answerType' => QuestionType::ShortAnswer->value,
+                    'acceptedAnswers' => [],
+                    'caseSensitive' => false,
+                    'manualGrading' => true,
+                ],
+            ];
+        }
         if (!\is_array($accepted) || [] === $accepted) {
             throw QuestionException::answerInvalid('short_answer requires non-empty acceptedAnswers.');
         }
