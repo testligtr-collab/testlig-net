@@ -66,6 +66,7 @@ final class StudentTopicContentQuery
         string $unitSlug,
         string $topicSlug,
         User $actor,
+        bool $withPractice = true,
     ): ?StudentTopicDetail {
         $subject = $this->subjects->findOneByGradeAndSlug($grade, $subjectSlug);
         if (!$subject instanceof CatalogSubject || CatalogPublicationStatus::Published !== $subject->getStatus()) {
@@ -142,7 +143,7 @@ final class StudentTopicContentQuery
             CatalogUnitListItem::fromEntity($unit),
             CatalogTopicListItem::fromEntity($topic),
             $lessonItems,
-            $this->practiceTestCards($topic, $subject, $grade, $actor),
+            $withPractice ? $this->practiceTestCards($topic, $subject, $grade, $actor) : [],
         );
     }
 

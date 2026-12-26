@@ -274,6 +274,8 @@ enum SecurityAuditAction: string
     case SupportTicketCreated = 'support_ticket_created';
     case SupportTicketReplied = 'support_ticket_replied';
     case GoogleLoginSettingsUpdated = 'google_login_settings_updated';
+    case BranchClassroomAssigned = 'branch_classroom_assigned';
+    case BranchClassroomRemoved = 'branch_classroom_removed';
     case TeacherProfileVerified = 'teacher_profile_verified';
     case TeacherProfileUnverified = 'teacher_profile_unverified';
     case SupportTicketFollowedUp = 'support_ticket_followed_up';

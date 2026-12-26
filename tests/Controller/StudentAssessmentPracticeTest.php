@@ -928,6 +928,37 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         Clock::set(new NativeClock());
     }
 
+    public function testReviewQueueListsPlatformItemsWaitingForReviewOnlyToReviewers(): void
+    {
+        $seed = $this->seed('rq');
+        $teacher = $this->createActive('rq-teacher@example.com', UserRole::Teacher);
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $em->getConnection()->executeStatement("UPDATE assessments SET status = 'in_review' WHERE code = ?", [$seed['draft']]);
+        self::ensureKernelShutdown();
+
+        $client = static::createClient();
+        $this->login($client, 'rq-sa@example.com');
+        $crawler = $client->request('GET', '/yonetim/inceleme-kuyrugu');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        $rows = $crawler->filter('[data-testid="review-queue"] tbody tr');
+        self::assertCount(1, $rows);
+        self::assertSame('test', $rows->attr('data-kind'));
+        self::assertStringContainsString('Taslak testi', $rows->text());
+        self::assertStringContainsString('/yonetim/testler/', (string) $rows->filter('a')->attr('href'));
+        self::assertGreaterThan(0, $crawler->filter('a[href="/yonetim/inceleme-kuyrugu"]')->count(), 'The menu links the queue.');
+        $crawler = $client->request('GET', '/yonetim/inceleme-kuyrugu?tur=question');
+        self::assertSelectorNotExists('[data-testid="review-queue"]');
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->login($client, $teacher->getEmail());
+        $client->request('GET', '/yonetim/inceleme-kuyrugu');
+        self::assertResponseStatusCodeSame(403);
+    }
+
     public function testGuestSolvesAFreeTestAndTheRunMovesIntoTheNewAccount(): void
     {
         $this->cleanupPlatformSettings('guest-%@example.com');
