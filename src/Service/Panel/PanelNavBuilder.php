@@ -308,13 +308,18 @@ final class PanelNavBuilder
             return ['curriculum', 'tigi', 'support_desk'];
         }
         $hidden = [];
-        if (!$this->security->isGranted('ROLE_TEACHER')) {
+        $classrooms = $this->workspaceSummary instanceof ContentWorkspaceSummary ? $this->workspaceSummary->activeClassroomCount($user) : null;
+        $calendar = $this->calendar instanceof InstitutionCalendarManager ? $this->calendar->teacherMayRead($user) : null;
+        // A teacher may hold only an institution membership (no global role), so classes and
+        // memberships count as teaching too.
+        $teaches = $this->security->isGranted('ROLE_TEACHER') || ($classrooms ?? 0) > 0 || true === $calendar;
+        if (!$teaches) {
             array_push($hidden, 'classrooms', 'personal', 'homeworks', 'documents', 'calendar', 'profile', 'announcements');
         } else {
-            if ($this->workspaceSummary instanceof ContentWorkspaceSummary && 0 === $this->workspaceSummary->activeClassroomCount($user)) {
+            if (0 === $classrooms) {
                 array_push($hidden, 'classrooms', 'homeworks');
             }
-            if ($this->calendar instanceof InstitutionCalendarManager && !$this->calendar->teacherMayRead($user)) {
+            if (false === $calendar) {
                 $hidden[] = 'calendar';
             }
         }
