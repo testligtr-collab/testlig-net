@@ -35,7 +35,7 @@ final class AdminNavBuilder
         ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'assignments', 'games', 'simulations']],
         ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'videos', 'storage']],
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
-        ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo']],
+        ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'faq', 'site_cards', 'news', 'blog', 'seo']],
         ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'trial']],
         ['id' => 'finance', 'label' => 'Finans', 'tone' => 'finance', 'ids' => ['payments', 'webhooks', 'reconciliations']],
         ['id' => 'support', 'label' => 'Destek', 'tone' => 'support', 'ids' => ['support', 'tigi', 'notifications', 'contact_support']],
@@ -249,6 +249,8 @@ final class AdminNavBuilder
             $items[] = $this->item('home_sections', 'Ana sayfa bölümleri', 'app_admin_home_sections', $currentPath, '/yonetim/bolum/ana-sayfa', false, 'home');
             $items[] = $this->item('menu_footer', 'Menü ve footer', 'app_admin_menu_footer', $currentPath, '/yonetim/bolum/menu-footer', false, 'nodes');
             $items[] = $this->item('pages', 'Sayfalar', 'app_admin_pages', $currentPath, '/yonetim/bolum/sayfalar', false, 'media_page');
+            $items[] = $this->item('faq', 'SSS', 'app_admin_faq', $currentPath, '/yonetim/bolum/sss', false, 'globe');
+            $items[] = $this->item('site_cards', 'Footer ve kartlar', 'app_admin_site_cards', $currentPath, '/yonetim/bolum/site-kartlari', false, 'nodes');
             $items[] = $this->item('hero_slider', 'Hero / Vitrin', 'app_admin_hero_slider', $currentPath, '/yonetim/bolum/vitrin', false, 'media_play');
             $items[] = $this->item('seo', 'SEO', 'app_admin_seo', $currentPath, '/yonetim/bolum/seo', false, 'globe');
             $items[] = $this->item('notifications', 'Bildirimler', 'app_admin_notifications_overview', $currentPath, '/yonetim/bolum/bildirimler', false, 'bell');

@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Enum\SiteCmsKind;
 use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\FeatureFlags;
 use App\Homepage\HeroButtonTargetCatalog;
 use App\Homepage\HeroSlide;
 use App\Homepage\HomepageView;
 use App\Repository\NewsArticleRepository;
+use App\Repository\SiteCmsItemRepository;
 use App\Service\Homepage\HeroSlideLayoutResolver;
 use App\Service\Homepage\HomepageSectionLayoutResolver;
 use App\Service\Homepage\HomepageSeoResolver;
@@ -27,6 +29,7 @@ final class HomeController extends AbstractController
         private readonly HeroSlideLayoutResolver $heroSlideLayoutResolver,
         private readonly HomepageSeoResolver $seoResolver,
         private readonly FeatureFlags $featureFlags,
+        private readonly SiteCmsItemRepository $siteCmsItems,
     ) {
     }
 
@@ -42,7 +45,29 @@ final class HomeController extends AbstractController
             'homepage_sections' => $resolved->visibleSections,
             'hero_slides' => array_map($this->withoutClosedButton(...), $hero->slides),
             'seo' => $this->seoResolver->resolve(),
+            'featured_cards' => $this->featuredCards(),
         ]);
+    }
+
+    /**
+     * @return list<array{title: string, body: string, href: string}>
+     */
+    private function featuredCards(): array
+    {
+        $cards = [];
+        foreach ($this->siteCmsItems->listPublished(SiteCmsKind::Featured) as $item) {
+            $href = $item->getHref();
+            if (null === $href || '' === $href) {
+                continue;
+            }
+            $cards[] = [
+                'title' => $item->getTitle(),
+                'body' => $item->getBody(),
+                'href' => $href,
+            ];
+        }
+
+        return $cards;
     }
 
     /**

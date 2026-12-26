@@ -1,0 +1,11 @@
+.faq-page { display: grid; gap: 1rem; }
+.faq-list { display: grid; gap: 1rem; margin: 0; }
+.faq-item { padding: 1rem 0; border-bottom: 1px solid #e2e8f0; }
+.faq-item dt { font-weight: 700; }
+.faq-item dd { margin: .4rem 0 0; }
+.hp-featured-cms { padding: 2rem 0; }
+.hp-featured-cms__grid { display: grid; gap: 1rem; }
+.hp-featured-cms__card { padding: 1rem 0; border-bottom: 1px solid #e2e8f0; }
+@media (min-width: 768px) {
+    .hp-featured-cms__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
