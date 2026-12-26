@@ -166,6 +166,8 @@ final class ReleaseDeployScriptTest extends TestCase
         self::assertStringContainsString('app:ops:health-check --notify --env=prod --no-interaction', $cron);
         self::assertStringContainsString('20 3 * * * '.$user.' flock -n /tmp/testlig-guest-exam-purge.lock', $cron);
         self::assertStringContainsString('app:guest-exam:purge --env=prod --no-interaction', $cron);
+        self::assertStringContainsString('50 3 * * 0 '.$user.' flock -n /tmp/testlig-notification-prune.lock', $cron);
+        self::assertStringContainsString('app:notifications:prune --env=prod --no-interaction', $cron);
         self::assertStringContainsString('10 9 * * * '.$user.' flock -n /tmp/testlig-trial-remind.lock', $cron);
         self::assertStringContainsString('app:trial:remind --env=prod --no-interaction', $cron);
         self::assertStringContainsString('10 9 * * 1 '.$user.' flock -n /tmp/testlig-parent-weekly.lock', $cron);
