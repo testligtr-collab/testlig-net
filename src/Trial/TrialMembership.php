@@ -7,6 +7,7 @@ namespace App\Trial;
 use App\Dto\SecurityAuditContext;
 use App\Entity\AccessLicense;
 use App\Entity\AccessPackage;
+use App\Entity\TrialReminder;
 use App\Entity\TrialSettings;
 use App\Entity\User;
 use App\Enum\AccessLicenseSourceType;
@@ -29,6 +30,7 @@ use Symfony\Component\Uid\Uuid;
 final class TrialMembership
 {
     public const REASON = 'trial_membership';
+    public const REMINDER_WINDOW = '+2 days';
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -165,6 +167,57 @@ final class TrialMembership
             'ends' => $license->getValidUntil(),
             'days_left' => max(1, (int) ceil(($license->getValidUntil()->getTimestamp() - $now->getTimestamp()) / 86400)),
         ];
+    }
+
+    /**
+     * The student's trial has run out (it existed and is no longer usable). The dashboard then
+     * shows a short "trial ended" note instead of the days-left line.
+     */
+    public function hasEnded(User $student): bool
+    {
+        $license = $this->existing($student->getId());
+        if (null === $license) {
+            return false;
+        }
+        $now = \DateTimeImmutable::createFromInterface($this->clock->now());
+
+        return AccessLicenseStatus::Active !== $license->getStatus() || $license->getValidUntil() <= $now;
+    }
+
+    /**
+     * Active trial licenses that end within {@see self::REMINDER_WINDOW} and have not been reminded yet.
+     *
+     * @return list<AccessLicense>
+     */
+    public function dueReminders(int $limit = 500): array
+    {
+        $now = \DateTimeImmutable::createFromInterface($this->clock->now());
+        /** @var list<AccessLicense> $rows */
+        $rows = $this->entityManager->createQueryBuilder()
+            ->select('l')
+            ->from(AccessLicense::class, 'l')
+            ->leftJoin(TrialReminder::class, 'r', 'WITH', 'r.license = l')
+            ->where('l.externalReference LIKE :prefix')
+            ->andWhere('l.status = :active')
+            ->andWhere('l.validUntil > :now')
+            ->andWhere('l.validUntil <= :until')
+            ->andWhere('r.license IS NULL')
+            ->setParameter('prefix', 'trial:%')
+            ->setParameter('active', AccessLicenseStatus::Active)
+            ->setParameter('now', $now)
+            ->setParameter('until', $now->modify(self::REMINDER_WINDOW))
+            ->orderBy('l.validUntil', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+
+        return $rows;
+    }
+
+    public function markReminded(AccessLicense $license): void
+    {
+        $this->entityManager->persist(new TrialReminder($license, \DateTimeImmutable::createFromInterface($this->clock->now())));
+        $this->entityManager->flush();
     }
 
     public static function reference(Uuid $userId): string

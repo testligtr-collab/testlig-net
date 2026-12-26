@@ -67,7 +67,9 @@ final class StudentPracticeResultReader
      *         label: string,
      *         explanation: list<string>,
      *         explanation_blocks: list<array<string, mixed>>,
-     *         points: string
+     *         points: string,
+     *         open_ended: bool,
+     *         awarded: string
      *     }>
      * }|null
      */
@@ -78,6 +80,16 @@ final class StudentPracticeResultReader
         }
 
         return $this->readScored($attempt);
+    }
+
+    /**
+     * The attempt waits for the teacher to grade its open-ended answers.
+     */
+    public function isPendingManual(AssessmentAttempt $attempt): bool
+    {
+        $run = $this->runs->findLatestForAttempt($attempt->getId());
+
+        return $run instanceof AssessmentScoringRun && ScoringRunStatus::PendingManual === $run->getStatus();
     }
 
     /**
@@ -103,7 +115,9 @@ final class StudentPracticeResultReader
      *         label: string,
      *         explanation: list<string>,
      *         explanation_blocks: list<array<string, mixed>>,
-     *         points: string
+     *         points: string,
+     *         open_ended: bool,
+     *         awarded: string
      *     }>
      * }|null
      */
@@ -133,14 +147,23 @@ final class StudentPracticeResultReader
                 return null;
             }
             $questionRevision = $item->getQuestionRevision();
-            if (QuestionType::SingleChoice !== $questionRevision->getType()) {
+            // Sınıf testlerinde yazılı cevaplı soru yalnız açık uçlu (öğretmen puanlar) olarak yazılabilir.
+            $openEnded = QuestionType::ShortAnswer === $questionRevision->getType();
+            if (!$openEnded && QuestionType::SingleChoice !== $questionRevision->getType()) {
                 return null;
             }
-            $options = $this->optionTexts($item, $questionRevision);
-            $selected = $this->selectedText($attempt->getUser(), $attempt, $item, $options);
-            $correct = $this->correctText($questionRevision, $options);
-            if (null === $correct) {
-                return null;
+            if ($openEnded) {
+                // Açık uçlu: the student's own text and the teacher's points; there is no answer key.
+                $options = [];
+                $selected = $this->writtenText($attempt->getUser(), $attempt, $item);
+                $correct = '';
+            } else {
+                $options = $this->optionTexts($item, $questionRevision);
+                $selected = $this->selectedText($attempt->getUser(), $attempt, $item, $options);
+                $correct = $this->correctText($questionRevision, $options);
+                if (null === $correct) {
+                    return null;
+                }
             }
             $questions[] = [
                 'position' => $item->getPresentationPosition(),
@@ -149,7 +172,9 @@ final class StudentPracticeResultReader
                 'options' => array_values($options),
                 'student_answer' => $selected ?? '',
                 'correct_answer' => $correct,
-                'label' => $this->label($score->getOutcome()),
+                'label' => $openEnded ? $this->manualLabel($score) : $this->label($score->getOutcome()),
+                'open_ended' => $openEnded,
+                'awarded' => $this->presentation->points($score->getAwardedPoints()) ?? '0',
                 'explanation' => QuestionPlainText::lines($questionRevision->getExplanationContent()),
                 'explanation_blocks' => QuestionContentView::blocks($questionRevision->getExplanationContent(), $imageNote),
                 'points' => $this->presentation->points($item->getPoints()) ?? '0',
@@ -236,6 +261,34 @@ final class StudentPracticeResultReader
         }
 
         return $options[$stable];
+    }
+
+    private function writtenText(User $student, AssessmentAttempt $attempt, AssessmentAttemptItem $item): ?string
+    {
+        $answer = $this->answers->findAnswer($attempt->getId(), $item->getId());
+        if (!$answer instanceof AssessmentAttemptAnswer) {
+            return null;
+        }
+        $text = $this->answerReader->readForOwner($answer, $student)['text'] ?? null;
+
+        return \is_string($text) ? $text : null;
+    }
+
+    private function manualLabel(AssessmentItemScore $score): string
+    {
+        if (ItemScoreOutcome::Unanswered === $score->getOutcome()) {
+            return 'Boş';
+        }
+        $awarded = $score->getAwardedPoints();
+        $maximum = $score->getMaximumPoints();
+        if (!is_numeric($awarded) || !is_numeric($maximum)) {
+            return 'Yanlış';
+        }
+        if (0 === bccomp($awarded, $maximum, 2)) {
+            return 'Doğru';
+        }
+
+        return 1 === bccomp($awarded, '0', 2) ? 'Kısmen doğru' : 'Yanlış';
     }
 
     private function label(ItemScoreOutcome $outcome): string

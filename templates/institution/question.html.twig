@@ -6,6 +6,9 @@
 <article class="student-form-card">
     <h1>{{ question.stem }}</h1>
     <p>{{ question.subject_name }} · {{ question.grade }}. sınıf · {{ question.status_label }}</p>
+    {% if question.open_ended %}
+        <p data-testid="question-open-ended">Açık uçlu soru: öğrenci cevabını yazar, öğretmen puanlar.</p>
+    {% endif %}
     <ol>
         {% for option in question.options %}
             <li>

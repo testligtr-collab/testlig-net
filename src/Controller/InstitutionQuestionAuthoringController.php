@@ -150,7 +150,7 @@ final class InstitutionQuestionAuthoringController extends AbstractController
         $grade = $this->postedGrade($request->request->getString('grade'));
         $subject = $this->postedSubject($request, $subjectRows);
         $values = $this->blankValues($subject, $grade ?? GradeLevel::Grade1);
-        foreach (['stem', 'option_1', 'option_2', 'option_3', 'option_4', 'option_5', 'option_6', 'correct', 'outcome_ref', 'subject_ref', 'grade'] as $field) {
+        foreach (['stem', 'option_1', 'option_2', 'option_3', 'option_4', 'option_5', 'option_6', 'correct', 'outcome_ref', 'subject_ref', 'grade', 'question_type'] as $field) {
             $values[$field] = trim($request->request->getString($field));
         }
         if ('1' !== $request->request->getString('content_license')) {
@@ -169,18 +169,30 @@ final class InstitutionQuestionAuthoringController extends AbstractController
             return $this->form($grade, $subjects, [], 'Bu sınıf ve ders için kullanılabilir kazanım yok.', $values);
         }
         $outcome = $this->outcome($subject, $grade, $values['outcome_ref']);
-        $optionTexts = $this->optionTexts($values);
-        $correct = \is_array($optionTexts) ? $this->correctIndex($values['correct'], $optionTexts) : null;
-        if ($this->hasMarkup($values['stem']) || '' === $values['stem'] || null === $correct || null === $optionTexts) {
-            return $this->form($grade, $subjects, $outcomes, 'Soru metni ve seçenekler geçerli olmalıdır.', $values);
-        }
+        // Açık uçlu (öğretmen puanlar): no options and no answer key; the teacher grades each answer.
+        $openEnded = 'open_ended' === $values['question_type'];
         $specs = [];
-        foreach ($optionTexts as $slot => $text) {
-            $specs[] = [
-                'stableKey' => 'opt_'.$slot,
-                'content' => QuestionContentDocument::paragraph($text),
-                'position' => $slot,
-            ];
+        if ($openEnded) {
+            if ($this->hasMarkup($values['stem']) || '' === $values['stem']) {
+                return $this->form($grade, $subjects, $outcomes, 'Soru metni geçerli olmalıdır.', $values);
+            }
+            $type = QuestionType::ShortAnswer;
+            $answerSpec = ['manualGrading' => true];
+        } else {
+            $optionTexts = $this->optionTexts($values);
+            $correct = \is_array($optionTexts) ? $this->correctIndex($values['correct'], $optionTexts) : null;
+            if ($this->hasMarkup($values['stem']) || '' === $values['stem'] || null === $correct || null === $optionTexts) {
+                return $this->form($grade, $subjects, $outcomes, 'Soru metni ve seçenekler geçerli olmalıdır.', $values);
+            }
+            foreach ($optionTexts as $slot => $text) {
+                $specs[] = [
+                    'stableKey' => 'opt_'.$slot,
+                    'content' => QuestionContentDocument::paragraph($text),
+                    'position' => $slot,
+                ];
+            }
+            $type = QuestionType::SingleChoice;
+            $answerSpec = ['correctStableKey' => 'opt_'.$correct];
         }
         $staged = null;
         try {
@@ -196,11 +208,11 @@ final class InstitutionQuestionAuthoringController extends AbstractController
                 $institution,
                 $subject,
                 $grade,
-                QuestionType::SingleChoice,
+                $type,
                 $stem,
                 null,
                 $specs,
-                ['correctStableKey' => 'opt_'.$correct],
+                $answerSpec,
                 [['learningOutcome' => $outcome, 'isPrimary' => true]],
                 QuestionDifficulty::Medium,
                 'panel_question_create',
@@ -310,7 +322,9 @@ final class InstitutionQuestionAuthoringController extends AbstractController
     {
         $question = $this->requireQuestion($reference);
         $revision = $this->revisions->findForQuestionNumber($question, $question->getCurrentRevisionNumber());
-        if (!$revision instanceof QuestionRevision || QuestionType::SingleChoice !== $revision->getType()) {
+        if (!$revision instanceof QuestionRevision
+            || !\in_array($revision->getType(), [QuestionType::SingleChoice, QuestionType::ShortAnswer], true)
+        ) {
             throw new NotFoundHttpException('Not Found');
         }
         $showKey = $this->isGranted(QuestionPermission::ANSWER_KEY_VIEW, $question);
@@ -332,6 +346,7 @@ final class InstitutionQuestionAuthoringController extends AbstractController
                 'grade' => $question->getGradeLevel()->value,
                 'status_label' => self::statusLabel($question->getStatus()),
                 'options' => $options,
+                'open_ended' => QuestionType::ShortAnswer === $revision->getType(),
             ],
             'can_scan_image' => $this->actors->isActiveVerifiedSuperAdmin($this->account())
                 && null !== $this->pendingImages->sole($question, $revision),
@@ -570,6 +585,7 @@ final class InstitutionQuestionAuthoringController extends AbstractController
             'option_5' => '',
             'option_6' => '',
             'correct' => '1',
+            'question_type' => 'single_choice',
             'subject_ref' => $subject instanceof Subject ? $this->hasher->workspaceReference('subject', $subject->getId()) : '',
             'grade' => (string) $grade->value,
             'outcome_ref' => '',

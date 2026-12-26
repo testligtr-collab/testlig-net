@@ -60,7 +60,8 @@ final class StudentMistakeNotebook
             }
             $subjectName = $this->presentation->subjectName($attempt->getAssessment()->getSubject());
             foreach ($view['questions'] as $question) {
-                if ('Doğru' === $question['label']) {
+                // Açık uçlu sorular yeniden çözülemez (öğretmen puanlar); defterde yer almaz.
+                if ('Doğru' === $question['label'] || $question['open_ended']) {
                     continue;
                 }
                 $key = $row['code'].':'.$question['position'];
