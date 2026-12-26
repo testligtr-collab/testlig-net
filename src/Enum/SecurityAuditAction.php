@@ -311,4 +311,6 @@ enum SecurityAuditAction: string
     case AnnouncementPublished = 'announcement_published';
     case InstitutionEventCreated = 'institution_event_created';
     case InstitutionEventCancelled = 'institution_event_cancelled';
+    case DocumentLibrarySubmitted = 'document_library_submitted';
+    case DocumentLibraryPublished = 'document_library_published';
 }

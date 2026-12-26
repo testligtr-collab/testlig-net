@@ -345,6 +345,9 @@ final class AdminDocumentsInventoryTest extends WebTestCase
         $em = static::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $em);
         $connection = $em->getConnection();
+        if ($connection->createSchemaManager()->tablesExist(['document_library_items'])) {
+            $connection->executeStatement('DELETE FROM document_library_items');
+        }
         if ($connection->createSchemaManager()->tablesExist(['learning_document_assets'])) {
             $connection->executeStatement('DELETE FROM learning_document_assets');
         }

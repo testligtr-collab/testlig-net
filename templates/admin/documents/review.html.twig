@@ -1,0 +1,101 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Doküman kuyruğu — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Doküman kuyruğu'
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Medya',
+            title: 'Doküman kuyruğu',
+            description: 'Öğretmen PDF yüklemeleri. Önce PDF onaylanır, sonra yayımlanır. Yükleyen kendi kaydını yayımlayamaz.'
+        } only %}
+
+        <form class="aui-filters" method="get" action="{{ path('app_admin_document_library') }}">
+            <label for="admin-doc-subject">Ders</label>
+            <select id="admin-doc-subject" name="ders">
+                <option value="">Tümü</option>
+                {% for subject in choices.subjects %}
+                    <option value="{{ subject.id }}"{% if subject.id == filter_subject %} selected{% endif %}>{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+            <label for="admin-doc-grade">Sınıf</label>
+            <select id="admin-doc-grade" name="sinif">
+                <option value="">Tümü</option>
+                {% for grade in choices.grades %}
+                    <option value="{{ grade.value }}"{% if grade.value == filter_grade %} selected{% endif %}>{{ grade.label }}</option>
+                {% endfor %}
+            </select>
+            <label for="admin-doc-topic">Konu</label>
+            <select id="admin-doc-topic" name="konu">
+                <option value="">Tümü</option>
+                {% for topic in choices.topics %}
+                    <option value="{{ topic.id }}"{% if topic.id == filter_topic %} selected{% endif %}>{{ topic.label }}</option>
+                {% endfor %}
+            </select>
+            <label for="admin-doc-status">Durum</label>
+            <select id="admin-doc-status" name="durum">
+                <option value="">Tümü</option>
+                <option value="in_review"{% if filter_status == 'in_review' %} selected{% endif %}>İncelemede</option>
+                <option value="published"{% if filter_status == 'published' %} selected{% endif %}>Yayında</option>
+            </select>
+            <button class="btn btn-sm btn-outline-secondary" type="submit">Süz</button>
+        </form>
+
+        {% if rows is empty %}
+            {% include 'admin/_ui/empty_state.html.twig' with {
+                title: 'Kuyruk boş',
+                body: 'İnceleme bekleyen öğretmen dokümanı yok.',
+                count_label: '0 kayıt'
+            } only %}
+        {% else %}
+            <table class="table" data-testid="admin-document-queue">
+                <thead>
+                    <tr>
+                        <th scope="col">Başlık</th>
+                        <th scope="col">Ders</th>
+                        <th scope="col">Sınıf</th>
+                        <th scope="col">Konu</th>
+                        <th scope="col">Durum</th>
+                        <th scope="col">PDF</th>
+                        <th scope="col">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                        <tr>
+                            <td>{{ row.title }}</td>
+                            <td>{{ row.subject }}</td>
+                            <td>{{ row.grade }}. sınıf</td>
+                            <td>{{ row.topic }}</td>
+                            <td>{{ row.status }}</td>
+                            <td>{{ row.pdf_status }}</td>
+                            <td>
+                                <a href="{{ row.preview }}">Önizle</a>
+                                {% if row.can_approve_pdf %}
+                                    <form method="post" action="{{ path('app_admin_document_library_approve', {reference: row.reference}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('admin_document_library_approve') }}">
+                                        <button class="btn btn-sm btn-outline-secondary" type="submit">PDF onayla</button>
+                                    </form>
+                                {% endif %}
+                                {% if row.can_publish %}
+                                    <form method="post" action="{{ path('app_admin_document_library_publish', {reference: row.reference}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('admin_document_library_publish') }}">
+                                        <button class="btn btn-sm btn-primary" type="submit">Yayınla</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+{% endblock %}

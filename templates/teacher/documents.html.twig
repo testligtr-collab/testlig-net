@@ -1,0 +1,118 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Dokümanlarım — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/document-library.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<section class="doclib-page" aria-labelledby="doclib-heading">
+    <header class="doclib-head">
+        <h1 id="doclib-heading">Dokümanlarım</h1>
+        <p>PDF yükle; yönetim onayından sonra öğrencinin Kütüphanem sayfasında görünür.</p>
+    </header>
+
+    {% if upload_open %}
+        <form class="doclib-card" method="post" action="{{ path('app_teacher_documents_upload') }}" enctype="multipart/form-data">
+            <input type="hidden" name="_token" value="{{ csrf_token('teacher_document_upload') }}">
+            <div class="doclib-field">
+                <label for="doclib-title">Başlık</label>
+                <input id="doclib-title" name="baslik" maxlength="180" required>
+            </div>
+            <div class="doclib-field">
+                <label for="doclib-subject">Ders</label>
+                <select id="doclib-subject" name="ders" required>
+                    <option value="">Seçin</option>
+                    {% for subject in choices.subjects %}
+                        <option value="{{ subject.id }}">{{ subject.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="doclib-field">
+                <label for="doclib-grade">Sınıf</label>
+                <select id="doclib-grade" name="sinif" required>
+                    <option value="">Seçin</option>
+                    {% for grade in choices.grades %}
+                        <option value="{{ grade.value }}">{{ grade.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="doclib-field">
+                <label for="doclib-topic">Konu</label>
+                <select id="doclib-topic" name="konu" required>
+                    <option value="">Seçin</option>
+                    {% for topic in choices.topics %}
+                        <option value="{{ topic.id }}">{{ topic.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% if institutions|length > 1 %}
+                <div class="doclib-field">
+                    <label for="doclib-institution">Kurum</label>
+                    <select id="doclib-institution" name="kurum" required>
+                        <option value="">Seçin</option>
+                        {% for institution in institutions %}
+                            <option value="{{ institution.id }}">{{ institution.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
+            <div class="doclib-field">
+                <label for="doclib-pdf">PDF</label>
+                <input id="doclib-pdf" type="file" name="pdf" accept="application/pdf" required>
+            </div>
+            <button class="pui-btn pui-btn--solid" type="submit">İncelemeye gönder</button>
+        </form>
+    {% else %}
+        <p class="doclib-closed" data-testid="document-upload-closed">Tarama hazır olmadığı için doküman yükleme kapalı.</p>
+        <input type="hidden" name="_token" value="{{ csrf_token('teacher_document_upload') }}">
+    {% endif %}
+
+    <form class="doclib-filters" method="get" action="{{ path('app_teacher_documents') }}">
+        <div class="doclib-field">
+            <label for="filter-subject">Ders</label>
+            <select id="filter-subject" name="ders">
+                <option value="">Tümü</option>
+                {% for subject in choices.subjects %}
+                    <option value="{{ subject.id }}"{% if subject.id == filter_subject %} selected{% endif %}>{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="doclib-field">
+            <label for="filter-grade">Sınıf</label>
+            <select id="filter-grade" name="sinif">
+                <option value="">Tümü</option>
+                {% for grade in choices.grades %}
+                    <option value="{{ grade.value }}"{% if grade.value == filter_grade %} selected{% endif %}>{{ grade.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="doclib-field">
+            <label for="filter-topic">Konu</label>
+            <select id="filter-topic" name="konu">
+                <option value="">Tümü</option>
+                {% for topic in choices.topics %}
+                    <option value="{{ topic.id }}"{% if topic.id == filter_topic %} selected{% endif %}>{{ topic.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="pui-btn pui-btn--outline" type="submit">Süz</button>
+    </form>
+
+    {% if rows is empty %}
+        <p data-testid="teacher-documents-empty">Henüz doküman yok.</p>
+    {% else %}
+        <ul class="doclib-list" data-testid="teacher-documents-list">
+            {% for row in rows %}
+                <li>
+                    <strong>{{ row.title }}</strong>
+                    <span>{{ row.subject }} · {{ row.grade }}. sınıf · {{ row.topic }} · {{ row.status }} · {{ row.pdf_status }}</span>
+                    <a href="{{ path('app_teacher_document_pdf', {reference: row.reference}) }}">PDF</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>
+{% endblock %}

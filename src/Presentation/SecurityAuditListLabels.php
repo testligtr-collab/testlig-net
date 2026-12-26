@@ -320,6 +320,8 @@ final class SecurityAuditListLabels
         'announcement_published' => 'Kurum duyurusu yayımlandı',
         'institution_event_created' => 'Kurum etkinliği eklendi',
         'institution_event_cancelled' => 'Kurum etkinliği iptal edildi',
+        'document_library_submitted' => 'Kütüphane dokümanı incelemeye gönderildi',
+        'document_library_published' => 'Kütüphane dokümanı yayımlandı',
     ];
 
     /**
