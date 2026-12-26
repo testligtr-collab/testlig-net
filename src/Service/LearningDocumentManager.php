@@ -192,6 +192,11 @@ final class LearningDocumentManager
         throw LearningContentException::notFound();
     }
 
+    public function publicHandle(Uuid $id): string
+    {
+        return $this->handle($id);
+    }
+
     private function handle(Uuid $id): string
     {
         return hash_hmac('sha256', $id->toRfc4122(), $this->appSecret);

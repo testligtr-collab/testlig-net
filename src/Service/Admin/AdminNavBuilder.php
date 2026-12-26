@@ -33,7 +33,7 @@ final class AdminNavBuilder
         ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile', 'content_production']],
         ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes', 'classrooms']],
         ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'assignments', 'games', 'simulations']],
-        ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'videos', 'storage']],
+        ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'document_queue', 'videos', 'storage']],
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
         ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'faq', 'site_cards', 'news', 'blog', 'seo']],
         ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'trial']],
@@ -255,6 +255,9 @@ final class AdminNavBuilder
             $items[] = $this->item('seo', 'SEO', 'app_admin_seo', $currentPath, '/yonetim/bolum/seo', false, 'globe');
             $items[] = $this->item('notifications', 'Bildirimler', 'app_admin_notifications_overview', $currentPath, '/yonetim/bolum/bildirimler', false, 'bell');
             $items[] = $this->item('contact_support', 'İletişim ayarları', 'app_admin_contact_support', $currentPath, '/yonetim/bolum/iletisim', false, 'support');
+        }
+        if ($this->adminAuthorization->canAccessAdminShell($actor)) {
+            $items[] = $this->item('document_queue', 'Doküman kuyruğu', 'app_admin_document_library', $currentPath, '/yonetim/bolum/dokuman-kuyrugu', false, 'media_pdf');
         }
         if ($this->adminAuthorization->canManageSupport($actor)) {
             $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'support');

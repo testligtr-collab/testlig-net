@@ -10,14 +10,15 @@ use App\Enum\GradeLevel;
 use App\Repository\CatalogSubjectRepository;
 use App\Repository\CatalogTopicRepository;
 use App\Repository\CatalogUnitRepository;
+use App\Service\DocumentLibraryQuery;
 use App\Service\StudentTopicContentQuery;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
- * M19/M20 öğrenci kütüphanesi: every document and video the student can already open in their
- * grade's lessons, on one page. Built only from {@see StudentTopicContentQuery::getPublishedTopicDetail()},
- * so publication and access rules are exactly those of the lesson pages; documents open through the
- * same authorized PDF route and videos link back to their topic page.
+ * M19/M20 öğrenci kütüphanesi: lesson documents and videos the student can already open, plus
+ * published independent library PDFs for the same grade. Lesson rows stay on
+ * {@see StudentTopicContentQuery::getPublishedTopicDetail()}; library rows use
+ * {@see DocumentLibraryQuery} and the authorized library PDF route.
  */
 final class StudentMediaLibrary
 {
@@ -32,6 +33,7 @@ final class StudentMediaLibrary
         private readonly CatalogTopicRepository $topics,
         private readonly StudentTopicContentQuery $content,
         private readonly UrlGeneratorInterface $urls,
+        private readonly DocumentLibraryQuery $libraryDocuments,
     ) {
     }
 
@@ -94,6 +96,19 @@ final class StudentMediaLibrary
                     }
                 }
             }
+        }
+        foreach ($this->libraryDocuments->studentItems($student, $grade, $subjectSlug) as $libraryItem) {
+            $subjectsWithMedia[$libraryItem['subject_slug']] = $libraryItem['subject'];
+            ++$documents;
+            if (null !== $type && self::TYPE_DOCUMENT !== $type) {
+                continue;
+            }
+            if (\count($items) >= self::ITEM_LIMIT) {
+                $capped = true;
+                continue;
+            }
+            unset($libraryItem['subject_slug']);
+            $items[] = $libraryItem;
         }
         $subjectRows = [];
         foreach ($subjectsWithMedia as $slug => $name) {
