@@ -810,7 +810,16 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
             self::assertResponseStatusCodeSame(404);
             $client->request('GET', '/ogretmen/atamalar/'.$hidden.'/sonuclar/yazdir');
             self::assertResponseStatusCodeSame(404);
+            $client->request('GET', '/ogretmen/atamalar/'.$hidden.'/puanlama');
+            self::assertResponseStatusCodeSame(404);
         }
+        // Elle puanlama: own assignment opens (nothing pending here); foreign one stays 404 above.
+        $client->request('GET', '/ogretmen/atamalar/'.$deliveryReference.'/puanlama');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('[data-testid="grading-empty"]');
+        self::assertSame('no-store, private', $client->getResponse()->headers->get('Cache-Control'));
+        $client->request('POST', '/ogretmen/atamalar/'.$deliveryReference.'/puanlama/'.\Symfony\Component\Uid\Uuid::v7()->toRfc4122(), ['_token' => 'bad', 'points' => '1']);
+        self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/testler/'.$practiceAssessmentId.'/sonuclar');
         self::assertResponseStatusCodeSame(403);
         $this->rebindDeliveryFixtures();

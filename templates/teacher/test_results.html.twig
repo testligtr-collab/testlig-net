@@ -12,6 +12,12 @@
     <h1>{{ report.title }}</h1>
     <p>{{ report.classroomName }}</p>
     <p>{{ report.windowLabel }}</p>
+    {% if pending_grades|default(0) > 0 %}
+        <p class="pui-alert" data-testid="results-pending-grades">
+            Puanlanmayı bekleyen {{ pending_grades }} açık uçlu cevap var.
+            <a href="{{ path('app_teacher_test_grading', {reference: reference}) }}">Puanla</a>
+        </p>
+    {% endif %}
     {% if code_exam|default(null) is not null %}
         <section class="workspace-card results-code-exam" data-testid="results-code-exam">
             <h2>Kodla giriş</h2>

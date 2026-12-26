@@ -170,8 +170,20 @@ final class AccessLicenseDomainTest extends KernelTestCase
         self::assertNull($trial->grantIfEligible($managed), 'School-managed accounts get no trial.');
         self::assertNull($trial->grantIfEligible($teacher), 'Only students.');
 
+        self::assertSame([], $trial->dueReminders(), 'Too early for the reminder.');
+        self::assertFalse($trial->hasEnded($student));
+        $this->clock->modify('2026-09-17 13:00:00');
+        self::assertCount(1, $trial->dueReminders());
+        $mailer = static::getContainer()->get(\App\Trial\TrialReminderMailer::class);
+        self::assertInstanceOf(\App\Trial\TrialReminderMailer::class, $mailer);
+        self::assertSame(['due' => 1, 'sent' => 0, 'failed' => 0], $mailer->sendDue(true), 'Dry run sends nothing.');
+        self::assertSame(['due' => 1, 'sent' => 1, 'failed' => 0], $mailer->sendDue());
+        self::assertSame(['due' => 0, 'sent' => 0, 'failed' => 0], $mailer->sendDue(), 'Reminded only once.');
+
         $this->clock->modify('2026-09-20 12:00:00');
         self::assertNull($trial->status($student), 'Expired trial is not shown.');
+        self::assertTrue($trial->hasEnded($student));
+        self::assertFalse($trial->hasEnded($this->activeUser('trial-never@example.com')), 'No trial, nothing ended.');
 
         $trial->save($sa, false, $packageId, 7);
         self::assertNull($trial->grantIfEligible($this->activeUser('trial-late@example.com')), 'Turned off: no new trials.');

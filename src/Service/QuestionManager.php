@@ -668,6 +668,12 @@ final class QuestionManager
                 $this->contentValidator->validate($explanation);
             }
             $normalized = $this->answerValidator->validateAndNormalize($type, $options, $answerSpec);
+            if (true === ($normalized['answerPayload']['manualGrading'] ?? false)
+                && QuestionScope::Institution !== $question->getScope()
+            ) {
+                // Only an institution (or personal teacher) test has someone to grade open answers.
+                throw QuestionException::answerInvalid('Open-ended questions are only for institution question banks.');
+            }
             if ([] === $alignmentSpecs) {
                 throw QuestionException::alignmentInvalid('At least one alignment is required.');
             }
@@ -829,6 +835,7 @@ final class QuestionManager
             QuestionType::ShortAnswer => [
                 'acceptedAnswers' => $payload['acceptedAnswers'] ?? [],
                 'caseSensitive' => $payload['caseSensitive'] ?? false,
+                'manualGrading' => $payload['manualGrading'] ?? false,
             ],
         };
         $this->answerValidator->validateAndNormalize($revision->getType(), $optionSpecs, $answerSpec);

@@ -68,7 +68,8 @@
       "depends_on": [],
       "evidence": [
         "V1: StudentRegistrationTrialApplicator",
-        "25.12.2026: Süper Yönetici /yonetim/deneme-uyeligi (Satış) ekranında bireysel bir paket ve 1–30 gün seçip denemeyi açar (trial_settings, denetim trial_settings_updated). Açıkken kendi kaydolan öğrenci ilk kurulumu bitirince bir kez Promotion kaynaklı, aktif, süreli kullanıcı lisansı alır (external_reference trial:<user>); okul hesapları ve öğrenci olmayanlar almaz. Öğrenci panelinde kalan gün görünür. Bitince ödeme/paket önerisi ve deneme hatırlatma e-postası yok."
+        "25.12.2026: Süper Yönetici /yonetim/deneme-uyeligi (Satış) ekranında bireysel bir paket ve 1–30 gün seçip denemeyi açar (trial_settings, denetim trial_settings_updated). Açıkken kendi kaydolan öğrenci ilk kurulumu bitirince bir kez Promotion kaynaklı, aktif, süreli kullanıcı lisansı alır (external_reference trial:<user>); okul hesapları ve öğrenci olmayanlar almaz. Öğrenci panelinde kalan gün görünür. Bitince ödeme/paket önerisi ve deneme hatırlatma e-postası yok.",
+        "26.12.2026: bitişe 2 gün kala bir kez hatırlatma e-postası (app:trial:remind [--dry-run], trial_reminders tablosu, lisans başına tek kayıt; aktif ve doğrulanmış olmayan hesaba gönderilmez, işaretlenir). Deneme bitince öğrenci panelinde 'Deneme üyeliğin bitti' notu (TrialMembership::hasEnded). Satın alma sayfası M15-checkout'a bağlı olduğundan e-postada paket bağlantısı yok. Sunucu zamanlaması ayrı onaylı deploy değişikliği."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -143,6 +144,7 @@
       "depends_on": [],
       "evidence": [
         "25.12.2026: Misafir denemesi (bayrak guest_exam, varsayılan kapalı). /deneme-sinavi yalnız yayımlanmış, erişim politikası Ücretsiz olan platform testlerini listeler; ziyaretçi hesap açmadan çözer, puanını görür (doğru cevap ve çözüm gösterilmez). Çözüm guest_exam_runs tablosunda, çerezdeki rastgele anahtarın SHA-256 özetiyle tutulur (30 gün). Kaydolup aynı sınıfı seçen öğrenci panelini açınca cevaplar StudentAssessmentPractice::importGuestAnswers ile kendi gerçek denemesine (normal başlatma yetki ve hak denetimleriyle) aktarılır, puanlanır ve çerez silinir; başka sınıf veya önceden çözülmüş testte aktarılmaz. Giriş sayfası ve katalog çağrısında bağlantı. Test: StudentAssessmentPracticeTest::testGuestSolvesAFreeTestAndTheRunMovesIntoTheNewAccount. Yok: kodla sınav girişi, eski misafir kayıtlarını silen gece işi.",
+        "26.12.2026: app:guest-exam:purge [--dry-run] 30 günden eski misafir deneme kayıtlarını siler (çerez ömrü 30 gün, eski kayıt sahiplenilemez). Test: StudentAssessmentPracticeTest::testGuestSolvesAFreeTestAndTheRunMovesIntoTheNewAccount. Sunucu zamanlaması ayrı onaylı deploy değişikliği. Kodla sınav girişi açık kalır.",
         "26.12.2026: Kodla sınav girişi (bayrak code_exam, varsayılan kapalı). Öğretmen /ogretmen/atamalar/{ref}/sonuclar sayfasında tümü çoktan seçmeli ve açık bir sınıf ataması için 6 karakterlik kod oluşturur/yeniler/kapatır (exam_access_codes; denetim exam_access_code_issued/revoked). Hesabı olmayan öğrenci /sinav-kodu adresinde kodu ve adını yazar (harf, 2–60 karakter; IP başına 15 dk'da 10 deneme), testi misafir olarak çözer, puanını görür (doğru cevap gösterilmez). Çözüm guest_exam_runs'ta kod ve adla tutulur, uygulamaya aktarılmaz (GuestExamClaimer atlar), 30 gün sonra app:guest-exam:purge ile silinir. Kod kapanınca ya da atama kapanınca yarım çözüm o anki cevaplarla kapanır. Öğretmen sonuç sayfasında adlarıyla doğru sayısı ve başarı. Test: ExamCodeHttpTest."
       ],
       "pr_links": [],
@@ -505,7 +507,8 @@
       "depends_on": [],
       "evidence": [
         "V1: parent report/activity; V2 sınav özeti",
-        "2026-12-25 kod (Görev 90): bağlı veli /veli/cocuk/{reference}/haftalik sayfasında çocuğun Istanbul haftasındaki bitirilen platform test sayılarını, yayımlanmış doğru/yanlış/boş toplamını, tamamlanan konuları, ilk 3 dersi, gün gün çubukları ve geçen hafta kıyasını görür. Soru metni ve doğru cevap yoktur. Bağlı olmayan veli 404, öğrenci 403. Durum partial. Main merge, deploy ve production kabulü yoktur."
+        "2026-12-25 kod (Görev 90): bağlı veli /veli/cocuk/{reference}/haftalik sayfasında çocuğun Istanbul haftasındaki bitirilen platform test sayılarını, yayımlanmış doğru/yanlış/boş toplamını, tamamlanan konuları, ilk 3 dersi, gün gün çubukları ve geçen hafta kıyasını görür. Soru metni ve doğru cevap yoktur. Bağlı olmayan veli 404, öğrenci 403. Durum partial. Main merge, deploy ve production kabulü yoktur.",
+        "26.12.2026: Veli haftalık e-postası. Bildirim ayarlarında yalnız veliye görünen 'Haftalık çalışma raporu' seçeneği (varsayılan kapalı, parent_weekly_emails). app:parent:weekly-email [--dry-run] her açık abonelik için geçen haftanın (Pazartesi–Pazar, İstanbul) özetini her doğrulanmış bağlı çocuk için tek e-postada gönderir (ParentWeeklyEmailer; haftada bir, last_week). Ayrıca düzeltme: veli test özeti ve haftalık sayfa yalnız 'yayınlanmış' sonuç gösteriyordu, kendi kendine alıştırma hiç yayınlanmadığı için doğru/yanlış/başarı hep boştu; artık çocuğun kendi gördüğü son tamamlanmış puan gösterilir (ParentLinkQuery, ParentWeeklyReport). Sunucu zamanlaması ayrı onaylı deploy değişikliği. Test: ParentWeeklyReportHttpTest."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/365"
@@ -759,7 +762,9 @@
       "source": "V2 scoring ve review domain",
       "depends_on": [],
       "evidence": [
-        "V2 scoring ve review domain"
+        "V2 scoring ve review domain",
+        "26.12.2026 PR A (açık uçlu soru): kurum/öğretmen soru editöründe 'Açık uçlu (cevabı öğretmen puanlar)' türü; short_answer + manualGrading, seçenek ve cevap anahtarı yok (QuestionTypeAnswerValidator). Platform kapsamında reddedilir (QuestionManager). Sınıfa atanabilir (InstitutionClassroomTestAssigner). Öğrenci çözme ekranında metin kutusu (en fazla 2000 karakter, StudentAssessmentPractice::saveText, yalnız sınıf testleri). Puanlama bekleyen sonuç öğrenciye 'öğretmenin puanlayınca görünecek' der; puanlanınca öğretmenin verdiği puan ve Doğru/Kısmen doğru/Yanlış görünür. Açık uçlu sorular Yanlışlarım defterine girmez. Öğretmen puanlama ekranı PR B, elle sonuç yayını PR C.",
+        "26.12.2026 PR B (öğretmen puanlama): /ogretmen/atamalar/{ref}/puanlama yalnız bu atamanın puanlama bekleyen açık uçlu cevaplarını listeler (TeacherGradingQueue); her deneme için AssessmentResultAccessGate::assertCanManuallyGrade geçmeden cevap çözülmez, personel ve öğrenci boş liste görür. POST /ogretmen/atamalar/{ref}/puanlama/{id} (CSRF) ManualAssessmentGradingManager::gradeItem ile 0..soru puanı kaydeder; son cevap puanlanınca sonuç tamamlanır. Sonuçlar sayfasında 'Puanlanmayı bekleyen N açık uçlu cevap' bağlantısı. Yanıt private, no-store. Test: TeacherGradingQueueTest, InstitutionClassroomAssignmentTest."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",

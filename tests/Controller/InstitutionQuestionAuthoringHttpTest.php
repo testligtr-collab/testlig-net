@@ -535,6 +535,22 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         self::assertResponseRedirects();
         self::assertSame('published', (string) $this->scalar("SELECT q.status FROM questions q INNER JOIN institutions i ON i.id = q.institution_id WHERE i.type = 'personal_teacher'"));
 
+        // Açık uçlu soru: no options, no answer key; the teacher will grade the written answers.
+        $crawler = $teacher->request('GET', '/kurum/sorular/yeni?ders='.$refs['subject'].'&sinif=1');
+        self::assertSelectorExists('[data-testid="question-type"]');
+        $values = $crawler->selectButton('Taslağı oluştur')->form()->getPhpValues();
+        $teacher->request('POST', '/kurum/sorular/yeni', array_merge($values, [
+            'question_type' => 'open_ended',
+            'stem' => 'Fotosentezi kendi cumlelerinle acikla',
+            'content_license' => '1',
+            'outcome_ref' => $refs['outcome'],
+        ]));
+        self::assertResponseRedirects();
+        $teacher->followRedirect();
+        self::assertSelectorExists('[data-testid="question-open-ended"]');
+        self::assertSame('short_answer', (string) $this->scalar("SELECT r.type FROM question_revisions r INNER JOIN questions q ON q.id = r.question_id INNER JOIN institutions i ON i.id = q.institution_id WHERE i.type = 'personal_teacher' ORDER BY r.created_at DESC LIMIT 1"));
+        self::assertSame(0, (int) $this->scalar("SELECT COUNT(*) FROM question_revision_options o INNER JOIN question_revisions r ON r.id = o.revision_id WHERE r.type = 'short_answer'"));
+
         // Classroom cap of the personal workspace.
         $this->withKernel(function (): void {
             $years = static::getContainer()->get(\App\Repository\AcademicYearRepository::class);

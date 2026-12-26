@@ -24,6 +24,7 @@ final class TeacherClassroomController extends AbstractController
         private readonly \App\Report\DeliveryResultExport $resultExport,
         private readonly InstitutionDeliveryReport $report,
         private readonly InstitutionClassroomTestAssigner $assigner,
+        private readonly \App\Assessment\ManualGrading\TeacherGradingQueue $grading,
         private readonly \App\GuestExam\ExamCodeEntry $examCodes,
         private readonly \App\FeatureFlag\FeatureFlags $featureFlags,
     ) {
@@ -120,7 +121,51 @@ final class TeacherClassroomController extends AbstractController
             'reference' => strtolower($reference),
             'report' => $page,
             'code_exam' => $codeExam,
+            'pending_grades' => $this->grading->pendingCount($delivery),
         ]);
+    }
+
+    #[Route('/atamalar/{reference}/puanlama', name: 'app_teacher_test_grading', methods: ['GET'], requirements: ['reference' => '[0-9a-f]{20}'])]
+    public function grading(string $reference): Response
+    {
+        $actor = $this->account();
+        $delivery = $this->report->deliveryForTeacher($actor, strtolower($reference));
+        if (null === $delivery) {
+            throw new NotFoundHttpException('Not Found');
+        }
+        $response = $this->render('teacher/test_grading.html.twig', [
+            'reference' => strtolower($reference),
+            'title' => $delivery->getAssessment()->getCode(),
+            'items' => $this->grading->pendingFor($actor, $delivery),
+        ]);
+        $response->headers->set('Cache-Control', 'private, no-store');
+
+        return $response;
+    }
+
+    #[Route('/atamalar/{reference}/puanlama/{score}', name: 'app_teacher_test_grade', methods: ['POST'], requirements: ['reference' => '[0-9a-f]{20}', 'score' => '[0-9a-f-]{36}'])]
+    public function grade(Request $request, string $reference, string $score): Response
+    {
+        if (!$this->isCsrfTokenValid('teacher_test_grade', $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('Geçersiz istek.');
+        }
+        $actor = $this->account();
+        $delivery = $this->report->deliveryForTeacher($actor, strtolower($reference));
+        if (null === $delivery) {
+            throw new NotFoundHttpException('Not Found');
+        }
+        try {
+            $this->grading->grade($actor, $delivery, $score, $request->request->getString('points'));
+            $this->addFlash('success', 'Puan kaydedildi.');
+        } catch (\App\Exception\AssessmentScoringException $exception) {
+            if (\App\Enum\AssessmentScoringFailureReason::InvalidInput === $exception->getReason()) {
+                $this->addFlash('error', 'Puan 0 ile sorunun puanı arasında olmalıdır.');
+            } else {
+                throw new NotFoundHttpException('Not Found');
+            }
+        }
+
+        return $this->redirectToRoute('app_teacher_test_grading', ['reference' => strtolower($reference)]);
     }
 
     #[Route('/atamalar/{reference}/sinav-kodu', name: 'app_teacher_exam_code_issue', methods: ['POST'], requirements: ['reference' => '[0-9a-f]{20}'])]
