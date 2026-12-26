@@ -21,7 +21,7 @@
                 <span class="tcl-card__icon" aria-hidden="true">{{ classroom.label|slice(0, 2)|upper }}</span>
                 <div class="tcl-card__title">
                     <h2>{{ classroom.label }}</h2>
-                    <p>{{ classroom.institutionName }} · <a href="{{ path('app_teacher_classroom_report', {reference: classroom.reference}) }}" data-testid="teacher-class-report">Kazanım raporu</a> · <a href="{{ path('app_teacher_student_notes', {reference: classroom.reference}) }}" data-testid="teacher-class-notes">Notlar</a> · <a href="{{ path('app_teacher_attendance', {reference: classroom.reference}) }}" data-testid="teacher-class-attendance">Yoklama</a> · <a href="{{ path('app_teacher_report_cards', {reference: classroom.reference}) }}" data-testid="teacher-class-report-cards">Karneler</a></p>
+                    <p>{{ classroom.institutionName }} · <a href="{{ path('app_teacher_classroom_report', {reference: classroom.reference}) }}" data-testid="teacher-class-report">Kazanım raporu</a> · <a href="{{ path('app_teacher_student_notes', {reference: classroom.reference}) }}" data-testid="teacher-class-notes">Notlar</a> · <a href="{{ path('app_teacher_attendance', {reference: classroom.reference}) }}" data-testid="teacher-class-attendance">Yoklama</a> · <a href="{{ path('app_teacher_report_cards', {reference: classroom.reference}) }}" data-testid="teacher-class-report-cards">Karneler</a> · <a href="{{ path('app_teacher_classroom_progress', {reference: classroom.reference}) }}" data-testid="teacher-class-progress">Gelişim</a></p>
                 </div>
                 <ul class="tcl-card__stats" aria-label="Özet">
                     <li><strong>{{ classroom.assignments|length }}</strong> atama</li>

@@ -120,17 +120,20 @@ final class NotificationControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
         // Başvuru sonucu is always delivered and not shown to students.
-        self::assertCount(\count(NotificationType::cases()) - 1, $crawler->filter('[data-testid="notification-settings-form"] input[type="checkbox"]:checked'));
+        self::assertCount(\count(NotificationType::cases()) - 1, $crawler->filter('[data-testid="notification-settings-form"] input[name="types[]"]:checked'));
+        self::assertCount(\count(NotificationType::cases()) - 1, $crawler->filter('[data-testid="notification-settings-form"] input[name="email_types[]"]:checked'));
+        self::assertCount(0, $crawler->filter('[data-testid="notification-setting-application_decided"]'));
 
         $client->request('POST', '/bildirimler/ayarlar', ['_token' => 'bad', 'types' => []]);
         self::assertResponseStatusCodeSame(403);
 
         $token = (string) $crawler->filter('[data-testid="notification-settings-form"] input[name="_token"]')->attr('value');
         $allButHomework = array_values(array_filter(array_map(static fn (NotificationType $t): string => $t->value, NotificationType::cases()), static fn (string $v): bool => 'homework_assigned' !== $v));
-        $client->request('POST', '/bildirimler/ayarlar', ['_token' => $token, 'types' => $allButHomework]);
+        $client->request('POST', '/bildirimler/ayarlar', ['_token' => $token, 'types' => $allButHomework, 'email_types_present' => '1', 'email_types' => $allButHomework]);
         self::assertResponseRedirects('/bildirimler/ayarlar', 303);
         $crawler = $client->followRedirect();
         self::assertCount(0, $crawler->filter('[data-testid="notification-setting-homework_assigned"]:checked'));
+        self::assertCount(0, $crawler->filter('[data-testid="notification-setting-email-homework_assigned"]:checked'));
         self::assertCount(1, $crawler->filter('[data-testid="notification-setting-badge_earned"]:checked'));
 
         $publisher = static::getContainer()->get(NotificationPublisher::class);
@@ -144,7 +147,8 @@ final class NotificationControllerTest extends WebTestCase
         self::assertNotNull($publisher->deliver($fresh, NotificationType::BadgeEarned, 'Yeni rozet', 'Rozet', 'student_badge', $source, 'app_student_achievements', null, 'settings-badge'));
 
         // Turning it back on: the next homework notification arrives again.
-        $client->request('POST', '/bildirimler/ayarlar', ['_token' => $token, 'types' => array_map(static fn (NotificationType $t): string => $t->value, NotificationType::cases())]);
+        $allTypes = array_map(static fn (NotificationType $t): string => $t->value, NotificationType::cases());
+        $client->request('POST', '/bildirimler/ayarlar', ['_token' => $token, 'types' => $allTypes, 'email_types_present' => '1', 'email_types' => $allTypes]);
         $fresh = $users->find($student->getId());
         self::assertInstanceOf(User::class, $fresh);
         self::assertNotNull($publisher->deliver($fresh, NotificationType::HomeworkAssigned, 'Yeni ödev', 'Ödev', 'homework_assignment', $source, null, null, 'settings-unmuted'));

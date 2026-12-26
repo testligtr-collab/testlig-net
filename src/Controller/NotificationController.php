@@ -48,6 +48,11 @@ final class NotificationController extends AbstractController
             $raw = $request->request->all('types');
             $values = array_values(array_filter($raw, 'is_string'));
             $this->preferences->save($actor, $values);
+            if ($request->request->has('email_types_present')) {
+                $emailRaw = $request->request->all('email_types');
+                $emailValues = array_values(array_filter($emailRaw, 'is_string'));
+                $this->preferences->saveEmail($actor, $emailValues);
+            }
             $this->emailDigest->setSubscribed($actor, '1' === $request->request->getString('email_digest'));
             $this->parentWeekly->setSubscribed($actor, '1' === $request->request->getString('parent_weekly'));
             $this->addFlash('success', 'Bildirim tercihlerin kaydedildi.');
@@ -55,9 +60,14 @@ final class NotificationController extends AbstractController
             return $this->noStore($this->redirectToRoute('app_notification_settings', [], Response::HTTP_SEE_OTHER));
         }
         $enabled = $this->preferences->forUser($actor);
+        $emailEnabled = $this->preferences->emailForUser($actor);
         $rows = [];
         foreach ($this->preferences->typesFor($actor) as $type) {
-            $rows[] = ['type' => $type, 'enabled' => $enabled[$type->value] ?? true];
+            $rows[] = [
+                'type' => $type,
+                'enabled' => $enabled[$type->value] ?? true,
+                'email_enabled' => $emailEnabled[$type->value] ?? true,
+            ];
         }
 
         return $this->noStore($this->render('notification/settings.html.twig', ['rows' => $rows, 'email_digest' => $this->emailDigest->isSubscribed($actor), 'parent_weekly' => $this->parentWeekly->isSubscribed($actor)]));
@@ -72,7 +82,8 @@ final class NotificationController extends AbstractController
             throw new NotFoundHttpException('Geçersiz bildirim filtresi.');
         }
         $unreadOnly = 'okunmamis' === $status ? true : null;
-        $total = $this->notifications->countForRecipient($actor, $unreadOnly);
+        $hidden = $this->preferences->mutedInAppValues($actor);
+        $total = $this->notifications->countForRecipient($actor, $unreadOnly, $hidden);
         $lastPage = max(1, intdiv(max(0, $total - 1), self::PAGE_SIZE) + 1);
         $page = min($lastPage, max(1, $request->query->getInt('page', 1)));
         $rows = [];
@@ -81,6 +92,7 @@ final class NotificationController extends AbstractController
             $unreadOnly,
             ($page - 1) * self::PAGE_SIZE,
             self::PAGE_SIZE,
+            $hidden,
         ) as $notification) {
             $rows[] = [
                 'notification' => $notification,
@@ -91,8 +103,8 @@ final class NotificationController extends AbstractController
         return $this->noStore($this->render('notification/index.html.twig', [
             'rows' => $rows,
             'total' => $total,
-            'all_count' => $this->notifications->countForRecipient($actor, null),
-            'unread_count' => $this->notifications->countUnread($actor),
+            'all_count' => $this->notifications->countForRecipient($actor, null, $hidden),
+            'unread_count' => $this->notifications->countUnread($actor, $hidden),
             'active_status' => $status,
             'page' => $page,
             'last_page' => $lastPage,

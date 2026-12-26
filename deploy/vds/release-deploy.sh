@@ -517,6 +517,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 20 3 * * * ${APP_USER} flock -n /tmp/testlig-guest-exam-purge.lock bash -c '${console} app:guest-exam:purge --env=prod --no-interaction' >>${log_dir}/cron-guest-exam-purge.log 2>&1
 10 9 * * * ${APP_USER} flock -n /tmp/testlig-trial-remind.lock bash -c '${console} app:trial:remind --env=prod --no-interaction' >>${log_dir}/cron-trial-remind.log 2>&1
 10 9 * * 1 ${APP_USER} flock -n /tmp/testlig-parent-weekly.lock bash -c '${console} app:parent:weekly-email --env=prod --no-interaction' >>${log_dir}/cron-parent-weekly.log 2>&1
+50 3 * * 0 ${APP_USER} flock -n /tmp/testlig-notification-prune.lock bash -c '${console} app:notifications:prune --env=prod --no-interaction' >>${log_dir}/cron-notification-prune.log 2>&1
 CRON
   chmod 0644 "$tmp"
   if mv -f "$tmp" "$CRON_FILE"; then

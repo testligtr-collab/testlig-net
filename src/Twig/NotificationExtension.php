@@ -6,13 +6,16 @@ namespace App\Twig;
 
 use App\Entity\User;
 use App\Repository\UserNotificationRepository;
+use App\Service\Notification\NotificationPreferences;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
 final class NotificationExtension extends AbstractExtension
 {
-    public function __construct(private readonly UserNotificationRepository $notifications)
-    {
+    public function __construct(
+        private readonly UserNotificationRepository $notifications,
+        private readonly NotificationPreferences $preferences,
+    ) {
     }
 
     /**
@@ -27,6 +30,6 @@ final class NotificationExtension extends AbstractExtension
 
     public function unreadCount(User $user): int
     {
-        return $this->notifications->countUnread($user);
+        return $this->notifications->countUnread($user, $this->preferences->mutedInAppValues($user));
     }
 }

@@ -1,0 +1,59 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Test analizi — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-analytics.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<article class="workspace-card" data-testid="teacher-test-analysis">
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        <a href="{{ path('app_teacher_classrooms') }}">Sınıflarım</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ path('app_teacher_test_results', {reference: reference}) }}">Sonuçlar</a>
+        <span aria-hidden="true">/</span>
+        <span>Analiz</span>
+    </nav>
+    <h1>{{ analysis.title }}</h1>
+    <p>{{ analysis.classroom }} · {{ analysis.scored }} tamamlanmış sonuç</p>
+
+    <h2>Kazanım başarısı</h2>
+    {% if analysis.outcomes is empty %}
+        <p class="pui-muted-copy">Bu test için henüz kazanım satırı yok.</p>
+    {% else %}
+        <table class="pui-table" data-testid="analysis-outcomes">
+            <thead><tr><th>Kazanım</th><th>Doğru</th><th>Başarı</th></tr></thead>
+            <tbody>
+                {% for row in analysis.outcomes %}
+                    <tr>
+                        <td><strong>{{ row.code }}</strong> {{ row.description }}</td>
+                        <td>{{ row.correct }} / {{ row.total }}</td>
+                        <td>{{ row.percent|default('—') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <h2>Madde analizi</h2>
+    {% if analysis.items is empty %}
+        <p class="pui-muted-copy">Henüz puanlanmış madde yok.</p>
+    {% else %}
+        <table class="pui-table" data-testid="analysis-items">
+            <thead><tr><th>Madde</th><th>Doğru oranı</th><th>Boş oranı</th><th>En çok seçilen yanlış şık</th></tr></thead>
+            <tbody>
+                {% for row in analysis.items %}
+                    <tr>
+                        <td><strong>{{ row.label }}</strong> {{ row.stem }}</td>
+                        <td>{{ row.correctRate|default('—') }}</td>
+                        <td>{{ row.blankRate|default('—') }}</td>
+                        <td>{{ row.wrongOption|default('—') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</article>
+{% endblock %}

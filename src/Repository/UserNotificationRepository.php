@@ -43,23 +43,29 @@ final class UserNotificationRepository extends ServiceEntityRepository
         return $row instanceof UserNotification ? $row : null;
     }
 
-    public function countUnread(User $recipient): int
+    /**
+     * @param list<string> $hiddenTypes
+     */
+    public function countUnread(User $recipient, array $hiddenTypes = []): int
     {
-        return (int) $this->createQueryBuilder('n')
+        $qb = $this->createQueryBuilder('n')
             ->select('COUNT(n.id)')
             ->andWhere('IDENTITY(n.recipient) = :recipient')
             ->andWhere('n.readAt IS NULL')
-            ->setParameter('recipient', $recipient->getId(), 'uuid')
-            ->getQuery()
-            ->getSingleScalarResult();
+            ->setParameter('recipient', $recipient->getId(), 'uuid');
+        $this->hideTypes($qb, $hiddenTypes);
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
     }
 
     /**
+     * @param list<string> $hiddenTypes
+     *
      * @return list<UserNotification>
      */
-    public function listForRecipient(User $recipient, ?bool $unreadOnly, int $offset, int $limit): array
+    public function listForRecipient(User $recipient, ?bool $unreadOnly, int $offset, int $limit, array $hiddenTypes = []): array
     {
-        $qb = $this->recipientQuery($recipient, $unreadOnly);
+        $qb = $this->recipientQuery($recipient, $unreadOnly, $hiddenTypes);
 
         /** @var list<UserNotification> $rows */
         $rows = $qb
@@ -73,10 +79,35 @@ final class UserNotificationRepository extends ServiceEntityRepository
         return $rows;
     }
 
-    public function countForRecipient(User $recipient, ?bool $unreadOnly): int
+    /**
+     * @param list<string> $hiddenTypes
+     */
+    public function countForRecipient(User $recipient, ?bool $unreadOnly, array $hiddenTypes = []): int
     {
-        return (int) $this->recipientQuery($recipient, $unreadOnly)
+        return (int) $this->recipientQuery($recipient, $unreadOnly, $hiddenTypes)
             ->select('COUNT(n.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function pruneReadBefore(\DateTimeImmutable $cutoff): int
+    {
+        return (int) $this->getEntityManager()->createQueryBuilder()
+            ->delete(UserNotification::class, 'n')
+            ->andWhere('n.readAt IS NOT NULL')
+            ->andWhere('n.readAt < :cutoff')
+            ->setParameter('cutoff', $cutoff)
+            ->getQuery()
+            ->execute();
+    }
+
+    public function countReadBefore(\DateTimeImmutable $cutoff): int
+    {
+        return (int) $this->createQueryBuilder('n')
+            ->select('COUNT(n.id)')
+            ->andWhere('n.readAt IS NOT NULL')
+            ->andWhere('n.readAt < :cutoff')
+            ->setParameter('cutoff', $cutoff)
             ->getQuery()
             ->getSingleScalarResult();
     }
@@ -168,7 +199,10 @@ final class UserNotificationRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
-    private function recipientQuery(User $recipient, ?bool $unreadOnly): QueryBuilder
+    /**
+     * @param list<string> $hiddenTypes
+     */
+    private function recipientQuery(User $recipient, ?bool $unreadOnly, array $hiddenTypes = []): QueryBuilder
     {
         $qb = $this->createQueryBuilder('n')
             ->andWhere('IDENTITY(n.recipient) = :recipient')
@@ -176,8 +210,31 @@ final class UserNotificationRepository extends ServiceEntityRepository
         if (true === $unreadOnly) {
             $qb->andWhere('n.readAt IS NULL');
         }
+        $this->hideTypes($qb, $hiddenTypes);
 
         return $qb;
+    }
+
+    /**
+     * @param list<string> $hiddenTypes
+     */
+    private function hideTypes(QueryBuilder $qb, array $hiddenTypes): void
+    {
+        if ([] === $hiddenTypes) {
+            return;
+        }
+        $enums = [];
+        foreach ($hiddenTypes as $value) {
+            $type = NotificationType::tryFrom($value);
+            if ($type instanceof NotificationType) {
+                $enums[] = $type;
+            }
+        }
+        if ([] === $enums) {
+            return;
+        }
+        $qb->andWhere('n.type NOT IN (:hiddenTypes)')
+            ->setParameter('hiddenTypes', $enums);
     }
 
     private function adminQuery(

@@ -20,6 +20,7 @@ use Symfony\Component\Uid\UuidV7;
 #[ORM\Index(name: 'idx_user_notification_recipient_created', columns: ['recipient_id', 'created_at', 'id'])]
 #[ORM\Index(name: 'idx_user_notification_recipient_read_created', columns: ['recipient_id', 'read_at', 'created_at', 'id'])]
 #[ORM\Index(name: 'idx_user_notification_type_created', columns: ['type', 'created_at', 'id'])]
+#[ORM\Index(name: 'idx_user_notification_read_at', columns: ['read_at'])]
 class UserNotification
 {
     public const TITLE_MAX = 150;
