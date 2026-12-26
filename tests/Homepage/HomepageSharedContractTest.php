@@ -28,7 +28,7 @@ final class HomepageSharedContractTest extends WebTestCase
 
         foreach ([$homeHtml, $previewHtml] as $html) {
             self::assertStringContainsString('Her gün', $html);
-            self::assertStringContainsString('/images/homepage/v3/hero.webp', $html);
+            self::assertStringContainsString('/images/homepage/v3/hero-ekip.webp', $html);
             self::assertStringContainsString('hp-hero', $html);
             self::assertStringContainsString('homepage-v2', $html);
             self::assertStringNotContainsString('Bugünkü öğrenme özeti', $html);

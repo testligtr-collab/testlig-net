@@ -60,8 +60,8 @@ final class HeroImageCatalog
             new HeroImageDefinition(
                 key: self::KEY_TESTLIG_TEAM,
                 label: 'Testlig öğrenim ekibi',
-                path: '/images/homepage/v3/hero.webp',
-                alt: 'Masada birlikte ders çalışan iki öğrenci',
+                path: '/images/homepage/v3/hero-ekip.webp',
+                alt: 'Öğrenciler, veliler, öğretmenler, okul yöneticisi ve yardım asistanı Tigi bir arada',
                 width: 1600,
                 height: 900,
             ),
