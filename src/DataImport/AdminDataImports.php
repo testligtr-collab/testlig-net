@@ -1,0 +1,192 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\DataImport;
+
+use App\Dto\SecurityAuditContext;
+use App\Entity\User;
+use App\Enum\SecurityAuditAction;
+use App\Enum\SecurityAuditActorType;
+use App\Enum\SecurityAuditOutcome;
+use App\Exception\CurriculumImportException;
+use App\Interactive\InteractiveImportService;
+use App\Service\ActiveVerifiedUserPolicy;
+use App\Service\CurriculumImport\OfficialTymmImportService;
+use App\Service\CurriculumImport\OfficialTymmProgramYamlLoader;
+use App\Service\SecurityAuditRecorder;
+use App\Tigi\TigiSeedService;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+
+/**
+ * Lets a SuperAdmin run the committed one-time data imports from the admin panel instead of the
+ * server console: TYMM-2026 official programs, interactive game/simulation packages and the Tigi
+ * knowledge base. Every import only adds missing rows as drafts (nothing is published), is safe to
+ * run twice, and asks for the current password before writing.
+ */
+final class AdminDataImports
+{
+    public const KINDS = ['tymm', 'interactive', 'tigi'];
+
+    public function __construct(
+        private readonly OfficialTymmProgramYamlLoader $tymmLoader,
+        private readonly OfficialTymmImportService $tymm,
+        private readonly InteractiveImportService $interactive,
+        private readonly TigiSeedService $tigi,
+        private readonly ActiveVerifiedUserPolicy $activeUsers,
+        private readonly UserPasswordHasherInterface $passwords,
+        private readonly SecurityAuditRecorder $audit,
+        #[Autowire('%kernel.project_dir%')]
+        private readonly string $projectDir,
+    ) {
+    }
+
+    /**
+     * @return array{programs: int, units: int, outcomes: int, existing: int, skipped: int, conflicts: int, subjects: int, plan: string}
+     */
+    public function tymmPreview(): array
+    {
+        [$documents, $paths] = $this->tymmDocuments();
+        $plan = $this->tymm->plan($documents, $paths);
+        $summary = ['programs' => 0, 'units' => 0, 'outcomes' => 0, 'existing' => 0, 'skipped' => 0, 'conflicts' => 0, 'subjects' => 0, 'plan' => $plan['plan']];
+        foreach ($plan['rows'] as $row) {
+            if ($row['subjectNew']) {
+                ++$summary['subjects'];
+            }
+            switch ($row['state']) {
+                case OfficialTymmImportService::STATE_NEW:
+                    ++$summary['programs'];
+                    $summary['units'] += \count($row['document']->themes);
+                    $summary['outcomes'] += \count($row['document']->outcomes);
+                    break;
+                case OfficialTymmImportService::STATE_EXISTS:
+                    ++$summary['existing'];
+                    break;
+                case OfficialTymmImportService::STATE_SKIPPED:
+                    ++$summary['skipped'];
+                    break;
+                default:
+                    ++$summary['conflicts'];
+            }
+        }
+
+        return $summary;
+    }
+
+    /**
+     * @return array{games: int, simulations: int, tasks: int, pending: int, skipped: int, unmatchedSubjects: list<string>}
+     */
+    public function interactivePreview(): array
+    {
+        $report = $this->interactive->run($this->interactive->defaultSource(), false, null);
+
+        return [
+            'games' => $report['games'],
+            'simulations' => $report['simulations'],
+            'tasks' => $report['tasks'],
+            'pending' => max(0, $report['games'] + $report['simulations'] + $report['tasks'] - $report['skipped']),
+            'skipped' => $report['skipped'],
+            'unmatchedSubjects' => $report['unmatchedSubjects'],
+        ];
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public function tigiPreview(): array
+    {
+        return $this->tigi->run($this->tigi->defaultFile(), false, null);
+    }
+
+    /**
+     * @return array{created: int, skipped: int}
+     *
+     * @throws AdminDataImportException
+     */
+    public function apply(User $actor, string $currentPassword, string $kind, string $expectedPlan = ''): array
+    {
+        if (!$this->activeUsers->isActiveVerifiedSuperAdmin($actor)) {
+            throw new AdminDataImportException('Veri aktarımını yalnız Süper Yönetici çalıştırabilir.');
+        }
+        if ('' === $currentPassword || !$this->passwords->isPasswordValid($actor, $currentPassword)) {
+            throw new AdminDataImportException('Mevcut parolan doğrulanamadı.');
+        }
+        if (!\in_array($kind, self::KINDS, true)) {
+            throw new AdminDataImportException('Bilinmeyen aktarım.');
+        }
+
+        try {
+            $result = match ($kind) {
+                'tymm' => $this->applyTymm($expectedPlan),
+                'interactive' => $this->applyInteractive($actor),
+                default => $this->applyTigi($actor),
+            };
+        } catch (AdminDataImportException $exception) {
+            throw $exception;
+        } catch (CurriculumImportException $exception) {
+            throw new AdminDataImportException($exception->getMessage(), 0, $exception);
+        } catch (\InvalidArgumentException|\RuntimeException $exception) {
+            throw new AdminDataImportException('Aktarım tamamlanamadı: '.$exception->getMessage(), 0, $exception);
+        }
+
+        $this->audit->record(new SecurityAuditContext(
+            action: SecurityAuditAction::AdminDataImportApplied,
+            actorType: SecurityAuditActorType::User,
+            outcome: SecurityAuditOutcome::Success,
+            actorUser: $actor,
+            metadata: ['source' => $kind, 'created_count' => $result['created'], 'skipped_count' => $result['skipped']],
+            captureRequestHashes: false,
+        ));
+
+        return $result;
+    }
+
+    /**
+     * @return array{created: int, skipped: int}
+     */
+    private function applyTymm(string $expectedPlan): array
+    {
+        if (1 !== preg_match('/^[a-f0-9]{64}$/', $expectedPlan)) {
+            throw new AdminDataImportException('Önizleme bilgisi eksik; sayfayı yenileyip tekrar dene.');
+        }
+        [$documents, $paths] = $this->tymmDocuments();
+        $result = $this->tymm->apply($documents, $paths, $expectedPlan);
+
+        return ['created' => $result['counts']['program'], 'skipped' => 0];
+    }
+
+    /**
+     * @return array{created: int, skipped: int}
+     */
+    private function applyInteractive(User $actor): array
+    {
+        $report = $this->interactive->run($this->interactive->defaultSource(), true, $actor);
+
+        return ['created' => $report['created'], 'skipped' => $report['skipped']];
+    }
+
+    /**
+     * @return array{created: int, skipped: int}
+     */
+    private function applyTigi(User $actor): array
+    {
+        $counts = $this->tigi->run($this->tigi->defaultFile(), true, $actor);
+
+        return [
+            'created' => $counts['answers_created'] + $counts['chips_created'] + $counts['settings_created'],
+            'skipped' => $counts['answers_skipped'] + $counts['chips_skipped'] + $counts['settings_skipped'],
+        ];
+    }
+
+    /**
+     * @return array{0: array<string, \App\Service\CurriculumImport\OfficialTymmProgramDocument>, 1: list<string>}
+     */
+    private function tymmDocuments(): array
+    {
+        $dir = $this->projectDir.'/'.OfficialTymmProgramYamlLoader::RELATIVE_DIR;
+        $paths = glob($dir.'/*/grade-*.yaml') ?: [];
+
+        return [$this->tymmLoader->loadDirectory($dir), $paths];
+    }
+}

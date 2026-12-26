@@ -101,7 +101,14 @@ final class AdminUiPresentationTest extends TestCase
         foreach ($googlePasswords[0] as $input) {
             self::assertDoesNotMatchRegularExpression('/value="[^"]+"/', $input);
         }
-        $withoutCredentialSecrets = str_replace([$settings, $google], '', $joined);
+        // Veri aktarımları: only a current-password confirmation per import, never echoed.
+        $imports = (string) file_get_contents($root.'/templates/admin/data_imports.html.twig');
+        self::assertSame(1, preg_match_all('/<input[^>]*type="password"[^>]*>/', $imports, $importPasswords));
+        foreach ($importPasswords[0] as $input) {
+            self::assertStringContainsString('name="current_password"', $input);
+            self::assertDoesNotMatchRegularExpression('/value="[^"]+"/', $input);
+        }
+        $withoutCredentialSecrets = str_replace([$settings, $google, $imports], '', $joined);
         self::assertStringNotContainsString('password', strtolower($withoutCredentialSecrets));
         $settingsWithoutWriteOnlyInputs = preg_replace(
             "/kind: 'password'|name: 'current_password'|autocomplete: '(?:new|current)-password'|'[^']*-password'/",
