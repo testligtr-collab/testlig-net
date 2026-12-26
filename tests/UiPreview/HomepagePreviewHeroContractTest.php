@@ -18,7 +18,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         $homeHtml = (string) $client->getResponse()->getContent();
 
         self::assertStringContainsString('Her gün', $homeHtml);
-        self::assertStringContainsString('/images/homepage/v3/hero.webp', $homeHtml);
+        self::assertStringContainsString('/images/homepage/v3/hero-ekip.webp', $homeHtml);
         self::assertStringContainsString('hp-hero', $homeHtml);
         self::assertStringContainsString('Sınıfını seç, içerikleri keşfet.', $homeHtml);
         self::assertStringContainsString('Öğrenmenin pek çok yolu var.', $homeHtml);
@@ -37,7 +37,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
             'İlkokul ve ortaokul öğrencileri için MEB müfredatıyla uyumlu',
             $previewHtml,
         );
-        self::assertStringContainsString('/images/homepage/v3/hero.webp', $previewHtml);
+        self::assertStringContainsString('/images/homepage/v3/hero-ekip.webp', $previewHtml);
         self::assertStringContainsString('hp-hero', $previewHtml);
         self::assertStringNotContainsString('Bugünkü öğrenme özeti', $previewHtml);
         self::assertStringNotContainsString('class="hero"', $previewHtml);

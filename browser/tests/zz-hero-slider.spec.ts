@@ -222,7 +222,7 @@ test('M29-cms Hero vitrini: default -> two slides reorder/save -> visitor slider
     await anonPage.goto('/');
     await expect(anonPage.locator('.hp-hero--slides')).toHaveCount(0);
     await expect(anonPage.locator('section.hp-hero h1')).toContainText('Her gün');
-    await expect(anonPage.locator('section.hp-hero img[src="/images/homepage/v3/hero.webp"]')).toHaveCount(1);
+    await expect(anonPage.locator('section.hp-hero img[src="/images/homepage/v3/hero-ekip.webp"]')).toHaveCount(1);
     await assertLayout(anonPage);
     await shot(anonPage, info, 'anon', 'home-default-hero-restored', '1280');
 

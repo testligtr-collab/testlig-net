@@ -1,7 +1,7 @@
 [hidden]{display:none!important}
 .tg-dock{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:9998;pointer-events:none}
 .tg-dock > *{pointer-events:auto}
-.tg-fab{width:64px;height:64px;border-radius:50%;border:0;background:#F97316;box-shadow:0 8px 24px rgba(22,32,63,.25);cursor:pointer;display:grid;place-items:center;font-size:32px}
+.tg-fab{width:64px;height:64px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 24px rgba(22,32,63,.25);cursor:pointer;display:grid;place-items:center;font-size:32px}
 .tg-fab:focus-visible,.tg-hide:focus-visible,.tg-tab:focus-visible,.tg-wa:focus-visible{outline:3px solid #3550E6;outline-offset:3px}
 .tg-wa{background:#128C7E;color:#fff;font-weight:800;font-size:.8rem;padding:10px 12px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .tg-hide{background:#16203F;color:#fff;border:0;border-radius:999px;padding:8px 12px;font:inherit;font-weight:800;font-size:.75rem;cursor:pointer;min-height:44px}
@@ -15,7 +15,7 @@
 .tg-win{right:0;left:0;bottom:0;width:100%;height:100dvh;border-radius:0}
 }
 .tg-head{background:#16203F;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
-.tg-av{width:40px;height:40px;border-radius:50%;background:#F97316;display:grid;place-items:center;font-size:22px;flex:none}
+.tg-av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:22px;flex:none}
 .tg-head b{display:block;font-size:1rem}
 .tg-head small{opacity:.8;font-weight:700;font-size:.75rem}
 .tg-x{margin-left:auto;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;width:40px;height:40px;border-radius:10px}
@@ -34,3 +34,4 @@
 .tg-note{font-size:.7rem;color:#5B6585;text-align:center;padding:4px 10px 8px;background:#fff;font-weight:700}
 .tg-typing{align-self:flex-start;color:#5B6585;font-weight:800;font-size:.85rem}
 .tg-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tg-fab img{width:48px;height:48px;display:block}.tg-av img{width:32px;height:32px;display:block}
