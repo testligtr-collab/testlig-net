@@ -7,6 +7,8 @@
     <meta property="og:title" content="{{ post.title }} — Blog — Testlig">
     <meta property="og:description" content="{{ post.summary }}">
     <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{{ structured_data|filter(v => v is not null)|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}</script>
 {% endblock %}
 {% block body_class %}public-catalog public-v3{% endblock %}
 {% block flashes %}{% endblock %}

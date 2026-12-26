@@ -85,9 +85,18 @@
                     items: [
                         { label: 'Branş', value: teacher.subjectLabel },
                         { label: 'Sınıf seviyeleri', value: teacher.gradeLabel },
-                        { label: 'Okul', value: teacher.schoolLabel }
+                        { label: 'Okul', value: teacher.schoolLabel },
+                        { label: 'Profil onayı', value: teacher.profileVerifiedAt ? 'Onaylı (' ~ teacher.profileVerifiedAt|date('d.m.Y', 'Europe/Istanbul') ~ ')' : (teacher.hasProfile ? 'Onaylanmadı' : 'Profil yok') }
                     ]
                 } only %}
+                {% if can_verify %}
+                    <form method="post" action="{{ path('app_admin_teacher_profile_verification', {id: teacher.id.toRfc4122()}) }}" class="mt-3" data-testid="teacher-profile-verification">
+                        <input type="hidden" name="_token" value="{{ csrf_token('teacher_profile_verification') }}">
+                        <input type="hidden" name="verified" value="{{ teacher.profileVerifiedAt ? '0' : '1' }}">
+                        <button type="submit" class="btn {{ teacher.profileVerifiedAt ? 'btn-outline-secondary' : 'btn-primary' }}">{{ teacher.profileVerifiedAt ? 'Onayı kaldır' : 'Profili onayla' }}</button>
+                        <p class="aui-text-muted small mt-2 mb-0">Onay yalnız bilgilendirme amaçlıdır; rol, üyelik veya erişim vermez. Öğretmen branşını, sınıflarını ya da okulunu değiştirirse onay kendiliğinden kalkar.</p>
+                    </form>
+                {% endif %}
             {% endblock %}
         {% endembed %}
 

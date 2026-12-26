@@ -58,6 +58,8 @@ use Symfony\Component\Clock\NativeClock;
 
 final class StudentAssessmentPracticeTest extends WebTestCase
 {
+    use \App\Tests\Support\PlatformSettingsTestSupport;
+
     protected function setUp(): void
     {
         Clock::set(new NativeClock());
@@ -267,6 +269,10 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 yanlış');
         self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 boş');
         self::assertStringNotContainsString('correctStableKey', (string) $client->getResponse()->getContent());
+        // X02 aralıklı tekrar: a fresh mistake comes up for review one day after the test.
+        self::assertSelectorNotExists('[data-testid="mistakes-due"]');
+        self::assertSelectorNotExists('[data-testid="mistake-due-pill"]');
+        self::assertCount(2, $crawler->filter('.mistake-item__next'));
 
         // X02: re-solving a wrong question; a correct answer moves it out of the notebook.
         $retry = $crawler->filter('[data-testid="mistake-retry"]')->first();
@@ -282,7 +288,22 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         $client->request('POST', '/ogrenci/yanlislarim/tekrar-coz', ['_token' => $retryToken, 'key' => $retryKey, 'choice' => (string) $wrongIndex]);
         $crawler = $client->followRedirect();
         self::assertStringContainsString('Olmadı.', (string) $client->getResponse()->getContent());
+        self::assertStringContainsString('yeniden tekrar listene gelecek', (string) $client->getResponse()->getContent());
         self::assertCount(2, $crawler->filter('[data-testid="mistakes-list"] .mistake-item'));
+        self::assertSame(1, $this->countRows('student_mistake_reviews'));
+        $reviewConnection = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $reviewConnection);
+        self::assertSame('1', (string) $reviewConnection->getConnection()->fetchOne('SELECT wrong_retries FROM student_mistake_reviews'));
+        $reviewConnection->getConnection()->executeStatement("UPDATE student_mistake_reviews SET next_review_at = '2020-01-01 00:00:00'");
+        $crawler = $client->request('GET', '/ogrenci/yanlislarim');
+        self::assertSelectorTextContains('[data-testid="mistakes-due"]', '1 sorunun tekrar zamanı geldi');
+        self::assertCount(1, $crawler->filter('[data-testid="mistake-due-pill"]'));
+        $crawler = $client->request('GET', '/ogrenci/yanlislarim?tekrar=1');
+        self::assertCount(1, $crawler->filter('[data-testid="mistakes-list"] .mistake-item'));
+        self::assertSame($retryKey, (string) $crawler->filter('[data-testid="mistake-retry"] input[name="key"]')->attr('value'));
+        self::assertCount(1, $crawler->filter('[data-testid="mistake-retry"] input[name="tekrar"]'));
+        $client->request('GET', '/ogrenci');
+        self::assertSelectorTextContains('[data-testid="dashboard-mistakes-due"]', '1 yanlışının tekrar zamanı geldi');
         $client->request('POST', '/ogrenci/yanlislarim/tekrar-coz', ['_token' => $retryToken, 'key' => 'zzzz:9', 'choice' => '0']);
         $client->followRedirect();
         self::assertStringContainsString('artık listende değil', (string) $client->getResponse()->getContent());
@@ -292,6 +313,7 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertCount(1, $crawler->filter('[data-testid="mistakes-list"] .mistake-item'));
         self::assertSelectorTextContains('[data-testid="mistakes-summary"]', '1 öğrenildi');
         self::assertSame(1, $this->countRows('student_mistake_mastery'));
+        self::assertSame(0, $this->countRows('student_mistake_reviews'), 'A learned question leaves the review schedule.');
 
         // Görev 83: the student reports a question from the result page; the platform team closes it.
         $crawler = $client->request('GET', '/ogrenci/testler/'.$seed['main'].'/sonuc');
@@ -904,6 +926,124 @@ final class StudentAssessmentPracticeTest extends WebTestCase
         self::assertSelectorExists('section[aria-labelledby="continue-heading"] a[href="/ogrenci/testler/'.$expectedCode.'/coz"]');
         self::assertSelectorNotExists('section[aria-labelledby="continue-heading"] a[href="/ogrenci/testler/'.$hiddenCode.'/coz"]');
         Clock::set(new NativeClock());
+    }
+
+    public function testReviewQueueListsPlatformItemsWaitingForReviewOnlyToReviewers(): void
+    {
+        $seed = $this->seed('rq');
+        $teacher = $this->createActive('rq-teacher@example.com', UserRole::Teacher);
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $em->getConnection()->executeStatement("UPDATE assessments SET status = 'in_review' WHERE code = ?", [$seed['draft']]);
+        self::ensureKernelShutdown();
+
+        $client = static::createClient();
+        $this->login($client, 'rq-sa@example.com');
+        $crawler = $client->request('GET', '/yonetim/inceleme-kuyrugu');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        $rows = $crawler->filter('[data-testid="review-queue"] tbody tr');
+        self::assertCount(1, $rows);
+        self::assertSame('test', $rows->attr('data-kind'));
+        self::assertStringContainsString('Taslak testi', $rows->text());
+        self::assertStringContainsString('/yonetim/testler/', (string) $rows->filter('a')->attr('href'));
+        self::assertGreaterThan(0, $crawler->filter('a[href="/yonetim/inceleme-kuyrugu"]')->count(), 'The menu links the queue.');
+        $crawler = $client->request('GET', '/yonetim/inceleme-kuyrugu?tur=question');
+        self::assertSelectorNotExists('[data-testid="review-queue"]');
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->login($client, $teacher->getEmail());
+        $client->request('GET', '/yonetim/inceleme-kuyrugu');
+        self::assertResponseStatusCodeSame(403);
+    }
+
+    public function testGuestSolvesAFreeTestAndTheRunMovesIntoTheNewAccount(): void
+    {
+        $this->cleanupPlatformSettings('guest-%@example.com');
+        $seed = $this->seed('guest');
+        $this->createActive('guest-claim@example.com', UserRole::Student);
+        $client = static::createClient();
+        $client->request('GET', '/deneme-sinavi');
+        self::assertResponseStatusCodeSame(404, 'The guest exam is off by default.');
+        $client->request('GET', '/giris');
+        self::assertSelectorNotExists('[data-testid="login-guest-exam"]');
+
+        $this->seedSettingsRow(['feature_flags' => json_encode(['guest_exam' => true], \JSON_THROW_ON_ERROR)]);
+        $client->request('GET', '/giris');
+        self::assertSelectorExists('[data-testid="login-guest-exam"]');
+        $crawler = $client->request('GET', '/deneme-sinavi');
+        self::assertResponseIsSuccessful();
+        $list = $crawler->filter('[data-testid="guest-exam-list"]')->text();
+        self::assertStringContainsString('Sinif testi', $list);
+        self::assertStringNotContainsString('Taslak testi', $list);
+        self::assertStringNotContainsString('Arsiv testi', $list);
+        $client->request('GET', '/deneme-sinavi/'.$seed['draft'].'/coz');
+        self::assertResponseStatusCodeSame(404);
+
+        $token = (string) $crawler->filter('[data-testid="guest-exam-list"] input[name="_token"]')->first()->attr('value');
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/basla', ['_token' => 'bad']);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/basla', ['_token' => $token]);
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/coz?s=1');
+        $guestCookie = $client->getCookieJar()->get('testlig_guest_exam');
+        self::assertNotNull($guestCookie);
+        $client->followRedirect();
+        self::assertSelectorTextContains('[data-testid="guest-exam-question"]', 'Bir nedir?');
+        self::assertStringNotContainsString('opt_', (string) $client->getResponse()->getContent());
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/cevap', ['_token' => $token, 'position' => '1', 'choice' => '2']);
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/coz?s=2');
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/cevap', ['_token' => $token, 'position' => '2', 'choice' => '1']);
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/cevap', ['_token' => $token, 'position' => '3', 'choice' => '9']);
+        $client->followRedirect();
+        self::assertStringContainsString('Önce bir seçenek işaretle.', (string) $client->getResponse()->getContent());
+
+        // Another visitor (no cookie) cannot reach the run.
+        $client->getCookieJar()->expire('testlig_guest_exam');
+        $client->request('GET', '/deneme-sinavi/'.$seed['main'].'/coz');
+        self::assertResponseRedirects('/deneme-sinavi');
+        $client->getCookieJar()->set($guestCookie);
+
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/bitir', ['_token' => $token]);
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/sonuc');
+        $client->followRedirect();
+        self::assertSelectorTextContains('[data-testid="guest-exam-score"]', '%33');
+        self::assertSelectorTextContains('[data-testid="guest-exam-score"]', '1 doğru · 1 yanlış · 1 boş');
+        self::assertSelectorExists('[data-testid="guest-exam-claim"]');
+        $page = (string) $client->getResponse()->getContent();
+        self::assertStringNotContainsString('Cozum metni', $page, 'Explanations stay behind sign-up.');
+        self::assertStringNotContainsString('Bir nedir? B', $page);
+        $client->request('POST', '/deneme-sinavi/'.$seed['main'].'/cevap', ['_token' => $token, 'position' => '3', 'choice' => '1']);
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/coz?s=3');
+        $client->followRedirect();
+        self::assertResponseRedirects('/deneme-sinavi/'.$seed['main'].'/sonuc', null, 'A finished run cannot change.');
+
+        // Sign-up: the student picks grade 1 and opens the dashboard; the run becomes their attempt.
+        $this->completeOnboarding($this->freshUser('guest-claim@example.com'), GradeLevel::Grade1);
+        $this->login($client, 'guest-claim@example.com');
+        self::assertSame('/ogrenci', $client->getRequest()->getPathInfo());
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('denemesi hesabına eklendi', (string) $client->getResponse()->getContent());
+        self::assertNull($client->getCookieJar()->get('testlig_guest_exam'), 'The guest cookie is cleared after the claim.');
+        self::assertSame('imported', (string) $this->guestConnection()->fetchOne('SELECT claim_result FROM guest_exam_runs'));
+        $client->request('GET', '/ogrenci/testler/'.$seed['main'].'/sonuc');
+        self::assertResponseIsSuccessful();
+        $result = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('Cozum metni', $result);
+        self::assertStringContainsString('1 / 6', $result, 'Only the first question (1 point) was right.');
+        $client->request('GET', '/ogrenci');
+        self::assertStringNotContainsString('denemesi hesabına eklendi', (string) $client->getResponse()->getContent());
+        $this->guestConnection()->executeStatement('DELETE FROM guest_exam_runs');
+        $this->cleanupPlatformSettings('guest-%@example.com');
+    }
+
+    private function guestConnection(): \Doctrine\DBAL\Connection
+    {
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+
+        return $em->getConnection();
     }
 
     public function testMigrationDeclaresThePracticeBinding(): void

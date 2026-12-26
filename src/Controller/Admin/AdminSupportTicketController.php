@@ -28,7 +28,7 @@ final class AdminSupportTicketController extends AdminBaseController
 {
     private const CSRF_REPLY_ID = 'admin_support_reply';
     private const ID = '[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
-    private const FILTERS = ['all', 'awaiting', 'answered'];
+    private const FILTERS = ['all', 'awaiting', 'answered', 'closed'];
 
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
@@ -39,7 +39,7 @@ final class AdminSupportTicketController extends AdminBaseController
     }
 
     #[Route('', name: 'app_admin_support', methods: ['GET'], priority: 10)]
-    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    #[IsGranted(AdminPermission::ADMIN_SUPPORT_MANAGE)]
     public function index(Request $request): Response
     {
         $filter = trim($request->query->getString('status', 'all'));
@@ -64,14 +64,14 @@ final class AdminSupportTicketController extends AdminBaseController
     }
 
     #[Route('/{id}', name: 'app_admin_support_show', methods: ['GET'], requirements: ['id' => self::ID], priority: 10)]
-    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    #[IsGranted(AdminPermission::ADMIN_SUPPORT_MANAGE)]
     public function show(string $id): Response
     {
         return $this->renderDetail($id);
     }
 
     #[Route('/{id}/yanitla', name: 'app_admin_support_reply', methods: ['POST'], requirements: ['id' => self::ID], priority: 10)]
-    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    #[IsGranted(AdminPermission::ADMIN_SUPPORT_MANAGE)]
     public function reply(Request $request, string $id): Response
     {
         $this->requireCsrfTokenPresent($request->request->all());
@@ -138,6 +138,7 @@ final class AdminSupportTicketController extends AdminBaseController
 
         return $this->renderAdmin('admin/support/show.html.twig', [
             'ticket' => $ticket,
+            'messages' => $this->tickets->messagesFor($ticket),
             'error_message' => $errorMessage,
             'reply_input' => $replyInput,
             'reply_min' => SupportTicketText::REPLY_MIN,

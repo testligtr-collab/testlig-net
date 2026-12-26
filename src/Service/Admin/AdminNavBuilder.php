@@ -32,14 +32,14 @@ final class AdminNavBuilder
         ['id' => 'overview', 'label' => 'Panel', 'tone' => 'panel', 'ids' => ['dashboard']],
         ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile', 'content_production']],
         ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes', 'classrooms']],
-        ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'games', 'simulations']],
+        ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'assignments', 'games', 'simulations']],
         ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'videos', 'storage']],
         ['id' => 'qna', 'label' => 'Soru-Cevap', 'tone' => 'qna', 'ids' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments']],
         ['id' => 'site', 'label' => 'Site ve yayın', 'tone' => 'site', 'ids' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo']],
-        ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses']],
+        ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'trial']],
         ['id' => 'finance', 'label' => 'Finans', 'tone' => 'finance', 'ids' => ['payments', 'webhooks', 'reconciliations']],
         ['id' => 'support', 'label' => 'Destek', 'tone' => 'support', 'ids' => ['support', 'tigi', 'notifications', 'contact_support']],
-        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'school_list', 'platform_settings', 'reports', 'audit', 'privacy_requests']],
+        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'school_list', 'platform_settings', 'google_login', 'reports', 'audit', 'privacy_requests']],
     ];
 
     /** @var array<string, string> */
@@ -56,6 +56,7 @@ final class AdminNavBuilder
         'learning_contents' => 'Öğrenme içerikleri',
         'questions' => 'Soru havuzu',
         'tests' => 'Test ve sınavlar',
+        'review_queue' => 'Onay kuyruğu',
         'system' => 'Sistem durumu',
         'teacher_profile' => 'Öğretmen profilleri',
         'webhooks' => 'Webhook kuyruğu',
@@ -178,6 +179,9 @@ final class AdminNavBuilder
         if ($this->adminAuthorization->canViewTestBank($actor)) {
             $items[] = $this->item('tests', 'Test ve sınavlar', 'app_admin_tests', $currentPath, '/yonetim/testler');
         }
+        if ($this->adminAuthorization->canViewReviewQueue($actor)) {
+            $items[] = $this->item('review_queue', 'Onay kuyruğu', 'app_admin_review_queue', $currentPath, '/yonetim/inceleme-kuyrugu', false, 'audit');
+        }
         if ($workspaceShell && $this->adminAuthorization->canAccessExpertQnaQueue($actor)) {
             $items[] = $this->item('qna', 'Soru-Cevap', 'app_workspace_qna_index', $currentPath, '/calisma-alani/soru-cevap', false, 'questions');
         }
@@ -200,6 +204,7 @@ final class AdminNavBuilder
             $items[] = $this->item('licenses', 'Lisanslar', 'app_admin_licenses', $currentPath, '/yonetim/lisanslar', false, 'package');
         }
         if ($isSa) {
+            $items[] = $this->item('trial', 'Deneme üyeliği', 'app_admin_trial', $currentPath, '/yonetim/deneme-uyeligi', false, 'package');
             $items[] = $this->item('content_production', 'İçerik üretimi', 'app_admin_content_production', $currentPath, '/yonetim/icerik-uretimi', false, 'audit');
             $items[] = $this->item('payments', 'Ödemeler', 'app_admin_payments', $currentPath, '/yonetim/odemeler', false, 'payments');
             $items[] = $this->item('webhooks', 'Webhook', 'app_admin_webhooks', $currentPath, '/yonetim/webhook', false, 'webhooks');
@@ -209,6 +214,7 @@ final class AdminNavBuilder
             $items[] = $this->item('audit', 'Denetim kayıtları', 'app_admin_audit', $currentPath);
         }
         if ($isSa) {
+            $items[] = $this->item('google_login', 'Google ile giriş', 'app_admin_google_login', $currentPath, '/yonetim/google-giris', false, 'users');
             $items[] = $this->item('privacy_requests', 'KVKK veri talepleri', 'app_admin_privacy_requests', $currentPath, '/yonetim/bolum/kvkk-talepleri', false, 'users');
         }
         if ($this->adminAuthorization->canViewSystemSummary($actor)) {
@@ -245,9 +251,11 @@ final class AdminNavBuilder
             $items[] = $this->item('pages', 'Sayfalar', 'app_admin_pages', $currentPath, '/yonetim/bolum/sayfalar', false, 'media_page');
             $items[] = $this->item('hero_slider', 'Hero / Vitrin', 'app_admin_hero_slider', $currentPath, '/yonetim/bolum/vitrin', false, 'media_play');
             $items[] = $this->item('seo', 'SEO', 'app_admin_seo', $currentPath, '/yonetim/bolum/seo', false, 'globe');
-            $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'support');
             $items[] = $this->item('notifications', 'Bildirimler', 'app_admin_notifications_overview', $currentPath, '/yonetim/bolum/bildirimler', false, 'bell');
             $items[] = $this->item('contact_support', 'İletişim ayarları', 'app_admin_contact_support', $currentPath, '/yonetim/bolum/iletisim', false, 'support');
+        }
+        if ($this->adminAuthorization->canManageSupport($actor)) {
+            $items[] = $this->item('support', 'Destek talepleri', 'app_admin_support', $currentPath, '/yonetim/bolum/destek', false, 'support');
         }
         if ($canTigi) {
             $items[] = $this->item('tigi', 'Tigi', 'app_admin_tigi', $currentPath, '/yonetim/tigi', false, 'support');
@@ -287,7 +295,7 @@ final class AdminNavBuilder
             $groups = [
                 ['id' => 'general', 'label' => 'Genel', 'tone' => 'panel', 'ids' => ['dashboard', 'system']],
                 ['id' => 'management', 'label' => 'Yönetim', 'tone' => 'people', 'ids' => ['users', 'teacher_applications', 'institution_applications', 'institutions']],
-                ['id' => 'education', 'label' => 'Eğitim', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'qna', 'classrooms', 'teacher_profile', 'tigi']],
+                ['id' => 'education', 'label' => 'Eğitim', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'qna', 'classrooms', 'teacher_profile', 'tigi']],
                 ['id' => 'operations', 'label' => 'Operasyon', 'tone' => 'pay', 'ids' => ['payments', 'webhooks', 'reconciliations', 'audit']],
             ];
 

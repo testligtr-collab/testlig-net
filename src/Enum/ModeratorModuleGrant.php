@@ -21,6 +21,7 @@ enum ModeratorModuleGrant: string
     case CurriculumAvailability = 'curriculum.availability';
     case CurriculumArchive = 'curriculum.archive';
     case TigiManage = 'tigi.manage';
+    case SupportManage = 'support.manage';
 
     public function moduleLabel(): string
     {
@@ -34,6 +35,7 @@ enum ModeratorModuleGrant: string
             self::CurriculumAvailability => 'Müfredat',
             self::CurriculumArchive => 'Müfredat',
             self::TigiManage => 'Tigi',
+            self::SupportManage => 'Destek',
         };
     }
 
@@ -49,6 +51,7 @@ enum ModeratorModuleGrant: string
             self::CurriculumAvailability => 'Ünite, konu ve kazanımı pasif yapma veya yeniden aktif etme',
             self::CurriculumArchive => 'Arşiv, emekliye ayırma ve kullanılmamış taslağı silme',
             self::TigiManage => 'Tigi yanıtları, hazır sorular ve ayarlar',
+            self::SupportManage => 'Destek taleplerini görme ve yanıtlama',
         };
     }
 
@@ -64,6 +67,7 @@ enum ModeratorModuleGrant: string
             self::CurriculumAvailability => 'Pasiflik izni oluşturma, yayın veya arşiv vermez.',
             self::CurriculumArchive => 'Arşiv izni pasiflik, oluşturma veya yayın vermez.',
             self::TigiManage => 'Rolden gelen Tigi yönetim erişimi yoktur.',
+            self::SupportManage => 'Rolden gelen destek erişimi yoktur.',
         };
     }
 
@@ -77,6 +81,7 @@ enum ModeratorModuleGrant: string
             self::CurriculumAvailability => 'Bu izin arşiv değildir. Pasif kayıt yeniden açılır. Arşiv geri açılmaz.',
             self::CurriculumArchive => 'Bu izin arşiv, emekliye ayırma ve bağımlılığı olmayan taslak silmeyi kapsar. Pasif yapma vermez.',
             self::TigiManage => 'Bu izin WhatsApp Meta anahtarı vermez.',
+            self::SupportManage => 'Bu izin iletişim ayarları, bildirim özeti veya kullanıcı hesabı değiştirme vermez.',
         };
     }
 

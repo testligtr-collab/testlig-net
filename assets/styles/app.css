@@ -5293,3 +5293,6 @@ textarea.revision-text { field-sizing: content; }
         min-height: calc(100vh - 9rem);
     }
 }
+/* M02 Google ile giriş */
+.auth-divider { text-align: center; color: #64748b; margin: .9rem 0 .5rem; font-size: .9rem; }
+.auth-google { display: flex; justify-content: center; width: 100%; }

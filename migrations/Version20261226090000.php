@@ -10,7 +10,7 @@ use Doctrine\Migrations\AbstractMigration;
 /**
  * Görev 91: questions a student saved from a finished result page.
  */
-final class Version20261225120000 extends AbstractMigration
+final class Version20261226090000 extends AbstractMigration
 {
     public function getDescription(): string
     {

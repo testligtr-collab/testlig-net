@@ -9,6 +9,7 @@ use App\Report\StudentMasteryQuery;
 use App\Report\StudentMistakeNotebook;
 use App\Service\ParentLinkQuery;
 use App\Service\StudentProfileManager;
+use App\Time\UtcInstant;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -59,10 +60,12 @@ final class StudentMasteryController extends AbstractController
             return $this->redirectToRoute('app_student_onboarding');
         }
         $subject = mb_substr(trim($request->query->getString('ders')), 0, 80);
+        $dueOnly = '1' === $request->query->getString('tekrar');
 
         return $this->render('student/mistakes.html.twig', [
-            'notebook' => $this->mistakes->forStudent($user, '' === $subject ? null : $subject),
+            'notebook' => $this->mistakes->forStudent($user, '' === $subject ? null : $subject, $dueOnly),
             'subject' => $subject,
+            'due_only' => $dueOnly,
             'attempt_limit' => StudentMistakeNotebook::ATTEMPT_LIMIT,
         ]);
     }
@@ -79,7 +82,11 @@ final class StudentMasteryController extends AbstractController
             throw $this->createAccessDeniedException();
         }
         $subject = mb_substr(trim($request->request->getString('ders')), 0, 80);
-        $back = $this->generateUrl('app_student_mistakes', '' === $subject ? [] : ['ders' => $subject]);
+        $query = '' === $subject ? [] : ['ders' => $subject];
+        if ('1' === $request->request->getString('tekrar')) {
+            $query['tekrar'] = '1';
+        }
+        $back = $this->generateUrl('app_student_mistakes', $query);
         $key = mb_substr($request->request->getString('key'), 0, 64);
         $choice = $request->request->get('choice');
         if (!\is_string($choice) || !ctype_digit($choice)) {
@@ -93,7 +100,8 @@ final class StudentMasteryController extends AbstractController
         } elseif ($result['correct']) {
             $this->addFlash('success', 'Doğru! Bu soruyu öğrendin, listenden çıkardık.');
         } else {
-            $this->addFlash('error', 'Olmadı. Doğru cevap: '.$result['correct_answer'].'. Çözüme bakıp sonra yeniden dene.');
+            $when = null === $result['next_review'] ? '' : ' Bu soru '.UtcInstant::forPresentation($result['next_review'], 'Europe/Istanbul')->format('d.m.Y').' tarihinde yeniden tekrar listene gelecek.';
+            $this->addFlash('error', 'Olmadı. Doğru cevap: '.$result['correct_answer'].'.'.$when);
         }
 
         return $this->redirect($back);

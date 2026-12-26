@@ -488,6 +488,44 @@ final class StudentAssessmentPractice implements ResetInterface
         throw StudentPracticeException::notFound();
     }
 
+    /**
+     * M02 misafir denemesi: replays a guest run's choices into the student's own practice attempt
+     * of the same platform test, then finishes and scores it. Goes through {@see start()}, so the
+     * student's grade, verification and entitlement are checked exactly as for a normal start.
+     * Returns false (and changes nothing) when the student already has an attempt of this test.
+     *
+     * @param array<string, string> $answers question revision id (RFC 4122) => option stable key
+     */
+    public function importGuestAnswers(User $student, GradeLevel $grade, string $code, array $answers): bool
+    {
+        $assessment = $this->visible($student, $grade, $code);
+        if ($this->attemptFor($student, $assessment) instanceof AssessmentAttempt) {
+            return false;
+        }
+        $attempt = $this->start($student, $grade, $code);
+        foreach ($this->attemptItems->findItemsForAttemptOrdered($attempt->getId()) as $item) {
+            $key = $answers[$item->getQuestionRevision()->getId()->toRfc4122()] ?? null;
+            if (!\is_string($key) || !\in_array($key, $this->orderedKeys($item), true)) {
+                continue;
+            }
+            $this->attemptManager->saveAnswer(
+                $attempt,
+                $item,
+                $student,
+                [
+                    'version' => AttemptStudentAnswerValidator::PAYLOAD_VERSION,
+                    'answerType' => QuestionType::SingleChoice->value,
+                    'selectedStableKey' => $key,
+                ],
+                0,
+                'guest_import',
+            );
+        }
+        $this->finishAttempt($student, $attempt, 'practice_submit', 'practice_score');
+
+        return true;
+    }
+
     public function isDiscoveryEntitlementGranted(User $student, Assessment $assessment): bool
     {
         return $this->isAssessmentEntitlementGranted($student, $assessment);

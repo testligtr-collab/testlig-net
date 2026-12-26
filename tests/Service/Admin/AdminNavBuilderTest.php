@@ -61,14 +61,14 @@ final class AdminNavBuilderTest extends WebTestCase
             'overview' => ['dashboard'],
             'people' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile', 'content_production'],
             'campus' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes'],
-            'learning' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'assignments', 'games', 'simulations'],
+            'learning' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'assignments', 'games', 'simulations'],
             'media' => ['documents', 'videos', 'storage'],
             'qna' => ['qna', 'qna_moderation', 'qna_publications', 'qna_expert_assignments'],
             'site' => ['home_sections', 'hero_slider', 'menu_footer', 'pages', 'news', 'blog', 'seo'],
-            'sales' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses'],
+            'sales' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'trial'],
             'finance' => ['payments', 'webhooks', 'reconciliations'],
             'support' => ['support', 'tigi', 'notifications', 'contact_support'],
-            'system' => ['system', 'school_list', 'platform_settings', 'reports', 'audit', 'privacy_requests'],
+            'system' => ['system', 'school_list', 'platform_settings', 'google_login', 'reports', 'audit', 'privacy_requests'],
         ];
 
         $seen = [];

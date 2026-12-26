@@ -9,5 +9,8 @@
             <a class="btn btn--cta" href="{{ path('app_register') }}">Ücretsiz hesap oluştur</a>
         {% endif %}
         <a class="btn btn--ghost" href="{{ path('app_login', login_params|default({})) }}">Giriş yap</a>
+        {% if feature_enabled('guest_exam') %}
+            <a class="btn btn--ghost" href="{{ path('app_guest_exam_index') }}">Misafir deneme çöz</a>
+        {% endif %}
     </div>
 </aside>

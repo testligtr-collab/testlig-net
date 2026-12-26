@@ -113,6 +113,17 @@ final class TeacherHomeworkHttpTest extends WebTestCase
         $row = $this->db()->fetchAssociative('SELECT title, due_at, revision_number FROM homework_definitions');
         self::assertSame(['title' => 'Kesirler ve ondalıklar', 'due_at' => '2026-11-12 17:00:00', 'revision_number' => 2], $row);
         self::assertSame(2, $this->rowCount('security_audit_events', "action LIKE 'homework_definition_%'"));
+
+        // X01 puanlama ölçütü: a malformed line is a field error; a valid rubric is stored and shown again.
+        $crawler = $client->request('GET', '/ogretmen/odevler/'.$id.'/duzenle');
+        $client->request('POST', '/ogretmen/odevler/'.$id.'/duzenle', $this->form($classroomId, $this->token($crawler), ['revision' => '2', 'rubric' => 'Konu anlatımı']));
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('biçiminde yaz', (string) $client->getResponse()->getContent());
+        $client->request('POST', '/ogretmen/odevler/'.$id.'/duzenle', $this->form($classroomId, $this->token($crawler), ['revision' => '2', 'rubric' => "Konu anlatımı | 10\nÖrnekler | 5"]));
+        self::assertResponseRedirects('/ogretmen/odevler/'.$id);
+        self::assertSame([['name' => 'Konu anlatımı', 'max' => 10], ['name' => 'Örnekler', 'max' => 5]], json_decode((string) $this->db()->fetchOne('SELECT rubric FROM homework_definitions'), true));
+        $crawler = $client->request('GET', '/ogretmen/odevler/'.$id.'/duzenle');
+        self::assertSame("Konu anlatımı | 10\nÖrnekler | 5", $crawler->filter('#hw-rubric')->text(null, false));
     }
 
     public function testInvalidFormKeepsSafeInputAndWritesNothing(): void

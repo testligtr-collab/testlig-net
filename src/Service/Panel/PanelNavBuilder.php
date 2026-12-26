@@ -154,12 +154,13 @@ final class PanelNavBuilder
                 'primary' => ['dashboard', 'courses', 'tests', 'homeworks'],
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
-                    ['label' => 'Öğren', 'items' => ['courses', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
+                    ['label' => 'Öğren', 'items' => ['courses', 'library', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
                     ['label' => 'Ben', 'items' => ['report_card', 'achievements', 'gaps', 'mistakes', 'saved', 'notes', 'calendar', 'history', 'announcements', 'attendance', 'notifications', 'support', 'profile']],
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_student_dashboard', 'icon' => 'dashboard', 'routes' => ['app_student_dashboard']],
                     ['id' => 'courses', 'label' => 'Derslerim', 'route' => 'app_student_courses', 'icon' => 'catalog', 'routes' => ['app_student_courses', 'app_student_course_subject', 'app_student_course_unit', 'app_student_course_topic']],
+                    ['id' => 'library', 'label' => 'Kütüphanem', 'route' => 'app_student_library', 'icon' => 'learning_contents', 'routes' => ['app_student_library']],
                     ['id' => 'games', 'label' => 'Oyunlar', 'route' => 'app_student_games', 'icon' => 'catalog', 'routes' => ['app_student_games']],
                     ['id' => 'simulations', 'label' => 'Simülasyonlar', 'route' => 'app_student_simulations', 'icon' => 'flask', 'routes' => ['app_student_simulations']],
                     ['id' => 'tests', 'label' => 'Testlerim', 'route' => 'app_student_tests', 'icon' => 'tests', 'routes' => ['app_student_tests', 'app_student_test_show', 'app_student_test_solve', 'app_student_test_result']],

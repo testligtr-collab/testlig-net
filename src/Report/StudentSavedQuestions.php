@@ -12,14 +12,18 @@ use App\Service\StudentAssessmentPractice;
 use App\Service\StudentProfileManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
+use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * Görev 91: saved questions for one student. Text is read from the same result
  * reader as the result page; nothing is copied into the saved row except the key and note.
  */
-final class StudentSavedQuestions
+final class StudentSavedQuestions implements ResetInterface
 {
     public const LIMIT = 300;
+
+    /** @var array<string, array<string, mixed>|null> */
+    private array $resultCache = [];
 
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
@@ -27,6 +31,11 @@ final class StudentSavedQuestions
         private readonly StudentProfileManager $profiles,
         private readonly ClockInterface $clock,
     ) {
+    }
+
+    public function reset(): void
+    {
+        $this->resultCache = [];
     }
 
     /**
@@ -134,11 +143,16 @@ final class StudentSavedQuestions
         if (null === $parsed) {
             return null;
         }
-        try {
-            $view = $this->practice->result($student, $grade, $parsed['code']);
-        } catch (StudentPracticeException) {
-            return null;
+        $cacheKey = $student->getId()->toRfc4122().'|'.$grade->value.'|'.$parsed['code'];
+        if (!\array_key_exists($cacheKey, $this->resultCache)) {
+            try {
+                $result = $this->practice->result($student, $grade, $parsed['code']);
+                $this->resultCache[$cacheKey] = \is_array($result) ? $result : null;
+            } catch (StudentPracticeException) {
+                $this->resultCache[$cacheKey] = null;
+            }
         }
+        $view = $this->resultCache[$cacheKey];
         if (!\is_array($view) || !isset($view['questions']) || !\is_array($view['questions'])) {
             return null;
         }

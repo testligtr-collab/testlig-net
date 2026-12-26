@@ -95,7 +95,13 @@ final class AdminUiPresentationTest extends TestCase
             self::assertDoesNotMatchRegularExpression("/value: '[^']+'/", $passwordField);
         }
 
-        $withoutCredentialSecrets = str_replace($settings, '', $joined);
+        // Google ile giriş: the only other write-only secret form; its password inputs never echo a value.
+        $google = (string) file_get_contents($root.'/templates/admin/google_login.html.twig');
+        self::assertSame(2, preg_match_all('/<input[^>]*type="password"[^>]*>/', $google, $googlePasswords));
+        foreach ($googlePasswords[0] as $input) {
+            self::assertDoesNotMatchRegularExpression('/value="[^"]+"/', $input);
+        }
+        $withoutCredentialSecrets = str_replace([$settings, $google], '', $joined);
         self::assertStringNotContainsString('password', strtolower($withoutCredentialSecrets));
         $settingsWithoutWriteOnlyInputs = preg_replace(
             "/kind: 'password'|name: 'current_password'|autocomplete: '(?:new|current)-password'|'[^']*-password'/",

@@ -234,13 +234,14 @@ final class HomeworkStudentQuery
         $evaluationLabelKey = null;
         $evaluationLabelTr = null;
         $feedback = null;
+        $rubricScores = null;
         if ($submission instanceof HomeworkSubmission
             && HomeworkSubmissionStatus::Submitted === $submission->getStatus()
         ) {
             $submitted = true;
             $submittedAt = $submission->getSubmittedAt();
             $submittedAtLocal = null !== $submittedAt ? $this->formatLocal($submittedAt) : null;
-            [$evaluationLabelKey, $evaluationLabelTr, $feedback] = $this->currentEvaluationParts($actor, $submission);
+            [$evaluationLabelKey, $evaluationLabelTr, $feedback, $rubricScores] = $this->currentEvaluationParts($actor, $submission);
         }
         $writable = $inCurrentScope && $openScope && !$submitted && !$duePassed
             && $this->hierarchyActive($assignment);
@@ -280,19 +281,21 @@ final class HomeworkStudentQuery
             pdfUploadOpen: $pdfUploadOpen,
             hasPdfAttachment: null !== $attachment,
             pdfDisplayName: $attachment?->getDisplayName(),
+            rubric: $assignment->getDefinition()->getRubric(),
+            rubricScores: $rubricScores,
         );
     }
 
     /**
      * Current evaluation of the actor's own submitted row only (joined on submission + student).
      *
-     * @return array{0: ?string, 1: ?string, 2: ?string} label key, Turkish label, feedback
+     * @return array{0: ?string, 1: ?string, 2: ?string, 3: array{criteria: list<array{name: string, max: int, score: int}>, total: int, max_total: int}|null} label key, Turkish label, feedback, rubric scores
      */
     private function currentEvaluationParts(User $actor, HomeworkSubmission $submission): array
     {
-        /** @var array{label: mixed, feedback: string|null}|null $row */
+        /** @var array{label: mixed, feedback: string|null, rubricScores: array{criteria: list<array{name: string, max: int, score: int}>, total: int, max_total: int}|null}|null $row */
         $row = $this->entityManager->createQueryBuilder()
-            ->select('e.label AS label', 'e.feedback AS feedback')
+            ->select('e.label AS label', 'e.feedback AS feedback', 'e.rubricScores AS rubricScores')
             ->from(HomeworkSubmission::class, 's')
             ->innerJoin('s.currentEvaluation', 'e')
             ->andWhere('s.id = :submission')
@@ -304,7 +307,7 @@ final class HomeworkStudentQuery
             ->getQuery()
             ->getOneOrNullResult(Query::HYDRATE_ARRAY);
         if (null === $row) {
-            return [null, null, null];
+            return [null, null, null, null];
         }
 
         $label = $row['label'];
@@ -312,11 +315,11 @@ final class HomeworkStudentQuery
             $label = HomeworkEvaluationLabel::tryFrom((string) $label);
         }
         if (null === $label) {
-            return [null, null, null];
+            return [null, null, null, null];
         }
         $feedback = $row['feedback'];
 
-        return [$label->value, $label->labelTr(), null === $feedback || '' === trim($feedback) ? null : $feedback];
+        return [$label->value, $label->labelTr(), null === $feedback || '' === trim($feedback) ? null : $feedback, $row['rubricScores']];
     }
 
     private function hierarchyActive(HomeworkAssignment $assignment): bool

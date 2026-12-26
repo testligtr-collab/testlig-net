@@ -602,3 +602,9 @@ body.is-student-surface {
 
 /* M08: konu ilerlemesi */
 .topic-progress { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 1.25rem; }
+
+/* X01 puanlama ölçütü (öğrenci ödev sayfası) */
+.hw-rubric-table { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+.hw-rubric-table th, .hw-rubric-table td { padding: .3rem .4rem; border-bottom: 1px solid #e2e8f0; text-align: left; overflow-wrap: anywhere; }
+.hw-rubric-table td { text-align: right; white-space: nowrap; }
+.hw-rubric-table tfoot th, .hw-rubric-table tfoot td { font-weight: 700; border-bottom: 0; }

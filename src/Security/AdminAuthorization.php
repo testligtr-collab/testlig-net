@@ -280,6 +280,15 @@ final class AdminAuthorization
             || $this->modulePermissions->allows($actor, ModeratorModuleGrant::TigiManage);
     }
 
+    /**
+     * M26 destek kuyruğu: SuperAdmin, or a moderator holding the support.manage grant.
+     */
+    public function canManageSupport(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor)
+            || $this->modulePermissions->allows($actor, ModeratorModuleGrant::SupportManage);
+    }
+
     public function canManageQnaExpertAssignments(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
@@ -493,6 +502,21 @@ final class AdminAuthorization
      * Review and return match the learning-content voter. Plain Teacher is excluded.
      */
     public function canReviewLearningContent(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
+            && $this->hasAnyRole($actor, [
+                UserRole::SuperAdmin,
+                UserRole::Admin,
+                UserRole::HeadTeacher,
+                UserRole::ExpertTeacher,
+                UserRole::Moderator,
+            ]);
+    }
+
+    /**
+     * M07 editör paneli: people who review platform content (no plain teacher).
+     */
+    public function canViewReviewQueue(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
             && $this->hasAnyRole($actor, [
