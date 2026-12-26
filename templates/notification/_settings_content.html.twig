@@ -10,12 +10,19 @@
     </div>
     <form method="post" class="pui-card pui-card--pad" data-testid="notification-settings-form">
         <input type="hidden" name="_token" value="{{ csrf_token('notification_settings') }}">
+        <input type="hidden" name="email_types_present" value="1">
         <ul class="pui-list-cards pui-list-cards--stack">
             {% for row in rows %}
                 <li class="pui-list-card">
+                    <strong>{{ row.type.label() }}</strong>
+                    <p class="pui-copy--muted">{{ row.type.settingDescription() }}</p>
                     <label class="pui-check-row">
                         <input type="checkbox" name="types[]" value="{{ row.type.value }}"{% if row.enabled %} checked{% endif %} data-testid="notification-setting-{{ row.type.value }}">
-                        <span><strong>{{ row.type.label() }}</strong><br><span class="pui-copy--muted">{{ row.type.settingDescription() }}</span></span>
+                        <span>Site içi</span>
+                    </label>
+                    <label class="pui-check-row">
+                        <input type="checkbox" name="email_types[]" value="{{ row.type.value }}"{% if row.email_enabled %} checked{% endif %} data-testid="notification-setting-email-{{ row.type.value }}">
+                        <span>E-posta özeti</span>
                     </label>
                 </li>
             {% endfor %}

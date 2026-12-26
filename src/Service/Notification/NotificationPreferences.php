@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service\Notification;
 
 use App\Entity\User;
+use App\Entity\UserNotificationEmailMute;
 use App\Entity\UserNotificationMute;
 use App\Enum\NotificationType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -12,6 +13,7 @@ use Psr\Clock\ClockInterface;
 
 /**
  * M25 bildirim tercihleri: every type is on until the user turns it off.
+ * In-app and e-mail channels are stored separately.
  */
 final class NotificationPreferences
 {
@@ -23,7 +25,28 @@ final class NotificationPreferences
 
     public function isMuted(User $user, NotificationType $type): bool
     {
+        if (NotificationType::ApplicationDecided === $type) {
+            return false;
+        }
+
         return null !== $this->entityManager->getRepository(UserNotificationMute::class)->findOneBy(['user' => $user, 'type' => $type]);
+    }
+
+    public function isEmailMuted(User $user, NotificationType $type): bool
+    {
+        if (NotificationType::ApplicationDecided === $type) {
+            return false;
+        }
+
+        return null !== $this->entityManager->getRepository(UserNotificationEmailMute::class)->findOneBy(['user' => $user, 'type' => $type]);
+    }
+
+    /**
+     * Skip creating a row only when both channels are off.
+     */
+    public function skipsDelivery(User $user, NotificationType $type): bool
+    {
+        return $this->isMuted($user, $type) && $this->isEmailMuted($user, $type);
     }
 
     /**
@@ -31,15 +54,45 @@ final class NotificationPreferences
      */
     public function forUser(User $user): array
     {
-        $enabled = [];
-        foreach (NotificationType::cases() as $type) {
-            $enabled[$type->value] = true;
-        }
-        foreach ($this->entityManager->getRepository(UserNotificationMute::class)->findBy(['user' => $user]) as $mute) {
-            $enabled[$mute->getType()->value] = false;
+        return $this->enabledMap($user, UserNotificationMute::class);
+    }
+
+    /**
+     * @return array<string, bool> type value => e-mail enabled
+     */
+    public function emailForUser(User $user): array
+    {
+        return $this->enabledMap($user, UserNotificationEmailMute::class);
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function mutedInAppValues(User $user): array
+    {
+        $muted = [];
+        foreach ($this->forUser($user) as $value => $enabled) {
+            if (!$enabled) {
+                $muted[] = $value;
+            }
         }
 
-        return $enabled;
+        return $muted;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function mutedEmailValues(User $user): array
+    {
+        $muted = [];
+        foreach ($this->emailForUser($user) as $value => $enabled) {
+            if (!$enabled) {
+                $muted[] = $value;
+            }
+        }
+
+        return $muted;
     }
 
     /**
@@ -74,7 +127,43 @@ final class NotificationPreferences
      */
     public function save(User $user, array $enabledValues): void
     {
-        $repository = $this->entityManager->getRepository(UserNotificationMute::class);
+        $this->saveChannel($user, $enabledValues, UserNotificationMute::class);
+    }
+
+    /**
+     * @param list<string> $enabledValues
+     */
+    public function saveEmail(User $user, array $enabledValues): void
+    {
+        $this->saveChannel($user, $enabledValues, UserNotificationEmailMute::class);
+    }
+
+    /**
+     * @param class-string<UserNotificationMute|UserNotificationEmailMute> $muteClass
+     *
+     * @return array<string, bool>
+     */
+    private function enabledMap(User $user, string $muteClass): array
+    {
+        $enabled = [];
+        foreach (NotificationType::cases() as $type) {
+            $enabled[$type->value] = true;
+        }
+        foreach ($this->entityManager->getRepository($muteClass)->findBy(['user' => $user]) as $mute) {
+            $enabled[$mute->getType()->value] = false;
+        }
+        $enabled[NotificationType::ApplicationDecided->value] = true;
+
+        return $enabled;
+    }
+
+    /**
+     * @param list<string>                                                 $enabledValues
+     * @param class-string<UserNotificationMute|UserNotificationEmailMute> $muteClass
+     */
+    private function saveChannel(User $user, array $enabledValues, string $muteClass): void
+    {
+        $repository = $this->entityManager->getRepository($muteClass);
         $now = \DateTimeImmutable::createFromInterface($this->clock->now());
         foreach ($this->typesFor($user) as $type) {
             $existing = $repository->findOneBy(['user' => $user, 'type' => $type]);
@@ -82,7 +171,7 @@ final class NotificationPreferences
             if ($wanted && null !== $existing) {
                 $this->entityManager->remove($existing);
             } elseif (!$wanted && null === $existing) {
-                $this->entityManager->persist(new UserNotificationMute($user, $type, $now));
+                $this->entityManager->persist(new $muteClass($user, $type, $now));
             }
         }
         $this->entityManager->flush();
