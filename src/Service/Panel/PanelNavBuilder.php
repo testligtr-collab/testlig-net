@@ -155,7 +155,7 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Öğren', 'items' => ['courses', 'library', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
-                    ['label' => 'Ben', 'items' => ['report_card', 'achievements', 'gaps', 'mistakes', 'notes', 'calendar', 'history', 'announcements', 'attendance', 'notifications', 'support', 'profile']],
+                    ['label' => 'Ben', 'items' => ['report_card', 'achievements', 'gaps', 'mistakes', 'saved', 'notes', 'calendar', 'history', 'announcements', 'attendance', 'notifications', 'support', 'profile']],
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_student_dashboard', 'icon' => 'dashboard', 'routes' => ['app_student_dashboard']],
@@ -170,6 +170,7 @@ final class PanelNavBuilder
                     ['id' => 'achievements', 'label' => 'Rozetlerim', 'route' => 'app_student_achievements', 'icon' => 'audit', 'routes' => ['app_student_achievements']],
                     ['id' => 'gaps', 'label' => 'Eksik konularım', 'route' => 'app_student_gaps', 'icon' => 'audit', 'routes' => ['app_student_gaps']],
                     ['id' => 'mistakes', 'label' => 'Yanlışlarım', 'route' => 'app_student_mistakes', 'icon' => 'questions', 'routes' => ['app_student_mistakes']],
+                    ['id' => 'saved', 'label' => 'Kaydettiklerim', 'route' => 'app_student_saved_questions', 'icon' => 'questions', 'routes' => ['app_student_saved_questions']],
                     ['id' => 'notes', 'label' => 'Öğretmen notları', 'route' => 'app_student_notes', 'icon' => 'support', 'routes' => ['app_student_notes']],
                     ['id' => 'calendar', 'label' => 'Takvim', 'route' => 'app_student_calendar', 'icon' => 'calendar', 'routes' => ['app_student_calendar']],
                     ['id' => 'history', 'label' => 'Geçmişim', 'route' => 'app_student_test_history', 'icon' => 'clock', 'routes' => ['app_student_test_history']],

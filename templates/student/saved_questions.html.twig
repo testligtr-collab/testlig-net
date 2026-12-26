@@ -1,0 +1,76 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Kaydettiklerim — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/saved-questions.css') }}">
+{% endblock %}
+
+{% block student_content %}
+<div class="pui-page saved-page">
+    <input type="hidden" data-testid="saved-csrf" value="{{ csrf_token('saved_question') }}">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Kaydettiklerim',
+        description: 'Bitirdiğin testlerden kaydettiğin sorular. En fazla ' ~ limit ~ ' soru. Notun yalnız sana görünür.',
+    } only %}
+
+    {% if saved.subjects|length > 1 %}
+        <nav class="saved-filter" aria-label="Derse göre">
+            <a href="{{ path('app_student_saved_questions') }}" class="saved-filter__chip{% if subject == '' %} is-active{% endif %}"{% if subject == '' %} aria-current="page"{% endif %}>Tümü</a>
+            {% for name in saved.subjects %}
+                <a href="{{ path('app_student_saved_questions', {ders: name}) }}" class="saved-filter__chip{% if subject == name %} is-active{% endif %}"{% if subject == name %} aria-current="page"{% endif %}>{{ name }}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+
+    {% if saved.items is empty %}
+        <section class="pui-card pui-card--pad" data-testid="saved-empty">
+            <h2 class="pui-title-sm">Henüz kaydettiğin soru yok</h2>
+            <p class="pui-copy">Bitirdiğin bir testin sonuç sayfasında soruyu Kaydet ile işaretleyebilirsin.</p>
+            <a class="pui-btn pui-btn--solid" href="{{ path('app_student_tests') }}">Testlerime git</a>
+        </section>
+    {% else %}
+        <div class="pui-stack" data-testid="saved-list">
+            {% for question in saved.items %}
+                <article class="pui-card pui-card--pad saved-item">
+                    <header class="saved-item__head">
+                        <span class="pui-pill pui-pill--soft">{{ question.label }}</span>
+                        <span class="saved-item__meta">{{ question.subject }} · <a href="{{ path('app_student_test_result', {code: question.test_code}) }}">{{ question.test_title }}</a> · Soru {{ question.position }}</span>
+                    </header>
+                    {% if question.stem_blocks|default([]) is not empty %}
+                        {% include 'components/question_blocks.html.twig' with { blocks: question.stem_blocks } only %}
+                    {% else %}
+                        {% for line in question.stem %}<p>{{ line }}</p>{% endfor %}
+                    {% endif %}
+                    <p class="pui-copy">Cevabın: {% if question.student_answer %}{{ question.student_answer }}{% else %}Boş{% endif %}</p>
+                    <p class="pui-copy saved-item__correct">Doğru cevap: <strong>{{ question.correct_answer }}</strong></p>
+                    {% if question.explanation %}
+                        <div class="saved-item__explanation">
+                            {% if question.explanation_blocks|default([]) is not empty %}
+                                {% include 'components/question_blocks.html.twig' with { blocks: question.explanation_blocks } only %}
+                            {% else %}
+                                {% for line in question.explanation %}<p>{{ line }}</p>{% endfor %}
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    <form method="post" action="{{ path('app_student_saved_question_note') }}" class="saved-note" data-testid="saved-note">
+                        <input type="hidden" name="_token" value="{{ csrf_token('saved_question') }}">
+                        <input type="hidden" name="key" value="{{ question.key }}">
+                        <label>Not
+                            <textarea name="note" maxlength="300" rows="2">{{ question.note }}</textarea>
+                        </label>
+                        <button class="pui-btn pui-btn--solid" type="submit">Notu kaydet</button>
+                    </form>
+                    <form method="post" action="{{ path('app_student_saved_question_remove') }}" class="saved-question-actions">
+                        <input type="hidden" name="_token" value="{{ csrf_token('saved_question') }}">
+                        <input type="hidden" name="key" value="{{ question.key }}">
+                        <input type="hidden" name="donus" value="list">
+                        <button class="pui-btn pui-btn--ghost" type="submit" data-testid="saved-question-remove">Kaldır</button>
+                    </form>
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1414,7 +1414,8 @@
         "Yanlışlarım (24.12.2026): öğrenci son 30 bitmiş testindeki yanlış/boş soruları doğru cevap ve çözümle görür, derse göre süzer (/ogrenci/yanlislarim, StudentMistakeNotebook; sonuç sayfasıyla aynı okuyucu, aynı erişim). Günlük plan, favori/not ve adaptif tekrar yok.",
         "Yanlışlarım defteri (#354) ve tekrar çöz/öğrenildi (#363); günlük plan ve adaptif tekrar eksik",
         "25.12.2026 günlük plan: öğrenci panelinde \"Bugünkü planın\" (bir test bitir, bir konu tamamla, 3 yanlışı tekrar çöz). İstanbul gününe göre bugünkü etkinlikten işaretlenir, en zayıf kazanımın dersi önerilir; tablo yok. Adaptif tekrar ve favori/not eksik.",
-        "25.12.2026: Yanlışlarım aralıklı tekrar: yeni yanlış testten 1 gün sonra tekrar zamanına gelir; tekrar çözde yanlış bilinen soru 1, 2, 4, sonra 7 gün arayla yeniden gelir (student_mistake_reviews); doğru bilinen soru çizelgeden çıkar. /ogrenci/yanlislarim?tekrar=1 yalnız zamanı gelenleri listeler; öğrenci panelinde \"N yanlışının tekrar zamanı geldi\" hatırlatması. E-posta/anlık bildirim ile hatırlatma yok."
+        "25.12.2026: Yanlışlarım aralıklı tekrar: yeni yanlış testten 1 gün sonra tekrar zamanına gelir; tekrar çözde yanlış bilinen soru 1, 2, 4, sonra 7 gün arayla yeniden gelir (student_mistake_reviews); doğru bilinen soru çizelgeden çıkar. /ogrenci/yanlislarim?tekrar=1 yalnız zamanı gelenleri listeler; öğrenci panelinde \"N yanlışının tekrar zamanı geldi\" hatırlatması. E-posta/anlık bildirim ile hatırlatma yok.",
+        "2026-12-25 kod (Görev 91): öğrenci bitmiş sonuç sayfasında soruyu kaydeder, /ogrenci/kaydettiklerim üzerinde soru metni, kendi cevabı, doğru cevap, çözüm ve en fazla 300 karakter not görür. Kayıt student_saved_questions; soru kopyalanmaz. Başkasının kodu 404, CSRF hatalı 403, 301. kayıt reddedilir. Durum partial. Main merge, deploy ve production kabulü yoktur."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/354",
