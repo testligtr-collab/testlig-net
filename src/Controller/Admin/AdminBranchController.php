@@ -45,6 +45,7 @@ final class AdminBranchController extends AdminBaseController
         private readonly InstitutionBranchEditor $branchEditor,
         private readonly InstitutionBranchStatusManager $branchStatus,
         private readonly \App\Service\InstitutionBranchClassrooms $branchClassrooms,
+        private readonly \App\Service\InstitutionBranchManagers $branchManagers,
         #[Autowire(service: 'limiter.admin_branch_create')]
         private readonly RateLimiterFactory $createLimiter,
         #[Autowire(service: 'limiter.admin_branch_update')]
@@ -352,6 +353,39 @@ final class AdminBranchController extends AdminBaseController
         return $this->redirectToRoute('app_admin_branch_detail', ['id' => $id], Response::HTTP_SEE_OTHER);
     }
 
+    #[Route('/yonetim/subeler/{id}/yoneticiler', name: 'app_admin_branch_managers', methods: ['POST'], requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_BRANCHES_MANAGE)]
+    public function managers(Request $request, Uuid $id): Response
+    {
+        if (!$this->isCsrfTokenValid('branch_managers', $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
+        }
+        $actor = $this->getUser();
+        if (!$actor instanceof \App\Entity\User) {
+            throw $this->createAccessDeniedException();
+        }
+        $membershipId = $request->request->getString('membership');
+        $action = $request->request->getString('action');
+        if (!Uuid::isValid($membershipId) || !\in_array($action, ['add', 'remove'], true)) {
+            $this->addFlash('error', 'Bir kişi seç.');
+
+            return $this->redirectToRoute('app_admin_branch_detail', ['id' => $id], Response::HTTP_SEE_OTHER);
+        }
+        try {
+            'add' === $action
+                ? $this->branchManagers->assign($actor, $id, Uuid::fromString($membershipId))
+                : $this->branchManagers->unassign($actor, $id, Uuid::fromString($membershipId));
+            $this->addFlash('success', 'add' === $action ? 'Şube yöneticisi atandı.' : 'Şube yöneticisi kaldırıldı.');
+        } catch (\DomainException $exception) {
+            if (!$this->isGranted('ROLE_SUPER_ADMIN')) {
+                throw $this->createAccessDeniedException($exception->getMessage());
+            }
+            $this->addFlash('error', $exception->getMessage());
+        }
+
+        return $this->redirectToRoute('app_admin_branch_detail', ['id' => $id], Response::HTTP_SEE_OTHER);
+    }
+
     private function renderDetail(
         \App\Dto\AdminBranchDetailView $branch,
         \Symfony\Component\Form\FormView $updateForm,
@@ -367,6 +401,8 @@ final class AdminBranchController extends AdminBaseController
             'branch_classrooms' => $this->branchClassrooms->assigned(Uuid::fromString($branch->id)),
             'assignable_classrooms' => $entity instanceof InstitutionBranch && $this->isGranted('ROLE_SUPER_ADMIN') ? $this->branchClassrooms->assignable($entity) : [],
             'can_link_classrooms' => $branch->canManage && $this->isGranted('ROLE_SUPER_ADMIN'),
+            'branch_managers' => $this->branchManagers->managersOf(Uuid::fromString($branch->id)),
+            'manager_candidates' => $entity instanceof InstitutionBranch && $this->isGranted('ROLE_SUPER_ADMIN') ? $this->branchManagers->candidates($entity) : [],
         ], new Response(status: $status));
     }
 

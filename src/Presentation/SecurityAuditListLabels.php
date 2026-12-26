@@ -291,6 +291,8 @@ final class SecurityAuditListLabels
         'google_login_settings_updated' => 'Google ile giriş ayarı değişti',
         'branch_classroom_assigned' => 'Sınıf şubeye eklendi',
         'branch_classroom_removed' => 'Sınıf şubeden çıkarıldı',
+        'branch_manager_assigned' => 'Şube yöneticisi atandı',
+        'branch_manager_removed' => 'Şube yöneticisi kaldırıldı',
         'teacher_profile_verified' => 'Öğretmen profili onaylandı',
         'teacher_profile_unverified' => 'Öğretmen profil onayı kaldırıldı',
         'support_ticket_followed_up' => 'Destek talebine yeniden yazıldı',

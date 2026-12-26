@@ -1,0 +1,26 @@
+{% extends 'branch_panel/_layout.html.twig' %}
+
+{% block title %}{{ branch.name }} — Şube paneli — Testlig{% endblock %}
+
+{% block branch_content %}
+    <p><a href="{{ path('app_branch_panel') }}">Şube paneli</a></p>
+    <h1>{{ branch.name }}</h1>
+    <p>{{ branch.institution.name }} · Bu sayfa yalnız görüntüleme içindir.</p>
+    {% if classrooms is empty %}
+        <p data-testid="branch-panel-empty">Bu şubeye bağlı sınıf yok.</p>
+    {% else %}
+        <table class="pui-table" data-testid="branch-panel-classrooms">
+            <thead><tr><th>Sınıf</th><th>Düzey</th><th>Eğitim yılı</th><th>Öğrenci</th></tr></thead>
+            <tbody>
+                {% for row in classrooms %}
+                    <tr>
+                        <td><a href="{{ path('app_branch_panel_classroom', {branch: branch.id, classroom: row.id}) }}">{{ row.name }}</a></td>
+                        <td>{{ row.grade }}. sınıf</td>
+                        <td>{{ row.year }}</td>
+                        <td>{{ row.students }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

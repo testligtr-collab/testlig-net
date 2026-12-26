@@ -1,0 +1,16 @@
+{% extends 'branch_panel/_layout.html.twig' %}
+
+{% block title %}{{ classroom.name }} — Şube paneli — Testlig{% endblock %}
+
+{% block branch_content %}
+    <p><a href="{{ path('app_branch_panel_branch', {branch: branch.id}) }}">{{ branch.name }}</a></p>
+    <h1>{{ classroom.name }}</h1>
+    <p>{{ classroom.gradeLevel.value }}. sınıf · {{ classroom.academicYear.name }}</p>
+    {% if students is empty %}
+        <p data-testid="branch-panel-roster-empty">Bu sınıfta aktif öğrenci yok.</p>
+    {% else %}
+        <ol data-testid="branch-panel-roster">
+            {% for name in students %}<li>{{ name }}</li>{% endfor %}
+        </ol>
+    {% endif %}
+{% endblock %}
