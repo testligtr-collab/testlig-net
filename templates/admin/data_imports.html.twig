@@ -6,7 +6,7 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Veri aktarımları' } only %}
 {% endblock %}
 
-{% macro confirm(kind, plan, label) %}
+{% macro applyForm(kind, plan, label) %}
     <form method="post" action="{{ path('app_admin_data_import_apply', {kind: kind}) }}" class="aui-stack" data-testid="data-import-{{ kind }}-form" autocomplete="off">
         <input type="hidden" name="_token" value="{{ csrf_token('admin_data_import_' ~ kind) }}">
         {% if plan %}<input type="hidden" name="plan" value="{{ plan }}">{% endif %}
@@ -31,7 +31,7 @@
             {% else %}
                 {% set p = previews.tymm %}
                 <p class="mb-2">Eklenecek: <strong>{{ p.programs }}</strong> taslak program, {{ p.subjects }} yeni ders, {{ p.units }} ünite, {{ p.outcomes }} kazanım. Zaten olan: {{ p.existing }}, atlanan: {{ p.skipped }}{% if p.conflicts > 0 %}, <strong>çakışan: {{ p.conflicts }}</strong> (dokunulmaz){% endif %}.</p>
-                {% if p.programs > 0 %}{{ _self.confirm('tymm', p.plan, 'Müfredatı taslak olarak ekle') }}{% else %}<p class="text-secondary mb-0" data-testid="data-import-tymm-done">Eklenecek program yok.</p>{% endif %}
+                {% if p.programs > 0 %}{{ _self.applyForm('tymm', p.plan, 'Müfredatı taslak olarak ekle') }}{% else %}<p class="text-secondary mb-0" data-testid="data-import-tymm-done">Eklenecek program yok.</p>{% endif %}
             {% endif %}
         </section>
 
@@ -43,7 +43,7 @@
                 {% set p = previews.interactive %}
                 <p class="mb-2">Pakette {{ p.games }} oyun, {{ p.simulations }} simülasyon, {{ p.tasks }} görev var. Eklenecek: <strong>{{ p.pending }}</strong> taslak; zaten olan ya da dersi bulunamayan: {{ p.skipped }}.</p>
                 {% if p.unmatchedSubjects is not empty %}<p class="aui-help mb-2">Dersi bulunamayanlar (müfredat aktarımından sonra tekrar bak): {{ p.unmatchedSubjects|join(', ') }}</p>{% endif %}
-                {% if p.pending > 0 %}{{ _self.confirm('interactive', null, 'Oyun ve simülasyonları taslak olarak ekle') }}{% else %}<p class="text-secondary mb-0" data-testid="data-import-interactive-done">Eklenecek içerik yok.</p>{% endif %}
+                {% if p.pending > 0 %}{{ _self.applyForm('interactive', null, 'Oyun ve simülasyonları taslak olarak ekle') }}{% else %}<p class="text-secondary mb-0" data-testid="data-import-interactive-done">Eklenecek içerik yok.</p>{% endif %}
             {% endif %}
         </section>
 
@@ -55,7 +55,7 @@
                 {% set p = previews.tigi %}
                 {% set adds = p.answers_created + p.chips_created + p.settings_created %}
                 <p class="mb-2">Eklenecek: <strong>{{ p.answers_created }}</strong> yanıt, {{ p.chips_created }} hızlı seçim, {{ p.settings_created }} ayar kaydı. Onay bekleyecek yanıt: {{ p.needs_review }}. Tigi'yi açıp kapatmak /yonetim/tigi ekranından yapılır.</p>
-                {% if adds > 0 %}{{ _self.confirm('tigi', null, 'Tigi bilgi tabanını ekle') }}{% else %}<p class="text-secondary mb-0" data-testid="data-import-tigi-done">Eklenecek kayıt yok.</p>{% endif %}
+                {% if adds > 0 %}{{ _self.applyForm('tigi', null, 'Tigi bilgi tabanını ekle') }}{% else %}<p class="text-secondary mb-0" data-testid="data-import-tigi-done">Eklenecek kayıt yok.</p>{% endif %}
             {% endif %}
         </section>
     </div>

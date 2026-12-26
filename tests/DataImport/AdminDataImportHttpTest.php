@@ -16,6 +16,12 @@ final class AdminDataImportHttpTest extends WebTestCase
 {
     private const PASSWORD = 'Guclu-Parola-123!';
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->purgeTigi();
+    }
+
     protected function tearDown(): void
     {
         try {
@@ -81,6 +87,18 @@ final class AdminDataImportHttpTest extends WebTestCase
         $client->request('POST', '/yonetim/veri-aktarimlari/tigi', ['_token' => $tigiToken, 'current_password' => self::PASSWORD]);
         $client->followRedirect();
         self::assertSame($answers, $this->rows('SELECT COUNT(*) FROM tigi_answers'));
+    }
+
+    private function purgeTigi(): void
+    {
+        self::bootKernel();
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $c = $em->getConnection();
+        $c->executeStatement('DELETE FROM tigi_chips');
+        $c->executeStatement('DELETE FROM tigi_answers');
+        $c->executeStatement('DELETE FROM tigi_settings');
+        self::ensureKernelShutdown();
     }
 
     private function rows(string $sql): int
