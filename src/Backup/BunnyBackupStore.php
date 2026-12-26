@@ -62,6 +62,39 @@ class BunnyBackupStore
     }
 
     /**
+     * Downloads one backup to a local file. Returns false when that day has no backup.
+     *
+     * @throws \RuntimeException on transport errors
+     */
+    public function download(string $name, string $path): bool
+    {
+        $response = $this->httpClient->request('GET', $this->url($name), [
+            'headers' => ['AccessKey' => $this->configuration->accessKey()],
+            'max_redirects' => 0,
+            'timeout' => 600,
+        ]);
+        if (404 === $response->getStatusCode()) {
+            return false;
+        }
+        if (200 !== $response->getStatusCode()) {
+            throw new \RuntimeException('Yedek indirilemedi (HTTP '.$response->getStatusCode().').');
+        }
+        $handle = fopen($path, 'w');
+        if (false === $handle) {
+            throw new \RuntimeException('Geçici dosya açılamadı.');
+        }
+        try {
+            foreach ($this->httpClient->stream($response) as $chunk) {
+                fwrite($handle, $chunk->getContent());
+            }
+        } finally {
+            fclose($handle);
+        }
+
+        return true;
+    }
+
+    /**
      * Deletes the backups of the given days; missing files are fine.
      *
      * @param list<\DateTimeImmutable> $days

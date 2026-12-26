@@ -282,6 +282,8 @@ final class SecurityAuditListLabels
         'site_page_unpublished' => 'Site sayfası yayından kaldırıldı',
         'support_ticket_created' => 'Destek talebi oluşturuldu',
         'support_ticket_replied' => 'Destek talebi yanıtlandı',
+        'branch_classroom_assigned' => 'Sınıf şubeye eklendi',
+        'branch_classroom_removed' => 'Sınıf şubeden çıkarıldı',
         'teacher_profile_verified' => 'Öğretmen profili onaylandı',
         'teacher_profile_unverified' => 'Öğretmen profil onayı kaldırıldı',
         'support_ticket_followed_up' => 'Destek talebine yeniden yazıldı',

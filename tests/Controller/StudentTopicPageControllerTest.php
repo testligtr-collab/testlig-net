@@ -508,11 +508,30 @@ final class StudentTopicPageControllerTest extends WebTestCase
         $client->request('GET', $topicPath.'/medya-adim/pdf/9');
         self::assertResponseStatusCodeSame(404);
 
+        // M19/M20 Kütüphanem: the same open video and document, the same PDF link; nothing locked.
+        $crawler = $client->request('GET', '/ogrenci/kutuphane');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        $list = $crawler->filter('[data-testid="library-list"]');
+        self::assertCount(2, $list->filter('.library-item'));
+        self::assertStringContainsString('Konu videosu', $list->text());
+        self::assertStringContainsString('Calisma kagidi', $list->text());
+        self::assertStringNotContainsString('Kapali', $list->text());
+        self::assertSame($openLink, $list->filter('[data-type="dokuman"] a.pui-btn')->attr('href'));
+        self::assertSame($topicPath.'#adim-medya-adim', $list->filter('[data-type="video"] a.pui-btn')->attr('href'));
+        $crawler = $client->request('GET', '/ogrenci/kutuphane?tur=video');
+        self::assertCount(1, $crawler->filter('[data-testid="library-list"] .library-item'));
+        self::assertSame('video', $crawler->filter('[data-testid="library-list"] .library-item')->attr('data-type'));
+        $crawler = $client->request('GET', '/ogrenci/kutuphane?ders=yok-boyle-ders');
+        self::assertSelectorExists('[data-testid="library-empty"]');
+
         self::ensureKernelShutdown();
         $client = static::createClient();
         $this->login($client, 'med-other@example.com');
         $client->request('GET', $openLink);
         self::assertResponseStatusCodeSame(404);
+        $client->request('GET', '/ogrenci/kutuphane');
+        self::assertSelectorExists('[data-testid="library-empty"]', 'Another grade sees nothing from grade 1.');
     }
 
     private function receivePdf(LearningDocumentManager $documents, User $actor, string $name): \App\Entity\LearningDocumentAsset

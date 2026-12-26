@@ -93,6 +93,7 @@ final class AdminVoter extends Voter
                     AdminPermission::ADMIN_PLATFORM_SETTINGS_MANAGE => $this->adminAuthorization->canManagePlatformSettings($actor),
                     AdminPermission::ADMIN_SCHOOL_LIST_MANAGE => $this->adminAuthorization->canManageSchoolList($actor),
                     AdminPermission::ADMIN_TIGI_MANAGE => $this->adminAuthorization->canManageTigi($actor),
+                    AdminPermission::ADMIN_REVIEW_QUEUE_VIEW => $this->adminAuthorization->canViewReviewQueue($actor),
                     AdminPermission::ADMIN_SUPPORT_MANAGE => $this->adminAuthorization->canManageSupport($actor),
                     default => false,
                 };
