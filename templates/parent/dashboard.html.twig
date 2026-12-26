@@ -7,7 +7,8 @@
 {% set name_parts = child.displayName|split(' ') %}
 {% set initials = (name_parts|first|slice(0, 1) ~ (name_parts|length > 1 ? name_parts|last|slice(0, 1) : ''))|upper %}
 <div class="pui-page">
-    <div class="pui-page-head">
+    <div class="pui-page-head pui-hero">
+        {% include 'panel/_hero_art.html.twig' with {art: 'veli'} only %}
         <div class="pui-page-head__text">
             <h1>Merhaba, {{ parent_name }}</h1>
             <p>Çocuklarının son durumunu buradan takip edersin.</p>

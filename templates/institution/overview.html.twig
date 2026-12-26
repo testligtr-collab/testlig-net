@@ -5,7 +5,8 @@
 {% block institution_content %}
 {% set todo_count = (todo.classroomsWithoutTeacher > 0 ? 1 : 0) + (todo.pendingTeacherInvites > 0 ? 1 : 0) %}
 <div class="pui-page">
-    <div class="pui-page-head">
+    <div class="pui-page-head pui-hero">
+        {% include 'panel/_hero_art.html.twig' with {art: 'kurum'} only %}
         <div class="pui-page-head__text">
             <h1>{{ overview.institutionName }}</h1>
             <p>

@@ -2,7 +2,7 @@
 <aside class="pnl-sidebar pui-sidebar" id="{{ pnl.sidebar_id }}" data-panel-shell-target="sidebar">
     <div class="pnl-sidebar__brand pui-sidebar__brand">
         <a class="pui-brand" href="{{ pnl.brand_href }}">
-            <span class="pui-brand__mark" aria-hidden="true">T</span>
+            <span class="pui-brand__mark pui-brand__mark--tigi" aria-hidden="true"><img src="/images/panel/tigi-face.webp" alt="" width="64" height="64"></span>
             <span class="pui-brand__name">Testlig</span>
         </a>
         <span class="pui-role-chip panel-role">{{ panel_role_label|default(pnl.role_label) }}</span>
@@ -24,6 +24,12 @@
             </ul>
         {% endfor %}
     </nav>
+    <div class="pui-help-card">
+        <img class="pui-help-card__face" src="/images/panel/tigi-face.webp" alt="" width="64" height="64">
+        <span class="pui-help-card__title">Yardım mı lazım?</span>
+        <p class="pui-help-card__text">Takıldığın bir yer olursa Destek'ten bize yazabilirsin.</p>
+        <a class="pui-help-card__link" href="{{ path('app_support_index') }}">Destek'e yaz</a>
+    </div>
     <div class="pui-sidebar__user">
         <div class="pui-user-card">
             <span class="pui-user-card__avatar" aria-hidden="true">{{ panel_user_initials }}</span>

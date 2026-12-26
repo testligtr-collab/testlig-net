@@ -155,7 +155,8 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Öğren', 'items' => ['courses', 'library', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
-                    ['label' => 'Ben', 'items' => ['report_card', 'achievements', 'gaps', 'mistakes', 'saved', 'notes', 'calendar', 'history', 'announcements', 'attendance', 'notifications', 'support', 'profile']],
+                    ['label' => 'Tekrar', 'items' => ['mistakes', 'saved', 'gaps']],
+                    ['label' => 'Gelişim', 'items' => ['report_card', 'achievements', 'history', 'calendar', 'attendance', 'notes', 'announcements', 'profile']],
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_student_dashboard', 'icon' => 'dashboard', 'routes' => ['app_student_dashboard']],

@@ -11,7 +11,8 @@
 {% set quick_tones = ['blue', 'violet', 'teal', 'orange'] %}
 <div class="pui-page">
     <section class="pui-grid-3">
-        <div class="pui-card pui-card--pad pui-span-2">
+        <div class="pui-card pui-card--pad pui-span-2 pui-hero">
+            {% include 'panel/_hero_art.html.twig' with {art: 'ogrenci'} only %}
             <div class="pui-actions pui-actions--tight">
                 <span class="pui-pill">{{ 'now'|locale_day }}</span>
                 <span class="pui-pill pui-pill--soft">{{ profile.gradeLevel.value }}. sınıf</span>

@@ -23,9 +23,14 @@ final class PanelNavBuilderTest extends TestCase
         self::assertSame(['tests'], $this->currentIds($nav['items']));
         self::assertSame(['Panelim', 'Derslerim', 'Testlerim', 'Ödevlerim'], array_column($nav['primary'], 'label'));
         self::assertSame(
-            ['Öğren', 'Ben'],
+            ['Öğren', 'Tekrar', 'Gelişim'],
             array_values(array_filter(array_column($nav['groups'], 'label'))),
         );
+        // Bell and the sidebar help card already reach these; the full mobile menu keeps them.
+        $grouped = array_merge(...array_map(static fn (array $group): array => array_column($group['items'], 'id'), $nav['groups']));
+        self::assertNotContains('notifications', $grouped);
+        self::assertNotContains('support', $grouped);
+        self::assertContains('notifications', array_column($nav['more'], 'id'));
         self::assertSame('student-mobile-nav', $nav['drawer_id']);
         self::assertSame('/r/app_student_dashboard', $nav['brand_href']);
         self::assertTrue($nav['notifications']);

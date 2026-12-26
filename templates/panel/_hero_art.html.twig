@@ -1,0 +1,20 @@
+{#
+  Role character and Tigi beside a panel greeting. Decorative: the greeting text carries the
+  meaning, so the images have empty alt text. Hidden on narrow screens by panel-hero.css.
+  art: ogrenci|veli|ogretmen|kurum|uzman|moderator
+#}
+{% set sizes = {
+    ogrenci: [277, 360],
+    veli: [184, 360],
+    ogretmen: [105, 360],
+    kurum: [137, 360],
+    uzman: [134, 360],
+    moderator: [116, 360],
+} %}
+{% set size = sizes[art]|default(null) %}
+{% if size %}
+    <div class="pui-hero-art pui-hero-art--{{ art }}" aria-hidden="true">
+        <img class="pui-hero-art__person" src="/images/panel/{{ art }}.webp" alt="" width="{{ size[0] }}" height="{{ size[1] }}" decoding="async">
+        <img class="pui-hero-art__tigi" src="/images/panel/tigi.webp" alt="" width="145" height="240" decoding="async">
+    </div>
+{% endif %}
