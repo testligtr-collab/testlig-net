@@ -378,6 +378,10 @@ final class StudentAssessmentPractice implements ResetInterface
                 throw StudentPracticeException::rejected('in_progress');
             }
 
+            if ($this->results->isWithheld($attempt)) {
+                throw StudentPracticeException::rejected('not_released');
+            }
+
             return $this->withSubject($this->results->read($student, $attempt), $delivery->getAssessment());
         }
         $assessment = $this->visible($student, $grade, $code);

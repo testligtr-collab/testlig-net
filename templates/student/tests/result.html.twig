@@ -9,7 +9,9 @@
     {% if result is null %}
         {% include 'panel/_pui_page_head.html.twig' with {
             title: 'Sonuç',
-            description: 'Sonuç gösterilemiyor.',
+            description: not_released|default(false)
+                ? 'Testin gönderildi. Sonuçlar okulun tarafından yayınlanınca burada görünecek.'
+                : 'Sonuç gösterilemiyor.',
         } only %}
     {% else %}
         <section class="pui-card pui-card--pad pui-detail-summary">

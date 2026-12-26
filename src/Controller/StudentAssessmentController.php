@@ -210,6 +210,14 @@ final class StudentAssessmentController extends AbstractController
             if ('not_found' === $exception->getReason()) {
                 throw new NotFoundHttpException();
             }
+            if ('not_released' === $exception->getReason()) {
+                return $this->render('student/tests/result.html.twig', [
+                    'result' => null,
+                    'not_released' => true,
+                    'report_reasons' => [],
+                    'code' => strtolower($code),
+                ]);
+            }
             $this->addFlash('error', $this->practiceMessage($exception->getReason()));
 
             return $this->redirectToRoute('app_student_test_show', ['code' => strtolower($code)]);

@@ -758,7 +758,8 @@
       "source": "V2 scoring ve review domain",
       "depends_on": [],
       "evidence": [
-        "V2 scoring ve review domain"
+        "V2 scoring ve review domain",
+        "26.12.2026 PR C (elle sonuç yayını): kurum test oluşturmada 'Sonuçlar öğrenciye ne zaman görünsün? Test bitince hemen / Kurum yöneticisi yayınlayınca' (ResultReleasePolicy::Manual). Yalnız sınıfa atanmış testlerde (platform alıştırma her zaman hemen) aktif yayın yoksa öğrenci sonucu, geçmişteki puanı ve Yanlışlarım kaydı gizlenir (ResultVisibility; StudentPracticeResultReader::read, StudentTestHistoryQuery). /kurum/test-atamalari/{ref}/sonuclar sayfasında yayında/hazır sayısı, 'Sonuçları yayınla' ve 'Yayından kaldır' (POST, CSRF; DeliveryResultRelease → AssessmentResultReleaseManager, yetki kurum sahibi/yöneticisi; öğretmen reddedilir). Test: DeliveryResultReleaseTest, InstitutionClassroomAssignmentTest."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
