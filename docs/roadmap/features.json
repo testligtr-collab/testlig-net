@@ -506,7 +506,8 @@
       "depends_on": [],
       "evidence": [
         "V1: parent report/activity; V2 sınav özeti",
-        "2026-12-25 kod (Görev 90): bağlı veli /veli/cocuk/{reference}/haftalik sayfasında çocuğun Istanbul haftasındaki bitirilen platform test sayılarını, yayımlanmış doğru/yanlış/boş toplamını, tamamlanan konuları, ilk 3 dersi, gün gün çubukları ve geçen hafta kıyasını görür. Soru metni ve doğru cevap yoktur. Bağlı olmayan veli 404, öğrenci 403. Durum partial. Main merge, deploy ve production kabulü yoktur."
+        "2026-12-25 kod (Görev 90): bağlı veli /veli/cocuk/{reference}/haftalik sayfasında çocuğun Istanbul haftasındaki bitirilen platform test sayılarını, yayımlanmış doğru/yanlış/boş toplamını, tamamlanan konuları, ilk 3 dersi, gün gün çubukları ve geçen hafta kıyasını görür. Soru metni ve doğru cevap yoktur. Bağlı olmayan veli 404, öğrenci 403. Durum partial. Main merge, deploy ve production kabulü yoktur.",
+        "26.12.2026: Veli haftalık e-postası. Bildirim ayarlarında yalnız veliye görünen 'Haftalık çalışma raporu' seçeneği (varsayılan kapalı, parent_weekly_emails). app:parent:weekly-email [--dry-run] her açık abonelik için geçen haftanın (Pazartesi–Pazar, İstanbul) özetini her doğrulanmış bağlı çocuk için tek e-postada gönderir (ParentWeeklyEmailer; haftada bir, last_week). Ayrıca düzeltme: veli test özeti ve haftalık sayfa yalnız 'yayınlanmış' sonuç gösteriyordu, kendi kendine alıştırma hiç yayınlanmadığı için doğru/yanlış/başarı hep boştu; artık çocuğun kendi gördüğü son tamamlanmış puan gösterilir (ParentLinkQuery, ParentWeeklyReport). Sunucu zamanlaması ayrı onaylı deploy değişikliği. Test: ParentWeeklyReportHttpTest."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/365"
