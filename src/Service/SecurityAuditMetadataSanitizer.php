@@ -289,6 +289,8 @@ final class SecurityAuditMetadataSanitizer
         'site_cms_kind',
         // M19-documents library (identifiers / status only; never title, filename or storage key).
         'document_library_item_id',
+        // M20-video-library (identifier / status only; never title, URL or provider video id).
+        'video_library_item_id',
         // M29-cms Hero slider (code-registered image/target keys / counts / version only; never slide title/lead text).
         'slide_count',
         'image_keys',

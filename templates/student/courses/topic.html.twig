@@ -2,6 +2,11 @@
 
 {% block title %}{{ topic.name }} — {{ unit.name }} — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/video-library.css') }}">
+{% endblock %}
+
 {% block student_content %}
 <div class="pui-page">
     <a class="pui-back" href="{{ path('app_student_course_unit', {subjectSlug: subject.slug, unitSlug: unit.slug}) }}">← {{ subject.name }} · {{ unit.name }}</a>
@@ -21,6 +26,40 @@
             <button type="submit" class="pui-btn pui-btn--solid" data-testid="topic-complete">Konuyu bitirdim</button>
         {% endif %}
     </form>
+
+    {% if video_progress.total > 0 %}
+        <p class="topic-video-progress" data-testid="video-progress">{{ video_progress.watched }} / {{ video_progress.total }} video izlendi</p>
+    {% endif %}
+
+    {% if catalog_videos is not empty %}
+        <section id="konu-videolari" class="topic-catalog-videos" data-testid="topic-catalog-videos">
+            <div class="pui-section-head pui-section-head--flush">
+                <h2>Konu videoları</h2>
+            </div>
+            {% for video in catalog_videos %}
+                <article class="pui-card pui-card--pad">
+                    <h3 class="pui-title-sm">{{ video.title }}</h3>
+                    <figure class="student-content-video">
+                        <div class="student-content-video__frame">
+                            <iframe src="{{ video.embed_src }}" title="{{ video.title }}" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation">Video yüklenemedi.</iframe>
+                        </div>
+                        {% if video.description %}
+                            <figcaption>{{ video.description }}</figcaption>
+                        {% endif %}
+                    </figure>
+                    {% if watched_keys[video.watch_key] is defined %}
+                        <span class="pui-pill pui-pill--soft" data-testid="video-watched">İzledin</span>
+                    {% else %}
+                        <form method="post" action="{{ path('app_student_course_topic_video_watch', {subjectSlug: subject.slug, unitSlug: unit.slug, topicSlug: topic.slug}) }}" class="video-watch-form">
+                            <input type="hidden" name="_token" value="{{ csrf_token('student_video_watch') }}">
+                            <input type="hidden" name="watch_key" value="{{ video.watch_key }}">
+                            <button type="submit" class="pui-btn pui-btn--solid" data-testid="video-watch">İzledim</button>
+                        </form>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </section>
+    {% endif %}
 
     <section>
         <div class="pui-section-head pui-section-head--flush">
@@ -42,7 +81,12 @@
                         {% endif %}
                         {% if lesson.blocks is not empty %}
                             <div class="student-content" aria-label="{{ lesson.title }} içeriği">
-                                {% include 'student/content/_blocks.html.twig' with {blocks: lesson.blocks} only %}
+                                {% include 'student/content/_blocks.html.twig' with {
+                                    blocks: lesson.blocks,
+                                    lesson_watches: lesson_watches,
+                                    watched_keys: watched_keys,
+                                    watch_action: path('app_student_course_topic_video_watch', {subjectSlug: subject.slug, unitSlug: unit.slug, topicSlug: topic.slug}),
+                                } only %}
                             </div>
                         {% endif %}
                     </article>

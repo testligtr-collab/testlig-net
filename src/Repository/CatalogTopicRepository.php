@@ -118,6 +118,32 @@ final class CatalogTopicRepository extends ServiceEntityRepository
         return $rows;
     }
 
+    /**
+     * Published topics whose unit and subject are also published.
+     *
+     * @return list<CatalogTopic>
+     */
+    public function findBindablePublished(): array
+    {
+        /** @var list<CatalogTopic> $rows */
+        $rows = $this->createQueryBuilder('t')
+            ->addSelect('u', 's')
+            ->innerJoin('t.unit', 'u')
+            ->innerJoin('u.subject', 's')
+            ->andWhere('t.status = :published')
+            ->andWhere('u.status = :published')
+            ->andWhere('s.status = :published')
+            ->setParameter('published', CatalogPublicationStatus::Published)
+            ->orderBy('s.gradeLevel', 'ASC')
+            ->addOrderBy('s.position', 'ASC')
+            ->addOrderBy('u.position', 'ASC')
+            ->addOrderBy('t.position', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        return $rows;
+    }
+
     public function existsSlugForUnit(CatalogUnit $unit, string $slug, ?Uuid $exceptId = null): bool
     {
         $qb = $this->createQueryBuilder('t')

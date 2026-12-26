@@ -35,6 +35,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/dokumanlar"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/dokuman-kuyrugu"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/videolar"]');
+        self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/video-katalog"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/kullanicilar"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/ogretmenler"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/rol-yetkileri"]');
@@ -108,6 +109,12 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorTextContains('h1', 'Videolar');
         self::assertSelectorNotExists('.admin-stage');
         self::assertSelectorExists('.aui-videos');
+
+        $client->request('GET', '/yonetim/bolum/video-katalog');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertSelectorTextContains('h1', 'Video kataloğu');
+        self::assertSelectorNotExists('.admin-stage');
 
         $client->request('GET', '/yonetim');
         self::assertResponseIsSuccessful();
@@ -250,6 +257,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorNotExists('a[href="/yonetim/subeler"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/dokumanlar"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/videolar"]');
+        self::assertSelectorNotExists('a[href="/yonetim/bolum/video-katalog"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/medya"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/simulasyonlar"]');
         self::assertSelectorNotExists('a[href="/yonetim/bolum/soru-cevap"]');
@@ -272,6 +280,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $client->request('GET', '/yonetim/bolum/dokumanlar');
         self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/bolum/videolar');
+        self::assertResponseStatusCodeSame(403);
+        $client->request('GET', '/yonetim/bolum/video-katalog');
         self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/bolum/medya');
         self::assertResponseStatusCodeSame(403);
@@ -368,6 +378,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $teacher->request('GET', '/yonetim/bolum/bildirimler');
         self::assertResponseStatusCodeSame(403);
         $teacher->request('GET', '/yonetim/bolum/dokuman-kuyrugu');
+        self::assertResponseStatusCodeSame(403);
+        $teacher->request('GET', '/yonetim/bolum/video-katalog');
         self::assertResponseStatusCodeSame(403);
         $teacher->request('GET', '/yonetim/bolum/odevler');
         self::assertResponseStatusCodeSame(403);

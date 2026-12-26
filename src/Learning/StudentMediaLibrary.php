@@ -12,13 +12,14 @@ use App\Repository\CatalogTopicRepository;
 use App\Repository\CatalogUnitRepository;
 use App\Service\DocumentLibraryQuery;
 use App\Service\StudentTopicContentQuery;
+use App\Service\VideoLibraryQuery;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
  * M19/M20 öğrenci kütüphanesi: lesson documents and videos the student can already open, plus
- * published independent library PDFs for the same grade. Lesson rows stay on
- * {@see StudentTopicContentQuery::getPublishedTopicDetail()}; library rows use
- * {@see DocumentLibraryQuery} and the authorized library PDF route.
+ * published independent library PDFs and catalog videos for the same grade. Lesson rows stay on
+ * {@see StudentTopicContentQuery::getPublishedTopicDetail()}; document library rows use
+ * {@see DocumentLibraryQuery}; catalog videos use {@see VideoLibraryQuery}.
  */
 final class StudentMediaLibrary
 {
@@ -34,6 +35,7 @@ final class StudentMediaLibrary
         private readonly StudentTopicContentQuery $content,
         private readonly UrlGeneratorInterface $urls,
         private readonly DocumentLibraryQuery $libraryDocuments,
+        private readonly VideoLibraryQuery $videos,
     ) {
     }
 
@@ -109,6 +111,22 @@ final class StudentMediaLibrary
             }
             unset($libraryItem['subject_slug']);
             $items[] = $libraryItem;
+        }
+        foreach ($this->videos->libraryItems($grade) as $catalogVideo) {
+            $subjectsWithMedia[$catalogVideo['subject_slug']] = $catalogVideo['subject'];
+            ++$videos;
+            if (null !== $subjectSlug && $subjectSlug !== $catalogVideo['subject_slug']) {
+                continue;
+            }
+            if (null !== $type && self::TYPE_VIDEO !== $type) {
+                continue;
+            }
+            if (\count($items) >= self::ITEM_LIMIT) {
+                $capped = true;
+                continue;
+            }
+            unset($catalogVideo['subject_slug']);
+            $items[] = $catalogVideo;
         }
         $subjectRows = [];
         foreach ($subjectsWithMedia as $slug => $name) {
