@@ -162,6 +162,13 @@ final class ReleaseDeployScriptTest extends TestCase
         self::assertStringContainsString('app:backup:verify --env=prod --no-interaction', $cron);
         self::assertStringContainsString('40 8 * * * '.$user.' flock -n /tmp/testlig-email-digest.lock', $cron);
         self::assertStringContainsString('app:notifications:email-digest --env=prod --no-interaction', $cron);
+        self::assertStringContainsString('20 3 * * * '.$user.' flock -n /tmp/testlig-guest-exam-purge.lock', $cron);
+        self::assertStringContainsString('app:guest-exam:purge --env=prod --no-interaction', $cron);
+        self::assertStringContainsString('10 9 * * * '.$user.' flock -n /tmp/testlig-trial-remind.lock', $cron);
+        self::assertStringContainsString('app:trial:remind --env=prod --no-interaction', $cron);
+        self::assertStringContainsString('10 9 * * 1 '.$user.' flock -n /tmp/testlig-parent-weekly.lock', $cron);
+        self::assertStringContainsString('app:parent:weekly-email --env=prod --no-interaction', $cron);
+        self::assertStringNotContainsString('--dry-run', $cron);
         self::assertStringContainsString('cd '.$siteRoot.'/app && ', $cron);
         self::assertSame([], glob($siteRoot.'/cron.d/.testlig.*') ?: []);
 
