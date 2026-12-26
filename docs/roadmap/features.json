@@ -758,7 +758,8 @@
       "source": "V2 scoring ve review domain",
       "depends_on": [],
       "evidence": [
-        "V2 scoring ve review domain"
+        "V2 scoring ve review domain",
+        "26.12.2026 PR B (öğretmen puanlama): /ogretmen/atamalar/{ref}/puanlama yalnız bu atamanın puanlama bekleyen açık uçlu cevaplarını listeler (TeacherGradingQueue); her deneme için AssessmentResultAccessGate::assertCanManuallyGrade geçmeden cevap çözülmez, personel ve öğrenci boş liste görür. POST /ogretmen/atamalar/{ref}/puanlama/{id} (CSRF) ManualAssessmentGradingManager::gradeItem ile 0..soru puanı kaydeder; son cevap puanlanınca sonuç tamamlanır. Sonuçlar sayfasında 'Puanlanmayı bekleyen N açık uçlu cevap' bağlantısı. Yanıt private, no-store. Test: TeacherGradingQueueTest, InstitutionClassroomAssignmentTest."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
