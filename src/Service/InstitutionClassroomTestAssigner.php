@@ -237,7 +237,8 @@ final class InstitutionClassroomTestAssigner
             throw InstitutionTestAssignmentException::notAssignable();
         }
         foreach ($items as $item) {
-            if (QuestionType::SingleChoice !== $item->getQuestionRevision()->getType()) {
+            // Tek seçimli ve açık uçlu (öğretmen puanlar) sorular sınıfa atanabilir.
+            if (!\in_array($item->getQuestionRevision()->getType(), [QuestionType::SingleChoice, QuestionType::ShortAnswer], true)) {
                 throw InstitutionTestAssignmentException::notAssignable();
             }
             try {

@@ -148,14 +148,25 @@ final class StudentAssessmentController extends AbstractController
 
         $user = $this->student();
         try {
-            $this->practice->saveChoice(
-                $user,
-                $grade,
-                $code,
-                $position,
-                $request->request->getInt('choice'),
-                $request->request->getInt('expected_version'),
-            );
+            if ($request->request->has('text')) {
+                $this->practice->saveText(
+                    $user,
+                    $grade,
+                    $code,
+                    $position,
+                    $request->request->getString('text'),
+                    $request->request->getInt('expected_version'),
+                );
+            } else {
+                $this->practice->saveChoice(
+                    $user,
+                    $grade,
+                    $code,
+                    $position,
+                    $request->request->getInt('choice'),
+                    $request->request->getInt('expected_version'),
+                );
+            }
         } catch (StudentPracticeException|AssessmentAttemptException $exception) {
             return $this->failure($exception, $code, $position);
         }
@@ -211,6 +222,14 @@ final class StudentAssessmentController extends AbstractController
             }
             if ('not_found' === $exception->getReason()) {
                 throw new NotFoundHttpException();
+            }
+            if ('pending_manual' === $exception->getReason()) {
+                return $this->render('student/tests/result.html.twig', [
+                    'result' => null,
+                    'pending_manual' => true,
+                    'report_reasons' => [],
+                    'code' => strtolower($code),
+                ]);
             }
             $this->addFlash('error', $this->practiceMessage($exception->getReason()));
 
@@ -341,6 +360,7 @@ final class StudentAssessmentController extends AbstractController
     {
         return match ($reason) {
             'choice' => 'Seçenek geçersiz.',
+            'text' => 'Cevap boş olamaz ve en fazla 2000 karakter olabilir.',
             'penalty', 'not_single_choice', 'points', 'empty' => 'Bu test şu an çözülemiyor.',
             'score' => 'Sonuç kaydedilemedi. Sayfayı yenileyip yeniden deneyin.',
             default => 'İşlem tamamlanamadı. Sayfayı yenileyip yeniden deneyin.',
