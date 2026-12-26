@@ -1,0 +1,37 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Açık uçlu cevapları puanla — Testlig{% endblock %}
+
+{% block teacher_content %}
+<article class="workspace-card">
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        <a href="{{ path('app_teacher_classrooms') }}">Sınıflarım</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ path('app_teacher_test_results', {reference: reference}) }}">Sonuçlar</a>
+        <span aria-hidden="true">/</span>
+        <span>Puanlama</span>
+    </nav>
+    <h1>Açık uçlu cevapları puanla</h1>
+    <p>Her cevaba 0 ile sorunun puanı arasında bir puan ver. Bir öğrencinin bütün açık uçlu cevapları puanlanınca sonucu hesaplanır.</p>
+
+    {% if items is empty %}
+        <p data-testid="grading-empty">Puanlanmayı bekleyen cevap yok.</p>
+    {% else %}
+        {% for item in items %}
+            <section class="workspace-card grading-item" data-testid="grading-item">
+                <h2>{{ item.student }} · Soru {{ item.position }}</h2>
+                {% for line in item.stem %}
+                    <p>{{ line }}</p>
+                {% endfor %}
+                <blockquote class="grading-answer" data-testid="grading-answer">{% if item.answer %}{{ item.answer }}{% else %}(Boş){% endif %}</blockquote>
+                <form method="post" action="{{ path('app_teacher_test_grade', {reference: reference, score: item.id}) }}" class="pui-form grading-form">
+                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_test_grade') }}">
+                    <label for="grade-{{ item.id }}">Puan (en çok {{ item.maximum }})</label>
+                    <input id="grade-{{ item.id }}" name="points" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" required>
+                    <button class="btn" type="submit">Kaydet</button>
+                </form>
+            </section>
+        {% endfor %}
+    {% endif %}
+</article>
+{% endblock %}
