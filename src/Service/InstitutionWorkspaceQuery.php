@@ -1459,6 +1459,10 @@ final class InstitutionWorkspaceQuery
             return $value->toRfc4122();
         }
         if (\is_string($value)) {
+            if (16 === \strlen($value)) {
+                return Uuid::fromBinary($value)->toRfc4122();
+            }
+
             return strtolower($value);
         }
 

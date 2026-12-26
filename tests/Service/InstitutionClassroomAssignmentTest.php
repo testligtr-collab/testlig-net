@@ -47,6 +47,7 @@ use App\Service\AccessPackageManager;
 use App\Service\AssessmentResultReleaseManager;
 use App\Service\InstitutionClassroomTestAssigner;
 use App\Service\InstitutionDeliveryReport;
+use App\Service\InstitutionWorkspaceQuery;
 use App\Service\InvitationCodeDigestHasher;
 use App\Service\StudentAssessmentPractice;
 use App\Service\StudentAssignedTestCatalog;
@@ -78,6 +79,30 @@ final class InstitutionClassroomAssignmentTest extends WebTestCase
         $this->cleanupDeliveryFixtures();
         self::ensureKernelShutdown();
         parent::tearDown();
+    }
+
+    public function testWorkspaceClassroomListCountsActiveTeachersAndStudents(): void
+    {
+        $ctx = $this->institutionClass('counts');
+        $query = static::getContainer()->get(InstitutionWorkspaceQuery::class);
+        self::assertInstanceOf(InstitutionWorkspaceQuery::class, $query);
+
+        $rows = $query->classrooms($ctx['institution'], 1);
+        $classroomName = $ctx['classroom']->getName();
+        $row = null;
+        foreach ($rows as $candidate) {
+            if ($candidate->name === $classroomName) {
+                $row = $candidate;
+            }
+        }
+        self::assertNotNull($row);
+        self::assertSame(1, $row->teacherCount);
+        self::assertSame(1, $row->studentCount);
+
+        $detail = $query->classroom($ctx['institution'], $row->reference);
+        self::assertNotNull($detail);
+        self::assertSame(1, $detail->classroom->teacherCount);
+        self::assertSame(1, $detail->classroom->studentCount);
     }
 
     public function testOwnerAssignsAndStudentSolvesOnce(): void

@@ -314,8 +314,10 @@ final class TeacherProfessionalProfileHttpTest extends WebTestCase
             $this->login($client, 'tprof-teacher@example.com');
             $client->request('GET', '/ogretmen/profil');
             self::assertResponseIsSuccessful();
-            self::assertStringContainsString('Seçilebilecek aktif branş yok. Profil kaydı kapalı.', (string) $client->getResponse()->getContent());
+            self::assertStringContainsString('profil kaydı şimdilik kapalı', (string) $client->getResponse()->getContent());
             self::assertStringNotContainsString('>Kaydet<', (string) $client->getResponse()->getContent());
+            $client->request('GET', '/ogretmen/kisisel-siniflarim');
+            self::assertFalse($client->getResponse()->isRedirect('/ogretmen/profil'), 'an empty subject catalog must not trap the teacher on the profile page');
             $client->request('POST', '/ogretmen/profil', [
                 'teacher_profile' => [
                     '_token' => 'ignored',

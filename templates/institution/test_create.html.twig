@@ -21,7 +21,7 @@
                         <option value="{{ grade }}" {% if values.grade == grade ~ '' %}selected{% endif %}>{{ grade }}. sınıf</option>
                     {% endfor %}
                 </select>
-                <button type="submit">Soruları listele</button>
+                <button type="submit" class="pui-btn pui-btn--ghost">Soruları listele</button>
             </p>
         </form>
         {% if questions is empty %}
