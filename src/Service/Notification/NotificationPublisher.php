@@ -25,7 +25,7 @@ final class NotificationPublisher
     }
 
     /**
-     * Fan-out entry point: publishes unless the recipient turned this notification type off.
+     * Fan-out entry point: publishes unless the recipient turned both channels of this type off.
      *
      * @param array<string, scalar>|null $targetParams
      */
@@ -40,7 +40,7 @@ final class NotificationPublisher
         ?array $targetParams,
         string $idempotencyKey,
     ): ?UserNotification {
-        if ($this->preferences->isMuted($recipient, $type)) {
+        if ($this->preferences->skipsDelivery($recipient, $type)) {
             return null;
         }
 

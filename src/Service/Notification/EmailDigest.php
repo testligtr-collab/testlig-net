@@ -7,6 +7,7 @@ namespace App\Service\Notification;
 use App\Entity\User;
 use App\Entity\UserEmailDigest;
 use App\Entity\UserNotification;
+use App\Enum\NotificationType;
 use App\Report\StudentMistakeNotebook;
 use App\Service\ActiveVerifiedUserPolicy;
 use Doctrine\ORM\EntityManagerInterface;
@@ -38,6 +39,7 @@ final class EmailDigest
         private readonly UrlGeneratorInterface $urls,
         private readonly ActiveVerifiedUserPolicy $activeUsers,
         private readonly StudentMistakeNotebook $mistakes,
+        private readonly NotificationPreferences $preferences,
         private readonly ClockInterface $clock,
         private readonly LoggerInterface $logger,
         #[Autowire('%env(MAILER_FROM_EMAIL)%')]
@@ -116,8 +118,7 @@ final class EmailDigest
     public function contentFor(User $user, UserEmailDigest $row, \DateTimeImmutable $now): array
     {
         $since = $row->getLastSentAt() ?? $now->modify(self::LOOKBACK);
-        /** @var list<UserNotification> $fresh */
-        $fresh = $this->entityManager->createQueryBuilder()
+        $qb = $this->entityManager->createQueryBuilder()
             ->select('n')
             ->from(UserNotification::class, 'n')
             ->andWhere('n.recipient = :user')
@@ -126,9 +127,20 @@ final class EmailDigest
             ->setParameter('user', $user->getId(), 'uuid')
             ->setParameter('since', $since)
             ->orderBy('n.createdAt', 'DESC')
-            ->setMaxResults(self::NOTIFICATION_LIMIT + 1)
-            ->getQuery()
-            ->getResult();
+            ->setMaxResults(self::NOTIFICATION_LIMIT + 1);
+        $hidden = [];
+        foreach ($this->preferences->mutedEmailValues($user) as $value) {
+            $type = NotificationType::tryFrom($value);
+            if (null !== $type) {
+                $hidden[] = $type;
+            }
+        }
+        if ([] !== $hidden) {
+            $qb->andWhere('n.type NOT IN (:hiddenTypes)')
+                ->setParameter('hiddenTypes', $hidden);
+        }
+        /** @var list<UserNotification> $fresh */
+        $fresh = $qb->getQuery()->getResult();
         $items = [];
         foreach (\array_slice($fresh, 0, self::NOTIFICATION_LIMIT) as $notification) {
             $items[] = ['title' => $notification->getTitle(), 'body' => $notification->getBody()];
