@@ -3,7 +3,7 @@
 {% block title %}Panelim — Testlig{% endblock %}
 
 {% block panel_content %}
-{% set hero_art = not workspace_shell|default(false) ? null : (is_granted('ROLE_MODERATOR') ? 'moderator' : (is_granted('ROLE_EXPERT_TEACHER') or is_granted('ROLE_HEAD_TEACHER') ? 'uzman' : 'ogretmen')) %}
+{% set hero_art = workspace_shell|default(false) ? hero_art|default(null) : null %}
 <div class="pui-page tl-p4 tl-p4-detail">
     <div class="pui-page-head{% if hero_art %} pui-hero{% if hero_art == 'moderator' %} pui-hero--moderator{% endif %}{% endif %}">
         {% if hero_art %}{% include 'panel/_hero_art.html.twig' with {art: hero_art} only %}{% endif %}

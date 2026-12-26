@@ -123,6 +123,22 @@ final class WorkspaceDashboardController extends AdminBaseController
             'teacher' => $teacher,
             'can_assign_homework' => null !== $teacher && $this->isGranted(HomeworkDefinitionPermission::PANEL),
             'qna_rows' => \in_array($view, [self::VIEW_ALL, self::VIEW_QNA], true) ? $qnaRows : null,
+            'hero_art' => $this->heroArt(),
         ]);
+    }
+
+    /**
+     * Character shown beside the greeting (decorative; panel/_hero_art.html.twig).
+     */
+    private function heroArt(): string
+    {
+        if ($this->isGranted('ROLE_MODERATOR')) {
+            return 'moderator';
+        }
+        if ($this->isGranted('ROLE_EXPERT_TEACHER') || $this->isGranted('ROLE_HEAD_TEACHER')) {
+            return 'uzman';
+        }
+
+        return 'ogretmen';
     }
 }
