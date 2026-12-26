@@ -287,6 +287,8 @@ final class SecurityAuditMetadataSanitizer
         // M29-cms FAQ/footer/featured cards (identifiers / kind / status only; never title, body or href text).
         'site_cms_item_id',
         'site_cms_kind',
+        // M19-documents library (identifiers / status only; never title, filename or storage key).
+        'document_library_item_id',
         // M29-cms Hero slider (code-registered image/target keys / counts / version only; never slide title/lead text).
         'slide_count',
         'image_keys',
