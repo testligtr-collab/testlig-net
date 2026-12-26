@@ -1,0 +1,62 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Veri aktarımları — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Veri aktarımları' } only %}
+{% endblock %}
+
+{% macro confirm(kind, plan, label) %}
+    <form method="post" action="{{ path('app_admin_data_import_apply', {kind: kind}) }}" class="aui-stack" data-testid="data-import-{{ kind }}-form" autocomplete="off">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin_data_import_' ~ kind) }}">
+        {% if plan %}<input type="hidden" name="plan" value="{{ plan }}">{% endif %}
+        <label class="aui-label" for="data-import-{{ kind }}-password">Mevcut parolan (onay için)</label>
+        <input id="data-import-{{ kind }}-password" class="aui-input" type="password" name="current_password" required autocomplete="current-password">
+        <div class="aui-form-actions aui-form-actions--inline"><button type="submit" class="aui-btn aui-btn--primary">{{ label }}</button></div>
+    </form>
+{% endmacro %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Sistem',
+            title: 'Veri aktarımları',
+            description: 'Depodaki hazır verileri bir kez içeri alır. Yalnız eksik kayıtlar taslak olarak eklenir; hiçbir şey kendiliğinden yayınlanmaz ve ikinci çalıştırma bir şey değiştirmez. Önce müfredatı, sonra oyun ve simülasyonları aktar.'
+        } only %}
+
+        <section class="card card-body mb-3" data-testid="data-import-tymm">
+            <h2 class="h3">1. TYMM-2026 müfredatı (1–8. sınıf)</h2>
+            {% if errors.tymm is defined %}
+                <p class="text-danger mb-0">{{ errors.tymm }}</p>
+            {% else %}
+                {% set p = previews.tymm %}
+                <p class="mb-2">Eklenecek: <strong>{{ p.programs }}</strong> taslak program, {{ p.subjects }} yeni ders, {{ p.units }} ünite, {{ p.outcomes }} kazanım. Zaten olan: {{ p.existing }}, atlanan: {{ p.skipped }}{% if p.conflicts > 0 %}, <strong>çakışan: {{ p.conflicts }}</strong> (dokunulmaz){% endif %}.</p>
+                {% if p.programs > 0 %}{{ _self.confirm('tymm', p.plan, 'Müfredatı taslak olarak ekle') }}{% else %}<p class="text-secondary mb-0" data-testid="data-import-tymm-done">Eklenecek program yok.</p>{% endif %}
+            {% endif %}
+        </section>
+
+        <section class="card card-body mb-3" data-testid="data-import-interactive">
+            <h2 class="h3">2. Oyun ve simülasyonlar</h2>
+            {% if errors.interactive is defined %}
+                <p class="text-danger mb-0">{{ errors.interactive }}</p>
+            {% else %}
+                {% set p = previews.interactive %}
+                <p class="mb-2">Pakette {{ p.games }} oyun, {{ p.simulations }} simülasyon, {{ p.tasks }} görev var. Eklenecek: <strong>{{ p.pending }}</strong> taslak; zaten olan ya da dersi bulunamayan: {{ p.skipped }}.</p>
+                {% if p.unmatchedSubjects is not empty %}<p class="aui-help mb-2">Dersi bulunamayanlar (müfredat aktarımından sonra tekrar bak): {{ p.unmatchedSubjects|join(', ') }}</p>{% endif %}
+                {% if p.pending > 0 %}{{ _self.confirm('interactive', null, 'Oyun ve simülasyonları taslak olarak ekle') }}{% else %}<p class="text-secondary mb-0" data-testid="data-import-interactive-done">Eklenecek içerik yok.</p>{% endif %}
+            {% endif %}
+        </section>
+
+        <section class="card card-body mb-3" data-testid="data-import-tigi">
+            <h2 class="h3">3. Tigi bilgi tabanı</h2>
+            {% if errors.tigi is defined %}
+                <p class="text-danger mb-0">{{ errors.tigi }}</p>
+            {% else %}
+                {% set p = previews.tigi %}
+                {% set adds = p.answers_created + p.chips_created + p.settings_created %}
+                <p class="mb-2">Eklenecek: <strong>{{ p.answers_created }}</strong> yanıt, {{ p.chips_created }} hızlı seçim, {{ p.settings_created }} ayar kaydı. Onay bekleyecek yanıt: {{ p.needs_review }}. Tigi'yi açıp kapatmak /yonetim/tigi ekranından yapılır.</p>
+                {% if adds > 0 %}{{ _self.confirm('tigi', null, 'Tigi bilgi tabanını ekle') }}{% else %}<p class="text-secondary mb-0" data-testid="data-import-tigi-done">Eklenecek kayıt yok.</p>{% endif %}
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

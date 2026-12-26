@@ -57,10 +57,16 @@ final class InteractiveImportCommandTest extends KernelTestCase
 
         $source = sys_get_temp_dir().\DIRECTORY_SEPARATOR.'g81-interactive-'.bin2hex(random_bytes(4));
         mkdir($source.\DIRECTORY_SEPARATOR.'icerik'.\DIRECTORY_SEPARATOR.'sinif-3', 0777, true);
+        mkdir($source.\DIRECTORY_SEPARATOR.'icerik'.\DIRECTORY_SEPARATOR.'sinif-4', 0777, true);
         mkdir($source.\DIRECTORY_SEPARATOR.'icerik'.\DIRECTORY_SEPARATOR.'simgorev'.\DIRECTORY_SEPARATOR.'sinif-3', 0777, true);
         mkdir($source.\DIRECTORY_SEPARATOR.'simulasyonlar'.\DIRECTORY_SEPARATOR.'kesir-pizza', 0777, true);
         file_put_contents(
             $source.\DIRECTORY_SEPARATOR.'icerik'.\DIRECTORY_SEPARATOR.'sinif-3'.\DIRECTORY_SEPARATOR.'ornek.json',
+            json_encode(['sablon' => 'balon', 'veri' => ['title' => 'Örnek balon', 'subject' => 'Matematik G81']], \JSON_UNESCAPED_UNICODE),
+        );
+        // Same title in another grade: platform slugs must stay unique, so the grade is appended.
+        file_put_contents(
+            $source.\DIRECTORY_SEPARATOR.'icerik'.\DIRECTORY_SEPARATOR.'sinif-4'.\DIRECTORY_SEPARATOR.'ornek.json',
             json_encode(['sablon' => 'balon', 'veri' => ['title' => 'Örnek balon', 'subject' => 'Matematik G81']], \JSON_UNESCAPED_UNICODE),
         );
         $simulationHtml = (string) file_get_contents(\dirname(__DIR__, 2).'/resources/interactive/engines/sim/kesir-pizza.html');
@@ -81,7 +87,7 @@ final class InteractiveImportCommandTest extends KernelTestCase
             '--actor-email' => 'g81_import@example.com',
         ]);
         self::assertSame(0, $tester->getStatusCode(), $tester->getDisplay());
-        self::assertStringContainsString('olusturulan: 3', $tester->getDisplay());
+        self::assertStringContainsString('olusturulan: 4', $tester->getDisplay());
         self::assertStringContainsString('eslesmeyen ders: yok', $tester->getDisplay());
 
         $tester->execute([
@@ -91,8 +97,8 @@ final class InteractiveImportCommandTest extends KernelTestCase
         ]);
         self::assertSame(0, $tester->getStatusCode(), $tester->getDisplay());
         self::assertStringContainsString('olusturulan: 0', $tester->getDisplay());
-        self::assertStringContainsString('atlanan: 3', $tester->getDisplay());
-        self::assertSame(3, $this->importedCount());
+        self::assertStringContainsString('atlanan: 4', $tester->getDisplay());
+        self::assertSame(4, $this->importedCount());
     }
 
     private function tester(): CommandTester
@@ -133,7 +139,7 @@ final class InteractiveImportCommandTest extends KernelTestCase
         $em = static::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $em);
 
-        return (int) $em->getConnection()->fetchOne("SELECT COUNT(*) FROM learning_content_revisions WHERE source_reference LIKE 'game:sinif-3:ornek' OR source_reference LIKE 'sim:kesir-pizza' OR source_reference LIKE 'task:ornek-gorev'");
+        return (int) $em->getConnection()->fetchOne("SELECT COUNT(*) FROM learning_content_revisions WHERE source_reference LIKE 'game:sinif-3:ornek' OR source_reference LIKE 'game:sinif-4:ornek' OR source_reference LIKE 'sim:kesir-pizza' OR source_reference LIKE 'task:ornek-gorev'");
     }
 
     private function purge(): void
