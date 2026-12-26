@@ -21,7 +21,7 @@ final class HomeControllerTest extends WebTestCase
         self::assertSelectorExists('header.site-header');
         self::assertSelectorExists('section.hp-hero');
         self::assertSelectorExists('[data-controller="grade-books"]');
-        self::assertStringContainsString('/images/homepage/v3/hero.webp', $html);
+        self::assertStringContainsString('/images/homepage/v3/hero-ekip.webp', $html);
         self::assertStringNotContainsString('Bugünkü öğrenme özeti', $html);
         self::assertStringNotContainsString('hero-preview', $html);
         self::assertStringNotContainsString('Öğren, çöz, gelişimini gör.', $html);

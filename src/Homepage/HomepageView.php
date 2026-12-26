@@ -67,8 +67,8 @@ final class HomepageView
         return new self(
             heroTitleHtml: 'Her gün<br><span class="hp-hero__accent">biraz daha iyi.</span>',
             heroLead: 'İlkokul ve ortaokul öğrencileri için MEB müfredatıyla uyumlu, eğlenceli ve akıllı eğitim platformu. Konu anlatımları, testler ve gelişim analizleriyle öğrenmeyi kalıcı hale getir.',
-            heroImage: '/images/homepage/v3/hero.webp',
-            heroImageAlt: 'Masada birlikte ders çalışan iki öğrenci',
+            heroImage: '/images/homepage/v3/hero-ekip.webp',
+            heroImageAlt: 'Öğrenciler, veliler, öğretmenler, okul yöneticisi ve yardım asistanı Tigi bir arada',
             heroBenefits: [
                 'Zengin içerik',
                 'Kişiye özel öneriler',

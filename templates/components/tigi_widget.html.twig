@@ -6,7 +6,7 @@
         {% if tigi.whatsapp %}
             <a class="tg-wa" data-tigi-target="wa" href="{{ tigi.whatsapp }}" rel="noopener noreferrer" aria-label="WhatsApp’tan yaz">WhatsApp</a>
         {% endif %}
-        <button class="tg-fab" type="button" data-tigi-target="fab" data-action="tigi#toggle" aria-label="Tigi’ye sor: yardım penceresini aç" aria-expanded="false" aria-controls="tg-win">🐯</button>
+        <button class="tg-fab" type="button" data-tigi-target="fab" data-action="tigi#toggle" aria-label="Tigi’ye sor: yardım penceresini aç" aria-expanded="false" aria-controls="tg-win"><img src="/images/brand/tigi-face.png" alt="" width="48" height="48" decoding="async"></button>
         {% if tigi.gizlenebilir %}
             <button class="tg-hide" type="button" data-tigi-target="hide" data-action="tigi#hideDock" aria-label="Yardım düğmelerini gizle">Gizle</button>
         {% endif %}
@@ -16,7 +16,7 @@
     {% endif %}
     <div class="tg-win" id="tg-win" data-tigi-target="win" role="dialog" aria-modal="false" aria-labelledby="tg-title" hidden>
         <div class="tg-head">
-            <div class="tg-av" aria-hidden="true">🐯</div>
+            <div class="tg-av" aria-hidden="true"><img src="/images/brand/tigi-face.png" alt="" width="32" height="32" decoding="async"></div>
             <div>
                 <b id="tg-title">Tigi’ye sor</b>
                 <small>Testlig yardım asistanı · hazır yanıtlar</small>

@@ -48,7 +48,7 @@ final class AdminHeroSliderFlowTest extends WebTestCase
         self::assertSelectorExists('section.hp-hero');
         self::assertSelectorNotExists('.hp-hero--slides');
         self::assertSelectorTextContains('section.hp-hero h1', 'Her gün');
-        self::assertSelectorExists('section.hp-hero img[src="/images/homepage/v3/hero.webp"]');
+        self::assertSelectorExists('section.hp-hero img[src="/images/homepage/v3/hero-ekip.webp"]');
         self::assertSelectorExists('section.hp-hero a[href="/kayit"]');
         self::assertSelectorExists('section.hp-hero a[href="#adimlar"]');
         self::assertSame(0, $crawler->filter('.hp-hero__controls')->count());
