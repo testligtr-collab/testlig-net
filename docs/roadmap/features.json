@@ -3,7 +3,19 @@
   "updated_at": "2026-12-10",
   "baseline_main_sha": "2a615f1113126ad5b023b4a2893f35e021c5ec7d",
   "active_feature_ids": [
-    "X01-homework"
+    "M10-curriculum",
+    "M21-simulations",
+    "M22-games",
+    "M25-notifications",
+    "M13-analytics",
+    "M19-documents",
+    "M20-video-library",
+    "M23-qna",
+    "M26-support",
+    "M27-news",
+    "M28-seo",
+    "X07-mobile-acceptance",
+    "X14-launch-readiness"
   ],
   "features": [
     {
@@ -541,7 +553,8 @@
         "2026-10-28 seçili sınıf düğmesi belirgindir. 1. sınıf yalnız kendi programını ve katalog kayıtlarını gösterir. 2. sınıfa geçince önceki kayıtlar karışmaz. Programı veya kataloğu olmayan sınıfta boş durum vardır. Detaydan dönüş seçili sınıfı korur. Durum partial kalır.",
         "2026-12-23 kod (Görev 86 PR A): tymm.meb.gov.tr tema sayfalarından otomatik çekilen 1–8. sınıf TYMM-2026 öğrenme çıktıları data/curriculum/meb/tymm-2026/full altına alındı: 48 program, 314 tema, 2.393 tekil çıktı. Biçim düzeltmeleri duzeltmeler.md dosyasında kayıtlı. 1. sınıf Matematik, doğrulanmış PDF fixture ile 19/19 aynı. app:curriculum:import-official-tymm yalnız dry-run planı üretir; veri tabanına yazmaz. Kullanıcı metin doğrulaması, import, yayın, deploy ve production kabulü açıktır. Durum partial kalır.",
         "2026-12-24 kod (Görev 86 PR B): app:curriculum:import-official-tymm --apply --plan ile 47 program taslak olarak yazılır (tema=ünite, tema başına bir konu, ilk temaya bağlı kazanım, curriculum_outcome_theme_links ile tüm tema geçişleri, resmî kod ve süreç bileşenleri). Yerel MariaDB üzerinde --all apply: 47 program, 307 ünite, 2.374 kazanım, 2.960 bağ; ikinci apply 47 mevcut, yazım yok. Yayın yok; production apply, yayın, deploy ve kabul açıktır. Durum partial kalır. PR https://github.com/testligtr-collab/testlig-net/pull/318",
-        "2026-12-24 kod (Görev 86 PR C): /yonetim/programlar listesinde otomatik TYMM kaynağı rozeti ve kazanım sayısı vardır. Program detayında tema altında resmî kod, ayrıca: Tema N etiketi ve katlanabilir süreç bileşenleri görünür. Kazanım seçicileri yalnız yayımlı programın aktif kazanımlarını listeler. Durum partial; production apply, yayın, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/320"
+        "2026-12-24 kod (Görev 86 PR C): /yonetim/programlar listesinde otomatik TYMM kaynağı rozeti ve kazanım sayısı vardır. Program detayında tema altında resmî kod, ayrıca: Tema N etiketi ve katlanabilir süreç bileşenleri görünür. Kazanım seçicileri yalnız yayımlı programın aktif kazanımlarını listeler. Durum partial; production apply, yayın, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/320",
+        "26.12.2026 kayıt: Hüseyin kararı \"lise (9–12, TYT/AYT) yönetimden aç/kapa, kapalıyken yakında\" mevcut high_school özellik bayrağıyla karşılanır (Platform ayarları, varsayılan kapalı: öğrenci sınıf seçiminde 9–12 \"yakında\" ve seçilemez; rafta, katalogda ve menüde lise görünmez; öğretmen formunda her zaman seçilebilir). Ek olarak programlar ekranındaki kademe kapısı (/yonetim/programlar/kademe/lise/erisim/{pasif|aktif}) öğrenci erişimini ayrıca kapatır. Ayrı özellik kimliği açılmadı. Lise içeriği ve canlı kabul yoktur."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/173",
@@ -2045,6 +2058,22 @@
         "https://github.com/testligtr-collab/testlig-net/pull/346"
       ],
       "acceptance": "Kopyalamada kaynak yerinde kalır ve bağlantı tutulur; taşımada sahibi düzenleyemez, testleri sabit revizyonla çalışır; ikisi de denetim kaydında.",
+      "scope_decision": null
+    },
+    {
+      "id": "X14-launch-readiness",
+      "module": "X14",
+      "title": "Canlı yayın öncesi kontrol listesi",
+      "status": "planned",
+      "source": "docs/release-readiness.md (Canlı yayın öncesi güvenlik)",
+      "depends_on": [
+        "X13-bot-protection"
+      ],
+      "evidence": [
+        "26.12.2026 kayıt: yayın öncesi yapılacaklar docs/release-readiness.md içinde tek listede tutulur: Süper Yönetici iki aşamalı doğrulaması (Hüseyin 17.12: geliştirmede kapalı, yayından önce açılacak), Turnstile bayrağı + hukuki onay, yasal metinlerin Hüseyin tarafından yönetimden yazılması, gerçek ödeme ve SMS sağlayıcısı (25.12: en sona), hosting taşıma ve ödev PDF virüs taraması (ClamAV), yedekten geri yükleme denemesi, hazır veri aktarımlarının canlıda çalıştırılması. Bu kayıt plandır; hiçbir madde canlı kabul değildir."
+      ],
+      "pr_links": [],
+      "acceptance": "Listedeki her madde canlıda ayrı kanıtla (tarih, ekran veya iş logu) işaretlenmeden yayın 'hazır' sayılmaz. Süper Yönetici kurtarma/çift onay X12 kararıyla yayından sonraya ertelidir.",
       "scope_decision": null
     }
   ]

@@ -88,3 +88,19 @@ Yeni ürün alanı, yeni soru tipi, ödev, ödeme, reklam, yeni rol, production 
 
 - Süper Yönetici girişinde iki aşamalı doğrulama — canlı yayından ÖNCE açılacak (kullanıcı kararı 17.12: geliştirme sırasında kapalı).
 - Turnstile: `bot_protection` bayrağı açılmalı. Gizlilik ve çerez sayfalarına Cloudflare (IP/tarayıcı sinyali, güvenlik amacı, yurt dışı aktarım; kapalıyken betik yok) maddesi eklendi; hukuki onay bekliyor (`docs/legal-review-checklist.md`).
+
+## Canlı yayın öncesi kontrol listesi (X14-launch-readiness)
+
+Her madde canlıda ayrı kanıtla işaretlenir; CI veya yerel test yayın kabulü değildir.
+
+- [ ] Süper Yönetici iki aşamalı doğrulaması açık (yukarıdaki karar).
+- [ ] Turnstile `bot_protection` bayrağı açık, canlı anahtarlar yönetimden girildi, hukuki onay alındı.
+- [ ] Yasal metinler (gizlilik, kullanım koşulları, çerez, çocuk ve veli) Hüseyin tarafından yönetimden son hâline getirildi.
+- [ ] Gerçek ödeme sağlayıcısı (M15-checkout) ve SMS sağlayıcısı (M16-sms-provider) kararı ve canlı denemesi (kullanıcı kararı 25.12: en sona).
+- [ ] Hosting taşıması tamam; ödev PDF yüklemesi için virüs taraması (ClamAV) yeni sunucuda çalışıyor.
+- [ ] Gece yedeğinin Bunny'ye düştüğü ve bir yedekten geri yükleme denemesi yapıldı.
+- [ ] Hazır veri aktarımları (/yonetim/veri-aktarimlari: TYMM, oyun/simülasyon, Tigi) canlıda çalıştırıldı ve taslaklar gözden geçirildi.
+- [ ] Deneme amaçlı canlı hesaplar gözden geçirildi.
+- [x] Google ile giriş canlı istemcisi (26.12.2026, M02-oauth).
+
+Yayından sonraya ertelenen: Süper Yönetici kurtarma ve kritik işlemde çift onay (X12-superadmin-recovery, kullanıcı kararı).
