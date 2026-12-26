@@ -1,0 +1,25 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Öğrenci gelişimi — Testlig{% endblock %}
+
+{% block teacher_content %}
+<article class="workspace-card" data-testid="teacher-classroom-progress">
+    <nav class="admin-breadcrumb" aria-label="Konum">
+        <a href="{{ path('app_teacher_classrooms') }}">Sınıflarım</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ classroom.name }} · Gelişim</span>
+    </nav>
+    <h1>{{ classroom.name }} · öğrenci gelişimi</h1>
+    {% if students is empty %}
+        <p>Bu sınıfta etkin öğrenci yok.</p>
+    {% else %}
+        <ul class="pui-list-cards" data-testid="progress-students">
+            {% for student in students %}
+                <li class="pui-list-card">
+                    <a href="{{ path('app_teacher_student_progress', {reference: reference, student: student.reference}) }}">{{ student.name }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</article>
+{% endblock %}
