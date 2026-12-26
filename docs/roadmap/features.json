@@ -750,7 +750,8 @@
       "evidence": [
         "src/Service/AssessmentAnalyticsReader.php",
         "Görev 84 PR A (24.12.2026): outcome_mastery_snapshots (öğrenci × kazanım; yalnız aktif yayımlanmış kurum sonuçları + öğrencinin kendi platform pratiği; birincil hizalama, hizasız sorular ders bazında ayrı satır). Yayın/geri çekme ve pratik bitişinde öğrenci için yeniden hesap; app:reports:rebuild [--dry-run]. Sunucuda gece zamanlaması ayrı onay ister. Kod + yerel test.",
-        "25.12.2026 öğrenci karnesi: /ogrenci/karnem, /veli/cocuk/{ref}/karne, sınıf toplu yazdırma /ogretmen|kurum/siniflar/{ref}/karneler. Dönem (1. dönem Eylül–Ocak, 2. dönem Şubat–Ağustos) test/devamsızlık/notu süzer; ders/kazanım başarısı mastery snapshot. Yazdır/PDF."
+        "25.12.2026 öğrenci karnesi: /ogrenci/karnem, /veli/cocuk/{ref}/karne, sınıf toplu yazdırma /ogretmen|kurum/siniflar/{ref}/karneler. Dönem (1. dönem Eylül–Ocak, 2. dönem Şubat–Ağustos) test/devamsızlık/notu süzer; ders/kazanım başarısı mastery snapshot. Yazdır/PDF.",
+        "26.12.2026 öğretmen analiz ekranları: /ogretmen/atamalar/{ref}/analiz kazanım başarı tablosu ve madde analizi (doğru oranı, boş oranı, en çok seçilen yanlış şık; şık harfi, bireysel cevap yok). /ogretmen/siniflar/{ref}/gelisim/{student} son 8 sınıf testi puan eğilimi (sunucu SVG + meter). Başka öğretmenin sınıfı/ataması ve yabancı öğrenci 404. Test: TeacherAnalyticsScreensTest."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
