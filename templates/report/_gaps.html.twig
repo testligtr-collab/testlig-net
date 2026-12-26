@@ -3,7 +3,7 @@
 {% if t.total == 0 %}
     {% include 'panel/_empty_state.html.twig' with {
         title: viewer == 'parent' ? 'Henüz yeterli sonuç yok.' : 'Henüz yeterli sonuç yok.',
-        description: viewer == 'parent' ? 'Çocuğun test çözdükçe ve sonuçları yayımlandıkça burada kazanım kazanım başarısı görünür.' : 'Test çözdükçe hangi konularda iyi olduğunu ve nereye çalışman gerektiğini burada görürsün.',
+        description: viewer == 'parent' ? 'Çocuğun test çözdükçe ve sonuçları yayımlandıkça burada kazanım bazında başarısı görünür.' : 'Test çözdükçe hangi konularda iyi olduğunu ve nereye çalışman gerektiğini burada görürsün.',
         action_href: viewer == 'student' ? path('app_student_tests') : null,
         action_label: viewer == 'student' ? 'Testlere git' : null,
         icon: 'tests',

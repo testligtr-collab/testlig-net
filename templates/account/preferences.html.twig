@@ -1,5 +1,7 @@
 {% extends panel_shell_layout('account/_public_layout.html.twig') %}
 
+{% set panel_breadcrumb_items = [{label: 'Hesabım', href: path('app_account')}, {label: 'Tercihler'}] %}
+
 {% block title %}Tercihler — Testlig{% endblock %}
 
 {% block student_content %}

@@ -6,9 +6,9 @@ namespace App\EventSubscriber;
 
 use App\Entity\User;
 use App\Enum\UserRole;
+use App\Repository\SubjectRepository;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\TeacherProfessionalProfileManager;
-use App\Repository\SubjectRepository;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
