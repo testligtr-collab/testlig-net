@@ -120,6 +120,8 @@ jobs:
           VDS_HOST: ${{ secrets.VDS_HOST }}
           VDS_USER: ${{ secrets.VDS_USER }}
           VDS_SSH_KNOWN_HOSTS: ${{ secrets.VDS_SSH_KNOWN_HOSTS }}
+          TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+          VDS_TAILSCALE_HOST: ${{ secrets.VDS_TAILSCALE_HOST }}
         run: bash deploy/vds/gha-ssh-config.sh
 
       - name: Run remote package import

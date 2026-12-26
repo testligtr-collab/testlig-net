@@ -50,6 +50,25 @@ if ! printf '%s' "$VDS_USER" | grep -Eq '^[A-Za-z0-9._-]+$'; then
   exit 1
 fi
 
+# Optional Tailscale path: when the OAuth secret is set, the runner joins the tailnet
+# and SSH goes to the VDS's Tailscale address. The host key is still checked against
+# the pinned known_hosts entry for VDS_HOST (HostKeyAlias), so nothing is trusted anew.
+SSH_TARGET="$VDS_HOST"
+HOST_KEY_ALIAS=""
+if [ -n "${TS_OAUTH_SECRET:-}" ]; then
+  : "${VDS_TAILSCALE_HOST:?}"
+  if ! printf '%s' "$VDS_TAILSCALE_HOST" | grep -Eq '^100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]{1,3}\.[0-9]{1,3}$'; then
+    printf '%s\n' "ERROR: VDS_TAILSCALE_HOST must be a Tailscale 100.64.0.0/10 address" >&2
+    exit 1
+  fi
+  bash "$(dirname "${BASH_SOURCE[0]}")/gha-tailscale-up.sh"
+  SSH_TARGET="$VDS_TAILSCALE_HOST"
+  HOST_KEY_ALIAS="  HostKeyAlias ${VDS_HOST}"
+  printf '%s\n' "ssh_route=tailscale"
+else
+  printf '%s\n' "ssh_route=direct"
+fi
+
 umask 077
 mkdir -p "${HOME}/.ssh"
 chmod 700 "${HOME}/.ssh"
@@ -58,7 +77,8 @@ chmod 600 "${HOME}/.ssh/known_hosts"
 
 cat > "${HOME}/.ssh/config" <<EOF
 Host testlig-vds
-  HostName ${VDS_HOST}
+  HostName ${SSH_TARGET}
+${HOST_KEY_ALIAS}
   User ${VDS_USER}
   BatchMode yes
   PasswordAuthentication no
