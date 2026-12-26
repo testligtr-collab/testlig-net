@@ -39,6 +39,8 @@ enum SecurityAuditAction: string
     case InstitutionManagedStudentPasswordReset = 'institution_managed_student_password_reset';
     case ClassroomJoinCodeUsed = 'classroom_join_code_used';
     case ClassroomJoinCodeRotated = 'classroom_join_code_rotated';
+    case ExamAccessCodeIssued = 'exam_access_code_issued';
+    case ExamAccessCodeRevoked = 'exam_access_code_revoked';
     case AcademicYearCreated = 'academic_year_created';
     case AcademicYearActivated = 'academic_year_activated';
     case AcademicYearClosed = 'academic_year_closed';

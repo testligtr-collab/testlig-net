@@ -48,6 +48,8 @@ final class SecurityAuditListLabels
         'institution_managed_student_password_reset' => 'Kurum öğrenci şifresini yeniledi',
         'classroom_join_code_used' => 'Öğrenci katılım koduyla sınıfa katıldı',
         'classroom_join_code_rotated' => 'Sınıf katılım kodu yenilendi',
+        'exam_access_code_issued' => 'Sınav kodu oluşturuldu',
+        'exam_access_code_revoked' => 'Sınav kodu kapatıldı',
         'academic_year_created' => 'Akademik yıl oluşturuldu',
         'academic_year_activated' => 'Akademik yıl etkinleştirildi',
         'academic_year_closed' => 'Akademik yıl kapatıldı',
