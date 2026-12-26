@@ -63,6 +63,10 @@
         <section class="pui-card pui-card--pad trial-note" data-section="trial">
             <span class="pui-copy"><strong>Deneme üyeliğin:</strong> {{ trial.package }} · {{ trial.days_left }} gün kaldı ({{ trial.ends|date('d.m.Y', 'Europe/Istanbul') }} tarihine kadar)</span>
         </section>
+    {% elseif trial_ended %}
+        <section class="pui-card pui-card--pad trial-note" data-section="trial-ended">
+            <span class="pui-copy"><strong>Deneme üyeliğin bitti.</strong> Ücretsiz içerikler açık; çözdüğün testler ve sonuçların duruyor.</span>
+        </section>
     {% endif %}
     <section class="pui-card pui-card--pad daily-plan" data-section="daily-plan">
         <div class="pui-section-head">
