@@ -25,7 +25,7 @@
         {% include 'admin/_ui/page_header.html.twig' with {
             pretitle: 'Eğitim içeriği',
             title: 'Testler',
-            description: 'Platform testlerini ve yayın süreçlerini buradan yönet.',
+            description: workspace_shell|default(false) ? (can_author ? 'Hazırladığın testleri ve inceleme durumlarını buradan izle.' : 'Platform testlerini buradan incele.') : 'Platform testlerini ve yayın süreçlerini buradan yönet.',
             actions: header_actions
         } only %}
 

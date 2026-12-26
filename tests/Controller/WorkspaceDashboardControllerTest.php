@@ -83,7 +83,11 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertStringNotContainsString('ws-teacher-home@example.com', (string) $client->getResponse()->getContent());
         self::assertSelectorExists('.pui-shell');
         self::assertSelectorExists('a[href="/yonetim/icerikler"]');
-        self::assertSelectorExists('a[href="/ogretmen/siniflarim"]');
+        // No class yet: the classroom and homework pages would answer 404, so the menu hides them.
+        self::assertSelectorNotExists('.pui-sidebar a[href="/ogretmen/siniflarim"]');
+        self::assertSelectorNotExists('.pui-sidebar a[href="/ogretmen/odevler"]');
+        self::assertSelectorNotExists('.pui-sidebar a[href="/calisma-alani/soru-cevap"]');
+        self::assertSelectorExists('.pui-sidebar a[href="/ogretmen/kisisel-siniflarim"]');
         self::assertSelectorExists('.pui-bottom-nav');
 
         $client->request('GET', '/yonetim');
@@ -93,7 +97,6 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('.pui-shell');
         self::assertSelectorExists('a[href="/ogretmen/profil"]');
-        self::assertSelectorExists('a[href="/ogretmen/siniflarim"]');
         self::assertSelectorExists('.pui-bottom-nav');
         $client->request('GET', '/yonetim/sorular');
         self::assertSelectorExists('.pui-shell');
@@ -259,6 +262,10 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         $client->request('GET', '/calisma-alani?gorunum=inceleme');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('.ws-tabs a[data-view="inceleme"][aria-current="page"]');
+        // Moderators get no teacher-only menu entries (they would answer 403/404 or open teacher onboarding).
+        foreach (['/ogretmen/siniflarim', '/ogretmen/odevler', '/ogretmen/takvim', '/ogretmen/profil', '/ogretmen/kisisel-siniflarim', '/calisma-alani/soru-cevap'] as $href) {
+            self::assertSelectorNotExists('.pui-sidebar a[href="'.$href.'"]', 'moderator menu '.$href);
+        }
         foreach (['soru-cevap', 'uretim', 'Hepsi', 'x'] as $view) {
             $client->request('GET', '/calisma-alani?gorunum='.$view);
             self::assertResponseStatusCodeSame(404, 'moderator view '.$view);
@@ -271,6 +278,7 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('.ws-tabs a[data-view="soru-cevap"]');
         self::assertSelectorExists('.ws-tabs a[data-view="uretim"]');
+        self::assertSelectorExists('.pui-sidebar a[href="/calisma-alani/soru-cevap"]');
         self::assertSelectorExists('[data-section="qna"]');
         self::assertSelectorTextSame('[data-metric="qna_pending"] .workspace-metric__value', '0');
         $client->request('GET', '/calisma-alani?gorunum=soru-cevap');

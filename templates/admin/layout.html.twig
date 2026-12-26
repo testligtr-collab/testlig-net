@@ -1,6 +1,3 @@
-{% if workspace_shell|default(false) and panel_breadcrumb_items is not defined %}
-    {% set panel_breadcrumb_items = [{label: 'Panelim'}] %}
-{% endif %}
 {% extends workspace_shell|default(false) ? 'teacher/layout.html.twig' : 'base.html.twig' %}
 
 {% block body_class %}{{ workspace_shell|default(false) ? 'is-workspace is-admin-panel is-ws-admin' : 'is-admin-panel' }}{% endblock %}

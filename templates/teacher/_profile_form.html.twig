@@ -23,7 +23,8 @@
     {% endfor %}
 
     {% if not catalog_open %}
-        <p>Seçilebilecek aktif branş yok. Profil kaydı kapalı.</p>
+        <p>Seçilebilecek aktif branş henüz yok, bu yüzden profil kaydı şimdilik kapalı. Branşlar eklendiğinde bu sayfadan profilini tamamlayabilirsin.</p>
+        <p><a class="pui-btn pui-btn--solid" href="{{ path('app_workspace_dashboard') }}">Panele dön</a></p>
     {% else %}
     <form method="post" action="{{ path('app_teacher_profile') }}" class="onboarding-form" novalidate data-testid="teacher-onboarding-form">
         <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
