@@ -211,6 +211,16 @@ jobs:
             release-src/deploy/vds/release-deploy.sh \
             release-src/deploy/vds/rollback.sh
 
+      - name: Route HTTPS checks over Tailscale (hosting firewall blocks GitHub runners)
+        # The hosting firewall drops GitHub runner addresses on 22 and 443. When the deploy already
+        # went over Tailscale, point testlig.net and www.testlig.net at the VDS's Tailscale address for
+        # the checks below. TLS is still verified against the real certificate (same host name/SNI);
+        # only the network path changes. Without the Tailscale secrets nothing changes.
+        env:
+          TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+          VDS_TAILSCALE_HOST: ${{ secrets.VDS_TAILSCALE_HOST }}
+        run: bash workflow-src/deploy/vds/gha-tailscale-hosts.sh
+
       - name: External smoke (apex + auth pages)
         run: |
           set -euo pipefail
