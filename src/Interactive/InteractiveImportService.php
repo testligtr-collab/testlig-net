@@ -15,6 +15,8 @@ use App\Enum\SubjectStatus;
 use App\Repository\LearningContentRevisionRepository;
 use App\Repository\SubjectRepository;
 use App\Service\LearningContentManager;
+use App\Service\LearningContentTitleNormalizer;
+use Doctrine\DBAL\Connection;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
@@ -29,6 +31,8 @@ final class InteractiveImportService
         private readonly SubjectRepository $subjects,
         private readonly LearningContentRevisionRepository $revisions,
         private readonly LearningContentManager $contents,
+        private readonly LearningContentTitleNormalizer $titles,
+        private readonly Connection $connection,
     ) {
     }
 
@@ -298,7 +302,7 @@ final class InteractiveImportService
             $package['grade'],
             $package['type'],
             $package['code'],
-            $package['title'],
+            $this->availableTitle($package['title'], $package['grade']->value, $package['code']),
             null,
             $package['document'],
             [],
@@ -381,6 +385,23 @@ final class InteractiveImportService
         }
 
         return $object;
+    }
+
+    /**
+     * Platform content slugs come from the title and must be unique; packages often share a title
+     * across grades ("Saat"), so a taken title gets the grade, then the package code, appended.
+     */
+    private function availableTitle(string $title, int $grade, string $code): string
+    {
+        foreach ([$title, $title.' ('.$grade.'. sınıf)', $title.' ('.$grade.'. sınıf, '.substr($code, 2, 6).')'] as $candidate) {
+            $slug = $this->titles->normalize($candidate)['slug'];
+            $taken = $this->connection->fetchOne("SELECT 1 FROM learning_contents WHERE scope = 'platform' AND slug = ?", [$slug]);
+            if (false === $taken) {
+                return $candidate;
+            }
+        }
+
+        throw new \RuntimeException('No free title for interactive package '.$code.'.');
     }
 
     private function codeFor(string $key): string

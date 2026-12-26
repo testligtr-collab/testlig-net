@@ -289,6 +289,7 @@ final class SecurityAuditListLabels
         'support_ticket_created' => 'Destek talebi oluşturuldu',
         'support_ticket_replied' => 'Destek talebi yanıtlandı',
         'google_login_settings_updated' => 'Google ile giriş ayarı değişti',
+        'admin_data_import_applied' => 'Veri aktarımı çalıştırıldı',
         'branch_classroom_assigned' => 'Sınıf şubeye eklendi',
         'branch_classroom_removed' => 'Sınıf şubeden çıkarıldı',
         'branch_manager_assigned' => 'Şube yöneticisi atandı',
