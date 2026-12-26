@@ -33,6 +33,7 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/sorular"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/odevler"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/dokumanlar"]');
+        self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/dokuman-kuyrugu"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/videolar"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/kullanicilar"]');
         self::assertSelectorExists('#panel-sidebar a[href="/yonetim/ogretmenler"]');
@@ -94,6 +95,12 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorTextContains('h1', 'Dokümanlar');
         self::assertSelectorNotExists('.admin-stage');
         self::assertSelectorExists('.aui-docs');
+
+        $client->request('GET', '/yonetim/bolum/dokuman-kuyrugu');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertSelectorTextContains('h1', 'Doküman kuyruğu');
+        self::assertSelectorNotExists('.admin-stage');
 
         $client->request('GET', '/yonetim/bolum/videolar');
         self::assertResponseIsSuccessful();
@@ -234,7 +241,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertSelectorExists('a[href="/yonetim/kullanicilar"]');
         self::assertGreaterThan(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/haberler"]')->count());
         self::assertGreaterThan(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/blog"]')->count());
-        self::assertSame(0, $client->getCrawler()->filter('#panel-sidebar a[href^="/yonetim/bolum/"]')->count());
+        self::assertSame(1, $client->getCrawler()->filter('#panel-sidebar a[href^="/yonetim/bolum/"]')->count());
+        self::assertSelectorExists('#panel-sidebar a[href="/yonetim/bolum/dokuman-kuyrugu"]');
         self::assertSame(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/odemeler"]')->count());
         self::assertGreaterThan(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/kullanicilar"]')->count());
         self::assertGreaterThan(0, $client->getCrawler()->filter('#panel-sidebar a[href="/yonetim/ogretmenler"]')->count());
@@ -321,6 +329,10 @@ final class AdminSectionDirectoryTest extends WebTestCase
         self::assertResponseIsSuccessful();
         $client->request('GET', '/yonetim/blog');
         self::assertResponseIsSuccessful();
+        $client->request('GET', '/yonetim/bolum/dokuman-kuyrugu');
+        self::assertResponseIsSuccessful();
+        self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
+        self::assertSelectorTextContains('h1', 'Doküman kuyruğu');
     }
 
     public function testActiveAdminGroupStaysOpen(): void
@@ -354,6 +366,8 @@ final class AdminSectionDirectoryTest extends WebTestCase
         $teacher->request('GET', '/yonetim/bolum/destek');
         self::assertResponseStatusCodeSame(403);
         $teacher->request('GET', '/yonetim/bolum/bildirimler');
+        self::assertResponseStatusCodeSame(403);
+        $teacher->request('GET', '/yonetim/bolum/dokuman-kuyrugu');
         self::assertResponseStatusCodeSame(403);
         $teacher->request('GET', '/yonetim/bolum/odevler');
         self::assertResponseStatusCodeSame(403);

@@ -219,13 +219,14 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Sınıf', 'items' => ['classrooms', 'personal', 'homeworks', 'calendar']],
-                    ['label' => 'Üretim', 'items' => ['contents', 'questions', 'tests', 'qna']],
+                    ['label' => 'Üretim', 'items' => ['contents', 'documents', 'questions', 'tests', 'qna']],
                     ['label' => 'Hesap', 'items' => ['profile', 'announcements', 'notifications', 'support']],
                 ],
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_workspace_dashboard', 'icon' => 'dashboard', 'routes' => ['app_workspace_dashboard']],
                     ['id' => 'classrooms', 'label' => 'Sınıflarım', 'route' => 'app_teacher_classrooms', 'icon' => 'classrooms', 'prefixes' => ['app_teacher_classroom', 'app_teacher_test']],
                     ['id' => 'homeworks', 'label' => 'Ödevlerim', 'route' => 'app_teacher_homeworks', 'icon' => 'calendar', 'prefixes' => ['app_teacher_homework']],
+                    ['id' => 'documents', 'label' => 'Dokümanlarım', 'route' => 'app_teacher_documents', 'icon' => 'learning_contents', 'prefixes' => ['app_teacher_document']],
                     ['id' => 'calendar', 'label' => 'Takvim', 'route' => 'app_teacher_calendar', 'icon' => 'calendar', 'routes' => ['app_teacher_calendar']],
                     ['id' => 'contents', 'label' => 'İçeriklerim', 'route' => 'app_admin_learning_contents', 'icon' => 'learning_contents', 'prefixes' => ['app_admin_learning_content']],
                     ['id' => 'personal', 'label' => 'Kişisel sınıflarım', 'route' => 'app_teacher_personal_workspace', 'icon' => 'classrooms', 'routes' => ['app_teacher_personal_workspace']],
