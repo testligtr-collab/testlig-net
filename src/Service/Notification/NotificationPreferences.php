@@ -51,7 +51,15 @@ final class NotificationPreferences
     {
         $roles = $user->getRoles();
         if (\in_array('ROLE_STUDENT', $roles, true)) {
-            return NotificationType::cases();
+            // Başvuru sonucu is always delivered (an account-level decision) and is not a student topic.
+            $types = [];
+            foreach (NotificationType::cases() as $type) {
+                if (NotificationType::ApplicationDecided !== $type) {
+                    $types[] = $type;
+                }
+            }
+
+            return $types;
         }
         if (\in_array('ROLE_TEACHER', $roles, true)) {
             return [NotificationType::AnnouncementPublished, NotificationType::SupportReplied];
