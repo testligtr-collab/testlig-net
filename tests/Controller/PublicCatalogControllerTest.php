@@ -134,6 +134,7 @@ final class PublicCatalogControllerTest extends WebTestCase
         self::assertStringContainsString('/dersler/1/pcv-mat', $xml);
         self::assertStringContainsString('/dersler/1/pcv-mat/pcv-unite-1', $xml);
         self::assertStringContainsString('/gizlilik', $xml);
+        self::assertStringContainsString('/sss', $xml);
         self::assertStringNotContainsString('taslak-gizli', $xml);
         self::assertStringNotContainsString('taslak-unite', $xml);
         self::assertStringNotContainsString('arsiv-ders', $xml);

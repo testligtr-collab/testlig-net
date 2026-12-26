@@ -207,6 +207,7 @@ final class PublicCatalogController extends AbstractController
             ['loc' => $this->generateUrl('app_legal_cookies', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
             ['loc' => $this->generateUrl('app_legal_children', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
             ['loc' => $this->generateUrl('app_public_catalog', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
+            ['loc' => $this->generateUrl('app_public_faq', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null],
         ];
         $blogOpen = $this->featureFlags->isEnabled(FeatureFlag::News);
         if ($blogOpen) {

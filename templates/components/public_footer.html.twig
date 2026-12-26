@@ -58,6 +58,9 @@
                     {% endif %}
                 {% endfor %}
                 <li><a href="{{ path('app_contact') }}" data-testid="footer-contact-link">İletişim</a></li>
+                {% for item in public_footer_cms_links() %}
+                    <li><a href="{{ item.href }}" data-testid="footer-cms-link"{% if item.href starts with 'https://' %} rel="noopener noreferrer"{% endif %}>{{ item.title }}</a></li>
+                {% endfor %}
                 {% if yakinda.help_url %}
                     <li><a href="{{ yakinda.help_url }}" data-testid="footer-help-link">Yardım</a></li>
                 {% else %}

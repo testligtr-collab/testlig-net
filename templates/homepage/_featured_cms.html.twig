@@ -1,0 +1,16 @@
+{% if featured_cards|default([]) is not empty %}
+<section class="hp-featured-cms" aria-labelledby="featured-cms-title" data-testid="homepage-featured-cms">
+    <div class="container">
+        <h2 id="featured-cms-title" class="hp-section__title">Öne çıkanlar</h2>
+        <div class="hp-featured-cms__grid">
+            {% for card in featured_cards %}
+                <article class="hp-featured-cms__card" data-testid="homepage-featured-card">
+                    <h3>{{ card.title }}</h3>
+                    <p>{{ card.body }}</p>
+                    <a href="{{ card.href }}"{% if card.href starts with 'https://' %} rel="noopener noreferrer"{% endif %}>İncele</a>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

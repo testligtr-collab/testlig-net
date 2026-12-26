@@ -19,6 +19,13 @@
     <meta name="twitter:image" content="{{ seo.socialImageUrl }}">
 {% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    {% if featured_cards|default([]) is not empty %}
+        <link rel="stylesheet" href="{{ mapped_asset('styles/faq.css') }}">
+    {% endif %}
+{% endblock %}
+
 {% block body_class %}homepage-v2 public-v3{% endblock %}
 
 {% block site_chrome %}

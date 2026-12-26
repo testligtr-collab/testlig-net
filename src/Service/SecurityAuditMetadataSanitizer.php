@@ -284,6 +284,9 @@ final class SecurityAuditMetadataSanitizer
         'about_page_id',
         // M29-cms Site pages (identifiers / status / version only; never page title/summary/body or actor email).
         'site_page_id',
+        // M29-cms FAQ/footer/featured cards (identifiers / kind / status only; never title, body or href text).
+        'site_cms_item_id',
+        'site_cms_kind',
         // M29-cms Hero slider (code-registered image/target keys / counts / version only; never slide title/lead text).
         'slide_count',
         'image_keys',
