@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Bildirimler' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
 {% set type_options = [] %}
 {% set type_stats = [] %}
@@ -26,10 +28,15 @@
     { label: 'Okundu', value: counts.read, tone: 'success', testid: 'admin-notification-read' }
 ]|merge(type_stats) %}
 <div class="container-xl aui-page tl-p4 tl-p4-listpage" data-testid="admin-notifications-overview">
-    {% include 'admin/_ui/page_header.html.twig' with {
-        title: 'Bildirimler',
-        description: 'Uygulama içi bildirimlerin tür ve okundu durumunu buradan izlersin.'
-    } only %}
+    <div class="edu edu--top edu--sales">
+    <section class="edu-hero" aria-labelledby="sup-title">
+        <div class="edu-hero__text">
+            <span class="edu-chip">Uygulama içi</span>
+            <h1 class="edu-hero__title" id="sup-title">Bildirimler</h1>
+            <p class="edu-hero__lead">Uygulama içi bildirimlerin tür ve okundu durumunu buradan izlersin.</p>
+        </div>
+    </section>
+    </div>
 
     {% include 'admin/_ui/stat_row.html.twig' with {
         aria_label: 'Bildirim özeti',

@@ -597,7 +597,7 @@ final class AdminTestControllerTest extends WebTestCase
         $html = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('Toplama alfa &amp;', $html);
         self::assertStringNotContainsString('Toplama alfa & uzunbaslik', $html);
-        $row = $client->getCrawler()->filterXPath('//tr[contains(., "Toplama alfa")]');
+        $row = $client->getCrawler()->filterXPath('//li[@data-test-row][contains(., "Toplama alfa")]');
         self::assertSame('1', trim($row->filter('.aui-test__count')->text()));
         self::assertGreaterThan(20, \strlen(trim($row->filter('code')->text())));
         self::assertSelectorExists('summary[role="button"]');
@@ -606,7 +606,7 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Toplama alfa');
         self::assertSelectorTextNotContains('body', 'Cikarma beta');
         self::assertSame('2', trim($client->getCrawler()->filter('[data-test-summary="draft"]')->text()));
-        self::assertSame('/yonetim/testler', $client->getCrawler()->filter('.aui-filter a.aui-link-strong')->attr('href'));
+        self::assertSame('/yonetim/testler', $client->getCrawler()->filter('.edu-filter a.edu-clear')->attr('href'));
         self::assertSelectorExists('option[value="draft"][selected]');
 
         $client->request('GET', '/yonetim/testler?grade=2');
@@ -669,7 +669,7 @@ final class AdminTestControllerTest extends WebTestCase
             $client->request('GET', '/yonetim/testler');
             self::assertResponseIsSuccessful();
             self::assertSelectorTextContains('body', 'Platform gorunen');
-            self::assertSame(1, $client->getCrawler()->filter('.aui-test-table tbody tr')->count());
+            self::assertSame(1, $client->getCrawler()->filter('[data-test-row]')->count());
             self::assertStringNotContainsString('Kurum Liste', (string) $client->getResponse()->getContent());
             self::assertStringNotContainsString('correctStableKey', (string) $client->getResponse()->getContent());
             $client->request('GET', $hiddenPreview);
@@ -712,7 +712,7 @@ final class AdminTestControllerTest extends WebTestCase
         $client->request('GET', '/yonetim/testler');
         self::assertResponseIsSuccessful();
         self::assertSame('101', trim($client->getCrawler()->filter('[data-test-summary="draft"]')->text()));
-        self::assertSame(100, $client->getCrawler()->filter('.aui-test-table tbody tr')->count());
+        self::assertSame(100, $client->getCrawler()->filter('[data-test-row]')->count());
         self::assertSelectorTextContains('body', 'Listede en yeni 100 kayıt görünüyor.');
         self::assertSelectorTextContains('body', 'Filtreye uyan kayıt sayısı 101.');
     }

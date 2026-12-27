@@ -6,114 +6,126 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Testler' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set status_options = [] %}
     {% for s in ['draft', 'in_review', 'published', 'archived'] %}
         {% set status_options = status_options|merge([{ value: s, label: admin_status(s).label }]) %}
     {% endfor %}
-    {% set subject_options = [] %}
-    {% for subject in subjects %}
-        {% set subject_options = subject_options|merge([{ value: subject.id.toRfc4122, label: subject.name }]) %}
-    {% endfor %}
-    {% set grade_options = [] %}
-    {% for g in 1..12 %}
-        {% set grade_options = grade_options|merge([{ value: g ~ '', label: g ~ '. sınıf' }]) %}
-    {% endfor %}
     {% set filters_active = admin_filters_active(filters|default({})) %}
-    {% set header_actions = can_author ? [{ kind: 'create', label: 'Yeni test', href: path('app_admin_test_new') }] : [] %}
+    {% set filter_base = {
+        q: filters.q|default(''),
+        status: filters.status|default(''),
+        subject_id: filters.subject_id|default(''),
+        grade: filters.grade|default('')
+    } %}
+    {% set stats = [
+        {id: '', key: 'total', label: 'Toplam', value: counts.total, tone: 'gray'},
+        {id: 'draft', key: 'draft', label: 'Taslak', value: counts.draft, tone: 'gray'},
+        {id: 'in_review', key: 'in_review', label: 'İncelemede', value: counts.in_review, tone: 'amber'},
+        {id: 'published', key: 'published', label: 'Yayında', value: counts.published, tone: 'green'},
+        {id: 'archived', key: 'archived', label: 'Arşiv', value: counts.archived, tone: 'gray'}
+    ] %}
+    {% set card_tone = ['orange', 'green', 'blue', 'violet', 'cyan', 'rose'] %}
     <div class="container-xl aui-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Eğitim içeriği',
-            title: 'Testler',
-            description: workspace_shell|default(false) ? (can_author ? 'Hazırladığın testleri ve inceleme durumlarını buradan izle.' : 'Platform testlerini buradan incele.') : 'Platform testlerini ve yayın süreçlerini buradan yönet.',
-            actions: header_actions
-        } only %}
+        <div class="edu">
+            <section class="edu-hero" aria-labelledby="tests-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">{{ counts.total }} test</span>
+                    <h1 class="edu-hero__title" id="tests-title">Testler</h1>
+                    <p class="edu-hero__lead">{{ workspace_shell|default(false) ? (can_author ? 'Hazırladığın testleri ve inceleme durumlarını buradan izle.' : 'Platform testlerini buradan incele.') : 'Platform testlerini ve yayın süreçlerini buradan yönet. Her kartta soru sayısı, süre ve durum görünür.' }}</p>
+                </div>
+                {% if can_author %}
+                    <div class="edu-hero__actions"><a class="edu-btn edu-btn--primary edu-btn--lg" href="{{ path('app_admin_test_new') }}">Yeni test</a></div>
+                {% endif %}
+            </section>
 
-        {% include 'admin/_ui/notice.html.twig' with { tone: 'info', body: 'Sayaçlar filtrelerden bağımsızdır.' } only %}
+            <nav class="edu-stats" aria-label="Test özeti">
+                {% for st in stats %}
+                    {% set on = filters.status|default('') == st.id %}
+                    <a class="edu-stat edu-tone--{{ st.tone }}{{ on ? ' is-current' : '' }}" href="{{ path('app_admin_tests', filter_base|merge({status: st.id})|filter(v => v != '')) }}"{% if on %} aria-current="page"{% endif %}>
+                        <span class="edu-stat__label">{{ st.label }}</span>
+                        <strong class="edu-stat__value" data-test-summary="{{ st.key }}">{{ st.value }}</strong>
+                    </a>
+                {% endfor %}
+            </nav>
 
-        {% include 'admin/_ui/stat_row.html.twig' with {
-            aria_label: 'Test özeti',
-            items: [
-                { label: 'Taslak', value: counts.draft, tone: 'warning', attrs: { 'data-test-summary': 'draft' } },
-                { label: 'İncelemede', value: counts.in_review, tone: 'create', attrs: { 'data-test-summary': 'in_review' } },
-                { label: 'Yayında', value: counts.published, tone: 'success', attrs: { 'data-test-summary': 'published' } },
-                { label: 'Arşiv', value: counts.archived, tone: 'neutral', attrs: { 'data-test-summary': 'archived' } }
-            ]
-        } only %}
+            <form class="edu-filter" method="get" action="{{ path('app_admin_tests') }}" role="search" aria-label="Testleri filtrele">
+                <label class="edu-search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    <span class="visually-hidden">Test adı veya kod</span>
+                    <input type="search" id="test-filter-q" name="q" value="{{ filters.q|default('') }}" placeholder="Test adı ya da kodda ara" maxlength="100">
+                </label>
+                <label class="edu-field" for="test-filter-subject">Ders
+                    <select id="test-filter-subject" name="subject_id">
+                        <option value="">Tüm dersler</option>
+                        {% for subject in subjects %}<option value="{{ subject.id.toRfc4122 }}"{% if filters.subject_id|default('') == subject.id.toRfc4122 %} selected{% endif %}>{{ subject.name }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label class="edu-field" for="test-filter-grade">Sınıf
+                    <select id="test-filter-grade" name="grade">
+                        <option value="">Tüm sınıflar</option>
+                        {% for g in 1..12 %}<option value="{{ g }}"{% if filters.grade|default('') == g ~ '' %} selected{% endif %}>{{ g }}. sınıf</option>{% endfor %}
+                    </select>
+                </label>
+                <label class="edu-field" for="test-filter-status">Durum
+                    <select id="test-filter-status" name="status">
+                        <option value="">Tümü</option>
+                        {% for opt in status_options %}<option value="{{ opt.value }}"{% if filters.status|default('') == opt.value %} selected{% endif %}>{{ opt.label }}</option>{% endfor %}
+                    </select>
+                </label>
+                <button type="submit" class="edu-btn edu-btn--primary">Süz</button>
+                {% if filters_active %}<a class="edu-clear" href="{{ path('app_admin_tests') }}">Temizle</a>{% endif %}
+            </form>
 
-        {% include 'admin/_ui/filter_bar.html.twig' with {
-            action: path('app_admin_tests'),
-            aria_label: 'Testleri filtrele',
-            active: filters_active,
-            clear_href: path('app_admin_tests'),
-            clear_label: 'Temizle',
-            fields: [
-                { kind: 'search', id: 'test-filter-q', name: 'q', label: 'Test adı veya kod', value: filters.q|default(''), placeholder: 'Test adı veya kod', maxlength: 100 },
-                { kind: 'select', id: 'test-filter-subject', name: 'subject_id', label: 'Ders', value: filters.subject_id|default(''), blank_label: 'Tümü', options: subject_options },
-                { kind: 'select', id: 'test-filter-grade', name: 'grade', label: 'Sınıf', value: filters.grade|default(''), blank_label: 'Tümü', options: grade_options },
-                { kind: 'select', id: 'test-filter-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Tümü', options: status_options }
-            ]
-        } only %}
+            <div class="edu-note" role="note">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <span>Sayaçlar filtrelerden bağımsızdır. Bir test yalnız yayındaki sorulardan oluşabilir; yayındaki bir testi değiştirmek yeni sürüm açar.</span>
+            </div>
 
-        {% if counts.total == 0 %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Test yok',
-                body: can_author ? 'Henüz görebildiğiniz bir test yok. Sağ üstteki düğmeyle ilk testi ekleyin.' : 'Henüz görebildiğiniz bir test yok.',
-                count_label: '0 kayıt'
-            } only %}
-        {% elseif rows is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Sonuç yok',
-                body: 'Bu filtreye uyan test yok. Filtreleri temizleyip yeniden deneyin.',
-                count_label: '0 kayıt'
-            } only %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Test listesi',
-                heading_id: 'test-list-heading',
-                count_label: rows|length ~ ' kayıt',
-                table_class: ' aui-table--wide aui-test-table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Test</th>
-                            <th scope="col">Ders</th>
-                            <th scope="col">Sınıf</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Soru</th>
-                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
+            {% if counts.total == 0 %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Test yok',
+                    body: can_author ? 'Henüz görebildiğiniz bir test yok. Sağ üstteki düğmeyle ilk testi ekleyin.' : 'Henüz görebildiğiniz bir test yok.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% elseif rows is empty %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Sonuç yok',
+                    body: 'Bu filtreye uyan test yok. Filtreleri temizleyip yeniden deneyin.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% else %}
+                <section class="edu-tests" aria-labelledby="test-list-heading">
+                    <div class="edu-tests__head"><h2 id="test-list-heading">Test listesi</h2><span>{{ rows|length }} kayıt</span></div>
+                    <ul class="edu-tests__grid">
                         {% for row in rows %}
-                            <tr>
-                                <td class="aui-test__identity" id="test-{{ row.id }}">
-                                    <span class="aui-table__title aui-test__name">{{ row.title }}</span>
-                                    <details class="aui-tech aui-tech--inline">
-                                        <summary role="button">Teknik bilgiler</summary>
-                                        <dl class="datagrid aui-kv aui-kv--tight">
-                                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Teknik kod</dt><dd class="datagrid-content"><code>{{ row.code }}</code></dd></div>
-                                        </dl>
-                                    </details>
-                                </td>
-                                <td class="aui-test__subject">{{ row.subject }}</td>
-                                <td class="aui-test__grade aui-nowrap">{{ row.grade }}</td>
-                                <td class="aui-test__status aui-nowrap">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status } only %}</td>
-                                <td class="aui-test__count aui-table__num">{{ row.questions }}</td>
-                                <td class="text-end aui-table__end aui-test__action">
-                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_test_show', {id: row.id}) }}" aria-describedby="test-{{ row.id }}">İncele</a>
-                                </td>
-                            </tr>
+                            <li class="edu-tcard edu-tcard--{{ card_tone[loop.index0 % 6] }}" data-test-row>
+                                <div class="edu-tcard__top">
+                                    <span class="edu-pill edu-pill--subject aui-test__subject">{{ row.subject }} · <span class="aui-test__grade">{{ row.grade }}</span></span>
+                                    <span class="aui-test__status">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status } only %}</span>
+                                </div>
+                                <strong class="edu-tcard__title aui-test__name" id="test-{{ row.id }}">{{ row.title }}</strong>
+                                <div class="edu-tcard__facts">
+                                    <span><b class="aui-test__count">{{ row.questions }}</b> soru</span>
+                                    <span>{{ row.minutes is null ? 'Süre yok' : row.minutes ~ ' dk' }}</span>
+                                </div>
+                                <details class="edu-tech">
+                                    <summary role="button">Teknik bilgiler</summary>
+                                    <dl><dt>Teknik kod</dt><dd><code>{{ row.code }}</code></dd></dl>
+                                </details>
+                                <div class="edu-tcard__actions aui-test__action">
+                                    <a class="edu-btn" href="{{ path('app_admin_test_show', {id: row.id}) }}" aria-describedby="test-{{ row.id }}">İncele</a>
+                                </div>
+                            </li>
                         {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
+                    </ul>
                     {% if matched > 100 %}
-                        <p class="aui-card-note">Listede en yeni 100 kayıt görünüyor. Filtreye uyan kayıt sayısı {{ matched }}.</p>
+                        <p class="edu-empty">Listede en yeni 100 kayıt görünüyor. Filtreye uyan kayıt sayısı {{ matched }}.</p>
                     {% endif %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+                </section>
+            {% endif %}
+        </div>
     </div>
 {% endblock %}

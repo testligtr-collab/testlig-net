@@ -6,13 +6,19 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Uzlaştırma' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page admin-reconciliation-list tl-p4 tl-p4-listpage">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Finans',
-            title: 'Uzlaştırma',
-            description: 'Tamamlanmış uzlaştırma koşularının geçmişini buradan görürsün.'
-        } only %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="fin-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Kayıt kontrolü</span>
+                <h1 class="edu-hero__title" id="fin-title">Uzlaştırma</h1>
+                <p class="edu-hero__lead"><span>Tamamlanmış uzlaştırma koşularının geçmişini buradan görürsün.</span> <span>Testlig kayıtları ile ödeme sağlayıcısının kayıtları karşılaştırılır; fark çıkan koşular işaretlidir.</span></p>
+            </div>
+        </section>
+        </div>
 
         {% if result.items is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {

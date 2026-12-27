@@ -43,10 +43,7 @@ test('admin test list, filters, counters, and technical details', async ({ page,
     await expect(page.getByText(data.paths.testTitle).first()).toBeVisible();
     await expect(page.getByText(longTitle).first()).toBeVisible();
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
-    const row = page.locator('tr', { hasText: longTitle });
-    // Kit tablosu her genişlikte tablo kalır ve kendi kutusunda yatay kaydırılır.
-    await expect(page.locator('.aui-table-scroll').first()).toHaveAttribute('tabindex', '0');
-    await expect.poll(async () => row.locator('td').first().evaluate((cell) => getComputedStyle(cell).display)).toBe('table-cell');
+    const row = page.locator('[data-test-row]', { hasText: longTitle });
     expect(await oneLine(row.locator('.aui-test__status .aui-chip'))).toBeTruthy();
     expect(await oneLine(row.locator('.aui-test__action a'))).toBeTruthy();
     const statusBox = await row.locator('.aui-test__status').boundingBox();
@@ -63,7 +60,7 @@ test('admin test list, filters, counters, and technical details', async ({ page,
   for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport);
     await page.goto('/yonetim/testler');
-    const row = page.locator('tr', { hasText: longTitle });
+    const row = page.locator('[data-test-row]', { hasText: longTitle });
     const summary = row.locator('summary');
     if (viewport.name === '1440') {
       await summary.focus();
@@ -77,7 +74,7 @@ test('admin test list, filters, counters, and technical details', async ({ page,
     expect(box).toBeTruthy();
     expect(box!.width).toBeGreaterThan(box!.height);
     expect(box!.width).toBeGreaterThan(40);
-    const panel = row.locator('details.aui-tech');
+    const panel = row.locator('details.edu-tech');
     const panelBox = await panel.boundingBox();
     const codeRight = box!.x + box!.width;
     const panelRight = panelBox!.x + panelBox!.width;

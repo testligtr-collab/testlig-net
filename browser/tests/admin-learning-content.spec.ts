@@ -52,22 +52,15 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
     await expect(page.getByText(draftTitle).first()).toBeVisible();
     await expect(page.getByText('Toplama anlatimi').first()).toBeVisible();
     await expect(page.getByText('Sayaçlar seçili filtreden bağımsızdır ve yalnız sizin görebileceğiniz kayıtları sayar. Yayında olmak tek başına ücretsiz erişim değildir.')).toBeVisible();
-    const row = page.locator('tr', { hasText: draftTitle });
-    const published = page.locator('tr', { hasText: 'Toplama anlatimi' }).first();
-    expect(await oneLine(published.locator('.aui-lc__status .aui-chip'))).toBeTruthy();
+    const row = page.locator('[data-content-row]', { hasText: draftTitle });
+    const published = page.locator('[data-content-row]', { hasText: 'Toplama anlatimi' }).first();
+    expect(await oneLine(published.locator('.aui-lc__status .edu-pill'))).toBeTruthy();
     expect(await oneLine(published.locator('.aui-lc__action a'))).toBeTruthy();
     const actionHeight = (await published.locator('.aui-lc__action a').boundingBox())?.height ?? 0;
     expect(actionHeight).toBeGreaterThanOrEqual(36);
     if (viewport.width >= 1024) {
       expect(await oneLine(published.locator('.aui-lc__relation'))).toBeTruthy();
-      const subjectHeader = page.locator('.aui-lc-table thead th').nth(2);
-      await expect(subjectHeader).toBeVisible();
-      await expect(subjectHeader).toHaveText('Ders ve sınıf');
-      expect(await oneLine(subjectHeader)).toBeTruthy();
-      const publishedStat = page.locator('.aui-stat', { has: page.locator('[data-content-summary="published"]') });
-      const archivedStat = page.locator('.aui-stat', { has: page.locator('[data-content-summary="archived"]') });
-      await expect(publishedStat.locator('.aui-stat__icon--success')).toHaveCount(1);
-      await expect(archivedStat.locator('.aui-stat__icon--neutral')).toHaveCount(1);
+      await expect(page.locator('.edu-stat', { has: page.locator('[data-content-summary="published"]') })).toHaveCount(1);
       const statusBox = await published.locator('.aui-lc__status').boundingBox();
       const updatedBox = await published.locator('.aui-lc__updated').boundingBox();
       const actionBox = await published.locator('.aui-lc__action a').boundingBox();
@@ -77,12 +70,12 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
       expect(Math.abs(mid(updatedBox!) - mid(actionBox!))).toBeLessThan(8);
     } else {
       const nameBox = await row.locator('.aui-lc__name').boundingBox();
-      const badgeBox = await row.locator('.aui-lc__status .aui-chip').boundingBox();
+      const badgeBox = await row.locator('.aui-lc__status .edu-pill').boundingBox();
       expect(nameBox).not.toBeNull();
       expect(badgeBox).not.toBeNull();
       expect(boxesOverlap(nameBox!, badgeBox!)).toBeFalsy();
     }
-    const closedHeight = viewport.width >= 1024 ? (await row.boundingBox())?.height ?? 0 : 0;
+    const closedHeight = (await row.boundingBox())?.height ?? 0;
     const summary = row.locator('summary');
     await summary.focus();
     if (viewport.name === '1440') {
@@ -93,10 +86,8 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
       await summary.focus();
     }
     await page.keyboard.press('Enter');
-    if (viewport.width >= 1024) {
-      const openHeight = (await row.boundingBox())?.height ?? 0;
-      expect(openHeight).toBeGreaterThan(closedHeight + 16);
-    }
+    const openHeight = (await row.boundingBox())?.height ?? 0;
+    expect(openHeight).toBeGreaterThan(closedHeight + 16);
     if (viewport.name === '1440') {
       await capture(page, info, 'admin-icerikler-teknik-1440.png');
     }
@@ -104,13 +95,7 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
     await expect(code).toBeVisible();
     const codeFit = await code.evaluate((node) => node.scrollWidth <= node.clientWidth + 1);
     expect(codeFit).toBeTruthy();
-    if (viewport.width >= 1024) {
-      const codeBox = await code.boundingBox();
-      expect(codeBox).not.toBeNull();
-      expect(codeBox!.width).toBeGreaterThan(120);
-      expect(codeBox!.height).toBeLessThan(codeBox!.width);
-    }
-    const panel = await row.locator('details.aui-tech').evaluate((node) => ({ border: getComputedStyle(node).borderTopWidth }));
+    const panel = await row.locator('details.edu-tech dl').evaluate((node) => ({ border: getComputedStyle(node).borderTopWidth }));
     expect(panel.border).toBe('1px');
     await page.keyboard.press('Enter');
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));

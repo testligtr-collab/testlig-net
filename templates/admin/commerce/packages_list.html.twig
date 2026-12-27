@@ -5,18 +5,23 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Paketler' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
 {% set content_filters = { status: filters.status|default(''), q: filters.q|default('') } %}
 {% set filtering = admin_filters_active(content_filters) %}
 {% set target_labels = { individual: 'Bireysel', institution: 'Kurum' } %}
 {% set can_manage = is_granted('ADMIN_COMMERCE_MANAGE') %}
 <div class="container-xl aui-page tl-p4 tl-packages">
-    {% include 'admin/_ui/page_header.html.twig' with {
-        pretitle: 'Satış',
-        title: 'Paketler',
-        description: 'Öğrenci, veli ve kurumlara satılan paketleri ve durumlarını buradan görürsün.',
-        actions: can_manage ? [{ kind: 'create', label: '+ Yeni paket', href: path('app_admin_package_new') }] : []
-    } only %}
+    <div class="edu edu--sales">
+    <section class="edu-hero" aria-labelledby="sales-title">
+        <div class="edu-hero__text">
+            <span class="edu-chip">Satılan paketler</span>
+            <h1 class="edu-hero__title" id="sales-title">Paketler</h1>
+            <p class="edu-hero__lead">Öğrenci, veli ve kurumlara satılan paketleri ve durumlarını buradan görürsün.</p>
+        </div>
+        {% if can_manage %}<div class="edu-hero__actions"><a class="edu-btn edu-btn--primary edu-btn--lg aui-btn--create" href="{{ path('app_admin_package_new') }}">+ Yeni paket</a></div>{% endif %}
+    </section>
 
     {% include 'admin/_ui/stat_row.html.twig' with {
         aria_label: 'Paket özeti',
@@ -134,5 +139,6 @@
             {% endembed %}
         {% endif %}
     </div>
+</div>
 </div>
 {% endblock %}

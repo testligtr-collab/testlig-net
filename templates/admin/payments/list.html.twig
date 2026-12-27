@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Ödemeler' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set content_filters = {
         status: filters.status|default(''),
@@ -19,11 +21,15 @@
     {% set filtering = admin_filters_active(content_filters) %}
     {% set recon_value = filters.needs_reconciliation is same as(true) ? '1' : (filters.needs_reconciliation is same as(false) ? '0' : '') %}
     <div class="container-xl aui-page admin-payment-page tl-p4 tl-p4-listpage">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Finans',
-            title: 'Ödemeler',
-            description: 'Ödeme denemelerini durum ve tutarlarıyla buradan görürsün.'
-        } only %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="fin-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Ödeme denemeleri</span>
+                <h1 class="edu-hero__title" id="fin-title">Ödemeler</h1>
+                <p class="edu-hero__lead"><span>Ödeme denemelerini durum ve tutarlarıyla buradan görürsün.</span> <span>Bu ekran yalnız izleme içindir; ödeme ve iade sağlayıcının onaylı akışından yapılır.</span></p>
+            </div>
+        </section>
+        </div>
 
         {% include 'admin/_ui/filter_bar.html.twig' with {
             action: path('app_admin_payments'),

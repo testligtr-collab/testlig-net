@@ -6,141 +6,168 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Öğrenme İçerikleri' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set show_author = is_granted('ROLE_ADMIN') or is_granted('ROLE_SUPER_ADMIN') or is_granted('ROLE_HEAD_TEACHER') or is_granted('ROLE_EXPERT_TEACHER') or is_granted('ROLE_MODERATOR') %}
-    {% set status_options = [] %}
-    {% for s in ['draft', 'in_review', 'published', 'archived'] %}
-        {% set status_options = status_options|merge([{ value: s, label: s|workflow_label('status') }]) %}
-    {% endfor %}
-    {% set subject_options = [] %}
-    {% for s in subjects %}
-        {% set subject_options = subject_options|merge([{ value: s.id.toRfc4122, label: s.name }]) %}
-    {% endfor %}
-    {% set grade_options = [] %}
-    {% for g in 1..12 %}
-        {% set grade_options = grade_options|merge([{ value: g ~ '', label: g ~ '. sınıf' }]) %}
-    {% endfor %}
     {% set filter_query = {
         q: filters.q|default(''),
         status: filters.status|default(''),
         subject_id: filters.subject_id|default(''),
         grade: filters.grade|default('')
     } %}
+    {% set view = app.request.query.get('gorunum') == 'kart' ? 'kart' : 'liste' %}
+    {% set base_query = filter_query|filter(v => v != '') %}
+    {% set view_query = view == 'kart' ? {gorunum: 'kart'} : {} %}
     {% set filters_active = admin_filters_active(filters|default({})) %}
-    {% set header_actions = [] %}
-    {% if can_create_subject %}
-        {% set header_actions = header_actions|merge([{ kind: 'secondary', label: 'Konu alanı ekle', href: path('app_admin_learning_content_subject_new') }]) %}
-    {% endif %}
-    {% if can_manage %}
-        {% set header_actions = header_actions|merge([{ kind: 'create', label: 'Yeni içerik', href: path('app_admin_learning_content_new') }]) %}
-    {% endif %}
+    {% set stats = [
+        {id: '', key: 'total', label: 'Toplam', value: status_counts.total, tone: 'gray'},
+        {id: 'draft', key: 'draft', label: 'Taslak', value: status_counts.draft, tone: 'gray'},
+        {id: 'in_review', key: 'in_review', label: 'İncelemede', value: status_counts.in_review, tone: 'amber'},
+        {id: 'published', key: 'published', label: 'Yayında', value: status_counts.published, tone: 'green'},
+        {id: 'archived', key: 'archived', label: 'Arşivde', value: status_counts.archived, tone: 'gray'}
+    ] %}
+    {% set type_art = {
+        topic_explanation: {short: 'ANL', tone: ''},
+        video: {short: 'VİD', tone: 'video'},
+        audio: {short: 'SES', tone: 'video'},
+        document: {short: 'DOK', tone: 'doc'},
+        worksheet: {short: 'ÇAL', tone: 'doc'},
+        presentation: {short: 'SUN', tone: 'doc'},
+        animation: {short: 'ANİ', tone: 'video'},
+        simulation: {short: 'SİM', tone: 'simulation'},
+        educational_game: {short: 'OYN', tone: 'game'},
+        interactive: {short: 'ETK', tone: 'activity'},
+        external_link: {short: 'BAĞ', tone: 'activity'}
+    } %}
+    {% set status_pill = {draft: 'draft', in_review: 'review', published: 'live', archived: 'archived'} %}
     <div class="container-xl aui-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Eğitim içeriği',
-            title: 'Öğrenme İçerikleri',
-            description: 'Ders anlatımlarını ve diğer öğrenme içeriklerini buradan bul ve yönet.',
-            actions: header_actions
-        } only %}
+        <div class="edu">
+            <section class="edu-hero" aria-labelledby="lc-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">{{ status_counts.total }} içerik</span>
+                    <h1 class="edu-hero__title" id="lc-title">Öğrenme İçerikleri</h1>
+                    <p class="edu-hero__lead">Konu anlatımları, videolar, etkinlikler ve diğer öğrenme içerikleri. Durum kutusuna tıklayarak süz, ders ve sınıfa göre daralt.</p>
+                </div>
+                <div class="edu-hero__actions">
+                    {% if can_create_subject %}<a class="edu-btn edu-btn--lg" href="{{ path('app_admin_learning_content_subject_new') }}">Konu alanı ekle</a>{% endif %}
+                    {% if can_manage %}<a class="edu-btn edu-btn--primary edu-btn--lg" href="{{ path('app_admin_learning_content_new') }}">Yeni içerik</a>{% endif %}
+                </div>
+            </section>
 
-        {% include 'admin/_ui/notice.html.twig' with {
-            tone: 'info',
-            body: 'Yayın, erişim politikası ve öğrenci kataloğundaki yerleşim ayrı adımlardır. Sayaçlar seçili filtreden bağımsızdır ve yalnız sizin görebileceğiniz kayıtları sayar. Yayında olmak tek başına ücretsiz erişim değildir.'
-        } only %}
+            <nav class="edu-stats" aria-label="İçerik özeti">
+                {% for s in stats %}
+                    {% set is_cur = filters.status|default('') == s.id %}
+                    <a class="edu-stat edu-tone--{{ s.tone }}{{ is_cur ? ' is-current' : '' }}" href="{{ path('app_admin_learning_contents', base_query|merge({status: s.id})|filter(v => v != '')|merge(view_query)) }}"{% if is_cur %} aria-current="page"{% endif %}>
+                        <span class="edu-stat__label">{{ s.label }}</span>
+                        <strong class="edu-stat__value" data-content-summary="{{ s.key }}">{{ s.value }}</strong>
+                    </a>
+                {% endfor %}
+            </nav>
 
-        {% include 'admin/_ui/stat_row.html.twig' with {
-            aria_label: 'İçerik özeti',
-            items: [
-                { label: 'Toplam', value: status_counts.total, tone: 'info', attrs: { 'data-content-summary': 'total' } },
-                { label: 'Taslak', value: status_counts.draft, tone: 'warning', attrs: { 'data-content-summary': 'draft' } },
-                { label: 'İncelemede', value: status_counts.in_review, tone: 'create', attrs: { 'data-content-summary': 'in_review' } },
-                { label: 'Yayında', value: status_counts.published, tone: 'success', attrs: { 'data-content-summary': 'published' } },
-                { label: 'Arşivlenmiş', value: status_counts.archived, tone: 'neutral', attrs: { 'data-content-summary': 'archived' } }
-            ]
-        } only %}
+            <form class="edu-filter" method="get" action="{{ path('app_admin_learning_contents') }}" role="search" aria-label="İçerikleri filtrele">
+                {% if filters.status|default('') != '' %}<input type="hidden" name="status" value="{{ filters.status }}">{% endif %}
+                {% if view == 'kart' %}<input type="hidden" name="gorunum" value="kart">{% endif %}
+                <label class="edu-search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    <span class="visually-hidden">Başlık veya kod</span>
+                    <input type="search" id="content-filter-q" name="q" value="{{ filters.q|default('') }}" placeholder="Başlık ya da kodda ara" maxlength="100">
+                </label>
+                <label class="edu-field" for="content-filter-subject">Ders
+                    <select id="content-filter-subject" name="subject_id">
+                        <option value="">Tüm dersler</option>
+                        {% for s in subjects %}<option value="{{ s.id.toRfc4122 }}"{% if filters.subject_id|default('') == s.id.toRfc4122 %} selected{% endif %}>{{ s.name }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label class="edu-field" for="content-filter-grade">Sınıf
+                    <select id="content-filter-grade" name="grade">
+                        <option value="">Tüm sınıflar</option>
+                        {% for g in 1..12 %}<option value="{{ g }}"{% if filters.grade|default('') == g ~ '' %} selected{% endif %}>{{ g }}. sınıf</option>{% endfor %}
+                    </select>
+                </label>
+                <button type="submit" class="edu-btn edu-btn--primary">Süz</button>
+                {% if filters_active %}<a class="edu-clear" href="{{ path('app_admin_learning_contents', view_query) }}">Filtreleri temizle</a>{% endif %}
+            </form>
 
-        {% include 'admin/_ui/filter_bar.html.twig' with {
-            action: path('app_admin_learning_contents'),
-            aria_label: 'İçerikleri filtrele',
-            active: filters_active,
-            clear_href: path('app_admin_learning_contents'),
-            clear_label: 'Filtreleri temizle',
-            fields: [
-                { kind: 'search', id: 'content-filter-q', name: 'q', label: 'Başlık veya kod', value: filters.q|default(''), placeholder: 'Başlık veya kod', maxlength: 100 },
-                { kind: 'select', id: 'content-filter-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Tümü', options: status_options },
-                { kind: 'select', id: 'content-filter-subject', name: 'subject_id', label: 'Ders', value: filters.subject_id|default(''), blank_label: 'Tümü', options: subject_options },
-                { kind: 'select', id: 'content-filter-grade', name: 'grade', label: 'Sınıf', value: filters.grade|default(''), blank_label: 'Tümü', options: grade_options }
-            ]
-        } only %}
+            <div class="edu-note" role="note">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <span>Yayın, erişim politikası ve öğrenci kataloğundaki yerleşim ayrı adımlardır. Sayaçlar seçili filtreden bağımsızdır ve yalnız sizin görebileceğiniz kayıtları sayar. Yayında olmak tek başına ücretsiz erişim değildir.</span>
+            </div>
 
-        {% if result.items is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Kayıt yok',
-                body: filters_active ? 'Filtrelere uygun içerik bulunamadı. Filtreleri temizleyip yeniden dene.' : (can_manage ? 'Henüz içerik yok. Sağ üstteki düğmeyle ilk içeriği ekle.' : 'Henüz içerik yok.'),
-                count_label: '0 kayıt'
-            } only %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'İçerik listesi',
-                heading_id: 'learning-content-list-heading',
-                count_label: result.totalCount ~ ' kayıt',
-                table_class: ' aui-table--wide aui-lc-table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Başlık</th>
-                            <th scope="col">Tür</th>
-                            <th scope="col">Ders ve sınıf</th>
-                            <th scope="col">Sürüm</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Güncelleme</th>
-                            {% if show_author %}<th scope="col">Yazar</th>{% endif %}
-                            <th scope="col" class="aui-table__end"><span class="sr-only">İşlem</span></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in result.items %}
-                            {% set status_label = row.status.value|workflow_label('status') %}
-                            {% set revision_label = row.currentRevisionNumber ? 'Sürüm #' ~ row.currentRevisionNumber : 'Sürüm yok' %}
-                            {% if row.publishedRevisionNumber and row.publishedRevisionNumber != row.currentRevisionNumber %}
-                                {% set revision_label = revision_label ~ ' · Yayın #' ~ row.publishedRevisionNumber %}
-                            {% endif %}
-                            {% set action_label = row.status.value == 'draft' and can_manage ? 'Düzenle' : (row.status.value == 'in_review' ? 'İncele' : 'Görüntüle') %}
-                            <tr>
-                                <td class="aui-lc__identity" id="learning-content-{{ row.id.toRfc4122 }}">
-                                    <span class="aui-table__title aui-lc__name">{{ row.title }}</span>
-                                    <details class="aui-tech aui-tech--inline">
-                                        <summary>Teknik bilgiler</summary>
-                                        <dl class="datagrid aui-kv aui-kv--tight">
-                                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Teknik kod</dt><dd class="datagrid-content"><code>{{ row.code }}</code></dd></div>
-                                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kısa ref</dt><dd class="datagrid-content"><code>{{ row.id.toRfc4122|slice(0, 8) }}</code></dd></div>
-                                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Kapsam</dt><dd class="datagrid-content">{{ row.scope.value|workflow_label('scope') }}</dd></div>
-                                            <div class="datagrid-item aui-kv__item"><dt class="datagrid-title">Erişim</dt><dd class="datagrid-content">{% if row.accessClass %}{{ row.accessClass|workflow_label('access') }}{% else %}Yapılandırılmamış{% endif %}</dd></div>
-                                        </dl>
-                                    </details>
-                                </td>
-                                <td class="aui-lc__type">{{ row.contentType.value|workflow_label('type') }}</td>
-                                <td class="aui-lc__relation">{{ row.subjectName }} · {{ row.gradeLevel.value }}. sınıf</td>
-                                <td class="aui-lc__revision">{{ revision_label }}</td>
-                                <td class="aui-lc__status">{% include 'admin/_ui/status_chip.html.twig' with { code: row.status.value, label: status_label } only %}</td>
-                                <td class="aui-lc__updated">{{ row.updatedAt|date('d.m.Y') }}</td>
-                                {% if show_author %}<td class="aui-lc__author">{{ row.authorName }}</td>{% endif %}
-                                <td class="text-end aui-table__end aui-lc__action">
-                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_learning_content', { id: row.id.toRfc4122 }) }}" aria-describedby="learning-content-{{ row.id.toRfc4122 }}">{{ action_label }}</a>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% include 'admin/_ui/pagination.html.twig' with {
-                        result: result,
-                        route: 'app_admin_learning_contents',
-                        query: filter_query,
-                        noun: 'içerik'
-                    } only %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+            {% if result.items is empty %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Kayıt yok',
+                    body: filters_active ? 'Filtrelere uygun içerik bulunamadı. Filtreleri temizleyip yeniden dene.' : (can_manage ? 'Henüz içerik yok. Sağ üstteki düğmeyle ilk içeriği ekle.' : 'Henüz içerik yok.'),
+                    count_label: '0 kayıt'
+                } only %}
+            {% else %}
+                <section class="edu-list" aria-labelledby="learning-content-list-heading">
+                    <div class="edu-list__head">
+                        <span id="learning-content-list-heading">İçerik listesi · {{ result.totalCount }} kayıt</span>
+                        <nav class="edu-view" aria-label="Görünüm">
+                            <a href="{{ path('app_admin_learning_contents', base_query) }}"{% if view == 'liste' %} class="is-current" aria-current="page"{% endif %}>Liste</a>
+                            <a href="{{ path('app_admin_learning_contents', base_query|merge({gorunum: 'kart'})) }}"{% if view == 'kart' %} class="is-current" aria-current="page"{% endif %}>Kart</a>
+                        </nav>
+                    </div>
+                    {% if view == 'kart' %}
+                        <ul class="edu-cards">
+                            {% for row in result.items %}
+                                {% set art = type_art[row.contentType.value] ?? {short: '', tone: ''} %}
+                                <li class="edu-card" data-content-row>
+                                    <div class="edu-card__art{{ art.tone ? ' edu-card__art--' ~ art.tone : '' }}">{{ row.contentType.value|workflow_label('type') }}</div>
+                                    <div class="edu-card__body">
+                                        <span class="edu-card__title aui-lc__name">{{ row.title }}</span>
+                                        <span class="edu-card__meta">{{ row.subjectName }} · {{ row.gradeLevel.value }}. sınıf</span>
+                                        <div class="edu-card__foot">
+                                            <span class="edu-pill edu-pill--{{ status_pill[row.status.value] ?? 'draft' }}">{{ row.status.value|workflow_label('status') }}</span>
+                                            <a class="edu-btn" href="{{ path('app_admin_learning_content', { id: row.id.toRfc4122 }) }}">Aç</a>
+                                        </div>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <ul class="edu-list__items">
+                            {% for row in result.items %}
+                                {% set art = type_art[row.contentType.value] ?? {short: '', tone: ''} %}
+                                {% set revision_label = row.currentRevisionNumber ? 'Sürüm #' ~ row.currentRevisionNumber : 'Sürüm yok' %}
+                                {% if row.publishedRevisionNumber and row.publishedRevisionNumber != row.currentRevisionNumber %}
+                                    {% set revision_label = revision_label ~ ' · Yayın #' ~ row.publishedRevisionNumber %}
+                                {% endif %}
+                                {% set action_label = row.status.value == 'draft' and can_manage ? 'Düzenle' : (row.status.value == 'in_review' ? 'İncele' : 'Görüntüle') %}
+                                <li class="edu-row" data-content-row>
+                                    <span class="edu-row__thumb{{ art.tone ? ' edu-row__thumb--' ~ art.tone : '' }}" aria-hidden="true">{{ art.short }}</span>
+                                    <div class="edu-row__main" id="learning-content-{{ row.id.toRfc4122 }}">
+                                        <span class="edu-row__title aui-lc__name">{{ row.title }}</span>
+                                        <span class="edu-row__meta">{{ row.contentType.value|workflow_label('type') }} · {{ revision_label }}{% if show_author %} · {{ row.authorName }}{% endif %}</span>
+                                        <details class="edu-tech">
+                                            <summary>Teknik bilgiler</summary>
+                                            <dl>
+                                                <dt>Teknik kod</dt><dd><code>{{ row.code }}</code></dd>
+                                                <dt>Kısa ref</dt><dd><code>{{ row.id.toRfc4122|slice(0, 8) }}</code></dd>
+                                                <dt>Kapsam</dt><dd>{{ row.scope.value|workflow_label('scope') }}</dd>
+                                                <dt>Erişim</dt><dd>{% if row.accessClass %}{{ row.accessClass|workflow_label('access') }}{% else %}Yapılandırılmamış{% endif %}</dd>
+                                            </dl>
+                                        </details>
+                                    </div>
+                                    <span class="edu-pill edu-pill--subject aui-lc__relation">{{ row.subjectName }} · {{ row.gradeLevel.value }}. sınıf</span>
+                                    <span class="edu-row__updated aui-lc__updated">{{ row.updatedAt|date('d.m.Y') }}</span>
+                                    <span class="aui-lc__status"><span class="edu-pill edu-pill--{{ status_pill[row.status.value] ?? 'draft' }}">{{ row.status.value|workflow_label('status') }}</span></span>
+                                    <span class="aui-lc__action"><a class="edu-btn" href="{{ path('app_admin_learning_content', { id: row.id.toRfc4122 }) }}" aria-describedby="learning-content-{{ row.id.toRfc4122 }}">{{ action_label }}</a></span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                    <div class="edu-pager">
+                        {% include 'admin/_ui/pagination.html.twig' with {
+                            result: result,
+                            route: 'app_admin_learning_contents',
+                            query: filter_query|merge(view_query),
+                            noun: 'içerik'
+                        } only %}
+                    </div>
+                </section>
+            {% endif %}
+        </div>
     </div>
 {% endblock %}

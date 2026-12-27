@@ -127,6 +127,8 @@
 
 {% import _self as hero %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div
         class="container-xl aui-page aui-hero-slider tl-p3-cards{{ error_message is not null ? ' tl-edit-error' : '' }}"
@@ -134,11 +136,15 @@
         data-hero-slider-admin-max-slides-value="{{ max_slides }}"
     >
         <div class="tl-p3-header">
-            {% include 'admin/_ui/page_header.html.twig' with {
-                pretitle: 'Site ve yayın',
-                title: 'Hero slaytları',
-                description: 'Ana sayfanın üstündeki kayan görseller. Sürükleyerek sırala.'
-            } only %}
+            <div class="edu edu--top">
+            <section class="edu-hero" aria-labelledby="site-page-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">Hero / Vitrin</span>
+                    <h1 class="edu-hero__title" id="site-page-title">Hero slaytları</h1>
+                    <p class="edu-hero__lead">Ana sayfanın üstündeki kayan görseller. Sürükleyerek sırala.</p>
+                </div>
+            </section>
+            </div>
             <div class="tl-p3-header__actions">
                 <a class="btn btn-outline-secondary" href="{{ path('app_admin_hero_slider_preview') }}">Önizle</a>
                 <button

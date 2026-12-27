@@ -10,14 +10,19 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page aui-videos" data-controller="media-view">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Medya',
-            title: 'Videolar',
-            description: 'Konu anlatım videoları. Bir video içeriğe bağlıdır ve öğrenci ders sayfasında görünür.',
-            actions: [{ kind: 'secondary', label: 'Bağlantı ile ekle (YouTube/Vimeo)', href: path('app_admin_learning_contents') }]
-        } only %}
+      <div class="edu edu--media">
+        <section class="edu-hero" aria-labelledby="media-page-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Konu anlatım videoları</span>
+                <h1 class="edu-hero__title" id="media-page-title">Videolar</h1>
+                <p class="edu-hero__lead">Konu anlatım videoları. Bir video içeriğe bağlıdır ve öğrenci ders sayfasında görünür. Dosya yüklenmez; YouTube ya da Vimeo bağlantısı eklenir.</p>
+            </div>
+            <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg" href="{{ path('app_admin_video_library') }}">Video kataloğu</a><a class="edu-btn edu-btn--primary edu-btn--lg" href="{{ path('app_admin_learning_contents') }}">Bağlantı ile ekle (YouTube/Vimeo)</a></div>
+        </section>
 
         {% if rows is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {
@@ -115,5 +120,6 @@
                 </aside>
             </div>
         {% endif %}
+      </div>
     </div>
 {% endblock %}

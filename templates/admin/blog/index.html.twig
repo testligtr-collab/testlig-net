@@ -10,17 +10,20 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page aui-blog tl-p3-cards tl-list-pattern">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Site ve yayın',
-            title: 'Blog',
-            description: 'Blog yazılarını ve kategorilerini yönet. Bir yazıyı, yazan kişi değil başka bir yetkili yayımlar.',
-            actions: [
-                { kind: 'secondary', label: 'Herkese açık blog', href: path('app_blog_index') },
-                { kind: 'create', label: '+ Yeni yazı', href: path('app_admin_blog_new') }
-            ]
-        } only %}
+        <div class="edu edu--top">
+        <section class="edu-hero" aria-labelledby="site-page-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Yazılar</span>
+                <h1 class="edu-hero__title" id="site-page-title">Blog</h1>
+                <p class="edu-hero__lead">Blog yazılarını ve kategorilerini yönet. Bir yazıyı, yazan kişi değil başka bir yetkili yayımlar.</p>
+            </div>
+            <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg" href="{{ path('app_blog_index') }}">Herkese açık blog</a><a class="edu-btn edu-btn--lg edu-btn--primary aui-btn--create" href="{{ path('app_admin_blog_new') }}">+ Yeni yazı</a></div>
+        </section>
+        </div>
 
         {% include 'admin/_ui/tabs.html.twig' with {
             aria_label: 'Yayın durumu hızlı filtresi',

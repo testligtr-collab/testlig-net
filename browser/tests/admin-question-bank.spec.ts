@@ -48,12 +48,12 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
     await expect(page.getByText(longStem).first()).toBeVisible();
     await expect(page.getByText('Iki arti iki kactir').first()).toBeVisible();
     await expect(page.getByText('correctStableKey')).toHaveCount(0);
-    const row = page.locator('.tl-qcard', { hasText: longStem });
-    const published = page.locator('.tl-qcard', { hasText: 'Iki arti iki kactir' }).first();
+    const row = page.locator('[data-question-row]', { hasText: longStem });
+    const published = page.locator('[data-question-row]', { hasText: 'Iki arti iki kactir' }).first();
     // Parti 1 list shows usage count; test title stays on the question detail page.
     await expect(published.locator('.aui-usage').locator('visible=true')).toBeVisible();
     await expect(published.locator('.aui-usage')).toContainText(/test/);
-    await expect(page.locator('.tl-qcards').first()).toBeVisible();
+    await expect(page.locator('[data-question-list]').first()).toBeVisible();
     expect(await oneLine(published.locator('.aui-qb__status .aui-chip'))).toBeTruthy();
     expect(await oneLine(published.locator('.aui-qb__action a').first())).toBeTruthy();
     expect(await oneLine(published.locator('.aui-qb__relation'))).toBeTruthy();

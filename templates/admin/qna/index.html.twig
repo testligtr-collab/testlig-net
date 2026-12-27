@@ -10,6 +10,8 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set header_actions = [] %}
     {% if can_moderate_qna|default(false) %}
@@ -21,91 +23,55 @@
     {% if can_manage_expert_assignments|default(false) %}
         {% set header_actions = header_actions|merge([{ kind: 'primary', label: 'Uzman ders atamaları', href: path('app_admin_qna_expert_assignments') }]) %}
     {% endif %}
-    <div class="container-xl aui-page aui-qna tl-p3-cards">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Soru-Cevap',
-            title: 'Soru-cevap',
-            description: 'Platform sorularının durum ve konu özetini buradan izle; öğrenci kimliği, soru metni ve uzman yanıtı bu listede açılmaz.',
-            actions: header_actions
-        } only %}
+    <div class="container-xl aui-page aui-qna">
+        <div class="edu">
+            <section class="edu-hero" aria-labelledby="qna-page-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">Platform soruları</span>
+                    <h1 class="edu-hero__title" id="qna-page-title">Soru-cevap</h1>
+                    <p class="edu-hero__lead">Öğrencilerin uzmanlara sorduğu soruların durumu. Gizlilik için öğrenci kimliği, soru metni ve uzman yanıtı bu listede açılmaz; içerik moderasyonda görülür.</p>
+                </div>
+                {% if header_actions is not empty %}<div class="edu-hero__actions">{% for action in header_actions %}<a class="edu-btn edu-btn--lg{{ action.kind in ['primary', 'create'] ? ' edu-btn--primary' : '' }}" href="{{ action.href }}">{{ action.label }}</a>{% endfor %}</div>{% endif %}
+            </section>
+            <nav class="edu-stats" aria-label="Durum özeti" data-testid="admin-qna-metrics">
+                <a class="edu-stat edu-tone--gray{{ active_filter == '' ? ' is-current' : '' }}" href="{{ path('app_admin_qna') }}"{% if active_filter == '' %} aria-current="page"{% endif %}><span class="edu-stat__label">Toplam soru</span><strong class="edu-stat__value" data-metric="total">{{ overview.total }}</strong></a>
+                <a class="edu-stat edu-tone--amber{{ active_filter == 'bekleyen' ? ' is-current' : '' }}" href="{{ path('app_admin_qna', {durum: 'bekleyen'}) }}"{% if active_filter == 'bekleyen' %} aria-current="page"{% endif %}><span class="edu-stat__label">Yanıt bekliyor</span><strong class="edu-stat__value" data-metric="pending">{{ overview.pendingCount }}</strong></a>
+                <a class="edu-stat edu-tone--green{{ active_filter == 'yanitlanan' ? ' is-current' : '' }}" href="{{ path('app_admin_qna', {durum: 'yanitlanan'}) }}"{% if active_filter == 'yanitlanan' %} aria-current="page"{% endif %}><span class="edu-stat__label">Yanıtlandı</span><strong class="edu-stat__value" data-metric="answered">{{ overview.answeredCount }}</strong></a>
+            </nav>
 
-        <div data-testid="admin-qna-metrics">
-            {% include 'admin/_ui/stat_row.html.twig' with {
-                aria_label: 'Durum özeti',
-                items: [
-                    { label: 'Toplam soru', value: overview.total, tone: 'info', attrs: { 'data-metric': 'total' } },
-                    { label: 'Yanıt bekliyor', value: overview.pendingCount, tone: 'warning', attrs: { 'data-metric': 'pending' } },
-                    { label: 'Yanıtlandı', value: overview.answeredCount, tone: 'success', attrs: { 'data-metric': 'answered' } }
-                ]
-            } only %}
-        </div>
-
-        {% include 'admin/_ui/tabs.html.twig' with {
-            aria_label: 'Durum filtresi',
-            items: [
-                { id: 'all', label: 'Tümü (' ~ overview.total ~ ')', href: path('app_admin_qna'), current: active_filter == '' },
-                { id: 'pending', label: 'Yanıt bekliyor (' ~ overview.pendingCount ~ ')', href: path('app_admin_qna', {durum: 'bekleyen'}), current: active_filter == 'bekleyen' },
-                { id: 'answered', label: 'Yanıtlandı (' ~ overview.answeredCount ~ ')', href: path('app_admin_qna', {durum: 'yanitlanan'}), current: active_filter == 'yanitlanan' }
-            ]
-        } only %}
-
-        {% if overview.rows is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Gösterilecek soru-cevap kaydı yok',
-                body: 'Öğrenciler erişebildikleri platform konularından soru gönderdiğinde durum ve konu bağlamı burada özetlenir.',
-                count_label: '0 kayıt'
-            } only %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Kayıt özeti',
-                heading_id: 'qna-list-heading',
-                count_label: overview.rows|length ~ ' kayıt',
-                table_class: ' aui-qna-table aui-qna__table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Kapsam</th>
-                            <th scope="col">Konu bağlamı</th>
-                            <th scope="col">Oluşturuldu</th>
-                            <th scope="col">Yanıtlandı</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+            {% if overview.rows is empty %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Gösterilecek soru-cevap kaydı yok',
+                    body: 'Öğrenciler erişebildikleri platform konularından soru gönderdiğinde durum ve konu bağlamı burada özetlenir.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% else %}
+                <section class="edu-list" aria-labelledby="qna-list-heading">
+                    <div class="edu-list__head"><span id="qna-list-heading">Kayıt özeti · {{ overview.rows|length }} kayıt</span><span>En yeni üstte</span></div>
+                    <ul class="edu-list__items aui-qna-table aui-qna__table">
                         {% for row in overview.rows %}
-                            <tr>
-                                <td data-label="Durum">
-                                    {% include 'admin/_ui/status_chip.html.twig' with {
-                                        code: '',
-                                        label: row.statusLabel,
-                                        variant: row.statusKey == 'answered' ? 'success' : 'warning'
-                                    } only %}
-                                </td>
-                                <td data-label="Kapsam">{{ row.scopeLabel }}</td>
-                                <td data-label="Konu bağlamı">{{ row.contextLabel }}</td>
-                                <td data-label="Oluşturuldu" class="aui-nowrap">{{ row.createdAtLocal }}</td>
-                                <td data-label="Yanıtlandı" class="aui-nowrap">{{ row.answeredAtLocal ?? '—' }}</td>
-                            </tr>
+                            <li class="edu-row" data-qna-row>
+                                <span class="edu-row__thumb{{ row.statusKey == 'answered' ? ' edu-row__thumb--activity' : ' edu-row__thumb--doc' }}" aria-hidden="true">{{ row.statusKey == 'answered' ? '✓' : '?' }}</span>
+                                <div class="edu-row__main">
+                                    <span class="edu-row__title">{{ row.contextLabel }}</span>
+                                    <span class="edu-row__meta">{{ row.scopeLabel }} · Soruldu {{ row.createdAtLocal }}</span>
+                                </div>
+                                <span class="edu-row__updated">{{ row.answeredAtLocal ? 'Yanıt: ' ~ row.answeredAtLocal : '—' }}</span>
+                                <span class="edu-pill edu-pill--{{ row.statusKey == 'answered' ? 'live' : 'review' }}">{{ row.statusLabel }}</span>
+                            </li>
                         {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
+                    </ul>
                     {% if overview.lastPage > 1 %}
-                        <nav class="aui-pagination" aria-label="Soru-cevap sayfaları">
-                            <p class="aui-pagination__meta">Sayfa {{ overview.page }} / {{ overview.lastPage }}</p>
-                            <div class="aui-pagination__links">
-                                {% if overview.page > 1 %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna', {page: overview.page - 1, durum: active_filter != '' ? active_filter : null}) }}">Önceki</a>
-                                {% endif %}
-                                {% if overview.page < overview.lastPage %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna', {page: overview.page + 1, durum: active_filter != '' ? active_filter : null}) }}">Sonraki</a>
-                                {% endif %}
-                            </div>
+                        <nav class="edu-pager" aria-label="Soru-cevap sayfaları">
+                            <span>Sayfa {{ overview.page }} / {{ overview.lastPage }}</span>
+                            <span class="edu-pager__links">
+                                {% if overview.page > 1 %}<a class="edu-btn" href="{{ path('app_admin_qna', {page: overview.page - 1, durum: active_filter != '' ? active_filter : null}) }}">Önceki</a>{% endif %}
+                                {% if overview.page < overview.lastPage %}<a class="edu-btn" href="{{ path('app_admin_qna', {page: overview.page + 1, durum: active_filter != '' ? active_filter : null}) }}">Sonraki</a>{% endif %}
+                            </span>
                         </nav>
                     {% endif %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+                </section>
+            {% endif %}
+        </div>
     </div>
 {% endblock %}

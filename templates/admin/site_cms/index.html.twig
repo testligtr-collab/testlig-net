@@ -2,73 +2,100 @@
 
 {% block title %}{{ kind.labelTr }} — Testlig{% endblock %}
 
-{% block panel_content %}
-<div class="container-xl aui-page">
-    {% include 'admin/_ui/page_header.html.twig' with {
-        pretitle: 'Site ve yayın',
-        title: kind.labelTr,
-        description: 'Taslak kayıt ziyaretçiye görünmez. Görsel yüklenmez; bağlantı site içi yol veya https adresidir.',
-    } only %}
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: kind.labelTr } only %}
+{% endblock %}
 
-    {% if kind.value != 'faq' %}
-        <p>
-            <a href="{{ path('app_admin_site_cards', {tur: 'footer'}) }}">Footer bağlantıları</a>
-            ·
-            <a href="{{ path('app_admin_site_cards', {tur: 'featured'}) }}">Öne çıkan kartlar</a>
-        </p>
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
+{% block panel_content %}
+{% set is_faq = kind.value == 'faq' %}
+{% set published = items|filter(i => i.status.value != 'draft')|length %}
+<div class="container-xl aui-page">
+  <div class="edu">
+    <section class="edu-hero" aria-labelledby="cms-title">
+        <div class="edu-hero__text">
+            <span class="edu-chip">{{ items|length }} kayıt · {{ published }} yayında</span>
+            <h1 class="edu-hero__title" id="cms-title">{{ kind.labelTr }}</h1>
+            <p class="edu-hero__lead">{{ is_faq ? 'Ziyaretçilerin gördüğü SSS listesi. Kayda tıkla, yerinde düzenle; okla sırala.' : 'Ana sayfadaki öne çıkan kartlar ve alt bilgideki bağlantı kartları.' }} Taslak kayıt ziyaretçiye görünmez. Görsel yüklenmez; bağlantı site içi yol veya https adresidir.</p>
+        </div>
+    </section>
+
+    {% if not is_faq %}
+        <nav class="edu-tabs" aria-label="Kart türü">
+            <a class="edu-tab{{ kind.value == 'featured' ? ' is-current' : '' }}" href="{{ path('app_admin_site_cards', {tur: 'featured'}) }}"{% if kind.value == 'featured' %} aria-current="page"{% endif %}>Öne çıkan kartlar</a>
+            <a class="edu-tab{{ kind.value == 'footer' ? ' is-current' : '' }}" href="{{ path('app_admin_site_cards', {tur: 'footer'}) }}"{% if kind.value == 'footer' %} aria-current="page"{% endif %}>Footer bağlantıları</a>
+        </nav>
     {% endif %}
 
     {% if error_message %}
-        <p data-testid="site-cms-error">{{ error_message }}</p>
+        <p class="edu-alert" data-testid="site-cms-error">{{ error_message }}</p>
     {% endif %}
 
-    <form method="post" action="{{ kind.value == 'faq' ? path('app_admin_faq_create') : path('app_admin_site_cards_create', {tur: kind.value}) }}">
-        <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_create') }}">
-        <input type="hidden" name="tur" value="{{ kind.value }}">
-        <label>Başlık <input name="title" required maxlength="180"></label>
-        <label>Metin <textarea name="body" required maxlength="2000"></textarea></label>
-        {% if kind.needsHref %}
-            <label>Bağlantı <input name="href" required maxlength="300"></label>
-        {% endif %}
-        <button type="submit">Taslak ekle</button>
-    </form>
-
-    <ul data-testid="site-cms-list">
-        {% for item in items %}
-            <li>
-                <strong>{{ item.title }}</strong>
-                <span>{{ item.status.labelTr }}</span>
-                <p>{{ item.body }}</p>
-                {% if item.href %}<p>{{ item.href }}</p>{% endif %}
-                <form method="post" action="{{ path('app_admin_site_cms_update', {id: item.id}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_update') }}">
-                    <input name="title" value="{{ item.title }}" required maxlength="180">
-                    <textarea name="body" required maxlength="2000">{{ item.body }}</textarea>
-                    {% if kind.needsHref %}
-                        <input name="href" value="{{ item.href }}" required maxlength="300">
-                    {% endif %}
-                    <button type="submit">Kaydet</button>
-                </form>
-                {% if item.status.value == 'draft' %}
-                    <form method="post" action="{{ path('app_admin_site_cms_publish', {id: item.id}) }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_publish') }}">
-                        <button type="submit" data-testid="site-cms-publish">Yayımla</button>
-                    </form>
-                {% else %}
-                    <form method="post" action="{{ path('app_admin_site_cms_unpublish', {id: item.id}) }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_unpublish') }}">
-                        <button type="submit">Yayından kaldır</button>
-                    </form>
+    <div class="edu-split">
+        <aside class="edu-panel edu-panel--end" aria-labelledby="cms-new-title">
+            <h2 class="edu-panel__sub" id="cms-new-title">{{ is_faq ? 'Yeni soru' : 'Yeni kart' }}</h2>
+            <form method="post" class="edu-form" action="{{ is_faq ? path('app_admin_faq_create') : path('app_admin_site_cards_create', {tur: kind.value}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_create') }}">
+                <input type="hidden" name="tur" value="{{ kind.value }}">
+                <label class="edu-form__field">{{ is_faq ? 'Soru' : 'Başlık' }} <input name="title" required maxlength="180"></label>
+                <label class="edu-form__field">{{ is_faq ? 'Yanıt' : 'Metin' }} <textarea name="body" required maxlength="2000" rows="4"></textarea></label>
+                {% if kind.needsHref %}
+                    <label class="edu-form__field">Bağlantı <input name="href" required maxlength="300" placeholder="/dersler ya da https://…"></label>
                 {% endif %}
-                <form method="post" action="{{ path('app_admin_site_cms_move', {id: item.id}) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_move') }}">
-                    <button type="submit" name="yon" value="yukari">Yukarı</button>
-                    <button type="submit" name="yon" value="asagi">Aşağı</button>
-                </form>
-            </li>
-        {% else %}
-            <li data-testid="site-cms-empty">Henüz kayıt yok.</li>
-        {% endfor %}
-    </ul>
+                <button type="submit" class="edu-btn edu-btn--primary edu-btn--lg">Taslak ekle</button>
+            </form>
+        </aside>
+
+        <section class="edu-cms" aria-label="Kayıtlar">
+            <ul class="edu-cms__list{{ is_faq ? '' : ' edu-cms__list--grid' }}" data-testid="site-cms-list">
+                {% for item in items %}
+                    {% set live = item.status.value != 'draft' %}
+                    <li class="edu-cms__item{{ live ? '' : ' is-draft' }}">
+                        <details class="edu-cms__details">
+                            <summary class="edu-cms__summary">
+                                <span class="edu-cms__text">
+                                    <strong>{{ item.title }}</strong>
+                                    <span class="edu-cms__body">{{ item.body }}</span>
+                                    {% if item.href %}<span class="edu-cms__href">{{ item.href }}</span>{% endif %}
+                                </span>
+                                <span class="edu-pill edu-pill--{{ live ? 'live' : 'draft' }}">{{ item.status.labelTr }}</span>
+                            </summary>
+                            <form method="post" class="edu-form edu-cms__edit" action="{{ path('app_admin_site_cms_update', {id: item.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_update') }}">
+                                <label class="edu-form__field">{{ is_faq ? 'Soru' : 'Başlık' }}<input name="title" value="{{ item.title }}" required maxlength="180"></label>
+                                <label class="edu-form__field">{{ is_faq ? 'Yanıt' : 'Metin' }}<textarea name="body" required maxlength="2000" rows="3">{{ item.body }}</textarea></label>
+                                {% if kind.needsHref %}
+                                    <label class="edu-form__field">Bağlantı<input name="href" value="{{ item.href }}" required maxlength="300"></label>
+                                {% endif %}
+                                <button type="submit" class="edu-btn edu-btn--primary">Kaydet</button>
+                            </form>
+                        </details>
+                        <div class="edu-cms__actions">
+                            <form method="post" action="{{ path('app_admin_site_cms_move', {id: item.id}) }}" class="edu-cms__move">
+                                <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_move') }}">
+                                <button type="submit" class="edu-btn" name="yon" value="yukari" aria-label="Yukarı taşı" title="Yukarı">↑</button>
+                                <button type="submit" class="edu-btn" name="yon" value="asagi" aria-label="Aşağı taşı" title="Aşağı">↓</button>
+                            </form>
+                            {% if item.status.value == 'draft' %}
+                                <form method="post" action="{{ path('app_admin_site_cms_publish', {id: item.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_publish') }}">
+                                    <button type="submit" class="edu-btn edu-btn--primary" data-testid="site-cms-publish">Yayımla</button>
+                                </form>
+                            {% else %}
+                                <form method="post" action="{{ path('app_admin_site_cms_unpublish', {id: item.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('admin_site_cms_unpublish') }}">
+                                    <button type="submit" class="edu-btn">Yayından kaldır</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% else %}
+                    <li class="edu-empty" data-testid="site-cms-empty">Henüz kayıt yok. Sağdaki formla ilk kaydı ekle.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+  </div>
 </div>
 {% endblock %}
