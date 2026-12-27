@@ -4,8 +4,12 @@
 
 {% block institution_content %}
 <section>
-    <h1>Öğretmenler</h1>
-    <p class="inst-lead">Kurumundaki öğretmenler ve bekleyen davetler.</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Öğretmenler</h1>
+            <p class="inst-lead">Kurumundaki öğretmenler ve bekleyen davetler.</p>
+        </div>
+    </header>
     <p><a class="btn" href="{{ path('app_institution_teacher_invite') }}">Öğretmen davet et</a></p>
     <p>
         {% if history_view %}

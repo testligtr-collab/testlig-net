@@ -9,8 +9,12 @@
 
 {% block institution_content %}
 <section class="ical">
-    <h1>Takvim</h1>
-    <p class="inst-lead">Kurum ve sınıf etkinliklerini buradan ekleyin. İptal edilen etkinlik silinmez; öğrenci ve öğretmen listesinde görünmez.</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Takvim</h1>
+            <p class="inst-lead">Kurum ve sınıf etkinliklerini buradan ekleyin. İptal edilen etkinlik silinmez; öğrenci ve öğretmen listesinde görünmez.</p>
+        </div>
+    </header>
     {% for message in app.flashes('success') %}
         <p class="ical-flash ical-flash--ok" role="status">{{ message }}</p>
     {% endfor %}

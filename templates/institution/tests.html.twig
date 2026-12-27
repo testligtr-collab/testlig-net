@@ -4,8 +4,12 @@
 
 {% block institution_content %}
 <section>
-    <h1>Kurum testleri</h1>
-    <p class="inst-lead">Kurumuna özel sorular yaz, test hazırla ve sınıflarına ata.</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Kurum testleri</h1>
+            <p class="inst-lead">Kurumuna özel sorular yaz, test hazırla ve sınıflarına ata.</p>
+        </div>
+    </header>
     <p>
         <a class="btn btn--cta" href="{{ path('app_institution_question_new') }}">Soru yaz</a>
         <a class="btn btn--cta" href="{{ path('app_institution_test_new') }}">Yeni test</a>
