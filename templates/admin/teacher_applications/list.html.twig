@@ -6,80 +6,38 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Öğretmen başvuruları' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-teacher-applications.css') }}">{% endblock %}
+
 {% block panel_content %}
-    {% set app_filters = { q: filters.q|default(''), status: filters.status|default('') } %}
-    {% set filtering = admin_filters_active(filters|default({})) %}
-    <div class="container-xl aui-page" data-testid="teacher-app-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kişiler',
-            title: 'Öğretmen başvuruları',
-            description: 'Başvuruyu soldan seç, sağda incele, tek tıkla karar ver.',
-            actions: [{ kind: 'secondary', label: 'Kurum başvuruları', href: path('app_admin_institution_applications') }]
+    {% set app_status = filters.status|default('') %}
+    <div class="container-xl aui-page">
+        {% include 'admin/teacher_applications/_page.html.twig' with {
+            summary: summary,
+            items: result.items,
+            status: app_status != '' ? app_status : 'all',
+            q: filters.q|default(''),
+            selected_id: selected_row ? selected_row.id.toRfc4122 : null,
+            count: result.totalCount,
+            count_testid: 'teacher-app-list-count',
+            filtering: admin_filters_active(filters|default({})),
+            back_href: null,
+            audit_href: null,
+            detail: selected_application and selected_row ? {
+                application: selected_application,
+                row: selected_row,
+                posted_reason: posted_reason,
+                reason_invalid: reason_invalid,
+                reason_error: reason_error,
+                reject_reasons: reject_reasons,
+                legacy_reason_label: legacy_reason_label,
+                teacher_profile: teacher_profile|default(null),
+                show_policy_note: false
+            } : null
         } only %}
-        <p class="text-secondary small">Başvuru onayı öğretmen rolü vermez.</p>
-        <span class="visually-hidden" data-teacher-app-summary="total">{{ summary.total }}</span>
-        <span class="visually-hidden" data-teacher-app-summary="pending">{{ summary.pending }}</span>
-        <span class="visually-hidden" data-teacher-app-summary="approved">{{ summary.approved }}</span>
-        <span class="visually-hidden" data-teacher-app-summary="rejected">{{ summary.rejected }}</span>
-
-        {% include 'admin/_ui/filter_bar.html.twig' with {
-            action: path('app_admin_teacher_applications'),
-            aria_label: 'Başvuruları filtrele',
-            active: filtering,
-            clear_href: path('app_admin_teacher_applications'),
-            clear_label: 'Filtreleri temizle',
-            fields: [
-                { kind: 'search', id: 'teacher-app-filter-q', name: 'q', label: 'Ara', value: app_filters.q, placeholder: 'Ad veya e-posta ile ara' },
-                { kind: 'select', id: 'teacher-app-filter-status', name: 'status', label: 'Durum', value: app_filters.status, blank_label: 'Hepsi', options: [
-                    { value: 'pending', label: 'Bekliyor' },
-                    { value: 'approved', label: 'Onaylandı' },
-                    { value: 'rejected', label: 'Reddedildi' },
-                    { value: 'withdrawn', label: 'Geri çekildi' },
-                    { value: 'superseded', label: 'Yerine yenisi geldi' }
-                ] }
-            ]
-        } only %}
-        <div class="tl-queue-layout tl-queue-layout--list">
-            {% include 'admin/_ui/application_queue.html.twig' with {
-                kind: 'teacher',
-                items: result.items,
-                summary: summary,
-                status: app_filters.status != '' ? app_filters.status : 'all',
-                list_route: 'app_admin_teacher_applications',
-                detail_route: 'app_admin_teacher_application',
-                selected_id: selected_row ? selected_row.id.toRfc4122 : null,
-                count: result.totalCount,
-                count_testid: 'teacher-app-list-count',
-                filtering: filtering
-            } only %}
-
-            <div class="tl-queue-layout__detail">
-                {% if selected_application and selected_row %}
-                    {% include 'admin/teacher_applications/_detail_panel.html.twig' with {
-                        application: selected_application,
-                        row: selected_row,
-                        posted_reason: posted_reason,
-                        reason_invalid: reason_invalid,
-                        reason_error: reason_error,
-                        reject_reasons: reject_reasons,
-                        legacy_reason_label: legacy_reason_label,
-                        teacher_profile: teacher_profile|default(null),
-                        show_policy_note: false
-                    } only %}
-                {% else %}
-                    <div class="card"><div class="card-body">
-                        {% include 'admin/_ui/empty_state.html.twig' with {
-                            title: filtering ? 'Seçili başvuru yok' : 'Kayıt yok',
-                            body: filtering ? 'Soldan bir başvuru seç.' : 'Henüz öğretmen başvurusu yok.'
-                        } only %}
-                    </div></div>
-                {% endif %}
-            </div>
-        </div>
         {% include 'admin/_ui/pagination.html.twig' with {
             result: result,
             route: 'app_admin_teacher_applications',
-            query: app_filters,
+            query: { q: filters.q|default(''), status: app_status },
             noun: 'başvuru'
         } only %}
     </div>

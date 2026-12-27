@@ -243,7 +243,7 @@ test('admin and superadmin menus stay inside their roles', async ({ browser }, i
   await saPage.setViewportSize({ width: 1440, height: 900 });
   await saPage.goto(data.paths.teacherApplications);
   await saPage.locator('#teacher-app-filter-q').fill('teacher-app-missing-zzzz');
-  await saPage.getByRole('button', { name: 'Filtrele' }).click();
+  await saPage.locator('#teacher-app-filter-q').press('Enter');
   await expect(saPage.getByText('Filtrelere uygun başvuru bulunamadı.')).toBeVisible();
   await saPage.getByRole('link', { name: 'Filtreleri temizle' }).click();
   await expect(saPage.locator('.tl-queue__item').first()).toBeVisible();

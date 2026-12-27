@@ -10,43 +10,31 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-teacher-applications.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set queue_status = app.request.query.get('status') ?: row.status.value %}
-    <div class="container-xl aui-page" data-testid="teacher-app-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kişiler',
-            title: 'Öğretmen başvuruları',
-            description: 'Öğretmen ve kurum başvuruları. Soldan seç, sağda incele, tek tıkla karar ver.',
+    <div class="container-xl aui-page">
+        {% include 'admin/teacher_applications/_page.html.twig' with {
+            summary: queue_summary,
+            items: queue.result.items,
+            status: queue_status,
+            q: '',
+            selected_id: row.id.toRfc4122,
+            count: null,
+            filtering: false,
             back_href: path('app_admin_teacher_applications', { status: queue_status }),
-            back_label: 'Listeye dön',
-            actions: audit_href ? [{ kind: 'secondary', label: 'İşlem geçmişi', href: audit_href }, { kind: 'secondary', label: 'Kurum başvuruları', href: path('app_admin_institution_applications') }] : [{ kind: 'secondary', label: 'Kurum başvuruları', href: path('app_admin_institution_applications') }]
+            audit_href: audit_href,
+            detail: {
+                application: application,
+                row: row,
+                posted_reason: posted_reason,
+                reason_invalid: reason_invalid,
+                reason_error: reason_error,
+                reject_reasons: reject_reasons,
+                legacy_reason_label: legacy_reason_label,
+                teacher_profile: teacher_profile
+            }
         } only %}
-
-        <div class="tl-queue-layout tl-queue-layout--detail">
-            {% include 'admin/_ui/application_queue.html.twig' with {
-                kind: 'teacher',
-                items: queue.result.items,
-                summary: queue_summary,
-                status: queue_status,
-                list_route: 'app_admin_teacher_applications',
-                detail_route: 'app_admin_teacher_application',
-                selected_id: row.id.toRfc4122,
-                count: null,
-                count_testid: ''
-            } only %}
-            <div class="tl-queue-layout__detail">
-                <p class="tl-queue-back"><a href="{{ path('app_admin_teacher_applications', { status: queue_status }) }}">← Listeye dön</a></p>
-                {% include 'admin/teacher_applications/_detail_panel.html.twig' with {
-                    application: application,
-                    row: row,
-                    posted_reason: posted_reason,
-                    reason_invalid: reason_invalid,
-                    reason_error: reason_error,
-                    reject_reasons: reject_reasons,
-                    legacy_reason_label: legacy_reason_label,
-                    teacher_profile: teacher_profile
-                } only %}
-            </div>
-        </div>
     </div>
 {% endblock %}

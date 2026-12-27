@@ -1,0 +1,109 @@
+{#
+    Öğretmen başvuruları — sürüm 3 görünümü (liste ve ayrıntı sayfası ortak).
+    Beklenen: summary, items, status ('all'|kod), q, selected_id, count (null = gösterme),
+    filtering, detail (include için değişkenler) ya da null, back_href.
+#}
+{% set month_labels = {
+    '1': 'Oca', '2': 'Şub', '3': 'Mar', '4': 'Nis', '5': 'May', '6': 'Haz',
+    '7': 'Tem', '8': 'Ağu', '9': 'Eyl', '10': 'Eki', '11': 'Kas', '12': 'Ara'
+} %}
+{% set status_labels = { pending: 'Bekliyor', approved: 'Onaylandı', rejected: 'Reddedildi', withdrawn: 'Geri çekildi', superseded: 'Yerine yenisi geldi' } %}
+{% set boxes = [
+    { code: 'pending', label: 'Bekleyen', icon: 'clock' },
+    { code: 'approved', label: 'Onaylanan', icon: 'check' },
+    { code: 'rejected', label: 'Reddedilen', icon: 'x' }
+] %}
+<div class="tapp" data-testid="teacher-app-page">
+    <span class="visually-hidden" data-teacher-app-summary="total">{{ summary.total }}</span>
+    <span class="visually-hidden" data-teacher-app-summary="pending">{{ summary.pending }}</span>
+    <span class="visually-hidden" data-teacher-app-summary="approved">{{ summary.approved }}</span>
+    <span class="visually-hidden" data-teacher-app-summary="rejected">{{ summary.rejected }}</span>
+
+    <section class="tapp-hero">
+        <div class="tapp-hero__text">
+            <div class="tapp-hero__top">
+                <span class="tapp-chip">KİŞİLER</span>
+                <a class="tapp-link-btn" href="{{ path('app_admin_institution_applications') }}">Kurum başvuruları</a>
+                {% if audit_href|default(null) %}<a class="tapp-link-btn" href="{{ audit_href }}">İşlem geçmişi</a>{% endif %}
+            </div>
+            <h1 class="tapp-hero__title">Öğretmen başvuruları</h1>
+            <p class="tapp-hero__lead">Soldan bir başvuru seç, sağda bilgilerini gör ve tek tıkla karar ver. Başvuru onayı öğretmen rolü vermez. Rolü aşağıdan ayrıca uygularsın.</p>
+        </div>
+        <nav class="tapp-stats" aria-label="Duruma göre süz">
+            {% for box in boxes %}
+                {% set on = status == box.code %}
+                <a class="tapp-stat tapp-stat--{{ box.code }}{{ on ? ' is-active' : '' }}" href="{{ on ? path('app_admin_teacher_applications') : path('app_admin_teacher_applications', { status: box.code }) }}"{% if on %} aria-current="page"{% endif %}>
+                    <span class="tapp-stat__label">
+                        <span class="tapp-stat__icon" aria-hidden="true">
+                            {% if box.icon == 'clock' %}
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                            {% elseif box.icon == 'check' %}
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L19 7"/></svg>
+                            {% else %}
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                            {% endif %}
+                        </span>
+                        {{ box.label }}
+                    </span>
+                    <span class="tapp-stat__value">{{ attribute(summary, box.code) }}</span>
+                </a>
+            {% endfor %}
+        </nav>
+    </section>
+
+    <div class="tapp-split">
+        <aside class="tapp-list" aria-label="Başvuru listesi">
+            <form class="tapp-search" method="get" action="{{ path('app_admin_teacher_applications') }}" role="search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <label class="visually-hidden" for="teacher-app-filter-q">Başvuru ara</label>
+                <input id="teacher-app-filter-q" type="search" name="q" value="{{ q }}" placeholder="Ad veya e-posta ile ara">
+                {% if status != 'all' %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+                <button class="visually-hidden" type="submit">Ara</button>
+            </form>
+            <div class="tapp-list__head">
+                <span>{{ status == 'all' ? 'Tüm başvurular' : status_labels[status]|default('Başvurular') }}</span>
+                {% if count is not null %}<span data-testid="{{ count_testid|default('teacher-app-list-count') }}">{{ count }} başvuru</span>{% endif %}
+            </div>
+            {% if filtering and q != '' %}
+                <a class="tapp-clear" href="{{ path('app_admin_teacher_applications') }}">Filtreleri temizle</a>
+            {% endif %}
+            {% if items is empty %}
+                <p class="tapp-list__empty">{{ filtering ? 'Filtrelere uygun başvuru bulunamadı.' : 'Bu durumda başvuru yok.' }}</p>
+            {% else %}
+                <ul class="tapp-list__items">
+                    {% for item in items %}
+                        {% set on = selected_id is not null and selected_id == item.id.toRfc4122 %}
+                        {% set m = item.submittedAt|utc_present('n') %}
+                        <li>
+                            <a class="tl-queue__item tapp-row tapp-row--{{ item.status.value }}{{ on ? ' is-selected' : '' }}" href="{{ path('app_admin_teacher_application', { id: item.id, status: status == 'all' ? item.status.value : status }) }}"{% if on %} aria-current="true"{% endif %}>
+                                <span class="tapp-avatar" aria-hidden="true">{{ item.initials() }}</span>
+                                <span class="tapp-row__text">
+                                    <strong title="{{ item.displayName() }}">{{ item.displayName() }}</strong>
+                                    <small>{{ item.email }}</small>
+                                </span>
+                                <span class="tapp-row__side">
+                                    <span class="tapp-badge tapp-badge--{{ item.status.value }}">{{ status_labels[item.status.value]|default(item.status.value) }}</span>
+                                    <small>{{ item.submittedAt|utc_present('j') }} {{ month_labels[m]|default(m) }}</small>
+                                </span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </aside>
+
+        <div class="tapp-detail-wrap">
+            {% if back_href|default(null) %}
+                <p class="tapp-back"><a href="{{ back_href }}">← Listeye dön</a></p>
+            {% endif %}
+            {% if detail %}
+                {% include 'admin/teacher_applications/_detail_panel.html.twig' with detail only %}
+            {% else %}
+                <section class="tapp-detail tapp-detail--empty">
+                    <h2>{{ filtering ? 'Seçili başvuru yok' : 'Kayıt yok' }}</h2>
+                    <p>{{ filtering ? 'Soldan bir başvuru seç.' : 'Henüz öğretmen başvurusu yok.' }}</p>
+                </section>
+            {% endif %}
+        </div>
+    </div>
+</div>

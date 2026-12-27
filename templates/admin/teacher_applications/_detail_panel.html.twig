@@ -2,101 +2,132 @@
     '1': 'Oca', '2': 'Şub', '3': 'Mar', '4': 'Nis', '5': 'May', '6': 'Haz',
     '7': 'Tem', '8': 'Ağu', '9': 'Eyl', '10': 'Eki', '11': 'Kas', '12': 'Ara'
 } %}
-{% set submitted_month = row.submittedAt|utc_present('n') %}
-{% set decided_month = row.decidedAt ? row.decidedAt|utc_present('n') : null %}
-<section class="card tl-application-detail" aria-label="Başvuru detayı">
-    <div class="card-header d-flex flex-wrap align-items-center gap-3">
-        <span class="avatar avatar-lg aui-avatar aui-avatar--lg aui-avatar--{{ row.avatarTone() }}" aria-hidden="true">{{ row.initials() }}</span>
-        <div class="flex-fill">
-            <h2 class="card-title mb-0" data-testid="application-name" title="{{ row.displayName() }}">{{ row.displayName() }}</h2>
-            <p class="text-secondary mb-0">
-                Öğretmen başvurusu
-                {% if teacher_profile|default(null) %} · {{ teacher_profile.subject.name }}{% endif %}
-                · {{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }}
-            </p>
+{% set status_labels = { pending: 'Bekliyor', approved: 'Onaylandı', rejected: 'Reddedildi', withdrawn: 'Geri çekildi', superseded: 'Yerine yenisi geldi' } %}
+{% set code = row.status.value %}
+{% set sm = row.submittedAt|utc_present('n') %}
+{% set submitted_day = row.submittedAt|utc_present('j') ~ ' ' ~ month_labels[sm]|default(sm) ~ ' ' ~ row.submittedAt|utc_present('Y') %}
+{% set dm = row.decidedAt ? row.decidedAt|utc_present('n') : null %}
+{% set decided_text = row.decidedAt ? row.decidedAt|utc_present('j') ~ ' ' ~ month_labels[dm]|default(dm) ~ ' ' ~ row.decidedAt|utc_present('Y') ~ ' · ' ~ row.decidedAt|utc_present('H:i') : null %}
+{% set profile = teacher_profile|default(null) %}
+<section class="tapp-detail tapp-detail--{{ code }}" aria-label="Başvuru detayı">
+    <header class="tapp-detail__head">
+        <span class="tapp-avatar tapp-avatar--lg" aria-hidden="true">{{ row.initials() }}</span>
+        <div class="tapp-detail__who">
+            <h2 data-testid="application-name" title="{{ row.displayName() }}">{{ row.displayName() }}</h2>
+            <p>Öğretmen başvurusu{% if profile %} · {{ profile.subject.name }}{% endif %} · {{ submitted_day }}</p>
         </div>
-        {% include 'admin/teacher_applications/_status.html.twig' with { code: row.status.value } only %}
-    </div>
-    <div class="card-body">
-        <dl class="datagrid tl-application-grid">
-            <div class="datagrid-item"><dt class="datagrid-title">E-posta</dt><dd class="datagrid-content">{{ row.email }}{% if row.emailVerified %} <span class="text-success">✓ doğrulandı</span>{% endif %}</dd></div>
-            <div class="datagrid-item"><dt class="datagrid-title">Hesap durumu</dt><dd class="datagrid-content">{% include 'admin/_ui/status_chip.html.twig' with { code: row.accountStatus.value, variant: row.accountStatus.value == 'suspended' ? 'danger' : null } only %}</dd></div>
-            {% if teacher_profile|default(null) %}
-                <div class="datagrid-item"><dt class="datagrid-title">Branş</dt><dd class="datagrid-content">{{ teacher_profile.subject.name }}</dd></div>
-                {% if teacher_profile.schoolLocation %}
-                    <div class="datagrid-item">
-                        <dt class="datagrid-title">Okul</dt>
-                        <dd class="datagrid-content">{{ teacher_profile.schoolLocation.name }}{% if teacher_profile.schoolLocation.parent %}, {{ teacher_profile.schoolLocation.parent.name }}{% endif %}</dd>
-                    </div>
-                {% endif %}
-                {% if teacher_profile.gradeLevels is not empty %}
-                    <div class="datagrid-item"><dt class="datagrid-title">Sınıflar</dt><dd class="datagrid-content">{{ teacher_profile.gradeLevels|join(', ') }}</dd></div>
-                {% endif %}
-            {% endif %}
-            <div class="datagrid-item"><dt class="datagrid-title">Başvuru tarihi</dt><dd class="datagrid-content">{{ row.submittedAt|utc_present('j') }} {{ month_labels[submitted_month]|default(submitted_month) }} {{ row.submittedAt|utc_present('Y') }} · {{ row.submittedAt|utc_present('H:i') }}</dd></div>
-            {% if row.decidedAt %}
-                <div class="datagrid-item"><dt class="datagrid-title">Karar tarihi</dt><dd class="datagrid-content">{{ row.decidedAt|utc_present('j') }} {{ month_labels[decided_month]|default(decided_month) }} {{ row.decidedAt|utc_present('Y') }} · {{ row.decidedAt|utc_present('H:i') }}</dd></div>
-            {% endif %}
+        <span class="tapp-badge tapp-badge--{{ code }} tapp-badge--lg">{{ status_labels[code]|default(code) }}</span>
+    </header>
+
+    <div class="tapp-detail__body">
+        <dl class="tapp-facts">
+            <div class="tapp-fact">
+                <dt>E-posta</dt>
+                <dd class="tapp-fact__mail">{{ row.email }}</dd>
+                {% if row.emailVerified %}<dd class="tapp-ok">✓ doğrulandı</dd>{% else %}<dd class="tapp-muted">doğrulanmadı</dd>{% endif %}
+            </div>
+            <div class="tapp-fact">
+                <dt>Hesap durumu</dt>
+                <dd>{% include 'admin/_ui/status_chip.html.twig' with { code: row.accountStatus.value, variant: row.accountStatus.value == 'suspended' ? 'danger' : null } only %}</dd>
+            </div>
+            <div class="tapp-fact">
+                <dt>Branş ve okul</dt>
+                <dd>
+                    {% if profile %}
+                        {{ profile.subject.name }}{% if profile.schoolLocation %} · {{ profile.schoolLocation.name }}{% if profile.schoolLocation.parent %}, {{ profile.schoolLocation.parent.name }}{% endif %}{% endif %}
+                    {% else %}
+                        Belirtilmedi
+                    {% endif %}
+                </dd>
+                {% if profile and profile.gradeLevels is not empty %}<dd class="tapp-muted">Sınıflar: {{ profile.gradeLevels|join(', ') }}</dd>{% endif %}
+            </div>
+            <div class="tapp-fact">
+                <dt>Öğretmen rolü</dt>
+                <dd>{{ row.holdsTeacherRole() ? 'Var' : 'Yok' }}</dd>
+            </div>
         </dl>
 
-        {% if row.decisionReasonCode %}
-            <h3 class="tl-application-label">Karar notu</h3>
-            <p class="tl-application-note">{{ reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) }}</p>
-        {% endif %}
+        <div class="tapp-steps-wrap">
+            <h3 class="tapp-h3">Süreç</h3>
+            <ol class="tapp-steps">
+                <li class="tapp-step is-done-blue">
+                    <span class="tapp-step__num" aria-hidden="true">1</span>
+                    <span class="tapp-step__text"><strong>Başvuru geldi</strong><small>{{ submitted_day }} · {{ row.submittedAt|utc_present('H:i') }}</small></span>
+                </li>
+                <li class="tapp-step{{ code == 'approved' ? ' is-done' : (code == 'rejected' ? ' is-failed' : '') }}">
+                    <span class="tapp-step__num" aria-hidden="true">2</span>
+                    <span class="tapp-step__text"><strong>Karar</strong><small>
+                        {% if code == 'pending' %}Bekliyor{% elseif code == 'approved' %}Onay · {{ decided_text }}{% elseif code == 'rejected' %}Ret · {{ decided_text }}{% else %}{{ status_labels[code]|default(code) }}{% if decided_text %} · {{ decided_text }}{% endif %}{% endif %}
+                    </small></span>
+                </li>
+                <li class="tapp-step{{ code == 'approved' and row.holdsTeacherRole() ? ' is-done' : '' }}">
+                    <span class="tapp-step__num" aria-hidden="true">3</span>
+                    <span class="tapp-step__text"><strong>Rol verildi</strong><small>{{ code == 'approved' and row.holdsTeacherRole() ? 'Tamamlandı' : '—' }}</small></span>
+                </li>
+            </ol>
+        </div>
 
         {% if show_policy_note is not defined or show_policy_note %}
-            <p class="text-secondary small">Başvuru onayı öğretmen rolü vermez.</p>
+            <p class="tapp-muted">Başvuru onayı öğretmen rolü vermez.</p>
         {% endif %}
 
-        {% if application.status.value == 'pending' %}
+        {% if code == 'pending' %}
             <form method="post" action="{{ path('app_admin_teacher_application_approve', { id: application.id }) }}" id="teacher-approve-{{ application.id }}" hidden>
                 <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_approve') }}">
             </form>
-            <form class="aui-stack tl-application-decision" method="post" action="{{ path('app_admin_teacher_application_reject', { id: application.id }) }}" id="teacher-reject-{{ application.id }}">
+            <form class="tapp-decide tapp-decide--pending" method="post" action="{{ path('app_admin_teacher_application_reject', { id: application.id }) }}" id="teacher-reject-{{ application.id }}">
                 <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_reject') }}">
+                <p class="tapp-decide__text">Bu başvuru kararını bekliyor.</p>
                 {% if reason_invalid %}
-                    <div class="aui-notice aui-notice--error" role="alert" tabindex="-1"><p class="aui-notice__body">{{ reason_error }}</p></div>
+                    <div class="aui-notice aui-notice--error tapp-decide__full" role="alert" tabindex="-1"><p class="aui-notice__body">{{ reason_error }}</p></div>
                 {% endif %}
-                <div class="aui-field{{ reason_invalid ? ' aui-field--error' : '' }}">
-                    <label class="aui-label" for="teacher-application-reason">Ret nedeni</label>
-                    <select class="aui-control" id="teacher-application-reason" name="reason_code" {% if reason_invalid %}aria-invalid="true"{% endif %}>
+                <div class="tapp-decide__reason{{ reason_invalid ? ' aui-field--error' : '' }}">
+                    <label class="visually-hidden" for="teacher-application-reason">Ret nedeni</label>
+                    <select class="tapp-select" id="teacher-application-reason" name="reason_code" {% if reason_invalid %}aria-invalid="true"{% endif %}>
                         <option value="" {% if posted_reason == '' %}selected{% endif %}>Ret nedeni seçin</option>
-                        {% for code, label in reject_reasons %}
-                            <option value="{{ code }}" {% if posted_reason == code %}selected{% endif %}>{{ label }}</option>
+                        {% for rcode, label in reject_reasons %}
+                            <option value="{{ rcode }}" {% if posted_reason == rcode %}selected{% endif %}>{{ label }}</option>
                         {% endfor %}
                         {% if posted_reason != '' and posted_reason not in reject_reasons|keys %}
                             <option value="{{ posted_reason }}" selected>{{ legacy_reason_label }}</option>
                         {% endif %}
                     </select>
                 </div>
-                <div class="tl-application-buttons">
-                    <button class="btn btn-success tl-application-approve" type="submit" form="teacher-approve-{{ application.id }}">✓ Onayla</button>
-                    <button class="btn btn-outline-danger ms-auto" type="submit">Reddet</button>
-                </div>
+                <button class="tapp-btn tapp-btn--danger" type="submit">Reddet</button>
+                <button class="tapp-btn tapp-btn--success" type="submit" form="teacher-approve-{{ application.id }}">Onayla</button>
             </form>
-        {% endif %}
-
-        {% if application.status.value == 'approved' %}
-            <div class="mt-3" id="teacher-app-grant-heading">
-                <h3 class="tl-application-label">Öğretmen rolü</h3>
+        {% elseif code == 'approved' %}
+            <div class="tapp-decide tapp-decide--approved" id="teacher-app-grant-heading">
                 {% if row.holdsTeacherRole() %}
-                    {% include 'admin/_ui/notice.html.twig' with { tone: 'success', body: 'Bu hesapta öğretmen rolü zaten var.', role: 'status' } only %}
-                    <details class="tl-rules-details">
-                        <summary>Rolü yeniden uygula</summary>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+                    <p class="tapp-decide__text" role="status">Onaylandı. Bu hesapta öğretmen rolü zaten var.</p>
+                    <details class="tapp-regrant">
+                        <summary class="tapp-btn tapp-btn--ghost-green">Rolü yeniden uygula</summary>
+                {% else %}
+                    <p class="tapp-decide__text">Onaylandı. Öğretmen rolünü vermek için onay kutusunu işaretle.</p>
+                    <div class="tapp-regrant">
                 {% endif %}
-                <form class="aui-stack" method="post" action="{{ path('app_admin_teacher_application_grant_role', { id: application.id }) }}">
-                    <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_grant_role') }}">
-                    <label class="aui-choice">
-                        <input class="aui-choice__input" type="checkbox" name="confirm" value="1">
-                        <span class="aui-choice__body"><span class="aui-choice__title">Öğretmen rolünü vermeyi onaylıyorum</span></span>
-                    </label>
-                    <div class="aui-form-actions aui-form-actions--inline">
-                        <button class="aui-btn aui-btn--primary" type="submit">Öğretmen rolü ver</button>
-                    </div>
-                </form>
+                        <form class="tapp-grant" method="post" action="{{ path('app_admin_teacher_application_grant_role', { id: application.id }) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('teacher_application_grant_role') }}">
+                            <label class="tapp-check">
+                                <input type="checkbox" name="confirm" value="1">
+                                <span>Öğretmen rolünü vermeyi onaylıyorum</span>
+                            </label>
+                            <button class="tapp-btn tapp-btn--success" type="submit">Öğretmen rolü ver</button>
+                        </form>
                 {% if row.holdsTeacherRole() %}
                     </details>
+                {% else %}
+                    </div>
                 {% endif %}
+            </div>
+        {% elseif code == 'rejected' %}
+            <div class="tapp-decide tapp-decide--rejected">
+                <p class="tapp-decide__text">Reddedildi.{% if row.decisionReasonCode %} Gerekçe: {{ reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) }}{% endif %}</p>
+            </div>
+        {% else %}
+            <div class="tapp-decide tapp-decide--neutral">
+                <p class="tapp-decide__text">{{ status_labels[code]|default(code) }}.{% if row.decisionReasonCode %} Not: {{ reject_reasons[row.decisionReasonCode]|default(legacy_reason_label) }}{% endif %}</p>
             </div>
         {% endif %}
     </div>
