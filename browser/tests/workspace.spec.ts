@@ -39,7 +39,7 @@ test('expert workspace can start content but not publish', async ({ browser }, i
   const session = await openAs(browser, manifest().users.expert);
   await session.page.setViewportSize({ width: 1280, height: 900 });
   await session.page.goto('/calisma-alani');
-  await expect(session.page.getByRole('link', { name: 'Yeni içerik' })).toBeVisible();
+  await expect(session.page.getByRole('link', { name: 'Yeni içerik', exact: true }).first()).toBeVisible();
   await expect(session.page.locator('.panel-role').first()).toHaveText('Uzman Öğretmen');
   await expect(session.page.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);
   await assertLayout(session.page);
