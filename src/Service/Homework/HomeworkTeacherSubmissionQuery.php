@@ -216,6 +216,35 @@ final class HomeworkTeacherSubmissionQuery
         return new HomeworkTeacherPendingEvaluations($total, $out);
     }
 
+    /**
+     * Panel week view: submissions to the teacher's own open homework in [from, to), with whether each
+     * already has an evaluation. Same scope as {@see pendingEvaluations()}.
+     *
+     * @return list<array{submitted_at: \DateTimeImmutable, evaluated: bool}>
+     */
+    public function submissionsBetween(User $actor, \DateTimeImmutable $from, \DateTimeImmutable $to): array
+    {
+        /** @var list<array{submittedAt: mixed, evaluationId: mixed}> $rows */
+        $rows = $this->pendingBase($actor, false)
+            ->select('s.submittedAt AS submittedAt', 'IDENTITY(s.currentEvaluation) AS evaluationId')
+            ->andWhere('s.submittedAt >= :from')
+            ->andWhere('s.submittedAt < :to')
+            ->setParameter('from', $from)
+            ->setParameter('to', $to)
+            ->setMaxResults(2000)
+            ->getQuery()
+            ->getArrayResult();
+        $out = [];
+        foreach ($rows as $row) {
+            $at = $row['submittedAt'] instanceof \DateTimeInterface
+                ? \DateTimeImmutable::createFromInterface($row['submittedAt'])
+                : new \DateTimeImmutable((string) $row['submittedAt'], new \DateTimeZone('UTC'));
+            $out[] = ['submitted_at' => $at, 'evaluated' => null !== $row['evaluationId']];
+        }
+
+        return $out;
+    }
+
     public function submittedDetail(User $actor, Uuid $submissionId): ?HomeworkTeacherSubmissionDetail
     {
         /** @var HomeworkSubmission|null $submission */
@@ -275,7 +304,7 @@ final class HomeworkTeacherSubmissionQuery
         );
     }
 
-    private function pendingBase(User $actor): QueryBuilder
+    private function pendingBase(User $actor, bool $onlyPending = true): QueryBuilder
     {
         $teaches = $this->entityManager->createQueryBuilder()
             ->select('ta.id')
@@ -297,9 +326,12 @@ final class HomeworkTeacherSubmissionQuery
             ->innerJoin('c.academicYear', 'y')
             ->innerJoin('s.studentUser', 'u');
 
+        if ($onlyPending) {
+            $qb->andWhere('s.currentEvaluation IS NULL');
+        }
+
         return $qb
             ->andWhere('s.status = :submitted')
-            ->andWhere('s.currentEvaluation IS NULL')
             ->andWhere('a.assignedByUser = :actor')
             ->andWhere('d.createdByUser = :actor')
             ->andWhere('i.status = :institutionStatus')

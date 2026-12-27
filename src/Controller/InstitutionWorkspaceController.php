@@ -65,6 +65,7 @@ final class InstitutionWorkspaceController extends AbstractController
         private readonly InvitationCodeDigestHasher $hasher,
         private readonly StudentNoteManager $studentNotes,
         private readonly StudentNoteRepository $studentNoteRepository,
+        private readonly \App\Service\InstitutionWeeklyTests $weeklyTests,
     ) {
     }
 
@@ -89,6 +90,7 @@ final class InstitutionWorkspaceController extends AbstractController
             'overview' => $this->query->overview($selected, \count($decision->options) > 1),
             'todo' => $this->query->todo($institution),
             'preview_classrooms' => $previewClassrooms,
+            'week' => $this->weeklyTests->forInstitution($institution),
         ]));
     }
 

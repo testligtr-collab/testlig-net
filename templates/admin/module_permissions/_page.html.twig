@@ -1,0 +1,183 @@
+{#
+    Rol ve modül izinleri — sürüm 3 görünümü (liste ve hesap sayfası ortak).
+    Beklenen: result, filters, role_scopes, grants, detail (null olabilir).
+#}
+{% set status_labels = {
+    'pending_verification': 'Doğrulama bekliyor',
+    'active': 'Aktif',
+    'suspended': 'Askıda',
+    'archived': 'Arşiv'
+} %}
+{% set role_icons = { moderator: 'shield', admin: 'gear', super: 'crown', teacher: 'cap' } %}
+{% set role_tags = { moderator: 'Modül izni alır', admin: 'Rolden gelir', super: 'Tüm izinler', teacher: 'Modül izni almaz' } %}
+{% set module_tones = { 'Öğrenme içeriği': 'teal', 'Soru': 'blue', 'Test ve sınav': 'purple', 'Müfredat': 'orange', 'Tigi': 'amber', 'Destek': 'green' } %}
+{% set module_labels = [] %}
+{% for grant in grants %}{% if grant.moduleLabel not in module_labels %}{% set module_labels = module_labels|merge([grant.moduleLabel]) %}{% endif %}{% endfor %}
+{% set q = filters.q|default('') %}
+<div class="rperm" data-testid="module-permission-page">
+    <section class="rperm-hero">
+        <div class="rperm-hero__text">
+            <span class="rperm-chip">KİŞİLER</span>
+            <h1 class="rperm-hero__title">Rol ve modül izinleri</h1>
+            <p class="rperm-hero__lead">Moderatörlerin içerik, soru, test, müfredat, Tigi ve destek yetkilerini buradan yönetirsin. Her izin ayrı verilir; biri ötekini kendiliğinden açmaz.</p>
+        </div>
+        <div class="rperm-stats">
+            <div class="rperm-stat rperm-stat--teal">
+                <span class="rperm-stat__label"><span class="rperm-stat__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/></svg></span>Moderatör</span>
+                <span class="rperm-stat__value">{{ result.totalCount }}</span>
+            </div>
+            <div class="rperm-stat rperm-stat--blue">
+                <span class="rperm-stat__label"><span class="rperm-stat__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>Modül</span>
+                <span class="rperm-stat__value">{{ module_labels|length }}</span>
+            </div>
+            <div class="rperm-stat rperm-stat--purple">
+                <span class="rperm-stat__label"><span class="rperm-stat__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>İzin türü</span>
+                <span class="rperm-stat__value">{{ grants|length }}</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="rperm-roles-wrap" aria-labelledby="rperm-roles-heading">
+        <h2 class="rperm-h2" id="rperm-roles-heading">Roller ne yapabilir?</h2>
+        <div class="rperm-roles">
+            {% for role in role_scopes %}
+                <article class="rperm-role rperm-role--{{ role.key }}">
+                    <span class="rperm-role__icon" aria-hidden="true">
+                        {% set icon = role_icons[role.key]|default('shield') %}
+                        {% if icon == 'shield' %}
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V7z"/></svg>
+                        {% elseif icon == 'gear' %}
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+                        {% elseif icon == 'crown' %}
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>
+                        {% else %}
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4z"/><path d="M7 9v5c0 1.5 2.2 3 5 3s5-1.5 5-3V9"/></svg>
+                        {% endif %}
+                    </span>
+                    <h3 class="rperm-role__title">{{ role.label }}</h3>
+                    <p class="rperm-role__text"><strong>{{ role.lead }}</strong> {{ role.detail }}</p>
+                    <span class="rperm-role__tag">{{ role_tags[role.key]|default('') }}</span>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div class="rperm-split">
+        <section class="rperm-list" aria-labelledby="module-permission-list-heading">
+            <div class="rperm-list__head">
+                <h2 class="rperm-h2" id="module-permission-list-heading">Moderatör hesapları</h2>
+                <span class="rperm-count">{{ result.totalCount }} hesap</span>
+            </div>
+            <form class="rperm-search" method="get" action="{{ path('app_admin_module_permissions') }}" aria-label="Moderatör hesaplarında ara">
+                <div class="rperm-search__box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    <label class="visually-hidden" for="module-permission-filter-q">Hesap ara</label>
+                    <input id="module-permission-filter-q" type="search" name="q" value="{{ q }}" placeholder="Ad, soyad veya e-posta ile ara" autocomplete="off">
+                </div>
+                <button class="rperm-btn rperm-btn--light" type="submit">Ara</button>
+                {% if q != '' %}<a class="rperm-clear" href="{{ path('app_admin_module_permissions') }}">Temizle</a>{% endif %}
+            </form>
+
+            {% if result.items is empty %}
+                <div class="rperm-empty">
+                    <span class="rperm-empty__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V7z"/><path d="M12 9v4M12 16h.01"/></svg></span>
+                    {% if q != '' %}
+                        <strong>Kayıt yok</strong>
+                        <span>Filtrelere uygun hesap bulunamadı.</span>
+                    {% else %}
+                        <strong>Henüz moderatör hesabı yok</strong>
+                        <span>Bir kullanıcıya moderatör rolü verdiğinde burada görünür ve modül izinlerini buradan açarsın.</span>
+                        <a class="rperm-btn rperm-btn--teal" href="{{ path('app_admin_users') }}">Kullanıcılara git</a>
+                    {% endif %}
+                </div>
+            {% else %}
+                <ul class="rperm-rows">
+                    {% for row in result.items %}
+                        {% set on = detail and detail.id == row.id %}
+                        {% set parts = row.fullName|split(' ') %}
+                        <li>
+                            <a class="rperm-row{{ on ? ' is-selected' : '' }}" href="{{ path('app_admin_module_permission', { id: row.id }) }}"{% if on %} aria-current="true"{% endif %}>
+                                <span class="rperm-avatar" aria-hidden="true">{{ (parts|first|slice(0, 1) ~ (parts|length > 1 ? parts|last|slice(0, 1) : ''))|upper }}</span>
+                                <span class="rperm-row__text">
+                                    <span class="rperm-row__name" data-testid="module-account-name" title="{{ row.fullName }}">{{ row.fullName }}</span>
+                                    <span class="rperm-row__mail" title="{{ row.email }}">{{ row.email }}</span>
+                                </span>
+                                <span class="rperm-row__side">
+                                    <span class="rperm-row__count">{{ row.directGrantCount }} izin</span>
+                                    <span class="rperm-row__meta">{{ row.roleLabel }} · {{ status_labels[row.status]|default('Belirtilmemiş') }}</span>
+                                </span>
+                                <span class="visually-hidden">İzinleri düzenle</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+                {% include 'admin/_ui/pagination.html.twig' with {
+                    result: result,
+                    route: 'app_admin_module_permissions',
+                    query: { q: q },
+                    noun: 'hesap'
+                } only %}
+            {% endif %}
+        </section>
+
+        <section class="rperm-editor" aria-labelledby="rperm-editor-heading">
+            {% if detail %}
+                {% set dparts = detail.fullName|split(' ') %}
+                <header class="rperm-editor__head">
+                    <span class="rperm-avatar rperm-avatar--lg" aria-hidden="true">{{ (dparts|first|slice(0, 1) ~ (dparts|length > 1 ? dparts|last|slice(0, 1) : ''))|upper }}</span>
+                    <div class="rperm-editor__who">
+                        <h2 id="rperm-editor-heading" data-testid="user-detail-name">{{ detail.fullName }}</h2>
+                        <p><span data-testid="user-detail-email">{{ detail.email }}</span> · {{ detail.roleLabel }} · {{ status_labels[detail.status]|default('Belirtilmemiş') }}</p>
+                    </div>
+                    <span class="rperm-count rperm-count--light">{{ detail.grantCodes|length }} / {{ grants|length }} izin açık</span>
+                </header>
+                <form class="rperm-editor__body" method="post" action="{{ path('app_admin_module_permission_save', { id: detail.id }) }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('module_permissions_' ~ detail.id) }}">
+                    <input type="hidden" name="version" value="{{ detail.version }}">
+                    {% if not detail.appliesNow %}
+                        {% include 'admin/_ui/notice.html.twig' with { tone: 'warning', title: 'Bilmen gereken', body: 'Doğrudan izin, hesap aktif ve e-postası doğrulanmışken uygulanır.', role: 'note' } only %}
+                    {% endif %}
+                    {% for grant in grants %}
+                        {% set tone = module_tones[grant.moduleLabel]|default('teal') %}
+                        <label class="rperm-perm">
+                            <span class="rperm-perm__chip rperm-perm__chip--{{ tone }}" aria-hidden="true">{{ grant.moduleLabel|slice(0, 2) }}</span>
+                            <span class="rperm-perm__text">
+                                <strong>{{ grant.moduleLabel }} · {{ grant.actionLabel }}</strong>
+                                <small>{{ grant.protectedLabel }} {{ grant.roleAccessLabel }}</small>
+                            </span>
+                            <input class="rperm-switch" type="checkbox" role="switch" name="permissions[]" value="{{ grant.value }}" {% if grant.value in detail.grantCodes %}checked{% endif %}>
+                        </label>
+                    {% endfor %}
+                    <p class="rperm-muted">Kurum içeriğinde üyelik ve sahiplik şartı durur; modül izni onun yerine geçmez. Değişiklik işlem geçmişine yazılır.</p>
+                    <div class="rperm-actions">
+                        <a class="rperm-link" href="{{ path('app_admin_user_detail', { id: detail.id }) }}">Kullanıcı detayı</a>
+                        <a class="rperm-btn rperm-btn--light" href="{{ path('app_admin_module_permissions') }}">Vazgeç</a>
+                        <button class="rperm-btn rperm-btn--teal" type="submit">İzinleri kaydet</button>
+                    </div>
+                </form>
+            {% else %}
+                <header class="rperm-editor__head">
+                    <span class="rperm-avatar rperm-avatar--lg" aria-hidden="true">—</span>
+                    <div class="rperm-editor__who">
+                        <h2 id="rperm-editor-heading">Modül izinleri</h2>
+                        <p>Önce bir moderatör seç.</p>
+                    </div>
+                </header>
+                <div class="rperm-editor__body">
+                    {% for grant in grants %}
+                        {% set tone = module_tones[grant.moduleLabel]|default('teal') %}
+                        <div class="rperm-perm is-disabled">
+                            <span class="rperm-perm__chip rperm-perm__chip--{{ tone }}" aria-hidden="true">{{ grant.moduleLabel|slice(0, 2) }}</span>
+                            <span class="rperm-perm__text"><strong>{{ grant.moduleLabel }} · {{ grant.actionLabel }}</strong><small>{{ grant.protectedLabel }}</small></span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+    </div>
+
+    <div class="rperm-note" role="note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span>Global roller kullanıcı detayından yönetilir. Ödeme, denetim ve operasyon izinleri bu ekrandan devredilmez.</span>
+    </div>
+</div>

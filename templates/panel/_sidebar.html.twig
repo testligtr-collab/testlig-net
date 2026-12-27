@@ -1,4 +1,20 @@
 {# @var pnl array from panel_nav() #}
+{% set nav_tones = {
+    dashboard: 'blue', overview: 'blue', courses: 'blue', games: 'pink', simulations: 'green', tests: 'purple', homeworks: 'orange',
+    qna: 'teal', library: 'amber', mistakes: 'red', saved: 'amber', gaps: 'green', report_card: 'blue', achievements: 'amber',
+    history: 'purple', calendar: 'teal', attendance: 'amber', notes: 'purple', announcements: 'red', notifications: 'orange',
+    support: 'teal', profile: 'blue', children: 'blue', classrooms: 'blue', personal: 'teal', documents: 'amber', contents: 'pink',
+    questions: 'amber', question_bank: 'amber', teachers: 'purple', students: 'teal', years: 'green', mastery_report: 'blue',
+    curriculum: 'green', tigi: 'teal', support_desk: 'orange',
+} %}
+{% set nav_icons = {
+    dashboard: 'home', overview: 'home', courses: 'book', games: 'flag', simulations: 'layers', tests: 'test', homeworks: 'file',
+    qna: 'chat', library: 'book', mistakes: 'q', saved: 'layers', gaps: 'chart', report_card: 'chart', achievements: 'flag',
+    history: 'test', calendar: 'cal', attendance: 'cal', notes: 'chat', announcements: 'mega', notifications: 'bell',
+    support: 'help', profile: 'user', children: 'user', classrooms: 'class', personal: 'people', documents: 'file', contents: 'book',
+    questions: 'q', question_bank: 'q', teachers: 'people', students: 'people', years: 'cal', mastery_report: 'chart',
+    curriculum: 'layers', tigi: 'bot', support_desk: 'inbox',
+} %}
 <aside class="pnl-sidebar pui-sidebar" id="{{ pnl.sidebar_id }}" data-panel-shell-target="sidebar">
     <div class="pnl-sidebar__brand pui-sidebar__brand">
         <a class="pui-brand" href="{{ pnl.brand_href }}">
@@ -15,9 +31,10 @@
             <ul class="pnl-nav pui-nav" role="list">
                 {% for item in group.items %}
                     <li>
-                        <a class="pnl-nav__link pui-nav__link" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>
-                            {% include 'components/admin_icon.html.twig' with {icon: item.icon} only %}
+                        <a class="pnl-nav__link pui-nav__link pui-tone--{{ nav_tones[item.id]|default('blue') }}" href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>
+                            <span class="pui-nav__chip" aria-hidden="true">{% include 'panel/_v3_icon.html.twig' with {name: nav_icons[item.id]|default('help'), size: 17} only %}</span>
                             <span class="pnl-nav__label">{{ item.label }}</span>
+                            {% if item.badge|default(0) > 0 %}<span class="pui-nav__badge">{{ item.badge }}</span>{% endif %}
                         </a>
                     </li>
                 {% endfor %}
@@ -25,10 +42,11 @@
         {% endfor %}
     </nav>
     <div class="pui-help-card">
+        <span class="pui-help-card__glow" aria-hidden="true"></span>
         <img class="pui-help-card__face" src="/images/panel/tigi-face.webp" alt="" width="64" height="64">
         <span class="pui-help-card__title">Yardım mı lazım?</span>
-        <p class="pui-help-card__text">Takıldığın bir yer olursa Destek'ten bize yazabilirsin.</p>
-        <a class="pui-help-card__link" href="{{ path('app_support_index') }}">Destek'e yaz</a>
+        <p class="pui-help-card__text">Tigi bu panelin her adımını anlatır.</p>
+        <a class="pui-help-card__link" href="{{ path('app_support_index') }}" data-tigi-open>Tigi’ye sor</a>
     </div>
     <div class="pui-sidebar__user">
         <div class="pui-user-card">
@@ -37,16 +55,20 @@
                 <span class="pui-user-card__name">{{ panel_user_name != '' ? panel_user_name : pnl.role_label }}</span>
                 <span class="pui-user-card__meta">{{ panel_context_role|default(panel_role_label|default(pnl.role_label)) }}</span>
             </div>
-        </div>
-        <div class="pui-user-card__actions">
-            {% if is_granted('ADMIN_SHELL_ACCESS') %}
-                <a href="{{ path('app_admin_dashboard') }}">Yönetim paneli</a>
-            {% endif %}
-            <a href="{{ pnl.account_href }}">Hesabım</a>
+            <a class="pui-user-card__icon" href="{{ pnl.account_href }}" aria-label="Hesabım" title="Hesabım">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+            </a>
             <form method="post" action="{{ path('app_logout') }}" class="logout-form">
                 <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
-                <button type="submit">Çıkış</button>
+                <button type="submit" class="pui-user-card__icon pui-user-card__icon--out" aria-label="Çıkış" title="Çıkış">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"></path></svg>
+                </button>
             </form>
         </div>
+        {% if is_granted('ADMIN_SHELL_ACCESS') %}
+            <div class="pui-user-card__actions">
+                <a href="{{ path('app_admin_dashboard') }}">Yönetim paneli</a>
+            </div>
+        {% endif %}
     </div>
 </aside>
