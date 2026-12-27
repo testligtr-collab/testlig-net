@@ -46,7 +46,7 @@ final class AdminSimulationsController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function index(Request $request): Response
     {
-        $list = $this->workbench->list(LearningContentType::Simulation, $request->query->getInt('page', 1));
+        $list = $this->workbench->list(LearningContentType::Simulation, $request->query->getInt('page', 1), $request->query->all());
 
         return $this->renderAdmin('admin/interactive/index.html.twig', $list + [
             'kind' => 'simulations',
@@ -147,6 +147,44 @@ final class AdminSimulationsController extends AdminBaseController
         });
     }
 
+    #[Route('/yonetim/bolum/simulasyonlar/toplu', name: 'app_admin_simulations_bulk', methods: ['POST'], priority: 10)]
+    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    public function bulk(Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('interactive_bulk_simulations', (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
+        }
+        $raw = $request->request->all('ids');
+        $ids = array_values(array_filter($raw, static fn (mixed $id): bool => \is_string($id) && Uuid::isValid($id)));
+        if ([] === $ids) {
+            $this->addFlash('warning', 'Önce listeden en az bir kayıt seç.');
+        } elseif ('submit' === $request->request->getString('islem')) {
+            $result = $this->workbench->bulkSubmit(LearningContentType::Simulation, $ids, $this->requireActorUser());
+            $this->addFlash('success', \sprintf('%d kayıt incelemeye gönderildi.', $result['sent']).($result['skipped'] > 0 ? \sprintf(' %d kayıt taslak olmadığı ya da gönderilemediği için atlandı.', $result['skipped']) : ''));
+        } elseif ('publish' === $request->request->getString('islem')) {
+            $result = $this->workbench->bulkPublish(LearningContentType::Simulation, $ids, $this->requireActorUser());
+            $message = \sprintf('%d kayıt yayımlandı.', $result['published']);
+            if ($result['own'] > 0) {
+                $message .= \sprintf(' %d kaydı sen hazırladığın için atlandı; onlarını başka bir yayın yetkilisi verir.', $result['own']);
+            }
+            if ($result['skipped'] > 0) {
+                $message .= \sprintf(' %d kayıt incelemede olmadığı ya da yayın kuralını geçmediği için atlandı.', $result['skipped']);
+            }
+            $this->addFlash($result['published'] > 0 ? 'success' : 'warning', $message);
+        } else {
+            $this->addFlash('error', 'Bu toplu işlem desteklenmiyor.');
+        }
+
+        return $this->redirect($this->safeBack($request) ?? $this->generateUrl('app_admin_simulations'));
+    }
+
+    private function safeBack(Request $request): ?string
+    {
+        $back = $request->request->getString('_back');
+
+        return 1 === preg_match('#^/yonetim/bolum/(oyunlar|simulasyonlar)(\?[^\s]*)?$#', $back) ? $back : null;
+    }
+
     /**
      * @param callable(string): void $action
      */
@@ -164,7 +202,9 @@ final class AdminSimulationsController extends AdminBaseController
             $this->addFlash('error', $e->getMessage());
         }
 
-        return $this->redirectToRoute('app_admin_simulation', ['id' => $id]);
+        $back = $this->safeBack($request);
+
+        return null !== $back ? $this->redirect($back) : $this->redirectToRoute('app_admin_simulation', ['id' => $id]);
     }
 
     #[Route('/yonetim/bolum/simulasyonlar/yeni', name: 'app_admin_simulations_new', methods: ['GET', 'POST'], priority: 10)]
