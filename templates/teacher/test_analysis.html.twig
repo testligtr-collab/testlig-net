@@ -23,6 +23,18 @@
         </div>
     </header>
 
+    {% if analysis.hardest|default([]) is not empty %}
+        <section class="pui-hardest" aria-labelledby="hardest-title" data-testid="analysis-hardest">
+            <h2 id="hardest-title" class="pui-hardest__title">En çok zorlanılan sorular</h2>
+            {% include 'panel/_pui_stats.html.twig' with {label: 'En zor sorular', items: analysis.hardest|map(item => {
+                label: item.label ~ '. soru',
+                value: (item.correctRate|default('—')) ~ ' doğru',
+                tone: item.correctRatio < 0.4 ? 'bad' : (item.correctRatio < 0.7 ? 'warn' : 'ok'),
+                note: item.stem|length > 60 ? item.stem|slice(0, 60) ~ '…' : item.stem,
+            })} only %}
+        </section>
+    {% endif %}
+
     <h2>Kazanım başarısı</h2>
     {% if analysis.outcomes is empty %}
         <p class="pui-muted-copy">Bu test için henüz kazanım satırı yok.</p>

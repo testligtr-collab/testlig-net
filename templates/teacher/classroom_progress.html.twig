@@ -17,10 +17,22 @@
     {% if students is empty %}
         <p>Bu sınıfta etkin öğrenci yok.</p>
     {% else %}
-        <ul class="pui-list-cards" data-testid="progress-students">
-            {% for student in students %}
-                <li class="pui-list-card">
+        {% set scored = students|filter(s => s.average is not null) %}
+        {% include 'panel/_pui_stats.html.twig' with {label: 'Sınıf özeti', items: [
+            {label: 'Öğrenci', value: students|length},
+            {label: 'Sınıf ortalaması', value: scored is empty ? '—' : '%' ~ ((scored|reduce((c, s) => c + s.average, 0)) / (scored|length))|round, tone: 'accent'},
+            {label: 'Takip edilmeli', value: students|filter(s => s.watch)|length, tone: students|filter(s => s.watch)|length > 0 ? 'bad' : 'ok', note: 'ortalama %50 altı, en az 2 sonuç'},
+        ]} only %}
+        <ul class="pui-list-cards pui-student-rows" data-testid="progress-students">
+            {% for student in students|sort((a, b) => (b.watch <=> a.watch) ?: (a.name <=> b.name)) %}
+                <li class="pui-list-card{{ student.watch ? ' is-watch' : '' }}">
                     <a href="{{ path('app_teacher_student_progress', {reference: reference, student: student.reference}) }}">{{ student.name }}</a>
+                    {% if student.average is not null %}
+                        {% include 'panel/_pui_progress.html.twig' with {progress: {done: student.results, total: student.results, percent: student.average}, label: 'Ortalama %' ~ student.average ~ ' · ' ~ student.results ~ ' sonuç'} only %}
+                    {% else %}
+                        <span class="pui-progress__label">Henüz sonuç yok</span>
+                    {% endif %}
+                    {% if student.watch %}<span class="pui-pill pui-pill--warn" data-testid="student-watch">Takip et</span>{% endif %}
                 </li>
             {% endfor %}
         </ul>

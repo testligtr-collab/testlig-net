@@ -2123,3 +2123,8 @@ body[data-panel-role] .pui-content .btn {
 .v3-course:hover { box-shadow: 0 10px 24px rgba(15, 23, 42, .08); }
 .v3-course__name { font-weight: 800; font-size: 15px; }
 .v3-course__cta { margin-top: auto; font-size: 13px; font-weight: 800; color: var(--pui-accent, #3550E6); }
+.pui-hardest { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 16px; }
+.pui-hardest__title { margin: 0; font-size: 16px; font-weight: 800; }
+.pui-student-rows .pui-list-card { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(160px, 2fr) auto; align-items: center; gap: 12px; }
+.pui-student-rows .pui-list-card.is-watch { background: #FFF8F8; border-color: #FECDD3; }
+@media (max-width: 639.98px) { .pui-student-rows .pui-list-card { grid-template-columns: 1fr; } }

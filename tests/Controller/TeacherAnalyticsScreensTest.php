@@ -82,12 +82,16 @@ final class TeacherAnalyticsScreensTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="analysis-outcomes"]', 'lo_m13a');
         self::assertSelectorTextContains('[data-testid="analysis-items"]', '%0');
         self::assertSelectorTextContains('[data-testid="analysis-items"]', 'A (1)');
+        self::assertSelectorTextContains('[data-testid="analysis-hardest"]', 'En çok zorlanılan sorular');
+        self::assertSelectorTextContains('[data-testid="analysis-hardest"]', '%0 doğru');
         self::assertStringNotContainsString('opt_a', (string) $client->getResponse()->getContent());
         self::assertStringNotContainsString('style=', (string) $client->getResponse()->getContent());
 
         $client->request('GET', '/ogretmen/siniflar/'.$classroomRef.'/gelisim');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('[data-testid="progress-students"]', 'A U');
+        self::assertSelectorTextContains('[data-testid="progress-students"]', 'Ortalama %');
+        self::assertSelectorTextContains('.pui-stats', 'Sınıf ortalaması');
 
         $client->request('GET', '/ogretmen/siniflar/'.$classroomRef.'/gelisim/'.$studentRef);
         self::assertResponseIsSuccessful();
