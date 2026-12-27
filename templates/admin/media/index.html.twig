@@ -10,13 +10,19 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page aui-media">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Medya',
-            title: 'Medya ve depolama',
-            description: 'Platform kapsamındaki kayıtlı medya varlıklarını buradan gör. Liste, depolama sunucusuna istek atmadan kayıt bilgisinden gelir.'
-        } only %}
+      <div class="edu edu--media">
+        <section class="edu-hero" aria-labelledby="media-page-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Platform medyası</span>
+                <h1 class="edu-hero__title" id="media-page-title">Medya ve depolama</h1>
+                <p class="edu-hero__lead">Platform kapsamındaki kayıtlı medya varlıklarını buradan gör. Liste, depolama sunucusuna istek atmadan kayıt bilgisinden gelir.</p>
+            </div>
+            
+        </section>
 
         {% if rows is empty %}
             <h2 id="media-list-heading" class="sr-only">Medya kayıtları</h2>
@@ -86,5 +92,6 @@
                 {% endblock %}
             {% endembed %}
         {% endif %}
+      </div>
     </div>
 {% endblock %}

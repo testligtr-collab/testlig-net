@@ -10,92 +10,96 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
+    {% set waiting_pdf = rows|filter(r => r.can_approve_pdf)|length %}
+    {% set waiting_publish = rows|filter(r => r.status == 'İncelemede' and not r.can_approve_pdf)|length %}
     <div class="container-xl aui-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Medya',
-            title: 'Doküman kuyruğu',
-            description: 'Öğretmen PDF yüklemeleri. Önce PDF onaylanır, sonra yayımlanır. Yükleyen kendi kaydını yayımlayamaz.'
-        } only %}
+        <div class="edu">
+            <section class="edu-hero" aria-labelledby="docq-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">{{ rows|length }} doküman</span>
+                    <h1 class="edu-hero__title" id="docq-title">Doküman kuyruğu</h1>
+                    <p class="edu-hero__lead">Öğretmen PDF yüklemeleri. İki adım var: önce PDF onaylanır, sonra yayımlanır. Yükleyen kendi kaydını yayımlayamaz.</p>
+                </div>
+                <div class="edu-facts">
+                    <div class="edu-fact"><span>PDF onayı bekliyor</span><strong>{{ waiting_pdf }}</strong></div>
+                    <div class="edu-fact"><span>Yayın bekliyor</span><strong>{{ waiting_publish }}</strong></div>
+                </div>
+            </section>
 
-        <form class="aui-filters" method="get" action="{{ path('app_admin_document_library') }}">
-            <label for="admin-doc-subject">Ders</label>
-            <select id="admin-doc-subject" name="ders">
-                <option value="">Tümü</option>
-                {% for subject in choices.subjects %}
-                    <option value="{{ subject.id }}"{% if subject.id == filter_subject %} selected{% endif %}>{{ subject.name }}</option>
-                {% endfor %}
-            </select>
-            <label for="admin-doc-grade">Sınıf</label>
-            <select id="admin-doc-grade" name="sinif">
-                <option value="">Tümü</option>
-                {% for grade in choices.grades %}
-                    <option value="{{ grade.value }}"{% if grade.value == filter_grade %} selected{% endif %}>{{ grade.label }}</option>
-                {% endfor %}
-            </select>
-            <label for="admin-doc-topic">Konu</label>
-            <select id="admin-doc-topic" name="konu">
-                <option value="">Tümü</option>
-                {% for topic in choices.topics %}
-                    <option value="{{ topic.id }}"{% if topic.id == filter_topic %} selected{% endif %}>{{ topic.label }}</option>
-                {% endfor %}
-            </select>
-            <label for="admin-doc-status">Durum</label>
-            <select id="admin-doc-status" name="durum">
-                <option value="">Tümü</option>
-                <option value="in_review"{% if filter_status == 'in_review' %} selected{% endif %}>İncelemede</option>
-                <option value="published"{% if filter_status == 'published' %} selected{% endif %}>Yayında</option>
-            </select>
-            <button class="btn btn-sm btn-outline-secondary" type="submit">Süz</button>
-        </form>
+            <form class="edu-filter" method="get" action="{{ path('app_admin_document_library') }}" aria-label="Kuyruğu süz">
+                <label class="edu-field" for="admin-doc-subject">Ders
+                    <select id="admin-doc-subject" name="ders">
+                        <option value="">Tümü</option>
+                        {% for subject in choices.subjects %}<option value="{{ subject.id }}"{% if subject.id == filter_subject %} selected{% endif %}>{{ subject.name }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label class="edu-field" for="admin-doc-grade">Sınıf
+                    <select id="admin-doc-grade" name="sinif">
+                        <option value="">Tümü</option>
+                        {% for grade in choices.grades %}<option value="{{ grade.value }}"{% if grade.value == filter_grade %} selected{% endif %}>{{ grade.label }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label class="edu-field" for="admin-doc-topic">Konu
+                    <select id="admin-doc-topic" name="konu">
+                        <option value="">Tümü</option>
+                        {% for topic in choices.topics %}<option value="{{ topic.id }}"{% if topic.id == filter_topic %} selected{% endif %}>{{ topic.label }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label class="edu-field" for="admin-doc-status">Durum
+                    <select id="admin-doc-status" name="durum">
+                        <option value="">Tümü</option>
+                        <option value="in_review"{% if filter_status == 'in_review' %} selected{% endif %}>İncelemede</option>
+                        <option value="published"{% if filter_status == 'published' %} selected{% endif %}>Yayında</option>
+                    </select>
+                </label>
+                <button class="edu-btn edu-btn--primary" type="submit">Süz</button>
+            </form>
 
-        {% if rows is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Kuyruk boş',
-                body: 'İnceleme bekleyen öğretmen dokümanı yok.',
-                count_label: '0 kayıt'
-            } only %}
-        {% else %}
-            <table class="table" data-testid="admin-document-queue">
-                <thead>
-                    <tr>
-                        <th scope="col">Başlık</th>
-                        <th scope="col">Ders</th>
-                        <th scope="col">Sınıf</th>
-                        <th scope="col">Konu</th>
-                        <th scope="col">Durum</th>
-                        <th scope="col">PDF</th>
-                        <th scope="col">İşlem</th>
-                    </tr>
-                </thead>
-                <tbody>
+            {% if rows is empty %}
+                {% include 'admin/_ui/empty_state.html.twig' with {
+                    title: 'Kuyruk boş',
+                    body: 'İnceleme bekleyen öğretmen dokümanı yok.',
+                    count_label: '0 kayıt'
+                } only %}
+            {% else %}
+                <ul class="edu-queue" data-testid="admin-document-queue">
                     {% for row in rows %}
-                        <tr>
-                            <td>{{ row.title }}</td>
-                            <td>{{ row.subject }}</td>
-                            <td>{{ row.grade }}. sınıf</td>
-                            <td>{{ row.topic }}</td>
-                            <td>{{ row.status }}</td>
-                            <td>{{ row.pdf_status }}</td>
-                            <td>
-                                <a href="{{ row.preview }}">Önizle</a>
+                        {% set step = row.can_approve_pdf ? 'pdf' : (row.status == 'Yayında' ? 'done' : 'publish') %}
+                        <li class="edu-qcard edu-qcard--{{ step }}">
+                            <span class="edu-qcard__sheet" aria-hidden="true">PDF</span>
+                            <div class="edu-qcard__main">
+                                <strong class="edu-qcard__title">{{ row.title }}</strong>
+                                <span class="edu-qcard__meta">{{ row.subject }} · {{ row.grade }}. sınıf · {{ row.topic }}</span>
+                                <span class="edu-qcard__meta">Yükleyen: <strong>{{ row.author }}</strong></span>
+                            </div>
+                            <ol class="edu-steps" aria-label="Onay adımları">
+                                <li class="{{ step == 'pdf' ? 'is-wait' : 'is-done' }}"><span>1</span>PDF onayı · {{ row.pdf_status }}</li>
+                                <li class="{{ step == 'done' ? 'is-done' : (step == 'publish' ? 'is-wait' : '') }}"><span>2</span>Yayın · {{ row.status }}</li>
+                            </ol>
+                            <div class="edu-qcard__actions">
+                                <a class="edu-btn" href="{{ row.preview }}">Önizle</a>
                                 {% if row.can_approve_pdf %}
                                     <form method="post" action="{{ path('app_admin_document_library_approve', {reference: row.reference}) }}">
                                         <input type="hidden" name="_token" value="{{ csrf_token('admin_document_library_approve') }}">
-                                        <button class="btn btn-sm btn-outline-secondary" type="submit">PDF onayla</button>
+                                        <button class="edu-btn edu-btn--green" type="submit">PDF'i onayla</button>
                                     </form>
                                 {% endif %}
                                 {% if row.can_publish %}
                                     <form method="post" action="{{ path('app_admin_document_library_publish', {reference: row.reference}) }}">
                                         <input type="hidden" name="_token" value="{{ csrf_token('admin_document_library_publish') }}">
-                                        <button class="btn btn-sm btn-primary" type="submit">Yayınla</button>
+                                        <button class="edu-btn edu-btn--primary" type="submit">Yayımla</button>
                                     </form>
+                                {% elseif step == 'publish' %}
+                                    <span class="edu-qcard__hint">Yükleyen kendi kaydını yayımlayamaz.</span>
                                 {% endif %}
-                            </td>
-                        </tr>
+                            </div>
+                        </li>
                     {% endfor %}
-                </tbody>
-            </table>
-        {% endif %}
+                </ul>
+            {% endif %}
+        </div>
     </div>
 {% endblock %}

@@ -235,3 +235,38 @@ body.is-admin-panel .aui-page a.edu-grade.is-current:not(.btn):not(.aui-btn):not
 .edu--curriculum .aui-section-title { font-size: 18px; font-weight: 800; }
 body.is-admin-panel .aui-page .edu--curriculum a.aui-grade.is-selected:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge) { color: #fff; }
 .edu--top { margin-bottom: 16px; }
+
+/* Medya: doküman kuyruğu kartları, adımlar, formlar */
+.edu-queue { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.edu-qcard { background: #fff; border: 1px solid #E5E9F2; border-left: 4px solid #F59E0B; border-radius: 18px; padding: 14px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.edu-qcard--publish { border-left-color: #3B82F6; }
+.edu-qcard--done { border-left-color: #22C55E; }
+.edu-qcard__sheet { width: 56px; height: 72px; flex: none; border-radius: 8px; background: #F8FAFC; border: 1px solid #E5E9F2; display: flex; align-items: center; justify-content: center; color: #B91C1C; font-weight: 800; font-size: 12px; }
+.edu-qcard__main { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.edu-qcard__title { font-size: 15px; overflow-wrap: anywhere; }
+.edu-qcard__meta { font-size: 12px; color: #64748B; }
+.edu-qcard__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.edu-qcard__actions form { margin: 0; }
+.edu-qcard__hint { font-size: 12px; color: #64748B; max-width: 180px; }
+.edu-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; min-width: 190px; }
+.edu-steps li { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #64748B; }
+.edu-steps li span { width: 18px; height: 18px; border-radius: 50%; background: #CBD5E1; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; }
+.edu-steps li.is-done { color: #166534; }
+.edu-steps li.is-done span { background: #16A34A; }
+.edu-steps li.is-wait { color: #92400E; }
+.edu-steps li.is-wait span { background: #F59E0B; }
+.edu-row__thumb--wide { width: 72px; }
+.edu-row form { margin: 0; }
+.edu-form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.edu-form__field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #64748B; margin: 0; }
+.edu-form__field input, .edu-form__field select, .edu-form__field textarea { border: 1px solid #E5E9F2; border-radius: 10px; padding: 9px 10px; font-size: 14px; color: #0F172A; background: #fff; font-family: inherit; }
+.edu-form__field input:focus, .edu-form__field select:focus, .edu-form__field textarea:focus { outline: 0; border-color: #FB923C; box-shadow: 0 0 0 3px rgba(251, 146, 60, .2); }
+
+/* Medya envanter tabloları (dokümanlar, videolar, depolama) */
+.edu--media .card { border-radius: 20px; border-color: #E5E9F2; box-shadow: none; overflow: hidden; }
+.edu--media .table thead th { background: #F8FAFC; font-size: 12px; color: #64748B; text-transform: none; letter-spacing: 0; }
+.edu--media .table tbody tr:hover { background: #FFFBF5; }
+.edu--media .tl-doc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.edu--media .tl-doc-tabs .btn { border-radius: 12px; font-weight: 800; }
+.edu--media .tl-doc-tabs .btn.is-current { background: #0F1B3D; border-color: #0F1B3D; color: #fff; }
+.edu--media .tl-docs-preview { border-radius: 20px; }

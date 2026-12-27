@@ -2,62 +2,77 @@
 
 {% block title %}Video kataloğu — Testlig{% endblock %}
 
-{% block panel_stylesheets %}
-    {{ parent() }}
-    <link rel="stylesheet" href="{{ mapped_asset('styles/video-library.css') }}">
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Video kataloğu' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
-<div class="container-xl aui-page video-library-admin">
-    {% include 'admin/_ui/page_header.html.twig' with {
-        pretitle: 'Medya',
-        title: 'Video kataloğu',
-        description: 'YouTube veya Vimeo bağlantısı yayımlanmış bir konuya bağlanır. Dosya yükleme yoktur. Taslak öğrenciye görünmez.',
-    } only %}
+<div class="container-xl aui-page">
+  <div class="edu">
+    <section class="edu-hero" aria-labelledby="vcat-title">
+        <div class="edu-hero__text">
+            <span class="edu-chip">{{ rows|length }} video</span>
+            <h1 class="edu-hero__title" id="vcat-title">Video kataloğu</h1>
+            <p class="edu-hero__lead">YouTube veya Vimeo bağlantısı yayımlanmış bir konuya bağlanır. Dosya yükleme yoktur. Taslak öğrenciye görünmez.</p>
+        </div>
+    </section>
 
     {% if error_message %}
-        <p data-testid="video-library-error">{{ error_message }}</p>
+        <p class="edu-alert" data-testid="video-library-error">{{ error_message }}</p>
     {% endif %}
 
-    <form method="post" action="{{ path('app_admin_video_library_create') }}" class="video-library-form">
-        <input type="hidden" name="_token" value="{{ csrf_token('admin_video_library_create') }}">
-        <label>Başlık <input name="title" required maxlength="180"></label>
-        <label>Açıklama <textarea name="description" maxlength="500"></textarea></label>
-        <label>YouTube veya Vimeo bağlantısı <input name="url" required maxlength="300"></label>
-        <label>Konu
-            <select name="topic_id" required>
-                <option value="">Konu seçin</option>
-                {% for topic in topics %}
-                    <option value="{{ topic.id }}">{{ topic.label }}</option>
-                {% endfor %}
-            </select>
-        </label>
-        <button type="submit">Taslak ekle</button>
-    </form>
-
-    <ul data-testid="video-library-list">
-        {% for row in rows %}
-            <li>
-                <strong>{{ row.title }}</strong>
-                <span>{{ row.status_label }}</span>
-                <span>{{ row.provider_label }}</span>
-                <p>{{ row.topic_label }}</p>
-                {% if row.description %}<p>{{ row.description }}</p>{% endif %}
-                {% if row.status == 'draft' %}
-                    <form method="post" action="{{ path('app_admin_video_library_publish', {id: row.id}) }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('admin_video_library_publish') }}">
-                        <button type="submit" data-testid="video-library-publish">Yayımla</button>
-                    </form>
+    <div class="edu-split">
+        <section class="edu-list" aria-labelledby="vcat-list-title">
+            <div class="edu-list__head"><span id="vcat-list-title">Katalog videoları · {{ rows|length }}</span><span>Yeni eklenen taslak olarak başlar</span></div>
+            <ul class="edu-list__items" data-testid="video-library-list">
+                {% for row in rows %}
+                    <li class="edu-row">
+                        <span class="edu-row__thumb edu-row__thumb--video edu-row__thumb--wide" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+                        <div class="edu-row__main">
+                            <strong class="edu-row__title">{{ row.title }}</strong>
+                            <span class="edu-row__meta">{{ row.topic_label }}</span>
+                            {% if row.description %}<span class="edu-row__meta">{{ row.description }}</span>{% endif %}
+                        </div>
+                        <span class="edu-pill edu-pill--{{ row.provider_label == 'YouTube' ? 'hot' : 'content' }}">{{ row.provider_label }}</span>
+                        <span class="edu-pill edu-pill--{{ row.status == 'draft' ? 'draft' : 'live' }}">{{ row.status_label }}</span>
+                        {% if row.status == 'draft' %}
+                            <form method="post" action="{{ path('app_admin_video_library_publish', {id: row.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('admin_video_library_publish') }}">
+                                <button type="submit" class="edu-btn edu-btn--primary" data-testid="video-library-publish">Yayımla</button>
+                            </form>
+                        {% else %}
+                            <form method="post" action="{{ path('app_admin_video_library_unpublish', {id: row.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('admin_video_library_unpublish') }}">
+                                <button type="submit" class="edu-btn">Yayından kaldır</button>
+                            </form>
+                        {% endif %}
+                    </li>
                 {% else %}
-                    <form method="post" action="{{ path('app_admin_video_library_unpublish', {id: row.id}) }}">
-                        <input type="hidden" name="_token" value="{{ csrf_token('admin_video_library_unpublish') }}">
-                        <button type="submit">Yayından kaldır</button>
-                    </form>
-                {% endif %}
-            </li>
-        {% else %}
-            <li data-testid="video-library-empty">Henüz katalog videosu yok.</li>
-        {% endfor %}
-    </ul>
+                    <li class="edu-empty" data-testid="video-library-empty">Henüz katalog videosu yok. Sağdaki formla ilk videoyu bağla.</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <aside class="edu-panel" aria-labelledby="vcat-form-title">
+            <h2 class="edu-panel__sub" id="vcat-form-title">Yeni video bağla</h2>
+            <form method="post" action="{{ path('app_admin_video_library_create') }}" class="edu-form">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin_video_library_create') }}">
+                <label class="edu-form__field">YouTube veya Vimeo bağlantısı <input name="url" required maxlength="300" placeholder="https://www.youtube.com/watch?v=…"></label>
+                <label class="edu-form__field">Başlık <input name="title" required maxlength="180"></label>
+                <label class="edu-form__field">Konu
+                    <select name="topic_id" required>
+                        <option value="">Konu seçin</option>
+                        {% for topic in topics %}<option value="{{ topic.id }}">{{ topic.label }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label class="edu-form__field">Kısa açıklama <textarea name="description" maxlength="500" rows="3"></textarea></label>
+                <button type="submit" class="edu-btn edu-btn--primary edu-btn--lg">Taslak ekle</button>
+                <p class="edu-panel__text">Yalnız yayımlanmış konular listelenir. Taslak, Yayımla deyince öğrenciye açılır.</p>
+            </form>
+        </aside>
+    </div>
+  </div>
 </div>
 {% endblock %}
