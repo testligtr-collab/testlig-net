@@ -128,6 +128,7 @@ final class InstitutionWorkspaceController extends AbstractController
             'detail' => $detail,
             'assign_teachers' => $this->teacherAssignments->candidates($this->account(), $institution, strtolower($reference)),
             'is_personal' => PersonalTeacherWorkspace::isPersonal($institution),
+            'courses' => $this->query->classroomCourses($institution, strtolower($reference)) ?? [],
         ]));
     }
 

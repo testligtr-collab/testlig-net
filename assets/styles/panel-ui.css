@@ -2134,3 +2134,7 @@ body[data-panel-role] .pui-content .btn {
 .pui-tabs__tab.is-active { background: var(--pui-accent, #DB2777); color: #fff; }
 .teacher-profile-head { margin-bottom: 16px; }
 .teacher-profile-head .onboarding-step { margin: 0; }
+.inst-courses__list { display: grid; gap: 8px; }
+.inst-courses__list .pui-list-card { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) auto; align-items: center; gap: 12px; background: #fff; border: 1px solid #E5E9F2; border-radius: 14px; padding: 12px 14px; }
+.inst-courses__list .pui-list-card.is-open { background: #FFFBF5; border-color: #FED7AA; }
+@media (max-width: 639.98px) { .inst-courses__list .pui-list-card { grid-template-columns: 1fr; } }

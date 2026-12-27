@@ -183,6 +183,50 @@ final class InstitutionWorkspaceQuery
     }
 
     /**
+     * Active courses of one classroom of this institution with their active course teachers.
+     * Read-only; scoped by institution and classroom (opaque reference resolved inside the institution).
+     *
+     * @return list<array{subject: string, hours: int|null, teachers: list<string>}>|null null when the classroom is not this institution's
+     */
+    public function classroomCourses(Institution $institution, string $reference): ?array
+    {
+        $classroom = $this->classroomEntity($institution, $reference);
+        if (!$classroom instanceof Classroom) {
+            return null;
+        }
+        /** @var list<array{courseId: mixed, subject: string, hours: int|null, firstName: string|null, lastName: string|null}> $rows */
+        $rows = $this->entityManager->createQueryBuilder()
+            ->select('c.id AS courseId', 's.name AS subject', 'c.weeklyLessonHours AS hours', 'u.firstName AS firstName', 'u.lastName AS lastName')
+            ->from(\App\Entity\ClassroomCourse::class, 'c')
+            ->innerJoin('c.subject', 's')
+            ->leftJoin(\App\Entity\CourseTeacherAssignment::class, 'a', 'WITH', 'a.classroomCourse = c AND a.status = :assignmentStatus AND a.institution = :institution')
+            ->leftJoin('a.teacherMembership', 'm', 'WITH', 'm.status = :memberStatus')
+            ->leftJoin('m.user', 'u')
+            ->andWhere('c.institution = :institution')
+            ->andWhere('c.classroom = :classroom')
+            ->andWhere('c.status = :courseStatus')
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('classroom', $classroom->getId(), 'uuid')
+            ->setParameter('courseStatus', \App\Enum\ClassroomCourseStatus::Active)
+            ->setParameter('assignmentStatus', \App\Enum\CourseTeacherAssignmentStatus::Active)
+            ->setParameter('memberStatus', InstitutionMembershipStatus::Active)
+            ->orderBy('s.name', 'ASC')
+            ->getQuery()
+            ->getArrayResult();
+        $courses = [];
+        foreach ($rows as $row) {
+            $key = $row['courseId'] instanceof Uuid ? $row['courseId']->toRfc4122() : (\is_scalar($row['courseId']) ? (string) $row['courseId'] : '');
+            $courses[$key] ??= ['subject' => $row['subject'], 'hours' => $row['hours'], 'teachers' => []];
+            $name = trim(($row['firstName'] ?? '').' '.($row['lastName'] ?? ''));
+            if ('' !== $name) {
+                $courses[$key]['teachers'][] = $name;
+            }
+        }
+
+        return array_values($courses);
+    }
+
+    /**
      * @return list<InstitutionPersonRow>
      */
     public function teachers(Institution $institution, int $page): array
