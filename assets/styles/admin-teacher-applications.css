@@ -32,7 +32,7 @@
 /* Liste + ayrıntı */
 .tapp .tapp-clear { align-self: flex-start; font-size: 13px; font-weight: 700; color: #C2410C; padding: 0 4px; }
 .tapp .tapp-split { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
-.tapp .tapp-list { flex: 1 1 340px; max-width: 420px; background: #fff; border: 1px solid #E5E9F2; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.tapp .tapp-list { flex: 1 1 340px; max-width: 420px; min-width: 0; background: #fff; border: 1px solid #E5E9F2; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .tapp .tapp-search { display: flex; align-items: center; gap: 8px; border: 1px solid #E5E9F2; border-radius: 12px; padding: 10px 12px; background: #F8FAFC; color: #64748B; }
 .tapp .tapp-search:focus-within { border-color: #FB923C; box-shadow: 0 0 0 3px rgba(251, 146, 60, .2); }
 .tapp .tapp-search input { border: 0; outline: 0; background: transparent; font-size: 14px; flex: 1; min-width: 0; color: #0F172A; }
@@ -133,6 +133,7 @@
     .tapp .tapp-stat__icon { display: none; }
     .tapp .tapp-stat__label { font-size: 12px; }
     .tapp .tapp-list { max-width: none; }
+    .tapp .tapp-hero__text, .tapp .tapp-stats { flex-basis: 100%; }
     .tapp .tapp-facts { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
