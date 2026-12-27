@@ -9,7 +9,11 @@
 
 {% block institution_content %}
 <section>
-    <h1>{{ classroom.name }} · yoklama</h1>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>{{ classroom.name }} · yoklama</h1>
+        </div>
+    </header>
     <p><a href="{{ path('app_institution_classroom', {reference: reference}) }}">← Sınıfa dön</a></p>
     {% include 'attendance/_sheet.html.twig' %}
 </section>

@@ -4,8 +4,12 @@
 
 {% block institution_content %}
 <article class="student-form-card">
-    <h1>{{ detail.classroom.name }}</h1>
-    <p>{{ detail.classroom.gradeLabel }} · {{ detail.classroom.academicYearName }}</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>{{ detail.classroom.name }}</h1>
+            <p>{{ detail.classroom.gradeLabel }} · {{ detail.classroom.academicYearName }}</p>
+        </div>
+    </header>
     <p>Şube: {{ detail.classroom.sectionCode|default('—') }}</p>
     <p>Durum: {{ detail.classroom.statusLabel }}</p>
     <p>Kontenjan: {{ detail.classroom.capacityLabel|default('Belirtilmedi') }}</p>

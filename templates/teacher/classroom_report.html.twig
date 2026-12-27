@@ -10,7 +10,11 @@
 {% block teacher_content %}
 <div class="pui-page gap-page">
     <a class="pui-back" href="{{ path('app_teacher_classrooms') }}">← Sınıflarım</a>
-    <h1>{{ classroom.name }} · Kazanım raporu</h1>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>{{ classroom.name }} · Kazanım raporu</h1>
+        </div>
+    </header>
     {% include 'report/_classroom.html.twig' with {report: report, min_group: min_group, weak_below: weak_below, csv_href: path('app_teacher_classroom_report', {reference: reference, _format: 'csv'})} only %}
 </div>
 {% endblock %}

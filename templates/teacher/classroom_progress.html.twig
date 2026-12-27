@@ -9,7 +9,11 @@
         <span aria-hidden="true">/</span>
         <span>{{ classroom.name }} · Gelişim</span>
     </nav>
-    <h1>{{ classroom.name }} · öğrenci gelişimi</h1>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>{{ classroom.name }} · öğrenci gelişimi</h1>
+        </div>
+    </header>
     {% if students is empty %}
         <p>Bu sınıfta etkin öğrenci yok.</p>
     {% else %}

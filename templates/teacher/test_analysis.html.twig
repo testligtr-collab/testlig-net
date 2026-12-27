@@ -16,8 +16,12 @@
         <span aria-hidden="true">/</span>
         <span>Analiz</span>
     </nav>
-    <h1>{{ analysis.title }}</h1>
-    <p>{{ analysis.classroom }} · {{ analysis.scored }} tamamlanmış sonuç</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>{{ analysis.title }}</h1>
+            <p>{{ analysis.classroom }} · {{ analysis.scored }} tamamlanmış sonuç</p>
+        </div>
+    </header>
 
     <h2>Kazanım başarısı</h2>
     {% if analysis.outcomes is empty %}
