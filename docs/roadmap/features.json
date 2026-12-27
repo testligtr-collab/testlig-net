@@ -1813,7 +1813,8 @@
         "2026-12-27: Hesabım, parola, tercihler, KVKK, bildirimler ve destek sayfaları platform yöneticisinde artık genel site başlığı yerine yönetim kabuğunda (sol menü + üst bar) açılıyor; menü verisi yalnız yönetim kabuğu yetkisi olana üretilir; yönetimin bağlantı rengi kuralının düğme yazısını ezmesi düzeltildi.",
         "2026-12-27: kurum Testler'e sunucu tarafı durum süzgeci (?durum=yayinda|taslak|incelemede|arsiv, beyaz liste) + kurum kapsamlı durum sayıları ve özet kutuları; kurum Öğretmenler davet görünümü süzme düğmelerine çevrildi.",
         "2026-12-27: kurum ana sayfası Yapılacaklar'a 'n dersin öğretmeni yok' ve 'n öğrenci daveti bekliyor' (kurum kapsamlı sayımlar); veli ana sayfasına seçili çocuğun 'Dikkat isteyen konular'ı (en zayıf 3 kazanım, veli–çocuk bağı denetimi sonrası).",
-        "2026-12-27: kurum ana sayfası sınıf listesinde sınıf başına test başarısı çubuğu (her denemenin son tamamlanmış puanı, yalnız kurumun etkin sınıfları, opak sınıf referansıyla eşlenir); başarısı %40 altı sınıf turuncu."
+        "2026-12-27: kurum ana sayfası sınıf listesinde sınıf başına test başarısı çubuğu (her denemenin son tamamlanmış puanı, yalnız kurumun etkin sınıfları, opak sınıf referansıyla eşlenir); başarısı %40 altı sınıf turuncu.",
+        "2026-12-27: panel listeleri satır kartı + ders kartı renkli şerit; öğretmen (sınıflar, ödevler, dokümanlar, takvim, duyurular, soru bankası, kişisel alan) ve kurum (sınıflar, öğretmenler, testler, duyurular, takvim, dönemler) başlıkları rol renginde karşılama kartına alındı; test çözme başlığı hariç."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/313",
