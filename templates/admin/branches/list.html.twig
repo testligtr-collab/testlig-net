@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Şube ve kampüsler' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set kind_labels = { 'branch': 'Şube', 'campus': 'Kampüs' } %}
     {% set status_labels = { 'pending': 'Beklemede', 'active': 'Aktif', 'suspended': 'Askıda', 'archived': 'Arşiv' } %}
@@ -36,12 +38,17 @@
         { id: 'pending', label: 'Beklemede', href: path('app_admin_branches', filter_query|merge({ status: 'pending' })), current: current_status == 'pending', count: summary.pending }
     ] %}
     <div class="container-xl aui-page tl-people-cards">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kurumlar',
-            title: 'Şube ve kampüsler',
-            description: 'Kurumlara bağlı şube ve kampüs kayıtlarını yönetin.',
-            actions: header_actions
-        } only %}
+        {% set hero_actions = header_actions %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="pp-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Şube ve kampüsler</span>
+                <h1 class="edu-hero__title" id="pp-title">Şube ve kampüsler</h1>
+                <p class="edu-hero__lead">Kurumlara bağlı şube ve kampüs kayıtlarını yönetin.</p>
+            </div>
+            {% if hero_actions is not empty %}<div class="edu-hero__actions">{% for action in hero_actions %}<a class="edu-btn edu-btn--lg{{ action.kind|default('') in ['create', 'primary'] ? ' edu-btn--primary aui-btn--create' : '' }}" href="{{ action.href }}"{% if action.testid is defined %} data-testid="{{ action.testid }}"{% endif %}>{{ action.label }}</a>{% endfor %}</div>{% endif %}
+        </section>
+        </div>
 
         {% include 'admin/_ui/stat_row.html.twig' with {
             aria_label: 'Şube özeti. Sayaçlar seçili filtreden bağımsızdır.',

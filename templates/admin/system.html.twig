@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Sistem' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set status_variant = {
         'Çalışıyor': 'success',
@@ -17,17 +19,15 @@
         'Ulaşılamıyor': 'danger'
     } %}
     <div class="container-xl aui-page admin-system-page tl-p4 tl-p4-detail">
-        <header class="aui-page-header">
-            <div class="aui-page-header__row">
-                <div class="aui-page-header__text">
-                    <div class="page-pretitle">Sistem</div>
-                    <div class="aui-page-header__title">
-                        <h1 class="page-title aui-page-title" id="admin-system-heading">Sistem durumu</h1>
-                    </div>
-                    <p class="aui-page-lead">Uygulama, veri deposu ve veritabanı yapısının özeti; buradan servis başlatılmaz.</p>
-                </div>
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="admin-system-heading">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Sağlık özeti</span>
+                <h1 class="edu-hero__title" id="admin-system-heading">Sistem durumu</h1>
+                <p class="edu-hero__lead">Uygulama, veri deposu ve veritabanı yapısının özeti; buradan servis başlatılmaz.</p>
             </div>
-        </header>
+        </section>
+        </div>
 
         <div class="aui-split">
             <div class="aui-split__main">

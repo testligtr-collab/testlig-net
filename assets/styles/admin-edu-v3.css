@@ -313,3 +313,5 @@ body.is-admin-panel .aui-page .edu--curriculum a.aui-grade.is-selected:not(.btn)
 .edu-cms__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .edu-cms__actions form { margin: 0; display: flex; gap: 4px; }
 .edu-cms__move { margin-right: auto !important; }
+.edu--sales ~ .card, .tl-p4 .card { border-radius: 20px; }
+.edu .edu-hero__actions .edu-btn { min-height: 44px; }
