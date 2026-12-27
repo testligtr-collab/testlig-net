@@ -1,0 +1,13 @@
+{#
+  Sürüm 3 özet sayı kutuları.
+  Required: items: [{label, value, tone?: ok|warn|bad|accent, note?}]
+#}
+<div class="pui-stats" role="group" aria-label="{{ label|default('Özet') }}">
+    {% for item in items %}
+        <div class="pui-stats__item{{ item.tone|default('') ? ' pui-stats__item--' ~ item.tone : '' }}">
+            <span class="pui-stats__label">{{ item.label }}</span>
+            <strong class="pui-stats__value">{{ item.value }}</strong>
+            {% if item.note|default('') %}<span class="pui-stats__note">{{ item.note }}</span>{% endif %}
+        </div>
+    {% endfor %}
+</div>

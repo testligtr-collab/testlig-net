@@ -1801,7 +1801,8 @@
         "2026-12-27: panel listeleri satır kartı + ders kartı renkli şerit; öğretmen (sınıflar, ödevler, dokümanlar, takvim, duyurular, soru bankası, kişisel alan) ve kurum (sınıflar, öğretmenler, testler, duyurular, takvim, dönemler) başlıkları rol renginde karşılama kartına alındı; test çözme başlığı hariç.",
         "2026-12-27: öğrenci detay sayfaları sürüm 3: ders/ünite kartlarında sıra etiketi ve konu durum rengi (is-done/is-started), detay özeti karşılama kartı, geri bağlantısı hap, test çözmede soru haritası (cevaplanan yeşil, geçerli rol renginde) ve büyük şıklar.",
         "2026-12-27: öğretmen sınıf/test detayları (sonuçlar, analiz, gelişim, kazanım raporu, yoklama) ve kurum sınıf detayı/yoklama başlıkları pui-page-head karşılama kartına alındı.",
-        "2026-12-27: kalan menü sayfaları başlık kartına alındı: öğrenci Takvim, öğretmen Soru-Cevap kuyruğu ve kapalı kişisel alan, kurum Öğrenciler, Soru bankası, Kazanım raporu."
+        "2026-12-27: kalan menü sayfaları başlık kartına alındı: öğrenci Takvim, öğretmen Soru-Cevap kuyruğu ve kapalı kişisel alan, kurum Öğrenciler, Soru bankası, Kazanım raporu.",
+        "2026-12-27: ortak süzme düğmeleri (panel/_pui_filter, GET ?durum=) ve özet sayı kutuları (panel/_pui_stats); öğrenci Testlerim (Çözülecek/Çözüldü/Yarım) ve Ödevlerim (Açık/Teslim/Süresi geçen) sayfalarına uygulandı; mobil liste kartları beyaz kart."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/313",

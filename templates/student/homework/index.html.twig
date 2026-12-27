@@ -9,7 +9,28 @@
         description: 'Sana verilen ödevleri burada takip edebilirsin.',
     } only %}
 
-    {% if rows is empty %}
+    {% set hw_filter = app.request.query.get('durum', '') %}
+    {% set rows_open = rows|filter(r => r.statusKey != 'submitted') %}
+    {% set rows_done = rows|filter(r => r.statusKey == 'submitted') %}
+    {% if rows is not empty %}
+        {% include 'panel/_pui_stats.html.twig' with {label: 'Ödev özeti', items: [
+            {label: 'Açık', value: rows_open|length, tone: rows_open|length > 0 ? 'warn' : ''},
+            {label: 'Teslim edilen', value: rows_done|length, tone: 'ok'},
+            {label: 'Süresi geçen', value: rows_open|filter(r => r.duePassed)|length, tone: rows_open|filter(r => r.duePassed)|length > 0 ? 'bad' : ''},
+        ]} only %}
+        {% include 'panel/_pui_filter.html.twig' with {label: 'Ödev durumuna göre', route: 'app_student_homeworks', param: 'durum', current: hw_filter, options: [
+            {key: 'acik', label: 'Açık', count: rows_open|length},
+            {key: 'teslim', label: 'Teslim edildi', count: rows_done|length},
+        ]} only %}
+        {% if hw_filter == 'acik' %}{% set rows = rows_open %}{% elseif hw_filter == 'teslim' %}{% set rows = rows_done %}{% endif %}
+    {% endif %}
+    {% if rows is empty and hw_filter != '' %}
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Bu süzgeçte ödev yok',
+            description: 'Tümü düğmesine basarak bütün ödevleri görebilirsin.',
+            icon: 'learning_contents',
+        } only %}
+    {% elseif rows is empty %}
         {% include 'panel/_empty_state.html.twig' with {
             title: 'Şu an görüntülenecek ödevin yok.',
             description: 'Öğretmenin ödev verdiğinde burada görünür.',

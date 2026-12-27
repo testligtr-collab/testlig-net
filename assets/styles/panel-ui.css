@@ -2028,3 +2028,50 @@ body[data-panel-role] .pui-content .btn {
 }
 .pui-page .student-timer { background: #FFE4E6; color: #9F1239; font-weight: 800; }
 .pui-page .student-finish { border-radius: 20px; }
+
+/* Sürüm 3: süzme düğmeleri ve özet sayı kutuları. */
+.pui-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.pui-filter__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: 12px;
+    border: 1px solid #E5E9F2;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+.pui-filter__chip:hover { border-color: var(--pui-accent, #3550E6); }
+.pui-filter__chip.is-active { background: var(--pui-accent, #3550E6); border-color: var(--pui-accent, #3550E6); color: #fff; }
+.pui-filter__count { background: #F1F5F9; color: #334155; border-radius: 999px; padding: 1px 8px; font-size: 11px; }
+.pui-filter__chip.is-active .pui-filter__count { background: rgba(255, 255, 255, .22); color: #fff; }
+.pui-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.pui-stats__item { background: #fff; border: 1px solid #E5E9F2; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.pui-stats__label { font-size: 12px; font-weight: 700; color: #64748B; }
+.pui-stats__value { font-size: 22px; font-weight: 800; color: #0F172A; line-height: 1.2; }
+.pui-stats__note { font-size: 11px; color: #94A3B8; }
+.pui-stats__item--ok .pui-stats__value { color: #15803D; }
+.pui-stats__item--warn .pui-stats__value { color: #C2410C; }
+.pui-stats__item--bad .pui-stats__value { color: #9F1239; }
+.pui-stats__item--accent .pui-stats__value { color: var(--pui-accent, #3550E6); }
+.pui-progress { height: 8px; border-radius: 999px; background: #EEF1F6; overflow: hidden; }
+.pui-progress > span { display: block; height: 100%; border-radius: 999px; background: #22C55E; }
+.pui-progress--mid > span { background: #F59E0B; }
+.pui-progress--low > span { background: #F43F5E; }
+@media (max-width: 767.98px) {
+    .pui-page .pui-card:has(> .pui-table-wrap) .pui-list-cards { display: grid; gap: 8px; }
+}
+.pui-page .pui-card:has(> .pui-table-wrap) .pui-list-card {
+    background: #fff;
+    border: 1px solid #E5E9F2;
+    border-left: 4px solid var(--pui-accent, #3550E6);
+    border-radius: 16px;
+    padding: 14px 16px;
+}
+@media (max-width: 639.98px) {
+    .pui-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

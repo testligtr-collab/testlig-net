@@ -1,0 +1,16 @@
+{#
+  Sürüm 3 süzme düğmeleri (GET bağlantıları; JavaScript gerekmez).
+  Required: route, param, current, options: [{key, label, count}], label (aria)
+  Optional: route_params
+#}
+<nav class="pui-filter" aria-label="{{ label }}" data-testid="pui-filter-{{ param }}">
+    {% set base = route_params|default({}) %}
+    <a class="pui-filter__chip{{ current == '' ? ' is-active' : '' }}" href="{{ path(route, base) }}"{% if current == '' %} aria-current="page"{% endif %}>
+        Tümü <span class="pui-filter__count">{{ options|reduce((sum, o) => sum + o.count, 0) }}</span>
+    </a>
+    {% for option in options %}
+        <a class="pui-filter__chip{{ current == option.key ? ' is-active' : '' }}" href="{{ path(route, base|merge({(param): option.key})) }}"{% if current == option.key %} aria-current="page"{% endif %}>
+            {{ option.label }} <span class="pui-filter__count">{{ option.count }}</span>
+        </a>
+    {% endfor %}
+</nav>
