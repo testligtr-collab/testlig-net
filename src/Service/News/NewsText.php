@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Service\News;
 
 use App\Exception\NewsArticleException;
+use App\Time\UtcInstant;
 
 final class NewsText
 {
@@ -45,5 +46,29 @@ final class NewsText
         }
 
         return mb_substr($slug, 0, 80);
+    }
+
+    /**
+     * Empty input means publish immediately. A filled value is Europe/Istanbul wall-clock.
+     */
+    public static function optionalFuturePublishAt(string $raw, \DateTimeImmutable $now): ?\DateTimeImmutable
+    {
+        $raw = trim($raw);
+        if ('' === $raw) {
+            return null;
+        }
+        if (1 !== preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $raw)) {
+            throw NewsArticleException::invalidSchedule();
+        }
+        $local = \DateTimeImmutable::createFromFormat('!Y-m-d\TH:i', $raw, new \DateTimeZone('Europe/Istanbul'));
+        if (!$local instanceof \DateTimeImmutable || $local->format('Y-m-d\TH:i') !== $raw) {
+            throw NewsArticleException::invalidSchedule();
+        }
+        $utc = UtcInstant::ensure($local);
+        if ($utc <= UtcInstant::ensure($now)) {
+            throw NewsArticleException::invalidSchedule();
+        }
+
+        return $utc;
     }
 }

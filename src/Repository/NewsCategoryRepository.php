@@ -7,6 +7,7 @@ namespace App\Repository;
 use App\Entity\NewsCategory;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Psr\Clock\ClockInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -14,8 +15,10 @@ use Symfony\Component\Uid\Uuid;
  */
 class NewsCategoryRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
-    {
+    public function __construct(
+        ManagerRegistry $registry,
+        private readonly ClockInterface $clock,
+    ) {
         parent::__construct($registry, NewsCategory::class);
     }
 
@@ -48,8 +51,9 @@ class NewsCategoryRepository extends ServiceEntityRepository
     {
         /** @var list<NewsCategory> $rows */
         $rows = $this->createQueryBuilder('c')
-            ->andWhere(\sprintf('EXISTS (SELECT 1 FROM %s a WHERE a.category = c AND a.status = :published)', \App\Entity\NewsArticle::class))
+            ->andWhere(\sprintf('EXISTS (SELECT 1 FROM %s a WHERE a.category = c AND a.status = :published AND a.publishedAt IS NOT NULL AND a.publishedAt <= :now)', \App\Entity\NewsArticle::class))
             ->setParameter('published', \App\Enum\NewsArticleStatus::Published)
+            ->setParameter('now', $this->clock->now())
             ->orderBy('c.name', 'ASC')
             ->getQuery()
             ->getResult();

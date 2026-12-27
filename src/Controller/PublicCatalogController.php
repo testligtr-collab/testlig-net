@@ -10,6 +10,7 @@ use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\FeatureFlags;
 use App\Legal\LegalTextCatalog;
 use App\Repository\BlogPostRepository;
+use App\Repository\NewsArticleRepository;
 use App\Repository\SitePageRepository;
 use App\Seo\ContentSeoResolver;
 use App\Service\PublicCatalogQuery;
@@ -96,6 +97,7 @@ final class PublicCatalogController extends AbstractController
     public function __construct(
         private readonly PublicCatalogQuery $catalog,
         private readonly BlogPostRepository $blogPosts,
+        private readonly NewsArticleRepository $newsArticles,
         private readonly SitePageRepository $sitePages,
         private readonly FeatureFlags $featureFlags,
         private readonly ContentSeoResolver $seo,
@@ -230,7 +232,14 @@ final class PublicCatalogController extends AbstractController
         ];
         $blogOpen = $this->featureFlags->isEnabled(FeatureFlag::News);
         if ($blogOpen) {
+            $urls[] = ['loc' => $this->generateUrl('app_news_index', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null];
             $urls[] = ['loc' => $this->generateUrl('app_blog_index', [], UrlGeneratorInterface::ABSOLUTE_URL), 'lastmod' => null];
+        }
+        foreach ($blogOpen ? $this->newsArticles->findPublishedSitemapEntries() : [] as $article) {
+            $urls[] = [
+                'loc' => $this->generateUrl('app_news_show', ['slug' => $article->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL),
+                'lastmod' => $article->getPublishedAt()?->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d'),
+            ];
         }
         foreach ($this->catalog->sitemapEntries() as $entry) {
             if (!$this->highSchoolOpen() && 1 === preg_match('#^/dersler/(9|10|11|12)(/|$)#', $entry->path)) {

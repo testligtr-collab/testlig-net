@@ -13,6 +13,8 @@ use App\Repository\NewsCategoryRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\News\NewsArticleManager;
+use App\Service\News\NewsText;
+use Psr\Clock\ClockInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -27,6 +29,7 @@ final class AdminNewsController extends AdminBaseController
         private readonly NewsArticleManager $news,
         private readonly NewsArticleRepository $articles,
         private readonly NewsCategoryRepository $categories,
+        private readonly ClockInterface $clock,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -51,6 +54,7 @@ final class AdminNewsController extends AdminBaseController
             'categories' => $this->categories->findAllOrdered(),
             'status_counts' => $this->articles->countByStatus(),
             'active_status' => $active,
+            'now' => $this->clock->now(),
         ]);
     }
 
@@ -198,7 +202,17 @@ final class AdminNewsController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_NEWS_MANAGE)]
     public function publish(Request $request, string $id): Response
     {
-        return $this->transition($request, $id, 'news_publish_'.$id, 'Haber yayımlandı.', fn (NewsArticle $article) => $this->news->publish($this->requireActorUser(), $article));
+        $this->assertCsrf($request, 'news_publish_'.$id);
+        $article = $this->article($id);
+        try {
+            $publishAt = NewsText::optionalFuturePublishAt($request->request->getString('publish_at'), $this->clock->now());
+            $this->news->publish($this->requireActorUser(), $article, $publishAt);
+            $this->addFlash('success', null === $publishAt ? 'Haber yayımlandı.' : 'Haber zamanlandı.');
+        } catch (NewsArticleException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
+
+        return $this->redirectToRoute('app_admin_news_show', ['id' => $id]);
     }
 
     #[Route('/{id}/arsivle', name: 'app_admin_news_archive', methods: ['POST'], requirements: ['id' => '[0-9a-fA-F-]{36}'])]
@@ -301,6 +315,7 @@ final class AdminNewsController extends AdminBaseController
         return $this->renderAdmin('admin/news/show.html.twig', [
             'article' => $article,
             'can_publish' => $canPublish,
+            'publicly_visible' => $article->isPubliclyVisible($this->clock->now()),
         ]);
     }
 }

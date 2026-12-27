@@ -83,7 +83,11 @@
                                         </td>
                                         <td data-label="Kategori">{{ article.category ? article.category.name : '—' }}</td>
                                         <td data-label="Durum" class="aui-news__status aui-nowrap">
-                                            {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status.label, variant: status.variant } only %}
+                                            {% if article.status.value == 'published' and article.publishedAt and article.publishedAt > now %}
+                                                {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: 'Zamanlandı', variant: 'warning' } only %}
+                                            {% else %}
+                                                {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: status.label, variant: status.variant } only %}
+                                            {% endif %}
                                         </td>
                                         <td data-label="İşlem" class="aui-news__action">
                                             <div class="btn-list flex-nowrap justify-content-end">

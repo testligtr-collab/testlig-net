@@ -30,6 +30,11 @@ final class NewsArticleException extends \RuntimeException
         return new self(NewsFailureReason::InvalidInput, 'Başlık, özet veya metin geçersiz. HTML kullanılamaz.');
     }
 
+    public static function invalidSchedule(): self
+    {
+        return new self(NewsFailureReason::InvalidInput, 'Yayın zamanı ileri bir saat olmalıdır.');
+    }
+
     public static function invalidSeo(string $message): self
     {
         return new self(NewsFailureReason::InvalidInput, $message);
