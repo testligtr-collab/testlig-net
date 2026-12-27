@@ -1810,7 +1810,8 @@
         "2026-12-27: öğretmen test analizinde 'En çok zorlanılan sorular' (en düşük doğru oranlı 3 madde); sınıf gelişiminde öğrenci başına ortalama çubuğu, sınıf ortalaması ve 'Takip et' işareti (ortalama %50 altı, en az 2 sonuç) — yalnız bu sınıfın atamaları, öğretmen sahipliği denetimli.",
         "2026-12-27: veli çocuk sayfalarına ortak sekmeler (Genel / Haftalık özet / Eksik konular / Karne; mevcut yetkili rotalar); öğrenci Soru-Cevap'a özet kutuları ve Yanıt bekliyor/Yanıtlandı süzgeci.",
         "2026-12-27: Hesabım, parola, tercihler, KVKK, bildirimler ve destek sayfaları platform yöneticisinde artık genel site başlığı yerine yönetim kabuğunda (sol menü + üst bar) açılıyor; menü verisi yalnız yönetim kabuğu yetkisi olana üretilir; yönetimin bağlantı rengi kuralının düğme yazısını ezmesi düzeltildi.",
-        "2026-12-27: kurum Testler'e sunucu tarafı durum süzgeci (?durum=yayinda|taslak|incelemede|arsiv, beyaz liste) + kurum kapsamlı durum sayıları ve özet kutuları; kurum Öğretmenler davet görünümü süzme düğmelerine çevrildi."
+        "2026-12-27: kurum Testler'e sunucu tarafı durum süzgeci (?durum=yayinda|taslak|incelemede|arsiv, beyaz liste) + kurum kapsamlı durum sayıları ve özet kutuları; kurum Öğretmenler davet görünümü süzme düğmelerine çevrildi.",
+        "2026-12-27: kurum ana sayfası Yapılacaklar'a 'n dersin öğretmeni yok' ve 'n öğrenci daveti bekliyor' (kurum kapsamlı sayımlar); veli ana sayfasına seçili çocuğun 'Dikkat isteyen konular'ı (en zayıf 3 kazanım, veli–çocuk bağı denetimi sonrası)."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/313",

@@ -131,7 +131,43 @@ final class InstitutionWorkspaceQuery
             ->getQuery()
             ->getSingleScalarResult();
 
-        return new InstitutionWorkspaceTodo((int) $classrooms->getQuery()->getSingleScalarResult(), $invites);
+        $studentInvites = (int) $this->entityManager->createQueryBuilder()
+            ->select('COUNT(si.id)')
+            ->from(InstitutionStudentInvitation::class, 'si')
+            ->andWhere('si.institution = :institution')
+            ->andWhere('si.consumedAt IS NULL AND si.revokedAt IS NULL AND si.expiresAt > :now')
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('now', new \DateTimeImmutable(), Types::DATETIME_IMMUTABLE)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        $courseTeacher = $this->entityManager->createQueryBuilder()
+            ->select('cta.id')
+            ->from(\App\Entity\CourseTeacherAssignment::class, 'cta')
+            ->andWhere('cta.classroomCourse = cc')
+            ->andWhere('cta.institution = :institution')
+            ->andWhere('cta.status = :courseAssignmentStatus')
+            ->getDQL();
+        $courses = $this->entityManager->createQueryBuilder()
+            ->select('COUNT(cc.id)')
+            ->from(\App\Entity\ClassroomCourse::class, 'cc')
+            ->innerJoin('cc.classroom', 'ccc')
+            ->andWhere('cc.institution = :institution')
+            ->andWhere('cc.status = :courseStatus')
+            ->andWhere('ccc.status = :classroomStatus');
+        $courses
+            ->andWhere($courses->expr()->not($courses->expr()->exists($courseTeacher)))
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('courseStatus', \App\Enum\ClassroomCourseStatus::Active)
+            ->setParameter('classroomStatus', ClassroomStatus::Active)
+            ->setParameter('courseAssignmentStatus', \App\Enum\CourseTeacherAssignmentStatus::Active);
+
+        return new InstitutionWorkspaceTodo(
+            (int) $classrooms->getQuery()->getSingleScalarResult(),
+            $invites,
+            (int) $courses->getQuery()->getSingleScalarResult(),
+            $studentInvites,
+        );
     }
 
     /**

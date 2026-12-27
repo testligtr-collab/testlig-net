@@ -413,6 +413,8 @@ final class CurriculumCourseDomainTest extends KernelTestCase
         self::assertCount(1, $courses);
         self::assertSame([], $courses[0]['teachers']);
         self::assertSame(3, $courses[0]['hours']);
+        self::assertSame(1, $query->todo($institution)->coursesWithoutTeacher);
+        self::assertFalse($query->todo($institution)->isEmpty());
 
         $teacher = $this->activeUser('icc-t@example.com');
         $this->membershipManager()->addMember($institution, $owner, $teacher, InstitutionMembershipRole::Teacher, 'add');
@@ -423,6 +425,7 @@ final class CurriculumCourseDomainTest extends KernelTestCase
         $courses = $query->classroomCourses($institution, $reference);
         self::assertNotNull($courses);
         self::assertCount(1, $courses[0]['teachers']);
+        self::assertSame(0, $query->todo($institution)->coursesWithoutTeacher);
 
         // Another institution cannot read this classroom's courses with the same reference.
         [, , $otherInstitution] = $this->readyCourseStack('icc2');

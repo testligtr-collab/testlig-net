@@ -68,6 +68,20 @@
     </nav>
 
     <div class="v3-lists">
+        {% if weak_topics|default([]) is not empty %}
+            <section class="v3-card" data-section="weak-topics" aria-labelledby="parent-weak-title">
+                <div class="v3-card__head">
+                    <h2 class="v3-card__title" id="parent-weak-title">Dikkat isteyen konular</h2>
+                    <a class="v3-link-pill" href="{{ path('app_parent_child_gaps', {reference: selected.reference}) }}">Tümü</a>
+                </div>
+                <ul class="v3-rows">
+                    {% for weak in weak_topics %}
+                        {{ v3.row(weak.topic|default(weak.description), weak.subject ~ ' · ' ~ weak.correct ~ ' / ' ~ weak.total ~ ' doğru (%' ~ weak.percent ~ ')', 'q', 'Ayrıntı', path('app_parent_child_gaps', {reference: selected.reference}), weak.percent < 40 ? 'red' : 'orange', {'data-weak': '1'}) }}
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
         <section class="v3-card" aria-labelledby="parent-tests-title">
             <div class="v3-card__head">
                 <h2 class="v3-card__title" id="parent-tests-title">Son test sonuçları</h2>

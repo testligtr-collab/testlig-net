@@ -6,7 +6,7 @@
 
 {% block institution_content %}
 {% import 'panel/_v3.html.twig' as v3 %}
-{% set todo_count = (todo.classroomsWithoutTeacher > 0 ? 1 : 0) + (todo.pendingTeacherInvites > 0 ? 1 : 0) %}
+{% set todo_count = (todo.classroomsWithoutTeacher > 0 ? 1 : 0) + (todo.pendingTeacherInvites > 0 ? 1 : 0) + (todo.coursesWithoutTeacher > 0 ? 1 : 0) + (todo.pendingStudentInvites > 0 ? 1 : 0) %}
 {% set staffed = overview.classroomCount - todo.classroomsWithoutTeacher %}
 {% set top = max(1, overview.activeStudentCount, overview.activeTeacherCount, overview.classroomCount, week.total) %}
 <div class="v3">
@@ -69,6 +69,12 @@
                 <ul class="v3-rows">
                     {% if todo.classroomsWithoutTeacher > 0 %}
                         {{ v3.row(todo.classroomsWithoutTeacher ~ ' sınıfta öğretmen yok', 'Aktif öğretmen ataması olmayan aktif sınıflar.', 'people', 'Öğretmen ata', path('app_institution_classrooms'), 'orange') }}
+                    {% endif %}
+                    {% if todo.coursesWithoutTeacher > 0 %}
+                        {{ v3.row(todo.coursesWithoutTeacher ~ ' dersin öğretmeni yok', 'Sınıflarda tanımlı olup ders öğretmeni atanmamış dersler.', 'test', 'Sınıflara bak', path('app_institution_classrooms'), 'orange', {'data-todo': 'courses-without-teacher'}) }}
+                    {% endif %}
+                    {% if todo.pendingStudentInvites > 0 %}
+                        {{ v3.row(todo.pendingStudentInvites ~ ' öğrenci daveti bekliyor', 'Kabul edilmemiş, süresi dolmamış öğrenci davetleri.', 'people', 'Öğrencilere bak', path('app_institution_students'), 'teal', {'data-todo': 'student-invites'}) }}
                     {% endif %}
                     {% if todo.pendingTeacherInvites > 0 %}
                         {{ v3.row(todo.pendingTeacherInvites ~ ' öğretmen daveti bekliyor', 'Kabul edilmemiş, süresi dolmamış davetler.', 'mega', 'Davetleri gör', path('app_institution_teachers'), 'amber') }}
