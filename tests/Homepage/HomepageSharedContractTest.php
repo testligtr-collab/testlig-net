@@ -38,7 +38,7 @@ final class HomepageSharedContractTest extends WebTestCase
             self::assertStringContainsString('Örnek arayüz — veriler temsilidir.', $html);
         }
 
-        $expectedSectionIds = ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler'];
+        $expectedSectionIds = ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'neden', 'her-ekran', 'haberler', 'kurumlar'];
         foreach ([$home, $preview] as $crawler) {
             $sectionIds = $crawler->filter('section[id]')->each(
                 static fn (Crawler $node): string => (string) $node->attr('id'),

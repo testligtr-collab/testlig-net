@@ -1282,4 +1282,411 @@ body.public-v3 .hp-path-card p {
 }
 body.public-v3 .hp-path-card .hp-text-link {
     margin: auto 20px 20px;
+
+/* Ana sayfa — sıkı düzen (27.12.2026): kartlar küçük, resimler kısa, bölümler arası boşluk az. */
+body.public-v3.homepage-v2 .hp-section,
+body.public-v3.homepage-v2 .hp-showcase {
+    padding: 2.25rem 0;
+}
+body.public-v3.homepage-v2 .hp-section__head,
+body.public-v3.homepage-v2 .hp-showcase__head {
+    margin-bottom: 1.25rem;
+}
+body.public-v3.homepage-v2 .hp-section__lead {
+    margin-top: .4rem;
+}
+
+/* 4 adım: küçük simge, alçak kart. */
+body.public-v3.homepage-v2 .hp-steps__grid {
+    gap: .9rem;
+}
+body.public-v3.homepage-v2 .hp-step {
+    padding: 1rem .9rem 1.1rem;
+}
+body.public-v3.homepage-v2 .hp-step img {
+    width: 84px;
+    height: 84px;
+    margin: .5rem auto .35rem;
+}
+body.public-v3.homepage-v2 .hp-step h3 {
+    margin: .2rem 0 .3rem;
+    font-size: 1.05rem;
+}
+body.public-v3.homepage-v2 .hp-step p {
+    margin: 0;
+    font-size: .875rem;
+    line-height: 1.45;
+}
+body.public-v3.homepage-v2 .hp-step__badge {
+    font-size: .75rem;
+}
+
+/* Seviye ve vitrin kartları: kısa resim, renkli açık alt zemin, sade "Yakında". */
+body.public-v3.homepage-v2 .hp-level-grid,
+body.public-v3.homepage-v2 .hp-resource-grid {
+    gap: 1rem;
+    align-items: stretch;
+}
+body.public-v3.homepage-v2 .hp-vcard {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+body.public-v3.homepage-v2 .hp-vcard__art,
+body.public-v3.homepage-v2 .hp-level-grid .hp-vcard__art {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+}
+body.public-v3.homepage-v2 .hp-vcard__art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+}
+body.public-v3.homepage-v2 .hp-vcard__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: .9rem 1.1rem 1.1rem;
+    background: var(--hp-card-tint, #F8FAFC);
+    text-align: center;
+}
+body.public-v3.homepage-v2 .hp-vcard__body h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--hp-card-ink, var(--v3-navy));
+}
+body.public-v3.homepage-v2 .hp-vcard__body p {
+    margin: 0;
+    font-size: .875rem;
+    line-height: 1.45;
+}
+body.public-v3.homepage-v2 .hp-vcard__body p.hp-vcard__note {
+    font-weight: 700;
+}
+body.public-v3.homepage-v2 .hp-vcard__action {
+    align-self: center;
+    margin-top: auto;
+    padding: .5rem 1rem;
+    font-size: .875rem;
+}
+body.public-v3.homepage-v2 .hp-vcard__soon-cta {
+    align-self: center;
+    margin-top: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #64748B;
+}
+body.public-v3.homepage-v2 .hp-vcard__label,
+body.public-v3.homepage-v2 .hp-vcard__soon-badge {
+    font-size: .68rem;
+    padding: .2rem .55rem;
+}
+
+body.public-v3.homepage-v2 .hp-tone-ilkokul { --hp-card-tint: #FFF7E6; --hp-card-ink: #9A5B00; }
+body.public-v3.homepage-v2 .hp-tone-ortaokul { --hp-card-tint: #EAF4FF; --hp-card-ink: #075FB4; }
+body.public-v3.homepage-v2 .hp-tone-lise { --hp-card-tint: #F3EEFF; --hp-card-ink: #5B3BAA; }
+body.public-v3.homepage-v2 .hp-tone-dokumanlar { --hp-card-tint: #FFF1EA; --hp-card-ink: #B4410C; }
+body.public-v3.homepage-v2 .hp-tone-videolar { --hp-card-tint: #EAF4FF; --hp-card-ink: #075FB4; }
+body.public-v3.homepage-v2 .hp-tone-simulasyonlar { --hp-card-tint: #F3EEFF; --hp-card-ink: #5B3BAA; }
+body.public-v3.homepage-v2 .hp-tone-testler { --hp-card-tint: #EAF7FF; --hp-card-ink: #0369A1; }
+body.public-v3.homepage-v2 .hp-tone-soru-cevap { --hp-card-tint: #ECFDF3; --hp-card-ink: #15803D; }
+body.public-v3.homepage-v2 .hp-tone-oyunlar { --hp-card-tint: #FFF7E6; --hp-card-ink: #9A5B00; }
+
+/* "İzlemekle kalma" kartları da aynı ölçüde. */
+body.public-v3.homepage-v2 .hp-path-card img {
+    aspect-ratio: 2 / 1;
+}
+body.public-v3.homepage-v2 .hp-path-card h3 {
+    font-size: 1.1rem;
+}
+body.public-v3.homepage-v2 .hp-path-card p {
+    font-size: .875rem;
+}
+
+@media (min-width: 1100px) {
+    body.public-v3.homepage-v2 .hp-resource-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Ana sayfa — sıkı düzen, devamı: rol, kurum, neden, kapanış. */
+body.public-v3.homepage-v2 .hp-roles__grid,
+body.public-v3.homepage-v2 .hp-why__grid {
+    gap: .9rem;
+}
+body.public-v3.homepage-v2 .hp-role {
+    padding: 1rem .9rem 1.1rem;
+}
+body.public-v3.homepage-v2 .hp-role__photo {
+    width: 76px;
+    height: 76px;
+    margin-bottom: .5rem;
+}
+body.public-v3.homepage-v2 .hp-role h3 {
+    margin: .45rem 0 .3rem;
+    font-size: 1.05rem;
+}
+body.public-v3.homepage-v2 .hp-role p,
+body.public-v3.homepage-v2 .hp-why__card p {
+    font-size: .875rem;
+    line-height: 1.45;
+}
+body.public-v3.homepage-v2 .hp-role .btn {
+    margin-top: .6rem;
+    padding: .45rem 1rem;
+    font-size: .875rem;
+}
+body.public-v3.homepage-v2 .hp-why__card {
+    padding: 1rem .9rem;
+}
+body.public-v3.homepage-v2 .hp-why__card h3 {
+    font-size: 1.05rem;
+    margin: .5rem 0 .3rem;
+}
+body.public-v3.homepage-v2 .hp-split {
+    padding: 1.25rem 1.5rem;
+}
+body.public-v3.homepage-v2 .hp-split img {
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+body.public-v3.homepage-v2 .hp-closing {
+    padding: 2.25rem 0;
+}
+
+/* Telefonda adım, rol ve neden kartları ikişer yan yana: sayfa yarı yarıya kısalır. */
+@media (max-width: 639.98px) {
+    body.public-v3.homepage-v2 .hp-steps__grid,
+    body.public-v3.homepage-v2 .hp-roles__grid,
+    body.public-v3.homepage-v2 .hp-why__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .6rem;
+    }
+    body.public-v3.homepage-v2 .hp-step,
+    body.public-v3.homepage-v2 .hp-role,
+    body.public-v3.homepage-v2 .hp-why__card {
+        padding: .8rem .6rem .9rem;
+    }
+    body.public-v3.homepage-v2 .hp-step img {
+        width: 64px;
+        height: 64px;
+    }
+    body.public-v3.homepage-v2 .hp-role__photo {
+        width: 60px;
+        height: 60px;
+    }
+    body.public-v3.homepage-v2 .hp-step p,
+    body.public-v3.homepage-v2 .hp-role p,
+    body.public-v3.homepage-v2 .hp-why__card p {
+        font-size: .8rem;
+    }
+    body.public-v3.homepage-v2 .hp-level-grid,
+    body.public-v3.homepage-v2 .hp-resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .6rem;
+    }
+    body.public-v3.homepage-v2 .hp-vcard__body {
+        padding: .7rem .6rem .8rem;
+    }
+    body.public-v3.homepage-v2 .hp-vcard__body h3 {
+        font-size: .95rem;
+    }
+    body.public-v3.homepage-v2 .hp-vcard__body p {
+        font-size: .78rem;
+    }
+    body.public-v3.homepage-v2 .hp-vcard__label {
+        display: none;
+    }
+    body.public-v3.homepage-v2 .hp-level-grid .hp-vcard:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+    body.public-v3.homepage-v2 .hp-level-grid .hp-vcard:last-child:nth-child(odd) .hp-vcard__art {
+        aspect-ratio: 3 / 1;
+    }
+    body.public-v3.homepage-v2 .hp-step h3,
+    body.public-v3.homepage-v2 .hp-role h3,
+    body.public-v3.homepage-v2 .hp-why__card h3 {
+        font-size: .95rem;
+    }
+}
+
+/* Ana sayfa — "Neden", "Her ekranda" ve "Haberler" bölümleri daha canlı (27.12.2026). */
+body.public-v3.homepage-v2 .hp-why__card {
+    --why: #EA580C; --why-soft: #FFF1E6;
+    position: relative;
+    background: linear-gradient(180deg, var(--why-soft) 0%, #fff 70%);
+    border-top: 4px solid var(--why);
+    transition: transform .15s, box-shadow .15s;
+}
+body.public-v3.homepage-v2 .hp-why__card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20, 33, 63, .09); }
+body.public-v3.homepage-v2 .hp-why__card--green { --why: #16A34A; --why-soft: #E8FAEF; }
+body.public-v3.homepage-v2 .hp-why__card--blue { --why: #2563EB; --why-soft: #EAF2FF; }
+body.public-v3.homepage-v2 .hp-why__card--purple { --why: #7C3AED; --why-soft: #F3ECFF; }
+body.public-v3.homepage-v2 .hp-why__card .hp-why__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--why);
+    box-shadow: 0 4px 12px rgba(20, 33, 63, .1);
+}
+body.public-v3.homepage-v2 .hp-why__card h3 { color: var(--v3-navy); }
+
+body.public-v3.homepage-v2 .hp-section--devices .hp-split {
+    background: linear-gradient(120deg, #EAF4FF 0%, #F3EEFF 55%, #FFF4EA 100%);
+    border: 0;
+}
+body.public-v3.homepage-v2 .hp-section--devices .hp-section__title { color: var(--v3-navy); }
+body.public-v3.homepage-v2 .hp-device-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .9rem 0 .6rem;
+    padding: 0;
+    list-style: none;
+}
+body.public-v3.homepage-v2 .hp-device-tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .85rem .45rem .5rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--v3-navy);
+    font-weight: 700;
+    font-size: .9rem;
+    box-shadow: 0 2px 8px rgba(20, 33, 63, .08);
+}
+body.public-v3.homepage-v2 .hp-device-tags__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFEDD5;
+    color: #C2410C;
+}
+body.public-v3.homepage-v2 .hp-device-tags li:nth-child(2) .hp-device-tags__icon { background: #DBEAFE; color: #1D4ED8; }
+body.public-v3.homepage-v2 .hp-device-tags li:nth-child(3) .hp-device-tags__icon { background: #EDE9FE; color: #6D28D9; }
+body.public-v3.homepage-v2 .hp-section--devices .hp-note {
+    display: inline-block;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .75);
+    font-size: .8rem;
+    color: #475569;
+}
+body.public-v3.homepage-v2 .hp-section--devices .hp-split img {
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(20, 33, 63, .12);
+}
+
+body.public-v3.homepage-v2 .hp-news-band { padding: 1.5rem 0 2.25rem; }
+body.public-v3.homepage-v2 .hp-news--compact {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(110deg, #FFF4EA 0%, #FFFFFF 60%);
+    border: 1px solid #FED7AA;
+}
+body.public-v3.homepage-v2 .hp-news__symbol {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #F97316;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(249, 115, 22, .3);
+}
+body.public-v3.homepage-v2 .hp-news__copy { flex: 1; min-width: 0; }
+body.public-v3.homepage-v2 .hp-news__title { color: var(--v3-navy); font-size: 1.15rem; }
+body.public-v3.homepage-v2 .hp-news__links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+body.public-v3.homepage-v2 .hp-news__links .hp-text-link {
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #FED7AA;
+    color: #C2410C;
+    font-weight: 700;
+    font-size: .875rem;
+}
+body.public-v3.homepage-v2 .hp-news__links .hp-text-link:hover { background: #FFF7ED; }
+body.public-v3.homepage-v2 .hp-news--compact .hp-chip { background: #FFEDD5; color: #9A3412; border: 0; }
+
+@media (max-width: 639.98px) {
+    body.public-v3.homepage-v2 .hp-news--compact { flex-wrap: wrap; padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.public-v3.homepage-v2 .hp-why__card { transition: none; }
+    body.public-v3.homepage-v2 .hp-why__card:hover { transform: none; }
+}
+
+/* Alt bilgi: daha alçak (27.12.2026). Telefonda dokunma alanı 44 px kalır; geniş ekranda bağlantılar sık dizilir. */
+body.public-v3 .site-footer.hp-footer {
+    margin-top: 0;
+    padding: 2rem 0 1.25rem;
+    border-top: 0;
+}
+body.public-v3 .hp-footer__grid {
+    padding-top: 0;
+    gap: 1.25rem 1.5rem;
+}
+body.public-v3 .hp-footer__grid h2 {
+    margin: 0 0 .6rem;
+    font-size: .8rem;
+    letter-spacing: .06em;
+}
+body.public-v3 .hp-footer__tagline,
+body.public-v3 .hp-footer__muted {
+    font-size: .85rem;
+    line-height: 1.5;
+}
+body.public-v3 .hp-footer .hp-trust,
+body.public-v3 .hp-footer__copy {
+    margin-top: 1.25rem;
+    padding-top: .9rem;
+    font-size: .85rem;
+}
+@media (min-width: 640px) {
+    body.public-v3.homepage-v2 .hp-footer__grid ul,
+    body.public-v3 .hp-footer__grid ul {
+        gap: .15rem;
+    }
+    body.public-v3.homepage-v2 .hp-footer__grid a,
+    body.public-v3 .hp-footer__grid a {
+        min-height: 1.75rem;
+        font-size: .9rem;
+    }
+    body.public-v3 .hp-footer li + li {
+        margin-top: 0;
+    }
+}
+body.public-v3 .hp-footer .site-footer__meta {
+    margin-top: 1.25rem;
+    padding-top: .75rem;
+    padding-bottom: 0;
+    border-top: 1px solid rgba(226, 232, 240, .18);
+}
+body.public-v3 .hp-footer .site-footer__meta .hp-footer__copy {
+    margin: 0;
+    padding: 0;
+    border: 0;
 }

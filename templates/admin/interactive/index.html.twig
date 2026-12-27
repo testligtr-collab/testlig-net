@@ -6,103 +6,190 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: heading } only %}
 {% endblock %}
 
-{% block panel_content %}
-    <div class="container-xl aui-page aui-sim">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Eğitim içeriği',
-            title: heading,
-            description: description,
-            actions: create_href ? [{ kind: 'create', label: 'Yeni taslak', href: create_href }] : []
-        } only %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-interactive-list.css') }}">{% endblock %}
 
-        {% if rows is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with {
-                title: 'Gösterilecek kayıt yok',
-                body: 'Oyun ve simülasyonlar içeri aktarıldığında burada listelenir.',
-                count_label: '0 kayıt'
-            } only %}
-        {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: heading,
-                heading_id: kind ~ '-list-heading',
-                count_label: total ~ ' kayıt',
-                table_class: ' aui-sim-table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Başlık</th>
-                            <th scope="col">Ders</th>
-                            <th scope="col">Sınıf</th>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Önizleme</th>
-                            <th scope="col">İşlem</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in rows %}
-                            <tr>
-                                <td>
-                                    <a class="aui-sim__open" href="{{ row.content_href }}">{{ row.title }}</a>
-                                    {% if row.interactive %}
-                                        <div><a href="{{ path(detail_route, {id: row.id}) }}">Paketi düzenle</a></div>
-                                    {% endif %}
-                                </td>
-                                <td>{{ row.subject }}</td>
-                                <td>{{ row.grade }}</td>
-                                <td>{{ row.status_label }}</td>
-                                <td>
-                                    {% if row.preview_url %}
-                                        <iframe
-                                            class="aui-interactive-preview"
-                                            title="{{ row.title }} önizleme"
-                                            src="{{ row.preview_url }}"
-                                            sandbox="allow-scripts allow-top-navigation-by-user-activation"
-                                        ></iframe>
-                                    {% else %}
-                                        —
-                                    {% endif %}
-                                </td>
-                                <td class="aui-interactive-actions">
-                                    {% if row.can_submit %}
-                                        <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_submit' : 'app_admin_simulation_submit', {id: row.id}) }}">
-                                            <input type="hidden" name="_token" value="{{ csrf_token('interactive_admin_' ~ row.id) }}">
-                                            <button class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" type="submit">İncelemeye gönder</button>
-                                        </form>
-                                    {% endif %}
-                                    {% if row.can_publish %}
-                                        <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_publish' : 'app_admin_simulation_publish', {id: row.id}) }}">
-                                            <input type="hidden" name="_token" value="{{ csrf_token('interactive_admin_' ~ row.id) }}">
-                                            <button class="btn btn-sm btn-primary aui-btn aui-btn--small" type="submit">Yayımla</button>
-                                        </form>
-                                    {% endif %}
-                                    {% if row.can_unpublish %}
-                                        <form method="post" action="{{ path(kind == 'games' ? 'app_admin_game_unpublish' : 'app_admin_simulation_unpublish', {id: row.id}) }}">
-                                            <input type="hidden" name="_token" value="{{ csrf_token('interactive_admin_' ~ row.id) }}">
-                                            <button class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" type="submit">Geri çek</button>
-                                        </form>
-                                    {% endif %}
-                                </td>
-                            </tr>
+{% block panel_content %}
+    {% set games = kind == 'games' %}
+    {% set routes = games
+        ? { submit: 'app_admin_game_submit', publish: 'app_admin_game_publish', unpublish: 'app_admin_game_unpublish', bulk: 'app_admin_games_bulk' }
+        : { submit: 'app_admin_simulation_submit', publish: 'app_admin_simulation_publish', unpublish: 'app_admin_simulation_unpublish', bulk: 'app_admin_simulations_bulk' } %}
+    {% set f = filters|default({ q: '', subject: '', grade: 0, status: '' }) %}
+    {% set base_query = { q: f.q, ders: f.subject, sinif: f.grade ?: '', durum: f.status } %}
+    {% set back = app.request.requestUri %}
+    {% set counts = status_counts|default({}) %}
+    {% set all_count = (counts.draft|default(0)) + (counts.in_review|default(0)) + (counts.published|default(0)) %}
+    {% set stat_boxes = [
+        { code: '', label: 'Toplam', value: all_count, tone: 'all' },
+        { code: 'draft', label: 'Taslak', value: counts.draft|default(0), tone: 'draft' },
+        { code: 'in_review', label: 'İncelemede', value: counts.in_review|default(0), tone: 'review' },
+        { code: 'published', label: 'Yayında', value: counts.published|default(0), tone: 'live' }
+    ] %}
+    {% set status_tones = { draft: 'draft', in_review: 'review', published: 'live', archived: 'paused' } %}
+    {% set thumb_tones = ['orange', 'blue', 'purple', 'green', 'teal', 'pink'] %}
+    <div class="container-xl aui-page aui-sim">
+        <div class="isim">
+            <section class="isim-hero">
+                <div class="isim-hero__text">
+                    <div class="isim-hero__top">
+                        <span class="isim-chip">EĞİTİM İÇERİĞİ</span>
+                        <nav class="isim-kind" aria-label="Tür">
+                            <a class="isim-kind__btn{{ games ? ' is-active' : '' }}" href="{{ path('app_admin_games') }}"{% if games %} aria-current="page"{% endif %}>Oyunlar</a>
+                            <a class="isim-kind__btn{{ not games ? ' is-active' : '' }}" href="{{ path('app_admin_simulations') }}"{% if not games %} aria-current="page"{% endif %}>Simülasyonlar</a>
+                        </nav>
+                        {% if create_href %}<a class="isim-create" href="{{ create_href }}">+ Yeni taslak</a>{% endif %}
+                    </div>
+                    <h1 class="isim-hero__title">{{ heading }}</h1>
+                    <p class="isim-hero__lead">{{ description }} Bir kaydı önizle ya da düzenle; birden çok kaydı seçip toplu işlem yap.</p>
+                </div>
+                <nav class="isim-stats" aria-label="Duruma göre süz">
+                    {% for box in stat_boxes %}
+                        {% set on = f.status == box.code %}
+                        <a class="isim-stat isim-stat--{{ box.tone }}{{ on ? ' is-active' : '' }}" href="{{ path(list_route, base_query|merge({ durum: box.code })) }}"{% if on %} aria-current="true"{% endif %}>
+                            <span class="isim-stat__label"><span class="isim-dot" aria-hidden="true"></span>{{ box.label }}</span>
+                            <span class="isim-stat__value">{{ box.value }}</span>
+                        </a>
+                    {% endfor %}
+                </nav>
+            </section>
+
+            <form class="isim-filters" method="get" action="{{ path(list_route) }}" aria-label="{{ heading }} süz">
+                <div class="isim-search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                    <label class="visually-hidden" for="isim-q">Başlıkta ara</label>
+                    <input id="isim-q" type="search" name="q" value="{{ f.q }}" placeholder="Başlıkta ara" maxlength="80">
+                </div>
+                <label class="isim-field" for="isim-ders">Ders
+                    <select id="isim-ders" name="ders">
+                        <option value="">Tüm dersler</option>
+                        {% for subject in subjects|default([]) %}
+                            <option value="{{ subject.id }}" {% if f.subject == subject.id %}selected{% endif %}>{{ subject.name }}</option>
                         {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
+                    </select>
+                </label>
+                <label class="isim-field" for="isim-sinif">Sınıf
+                    <select id="isim-sinif" name="sinif">
+                        <option value="">Tümü</option>
+                        {% for g in 1..8 %}
+                            <option value="{{ g }}" {% if f.grade == g %}selected{% endif %}>{{ g }}. sınıf</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                {% if f.status %}<input type="hidden" name="durum" value="{{ f.status }}">{% endif %}
+                <button class="isim-btn" type="submit">Süz</button>
+                {% if f.q or f.subject or f.grade or f.status %}<a class="isim-clear" href="{{ path(list_route) }}">Temizle</a>{% endif %}
+            </form>
+
+            {% if rows is empty %}
+                <div class="isim-empty">
+                    {% include 'admin/_ui/empty_state.html.twig' with {
+                        title: 'Gösterilecek kayıt yok',
+                        body: (f.q or f.subject or f.grade or f.status) ? 'Seçtiğin süzgece uyan kayıt yok. Süzgeci temizleyip yeniden dene.' : 'Oyun ve simülasyonlar içeri aktarıldığında burada listelenir.',
+                        count_label: '0 kayıt'
+                    } only %}
+                </div>
+            {% else %}
+                <form id="isim-bulk" class="isim-bulk" method="post" action="{{ path(routes.bulk) }}" aria-label="Toplu işlemler">
+                    <input type="hidden" name="_token" value="{{ csrf_token('interactive_bulk_' ~ kind) }}">
+                    <input type="hidden" name="_back" value="{{ back }}">
+                    <span class="isim-bulk__label">Seçtiğin kayıtlar için:</span>
+                    <button class="isim-bulk__btn isim-bulk__btn--primary" type="submit" name="islem" value="submit">İncelemeye gönder</button>
+                    <button class="isim-bulk__btn isim-bulk__btn--publish" type="submit" name="islem" value="publish">Yayımla</button>
+                    <span class="isim-bulk__hint">Satır başındaki kutucuklarla seç. Yayımla yalnız incelemedeki ve başkasının hazırladığı kayıtları yayına alır.</span>
+                </form>
+
+                <section class="isim-list aui-sim-table" aria-labelledby="{{ kind }}-list-heading">
+                    <div class="isim-list__head">
+                        <h2 id="{{ kind }}-list-heading">{{ heading }}</h2>
+                        <span class="isim-count">{{ total }} kayıt</span>
+                        <span class="isim-page">Sayfa {{ page }} / {{ last_page }}</span>
+                    </div>
+                    <ul class="isim-rows">
+                        {% for row in rows %}
+                            {% set tone = thumb_tones[loop.index0 % 6] %}
+                            <li class="isim-row">
+                                <div class="isim-row__main">
+                                    <input class="isim-check" type="checkbox" name="ids[]" value="{{ row.id }}" form="isim-bulk" id="isim-sel-{{ row.id }}" aria-label="{{ row.title }} seç">
+                                    <span class="isim-thumb isim-thumb--{{ tone }}" aria-hidden="true">
+                                        {% if games %}
+                                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="7" width="19" height="10" rx="5"/><path d="M7 10.5v3M5.5 12h3M16 11h.01M18 13h.01"/></svg>
+                                        {% else %}
+                                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg>
+                                        {% endif %}
+                                    </span>
+                                    <span class="isim-row__text">
+                                        <a class="aui-sim__open isim-row__title" href="{{ row.interactive ? path(detail_route, {id: row.id}) : row.content_href }}">{{ row.title }}</a>
+                                        <small>Son değişiklik: {{ row.updated_at_label }}</small>
+                                    </span>
+                                    <span class="isim-tag">{{ row.subject }} · {{ row.grade }}. sınıf</span>
+                                    <span class="isim-badge isim-badge--{{ status_tones[row.status]|default('draft') }}">{{ row.status_label }}</span>
+                                    {% if row.preview_url %}
+                                        <details class="isim-preview">
+                                            <summary class="isim-btn isim-btn--small">
+                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                                                Önizle
+                                            </summary>
+                                            <div class="isim-preview__panel">
+                                                <iframe
+                                                    class="aui-interactive-preview"
+                                                    title="{{ row.title }} önizleme"
+                                                    src="{{ row.preview_url }}"
+                                                    loading="lazy"
+                                                    sandbox="allow-scripts allow-top-navigation-by-user-activation"
+                                                ></iframe>
+                                                <a class="isim-preview__open" href="{{ row.preview_url }}" target="_blank" rel="noopener">Yeni sekmede aç ↗</a>
+                                            </div>
+                                        </details>
+                                    {% endif %}
+                                    <details class="isim-menu">
+                                        <summary class="isim-menu__btn" aria-label="{{ row.title }} işlemleri">⋯</summary>
+                                        <div class="isim-menu__panel" role="menu">
+                                            {% if row.interactive %}
+                                                <a class="isim-menu__item" role="menuitem" href="{{ path(detail_route, {id: row.id}) }}">Düzenle</a>
+                                            {% endif %}
+                                            <a class="isim-menu__item" role="menuitem" href="{{ row.content_href }}">İçerik sayfası</a>
+                                            {% if row.can_submit %}
+                                                <form method="post" action="{{ path(routes.submit, {id: row.id}) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('interactive_admin_' ~ row.id) }}">
+                                                    <input type="hidden" name="_back" value="{{ back }}">
+                                                    <button class="isim-menu__item" role="menuitem" type="submit">İncelemeye gönder</button>
+                                                </form>
+                                            {% endif %}
+                                            {% if row.can_publish and row.author_id == app.user.id.toRfc4122|default('') %}
+                                                <span class="isim-menu__note">Bu kaydı sen hazırladın; onayı başka bir yayın yetkilisi verir.</span>
+                                            {% elseif row.can_publish %}
+                                                <form method="post" action="{{ path(routes.publish, {id: row.id}) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('interactive_admin_' ~ row.id) }}">
+                                                    <input type="hidden" name="_back" value="{{ back }}">
+                                                    <button class="isim-menu__item isim-menu__item--accent" role="menuitem" type="submit">Yayımla</button>
+                                                </form>
+                                            {% endif %}
+                                            {% if row.can_unpublish %}
+                                                <form method="post" action="{{ path(routes.unpublish, {id: row.id}) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('interactive_admin_' ~ row.id) }}">
+                                                    <input type="hidden" name="_back" value="{{ back }}">
+                                                    <button class="isim-menu__item" role="menuitem" type="submit">Pasife al (yayından geri çek)</button>
+                                                </form>
+                                            {% endif %}
+                                        </div>
+                                    </details>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
                     {% if last_page > 1 %}
-                        <nav class="aui-pagination" aria-label="{{ heading }} sayfaları">
-                            <p class="aui-pagination__meta">Sayfa {{ page }} / {{ last_page }}</p>
-                            <div class="aui-pagination__links">
-                                {% if page > 1 %}
-                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path(list_route, {page: page - 1}) }}">Önceki</a>
-                                {% endif %}
-                                {% if page < last_page %}
-                                    <a class="btn btn-sm btn-outline-secondary aui-btn aui-btn--secondary aui-btn--small" href="{{ path(list_route, {page: page + 1}) }}">Sonraki</a>
-                                {% endif %}
-                            </div>
+                        <nav class="isim-pagination" aria-label="{{ heading }} sayfaları">
+                            <span>Sayfa {{ page }} / {{ last_page }}</span>
+                            {% if page > 1 %}<a class="isim-btn isim-btn--small" href="{{ path(list_route, base_query|merge({ page: page - 1 })) }}">Önceki</a>{% endif %}
+                            {% if page < last_page %}<a class="isim-btn isim-btn--small" href="{{ path(list_route, base_query|merge({ page: page + 1 })) }}">Sonraki</a>{% endif %}
                         </nav>
                     {% endif %}
-                {% endblock %}
-            {% endembed %}
-        {% endif %}
+                </section>
+            {% endif %}
+
+            <div class="isim-note" role="note">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <span><strong>Onay kuralı:</strong> Bir kaydı hazırlayan ya da içeri aktaran kişi kendi kaydını yayımlayamaz. "İncelemeye gönder"den sonra onayı başka bir yayın yetkilisi verir.</span>
+            </div>
+        </div>
     </div>
 {% endblock %}
