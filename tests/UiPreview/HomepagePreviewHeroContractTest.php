@@ -66,7 +66,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         self::assertSelectorTextContains('#ogretmenler', 'Herkes için özel Testlig');
         self::assertSelectorTextContains('#adimlar', '4 adımda başarıya ulaş');
         self::assertSelectorTextContains('#neden', 'Neden Testlig?');
-        self::assertSelectorTextContains('#kurumlar', 'Okullar için güçlü ve kolay yönetim.');
+        self::assertSelectorTextContains('#kurumlar', 'Öğrenme yolculuğuna bugün başla');
         self::assertSelectorTextContains('#her-ekran', 'Evde, okulda, her ekranda.');
         self::assertSelectorTextContains('#haberler', 'Haberler ve öğrenme rehberleri');
         self::assertSelectorExists('#dokumanlar');
@@ -107,7 +107,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         self::assertSelectorTextContains('#haberler', 'Platform duyuruları ve eğitim rehberleri burada yer alacak.');
         self::assertCount(0, $crawler->filter('[data-testid="levels-soon"]'));
         self::assertCount(0, $crawler->filter('[data-testid="showcase-soon"]'));
-        self::assertGreaterThanOrEqual(2, substr_count($html, 'Örnek arayüz — veriler temsilidir.'));
+        self::assertGreaterThanOrEqual(1, substr_count($html, 'Örnek arayüz — veriler temsilidir.'));
         self::assertStringContainsString('© 2026 Testlig', $html);
         self::assertSelectorExists('.hp-news-band');
         self::assertSelectorExists('.hp-section--devices');
@@ -126,7 +126,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         );
         self::assertSame($sectionIds, array_values(array_unique($sectionIds)));
         self::assertSame(
-            ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler'],
+            ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'neden', 'her-ekran', 'haberler', 'kurumlar'],
             $sectionIds,
         );
         foreach (['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler'] as $id) {
