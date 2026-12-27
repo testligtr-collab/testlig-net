@@ -13,6 +13,10 @@ final readonly class PublicCatalogSubjectCard
         public ?string $description,
         public int $unitCount,
         public int $topicCount,
+        public ?string $seoTitle = null,
+        public ?string $seoDescription = null,
+        public ?string $ogTitle = null,
+        public ?string $ogDescription = null,
     ) {
     }
 }

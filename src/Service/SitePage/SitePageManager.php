@@ -56,15 +56,19 @@ final class SitePageManager
         ?string $createToken = null,
         ?string $seoTitle = null,
         ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
     ): SitePage {
         $actorId = $actor->getId();
         [$title, $summary, $body] = $this->fields($title, $summary, $body);
         $seoTitle = SitePageText::seoPlain($seoTitle, SitePageText::SEO_TITLE_MAX, 'Arama başlığı');
         $seoDescription = SitePageText::seoPlain($seoDescription, SitePageText::SEO_DESCRIPTION_MAX, 'Meta açıklaması');
+        $ogTitle = SitePageText::seoPlain($ogTitle, SitePageText::OG_TITLE_MAX, 'Open Graph başlığı');
+        $ogDescription = SitePageText::seoPlain($ogDescription, SitePageText::OG_DESCRIPTION_MAX, 'Open Graph açıklaması');
         $explicitSlug = '' !== trim($slug) ? SitePageText::explicitSlug($slug) : null;
         $normalizedToken = $this->normalizeCreateToken($createToken);
 
-        return $this->transactional(function () use ($actorId, $title, $explicitSlug, $summary, $body, $normalizedToken, $seoTitle, $seoDescription): SitePage {
+        return $this->transactional(function () use ($actorId, $title, $explicitSlug, $summary, $body, $normalizedToken, $seoTitle, $seoDescription, $ogTitle, $ogDescription): SitePage {
             $freshActor = $this->freshActor($actorId);
             if (null !== $normalizedToken && $this->pages->findOneByCreateToken($normalizedToken) instanceof SitePage) {
                 throw SitePageException::duplicateSubmission();
@@ -75,7 +79,7 @@ final class SitePageManager
                 : $this->uniqueGeneratedSlug(SitePageText::slugFromTitle($title));
 
             $now = UtcInstant::ensure($this->clock->now());
-            $page = SitePage::createDraft($freshActor, $title, $slug, $summary, $body, $now, $normalizedToken, $seoTitle, $seoDescription);
+            $page = SitePage::createDraft($freshActor, $title, $slug, $summary, $body, $now, $normalizedToken, $seoTitle, $seoDescription, $ogTitle, $ogDescription);
             $this->entityManager->persist($page);
             $this->entityManager->flush();
 
@@ -94,7 +98,7 @@ final class SitePageManager
     }
 
     /**
-     * @param array{seo_title?: ?string, seo_description?: ?string}|null $seoFields null keeps the stored SEO values untouched (fields absent from the submitted form); provided values are validated as plain text, whitespace-only becomes null
+     * @param array{seo_title?: ?string, seo_description?: ?string, og_title?: ?string, og_description?: ?string}|null $seoFields null keeps the stored SEO values untouched (fields absent from the submitted form); provided values are validated as plain text, whitespace-only becomes null
      */
     public function update(
         User $actor,
@@ -111,10 +115,15 @@ final class SitePageManager
         [$title, $summary, $body] = $this->fields($title, $summary, $body);
         $normalizedSeo = null;
         if (null !== $seoFields) {
-            $normalizedSeo = [
-                'seo_title' => SitePageText::seoPlain($seoFields['seo_title'] ?? null, SitePageText::SEO_TITLE_MAX, 'Arama başlığı'),
-                'seo_description' => SitePageText::seoPlain($seoFields['seo_description'] ?? null, SitePageText::SEO_DESCRIPTION_MAX, 'Meta açıklaması'),
-            ];
+            $normalizedSeo = [];
+            if (\array_key_exists('seo_title', $seoFields) || \array_key_exists('seo_description', $seoFields)) {
+                $normalizedSeo['seo_title'] = SitePageText::seoPlain($seoFields['seo_title'] ?? null, SitePageText::SEO_TITLE_MAX, 'Arama başlığı');
+                $normalizedSeo['seo_description'] = SitePageText::seoPlain($seoFields['seo_description'] ?? null, SitePageText::SEO_DESCRIPTION_MAX, 'Meta açıklaması');
+            }
+            if (\array_key_exists('og_title', $seoFields) || \array_key_exists('og_description', $seoFields)) {
+                $normalizedSeo['og_title'] = SitePageText::seoPlain($seoFields['og_title'] ?? null, SitePageText::OG_TITLE_MAX, 'Open Graph başlığı');
+                $normalizedSeo['og_description'] = SitePageText::seoPlain($seoFields['og_description'] ?? null, SitePageText::OG_DESCRIPTION_MAX, 'Open Graph açıklaması');
+            }
         }
         $explicitSlug = '' !== trim($slug) ? SitePageText::explicitSlug($slug) : null;
 
@@ -146,9 +155,14 @@ final class SitePageManager
 
             $changedFields = [];
             if (null !== $normalizedSeo) {
-                $previousSeo = ['seo_title' => $locked->getSeoTitle(), 'seo_description' => $locked->getSeoDescription()];
-                foreach (['seo_title', 'seo_description'] as $field) {
-                    if ($previousSeo[$field] !== $normalizedSeo[$field]) {
+                $previousSeo = [
+                    'seo_title' => $locked->getSeoTitle(),
+                    'seo_description' => $locked->getSeoDescription(),
+                    'og_title' => $locked->getOgTitle(),
+                    'og_description' => $locked->getOgDescription(),
+                ];
+                foreach (['seo_title', 'seo_description', 'og_title', 'og_description'] as $field) {
+                    if (\array_key_exists($field, $normalizedSeo) && $previousSeo[$field] !== $normalizedSeo[$field]) {
                         $changedFields[] = $field;
                     }
                 }

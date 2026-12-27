@@ -11,6 +11,7 @@ use App\Exception\NewsArticleException;
 use App\Repository\NewsArticleRepository;
 use App\Repository\NewsCategoryRepository;
 use App\Security\AdminAuthorization;
+use App\Seo\ContentSeoText;
 use App\Service\FreshUserLoader;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
@@ -48,12 +49,22 @@ final class NewsArticleManager
         });
     }
 
-    public function createDraft(User $actor, string $title, string $summary, string $body, ?Uuid $categoryId): NewsArticle
-    {
+    public function createDraft(
+        User $actor,
+        string $title,
+        string $summary,
+        string $body,
+        ?Uuid $categoryId,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
+    ): NewsArticle {
         $actorId = $actor->getId();
         [$title, $summary, $body] = $this->fields($title, $summary, $body);
+        [$seoTitle, $seoDescription, $ogTitle, $ogDescription] = $this->seoFields($seoTitle, $seoDescription, $ogTitle, $ogDescription);
 
-        return $this->transactional(function () use ($actorId, $title, $summary, $body, $categoryId): NewsArticle {
+        return $this->transactional(function () use ($actorId, $title, $summary, $body, $categoryId, $seoTitle, $seoDescription, $ogTitle, $ogDescription): NewsArticle {
             $freshActor = $this->freshActor($actorId);
             $article = NewsArticle::createDraft(
                 $freshActor,
@@ -63,6 +74,10 @@ final class NewsArticleManager
                 $body,
                 $this->optionalCategory($categoryId),
                 $this->clock->now(),
+                $seoTitle,
+                $seoDescription,
+                $ogTitle,
+                $ogDescription,
             );
             $this->entityManager->persist($article);
             $this->entityManager->flush();
@@ -71,15 +86,37 @@ final class NewsArticleManager
         });
     }
 
-    public function updateDraft(User $actor, NewsArticle $article, string $title, string $summary, string $body, ?Uuid $categoryId): void
-    {
+    public function updateDraft(
+        User $actor,
+        NewsArticle $article,
+        string $title,
+        string $summary,
+        string $body,
+        ?Uuid $categoryId,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
+    ): void {
         $actorId = $actor->getId();
         $articleId = $article->getId();
         [$title, $summary, $body] = $this->fields($title, $summary, $body);
-        $this->transactional(function () use ($actorId, $articleId, $title, $summary, $body, $categoryId): void {
+        [$seoTitle, $seoDescription, $ogTitle, $ogDescription] = $this->seoFields($seoTitle, $seoDescription, $ogTitle, $ogDescription);
+        $this->transactional(function () use ($actorId, $articleId, $title, $summary, $body, $categoryId, $seoTitle, $seoDescription, $ogTitle, $ogDescription): void {
             $locked = $this->lockArticle($articleId);
             $freshActor = $this->freshActor($actorId);
-            $locked->reviseDraft($freshActor, $title, $summary, $body, $this->optionalCategory($categoryId), $this->clock->now());
+            $locked->reviseDraft(
+                $freshActor,
+                $title,
+                $summary,
+                $body,
+                $this->optionalCategory($categoryId),
+                $this->clock->now(),
+                $seoTitle,
+                $seoDescription,
+                $ogTitle,
+                $ogDescription,
+            );
             $this->entityManager->flush();
         });
     }
@@ -189,6 +226,23 @@ final class NewsArticleManager
             NewsText::plain($summary, 10, 500, false),
             NewsText::plain($body, 20, 20000, true),
         ];
+    }
+
+    /**
+     * @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string}
+     */
+    private function seoFields(?string $seoTitle, ?string $seoDescription, ?string $ogTitle, ?string $ogDescription): array
+    {
+        try {
+            return [
+                ContentSeoText::optional($seoTitle, ContentSeoText::TITLE_MAX, 'Arama başlığı'),
+                ContentSeoText::optional($seoDescription, ContentSeoText::DESCRIPTION_MAX, 'Meta açıklaması'),
+                ContentSeoText::optional($ogTitle, ContentSeoText::OG_TITLE_MAX, 'Open Graph başlığı'),
+                ContentSeoText::optional($ogDescription, ContentSeoText::OG_DESCRIPTION_MAX, 'Open Graph açıklaması'),
+            ];
+        } catch (\InvalidArgumentException $e) {
+            throw NewsArticleException::invalidSeo($e->getMessage());
+        }
     }
 
     private function optionalCategory(?Uuid $categoryId): ?NewsCategory

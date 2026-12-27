@@ -151,7 +151,9 @@ final class PublicCatalogQuery
     {
         $this->statements = 0;
         $subject = $this->one(
-            'SELECT s.name AS name, s.slug AS slug, s.description AS description
+            'SELECT s.name AS name, s.slug AS slug, s.description AS description,
+                    s.seoTitle AS seoTitle, s.seoDescription AS seoDescription,
+                    s.ogTitle AS ogTitle, s.ogDescription AS ogDescription
              FROM '.CatalogSubject::class.' s
              WHERE s.gradeLevel = :grade AND s.slug = :subjectSlug AND s.status = :published',
             ['grade' => $grade, 'subjectSlug' => $subjectSlug],
@@ -202,6 +204,10 @@ final class PublicCatalogQuery
                 $this->optionalText($subject['description'] ?? null),
                 \count($cards),
                 $topicTotal,
+                $this->optionalText($subject['seoTitle'] ?? null),
+                $this->optionalText($subject['seoDescription'] ?? null),
+                $this->optionalText($subject['ogTitle'] ?? null),
+                $this->optionalText($subject['ogDescription'] ?? null),
             ),
             $cards,
         );

@@ -70,6 +70,12 @@ class SitePage
     #[ORM\Column(name: 'seo_description', length: 300, nullable: true)]
     private ?string $seoDescription = null;
 
+    #[ORM\Column(name: 'og_title', length: 95, nullable: true)]
+    private ?string $ogTitle = null;
+
+    #[ORM\Column(name: 'og_description', length: 300, nullable: true)]
+    private ?string $ogDescription = null;
+
     #[ORM\Column(length: 32, enumType: SitePageStatus::class)]
     private SitePageStatus $status;
 
@@ -98,6 +104,8 @@ class SitePage
         ?string $createToken = null,
         ?string $seoTitle = null,
         ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
     ) {
         $this->id = new UuidV7();
         $this->author = $author;
@@ -108,6 +116,8 @@ class SitePage
         $this->body = $body;
         $this->seoTitle = $seoTitle;
         $this->seoDescription = $seoDescription;
+        $this->ogTitle = $ogTitle;
+        $this->ogDescription = $ogDescription;
         $this->status = SitePageStatus::Draft;
         $this->createdAt = $now;
         $this->updatedAt = $now;
@@ -124,8 +134,10 @@ class SitePage
         ?string $createToken = null,
         ?string $seoTitle = null,
         ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
     ): self {
-        return new self($author, $title, $slug, $summary, $body, $now, $createToken, $seoTitle, $seoDescription);
+        return new self($author, $title, $slug, $summary, $body, $now, $createToken, $seoTitle, $seoDescription, $ogTitle, $ogDescription);
     }
 
     /**
@@ -138,7 +150,7 @@ class SitePage
     }
 
     /**
-     * @param array{seo_title: ?string, seo_description: ?string}|null $seoFields null keeps the stored SEO values untouched (field absent from the submitted form)
+     * @param array{seo_title?: ?string, seo_description?: ?string, og_title?: ?string, og_description?: ?string}|null $seoFields null keeps the stored SEO values untouched (field absent from the submitted form)
      */
     public function revise(
         User $editor,
@@ -160,8 +172,18 @@ class SitePage
         $this->summary = $summary;
         $this->body = $body;
         if (null !== $seoFields) {
-            $this->seoTitle = $seoFields['seo_title'];
-            $this->seoDescription = $seoFields['seo_description'];
+            if (\array_key_exists('seo_title', $seoFields)) {
+                $this->seoTitle = $seoFields['seo_title'];
+            }
+            if (\array_key_exists('seo_description', $seoFields)) {
+                $this->seoDescription = $seoFields['seo_description'];
+            }
+            if (\array_key_exists('og_title', $seoFields)) {
+                $this->ogTitle = $seoFields['og_title'];
+            }
+            if (\array_key_exists('og_description', $seoFields)) {
+                $this->ogDescription = $seoFields['og_description'];
+            }
         }
         $this->lastEditor = $editor;
         $this->updatedAt = $now;
@@ -250,6 +272,16 @@ class SitePage
     public function getSeoDescription(): ?string
     {
         return $this->seoDescription;
+    }
+
+    public function getOgTitle(): ?string
+    {
+        return $this->ogTitle;
+    }
+
+    public function getOgDescription(): ?string
+    {
+        return $this->ogDescription;
     }
 
     public function getStatus(): SitePageStatus

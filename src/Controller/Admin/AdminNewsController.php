@@ -62,7 +62,7 @@ final class AdminNewsController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_NEWS_MANAGE)]
     public function new(): Response
     {
-        return $this->renderForm(null, '', '', '', '');
+        return $this->renderForm(null, '', '', '', '', '', '', '', '');
     }
 
     #[Route('/kategoriler', name: 'app_admin_news_category_create', methods: ['POST'])]
@@ -89,6 +89,10 @@ final class AdminNewsController extends AdminBaseController
         $summary = $request->request->getString('summary');
         $body = $request->request->getString('body');
         $categoryId = $request->request->getString('category_id');
+        $seoTitle = $request->request->getString('seo_title');
+        $seoDescription = $request->request->getString('seo_description');
+        $ogTitle = $request->request->getString('og_title');
+        $ogDescription = $request->request->getString('og_description');
         try {
             $article = $this->news->createDraft(
                 $this->requireActorUser(),
@@ -96,6 +100,10 @@ final class AdminNewsController extends AdminBaseController
                 $summary,
                 $body,
                 $this->categoryUuid($categoryId),
+                $seoTitle,
+                $seoDescription,
+                $ogTitle,
+                $ogDescription,
             );
             $this->addFlash('success', 'Taslak haber kaydedildi.');
 
@@ -103,7 +111,7 @@ final class AdminNewsController extends AdminBaseController
         } catch (NewsArticleException $e) {
             $this->addFlash('error', $e->getMessage());
 
-            return $this->renderForm(null, $title, $summary, $body, $this->safeCategoryId($categoryId), Response::HTTP_UNPROCESSABLE_ENTITY);
+            return $this->renderForm(null, $title, $summary, $body, $this->safeCategoryId($categoryId), $seoTitle, $seoDescription, $ogTitle, $ogDescription, Response::HTTP_UNPROCESSABLE_ENTITY);
         }
     }
 
@@ -122,6 +130,10 @@ final class AdminNewsController extends AdminBaseController
             $article->getSummary(),
             $article->getBody(),
             $article->getCategory()?->getId()->toRfc4122() ?? '',
+            $article->getSeoTitle() ?? '',
+            $article->getSeoDescription() ?? '',
+            $article->getOgTitle() ?? '',
+            $article->getOgDescription() ?? '',
         );
     }
 
@@ -142,6 +154,10 @@ final class AdminNewsController extends AdminBaseController
         $summary = $request->request->getString('summary');
         $body = $request->request->getString('body');
         $categoryId = $request->request->getString('category_id');
+        $seoTitle = $request->request->getString('seo_title');
+        $seoDescription = $request->request->getString('seo_description');
+        $ogTitle = $request->request->getString('og_title');
+        $ogDescription = $request->request->getString('og_description');
         try {
             $this->news->updateDraft(
                 $this->requireActorUser(),
@@ -150,6 +166,10 @@ final class AdminNewsController extends AdminBaseController
                 $summary,
                 $body,
                 $this->categoryUuid($categoryId),
+                $seoTitle,
+                $seoDescription,
+                $ogTitle,
+                $ogDescription,
             );
             $this->addFlash('success', 'Taslak güncellendi.');
 
@@ -157,7 +177,7 @@ final class AdminNewsController extends AdminBaseController
         } catch (NewsArticleException $e) {
             $this->addFlash('error', $e->getMessage());
             if (\in_array($e->getReason(), [NewsFailureReason::InvalidInput, NewsFailureReason::NotFound], true)) {
-                return $this->renderForm($article, $title, $summary, $body, $this->safeCategoryId($categoryId), Response::HTTP_UNPROCESSABLE_ENTITY);
+                return $this->renderForm($article, $title, $summary, $body, $this->safeCategoryId($categoryId), $seoTitle, $seoDescription, $ogTitle, $ogDescription, Response::HTTP_UNPROCESSABLE_ENTITY);
             }
 
             return $this->redirectToRoute('app_admin_news_show', ['id' => $id]);
@@ -262,8 +282,18 @@ final class AdminNewsController extends AdminBaseController
         }
     }
 
-    private function renderForm(?NewsArticle $article, string $title, string $summary, string $body, string $categoryId, int $status = 200): Response
-    {
+    private function renderForm(
+        ?NewsArticle $article,
+        string $title,
+        string $summary,
+        string $body,
+        string $categoryId,
+        string $seoTitle = '',
+        string $seoDescription = '',
+        string $ogTitle = '',
+        string $ogDescription = '',
+        int $status = 200,
+    ): Response {
         return $this->renderAdmin('admin/news/form.html.twig', [
             'article' => $article,
             'categories' => $this->categories->findAllOrdered(),
@@ -271,6 +301,10 @@ final class AdminNewsController extends AdminBaseController
             'summary_value' => $summary,
             'body_value' => $body,
             'category_id' => $categoryId,
+            'seo_title_value' => $seoTitle,
+            'seo_description_value' => $seoDescription,
+            'og_title_value' => $ogTitle,
+            'og_description_value' => $ogDescription,
         ], new Response(status: $status));
     }
 

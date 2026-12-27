@@ -9,6 +9,7 @@ use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\RequiresFeature;
 use App\Repository\NewsArticleRepository;
 use App\Repository\NewsCategoryRepository;
+use App\Seo\ContentSeoResolver;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,6 +24,7 @@ final class NewsController extends AbstractController
     public function __construct(
         private readonly NewsArticleRepository $articles,
         private readonly NewsCategoryRepository $categories,
+        private readonly ContentSeoResolver $seo,
     ) {
     }
 
@@ -63,9 +65,23 @@ final class NewsController extends AbstractController
             throw $this->createNotFoundException();
         }
         $canonical = $this->generateUrl('app_news_show', ['slug' => $article->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL);
+        $resolved = $this->seo->resolve(
+            $article->getTitle().' — Testlig',
+            $article->getSummary(),
+            $article->getTitle().' — Testlig',
+            $article->getSummary(),
+            $article->getSeoTitle(),
+            $article->getSeoDescription(),
+            $article->getOgTitle(),
+            $article->getOgDescription(),
+        );
 
         return $this->render('news/show.html.twig', [
             'article' => $article,
+            'meta_title' => $resolved->title,
+            'meta_description' => $resolved->description,
+            'og_title' => $resolved->ogTitle,
+            'og_description' => $resolved->ogDescription,
             'canonical_url' => $canonical,
             'structured_data' => [
                 '@context' => 'https://schema.org',

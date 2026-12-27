@@ -101,6 +101,8 @@ final class AdminSitePagesController extends AdminBaseController
             createToken: Uuid::v7()->toRfc4122(),
             seoTitle: '',
             seoDescription: '',
+            ogTitle: '',
+            ogDescription: '',
         );
     }
 
@@ -115,6 +117,8 @@ final class AdminSitePagesController extends AdminBaseController
         $body = $request->request->getString('body');
         $seoTitle = $request->request->getString('seo_title');
         $seoDescription = $request->request->getString('seo_description');
+        $ogTitle = $request->request->getString('og_title');
+        $ogDescription = $request->request->getString('og_description');
         $createToken = trim($request->request->getString('create_token'));
 
         try {
@@ -127,6 +131,8 @@ final class AdminSitePagesController extends AdminBaseController
                 '' !== $createToken ? $createToken : null,
                 $seoTitle,
                 $seoDescription,
+                $ogTitle,
+                $ogDescription,
             );
             $this->addFlash('success', 'Sayfa taslak olarak kaydedildi.');
 
@@ -160,6 +166,8 @@ final class AdminSitePagesController extends AdminBaseController
                 status: $status,
                 seoTitle: $seoTitle,
                 seoDescription: $seoDescription,
+                ogTitle: $ogTitle,
+                ogDescription: $ogDescription,
             );
         }
     }
@@ -188,6 +196,8 @@ final class AdminSitePagesController extends AdminBaseController
             body: $page->getBody(),
             seoTitle: $page->getSeoTitle() ?? '',
             seoDescription: $page->getSeoDescription() ?? '',
+            ogTitle: $page->getOgTitle() ?? '',
+            ogDescription: $page->getOgDescription() ?? '',
         );
     }
 
@@ -205,11 +215,16 @@ final class AdminSitePagesController extends AdminBaseController
         // clear the stored values; a submitted field applies as-is, empty included.
         $payload = $request->request->all();
         $seoFields = null;
-        if (\array_key_exists('seo_title', $payload) || \array_key_exists('seo_description', $payload)) {
-            $seoFields = [
-                'seo_title' => $request->request->getString('seo_title'),
-                'seo_description' => $request->request->getString('seo_description'),
-            ];
+        if (\array_key_exists('seo_title', $payload) || \array_key_exists('seo_description', $payload) || \array_key_exists('og_title', $payload) || \array_key_exists('og_description', $payload)) {
+            $seoFields = [];
+            if (\array_key_exists('seo_title', $payload) || \array_key_exists('seo_description', $payload)) {
+                $seoFields['seo_title'] = $request->request->getString('seo_title');
+                $seoFields['seo_description'] = $request->request->getString('seo_description');
+            }
+            if (\array_key_exists('og_title', $payload) || \array_key_exists('og_description', $payload)) {
+                $seoFields['og_title'] = $request->request->getString('og_title');
+                $seoFields['og_description'] = $request->request->getString('og_description');
+            }
         }
 
         [$expectedVersion, $expectedStatus, $metaError] = $this->parseConcurrencyFields($request);
@@ -224,6 +239,8 @@ final class AdminSitePagesController extends AdminBaseController
                 status: Response::HTTP_UNPROCESSABLE_ENTITY,
                 seoTitle: $seoFields['seo_title'] ?? $page->getSeoTitle() ?? '',
                 seoDescription: $seoFields['seo_description'] ?? $page->getSeoDescription() ?? '',
+                ogTitle: $seoFields['og_title'] ?? $page->getOgTitle() ?? '',
+                ogDescription: $seoFields['og_description'] ?? $page->getOgDescription() ?? '',
             );
         }
 
@@ -263,6 +280,8 @@ final class AdminSitePagesController extends AdminBaseController
                     status: Response::HTTP_UNPROCESSABLE_ENTITY,
                     seoTitle: $seoFields['seo_title'] ?? $page->getSeoTitle() ?? '',
                     seoDescription: $seoFields['seo_description'] ?? $page->getSeoDescription() ?? '',
+                    ogTitle: $seoFields['og_title'] ?? $page->getOgTitle() ?? '',
+                    ogDescription: $seoFields['og_description'] ?? $page->getOgDescription() ?? '',
                 );
             }
 
@@ -461,6 +480,8 @@ final class AdminSitePagesController extends AdminBaseController
         int $status = Response::HTTP_OK,
         string $seoTitle = '',
         string $seoDescription = '',
+        string $ogTitle = '',
+        string $ogDescription = '',
     ): Response {
         return $this->renderAdmin('admin/pages/form.html.twig', [
             'page' => $page,
@@ -470,8 +491,12 @@ final class AdminSitePagesController extends AdminBaseController
             'body_value' => $body,
             'seo_title_value' => $seoTitle,
             'seo_description_value' => $seoDescription,
+            'og_title_value' => $ogTitle,
+            'og_description_value' => $ogDescription,
             'seo_title_max' => SitePageText::SEO_TITLE_MAX,
             'seo_description_max' => SitePageText::SEO_DESCRIPTION_MAX,
+            'og_title_max' => SitePageText::OG_TITLE_MAX,
+            'og_description_max' => SitePageText::OG_DESCRIPTION_MAX,
             'create_token' => $createToken,
             'error_message' => $errorMessage,
             'slug_locked' => null !== $page && $page->slugLocked(),

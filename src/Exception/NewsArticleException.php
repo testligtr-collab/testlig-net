@@ -35,6 +35,11 @@ final class NewsArticleException extends \RuntimeException
         return new self(NewsFailureReason::InvalidInput, 'Yayın zamanı ileri bir saat olmalıdır.');
     }
 
+    public static function invalidSeo(string $message): self
+    {
+        return new self(NewsFailureReason::InvalidInput, $message);
+    }
+
     public static function invalidTransition(): self
     {
         return new self(NewsFailureReason::InvalidTransition, 'Bu yayın geçişi yapılamaz.');
