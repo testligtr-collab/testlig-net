@@ -42,7 +42,7 @@ final class HomeControllerTest extends WebTestCase
         );
         self::assertSame($sectionIds, array_values(array_unique($sectionIds)));
         self::assertSame(
-            ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler'],
+            ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'neden', 'her-ekran', 'haberler', 'kurumlar'],
             $sectionIds,
         );
     }
