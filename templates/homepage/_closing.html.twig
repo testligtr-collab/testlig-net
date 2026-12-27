@@ -1,4 +1,4 @@
-<section class="hp-closing" aria-labelledby="closing-title">
+<section id="kurumlar" class="hp-closing" aria-labelledby="closing-title">
     <div class="container hp-closing__inner">
         <div class="hp-closing__copy">
             <h2 id="closing-title" class="hp-section__title">{{ view.closingTitle }}</h2>
@@ -7,7 +7,11 @@
                 {% if feature_enabled('registration') %}
                     {% include 'components/button.html.twig' with { label: 'Hemen ücretsiz başla', href: path('app_register'), variant: 'cta' } %}
                 {% endif %}
-                {% include 'components/button.html.twig' with { label: 'Kurumlar için', href: '#kurumlar', variant: 'ghost' } %}
+                {% if feature_enabled('registration') %}
+                    {% include 'components/button.html.twig' with { label: 'Kurum başvurusu yap', href: path('app_register_flow', {flow: 'kurum'}), variant: 'ghost' } %}
+                {% else %}
+                    {% include 'components/button.html.twig' with { label: 'Kurumlar için iletişim', href: path('app_contact'), variant: 'ghost' } %}
+                {% endif %}
             </div>
         </div>
         <div class="hp-closing__media">
