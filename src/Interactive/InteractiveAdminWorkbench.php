@@ -203,6 +203,40 @@ final class InteractiveAdminWorkbench
         return ['sent' => $sent, 'skipped' => $skipped];
     }
 
+    /**
+     * Publishes several in-review items. The author/publisher separation stays: items the actor wrote are skipped.
+     *
+     * @param list<string> $ids
+     *
+     * @return array{published: int, own: int, skipped: int}
+     */
+    public function bulkPublish(LearningContentType $type, array $ids, User $actor): array
+    {
+        $published = 0;
+        $own = 0;
+        $skipped = 0;
+        foreach (\array_slice(array_values(array_unique($ids)), 0, 100) as $id) {
+            try {
+                $content = $this->requireInteractive($id, $type);
+                $revision = $content->getCurrentRevision();
+                if (LearningContentStatus::InReview !== $content->getStatus() || !$revision instanceof LearningContentRevision) {
+                    ++$skipped;
+                    continue;
+                }
+                if ($revision->getCreatedBy()->getId()->equals($actor->getId())) {
+                    ++$own;
+                    continue;
+                }
+                $this->publish($content, $actor);
+                ++$published;
+            } catch (LearningContentException|AccessEntitlementException) {
+                ++$skipped;
+            }
+        }
+
+        return ['published' => $published, 'own' => $own, 'skipped' => $skipped];
+    }
+
     public function submit(LearningContent $content, User $actor): void
     {
         $this->manager->submitForReview($content, $actor, 'interactive_submit_review');

@@ -131,6 +131,16 @@ final class AdminGamesController extends AdminBaseController
         } elseif ('submit' === $request->request->getString('islem')) {
             $result = $this->workbench->bulkSubmit(LearningContentType::EducationalGame, $ids, $this->requireActorUser());
             $this->addFlash('success', \sprintf('%d kayıt incelemeye gönderildi.', $result['sent']).($result['skipped'] > 0 ? \sprintf(' %d kayıt taslak olmadığı ya da gönderilemediği için atlandı.', $result['skipped']) : ''));
+        } elseif ('publish' === $request->request->getString('islem')) {
+            $result = $this->workbench->bulkPublish(LearningContentType::EducationalGame, $ids, $this->requireActorUser());
+            $message = \sprintf('%d kayıt yayımlandı.', $result['published']);
+            if ($result['own'] > 0) {
+                $message .= \sprintf(' %d kaydı sen hazırladığın için atlandı; onlarını başka bir yayın yetkilisi verir.', $result['own']);
+            }
+            if ($result['skipped'] > 0) {
+                $message .= \sprintf(' %d kayıt incelemede olmadığı ya da yayın kuralını geçmediği için atlandı.', $result['skipped']);
+            }
+            $this->addFlash($result['published'] > 0 ? 'success' : 'warning', $message);
         } else {
             $this->addFlash('error', 'Bu toplu işlem desteklenmiyor.');
         }
