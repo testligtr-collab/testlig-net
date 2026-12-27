@@ -171,6 +171,50 @@ final class InstitutionWorkspaceQuery
     }
 
     /**
+     * Average of each student's latest completed score per test, grouped by classroom, for this
+     * institution's active classrooms only. Keyed by the opaque classroom reference.
+     *
+     * @return array<string, array{average: int, results: int}>
+     */
+    public function classroomAverages(Institution $institution): array
+    {
+        $rows = $this->entityManager->getConnection()->fetchAllAssociative(
+            'SELECT d.classroom_id AS classroom_id, AVG(sr.percentage) AS avg_pct, COUNT(*) AS results
+             FROM assessment_scoring_runs sr
+             INNER JOIN (
+                 SELECT attempt_id, MAX(run_number) AS max_run
+                 FROM assessment_scoring_runs
+                 WHERE status = :completed
+                 GROUP BY attempt_id
+             ) latest ON latest.attempt_id = sr.attempt_id AND latest.max_run = sr.run_number
+             INNER JOIN assessment_deliveries d ON d.id = sr.delivery_id
+             INNER JOIN classrooms c ON c.id = d.classroom_id
+             WHERE c.institution_id = :institution
+               AND c.status = :active
+               AND sr.status = :completed
+             GROUP BY d.classroom_id',
+            [
+                'institution' => $institution->getId()->toBinary(),
+                'active' => ClassroomStatus::Active->value,
+                'completed' => \App\Enum\ScoringRunStatus::Completed->value,
+            ],
+        );
+        $out = [];
+        foreach ($rows as $row) {
+            $id = $row['classroom_id'];
+            if (!\is_string($id) || 16 !== \strlen($id)) {
+                continue;
+            }
+            $out[$this->hasher->workspaceReference('classroom', Uuid::fromBinary($id))] = [
+                'average' => max(0, min(100, (int) round((float) $row['avg_pct']))),
+                'results' => (int) $row['results'],
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
      * @return list<InstitutionClassroomRow>
      */
     public function classrooms(Institution $institution, int $page, ClassroomStatus $status = ClassroomStatus::Active): array

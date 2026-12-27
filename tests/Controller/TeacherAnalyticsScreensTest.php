@@ -56,6 +56,13 @@ final class TeacherAnalyticsScreensTest extends WebTestCase
         $hasher = $this->hasher();
         $deliveryRef = $hasher->workspaceReference('delivery', $ctx['delivery']->getId());
         $classroomRef = $hasher->workspaceReference('classroom', $ctx['classroom']->getId());
+        // Institution overview: the classroom's test success is computed from its own deliveries only.
+        $workspaceQuery = static::getContainer()->get(\App\Service\InstitutionWorkspaceQuery::class);
+        self::assertInstanceOf(\App\Service\InstitutionWorkspaceQuery::class, $workspaceQuery);
+        $averages = $workspaceQuery->classroomAverages($ctx['classroom']->getInstitution());
+        self::assertArrayHasKey($classroomRef, $averages);
+        self::assertSame(1, $averages[$classroomRef]['results']);
+        self::assertSame(0, $averages[$classroomRef]['average']);
         $enrollment = $this->em->getRepository(ClassroomStudentEnrollment::class)->findOneBy([
             'classroom' => $ctx['classroom'],
             'studentMembership' => $ctx['studentMembership'],

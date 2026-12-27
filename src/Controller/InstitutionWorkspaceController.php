@@ -90,6 +90,7 @@ final class InstitutionWorkspaceController extends AbstractController
             'overview' => $this->query->overview($selected, \count($decision->options) > 1),
             'todo' => $this->query->todo($institution),
             'preview_classrooms' => $previewClassrooms,
+            'classroom_averages' => $this->query->classroomAverages($institution),
             'week' => $this->weeklyTests->forInstitution($institution),
         ]));
     }

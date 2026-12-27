@@ -2144,3 +2144,5 @@ body.is-admin-panel .aui-page.account-admin a.pui-btn--solid:not(.btn):not(.aui-
 body.is-admin-panel .aui-page.account-admin a.pui-btn--solid:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge):hover { background: #C2410C; color: #fff; }
 body.is-admin-panel .aui-page.account-admin a.pui-btn--ghost:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge) { color: #0F172A; }
 body.is-admin-panel .aui-page.account-admin { --pui-accent: #EA580C; --pui-accent-soft: #FFF4EA; --pui-accent-strong: #C2410C; }
+.inst-class-row .v3-row__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.inst-class-row .pui-progress-wrap { max-width: 320px; }
