@@ -1954,3 +1954,77 @@ body[data-panel-role] .pui-content .btn {
     .pui-page .pui-catalog-card { transition: none; }
     .pui-page .pui-catalog-card:hover { transform: none; }
 }
+
+/* Sürüm 3: panel detay sayfaları (ders/ünite/konu, test, ödev, soru-cevap) — onaylı tuval. */
+.pui-page .pui-back {
+    align-self: flex-start;
+    min-height: 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #E5E9F2;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+}
+.pui-page .pui-detail-summary {
+    background: var(--pui-accent-soft, #FFF4EA);
+    border: 1px solid color-mix(in srgb, var(--pui-accent, #C2410C) 22%, transparent);
+    border-radius: 24px;
+    padding: 20px 24px;
+    align-items: center;
+}
+.pui-page .pui-detail-summary__text::before {
+    content: "";
+    width: 36px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--pui-accent, #C2410C);
+}
+.pui-page .pui-detail-summary__text h1 {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 800;
+}
+.pui-catalog-card__eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #64748B;
+}
+.pui-page .pui-catalog-card.is-done { background: #F0FDF4; border-color: #BBF7D0; }
+.pui-page .pui-catalog-card.is-done [data-testid="topic-state"] { background: #DCFCE7; color: #15803D; }
+.pui-page .pui-catalog-card.is-started { background: #FFFBF5; border-color: #FED7AA; }
+.pui-page .pui-catalog-card.is-started [data-testid="topic-state"] { background: #FFEDD5; color: #C2410C; }
+@media (max-width: 639.98px) {
+    .pui-page .pui-detail-summary { padding: 16px; border-radius: 18px; }
+}
+/* Test çözme: soru haritası ve büyük şıklar. */
+.pui-page .student-test-progress { gap: 6px; }
+.pui-page .student-test-progress a {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border-radius: 10px;
+    border: 1px solid #E5E9F2;
+    background: #fff;
+    color: #334155;
+    font-weight: 800;
+    font-size: 13px;
+}
+.pui-page .student-test-progress a.is-answered { background: #DCFCE7; border-color: #BBF7D0; color: #15803D; }
+.pui-page .student-test-progress a[aria-current="page"] { background: var(--pui-accent, #3550E6); border-color: var(--pui-accent, #3550E6); color: #fff; }
+.pui-page .student-test-question { border-radius: 20px; }
+.pui-page .student-test-option {
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #E5E9F2;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 15px;
+}
+.pui-page .student-test-option:has(input:checked) {
+    border: 2px solid var(--pui-accent, #3550E6);
+    background: var(--pui-accent-soft, #EEF2FF);
+}
+.pui-page .student-timer { background: #FFE4E6; color: #9F1239; font-weight: 800; }
+.pui-page .student-finish { border-radius: 20px; }

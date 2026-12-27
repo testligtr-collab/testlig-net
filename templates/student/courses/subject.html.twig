@@ -21,6 +21,7 @@
             {% for unit in units %}
                 <li>
                     <a class="pui-catalog-card student-catalog-card" href="{{ path('app_student_course_unit', {subjectSlug: subject.slug, unitSlug: unit.slug}) }}">
+                        <span class="pui-catalog-card__eyebrow">{{ loop.index }}. ünite</span>
                         <span class="pui-catalog-card__title student-catalog-card__title">{{ unit.name }}</span>
                         <span class="pui-catalog-card__action">Üniteye git</span>
                     </a>

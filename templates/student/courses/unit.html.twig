@@ -24,7 +24,8 @@
             <ul class="pui-catalog-grid">
                 {% for topic in topics %}
                     <li>
-                        <a class="pui-catalog-card student-catalog-card" href="{{ path('app_student_course_topic', {subjectSlug: subject.slug, unitSlug: unit.slug, topicSlug: topic.slug}) }}">
+                        <a class="pui-catalog-card student-catalog-card{{ progress[topic.id] is defined ? (progress[topic.id] ? ' is-done' : ' is-started') : '' }}" href="{{ path('app_student_course_topic', {subjectSlug: subject.slug, unitSlug: unit.slug, topicSlug: topic.slug}) }}">
+                            <span class="pui-catalog-card__eyebrow">{{ loop.index }}. konu</span>
                             <span class="pui-catalog-card__title student-catalog-card__title">{{ topic.name }}</span>
                             {% if progress[topic.id] is defined %}
                                 <span class="pui-pill pui-pill--soft" data-testid="topic-state">{{ progress[topic.id] ? '✓ Bitti' : 'Başladın' }}</span>
