@@ -234,3 +234,4 @@ body.is-admin-panel .aui-page a.edu-grade.is-current:not(.btn):not(.aui-btn):not
 .edu--curriculum .card { border-radius: 20px; border-color: #E5E9F2; }
 .edu--curriculum .aui-section-title { font-size: 18px; font-weight: 800; }
 body.is-admin-panel .aui-page .edu--curriculum a.aui-grade.is-selected:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge) { color: #fff; }
+.edu--top { margin-bottom: 16px; }
