@@ -2132,3 +2132,5 @@ body[data-panel-role] .pui-content .btn {
 .pui-tabs__tab { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; color: #334155; text-decoration: none; }
 .pui-tabs__tab:hover { background: #F8FAFC; }
 .pui-tabs__tab.is-active { background: var(--pui-accent, #DB2777); color: #fff; }
+.teacher-profile-head { margin-bottom: 16px; }
+.teacher-profile-head .onboarding-step { margin: 0; }
