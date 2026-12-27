@@ -29,6 +29,9 @@ use Symfony\Component\Uid\UuidV7;
 #[ORM\Index(name: 'idx_support_ticket_status_created', columns: ['status', 'created_at', 'id'])]
 #[ORM\Index(name: 'idx_support_ticket_created', columns: ['created_at', 'id'])]
 #[ORM\Index(name: 'idx_support_ticket_replied_by', columns: ['replied_by_id'])]
+#[ORM\UniqueConstraint(name: 'uniq_support_ticket_guest_token', columns: ['guest_request_token'])]
+#[ORM\Index(name: 'idx_support_ticket_spam_created', columns: ['spam', 'created_at', 'id'])]
+#[ORM\Index(name: 'idx_support_ticket_spam_marked_by', columns: ['spam_marked_by_id'])]
 class SupportTicket
 {
     public const SUBJECT_MIN = 5;
@@ -38,6 +41,9 @@ class SupportTicket
     public const REPLY_MIN = 10;
     public const REPLY_MAX = 4000;
     public const REQUEST_TOKEN_LENGTH = 36;
+    public const GUEST_NAME_MIN = 2;
+    public const GUEST_NAME_MAX = 120;
+    public const GUEST_EMAIL_MAX = 180;
 
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME, unique: true)]
@@ -45,8 +51,8 @@ class SupportTicket
 
     #[Ignore]
     #[ORM\ManyToOne]
-    #[ORM\JoinColumn(name: 'owner_id', referencedColumnName: 'id', nullable: false, onDelete: 'RESTRICT')]
-    private User $owner;
+    #[ORM\JoinColumn(name: 'owner_id', referencedColumnName: 'id', nullable: true, onDelete: 'RESTRICT')]
+    private ?User $owner;
 
     #[ORM\Column(name: 'request_token', length: self::REQUEST_TOKEN_LENGTH)]
     private string $requestToken;
@@ -77,12 +83,35 @@ class SupportTicket
     #[ORM\Column(type: Types::INTEGER, options: ['unsigned' => true, 'default' => 0])]
     private int $version = 0;
 
+    #[ORM\Column(name: 'guest_name', length: self::GUEST_NAME_MAX, nullable: true)]
+    private ?string $guestName = null;
+
+    #[ORM\Column(name: 'guest_email', length: self::GUEST_EMAIL_MAX, nullable: true)]
+    private ?string $guestEmail = null;
+
+    #[ORM\Column(name: 'guest_request_token', length: self::REQUEST_TOKEN_LENGTH, nullable: true)]
+    private ?string $guestRequestToken = null;
+
+    #[ORM\Column(options: ['default' => false])]
+    private bool $spam = false;
+
+    #[ORM\Column(name: 'spam_marked_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $spamMarkedAt = null;
+
+    #[Ignore]
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: 'spam_marked_by_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    private ?User $spamMarkedBy = null;
+
     private function __construct(
-        User $owner,
+        ?User $owner,
         string $requestToken,
         string $subject,
         string $body,
         \DateTimeImmutable $now,
+        ?string $guestName = null,
+        ?string $guestEmail = null,
+        ?string $guestRequestToken = null,
     ) {
         $this->id = new UuidV7();
         $this->owner = $owner;
@@ -91,6 +120,9 @@ class SupportTicket
         $this->body = $body;
         $this->status = SupportTicketStatus::Awaiting;
         $this->createdAt = UtcInstant::ensure($now);
+        $this->guestName = $guestName;
+        $this->guestEmail = $guestEmail;
+        $this->guestRequestToken = $guestRequestToken;
     }
 
     /**
@@ -104,6 +136,20 @@ class SupportTicket
         \DateTimeImmutable $now,
     ): self {
         return new self($owner, $requestToken, $subject, $body, $now);
+    }
+
+    /**
+     * @internal prefer SupportTicketManager
+     */
+    public static function openGuest(
+        string $guestName,
+        string $guestEmail,
+        string $requestToken,
+        string $subject,
+        string $body,
+        \DateTimeImmutable $now,
+    ): self {
+        return new self(null, $requestToken, $subject, $body, $now, $guestName, $guestEmail, $requestToken);
     }
 
     /**
@@ -162,14 +208,92 @@ class SupportTicket
         ++$this->version;
     }
 
+    /**
+     * @internal prefer SupportTicketManager; caller must hold PESSIMISTIC_WRITE on this row
+     */
+    public function markSpam(User $actor, \DateTimeImmutable $now): void
+    {
+        if ($this->spam) {
+            return;
+        }
+        $this->spam = true;
+        $this->spamMarkedAt = UtcInstant::ensure($now);
+        $this->spamMarkedBy = $actor;
+        ++$this->version;
+    }
+
+    /**
+     * @internal prefer SupportTicketManager; caller must hold PESSIMISTIC_WRITE on this row
+     */
+    public function restoreFromSpam(): void
+    {
+        if (!$this->spam) {
+            return;
+        }
+        $this->spam = false;
+        $this->spamMarkedAt = null;
+        $this->spamMarkedBy = null;
+        ++$this->version;
+    }
+
     public function getId(): Uuid
     {
         return $this->id;
     }
 
-    public function getOwner(): User
+    public function getOwner(): ?User
     {
         return $this->owner;
+    }
+
+    public function isGuest(): bool
+    {
+        return null === $this->owner;
+    }
+
+    public function getGuestName(): ?string
+    {
+        return $this->guestName;
+    }
+
+    public function getGuestEmail(): ?string
+    {
+        return $this->guestEmail;
+    }
+
+    public function getContactEmail(): string
+    {
+        if (null !== $this->owner) {
+            return $this->owner->getEmail();
+        }
+
+        return (string) $this->guestEmail;
+    }
+
+    public function getContactLabel(): string
+    {
+        if (null !== $this->owner) {
+            return $this->owner->getEmail();
+        }
+
+        $name = trim((string) $this->guestName);
+
+        return '' !== $name ? $name.' · '.(string) $this->guestEmail : (string) $this->guestEmail;
+    }
+
+    public function isSpam(): bool
+    {
+        return $this->spam;
+    }
+
+    public function getSpamMarkedAt(): ?\DateTimeImmutable
+    {
+        return $this->spamMarkedAt;
+    }
+
+    public function getSpamMarkedBy(): ?User
+    {
+        return $this->spamMarkedBy;
     }
 
     public function getRequestToken(): string

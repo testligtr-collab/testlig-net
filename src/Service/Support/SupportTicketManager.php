@@ -54,6 +54,8 @@ final class SupportTicketManager
         private readonly ClockInterface $clock,
         #[Autowire(service: 'limiter.support_ticket_create')]
         private readonly RateLimiterFactory $createLimiter,
+        #[Autowire(service: 'limiter.contact_form_create')]
+        private readonly RateLimiterFactory $guestCreateLimiter,
         #[Autowire(service: 'limiter.support_ticket_reply')]
         private readonly RateLimiterFactory $replyLimiter,
         private readonly SupportNotificationFanout $notificationFanout,
@@ -138,6 +140,98 @@ final class SupportTicketManager
         return new SupportTicketCreateResult($result->getId(), true);
     }
 
+    public function createGuest(
+        string $clientIp,
+        string $requestToken,
+        string $rawName,
+        string $rawEmail,
+        string $rawSubject,
+        string $rawBody,
+    ): SupportTicketCreateResult {
+        $requestToken = strtolower(trim($requestToken));
+        if (!SupportTicketText::isRequestToken($requestToken)) {
+            throw SupportTicketException::invalidForm();
+        }
+
+        $existing = $this->tickets->findIdByGuestToken($requestToken);
+        if (null !== $existing) {
+            return new SupportTicketCreateResult($existing, false);
+        }
+
+        try {
+            $name = SupportTicketText::guestName($rawName);
+        } catch (\InvalidArgumentException $exception) {
+            throw SupportTicketException::invalidName($exception->getMessage());
+        }
+        try {
+            $email = SupportTicketText::guestEmail($rawEmail);
+        } catch (\InvalidArgumentException $exception) {
+            throw SupportTicketException::invalidEmail($exception->getMessage());
+        }
+        try {
+            $subject = SupportTicketText::subject($rawSubject);
+        } catch (\InvalidArgumentException $exception) {
+            throw SupportTicketException::invalidSubject($exception->getMessage());
+        }
+        try {
+            $body = SupportTicketText::body($rawBody);
+        } catch (\InvalidArgumentException $exception) {
+            throw SupportTicketException::invalidBody($exception->getMessage());
+        }
+
+        $limitKey = '' !== $clientIp ? $clientIp : 'unknown';
+        $limit = $this->guestCreateLimiter->create($limitKey)->consume();
+        if (!$limit->isAccepted()) {
+            throw SupportTicketException::rateLimited();
+        }
+
+        try {
+            $result = $this->entityManager->wrapInTransaction(function () use (
+                $requestToken,
+                $name,
+                $email,
+                $subject,
+                $body,
+            ): SupportTicket {
+                $ticket = SupportTicket::openGuest(
+                    $name,
+                    $email,
+                    $requestToken,
+                    $subject,
+                    $body,
+                    UtcInstant::ensure($this->clock->now()),
+                );
+                $this->entityManager->persist($ticket);
+                $this->entityManager->flush();
+
+                $this->auditRecorder->record(new SecurityAuditContext(
+                    action: SecurityAuditAction::SupportTicketCreated,
+                    actorType: SecurityAuditActorType::System,
+                    outcome: SecurityAuditOutcome::Success,
+                    metadata: [
+                        'resource_type' => 'support_ticket',
+                        'resource_id' => $ticket->getId()->toRfc4122(),
+                        'status' => $ticket->getStatus()->value,
+                    ],
+                    correlationId: Uuid::v7()->toRfc4122(),
+                ));
+
+                return $ticket;
+            });
+        } catch (UniqueConstraintViolationException) {
+            $existing = $this->tickets->findIdByGuestToken($requestToken);
+            if (null === $existing) {
+                throw SupportTicketException::conflict();
+            }
+
+            return new SupportTicketCreateResult($existing, false);
+        } catch (DeadlockException|LockWaitTimeoutException) {
+            throw SupportTicketException::conflict();
+        }
+
+        return new SupportTicketCreateResult($result->getId(), true);
+    }
+
     public function reply(
         Uuid $actorId,
         Uuid $ticketId,
@@ -171,6 +265,9 @@ final class SupportTicketManager
                     return SupportTicketException::notFound();
                 }
 
+                if ($ticket->isSpam()) {
+                    return SupportTicketException::spam();
+                }
                 if (SupportTicketStatus::Closed === $ticket->getStatus()) {
                     return SupportTicketException::closed();
                 }
@@ -253,6 +350,36 @@ final class SupportTicketManager
         });
     }
 
+    public function markSpam(Uuid $actorId, Uuid $ticketId, int $expectedVersion): SupportTicket
+    {
+        return $this->adminTicketChange($actorId, $ticketId, $expectedVersion, function (SupportTicket $ticket, User $actor): void {
+            $ticket->markSpam($actor, UtcInstant::ensure($this->clock->now()));
+            $this->entityManager->flush();
+            $this->recordAudit(SecurityAuditAction::SupportTicketMarkedSpam, $actor, $ticket);
+        });
+    }
+
+    public function restoreFromSpam(Uuid $actorId, Uuid $ticketId, int $expectedVersion): SupportTicket
+    {
+        return $this->adminTicketChange($actorId, $ticketId, $expectedVersion, function (SupportTicket $ticket, User $actor): void {
+            $ticket->restoreFromSpam();
+            $this->entityManager->flush();
+            $this->recordAudit(SecurityAuditAction::SupportTicketSpamRestored, $actor, $ticket);
+        });
+    }
+
+    public function closeByAdmin(Uuid $actorId, Uuid $ticketId, int $expectedVersion): SupportTicket
+    {
+        return $this->adminTicketChange($actorId, $ticketId, $expectedVersion, function (SupportTicket $ticket, User $actor): void {
+            if ($ticket->isSpam()) {
+                throw SupportTicketException::spam();
+            }
+            $ticket->close();
+            $this->entityManager->flush();
+            $this->recordAudit(SecurityAuditAction::SupportTicketClosed, $actor, $ticket);
+        });
+    }
+
     public function close(User $actor, Uuid $ticketId, int $expectedVersion): SupportTicket
     {
         if ($expectedVersion < 0) {
@@ -280,7 +407,8 @@ final class SupportTicketManager
                     return SupportTicketException::unauthorized();
                 }
                 $ticket = $this->tickets->findForReplyLocked($ticketId);
-                if (!$ticket instanceof SupportTicket || !$ticket->getOwner()->getId()->equals($owner->getId())) {
+                $ticketOwner = $ticket instanceof SupportTicket ? $ticket->getOwner() : null;
+                if (!$ticket instanceof SupportTicket || !$ticketOwner instanceof User || !$ticketOwner->getId()->equals($owner->getId())) {
                     return SupportTicketException::notFound();
                 }
                 if (SupportTicketStatus::Closed === $ticket->getStatus()) {
@@ -291,6 +419,46 @@ final class SupportTicketManager
                 }
 
                 return $change($ticket, $owner) ?? $ticket;
+            });
+        } catch (DeadlockException|LockWaitTimeoutException) {
+            throw SupportTicketException::conflict();
+        }
+        if ($result instanceof SupportTicketException) {
+            throw $result;
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param callable(SupportTicket, User): void $change
+     */
+    private function adminTicketChange(Uuid $actorId, Uuid $ticketId, int $expectedVersion, callable $change): SupportTicket
+    {
+        if ($expectedVersion < 0) {
+            throw SupportTicketException::invalidForm();
+        }
+
+        try {
+            $result = $this->entityManager->wrapInTransaction(function () use ($actorId, $ticketId, $expectedVersion, $change): SupportTicket|SupportTicketException {
+                $freshActor = $this->freshUsers->findFreshLockedUser($actorId, LockMode::PESSIMISTIC_READ);
+                if (!$freshActor instanceof User || !$this->adminAuthorization->canManageSupport($freshActor)) {
+                    return SupportTicketException::unauthorized();
+                }
+                $ticket = $this->tickets->findForReplyLocked($ticketId);
+                if (!$ticket instanceof SupportTicket) {
+                    return SupportTicketException::notFound();
+                }
+                if ($ticket->getVersion() !== $expectedVersion) {
+                    return SupportTicketException::conflict();
+                }
+                try {
+                    $change($ticket, $freshActor);
+                } catch (SupportTicketException $exception) {
+                    return $exception;
+                }
+
+                return $ticket;
             });
         } catch (DeadlockException|LockWaitTimeoutException) {
             throw SupportTicketException::conflict();

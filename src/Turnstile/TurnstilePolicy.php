@@ -26,6 +26,7 @@ final class TurnstilePolicy
         'app_support_new',
         'app_feedback_new',
         'app_student_qna_new',
+        'app_contact',
     ];
 
     public function __construct(
@@ -97,6 +98,7 @@ final class TurnstilePolicy
             'app_support_new' => 'support',
             'app_feedback_new' => 'feedback',
             'app_student_qna_new' => 'qna_question',
+            'app_contact' => 'contact',
             default => 'form',
         };
     }

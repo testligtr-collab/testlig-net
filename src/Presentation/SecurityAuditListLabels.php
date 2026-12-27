@@ -303,6 +303,8 @@ final class SecurityAuditListLabels
         'teacher_profile_unverified' => 'Öğretmen profil onayı kaldırıldı',
         'support_ticket_followed_up' => 'Destek talebine yeniden yazıldı',
         'support_ticket_closed' => 'Destek talebi kapatıldı',
+        'support_ticket_marked_spam' => 'Destek talebi spam olarak işaretlendi',
+        'support_ticket_spam_restored' => 'Destek talebi spamdan geri alındı',
         'feedback_created' => 'Geri bildirim gönderildi',
         'feedback_reviewed' => 'Geri bildirim incelendi',
         'feedback_marked_spam' => 'Geri bildirim spam olarak işaretlendi',

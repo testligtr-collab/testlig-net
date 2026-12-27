@@ -27,8 +27,10 @@ use Symfony\Component\Uid\Uuid;
 final class AdminSupportTicketController extends AdminBaseController
 {
     private const CSRF_REPLY_ID = 'admin_support_reply';
+    private const CSRF_SPAM_ID = 'admin_support_spam';
+    private const CSRF_CLOSE_ID = 'admin_support_close';
     private const ID = '[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
-    private const FILTERS = ['all', 'awaiting', 'answered', 'closed'];
+    private const FILTERS = ['all', 'awaiting', 'answered', 'closed', 'spam'];
 
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
@@ -51,9 +53,10 @@ final class AdminSupportTicketController extends AdminBaseController
         }
 
         $page = $this->tickets->adminPage(
-            SupportTicketStatus::tryFrom($filter),
+            'spam' === $filter ? null : SupportTicketStatus::tryFrom($filter),
             AdminPagination::normalizePage($request->query->getInt('page', 1)),
             AdminPagination::DEFAULT_PAGE_SIZE,
+            'spam' === $filter,
         );
 
         return $this->renderAdmin('admin/support/index.html.twig', [
@@ -125,6 +128,44 @@ final class AdminSupportTicketController extends AdminBaseController
         return $redirect;
     }
 
+    #[Route('/{id}/spam', name: 'app_admin_support_spam', methods: ['POST'], requirements: ['id' => self::ID], priority: 20)]
+    #[IsGranted(AdminPermission::ADMIN_SUPPORT_MANAGE)]
+    public function spam(Request $request, string $id): Response
+    {
+        $this->requireCsrfTokenPresent($request->request->all());
+        if (!$this->isCsrfTokenValid(self::CSRF_SPAM_ID, $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
+        }
+
+        $restore = 'restore' === trim($request->request->getString('outcome'));
+
+        return $this->adminAction($request, $id, function (int $version) use ($id, $restore): void {
+            if ($restore) {
+                $this->manager->restoreFromSpam($this->requireActorId(), Uuid::fromString($id), $version);
+                $this->addFlash('success', 'Spam işareti kaldırıldı.');
+
+                return;
+            }
+            $this->manager->markSpam($this->requireActorId(), Uuid::fromString($id), $version);
+            $this->addFlash('success', 'Talep spam olarak işaretlendi.');
+        });
+    }
+
+    #[Route('/{id}/kapat', name: 'app_admin_support_close', methods: ['POST'], requirements: ['id' => self::ID], priority: 20)]
+    #[IsGranted(AdminPermission::ADMIN_SUPPORT_MANAGE)]
+    public function close(Request $request, string $id): Response
+    {
+        $this->requireCsrfTokenPresent($request->request->all());
+        if (!$this->isCsrfTokenValid(self::CSRF_CLOSE_ID, $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
+        }
+
+        return $this->adminAction($request, $id, function (int $version) use ($id): void {
+            $this->manager->closeByAdmin($this->requireActorId(), Uuid::fromString($id), $version);
+            $this->addFlash('success', 'Talep kapatıldı.');
+        });
+    }
+
     private function renderDetail(
         string $id,
         ?string $errorMessage = null,
@@ -144,8 +185,43 @@ final class AdminSupportTicketController extends AdminBaseController
             'reply_min' => SupportTicketText::REPLY_MIN,
             'reply_max' => SupportTicketText::REPLY_MAX,
             'csrf_reply_id' => self::CSRF_REPLY_ID,
+            'csrf_spam_id' => self::CSRF_SPAM_ID,
+            'csrf_close_id' => self::CSRF_CLOSE_ID,
             'queue' => $this->tickets->adminPage(null, 1, AdminPagination::DEFAULT_PAGE_SIZE),
             'counts' => $this->tickets->countByStatus(),
         ], new Response(status: $statusCode));
+    }
+
+    /**
+     * @param callable(int): void $action
+     */
+    private function adminAction(Request $request, string $id, callable $action): Response
+    {
+        $expectedVersionRaw = trim($request->request->getString('expected_version'));
+        if (1 !== preg_match('/^\d{1,9}$/', $expectedVersionRaw)) {
+            return $this->renderDetail($id, SupportTicketException::invalidForm()->getMessage(), '', Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        try {
+            $action((int) $expectedVersionRaw);
+        } catch (SupportTicketException $exception) {
+            $reason = $exception->getReason();
+            if (SupportTicketException::REASON_UNAUTHORIZED === $reason) {
+                throw new AccessDeniedHttpException('Bu işlem için yetkiniz yok.', $exception);
+            }
+            if (SupportTicketException::REASON_NOT_FOUND === $reason) {
+                throw new NotFoundHttpException('Destek talebi bulunamadı.', $exception);
+            }
+            $status = SupportTicketException::REASON_CONFLICT === $reason
+                ? Response::HTTP_CONFLICT
+                : Response::HTTP_UNPROCESSABLE_ENTITY;
+
+            return $this->renderDetail($id, $exception->getMessage(), '', $status);
+        }
+
+        $redirect = $this->redirectToRoute('app_admin_support_show', ['id' => $id], Response::HTTP_SEE_OTHER);
+        $this->applyNoStore($redirect);
+
+        return $redirect;
     }
 }

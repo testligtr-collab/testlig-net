@@ -4,8 +4,6 @@
 
 {% block meta_description %}Testlig iletişim ve destek bilgileri.{% endblock %}
 
-{% block flashes %}{% endblock %}
-
 {% block site_chrome %}
     {% include 'legal/_chrome.html.twig' %}
 {% endblock %}
@@ -33,6 +31,55 @@
                 <a href="{{ resolved.helpPageUrl }}" data-testid="contact-help-link">{{ resolved.helpPageTitle }}</a>
             </p>
         {% endif %}
+    {% endif %}
+
+    {% if show_form %}
+        <section class="contact-page__form" data-testid="contact-form-section">
+            <h2>Mesaj gönder</h2>
+            <p class="muted" role="note" data-testid="contact-form-warning">Parola, ödeme bilgisi veya başka kişilere ait özel bilgileri yazmayın.</p>
+
+            {% if errors.form|default(false) %}
+                <p class="flash flash-error" role="alert" data-testid="contact-form-error">{{ errors.form }}</p>
+            {% endif %}
+
+            <form method="post" action="{{ path('app_contact') }}" novalidate data-testid="contact-form">
+                <input type="hidden" name="_token" value="{{ csrf_token(csrf_token_id) }}">
+                <input type="hidden" name="request_token" value="{{ request_token }}">
+
+                <p>
+                    <label for="contact-name">Ad</label>
+                    <input type="text" id="contact-name" name="name" value="{{ name }}" maxlength="{{ name_max }}" autocomplete="name"{% if errors.name|default(false) %} aria-invalid="true"{% endif %}>
+                    {% if errors.name|default(false) %}
+                        <span class="flash flash-error" role="alert" data-testid="contact-name-error">{{ errors.name }}</span>
+                    {% endif %}
+                </p>
+                <p>
+                    <label for="contact-email">E-posta</label>
+                    <input type="email" id="contact-email" name="email" value="{{ email }}" maxlength="{{ email_max }}" autocomplete="email"{% if errors.email|default(false) %} aria-invalid="true"{% endif %}>
+                    {% if errors.email|default(false) %}
+                        <span class="flash flash-error" role="alert" data-testid="contact-email-error">{{ errors.email }}</span>
+                    {% endif %}
+                </p>
+                <p>
+                    <label for="contact-subject">Konu</label>
+                    <input type="text" id="contact-subject" name="subject" value="{{ subject }}" maxlength="{{ subject_max }}"{% if errors.subject|default(false) %} aria-invalid="true"{% endif %}>
+                    {% if errors.subject|default(false) %}
+                        <span class="flash flash-error" role="alert" data-testid="contact-subject-error">{{ errors.subject }}</span>
+                    {% endif %}
+                </p>
+                <p>
+                    <label for="contact-body">Mesaj</label>
+                    <textarea id="contact-body" name="body" rows="8" maxlength="{{ body_max }}"{% if errors.body|default(false) %} aria-invalid="true"{% endif %}>{{ body }}</textarea>
+                    {% if errors.body|default(false) %}
+                        <span class="flash flash-error" role="alert" data-testid="contact-body-error">{{ errors.body }}</span>
+                    {% endif %}
+                </p>
+                {% include 'components/turnstile_widget.html.twig' with { action: 'contact' } only %}
+                <p>
+                    <button type="submit">Gönder</button>
+                </p>
+            </form>
+        </section>
     {% endif %}
 
     <p class="contact-page__ticket">
