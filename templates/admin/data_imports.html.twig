@@ -2,7 +2,7 @@
 
 {% block title %}Veri aktarımları — Testlig{% endblock %}
 
-{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-data-imports.css') }}">{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}"><link rel="stylesheet" href="{{ mapped_asset('styles/admin-data-imports.css') }}">{% endblock %}
 
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Veri aktarımları' } only %}
@@ -28,20 +28,29 @@
 {% endmacro %}
 
 {% block panel_content %}
-    <div class="container-xl aui-page dimp">
-        <header class="dimp-hero">
-            <p class="dimp-hero__pre">Sistem</p>
-            <h1 class="dimp-hero__title">Veri aktarımları</h1>
-            <p class="dimp-hero__lead">Depodaki hazır verileri bir kez içeri alır. Yalnız eksik kayıtlar <strong>taslak</strong> olarak eklenir; hiçbir şey kendiliğinden yayınlanmaz, ikinci çalıştırma bir şey değiştirmez.</p>
+    <div class="container-xl aui-page dimp edu">
+        {% set tymm_done = errors.tymm is not defined and previews.tymm.programs == 0 %}
+        {% set interactive_done = errors.interactive is not defined and previews.interactive.pending == 0 and previews.interactive.unmatchedSubjects is empty %}
+        {% set tigi_adds = errors.tigi is defined ? 0 : previews.tigi.answers_created + previews.tigi.chips_created + previews.tigi.settings_created %}
+        {% set tigi_done = errors.tigi is not defined and tigi_adds == 0 %}
+        {% set steps_done = (tymm_done ? 1 : 0) + (interactive_done ? 1 : 0) + (tigi_done ? 1 : 0) %}
+        <section class="edu-hero dimp-hero" aria-labelledby="dimp-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Sistem</span>
+                <h1 class="edu-hero__title dimp-hero__title" id="dimp-title">Veri aktarımları</h1>
+                <p class="edu-hero__lead dimp-hero__lead">Depodaki hazır verileri bir kez içeri alır. Yalnız eksik kayıtlar <strong>taslak</strong> olarak eklenir; hiçbir şey kendiliğinden yayınlanmaz, ikinci çalıştırma bir şey değiştirmez. Her adım mevcut parolanla onaylanır.</p>
+            </div>
+            <div class="edu-facts">
+                <div class="edu-fact"><span>Tamamlanan adım</span><strong>{{ steps_done }} / 3</strong></div>
+            </div>
             <ol class="dimp-hero__steps" aria-label="Önerilen sıra">
-                <li>Müfredat</li>
-                <li>Oyun ve simülasyonlar</li>
-                <li>Tigi</li>
+                <li class="{{ tymm_done ? 'is-done' : 'is-next' }}">Müfredat</li>
+                <li class="{{ interactive_done ? 'is-done' : (tymm_done ? 'is-next' : '') }}">Oyun ve simülasyonlar</li>
+                <li class="{{ tigi_done ? 'is-done' : '' }}">Tigi</li>
             </ol>
-        </header>
+        </section>
 
         {# 1. TYMM #}
-        {% set tymm_done = errors.tymm is not defined and previews.tymm.programs == 0 %}
         <section class="dimp-step{% if tymm_done %} is-done{% endif %}" data-testid="data-import-tymm">
             <div class="dimp-step__head">
                 <span class="dimp-step__num" aria-hidden="true">1</span>
@@ -67,7 +76,6 @@
         </section>
 
         {# 2. Interactive #}
-        {% set interactive_done = errors.interactive is not defined and previews.interactive.pending == 0 and previews.interactive.unmatchedSubjects is empty %}
         {% set interactive_waiting = errors.interactive is not defined and previews.interactive.pending == 0 and previews.interactive.unmatchedSubjects is not empty %}
         <section class="dimp-step{% if interactive_done %} is-done{% endif %}" data-testid="data-import-interactive">
             <div class="dimp-step__head">
@@ -76,7 +84,7 @@
                     <h2 class="dimp-step__title">Oyun ve simülasyonlar</h2>
                     <p class="dimp-step__sub">Derslere bağlanan etkileşimli içerikler · yaklaşık 1 dakika sürer</p>
                 </div>
-                <span class="dimp-badge{{ interactive_done ? ' dimp-badge--done' : (errors.interactive is defined ? ' dimp-badge--error' : (interactive_waiting ? ' dimp-badge--wait' : '')) }}">{{ interactive_done ? 'Tamamlandı' : (errors.interactive is defined ? 'Okunamadı' : (interactive_waiting ? 'Müfredat bekliyor' : 'Hazır')) }}</span>
+                <span class="dimp-badge{{ interactive_done ? ' dimp-badge--done' : (errors.interactive is defined ? ' dimp-badge--error' : (interactive_waiting or not tymm_done ? ' dimp-badge--wait' : '')) }}">{{ interactive_done ? 'Tamamlandı' : (errors.interactive is defined ? 'Okunamadı' : (interactive_waiting or not tymm_done ? '1. adımı bekliyor' : 'Hazır')) }}</span>
             </div>
             {% if errors.interactive is defined %}
                 <p class="dimp-error">{{ errors.interactive }}</p>
@@ -97,13 +105,11 @@
                         </ul>
                     </details>
                 {% endif %}
-                {% if p.pending > 0 %}{{ _self.applyForm('interactive', null, 'Oyun ve simülasyonları taslak olarak ekle') }}{% else %}<p class="dimp-done" data-testid="data-import-interactive-done">Eklenecek içerik yok.</p>{% endif %}
+                {% if p.pending > 0 and not tymm_done %}<p class="dimp-note dimp-note--lock" data-testid="data-import-interactive-locked">Önce 1. adımı (müfredat) tamamla; oyunlar derslere ancak müfredat eklendikten sonra bağlanır.</p>{% elseif p.pending > 0 %}{{ _self.applyForm('interactive', null, 'Oyun ve simülasyonları taslak olarak ekle') }}{% else %}<p class="dimp-done" data-testid="data-import-interactive-done">Eklenecek içerik yok.</p>{% endif %}
             {% endif %}
         </section>
 
         {# 3. Tigi #}
-        {% set tigi_adds = errors.tigi is defined ? 0 : previews.tigi.answers_created + previews.tigi.chips_created + previews.tigi.settings_created %}
-        {% set tigi_done = errors.tigi is not defined and tigi_adds == 0 %}
         <section class="dimp-step{% if tigi_done %} is-done{% endif %}" data-testid="data-import-tigi">
             <div class="dimp-step__head">
                 <span class="dimp-step__num" aria-hidden="true">3</span>

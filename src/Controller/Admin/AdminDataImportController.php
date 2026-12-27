@@ -8,6 +8,7 @@ use App\DataImport\AdminDataImportException;
 use App\DataImport\AdminDataImports;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -19,7 +20,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
  */
 final class AdminDataImportController extends AdminBaseController
 {
-    public function __construct(AdminNavBuilder $adminNavBuilder, private readonly AdminDataImports $imports)
+    public function __construct(AdminNavBuilder $adminNavBuilder, private readonly AdminDataImports $imports, private readonly LoggerInterface $logger)
     {
         parent::__construct($adminNavBuilder);
     }
@@ -38,7 +39,8 @@ final class AdminDataImportController extends AdminBaseController
             try {
                 $previews[$kind] = $preview();
             } catch (\Throwable $exception) {
-                $errors[$kind] = 'Önizleme hazırlanamadı: '.$exception->getMessage();
+                $this->logger->error('Admin data import preview failed.', ['kind' => $kind, 'exception' => $exception]);
+                $errors[$kind] = 'Önizleme hazırlanamadı. Ayrıntı sistem günlüğüne yazıldı.';
             }
         }
         $response = $this->renderAdmin('admin/data_imports.html.twig', ['previews' => $previews, 'errors' => $errors]);

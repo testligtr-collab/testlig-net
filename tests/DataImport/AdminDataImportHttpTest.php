@@ -89,6 +89,49 @@ final class AdminDataImportHttpTest extends WebTestCase
         self::assertSame($answers, $this->rows('SELECT COUNT(*) FROM tigi_answers'));
     }
 
+    public function testStepOrderIsEnforcedAndPasswordAttemptsAreLimited(): void
+    {
+        $sa = $this->user('dimport-limit@example.com', UserRole::SuperAdmin);
+        $client = static::createClient();
+        $client->loginUser($sa);
+        $page = $client->request('GET', '/yonetim/veri-aktarimlari');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.dimp-hero__steps', 'Müfredat');
+
+        // Step 2 cannot run while the curriculum (step 1) still has programs to add, even with a valid password.
+        $imports = static::getContainer()->get(\App\DataImport\AdminDataImports::class);
+        self::assertInstanceOf(\App\DataImport\AdminDataImports::class, $imports);
+        $users = static::getContainer()->get(UserRepository::class);
+        self::assertInstanceOf(UserRepository::class, $users);
+        $actor = $users->find($sa->getId());
+        self::assertInstanceOf(User::class, $actor);
+        try {
+            $imports->apply($actor, self::PASSWORD, 'interactive');
+            self::fail('Interactive import must wait for the curriculum step.');
+        } catch (\App\DataImport\AdminDataImportException $exception) {
+            self::assertStringContainsString('Önce 1. adımı (müfredat) tamamla', $exception->getMessage());
+        }
+        self::assertSame(0, $this->rows("SELECT COUNT(*) FROM security_audit_events WHERE action = 'admin_data_import_applied'"));
+
+        // Wrong passwords are throttled per account.
+        $tigiToken = (string) $page->filter('[data-testid="data-import-tigi-form"] input[name="_token"]')->attr('value');
+        $seenLimit = false;
+        for ($i = 0; $i < 12; ++$i) {
+            $client->request('POST', '/yonetim/veri-aktarimlari/tigi', ['_token' => $tigiToken, 'current_password' => 'yanlis']);
+            $client->followRedirect();
+            if (str_contains((string) $client->getResponse()->getContent(), 'Çok fazla deneme yapıldı')) {
+                $seenLimit = true;
+                break;
+            }
+        }
+        self::assertTrue($seenLimit);
+        // Even the right password is refused while throttled.
+        $client->request('POST', '/yonetim/veri-aktarimlari/tigi', ['_token' => $tigiToken, 'current_password' => self::PASSWORD]);
+        $client->followRedirect();
+        self::assertStringContainsString('Çok fazla deneme yapıldı', (string) $client->getResponse()->getContent());
+        self::assertSame(0, $this->rows('SELECT COUNT(*) FROM tigi_answers'));
+    }
+
     private function purgeTigi(): void
     {
         self::bootKernel();

@@ -302,3 +302,20 @@
         justify-self: start;
     }
 }
+
+/* Sürüm 3 (onaylı tuval): başlık kartı ve adım durumları. */
+.dimp-hero.edu-hero { background-image: none; background-color: #FFF4EA; border-color: #FED7AA; padding: 20px 24px; }
+.dimp-hero.edu-hero .dimp-hero__title { margin: 0; font-size: 26px; }
+.dimp-hero.edu-hero .dimp-hero__steps { flex-basis: 100%; margin: 4px 0 0; }
+.dimp-hero__steps li.is-done::before { content: "✓"; background: #16a34a; }
+.dimp-hero__steps li.is-done { color: #15803d; }
+.dimp-hero__steps li.is-next { outline: 2px solid #f97316; outline-offset: 1px; }
+.dimp-hero__steps li:not(.is-done):not(.is-next)::before { background: #94a3b8; }
+.dimp-note--lock {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 14px;
+    padding: 10px 14px;
+    color: #9a3412;
+    font-weight: 700;
+}
