@@ -19,6 +19,7 @@ final class TurnstilePolicy
     /** @var list<string> */
     public const PROTECTED_ROUTES = [
         'app_register_flow',
+        'app_register_google_complete',
         'app_teacher_application',
         'app_institution_application',
         'app_forgot_password_request',
@@ -91,6 +92,7 @@ final class TurnstilePolicy
         return match ($route) {
             'app_login' => 'login',
             'app_register_flow' => 'register',
+            'app_register_google_complete' => 'register',
             'app_teacher_application' => 'teacher_application',
             'app_institution_application' => 'institution_application',
             'app_forgot_password_request' => 'forgot_password',

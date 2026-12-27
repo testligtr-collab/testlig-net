@@ -85,3 +85,14 @@ body.public-v3 .login-v3 .login-v3__card input#username { padding-left: 1rem; }
     body.public-v3 .login-v3 .login-v3__brand,
     body.public-v3 .login-v3 .login-v3__main { width: 100%; max-width: 460px; flex: none; }
 }
+/* Google ile kayıt tamamlama */
+body.public-v3 .login-page.page.login-v3.login-v3--single { justify-content: center; }
+.login-v3__provider { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 6px 12px; border-radius: 999px; background: #F8FAFC; border: 1px solid #E5E9F2; font-size: 12px; font-weight: 800; color: #0F172A; }
+.login-v3__names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.login-v3__roles-pick { border: 0; margin: 0 0 12px; padding: 0; }
+.login-v3__roles-pick legend { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.login-v3__roles-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.login-v3__roles-pick legend, .login-v3__roles-pick .login-v3__hint { grid-column: 1 / -1; }
+.login-v3__role { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #E5E9F2; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.login-v3__role:has(input:checked) { border: 2px solid #F97316; background: #FFF7ED; }
+@media (max-width: 520px) { .login-v3__names { grid-template-columns: 1fr; } }

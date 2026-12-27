@@ -1690,3 +1690,8 @@ body.public-v3 .hp-footer .site-footer__meta .hp-footer__copy {
     padding: 0;
     border: 0;
 }
+
+/* Google ile kayıt düğmesi (kayıt formu) */
+body.public-v3 .reg-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 48px; border-radius: 14px; font-weight: 800; box-sizing: border-box; margin: 4px 0 0; }
+body.public-v3 .reg-divider { display: flex; align-items: center; gap: 10px; margin: 12px 0; color: #94A3B8; font-size: 12px; font-weight: 700; }
+body.public-v3 .reg-divider::before, body.public-v3 .reg-divider::after { content: ""; flex: 1; height: 1px; background: #EEF1F6; }

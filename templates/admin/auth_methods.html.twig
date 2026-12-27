@@ -1,0 +1,73 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Giriş ve kayıt yöntemleri — Testlig{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}"><link rel="stylesheet" href="{{ mapped_asset('styles/admin-auth-methods.css') }}">{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Giriş ve kayıt yöntemleri' } only %}
+{% endblock %}
+
+{% macro switch(key, on, version, csrf_id, disabled, label) %}
+    <form method="post" action="{{ path('app_admin_auth_methods_toggle', {key: key}) }}" class="am-switch-form">
+        <input type="hidden" name="_token" value="{{ csrf_token(csrf_id) }}">
+        <input type="hidden" name="expected_version" value="{{ version }}">
+        <input type="hidden" name="enabled" value="{{ on ? '0' : '1' }}">
+        <button type="submit" class="am-switch{{ on ? ' is-on' : '' }}" role="switch" aria-checked="{{ on ? 'true' : 'false' }}" aria-label="{{ label }} {{ on ? 'kapat' : 'aç' }}"{% if disabled %} disabled{% endif %} data-testid="auth-switch-{{ key }}"><span class="am-switch__knob" aria-hidden="true"></span></button>
+    </form>
+{% endmacro %}
+
+{% block panel_content %}
+<div class="container-xl aui-page edu am">
+    <section class="edu-hero" aria-labelledby="am-title">
+        <div class="edu-hero__text">
+            <span class="edu-chip">Sistem</span>
+            <h1 class="edu-hero__title" id="am-title">Giriş ve kayıt yöntemleri</h1>
+            <p class="edu-hero__lead">Hangi yöntemle giriş ve kayıt yapılacağını buradan aç ya da kapat. Kapattığın yöntemin düğmesi giriş ve kayıt sayfalarından hemen kalkar.</p>
+        </div>
+        <div class="edu-facts">
+            <div class="edu-fact"><span>Açık yöntem</span><strong>{{ 2 + (google_ready ? 1 : 0) + (google_signup_on and google_ready ? 1 : 0) + (registration_on ? 0 : -1) }}</strong></div>
+            <div class="edu-fact"><span>Kurulum bekleyen</span><strong>{{ 2 + (google_configured ? 0 : 1) }}</strong></div>
+        </div>
+    </section>
+
+    <div class="am-head" aria-hidden="true"><span>Yöntem</span><span>Giriş</span><span>Kayıt</span><span>Durum</span></div>
+    <ul class="am-list" data-testid="auth-methods">
+        <li class="am-row" data-method="email">
+            <div class="am-row__name"><span class="am-row__icon" aria-hidden="true">✉️</span><span><strong>E-posta ve parola</strong><small>Her rol için temel yöntem. Yönetici hesapları yalnız bununla girer.</small></span></div>
+            <div class="am-row__cell"><span class="am-fixed" title="Giriş her zaman açık">Her zaman açık</span></div>
+            <div class="am-row__cell">{{ _self.switch('registration', registration_on, version, csrf_id, false, 'E-postayla kayıt') }}</div>
+            <div class="am-row__status"><span class="edu-pill edu-pill--live">Çalışıyor</span></div>
+        </li>
+        <li class="am-row" data-method="member_code">
+            <div class="am-row__name"><span class="am-row__icon" aria-hidden="true">🔢</span><span><strong>Üye kodu</strong><small>TL- kodu ile giriş; hesap e-postayla açılır.</small></span></div>
+            <div class="am-row__cell"><span class="am-fixed">Her zaman açık</span></div>
+            <div class="am-row__cell"><span class="am-none">—</span></div>
+            <div class="am-row__status"><span class="edu-pill edu-pill--live">Çalışıyor</span></div>
+        </li>
+        <li class="am-row" data-method="google">
+            <div class="am-row__name"><span class="am-row__icon" aria-hidden="true">G</span><span><strong>Google</strong><small>Google hesabıyla giriş ve kayıt. Giriş anahtarı Google ayarlarından açılır.</small></span></div>
+            <div class="am-row__cell"><span class="edu-pill {{ google_ready ? 'edu-pill--live' : 'edu-pill--archived' }}">{{ google_ready ? 'Açık' : 'Kapalı' }}</span></div>
+            <div class="am-row__cell">{{ _self.switch('google_signup', google_signup_on, version, csrf_id, not google_ready and not google_signup_on, 'Google ile kayıt') }}</div>
+            <div class="am-row__status">
+                <span class="edu-pill {{ google_ready ? 'edu-pill--live' : (google_configured ? 'edu-pill--warm' : 'edu-pill--archived') }}">{{ google_ready ? 'Bağlı' : (google_configured ? 'Bağlı ama kapalı' : 'Bağlantı kurulmadı') }}</span>
+                <a class="edu-btn" href="{{ path('app_admin_google_login') }}">Google ayarları</a>
+            </div>
+        </li>
+        <li class="am-row is-pending" data-method="microsoft">
+            <div class="am-row__name"><span class="am-row__icon" aria-hidden="true">⊞</span><span><strong>Hotmail / Outlook</strong><small>Microsoft hesabıyla giriş ve kayıt. Azure uygulama kaydı gerekir.</small></span></div>
+            <div class="am-row__cell"><span class="am-none">Yakında</span></div>
+            <div class="am-row__cell"><span class="am-none">Yakında</span></div>
+            <div class="am-row__status"><span class="edu-pill edu-pill--warm">Kurulum bekliyor</span></div>
+        </li>
+        <li class="am-row is-pending" data-method="whatsapp">
+            <div class="am-row__name"><span class="am-row__icon" aria-hidden="true">💬</span><span><strong>WhatsApp doğrulama kodu</strong><small>Telefona tek kullanımlık kod. Meta WhatsApp Business hesabı gerekir; öğrenci rolünde kapalı olacak.</small></span></div>
+            <div class="am-row__cell"><span class="am-none">Yakında</span></div>
+            <div class="am-row__cell"><span class="am-none">Yakında</span></div>
+            <div class="am-row__status"><span class="edu-pill edu-pill--warm">Kurulum bekliyor</span></div>
+        </li>
+    </ul>
+
+    <p class="edu-note am-rules"><strong>Güvenlik kuralları (değiştirilemez):</strong> Yönetici ve personel hesapları yalnız e-posta ve parolayla girer. Bağlantısı kurulmamış yöntem açılamaz. E-postayla giriş her zaman açık kalır. Her değişiklik denetim kaydına yazılır.</p>
+</div>
+{% endblock %}

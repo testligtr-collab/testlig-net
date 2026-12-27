@@ -1,0 +1,29 @@
+/* Yönetim > Sistem > Giriş ve kayıt yöntemleri (CSP: satır içi stil yok). */
+.am-head, .am-row { display: grid; grid-template-columns: minmax(220px, 1.8fr) 140px 120px minmax(180px, 1fr); gap: 14px; align-items: center; }
+.am-head { padding: 0 18px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #64748B; }
+.am-head span:last-child { text-align: right; }
+.am-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.am-row { background: #fff; border: 1px solid #E5E9F2; border-radius: 18px; padding: 16px 18px; }
+.am-row.is-pending { background: #FCFCFD; }
+.am-row__name { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.am-row__name strong { display: block; font-size: 15px; }
+.am-row__name small { display: block; font-size: 12px; color: #64748B; line-height: 1.45; }
+.am-row__icon { flex: none; width: 42px; height: 42px; border-radius: 12px; background: #F8FAFC; border: 1px solid #EEF1F6; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; }
+.am-row__status { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.am-fixed { font-size: 12px; font-weight: 700; color: #15803D; }
+.am-none { font-size: 12px; color: #94A3B8; font-weight: 700; }
+.am-switch-form { margin: 0; }
+.am-switch { position: relative; width: 48px; height: 28px; border: 0; border-radius: 999px; background: #CBD5E1; cursor: pointer; padding: 0; }
+.am-switch.is-on { background: #16A34A; }
+.am-switch:disabled { opacity: .45; cursor: not-allowed; }
+.am-switch:focus-visible { outline: 3px solid #FDBA74; outline-offset: 2px; }
+.am-switch__knob { position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: left .15s ease; }
+.am-switch.is-on .am-switch__knob { left: 24px; }
+@media (prefers-reduced-motion: reduce) { .am-switch__knob { transition: none; } }
+.am-rules { margin-top: 6px; }
+@media (max-width: 899.98px) {
+    .am-head { display: none; }
+    .am-row { grid-template-columns: 1fr 1fr; }
+    .am-row__name { grid-column: 1 / -1; }
+    .am-row__status { grid-column: 1 / -1; align-items: flex-start; }
+}

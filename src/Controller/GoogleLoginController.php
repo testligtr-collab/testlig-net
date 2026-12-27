@@ -20,8 +20,10 @@ use Symfony\Component\Security\Core\Exception\AuthenticationException;
  */
 final class GoogleLoginController extends AbstractController
 {
-    public function __construct(private readonly GoogleLogin $google)
-    {
+    public function __construct(
+        private readonly GoogleLogin $google,
+        private readonly \App\GoogleLogin\GoogleSignup $signup,
+    ) {
     }
 
     #[Route('/giris/google', name: 'app_login_google', methods: ['GET'])]
@@ -50,6 +52,15 @@ final class GoogleLoginController extends AbstractController
         try {
             $user = $this->google->accountFor($request->getSession(), $request->query->getString('state'), $request->query->getString('code'), $this->redirectUri());
             $response = $security->login($user, LoginFormAuthenticator::class, 'main');
+        } catch (\App\GoogleLogin\GoogleSignupRequiredException $claims) {
+            if (!$this->signup->isOpen()) {
+                $this->addFlash('error', 'Bu Google hesabının e-postasıyla kayıtlı bir Testlig hesabı yok. Önce kaydol; sonra Google ile girebilirsin.');
+
+                return $this->redirectToRoute('app_login');
+            }
+            $this->signup->remember($request->getSession(), $claims);
+
+            return $this->redirectToRoute('app_register_google_complete');
         } catch (GoogleLoginException $exception) {
             $this->addFlash('error', $exception->getMessage());
 
