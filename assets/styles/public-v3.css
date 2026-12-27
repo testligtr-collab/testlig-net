@@ -1248,3 +1248,141 @@ body.public-v3 .auth-card .form-help {
     color: var(--v3-muted);
     font-size: 0.85rem;
 }
+
+/* Ana sayfa — sıkı düzen (27.12.2026): kartlar küçük, resimler kısa, bölümler arası boşluk az. */
+body.public-v3.homepage-v2 .hp-section,
+body.public-v3.homepage-v2 .hp-showcase {
+    padding: 2.25rem 0;
+}
+body.public-v3.homepage-v2 .hp-section__head,
+body.public-v3.homepage-v2 .hp-showcase__head {
+    margin-bottom: 1.25rem;
+}
+body.public-v3.homepage-v2 .hp-section__lead {
+    margin-top: .4rem;
+}
+
+/* 4 adım: küçük simge, alçak kart. */
+body.public-v3.homepage-v2 .hp-steps__grid {
+    gap: .9rem;
+}
+body.public-v3.homepage-v2 .hp-step {
+    padding: 1rem .9rem 1.1rem;
+}
+body.public-v3.homepage-v2 .hp-step img {
+    width: 84px;
+    height: 84px;
+    margin: .5rem auto .35rem;
+}
+body.public-v3.homepage-v2 .hp-step h3 {
+    margin: .2rem 0 .3rem;
+    font-size: 1.05rem;
+}
+body.public-v3.homepage-v2 .hp-step p {
+    margin: 0;
+    font-size: .875rem;
+    line-height: 1.45;
+}
+body.public-v3.homepage-v2 .hp-step__badge {
+    font-size: .75rem;
+}
+
+/* Seviye ve vitrin kartları: kısa resim, renkli açık alt zemin, sade "Yakında". */
+body.public-v3.homepage-v2 .hp-level-grid,
+body.public-v3.homepage-v2 .hp-resource-grid {
+    gap: 1rem;
+    align-items: stretch;
+}
+body.public-v3.homepage-v2 .hp-vcard {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+body.public-v3.homepage-v2 .hp-vcard__art,
+body.public-v3.homepage-v2 .hp-level-grid .hp-vcard__art {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+}
+body.public-v3.homepage-v2 .hp-vcard__art img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+}
+body.public-v3.homepage-v2 .hp-vcard__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: .9rem 1.1rem 1.1rem;
+    background: var(--hp-card-tint, #F8FAFC);
+    text-align: center;
+}
+body.public-v3.homepage-v2 .hp-vcard__body h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--hp-card-ink, var(--v3-navy));
+}
+body.public-v3.homepage-v2 .hp-vcard__body p {
+    margin: 0;
+    font-size: .875rem;
+    line-height: 1.45;
+}
+body.public-v3.homepage-v2 .hp-vcard__body p.hp-vcard__note {
+    font-weight: 700;
+}
+body.public-v3.homepage-v2 .hp-vcard__action {
+    align-self: center;
+    margin-top: auto;
+    padding: .5rem 1rem;
+    font-size: .875rem;
+}
+body.public-v3.homepage-v2 .hp-vcard__soon-cta {
+    align-self: center;
+    margin-top: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #64748B;
+}
+body.public-v3.homepage-v2 .hp-vcard__label,
+body.public-v3.homepage-v2 .hp-vcard__soon-badge {
+    font-size: .68rem;
+    padding: .2rem .55rem;
+}
+
+body.public-v3.homepage-v2 .hp-tone-ilkokul { --hp-card-tint: #FFF7E6; --hp-card-ink: #9A5B00; }
+body.public-v3.homepage-v2 .hp-tone-ortaokul { --hp-card-tint: #EAF4FF; --hp-card-ink: #075FB4; }
+body.public-v3.homepage-v2 .hp-tone-lise { --hp-card-tint: #F3EEFF; --hp-card-ink: #5B3BAA; }
+body.public-v3.homepage-v2 .hp-tone-dokumanlar { --hp-card-tint: #FFF1EA; --hp-card-ink: #B4410C; }
+body.public-v3.homepage-v2 .hp-tone-videolar { --hp-card-tint: #EAF4FF; --hp-card-ink: #075FB4; }
+body.public-v3.homepage-v2 .hp-tone-simulasyonlar { --hp-card-tint: #F3EEFF; --hp-card-ink: #5B3BAA; }
+body.public-v3.homepage-v2 .hp-tone-testler { --hp-card-tint: #EAF7FF; --hp-card-ink: #0369A1; }
+body.public-v3.homepage-v2 .hp-tone-soru-cevap { --hp-card-tint: #ECFDF3; --hp-card-ink: #15803D; }
+body.public-v3.homepage-v2 .hp-tone-oyunlar { --hp-card-tint: #FFF7E6; --hp-card-ink: #9A5B00; }
+
+/* "İzlemekle kalma" kartları da aynı ölçüde. */
+body.public-v3.homepage-v2 .hp-path-card img {
+    aspect-ratio: 2 / 1;
+}
+body.public-v3.homepage-v2 .hp-path-card h3 {
+    font-size: 1.1rem;
+}
+body.public-v3.homepage-v2 .hp-path-card p {
+    font-size: .875rem;
+}
+
+@media (min-width: 1100px) {
+    body.public-v3.homepage-v2 .hp-resource-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
