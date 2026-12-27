@@ -69,7 +69,32 @@ final class AdminContentProductionController extends AdminBaseController
             'totals' => $totals,
             'from' => $fromRaw,
             'to' => $toRaw,
+            'quick_ranges' => $this->quickRanges($fromRaw, $toRaw),
         ]);
+    }
+
+    /**
+     * Ready-made ranges for the filter (Istanbul calendar days).
+     *
+     * @return list<array{label: string, from: string, to: string, active: bool}>
+     */
+    private function quickRanges(string $fromRaw, string $toRaw): array
+    {
+        $today = new \DateTimeImmutable('today', new \DateTimeZone('Europe/Istanbul'));
+        $ranges = [
+            ['Son 7 gün', $today->modify('-6 days'), $today],
+            ['Bu ay', $today->modify('first day of this month'), $today->modify('last day of this month')],
+            ['Geçen ay', $today->modify('first day of last month'), $today->modify('last day of last month')],
+            ['Bu yıl', $today->setDate((int) $today->format('Y'), 1, 1), $today->setDate((int) $today->format('Y'), 12, 31)],
+        ];
+        $out = [];
+        foreach ($ranges as [$label, $from, $to]) {
+            $f = $from->format('Y-m-d');
+            $t = $to->format('Y-m-d');
+            $out[] = ['label' => $label, 'from' => $f, 'to' => $t, 'active' => $f === $fromRaw && $t === $toRaw];
+        }
+
+        return $out;
     }
 
     /**

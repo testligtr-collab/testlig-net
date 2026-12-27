@@ -34,6 +34,8 @@ final class StudentDashboardController extends AbstractController
         private readonly \App\Learning\StudentDailyPlan $dailyPlan,
         private readonly \App\GuestExam\GuestExamClaimer $guestExams,
         private readonly \App\Report\StudentMistakeNotebook $mistakes,
+        private readonly \App\Learning\StudentWeeklyActivity $weekly,
+        private readonly \App\FeatureFlag\FeatureFlags $flags,
     ) {
     }
 
@@ -76,6 +78,8 @@ final class StudentDashboardController extends AbstractController
             'pending_homework' => \array_slice($pendingHomework, 0, self::HOMEWORK_LIMIT),
             'pending_homework_total' => \count($pendingHomework),
             'last_result' => $this->history->latestCompletedFor($user),
+            'week' => $this->weekly->forStudent($user),
+            'games_enabled' => $this->flags->isEnabled(\App\FeatureFlag\FeatureFlag::InteractiveCatalog),
             'quickLinks' => [
                 [
                     'label' => 'Derslerim',

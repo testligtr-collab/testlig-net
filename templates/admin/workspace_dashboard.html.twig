@@ -2,163 +2,146 @@
 
 {% block title %}Panelim — Testlig{% endblock %}
 
+{% set panel_primary_action = can_assign_homework ? {label: 'Ödev ver', href: path('app_teacher_homework_new')} : null %}
+
 {% block panel_content %}
+{% import 'panel/_v3.html.twig' as v3 %}
 {% set hero_art = workspace_shell|default(false) ? hero_art|default(null) : null %}
-<div class="pui-page tl-p4 tl-p4-detail">
-    <div class="pui-page-head{% if hero_art %} pui-hero{% if hero_art == 'moderator' %} pui-hero--moderator{% endif %}{% endif %}">
-        {% if hero_art %}{% include 'panel/_hero_art.html.twig' with {art: hero_art} only %}{% endif %}
-        <div class="pui-page-head__text">
-            <h1>Merhaba{% if greeting_name %}, {{ greeting_name }}{% endif %}</h1>
-            <p>
+{% set first_action = home.actions|first %}
+<div class="pui-page tl-p4 tl-p4-detail v3">
+    <section class="v3-hero{% if hero_art == 'moderator' %} pui-hero--moderator{% endif %}" aria-labelledby="workspace-hero-title">
+        <div class="v3-hero__text">
+            <span class="v3-hero__meta">{{ 'now'|locale_day }}{% if teacher %} · {{ teacher.classrooms|length }} sınıf{% endif %}</span>
+            <h1 class="v3-hero__title" id="workspace-hero-title">Merhaba{% if greeting_name %} {{ greeting_name }}{% endif %}</h1>
+            <p class="v3-hero__lead">
                 {% if teacher and teacher.pendingCount > 0 %}
                     {{ teacher.pendingCount }} teslim değerlendirmeni bekliyor. Sınıfların ve içeriklerin tek ekranda.
                 {% else %}
                     {{ home.intro }}
                 {% endif %}
             </p>
-        </div>
-        <div class="pui-page-head__actions">
-            {% if home.actions is not empty and view in ['hepsi', 'uretim'] %}
-                {% for action in home.actions|slice(0, 1) %}
-                    <a class="pui-btn pui-btn--ghost" href="{{ action.href }}">{{ action.label }}</a>
-                {% endfor %}
-            {% endif %}
-            {% if can_assign_homework %}
-                <a class="pui-btn pui-btn--solid" href="{{ path('app_teacher_homework_new') }}">Ödev ver</a>
-            {% endif %}
-            {% if tabs is not empty and not teacher %}
-                <nav class="pui-view-tabs ws-tabs" aria-label="Çalışma alanı görünümü">
-                    {% for tab in tabs %}
-                        <a class="pui-view-tab {% if tab.active %}is-active{% endif %}" href="{{ tab.href }}" data-view="{{ tab.key }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
-                    {% endfor %}
-                </nav>
-            {% endif %}
-        </div>
-    </div>
-
-    {% if teacher %}
-        <div data-section="teacher">
-        <section class="pui-grid-4">
-            <div class="pui-stat" data-teacher-metric="students">
-                <span class="pui-stat__icon pui-stat__icon--violet" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
-                <div class="pui-stat__text">
-                    <span class="pui-stat__label">Öğrencilerim</span>
-                    <span class="pui-stat__value workspace-metric__value">{{ teacher.studentCount }}</span>
-                    <span class="pui-stat__hint">{{ teacher.classrooms|length }} sınıfta</span>
-                </div>
-            </div>
-            <div class="pui-stat" data-teacher-metric="pending">
-                <span class="pui-stat__icon pui-stat__icon--warn" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'calendar'} only %}</span>
-                <div class="pui-stat__text">
-                    <span class="pui-stat__label">Değerlendirme bekleyen</span>
-                    <span class="pui-stat__value workspace-metric__value">{{ teacher.pendingCount }}</span>
-                    <span class="pui-stat__hint">Teslim edilmiş, henüz değerlendirilmemiş</span>
-                </div>
-            </div>
-            <div class="pui-stat" data-teacher-metric="homework">
-                <span class="pui-stat__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'clock'} only %}</span>
-                <div class="pui-stat__text">
-                    <span class="pui-stat__label">Aktif ödev</span>
-                    <span class="pui-stat__value workspace-metric__value">{{ teacher.activeHomeworkCount }}</span>
-                    <span class="pui-stat__hint">Teslim tarihi geçmemiş</span>
-                </div>
-            </div>
-            {% set drafts_card = cards|filter(c => c.key == 'drafts')|first %}
-            <div class="pui-stat" data-metric="drafts">
-                <span class="pui-stat__icon pui-stat__icon--ok" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'learning_contents'} only %}</span>
-                <div class="pui-stat__text">
-                    <span class="pui-stat__label">{{ drafts_card ? drafts_card.label : 'Taslak içeriklerim' }}</span>
-                    <span class="pui-stat__value workspace-metric__value">{{ drafts_card ? drafts_card.value : 0 }}</span>
-                    <span class="pui-stat__hint">{{ drafts_card ? drafts_card.hint : 'Sahibi olduğunuz taslaklar.' }}</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="pui-grid-3 pui-section-gap">
-            <div class="pui-card pui-span-2">
-                <div class="pui-section-head">
-                    <h2>Değerlendirme bekleyenler</h2>
-                    <span class="pui-count">{{ teacher.pendingCount }}</span>
-                    <a href="{{ path('app_teacher_homeworks') }}">Hepsini gör</a>
-                </div>
-                {% if teacher.pending is empty %}
-                    {% include 'panel/_empty_state.html.twig' with {
-                        title: 'Değerlendirme bekleyen teslim yok',
-                        description: 'Öğrenciler teslim ettikçe burada görünür.',
-                    } only %}
-                {% else %}
-                    {% for row in teacher.pending %}
-                        {% set parts = row.studentDisplayName|split(' ') %}
-                        {% set initials = (parts|first|slice(0, 1) ~ (parts|length > 1 ? parts|last|slice(0, 1) : ''))|upper %}
-                        <div class="pui-row">
-                            <span class="pui-avatar" aria-hidden="true">{{ initials }}</span>
-                            <span class="pui-row__body">
-                                <span class="pui-row__title">{{ row.studentDisplayName }}</span>
-                                <span class="pui-row__meta">{{ row.title }} · {{ row.classroomName }} · {{ row.submittedAtLocal }}</span>
-                            </span>
-                            <a class="pui-btn pui-btn--ghost" href="{{ path('app_teacher_homework_submission_show', {id: row.submissionId}) }}">Değerlendir</a>
-                        </div>
+            <div class="v3-hero__actions pui-page-head__actions">
+                {% if can_assign_homework %}
+                    <a class="v3-btn v3-btn--solid" href="{{ path('app_teacher_homework_new') }}">Ödev ver</a>
+                {% endif %}
+                {% if home.actions is not empty and view in ['hepsi', 'uretim'] %}
+                    {% for action in home.actions|slice(0, 1) %}
+                        <a class="v3-btn {{ can_assign_homework ? 'v3-btn--white' : 'v3-btn--solid' }}" href="{{ action.href }}">{{ action.label }}</a>
                     {% endfor %}
                 {% endif %}
             </div>
-            <div class="pui-card" data-metric="classrooms">
-                <div class="pui-section-head">
-                    <h2>Sınıflarım</h2>
-                    <span class="pui-count">{{ teacher.classrooms|length }}</span>
-                    <a href="{{ path('app_teacher_classrooms') }}">Tümü</a>
-                </div>
-                {% for classroom in teacher.classrooms %}
-                    {% set mark_parts = classroom.name|split(' ')|filter(p => p|trim != '') %}
-                    {% set mark = classroom.name|length <= 4
-                        ? classroom.name
-                        : (mark_parts|map(p => p|slice(0, 1))|join|upper|slice(0, 2)) %}
-                    <a class="pui-row" href="{{ path('app_teacher_classrooms') }}" data-classroom-card>
-                        <span class="pui-mini-mark pui-mini-mark--accent" aria-hidden="true">{{ mark }}</span>
-                        <span class="pui-row__body">
-                            <span class="pui-row__title">{{ classroom.label(teacher.withInstitution) }}</span>
-                            <span class="pui-row__meta" data-classroom-students>{{ classroom.studentCount }} öğrenci · <span data-classroom-homework>{{ classroom.activeHomeworkCount }} aktif ödev</span></span>
-                        </span>
-                    </a>
-                {% endfor %}
-            </div>
-        </section>
         </div>
-    {% elseif cards is not empty %}
-        <section class="pui-grid-4" aria-labelledby="workspace-summary-heading">
-            <h2 id="workspace-summary-heading" class="sr-only">Bugün</h2>
-            {% for card in cards %}
-                {% set icon = card.key == 'drafts' ? 'learning_contents'
-                    : (card.key == 'review' ? 'search'
-                    : (card.key == 'published_week' ? 'globe'
-                    : (card.key == 'questions' ? 'questions'
-                    : (card.key == 'tests' ? 'tests'
-                    : (card.key == 'classrooms' ? 'classrooms' : 'dashboard'))))) %}
-                {% set icon_mod = card.key == 'review' ? 'pui-stat__icon--warn'
-                    : (card.key == 'published_week' ? 'pui-stat__icon--ok'
-                    : (card.key == 'drafts' ? 'pui-stat__icon--violet' : '')) %}
-                {% if card.href %}
-                    <a class="pui-stat" href="{{ card.href }}" data-metric="{{ card.key }}">
-                        <span class="pui-stat__icon {{ icon_mod }}" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: icon} only %}</span>
-                        <div class="pui-stat__text">
-                            <span class="pui-stat__label">{{ card.label }}</span>
-                            <span class="pui-stat__value workspace-metric__value">{{ card.value }}</span>
-                            <span class="pui-stat__hint">{{ card.hint }}</span>
-                        </div>
-                    </a>
-                {% else %}
-                    <div class="pui-stat" data-metric="{{ card.key }}">
-                        <span class="pui-stat__icon {{ icon_mod }}" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: icon} only %}</span>
-                        <div class="pui-stat__text">
-                            <span class="pui-stat__label">{{ card.label }}</span>
-                            <span class="pui-stat__value workspace-metric__value">{{ card.value }}</span>
-                            <span class="pui-stat__hint">{{ card.hint }}</span>
-                        </div>
-                    </div>
-                {% endif %}
+        {% if hero_art %}
+            {% if teacher %}
+                {% include 'panel/_v3_hero_art.html.twig' with {art: hero_art, badge_a: teacher.pendingCount ~ ' teslim', badge_b: teacher.classrooms|length ~ ' sınıf'} only %}
+            {% else %}
+                {% set c1 = cards|first %}
+                {% set c2 = cards|length > 1 ? cards[1] : null %}
+                {% include 'panel/_v3_hero_art.html.twig' with {art: hero_art, badge_a: c1 ? c1.value ~ ' ' ~ c1.label|lower : '', badge_b: c2 ? c2.value ~ ' ' ~ c2.label|lower : ''} only %}
+            {% endif %}
+        {% endif %}
+    </section>
+
+    {% if tabs is not empty and not teacher %}
+        <nav class="pui-view-tabs ws-tabs" aria-label="Çalışma alanı görünümü">
+            {% for tab in tabs %}
+                <a class="pui-view-tab {% if tab.active %}is-active{% endif %}" href="{{ tab.href }}" data-view="{{ tab.key }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
             {% endfor %}
-        </section>
+        </nav>
     {% endif %}
 
+    {% if teacher %}
+        <div data-section="teacher" class="v3">
+            {% set drafts_card = cards|filter(c => c.key == 'drafts')|first %}
+            {% set top = max(1, teacher.studentCount, teacher.pendingCount, teacher.activeHomeworkCount, drafts_card ? drafts_card.value : 0) %}
+            <div class="v3-stats">
+                {{ v3.stat('people', 'Öğrencilerim', teacher.studentCount, teacher.classrooms|length ~ ' sınıfta', 'blue', teacher.studentCount / top * 100, {'data-teacher-metric': 'students'}) }}
+                {{ v3.stat('file', 'Değerlendirme bekleyen', teacher.pendingCount, 'teslim edilmiş, puanlanmamış', 'orange', teacher.pendingCount / top * 100, {'data-teacher-metric': 'pending'}) }}
+                {{ v3.stat('cal', 'Aktif ödev', teacher.activeHomeworkCount, 'teslim tarihi geçmemiş', 'teal', teacher.activeHomeworkCount / top * 100, {'data-teacher-metric': 'homework'}) }}
+                {{ v3.stat('book', drafts_card ? drafts_card.label : 'Taslak içeriklerim', drafts_card ? drafts_card.value : 0, drafts_card ? drafts_card.hint : 'Sahibi olduğunuz taslaklar.', 'green', (drafts_card ? drafts_card.value : 0) / top * 100, {'data-metric': 'drafts'}) }}
+            </div>
+
+            {% if teacher_week %}
+                <div class="v3-row2">
+                    {{ v3.chart('Haftalık teslimler', 'teslim', teacher_week.days) }}
+                    {{ v3.ring('Değerlendirme', teacher_week.submitted > 0 ? teacher_week.evaluated / teacher_week.submitted * 100 : 0, teacher_week.submitted > 0 ? 'Son 30 günde ' ~ teacher_week.submitted ~ ' teslimden ' ~ teacher_week.evaluated ~ '’i puanlandı' : 'Son 30 günde teslim yok') }}
+                </div>
+            {% endif %}
+
+            <nav class="v3-tiles" aria-label="Kısayollar">
+                {% if can_assign_homework %}{{ v3.tile('file', 'Ödev ver', path('app_teacher_homework_new'), 'orange') }}{% else %}{{ v3.tile('file', 'Ödevler', path('app_teacher_homeworks'), 'orange') }}{% endif %}
+                {{ v3.tile('test', 'Test ata', path('app_teacher_classrooms'), 'purple') }}
+                {{ v3.tile('q', 'Soru yaz', path('app_teacher_question_bank'), 'amber') }}
+                {{ v3.tile('mega', 'Duyuru yap', path('app_teacher_announcements'), 'red') }}
+            </nav>
+
+            <div class="v3-lists">
+                <section class="v3-card" data-metric="classrooms" aria-labelledby="ws-classrooms-title">
+                    <div class="v3-card__head">
+                        <h2 class="v3-card__title" id="ws-classrooms-title">Sınıflarım</h2>
+                        <span class="v3-count pui-count" aria-label="{{ teacher.classrooms|length }} sınıf">{{ teacher.classrooms|length }}</span>
+                        <a class="v3-link-pill" href="{{ path('app_teacher_classrooms') }}">Tümü</a>
+                    </div>
+                    <ul class="v3-rows">
+                        {% set c_tones = ['blue', 'teal', 'purple', 'orange'] %}
+                        {% for classroom in teacher.classrooms %}
+                            <li class="v3-row pui-tone--{{ c_tones[loop.index0 % 4] }}" data-classroom-card>
+                                <span class="v3-chip v3-chip--soft" aria-hidden="true">{% include 'panel/_v3_icon.html.twig' with {name: 'class', size: 19} only %}</span>
+                                <span class="v3-row__body">
+                                    <a class="v3-row__title" href="{{ path('app_teacher_classrooms') }}">{{ classroom.label(teacher.withInstitution) }}</a>
+                                    <span class="v3-row__meta" data-classroom-students>{{ classroom.studentCount }} öğrenci · <span data-classroom-homework>{{ classroom.activeHomeworkCount }} aktif ödev</span></span>
+                                </span>
+                                <span class="v3-row__btn" aria-hidden="true">Rapor</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                <section class="v3-card" aria-labelledby="ws-pending-title">
+                    <div class="v3-card__head">
+                        <h2 class="v3-card__title" id="ws-pending-title">Değerlendirme bekleyenler</h2>
+                        <span class="v3-count pui-count">{{ teacher.pendingCount }}</span>
+                        <a class="v3-link-pill" href="{{ path('app_teacher_homeworks') }}">Hepsini gör</a>
+                    </div>
+                    {% if teacher.pending is empty %}
+                        <p class="v3-empty">Değerlendirme bekleyen teslim yok. Öğrenciler teslim ettikçe burada görünür.</p>
+                    {% else %}
+                        <ul class="v3-rows">
+                            {% for row in teacher.pending %}
+                                {{ v3.row(row.studentDisplayName, row.title ~ ' · ' ~ row.classroomName ~ ' · ' ~ row.submittedAtLocal, 'file', 'Puanla', path('app_teacher_homework_submission_show', {id: row.submissionId}), loop.index0 is even ? 'orange' : 'pink') }}
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </section>
+            </div>
+        </div>
+    {% elseif cards is not empty %}
+        {% set card_icons = {drafts: 'book', review: 'inbox', published_week: 'check', questions: 'q', tests: 'test', classrooms: 'class', qna_pending: 'chat'} %}
+        {% set card_tones = ['blue', 'orange', 'green', 'purple', 'teal', 'pink', 'amber'] %}
+        {% set top = max(1, max(cards|map(c => c.value))) %}
+        <section class="v3-stats" aria-labelledby="workspace-summary-heading">
+            <h2 id="workspace-summary-heading" class="sr-only">Bugün</h2>
+            {% for card in cards %}
+                {{ v3.stat(card_icons[card.key]|default('layers'), card.label, card.value, card.hint, card_tones[loop.index0 % 7], card.value / top * 100, {'data-metric': card.key}, card.href) }}
+            {% endfor %}
+        </section>
+        {% if flow_chart is not empty and view in ['hepsi', 'uretim', 'inceleme'] %}
+            {% set flow_total = flow_chart|reduce((carry, f) => carry + f.count, 0) %}
+            {% set flow_published = (flow_chart|filter(f => f.label == 'Yayında')|first).count|default(0) %}
+            <div class="v3-row2">
+                {{ v3.chart('İçerik durumu', 'kayıt', flow_chart) }}
+                {{ v3.ring('Yayına çıkan', flow_total > 0 ? flow_published / flow_total * 100 : 0, flow_total > 0 ? flow_total ~ ' kayıttan ' ~ flow_published ~ '’i yayında' : 'Henüz kayıt yok') }}
+            </div>
+        {% endif %}
+        {% if home.actions|length > 1 %}
+            {% set a_tones = ['pink', 'amber', 'purple', 'red'] %}
+            {% set a_icons = ['book', 'q', 'test', 'mega'] %}
+            <nav class="v3-tiles" aria-label="Kısayollar">
+                {% for action in home.actions|slice(0, 4) %}
+                    {{ v3.tile(a_icons[loop.index0], action.label, action.href, a_tones[loop.index0]) }}
+                {% endfor %}
+            </nav>
+        {% endif %}
+    {% endif %}
     {% if home.showContent and home.flow is not empty and view in ['hepsi', 'uretim', 'inceleme'] %}
         <section aria-labelledby="workspace-flow-heading">
             <div class="pui-section-head pui-section-head--flush">

@@ -51,10 +51,14 @@ final class AdminModulePermissionController extends AdminBaseController
             $this->mapCommerceException($e);
         }
 
+        $first = $result->items[0] ?? null;
+
         return $this->renderAdmin('admin/module_permissions/list.html.twig', [
             'result' => $result,
             'filters' => $filters,
             'role_scopes' => $this->roleScopes(),
+            'detail' => null !== $first ? $this->permissions->detail(Uuid::fromString($first->id)) : null,
+            'grants' => ModeratorModuleGrant::cases(),
         ]);
     }
 
@@ -70,6 +74,9 @@ final class AdminModulePermissionController extends AdminBaseController
         return $this->renderAdmin('admin/module_permissions/detail.html.twig', [
             'detail' => $detail,
             'grants' => ModeratorModuleGrant::cases(),
+            'result' => $this->permissions->list(['q' => '', 'page' => 1, 'page_size' => AdminPagination::LIST_PAGE_SIZE]),
+            'filters' => ['q' => ''],
+            'role_scopes' => $this->roleScopes(),
         ]);
     }
 

@@ -30,7 +30,7 @@ test('teacher workspace editors run without a publish button', async ({ page }, 
     await expect(page.getByRole('link', { name: 'Ödemeler' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);
     await expect(page.locator('#review-queue')).toHaveCount(0);
-    await expect(page.locator('[data-metric="drafts"] .pui-stat__value')).toHaveText('1');
+    await expect(page.locator('[data-metric="drafts"] .v3-stat__value')).toHaveText('1');
     // Sinif A plus the student-less homework classroom used for the zero-recipient assign screen.
     // Teacher classrooms live in the side card (pui-count), not the top pui-stat row.
     await expect(page.locator('[data-metric="classrooms"] .pui-count')).toHaveText('2');
