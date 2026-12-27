@@ -1863,3 +1863,35 @@ body[data-panel-role] .pui-content .btn {
 /* Bildirim tercihleri ve benzeri onay kutusu satırları. */
 .pui-check-row { display: flex; gap: .65rem; align-items: flex-start; cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
 .pui-check-row input[type="checkbox"] { margin-top: .25rem; flex: none; width: 1.05rem; height: 1.05rem; }
+
+/* Sürüm 3: panel alt sayfalarının başlığı karşılama kartı (onaylı tasarım tuvali, öğrenci/veli/öğretmen/kurum).
+   Panel ana sayfalarının v3-hero başlığı etkilenmez. */
+.pui-page-head:not(.v3-hero) {
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    border-radius: 24px;
+    background: var(--pui-accent-soft, #FFF4EA);
+    border: 1px solid color-mix(in srgb, var(--pui-accent, #C2410C) 22%, transparent);
+}
+.pui-page-head:not(.v3-hero) .pui-page-head__text { gap: 6px; }
+.pui-page-head:not(.v3-hero) .pui-page-head__text::before {
+    content: "";
+    width: 36px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--pui-accent, #C2410C);
+    margin-bottom: 4px;
+}
+.pui-page-head:not(.v3-hero) h1 {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(1.4rem, 1.4vw + 1rem, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+.pui-page-head:not(.v3-hero) p { font-size: 14px; line-height: 1.5; color: #475569; max-width: 640px; }
+.pui-page-head:not(.v3-hero) .pui-page-head__actions { margin-left: auto; }
+@media (max-width: 639.98px) {
+    .pui-page-head:not(.v3-hero) { padding: 16px; border-radius: 18px; }
+    .pui-page-head:not(.v3-hero) .pui-page-head__actions { margin-left: 0; }
+}
