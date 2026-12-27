@@ -17,6 +17,9 @@ final class SupportTicketException extends \RuntimeException
     public const REASON_RATE_LIMITED = 'rate_limited';
     public const REASON_CLOSED = 'closed';
     public const REASON_NOT_ANSWERED = 'not_answered';
+    public const REASON_INVALID_NAME = 'invalid_name';
+    public const REASON_INVALID_EMAIL = 'invalid_email';
+    public const REASON_SPAM = 'spam';
 
     private function __construct(
         string $message,
@@ -83,5 +86,20 @@ final class SupportTicketException extends \RuntimeException
     public static function rateLimited(): self
     {
         return new self('Çok sık istek gönderildi. Lütfen biraz sonra tekrar deneyin.', self::REASON_RATE_LIMITED);
+    }
+
+    public static function invalidName(string $message): self
+    {
+        return new self($message, self::REASON_INVALID_NAME);
+    }
+
+    public static function invalidEmail(string $message): self
+    {
+        return new self($message, self::REASON_INVALID_EMAIL);
+    }
+
+    public static function spam(): self
+    {
+        return new self('Spam işaretli talep üzerinde bu işlem yapılamaz. Önce spam işaretini kaldırın.', self::REASON_SPAM);
     }
 }

@@ -236,6 +236,10 @@ framework:
             policy: 'sliding_window'
             limit: 5
             interval: '1 hour'
+        contact_form_create:
+            policy: 'sliding_window'
+            limit: 5
+            interval: '1 hour'
         support_ticket_reply:
             policy: 'sliding_window'
             limit: 60
@@ -447,6 +451,10 @@ when@test:
                 limit: 60
                 interval: '1 minute'
             support_ticket_create:
+                policy: 'fixed_window'
+                limit: 30
+                interval: '15 minutes'
+            contact_form_create:
                 policy: 'fixed_window'
                 limit: 30
                 interval: '15 minutes'

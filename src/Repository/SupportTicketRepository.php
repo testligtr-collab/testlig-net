@@ -79,6 +79,16 @@ class SupportTicketRepository extends ServiceEntityRepository
         return \is_string($raw) && 16 === \strlen($raw) ? Uuid::fromBinary($raw) : null;
     }
 
+    public function findIdByGuestToken(string $requestToken): ?Uuid
+    {
+        $raw = $this->getEntityManager()->getConnection()->fetchOne(
+            'SELECT id FROM support_tickets WHERE guest_request_token = :token LIMIT 1',
+            ['token' => $requestToken],
+        );
+
+        return \is_string($raw) && 16 === \strlen($raw) ? Uuid::fromBinary($raw) : null;
+    }
+
     public function ownerPage(User $owner, int $requestedPage, int $pageSize): SupportTicketPage
     {
         $total = (int) $this->createQueryBuilder('t')
@@ -95,10 +105,12 @@ class SupportTicketRepository extends ServiceEntityRepository
         return $this->slice($qb, $total, $requestedPage, $pageSize);
     }
 
-    public function adminPage(?SupportTicketStatus $statusFilter, int $requestedPage, int $pageSize): SupportTicketPage
+    public function adminPage(?SupportTicketStatus $statusFilter, int $requestedPage, int $pageSize, bool $spamOnly = false): SupportTicketPage
     {
         $countQb = $this->createQueryBuilder('t')->select('COUNT(t.id)');
         $qb = $this->createQueryBuilder('t');
+        $countQb->andWhere('t.spam = :spam')->setParameter('spam', $spamOnly);
+        $qb->andWhere('t.spam = :spam')->setParameter('spam', $spamOnly);
         if (null !== $statusFilter) {
             $countQb->andWhere('t.status = :status')->setParameter('status', $statusFilter->value);
             $qb->andWhere('t.status = :status')->setParameter('status', $statusFilter->value);
@@ -129,18 +141,19 @@ class SupportTicketRepository extends ServiceEntityRepository
     }
 
     /**
-     * @return array{awaiting: int, answered: int, closed: int}
+     * @return array{awaiting: int, answered: int, closed: int, spam: int}
      */
     public function countByStatus(): array
     {
         /** @var list<array{status: mixed, total: mixed}> $rows */
         $rows = $this->createQueryBuilder('t')
             ->select('t.status AS status', 'COUNT(t.id) AS total')
+            ->andWhere('t.spam = false')
             ->groupBy('t.status')
             ->getQuery()
             ->getArrayResult();
 
-        $counts = ['awaiting' => 0, 'answered' => 0, 'closed' => 0];
+        $counts = ['awaiting' => 0, 'answered' => 0, 'closed' => 0, 'spam' => 0];
         foreach ($rows as $row) {
             $status = $row['status'] instanceof SupportTicketStatus
                 ? $row['status']
@@ -149,6 +162,11 @@ class SupportTicketRepository extends ServiceEntityRepository
                 $counts[$status->value] = (int) $row['total'];
             }
         }
+        $counts['spam'] = (int) $this->createQueryBuilder('t')
+            ->select('COUNT(t.id)')
+            ->andWhere('t.spam = true')
+            ->getQuery()
+            ->getSingleScalarResult();
 
         return $counts;
     }
