@@ -4,7 +4,11 @@
 
 {% block institution_content %}
 <section>
-    <h1>{{ heading }}</h1>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>{{ heading }}</h1>
+        </div>
+    </header>
     {% if can_import_students ?? false %}
         <p class="inst-student-actions"><a class="btn" href="{{ path('app_institution_student_import') }}" data-testid="student-import-link">Excel ile öğrenci ekle</a></p>
     {% endif %}
