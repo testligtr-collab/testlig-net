@@ -124,6 +124,7 @@ final class AdminTestController extends AdminBaseController
                 'grade' => $assessment->getGradeLevel()->value.'. sınıf',
                 'status' => $assessment->getStatus()->value,
                 'questions' => $loadedRow['questions'],
+                'minutes' => null === $revision?->getDurationSeconds() ? null : (int) ceil($revision->getDurationSeconds() / 60),
             ];
         }
 
