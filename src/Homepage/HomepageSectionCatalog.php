@@ -7,7 +7,7 @@ namespace App\Homepage;
 /**
  * Authoritative registry of homepage sections, their default order, and fixed constraints.
  *
- * Sections targeted by fixed internal anchor links (Hero `#icerikler`, Closing `#kurumlar`,
+ * Sections targeted by fixed internal anchor links (Hero `#icerikler`, `#kurumlar` = the Closing band itself,
  * features `#vitrin`/`#ogretmenler`, and homepage/public footers `#vitrin`/`#ogretmenler`/`#kurumlar`/`#her-ekran`)
  * remain mandatory visible so hiding a section can never leave dead CTA or footer links.
  * Hero stays fixed first and Closing stays fixed last.
@@ -112,13 +112,13 @@ final class HomepageSectionCatalog
             new HomepageSectionDefinition(
                 key: 'kurumlar',
                 domId: 'kurumlar',
-                title: 'Okullar için güçlü ve kolay yönetim',
-                description: 'Kurum ve kampüs yönetimi tanıtım bölümü.',
+                title: 'Kurumlar (kapanış bandına taşındı)',
+                description: 'Ayrı kurum tanıtım bölümü kaldırıldı; #kurumlar bağlantıları kapanış bandındaki "Kurum başvurusu yap" düğmesine gider. Sıranın bir etkisi yoktur.',
                 template: 'homepage/_institution_promo.html.twig',
                 canReorder: true,
                 canHide: false,
                 defaultVisible: true,
-                lockNote: 'Zorunlu görünür: Kapanış (“Kurumlar için”) ve alt bilgi (“Kurumlar” / “Okullar için”) bağlantıları doğrudan #kurumlar hedefine işaret eder.',
+                lockNote: 'Bölüm artık bir şey göstermiyor; alt bilgideki “Kurumlar” / “Okullar için” bağlantıları kapanış bandına (#kurumlar) gider.',
             ),
             new HomepageSectionDefinition(
                 key: 'neden',

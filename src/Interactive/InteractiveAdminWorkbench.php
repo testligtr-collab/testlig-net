@@ -14,6 +14,7 @@ use App\Enum\LearningContentScope;
 use App\Enum\LearningContentStatus;
 use App\Enum\LearningContentType;
 use App\Enum\ResourceAccessClass;
+use App\Exception\AccessEntitlementException;
 use App\Exception\LearningContentException;
 use App\LearningContent\Content\LearningContentDocument;
 use App\LearningContent\Content\LearningContentDocumentValidator;
@@ -45,16 +46,19 @@ final class InteractiveAdminWorkbench
     }
 
     /**
-     * @return array{rows: list<array<string, mixed>>, total: int, page: int, last_page: int}
+     * @param array<string, mixed> $rawFilters query parameters (q, ders, sinif, durum)
+     *
+     * @return array{rows: list<array<string, mixed>>, total: int, page: int, last_page: int, filters: array{q: string, subject: string, grade: int, status: string}, status_counts: array<string, int>, subjects: list<array{id: string, name: string}>}
      */
-    public function list(LearningContentType $type, int $page): array
+    public function list(LearningContentType $type, int $page, array $rawFilters = []): array
     {
-        $total = $this->contents->countPlatformInteractiveForAdmin($type);
+        $filters = self::normalizeFilters($rawFilters);
+        $total = $this->contents->countPlatformInteractiveForAdmin($type, $filters);
         $pageSize = AdminPagination::DEFAULT_PAGE_SIZE;
         $lastPage = max(1, intdiv(max(0, $total - 1), $pageSize) + 1);
         $page = min($lastPage, AdminPagination::normalizePage($page));
         $rows = [];
-        foreach ($this->contents->listPlatformInteractiveForAdmin($type, AdminPagination::offset($page, $pageSize), $pageSize) as $content) {
+        foreach ($this->contents->listPlatformInteractiveForAdmin($type, AdminPagination::offset($page, $pageSize), $pageSize, $filters) as $content) {
             $rows[] = $this->row($content);
         }
 
@@ -63,7 +67,26 @@ final class InteractiveAdminWorkbench
             'total' => $total,
             'page' => $page,
             'last_page' => $lastPage,
+            'filters' => $filters,
+            'status_counts' => $this->contents->countPlatformInteractiveByStatusForAdmin($type, $filters),
+            'subjects' => $this->contents->subjectsWithPlatformInteractive($type),
         ];
+    }
+
+    /**
+     * @param array<string, mixed> $raw
+     *
+     * @return array{q: string, subject: string, grade: int, status: string}
+     */
+    public static function normalizeFilters(array $raw): array
+    {
+        $q = \is_string($raw['q'] ?? null) ? mb_substr(trim($raw['q']), 0, 80) : '';
+        $subject = \is_string($raw['ders'] ?? null) && Uuid::isValid($raw['ders']) ? $raw['ders'] : '';
+        $grade = is_numeric($raw['sinif'] ?? null) ? (int) $raw['sinif'] : 0;
+        $grade = $grade >= 1 && $grade <= 12 ? $grade : 0;
+        $status = \is_string($raw['durum'] ?? null) && \in_array($raw['durum'], ['draft', 'in_review', 'published'], true) ? $raw['durum'] : '';
+
+        return ['q' => $q, 'subject' => $subject, 'grade' => $grade, 'status' => $status];
     }
 
     /**
@@ -150,6 +173,68 @@ final class InteractiveAdminWorkbench
             }
         }
         $this->manager->cloneAsNewRevision($content, $actor, 'interactive_revision_clone');
+    }
+
+    /**
+     * Sends several drafts to review. Each item runs its own lifecycle checks; failures are counted, not hidden.
+     *
+     * @param list<string> $ids
+     *
+     * @return array{sent: int, skipped: int}
+     */
+    public function bulkSubmit(LearningContentType $type, array $ids, User $actor): array
+    {
+        $sent = 0;
+        $skipped = 0;
+        foreach (\array_slice(array_values(array_unique($ids)), 0, 100) as $id) {
+            try {
+                $content = $this->requireInteractive($id, $type);
+                if (LearningContentStatus::Draft !== $content->getStatus()) {
+                    ++$skipped;
+                    continue;
+                }
+                $this->submit($content, $actor);
+                ++$sent;
+            } catch (LearningContentException|AccessEntitlementException) {
+                ++$skipped;
+            }
+        }
+
+        return ['sent' => $sent, 'skipped' => $skipped];
+    }
+
+    /**
+     * Publishes several in-review items. The author/publisher separation stays: items the actor wrote are skipped.
+     *
+     * @param list<string> $ids
+     *
+     * @return array{published: int, own: int, skipped: int}
+     */
+    public function bulkPublish(LearningContentType $type, array $ids, User $actor): array
+    {
+        $published = 0;
+        $own = 0;
+        $skipped = 0;
+        foreach (\array_slice(array_values(array_unique($ids)), 0, 100) as $id) {
+            try {
+                $content = $this->requireInteractive($id, $type);
+                $revision = $content->getCurrentRevision();
+                if (LearningContentStatus::InReview !== $content->getStatus() || !$revision instanceof LearningContentRevision) {
+                    ++$skipped;
+                    continue;
+                }
+                if ($revision->getCreatedBy()->getId()->equals($actor->getId())) {
+                    ++$own;
+                    continue;
+                }
+                $this->publish($content, $actor);
+                ++$published;
+            } catch (LearningContentException|AccessEntitlementException) {
+                ++$skipped;
+            }
+        }
+
+        return ['published' => $published, 'own' => $own, 'skipped' => $skipped];
     }
 
     public function submit(LearningContent $content, User $actor): void
@@ -251,6 +336,7 @@ final class InteractiveAdminWorkbench
             'content_href' => '/yonetim/icerikler/'.$id,
             'can_submit' => $interactive && LearningContentStatus::Draft === $content->getStatus(),
             'can_publish' => $interactive && LearningContentStatus::InReview === $content->getStatus(),
+            'author_id' => $revision instanceof LearningContentRevision ? $revision->getCreatedBy()->getId()->toRfc4122() : null,
             'can_unpublish' => LearningContentStatus::Published === $content->getStatus(),
         ];
     }
