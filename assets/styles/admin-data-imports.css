@@ -1,0 +1,304 @@
+/* Yönetim > Sistem > Veri aktarımları. CSP: inline stil yok. */
+
+.dimp {
+    max-width: 60rem;
+    display: grid;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+}
+
+.dimp-hero {
+    border-radius: 22px;
+    padding: 1.6rem 1.75rem;
+    background-color: #eef2ff;
+    background-image: radial-gradient(rgba(37, 99, 235, 0.12) 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.dimp-hero__pre {
+    margin: 0 0 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4338ca;
+}
+
+.dimp-hero__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.dimp-hero__lead {
+    margin: 0;
+    max-width: 44rem;
+    color: #334155;
+    line-height: 1.55;
+}
+
+.dimp-hero__steps {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    counter-reset: dimp;
+}
+
+.dimp-hero__steps li {
+    counter-increment: dimp;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #1e293b;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.dimp-hero__steps li::before {
+    content: counter(dimp);
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #f97316;
+    color: #fff;
+    font-size: 0.75rem;
+}
+
+.dimp-step {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 1.4rem 1.5rem;
+    display: grid;
+    gap: 1rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.dimp-step.is-done {
+    background: #f8fafc;
+}
+
+.dimp-step__head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.9rem;
+    align-items: center;
+}
+
+.dimp-step__num {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: #f97316;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.dimp-step.is-done .dimp-step__num {
+    background: #16a34a;
+}
+
+.dimp-step__title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.dimp-step__sub {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.dimp-badge {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    background: #dbeafe;
+    color: #1d4ed8;
+    white-space: nowrap;
+}
+
+.dimp-badge--done {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.dimp-badge--wait {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.dimp-badge--error {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.dimp-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.dimp-stat {
+    --tone-bg: #f1f5f9;
+    --tone-fg: #0f172a;
+    border-radius: 14px;
+    padding: 0.8rem 0.9rem;
+    background: var(--tone-bg);
+    display: grid;
+    gap: 0.1rem;
+}
+
+.dimp-stat--blue { --tone-bg: #eff6ff; --tone-fg: #1d4ed8; }
+.dimp-stat--purple { --tone-bg: #f5f3ff; --tone-fg: #6d28d9; }
+.dimp-stat--green { --tone-bg: #f0fdf4; --tone-fg: #15803d; }
+.dimp-stat--orange { --tone-bg: #fff7ed; --tone-fg: #c2410c; }
+
+.dimp-stat__value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--tone-fg);
+    line-height: 1.1;
+}
+
+.dimp-stat__label {
+    font-size: 0.8rem;
+    color: #475569;
+}
+
+.dimp-note {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.dimp-details {
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.dimp-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #334155;
+}
+
+.dimp-chips {
+    list-style: none;
+    margin: 0.6rem 0 0.2rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.dimp-chips li {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    font-size: 0.78rem;
+}
+
+.dimp-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.dimp-form__field {
+    display: grid;
+    gap: 0.3rem;
+    flex: 1 1 16rem;
+    max-width: 22rem;
+}
+
+.dimp-form__label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.dimp-form__input {
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.dimp-form__input:focus {
+    outline: 3px solid #bfdbfe;
+    border-color: #2563eb;
+}
+
+.dimp-form__submit {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 12px;
+    background: #ea580c;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(234, 88, 12, 0.25);
+}
+
+.dimp-form__submit:hover {
+    background: #c2410c;
+}
+
+.dimp-form__submit:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.dimp-done {
+    margin: 0;
+    font-weight: 700;
+    color: #15803d;
+}
+
+.dimp-error {
+    margin: 0;
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+@media (max-width: 720px) {
+    .dimp-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dimp-step__head {
+        grid-template-columns: auto 1fr;
+    }
+
+    .dimp-badge {
+        grid-column: 2;
+        justify-self: start;
+    }
+}
