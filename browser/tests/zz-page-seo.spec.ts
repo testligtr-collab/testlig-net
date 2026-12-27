@@ -41,6 +41,7 @@ async function headMeta(page: Page) {
       description: content('meta[name="description"]'),
       descriptionCount: document.querySelectorAll('meta[name="description"]').length,
       ogTitle: content('meta[property="og:title"]'),
+      ogDescription: content('meta[property="og:description"]'),
       h1: document.querySelector('h1')?.textContent?.trim() ?? null,
     };
   });
@@ -108,6 +109,8 @@ test('M28-seo Sayfa SEO: baseline -> menu label -> custom SEO -> invalid -> clea
     expect(baseline.titleCount).toBe(1);
     expect(baseline.description).toBe(PAGE_SUMMARY);
     expect(baseline.descriptionCount).toBe(1);
+    expect(baseline.ogTitle).toBe(`${PAGE_TITLE} — Testlig`);
+    expect(baseline.ogDescription).toBe(PAGE_SUMMARY);
     expect(baseline.h1).toBe(PAGE_TITLE);
     await shot(anonPage, info, 'anon', 'page-seo-baseline', '1280');
 
@@ -165,8 +168,9 @@ test('M28-seo Sayfa SEO: baseline -> menu label -> custom SEO -> invalid -> clea
       expect(meta.description).toBe(CUSTOM_SEO_DESCRIPTION);
       expect(meta.descriptionCount).toBe(1);
       expect(meta.h1).toBe(PAGE_TITLE);
-      // og:title stays on the existing page-title contract.
-      expect(meta.ogTitle).toBe(`${PAGE_TITLE} — Testlig`);
+      // Empty Open Graph fields fall back to the resolved search fields.
+      expect(meta.ogTitle).toBe(CUSTOM_SEO_TITLE);
+      expect(meta.ogDescription).toBe(CUSTOM_SEO_DESCRIPTION);
       await assertLayout(anonPage);
       await shot(anonPage, info, 'anon', 'page-seo-custom', viewport.name);
     }
@@ -200,6 +204,8 @@ test('M28-seo Sayfa SEO: baseline -> menu label -> custom SEO -> invalid -> clea
     const afterInvalid = await headMeta(anonPage);
     expect(afterInvalid.title).toBe(CUSTOM_SEO_TITLE);
     expect(afterInvalid.description).toBe(CUSTOM_SEO_DESCRIPTION);
+    expect(afterInvalid.ogTitle).toBe(CUSTOM_SEO_TITLE);
+    expect(afterInvalid.ogDescription).toBe(CUSTOM_SEO_DESCRIPTION);
 
     // Step 5: clearing both fields returns the baseline metadata at the same URL.
     await saPage.goto(adminDetailPath);
@@ -225,6 +231,8 @@ test('M28-seo Sayfa SEO: baseline -> menu label -> custom SEO -> invalid -> clea
     const cleared = await headMeta(anonPage);
     expect(cleared.title).toBe(`${PAGE_TITLE} — Testlig`);
     expect(cleared.description).toBe(PAGE_SUMMARY);
+    expect(cleared.ogTitle).toBe(`${PAGE_TITLE} — Testlig`);
+    expect(cleared.ogDescription).toBe(PAGE_SUMMARY);
     expect(cleared.h1).toBe(PAGE_TITLE);
 
     await assertClean(anonPage);

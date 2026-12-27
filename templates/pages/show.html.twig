@@ -4,8 +4,8 @@
 {% block meta_description %}{{ meta_description }}{% endblock %}
 {% block head_extra %}
     <link rel="canonical" href="{{ canonical_url }}">
-    <meta property="og:title" content="{{ page.title }} — Testlig">
-    <meta property="og:description" content="{{ page.summary }}">
+    <meta property="og:title" content="{{ og_title }}">
+    <meta property="og:description" content="{{ og_description }}">
     <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
 {% block body_class %}public-catalog public-v3{% endblock %}

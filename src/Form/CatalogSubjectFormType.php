@@ -6,6 +6,7 @@ namespace App\Form;
 
 use App\Dto\CatalogSubjectRequest;
 use App\Enum\GradeLevel;
+use App\Seo\ContentSeoText;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
@@ -39,6 +40,26 @@ final class CatalogSubjectFormType extends AbstractType
             ])
             ->add('position', IntegerType::class, [
                 'label' => 'Sıra',
+            ])
+            ->add('seoTitle', TextType::class, [
+                'label' => 'Arama başlığı',
+                'required' => false,
+                'attr' => ['maxlength' => ContentSeoText::TITLE_MAX],
+            ])
+            ->add('seoDescription', TextareaType::class, [
+                'label' => 'Meta açıklaması',
+                'required' => false,
+                'attr' => ['rows' => 3, 'maxlength' => ContentSeoText::DESCRIPTION_MAX],
+            ])
+            ->add('ogTitle', TextType::class, [
+                'label' => 'Open Graph başlığı',
+                'required' => false,
+                'attr' => ['maxlength' => ContentSeoText::OG_TITLE_MAX],
+            ])
+            ->add('ogDescription', TextareaType::class, [
+                'label' => 'Open Graph açıklaması',
+                'required' => false,
+                'attr' => ['rows' => 3, 'maxlength' => ContentSeoText::OG_DESCRIPTION_MAX],
             ]);
     }
 

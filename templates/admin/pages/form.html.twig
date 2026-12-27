@@ -108,13 +108,25 @@
                                 <div class="aui-field">
                                     <label class="aui-label" for="page-seo-title">Arama başlığı</label>
                                     <input class="form-control aui-control" id="page-seo-title" type="text" name="seo_title" value="{{ seo_title_value }}" maxlength="{{ seo_title_max }}" autocomplete="off" aria-describedby="page-seo-title-help" data-testid="page-seo-title" data-content-editor-preview-target="seoTitle" data-action="input->content-editor-preview#update">
-                                    <p id="page-seo-title-help" class="aui-help">En fazla {{ seo_title_max }} karakter, düz metin. Boş bırakılırsa sayfa başlığı kullanılır (“{{ title_value is not empty ? title_value : 'Sayfa başlığı' }} — Testlig”). Yalnızca tarayıcı sekmesi ve arama sonucu başlığı değişir; sayfadaki H1, adres ve menü etiketi aynı kalır. İki alan da temizlenirse sayfa varsayılan görünümüne döner.</p>
+                                    <p id="page-seo-title-help" class="aui-help">En fazla {{ seo_title_max }} karakter, düz metin. Boş bırakılırsa sayfa başlığı kullanılır (“{{ title_value is not empty ? title_value : 'Sayfa başlığı' }} — Testlig”). Open Graph başlığı da boşsa arama başlığı paylaşım başlığı olur. Sayfadaki H1, adres ve menü etiketi aynı kalır. Alanlar temizlenirse sayfa varsayılan görünümüne döner.</p>
                                 </div>
 
                                 <div class="aui-field">
                                     <label class="aui-label" for="page-seo-description">Meta açıklaması</label>
                                     <textarea class="form-control aui-control" id="page-seo-description" name="seo_description" maxlength="{{ seo_description_max }}" rows="3" aria-describedby="page-seo-description-help" data-testid="page-seo-description" data-content-editor-preview-target="seoDescription" data-action="input->content-editor-preview#update">{{ seo_description_value }}</textarea>
                                     <p id="page-seo-description-help" class="aui-help">En fazla {{ seo_description_max }} karakter, düz metin. Boş bırakılırsa kısa özet kullanılır. Bir alan boşken diğeri özel değer taşıyabilir.</p>
+                                </div>
+
+                                <div class="aui-field">
+                                    <label class="aui-label" for="page-og-title">Open Graph başlığı</label>
+                                    <input class="form-control aui-control" id="page-og-title" type="text" name="og_title" value="{{ og_title_value }}" maxlength="{{ og_title_max }}" autocomplete="off" aria-describedby="page-og-title-help" data-testid="page-og-title">
+                                    <p id="page-og-title-help" class="aui-help">En fazla {{ og_title_max }} karakter, düz metin. Boş bırakılırsa arama başlığı, o da boşsa sayfa başlığı kullanılır.</p>
+                                </div>
+
+                                <div class="aui-field">
+                                    <label class="aui-label" for="page-og-description">Open Graph açıklaması</label>
+                                    <textarea class="form-control aui-control" id="page-og-description" name="og_description" maxlength="{{ og_description_max }}" rows="3" aria-describedby="page-og-description-help" data-testid="page-og-description">{{ og_description_value }}</textarea>
+                                    <p id="page-og-description-help" class="aui-help">En fazla {{ og_description_max }} karakter, düz metin. Boş bırakılırsa meta açıklaması, o da boşsa kısa özet kullanılır.</p>
                                 </div>
                             </fieldset>
 

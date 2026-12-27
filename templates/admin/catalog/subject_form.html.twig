@@ -36,6 +36,10 @@
                     </div>
                     {% include 'admin/_ui/form_row.html.twig' with { row: form.name } only %}
                     {% include 'admin/_ui/form_row.html.twig' with { row: form.description } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.seoTitle } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.seoDescription } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.ogTitle } only %}
+                    {% include 'admin/_ui/form_row.html.twig' with { row: form.ogDescription } only %}
                 {% endblock %}
             {% endembed %}
             {% include 'admin/_ui/form_actions.html.twig' with {
