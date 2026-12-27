@@ -176,4 +176,49 @@ final class CatalogTopicRepository extends ServiceEntityRepository
             $this->getEntityManager()->flush();
         }
     }
+
+    /**
+     * Published topics of a grade whose unit and subject are also published (ids only).
+     *
+     * @return list<array{subject: string, unit: string, topic: string}>
+     */
+    public function findPublishedIdsByGrade(\App\Enum\GradeLevel $grade): array
+    {
+        /** @var list<array{t_id: mixed, u_id: mixed, s_id: mixed}> $rows */
+        $rows = $this->createQueryBuilder('t')
+            ->select('t.id AS t_id', 'u.id AS u_id', 's.id AS s_id')
+            ->innerJoin('t.unit', 'u')
+            ->innerJoin('u.subject', 's')
+            ->andWhere('s.gradeLevel = :grade')
+            ->andWhere('s.status = :status')
+            ->andWhere('u.status = :status')
+            ->andWhere('t.status = :status')
+            ->setParameter('grade', $grade)
+            ->setParameter('status', CatalogPublicationStatus::Published)
+            ->getQuery()
+            ->getArrayResult();
+
+        $out = [];
+        foreach ($rows as $row) {
+            $out[] = [
+                'subject' => self::idString($row['s_id']),
+                'unit' => self::idString($row['u_id']),
+                'topic' => self::idString($row['t_id']),
+            ];
+        }
+
+        return $out;
+    }
+
+    private static function idString(mixed $id): string
+    {
+        if ($id instanceof Uuid) {
+            return $id->toRfc4122();
+        }
+        if (\is_string($id) && 16 === \strlen($id)) {
+            return Uuid::fromBinary($id)->toRfc4122();
+        }
+
+        return \is_scalar($id) ? (string) $id : '';
+    }
 }

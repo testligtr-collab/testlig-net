@@ -24,7 +24,8 @@
                         {% if subject.description %}
                             <span class="pui-catalog-card__meta">{{ subject.description|length > 120 ? subject.description|slice(0, 120) ~ '…' : subject.description }}</span>
                         {% endif %}
-                        <span class="pui-catalog-card__action">Derse git</span>
+                        {% include 'panel/_pui_progress.html.twig' with {progress: subject_progress[subject.id] ?? null} only %}
+                        <span class="pui-catalog-card__action">{{ (subject_progress[subject.id].done ?? 0) > 0 ? 'Devam et' : 'Derse git' }}</span>
                     </a>
                 </li>
             {% endfor %}

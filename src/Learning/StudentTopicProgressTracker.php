@@ -98,4 +98,27 @@ final class StudentTopicProgressTracker
 
         return $out;
     }
+
+    /**
+     * Topic ids this student has marked completed.
+     *
+     * @return array<string, true>
+     */
+    public function completedTopicIds(User $student): array
+    {
+        /** @var list<array{topicId: string}> $rows */
+        $rows = $this->entityManager->createQueryBuilder()
+            ->select('p.topicId')
+            ->from(StudentTopicProgress::class, 'p')
+            ->andWhere('p.user = :u')->setParameter('u', $student->getId(), 'uuid')
+            ->andWhere('p.completedAt IS NOT NULL')
+            ->getQuery()
+            ->getArrayResult();
+        $out = [];
+        foreach ($rows as $row) {
+            $out[$row['topicId']] = true;
+        }
+
+        return $out;
+    }
 }

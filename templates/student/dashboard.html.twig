@@ -68,6 +68,27 @@
         {% endif %}
     </nav>
 
+    {% if course_subjects is not empty %}
+        <section class="v3-card" data-section="course-progress" aria-labelledby="courses-title">
+            <div class="v3-card__head">
+                <h2 class="v3-card__title" id="courses-title">Derslerim</h2>
+                <a class="v3-link-pill" href="{{ path('app_student_courses') }}">Tümü</a>
+            </div>
+            <ul class="v3-courses">
+                {% for subject in course_subjects %}
+                    {% set cp = course_progress[subject.id] ?? null %}
+                    <li>
+                        <a class="v3-course" href="{{ path('app_student_course_subject', {subjectSlug: subject.slug}) }}" data-testid="dashboard-course">
+                            <span class="v3-course__name">{{ subject.name }}</span>
+                            {% include 'panel/_pui_progress.html.twig' with {progress: cp} only %}
+                            <span class="v3-course__cta">{{ (cp.done ?? 0) > 0 ? 'Devam et →' : 'Başla →' }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
     <div class="v3-lists">
         <section class="v3-card daily-plan" data-section="daily-plan" aria-labelledby="plan-title">
             <div class="v3-card__head">

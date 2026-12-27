@@ -1,0 +1,12 @@
+{#
+  Sürüm 3 ilerleme çubuğu (CSP: genişlik sınıfla verilir).
+  Required: progress: {done, total, percent} | null
+  Optional: unit (sayaç birimi, varsayılan "konu")
+#}
+{% if progress is not null and progress.total > 0 %}
+    {% set pct = min(100, max(0, progress.percent)) %}
+    <span class="pui-progress-wrap" data-testid="progress-bar">
+        <span class="pui-progress{{ pct < 40 ? ' pui-progress--low' : (pct < 70 ? ' pui-progress--mid' : '') }}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="İlerleme yüzde {{ pct }}"><span class="pui-progress__bar pui-w-{{ (pct / 5)|round(0, 'floor') * 5 }}"></span></span>
+        <span class="pui-progress__label">{{ progress.done }} / {{ progress.total }} {{ unit|default('konu') }}</span>
+    </span>
+{% endif %}

@@ -10,6 +10,13 @@
         description: subject.description|default(''),
     } only %}
 
+    {% if subject_progress is not null and subject_progress.total > 0 %}
+        {% include 'panel/_pui_stats.html.twig' with {label: 'Ders ilerlemesi', items: [
+            {label: 'Biten konu', value: subject_progress.done ~ ' / ' ~ subject_progress.total, tone: 'ok'},
+            {label: 'İlerleme', value: '%' ~ subject_progress.percent, tone: subject_progress.percent >= 70 ? 'ok' : (subject_progress.percent >= 40 ? 'warn' : '')},
+            {label: 'Ünite', value: units|length},
+        ]} only %}
+    {% endif %}
     {% if units is empty %}
         {% include 'panel/_empty_state.html.twig' with {
             title: 'Henüz ünite yok',
@@ -23,7 +30,9 @@
                     <a class="pui-catalog-card student-catalog-card" href="{{ path('app_student_course_unit', {subjectSlug: subject.slug, unitSlug: unit.slug}) }}">
                         <span class="pui-catalog-card__eyebrow">{{ loop.index }}. ünite</span>
                         <span class="pui-catalog-card__title student-catalog-card__title">{{ unit.name }}</span>
-                        <span class="pui-catalog-card__action">Üniteye git</span>
+                        {% set up = unit_progress[unit.id] ?? null %}
+                        {% include 'panel/_pui_progress.html.twig' with {progress: up} only %}
+                        <span class="pui-catalog-card__action">{{ up is not null and up.total > 0 and up.done == up.total ? 'Tekrar et' : ((up.done ?? 0) > 0 ? 'Devam et' : 'Üniteye git') }}</span>
                     </a>
                 </li>
             {% endfor %}

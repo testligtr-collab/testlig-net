@@ -490,7 +490,8 @@
       "evidence": [
         "V1: StudentContentActivity; V2 test kartı ayrı",
         "24.12.2026: öğrencinin açtığı konu kaydedilir; konu sayfasında 'Konuyu bitirdim' / 'Yeniden aç'; ünite sayfasında 'Başladın' / '✓ Bitti'; panelde devam eden test yoksa 'Kaldığın yerden devam et' son açılan konuyu gösterir (student_topic_progress, tek SQL upsert). Ders etkinliği/süre ölçümü ve öğretmen görünümü yok.",
-        "Konu tamamlama, ünite durumları, \"kaldığın yerden devam\" kartı (#359), canlı"
+        "Konu tamamlama, ünite durumları, \"kaldığın yerden devam\" kartı (#359), canlı",
+        "2026-12-27: StudentCourseProgress — öğrencinin kendi tamamladığı konulardan, yalnız kendi sınıfının yayımlanmış konuları üzerinden ders/ünite ilerlemesi; Derslerim ve ders sayfasında ilerleme çubuğu (n / N konu), ders özet kutuları, öğrenci ana sayfasında Derslerim kartları; başka öğrencinin ilerlemesinin görünmediği test edildi."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/359"
