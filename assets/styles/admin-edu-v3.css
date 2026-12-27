@@ -188,3 +188,12 @@ body.is-admin-panel .aui-page a.edu-grade.is-current:not(.btn):not(.aui-btn):not
 .edu-card__meta { font-size: 12px; color: #64748B; }
 .edu-card__foot { display: flex; align-items: center; gap: 6px; margin-top: auto; }
 .edu-card__foot .edu-btn { margin-left: auto; }
+
+/* Soru havuzu */
+.edu-row--click { cursor: pointer; }
+.edu-row__title--wrap { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.edu-row__actions { display: flex; gap: 6px; flex: none; }
+.edu-panel__close { margin-left: auto; width: 32px; padding: 6px 0; }
+.edu-panel__body { font-size: 14px; line-height: 1.55; min-width: 0; overflow-wrap: anywhere; }
+.edu-panel__body img { max-width: 100%; height: auto; }
+.edu-filter .edu-grades { flex-basis: 100%; }
