@@ -2138,3 +2138,9 @@ body[data-panel-role] .pui-content .btn {
 .inst-courses__list .pui-list-card { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(140px, 1fr) auto; align-items: center; gap: 12px; background: #fff; border: 1px solid #E5E9F2; border-radius: 14px; padding: 12px 14px; }
 .inst-courses__list .pui-list-card.is-open { background: #FFFBF5; border-color: #FED7AA; }
 @media (max-width: 639.98px) { .inst-courses__list .pui-list-card { grid-template-columns: 1fr; } }
+
+/* Hesap sayfaları yönetim kabuğunda: yönetimin bağlantı rengi kuralı düğme yazısını ezmesin. */
+body.is-admin-panel .aui-page.account-admin a.pui-btn--solid:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge) { background: #EA580C; border-color: #EA580C; color: #fff; }
+body.is-admin-panel .aui-page.account-admin a.pui-btn--solid:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge):hover { background: #C2410C; color: #fff; }
+body.is-admin-panel .aui-page.account-admin a.pui-btn--ghost:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge) { color: #0F172A; }
+body.is-admin-panel .aui-page.account-admin { --pui-accent: #EA580C; --pui-accent-soft: #FFF4EA; --pui-accent-strong: #C2410C; }

@@ -25,6 +25,7 @@ final class PanelExtension extends AbstractExtension
         return [
             new TwigFunction('panel_nav', $this->navBuilder->build(...)),
             new TwigFunction('panel_shell_layout', $this->shellLayout->resolve(...)),
+            new TwigFunction('admin_shell_chrome', $this->shellLayout->adminChrome(...)),
         ];
     }
 }

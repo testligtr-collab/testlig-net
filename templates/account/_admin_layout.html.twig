@@ -1,0 +1,31 @@
+{#
+  Hesap, bildirim ve destek sayfaları platform yöneticisinde yönetim kabuğunda açılır.
+  Menü verisi yalnız yönetim kabuğuna erişimi olan kullanıcı için üretilir (admin_shell_chrome).
+#}
+{% extends 'admin/layout.html.twig' %}
+
+{% set _chrome = admin_shell_chrome() %}
+{% set nav_items = _chrome.nav_items|default([]) %}
+{% set nav_sections = _chrome.nav_sections|default([]) %}
+{% set mobile_nav = _chrome.mobile_nav|default([]) %}
+{% set panel_role_label = _chrome.panel_role_label|default('') %}
+{% set display_name = _chrome.display_name|default('') %}
+{% set greeting_name = _chrome.greeting_name|default('') %}
+{% set avatar_initials = _chrome.avatar_initials|default('') %}
+{% set workspace_shell = false %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections, current_label: (panel_breadcrumb_items|default([])|last).label|default('Hesabım') } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page account-admin">
+        {% if block('account_content') is defined %}
+            {{ block('account_content') }}
+        {% elseif block('notification_content') is defined %}
+            {{ block('notification_content') }}
+        {% elseif block('support_frame') is defined %}
+            {{ block('support_frame') }}
+        {% endif %}
+    </div>
+{% endblock %}

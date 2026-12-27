@@ -17,6 +17,8 @@ final class PanelShellLayout
     public function __construct(
         private readonly Security $security,
         private readonly InstitutionWorkspaceGate $institutionWorkspace,
+        private readonly \App\Security\AdminAuthorization $adminAuthorization,
+        private readonly \App\Service\Admin\AdminNavBuilder $adminNavBuilder,
     ) {
     }
 
@@ -30,6 +32,10 @@ final class PanelShellLayout
         }
 
         $user = $this->security->getUser();
+        // Platform staff (admin shell) keep the management chrome on their own account pages.
+        if ($user instanceof User && $this->adminAuthorization->canAccessAdminShell($user)) {
+            return 'account/_admin_layout.html.twig';
+        }
         if ($user instanceof User) {
             $outcome = $this->institutionWorkspace->resolve($user)->outcome;
             if (\in_array($outcome, [InstitutionWorkspaceGate::PANEL, InstitutionWorkspaceGate::CHOOSE], true)) {
@@ -42,5 +48,20 @@ final class PanelShellLayout
         }
 
         return $publicFallback;
+    }
+
+    /**
+     * Admin sidebar/top bar data for the current user, or an empty shell when not platform staff.
+     *
+     * @return array<string, mixed>
+     */
+    public function adminChrome(): array
+    {
+        $user = $this->security->getUser();
+        if (!$user instanceof User || !$this->adminAuthorization->canAccessAdminShell($user)) {
+            return [];
+        }
+
+        return $this->adminNavBuilder->build($user);
     }
 }
