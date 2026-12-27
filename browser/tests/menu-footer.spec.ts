@@ -384,10 +384,10 @@ test('M29-cms Menü ve Footer: SuperAdmin reorder/hide, anon desktop & mobile dr
       'vitrin',
       'icerikler',
       'ogretmenler',
-      'kurumlar',
       'neden',
       'her-ekran',
       'haberler',
+      'kurumlar',
     ]);
     await anonPage.locator('nav[aria-label="Ana menü"]').getByRole('link', { name: 'Haberler' }).click();
     await anonPage.waitForURL(/\/haberler$/);

@@ -1,22 +1,6 @@
-<section id="kurumlar" class="hp-section hp-section--institution" aria-labelledby="kurumlar-title">
-    <div class="container hp-split">
-        <div>
-            <h2 id="kurumlar-title" class="hp-section__title">{{ view.institutionTitle }}</h2>
-            <p class="hp-section__lead">{{ view.institutionBody }}</p>
-            {% if feature_enabled('registration') %}
-                <a class="btn btn--cta" href="{{ path('app_register_flow', {flow: 'kurum'}) }}">Kurum başvurusu yap</a>
-            {% endif %}
-        </div>
-        <figure class="hp-sample-figure">
-            <img
-                src="{{ view.institutionImage }}"
-                alt="{{ view.institutionImageAlt }}"
-                width="400"
-                height="180"
-                loading="lazy"
-                decoding="async"
-            >
-            <figcaption class="hp-sample-caption">Örnek arayüz — veriler temsilidir.</figcaption>
-        </figure>
-    </div>
-</section>
+{#
+    27.12.2026: Ayrı "Okullar için güçlü ve kolay yönetim" bölümü kaldırıldı (Hüseyin'in kararı:
+    kapanış bandıyla aynı kalıptaydı ve aynı çağrıyı tekrarlıyordu). #kurumlar bağlantıları artık
+    kapanış bandına gider; orada "Kurum başvurusu yap" düğmesi var. Bölüm anahtarı sıralama
+    kayıtları bozulmasın diye katalogda duruyor ve hiçbir şey çizmiyor.
+#}
