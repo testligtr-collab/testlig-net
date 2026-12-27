@@ -1248,7 +1248,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/202",
         "https://github.com/testligtr-collab/testlig-net/pull/203",
         "https://github.com/testligtr-collab/testlig-net/pull/204",
-        "https://github.com/testligtr-collab/testlig-net/pull/249"
+        "https://github.com/testligtr-collab/testlig-net/pull/249",
+        "https://github.com/testligtr-collab/testlig-net/pull/424"
       ],
       "acceptance": "Yönetici haber/blog taslağı oluşturur ve başka bir yetkili yayımlar; ziyaretçi /blog üzerinden yalnızca yayındaki yazıları okur, taslak ve kaldırılanlar 404 döner, Haberler ile Blog birbirine karışmaz. Görsel yükleme ve production kabulü ayrı kanıt gerektirir.",
       "scope_decision": null
