@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Sınıflar' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set status_labels = { 'active': 'Aktif', 'archived': 'Arşiv' } %}
     {% set status_options = [] %}
@@ -34,12 +36,17 @@
         { id: 'active', label: 'Aktif', href: path('app_admin_classrooms', filter_query|merge({ status: 'active' })), current: current_status == 'active', count: summary.active }
     ] %}
     <div class="container-xl aui-page tl-people-cards">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kurumlar',
-            title: 'Sınıflar',
-            description: 'Kurum ve akademik yıl kapsamındaki sınıfları yönetin.',
-            actions: header_actions
-        } only %}
+        {% set hero_actions = header_actions %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="pp-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Sınıf kayıtları</span>
+                <h1 class="edu-hero__title" id="pp-title">Sınıflar</h1>
+                <p class="edu-hero__lead">Kurum ve akademik yıl kapsamındaki sınıfları yönetin.</p>
+            </div>
+            {% if hero_actions is not empty %}<div class="edu-hero__actions">{% for action in hero_actions %}<a class="edu-btn edu-btn--lg{{ action.kind|default('') in ['create', 'primary'] ? ' edu-btn--primary aui-btn--create' : '' }}" href="{{ action.href }}"{% if action.testid is defined %} data-testid="{{ action.testid }}"{% endif %}>{{ action.label }}</a>{% endfor %}</div>{% endif %}
+        </section>
+        </div>
 
         {% include 'admin/_ui/stat_row.html.twig' with {
             aria_label: 'Sınıf özeti',

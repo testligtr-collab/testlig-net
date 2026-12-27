@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Genel Bakış' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set published = overview.published_contents|default(0) %}
     {% set review = workspace ? workspace.reviewContents : 0 %}
@@ -22,12 +24,17 @@
     {% endif %}
 
     <div class="container-xl aui-page tl-p4 tl-p4-detail" data-testid="admin-overview-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Genel bakış',
-            title: 'Panel',
-            description: 'Bugün bekleyen işler ve platformun genel durumu.',
-            actions: header_actions
-        } only %}
+        {% set hero_actions = header_actions %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="pp-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Genel bakış</span>
+                <h1 class="edu-hero__title" id="pp-title">Panel</h1>
+                <p class="edu-hero__lead">Bugün bekleyen işler ve platformun genel durumu.</p>
+            </div>
+            {% if hero_actions is not empty %}<div class="edu-hero__actions">{% for action in hero_actions %}<a class="edu-btn edu-btn--lg{{ action.kind|default('') in ['create', 'primary'] ? ' edu-btn--primary aui-btn--create' : '' }}" href="{{ action.href }}"{% if action.testid is defined %} data-testid="{{ action.testid }}"{% endif %}>{{ action.label }}</a>{% endfor %}</div>{% endif %}
+        </section>
+        </div>
 
         {% if shell_metrics is defined and shell_metrics is not empty %}
             {% set metric_items = [] %}
