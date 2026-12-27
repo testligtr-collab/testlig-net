@@ -218,3 +218,19 @@ body.is-admin-panel .aui-page a.edu-grade.is-current:not(.btn):not(.aui-btn):not
 .edu-tcard__facts b { font-weight: 800; color: #0F172A; }
 .edu-tcard__actions { display: flex; gap: 8px; margin-top: auto; }
 .edu-tcard__actions .edu-btn { flex: 1; min-height: 38px; }
+
+/* Müfredat yönetimi: kademe kartları, sınıf düğmeleri ve program tablosu */
+.edu--curriculum .aui-notice { border-radius: 16px; }
+.edu--curriculum .aui-stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; }
+.edu--curriculum .aui-stage { border-radius: 18px; border: 2px solid #E5E9F2; box-shadow: none; padding: 14px 16px; margin: 0; }
+.edu--curriculum .aui-stage.is-selected { border-color: #F97316; background: #FFF7ED; }
+.edu--curriculum .aui-stage__title { font-size: 16px; font-weight: 800; }
+.edu--curriculum .aui-grade-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.edu--curriculum .aui-grade { min-height: 0; justify-content: center; border: 1px solid #E5E9F2; border-radius: 12px; background: #fff; padding: 8px 14px; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0; color: #0F172A; font-weight: 800; }
+.edu--curriculum .aui-grade small { font-size: 11px; font-weight: 700; color: #64748B; }
+.edu--curriculum .aui-grade:hover { border-color: #FDBA74; }
+.edu--curriculum .aui-grade.is-selected { background: #C2410C; border-color: #C2410C; color: #fff; }
+.edu--curriculum .aui-grade.is-selected small { color: #FFEDD5; }
+.edu--curriculum .card { border-radius: 20px; border-color: #E5E9F2; }
+.edu--curriculum .aui-section-title { font-size: 18px; font-weight: 800; }
+body.is-admin-panel .aui-page .edu--curriculum a.aui-grade.is-selected:not(.btn):not(.aui-btn):not(.aui-tabs__link):not(.nav-link):not(.page-link):not(.dropdown-item):not(.aui-chip):not(.badge) { color: #fff; }

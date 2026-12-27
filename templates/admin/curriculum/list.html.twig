@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Müfredat Yönetimi' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set status_labels = { 'draft': 'Taslak', 'published': 'Yayında', 'retired': 'Emekli' } %}
     {% set status_variants = { 'draft': 'neutral', 'published': 'success', 'retired': 'neutral' } %}
@@ -38,14 +40,22 @@
     {% endfor %}
     {% set filter_query = { q: filters.q|default(''), ders: filters.ders|default(''), sinif: filters.sinif|default(''), durum: filters.durum|default(''), kademe: filters.kademe|default('') } %}
     {% set filters_active = admin_filters_active({ q: filters.q|default(''), ders: filters.ders|default(''), sinif: filters.sinif|default(''), durum: filters.durum|default('') }) %}
-    {% set header_actions = can_manage ? [{ kind: 'create', label: 'Yeni program', href: path('app_admin_curriculum_new') }] : [] %}
     <div class="container-xl aui-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Eğitim içeriği',
-            title: 'Müfredat Yönetimi',
-            description: 'Kademe, sınıf düzeyi, ders ve programı buradan seç ve yönet.',
-            actions: header_actions
-        } only %}
+      <div class="edu edu--curriculum">
+        <section class="edu-hero" aria-labelledby="curriculum-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">{{ summary.total }} program</span>
+                <h1 class="edu-hero__title" id="curriculum-title">Müfredat Yönetimi</h1>
+                <p class="edu-hero__lead">Kademe, sınıf düzeyi, ders ve programı buradan seç ve yönet. Önce kademeyi, sonra sınıfı seç; programın kazanımlarını İncele ile aç.</p>
+            </div>
+            <div class="edu-facts">
+                <div class="edu-fact edu-fact--good"><span>Yayında</span><strong>{{ summary.published }}</strong></div>
+                <div class="edu-fact"><span>Taslak</span><strong>{{ summary.draft }}</strong></div>
+            </div>
+            {% if can_manage %}
+                <div class="edu-hero__actions"><a class="edu-btn edu-btn--primary edu-btn--lg" href="{{ path('app_admin_curriculum_new') }}">Yeni program</a></div>
+            {% endif %}
+        </section>
 
         {% if gate_error %}
             {% include 'admin/_ui/notice.html.twig' with { tone: 'error', body: gate_error } only %}
@@ -148,15 +158,21 @@
             <p class="aui-card-hint">Bir kademe seçin. Sınıf düzeyleri seçilen kademenin altında açılır.</p>
         {% endif %}
 
-        {% include 'admin/_ui/stat_row.html.twig' with {
-            aria_label: 'Program özeti',
-            items: [
-                { label: 'Toplam program', value: summary.total, tone: 'info', attrs: { 'data-curriculum-summary': 'total' } },
-                { label: 'Taslak', value: summary.draft, tone: 'warning', attrs: { 'data-curriculum-summary': 'draft' } },
-                { label: 'Yayında', value: summary.published, tone: 'success', attrs: { 'data-curriculum-summary': 'published' } },
-                { label: 'Emekli', value: summary.retired, tone: 'neutral', attrs: { 'data-curriculum-summary': 'retired' } }
-            ]
-        } only %}
+        {% set curriculum_stats = [
+            {id: '', key: 'total', label: 'Toplam program', value: summary.total, tone: 'gray'},
+            {id: 'draft', key: 'draft', label: 'Taslak', value: summary.draft, tone: 'gray'},
+            {id: 'published', key: 'published', label: 'Yayında', value: summary.published, tone: 'green'},
+            {id: 'retired', key: 'retired', label: 'Emekli', value: summary.retired, tone: 'gray'}
+        ] %}
+        <nav class="edu-stats" aria-label="Program özeti">
+            {% for st in curriculum_stats %}
+                {% set on = filters.durum|default('') == st.id %}
+                <a class="edu-stat edu-tone--{{ st.tone }}{{ on ? ' is-current' : '' }}" href="{{ path('app_admin_curriculum', filter_query|merge({durum: st.id})|filter(v => v != '')) }}"{% if on %} aria-current="page"{% endif %}>
+                    <span class="edu-stat__label">{{ st.label }}</span>
+                    <strong class="edu-stat__value" data-curriculum-summary="{{ st.key }}">{{ st.value }}</strong>
+                </a>
+            {% endfor %}
+        </nav>
 
         <section class="aui-section-stack" aria-labelledby="curriculum-programs">
             <h2 class="aui-section-title" id="curriculum-programs">Program ve kazanımlar</h2>
@@ -282,5 +298,6 @@
         {% if can_catalog %}
             <p class="aui-card-hint"><a href="{{ path('app_admin_catalog') }}">Müfredat kataloğu</a> yayımlanmış ders, ünite ve konu zinciri içindir. Program sürümünü değiştirmez.</p>
         {% endif %}
+      </div>
     </div>
 {% endblock %}
