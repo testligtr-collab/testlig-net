@@ -286,3 +286,11 @@ body.is-admin-panel .aui-page .edu--curriculum a.aui-grade.is-selected:not(.btn)
 .edu-person__remove:hover { color: #BE123C; border-color: #FECDD3; }
 .edu--qna-mod .card { border-radius: 20px; border-color: #E5E9F2; box-shadow: none; }
 .edu--qna-mod .tl-queue-layout { margin-top: 0; }
+
+/* Satış: mevcut kart ve tabloları yeni görünüme uydur */
+.edu--sales .card { border-radius: 20px; border-color: #E5E9F2; box-shadow: none; }
+.edu--sales .aui-stat-row .card, .edu--sales .aui-stat { border-radius: 16px; border: 2px solid #FDE7C7; }
+.edu--sales .table thead th { background: #F8FAFC; font-size: 12px; color: #64748B; text-transform: none; letter-spacing: 0; }
+.edu--sales .table tbody tr:hover { background: #FFFBF5; }
+.edu--sales .tl-package-card { border-radius: 18px; }
+.edu--sales .aui-filter, .edu--sales .aui-filters { border-radius: 18px; }

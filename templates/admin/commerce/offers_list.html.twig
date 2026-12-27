@@ -5,17 +5,23 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Teklifler' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
 {% set content_filters = { status: filters.status|default(''), q: filters.q|default('') } %}
 {% set filtering = admin_filters_active(content_filters) %}
 {% set target_labels = { individual: 'Bireysel', institution: 'Kurum' } %}
 {% set billing_labels = { one_time: 'Tek sefer', recurring: 'Yinelenen' } %}
 <div class="container-xl aui-page tl-p4 tl-p4-listpage">
-    {% include 'admin/_ui/page_header.html.twig' with {
-        pretitle: 'Satış',
-        title: 'Teklifler',
-        description: 'Satışa sunulan teklifleri ve fiyatlarını buradan görürsün.'
-    } only %}
+    <div class="edu edu--sales">
+    <section class="edu-hero" aria-labelledby="sales-title">
+        <div class="edu-hero__text">
+            <span class="edu-chip">Fiyatlar</span>
+            <h1 class="edu-hero__title" id="sales-title">Teklifler</h1>
+            <p class="edu-hero__lead">Satışa sunulan teklifleri ve fiyatlarını buradan görürsün.</p>
+        </div>
+        
+    </section>
 
     {% include 'admin/_ui/filter_bar.html.twig' with {
         action: path('app_admin_offers'),
@@ -83,5 +89,6 @@
             {% endblock %}
         {% endembed %}
     {% endif %}
+</div>
 </div>
 {% endblock %}

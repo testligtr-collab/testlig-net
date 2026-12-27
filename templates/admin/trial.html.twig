@@ -10,13 +10,19 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Satış',
-            title: 'Deneme üyeliği',
-            description: 'Açıkken, kendi kaydolan bir öğrenci ilk kurulumu bitirdiğinde seçtiğin paketten bir kez, belirttiğin gün kadar ücretsiz lisans alır. Okulların açtığı öğrenci hesapları deneme almaz. Kapatınca yeni deneme verilmez; verilmiş denemeler süresi dolana kadar sürer.'
-        } only %}
+        <div class="edu edu--sales">
+        <section class="edu-hero" aria-labelledby="sales-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Yeni öğrenciler için</span>
+                <h1 class="edu-hero__title" id="sales-title">Deneme üyeliği</h1>
+                <p class="edu-hero__lead">Açıkken, kendi kaydolan bir öğrenci ilk kurulumu bitirdiğinde seçtiğin paketten bir kez, belirttiğin gün kadar ücretsiz lisans alır. Okulların açtığı öğrenci hesapları deneme almaz. Kapatınca yeni deneme verilmez; verilmiş denemeler süresi dolana kadar sürer.</p>
+            </div>
+            
+        </section>
 
         <form method="post" class="card card-body aui-stack" data-testid="trial-form">
             <input type="hidden" name="_token" value="{{ csrf_token('admin_trial_settings') }}">
@@ -46,4 +52,5 @@
             <div><button type="submit" class="btn btn-primary aui-btn aui-btn--primary" data-testid="trial-save">Kaydet</button></div>
         </form>
     </div>
+</div>
 {% endblock %}
