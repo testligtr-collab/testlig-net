@@ -1214,7 +1214,8 @@
         "https://github.com/testligtr-collab/testlig-net/pull/259",
         "https://github.com/testligtr-collab/testlig-net/pull/321",
         "https://github.com/testligtr-collab/testlig-net/pull/322",
-        "https://github.com/testligtr-collab/testlig-net/pull/331"
+        "https://github.com/testligtr-collab/testlig-net/pull/331",
+        "https://github.com/testligtr-collab/testlig-net/pull/422"
       ],
       "acceptance": "V2 destek talebi zinciri: aktif/doğrulanmış kullanıcı talep açar ve yalnız kendi talebini görür; başka kullanıcı 404; SuperAdmin kuyruğu filtreli/sayfalı listeler ve tek yanıtı kilit + sürüm kontrolüyle kaydeder; ikinci yanıt 409; denetimde metin yok (PR #259 main'de; deploy ve production kabul kanıtı ayrı gerekir). Geri bildirim/spam dilimi: kullanıcı öneri/sorun bildirir ve yalnız kendi kaydını görür; SuperAdmin Yeni kuyruğundan inceler, spam olarak ayırır ve spam öncesi duruma geri alır; eski sürüm 409; kullanıcı spam etiketini görmez; destek talepleri geri bildirim kuyruğuna girmez. Bu dilim için PHPUnit + Playwright CI yeşili (390/1280 ekran görüntüleri), PR, ardından ayrı main merge, deploy ve production kabul kanıtı gerekir. M26-support partial kalır.",
       "scope_decision": null
