@@ -1488,3 +1488,119 @@ body.public-v3.homepage-v2 .hp-closing {
         font-size: .95rem;
     }
 }
+
+/* Ana sayfa — "Neden", "Her ekranda" ve "Haberler" bölümleri daha canlı (27.12.2026). */
+body.public-v3.homepage-v2 .hp-why__card {
+    --why: #EA580C; --why-soft: #FFF1E6;
+    position: relative;
+    background: linear-gradient(180deg, var(--why-soft) 0%, #fff 70%);
+    border-top: 4px solid var(--why);
+    transition: transform .15s, box-shadow .15s;
+}
+body.public-v3.homepage-v2 .hp-why__card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20, 33, 63, .09); }
+body.public-v3.homepage-v2 .hp-why__card--green { --why: #16A34A; --why-soft: #E8FAEF; }
+body.public-v3.homepage-v2 .hp-why__card--blue { --why: #2563EB; --why-soft: #EAF2FF; }
+body.public-v3.homepage-v2 .hp-why__card--purple { --why: #7C3AED; --why-soft: #F3ECFF; }
+body.public-v3.homepage-v2 .hp-why__card .hp-why__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--why);
+    box-shadow: 0 4px 12px rgba(20, 33, 63, .1);
+}
+body.public-v3.homepage-v2 .hp-why__card h3 { color: var(--v3-navy); }
+
+body.public-v3.homepage-v2 .hp-section--devices .hp-split {
+    background: linear-gradient(120deg, #EAF4FF 0%, #F3EEFF 55%, #FFF4EA 100%);
+    border: 0;
+}
+body.public-v3.homepage-v2 .hp-section--devices .hp-section__title { color: var(--v3-navy); }
+body.public-v3.homepage-v2 .hp-device-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .9rem 0 .6rem;
+    padding: 0;
+    list-style: none;
+}
+body.public-v3.homepage-v2 .hp-device-tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .85rem .45rem .5rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--v3-navy);
+    font-weight: 700;
+    font-size: .9rem;
+    box-shadow: 0 2px 8px rgba(20, 33, 63, .08);
+}
+body.public-v3.homepage-v2 .hp-device-tags__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFEDD5;
+    color: #C2410C;
+}
+body.public-v3.homepage-v2 .hp-device-tags li:nth-child(2) .hp-device-tags__icon { background: #DBEAFE; color: #1D4ED8; }
+body.public-v3.homepage-v2 .hp-device-tags li:nth-child(3) .hp-device-tags__icon { background: #EDE9FE; color: #6D28D9; }
+body.public-v3.homepage-v2 .hp-section--devices .hp-note {
+    display: inline-block;
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .75);
+    font-size: .8rem;
+    color: #475569;
+}
+body.public-v3.homepage-v2 .hp-section--devices .hp-split img {
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(20, 33, 63, .12);
+}
+
+body.public-v3.homepage-v2 .hp-news-band { padding: 1.5rem 0 2.25rem; }
+body.public-v3.homepage-v2 .hp-news--compact {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(110deg, #FFF4EA 0%, #FFFFFF 60%);
+    border: 1px solid #FED7AA;
+}
+body.public-v3.homepage-v2 .hp-news__symbol {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #F97316;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(249, 115, 22, .3);
+}
+body.public-v3.homepage-v2 .hp-news__copy { flex: 1; min-width: 0; }
+body.public-v3.homepage-v2 .hp-news__title { color: var(--v3-navy); font-size: 1.15rem; }
+body.public-v3.homepage-v2 .hp-news__links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+body.public-v3.homepage-v2 .hp-news__links .hp-text-link {
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #FED7AA;
+    color: #C2410C;
+    font-weight: 700;
+    font-size: .875rem;
+}
+body.public-v3.homepage-v2 .hp-news__links .hp-text-link:hover { background: #FFF7ED; }
+body.public-v3.homepage-v2 .hp-news--compact .hp-chip { background: #FFEDD5; color: #9A3412; border: 0; }
+
+@media (max-width: 639.98px) {
+    body.public-v3.homepage-v2 .hp-news--compact { flex-wrap: wrap; padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.public-v3.homepage-v2 .hp-why__card { transition: none; }
+    body.public-v3.homepage-v2 .hp-why__card:hover { transform: none; }
+}
