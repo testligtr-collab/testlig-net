@@ -5,7 +5,18 @@
             <p class="hp-section__lead">{{ view.devicesBody }}</p>
             <ul class="hp-device-tags">
                 {% for tag in view.deviceTags %}
-                    <li>{{ tag }}</li>
+                    <li>
+                        <span class="hp-device-tags__icon" aria-hidden="true">
+                            {% if tag == 'Telefon' %}
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>
+                            {% elseif tag == 'Tablet' %}
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18h2"/></svg>
+                            {% else %}
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                            {% endif %}
+                        </span>
+                        {{ tag }}
+                    </li>
                 {% endfor %}
             </ul>
             <p class="hp-note" role="note">{{ view.devicesRoadmapNote }}</p>
