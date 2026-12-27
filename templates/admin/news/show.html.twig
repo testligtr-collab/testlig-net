@@ -47,10 +47,13 @@
                                 <h3 class="aui-qna-mod-reason__title">Metin</h3>
                                 <div class="aui-news-show-body__text">{{ article.body|nl2br }}</div>
                             </div>
-                            {% if is_published %}
+                            {% if is_published and publicly_visible %}
                                 <p class="aui-news-show-public">
                                     <a href="{{ path('app_news_show', {slug: article.slug}) }}">Sitedeki sayfayı aç</a>
                                 </p>
+                            {% endif %}
+                            {% if is_published and not publicly_visible %}
+                                <p class="aui-text-muted">Bu haber zamanlandı. Yayın saatinden önce sitede, listede ve sitemapte görünmez.</p>
                             {% endif %}
                             {% if is_archived %}
                                 <p class="aui-text-muted">Bu haber arşivde. Sitede görünmez.</p>
@@ -81,6 +84,11 @@
                                     </form>
                                     <form method="post" action="{{ path('app_admin_news_publish', {id: article.id.toRfc4122}) }}">
                                         <input id="news-publish-token" type="hidden" name="_token" value="{{ csrf_token('news_publish_' ~ article.id.toRfc4122) }}">
+                                        <div class="aui-field">
+                                            <label class="aui-label" for="news-publish-at">Yayın zamanı</label>
+                                            <input class="aui-control" id="news-publish-at" type="datetime-local" name="publish_at" {% if not can_publish %}disabled{% endif %} aria-describedby="news-publish-at-help">
+                                            <p id="news-publish-at-help" class="aui-help">Boş bırakılırsa haber hemen yayımlanır. İleri bir saat seçilirse o saatten önce herkese açık listede ve sitemapte görünmez. Saat Europe/Istanbul.</p>
+                                        </div>
                                         <button type="submit" class="aui-btn aui-btn--primary" {% if not can_publish %}disabled{% endif %}>Yayımla</button>
                                     </form>
                                     {% if not can_publish %}

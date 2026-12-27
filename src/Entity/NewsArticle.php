@@ -150,14 +150,21 @@ class NewsArticle
         $this->publishedAt = null;
     }
 
-    public function markPublished(User $actor, \DateTimeImmutable $now): void
+    public function markPublished(User $actor, \DateTimeImmutable $now, ?\DateTimeImmutable $publishAt = null): void
     {
         if (!$this->category instanceof NewsCategory) {
             throw NewsArticleException::categoryRequired();
         }
         $this->moveTo(NewsArticleStatus::Published, $now);
         $this->publishedBy = $actor;
-        $this->publishedAt = $now;
+        $this->publishedAt = $publishAt ?? $now;
+    }
+
+    public function isPubliclyVisible(\DateTimeImmutable $now): bool
+    {
+        return NewsArticleStatus::Published === $this->status
+            && $this->publishedAt instanceof \DateTimeImmutable
+            && $this->publishedAt <= $now;
     }
 
     public function markArchived(\DateTimeImmutable $now): void

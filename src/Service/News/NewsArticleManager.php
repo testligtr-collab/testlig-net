@@ -98,13 +98,16 @@ final class NewsArticleManager
         });
     }
 
-    public function publish(User $actor, NewsArticle $article): void
+    public function publish(User $actor, NewsArticle $article, ?\DateTimeImmutable $publishAt = null): void
     {
-        $this->transition($actor, $article, static function (NewsArticle $locked, User $freshActor, \DateTimeImmutable $now): void {
+        $this->transition($actor, $article, static function (NewsArticle $locked, User $freshActor, \DateTimeImmutable $now) use ($publishAt): void {
             if ($locked->blocksPublishBy($freshActor)) {
                 throw NewsArticleException::separationOfDuties();
             }
-            $locked->markPublished($freshActor, $now);
+            if ($publishAt instanceof \DateTimeImmutable && $publishAt <= $now) {
+                throw NewsArticleException::invalidSchedule();
+            }
+            $locked->markPublished($freshActor, $now, $publishAt);
         });
     }
 

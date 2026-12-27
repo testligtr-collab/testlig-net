@@ -7,7 +7,9 @@ namespace App\Repository;
 use App\Entity\NewsArticle;
 use App\Enum\NewsArticleStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use Psr\Clock\ClockInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**
@@ -15,8 +17,10 @@ use Symfony\Component\Uid\Uuid;
  */
 class NewsArticleRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
-    {
+    public function __construct(
+        ManagerRegistry $registry,
+        private readonly ClockInterface $clock,
+    ) {
         parent::__construct($registry, NewsArticle::class);
     }
 
@@ -36,10 +40,11 @@ class NewsArticleRepository extends ServiceEntityRepository
 
     public function findPublishedBySlug(string $slug): ?NewsArticle
     {
-        $article = $this->findOneBy([
-            'slug' => $slug,
-            'status' => NewsArticleStatus::Published,
-        ]);
+        $article = $this->livePublishedQuery('article')
+            ->andWhere('article.slug = :slug')
+            ->setParameter('slug', $slug)
+            ->getQuery()
+            ->getOneOrNullResult();
 
         return $article instanceof NewsArticle ? $article : null;
     }
@@ -95,9 +100,7 @@ class NewsArticleRepository extends ServiceEntityRepository
     public function findPublished(int $limit): array
     {
         /** @var list<NewsArticle> $articles */
-        $articles = $this->createQueryBuilder('article')
-            ->andWhere('article.status = :status')
-            ->setParameter('status', NewsArticleStatus::Published)
+        $articles = $this->livePublishedQuery('article')
             ->orderBy('article.publishedAt', 'DESC')
             ->setMaxResults($limit)
             ->getQuery()
@@ -113,10 +116,8 @@ class NewsArticleRepository extends ServiceEntityRepository
      */
     public function listPublicPage(int $requestedPage, int $pageSize, ?\App\Entity\NewsCategory $category): array
     {
-        $countQb = $this->createQueryBuilder('a')
-            ->select('COUNT(a.id)')
-            ->andWhere('a.status = :status')
-            ->setParameter('status', NewsArticleStatus::Published);
+        $countQb = $this->livePublishedQuery('a')
+            ->select('COUNT(a.id)');
         if (null !== $category) {
             $countQb->andWhere('IDENTITY(a.category) = :category')->setParameter('category', $category->getId(), 'uuid');
         }
@@ -125,10 +126,8 @@ class NewsArticleRepository extends ServiceEntityRepository
         $lastPage = max(1, intdiv(max(0, $total - 1), $size) + 1);
         $page = max(1, min($lastPage, $requestedPage));
 
-        $listQb = $this->createQueryBuilder('a')
+        $listQb = $this->livePublishedQuery('a')
             ->leftJoin('a.category', 'c')->addSelect('c')
-            ->andWhere('a.status = :status')
-            ->setParameter('status', NewsArticleStatus::Published)
             ->orderBy('a.publishedAt', 'DESC')
             ->addOrderBy('a.id', 'DESC')
             ->setFirstResult(($page - 1) * $size)
@@ -140,5 +139,30 @@ class NewsArticleRepository extends ServiceEntityRepository
         $articles = $listQb->getQuery()->getResult();
 
         return ['total' => $total, 'page' => $page, 'lastPage' => $lastPage, 'articles' => $articles];
+    }
+
+    /**
+     * @return list<NewsArticle>
+     */
+    public function findPublishedSitemapEntries(): array
+    {
+        /** @var list<NewsArticle> $articles */
+        $articles = $this->livePublishedQuery('article')
+            ->orderBy('article.publishedAt', 'DESC')
+            ->addOrderBy('article.id', 'DESC')
+            ->getQuery()
+            ->getResult();
+
+        return $articles;
+    }
+
+    private function livePublishedQuery(string $alias): QueryBuilder
+    {
+        return $this->createQueryBuilder($alias)
+            ->andWhere($alias.'.status = :status')
+            ->andWhere($alias.'.publishedAt IS NOT NULL')
+            ->andWhere($alias.'.publishedAt <= :now')
+            ->setParameter('status', NewsArticleStatus::Published)
+            ->setParameter('now', $this->clock->now());
     }
 }
