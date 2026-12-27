@@ -423,17 +423,21 @@ final class InstitutionWorkspaceQuery
     /**
      * @return list<InstitutionTestRow>
      */
-    public function tests(Institution $institution, int $page): array
+    public function tests(Institution $institution, int $page, ?AssessmentStatus $status = null): array
     {
-        /** @var list<Assessment> $rows */
-        $rows = $this->entityManager->createQueryBuilder()
+        $qb = $this->entityManager->createQueryBuilder()
             ->select('a', 'r')
             ->from(Assessment::class, 'a')
             ->leftJoin('a.publishedRevision', 'r')
             ->andWhere('a.institution = :institution')
             ->andWhere('a.scope = :scope')
             ->setParameter('institution', $institution->getId(), 'uuid')
-            ->setParameter('scope', AssessmentScope::Institution)
+            ->setParameter('scope', AssessmentScope::Institution);
+        if (null !== $status) {
+            $qb->andWhere('a.status = :status')->setParameter('status', $status);
+        }
+        /** @var list<Assessment> $rows */
+        $rows = $qb
             ->orderBy('a.createdAt', 'DESC')
             ->setFirstResult(max(0, $page - 1) * self::PAGE_SIZE)
             ->setMaxResults(self::PAGE_SIZE)
@@ -458,6 +462,36 @@ final class InstitutionWorkspaceQuery
         }
 
         return $list;
+    }
+
+    /**
+     * Institution-scoped test counts by status (for filter chips and summary).
+     *
+     * @return array<string, int> status value => count
+     */
+    public function testStatusCounts(Institution $institution): array
+    {
+        /** @var list<array{status: AssessmentStatus|string, n: int|string}> $rows */
+        $rows = $this->entityManager->createQueryBuilder()
+            ->select('a.status AS status', 'COUNT(a.id) AS n')
+            ->from(Assessment::class, 'a')
+            ->andWhere('a.institution = :institution')
+            ->andWhere('a.scope = :scope')
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('scope', AssessmentScope::Institution)
+            ->groupBy('a.status')
+            ->getQuery()
+            ->getArrayResult();
+        $out = [];
+        foreach (AssessmentStatus::cases() as $case) {
+            $out[$case->value] = 0;
+        }
+        foreach ($rows as $row) {
+            $key = $row['status'] instanceof AssessmentStatus ? $row['status']->value : (string) $row['status'];
+            $out[$key] = (int) $row['n'];
+        }
+
+        return $out;
     }
 
     public function test(Institution $institution, string $reference): ?InstitutionTestRow

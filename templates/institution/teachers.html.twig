@@ -11,13 +11,10 @@
         </div>
     </header>
     <p><a class="btn" href="{{ path('app_institution_teacher_invite') }}">Öğretmen davet et</a></p>
-    <p>
-        {% if history_view %}
-            <a href="{{ path('app_institution_teachers') }}">Bekleyen davetler</a>
-        {% else %}
-            <a href="{{ path('app_institution_teachers', {durum: 'gecmis'}) }}">Süresi dolan ve iptal edilenler</a>
-        {% endif %}
-    </p>
+    <nav class="pui-filter" aria-label="Davet görünümü" data-testid="institution-teacher-invite-filter">
+        <a class="pui-filter__chip{{ not history_view ? ' is-active' : '' }}" href="{{ path('app_institution_teachers') }}"{% if not history_view %} aria-current="page"{% endif %}>Bekleyen davetler</a>
+        <a class="pui-filter__chip{{ history_view ? ' is-active' : '' }}" href="{{ path('app_institution_teachers', {durum: 'gecmis'}) }}"{% if history_view %} aria-current="page"{% endif %}>Süresi dolan ve iptal edilenler</a>
+    </nav>
     <h2>Aktif öğretmenler</h2>
     {% if people is empty %}
         <p class="student-form-card">Henüz öğretmen yok.</p>

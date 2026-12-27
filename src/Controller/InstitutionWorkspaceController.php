@@ -565,8 +565,14 @@ final class InstitutionWorkspaceController extends AbstractController
     {
         $institution = $this->institution();
 
+        $filters = ['taslak' => \App\Enum\AssessmentStatus::Draft, 'incelemede' => \App\Enum\AssessmentStatus::InReview, 'yayinda' => \App\Enum\AssessmentStatus::Published, 'arsiv' => \App\Enum\AssessmentStatus::Archived];
+        $filter = $request->query->getString('durum');
+        $status = $filters[$filter] ?? null;
+
         return $this->render('institution/tests.html.twig', $this->frame($this->gate->resolve($this->account()), 'tests', [
-            'tests' => $this->query->tests($institution, $this->pageNumber($request)),
+            'tests' => $this->query->tests($institution, $this->pageNumber($request), $status),
+            'status_counts' => $this->query->testStatusCounts($institution),
+            'status_filter' => null === $status ? '' : $filter,
         ]));
     }
 

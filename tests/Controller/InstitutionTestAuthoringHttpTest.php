@@ -161,6 +161,15 @@ final class InstitutionTestAuthoringHttpTest extends WebTestCase
         $list = (string) $manager->getResponse()->getContent();
         self::assertStringContainsString('Kurum Quizi', $list);
         self::assertStringContainsString('Yayında', $list);
+        // Status filter: published shows it, draft hides it; unknown values fall back to all.
+        $manager->request('GET', '/kurum/testler?durum=yayinda');
+        self::assertStringContainsString('Kurum Quizi', (string) $manager->getResponse()->getContent());
+        self::assertSelectorTextContains('[data-testid="pui-filter-durum"] [aria-current="page"]', 'Yayında');
+        $manager->request('GET', '/kurum/testler?durum=taslak');
+        self::assertStringNotContainsString('Kurum Quizi', (string) $manager->getResponse()->getContent());
+        $manager->request('GET', '/kurum/testler?durum=%27%20OR%201%3D1');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Kurum Quizi', (string) $manager->getResponse()->getContent());
         $assign = $manager->request('GET', '/kurum/testler/'.$reference.'/ata');
         self::assertStringContainsString('1 A', (string) $manager->getResponse()->getContent());
         $classroom = (string) $assign->filter('select[name="classroom"] option')->eq(1)->attr('value');

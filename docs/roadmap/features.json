@@ -1809,7 +1809,8 @@
         "2026-12-27: Veri aktarımları sürüm 3: başlık kartı + tamamlanan adım sayısı, adım durumları (✓/sıradaki), 2. adım müfredat bitmeden kilitli (arayüz + sunucu); güvenlik: parola denemesi hesap başına sınırlı (admin_data_import_reauth), ham istisna metni kullanıcıya gösterilmez (günlüğe yazılır), Plan değişti mesajı açıklandı; testler eklendi.",
         "2026-12-27: öğretmen test analizinde 'En çok zorlanılan sorular' (en düşük doğru oranlı 3 madde); sınıf gelişiminde öğrenci başına ortalama çubuğu, sınıf ortalaması ve 'Takip et' işareti (ortalama %50 altı, en az 2 sonuç) — yalnız bu sınıfın atamaları, öğretmen sahipliği denetimli.",
         "2026-12-27: veli çocuk sayfalarına ortak sekmeler (Genel / Haftalık özet / Eksik konular / Karne; mevcut yetkili rotalar); öğrenci Soru-Cevap'a özet kutuları ve Yanıt bekliyor/Yanıtlandı süzgeci.",
-        "2026-12-27: Hesabım, parola, tercihler, KVKK, bildirimler ve destek sayfaları platform yöneticisinde artık genel site başlığı yerine yönetim kabuğunda (sol menü + üst bar) açılıyor; menü verisi yalnız yönetim kabuğu yetkisi olana üretilir; yönetimin bağlantı rengi kuralının düğme yazısını ezmesi düzeltildi."
+        "2026-12-27: Hesabım, parola, tercihler, KVKK, bildirimler ve destek sayfaları platform yöneticisinde artık genel site başlığı yerine yönetim kabuğunda (sol menü + üst bar) açılıyor; menü verisi yalnız yönetim kabuğu yetkisi olana üretilir; yönetimin bağlantı rengi kuralının düğme yazısını ezmesi düzeltildi.",
+        "2026-12-27: kurum Testler'e sunucu tarafı durum süzgeci (?durum=yayinda|taslak|incelemede|arsiv, beyaz liste) + kurum kapsamlı durum sayıları ve özet kutuları; kurum Öğretmenler davet görünümü süzme düğmelerine çevrildi."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/313",

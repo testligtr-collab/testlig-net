@@ -14,7 +14,24 @@
         <a class="btn btn--cta" href="{{ path('app_institution_question_new') }}">Soru yaz</a>
         <a class="btn btn--cta" href="{{ path('app_institution_test_new') }}">Yeni test</a>
     </p>
-    {% if tests is empty %}
+    {% set sc = status_counts|default({}) %}
+    {% if (sc|reduce((c, n) => c + n, 0)) > 0 %}
+        {% include 'panel/_pui_stats.html.twig' with {label: 'Test özeti', items: [
+            {label: 'Yayında', value: sc.published|default(0), tone: 'ok'},
+            {label: 'Taslak', value: sc.draft|default(0), tone: sc.draft|default(0) > 0 ? 'warn' : ''},
+            {label: 'İncelemede', value: sc.in_review|default(0)},
+            {label: 'Arşivde', value: sc.archived|default(0)},
+        ]} only %}
+        {% include 'panel/_pui_filter.html.twig' with {label: 'Test durumuna göre', route: 'app_institution_tests', param: 'durum', current: status_filter|default(''), options: [
+            {key: 'yayinda', label: 'Yayında', count: sc.published|default(0)},
+            {key: 'taslak', label: 'Taslak', count: sc.draft|default(0)},
+            {key: 'incelemede', label: 'İncelemede', count: sc.in_review|default(0)},
+            {key: 'arsiv', label: 'Arşivde', count: sc.archived|default(0)},
+        ]} only %}
+    {% endif %}
+    {% if tests is empty and status_filter|default('') != '' %}
+        <p class="student-form-card" data-testid="institution-tests-filter-empty">Bu süzgeçte test yok.</p>
+    {% elseif tests is empty %}
         <p class="student-form-card">Henüz kurum testi yok.</p>
     {% else %}
         <div class="table-scroll">
