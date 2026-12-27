@@ -10,14 +10,20 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page aui-seo tl-set">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Site ve yayın',
-            title: 'SEO',
-            description: 'Ana sayfanın arama sonucu ve sosyal paylaşım bilgilerini tek kayıt işlemiyle yönet.',
-            actions: [{ kind: 'secondary', label: 'Ana sayfayı aç', href: path('app_home') }]
-        } only %}
+        <div class="edu edu--top">
+        <section class="edu-hero" aria-labelledby="site-page-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Arama ve paylaşım</span>
+                <h1 class="edu-hero__title" id="site-page-title">SEO</h1>
+                <p class="edu-hero__lead">Ana sayfanın arama sonucu ve sosyal paylaşım bilgilerini tek kayıt işlemiyle yönet.</p>
+            </div>
+            <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg" href="{{ path('app_home') }}">Ana sayfayı aç</a></div>
+        </section>
+        </div>
 
         {% if error_message is not null %}
             {% include 'admin/_ui/notice.html.twig' with { tone: error_tone == 'success' ? 'success' : 'error', body: error_message, testid: 'seo-error' } only %}

@@ -10,6 +10,8 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div
         class="container-xl aui-page aui-home-sections tl-p3-cards"
@@ -17,11 +19,15 @@
         data-homepage-sections-defaults-value="{{ default_entries|json_encode|e('html_attr') }}"
     >
         <div class="tl-p3-header">
-            {% include 'admin/_ui/page_header.html.twig' with {
-                pretitle: 'Site ve yayın',
-                title: 'Ana sayfa bölümleri',
-                description: 'Bölümleri sürükleyerek sırala, anahtarla gizle. Sağda canlı küçük önizleme.'
-            } only %}
+            <div class="edu edu--top">
+            <section class="edu-hero" aria-labelledby="site-page-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">Ana sayfa düzeni</span>
+                    <h1 class="edu-hero__title" id="site-page-title">Ana sayfa bölümleri</h1>
+                    <p class="edu-hero__lead">Bölümleri sürükleyerek sırala, anahtarla gizle. Sağda canlı küçük önizleme.</p>
+                </div>
+            </section>
+            </div>
             <div class="tl-p3-header__actions">
                 <span class="text-secondary small" data-homepage-sections-target="dirtyCount">Yayınlanmamış değişiklik: 0</span>
                 <button type="button" class="btn btn-outline-secondary" data-action="homepage-sections#undo" data-homepage-sections-target="undoButton" disabled>Geri al</button>

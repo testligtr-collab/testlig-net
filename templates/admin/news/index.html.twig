@@ -10,14 +10,20 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page aui-news tl-p3-cards tl-list-pattern">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Site ve yayın',
-            title: 'Haberler',
-            description: 'Haber taslaklarını ve yayın durumlarını yönetin.',
-            actions: [{ kind: 'create', label: 'Yeni haber', href: path('app_admin_news_new') }]
-        } only %}
+        <div class="edu edu--top">
+        <section class="edu-hero" aria-labelledby="site-page-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Duyurular</span>
+                <h1 class="edu-hero__title" id="site-page-title">Haberler</h1>
+                <p class="edu-hero__lead">Haber taslaklarını ve yayın durumlarını yönetin.</p>
+            </div>
+            <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg edu-btn--primary aui-btn--create" href="{{ path('app_admin_news_new') }}">Yeni haber</a></div>
+        </section>
+        </div>
 
         {% set news_total = status_counts|reduce((sum, n) => sum + n, 0) %}
         {% include 'admin/_ui/stat_row.html.twig' with {

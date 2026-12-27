@@ -294,3 +294,22 @@ body.is-admin-panel .aui-page .edu--curriculum a.aui-grade.is-selected:not(.btn)
 .edu--sales .table tbody tr:hover { background: #FFFBF5; }
 .edu--sales .tl-package-card { border-radius: 18px; }
 .edu--sales .aui-filter, .edu--sales .aui-filters { border-radius: 18px; }
+
+/* Site ve yayın: SSS ve site kartları */
+.edu-split > .edu-cms { flex: 3 1 520px; min-width: 0; order: 1; }
+.edu-split > .edu-panel--end { order: 2; }
+.edu-cms__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.edu-cms__list--grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.edu-cms__item { background: #fff; border: 1px solid #E5E9F2; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.edu-cms__item.is-draft { border-style: dashed; }
+.edu-cms__details[open] { border-bottom: 1px solid #EEF1F6; padding-bottom: 10px; }
+.edu-cms__summary { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; list-style: none; }
+.edu-cms__summary::-webkit-details-marker { display: none; }
+.edu-cms__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.edu-cms__text strong { font-size: 14px; overflow-wrap: anywhere; }
+.edu-cms__body { font-size: 13px; color: #475569; overflow-wrap: anywhere; }
+.edu-cms__href { font-size: 12px; font-weight: 700; color: #C2410C; overflow-wrap: anywhere; }
+.edu-cms__edit { margin-top: 10px; }
+.edu-cms__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.edu-cms__actions form { margin: 0; display: flex; gap: 4px; }
+.edu-cms__move { margin-right: auto !important; }
