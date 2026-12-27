@@ -1604,3 +1604,55 @@ body.public-v3.homepage-v2 .hp-news--compact .hp-chip { background: #FFEDD5; col
     body.public-v3.homepage-v2 .hp-why__card { transition: none; }
     body.public-v3.homepage-v2 .hp-why__card:hover { transform: none; }
 }
+
+/* Alt bilgi: daha alçak (27.12.2026). Telefonda dokunma alanı 44 px kalır; geniş ekranda bağlantılar sık dizilir. */
+body.public-v3 .site-footer.hp-footer {
+    margin-top: 0;
+    padding: 2rem 0 1.25rem;
+    border-top: 0;
+}
+body.public-v3 .hp-footer__grid {
+    padding-top: 0;
+    gap: 1.25rem 1.5rem;
+}
+body.public-v3 .hp-footer__grid h2 {
+    margin: 0 0 .6rem;
+    font-size: .8rem;
+    letter-spacing: .06em;
+}
+body.public-v3 .hp-footer__tagline,
+body.public-v3 .hp-footer__muted {
+    font-size: .85rem;
+    line-height: 1.5;
+}
+body.public-v3 .hp-footer .hp-trust,
+body.public-v3 .hp-footer__copy {
+    margin-top: 1.25rem;
+    padding-top: .9rem;
+    font-size: .85rem;
+}
+@media (min-width: 640px) {
+    body.public-v3.homepage-v2 .hp-footer__grid ul,
+    body.public-v3 .hp-footer__grid ul {
+        gap: .15rem;
+    }
+    body.public-v3.homepage-v2 .hp-footer__grid a,
+    body.public-v3 .hp-footer__grid a {
+        min-height: 1.75rem;
+        font-size: .9rem;
+    }
+    body.public-v3 .hp-footer li + li {
+        margin-top: 0;
+    }
+}
+body.public-v3 .hp-footer .site-footer__meta {
+    margin-top: 1.25rem;
+    padding-top: .75rem;
+    padding-bottom: 0;
+    border-top: 1px solid rgba(226, 232, 240, .18);
+}
+body.public-v3 .hp-footer .site-footer__meta .hp-footer__copy {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
