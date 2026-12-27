@@ -1,196 +1,118 @@
 {% extends 'student/layout.html.twig' %}
+{% import 'panel/_v3.html.twig' as v3 %}
 
 {% block title %}Öğrenci Paneli — Testlig{% endblock %}
 
-{% block panel_stylesheets %}
-    {{ parent() }}
-    <link rel="stylesheet" href="{{ mapped_asset('styles/achievements.css') }}">
-{% endblock %}
+{% set continue_href = continue_test ? path('app_student_test_solve', {code: continue_test.code}) : (continue_topic ? path('app_student_course_topic', {subjectSlug: continue_topic.subjectSlug, unitSlug: continue_topic.unitSlug, topicSlug: continue_topic.topicSlug}) : path('app_student_tests')) %}
+{% set continue_label = continue_test ? 'Teste devam et' : (continue_topic ? 'Konuya devam et' : 'Test çöz') %}
+{% set panel_primary_action = {label: continue_label, href: continue_href} %}
 
 {% block student_content %}
-{% set quick_tones = ['blue', 'violet', 'teal', 'orange'] %}
-<div class="pui-page">
-    <section class="pui-grid-3">
-        <div class="pui-card pui-card--pad pui-span-2 pui-hero">
-            {% include 'panel/_hero_art.html.twig' with {art: 'ogrenci'} only %}
-            <div class="pui-actions pui-actions--tight">
-                <span class="pui-pill">{{ 'now'|locale_day }}</span>
-                <span class="pui-pill pui-pill--soft">{{ profile.gradeLevel.value }}. sınıf</span>
-            </div>
-            <div class="pui-page-head__text">
-                <h1>Merhaba, {{ user.firstName }}</h1>
-            </div>
-            {% if pending_homework is not empty %}
-                <p class="pui-lead">
-                    Bekleyen {{ pending_homework_total }} ödevin var.
-                    {% if pending_homework[0].dueAtLocal is defined %}
-                        En yakını <strong>{{ pending_homework[0].dueAtLocal }}</strong>’de teslim.
-                    {% endif %}
-                </p>
-            {% else %}
-                <p class="pui-lead">Yayımlanan ders ve testlerden devam edebilirsin.</p>
-            {% endif %}
-            <div class="pui-actions">
-                <a class="pui-btn pui-btn--primary" href="{{ path('app_student_homeworks') }}">Ödevlerime git</a>
-                <a class="pui-btn pui-btn--ghost" href="{{ path('app_student_tests') }}">Test çöz</a>
-            </div>
-        </div>
-        <section class="pui-card pui-card--pad pui-card--stack" aria-labelledby="continue-heading">
-            <h2 id="continue-heading" class="pui-eyebrow">Kaldığın yerden devam et</h2>
-            {% if continue_test %}
-                <div class="pui-stack pui-stack--tight">
-                    <span class="pui-copy">{{ continue_test.title }}</span>
-                    <span class="pui-copy--muted">
-                        {{ continue_test.subject }}
-                        {% if continue_test.institutionName %} · {{ continue_test.institutionName }}{% if continue_test.classroomName %} · {{ continue_test.classroomName }}{% endif %}{% endif %}
-                    </span>
-                    <span class="pui-pill pui-pill--soft">{{ continue_test.stateLabel }}</span>
-                </div>
-                <a class="pui-btn pui-btn--solid pui-btn--footer" href="{{ path('app_student_test_solve', {code: continue_test.code}) }}">Teste devam et</a>
-            {% elseif continue_topic %}
-                <div class="pui-stack pui-stack--tight" data-testid="continue-topic">
-                    <span class="pui-copy">{{ continue_topic.topicName }}</span>
-                    <span class="pui-copy--muted">{{ continue_topic.subjectName }}{% if continue_topic.completedAt %} · bitirdin{% endif %}</span>
-                </div>
-                <a class="pui-btn pui-btn--solid pui-btn--footer" href="{{ path('app_student_course_topic', {subjectSlug: continue_topic.subjectSlug, unitSlug: continue_topic.unitSlug, topicSlug: continue_topic.topicSlug}) }}">Konuya devam et</a>
-            {% else %}
-                <p class="pui-muted-copy">Şu anda devam eden bir testin yok.</p>
-                <a class="pui-btn pui-btn--ghost pui-btn--footer" href="{{ path('app_student_tests') }}">Testlere git</a>
-            {% endif %}
-        </section>
-    </section>
-
+{% set plan_left = daily_plan.items|length - daily_plan.done_count %}
+{% set quests = achievements.quests.quests|default([]) %}
+{% set quest_goal = quests|reduce((carry, q) => carry + q.goal, 0) %}
+{% set quest_progress = quests|reduce((carry, q) => carry + q.progress, 0) %}
+{% set quest_done = quests|filter(q => q.done)|length %}
+{% set level_span = max(1, achievements.next_level_at - achievements.level_floor) %}
+<div class="v3">
     {% if trial %}
-        <section class="pui-card pui-card--pad trial-note" data-section="trial">
-            <span class="pui-copy"><strong>Deneme üyeliğin:</strong> {{ trial.package }} · {{ trial.days_left }} gün kaldı ({{ trial.ends|date('d.m.Y', 'Europe/Istanbul') }} tarihine kadar)</span>
+        <section class="v3-card v3-banner trial-note" data-section="trial">
+            <span><strong>Deneme üyeliğin:</strong> {{ trial.package }} · {{ trial.days_left }} gün kaldı ({{ trial.ends|date('d.m.Y', 'Europe/Istanbul') }} tarihine kadar)</span>
         </section>
     {% elseif trial_ended %}
-        <section class="pui-card pui-card--pad trial-note" data-section="trial-ended">
-            <span class="pui-copy"><strong>Deneme üyeliğin bitti.</strong> Ücretsiz içerikler açık; çözdüğün testler ve sonuçların duruyor.</span>
+        <section class="v3-card v3-banner trial-note" data-section="trial-ended">
+            <span><strong>Deneme üyeliğin bitti.</strong> Ücretsiz içerikler açık; çözdüğün testler ve sonuçların duruyor.</span>
         </section>
     {% endif %}
-    <section class="pui-card pui-card--pad daily-plan" data-section="daily-plan">
-        <div class="pui-section-head">
-            <h2>Bugünkü planın</h2>
-            <span class="pui-count" data-testid="daily-plan-count">{{ daily_plan.done_count }} / {{ daily_plan.items|length }}</span>
+
+    <section class="v3-hero" aria-labelledby="continue-heading">
+        <h2 id="continue-heading" class="sr-only">Kaldığın yerden devam et</h2>
+        <div class="v3-hero__text">
+            <span class="v3-hero__meta">{{ 'now'|locale_day }} · {{ profile.gradeLevel.value }}. sınıf</span>
+            <h1 class="v3-hero__title" id="student-hero-title">Merhaba {{ user.firstName }}, {% if plan_left > 0 %}bugün {{ plan_left }} adımın var{% else %}bugünkü planın tamam{% endif %}</h1>
+            {% if continue_test %}
+                <p class="v3-hero__lead">Kaldığın yer: {{ continue_test.title }} — {{ continue_test.subject }}{% if continue_test.classroomName %} · {{ continue_test.classroomName }}{% endif %} ({{ continue_test.stateLabel }})</p>
+            {% elseif continue_topic %}
+                <p class="v3-hero__lead" data-testid="continue-topic">Kaldığın yer: {{ continue_topic.topicName }} — {{ continue_topic.subjectName }}{% if continue_topic.completedAt %} · bitirdin{% endif %}</p>
+            {% else %}
+                <p class="v3-hero__lead">Şu anda devam eden bir testin yok.{% if pending_homework is not empty %} Bekleyen {{ pending_homework_total }} ödevin var{% if pending_homework[0].dueAtLocal %}, en yakını {{ pending_homework[0].dueAtLocal }} teslim{% endif %}.{% else %} Yayımlanan ders ve testlerden başlayabilirsin.{% endif %}</p>
+            {% endif %}
+            <div class="v3-hero__actions">
+                <a class="v3-btn v3-btn--solid" href="{{ continue_href }}">{{ continue_label }}</a>
+                <a class="v3-btn v3-btn--white" href="{{ path('app_student_homeworks') }}">Ödevlerime git</a>
+            </div>
         </div>
-        <ul class="daily-plan__list">
-            {% for item in daily_plan.items %}
-                {% set href = item.key == 'test' ? path('app_student_tests') : (item.key == 'mistakes' ? path('app_student_mistakes') : (continue_topic ? path('app_student_course_topic', {subjectSlug: continue_topic.subjectSlug, unitSlug: continue_topic.unitSlug, topicSlug: continue_topic.topicSlug}) : path('app_student_courses'))) %}
-                <li class="daily-plan__item{% if item.done %} is-done{% endif %}" data-plan="{{ item.key }}">
-                    <span class="daily-plan__mark" aria-hidden="true">{% if item.done %}✓{% else %}○{% endif %}</span>
-                    <span class="daily-plan__body">
-                        <a href="{{ href }}" class="daily-plan__title">{{ item.title }}</a>{% if item.progress %} <span class="pui-copy--muted">({{ item.progress }})</span>{% endif %}
-                        <span class="daily-plan__hint">{% if item.done %}Bugün tamam.{% else %}{{ item.hint }}{% endif %}</span>
-                    </span>
-                    <span class="sr-only">{% if item.done %}Tamamlandı{% else %}Bekliyor{% endif %}</span>
-                </li>
-            {% endfor %}
-        </ul>
-        {% if daily_plan.done_count == daily_plan.items|length %}
-            <p class="pui-copy daily-plan__all" data-testid="daily-plan-all-done">Bugünkü planın tamam, eline sağlık!</p>
-        {% endif %}
-        {% if mistakes_due > 0 %}
-            <p class="pui-copy daily-plan__due" data-testid="dashboard-mistakes-due"><a href="{{ path('app_student_mistakes', {tekrar: 1}) }}"><strong>{{ mistakes_due }}</strong> yanlışının tekrar zamanı geldi</a></p>
-        {% endif %}
+        <div class="v3-hero__art" aria-hidden="true">
+            <img class="v3-hero__person" src="/images/panel/ogrenci.webp" alt="" width="277" height="360">
+            <img class="v3-hero__tigi" src="/images/panel/tigi.webp" alt="" width="145" height="240">
+            <span class="v3-hero__badge v3-hero__badge--a">{{ achievements.points }} puan</span>
+            <span class="v3-hero__badge v3-hero__badge--b">{{ achievements.streak.current > 0 ? 'Harika gidiyorsun!' : 'Hadi başlayalım!' }}</span>
+        </div>
     </section>
 
-    <section class="pui-card pui-card--pad achievements-mini" data-section="achievements">
-        <span class="pui-copy">Seviye <strong>{{ achievements.level }}</strong></span>
-        <span class="pui-copy"><strong>{{ achievements.points }}</strong> puan</span>
-        <span class="pui-copy">Seri: <strong>{{ achievements.streak.current }} gün</strong></span>
-        <span class="pui-copy">Rozet: <strong>{{ achievements.earned_count }}</strong> / {{ achievements.badges|length }}</span>
-        <a class="pui-btn pui-btn--ghost" href="{{ path('app_student_achievements') }}">Rozetlerim</a>
-    </section>
+    <div class="v3-stats" data-section="achievements">
+        {{ v3.stat('test', 'Bitirilen test', week.tests, 'bu hafta', 'blue', week.tests * 20) }}
+        {{ v3.stat('chart', 'Ortalama', week.average is null ? '—' : '%' ~ week.average, week.average is null ? 'bu hafta sonuç yok' : (week.average_change is null ? 'bu haftanın testleri' : (week.average_change >= 0 ? '+' ~ week.average_change ~ ' puan' : week.average_change ~ ' puan')), 'green', week.average ?? 0) }}
+        {{ v3.stat('flag', 'Seri', achievements.streak.current ~ ' gün', achievements.streak.current > 0 ? 'yarın ' ~ (achievements.streak.current + 1) ~ ' olur' : 'bugün bir adımla başla', 'orange', achievements.streak.current / 7 * 100) }}
+        {{ v3.stat('layers', 'Seviye', achievements.level, achievements.points ~ ' puan', 'purple', (achievements.points - achievements.level_floor) / level_span * 100) }}
+    </div>
 
-    <section class="pui-grid-3">
-        <div class="pui-card pui-span-2" data-section="pending-homework">
-            <div class="pui-section-head">
-                <h2>Bekleyen ödevlerin</h2>
-                <span class="pui-count">{{ pending_homework_total }}</span>
-                <a href="{{ path('app_student_homeworks') }}">Tüm ödevlerim</a>
+    <div class="v3-row2">
+        {{ v3.chart('Haftalık çalışma', 'test, konu ve tekrar', week.days) }}
+        {{ v3.ring('Haftalık hedef', quest_goal > 0 ? quest_progress / quest_goal * 100 : 0, quests is empty ? 'Bu hafta görev yok' : quests|length ~ ' görevden ' ~ quest_done ~ '’i bitti') }}
+    </div>
+
+    <nav class="v3-tiles" aria-label="Kısayollar">
+        {{ v3.tile('book', 'Derse başla', path('app_student_courses'), 'blue') }}
+        {{ v3.tile('test', 'Test çöz', path('app_student_tests'), 'purple') }}
+        {{ v3.tile('q', 'Yanlışları tekrar et', path('app_student_mistakes', mistakes_due > 0 ? {tekrar: 1} : {}), 'red') }}
+        {% if games_enabled %}
+            {{ v3.tile('flag', 'Oyun oyna', path('app_student_games'), 'pink') }}
+        {% else %}
+            {{ v3.tile('chat', 'Soru sor', path('app_student_qna_index'), 'pink') }}
+        {% endif %}
+    </nav>
+
+    <div class="v3-lists">
+        <section class="v3-card daily-plan" data-section="daily-plan" aria-labelledby="plan-title">
+            <div class="v3-card__head">
+                <h2 class="v3-card__title" id="plan-title">Bugünkü planın</h2>
+                <span class="v3-link-pill" data-testid="daily-plan-count">{{ daily_plan.done_count }} / {{ daily_plan.items|length }}</span>
+            </div>
+            <ul class="v3-rows">
+                {% for item in daily_plan.items %}
+                    {% set href = item.key == 'test' ? path('app_student_tests') : (item.key == 'mistakes' ? path('app_student_mistakes') : (continue_topic ? path('app_student_course_topic', {subjectSlug: continue_topic.subjectSlug, unitSlug: continue_topic.unitSlug, topicSlug: continue_topic.topicSlug}) : path('app_student_courses'))) %}
+                    {% set icon = item.done ? 'check' : (item.key == 'test' ? 'test' : (item.key == 'mistakes' ? 'q' : 'book')) %}
+                    {% set tone = item.done ? 'green' : (item.key == 'test' ? 'blue' : (item.key == 'mistakes' ? 'red' : 'purple')) %}
+                    {% set button = item.done ? 'Bitti' : (item.key == 'test' ? 'Başla' : 'Aç') %}
+                    {% set meta = (item.done ? 'Bugün tamam.' : item.hint) ~ (item.progress ? ' · ' ~ item.progress : '') %}
+                    {{ v3.row(item.title, meta, icon, button, href, tone, {'data-plan': item.key, 'class': item.done ? 'daily-plan__item is-done' : 'daily-plan__item'}) }}
+                {% endfor %}
+            </ul>
+            {% if daily_plan.done_count == daily_plan.items|length %}
+                <p class="v3-note daily-plan__all" data-testid="daily-plan-all-done">Bugünkü planın tamam, eline sağlık!</p>
+            {% endif %}
+            {% if mistakes_due > 0 %}
+                <p class="v3-note daily-plan__due" data-testid="dashboard-mistakes-due"><a href="{{ path('app_student_mistakes', {tekrar: 1}) }}"><strong>{{ mistakes_due }}</strong> yanlışının tekrar zamanı geldi</a></p>
+            {% endif %}
+        </section>
+
+        <section class="v3-card" data-section="pending-homework" aria-labelledby="homework-title">
+            <div class="v3-card__head">
+                <h2 class="v3-card__title" id="homework-title">Bekleyen ödevler</h2>
+                <a class="v3-link-pill" href="{{ path('app_student_homeworks') }}">Tümü</a>
             </div>
             {% if pending_homework is empty %}
-                {% include 'panel/_empty_state.html.twig' with {
-                    title: 'Bekleyen ödev yok',
-                    description: 'Öğretmenin ödev verdiğinde burada görünür.',
-                } only %}
+                <p class="v3-empty">Bekleyen ödev yok. Öğretmenin ödev verdiğinde burada görünür.</p>
             {% else %}
-                {% for row in pending_homework %}
-                    <a class="pui-row" href="{{ path('app_student_homework_show', {id: row.assignmentId}) }}">
-                        <span class="pui-row__icon" aria-hidden="true">
-                            {% include 'components/admin_icon.html.twig' with {icon: 'learning_contents'} only %}
-                        </span>
-                        <span class="pui-row__body">
-                            <span class="pui-row__title">{{ row.title }}</span>
-                            <span class="pui-row__meta">{{ row.classroomName }}{% if row.dueAtLocal %} · Son teslim {{ row.dueAtLocal }}{% endif %}</span>
-                        </span>
-                        {% if row.dueAtLocal %}
-                            <span class="pui-pill pui-pill--warn">{{ row.dueAtLocal }}</span>
-                        {% endif %}
-                    </a>
-                {% endfor %}
+                <ul class="v3-rows">
+                    {% set hw_tones = ['orange', 'teal', 'purple', 'blue'] %}
+                    {% for row in pending_homework %}
+                        {{ v3.row(row.title, row.classroomName ~ (row.dueAtLocal ? ' · son teslim ' ~ row.dueAtLocal : ''), 'file', 'Yap', path('app_student_homework_show', {id: row.assignmentId}), hw_tones[loop.index0 % 4]) }}
+                    {% endfor %}
+                </ul>
             {% endif %}
-        </div>
-        <div class="pui-card pui-card--pad pui-card--stack" data-section="last-result">
-            <h2 class="pui-title-sm">Son test sonucun</h2>
-            {% if last_result %}
-                <div class="pui-stack pui-stack--tight">
-                    <span class="pui-copy">{{ last_result.title }}</span>
-                    <span class="pui-copy--muted">
-                        {{ last_result.subject }}
-                        {% if last_result.correct is not null %} · {{ last_result.correct }} doğru{% endif %}
-                        {% if last_result.completedAt %} · {{ last_result.completedAt }}{% endif %}
-                    </span>
-                    {% if last_result.percentage %}
-                        <span class="pui-pill pui-pill--ok pui-pill--start">{{ last_result.percentage }}</span>
-                    {% endif %}
-                </div>
-                {% if last_result.code %}
-                    <a class="pui-btn pui-btn--ghost pui-btn--footer" href="{{ path('app_student_test_result', {code: last_result.code}) }}">Sonucu gör</a>
-                {% endif %}
-            {% else %}
-                <p class="pui-muted-copy">Henüz tamamlanmış bir test sonucun yok.</p>
-                <a class="pui-btn pui-btn--ghost pui-btn--footer" href="{{ path('app_student_tests') }}">Testlere git</a>
-            {% endif %}
-        </div>
-    </section>
-
-    <section>
-        <div class="pui-section-head pui-section-head--flush">
-            <h2>Hızlı erişim</h2>
-        </div>
-        <div class="pui-grid-4">
-            {% for link in quickLinks %}
-                {% if not link.soon and link.href %}
-                    {% set tone = quick_tones[loop.index0 % quick_tones|length] %}
-                    <a class="pui-quick pui-quick--{{ tone }}" href="{{ link.href }}">
-                        <span class="pui-quick__icon" aria-hidden="true">
-                            {% set icon = link.label starts with 'Ders' ? 'catalog' : (link.label starts with 'Test' ? 'tests' : (link.label starts with 'Soru' ? 'questions' : 'clock')) %}
-                            {% include 'components/admin_icon.html.twig' with {icon: icon} only %}
-                        </span>
-                        <span>
-                            <span class="pui-quick__title">{{ link.label }}</span>
-                            {% if link.hint|default('') %}<span class="pui-quick__meta">{{ link.hint }}</span>{% endif %}
-                        </span>
-                    </a>
-                {% endif %}
-            {% endfor %}
-        </div>
-    </section>
-
-    {% if institution_memberships is not empty %}
-        <section class="pui-card pui-card--pad pui-card--banner" aria-labelledby="institution-heading">
-            <span class="pui-row__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'classrooms'} only %}</span>
-            <div class="pui-grow">
-                <h2 id="institution-heading" class="pui-title-sm">{{ institution_memberships[0].institutionName }}</h2>
-                <p class="pui-muted-copy">
-                    {{ institution_memberships[0].roleLabel }}
-                    {% if institution_memberships[0].classroomNames is not empty %} · {{ institution_memberships[0].classroomNames|join(', ') }}{% endif %}
-                </p>
-            </div>
-            <a class="pui-btn pui-btn--ghost" href="{{ path('app_student_profile') }}">Profilimi düzenle</a>
         </section>
-    {% endif %}
+    </div>
 </div>
 {% endblock %}

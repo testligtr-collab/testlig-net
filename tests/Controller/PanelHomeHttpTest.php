@@ -110,9 +110,8 @@ final class PanelHomeHttpTest extends WebTestCase
         self::assertCount(1, $section->filter('a[href="'.$href.'"]'));
         self::assertStringContainsString('Açık ödev', $section->text());
         self::assertStringNotContainsString('Yabancı ödev', (string) $client->getResponse()->getContent());
-        $result = $crawler->filter('[data-section="last-result"]');
-        self::assertCount(1, $result, 'result card always shown');
-        self::assertStringContainsString('Henüz tamamlanmış bir test sonucun yok.', $result->text(), 'no finished test, empty result card');
+        // Sürüm 3 ana sayfa: haftalık sayılar gerçek veriden; yeni öğrencide test yok.
+        self::assertStringContainsString('bu hafta sonuç yok', (string) $crawler->filter('[data-section="achievements"]')->text());
 
         $client = $this->clientFor($second->getEmail());
         $crawler = $client->request('GET', '/ogrenci');
