@@ -479,7 +479,8 @@ body[data-panel-role] .pui-icon-btn {
 
 .v3-hero__person {
     position: absolute;
-    left: 10px;
+    left: 42%;
+    transform: translateX(-50%);
     bottom: 0;
     height: 236px;
     width: auto;
@@ -870,72 +871,35 @@ body[data-panel-role] .pui-icon-btn {
     padding: 14px 18px;
 }
 
-/* ---------- Eski karşılama (henüz sürüm 3e geçmeyen paneller) ---------- */
-.pui-hero {
-    --hero-tint: #eef2ff;
-    --hero-dot: rgba(37, 99, 235, 0.12);
-    position: relative;
-    overflow: hidden;
-    border-radius: 24px;
-    background-color: var(--hero-tint);
-    background-image: radial-gradient(var(--hero-dot) 1.2px, transparent 1.2px);
-    background-size: 18px 18px;
-    border: 1px solid rgba(15, 23, 42, 0.06);
-    padding: 1.5rem 1.75rem;
-    min-height: 13rem;
+.v3-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 99px;
+    background: #F3F5FB;
+    color: #2B3452;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-body[data-panel-role="parent"] .pui-hero { --hero-tint: #ecfdf3; --hero-dot: rgba(22, 163, 74, 0.13); }
-body[data-panel-role="teacher"] .pui-hero { --hero-tint: #f3eeff; --hero-dot: rgba(124, 58, 237, 0.12); }
-body[data-panel-role="institution"] .pui-hero { --hero-tint: #fff4ec; --hero-dot: rgba(234, 88, 12, 0.13); }
-.pui-hero--moderator { --hero-tint: #ecfbfd; --hero-dot: rgba(8, 145, 178, 0.13); }
-
-.pui-hero.pui-page-head {
-    align-items: flex-start;
+.v3-hero__meta-name {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
 }
 
-.pui-hero-art {
-    display: none;
+.v3-child-pills {
+    margin-top: 16px;
 }
 
-@media (min-width: 1100px) {
-    .pui-hero {
-        padding-right: 19rem;
-    }
-
-    .pui-hero-art {
-        position: absolute;
-        right: 1.25rem;
-        bottom: 0;
-        display: flex;
-        align-items: flex-end;
-        gap: 0.25rem;
-        pointer-events: none;
-    }
-
-    .pui-hero-art__person {
-        height: 12.5rem;
-        width: auto;
-        filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.12));
-    }
-
-    .pui-hero-art__tigi {
-        height: 6.5rem;
-        width: auto;
-        margin-bottom: 0.5rem;
-        filter: drop-shadow(0 8px 12px rgba(15, 23, 42, 0.12));
-    }
-
-    .pui-hero-art--ogrenci .pui-hero-art__person {
-        height: 11.5rem;
-    }
-
-    .pui-hero.pui-span-2 {
-        padding-right: 17rem;
-    }
-
-    .pui-hero.pui-span-2 .pui-hero-art__person {
-        height: 10.5rem;
-    }
+/* Moderatör: tasarımdaki camgöbeği vurgu (yalnız karşılama kartı) */
+.v3-hero.pui-hero--moderator {
+    --pui-accent: #0E7490;
+    --pui-accent-strong: #155E75;
+    --pui-accent-soft: #E0F4F8;
 }
-

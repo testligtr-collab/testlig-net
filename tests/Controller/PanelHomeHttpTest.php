@@ -62,7 +62,7 @@ final class PanelHomeHttpTest extends WebTestCase
         ]);
         self::assertCount(1, $crawler->filter('[data-section="teacher"] a[href="/ogretmen/odevler/teslim/'.$submission->getId()->toRfc4122().'"]'));
         self::assertCount(0, $crawler->filter('[data-section="teacher"] a.btn--create'));
-        self::assertCount(1, $crawler->filter('.pui-page-head__actions a.pui-btn--solid[href="/ogretmen/odevler/yeni"]'));
+        self::assertCount(1, $crawler->filter('.pui-page-head__actions a.v3-btn--solid[href="/ogretmen/odevler/yeni"]'));
         self::assertSame('Hepsini gör', trim($crawler->filter('[data-section="teacher"] a[href="/ogretmen/odevler"]')->text()));
         self::assertStringContainsString('phh-t 9-A', $crawler->filter('[data-classroom-card]')->text());
         self::assertStringNotContainsString('Gizli öğrenci yanıtı', $html);

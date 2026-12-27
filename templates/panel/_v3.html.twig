@@ -1,19 +1,20 @@
 {# Sürüm 3 panel ana sayfa bileşenleri. Yüzdeler ve yükseklikler SVG öznitelikleriyle (CSP: inline stil yok). #}
 
-{% macro stat(icon, label, value, note, tone, percent) %}
+{% macro stat(icon, label, value, note, tone, percent, attrs, href) %}
     {% set pct = max(0, min(100, percent|default(0)))|round %}
-    <div class="v3-card v3-stat pui-tone--{{ tone }}">
+    {% set attrs = attrs|default({}) %}
+    {% if href|default(null) %}<a href="{{ href }}" class="v3-card v3-stat pui-tone--{{ tone }}"{% for k, v in attrs %} {{ k }}="{{ v }}"{% endfor %}>{% else %}<div class="v3-card v3-stat pui-tone--{{ tone }}"{% for k, v in attrs %} {{ k }}="{{ v }}"{% endfor %}>{% endif %}
         <div class="v3-stat__head">
             <span class="v3-chip" aria-hidden="true">{% include 'panel/_v3_icon.html.twig' with {name: icon, size: 20} only %}</span>
             <span class="v3-stat__label">{{ label }}</span>
         </div>
-        <div class="v3-stat__value">{{ value }}</div>
+        <div class="v3-stat__value workspace-metric__value">{{ value }}</div>
         <svg class="v3-bar" viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label="%{{ pct }}">
             <rect class="v3-bar__track" x="0" y="0" width="100" height="8" rx="4"></rect>
             {% if pct > 0 %}<rect class="v3-bar__fill" x="0" y="0" width="{{ pct }}" height="8" rx="4"></rect>{% endif %}
         </svg>
         <div class="v3-stat__note">{{ note }}</div>
-    </div>
+    {% if href|default(null) %}</a>{% else %}</div>{% endif %}
 {% endmacro %}
 
 {% macro chart(title, unit, days) %}
@@ -25,9 +26,10 @@
             <span class="v3-card__meta">{{ unit }}</span>
         </div>
         <svg class="v3-chart" viewBox="0 0 490 160" role="img" aria-label="{{ title }}: {% for d in days %}{{ d.label }} {{ d.count }}{% if not loop.last %}, {% endif %}{% endfor %}">
+            {% set step = 490 / max(1, days|length) %}
             {% for d in days %}
                 {% set h = d.count > 0 ? max(6, (d.count / top * 110)|round) : 6 %}
-                {% set x = loop.index0 * 70 + 18 %}
+                {% set x = (loop.index0 * step + step / 2 - 17)|round %}
                 <text class="v3-chart__value" x="{{ x + 17 }}" y="{{ 128 - h - 8 }}" text-anchor="middle">{{ d.count }}</text>
                 <rect class="pui-tone--{{ tones[loop.index0] }}" x="{{ x }}" y="{{ 128 - h }}" width="34" height="{{ h }}" rx="10"{% if d.count == 0 %} opacity=".25"{% endif %}></rect>
                 <text class="v3-chart__day" x="{{ x + 17 }}" y="152" text-anchor="middle">{{ d.label }}</text>

@@ -2,23 +2,26 @@
 
 {% block title %}Kurum — Testlig{% endblock %}
 
+{% set panel_primary_action = {label: 'Yeni sınıf', href: path('app_institution_classroom_new')} %}
+
 {% block institution_content %}
+{% import 'panel/_v3.html.twig' as v3 %}
 {% set todo_count = (todo.classroomsWithoutTeacher > 0 ? 1 : 0) + (todo.pendingTeacherInvites > 0 ? 1 : 0) %}
-<div class="pui-page">
-    <div class="pui-page-head pui-hero">
-        {% include 'panel/_hero_art.html.twig' with {art: 'kurum'} only %}
-        <div class="pui-page-head__text">
-            <h1>{{ overview.institutionName }}</h1>
-            <p>
-                {{ overview.typeLabel }} · {{ overview.statusLabel }}
-                {% if overview.createdAtLabel %} · Oluşturulma {{ overview.createdAtLabel }}{% endif %}
-            </p>
+{% set staffed = overview.classroomCount - todo.classroomsWithoutTeacher %}
+{% set top = max(1, overview.activeStudentCount, overview.activeTeacherCount, overview.classroomCount, week.total) %}
+<div class="v3">
+    <section class="v3-hero pui-page-head" aria-labelledby="institution-hero-title">
+        <div class="v3-hero__text">
+            <span class="v3-hero__meta">{{ overview.typeLabel }} · {{ overview.statusLabel }}{% if overview.createdAtLabel %} · {{ overview.createdAtLabel }}{% endif %}</span>
+            <h1 class="v3-hero__title" id="institution-hero-title">{{ overview.institutionName }}</h1>
+            <p class="v3-hero__lead">{{ overview.classroomCount }} sınıf · {{ overview.activeTeacherCount }} öğretmen · {{ overview.activeStudentCount }} öğrenci</p>
+            <div class="v3-hero__actions pui-page-head__actions">
+                <a class="v3-btn v3-btn--solid" href="{{ path('app_institution_classroom_new') }}">Yeni sınıf</a>
+                <a class="v3-btn v3-btn--white" href="{{ path('app_institution_teachers') }}">Öğretmen davet et</a>
+            </div>
         </div>
-        <div class="pui-page-head__actions">
-            <a class="pui-btn pui-btn--ghost" href="{{ path('app_institution_teachers') }}">Öğretmen davet et</a>
-            <a class="pui-btn pui-btn--solid" href="{{ path('app_institution_classroom_new') }}">Yeni sınıf</a>
-        </div>
-    </div>
+        {% include 'panel/_v3_hero_art.html.twig' with {art: 'kurum', badge_a: overview.activeStudentCount ~ ' öğrenci', badge_b: overview.classroomCount ~ ' sınıf aktif'} only %}
+    </section>
 
     {% if overview.canSwitch %}
         <section class="pui-card pui-card--pad" aria-labelledby="institution-switch-title">
@@ -35,107 +38,66 @@
         </section>
     {% endif %}
 
-    <section class="pui-grid-4">
-        <div class="pui-stat">
-            <span class="pui-stat__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
-            <div>
-                <span class="pui-stat__label">Öğrenci</span>
-                <span class="pui-stat__value">{{ overview.activeStudentCount }}</span>
-            </div>
-        </div>
-        <div class="pui-stat">
-            <span class="pui-stat__icon pui-stat__icon--violet" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
-            <div>
-                <span class="pui-stat__label">Öğretmen</span>
-                <span class="pui-stat__value">{{ overview.activeTeacherCount }}</span>
-            </div>
-        </div>
-        <div class="pui-stat">
-            <span class="pui-stat__icon pui-stat__icon--orange" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'classrooms'} only %}</span>
-            <div>
-                <span class="pui-stat__label">Aktif sınıf</span>
-                <span class="pui-stat__value">{{ overview.classroomCount }}</span>
-            </div>
-        </div>
-        <div class="pui-stat">
-            <span class="pui-stat__icon pui-stat__icon--warn" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'calendar'} only %}</span>
-            <div>
-                <span class="pui-stat__label">Bekleyen davet</span>
-                <span class="pui-stat__value">{{ todo.pendingTeacherInvites }}</span>
-            </div>
-        </div>
-    </section>
+    <div class="v3-stats">
+        {{ v3.stat('people', 'Öğrenci', overview.activeStudentCount, 'aktif öğrenci', 'blue', overview.activeStudentCount / top * 100) }}
+        {{ v3.stat('people', 'Öğretmen', overview.activeTeacherCount, todo.pendingTeacherInvites > 0 ? todo.pendingTeacherInvites ~ ' davet bekliyor' : 'bekleyen davet yok', 'purple', overview.activeTeacherCount / top * 100) }}
+        {{ v3.stat('class', 'Aktif sınıf', overview.classroomCount, todo.classroomsWithoutTeacher > 0 ? todo.classroomsWithoutTeacher ~ ' sınıfın öğretmeni yok' : 'hepsinin öğretmeni var', 'teal', overview.classroomCount / top * 100) }}
+        {{ v3.stat('test', 'Bu hafta test', week.total, week.students ~ ' öğrenci çözdü', 'green', week.total / top * 100) }}
+    </div>
 
-    <section class="pui-card" data-section="todo" aria-labelledby="institution-todo-title">
-        <div class="pui-section-head">
-            <h2 id="institution-todo-title">Yapılacaklar</h2>
-            {% if todo_count > 0 %}<span class="pui-count">{{ todo_count }}</span>{% endif %}
-        </div>
-        {% if todo.isEmpty %}
-            {% include 'panel/_empty_state.html.twig' with {
-                title: 'Bekleyen kurulum işi yok.',
-                description: 'Sınıf ve davet durumları güncel.',
-            } only %}
-        {% else %}
-            {% if todo.classroomsWithoutTeacher > 0 %}
-                <div class="pui-row">
-                    <span class="pui-row__icon pui-row__icon--warn" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'classrooms'} only %}</span>
-                    <span class="pui-row__body">
-                        <span class="pui-row__title">{{ todo.classroomsWithoutTeacher }} sınıfta öğretmen yok</span>
-                        <span class="pui-row__meta">Aktif öğretmen ataması olmayan aktif sınıflar.</span>
-                    </span>
-                    <a class="pui-btn pui-btn--ghost" href="{{ path('app_institution_classrooms') }}">Öğretmen ata</a>
-                </div>
-            {% endif %}
-            {% if todo.pendingTeacherInvites > 0 %}
-                <div class="pui-row">
-                    <span class="pui-row__icon" aria-hidden="true">{% include 'components/admin_icon.html.twig' with {icon: 'users'} only %}</span>
-                    <span class="pui-row__body">
-                        <span class="pui-row__title">{{ todo.pendingTeacherInvites }} öğretmen daveti bekliyor</span>
-                        <span class="pui-row__meta">Kabul edilmemiş, süresi dolmamış davetler.</span>
-                    </span>
-                    <a class="pui-btn pui-btn--ghost" href="{{ path('app_institution_teachers') }}">Davetleri gör</a>
-                </div>
-            {% endif %}
-        {% endif %}
-    </section>
+    <div class="v3-row2">
+        {{ v3.chart('Haftalık test çözümü', 'test', week.days) }}
+        {{ v3.ring('Öğretmen ataması', overview.classroomCount > 0 ? staffed / overview.classroomCount * 100 : 0, overview.classroomCount > 0 ? overview.classroomCount ~ ' sınıftan ' ~ staffed ~ '’inin öğretmeni var' : 'Henüz sınıf yok') }}
+    </div>
 
-    <section class="pui-card" aria-labelledby="institution-classrooms-title">
-        <div class="pui-section-head">
-            <h2 id="institution-classrooms-title">Sınıflar</h2>
-            <span class="pui-count">{{ overview.classroomCount }}</span>
-            <a href="{{ path('app_institution_classrooms') }}">Tüm sınıflar</a>
-        </div>
-        {% if preview_classrooms is empty %}
-            {% include 'panel/_empty_state.html.twig' with {
-                title: 'Henüz sınıf yok',
-                description: 'İlk sınıfı ekleyerek öğretmen ve öğrenci davetlerine başlayabilirsin.',
-                action_href: path('app_institution_classroom_new'),
-                action_label: 'Yeni sınıf',
-            } only %}
-        {% else %}
-            {% for row in preview_classrooms %}
-                <a class="pui-row" href="{{ path('app_institution_classroom', {reference: row.reference}) }}">
-                    <span class="pui-mini-mark" aria-hidden="true">{{ row.sectionCode ?: row.name|slice(0, 3) }}</span>
-                    <span class="pui-row__body">
-                        <span class="pui-row__title">{{ row.name }}</span>
-                        <span class="pui-row__meta">
-                            {{ row.gradeLabel }}
-                            · {% if row.teacherCount > 0 %}{{ row.teacherCount }} öğretmen{% else %}Öğretmen atanmadı{% endif %}
-                            · {{ row.studentCount }} öğrenci
-                        </span>
-                    </span>
-                    {% if row.teacherCount < 1 %}
-                        <span class="pui-pill pui-pill--warn">Öğretmen yok</span>
-                    {% else %}
-                        <span class="pui-pill pui-pill--ok">{{ row.statusLabel }}</span>
+    <nav class="v3-tiles" aria-label="Kısayollar">
+        {{ v3.tile('class', 'Sınıf aç', path('app_institution_classroom_new'), 'blue') }}
+        {{ v3.tile('people', 'Öğrenci ekle', path('app_institution_students'), 'teal') }}
+        {{ v3.tile('mega', 'Duyuru yap', path('app_institution_announcements'), 'red') }}
+        {{ v3.tile('chart', 'Kazanım raporu', path('app_institution_mastery_report'), 'green') }}
+    </nav>
+
+    <div class="v3-lists">
+        <section class="v3-card" data-section="todo" aria-labelledby="institution-todo-title">
+            <div class="v3-card__head">
+                <h2 class="v3-card__title" id="institution-todo-title">Yapılacaklar</h2>
+                {% if todo_count > 0 %}<span class="v3-count pui-count">{{ todo_count }}</span>{% endif %}
+            </div>
+            {% if todo.isEmpty %}
+                <p class="v3-empty">Bekleyen kurulum işi yok. Sınıf ve davet durumları güncel.</p>
+            {% else %}
+                <ul class="v3-rows">
+                    {% if todo.classroomsWithoutTeacher > 0 %}
+                        {{ v3.row(todo.classroomsWithoutTeacher ~ ' sınıfta öğretmen yok', 'Aktif öğretmen ataması olmayan aktif sınıflar.', 'people', 'Öğretmen ata', path('app_institution_classrooms'), 'orange') }}
                     {% endif %}
-                </a>
-            {% endfor %}
-            {% if overview.classroomCount > preview_classrooms|length %}
-                <p class="pui-table-foot">{{ overview.classroomCount }} sınıftan {{ preview_classrooms|length }}’i gösteriliyor</p>
+                    {% if todo.pendingTeacherInvites > 0 %}
+                        {{ v3.row(todo.pendingTeacherInvites ~ ' öğretmen daveti bekliyor', 'Kabul edilmemiş, süresi dolmamış davetler.', 'mega', 'Davetleri gör', path('app_institution_teachers'), 'amber') }}
+                    {% endif %}
+                </ul>
             {% endif %}
-        {% endif %}
-    </section>
+        </section>
+
+        <section class="v3-card" aria-labelledby="institution-classrooms-title">
+            <div class="v3-card__head">
+                <h2 class="v3-card__title" id="institution-classrooms-title">Sınıflar</h2>
+                <span class="v3-count pui-count">{{ overview.classroomCount }}</span>
+                <a class="v3-link-pill" href="{{ path('app_institution_classrooms') }}">Tüm sınıflar</a>
+            </div>
+            {% if preview_classrooms is empty %}
+                <p class="v3-empty">Henüz sınıf yok. İlk sınıfı ekleyerek öğretmen ve öğrenci davetlerine başlayabilirsin. <a href="{{ path('app_institution_classroom_new') }}">Yeni sınıf</a></p>
+            {% else %}
+                <ul class="v3-rows">
+                    {% set c_tones = ['blue', 'teal', 'purple', 'green'] %}
+                    {% for row in preview_classrooms %}
+                        {% set meta = row.gradeLabel ~ ' · ' ~ (row.teacherCount > 0 ? row.teacherCount ~ ' öğretmen' : 'Öğretmen atanmadı') ~ ' · ' ~ row.studentCount ~ ' öğrenci' %}
+                        {{ v3.row(row.name, meta, 'class', row.teacherCount < 1 ? 'Öğretmen ata' : 'Aç', path('app_institution_classroom', {reference: row.reference}), row.teacherCount < 1 ? 'red' : c_tones[loop.index0 % 4]) }}
+                    {% endfor %}
+                </ul>
+                {% if overview.classroomCount > preview_classrooms|length %}
+                    <p class="v3-note">{{ overview.classroomCount }} sınıftan {{ preview_classrooms|length }}’i gösteriliyor</p>
+                {% endif %}
+            {% endif %}
+        </section>
+    </div>
 </div>
 {% endblock %}

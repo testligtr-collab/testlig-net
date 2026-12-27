@@ -54,9 +54,9 @@ test('empty teacher workspace shows zeros and no other draft', async ({ browser 
   await session.page.setViewportSize({ width: 1280, height: 900 });
   await session.page.emulateMedia({ reducedMotion: 'reduce' });
   await session.page.goto('/calisma-alani');
-  await expect(session.page.locator('[data-metric="drafts"] .pui-stat__value')).toHaveText('0');
+  await expect(session.page.locator('[data-metric="drafts"] .v3-stat__value')).toHaveText('0');
   // Empty teacher has no side classrooms card; zero lives in the top-row stat.
-  await expect(session.page.locator('[data-metric="classrooms"] .pui-stat__value')).toHaveText('0');
+  await expect(session.page.locator('[data-metric="classrooms"] .v3-stat__value')).toHaveText('0');
   await expect(session.page.locator('#review-queue')).toHaveCount(0);
   await expect(session.page.getByText(data.paths.foreignTitle)).toHaveCount(0);
   await expect(session.page.locator('[data-flow="draft"]')).toContainText('Güncel içerik yok');

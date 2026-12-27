@@ -28,7 +28,7 @@
     <section class="v3-hero" aria-labelledby="continue-heading">
         <h2 id="continue-heading" class="sr-only">Kaldığın yerden devam et</h2>
         <div class="v3-hero__text">
-            <span class="v3-hero__meta">{{ 'now'|locale_day }} · {{ profile.gradeLevel.value }}. sınıf</span>
+            <span class="v3-hero__meta">{{ 'now'|locale_day }} · {{ profile.gradeLevel.value }}. sınıf{% if institution_memberships is not empty %} · {{ institution_memberships[0].institutionName }}{% if institution_memberships[0].classroomNames is not empty %} · {{ institution_memberships[0].classroomNames|join(', ') }}{% endif %}{% endif %}</span>
             <h1 class="v3-hero__title" id="student-hero-title">Merhaba {{ user.firstName }}, {% if plan_left > 0 %}bugün {{ plan_left }} adımın var{% else %}bugünkü planın tamam{% endif %}</h1>
             {% if continue_test %}
                 <p class="v3-hero__lead">Kaldığın yer: {{ continue_test.title }} — {{ continue_test.subject }}{% if continue_test.classroomName %} · {{ continue_test.classroomName }}{% endif %} ({{ continue_test.stateLabel }})</p>
@@ -42,12 +42,7 @@
                 <a class="v3-btn v3-btn--white" href="{{ path('app_student_homeworks') }}">Ödevlerime git</a>
             </div>
         </div>
-        <div class="v3-hero__art" aria-hidden="true">
-            <img class="v3-hero__person" src="/images/panel/ogrenci.webp" alt="" width="277" height="360">
-            <img class="v3-hero__tigi" src="/images/panel/tigi.webp" alt="" width="145" height="240">
-            <span class="v3-hero__badge v3-hero__badge--a">{{ achievements.points }} puan</span>
-            <span class="v3-hero__badge v3-hero__badge--b">{{ achievements.streak.current > 0 ? 'Harika gidiyorsun!' : 'Hadi başlayalım!' }}</span>
-        </div>
+        {% include 'panel/_v3_hero_art.html.twig' with {art: 'ogrenci', badge_a: achievements.points ~ ' puan', badge_b: achievements.streak.current > 0 ? 'Harika gidiyorsun!' : 'Hadi başlayalım!'} only %}
     </section>
 
     <div class="v3-stats" data-section="achievements">
