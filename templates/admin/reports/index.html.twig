@@ -6,13 +6,19 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Raporlar' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page admin-reports-page tl-p4 tl-p4-detail">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Sistem',
-            title: 'Raporlar',
-            description: 'Platform testlerinin sonuç ekranına buradan geçebilirsin. Kurum testleri bu listede yer almaz.'
-        } only %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="sys-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Platform testleri</span>
+                <h1 class="edu-hero__title" id="sys-title">Raporlar</h1>
+                <p class="edu-hero__lead">Platform testlerinin sonuç ekranına buradan geçebilirsin. Kurum testleri bu listede yer almaz.</p>
+            </div>
+        </section>
+        </div>
 
         {% if rows is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {

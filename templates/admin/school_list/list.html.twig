@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Okul listesi' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set filter_query = {
         q: filters.q,
@@ -24,15 +26,16 @@
     {% endfor %}
 
     <div class="container-xl aui-page admin-school-list" data-testid="admin-school-list">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Sistem',
-            title: 'Okul listesi',
-            description: 'Türkiye’deki devlet ve özel okullar. Öğrenci ve öğretmenler üye olurken buradan seçer. Kurum (paket alan okul) ayrı bir kayıttır; buradan eşleştirilir.',
-            actions: [
-                { kind: 'secondary', label: 'Excel ile yükle', href: path('app_admin_school_import'), testid: 'school-import-link' },
-                { kind: 'create', label: '+ Okul ekle', href: path('app_admin_school_new', filters.district ? { district: filters.district } : {}), testid: 'school-add-link' }
-            ]
-        } only %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="sys-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Okul kayıtları</span>
+                <h1 class="edu-hero__title" id="sys-title">Okul listesi</h1>
+                <p class="edu-hero__lead">Türkiye’deki devlet ve özel okullar. Öğrenci ve öğretmenler üye olurken buradan seçer. Kurum (paket alan okul) ayrı bir kayıttır; buradan eşleştirilir.</p>
+            </div>
+            <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg" href="{{ path('app_admin_school_import') }}" data-testid="school-import-link">Excel ile yükle</a><a class="edu-btn edu-btn--lg edu-btn--primary aui-btn--create" href="{{ path('app_admin_school_new', filters.district ? { district: filters.district } : {}) }}" data-testid="school-add-link">+ Okul ekle</a></div>
+        </section>
+        </div>
 
         {% if pending_count > 0 %}
             <section class="card admin-school-suggestions" aria-labelledby="school-suggestions-heading" data-testid="school-suggestions">
