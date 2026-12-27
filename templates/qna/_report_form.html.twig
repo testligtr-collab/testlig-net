@@ -1,0 +1,27 @@
+{% if already_reported %}
+    <p class="pui-field-help" role="status" data-testid="qna-report-done">Bu içeriği zaten bildirdin. Teşekkürler.</p>
+{% else %}
+    <form method="post" action="{{ action }}" class="pui-form qna-report-form" data-testid="qna-report-form">
+        <input type="hidden" name="_token" value="{{ csrf_token(csrf_report_id) }}">
+        <fieldset>
+            <legend>{{ legend }}</legend>
+            {% if report_error %}
+                <p class="pui-field-error" role="alert">{{ report_error }}</p>
+            {% endif %}
+            <div class="pui-field">
+                <label for="qna-report-reason">Neden</label>
+                <select id="qna-report-reason" name="reason" required>
+                    <option value="">Neden seç</option>
+                    {% for reason in report_reasons %}
+                        <option value="{{ reason.value }}">{{ reason.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="pui-field">
+                <label for="qna-report-note">Not (isteğe bağlı)</label>
+                <textarea id="qna-report-note" name="note" rows="3" maxlength="{{ note_max }}"></textarea>
+            </div>
+            <button type="submit" class="btn btn--ghost">Bildir</button>
+        </fieldset>
+    </form>
+{% endif %}

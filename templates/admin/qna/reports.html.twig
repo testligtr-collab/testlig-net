@@ -1,0 +1,70 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Soru-cevap bildirimleri — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        workspace: workspace_shell|default(false),
+        current_label: 'Bildirimler',
+        trail: [
+            { label: 'Soru-cevap', href: path('app_admin_qna') },
+            { label: 'Moderasyon', href: path('app_admin_qna_moderation') }
+        ]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Soru-Cevap',
+            title: 'Soru-cevap bildirimleri',
+            description: 'Kullanıcı şikâyetlerini incele. Bildirimi kapatmak soruyu gizlemez; gizleme mevcut moderasyon ekranındadır.'
+        } only %}
+
+        <p>
+            <a href="{{ path('app_admin_qna_moderation') }}">Moderasyon kuyruğuna dön</a>
+            · Açık bildirim: {{ open_count }}
+        </p>
+
+        <nav class="pui-actions" aria-label="Bildirim durumu">
+            <a href="{{ path('app_admin_qna_reports', {durum: 'acik'}) }}"{% if active_status == 'acik' %} aria-current="page"{% endif %}>Açık</a>
+            <a href="{{ path('app_admin_qna_reports', {durum: 'islem'}) }}"{% if active_status == 'islem' %} aria-current="page"{% endif %}>İşlem yapıldı</a>
+            <a href="{{ path('app_admin_qna_reports', {durum: 'yersiz'}) }}"{% if active_status == 'yersiz' %} aria-current="page"{% endif %}>Yersiz</a>
+            <a href="{{ path('app_admin_qna_reports', {durum: 'tumu'}) }}"{% if active_status == 'tumu' %} aria-current="page"{% endif %}>Tümü</a>
+        </nav>
+
+        {% for message in app.flashes('success') %}
+            <div class="admin-flash admin-flash--success" role="status">{{ message }}</div>
+        {% endfor %}
+        {% for message in app.flashes('error') %}
+            <div class="admin-flash admin-flash--error" role="alert">{{ message }}</div>
+        {% endfor %}
+
+        {% if rows is empty %}
+            <p role="status" data-testid="admin-qna-reports-empty">Bu durumda bildirim yok.</p>
+        {% else %}
+            <ul class="pui-stack" data-testid="admin-qna-reports-list">
+                {% for row in rows %}
+                    <li class="card">
+                        <div class="card-body">
+                            <p><strong>{{ row.target_label }}</strong> · {{ row.reason_label }} · {{ row.status_label }}</p>
+                            <p class="muted">{{ row.created_at_local }}</p>
+                            {% if row.note %}
+                                <p>{{ row.note }}</p>
+                            {% endif %}
+                            <p><a href="{{ path('app_admin_qna_moderation_show', {id: row.question_id}) }}">Soruyu moderasyonda aç</a></p>
+                            {% if row.open %}
+                                <form method="post" action="{{ path('app_admin_qna_report_close', {id: row.id}) }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token(row.csrf_id) }}">
+                                    <button type="submit" name="outcome" value="resolved" class="btn btn--primary">İşlem yapıldı</button>
+                                    <button type="submit" name="outcome" value="dismissed" class="btn btn--ghost">Yersiz</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+{% endblock %}

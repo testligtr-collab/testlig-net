@@ -266,6 +266,8 @@ final class SecurityAuditMetadataSanitizer
         'qna_scope',
         'qna_expert_assignment_id',
         'qna_public_publication_id',
+        'qna_content_report_id',
+        'qna_report_target',
         'old_visibility',
         'visibility',
         // M27-news Blog (identifiers / status / version only; never post title/summary/body, author email, or form data).

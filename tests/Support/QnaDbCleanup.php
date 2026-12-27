@@ -19,6 +19,7 @@ final class QnaDbCleanup
             $connection->executeStatement("DELETE FROM user_notifications WHERE type = 'qna_answered'");
         }
         foreach ([
+            'qna_content_reports',
             'qna_public_publications',
             'qna_answers',
             'qna_questions',
@@ -36,6 +37,7 @@ final class QnaDbCleanup
     {
         $schema = $connection->createSchemaManager();
         foreach ([
+            'qna_content_reports',
             'qna_public_publications',
             'qna_answers',
             'qna_questions',

@@ -19,6 +19,8 @@
             description: 'Platform sorularını ders ve görünürlüğe göre incele; gerekçeyle gizle veya geri aç.'
         } only %}
 
+        <p><a href="{{ path('app_admin_qna_reports') }}">Kullanıcı bildirimleri</a></p>
+
         <div class="visually-hidden" data-testid="admin-qna-moderation-metrics">
             {% include 'admin/_ui/stat_row.html.twig' with {
                 aria_label: 'Görünürlük özeti',

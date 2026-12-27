@@ -189,6 +189,38 @@ final class QnaManagerTest extends KernelTestCase
         }
     }
 
+    public function testDailyQuestionLimitIsPerStudentAndIstanbulDay(): void
+    {
+        $world = $this->seedPlatformAndInstitutionWorld('qna_day');
+        $manager = static::getContainer()->get(QnaQuestionManager::class);
+        self::assertInstanceOf(QnaQuestionManager::class, $manager);
+
+        for ($i = 1; $i <= QnaQuestionManager::DAILY_QUESTION_LIMIT; ++$i) {
+            $created = $manager->create(
+                $world['student'],
+                $world['platformSubject']->getSlug(),
+                $world['platformUnit']->getSlug(),
+                $world['platformTopic']->getSlug(),
+                'Gunluk sinir sorusu '.$i.' metni',
+            );
+            self::assertSame(QnaQuestionStatus::Pending, $created->getStatus());
+        }
+
+        try {
+            $manager->create(
+                $world['student'],
+                $world['platformSubject']->getSlug(),
+                $world['platformUnit']->getSlug(),
+                $world['platformTopic']->getSlug(),
+                'On birinci gunluk soru metni',
+            );
+            self::fail('The eleventh question of the Istanbul day must be rejected.');
+        } catch (QnaException $exception) {
+            self::assertSame(QnaException::REASON_RATE_LIMITED, $exception->getReason());
+            self::assertStringContainsString('Bugünkü soru hakkın doldu', $exception->getMessage());
+        }
+    }
+
     public function testDoctrineExpertScopeResolverFailsClosedWithSelfProfileAndInstitutionCourseAssignment(): void
     {
         $world = $this->seedPlatformAndInstitutionWorld('qna_scope');

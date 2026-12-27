@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Dto\QnaStudentQuestionDetail;
 use App\Entity\User;
+use App\Enum\QnaContentReportReason;
+use App\Enum\QnaContentReportTarget;
 use App\Enum\UserRole;
 use App\Exception\QnaException;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\FreshUserLoader;
+use App\Service\Qna\QnaContentReportManager;
 use App\Service\Qna\QnaQuestionManager;
 use App\Service\Qna\QnaStudentQuery;
 use App\Service\Qna\QnaStudentTopicResolver;
@@ -33,6 +37,7 @@ use Symfony\Component\Uid\Uuid;
 final class StudentQnaController extends AbstractController
 {
     private const CSRF_CREATE = 'student_qna_create';
+    private const CSRF_REPORT_PREFIX = 'student_qna_report_';
     private const ID = '[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
 
     public function __construct(
@@ -42,6 +47,7 @@ final class StudentQnaController extends AbstractController
         private readonly QnaStudentTopicResolver $topicResolver,
         private readonly QnaStudentQuery $studentQuery,
         private readonly QnaQuestionManager $questionManager,
+        private readonly QnaContentReportManager $reportManager,
     ) {
     }
 
@@ -163,9 +169,72 @@ final class StudentQnaController extends AbstractController
             throw new NotFoundHttpException('Not Found');
         }
 
+        return $this->renderStudentShow($actor, $detail);
+    }
+
+    #[Route('/{id}/bildir', name: 'app_student_qna_report', methods: ['POST'], requirements: ['id' => self::ID])]
+    public function report(Request $request, string $id): Response
+    {
+        $actor = $this->requireActiveStudent();
+        if ($actor instanceof Response) {
+            return $actor;
+        }
+
+        $questionId = Uuid::fromString($id);
+        $detail = $this->studentQuery->detailForStudent($actor, $questionId);
+        if (null === $detail) {
+            throw new NotFoundHttpException('Not Found');
+        }
+
+        if (!$this->isCsrfTokenValid(self::CSRF_REPORT_PREFIX.$id, $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
+        }
+
+        try {
+            $this->reportManager->reportStudentAnswer(
+                $actor,
+                $questionId,
+                $request->request->getString('reason'),
+                $request->request->getString('note'),
+            );
+            $this->addFlash('success', 'Bildirimin alındı. İnceleme kuyruğuna eklendi.');
+
+            return $this->redirectToRoute('app_student_qna_show', ['id' => $id], Response::HTTP_SEE_OTHER);
+        } catch (QnaException $exception) {
+            if (QnaException::REASON_UNAUTHORIZED === $exception->getReason()) {
+                throw new AccessDeniedHttpException('Bu işlem için yetkiniz yok.');
+            }
+            if (QnaException::REASON_NOT_FOUND === $exception->getReason()) {
+                throw new NotFoundHttpException('Not Found');
+            }
+
+            $status = QnaException::REASON_RATE_LIMITED === $exception->getReason()
+                ? Response::HTTP_TOO_MANY_REQUESTS
+                : Response::HTTP_UNPROCESSABLE_ENTITY;
+
+            return $this->renderStudentShow($actor, $detail, $exception->getMessage(), $status);
+        }
+    }
+
+    private function renderStudentShow(
+        User $actor,
+        QnaStudentQuestionDetail $detail,
+        ?string $reportError = null,
+        int $status = Response::HTTP_OK,
+    ): Response {
+        $question = $this->reportManager->findQuestionForStudent($actor, Uuid::fromString($detail->id));
+        $canReport = $detail->answered && !$detail->moderated && null !== $question;
+        $alreadyReported = $canReport && $this->reportManager->alreadyReported($actor, $question, QnaContentReportTarget::Answer);
+
         return $this->render('student/qna/show.html.twig', [
             'detail' => $detail,
-        ]);
+            'can_report' => $canReport,
+            'already_reported' => $alreadyReported,
+            'report_reasons' => QnaContentReportReason::cases(),
+            'report_error' => $reportError,
+            'csrf_report_id' => self::CSRF_REPORT_PREFIX.$detail->id,
+            'note_max' => 500,
+        ], new Response(status: $status));
     }
 
     private function requireActiveStudent(): User|Response

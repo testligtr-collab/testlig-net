@@ -26,6 +26,9 @@ final class QnaException extends \RuntimeException
     public const REASON_INVALID_PUBLICATION_TRANSITION = 'invalid_publication_transition';
     public const REASON_SOURCE_NOT_ELIGIBLE = 'source_not_eligible';
     public const REASON_PUBLICATION_CONFLICT = 'publication_conflict';
+    public const REASON_INVALID_REPORT = 'invalid_report';
+    public const REASON_ALREADY_REPORTED = 'already_reported';
+    public const REASON_REPORT_NOT_FOUND = 'report_not_found';
 
     private function __construct(
         string $message,
@@ -92,6 +95,26 @@ final class QnaException extends \RuntimeException
     public static function rateLimited(): self
     {
         return new self('Çok sık istek gönderildi. Lütfen biraz sonra tekrar deneyin.', self::REASON_RATE_LIMITED);
+    }
+
+    public static function dailyQuestionLimitReached(): self
+    {
+        return new self('Bugünkü soru hakkın doldu. Yarın yeniden soru sorabilirsin.', self::REASON_RATE_LIMITED);
+    }
+
+    public static function invalidReport(string $message): self
+    {
+        return new self($message, self::REASON_INVALID_REPORT);
+    }
+
+    public static function alreadyReported(): self
+    {
+        return new self('Bu içeriği zaten bildirdin. Teşekkürler!', self::REASON_ALREADY_REPORTED);
+    }
+
+    public static function reportNotFound(): self
+    {
+        return new self('Bildirim kaydı bulunamadı.', self::REASON_REPORT_NOT_FOUND);
     }
 
     public static function conflict(): self

@@ -42,6 +42,17 @@
                         {% if detail.answeredAtLocal %}
                             <p class="pui-field-help">Yanıtlandı: {{ detail.answeredAtLocal }}</p>
                         {% endif %}
+                        {% if can_report|default(false) %}
+                            {% include 'qna/_report_form.html.twig' with {
+                                action: path('app_student_qna_report', {id: detail.id}),
+                                already_reported: already_reported|default(false),
+                                report_reasons: report_reasons|default([]),
+                                report_error: report_error|default(null),
+                                csrf_report_id: csrf_report_id,
+                                note_max: note_max|default(500),
+                                legend: 'Yanıtı bildir'
+                            } only %}
+                        {% endif %}
                     {% else %}
                         <p class="pui-field-help" role="status">Sorun henüz yanıtlanmadı. Yetkili bir uzman yanıtladığında burada görünecektir.</p>
                     {% endif %}

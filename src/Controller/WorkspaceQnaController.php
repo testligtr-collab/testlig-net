@@ -5,13 +5,17 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Controller\Admin\AdminBaseController;
+use App\Dto\QnaExpertQuestionDetail;
 use App\Entity\User;
+use App\Enum\QnaContentReportReason;
+use App\Enum\QnaContentReportTarget;
 use App\Exception\QnaException;
 use App\Repository\QnaQuestionRepository;
 use App\Security\AdminAuthorization;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\FreshUserLoader;
 use App\Service\Qna\QnaAnswerManager;
+use App\Service\Qna\QnaContentReportManager;
 use App\Service\Qna\QnaExpertQuery;
 use App\Service\Qna\QnaExpertScopeResolverInterface;
 use App\Service\Qna\QnaText;
@@ -33,6 +37,7 @@ use Symfony\Component\Uid\Uuid;
 final class WorkspaceQnaController extends AdminBaseController
 {
     private const CSRF_ANSWER = 'workspace_qna_answer';
+    private const CSRF_REPORT_PREFIX = 'workspace_qna_report_';
     private const ID = '[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
 
     public function __construct(
@@ -43,6 +48,7 @@ final class WorkspaceQnaController extends AdminBaseController
         private readonly QnaExpertQuery $expertQuery,
         private readonly QnaQuestionRepository $questions,
         private readonly QnaAnswerManager $answerManager,
+        private readonly QnaContentReportManager $reportManager,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -76,6 +82,62 @@ final class WorkspaceQnaController extends AdminBaseController
             throw new NotFoundHttpException('Soru kaydı bulunamadı.');
         }
 
+        return $this->renderExpertShow($actor, $detail);
+    }
+
+    #[Route('/{id}/bildir', name: 'app_workspace_qna_report', methods: ['POST'], requirements: ['id' => self::ID])]
+    public function report(Request $request, string $id): Response
+    {
+        $actor = $this->requireExpertActor();
+        $questionId = Uuid::fromString($id);
+        $this->assertScopeAllowsQuestion($actor, $questionId);
+
+        if (!$this->isCsrfTokenValid(self::CSRF_REPORT_PREFIX.$id, $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
+        }
+
+        $detail = $this->expertQuery->detailForExpert($actor, $questionId);
+        if (null === $detail) {
+            throw new NotFoundHttpException('Soru kaydı bulunamadı.');
+        }
+
+        try {
+            $this->reportManager->reportExpertQuestion(
+                $actor,
+                $questionId,
+                $request->request->getString('reason'),
+                $request->request->getString('note'),
+            );
+            $this->addFlash('success', 'Bildirim alındı. Moderasyon kuyruğuna eklendi.');
+
+            return $this->redirectToRoute('app_workspace_qna_show', ['id' => $id], Response::HTTP_SEE_OTHER);
+        } catch (QnaException $exception) {
+            $reason = $exception->getReason();
+            if (QnaException::REASON_UNAUTHORIZED === $reason) {
+                throw new AccessDeniedHttpException('Bu işlem için yetkiniz yok.');
+            }
+            if (QnaException::REASON_NOT_FOUND === $reason) {
+                throw new NotFoundHttpException('Soru kaydı bulunamadı.');
+            }
+
+            $status = QnaException::REASON_RATE_LIMITED === $reason
+                ? Response::HTTP_TOO_MANY_REQUESTS
+                : Response::HTTP_UNPROCESSABLE_ENTITY;
+
+            return $this->renderExpertShow($actor, $detail, $exception->getMessage(), $status);
+        }
+    }
+
+    private function renderExpertShow(
+        User $actor,
+        QnaExpertQuestionDetail $detail,
+        ?string $reportError = null,
+        int $status = Response::HTTP_OK,
+    ): Response {
+        $question = $this->questions->findFreshById(Uuid::fromString($detail->id));
+        $alreadyReported = null !== $question
+            && $this->reportManager->alreadyReported($actor, $question, QnaContentReportTarget::Question);
+
         return $this->renderAdmin('workspace/qna/show.html.twig', [
             'detail' => $detail,
             'answer_text' => '',
@@ -83,7 +145,41 @@ final class WorkspaceQnaController extends AdminBaseController
             'answer_min' => QnaText::ANSWER_MIN,
             'answer_max' => QnaText::ANSWER_MAX,
             'csrf_token_id' => self::CSRF_ANSWER,
-        ]);
+            'already_reported' => $alreadyReported,
+            'report_reasons' => QnaContentReportReason::cases(),
+            'report_error' => $reportError,
+            'csrf_report_id' => self::CSRF_REPORT_PREFIX.$detail->id,
+            'note_max' => 500,
+        ], new Response(status: $status));
+    }
+
+    /**
+     * @param array<string, string> $errors
+     */
+    private function renderExpertShowWithAnswer(
+        User $actor,
+        QnaExpertQuestionDetail $detail,
+        string $answerText,
+        array $errors,
+        int $status,
+    ): Response {
+        $question = $this->questions->findFreshById(Uuid::fromString($detail->id));
+        $alreadyReported = null !== $question
+            && $this->reportManager->alreadyReported($actor, $question, QnaContentReportTarget::Question);
+
+        return $this->renderAdmin('workspace/qna/show.html.twig', [
+            'detail' => $detail,
+            'answer_text' => $answerText,
+            'errors' => $errors,
+            'answer_min' => QnaText::ANSWER_MIN,
+            'answer_max' => QnaText::ANSWER_MAX,
+            'csrf_token_id' => self::CSRF_ANSWER,
+            'already_reported' => $alreadyReported,
+            'report_reasons' => QnaContentReportReason::cases(),
+            'report_error' => null,
+            'csrf_report_id' => self::CSRF_REPORT_PREFIX.$detail->id,
+            'note_max' => 500,
+        ], new Response(status: $status));
     }
 
     #[Route('/{id}/yanitla', name: 'app_workspace_qna_answer', methods: ['POST'], requirements: ['id' => self::ID])]
@@ -134,14 +230,7 @@ final class WorkspaceQnaController extends AdminBaseController
             throw new NotFoundHttpException('Soru kaydı bulunamadı.');
         }
 
-        return $this->renderAdmin('workspace/qna/show.html.twig', [
-            'detail' => $detail,
-            'answer_text' => $answerText,
-            'errors' => $errors,
-            'answer_min' => QnaText::ANSWER_MIN,
-            'answer_max' => QnaText::ANSWER_MAX,
-            'csrf_token_id' => self::CSRF_ANSWER,
-        ], new Response(status: $status));
+        return $this->renderExpertShowWithAnswer($actor, $detail, $answerText, $errors, $status);
     }
 
     private function requireExpertActor(): User

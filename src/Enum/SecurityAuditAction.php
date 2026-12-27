@@ -252,6 +252,8 @@ enum SecurityAuditAction: string
     case QnaPublicPublicationUpdated = 'qna_public_publication_updated';
     case QnaPublicPublicationPublished = 'qna_public_publication_published';
     case QnaPublicPublicationUnpublished = 'qna_public_publication_unpublished';
+    case QnaContentReported = 'qna_content_reported';
+    case QnaContentReportClosed = 'qna_content_report_closed';
     case BlogCategoryCreated = 'blog_category_created';
     case BlogPostCreated = 'blog_post_created';
     case BlogPostUpdated = 'blog_post_updated';

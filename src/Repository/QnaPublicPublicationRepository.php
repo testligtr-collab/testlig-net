@@ -46,6 +46,20 @@ class QnaPublicPublicationRepository extends ServiceEntityRepository
         return $pub instanceof QnaPublicPublication ? $pub : null;
     }
 
+    public function findOneBySlug(string $slug): ?QnaPublicPublication
+    {
+        $pub = $this->createQueryBuilder('p')
+            ->innerJoin('p.question', 'q')->addSelect('q')
+            ->andWhere('p.slug = :slug')
+            ->setParameter('slug', $slug)
+            ->setMaxResults(1)
+            ->getQuery()
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getOneOrNullResult();
+
+        return $pub instanceof QnaPublicPublication ? $pub : null;
+    }
+
     public function slugExists(string $slug): bool
     {
         $id = $this->createQueryBuilder('p')
