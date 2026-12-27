@@ -129,9 +129,9 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertStringContainsString('styles/workspace', $html);
         self::assertSelectorExists('.panel-shell');
         self::assertSelectorExists('.pui-page');
-        self::assertSelectorExists('.pui-page-head');
-        self::assertSelectorExists('.pui-stat');
-        self::assertSelectorExists('.pui-stat__icon');
+        self::assertSelectorExists('.v3-hero');
+        self::assertSelectorExists('.v3-stat');
+        self::assertSelectorExists('.v3-chip');
         self::assertSelectorExists('.pui-view-tabs.ws-tabs');
         self::assertSelectorExists('.pui-view-tab');
         self::assertSelectorNotExists('.pui-shell');

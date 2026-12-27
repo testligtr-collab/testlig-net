@@ -1,0 +1,73 @@
+{# Sürüm 3 panel ana sayfa bileşenleri. Yüzdeler ve yükseklikler SVG öznitelikleriyle (CSP: inline stil yok). #}
+
+{% macro stat(icon, label, value, note, tone, percent, attrs, href) %}
+    {% set pct = max(0, min(100, percent|default(0)))|round %}
+    {% set attrs = attrs|default({}) %}
+    {% if href|default(null) %}<a href="{{ href }}" class="v3-card v3-stat pui-tone--{{ tone }}"{% for k, v in attrs %} {{ k }}="{{ v }}"{% endfor %}>{% else %}<div class="v3-card v3-stat pui-tone--{{ tone }}"{% for k, v in attrs %} {{ k }}="{{ v }}"{% endfor %}>{% endif %}
+        <div class="v3-stat__head">
+            <span class="v3-chip" aria-hidden="true">{% include 'panel/_v3_icon.html.twig' with {name: icon, size: 20} only %}</span>
+            <span class="v3-stat__label">{{ label }}</span>
+        </div>
+        <div class="v3-stat__value workspace-metric__value">{{ value }}</div>
+        <svg class="v3-bar" viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label="%{{ pct }}">
+            <rect class="v3-bar__track" x="0" y="0" width="100" height="8" rx="4"></rect>
+            {% if pct > 0 %}<rect class="v3-bar__fill" x="0" y="0" width="{{ pct }}" height="8" rx="4"></rect>{% endif %}
+        </svg>
+        <div class="v3-stat__note">{{ note }}</div>
+    {% if href|default(null) %}</a>{% else %}</div>{% endif %}
+{% endmacro %}
+
+{% macro chart(title, unit, days) %}
+    {% set tones = ['blue', 'purple', 'pink', 'orange', 'amber', 'green', 'teal'] %}
+    {% set top = max(1, max(days|map(d => d.count))) %}
+    <section class="v3-card v3-card--wide">
+        <div class="v3-card__head">
+            <h2 class="v3-card__title">{{ title }}</h2>
+            <span class="v3-card__meta">{{ unit }}</span>
+        </div>
+        <svg class="v3-chart" viewBox="0 0 490 160" role="img" aria-label="{{ title }}: {% for d in days %}{{ d.label }} {{ d.count }}{% if not loop.last %}, {% endif %}{% endfor %}">
+            {% set step = 490 / max(1, days|length) %}
+            {% for d in days %}
+                {% set h = d.count > 0 ? max(6, (d.count / top * 110)|round) : 6 %}
+                {% set x = (loop.index0 * step + step / 2 - 17)|round %}
+                <text class="v3-chart__value" x="{{ x + 17 }}" y="{{ 128 - h - 8 }}" text-anchor="middle">{{ d.count }}</text>
+                <rect class="pui-tone--{{ tones[loop.index0] }}" x="{{ x }}" y="{{ 128 - h }}" width="34" height="{{ h }}" rx="10"{% if d.count == 0 %} opacity=".25"{% endif %}></rect>
+                <text class="v3-chart__day" x="{{ x + 17 }}" y="152" text-anchor="middle">{{ d.label }}</text>
+            {% endfor %}
+        </svg>
+    </section>
+{% endmacro %}
+
+{% macro ring(title, percent, note) %}
+    {% set pct = max(0, min(100, percent|default(0)))|round %}
+    {% set c = 2 * 3.14159 * 52 %}
+    <section class="v3-card v3-card--narrow">
+        <h2 class="v3-card__title">{{ title }}</h2>
+        <svg class="v3-ring" viewBox="0 0 140 140" role="img" aria-label="{{ title }} %{{ pct }}">
+            <circle class="v3-ring__track" cx="70" cy="70" r="52" stroke-width="18"></circle>
+            {% if pct > 0 %}<circle class="v3-ring__fill" cx="70" cy="70" r="52" stroke-width="18" stroke-dasharray="{{ (c * pct / 100)|round(1) }} {{ c|round(1) }}" transform="rotate(-90 70 70)"></circle>{% endif %}
+            <text class="v3-ring__value" x="70" y="74" text-anchor="middle">%{{ pct }}</text>
+            <text class="v3-ring__label" x="70" y="94" text-anchor="middle">tamam</text>
+        </svg>
+        <div class="v3-ring-note">{{ note }}</div>
+    </section>
+{% endmacro %}
+
+{% macro tile(icon, label, href, tone) %}
+    <a class="v3-tile pui-tone--{{ tone }}" href="{{ href }}">
+        <span class="v3-tile__icon" aria-hidden="true">{% include 'panel/_v3_icon.html.twig' with {name: icon, size: 22} only %}</span>
+        <span class="v3-tile__label">{{ label }}<span class="v3-tile__arrow" aria-hidden="true">→</span></span>
+    </a>
+{% endmacro %}
+
+{% macro row(title, meta, icon, button, href, tone, attrs) %}
+    {% set attrs = attrs|default({}) %}
+    <li class="v3-row pui-tone--{{ tone }}{% if attrs.class is defined %} {{ attrs.class }}{% endif %}"{% for k, v in attrs %}{% if k != 'class' %} {{ k }}="{{ v }}"{% endif %}{% endfor %}>
+        <span class="v3-chip v3-chip--soft" aria-hidden="true">{% include 'panel/_v3_icon.html.twig' with {name: icon, size: 19} only %}</span>
+        <span class="v3-row__body">
+            <a class="v3-row__title" href="{{ href }}">{{ title }}</a>
+            {% if meta %}<span class="v3-row__meta">{{ meta }}</span>{% endif %}
+        </span>
+        <span class="v3-row__btn" aria-hidden="true">{{ button }}</span>
+    </li>
+{% endmacro %}

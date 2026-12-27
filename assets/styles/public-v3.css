@@ -1249,6 +1249,40 @@ body.public-v3 .auth-card .form-help {
     font-size: 0.85rem;
 }
 
+/* Ana sayfa "İzlemekle kalma" kartları: üç kart aynı hizada, yazılar kart kenarına yapışmaz. */
+body.public-v3 .hp-path-card {
+    display: flex;
+    flex-direction: column;
+}
+body.public-v3 .hp-path-card__figure {
+    position: relative;
+    margin: 0;
+}
+body.public-v3 .hp-path-card__figure img {
+    display: block;
+    border-radius: 0;
+}
+body.public-v3 .hp-path-card__figure .hp-sample-caption {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 248, 232, .96);
+    font-size: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .12);
+}
+body.public-v3 .hp-path-card h3 {
+    margin: 18px 20px 8px;
+}
+body.public-v3 .hp-path-card p {
+    margin: 0 20px 14px;
+}
+body.public-v3 .hp-path-card .hp-text-link {
+    margin: auto 20px 20px;
+
 /* Ana sayfa — sıkı düzen (27.12.2026): kartlar küçük, resimler kısa, bölümler arası boşluk az. */
 body.public-v3.homepage-v2 .hp-section,
 body.public-v3.homepage-v2 .hp-showcase {

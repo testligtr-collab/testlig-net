@@ -22,6 +22,8 @@ final class ParentDashboardController extends AbstractController
     public function __construct(
         private readonly ParentStudentLinkCodeManager $links,
         private readonly ParentLinkQuery $query,
+        private readonly \App\Learning\StudentWeeklyActivity $weekly,
+        private readonly \App\Learning\StudentDailyPlan $dailyPlan,
     ) {
     }
 
@@ -62,11 +64,15 @@ final class ParentDashboardController extends AbstractController
             }
         }
 
+        $student = $this->query->studentForParent($parent, $selected->reference);
+
         return $this->render('parent/dashboard.html.twig', [
             'parent_name' => $parent->getFirstName(),
             'children' => $children,
             'selected' => $selected,
             'selected_average' => $scored > 0 ? (int) round($scoreSum / $scored) : null,
+            'week' => null !== $student ? $this->weekly->forStudent($student) : null,
+            'plan' => null !== $student ? $this->dailyPlan->forStudent($student) : null,
         ]);
     }
 

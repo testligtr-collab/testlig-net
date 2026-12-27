@@ -18,6 +18,18 @@ export default class extends Controller {
             }
         };
         this.onScroll = () => this.markScroll();
+        // Panel sidebar "Tigi'ye sor" link: opens the widget when it is on the page; otherwise the link
+        // simply goes to Destek.
+        this.onOpenLink = (event) => {
+            const link = event.target instanceof Element ? event.target.closest('[data-tigi-open]') : null;
+            if (link && this.hasWinTarget) {
+                event.preventDefault();
+                if (this.winTarget.hidden) {
+                    this.open();
+                }
+            }
+        };
+        document.addEventListener('click', this.onOpenLink);
         document.addEventListener('keydown', this.onKey);
         window.addEventListener('scroll', this.onScroll, { passive: true });
         if (this.hasWinTarget) {
@@ -27,6 +39,7 @@ export default class extends Controller {
     }
 
     disconnect() {
+        document.removeEventListener('click', this.onOpenLink);
         document.removeEventListener('keydown', this.onKey);
         window.removeEventListener('scroll', this.onScroll);
         window.clearTimeout(this.scrollTimer);

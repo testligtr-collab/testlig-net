@@ -84,7 +84,7 @@ final class ParentPanelControllerTest extends WebTestCase
         self::assertStringContainsString('no-store', $cache);
         self::assertStringContainsString('private', $cache);
         self::assertStringContainsString('noindex', (string) $client->getResponse()->headers->get('X-Robots-Tag'));
-        self::assertStringContainsString('Merhaba, Murat', $html);
+        self::assertStringContainsString('Merhaba Murat', $html);
         self::assertStringContainsString('Ada Yılmaz', $html);
         self::assertStringContainsString('5. sınıf', $html);
         self::assertStringNotContainsString('secret-student@example.com', $html);

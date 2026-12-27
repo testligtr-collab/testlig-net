@@ -1,0 +1,142 @@
+/* Öğretmen başvuruları — sürüm 3 (onaylı tasarım tuvali) */
+.tapp { display: flex; flex-direction: column; gap: 22px; color: #0F172A; padding-bottom: 8px; }
+.tapp a { text-decoration: none; }
+
+/* Karşılama kartı */
+.tapp .tapp-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 26px 28px; border-radius: 24px; background: #FFF4EA; border: 1px solid #FED7AA; }
+.tapp .tapp-hero__text { flex: 1 1 360px; align-self: stretch; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tapp .tapp-hero__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tapp .tapp-chip { background: #fff; color: #C2410C; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 12px; border: 1px solid #FED7AA; letter-spacing: .02em; }
+.tapp .tapp-link-btn { margin-left: auto; display: inline-flex; align-items: center; border: 1px solid #E5E9F2; border-radius: 12px; padding: 7px 14px; font-weight: 700; font-size: 13px; color: #0F172A; background: #fff; }
+.tapp .tapp-link-btn + .tapp-link-btn { margin-left: 0; }
+.tapp .tapp-link-btn:hover { border-color: #FDBA74; color: #9A3412; }
+.tapp .tapp-hero__title { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; color: #0F172A; }
+.tapp .tapp-hero__lead { margin: 0; font-size: 15px; color: #475569; max-width: 540px; line-height: 1.5; }
+
+.tapp .tapp-stats { flex: 1 1 420px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tapp .tapp-stat { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 2px solid #FDE7C7; border-radius: 18px; padding: 14px 16px; color: #0F172A; transition: border-color .15s, transform .15s; }
+.tapp .tapp-stat:hover { transform: translateY(-1px); }
+.tapp .tapp-stat__label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.tapp .tapp-stat__icon { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
+.tapp .tapp-stat__value { font-size: 28px; font-weight: 800; line-height: 1.1; }
+.tapp .tapp-stat--pending .tapp-stat__label { color: #92400E; }
+.tapp .tapp-stat--pending .tapp-stat__icon { background: #FEF3C7; color: #B45309; }
+.tapp .tapp-stat--pending.is-active, .tapp .tapp-stat--pending:hover { border-color: #F59E0B; }
+.tapp .tapp-stat--approved .tapp-stat__label { color: #166534; }
+.tapp .tapp-stat--approved .tapp-stat__icon { background: #DCFCE7; color: #15803D; }
+.tapp .tapp-stat--approved.is-active, .tapp .tapp-stat--approved:hover { border-color: #22C55E; }
+.tapp .tapp-stat--rejected .tapp-stat__label { color: #9F1239; }
+.tapp .tapp-stat--rejected .tapp-stat__icon { background: #FFE4E6; color: #BE123C; }
+.tapp .tapp-stat--rejected.is-active, .tapp .tapp-stat--rejected:hover { border-color: #F43F5E; }
+
+/* Liste + ayrıntı */
+.tapp .tapp-clear { align-self: flex-start; font-size: 13px; font-weight: 700; color: #C2410C; padding: 0 4px; }
+.tapp .tapp-split { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.tapp .tapp-list { flex: 1 1 340px; max-width: 420px; min-width: 0; background: #fff; border: 1px solid #E5E9F2; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.tapp .tapp-search { display: flex; align-items: center; gap: 8px; border: 1px solid #E5E9F2; border-radius: 12px; padding: 10px 12px; background: #F8FAFC; color: #64748B; }
+.tapp .tapp-search:focus-within { border-color: #FB923C; box-shadow: 0 0 0 3px rgba(251, 146, 60, .2); }
+.tapp .tapp-search input { border: 0; outline: 0; background: transparent; font-size: 14px; flex: 1; min-width: 0; color: #0F172A; }
+.tapp .tapp-list__head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: #64748B; padding: 0 4px; }
+.tapp .tapp-list__empty { margin: 0; padding: 28px 12px; text-align: center; color: #64748B; font-size: 14px; }
+.tapp .tapp-list__items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tapp .tapp-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 2px solid transparent; background: #F8FAFC; color: #0F172A; }
+.tapp .tapp-row:hover { background: #FFF7ED; }
+.tapp .tapp-row.is-selected { border-color: #F97316; background: #FFF7ED; }
+.tapp .tapp-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tapp .tapp-row__text strong { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tapp .tapp-row__text small, .tapp .tapp-row__side small { font-size: 12px; color: #64748B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tapp .tapp-row__side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+
+.tapp .tapp-avatar { width: 42px; height: 42px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; background: #E0E7FF; color: #3730A3; }
+.tapp .tapp-avatar--lg { width: 64px; height: 64px; font-size: 22px; }
+.tapp .tapp-row--pending .tapp-avatar, .tapp .tapp-detail--pending .tapp-avatar { background: #FEF3C7; color: #B45309; }
+.tapp .tapp-row--approved .tapp-avatar, .tapp .tapp-detail--approved .tapp-avatar { background: #DCFCE7; color: #15803D; }
+.tapp .tapp-row--rejected .tapp-avatar, .tapp .tapp-detail--rejected .tapp-avatar { background: #FFE4E6; color: #BE123C; }
+
+.tapp .tapp-badge { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 3px 9px; background: #F1F5F9; color: #334155; white-space: nowrap; }
+.tapp .tapp-badge--lg { font-size: 13px; padding: 6px 14px; }
+.tapp .tapp-badge--pending { background: #FEF3C7; color: #92400E; }
+.tapp .tapp-badge--approved { background: #DCFCE7; color: #166534; }
+.tapp .tapp-badge--rejected { background: #FFE4E6; color: #9F1239; }
+
+.tapp .tapp-detail-wrap { flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.tapp .tapp-back { margin: 0; font-weight: 700; font-size: 14px; }
+.tapp .tapp-back a { color: #C2410C; }
+.tapp .tapp-detail { background: #fff; border: 1px solid #E5E9F2; border-radius: 22px; overflow: hidden; }
+.tapp .tapp-detail--empty { padding: 40px 24px; text-align: center; color: #64748B; }
+.tapp .tapp-detail--empty h2 { font-size: 18px; font-weight: 800; color: #0F172A; margin: 0 0 6px; }
+.tapp .tapp-detail--empty p { margin: 0; }
+.tapp .tapp-detail__head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 22px 24px; border-bottom: 1px solid #E5E9F2; background: #F8FAFC; }
+.tapp .tapp-detail--pending .tapp-detail__head { background: #FFFBEB; }
+.tapp .tapp-detail--approved .tapp-detail__head { background: #F0FDF4; }
+.tapp .tapp-detail--rejected .tapp-detail__head { background: #FFF1F2; }
+.tapp .tapp-detail__who { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px; }
+.tapp .tapp-detail__who h2 { margin: 0; font-size: 22px; font-weight: 800; color: #0F172A; overflow-wrap: anywhere; }
+.tapp .tapp-detail__who p { margin: 0; font-size: 14px; color: #475569; }
+.tapp .tapp-detail__body { padding: 22px 24px; display: flex; flex-direction: column; gap: 20px; }
+
+.tapp .tapp-facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tapp .tapp-fact { border: 1px solid #E5E9F2; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tapp .tapp-fact dt { font-size: 12px; font-weight: 700; color: #64748B; }
+.tapp .tapp-fact dd { margin: 0; font-size: 15px; font-weight: 600; }
+.tapp .tapp-fact__mail { overflow-wrap: anywhere; }
+.tapp .tapp-fact dd.tapp-ok { font-size: 12px; font-weight: 700; color: #15803D; }
+.tapp .tapp-fact dd.tapp-muted { font-size: 12px; }
+.tapp .tapp-muted { margin: 0; font-size: 13px; color: #64748B; }
+
+.tapp .tapp-h3 { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: #0F172A; }
+.tapp .tapp-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.tapp .tapp-step { flex: 1 1 160px; display: flex; align-items: center; gap: 10px; background: #F8FAFC; border-radius: 14px; padding: 12px; }
+.tapp .tapp-step__num { width: 30px; height: 30px; flex: none; border-radius: 50%; background: #CBD5E1; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+.tapp .tapp-step.is-done-blue .tapp-step__num { background: #2563EB; }
+.tapp .tapp-step.is-done .tapp-step__num { background: #16A34A; }
+.tapp .tapp-step.is-failed .tapp-step__num { background: #E11D48; }
+.tapp .tapp-step__text { display: flex; flex-direction: column; min-width: 0; }
+.tapp .tapp-step__text strong { font-size: 13px; }
+.tapp .tapp-step__text small { font-size: 12px; color: #64748B; }
+
+/* Karar alanı */
+.tapp .tapp-decide { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-radius: 18px; padding: 16px 18px; border: 1px solid #E5E9F2; background: #F8FAFC; }
+.tapp .tapp-decide__text { flex: 1 1 220px; margin: 0; font-size: 14px; font-weight: 600; }
+.tapp .tapp-decide__full { flex: 1 1 100%; }
+.tapp .tapp-decide--pending { background: #FFF7ED; border-color: #FED7AA; }
+.tapp .tapp-decide--pending .tapp-decide__text { color: #7C2D12; flex-basis: 100%; }
+.tapp .tapp-decide__reason { flex: 1 1 220px; display: flex; }
+.tapp .tapp-decide__reason .tapp-select { flex: 1; }
+.tapp .tapp-decide--approved { background: #F0FDF4; border-color: #BBF7D0; color: #15803D; }
+.tapp .tapp-decide--approved .tapp-decide__text { color: #14532D; }
+.tapp .tapp-decide--rejected { background: #FFF1F2; border-color: #FECDD3; }
+.tapp .tapp-decide--rejected .tapp-decide__text { color: #881337; }
+.tapp .tapp-select { border: 1px solid #FED7AA; border-radius: 12px; padding: 11px 12px; font-size: 14px; background: #fff; color: #0F172A; min-width: 200px; }
+.tapp .aui-field--error .tapp-select { border-color: #E11D48; }
+
+.tapp .tapp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; padding: 10px 20px; font-weight: 800; font-size: 14px; cursor: pointer; border: 1px solid transparent; font-family: inherit; }
+.tapp .tapp-btn--success { background: #16A34A; color: #fff; }
+.tapp .tapp-btn--success:hover { background: #15803D; }
+.tapp .tapp-btn--danger { background: #fff; color: #BE123C; border-color: #FECDD3; }
+.tapp .tapp-btn--danger:hover { background: #FFF1F2; }
+.tapp .tapp-btn--ghost-green { background: #fff; color: #166534; border-color: #BBF7D0; font-size: 13px; font-weight: 700; list-style: none; }
+.tapp .tapp-btn--ghost-green::-webkit-details-marker { display: none; }
+.tapp .tapp-regrant { display: flex; flex-direction: column; gap: 12px; }
+.tapp details.tapp-regrant[open] { flex: 1 1 100%; }
+.tapp details.tapp-regrant > summary { align-self: flex-start; }
+.tapp div.tapp-regrant { flex: 1 1 100%; }
+.tapp .tapp-grant { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.tapp .tapp-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #14532D; }
+.tapp .tapp-check input { width: 18px; height: 18px; accent-color: #16A34A; }
+
+@media (max-width: 640px) {
+    .tapp .tapp-hero { padding: 20px; }
+    .tapp .tapp-hero__title { font-size: 24px; }
+    .tapp .tapp-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .tapp .tapp-stat { padding: 10px 12px; }
+    .tapp .tapp-stat__icon { display: none; }
+    .tapp .tapp-stat__label { font-size: 12px; }
+    .tapp .tapp-list { max-width: none; }
+    .tapp .tapp-hero__text, .tapp .tapp-stats { flex-basis: 100%; }
+    .tapp .tapp-facts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tapp .tapp-stat { transition: none; }
+    .tapp .tapp-stat:hover { transform: none; }
+}
