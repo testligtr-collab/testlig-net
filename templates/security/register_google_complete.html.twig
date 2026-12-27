@@ -1,6 +1,7 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Google ile kayıt — Testlig{% endblock %}
+{% set provider_name = provider == 'microsoft' ? 'Microsoft' : 'Google' %}
+{% block title %}{{ provider_name }} ile kayıt — Testlig{% endblock %}
 
 {% block body_class %}public-v3{% endblock %}
 
@@ -10,9 +11,9 @@
 <section class="page login-page login-v3 login-v3--single" data-testid="google-signup-complete">
     <div class="login-v3__main">
         <div class="login-card auth-card login-v3__card">
-            <p class="login-v3__provider"><svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google hesabın doğrulandı</p>
+            <p class="login-v3__provider">{% if provider == 'microsoft' %}<svg viewBox="0 0 23 23" width="16" height="16" aria-hidden="true" focusable="false"><path fill="#F35325" d="M1 1h10v10H1z"/><path fill="#81BC06" d="M12 1h10v10H12z"/><path fill="#05A6F0" d="M1 12h10v10H1z"/><path fill="#FFBA08" d="M12 12h10v10H12z"/></svg>{% else %}<svg viewBox="0 0 48 48" width="16" height="16" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>{% endif %}{{ provider_name }} hesabın doğrulandı</p>
             <h1>Kaydını tamamla</h1>
-            <p class="auth-lead">Bilgilerin Google’dan geldi. Hesap türünü seç ve koşulları onayla; parola belirlemene gerek yok.</p>
+            <p class="auth-lead">Bilgilerin {{ provider_name }}’dan geldi. Hesap türünü seç ve koşulları onayla; parola belirlemene gerek yok.</p>
 
             {% if error %}
                 <div class="auth-alert flash-error" role="alert"><span>{{ error }}</span></div>
@@ -32,7 +33,7 @@
                 <div class="form-row">
                     <label for="gs-email">E-posta</label>
                     <input id="gs-email" type="email" value="{{ email }}" readonly aria-describedby="gs-email-hint">
-                    <p class="login-v3__hint" id="gs-email-hint">✓ Doğrulandı · E-posta Google’dan gelir, buradan değiştirilemez.</p>
+                    <p class="login-v3__hint" id="gs-email-hint">✓ Doğrulandı · E-posta {{ provider_name }}’dan gelir, buradan değiştirilemez.</p>
                 </div>
                 <fieldset class="login-v3__roles-pick">
                     <legend>Hesap türü</legend>

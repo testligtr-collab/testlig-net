@@ -27,12 +27,13 @@ final class AdminAuthMethodsController extends AdminBaseController
 {
     private const CSRF_ID = 'admin_auth_methods';
     /** Flags this screen may switch; anything else is refused. */
-    private const SWITCHABLE = [FeatureFlag::Registration, FeatureFlag::GoogleSignup];
+    private const SWITCHABLE = [FeatureFlag::Registration, FeatureFlag::GoogleSignup, FeatureFlag::MicrosoftSignup];
 
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly FeatureFlags $flags,
         private readonly GoogleLogin $google,
+        private readonly \App\MicrosoftLogin\MicrosoftLogin $microsoft,
         private readonly PlatformSettingsManager $manager,
         private readonly PlatformSettingsProvider $provider,
     ) {
@@ -54,6 +55,9 @@ final class AdminAuthMethodsController extends AdminBaseController
             'google_ready' => $googleReady,
             'google_configured' => null !== $googleSettings && '' !== $googleSettings->getClientId(),
             'google_signup_on' => $this->flags->isEnabled(FeatureFlag::GoogleSignup),
+            'microsoft_ready' => $this->microsoft->isAvailable(),
+            'microsoft_configured' => null !== ($ms = $this->microsoft->settings()) && '' !== $ms->getClientId(),
+            'microsoft_signup_on' => $this->flags->isEnabled(FeatureFlag::MicrosoftSignup),
         ]);
     }
 
@@ -74,6 +78,8 @@ final class AdminAuthMethodsController extends AdminBaseController
 
         if (FeatureFlag::GoogleSignup === $flag && $enable && !$this->google->isAvailable()) {
             $this->addFlash('error', 'Google ile kaydı açmak için önce Google ile giriş bağlantısını kur ve aç.');
+        } elseif (FeatureFlag::MicrosoftSignup === $flag && $enable && !$this->microsoft->isAvailable()) {
+            $this->addFlash('error', 'Hotmail/Outlook ile kaydı açmak için önce Hotmail/Outlook ile giriş bağlantısını kur ve aç.');
         } elseif (1 !== preg_match('/^\d{1,9}$/', $version)) {
             $this->addFlash('error', 'Form sürüm bilgisi geçersiz; sayfayı yenileyip tekrar deneyin.');
         } else {

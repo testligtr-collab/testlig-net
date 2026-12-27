@@ -36,7 +36,7 @@ final class FeatureFlagsTest extends TestCase
     public function testTheAgreedFlagsIncludeBotProtectionOffByDefault(): void
     {
         self::assertSame(
-            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news', 'bot_protection', 'high_school', 'interactive_catalog', 'guest_exam', 'code_exam', 'google_signup'],
+            ['registration', 'teacher_application', 'institution_application', 'public_qna', 'news', 'bot_protection', 'high_school', 'interactive_catalog', 'guest_exam', 'code_exam', 'google_signup', 'microsoft_signup'],
             FeatureFlag::keys(),
         );
         foreach (FeatureFlag::cases() as $flag) {

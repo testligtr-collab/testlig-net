@@ -47,8 +47,24 @@ final class GoogleSignupController extends AbstractController
         return $this->redirectToRoute('app_login_google');
     }
 
+    #[Route('/kayit/microsoft', name: 'app_register_microsoft', methods: ['GET'])]
+    #[RequiresFeature(FeatureFlag::MicrosoftSignup)]
+    public function startMicrosoft(): Response
+    {
+        if (null !== $this->getUser()) {
+            return $this->redirectToRoute('app_account');
+        }
+        if (!$this->signup->isOpen(GoogleSignup::MICROSOFT)) {
+            $this->addFlash('error', 'Hotmail/Outlook ile kayıt şu an kapalı. E-postayla kaydolabilirsin.');
+
+            return $this->redirectToRoute('app_register');
+        }
+
+        return $this->redirectToRoute('app_login_microsoft');
+    }
+
+    /** Shared completion step; the pending identity records which provider verified it. */
     #[Route('/kayit/google/tamamla', name: 'app_register_google_complete', methods: ['GET', 'POST'])]
-    #[RequiresFeature(FeatureFlag::GoogleSignup)]
     public function complete(
         Request $request,
         Security $security,
@@ -60,8 +76,8 @@ final class GoogleSignupController extends AbstractController
         }
         $session = $request->getSession();
         $pending = $this->signup->pending($session);
-        if (null === $pending || !$this->signup->isOpen()) {
-            $this->addFlash('error', 'Google ile kayıt süresi doldu ya da kapalı. Lütfen yeniden dene.');
+        if (null === $pending || !$this->signup->isOpen($pending['provider'])) {
+            $this->addFlash('error', 'Kayıt süresi doldu ya da bu yöntem kapalı. Lütfen yeniden dene.');
 
             return $this->redirectToRoute('app_register');
         }
@@ -100,13 +116,14 @@ final class GoogleSignupController extends AbstractController
                 } catch (GoogleLoginException $exception) {
                     $error = $exception->getMessage();
                 } catch (AuthenticationException) {
-                    $error = 'Hesabın oluşturuldu ama giriş yapılamadı. Google ile giriş yapmayı dene.';
+                    $error = 'Hesabın oluşturuldu ama giriş yapılamadı. Giriş sayfasından yeniden dene.';
                 }
             }
         }
 
         $response = $this->render('security/register_google_complete.html.twig', [
             'email' => $pending['email'],
+            'provider' => $pending['provider'],
             'values' => $values,
             'flows' => RegistrationFlow::publicChoices(),
             'error' => $error,

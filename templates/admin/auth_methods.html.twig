@@ -26,8 +26,8 @@
             <p class="edu-hero__lead">Hangi yöntemle giriş ve kayıt yapılacağını buradan aç ya da kapat. Kapattığın yöntemin düğmesi giriş ve kayıt sayfalarından hemen kalkar.</p>
         </div>
         <div class="edu-facts">
-            <div class="edu-fact"><span>Açık yöntem</span><strong>{{ 2 + (google_ready ? 1 : 0) + (google_signup_on and google_ready ? 1 : 0) + (registration_on ? 0 : -1) }}</strong></div>
-            <div class="edu-fact"><span>Kurulum bekleyen</span><strong>{{ 2 + (google_configured ? 0 : 1) }}</strong></div>
+            <div class="edu-fact"><span>Açık yöntem</span><strong>{{ 2 + (google_ready ? 1 : 0) + (google_signup_on and google_ready ? 1 : 0) + (microsoft_ready ? 1 : 0) + (microsoft_signup_on and microsoft_ready ? 1 : 0) + (registration_on ? 0 : -1) }}</strong></div>
+            <div class="edu-fact"><span>Kurulum bekleyen</span><strong>{{ 1 + (google_configured ? 0 : 1) + (microsoft_configured ? 0 : 1) }}</strong></div>
         </div>
     </section>
 
@@ -54,11 +54,14 @@
                 <a class="edu-btn" href="{{ path('app_admin_google_login') }}">Google ayarları</a>
             </div>
         </li>
-        <li class="am-row is-pending" data-method="microsoft">
-            <div class="am-row__name"><span class="am-row__icon" aria-hidden="true">⊞</span><span><strong>Hotmail / Outlook</strong><small>Microsoft hesabıyla giriş ve kayıt. Azure uygulama kaydı gerekir.</small></span></div>
-            <div class="am-row__cell"><span class="am-none">Yakında</span></div>
-            <div class="am-row__cell"><span class="am-none">Yakında</span></div>
-            <div class="am-row__status"><span class="edu-pill edu-pill--warm">Kurulum bekliyor</span></div>
+        <li class="am-row" data-method="microsoft">
+            <div class="am-row__name"><span class="am-row__icon" aria-hidden="true">⊞</span><span><strong>Hotmail / Outlook</strong><small>Kişisel Microsoft hesabıyla giriş ve kayıt (Hotmail, Outlook, Live). Giriş anahtarı Hotmail/Outlook ayarlarından açılır.</small></span></div>
+            <div class="am-row__cell"><span class="edu-pill {{ microsoft_ready ? 'edu-pill--live' : 'edu-pill--archived' }}">{{ microsoft_ready ? 'Açık' : 'Kapalı' }}</span></div>
+            <div class="am-row__cell">{{ _self.switch('microsoft_signup', microsoft_signup_on, version, csrf_id, not microsoft_ready and not microsoft_signup_on, 'Hotmail/Outlook ile kayıt') }}</div>
+            <div class="am-row__status">
+                <span class="edu-pill {{ microsoft_ready ? 'edu-pill--live' : (microsoft_configured ? 'edu-pill--warm' : 'edu-pill--archived') }}">{{ microsoft_ready ? 'Bağlı' : (microsoft_configured ? 'Bağlı ama kapalı' : 'Bağlantı kurulmadı') }}</span>
+                <a class="edu-btn" href="{{ path('app_admin_microsoft_login') }}">Hotmail/Outlook ayarları</a>
+            </div>
         </li>
         <li class="am-row is-pending" data-method="whatsapp">
             <div class="am-row__name"><span class="am-row__icon" aria-hidden="true">💬</span><span><strong>WhatsApp doğrulama kodu</strong><small>Telefona tek kullanımlık kod. Meta WhatsApp Business hesabı gerekir; öğrenci rolünde kapalı olacak.</small></span></div>
