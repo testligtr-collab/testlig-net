@@ -2059,7 +2059,7 @@ body[data-panel-role] .pui-content .btn {
 .pui-stats__item--bad .pui-stats__value { color: #9F1239; }
 .pui-stats__item--accent .pui-stats__value { color: var(--pui-accent, #3550E6); }
 .pui-progress { height: 8px; border-radius: 999px; background: #EEF1F6; overflow: hidden; }
-.pui-progress > span { display: block; height: 100%; border-radius: 999px; background: #22C55E; }
+.pui-progress > span, .pui-progress__bar { display: block; height: 100%; border-radius: 999px; background: #22C55E; }
 .pui-progress--mid > span { background: #F59E0B; }
 .pui-progress--low > span { background: #F43F5E; }
 @media (max-width: 767.98px) {
@@ -2075,3 +2075,27 @@ body[data-panel-role] .pui-content .btn {
 @media (max-width: 639.98px) {
     .pui-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Yüzde genişlikleri (CSP: satır içi stil yok). */
+.pui-w-0 { width: 0%; }
+.pui-w-5 { width: 5%; }
+.pui-w-10 { width: 10%; }
+.pui-w-15 { width: 15%; }
+.pui-w-20 { width: 20%; }
+.pui-w-25 { width: 25%; }
+.pui-w-30 { width: 30%; }
+.pui-w-35 { width: 35%; }
+.pui-w-40 { width: 40%; }
+.pui-w-45 { width: 45%; }
+.pui-w-50 { width: 50%; }
+.pui-w-55 { width: 55%; }
+.pui-w-60 { width: 60%; }
+.pui-w-65 { width: 65%; }
+.pui-w-70 { width: 70%; }
+.pui-w-75 { width: 75%; }
+.pui-w-80 { width: 80%; }
+.pui-w-85 { width: 85%; }
+.pui-w-90 { width: 90%; }
+.pui-w-95 { width: 95%; }
+.pui-w-100 { width: 100%; }
+.pui-alert--warn { background: #FFF7ED; border: 1px solid #FED7AA; color: #9A3412; border-radius: 14px; padding: 10px 14px; font-weight: 700; }

@@ -10,6 +10,19 @@
             <p>{{ detail.classroom.gradeLabel }} · {{ detail.classroom.academicYearName }}</p>
         </div>
     </header>
+    {% set cap = detail.classroom.capacityLabel|default('') %}
+    {% set fill = (cap matches '/^\\d+$/' and cap > 0) ? ((detail.classroom.studentCount * 100 / cap)|round) : null %}
+    {% include 'panel/_pui_stats.html.twig' with {label: 'Sınıf özeti', items: [
+        {label: 'Öğrenci', value: detail.classroom.studentCount ~ (cap != '' ? ' / ' ~ cap : ''), tone: fill is not null and fill >= 90 ? 'warn' : '', note: fill is not null ? 'Doluluk %' ~ fill : 'Kontenjan belirtilmedi'},
+        {label: 'Öğretmen', value: detail.classroom.teacherCount, tone: detail.classroom.teacherCount == 0 ? 'bad' : 'ok', note: detail.classroom.teacherCount == 0 ? 'Atanmış öğretmen yok' : null},
+        {label: 'Durum', value: detail.classroom.statusLabel},
+    ]} only %}
+    {% if fill is not null %}
+        <div class="pui-progress{{ fill >= 90 ? ' pui-progress--mid' : '' }}" role="img" aria-label="Doluluk yüzde {{ fill }}"><span class="pui-progress__bar pui-w-{{ (min(fill, 100) / 5)|round * 5 }}"></span></div>
+    {% endif %}
+    {% if detail.classroom.teacherCount == 0 %}
+        <p class="pui-alert pui-alert--warn" role="status" data-testid="classroom-no-teacher">Bu sınıfta henüz atanmış öğretmen yok.{% if assign_teachers is not empty %} Aşağıdaki öğretmenler bölümünden atama yapabilirsin.{% endif %}</p>
+    {% endif %}
     <p>Şube: {{ detail.classroom.sectionCode|default('—') }}</p>
     <p>Durum: {{ detail.classroom.statusLabel }}</p>
     <p>Kontenjan: {{ detail.classroom.capacityLabel|default('Belirtilmedi') }}</p>
