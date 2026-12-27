@@ -10,6 +10,7 @@
 {% block parent_content %}
 <div class="pui-page gap-page">
     <a class="pui-back" href="{{ path('app_parent_child', {reference: child_reference}) }}">← {{ child_name }}</a>
+    {% include 'parent/_child_tabs.html.twig' with {reference: child_reference, current: 'eksik'} only %}
     {% include 'panel/_pui_page_head.html.twig' with {
         title: 'Eksik konular',
         description: child_name ~ ' için kazanım bazında başarı ve çalışılması gereken konular.',

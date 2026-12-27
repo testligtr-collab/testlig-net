@@ -10,6 +10,7 @@
 {% block parent_content %}
 <div class="pui-page">
     <a class="pui-back" href="{{ path('app_parent_child', {reference: child_reference}) }}">← {{ card.student_name }}</a>
+    {% include 'parent/_child_tabs.html.twig' with {reference: child_reference, current: 'karne'} only %}
     {% include 'panel/_pui_page_head.html.twig' with {
         title: 'Karne',
         description: card.student_name ~ ' için ders başarısı, kazanımlar, devamsızlık, öğretmen notları ve rozetler.',

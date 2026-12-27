@@ -5,6 +5,7 @@
 {% block parent_content %}
 <div class="pui-page">
     <a class="pui-back" href="{{ path('app_parent_children') }}">← Çocuklarıma dön</a>
+    {% include 'parent/_child_tabs.html.twig' with {reference: child.reference, current: 'genel'} only %}
 
     <section class="pui-card pui-card--pad pui-detail-summary">
         {% set name_parts = child.displayName|split(' ') %}

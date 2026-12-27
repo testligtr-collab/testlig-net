@@ -1806,7 +1806,8 @@
         "2026-12-27: ortak süzme düğmeleri (panel/_pui_filter, GET ?durum=) ve özet sayı kutuları (panel/_pui_stats); öğrenci Testlerim (Çözülecek/Çözüldü/Yarım) ve Ödevlerim (Açık/Teslim/Süresi geçen) sayfalarına uygulandı; mobil liste kartları beyaz kart.",
         "2026-12-27: kurum sınıf detayında özet kutuları (öğrenci/kontenjan doluluk çubuğu, öğretmen, durum) ve atanmış öğretmen yok uyarısı; yönetim Yol haritası sürüm 3 başlık + grup/bölüm sayıları; ortak .pui-progress ve .pui-w-* genişlik sınıfları (CSP).",
         "2026-12-27: Veri aktarımları sürüm 3: başlık kartı + tamamlanan adım sayısı, adım durumları (✓/sıradaki), 2. adım müfredat bitmeden kilitli (arayüz + sunucu); güvenlik: parola denemesi hesap başına sınırlı (admin_data_import_reauth), ham istisna metni kullanıcıya gösterilmez (günlüğe yazılır), Plan değişti mesajı açıklandı; testler eklendi.",
-        "2026-12-27: öğretmen test analizinde 'En çok zorlanılan sorular' (en düşük doğru oranlı 3 madde); sınıf gelişiminde öğrenci başına ortalama çubuğu, sınıf ortalaması ve 'Takip et' işareti (ortalama %50 altı, en az 2 sonuç) — yalnız bu sınıfın atamaları, öğretmen sahipliği denetimli."
+        "2026-12-27: öğretmen test analizinde 'En çok zorlanılan sorular' (en düşük doğru oranlı 3 madde); sınıf gelişiminde öğrenci başına ortalama çubuğu, sınıf ortalaması ve 'Takip et' işareti (ortalama %50 altı, en az 2 sonuç) — yalnız bu sınıfın atamaları, öğretmen sahipliği denetimli.",
+        "2026-12-27: veli çocuk sayfalarına ortak sekmeler (Genel / Haftalık özet / Eksik konular / Karne; mevcut yetkili rotalar); öğrenci Soru-Cevap'a özet kutuları ve Yanıt bekliyor/Yanıtlandı süzgeci."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/313",

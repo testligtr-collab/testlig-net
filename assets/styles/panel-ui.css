@@ -2128,3 +2128,7 @@ body[data-panel-role] .pui-content .btn {
 .pui-student-rows .pui-list-card { display: grid; grid-template-columns: minmax(140px, 1fr) minmax(160px, 2fr) auto; align-items: center; gap: 12px; }
 .pui-student-rows .pui-list-card.is-watch { background: #FFF8F8; border-color: #FECDD3; }
 @media (max-width: 639.98px) { .pui-student-rows .pui-list-card { grid-template-columns: 1fr; } }
+.pui-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; background: #fff; border: 1px solid #E5E9F2; border-radius: 14px; align-self: flex-start; }
+.pui-tabs__tab { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; color: #334155; text-decoration: none; }
+.pui-tabs__tab:hover { background: #F8FAFC; }
+.pui-tabs__tab.is-active { background: var(--pui-accent, #DB2777); color: #fff; }
