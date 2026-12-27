@@ -294,7 +294,9 @@ test('superadmin sees Yönetim paneli on the public header, account page and pan
   await adminPage.goto('/');
   await expect(adminPage.locator('.site-header__actions').getByRole('link', { name: 'Yönetim paneli' })).toHaveAttribute('href', '/yonetim');
   await adminPage.goto('/hesabim');
-  await expect(adminPage.locator('.site-header__actions').getByRole('link', { name: 'Yönetim paneli' })).toHaveAttribute('href', '/yonetim');
+  // Platform staff keep the management shell on their own account pages (sidebar instead of the public header).
+  await expect(adminPage.locator('#panel-sidebar')).toBeVisible();
+  await expect(adminPage.locator('.site-header__actions')).toHaveCount(0);
   await expect(adminPage.getByLabel('Hesap bağlantıları').getByRole('link', { name: 'Yönetim paneli' })).toHaveAttribute('href', '/yonetim');
   await adminContext.close();
 
