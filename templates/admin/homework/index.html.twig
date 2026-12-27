@@ -6,14 +6,23 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Ödev ve projeler' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set status_variants = { assigned: 'info', draft: 'warning' } %}
     <div class="container-xl aui-page" data-testid="admin-homework-overview">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Eğitim içeriği',
-            title: 'Ödev ve projeler',
-            description: 'Sınıflara atanmış ödevlerin kurum, sınıf, durum ve teslim özetini buradan izle.'
-        } only %}
+        <div class="edu edu--top">
+            <section class="edu-hero" aria-labelledby="homework-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">Yalnız izleme</span>
+                    <h1 class="edu-hero__title" id="homework-title">Ödev ve projeler</h1>
+                    <p class="edu-hero__lead">Sınıflara atanmış ödevlerin kurum, sınıf, durum ve teslim özetini buradan izle. Ödevi öğretmen yönetir.</p>
+                </div>
+                <div class="edu-facts">
+                    <div class="edu-fact"><span>Atanmış ödev</span><strong>{{ total }}</strong></div>
+                </div>
+            </section>
+        </div>
 
         {% if rows is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {

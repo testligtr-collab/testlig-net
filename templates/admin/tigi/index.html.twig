@@ -6,16 +6,20 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Tigi' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Destek',
-            title: 'Tigi',
-            description: 'Hazır yanıtları, soru düğmelerini ve Tigi ayarlarını bölüm bölüm yönetirsin.',
-            actions: [
-                { kind: 'create', label: 'Yeni yanıt', href: path('app_admin_tigi_answer_new', { bolum: section.value }) }
-            ]
-        } only %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="sup-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Yardım asistanı</span>
+                <h1 class="edu-hero__title" id="sup-title">Tigi</h1>
+                <p class="edu-hero__lead">Hazır yanıtları, soru düğmelerini ve Tigi ayarlarını bölüm bölüm yönetirsin.</p>
+            </div>
+            <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg edu-btn--primary aui-btn--create" href="{{ path('app_admin_tigi_answer_new', { bolum: section.value }) }}">Yeni yanıt</a></div>
+        </section>
+        </div>
 
         <nav class="aui-curriculum-filter aui-stack" aria-label="Tigi bölümleri">
             {% for item in sections %}

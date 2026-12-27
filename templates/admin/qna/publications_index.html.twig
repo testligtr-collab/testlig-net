@@ -11,40 +11,26 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page aui-qna-pub tl-p3-cards tl-list-pattern">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Soru-Cevap',
-            title: 'Soru-Cevap vitrin yayınları',
-            description: 'Yanıtlanmış platform sorularından ziyaretçilere açık, anonimleştirilmiş editoryal yayınlar hazırla ve yönet.',
-            actions: [
-                { kind: 'secondary', label: 'Özet', href: path('app_admin_qna') },
-                { kind: 'secondary', label: 'Herkese açık vitrin', href: path('app_public_qna_index') },
-                { kind: 'create', label: 'Yeni vitrin taslağı', href: path('app_admin_qna_publications_new') }
-            ]
-        } only %}
-
-        <div data-testid="admin-qna-pub-metrics">
-            {% include 'admin/_ui/stat_row.html.twig' with {
-                aria_label: 'Yayın özeti',
-                items: [
-                    { label: 'Toplam kayıt', value: page.totalAll, tone: 'info', attrs: { 'data-metric': 'total' } },
-                    { label: 'Taslak', value: page.draftCount, tone: 'warning', attrs: { 'data-metric': 'draft' } },
-                    { label: 'Yayında', value: page.publishedCount, tone: 'success', attrs: { 'data-metric': 'published' } },
-                    { label: 'Yayından kaldırıldı', value: page.unpublishedCount, tone: 'neutral', attrs: { 'data-metric': 'unpublished' } }
-                ]
-            } only %}
-        </div>
-
-        {% include 'admin/_ui/tabs.html.twig' with {
-            aria_label: 'Yayın durumu hızlı filtresi',
-            items: [
-                { id: 'all', label: 'Tümü (' ~ page.totalAll ~ ')', href: path('app_admin_qna_publications', active_subject != '' ? {ders: active_subject} : {}), current: active_status == '' },
-                { id: 'draft', label: 'Taslak (' ~ page.draftCount ~ ')', href: path('app_admin_qna_publications', active_subject != '' ? {durum: 'taslak', ders: active_subject} : {durum: 'taslak'}), current: active_status == 'taslak' },
-                { id: 'published', label: 'Yayında (' ~ page.publishedCount ~ ')', href: path('app_admin_qna_publications', active_subject != '' ? {durum: 'yayinda', ders: active_subject} : {durum: 'yayinda'}), current: active_status == 'yayinda' },
-                { id: 'unpublished', label: 'Yayından kaldırıldı (' ~ page.unpublishedCount ~ ')', href: path('app_admin_qna_publications', active_subject != '' ? {durum: 'yayindan-kaldirildi', ders: active_subject} : {durum: 'yayindan-kaldirildi'}), current: active_status == 'yayindan-kaldirildi' }
-            ]
-        } only %}
+        <div class="edu">
+        {% set pub_actions = [{ kind: 'secondary', label: 'Özet', href: path('app_admin_qna') }, { kind: 'secondary', label: 'Herkese açık vitrin', href: path('app_public_qna_index') }, { kind: 'create', label: 'Yeni vitrin taslağı', href: path('app_admin_qna_publications_new') }] %}
+            <section class="edu-hero" aria-labelledby="qna-page-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">Herkese açık vitrin</span>
+                    <h1 class="edu-hero__title" id="qna-page-title">Soru-Cevap vitrin yayınları</h1>
+                    <p class="edu-hero__lead">Yanıtlanmış platform sorularından ziyaretçilere açık, anonimleştirilmiş editoryal yayınlar hazırla ve yönet. Öğrenci adı ve kişisel bilgi görünmez.</p>
+                </div>
+                {% if pub_actions is not empty %}<div class="edu-hero__actions">{% for action in pub_actions %}<a class="edu-btn edu-btn--lg{{ action.kind in ['primary', 'create'] ? ' edu-btn--primary' : '' }}" href="{{ action.href }}">{{ action.label }}</a>{% endfor %}</div>{% endif %}
+            </section>
+            <nav class="edu-stats" aria-label="Yayın özeti" data-testid="admin-qna-pub-metrics">
+                <a class="edu-stat edu-tone--gray{{ active_status == '' ? ' is-current' : '' }}" href="{{ path('app_admin_qna_publications', active_subject != '' ? {ders: active_subject} : {}) }}"{% if active_status == '' %} aria-current="page"{% endif %}><span class="edu-stat__label">Toplam kayıt</span><strong class="edu-stat__value" data-metric="total">{{ page.totalAll }}</strong></a>
+                <a class="edu-stat edu-tone--gray{{ active_status == 'taslak' ? ' is-current' : '' }}" href="{{ path('app_admin_qna_publications', {durum: 'taslak'}|merge(active_subject != '' ? {ders: active_subject} : {})) }}"{% if active_status == 'taslak' %} aria-current="page"{% endif %}><span class="edu-stat__label">Taslak</span><strong class="edu-stat__value" data-metric="draft">{{ page.draftCount }}</strong></a>
+                <a class="edu-stat edu-tone--green{{ active_status == 'yayinda' ? ' is-current' : '' }}" href="{{ path('app_admin_qna_publications', {durum: 'yayinda'}|merge(active_subject != '' ? {ders: active_subject} : {})) }}"{% if active_status == 'yayinda' %} aria-current="page"{% endif %}><span class="edu-stat__label">Yayında</span><strong class="edu-stat__value" data-metric="published">{{ page.publishedCount }}</strong></a>
+                <a class="edu-stat edu-tone--rose{{ active_status == 'yayindan-kaldirildi' ? ' is-current' : '' }}" href="{{ path('app_admin_qna_publications', {durum: 'yayindan-kaldirildi'}|merge(active_subject != '' ? {ders: active_subject} : {})) }}"{% if active_status == 'yayindan-kaldirildi' %} aria-current="page"{% endif %}><span class="edu-stat__label">Yayından kaldırıldı</span><strong class="edu-stat__value" data-metric="unpublished">{{ page.unpublishedCount }}</strong></a>
+            </nav>
 
         {% include 'admin/_ui/filter_bar.html.twig' with {
             action: path('app_admin_qna_publications'),
@@ -84,75 +70,36 @@
                 count_label: '0 kayıt'
             } only %}
         {% else %}
-            {% embed 'admin/_ui/table_card.html.twig' with {
-                title: 'Vitrin yayınları',
-                heading_id: 'qna-pub-list-heading',
-                count_label: page.filteredTotal ~ ' kayıt',
-                table_class: ' aui-qna-pub-table'
-            } %}
-                {% block table %}
-                    <thead>
-                        <tr>
-                            <th scope="col">Durum</th>
-                            <th scope="col">Vitrin başlığı</th>
-                            <th scope="col">Ders ve konu</th>
-                            <th scope="col">Kaynak görünürlüğü</th>
-                            <th scope="col">Güncellendi</th>
-                            <th scope="col">İşlemler</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for row in page.rows %}
-                            <tr data-qna-publication-row data-status="{{ row.statusKey }}">
-                                <td data-label="Durum" class="aui-nowrap">
-                                    {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.statusLabel, variant: row.statusVariant } only %}
-                                </td>
-                                <td data-label="Vitrin başlığı">
-                                    <strong class="aui-qna-wrap">{{ row.publicTitle }}</strong>
-                                    <span class="aui-text-muted aui-qna-mod__sub">/soru-cevap/{{ row.slug }}</span>
-                                </td>
-                                <td data-label="Ders ve konu">
-                                    <strong>{{ row.subjectName }}</strong>
-                                    <span class="aui-text-muted aui-qna-mod__sub">{{ row.contextLabel }}</span>
-                                </td>
-                                <td data-label="Kaynak görünürlüğü" class="aui-nowrap">
-                                    {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.sourceVisibilityLabel, variant: row.sourceVisibilityVariant } only %}
-                                </td>
-                                <td data-label="Güncellendi" class="aui-nowrap">{{ row.updatedAtLocal }}</td>
-                                <td data-label="İşlemler">
-                                    <div class="aui-qna-pub-row-actions">
-                                        <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna_publications_show', {id: row.id}) }}">Düzenle</a>
-                                        <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna_publications_preview', {id: row.id}) }}">Önizle</a>
-                                    </div>
-                                </td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                {% endblock %}
-                {% block footer %}
-                    {% if page.lastPage > 1 %}
-                        <nav class="aui-pagination" aria-label="Vitrin yayın sayfaları">
-                            <p class="aui-pagination__meta">Sayfa {{ page.page }} / {{ page.lastPage }}</p>
-                            <div class="aui-pagination__links">
-                                {% if page.page > 1 %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna_publications', {
-                                        page: page.page - 1,
-                                        durum: active_status != '' ? active_status : null,
-                                        ders: active_subject != '' ? active_subject : null
-                                    }) }}">Önceki</a>
-                                {% endif %}
-                                {% if page.page < page.lastPage %}
-                                    <a class="aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_qna_publications', {
-                                        page: page.page + 1,
-                                        durum: active_status != '' ? active_status : null,
-                                        ders: active_subject != '' ? active_subject : null
-                                    }) }}">Sonraki</a>
-                                {% endif %}
+            <section class="edu-tests" aria-labelledby="qna-pub-list-heading">
+                <div class="edu-tests__head"><h2 id="qna-pub-list-heading">Vitrin yayınları</h2><span>{{ page.filteredTotal }} kayıt</span></div>
+                <ul class="edu-tests__grid aui-qna-pub-table">
+                    {% for row in page.rows %}
+                        <li class="edu-tcard edu-tcard--{{ row.statusKey == 'published' ? 'green' : (row.statusKey == 'draft' ? 'orange' : 'rose') }}" data-qna-publication-row data-status="{{ row.statusKey }}">
+                            <div class="edu-tcard__top">
+                                <span class="edu-pill edu-pill--subject">{{ row.subjectName }}</span>
+                                {% include 'admin/_ui/status_chip.html.twig' with { code: '', label: row.statusLabel, variant: row.statusVariant } only %}
                             </div>
-                        </nav>
-                    {% endif %}
-                {% endblock %}
-            {% endembed %}
+                            <strong class="edu-tcard__title">{{ row.publicTitle }}</strong>
+                            <span class="edu-row__meta">{{ row.contextLabel }}</span>
+                            <div class="edu-tcard__facts"><span>/soru-cevap/{{ row.slug }}</span></div>
+                            <div class="edu-tcard__facts"><span>Kaynak: {{ row.sourceVisibilityLabel }}</span><span>{{ row.updatedAtLocal }}</span></div>
+                            <div class="edu-tcard__actions">
+                                <a class="edu-btn" href="{{ path('app_admin_qna_publications_preview', {id: row.id}) }}">Önizle</a>
+                                <a class="edu-btn edu-btn--primary" href="{{ path('app_admin_qna_publications_show', {id: row.id}) }}">Düzenle</a>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+                {% if page.lastPage > 1 %}
+                    <nav class="edu-pager" aria-label="Vitrin yayın sayfaları">
+                        <span>Sayfa {{ page.page }} / {{ page.lastPage }}</span>
+                        <span class="edu-pager__links">
+                            {% if page.page > 1 %}<a class="edu-btn" href="{{ path('app_admin_qna_publications', {page: page.page - 1, durum: active_status != '' ? active_status : null, ders: active_subject != '' ? active_subject : null}) }}">Önceki</a>{% endif %}
+                            {% if page.page < page.lastPage %}<a class="edu-btn" href="{{ path('app_admin_qna_publications', {page: page.page + 1, durum: active_status != '' ? active_status : null, ders: active_subject != '' ? active_subject : null}) }}">Sonraki</a>{% endif %}
+                        </span>
+                    </nav>
+                {% endif %}
+            </section>
         {% endif %}
 
         {% embed 'admin/_ui/form_section.html.twig' with {
@@ -178,5 +125,6 @@
                 {% endif %}
             {% endblock %}
         {% endembed %}
+        </div>
     </div>
 {% endblock %}

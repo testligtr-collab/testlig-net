@@ -11,26 +11,24 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page aui-qna-mod">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Soru-Cevap',
-            title: 'Soru-cevap moderasyonu',
-            description: 'Platform sorularını ders ve görünürlüğe göre incele; gerekçeyle gizle veya geri aç.'
-        } only %}
-
-        <p><a href="{{ path('app_admin_qna_reports') }}">Kullanıcı bildirimleri</a></p>
-
-        <div class="visually-hidden" data-testid="admin-qna-moderation-metrics">
-            {% include 'admin/_ui/stat_row.html.twig' with {
-                aria_label: 'Görünürlük özeti',
-                items: [
-                    { label: 'Toplam kayıt', value: page.totalAll, tone: 'info', attrs: { 'data-metric': 'total' } },
-                    { label: 'Görünür', value: page.visibleCount, tone: 'success', attrs: { 'data-metric': 'visible' } },
-                    { label: 'Gizli', value: page.hiddenCount, tone: 'warning', attrs: { 'data-metric': 'hidden' } }
-                ]
-            } only %}
-        </div>
+        <div class="edu edu--qna-mod">
+            <section class="edu-hero" aria-labelledby="qna-page-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">Görünürlük ve gerekçe</span>
+                    <h1 class="edu-hero__title" id="qna-page-title">Soru-cevap moderasyonu</h1>
+                    <p class="edu-hero__lead">Platform sorularını ders ve görünürlüğe göre incele; soruya tıkla, sağda soru ve yanıtın tamamını oku, gerekçeyle gizle veya geri aç.</p>
+                </div>
+                <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg" href="{{ path('app_admin_qna_reports') }}">Kullanıcı bildirimleri</a></div>
+            </section>
+            <nav class="edu-stats" aria-label="Görünürlük özeti" data-testid="admin-qna-moderation-metrics">
+                <a class="edu-stat edu-tone--gray{{ active_visibility|default('') == '' ? ' is-current' : '' }}" href="{{ path('app_admin_qna_moderation') }}"{% if active_visibility|default('') == '' %} aria-current="page"{% endif %}><span class="edu-stat__label">Toplam kayıt</span><strong class="edu-stat__value" data-metric="total">{{ page.totalAll }}</strong></a>
+                <a class="edu-stat edu-tone--green{{ active_visibility|default('') == 'gorunur' ? ' is-current' : '' }}" href="{{ path('app_admin_qna_moderation', {gorunurluk: 'gorunur'}) }}"{% if active_visibility|default('') == 'gorunur' %} aria-current="page"{% endif %}><span class="edu-stat__label">Görünür</span><strong class="edu-stat__value" data-metric="visible">{{ page.visibleCount }}</strong></a>
+                <a class="edu-stat edu-tone--rose{{ active_visibility|default('') == 'gizli' ? ' is-current' : '' }}" href="{{ path('app_admin_qna_moderation', {gorunurluk: 'gizli'}) }}"{% if active_visibility|default('') == 'gizli' %} aria-current="page"{% endif %}><span class="edu-stat__label">Gizli</span><strong class="edu-stat__value" data-metric="hidden">{{ page.hiddenCount }}</strong></a>
+            </nav>
 
         <div class="tl-queue-layout tl-queue-layout--list">
             {% include 'admin/qna/_moderation_queue.html.twig' %}
@@ -47,6 +45,7 @@
                     </div></div>
                 {% endif %}
             </div>
+        </div>
         </div>
     </div>
 {% endblock %}

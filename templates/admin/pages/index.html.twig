@@ -10,14 +10,20 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     <div class="container-xl aui-page aui-pages tl-p3-cards tl-list-pattern">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Site ve yayın',
-            title: 'Sayfalar',
-            description: 'Site sayfalarını taslak olarak oluştur, önizle ve yayımla. Hukuki metinleri de buradan düzenleyebilirsin.',
-            actions: [{ kind: 'create', label: '+ Yeni sayfa', href: path('app_admin_pages_new') }]
-        } only %}
+        <div class="edu edu--top">
+        <section class="edu-hero" aria-labelledby="site-page-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Site sayfaları</span>
+                <h1 class="edu-hero__title" id="site-page-title">Sayfalar</h1>
+                <p class="edu-hero__lead">Site sayfalarını taslak olarak oluştur, önizle ve yayımla. Hukuki metinleri de buradan düzenleyebilirsin.</p>
+            </div>
+            <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg edu-btn--primary aui-btn--create" href="{{ path('app_admin_pages_new') }}">+ Yeni sayfa</a></div>
+        </section>
+        </div>
 
         {% include 'admin/_ui/tabs.html.twig' with {
             aria_label: 'Yayın durumu hızlı filtresi',
