@@ -34,8 +34,8 @@ test('superadmin institution list, create and detail follow the reference', asyn
     expect(schoolMembers).toBe(listMembers);
     await expect(page.locator('.tl-institution-grid .tl-institution-card').first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Liste görünümü' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Aç', exact: true }).first()).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Aç', exact: true }).first()).toHaveAttribute('aria-describedby', /^institution-row-/);
+    await expect(page.getByRole('link', { name: 'Kurumu aç' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Kurumu aç' }).first()).toHaveAttribute('aria-describedby', /^institution-row-/);
     const filterControl = page.locator('#institution-filter-status');
     await expect(filterControl).toBeVisible();
     const filterBox = await filterControl.boundingBox();

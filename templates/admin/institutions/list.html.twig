@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Kurumlar' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-institutions-list.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set type_labels = {
         'school': 'Okul',
@@ -14,163 +16,151 @@
         'personal_teacher': 'Öğretmen (kişisel)',
         'other': 'Diğer'
     } %}
-    {% set type_badges = {
-        'school': 'bg-purple-lt',
-        'course_center': 'bg-orange-lt',
-        'tutoring_center': 'bg-pink-lt',
-        'personal_teacher': 'bg-purple-lt',
-        'other': 'bg-secondary-lt'
-    } %}
-    {% set status_labels = {
-        'pending': 'Beklemede',
-        'active': 'Aktif',
-        'suspended': 'Askıda',
-        'archived': 'Arşiv'
-    } %}
-    {% set type_options = [] %}
-    {% for code, label in type_labels %}
-        {% set type_options = type_options|merge([{ value: code, label: label }]) %}
-    {% endfor %}
-    {% set status_options = [] %}
-    {% for code, label in status_labels %}
-        {% set status_options = status_options|merge([{ value: code, label: label }]) %}
-    {% endfor %}
+    {% set type_tones = { 'school': 'blue', 'course_center': 'purple', 'tutoring_center': 'teal', 'personal_teacher': 'pink', 'other': 'orange' } %}
+    {% set status_labels = { 'pending': 'Beklemede', 'active': 'Aktif', 'suspended': 'Askıda', 'archived': 'Arşiv' } %}
     {% set filter_query = { q: filters.q|default(''), type: filters.type|default(''), status: filters.status|default('') } %}
     {% set filters_active = admin_filters_active(filter_query) %}
     {% set view_mode = app.request.query.get('view') == 'liste' ? 'liste' : 'izgara' %}
-    {% set header_actions = can_create ? [{ kind: 'create', label: '+ Kurum ekle', href: path('app_admin_institution_new') }] : [] %}
-    <div class="container-xl aui-page tl-institutions">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kurumlar',
-            title: 'Kurumlar',
-            description: 'Okullar, dershaneler ve etüt merkezleri.',
-            actions: header_actions
-        } only %}
+    {% set current_type = filters.type|default('') %}
+    <div class="container-xl aui-page">
+        <div class="kinst" data-testid="institution-list-page">
+            <section class="kinst-hero">
+                <div class="kinst-hero__text">
+                    <div class="kinst-hero__top">
+                        <span class="kinst-chip">KURUMLAR</span>
+                        {% if can_create %}<a class="aui-btn--create kinst-create" href="{{ path('app_admin_institution_new') }}">+ Kurum ekle</a>{% endif %}
+                    </div>
+                    <h1 class="kinst-hero__title">Kurumlar</h1>
+                    <p class="kinst-hero__lead">Okullar, dershaneler ve etüt merkezleri. Bir kuruma tıklayıp şubelerini, sınıflarını ve üyelerini yönet.</p>
+                </div>
+                <div class="kinst-stats">
+                    <div class="kinst-stat kinst-stat--orange">
+                        <span class="kinst-stat__label"><span class="kinst-stat__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 21h18M5 21V8l7-4 7 4v13"/></svg></span>Toplam</span>
+                        <span class="kinst-stat__value" data-institution-summary="total">{{ summary.total }}</span>
+                    </div>
+                    <div class="kinst-stat kinst-stat--green">
+                        <span class="kinst-stat__label"><span class="kinst-stat__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L19 7"/></svg></span>Aktif</span>
+                        <span class="kinst-stat__value" data-institution-summary="active">{{ summary.active }}</span>
+                    </div>
+                    <div class="kinst-stat kinst-stat--amber">
+                        <span class="kinst-stat__label"><span class="kinst-stat__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Beklemede</span>
+                        <span class="kinst-stat__value" data-institution-summary="pending">{{ summary.pending }}</span>
+                    </div>
+                    <div class="kinst-stat kinst-stat--blue">
+                        <span class="kinst-stat__label"><span class="kinst-stat__icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.5c1.9.6 3.2 2.5 3.5 5.5"/></svg></span>Aktif üye</span>
+                        <span class="kinst-stat__value" data-institution-summary="memberships">{{ summary.activeMemberships }}</span>
+                    </div>
+                </div>
+            </section>
 
-        <span class="visually-hidden" data-institution-summary="total">{{ summary.total }}</span>
-        <span class="visually-hidden" data-institution-summary="active">{{ summary.active }}</span>
-        <span class="visually-hidden" data-institution-summary="pending">{{ summary.pending }}</span>
-        <span class="visually-hidden" data-institution-summary="memberships">{{ summary.activeMemberships }}</span>
+            <section class="kinst-toolbar">
+                <form class="kinst-filters" method="get" action="{{ path('app_admin_institutions') }}" aria-label="Kurumları filtrele">
+                    <div class="kinst-search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        <label class="visually-hidden" for="institution-filter-q">Kurum ara</label>
+                        <input id="institution-filter-q" type="search" name="q" value="{{ filters.q|default('') }}" placeholder="Kurum ara…" maxlength="100">
+                    </div>
+                    {% if current_type != '' %}<input type="hidden" name="type" value="{{ current_type }}">{% endif %}
+                    {% if view_mode == 'liste' %}<input type="hidden" name="view" value="liste">{% endif %}
+                    <label class="kinst-status" for="institution-filter-status">Durum
+                        <select id="institution-filter-status" name="status">
+                            <option value="">Tüm durumlar</option>
+                            {% for code, label in status_labels %}
+                                <option value="{{ code }}" {% if filters.status|default('') == code %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <button class="kinst-btn" type="submit">Süz</button>
+                    {% if filters_active %}<a class="kinst-clear" href="{{ path('app_admin_institutions') }}">Temizle</a>{% endif %}
+                </form>
+                <nav class="kinst-types" aria-label="Kurum türü">
+                    <a class="kinst-type{{ current_type == '' ? ' is-active' : '' }}" href="{{ path('app_admin_institutions', filter_query|merge({ type: '', view: view_mode })) }}"{% if current_type == '' %} aria-current="true"{% endif %}>Tümü</a>
+                    {% for code, label in type_labels %}
+                        <a class="kinst-type{{ current_type == code ? ' is-active' : '' }}" href="{{ path('app_admin_institutions', filter_query|merge({ type: code, view: view_mode })) }}"{% if current_type == code %} aria-current="true"{% endif %}>{{ label }}</a>
+                    {% endfor %}
+                </nav>
+                <div class="kinst-view" role="group" aria-label="Görünüm">
+                    <a class="kinst-view__btn{{ view_mode == 'izgara' ? ' is-active' : '' }}" href="{{ path('app_admin_institutions', filter_query|merge({ view: 'izgara' })) }}" aria-label="Izgara görünümü"{% if view_mode == 'izgara' %} aria-current="true"{% endif %}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span aria-hidden="true">Kart</span></a>
+                    <a class="kinst-view__btn{{ view_mode == 'liste' ? ' is-active' : '' }}" href="{{ path('app_admin_institutions', filter_query|merge({ view: 'liste' })) }}" aria-label="Liste görünümü"{% if view_mode == 'liste' %} aria-current="true"{% endif %}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span aria-hidden="true">Liste</span></a>
+                </div>
+            </section>
 
-        <div class="tl-institution-toolbar">
-            <div class="tl-institution-toolbar__filters">
-                {% include 'admin/_ui/filter_bar.html.twig' with {
-                    action: path('app_admin_institutions'),
-                    aria_label: 'Kurumları filtrele',
-                    compact: true,
-                    active: filters_active,
-                    clear_href: path('app_admin_institutions'),
-                    fields: [
-                        { kind: 'search', id: 'institution-filter-q', name: 'q', label: 'Ara', value: filters.q|default(''), placeholder: 'Kurum ara…', maxlength: 100 },
-                        { kind: 'select', id: 'institution-filter-type', name: 'type', label: 'Tür', value: filters.type|default(''), blank_label: 'Tüm türler', options: type_options },
-                        { kind: 'select', id: 'institution-filter-status', name: 'status', label: 'Durum', value: filters.status|default(''), blank_label: 'Tüm durumlar', options: status_options }
-                    ]
-                } only %}
-            </div>
-            <div class="btn-group tl-view-toggle" role="group" aria-label="Görünüm">
-                <a class="btn btn-sm {{ view_mode == 'izgara' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_admin_institutions', filter_query|merge({ view: 'izgara' })) }}" aria-label="Izgara görünümü"{% if view_mode == 'izgara' %} aria-current="true"{% endif %}>▦</a>
-                <a class="btn btn-sm {{ view_mode == 'liste' ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ path('app_admin_institutions', filter_query|merge({ view: 'liste' })) }}" aria-label="Liste görünümü"{% if view_mode == 'liste' %} aria-current="true"{% endif %}>☰</a>
-            </div>
-        </div>
-
-        {% if result.items is empty %}
-            <div class="card">
-                <div class="card-body">
+            {% if result.items is empty %}
+                <div class="kinst-empty">
                     {% if filters_active %}
-                        {% include 'admin/_ui/empty_state.html.twig' with {
-                            title: 'Sonuç yok',
-                            body: 'Filtrelere uygun kurum bulunamadı. Filtreleri temizleyip yeniden dene.',
-                            count_label: '0 kayıt'
-                        } only %}
+                        <strong>Sonuç yok</strong>
+                        <span>Filtrelere uygun kurum bulunamadı. Filtreleri temizleyip yeniden dene.</span>
                     {% else %}
-                        {% include 'admin/_ui/empty_state.html.twig' with {
-                            title: 'Kayıt yok',
-                            body: can_create ? 'Henüz kurum yok. Sağ üstteki düğmeyle ilk kurumu ekle.' : 'Henüz kurum yok.',
-                            count_label: '0 kayıt'
-                        } only %}
+                        <strong>Kayıt yok</strong>
+                        <span>{{ can_create ? 'Henüz kurum yok. Sağ üstteki düğmeyle ilk kurumu ekle.' : 'Henüz kurum yok.' }}</span>
                     {% endif %}
                 </div>
-            </div>
-        {% elseif view_mode == 'izgara' %}
-            <div class="tl-institution-grid">
-                {% for row in result.items %}
-                    {% set counts = institution_counts[row.id.toRfc4122]|default({ branches: 0, classrooms: 0, students: 0 }) %}
-                    <article class="card tl-institution-card" id="institution-row-{{ row.id }}">
-                        <span class="visually-hidden" data-label="Aktif üye">{{ row.activeMemberCount }}</span>
-                        <div class="card-body">
-                            <div class="tl-institution-card__head">
-                                <span class="avatar avatar-md aui-avatar aui-avatar--{{ ['amber', 'green', 'blue', 'violet', 'teal', 'rose'][loop.index0 % 6] }}" aria-hidden="true">{{ row.name|slice(0, 2)|upper }}</span>
-                                <div class="tl-institution-card__title">
-                                    <a class="text-reset tl-institution-card__name" href="{{ path('app_admin_institution_detail', { id: row.id }) }}" title="{{ row.name }}"><strong>{{ row.name }}</strong></a>
+            {% elseif view_mode == 'izgara' %}
+                <div class="tl-institution-grid kinst-grid">
+                    {% for row in result.items %}
+                        {% set counts = institution_counts[row.id.toRfc4122]|default({ branches: 0, classrooms: 0, students: 0 }) %}
+                        {% set tone = type_tones[row.type.value]|default('orange') %}
+                        <article class="tl-institution-card kinst-card kinst-tone--{{ tone }}" id="institution-row-{{ row.id }}">
+                            <span class="visually-hidden" data-label="Aktif üye">{{ row.activeMemberCount }}</span>
+                            <div class="kinst-card__body">
+                                <div class="kinst-card__head">
+                                    <span class="kinst-avatar" aria-hidden="true">{{ row.name|slice(0, 2)|upper }}</span>
+                                    <span class="kinst-card__title">
+                                        <a class="kinst-card__name" href="{{ path('app_admin_institution_detail', { id: row.id }) }}" title="{{ row.name }}">{{ row.name }}</a>
+                                        <small>{{ type_labels[row.type.value]|default(row.type.value) }}</small>
+                                    </span>
+                                    <span class="kinst-badge kinst-badge--{{ row.status.value }}">{{ status_labels[row.status.value]|default(row.status.value) }}</span>
                                 </div>
-                                {% include 'admin/institutions/_status.html.twig' with { code: row.status.value } only %}
+                                <dl class="kinst-counts">
+                                    <div><dd>{{ counts.branches }}</dd><dt>şube</dt></div>
+                                    <div><dd>{{ counts.classrooms }}</dd><dt>sınıf</dt></div>
+                                    <div><dd>{{ counts.students }}</dd><dt>öğrenci</dt></div>
+                                </dl>
+                                <a class="kinst-open" href="{{ path('app_admin_institution_detail', { id: row.id }) }}" aria-describedby="institution-row-{{ row.id }}">Kurumu aç<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                             </div>
-                            <dl class="tl-institution-card__stats">
-                                <div><dd>{{ counts.branches }}</dd><dt>şube</dt></div>
-                                <div><dd>{{ counts.classrooms }}</dd><dt>sınıf</dt></div>
-                                <div><dd>{{ counts.students }}</dd><dt>öğrenci</dt></div>
-                            </dl>
-                            <div class="tl-institution-card__foot">
-                                <span class="badge {{ type_badges[row.type.value]|default('bg-secondary-lt') }}">{{ type_labels[row.type.value]|default(row.type.value) }}</span>
-                                <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_admin_institution_detail', { id: row.id }) }}" aria-describedby="institution-row-{{ row.id }}">Aç</a>
-                            </div>
-                        </div>
-                    </article>
-                {% endfor %}
-            </div>
-            {% include 'admin/_ui/pagination.html.twig' with {
-                result: result,
-                route: 'app_admin_institutions',
-                query: filter_query|merge({ view: view_mode }),
-                noun: 'kurum'
-            } only %}
-        {% else %}
-            <div class="card">
-                <div class="table-responsive aui-table-scroll" tabindex="0" role="region" aria-label="Kurum listesi tablosu">
-                    <table class="table card-table table-vcenter aui-table aui-table--wide">
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="kinst-table-wrap" tabindex="0" role="region" aria-label="Kurum listesi tablosu">
+                    <table class="kinst-table">
                         <thead>
                             <tr>
                                 <th scope="col">Kurum</th>
                                 <th scope="col">Tür</th>
                                 <th scope="col">Durum</th>
-                                <th scope="col">Şube</th>
-                                <th scope="col">Sınıf</th>
-                                <th scope="col">Öğrenci</th>
-                                <th scope="col" class="aui-table__end"><span class="visually-hidden">İşlem</span></th>
+                                <th scope="col" class="kinst-num">Şube</th>
+                                <th scope="col" class="kinst-num">Sınıf</th>
+                                <th scope="col" class="kinst-num">Öğrenci</th>
+                                <th scope="col"><span class="visually-hidden">İşlem</span></th>
                             </tr>
                         </thead>
                         <tbody>
                             {% for row in result.items %}
                                 {% set counts = institution_counts[row.id.toRfc4122]|default({ branches: 0, classrooms: 0, students: 0 }) %}
-                                <tr>
-                                    <td id="institution-row-{{ row.id }}" data-label="Kurum">
-                                        {% include 'admin/_ui/person.html.twig' with {
-                                            initials: row.name|slice(0, 2)|upper,
-                                            tone: 'blue',
-                                            name: row.name,
-                                            lines: []
-                                        } only %}
-                                    </td>
-                                    <td data-label="Tür"><span class="badge {{ type_badges[row.type.value]|default('bg-secondary-lt') }}">{{ type_labels[row.type.value]|default(row.type.value) }}</span></td>
-                                    <td data-label="Durum">{% include 'admin/institutions/_status.html.twig' with { code: row.status.value } only %}</td>
-                                    <td class="aui-table__num" data-label="Şube">{{ counts.branches }}</td>
-                                    <td class="aui-table__num" data-label="Sınıf">{{ counts.classrooms }}</td>
-                                    <td class="aui-table__num" data-label="Öğrenci">{{ counts.students }}</td>
-                                    <td class="text-end aui-table__end" data-label="İşlem">
-                                        <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_institution_detail', { id: row.id }) }}" aria-describedby="institution-row-{{ row.id }}">Aç</a>
-                                    </td>
+                                {% set tone = type_tones[row.type.value]|default('orange') %}
+                                <tr class="kinst-tone--{{ tone }}">
+                                    <th scope="row" id="institution-row-{{ row.id }}" data-label="Kurum"><span class="kinst-avatar kinst-avatar--sm" aria-hidden="true">{{ row.name|slice(0, 2)|upper }}</span><strong>{{ row.name }}</strong></th>
+                                    <td data-label="Tür"><span class="kinst-typechip">{{ type_labels[row.type.value]|default(row.type.value) }}</span></td>
+                                    <td data-label="Durum"><span class="kinst-badge kinst-badge--{{ row.status.value }}">{{ status_labels[row.status.value]|default(row.status.value) }}</span></td>
+                                    <td class="kinst-num" data-label="Şube">{{ counts.branches }}</td>
+                                    <td class="kinst-num" data-label="Sınıf">{{ counts.classrooms }}</td>
+                                    <td class="kinst-num" data-label="Öğrenci">{{ counts.students }}</td>
+                                    <td class="kinst-end" data-label="İşlem"><a class="kinst-rowlink" href="{{ path('app_admin_institution_detail', { id: row.id }) }}" aria-describedby="institution-row-{{ row.id }}">Kurumu aç →</a></td>
                                 </tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </div>
+            {% endif %}
+            {% if result.items is not empty %}
                 {% include 'admin/_ui/pagination.html.twig' with {
                     result: result,
                     route: 'app_admin_institutions',
                     query: filter_query|merge({ view: view_mode }),
                     noun: 'kurum'
                 } only %}
-            </div>
-        {% endif %}
+            {% endif %}
+        </div>
     </div>
 {% endblock %}
