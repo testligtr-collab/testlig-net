@@ -13,10 +13,10 @@ const DEFAULT_SECTION_IDS = [
   'vitrin',
   'icerikler',
   'ogretmenler',
-  'kurumlar',
   'neden',
   'her-ekran',
   'haberler',
+  'kurumlar',
 ];
 
 async function assertNoHorizontalOverflow(page: Page, rootSelector: string): Promise<void> {
@@ -297,7 +297,7 @@ test('M29-cms Ana Sayfa Bölümleri: SuperAdmin reorder/hide, anon visibility, u
     await expect(saOnePage.getByTestId('home-sections-version')).toHaveText('1');
 
     // 3. Separate anonymous context visits / at 390 and 1280: sees new order, hidden section absent, working CTAs.
-    const expectedAfterHide = ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'haberler', 'her-ekran'];
+    const expectedAfterHide = ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'neden', 'haberler', 'her-ekran', 'kurumlar'];
     for (const vp of HOME_SECTION_VIEWPORTS) {
       await anonPage.setViewportSize({ width: vp.width, height: vp.height });
       await anonPage.goto('/');
