@@ -1386,3 +1386,105 @@ body.public-v3.homepage-v2 .hp-path-card p {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+/* Ana sayfa — sıkı düzen, devamı: rol, kurum, neden, kapanış. */
+body.public-v3.homepage-v2 .hp-roles__grid,
+body.public-v3.homepage-v2 .hp-why__grid {
+    gap: .9rem;
+}
+body.public-v3.homepage-v2 .hp-role {
+    padding: 1rem .9rem 1.1rem;
+}
+body.public-v3.homepage-v2 .hp-role__photo {
+    width: 76px;
+    height: 76px;
+    margin-bottom: .5rem;
+}
+body.public-v3.homepage-v2 .hp-role h3 {
+    margin: .45rem 0 .3rem;
+    font-size: 1.05rem;
+}
+body.public-v3.homepage-v2 .hp-role p,
+body.public-v3.homepage-v2 .hp-why__card p {
+    font-size: .875rem;
+    line-height: 1.45;
+}
+body.public-v3.homepage-v2 .hp-role .btn {
+    margin-top: .6rem;
+    padding: .45rem 1rem;
+    font-size: .875rem;
+}
+body.public-v3.homepage-v2 .hp-why__card {
+    padding: 1rem .9rem;
+}
+body.public-v3.homepage-v2 .hp-why__card h3 {
+    font-size: 1.05rem;
+    margin: .5rem 0 .3rem;
+}
+body.public-v3.homepage-v2 .hp-split {
+    padding: 1.25rem 1.5rem;
+}
+body.public-v3.homepage-v2 .hp-split img {
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+body.public-v3.homepage-v2 .hp-closing {
+    padding: 2.25rem 0;
+}
+
+/* Telefonda adım, rol ve neden kartları ikişer yan yana: sayfa yarı yarıya kısalır. */
+@media (max-width: 639.98px) {
+    body.public-v3.homepage-v2 .hp-steps__grid,
+    body.public-v3.homepage-v2 .hp-roles__grid,
+    body.public-v3.homepage-v2 .hp-why__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .6rem;
+    }
+    body.public-v3.homepage-v2 .hp-step,
+    body.public-v3.homepage-v2 .hp-role,
+    body.public-v3.homepage-v2 .hp-why__card {
+        padding: .8rem .6rem .9rem;
+    }
+    body.public-v3.homepage-v2 .hp-step img {
+        width: 64px;
+        height: 64px;
+    }
+    body.public-v3.homepage-v2 .hp-role__photo {
+        width: 60px;
+        height: 60px;
+    }
+    body.public-v3.homepage-v2 .hp-step p,
+    body.public-v3.homepage-v2 .hp-role p,
+    body.public-v3.homepage-v2 .hp-why__card p {
+        font-size: .8rem;
+    }
+    body.public-v3.homepage-v2 .hp-level-grid,
+    body.public-v3.homepage-v2 .hp-resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .6rem;
+    }
+    body.public-v3.homepage-v2 .hp-vcard__body {
+        padding: .7rem .6rem .8rem;
+    }
+    body.public-v3.homepage-v2 .hp-vcard__body h3 {
+        font-size: .95rem;
+    }
+    body.public-v3.homepage-v2 .hp-vcard__body p {
+        font-size: .78rem;
+    }
+    body.public-v3.homepage-v2 .hp-vcard__label {
+        display: none;
+    }
+    body.public-v3.homepage-v2 .hp-level-grid .hp-vcard:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+    body.public-v3.homepage-v2 .hp-level-grid .hp-vcard:last-child:nth-child(odd) .hp-vcard__art {
+        aspect-ratio: 3 / 1;
+    }
+    body.public-v3.homepage-v2 .hp-step h3,
+    body.public-v3.homepage-v2 .hp-role h3,
+    body.public-v3.homepage-v2 .hp-why__card h3 {
+        font-size: .95rem;
+    }
+}
