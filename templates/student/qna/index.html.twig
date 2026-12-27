@@ -11,7 +11,28 @@
         primary_label: 'Yeni soru sor',
     } only %}
 
-    {% if rows is empty %}
+    {% set qna_filter = app.request.query.get('durum', '') %}
+    {% set rows_wait = rows|filter(r => r.statusKey == 'pending') %}
+    {% set rows_done = rows|filter(r => r.statusKey == 'answered') %}
+    {% if rows is not empty %}
+        {% include 'panel/_pui_stats.html.twig' with {label: 'Soru özeti', items: [
+            {label: 'Sorduğun', value: rows|length},
+            {label: 'Yanıt bekleyen', value: rows_wait|length, tone: rows_wait|length > 0 ? 'warn' : ''},
+            {label: 'Yanıtlanan', value: rows_done|length, tone: 'ok'},
+        ]} only %}
+        {% include 'panel/_pui_filter.html.twig' with {label: 'Soru durumuna göre', route: 'app_student_qna_index', param: 'durum', current: qna_filter, options: [
+            {key: 'bekliyor', label: 'Yanıt bekliyor', count: rows_wait|length},
+            {key: 'yanitlandi', label: 'Yanıtlandı', count: rows_done|length},
+        ]} only %}
+        {% if qna_filter == 'bekliyor' %}{% set rows = rows_wait %}{% elseif qna_filter == 'yanitlandi' %}{% set rows = rows_done %}{% endif %}
+    {% endif %}
+    {% if rows is empty and qna_filter != '' %}
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Bu süzgeçte soru yok',
+            description: 'Tümü düğmesine basarak bütün sorularını görebilirsin.',
+            icon: 'questions',
+        } only %}
+    {% elseif rows is empty %}
         {% include 'panel/_empty_state.html.twig' with {
             title: 'Henüz gönderdiğin bir soru yok.',
             description: has_eligible_topics ? 'Takıldığın bir konuyu sor; uzman yanıtı burada görünür.' : 'Önce bir ders konusu aç; sonra soru sorabilirsin.',

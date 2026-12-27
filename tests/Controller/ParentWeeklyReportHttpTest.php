@@ -86,6 +86,7 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
 
         $client->request('GET', '/veli/cocuk/'.$reference.'/haftalik');
         self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="parent-child-tabs"] [aria-current="page"]', 'Haftalık özet');
         $cache = (string) $client->getResponse()->headers->get('Cache-Control');
         self::assertStringContainsString('no-store', $cache);
         self::assertStringContainsString('private', $cache);

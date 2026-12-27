@@ -51,6 +51,25 @@
                 <p class="flash-error" role="alert">{{ rateLimitMessage }}</p>
             {% endif %}
 
+            {% set gs = google_signup_available() %}
+            {% set ms = microsoft_signup_available() %}
+            {% if gs or ms %}
+                <div class="reg-social">
+                    {% if gs %}
+                <a class="btn btn--ghost reg-google" href="{{ path('app_register_google') }}" data-testid="register-google">
+                    <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+                    Google ile kayıt ol
+                </a>
+                    {% endif %}
+                    {% if ms %}
+                <a class="btn btn--ghost reg-google" href="{{ path('app_register_microsoft') }}" data-testid="register-microsoft">
+                    <svg viewBox="0 0 23 23" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#F35325" d="M1 1h10v10H1z"/><path fill="#81BC06" d="M12 1h10v10H12z"/><path fill="#05A6F0" d="M1 12h10v10H1z"/><path fill="#FFBA08" d="M12 12h10v10H12z"/></svg>
+                    Hotmail / Outlook ile kayıt ol
+                </a>
+                    {% endif %}
+                </div>
+                <p class="reg-divider" aria-hidden="true">ya da e-posta ile</p>
+            {% endif %}
             {{ form_start(registrationForm, {attr: {novalidate: 'novalidate', class: 'reg-form'}}) }}
                 {{ form_errors(registrationForm) }}
                 <div class="reg-form__names">

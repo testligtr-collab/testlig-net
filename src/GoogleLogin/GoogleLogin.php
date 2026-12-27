@@ -137,7 +137,8 @@ class GoogleLogin
     /**
      * Exchanges the code and returns the Testlig account to sign in.
      *
-     * @throws GoogleLoginException with a message for the user
+     * @throws GoogleLoginException          with a message for the user
+     * @throws GoogleSignupRequiredException when the verified Google identity has no account yet
      */
     public function accountFor(SessionInterface $session, string $state, string $code, string $redirectUri): User
     {
@@ -186,7 +187,12 @@ class GoogleLogin
         $identity = $this->entityManager->getRepository(UserGoogleIdentity::class)->findOneBy(['googleSub' => $sub]);
         $user = $identity instanceof UserGoogleIdentity ? $identity->getUser() : $this->users->findOneByNormalizedEmail($this->emails->normalize($email));
         if (!$user instanceof User) {
-            throw new GoogleLoginException('Bu Google hesabının e-postasıyla kayıtlı bir Testlig hesabı yok. Önce kaydol; sonra Google ile girebilirsin.');
+            throw new GoogleSignupRequiredException(
+                $sub,
+                $email,
+                \is_string($info['given_name'] ?? null) ? $info['given_name'] : '',
+                \is_string($info['family_name'] ?? null) ? $info['family_name'] : '',
+            );
         }
         foreach (self::STAFF_ROLES as $role) {
             if (\in_array($role->value, $user->getRoles(), true)) {

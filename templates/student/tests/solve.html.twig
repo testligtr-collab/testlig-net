@@ -24,6 +24,7 @@
             {% for item in test.progress %}
                 <li>
                     <a href="{{ path('app_student_test_solve', {code: test.code, s: item.position}) }}"
+                       {% if item.answered %}class="is-answered"{% endif %}
                        {% if item.current %}aria-current="page"{% endif %}>
                         {{ item.position }}
                         <span class="visually-hidden">{% if item.answered %}cevaplandı{% else %}boş{% endif %}</span>

@@ -33,6 +33,7 @@ final class StudentCourseCatalogController extends AbstractController
         private readonly StudentTopicContentQuery $topicContent,
         private readonly QnaStudentTopicResolver $qnaTopics,
         private readonly StudentTopicProgressTracker $progress,
+        private readonly \App\Learning\StudentCourseProgress $courseProgress,
         private readonly VideoLibraryQuery $videos,
         private readonly StudentVideoWatchTracker $watches,
         private readonly CatalogTopicRepository $topics,
@@ -48,9 +49,13 @@ final class StudentCourseCatalogController extends AbstractController
         }
         $subjects = $this->catalog->listPublishedSubjectsForGrade($grade);
 
+        $user = $this->getUser();
+        \assert($user instanceof User);
+
         return $this->render('student/courses/index.html.twig', [
             'gradeLevel' => $grade,
             'subjects' => $subjects,
+            'subject_progress' => $this->courseProgress->forStudent($user, $grade)['subjects'],
         ]);
     }
 
@@ -67,10 +72,16 @@ final class StudentCourseCatalogController extends AbstractController
             throw new NotFoundHttpException();
         }
 
+        $user = $this->getUser();
+        \assert($user instanceof User);
+        $progress = $this->courseProgress->forStudent($user, $grade);
+
         return $this->render('student/courses/subject.html.twig', [
             'gradeLevel' => $grade,
             'subject' => $subject,
             'units' => $units,
+            'unit_progress' => $progress['units'],
+            'subject_progress' => $progress['subjects'][$subject->id] ?? null,
         ]);
     }
 

@@ -101,6 +101,12 @@ final class AdminUiPresentationTest extends TestCase
         foreach ($googlePasswords[0] as $input) {
             self::assertDoesNotMatchRegularExpression('/value="[^"]+"/', $input);
         }
+        // Hotmail/Outlook ile giriş: same write-only secret form as Google.
+        $microsoft = (string) file_get_contents($root.'/templates/admin/microsoft_login.html.twig');
+        self::assertSame(2, preg_match_all('/<input[^>]*type="password"[^>]*>/', $microsoft, $microsoftPasswords));
+        foreach ($microsoftPasswords[0] as $input) {
+            self::assertDoesNotMatchRegularExpression('/value="[^"]+"/', $input);
+        }
         // Veri aktarımları: only a current-password confirmation per import, never echoed.
         $imports = (string) file_get_contents($root.'/templates/admin/data_imports.html.twig');
         self::assertSame(1, preg_match_all('/<input[^>]*type="password"[^>]*>/', $imports, $importPasswords));
@@ -108,7 +114,7 @@ final class AdminUiPresentationTest extends TestCase
             self::assertStringContainsString('name="current_password"', $input);
             self::assertDoesNotMatchRegularExpression('/value="[^"]+"/', $input);
         }
-        $withoutCredentialSecrets = str_replace([$settings, $google, $imports], '', $joined);
+        $withoutCredentialSecrets = str_replace([$settings, $google, $microsoft, $imports], '', $joined);
         self::assertStringNotContainsString('password', strtolower($withoutCredentialSecrets));
         $settingsWithoutWriteOnlyInputs = preg_replace(
             "/kind: 'password'|name: 'current_password'|autocomplete: '(?:new|current)-password'|'[^']*-password'/",

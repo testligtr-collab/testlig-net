@@ -167,6 +167,64 @@ final class PlatformSettingsManager
         }
     }
 
+    /**
+     * Switches one feature flag, keeping every other stored setting as it is (used by the
+     * "Giriş ve kayıt yöntemleri" screen). Same authorization, optimistic version check and audit as save().
+     */
+    public function setFeature(Uuid $actorId, int $expectedVersion, FeatureFlag $flag, bool $enabled): PlatformSettingsSaveResult
+    {
+        if ($expectedVersion < 0) {
+            throw PlatformSettingsException::invalid('Form sürüm bilgisi geçersiz; sayfayı yenileyip tekrar deneyin.');
+        }
+
+        try {
+            return $this->transactional(function () use ($actorId, $expectedVersion, $flag, $enabled): PlatformSettingsSaveResult {
+                $freshActor = $this->freshUsers->findFreshLockedUser($actorId, LockMode::PESSIMISTIC_READ);
+                if (!$freshActor instanceof User || !$this->adminAuthorization->canManagePlatformSettings($freshActor)) {
+                    throw PlatformSettingsException::unauthorized();
+                }
+
+                $now = UtcInstant::ensure($this->clock->now());
+                $row = $this->settings->fetchRowForUpdate();
+                $existing = null === $row ? null : PlatformSettingsSnapshot::fromRow($row);
+                if ((null === $existing && 0 !== $expectedVersion) || (null !== $existing && $existing->version !== $expectedVersion)) {
+                    throw PlatformSettingsException::conflict();
+                }
+
+                $stored = $this->valuesOf($existing ?? PlatformSettingsSnapshot::defaults());
+                $values = $stored;
+                $values['feature_flags'][$flag->value] = $enabled;
+                if (($values['feature_flags'][FeatureFlag::BotProtection->value] ?? false) && !$this->turnstile->keysReady()) {
+                    throw PlatformSettingsException::invalid('Robot doğrulamasını açmak için anahtarları kaydet ve testi geç.');
+                }
+
+                if (null === $existing) {
+                    try {
+                        $id = $this->settings->insert($values, $freshActor, $now);
+                    } catch (UniqueConstraintViolationException) {
+                        throw PlatformSettingsException::conflict();
+                    }
+                    $this->recordAudit($freshActor, $id, 1, $stored, $values, false);
+
+                    return new PlatformSettingsSaveResult(true, 1, $this->provider->getFresh());
+                }
+                if ($this->sameValues($stored, $values)) {
+                    return new PlatformSettingsSaveResult(false, $existing->version, $existing);
+                }
+                $id = $this->rowId($row);
+                if (!$this->settings->updateWithExpectedVersion($id, $values, $freshActor, $now, $expectedVersion)) {
+                    throw PlatformSettingsException::conflict();
+                }
+                $version = $expectedVersion + 1;
+                $this->recordAudit($freshActor, $id, $version, $stored, $values, false);
+
+                return new PlatformSettingsSaveResult(true, $version, $this->provider->getFresh());
+            });
+        } finally {
+            $this->provider->invalidate();
+        }
+    }
+
     public function resetToDefault(Uuid $actorId, int $expectedVersion): PlatformSettingsSaveResult
     {
         if ($expectedVersion < 0) {

@@ -11,7 +11,28 @@
         secondary_label: 'Test geçmişim',
     } only %}
 
-    {% if tests is empty %}
+    {% set test_filter = app.request.query.get('durum', '') %}
+    {% set tests_open = tests|filter(t => t.state != 'done') %}
+    {% set tests_done = tests|filter(t => t.state == 'done') %}
+    {% if tests is not empty %}
+        {% include 'panel/_pui_stats.html.twig' with {label: 'Test özeti', items: [
+            {label: 'Çözülecek', value: tests_open|length, tone: tests_open|length > 0 ? 'warn' : ''},
+            {label: 'Çözüldü', value: tests_done|length, tone: 'ok'},
+            {label: 'Yarım kalan', value: tests|filter(t => t.state == 'resume')|length, note: 'kaldığın yerden sürdür'},
+        ]} only %}
+        {% include 'panel/_pui_filter.html.twig' with {label: 'Test durumuna göre', route: 'app_student_tests', param: 'durum', current: test_filter, options: [
+            {key: 'cozulecek', label: 'Çözülecek', count: tests_open|length},
+            {key: 'cozuldu', label: 'Çözüldü', count: tests_done|length},
+        ]} only %}
+        {% if test_filter == 'cozulecek' %}{% set tests = tests_open %}{% elseif test_filter == 'cozuldu' %}{% set tests = tests_done %}{% endif %}
+    {% endif %}
+    {% if tests is empty and test_filter != '' %}
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Bu süzgeçte test yok',
+            description: 'Tümü düğmesine basarak bütün testleri görebilirsin.',
+            icon: 'tests',
+        } only %}
+    {% elseif tests is empty %}
         {% include 'panel/_empty_state.html.twig' with {
             title: 'Henüz test yok',
             description: 'Sınıfın için yayımlanmış test bulunmuyor.',

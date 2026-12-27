@@ -9,8 +9,12 @@
 
 {% block institution_content %}
 <div class="pui-page gap-page">
-    <h1>Kazanım raporu</h1>
-    <p class="gap-note">Sınıf seç; kazanım bazında sınıf başarısını ve öğrencilerin zayıf kazanım sayısını gör.</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Kazanım raporu</h1>
+            <p class="gap-note">Sınıf seç; kazanım bazında sınıf başarısını ve öğrencilerin zayıf kazanım sayısını gör.</p>
+        </div>
+    </header>
     {% if cards is empty %}
         <p class="student-form-card">Etkin sınıf yok.</p>
     {% else %}

@@ -136,9 +136,16 @@ final class GoogleLoginTest extends WebTestCase
         self::assertTrue($signedIn->getId()->equals($student->getId()));
         // Same Google account again: found by its linked sub.
         self::assertTrue($flow(['sub' => '1001', 'email' => 'changed@gmail.com', 'email_verified' => true])->getId()->equals($student->getId()));
+        // Verified Google identity without an account: hands over to the sign-up step (never signs in).
+        try {
+            $flow(['sub' => '1003', 'email' => 'glogin-nobody@example.com', 'email_verified' => true, 'given_name' => 'Ada', 'family_name' => 'Yıldız']);
+            self::fail('Unknown account must not sign in.');
+        } catch (\App\GoogleLogin\GoogleSignupRequiredException $claims) {
+            self::assertSame('1003', $claims->sub);
+            self::assertSame('Ada', $claims->givenName);
+        }
         foreach ([
             [['sub' => '1002', 'email' => 'glogin-student@example.com', 'email_verified' => true], 'başka bir Google hesabına bağlı'],
-            [['sub' => '1003', 'email' => 'glogin-nobody@example.com', 'email_verified' => true], 'kayıtlı bir Testlig hesabı yok'],
             [['sub' => '1004', 'email' => 'glogin-sa2@example.com', 'email_verified' => true], 'Yönetici hesapları Google ile giremez'],
             [['sub' => '1005', 'email' => 'glogin-student@example.com', 'email_verified' => false], 'doğrulanmamış'],
         ] as [$info, $message]) {
@@ -148,6 +155,59 @@ final class GoogleLoginTest extends WebTestCase
             } catch (GoogleLoginException $exception) {
                 self::assertStringContainsString($message, $exception->getMessage());
             }
+        }
+    }
+
+    public function testGoogleSignupCreatesAVerifiedAccountOnlyWhenSwitchedOn(): void
+    {
+        $sa = $this->user('glogin-sa3@example.com', UserRole::SuperAdmin);
+        self::bootKernel();
+        $container = static::getContainer();
+        $this->get($container, GoogleLogin::class)->save($this->fresh($sa), 'Guclu-Parola-123!', true, self::CLIENT_ID, 'GOCSPX-secretvalue123');
+        $signup = $this->get($container, \App\GoogleLogin\GoogleSignup::class);
+        $settings = $this->get($container, \App\PlatformSettings\PlatformSettingsManager::class);
+        $provider = $this->get($container, \App\PlatformSettings\PlatformSettingsProvider::class);
+        $session = new Session(new MockArraySessionStorage());
+        $claims = new \App\GoogleLogin\GoogleSignupRequiredException('2001', 'glogin-new@example.com', 'Ada', 'Yıldız');
+
+        // Switched off by default: nothing is created.
+        self::assertFalse($signup->isOpen());
+        $signup->remember($session, $claims);
+        try {
+            $signup->complete($session, \App\Enum\RegistrationFlow::Student, 'Ada', 'Yıldız');
+            self::fail('Closed sign-up must refuse.');
+        } catch (GoogleLoginException $exception) {
+            self::assertStringContainsString('kapalı', $exception->getMessage());
+        }
+
+        $settings->setFeature($sa->getId(), $provider->getFresh()->version, \App\FeatureFlag\FeatureFlag::GoogleSignup, true);
+        try {
+            self::assertTrue($signup->isOpen());
+            $user = $signup->complete($session, \App\Enum\RegistrationFlow::Parent, ' Ada ', 'Yıldız');
+            self::assertSame('glogin-new@example.com', $user->getEmail());
+            self::assertSame(UserStatus::Active, $user->getStatus());
+            self::assertNotNull($user->getEmailVerifiedAt());
+            self::assertContains(UserRole::Parent->value, $user->getRoles());
+            self::assertNotContains(UserRole::Admin->value, $user->getRoles());
+            self::assertNull($signup->pending($session));
+
+            // The same Google identity cannot open a second account, and an expired step is refused.
+            $signup->remember($session, $claims);
+            try {
+                $signup->complete($session, \App\Enum\RegistrationFlow::Student, 'Ada', 'Yıldız');
+                self::fail('Duplicate must refuse.');
+            } catch (GoogleLoginException $exception) {
+                self::assertStringContainsString('zaten bir Testlig hesabı var', $exception->getMessage());
+            }
+            $session->set('google_signup_pending', ['sub' => '2002', 'email' => 'glogin-late@example.com', 'given' => 'A', 'family' => 'B', 'at' => time() - 3600]);
+            try {
+                $signup->complete($session, \App\Enum\RegistrationFlow::Student, 'A', 'B');
+                self::fail('Expired step must refuse.');
+            } catch (GoogleLoginException $exception) {
+                self::assertStringContainsString('süresi doldu', $exception->getMessage());
+            }
+        } finally {
+            $settings->setFeature($sa->getId(), $provider->getFresh()->version, \App\FeatureFlag\FeatureFlag::GoogleSignup, false);
         }
     }
 

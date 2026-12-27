@@ -131,7 +131,87 @@ final class InstitutionWorkspaceQuery
             ->getQuery()
             ->getSingleScalarResult();
 
-        return new InstitutionWorkspaceTodo((int) $classrooms->getQuery()->getSingleScalarResult(), $invites);
+        $studentInvites = (int) $this->entityManager->createQueryBuilder()
+            ->select('COUNT(si.id)')
+            ->from(InstitutionStudentInvitation::class, 'si')
+            ->andWhere('si.institution = :institution')
+            ->andWhere('si.consumedAt IS NULL AND si.revokedAt IS NULL AND si.expiresAt > :now')
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('now', new \DateTimeImmutable(), Types::DATETIME_IMMUTABLE)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        $courseTeacher = $this->entityManager->createQueryBuilder()
+            ->select('cta.id')
+            ->from(\App\Entity\CourseTeacherAssignment::class, 'cta')
+            ->andWhere('cta.classroomCourse = cc')
+            ->andWhere('cta.institution = :institution')
+            ->andWhere('cta.status = :courseAssignmentStatus')
+            ->getDQL();
+        $courses = $this->entityManager->createQueryBuilder()
+            ->select('COUNT(cc.id)')
+            ->from(\App\Entity\ClassroomCourse::class, 'cc')
+            ->innerJoin('cc.classroom', 'ccc')
+            ->andWhere('cc.institution = :institution')
+            ->andWhere('cc.status = :courseStatus')
+            ->andWhere('ccc.status = :classroomStatus');
+        $courses
+            ->andWhere($courses->expr()->not($courses->expr()->exists($courseTeacher)))
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('courseStatus', \App\Enum\ClassroomCourseStatus::Active)
+            ->setParameter('classroomStatus', ClassroomStatus::Active)
+            ->setParameter('courseAssignmentStatus', \App\Enum\CourseTeacherAssignmentStatus::Active);
+
+        return new InstitutionWorkspaceTodo(
+            (int) $classrooms->getQuery()->getSingleScalarResult(),
+            $invites,
+            (int) $courses->getQuery()->getSingleScalarResult(),
+            $studentInvites,
+        );
+    }
+
+    /**
+     * Average of each student's latest completed score per test, grouped by classroom, for this
+     * institution's active classrooms only. Keyed by the opaque classroom reference.
+     *
+     * @return array<string, array{average: int, results: int}>
+     */
+    public function classroomAverages(Institution $institution): array
+    {
+        $rows = $this->entityManager->getConnection()->fetchAllAssociative(
+            'SELECT d.classroom_id AS classroom_id, AVG(sr.percentage) AS avg_pct, COUNT(*) AS results
+             FROM assessment_scoring_runs sr
+             INNER JOIN (
+                 SELECT attempt_id, MAX(run_number) AS max_run
+                 FROM assessment_scoring_runs
+                 WHERE status = :completed
+                 GROUP BY attempt_id
+             ) latest ON latest.attempt_id = sr.attempt_id AND latest.max_run = sr.run_number
+             INNER JOIN assessment_deliveries d ON d.id = sr.delivery_id
+             INNER JOIN classrooms c ON c.id = d.classroom_id
+             WHERE c.institution_id = :institution
+               AND c.status = :active
+               AND sr.status = :completed
+             GROUP BY d.classroom_id',
+            [
+                'institution' => $institution->getId()->toBinary(),
+                'active' => ClassroomStatus::Active->value,
+                'completed' => \App\Enum\ScoringRunStatus::Completed->value,
+            ],
+        );
+        $out = [];
+        foreach ($rows as $row) {
+            $id = $row['classroom_id'];
+            if (!\is_string($id) || 16 !== \strlen($id)) {
+                continue;
+            }
+            $out[$this->hasher->workspaceReference('classroom', Uuid::fromBinary($id))] = [
+                'average' => max(0, min(100, (int) round((float) $row['avg_pct']))),
+                'results' => (int) $row['results'],
+            ];
+        }
+
+        return $out;
     }
 
     /**
@@ -180,6 +260,50 @@ final class InstitutionWorkspaceQuery
             $this->classroomStudents($institution, $classroom),
             $this->studentInvites($classroom),
         );
+    }
+
+    /**
+     * Active courses of one classroom of this institution with their active course teachers.
+     * Read-only; scoped by institution and classroom (opaque reference resolved inside the institution).
+     *
+     * @return list<array{subject: string, hours: int|null, teachers: list<string>}>|null null when the classroom is not this institution's
+     */
+    public function classroomCourses(Institution $institution, string $reference): ?array
+    {
+        $classroom = $this->classroomEntity($institution, $reference);
+        if (!$classroom instanceof Classroom) {
+            return null;
+        }
+        /** @var list<array{courseId: mixed, subject: string, hours: int|null, firstName: string|null, lastName: string|null}> $rows */
+        $rows = $this->entityManager->createQueryBuilder()
+            ->select('c.id AS courseId', 's.name AS subject', 'c.weeklyLessonHours AS hours', 'u.firstName AS firstName', 'u.lastName AS lastName')
+            ->from(\App\Entity\ClassroomCourse::class, 'c')
+            ->innerJoin('c.subject', 's')
+            ->leftJoin(\App\Entity\CourseTeacherAssignment::class, 'a', 'WITH', 'a.classroomCourse = c AND a.status = :assignmentStatus AND a.institution = :institution')
+            ->leftJoin('a.teacherMembership', 'm', 'WITH', 'm.status = :memberStatus')
+            ->leftJoin('m.user', 'u')
+            ->andWhere('c.institution = :institution')
+            ->andWhere('c.classroom = :classroom')
+            ->andWhere('c.status = :courseStatus')
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('classroom', $classroom->getId(), 'uuid')
+            ->setParameter('courseStatus', \App\Enum\ClassroomCourseStatus::Active)
+            ->setParameter('assignmentStatus', \App\Enum\CourseTeacherAssignmentStatus::Active)
+            ->setParameter('memberStatus', InstitutionMembershipStatus::Active)
+            ->orderBy('s.name', 'ASC')
+            ->getQuery()
+            ->getArrayResult();
+        $courses = [];
+        foreach ($rows as $row) {
+            $key = $row['courseId'] instanceof Uuid ? $row['courseId']->toRfc4122() : (\is_scalar($row['courseId']) ? (string) $row['courseId'] : '');
+            $courses[$key] ??= ['subject' => $row['subject'], 'hours' => $row['hours'], 'teachers' => []];
+            $name = trim(($row['firstName'] ?? '').' '.($row['lastName'] ?? ''));
+            if ('' !== $name) {
+                $courses[$key]['teachers'][] = $name;
+            }
+        }
+
+        return array_values($courses);
     }
 
     /**
@@ -379,17 +503,21 @@ final class InstitutionWorkspaceQuery
     /**
      * @return list<InstitutionTestRow>
      */
-    public function tests(Institution $institution, int $page): array
+    public function tests(Institution $institution, int $page, ?AssessmentStatus $status = null): array
     {
-        /** @var list<Assessment> $rows */
-        $rows = $this->entityManager->createQueryBuilder()
+        $qb = $this->entityManager->createQueryBuilder()
             ->select('a', 'r')
             ->from(Assessment::class, 'a')
             ->leftJoin('a.publishedRevision', 'r')
             ->andWhere('a.institution = :institution')
             ->andWhere('a.scope = :scope')
             ->setParameter('institution', $institution->getId(), 'uuid')
-            ->setParameter('scope', AssessmentScope::Institution)
+            ->setParameter('scope', AssessmentScope::Institution);
+        if (null !== $status) {
+            $qb->andWhere('a.status = :status')->setParameter('status', $status);
+        }
+        /** @var list<Assessment> $rows */
+        $rows = $qb
             ->orderBy('a.createdAt', 'DESC')
             ->setFirstResult(max(0, $page - 1) * self::PAGE_SIZE)
             ->setMaxResults(self::PAGE_SIZE)
@@ -414,6 +542,36 @@ final class InstitutionWorkspaceQuery
         }
 
         return $list;
+    }
+
+    /**
+     * Institution-scoped test counts by status (for filter chips and summary).
+     *
+     * @return array<string, int> status value => count
+     */
+    public function testStatusCounts(Institution $institution): array
+    {
+        /** @var list<array{status: AssessmentStatus|string, n: int|string}> $rows */
+        $rows = $this->entityManager->createQueryBuilder()
+            ->select('a.status AS status', 'COUNT(a.id) AS n')
+            ->from(Assessment::class, 'a')
+            ->andWhere('a.institution = :institution')
+            ->andWhere('a.scope = :scope')
+            ->setParameter('institution', $institution->getId(), 'uuid')
+            ->setParameter('scope', AssessmentScope::Institution)
+            ->groupBy('a.status')
+            ->getQuery()
+            ->getArrayResult();
+        $out = [];
+        foreach (AssessmentStatus::cases() as $case) {
+            $out[$case->value] = 0;
+        }
+        foreach ($rows as $row) {
+            $key = $row['status'] instanceof AssessmentStatus ? $row['status']->value : (string) $row['status'];
+            $out[$key] = (int) $row['n'];
+        }
+
+        return $out;
     }
 
     public function test(Institution $institution, string $reference): ?InstitutionTestRow

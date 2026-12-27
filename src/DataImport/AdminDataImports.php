@@ -16,8 +16,10 @@ use App\Service\CurriculumImport\OfficialTymmImportService;
 use App\Service\CurriculumImport\OfficialTymmProgramYamlLoader;
 use App\Service\SecurityAuditRecorder;
 use App\Tigi\TigiSeedService;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 
 /**
  * Lets a SuperAdmin run the committed one-time data imports from the admin panel instead of the
@@ -39,6 +41,9 @@ final class AdminDataImports
         private readonly SecurityAuditRecorder $audit,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
+        #[Autowire(service: 'limiter.admin_data_import_reauth')]
+        private readonly RateLimiterFactory $reauthLimiter,
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -109,6 +114,9 @@ final class AdminDataImports
         if (!$this->activeUsers->isActiveVerifiedSuperAdmin($actor)) {
             throw new AdminDataImportException('Veri aktarımını yalnız Süper Yönetici çalıştırabilir.');
         }
+        if (!$this->reauthLimiter->create('data-import-'.$actor->getId()->toRfc4122())->consume()->isAccepted()) {
+            throw new AdminDataImportException('Çok fazla deneme yapıldı. 15 dakika sonra tekrar dene.');
+        }
         if ('' === $currentPassword || !$this->passwords->isPasswordValid($actor, $currentPassword)) {
             throw new AdminDataImportException('Mevcut parolan doğrulanamadı.');
         }
@@ -125,9 +133,13 @@ final class AdminDataImports
         } catch (AdminDataImportException $exception) {
             throw $exception;
         } catch (CurriculumImportException $exception) {
+            if (str_starts_with($exception->getMessage(), 'Plan değişti')) {
+                throw new AdminDataImportException('Plan değişti: önizleme açıldıktan sonra müfredat verisi değişti. Sayfayı yenile, yeni önizlemeye bakıp tekrar dene.', 0, $exception);
+            }
             throw new AdminDataImportException($exception->getMessage(), 0, $exception);
         } catch (\InvalidArgumentException|\RuntimeException $exception) {
-            throw new AdminDataImportException('Aktarım tamamlanamadı: '.$exception->getMessage(), 0, $exception);
+            $this->logger->error('Admin data import failed.', ['kind' => $kind, 'exception' => $exception]);
+            throw new AdminDataImportException('Aktarım tamamlanamadı. Ayrıntı sistem günlüğüne yazıldı; hiçbir kayıt yayınlanmadı.', 0, $exception);
         }
 
         $this->audit->record(new SecurityAuditContext(
@@ -161,6 +173,9 @@ final class AdminDataImports
      */
     private function applyInteractive(User $actor): array
     {
+        if ($this->tymmPreview()['programs'] > 0) {
+            throw new AdminDataImportException('Önce 1. adımı (müfredat) tamamla; oyunlar derslere ancak müfredat eklendikten sonra bağlanır.');
+        }
         $report = $this->interactive->run($this->interactive->defaultSource(), true, $actor);
 
         return ['created' => $report['created'], 'skipped' => $report['skipped']];

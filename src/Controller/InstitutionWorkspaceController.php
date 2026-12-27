@@ -90,6 +90,7 @@ final class InstitutionWorkspaceController extends AbstractController
             'overview' => $this->query->overview($selected, \count($decision->options) > 1),
             'todo' => $this->query->todo($institution),
             'preview_classrooms' => $previewClassrooms,
+            'classroom_averages' => $this->query->classroomAverages($institution),
             'week' => $this->weeklyTests->forInstitution($institution),
         ]));
     }
@@ -128,6 +129,7 @@ final class InstitutionWorkspaceController extends AbstractController
             'detail' => $detail,
             'assign_teachers' => $this->teacherAssignments->candidates($this->account(), $institution, strtolower($reference)),
             'is_personal' => PersonalTeacherWorkspace::isPersonal($institution),
+            'courses' => $this->query->classroomCourses($institution, strtolower($reference)) ?? [],
         ]));
     }
 
@@ -564,8 +566,14 @@ final class InstitutionWorkspaceController extends AbstractController
     {
         $institution = $this->institution();
 
+        $filters = ['taslak' => \App\Enum\AssessmentStatus::Draft, 'incelemede' => \App\Enum\AssessmentStatus::InReview, 'yayinda' => \App\Enum\AssessmentStatus::Published, 'arsiv' => \App\Enum\AssessmentStatus::Archived];
+        $filter = $request->query->getString('durum');
+        $status = $filters[$filter] ?? null;
+
         return $this->render('institution/tests.html.twig', $this->frame($this->gate->resolve($this->account()), 'tests', [
-            'tests' => $this->query->tests($institution, $this->pageNumber($request)),
+            'tests' => $this->query->tests($institution, $this->pageNumber($request), $status),
+            'status_counts' => $this->query->testStatusCounts($institution),
+            'status_filter' => null === $status ? '' : $filter,
         ]));
     }
 

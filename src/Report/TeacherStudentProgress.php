@@ -27,17 +27,26 @@ final class TeacherStudentProgress
     ) {
     }
 
+    /** Average (%) below which a student with enough results is flagged for follow-up. */
+    public const WATCH_BELOW = 50;
+    public const WATCH_MIN_RESULTS = 2;
+
     /**
-     * @return list<array{reference: string, name: string}>
+     * @return list<array{reference: string, name: string, average: int|null, results: int, watch: bool}>
      */
     public function students(Classroom $classroom): array
     {
+        $averages = $this->averages($classroom);
         $out = [];
         foreach ($this->enrollments($classroom) as $enrollment) {
             $user = $enrollment->getStudentMembership()->getUser();
+            $stat = $averages[$user->getId()->toRfc4122()] ?? null;
             $out[] = [
                 'reference' => $this->hasher->workspaceReference('student_enrollment', $enrollment->getId()),
                 'name' => trim($user->getFirstName().' '.$user->getLastName()),
+                'average' => $stat['average'] ?? null,
+                'results' => $stat['results'] ?? 0,
+                'watch' => null !== $stat && $stat['results'] >= self::WATCH_MIN_RESULTS && $stat['average'] < self::WATCH_BELOW,
             ];
         }
         usort($out, static fn (array $a, array $b): int => strcmp($a['name'], $b['name']));
@@ -98,6 +107,47 @@ final class TeacherStudentProgress
         }
 
         return $points;
+    }
+
+    /**
+     * Latest completed score per attempt, averaged per student, only for deliveries of this classroom.
+     *
+     * @return array<string, array{average: int, results: int}> user rfc4122 => stats
+     */
+    private function averages(Classroom $classroom): array
+    {
+        $rows = $this->entityManager->getConnection()->fetchAllAssociative(
+            'SELECT a.user_id, AVG(sr.percentage) AS avg_pct, COUNT(*) AS results
+             FROM assessment_scoring_runs sr
+             INNER JOIN (
+                 SELECT attempt_id, MAX(run_number) AS max_run
+                 FROM assessment_scoring_runs
+                 WHERE status = :completed
+                 GROUP BY attempt_id
+             ) latest ON latest.attempt_id = sr.attempt_id AND latest.max_run = sr.run_number
+             INNER JOIN assessment_attempts a ON a.id = sr.attempt_id
+             INNER JOIN assessment_deliveries d ON d.id = sr.delivery_id
+             WHERE d.classroom_id = :classroom
+               AND sr.status = :completed
+             GROUP BY a.user_id',
+            [
+                'classroom' => $classroom->getId()->toBinary(),
+                'completed' => ScoringRunStatus::Completed->value,
+            ],
+        );
+        $out = [];
+        foreach ($rows as $row) {
+            $userId = $row['user_id'];
+            if (!\is_string($userId) || 16 !== \strlen($userId)) {
+                continue;
+            }
+            $out[\Symfony\Component\Uid\Uuid::fromBinary($userId)->toRfc4122()] = [
+                'average' => max(0, min(100, (int) round((float) $row['avg_pct']))),
+                'results' => (int) $row['results'],
+            ];
+        }
+
+        return $out;
     }
 
     /**

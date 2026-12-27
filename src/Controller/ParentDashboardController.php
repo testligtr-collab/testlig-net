@@ -24,6 +24,7 @@ final class ParentDashboardController extends AbstractController
         private readonly ParentLinkQuery $query,
         private readonly \App\Learning\StudentWeeklyActivity $weekly,
         private readonly \App\Learning\StudentDailyPlan $dailyPlan,
+        private readonly \App\Report\StudentMasteryQuery $mastery,
     ) {
     }
 
@@ -73,6 +74,7 @@ final class ParentDashboardController extends AbstractController
             'selected_average' => $scored > 0 ? (int) round($scoreSum / $scored) : null,
             'week' => null !== $student ? $this->weekly->forStudent($student) : null,
             'plan' => null !== $student ? $this->dailyPlan->forStudent($student) : null,
+            'weak_topics' => null !== $student ? \array_slice($this->mastery->forStudent($student->getId())['weak'], 0, 3) : [],
         ]);
     }
 

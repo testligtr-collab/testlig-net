@@ -56,6 +56,13 @@ final class TeacherAnalyticsScreensTest extends WebTestCase
         $hasher = $this->hasher();
         $deliveryRef = $hasher->workspaceReference('delivery', $ctx['delivery']->getId());
         $classroomRef = $hasher->workspaceReference('classroom', $ctx['classroom']->getId());
+        // Institution overview: the classroom's test success is computed from its own deliveries only.
+        $workspaceQuery = static::getContainer()->get(\App\Service\InstitutionWorkspaceQuery::class);
+        self::assertInstanceOf(\App\Service\InstitutionWorkspaceQuery::class, $workspaceQuery);
+        $averages = $workspaceQuery->classroomAverages($ctx['classroom']->getInstitution());
+        self::assertArrayHasKey($classroomRef, $averages);
+        self::assertSame(1, $averages[$classroomRef]['results']);
+        self::assertSame(0, $averages[$classroomRef]['average']);
         $enrollment = $this->em->getRepository(ClassroomStudentEnrollment::class)->findOneBy([
             'classroom' => $ctx['classroom'],
             'studentMembership' => $ctx['studentMembership'],
@@ -82,12 +89,16 @@ final class TeacherAnalyticsScreensTest extends WebTestCase
         self::assertSelectorTextContains('[data-testid="analysis-outcomes"]', 'lo_m13a');
         self::assertSelectorTextContains('[data-testid="analysis-items"]', '%0');
         self::assertSelectorTextContains('[data-testid="analysis-items"]', 'A (1)');
+        self::assertSelectorTextContains('[data-testid="analysis-hardest"]', 'En çok zorlanılan sorular');
+        self::assertSelectorTextContains('[data-testid="analysis-hardest"]', '%0 doğru');
         self::assertStringNotContainsString('opt_a', (string) $client->getResponse()->getContent());
         self::assertStringNotContainsString('style=', (string) $client->getResponse()->getContent());
 
         $client->request('GET', '/ogretmen/siniflar/'.$classroomRef.'/gelisim');
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('[data-testid="progress-students"]', 'A U');
+        self::assertSelectorTextContains('[data-testid="progress-students"]', 'Ortalama %');
+        self::assertSelectorTextContains('.pui-stats', 'Sınıf ortalaması');
 
         $client->request('GET', '/ogretmen/siniflar/'.$classroomRef.'/gelisim/'.$studentRef);
         self::assertResponseIsSuccessful();

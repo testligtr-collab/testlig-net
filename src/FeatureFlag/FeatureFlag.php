@@ -24,6 +24,8 @@ enum FeatureFlag: string
     case InteractiveCatalog = 'interactive_catalog';
     case GuestExam = 'guest_exam';
     case CodeExam = 'code_exam';
+    case GoogleSignup = 'google_signup';
+    case MicrosoftSignup = 'microsoft_signup';
 
     public function label(): string
     {
@@ -38,6 +40,8 @@ enum FeatureFlag: string
             self::InteractiveCatalog => 'Oyunlar ve simülasyonlar',
             self::GuestExam => 'Misafir denemesi',
             self::CodeExam => 'Kodla sınav girişi',
+            self::GoogleSignup => 'Google ile kayıt',
+            self::MicrosoftSignup => 'Hotmail/Outlook ile kayıt',
         };
     }
 
@@ -53,6 +57,8 @@ enum FeatureFlag: string
             self::HighSchool => 'Kapalıyken öğrenci sınıf seçiminde 9–12. sınıflar "yakında" olarak görünür ve seçilemez; sınıf rafında, katalogda ve menüde lise görünmez. Öğretmen formunda lise ve TYT/AYT her zaman seçilebilir. Varsayılan kapalıdır.',
             self::InteractiveCatalog => 'Kapalıyken öğrenci ve misafir oyun/simülasyon katalogları, oynatıcı ve sonuç kaydı açılmaz. Yönetim ekranları etkilenmez. Geliştirmede varsayılan açık, üretimde varsayılan kapalıdır.',
             self::GuestExam => 'Açıkken hesabı olmayan ziyaretçi ücretsiz erişimli platform testlerini çözüp puanını görebilir; kaydolunca deneme hesabına eklenir. Doğru cevaplar ve çözümler yalnız kayıttan sonra görünür. Varsayılan kapalıdır.',
+            self::GoogleSignup => 'Açıkken Testlig hesabı olmayan kişi Google hesabıyla kaydolabilir: e-posta Google’dan doğrulanmış gelir, kişi hesap türünü seçip koşulları onaylar. Google ile giriş açık ve bağlantı kurulu olmalıdır. Yönetici rolleri bu yolla açılamaz. Varsayılan kapalıdır.',
+            self::MicrosoftSignup => 'Açıkken Testlig hesabı olmayan kişi kişisel Microsoft hesabıyla (Hotmail/Outlook/Live) kaydolabilir; hesap türünü seçip koşulları onaylar. Hotmail/Outlook ile giriş açık ve bağlantı kurulu olmalıdır. Yönetici rolleri bu yolla açılamaz. Varsayılan kapalıdır.',
             self::CodeExam => 'Açıkken öğretmen, tümü çoktan seçmeli bir sınıf testi için kısa bir kod verebilir; hesabı olmayan öğrenci kodu ve adını yazıp testi çözer, öğretmen sonucu adıyla görür. Doğru cevaplar öğrenciye gösterilmez. Varsayılan kapalıdır.',
         };
     }
@@ -64,7 +70,7 @@ enum FeatureFlag: string
     {
         return match ($this) {
             self::Registration, self::TeacherApplication, self::InstitutionApplication => true,
-            self::PublicQna, self::News, self::BotProtection, self::HighSchool, self::InteractiveCatalog, self::GuestExam, self::CodeExam => false,
+            self::PublicQna, self::News, self::BotProtection, self::HighSchool, self::InteractiveCatalog, self::GuestExam, self::CodeExam, self::GoogleSignup, self::MicrosoftSignup => false,
         };
     }
 
@@ -81,6 +87,8 @@ enum FeatureFlag: string
             self::InteractiveCatalog => 'Oyunlar ve simülasyonlar kapalı',
             self::GuestExam => 'Misafir denemesi kapalı',
             self::CodeExam => 'Kodla sınav kapalı',
+            self::GoogleSignup => 'Google ile kayıt kapalı',
+            self::MicrosoftSignup => 'Hotmail/Outlook ile kayıt kapalı',
         };
     }
 
@@ -96,6 +104,8 @@ enum FeatureFlag: string
             self::InteractiveCatalog => 'Oyunlar ve simülasyonlar şu anda kapalı.',
             self::GuestExam => 'Misafir denemesi şu anda kapalı.',
             self::CodeExam => 'Kodla sınav girişi şu anda kapalı.',
+            self::GoogleSignup => 'Google ile kayıt şu anda kapalı. E-postayla kaydolabilirsin.',
+            self::MicrosoftSignup => 'Hotmail/Outlook ile kayıt şu anda kapalı. E-postayla kaydolabilirsin.',
         };
     }
 
@@ -116,13 +126,15 @@ enum FeatureFlag: string
             self::BotProtection, self::HighSchool => [],
             self::InteractiveCatalog => ['app_student_games', 'app_student_simulations', 'app_public_games', 'app_public_simulations', 'app_interactive_player', 'app_interactive_play', 'app_interactive_result'],
             self::GuestExam => ['app_guest_exam_index', 'app_guest_exam_start', 'app_guest_exam_solve', 'app_guest_exam_answer', 'app_guest_exam_finish', 'app_guest_exam_result'],
+            self::GoogleSignup => ['app_register_google'],
+            self::MicrosoftSignup => ['app_register_microsoft'],
             self::CodeExam => ['app_code_exam_enter', 'app_code_exam_solve', 'app_code_exam_answer', 'app_code_exam_finish', 'app_code_exam_result', 'app_teacher_exam_code_issue', 'app_teacher_exam_code_revoke'],
         };
     }
 
     public function defaultEnabled(): bool
     {
-        return !\in_array($this, [self::BotProtection, self::HighSchool, self::InteractiveCatalog, self::GuestExam, self::CodeExam], true);
+        return !\in_array($this, [self::BotProtection, self::HighSchool, self::InteractiveCatalog, self::GuestExam, self::CodeExam, self::GoogleSignup, self::MicrosoftSignup], true);
     }
 
     public static function forRoute(?string $route): ?self

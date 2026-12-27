@@ -135,8 +135,27 @@ final class StudentTopicPageControllerTest extends WebTestCase
         // All topics above were opened within the same second, so any of them may be "latest".
         self::assertSelectorExists('[data-testid="continue-topic"]');
         self::assertSelectorTextContains('body', 'Konuya devam et');
+        // Course progress: the finished topic counts in its unit, subject and dashboard card.
+        self::assertSelectorExists('[data-testid="dashboard-course"] [data-testid="progress-bar"]');
+        $client->request('GET', '/ogrenci/dersler/matematik');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('a[href="/ogrenci/dersler/matematik/nesnelerin-geometrisi-1"] [data-testid="progress-bar"]', '1 / ');
+        self::assertSelectorTextContains('.pui-stats', 'Biten konu');
+        $client->request('GET', '/ogrenci/dersler');
+        self::assertSelectorTextContains('a[href="/ogrenci/dersler/matematik"] [data-testid="progress-bar"]', '1 / ');
         $client->request('POST', '/ogrenci/dersler/matematik/yanlis-unite/uzamsal-iliskiler/tamamla', ['_token' => 'x', 'completed' => '1']);
         self::assertResponseStatusCodeSame(403);
+
+        // Another student of the same grade starts from zero: progress is never shared.
+        $other = $this->createActive('topic-g1-other@example.com', UserRole::Student);
+        $this->completeOnboarding($other, GradeLevel::Grade1);
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->login($client, 'topic-g1-other@example.com');
+        $client->request('GET', '/ogrenci/dersler/matematik');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('a[href="/ogrenci/dersler/matematik/nesnelerin-geometrisi-1"] [data-testid="progress-bar"]', '0 / ');
+        self::assertSelectorTextContains('.pui-stats', '0 / ');
     }
 
     public function testWrongSlugCombinationsAndOtherGradeAreOpaque404(): void

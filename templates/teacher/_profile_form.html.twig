@@ -1,15 +1,19 @@
 <section class="onboarding-card onboarding-card--teacher" data-testid="teacher-onboarding" data-controller="teacher-kind">
+    {% if first_login %}
     <div class="onboarding-progress onboarding-progress--teacher" aria-hidden="true">
         <span class="is-done"></span><span class="is-done"></span><span></span>
     </div>
-    {% if first_login %}
         <p class="onboarding-step onboarding-step--teacher">ÖĞRETMEN · ADIM 2 / 3</p>
         <h1>Hoş geldiniz {{ user.firstName }}</h1>
         <p class="onboarding-lead">Okulunuzu ve neler okuttuğunuzu seçin; size uygun içerikleri öne çıkaralım.</p>
     {% else %}
-        <p class="onboarding-step onboarding-step--teacher">ÖĞRETMEN · MESLEKİ PROFİL</p>
-        <h1>Mesleki profil</h1>
-        <p class="onboarding-lead">Okulunuzu, branşınızı ve okuttuğunuz sınıfları buradan güncellersiniz. Ad, e-posta ve parola için <a href="{{ path('app_account') }}">Hesabım</a> sayfasını kullanın.</p>
+        <header class="pui-page-head teacher-profile-head">
+            <div class="pui-page-head__text">
+                <p class="onboarding-step onboarding-step--teacher">ÖĞRETMEN · MESLEKİ PROFİL</p>
+                <h1>Mesleki profil</h1>
+                <p class="onboarding-lead">Okulunuzu, branşınızı ve okuttuğunuz sınıfları buradan güncellersiniz. Ad, e-posta ve parola için <a href="{{ path('app_account') }}">Hesabım</a> sayfasını kullanın.</p>
+            </div>
+        </header>
     {% endif %}
     {% if school_label %}
         <p class="onboarding-current">Kayıtlı okul: {{ school_label }}</p>

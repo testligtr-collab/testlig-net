@@ -4,8 +4,25 @@
 
 {% block institution_content %}
 <article class="student-form-card">
-    <h1>{{ detail.classroom.name }}</h1>
-    <p>{{ detail.classroom.gradeLabel }} · {{ detail.classroom.academicYearName }}</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>{{ detail.classroom.name }}</h1>
+            <p>{{ detail.classroom.gradeLabel }} · {{ detail.classroom.academicYearName }}</p>
+        </div>
+    </header>
+    {% set cap = detail.classroom.capacityLabel|default('') %}
+    {% set fill = (cap matches '/^\\d+$/' and cap > 0) ? ((detail.classroom.studentCount * 100 / cap)|round) : null %}
+    {% include 'panel/_pui_stats.html.twig' with {label: 'Sınıf özeti', items: [
+        {label: 'Öğrenci', value: detail.classroom.studentCount ~ (cap != '' ? ' / ' ~ cap : ''), tone: fill is not null and fill >= 90 ? 'warn' : '', note: fill is not null ? 'Doluluk %' ~ fill : 'Kontenjan belirtilmedi'},
+        {label: 'Öğretmen', value: detail.classroom.teacherCount, tone: detail.classroom.teacherCount == 0 ? 'bad' : 'ok', note: detail.classroom.teacherCount == 0 ? 'Atanmış öğretmen yok' : null},
+        {label: 'Durum', value: detail.classroom.statusLabel},
+    ]} only %}
+    {% if fill is not null %}
+        <div class="pui-progress{{ fill >= 90 ? ' pui-progress--mid' : '' }}" role="img" aria-label="Doluluk yüzde {{ fill }}"><span class="pui-progress__bar pui-w-{{ (min(fill, 100) / 5)|round * 5 }}"></span></div>
+    {% endif %}
+    {% if detail.classroom.teacherCount == 0 %}
+        <p class="pui-alert pui-alert--warn" role="status" data-testid="classroom-no-teacher">Bu sınıfta henüz atanmış öğretmen yok.{% if assign_teachers is not empty %} Aşağıdaki öğretmenler bölümünden atama yapabilirsin.{% endif %}</p>
+    {% endif %}
     <p>Şube: {{ detail.classroom.sectionCode|default('—') }}</p>
     <p>Durum: {{ detail.classroom.statusLabel }}</p>
     <p>Kontenjan: {{ detail.classroom.capacityLabel|default('Belirtilmedi') }}</p>
@@ -16,6 +33,31 @@
     {% endif %}
     <p><a href="{{ path('app_institution_classrooms') }}">Sınıf listesine dön</a></p>
 </article>
+
+{% set courses_open = courses|filter(c => c.teachers is empty) %}
+<section class="inst-courses" aria-labelledby="inst-courses-title" data-testid="classroom-courses">
+    <h2 id="inst-courses-title">Dersler ve öğretmenleri</h2>
+    {% if courses is empty %}
+        <p class="pui-muted-copy">Bu sınıfa henüz ders tanımlanmadı.</p>
+    {% else %}
+        {% if courses_open is not empty %}
+            <p class="pui-alert pui-alert--warn" role="status" data-testid="classroom-course-without-teacher">{{ courses_open|length }} dersin öğretmeni yok: {{ courses_open|map(c => c.subject)|join(', ') }}.</p>
+        {% endif %}
+        <ul class="pui-list-cards inst-courses__list">
+            {% for course in courses %}
+                <li class="pui-list-card{{ course.teachers is empty ? ' is-open' : '' }}">
+                    <span class="pui-list-card__title">{{ course.subject }}</span>
+                    <span class="pui-list-card__meta">{{ course.hours ? 'Haftada ' ~ course.hours ~ ' saat' : 'Ders saati belirtilmedi' }}</span>
+                    {% if course.teachers is empty %}
+                        <span class="pui-pill pui-pill--warn">Öğretmen yok</span>
+                    {% else %}
+                        <span class="pui-pill pui-pill--ok">{{ course.teachers|join(', ') }}</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>
 
 <section>
     <h2>Öğretmenler</h2>

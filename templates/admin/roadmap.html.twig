@@ -2,16 +2,26 @@
 
 {% block title %}Yol haritası — Testlig{% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_breadcrumb %}
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Yol haritası' } only %}
 {% endblock %}
 
 {% block panel_content %}
-    <div class="container-xl aui-page tl-p4 tl-p4-detail tl-roadmap">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            title: 'Yol haritası',
-            description: 'Planlı yönetim bölümleri. Kartlar bölüm girişine gider; tamamlanmış akış değildir.'
-        } only %}
+    <div class="container-xl aui-page tl-p4 tl-p4-detail tl-roadmap edu">
+        {% set rm_total = roadmap_groups|default([])|reduce((c, g) => c + g.sections|length, 0) %}
+        <section class="edu-hero" aria-labelledby="roadmap-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Panel</span>
+                <h1 class="edu-hero__title" id="roadmap-title">Yol haritası</h1>
+                <p class="edu-hero__lead">Planlı yönetim bölümleri. Kartlar bölüm girişine gider; tamamlanmış akış değildir.</p>
+            </div>
+            <div class="edu-facts">
+                <div class="edu-fact"><span>Grup</span><strong>{{ roadmap_groups|default([])|length }}</strong></div>
+                <div class="edu-fact"><span>Bölüm</span><strong>{{ rm_total }}</strong></div>
+            </div>
+        </section>
 
         {% for group in roadmap_groups|default([]) %}
             {% embed 'admin/_ui/form_section.html.twig' with { title: group.label, heading_id: 'roadmap-group-' ~ group.key } %}

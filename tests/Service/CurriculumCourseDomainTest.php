@@ -398,6 +398,40 @@ final class CurriculumCourseDomainTest extends KernelTestCase
         self::assertSame(0, (int) $this->em->getConnection()->fetchOne('SELECT COUNT(*) FROM classroom_course_active_guards'));
     }
 
+    public function testInstitutionClassroomCoursesListsTeachersAndOpenCoursesWithinTheInstitutionOnly(): void
+    {
+        [$owner, , $institution, $classroom, $subject, $program] = $this->readyCourseStack('icc');
+        $course = $this->courseManager()->create($classroom, $owner, $subject, $program, 'create', 3);
+        $query = static::getContainer()->get(\App\Service\InstitutionWorkspaceQuery::class);
+        self::assertInstanceOf(\App\Service\InstitutionWorkspaceQuery::class, $query);
+        $hasher = static::getContainer()->get(\App\Service\InvitationCodeDigestHasher::class);
+        self::assertInstanceOf(\App\Service\InvitationCodeDigestHasher::class, $hasher);
+        $reference = $hasher->workspaceReference('classroom', $classroom->getId());
+
+        $courses = $query->classroomCourses($institution, $reference);
+        self::assertNotNull($courses);
+        self::assertCount(1, $courses);
+        self::assertSame([], $courses[0]['teachers']);
+        self::assertSame(3, $courses[0]['hours']);
+        self::assertSame(1, $query->todo($institution)->coursesWithoutTeacher);
+        self::assertFalse($query->todo($institution)->isEmpty());
+
+        $teacher = $this->activeUser('icc-t@example.com');
+        $this->membershipManager()->addMember($institution, $owner, $teacher, InstitutionMembershipRole::Teacher, 'add');
+        $tm = $this->memberships->findActiveMembership($teacher, $institution);
+        self::assertInstanceOf(InstitutionMembership::class, $tm);
+        $this->courseTeacherManager()->assign($course, $owner, $tm, 'assign');
+
+        $courses = $query->classroomCourses($institution, $reference);
+        self::assertNotNull($courses);
+        self::assertCount(1, $courses[0]['teachers']);
+        self::assertSame(0, $query->todo($institution)->coursesWithoutTeacher);
+
+        // Another institution cannot read this classroom's courses with the same reference.
+        [, , $otherInstitution] = $this->readyCourseStack('icc2');
+        self::assertNull($query->classroomCourses($otherInstitution, $reference));
+    }
+
     public function testCourseTeacherAssignEndNoReactivateAndMembershipBlock(): void
     {
         [$owner, , $institution, $classroom, $subject, $program] = $this->readyCourseStack('cta');

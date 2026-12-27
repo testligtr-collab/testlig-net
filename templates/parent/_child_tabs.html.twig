@@ -1,0 +1,14 @@
+{#
+  Veli çocuk sayfaları sekmeleri (sürüm 3). Bağlantılar mevcut, yetki denetimli rotalara gider.
+  Required: reference, current: genel|haftalik|eksik|karne
+#}
+<nav class="pui-tabs" aria-label="Çocuk sayfaları" data-testid="parent-child-tabs">
+    {% for tab in [
+        {key: 'genel', label: 'Genel', href: path('app_parent_child', {reference: reference})},
+        {key: 'haftalik', label: 'Haftalık özet', href: path('app_parent_child_weekly', {reference: reference})},
+        {key: 'eksik', label: 'Eksik konular', href: path('app_parent_child_gaps', {reference: reference})},
+        {key: 'karne', label: 'Karne', href: path('app_parent_child_report_card', {reference: reference})},
+    ] %}
+        <a class="pui-tabs__tab{{ current == tab.key ? ' is-active' : '' }}" href="{{ tab.href }}"{% if current == tab.key %} aria-current="page"{% endif %}>{{ tab.label }}</a>
+    {% endfor %}
+</nav>

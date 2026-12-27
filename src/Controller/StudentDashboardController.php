@@ -36,6 +36,8 @@ final class StudentDashboardController extends AbstractController
         private readonly \App\Report\StudentMistakeNotebook $mistakes,
         private readonly \App\Learning\StudentWeeklyActivity $weekly,
         private readonly \App\FeatureFlag\FeatureFlags $flags,
+        private readonly \App\Learning\StudentCourseProgress $courseProgress,
+        private readonly \App\Service\StudentCatalogQuery $catalog,
     ) {
     }
 
@@ -79,6 +81,8 @@ final class StudentDashboardController extends AbstractController
             'pending_homework_total' => \count($pendingHomework),
             'last_result' => $this->history->latestCompletedFor($user),
             'week' => $this->weekly->forStudent($user),
+            'course_subjects' => \array_slice($this->catalog->listPublishedSubjectsForGrade($profile->getGradeLevel()), 0, 6),
+            'course_progress' => $this->courseProgress->forStudent($user, $profile->getGradeLevel())['subjects'],
             'games_enabled' => $this->flags->isEnabled(\App\FeatureFlag\FeatureFlag::InteractiveCatalog),
             'quickLinks' => [
                 [

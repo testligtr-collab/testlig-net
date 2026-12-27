@@ -40,7 +40,8 @@ final class TeacherDeliveryAnalysis
      *     classroom: string,
      *     scored: int,
      *     outcomes: list<array{code: string, description: string, percent: string|null, correct: int, total: int}>,
-     *     items: list<array{label: string, stem: string, correctRate: string|null, blankRate: string|null, wrongOption: string|null, scored: int}>
+     *     items: list<array{label: string, stem: string, correctRate: string|null, blankRate: string|null, wrongOption: string|null, scored: int, correctRatio: float|null}>,
+     *     hardest: list<array{label: string, stem: string, correctRate: string|null, blankRate: string|null, wrongOption: string|null, scored: int, correctRatio: float|null}>
      * }
      */
     public function forDelivery(AssessmentDelivery $delivery): array
@@ -98,6 +99,7 @@ final class TeacherDeliveryAnalysis
                 'blankRate' => $this->presentation->percent($this->metrics->rate((string) $blank, $scored)),
                 'wrongOption' => $wrong[$revisionId->toRfc4122()] ?? null,
                 'scored' => $scored,
+                'correctRatio' => $scored > 0 ? $correct / $scored : null,
             ];
             if ($questionRevision instanceof QuestionRevision) {
                 foreach ($this->alignments->findByRevision($questionRevision) as $alignment) {
@@ -132,7 +134,11 @@ final class TeacherDeliveryAnalysis
         }
         usort($outcomes, static fn (array $a, array $b): int => strcmp($a['code'], $b['code']));
 
+        $hardest = array_values(array_filter($items, static fn (array $item): bool => null !== $item['correctRatio']));
+        usort($hardest, static fn (array $a, array $b): int => $a['correctRatio'] <=> $b['correctRatio']);
+
         return [
+            'hardest' => \array_slice($hardest, 0, 3),
             'title' => $revision->getTitle(),
             'classroom' => null !== $classroom ? $classroom->getName() : '',
             'scored' => $scoredAttempts,
