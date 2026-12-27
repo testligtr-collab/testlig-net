@@ -60,6 +60,18 @@ class NewsArticle
     #[ORM\Column(type: Types::TEXT)]
     private string $body;
 
+    #[ORM\Column(name: 'seo_title', length: 70, nullable: true)]
+    private ?string $seoTitle = null;
+
+    #[ORM\Column(name: 'seo_description', length: 300, nullable: true)]
+    private ?string $seoDescription = null;
+
+    #[ORM\Column(name: 'og_title', length: 95, nullable: true)]
+    private ?string $ogTitle = null;
+
+    #[ORM\Column(name: 'og_description', length: 300, nullable: true)]
+    private ?string $ogDescription = null;
+
     #[ORM\Column(length: 32, enumType: NewsArticleStatus::class)]
     private NewsArticleStatus $status;
 
@@ -86,6 +98,10 @@ class NewsArticle
         string $body,
         ?NewsCategory $category,
         \DateTimeImmutable $now,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
     ) {
         $this->id = new UuidV7();
         $this->author = $author;
@@ -95,6 +111,10 @@ class NewsArticle
         $this->summary = $summary;
         $this->body = $body;
         $this->category = $category;
+        $this->seoTitle = $seoTitle;
+        $this->seoDescription = $seoDescription;
+        $this->ogTitle = $ogTitle;
+        $this->ogDescription = $ogDescription;
         $this->status = NewsArticleStatus::Draft;
         $this->createdAt = $now;
         $this->updatedAt = $now;
@@ -108,12 +128,26 @@ class NewsArticle
         string $body,
         ?NewsCategory $category,
         \DateTimeImmutable $now,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
     ): self {
-        return new self($author, $title, $slug, $summary, $body, $category, $now);
+        return new self($author, $title, $slug, $summary, $body, $category, $now, $seoTitle, $seoDescription, $ogTitle, $ogDescription);
     }
 
-    public function reviseDraft(User $editor, string $title, string $summary, string $body, ?NewsCategory $category, \DateTimeImmutable $now): void
-    {
+    public function reviseDraft(
+        User $editor,
+        string $title,
+        string $summary,
+        string $body,
+        ?NewsCategory $category,
+        \DateTimeImmutable $now,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
+    ): void {
         if (NewsArticleStatus::Draft !== $this->status) {
             throw NewsArticleException::invalidTransition();
         }
@@ -121,6 +155,10 @@ class NewsArticle
         $this->summary = $summary;
         $this->body = $body;
         $this->category = $category;
+        $this->seoTitle = $seoTitle;
+        $this->seoDescription = $seoDescription;
+        $this->ogTitle = $ogTitle;
+        $this->ogDescription = $ogDescription;
         $this->lastContentEditor = $editor;
         $this->updatedAt = $now;
     }
@@ -209,6 +247,26 @@ class NewsArticle
     public function getBody(): string
     {
         return $this->body;
+    }
+
+    public function getSeoTitle(): ?string
+    {
+        return $this->seoTitle;
+    }
+
+    public function getSeoDescription(): ?string
+    {
+        return $this->seoDescription;
+    }
+
+    public function getOgTitle(): ?string
+    {
+        return $this->ogTitle;
+    }
+
+    public function getOgDescription(): ?string
+    {
+        return $this->ogDescription;
     }
 
     public function getStatus(): NewsArticleStatus

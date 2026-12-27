@@ -11,6 +11,7 @@ use App\FeatureFlag\FeatureFlags;
 use App\Legal\LegalTextCatalog;
 use App\Repository\BlogPostRepository;
 use App\Repository\SitePageRepository;
+use App\Seo\ContentSeoResolver;
 use App\Service\PublicCatalogQuery;
 use App\Service\PublicSitemapDocument;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -97,6 +98,7 @@ final class PublicCatalogController extends AbstractController
         private readonly BlogPostRepository $blogPosts,
         private readonly SitePageRepository $sitePages,
         private readonly FeatureFlags $featureFlags,
+        private readonly ContentSeoResolver $seo,
     ) {
     }
 
@@ -162,15 +164,32 @@ final class PublicCatalogController extends AbstractController
             throw $this->createNotFoundException();
         }
         $description = $page->subject->description ?? $level->value.'. sınıf '.$page->subject->name.' dersinin yayımlanmış üniteleri.';
+        $defaultTitle = $level->value.'. sınıf '.$page->subject->name;
+        $resolved = $this->seo->resolve(
+            $defaultTitle.' — Testlig',
+            $this->summary($description),
+            $defaultTitle,
+            $this->summary($description),
+            $page->subject->seoTitle,
+            $page->subject->seoDescription,
+            $page->subject->ogTitle,
+            $page->subject->ogDescription,
+        );
 
-        return $this->page('public_catalog/subject.html.twig', [
+        return $this->render('public_catalog/subject.html.twig', [
             'grade' => $level->value,
             'grade_label' => $level->value.'. sınıf',
             'subject' => $page->subject,
             'units' => $page->units,
-        ], $level->value.'. sınıf '.$page->subject->name, $description, 'app_public_catalog_subject', [
-            'grade' => $level->value,
-            'subjectSlug' => $page->subject->slug,
+            'catalog_title' => $defaultTitle,
+            'catalog_description' => $resolved->description,
+            'meta_title' => $resolved->title,
+            'og_title' => $resolved->ogTitle,
+            'og_description' => $resolved->ogDescription,
+            'canonical_url' => $this->generateUrl('app_public_catalog_subject', [
+                'grade' => $level->value,
+                'subjectSlug' => $page->subject->slug,
+            ], UrlGeneratorInterface::ABSOLUTE_URL),
         ]);
     }
 

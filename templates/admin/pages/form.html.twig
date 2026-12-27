@@ -116,6 +116,18 @@
                                     <textarea class="form-control aui-control" id="page-seo-description" name="seo_description" maxlength="{{ seo_description_max }}" rows="3" aria-describedby="page-seo-description-help" data-testid="page-seo-description" data-content-editor-preview-target="seoDescription" data-action="input->content-editor-preview#update">{{ seo_description_value }}</textarea>
                                     <p id="page-seo-description-help" class="aui-help">En fazla {{ seo_description_max }} karakter, düz metin. Boş bırakılırsa kısa özet kullanılır. Bir alan boşken diğeri özel değer taşıyabilir.</p>
                                 </div>
+
+                                <div class="aui-field">
+                                    <label class="aui-label" for="page-og-title">Open Graph başlığı</label>
+                                    <input class="form-control aui-control" id="page-og-title" type="text" name="og_title" value="{{ og_title_value }}" maxlength="{{ og_title_max }}" autocomplete="off" aria-describedby="page-og-title-help" data-testid="page-og-title">
+                                    <p id="page-og-title-help" class="aui-help">En fazla {{ og_title_max }} karakter, düz metin. Boş bırakılırsa arama başlığı, o da boşsa sayfa başlığı kullanılır.</p>
+                                </div>
+
+                                <div class="aui-field">
+                                    <label class="aui-label" for="page-og-description">Open Graph açıklaması</label>
+                                    <textarea class="form-control aui-control" id="page-og-description" name="og_description" maxlength="{{ og_description_max }}" rows="3" aria-describedby="page-og-description-help" data-testid="page-og-description">{{ og_description_value }}</textarea>
+                                    <p id="page-og-description-help" class="aui-help">En fazla {{ og_description_max }} karakter, düz metin. Boş bırakılırsa meta açıklaması, o da boşsa kısa özet kullanılır.</p>
+                                </div>
                             </fieldset>
 
                             <div class="aui-form-actions aui-form-actions--inline">

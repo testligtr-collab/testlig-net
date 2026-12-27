@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ catalog_title }} — Testlig{% endblock %}
+{% block title %}{{ meta_title }}{% endblock %}
 {% block meta_description %}{{ catalog_description }}{% endblock %}
 {% block head_extra %}
     <link rel="canonical" href="{{ canonical_url }}">
-    <meta property="og:title" content="{{ catalog_title }}">
-    <meta property="og:description" content="{{ catalog_description }}">
+    <meta property="og:title" content="{{ og_title }}">
+    <meta property="og:description" content="{{ og_description }}">
     <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
 {% block body_class %}public-catalog public-v3 catv2{% endblock %}

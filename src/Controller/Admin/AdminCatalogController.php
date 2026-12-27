@@ -196,6 +196,10 @@ final class AdminCatalogController extends AdminBaseController
                             $dto->name,
                             $dto->description,
                             (int) $dto->position,
+                            seoTitle: $dto->seoTitle,
+                            seoDescription: $dto->seoDescription,
+                            ogTitle: $dto->ogTitle,
+                            ogDescription: $dto->ogDescription,
                         );
                         $this->addFlash('success', 'Ders oluşturuldu (taslak).');
 
@@ -276,6 +280,10 @@ final class AdminCatalogController extends AdminBaseController
         $dto->name = $subject->getName();
         $dto->description = $subject->getDescription();
         $dto->position = $subject->getPosition();
+        $dto->seoTitle = $subject->getSeoTitle();
+        $dto->seoDescription = $subject->getSeoDescription();
+        $dto->ogTitle = $subject->getOgTitle();
+        $dto->ogDescription = $subject->getOgDescription();
         $form = $this->createForm(CatalogSubjectFormType::class, $dto, ['lock_grade' => true]);
         $form->handleRequest($request);
         if ($form->isSubmitted()) {
@@ -284,7 +292,17 @@ final class AdminCatalogController extends AdminBaseController
             }
             if ($form->isValid()) {
                 try {
-                    $this->writer->updateSubject($subject->getId(), $dto->name, $dto->description, (int) $dto->position);
+                    $this->writer->updateSubject(
+                        $subject->getId(),
+                        $dto->name,
+                        $dto->description,
+                        (int) $dto->position,
+                        seoTitle: $dto->seoTitle,
+                        seoDescription: $dto->seoDescription,
+                        ogTitle: $dto->ogTitle,
+                        ogDescription: $dto->ogDescription,
+                        updateSeo: true,
+                    );
                     $this->addFlash('success', 'Ders güncellendi.');
 
                     return $this->redirectToRoute('app_admin_catalog_subject', ['id' => $id]);

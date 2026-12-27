@@ -24,6 +24,7 @@ use App\Repository\CatalogSubjectRepository;
 use App\Repository\CatalogTopicAssessmentRepository;
 use App\Repository\CatalogTopicRepository;
 use App\Repository\CatalogUnitRepository;
+use App\Seo\ContentSeoText;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
@@ -56,11 +57,16 @@ final class CatalogWriteService
         int $position,
         ?string $slugOverride = null,
         ?CatalogSourceAttribution $source = null,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
     ): CatalogSubject {
         $name = trim($name);
         $slug = $slugOverride ? $this->slugger->slugify($slugOverride) : $this->slugger->slugify($name);
+        [$seoTitle, $seoDescription, $ogTitle, $ogDescription] = $this->seoFields($seoTitle, $seoDescription, $ogTitle, $ogDescription);
 
-        return $this->em->wrapInTransaction(function () use ($grade, $name, $description, $position, $slug, $source): CatalogSubject {
+        return $this->em->wrapInTransaction(function () use ($grade, $name, $description, $position, $slug, $source, $seoTitle, $seoDescription, $ogTitle, $ogDescription): CatalogSubject {
             if ($this->subjects->existsSlugForGrade($grade, $slug)) {
                 throw CatalogException::conflict('Bu sınıf için aynı kısa adres zaten kullanılıyor.');
             }
@@ -68,6 +74,7 @@ final class CatalogWriteService
                 throw CatalogException::conflict('Bu kaynak kimliği için ders zaten mevcut.');
             }
             $subject = CatalogSubject::createDraft($grade, $name, $slug, $description, $position, $this->clock->now(), null, $source);
+            $subject->applySeo($seoTitle, $seoDescription, $ogTitle, $ogDescription, $this->clock->now());
             try {
                 $this->subjects->save($subject);
             } catch (UniqueConstraintViolationException) {
@@ -85,16 +92,25 @@ final class CatalogWriteService
         int $position,
         ?string $slugOverride = null,
         ?CatalogSourceAttribution $source = null,
+        ?string $seoTitle = null,
+        ?string $seoDescription = null,
+        ?string $ogTitle = null,
+        ?string $ogDescription = null,
+        bool $updateSeo = false,
     ): CatalogSubject {
         $name = trim($name);
+        $seo = $updateSeo ? $this->seoFields($seoTitle, $seoDescription, $ogTitle, $ogDescription) : null;
 
-        return $this->em->wrapInTransaction(function () use ($subjectId, $name, $description, $position, $slugOverride, $source): CatalogSubject {
+        return $this->em->wrapInTransaction(function () use ($subjectId, $name, $description, $position, $slugOverride, $source, $seo): CatalogSubject {
             $subject = $this->lockSubject($subjectId);
             $slug = $slugOverride ? $this->slugger->slugify($slugOverride) : $this->slugger->slugify($name);
             if ($this->subjects->existsSlugForGrade($subject->getGradeLevel(), $slug, $subject->getId())) {
                 throw CatalogException::conflict('Bu sınıf için aynı kısa adres zaten kullanılıyor.');
             }
             $subject->updateDetails($name, $slug, $description, $position, $this->clock->now());
+            if (null !== $seo) {
+                $subject->applySeo($seo[0], $seo[1], $seo[2], $seo[3], $this->clock->now());
+            }
             if ($source instanceof CatalogSourceAttribution) {
                 $this->assertSubjectSourceAvailable($source, $subject->getId());
                 $subject->assignSourceAttribution($source, $this->clock->now());
@@ -542,5 +558,22 @@ final class CatalogWriteService
         }
 
         return $topic;
+    }
+
+    /**
+     * @return array{0: ?string, 1: ?string, 2: ?string, 3: ?string}
+     */
+    private function seoFields(?string $seoTitle, ?string $seoDescription, ?string $ogTitle, ?string $ogDescription): array
+    {
+        try {
+            return [
+                ContentSeoText::optional($seoTitle, ContentSeoText::TITLE_MAX, 'Arama başlığı'),
+                ContentSeoText::optional($seoDescription, ContentSeoText::DESCRIPTION_MAX, 'Meta açıklaması'),
+                ContentSeoText::optional($ogTitle, ContentSeoText::OG_TITLE_MAX, 'Open Graph başlığı'),
+                ContentSeoText::optional($ogDescription, ContentSeoText::OG_DESCRIPTION_MAX, 'Open Graph açıklaması'),
+            ];
+        } catch (\InvalidArgumentException $e) {
+            throw CatalogException::invalidInput($e->getMessage());
+        }
     }
 }

@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Legal\LegalTextCatalog;
 use App\Repository\SitePageRepository;
+use App\Seo\ContentSeoResolver;
 use App\Service\SitePage\SitePageText;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,6 +24,7 @@ final class SitePageController extends AbstractController
 {
     public function __construct(
         private readonly SitePageRepository $pages,
+        private readonly ContentSeoResolver $seo,
     ) {
     }
 
@@ -51,14 +53,24 @@ final class SitePageController extends AbstractController
         $canonical = $this->generateUrl('app_public_page_show', ['slug' => $page->getSlug()], UrlGeneratorInterface::ABSOLUTE_URL);
 
         // Per-field resolution: a valid stored override wins, an empty one falls
-        // back to the page title/summary exactly as before this feature existed.
-        $seoTitle = $page->getSeoTitle();
-        $seoDescription = $page->getSeoDescription();
+        // back to the page title/summary and existing Open Graph defaults.
+        $resolved = $this->seo->resolve(
+            $page->getTitle().' — Testlig',
+            $page->getSummary(),
+            $page->getTitle().' — Testlig',
+            $page->getSummary(),
+            $page->getSeoTitle(),
+            $page->getSeoDescription(),
+            $page->getOgTitle(),
+            $page->getOgDescription(),
+        );
 
         $response = $this->render('pages/show.html.twig', [
             'page' => $page,
-            'meta_title' => null !== $seoTitle && '' !== $seoTitle ? $seoTitle : $page->getTitle().' — Testlig',
-            'meta_description' => null !== $seoDescription && '' !== $seoDescription ? $seoDescription : $page->getSummary(),
+            'meta_title' => $resolved->title,
+            'meta_description' => $resolved->description,
+            'og_title' => $resolved->ogTitle,
+            'og_description' => $resolved->ogDescription,
             'published_at_label' => null !== $page->getPublishedAt()
                 ? SitePageText::formatIstanbul($page->getPublishedAt())
                 : '',

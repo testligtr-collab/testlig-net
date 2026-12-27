@@ -33,6 +33,30 @@
         <p id="news-category-help" class="aui-help">Yayımlamada kategori gerekir. Buradan yeni kategori eklenmez.</p>
     </div>
 
+    <fieldset class="aui-fieldset tl-editor__seo">
+        <legend class="aui-fieldset__legend">Arama ve paylaşım görünümü (isteğe bağlı)</legend>
+        <div class="aui-field">
+            <label class="aui-label" for="news-seo-title">Arama başlığı</label>
+            <input class="form-control aui-control" id="news-seo-title" type="text" name="seo_title" value="{{ seo_title_value }}" maxlength="70" autocomplete="off" aria-describedby="news-seo-title-help">
+            <p id="news-seo-title-help" class="aui-help">En fazla 70 karakter, düz metin. Boş bırakılırsa haber başlığı kullanılır. Haberdeki H1 değişmez.</p>
+        </div>
+        <div class="aui-field">
+            <label class="aui-label" for="news-seo-description">Meta açıklaması</label>
+            <textarea class="form-control aui-control" id="news-seo-description" name="seo_description" maxlength="300" rows="3" aria-describedby="news-seo-description-help">{{ seo_description_value }}</textarea>
+            <p id="news-seo-description-help" class="aui-help">En fazla 300 karakter, düz metin. Boş bırakılırsa özet kullanılır.</p>
+        </div>
+        <div class="aui-field">
+            <label class="aui-label" for="news-og-title">Open Graph başlığı</label>
+            <input class="form-control aui-control" id="news-og-title" type="text" name="og_title" value="{{ og_title_value }}" maxlength="95" autocomplete="off" aria-describedby="news-og-title-help">
+            <p id="news-og-title-help" class="aui-help">En fazla 95 karakter. Boş bırakılırsa arama başlığı, o da boşsa haber başlığı kullanılır.</p>
+        </div>
+        <div class="aui-field">
+            <label class="aui-label" for="news-og-description">Open Graph açıklaması</label>
+            <textarea class="form-control aui-control" id="news-og-description" name="og_description" maxlength="300" rows="3" aria-describedby="news-og-description-help">{{ og_description_value }}</textarea>
+            <p id="news-og-description-help" class="aui-help">En fazla 300 karakter. Boş bırakılırsa meta açıklaması, o da boşsa özet kullanılır.</p>
+        </div>
+    </fieldset>
+
     <div class="aui-form-actions aui-form-actions--inline">
         <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
         {% if cancel_href is defined and cancel_href %}

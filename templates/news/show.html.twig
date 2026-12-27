@@ -1,12 +1,12 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ article.title }} — Testlig{% endblock %}
-{% block meta_description %}{{ article.summary }}{% endblock %}
+{% block title %}{{ meta_title }}{% endblock %}
+{% block meta_description %}{{ meta_description }}{% endblock %}
 {% block head_extra %}
     <link rel="canonical" href="{{ canonical_url }}">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="{{ article.title }} — Testlig">
-    <meta property="og:description" content="{{ article.summary }}">
+    <meta property="og:title" content="{{ og_title }}">
+    <meta property="og:description" content="{{ og_description }}">
     <meta property="og:url" content="{{ canonical_url }}">
     <script type="application/ld+json">{{ structured_data|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_HEX_TAG'))|raw }}</script>
 {% endblock %}

@@ -52,6 +52,18 @@ class CatalogSubject
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
+    #[ORM\Column(name: 'seo_title', length: 70, nullable: true)]
+    private ?string $seoTitle = null;
+
+    #[ORM\Column(name: 'seo_description', length: 300, nullable: true)]
+    private ?string $seoDescription = null;
+
+    #[ORM\Column(name: 'og_title', length: 95, nullable: true)]
+    private ?string $ogTitle = null;
+
+    #[ORM\Column(name: 'og_description', length: 300, nullable: true)]
+    private ?string $ogDescription = null;
+
     #[ORM\Column(length: 32, enumType: CatalogPublicationStatus::class)]
     private CatalogPublicationStatus $status;
 
@@ -152,6 +164,43 @@ class CatalogSubject
     public function getDescription(): ?string
     {
         return $this->description;
+    }
+
+    public function getSeoTitle(): ?string
+    {
+        return $this->seoTitle;
+    }
+
+    public function getSeoDescription(): ?string
+    {
+        return $this->seoDescription;
+    }
+
+    public function getOgTitle(): ?string
+    {
+        return $this->ogTitle;
+    }
+
+    public function getOgDescription(): ?string
+    {
+        return $this->ogDescription;
+    }
+
+    /**
+     * @internal prefer CatalogWriteService
+     */
+    public function applySeo(
+        ?string $seoTitle,
+        ?string $seoDescription,
+        ?string $ogTitle,
+        ?string $ogDescription,
+        \DateTimeImmutable $now,
+    ): void {
+        $this->seoTitle = $seoTitle;
+        $this->seoDescription = $seoDescription;
+        $this->ogTitle = $ogTitle;
+        $this->ogDescription = $ogDescription;
+        $this->updatedAt = $now;
     }
 
     public function getStatus(): CatalogPublicationStatus
