@@ -24,7 +24,7 @@ use Symfony\Component\DomCrawler\Crawler;
 
 final class AdminHomeSectionsFlowTest extends WebTestCase
 {
-    private const DEFAULT_SECTION_IDS = ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'her-ekran', 'haberler'];
+    private const DEFAULT_SECTION_IDS = ['siniflar', 'adimlar', 'seviyeler', 'vitrin', 'icerikler', 'ogretmenler', 'neden', 'her-ekran', 'haberler', 'kurumlar'];
 
     protected function setUp(): void
     {
@@ -257,7 +257,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringNotContainsString('no-store', (string) $anonUpdated->getResponse()->headers->get('Cache-Control'));
         self::assertSame(
-            ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'haberler', 'her-ekran'],
+            ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'neden', 'haberler', 'her-ekran', 'kurumlar'],
             $this->sectionIds($anonUpdatedCrawler),
         );
         self::assertSame(0, $anonUpdatedCrawler->filter('#seviyeler')->count());
@@ -285,7 +285,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         $anonStillUpdated = $anonUpdated->request('GET', '/');
         self::assertResponseIsSuccessful();
         self::assertSame(
-            ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'haberler', 'her-ekran'],
+            ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'neden', 'haberler', 'her-ekran', 'kurumlar'],
             $this->sectionIds($anonStillUpdated),
         );
 
@@ -297,7 +297,7 @@ final class AdminHomeSectionsFlowTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringNotContainsString('artik-kaldirilmis-bolum', (string) $anonResilientClient->getResponse()->getContent());
         self::assertSame(
-            ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'kurumlar', 'neden', 'haberler', 'her-ekran'],
+            ['siniflar', 'adimlar', 'vitrin', 'icerikler', 'ogretmenler', 'neden', 'haberler', 'her-ekran', 'kurumlar'],
             $this->sectionIds($anonResilient),
         );
 
