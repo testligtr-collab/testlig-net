@@ -135,6 +135,66 @@ final class AdminInteractiveCatalogTest extends WebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    public function testGamesListFiltersAndBulkSubmit(): void
+    {
+        $author = $this->persistUser('g81c_bulk@example.com', UserRole::SuperAdmin);
+        [$subject] = $this->seedCurriculum($author, 'g81c_bulk', 'g81c_bulk_lo');
+        $first = $this->createGame($author, $subject, 'g81c_bulk_a', 'Toplu Kelebek', 'game:sinif-1:bulk-a');
+        $second = $this->createGame($author, $subject, 'g81c_bulk_b', 'Toplu Sincap', 'game:sinif-1:bulk-b');
+
+        $client = $this->browser();
+        $client->loginUser($author);
+        foreach ([$first, $second] as $game) {
+            $id = $game->getId()->toRfc4122();
+            $client->request('GET', '/yonetim/bolum/oyunlar/'.$id);
+            $client->request('POST', '/yonetim/bolum/oyunlar/'.$id.'/kazanim', [
+                '_token' => $this->csrf($client, 'interactive_admin_'.$id),
+                'outcome_code' => 'g81c_bulk_lo',
+            ]);
+        }
+
+        $crawler = $client->request('GET', '/yonetim/bolum/oyunlar?q=kelebek');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('Toplu Kelebek', $crawler->html());
+        self::assertStringNotContainsString('Toplu Sincap', $crawler->html());
+        self::assertSelectorExists('form#isim-bulk input[name="_token"]');
+        self::assertSelectorExists('input.isim-check[form="isim-bulk"][name="ids[]"]');
+
+        $client->request('GET', '/yonetim/bolum/oyunlar');
+        $client->request('POST', '/yonetim/bolum/oyunlar/toplu', [
+            '_token' => $this->csrf($client, 'interactive_bulk_games'),
+            '_back' => '/yonetim/bolum/oyunlar?durum=draft',
+            'islem' => 'submit',
+            'ids' => [$first->getId()->toRfc4122(), $second->getId()->toRfc4122(), 'not-a-uuid'],
+        ]);
+        self::assertResponseRedirects('/yonetim/bolum/oyunlar?durum=draft');
+        self::assertSame(LearningContentStatus::InReview, $this->reload($first)->getStatus());
+        self::assertSame(LearningContentStatus::InReview, $this->reload($second)->getStatus());
+        $client->followRedirect();
+        self::assertSelectorTextContains('body', '2 kayıt incelemeye gönderildi.');
+
+        $crawler = $client->request('GET', '/yonetim/bolum/oyunlar?durum=in_review');
+        self::assertStringContainsString('Toplu Sincap', $crawler->html());
+        $crawler = $client->request('GET', '/yonetim/bolum/oyunlar?durum=draft');
+        self::assertStringNotContainsString('Toplu Sincap', $crawler->html());
+
+        $client->request('POST', '/yonetim/bolum/oyunlar/toplu', [
+            '_token' => 'wrong',
+            'islem' => 'submit',
+            'ids' => [$first->getId()->toRfc4122()],
+        ]);
+        self::assertResponseStatusCodeSame(403);
+
+        $client->request('GET', '/yonetim/bolum/oyunlar');
+        $client->request('POST', '/yonetim/bolum/oyunlar/toplu', [
+            '_token' => $this->csrf($client, 'interactive_bulk_games'),
+            '_back' => 'https://evil.example/yonetim/bolum/oyunlar',
+            'islem' => 'submit',
+            'ids' => [$first->getId()->toRfc4122()],
+        ]);
+        self::assertResponseRedirects('/yonetim/bolum/oyunlar');
+    }
+
     public function testEngineSimulationCanPublishAndParagraphDraftStaysClosed(): void
     {
         $author = $this->persistUser('g81c_sim_author@example.com', UserRole::SuperAdmin);

@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Uid\Uuid;
 
 final class AdminGamesController extends AdminBaseController
 {
@@ -28,7 +29,7 @@ final class AdminGamesController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function index(Request $request): Response
     {
-        $list = $this->workbench->list(LearningContentType::EducationalGame, $request->query->getInt('page', 1));
+        $list = $this->workbench->list(LearningContentType::EducationalGame, $request->query->getInt('page', 1), $request->query->all());
 
         return $this->renderAdmin('admin/interactive/index.html.twig', $list + [
             'kind' => 'games',
@@ -116,6 +117,34 @@ final class AdminGamesController extends AdminBaseController
         });
     }
 
+    #[Route('/yonetim/bolum/oyunlar/toplu', name: 'app_admin_games_bulk', methods: ['POST'], priority: 10)]
+    #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
+    public function bulk(Request $request): Response
+    {
+        if (!$this->isCsrfTokenValid('interactive_bulk_games', (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
+        }
+        $raw = $request->request->all('ids');
+        $ids = array_values(array_filter($raw, static fn (mixed $id): bool => \is_string($id) && Uuid::isValid($id)));
+        if ([] === $ids) {
+            $this->addFlash('warning', 'Önce listeden en az bir kayıt seç.');
+        } elseif ('submit' === $request->request->getString('islem')) {
+            $result = $this->workbench->bulkSubmit(LearningContentType::EducationalGame, $ids, $this->requireActorUser());
+            $this->addFlash('success', \sprintf('%d kayıt incelemeye gönderildi.', $result['sent']).($result['skipped'] > 0 ? \sprintf(' %d kayıt taslak olmadığı ya da gönderilemediği için atlandı.', $result['skipped']) : ''));
+        } else {
+            $this->addFlash('error', 'Bu toplu işlem desteklenmiyor.');
+        }
+
+        return $this->redirect($this->safeBack($request) ?? $this->generateUrl('app_admin_games'));
+    }
+
+    private function safeBack(Request $request): ?string
+    {
+        $back = $request->request->getString('_back');
+
+        return 1 === preg_match('#^/yonetim/bolum/(oyunlar|simulasyonlar)(\?[^\s]*)?$#', $back) ? $back : null;
+    }
+
     /**
      * @param callable(string): void $action
      */
@@ -133,7 +162,9 @@ final class AdminGamesController extends AdminBaseController
             $this->addFlash('error', $e->getMessage());
         }
 
-        return $this->redirectToRoute($detailRoute, ['id' => $id]);
+        $back = $this->safeBack($request);
+
+        return null !== $back ? $this->redirect($back) : $this->redirectToRoute($detailRoute, ['id' => $id]);
     }
 
     private function renderDetail(string $id, LearningContentType $type, string $kind, string $listRoute, string $detailRoute): Response
