@@ -1866,7 +1866,7 @@ body[data-panel-role] .pui-content .btn {
 
 /* Sürüm 3: panel alt sayfalarının başlığı karşılama kartı (onaylı tasarım tuvali, öğrenci/veli/öğretmen/kurum).
    Panel ana sayfalarının v3-hero başlığı etkilenmez. */
-.pui-page-head:not(.v3-hero) {
+.pui-page-head:not(.v3-hero):not(.student-solve__head) {
     align-items: center;
     gap: 18px;
     padding: 20px 24px;
@@ -1874,8 +1874,8 @@ body[data-panel-role] .pui-content .btn {
     background: var(--pui-accent-soft, #FFF4EA);
     border: 1px solid color-mix(in srgb, var(--pui-accent, #C2410C) 22%, transparent);
 }
-.pui-page-head:not(.v3-hero) .pui-page-head__text { gap: 6px; }
-.pui-page-head:not(.v3-hero) .pui-page-head__text::before {
+.pui-page-head:not(.v3-hero):not(.student-solve__head) .pui-page-head__text { gap: 6px; }
+.pui-page-head:not(.v3-hero):not(.student-solve__head) .pui-page-head__text::before {
     content: "";
     width: 36px;
     height: 6px;
@@ -1883,15 +1883,74 @@ body[data-panel-role] .pui-content .btn {
     background: var(--pui-accent, #C2410C);
     margin-bottom: 4px;
 }
-.pui-page-head:not(.v3-hero) h1 {
+.pui-page-head:not(.v3-hero):not(.student-solve__head) h1 {
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
     font-size: clamp(1.4rem, 1.4vw + 1rem, 1.6rem);
     font-weight: 800;
     letter-spacing: -0.01em;
 }
-.pui-page-head:not(.v3-hero) p { font-size: 14px; line-height: 1.5; color: #475569; max-width: 640px; }
-.pui-page-head:not(.v3-hero) .pui-page-head__actions { margin-left: auto; }
+.pui-page-head:not(.v3-hero):not(.student-solve__head) p { font-size: 14px; line-height: 1.5; color: #475569; max-width: 640px; }
+.pui-page-head:not(.v3-hero):not(.student-solve__head) .pui-page-head__actions { margin-left: auto; }
 @media (max-width: 639.98px) {
-    .pui-page-head:not(.v3-hero) { padding: 16px; border-radius: 18px; }
-    .pui-page-head:not(.v3-hero) .pui-page-head__actions { margin-left: 0; }
+    .pui-page-head:not(.v3-hero):not(.student-solve__head) { padding: 16px; border-radius: 18px; }
+    .pui-page-head:not(.v3-hero):not(.student-solve__head) .pui-page-head__actions { margin-left: 0; }
+}
+
+/* Sürüm 3: panel listeleri satır kartı, ders kartları renkli şerit (onaylı tasarım tuvali). */
+.pui-page .pui-card:has(> .pui-table-wrap) {
+    background: transparent;
+    border: 0;
+}
+.pui-page .pui-table { border-spacing: 0 8px; margin-top: -8px; }
+.pui-page .pui-table thead th {
+    background: transparent;
+    border-bottom: 0;
+    padding: 6px 16px 0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #64748B;
+}
+.pui-page .pui-table tbody td,
+.pui-page .pui-table tbody th {
+    background: #fff;
+    border-top: 1px solid #E5E9F2;
+    border-bottom: 1px solid #E5E9F2;
+    padding: 14px 16px;
+}
+.pui-page .pui-table tbody tr > :first-child {
+    border-left: 4px solid var(--pui-accent, #3550E6);
+    border-radius: 16px 0 0 16px;
+}
+.pui-page .pui-table tbody tr > :last-child {
+    border-right: 1px solid #E5E9F2;
+    border-radius: 0 16px 16px 0;
+}
+.pui-page .pui-table tbody tr:hover > * { background: #FAFBFF; }
+.pui-page .pui-table tbody th { font-weight: 700; }
+.pui-page .pui-pill { border-radius: 999px; font-weight: 700; }
+
+.pui-page .pui-catalog-card {
+    position: relative;
+    overflow: hidden;
+    padding-top: 30px;
+    border-radius: 20px;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.pui-page .pui-catalog-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 10px;
+    background: var(--pui-accent, #3550E6);
+}
+.pui-page li:nth-child(5n+2) > .pui-catalog-card::before { background: #16A34A; }
+.pui-page li:nth-child(5n+3) > .pui-catalog-card::before { background: #EA580C; }
+.pui-page li:nth-child(5n+4) > .pui-catalog-card::before { background: #7C3AED; }
+.pui-page li:nth-child(5n+5) > .pui-catalog-card::before { background: #DB2777; }
+.pui-page .pui-catalog-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, .08); }
+@media (prefers-reduced-motion: reduce) {
+    .pui-page .pui-catalog-card { transition: none; }
+    .pui-page .pui-catalog-card:hover { transform: none; }
 }

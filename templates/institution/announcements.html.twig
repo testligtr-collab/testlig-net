@@ -9,8 +9,12 @@
 
 {% block institution_content %}
 <section>
-    <h1>Duyurular</h1>
-    <p class="inst-lead">Kurumundaki öğrencilere ve öğretmenlere ya da tek bir sınıfa duyuru yayımla. Duyuru, süresi dolana ya da sen kaldırana kadar panellerinde görünür.</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Duyurular</h1>
+            <p class="inst-lead">Kurumundaki öğrencilere ve öğretmenlere ya da tek bir sınıfa duyuru yayımla. Duyuru, süresi dolana ya da sen kaldırana kadar panellerinde görünür.</p>
+        </div>
+    </header>
     <form method="post" class="snote__form" data-testid="announcement-form">
         <input type="hidden" name="_token" value="{{ csrf_token('institution_announcement') }}">
         <label for="ann-title">Başlık</label>

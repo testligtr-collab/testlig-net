@@ -4,8 +4,12 @@
 
 {% block institution_content %}
 <section>
-    <h1>Sınıflar</h1>
-    <p class="inst-lead">Kurumundaki sınıflar, öğretmen ve öğrenci sayılarıyla. Bir sınıfa tıklayınca öğretmen atar, öğrenci davet edersin.</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Sınıflar</h1>
+            <p class="inst-lead">Kurumundaki sınıflar, öğretmen ve öğrenci sayılarıyla. Bir sınıfa tıklayınca öğretmen atar, öğrenci davet edersin.</p>
+        </div>
+    </header>
     <p>
         <a class="btn btn--cta" href="{{ path('app_institution_classroom_new') }}">Yeni sınıf</a>
         <a href="{{ path('app_institution_academic_years') }}">Eğitim dönemleri</a>

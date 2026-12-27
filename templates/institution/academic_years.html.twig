@@ -4,8 +4,12 @@
 
 {% block institution_content %}
 <section>
-    <h1>Eğitim dönemleri</h1>
-    <p class="inst-lead">Sınıflar bir eğitim dönemine bağlıdır. Aynı anda tek dönem aktif olur.</p>
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Eğitim dönemleri</h1>
+            <p class="inst-lead">Sınıflar bir eğitim dönemine bağlıdır. Aynı anda tek dönem aktif olur.</p>
+        </div>
+    </header>
     <p><a href="{{ path('app_institution_classroom_new') }}">Sınıf oluşturmaya dön</a> · <a href="{{ path('app_institution_year_promotion') }}" data-testid="year-promotion-link">Yıl sonu geçişi</a></p>
     {% if error %}
         <p class="form-error" role="alert">{{ error }}</p>
