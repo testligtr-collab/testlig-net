@@ -6,6 +6,7 @@ namespace App\Repository;
 
 use App\Entity\LearningContent;
 use App\Entity\Subject;
+use App\Enum\GradeLevel;
 use App\Enum\LearningContentScope;
 use App\Enum\LearningContentStatus;
 use App\Enum\LearningContentType;
@@ -138,24 +139,106 @@ class LearningContentRepository extends ServiceEntityRepository
         return $rows;
     }
 
-    public function countPlatformInteractiveForAdmin(LearningContentType $type): int
+    /**
+     * @param array{q?: string, subject?: string, grade?: int, status?: string} $filters
+     */
+    public function countPlatformInteractiveForAdmin(LearningContentType $type, array $filters = []): int
     {
-        return (int) $this->createQueryBuilder('content')
-            ->select('COUNT(content.id)')
+        $qb = $this->createQueryBuilder('content')
+            ->select('COUNT(content.id)');
+        $this->applyInteractiveAdminFilters($qb, $type, $filters);
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    /**
+     * Status counts for the admin list header (archived excluded), ignoring the status filter.
+     *
+     * @param array{q?: string, subject?: string, grade?: int, status?: string} $filters
+     *
+     * @return array<string, int>
+     */
+    public function countPlatformInteractiveByStatusForAdmin(LearningContentType $type, array $filters = []): array
+    {
+        unset($filters['status']);
+        $qb = $this->createQueryBuilder('content')
+            ->select('content.status AS status', 'COUNT(content.id) AS total')
+            ->groupBy('content.status');
+        $this->applyInteractiveAdminFilters($qb, $type, $filters);
+        $out = [];
+        foreach ($qb->getQuery()->getArrayResult() as $row) {
+            $status = $row['status'] instanceof LearningContentStatus ? $row['status']->value : (string) $row['status'];
+            $out[$status] = (int) $row['total'];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Subjects that have at least one non-archived platform item of this type.
+     *
+     * @return list<array{id: string, name: string}>
+     */
+    public function subjectsWithPlatformInteractive(LearningContentType $type): array
+    {
+        $rows = $this->createQueryBuilder('content')
+            ->select('DISTINCT subject.id AS id', 'subject.name AS name')
+            ->innerJoin('content.subject', 'subject')
             ->andWhere('content.scope = :scope')
             ->andWhere('content.contentType = :type')
             ->andWhere('content.status != :archived')
             ->setParameter('scope', LearningContentScope::Platform)
             ->setParameter('type', $type)
             ->setParameter('archived', LearningContentStatus::Archived)
+            ->orderBy('subject.name', 'ASC')
             ->getQuery()
-            ->getSingleScalarResult();
+            ->getArrayResult();
+        $out = [];
+        foreach ($rows as $row) {
+            $id = $row['id'];
+            $out[] = ['id' => $id instanceof Uuid ? $id->toRfc4122() : (string) $id, 'name' => (string) $row['name']];
+        }
+
+        return $out;
     }
 
     /**
+     * @param array{q?: string, subject?: string, grade?: int, status?: string} $filters
+     */
+    private function applyInteractiveAdminFilters(\Doctrine\ORM\QueryBuilder $qb, LearningContentType $type, array $filters): void
+    {
+        $qb->andWhere('content.scope = :scope')
+            ->andWhere('content.contentType = :type')
+            ->andWhere('content.status != :archived')
+            ->setParameter('scope', LearningContentScope::Platform)
+            ->setParameter('type', $type)
+            ->setParameter('archived', LearningContentStatus::Archived);
+        $q = trim((string) ($filters['q'] ?? ''));
+        if ('' !== $q) {
+            $qb->andWhere('LOWER(content.title) LIKE :q')
+                ->setParameter('q', '%'.addcslashes(mb_strtolower($q, 'UTF-8'), '%_\\').'%');
+        }
+        $subject = (string) ($filters['subject'] ?? '');
+        if ('' !== $subject && Uuid::isValid($subject)) {
+            $qb->andWhere('IDENTITY(content.subject) = :subject')
+                ->setParameter('subject', Uuid::fromString($subject), 'uuid');
+        }
+        $grade = GradeLevel::tryFrom((int) ($filters['grade'] ?? 0));
+        if ($grade instanceof GradeLevel) {
+            $qb->andWhere('content.gradeLevel = :grade')->setParameter('grade', $grade);
+        }
+        $status = LearningContentStatus::tryFrom((string) ($filters['status'] ?? ''));
+        if ($status instanceof LearningContentStatus && LearningContentStatus::Archived !== $status) {
+            $qb->andWhere('content.status = :status')->setParameter('status', $status);
+        }
+    }
+
+    /**
+     * @param array{q?: string, subject?: string, grade?: int, status?: string} $filters
+     *
      * @return list<LearningContent>
      */
-    public function listPlatformInteractiveForAdmin(LearningContentType $type, int $offset, int $limit): array
+    public function listPlatformInteractiveForAdmin(LearningContentType $type, int $offset, int $limit, array $filters = []): array
     {
         if ($offset < 0) {
             $offset = 0;
@@ -164,17 +247,13 @@ class LearningContentRepository extends ServiceEntityRepository
             return [];
         }
 
-        /** @var list<LearningContent> $contents */
-        $contents = $this->createQueryBuilder('content')
+        $qb = $this->createQueryBuilder('content')
             ->select('content', 'subject', 'revision')
             ->innerJoin('content.subject', 'subject')
-            ->leftJoin('content.currentRevision', 'revision')
-            ->andWhere('content.scope = :scope')
-            ->andWhere('content.contentType = :type')
-            ->andWhere('content.status != :archived')
-            ->setParameter('scope', LearningContentScope::Platform)
-            ->setParameter('type', $type)
-            ->setParameter('archived', LearningContentStatus::Archived)
+            ->leftJoin('content.currentRevision', 'revision');
+        $this->applyInteractiveAdminFilters($qb, $type, $filters);
+        /** @var list<LearningContent> $contents */
+        $contents = $qb
             ->orderBy('content.updatedAt', 'DESC')
             ->addOrderBy('content.id', 'DESC')
             ->setFirstResult($offset)
