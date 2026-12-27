@@ -45,6 +45,8 @@ final class WorkspaceDashboardController extends AdminBaseController
         private readonly ContentWorkspaceSummary $workspaceSummary,
         private readonly HomeworkTeacherHome $teacherHome,
         private readonly QnaExpertQuery $qnaQuery,
+        private readonly \App\Service\Homework\HomeworkTeacherSubmissionQuery $submissions,
+        private readonly \Psr\Clock\ClockInterface $clock,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -124,6 +126,8 @@ final class WorkspaceDashboardController extends AdminBaseController
             'can_assign_homework' => null !== $teacher && $this->isGranted(HomeworkDefinitionPermission::PANEL),
             'qna_rows' => \in_array($view, [self::VIEW_ALL, self::VIEW_QNA], true) ? $qnaRows : null,
             'hero_art' => $this->heroArt(),
+            'teacher_week' => null !== $teacher ? $this->teacherWeek($actor) : null,
+            'flow_chart' => $this->flowChart($home->flow),
         ]);
     }
 
@@ -140,5 +144,63 @@ final class WorkspaceDashboardController extends AdminBaseController
         }
 
         return 'ogretmen';
+    }
+
+    /**
+     * Teacher panel week view: submissions per day this week (Mon–Sun, Europe/Istanbul) and how many
+     * of the last 30 days' submissions are already evaluated. One query, teacher's own scope.
+     *
+     * @return array{days: list<array{label: string, count: int}>, submitted: int, evaluated: int}
+     */
+    private function teacherWeek(\App\Entity\User $actor): array
+    {
+        $zone = new \DateTimeZone('Europe/Istanbul');
+        $utc = new \DateTimeZone('UTC');
+        $now = \DateTimeImmutable::createFromInterface($this->clock->now())->setTimezone($zone);
+        $monday = $now->modify('monday this week')->setTime(0, 0);
+        $monthAgo = $now->modify('-30 days');
+        $from = $monthAgo < $monday ? $monthAgo : $monday;
+        $rows = $this->submissions->submissionsBetween($actor, $from->setTimezone($utc), $now->modify('+1 minute')->setTimezone($utc));
+        $counts = array_fill(0, 7, 0);
+        $submitted = 0;
+        $evaluated = 0;
+        foreach ($rows as $row) {
+            $local = $row['submitted_at']->setTimezone($zone);
+            if ($local >= $monday) {
+                ++$counts[(int) $local->format('N') - 1];
+            }
+            if ($local >= $monthAgo) {
+                ++$submitted;
+                if ($row['evaluated']) {
+                    ++$evaluated;
+                }
+            }
+        }
+        $days = [];
+        foreach (['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'] as $index => $label) {
+            $days[] = ['label' => $label, 'count' => $counts[$index]];
+        }
+
+        return ['days' => $days, 'submitted' => $submitted, 'evaluated' => $evaluated];
+    }
+
+    /**
+     * Content flow (draft / in review / published) as chart bars for non-teacher workspace roles.
+     *
+     * @param iterable<\App\Dto\WorkspaceFlowColumn> $flow
+     *
+     * @return list<array{label: string, count: int}>
+     */
+    private function flowChart(iterable $flow): array
+    {
+        $labels = ['draft' => 'Taslak', 'in_review' => 'İncelemede', 'published' => 'Yayında'];
+        $out = [];
+        foreach ($flow as $column) {
+            if (isset($labels[$column->key])) {
+                $out[] = ['label' => $labels[$column->key], 'count' => $column->count];
+            }
+        }
+
+        return $out;
     }
 }

@@ -51,7 +51,7 @@ test('teacher home puts own classroom work above content and hides unauthorized 
   await expect(teacher.locator(`a[href="${data.paths.evaluateSubmissionReviewed}"]`)).toHaveCount(0);
   await expect(teacher.locator(`a[href="${data.paths.evaluateSubmissionRework}"]`)).toHaveCount(0);
   await expect(teacher.getByRole('link', { name: '+ Ödev ver' })).toHaveCount(0);
-  await expect(page.locator('.pui-page-head__actions a.pui-btn--solid[href="/ogretmen/odevler/yeni"]')).toHaveCount(1);
+  await expect(page.locator('.pui-page-head__actions a.v3-btn--solid[href="/ogretmen/odevler/yeni"]')).toHaveCount(1);
   await expect(teacher.getByRole('link', { name: 'Hepsini gör' })).toHaveAttribute('href', '/ogretmen/odevler');
   await expect(page.getByRole('navigation', { name: 'Çalışma alanı görünümü' })).toHaveCount(0);
   const summary = page.getByRole('heading', { level: 2, name: 'Bugün' });
@@ -99,7 +99,7 @@ test('moderator and expert see only the workspace views their role opens', async
   await checkHome(expert.page, info, 'expert-home', '/calisma-alani');
   const expertTabs = expert.page.getByRole('navigation', { name: 'Çalışma alanı görünümü' });
   await expect(expertTabs.getByRole('link', { name: 'Soru-cevap' })).toBeVisible();
-  await expect(expert.page.locator('[data-metric="qna_pending"] .pui-stat__value')).toHaveText(/^\d+$/);
+  await expect(expert.page.locator('[data-metric="qna_pending"] .v3-stat__value')).toHaveText(/^\d+$/);
   await expertTabs.getByRole('link', { name: 'Soru-cevap' }).click();
   await expect(expert.page).toHaveURL(/\?gorunum=soru-cevap$/);
   await expect(expert.page.getByRole('heading', { level: 2, name: 'Yanıt bekleyen sorular' })).toBeVisible();
