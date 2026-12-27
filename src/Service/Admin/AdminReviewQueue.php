@@ -12,6 +12,7 @@ use App\Enum\AssessmentScope;
 use App\Enum\AssessmentStatus;
 use App\Enum\LearningContentScope;
 use App\Enum\LearningContentStatus;
+use App\Enum\LearningContentType;
 use App\Enum\QuestionScope;
 use App\Enum\QuestionStatus;
 use App\Question\Content\QuestionPlainText;
@@ -40,13 +41,16 @@ final class AdminReviewQueue
     ) {
     }
 
+    public const KINDS = ['question', 'test', 'content', 'game', 'simulation'];
+
     /**
-     * @return array{rows: list<array{kind: string, kind_label: string, title: string, author: string, own: bool, waiting_since: \DateTimeImmutable, href: string}>, counts: array{question: int, test: int, content: int}}
+     * @return array{rows: list<array{key: string, kind: string, kind_label: string, title: string, meta: string, author: string, own: bool, waiting_since: \DateTimeImmutable, waiting_days: int, href: string}>, counts: array{question: int, test: int, content: int, game: int, simulation: int}}
      */
-    public function forActor(User $actor, ?string $kind): array
+    public function forActor(User $actor, ?string $kind, ?\DateTimeImmutable $now = null): array
     {
+        $now ??= new \DateTimeImmutable();
         $rows = [];
-        $counts = ['question' => 0, 'test' => 0, 'content' => 0];
+        $counts = ['question' => 0, 'test' => 0, 'content' => 0, 'game' => 0, 'simulation' => 0];
 
         foreach ($this->inReview(Question::class, 'scope', QuestionScope::Platform, QuestionStatus::InReview) as $question) {
             \assert($question instanceof Question);
@@ -56,7 +60,7 @@ final class AdminReviewQueue
             ++$counts['question'];
             $revision = $this->questionRevisions->findForQuestionNumber($question, $question->getCurrentRevisionNumber());
             $stem = null === $revision ? '' : implode(' ', QuestionPlainText::lines($revision->getStemContent()));
-            $rows[] = $this->row('question', 'Soru', $question->getCode().('' !== $stem ? ' — '.mb_substr($stem, 0, 90) : ''), $question->getCreatedBy(), $actor, $question->getUpdatedAt(), $this->urls->generate('app_admin_question_show', ['id' => $question->getId()->toRfc4122()]));
+            $rows[] = $this->row('question', 'Soru', $question->getId()->toRfc4122(), $question->getCode().('' !== $stem ? ' — '.mb_substr($stem, 0, 90) : ''), $this->meta($question->getSubject()->getName(), $question->getGradeLevel()->value, $question->getCode()), $question->getCreatedBy(), $actor, $question->getUpdatedAt(), $now, $this->urls->generate('app_admin_question_show', ['id' => $question->getId()->toRfc4122()]));
         }
         foreach ($this->inReview(Assessment::class, 'scope', AssessmentScope::Platform, AssessmentStatus::InReview) as $assessment) {
             \assert($assessment instanceof Assessment);
@@ -65,15 +69,20 @@ final class AdminReviewQueue
             }
             ++$counts['test'];
             $title = $assessment->getCurrentRevision()?->getTitle() ?? $assessment->getCode();
-            $rows[] = $this->row('test', 'Test', $title, $assessment->getCreatedBy(), $actor, $assessment->getUpdatedAt(), $this->urls->generate('app_admin_test_show', ['id' => $assessment->getId()->toRfc4122()]));
+            $rows[] = $this->row('test', 'Test', $assessment->getId()->toRfc4122(), $title, $this->meta($assessment->getSubject()?->getName(), $assessment->getGradeLevel()->value, $assessment->getCode()), $assessment->getCreatedBy(), $actor, $assessment->getUpdatedAt(), $now, $this->urls->generate('app_admin_test_show', ['id' => $assessment->getId()->toRfc4122()]));
         }
         foreach ($this->inReview(LearningContent::class, 'scope', LearningContentScope::Platform, LearningContentStatus::InReview) as $content) {
             \assert($content instanceof LearningContent);
             if (!$this->security->isGranted(LearningContentPermission::PUBLISH, $content)) {
                 continue;
             }
-            ++$counts['content'];
-            $rows[] = $this->row('content', 'İçerik', $content->getTitle(), $content->getCreatedBy(), $actor, $content->getUpdatedAt(), $this->urls->generate('app_admin_learning_content', ['id' => $content->getId()->toRfc4122()]));
+            [$contentKind, $contentLabel] = match ($content->getContentType()) {
+                LearningContentType::EducationalGame => ['game', 'Oyun'],
+                LearningContentType::Simulation => ['simulation', 'Simülasyon'],
+                default => ['content', 'İçerik'],
+            };
+            ++$counts[$contentKind];
+            $rows[] = $this->row($contentKind, $contentLabel, $content->getId()->toRfc4122(), $content->getTitle(), $this->meta($content->getSubject()->getName(), $content->getGradeLevel()->value, $content->getCode()), $content->getCreatedBy(), $actor, $content->getUpdatedAt(), $now, $this->urls->generate('app_admin_learning_content', ['id' => $content->getId()->toRfc4122()]));
         }
 
         if (null !== $kind) {
@@ -107,18 +116,28 @@ final class AdminReviewQueue
         return $rows;
     }
 
-    /**
-     * @return array{kind: string, kind_label: string, title: string, author: string, own: bool, waiting_since: \DateTimeImmutable, href: string}
-     */
-    private function row(string $kind, string $label, string $title, User $author, User $actor, \DateTimeImmutable $since, string $href): array
+    private function meta(?string $subject, int $grade, string $code): string
     {
+        return implode(' · ', array_filter([$subject, $grade.'. sınıf', $code], static fn (?string $part): bool => null !== $part && '' !== $part));
+    }
+
+    /**
+     * @return array{key: string, kind: string, kind_label: string, title: string, meta: string, author: string, own: bool, waiting_since: \DateTimeImmutable, waiting_days: int, href: string}
+     */
+    private function row(string $kind, string $label, string $id, string $title, string $meta, User $author, User $actor, \DateTimeImmutable $since, \DateTimeImmutable $now, string $href): array
+    {
+        $days = $since < $now ? (int) $since->diff($now)->days : 0;
+
         return [
+            'key' => $kind.'-'.$id,
             'kind' => $kind,
             'kind_label' => $label,
             'title' => $title,
+            'meta' => $meta,
             'author' => trim($author->getFirstName().' '.$author->getLastName()),
             'own' => $author->getId()->equals($actor->getId()),
             'waiting_since' => $since,
+            'waiting_days' => $days,
             'href' => $href,
         ];
     }

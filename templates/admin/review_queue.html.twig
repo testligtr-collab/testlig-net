@@ -10,43 +10,100 @@
     } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
-    {% set total = queue.counts.question + queue.counts.test + queue.counts.content %}
+    {% set counts = queue.counts %}
+    {% set total = counts.question + counts.test + counts.content + counts.game + counts.simulation %}
+    {% set oldest = queue.rows|length > 0 ? (queue.rows|first).waiting_days : 0 %}
+    {% set kinds = [
+        {id: '', label: 'Tümü', value: total, tone: 'gray'},
+        {id: 'question', label: 'Soru', value: counts.question, tone: 'violet'},
+        {id: 'test', label: 'Test', value: counts.test, tone: 'green'},
+        {id: 'content', label: 'İçerik', value: counts.content, tone: 'blue'},
+        {id: 'game', label: 'Oyun', value: counts.game, tone: 'orange'},
+        {id: 'simulation', label: 'Simülasyon', value: counts.simulation, tone: 'cyan'}
+    ] %}
     <div class="container-xl aui-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Eğitim içeriği',
-            title: 'Onay kuyruğu',
-            description: 'İncelemeye gönderilmiş platform soruları, testleri ve içerikleri; en uzun bekleyen en üstte. Yalnız inceleme yetkin olan kayıtlar görünür. Onaylama ya da taslağa döndürme kaydın kendi sayfasında yapılır.'
-        } only %}
-
-        <nav class="tl-inbox__tabs" aria-label="Türe göre" data-testid="review-queue-filter">
-            <a class="tl-inbox__tab{{ kind == '' ? ' is-current' : '' }}" href="{{ path('app_admin_review_queue') }}"{% if kind == '' %} aria-current="page"{% endif %}>Tümü <span class="badge bg-secondary-lt">{{ total }}</span></a>
-            <a class="tl-inbox__tab{{ kind == 'question' ? ' is-current' : '' }}" href="{{ path('app_admin_review_queue', {tur: 'question'}) }}"{% if kind == 'question' %} aria-current="page"{% endif %}>Sorular <span class="badge bg-secondary-lt">{{ queue.counts.question }}</span></a>
-            <a class="tl-inbox__tab{{ kind == 'test' ? ' is-current' : '' }}" href="{{ path('app_admin_review_queue', {tur: 'test'}) }}"{% if kind == 'test' %} aria-current="page"{% endif %}>Testler <span class="badge bg-secondary-lt">{{ queue.counts.test }}</span></a>
-            <a class="tl-inbox__tab{{ kind == 'content' ? ' is-current' : '' }}" href="{{ path('app_admin_review_queue', {tur: 'content'}) }}"{% if kind == 'content' %} aria-current="page"{% endif %}>İçerikler <span class="badge bg-secondary-lt">{{ queue.counts.content }}</span></a>
-        </nav>
-
-        {% if queue.rows is empty %}
-            {% include 'admin/_ui/empty_state.html.twig' with { title: 'Bekleyen inceleme yok', body: 'İncelemeye gönderilen kayıtlar burada sıralanır.', count_label: '0 kayıt' } only %}
-        {% else %}
-            <div class="card">
-                <div class="table-responsive">
-                    <table class="table table-vcenter card-table" data-testid="review-queue">
-                        <thead><tr><th>Tür</th><th>Başlık</th><th>Hazırlayan</th><th>Bekliyor</th><th></th></tr></thead>
-                        <tbody>
-                            {% for row in queue.rows %}
-                                <tr data-kind="{{ row.kind }}">
-                                    <td><span class="badge bg-blue-lt">{{ row.kind_label }}</span></td>
-                                    <td class="text-wrap">{{ row.title }}</td>
-                                    <td>{{ row.author }}{% if row.own %} <span class="badge bg-yellow-lt">Senin</span>{% endif %}</td>
-                                    <td>{{ row.waiting_since|date('d.m.Y H:i', 'Europe/Istanbul') }}</td>
-                                    <td><a class="btn btn-sm btn-outline-primary" href="{{ row.href }}">İncele</a></td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
+        <div class="edu">
+            <section class="edu-hero" aria-labelledby="rq-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">{{ total }} kayıt bekliyor</span>
+                    <h1 class="edu-hero__title" id="rq-title">Onay kuyruğu</h1>
+                    <p class="edu-hero__lead">İncelemeye gönderilen sorular, testler, içerikler, oyunlar ve simülasyonlar burada. En uzun bekleyen en üstte. Kayda tıkla, sağda özetine bak; onayı kaydın kendi sayfasında ver.</p>
                 </div>
+                <div class="edu-facts">
+                    <div class="edu-fact{{ oldest >= 3 ? ' edu-fact--hot' : '' }}"><span>En uzun bekleyen</span><strong data-testid="review-queue-oldest">{{ queue.rows is empty ? '—' : (oldest == 0 ? 'Bugün' : oldest ~ ' gün') }}</strong></div>
+                </div>
+            </section>
+
+            <nav class="edu-stats" aria-label="Türe göre" data-testid="review-queue-filter">
+                {% for k in kinds %}
+                    <a class="edu-stat edu-tone--{{ k.tone }}{{ kind == k.id ? ' is-current' : '' }}" href="{{ k.id == '' ? path('app_admin_review_queue') : path('app_admin_review_queue', {tur: k.id}) }}"{% if kind == k.id %} aria-current="page"{% endif %}>
+                        <span class="edu-stat__label">{{ k.label }}</span>
+                        <strong class="edu-stat__value">{{ k.value }}</strong>
+                    </a>
+                {% endfor %}
+            </nav>
+
+            {% if queue.rows is empty %}
+                {% include 'admin/_ui/empty_state.html.twig' with { title: 'Bekleyen inceleme yok', body: 'İncelemeye gönderilen kayıtlar burada sıralanır.', count_label: '0 kayıt' } only %}
+            {% else %}
+                <div class="edu-split">
+                    <section class="edu-list" aria-labelledby="rq-list-title">
+                        <div class="edu-list__head"><span id="rq-list-title">En uzun bekleyen üstte · {{ queue.rows|length }} kayıt</span><span>Kilitli satırlar senin hazırladıkların</span></div>
+                        <ul class="edu-list__items" data-testid="review-queue">
+                            {% for row in queue.rows %}
+                                {% set params = kind == '' ? {sec: row.key} : {tur: kind, sec: row.key} %}
+                                <li class="edu-row{{ selected and selected.key == row.key ? ' is-current' : '' }}{{ row.own ? ' is-own' : '' }}" data-kind="{{ row.kind }}">
+                                    {% if row.own %}
+                                        <span class="edu-row__lock" title="Kendi kaydını onaylayamazsın"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
+                                    {% endif %}
+                                    <span class="edu-pill edu-pill--type edu-pill--{{ row.kind }}">{{ row.kind_label }}</span>
+                                    <a class="edu-row__main" href="{{ path('app_admin_review_queue', params) }}"{% if selected and selected.key == row.key %} aria-current="true"{% endif %}>
+                                        <span class="edu-row__title">{{ row.title }}</span>
+                                        <span class="edu-row__meta">{{ row.meta }}</span>
+                                    </a>
+                                    <span class="edu-row__side">
+                                        <small>{{ row.author }}{% if row.own %} (sen){% endif %}</small>
+                                        <span class="edu-pill{{ row.waiting_days >= 3 ? ' edu-pill--hot' : (row.waiting_days >= 1 ? ' edu-pill--warm' : '') }}" title="{{ row.waiting_since|date('d.m.Y H:i', 'Europe/Istanbul') }}">{{ row.waiting_days == 0 ? 'bugün' : row.waiting_days ~ ' gün' }}</span>
+                                    </span>
+                                    <a class="edu-btn" href="{{ row.href }}">İncele</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </section>
+
+                    {% if selected %}
+                        <aside class="edu-panel" aria-labelledby="rq-sel-title" data-testid="review-queue-selected">
+                            <div class="edu-panel__top">
+                                <span class="edu-pill edu-pill--{{ selected.kind }}">{{ selected.kind_label }}</span>
+                                <small class="text-secondary">{{ selected.waiting_days == 0 ? 'Bugün geldi' : selected.waiting_days ~ ' gündür bekliyor' }}</small>
+                            </div>
+                            <h2 class="edu-panel__title" id="rq-sel-title">{{ selected.title }}</h2>
+                            <p class="edu-panel__text">{{ selected.meta }} · Hazırlayan: <strong>{{ selected.author }}</strong></p>
+                            <p class="edu-panel__sub">İncelerken bak</p>
+                            <ul class="edu-checklist">
+                                <li>Müfredat ve kazanım bağı doğru mu</li>
+                                <li>Önizleme sorunsuz açılıyor mu</li>
+                                <li>Yazım, noktalama ve cevap anahtarı</li>
+                                <li>Sınıf düzeyine uygun mu</li>
+                            </ul>
+                            {% if selected.own %}
+                                <div class="edu-alert"><strong>Bu kaydı sen hazırladın.</strong> Yazar ile onaylayan aynı kişi olamaz; onayı başka bir yayın yetkilisi verir.</div>
+                            {% endif %}
+                            <div class="edu-panel__actions">
+                                <a class="edu-btn edu-btn--primary edu-btn--lg" href="{{ selected.href }}">{{ selected.own ? 'Kaydı aç' : 'İncele ve karar ver' }}</a>
+                            </div>
+                        </aside>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <div class="edu-note" role="note">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <span><strong>Onay kuralı:</strong> Hazırlayan ya da içeri aktaran kişi kendi kaydını onaylayamaz; bu satırlar kilitli görünür. Yalnız inceleme yetkin olan kayıtlar listelenir. Oyun ve simülasyonları seçerek toplu yayımlamak için Oyunlar ve Simülasyonlar sayfasını kullan.</span>
             </div>
-        {% endif %}
+        </div>
     </div>
 {% endblock %}

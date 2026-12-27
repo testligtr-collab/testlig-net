@@ -35,10 +35,29 @@ final class AdminReviewQueueController extends AdminBaseController
             throw $this->createAccessDeniedException();
         }
         $kind = $request->query->getString('tur');
-        $kind = \in_array($kind, ['question', 'test', 'content'], true) ? $kind : '';
+        $kind = \in_array($kind, AdminReviewQueue::KINDS, true) ? $kind : '';
+        $queue = $this->queue->forActor($actor, '' === $kind ? null : $kind);
+        $selectedKey = $request->query->getString('sec');
+        $selected = null;
+        foreach ($queue['rows'] as $row) {
+            if ($row['key'] === $selectedKey) {
+                $selected = $row;
+                break;
+            }
+        }
+        if (null === $selected) {
+            foreach ($queue['rows'] as $row) {
+                if (!$row['own']) {
+                    $selected = $row;
+                    break;
+                }
+            }
+        }
+        $selected ??= $queue['rows'][0] ?? null;
         $response = $this->renderAdmin('admin/review_queue.html.twig', [
-            'queue' => $this->queue->forActor($actor, '' === $kind ? null : $kind),
+            'queue' => $queue,
             'kind' => $kind,
+            'selected' => $selected,
         ]);
         $response->headers->set('Cache-Control', 'no-store, private');
 
