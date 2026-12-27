@@ -204,6 +204,10 @@ framework:
             policy: 'sliding_window'
             limit: 20
             interval: '15 minutes'
+        qna_content_report:
+            policy: 'sliding_window'
+            limit: 10
+            interval: '1 day'
         qna_answer_record:
             policy: 'sliding_window'
             limit: 60
@@ -411,6 +415,10 @@ when@test:
                 limit: 40
                 interval: '15 minutes'
             qna_question_create:
+                policy: 'fixed_window'
+                limit: 30
+                interval: '1 minute'
+            qna_content_report:
                 policy: 'fixed_window'
                 limit: 30
                 interval: '1 minute'

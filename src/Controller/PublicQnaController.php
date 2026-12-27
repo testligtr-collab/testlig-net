@@ -4,11 +4,16 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\User;
 use App\Enum\GradeLevel;
+use App\Enum\QnaContentReportReason;
+use App\Enum\QnaContentReportTarget;
 use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\RequiresFeature;
+use App\Repository\QnaPublicPublicationRepository;
 use App\Service\Admin\AdminPagination;
 use App\Service\Qna\PublicQnaShowcaseQuery;
+use App\Service\Qna\QnaContentReportManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,6 +31,8 @@ final class PublicQnaController extends AbstractController
 {
     public function __construct(
         private readonly PublicQnaShowcaseQuery $showcaseQuery,
+        private readonly QnaPublicPublicationRepository $publications,
+        private readonly QnaContentReportManager $reportManager,
     ) {
     }
 
@@ -74,10 +81,25 @@ final class PublicQnaController extends AbstractController
         }
 
         $canonical = $this->generateUrl('app_public_qna_show', ['slug' => $item->slug], UrlGeneratorInterface::ABSOLUTE_URL);
+        $user = $this->getUser();
+        $signedIn = $user instanceof User;
+        $alreadyReported = false;
+        if ($signedIn) {
+            $publication = $this->publications->findOneBySlug($item->slug);
+            $alreadyReported = null !== $publication
+                && $this->reportManager->alreadyReported($user, $publication->getQuestion(), QnaContentReportTarget::Question);
+        }
 
         $response = $this->render('public_qna/show.html.twig', [
             'item' => $item,
             'canonical_url' => $canonical,
+            'signed_in' => $signedIn,
+            'can_report' => $signedIn,
+            'already_reported' => $alreadyReported,
+            'report_reasons' => QnaContentReportReason::cases(),
+            'report_error' => null,
+            'csrf_report_id' => 'public_qna_report_'.$item->slug,
+            'note_max' => 500,
         ]);
 
         return $this->applyNoStore($response);

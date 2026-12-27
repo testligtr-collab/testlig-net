@@ -32,4 +32,18 @@ class QnaQuestionRepository extends ServiceEntityRepository
 
         return $question instanceof QnaQuestion ? $question : null;
     }
+
+    public function countCreatedByStudentBetween(Uuid $studentId, \DateTimeImmutable $fromInclusive, \DateTimeImmutable $toExclusive): int
+    {
+        return (int) $this->createQueryBuilder('q')
+            ->select('COUNT(q.id)')
+            ->andWhere('IDENTITY(q.student) = :studentId')
+            ->andWhere('q.createdAt >= :fromInclusive')
+            ->andWhere('q.createdAt < :toExclusive')
+            ->setParameter('studentId', $studentId, 'uuid')
+            ->setParameter('fromInclusive', $fromInclusive)
+            ->setParameter('toExclusive', $toExclusive)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

@@ -18,6 +18,7 @@ use App\Enum\SecurityAuditOutcome;
 use App\Enum\SubjectStatus;
 use App\Enum\UserRole;
 use App\Exception\QnaException;
+use App\Repository\QnaQuestionRepository;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\FreshUserLoader;
 use App\Service\SecurityAuditRecorder;
@@ -36,11 +37,15 @@ use Symfony\Component\Uid\Uuid;
  */
 final class QnaQuestionManager
 {
+    public const DAILY_QUESTION_LIMIT = 30;
+    private const DAY_ZONE = 'Europe/Istanbul';
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly FreshUserLoader $freshUsers,
         private readonly ActiveVerifiedUserPolicy $activeUsers,
         private readonly QnaStudentTopicResolver $topicResolver,
+        private readonly QnaQuestionRepository $questions,
         private readonly SecurityAuditRecorder $auditRecorder,
         private readonly ClockInterface $clock,
         #[Autowire(service: 'limiter.qna_question_create')]
@@ -69,6 +74,10 @@ final class QnaQuestionManager
             throw QnaException::invalidQuestionText($exception->getMessage());
         }
 
+        if ($this->questionsCreatedToday($actor->getId()) >= self::DAILY_QUESTION_LIMIT) {
+            throw QnaException::dailyQuestionLimitReached();
+        }
+
         $limit = $this->createLimiter->create($actor->getId()->toRfc4122())->consume();
         if (!$limit->isAccepted()) {
             throw QnaException::rateLimited();
@@ -93,12 +102,16 @@ final class QnaQuestionManager
                 $scope,
                 $questionText,
             ): QnaQuestion|QnaException {
-                $freshActor = $this->freshUsers->findFreshLockedUser($actorId, LockMode::PESSIMISTIC_READ);
+                $freshActor = $this->freshUsers->findFreshLockedUser($actorId, LockMode::PESSIMISTIC_WRITE);
                 if (!$freshActor instanceof User
                     || !$this->activeUsers->isActiveAndVerified($freshActor)
                     || !\in_array(UserRole::Student->value, $freshActor->getRoles(), true)
                 ) {
                     return QnaException::unauthorized();
+                }
+
+                if ($this->questionsCreatedToday($freshActor->getId()) >= self::DAILY_QUESTION_LIMIT) {
+                    return QnaException::dailyQuestionLimitReached();
                 }
 
                 $topic = $this->refreshEntity(CatalogTopic::class, $topicId);
@@ -168,6 +181,16 @@ final class QnaQuestionManager
         }
 
         return $result;
+    }
+
+    private function questionsCreatedToday(Uuid $studentId): int
+    {
+        $zone = new \DateTimeZone(self::DAY_ZONE);
+        $now = \DateTimeImmutable::createFromInterface($this->clock->now())->setTimezone($zone);
+        $from = UtcInstant::ensure($now->setTime(0, 0));
+        $to = UtcInstant::ensure($now->setTime(0, 0)->modify('+1 day'));
+
+        return $this->questions->countCreatedByStudentBetween($studentId, $from, $to);
     }
 
     /**

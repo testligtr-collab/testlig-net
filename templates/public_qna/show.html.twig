@@ -25,6 +25,24 @@
 
         {% include 'public_qna/_detail_article.html.twig' with { item: item } only %}
 
+        {% for message in app.flashes('success') %}
+            <p class="public-qna-lead" role="status">{{ message }}</p>
+        {% endfor %}
+
+        {% if signed_in|default(false) %}
+            {% include 'qna/_report_form.html.twig' with {
+                action: path('app_public_qna_report', {slug: item.slug}),
+                already_reported: already_reported|default(false),
+                report_reasons: report_reasons|default([]),
+                report_error: report_error|default(null),
+                csrf_report_id: csrf_report_id,
+                note_max: note_max|default(500),
+                legend: 'Bu soru-cevabı bildir'
+            } only %}
+        {% else %}
+            <p class="public-qna-detail__back"><a href="{{ path('app_login') }}">İçeriği bildirmek için giriş yap</a></p>
+        {% endif %}
+
         <p class="public-qna-detail__back">
             <a class="public-qna-back-link" href="{{ path('app_public_qna_index') }}">← Tüm soru-cevaplara dön</a>
         </p>

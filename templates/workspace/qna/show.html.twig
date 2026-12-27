@@ -68,5 +68,18 @@
             <p class="muted">Yanıt kaydı bulunamadı.</p>
         {% endif %}
     </section>
+
+    <section class="admin-section" aria-labelledby="ws-qna-report-heading">
+        <h2 id="ws-qna-report-heading">Soruyu bildir</h2>
+        {% include 'qna/_report_form.html.twig' with {
+            action: path('app_workspace_qna_report', {id: detail.id}),
+            already_reported: already_reported|default(false),
+            report_reasons: report_reasons|default([]),
+            report_error: report_error|default(null),
+            csrf_report_id: csrf_report_id,
+            note_max: note_max|default(500),
+            legend: 'Soruyu bildir'
+        } only %}
+    </section>
 </div>
 {% endblock %}
