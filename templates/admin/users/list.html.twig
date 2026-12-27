@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Kullanıcılar' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set status_labels = {
         'pending_verification': 'Doğrulama bekliyor',
@@ -70,11 +72,15 @@
         { id: 'suspended', label: 'Askıda', href: path('app_admin_users', tab_query|merge({ status: 'suspended' })), current: current_status == 'suspended', count: summary.suspended }
     ] %}
     <div class="container-xl aui-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kişiler',
-            title: 'Kullanıcılar',
-            description: 'Tüm hesaplar. Bir kişiye tıkla, profilini aç.'
-        } only %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="pp-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Tüm hesaplar</span>
+                <h1 class="edu-hero__title" id="pp-title">Kullanıcılar</h1>
+                <p class="edu-hero__lead">Tüm hesaplar. Bir kişiye tıkla, profilini aç.</p>
+            </div>
+        </section>
+        </div>
 
         <span class="visually-hidden" data-user-summary="total">{{ summary.total }}</span>
         <span class="visually-hidden" data-user-summary="active">{{ summary.active }}</span>

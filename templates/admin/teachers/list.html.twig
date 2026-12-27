@@ -6,6 +6,8 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Öğretmenler' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set status_labels = {
         'pending_verification': 'Doğrulama bekliyor',
@@ -57,12 +59,17 @@
         { id: 'active', label: 'Aktif', href: path('app_admin_teachers', teacher_filters|merge({ status: 'active' })), current: current_status == 'active', count: summary.active }
     ] %}
     <div class="container-xl aui-page tl-people-cards" data-testid="teacher-dir-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kişiler',
-            title: 'Öğretmenler',
-            description: 'Öğretmen, uzman öğretmen ve zümre başkanı hesaplarını tek listede görürsün; rol ve hesap durumu kullanıcı ayrıntısında değişir.',
-            actions: applications_href ? [{ kind: 'secondary', label: 'Öğretmen başvuruları', href: applications_href }] : []
-        } only %}
+        {% set hero_actions = applications_href ? [{ kind: 'secondary', label: 'Öğretmen başvuruları', href: applications_href }] : [] %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="pp-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Öğretmen hesapları</span>
+                <h1 class="edu-hero__title" id="pp-title">Öğretmenler</h1>
+                <p class="edu-hero__lead">Öğretmen, uzman öğretmen ve zümre başkanı hesaplarını tek listede görürsün; rol ve hesap durumu kullanıcı ayrıntısında değişir.</p>
+            </div>
+            {% if hero_actions is not empty %}<div class="edu-hero__actions">{% for action in hero_actions %}<a class="edu-btn edu-btn--lg{{ action.kind|default('') in ['create', 'primary'] ? ' edu-btn--primary aui-btn--create' : '' }}" href="{{ action.href }}"{% if action.testid is defined %} data-testid="{{ action.testid }}"{% endif %}>{{ action.label }}</a>{% endfor %}</div>{% endif %}
+        </section>
+        </div>
 
         {% include 'admin/_ui/stat_row.html.twig' with {
             aria_label: 'Öğretmen özeti',

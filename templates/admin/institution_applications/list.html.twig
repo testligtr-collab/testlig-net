@@ -6,17 +6,24 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Kurum başvuruları' } only %}
 {% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+
 {% block panel_content %}
     {% set app_filters = { q: filters.q|default(''), status: filters.status|default('') } %}
     {% set filtering = admin_filters_active(filters|default({})) %}
     {% set institution_href_selected = selected_application and selected_application.createdInstitution and is_granted('ADMIN_INSTITUTIONS_VIEW') ? path('app_admin_institution_detail', { id: selected_application.createdInstitution.id }) : null %}
     <div class="container-xl aui-page" data-testid="institution-app-page">
-        {% include 'admin/_ui/page_header.html.twig' with {
-            pretitle: 'Kurumlar',
-            title: 'Kurum başvuruları',
-            description: 'Başvuruyu soldan seç, sağda incele, tek tıkla karar ver.',
-            actions: [{ kind: 'secondary', label: 'Öğretmen başvuruları', href: path('app_admin_teacher_applications') }]
-        } only %}
+        {% set hero_actions = [{ kind: 'secondary', label: 'Öğretmen başvuruları', href: path('app_admin_teacher_applications') }] %}
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="pp-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Başvurular</span>
+                <h1 class="edu-hero__title" id="pp-title">Kurum başvuruları</h1>
+                <p class="edu-hero__lead">Başvuruyu soldan seç, sağda incele, tek tıkla karar ver.</p>
+            </div>
+            {% if hero_actions is not empty %}<div class="edu-hero__actions">{% for action in hero_actions %}<a class="edu-btn edu-btn--lg{{ action.kind|default('') in ['create', 'primary'] ? ' edu-btn--primary aui-btn--create' : '' }}" href="{{ action.href }}"{% if action.testid is defined %} data-testid="{{ action.testid }}"{% endif %}>{{ action.label }}</a>{% endfor %}</div>{% endif %}
+        </section>
+        </div>
         <p class="text-secondary small">Başvuru onayı kurum, üyelik veya rol vermez.</p>
 
         <span class="visually-hidden" data-institution-app-summary="total">{{ summary.total }}</span>
