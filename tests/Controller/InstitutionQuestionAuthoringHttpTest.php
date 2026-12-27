@@ -203,14 +203,19 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
             self::assertInstanceOf(\DOMElement::class, $tr);
             $cells = [];
             foreach ($tr->getElementsByTagName('td') as $td) {
-                $cells[] = trim((string) preg_replace('/\s+/', ' ', $td->textContent));
+                $metric = $td->getAttribute('data-metric');
+                if ('' !== $metric) {
+                    $cells[$metric] = trim((string) preg_replace('/\s+/', ' ', $td->textContent));
+                }
             }
-            $rows[$cells[1]] = $cells;
+            $rows[$tr->getAttribute('data-role')] = $cells;
         }
+        $order = array_keys(\App\Report\ContentProductionReport::COLUMNS);
+        $inOrder = static fn (array $cells): array => array_map(static fn (string $key): string => $cells[$key] ?? '', $order);
         self::assertArrayHasKey('Baş öğretmen', $rows);
-        self::assertSame(['1', '1', '0', '0', '0', '0', '0', '0', '0'], \array_slice($rows['Baş öğretmen'], 2), 'Head teacher wrote and got one question published.');
+        self::assertSame(['1', '1', '0', '0', '0', '0', '0', '0', '0'], $inOrder($rows['Baş öğretmen']), 'Head teacher wrote and got one question published.');
         self::assertArrayHasKey('Süper admin', $rows);
-        self::assertSame('1', $rows['Süper admin'][8], 'Super admin approved one question.');
+        self::assertSame('1', $rows['Süper admin']['questions_approved'], 'Super admin approved one question.');
         self::assertStringNotContainsString('Yabanci soru', (string) $sa->getResponse()->getContent());
 
         $sa->request('GET', '/yonetim/icerik-uretimi.xlsx?baslangic=2000-01-01&bitis=2000-01-31');

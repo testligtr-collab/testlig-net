@@ -50,14 +50,15 @@ final class StudentOnboardingFlowTest extends WebTestCase
         ]));
         self::assertResponseRedirects('/ogrenci');
         $client->followRedirect();
-        self::assertSelectorTextContains('h1', 'Merhaba, Ayşe');
+        self::assertSelectorTextContains('h1', 'Merhaba Ayşe');
         self::assertSelectorTextContains('body', '5. sınıf');
         self::assertSelectorTextContains('body', 'Şu anda devam eden bir testin yok.');
         self::assertSelectorExists('a[href="/ogrenci/dersler"]');
         self::assertSelectorExists('a[href="/ogrenci/testler"]');
         self::assertSelectorNotExists('a[href*="/coz"]');
         self::assertStringNotContainsString('Yakında', (string) $client->getResponse()->getContent());
-        self::assertSelectorNotExists('body:contains("%")');
+        // Yeni öğrencinin haftalık ortalaması uydurulmaz: sonuç yoksa "—" görünür.
+        self::assertSelectorTextContains('[data-section="achievements"]', 'bu hafta sonuç yok');
         self::assertSelectorNotExists('body:contains("rozet")');
         self::assertSelectorExists('a[href="/ogrenci"][aria-current="page"]');
         self::assertSelectorExists('a[href="/ogrenci/dersler"]');
