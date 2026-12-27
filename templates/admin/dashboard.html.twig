@@ -29,7 +29,7 @@
         <section class="edu-hero" aria-labelledby="pp-title">
             <div class="edu-hero__text">
                 <span class="edu-chip">Genel bakış</span>
-                <h1 class="edu-hero__title" id="pp-title">Panel</h1>
+                <h1 class="edu-hero__title aui-page-title" id="pp-title">Panel</h1>
                 <p class="edu-hero__lead">Bugün bekleyen işler ve platformun genel durumu.</p>
             </div>
             {% if hero_actions is not empty %}<div class="edu-hero__actions">{% for action in hero_actions %}<a class="edu-btn edu-btn--lg{{ action.kind|default('') in ['create', 'primary'] ? ' edu-btn--primary aui-btn--create' : '' }}" href="{{ action.href }}"{% if action.testid is defined %} data-testid="{{ action.testid }}"{% endif %}>{{ action.label }}</a>{% endfor %}</div>{% endif %}
