@@ -386,38 +386,57 @@ body.public-v3 .regv3-page .reg-role-tabs__item--parent.is-selected .reg-role-ta
 body.public-v3 .regv3-page .reg-role-tabs__item--teacher.is-selected .reg-role-tabs__icon { color: #15803D; }
 body.public-v3 .regv3-page .reg-role-tabs__item--institution.is-selected .reg-role-tabs__icon { color: #6D28D9; }
 
-/* Renkli rol kartları: her rol kendi renginde; seçilmeyenler açık tonda, seçili kart çerçeve + gölge + ✓. */
+/* Renkli rol kartları: her rol kendi renginde. Seçili kart dolu gradyan + beyaz yazı; diğerleri açık ton + dolu renkli ikon. */
 body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item {
-    --rc: var(--v3-student); --rc-soft: #FFF7ED; --rc-mid: #FED7AA; --rc-ink: #C2410C;
+    --rc: #F97316; --rc2: #EA580C; --rc-soft: #FFF7ED; --rc-mid: #FED7AA; --rc-ink: #C2410C;
     position: relative;
-    gap: 0.45rem;
-    border: 1px solid var(--rc-mid);
-    background: var(--rc-soft);
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-    transition: box-shadow .15s ease, border-color .15s ease, background-color .15s ease;
+    overflow: hidden;
+    gap: 0.5rem;
+    padding: 0.85rem 0.9rem;
+    border: 1.5px solid var(--rc-mid);
+    border-radius: 18px;
+    background: linear-gradient(160deg, #fff 0%, var(--rc-soft) 100%);
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
-body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item--parent { --rc: var(--v3-parent); --rc-soft: #EFF6FF; --rc-mid: #BFDBFE; --rc-ink: #1D4ED8; }
-body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item--teacher { --rc: var(--v3-teacher); --rc-soft: #F0FDF4; --rc-mid: #BBF7D0; --rc-ink: #15803D; }
-body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item--institution { --rc: var(--v3-institution); --rc-soft: #F5F3FF; --rc-mid: #DDD6FE; --rc-ink: #6D28D9; }
-body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item:hover { border-color: var(--rc); }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item--parent { --rc: #3B82F6; --rc2: #1D4ED8; --rc-soft: #EFF6FF; --rc-mid: #BFDBFE; --rc-ink: #1D4ED8; }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item--teacher { --rc: #22C55E; --rc2: #15803D; --rc-soft: #F0FDF4; --rc-mid: #BBF7D0; --rc-ink: #15803D; }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item--institution { --rc: #8B5CF6; --rc2: #6D28D9; --rc-soft: #F5F3FF; --rc-mid: #DDD6FE; --rc-ink: #6D28D9; }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item::before {
+    content: ""; position: absolute; right: -22px; bottom: -22px;
+    width: 76px; height: 76px; border-radius: 50%;
+    background: var(--rc); opacity: .12; pointer-events: none;
+}
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item:hover { transform: translateY(-2px); border-color: var(--rc); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10); }
 body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__icon {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 34px; height: 34px; border-radius: 10px;
-    background: #fff; color: var(--rc-ink);
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--rc), var(--rc2)); color: #fff;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.15);
 }
 body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected {
-    border: 2px solid var(--rc);
-    background: #fff;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    border: 1.5px solid transparent;
+    background: linear-gradient(140deg, var(--rc) 0%, var(--rc2) 100%);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px color-mix(in srgb, var(--rc2) 40%, transparent);
 }
-body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected .reg-role-tabs__icon { background: var(--rc-soft); color: var(--rc-ink); }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected::before { background: #fff; opacity: .16; width: 96px; height: 96px; }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected .reg-role-tabs__icon { background: rgba(255, 255, 255, .22); color: #fff; box-shadow: none; }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected strong { color: #fff; }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected .reg-role-tabs__desc { color: rgba(255, 255, 255, .88); }
 body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected::after {
     content: "✓";
-    position: absolute; top: 0.6rem; right: 0.6rem;
-    width: 20px; height: 20px; border-radius: 50%;
+    position: absolute; top: 0.65rem; right: 0.65rem;
+    width: 22px; height: 22px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: var(--rc); color: #fff; font-size: 0.7rem; font-weight: 900;
+    background: #fff; color: var(--rc2); font-size: 0.75rem; font-weight: 900;
 }
 @media (max-width: 639.98px) {
     body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__desc { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item { transition: none; }
+    body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item:hover,
+    body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected { transform: none; }
 }
