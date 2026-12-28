@@ -4,47 +4,74 @@
 
 {% block body_class %}public-v3{% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/register-v3.css') }}">{% endblock %}
+
 {% block body %}
 {% set role = flow.value == 'ogrenci' ? 'student' : (flow.value == 'ogretmen' ? 'teacher' : (flow.value == 'veli' ? 'parent' : 'institution')) %}
-{% set image = flow.value == 'ogrenci' ? 'rol-ogrenci' : (flow.value == 'ogretmen' ? 'rol-ogretmen' : (flow.value == 'veli' ? 'rol-veli' : 'rol-kurum')) %}
-{% set benefits = {
-    ogrenci: [
-        'MEB müfredatına uygun içerikler ile okul derslerine paralel çalışırsın.',
-        'Anında sonuç analizi sayesinde eksik olduğun konuları hemen görürsün.',
-        'Öğretmen ödev takibi ile sınıfındaki tüm ödevlere tek yerden ulaşırsın.',
-        'Gelişim raporları ile düzenli ilerlemeni her gün takip edersin.'
-    ],
-    veli: [
-        'Çocuğunun test özetini kendi hesabından izlersin.',
-        'Hangi konularda desteğe ihtiyaç olduğunu görürsün.',
-        'Çocuk bağlantısı kayıt sırasında kurulmaz; sonra eklersin.',
-        'Veli telefonu öğrenci hesabına yazılmaz.'
-    ],
-    ogretmen: [
-        'Önce e-posta doğrulamalı bir hesap oluşturursun.',
-        'Giriş yaptıktan sonra öğretmen başvurunu gönderirsin.',
-        'Başvuru incelenene kadar öğretmen erişimi açılmaz.',
-        'Onaydan sonra sınıf ve ödev araçlarını kullanırsın.'
-    ],
-    kurum: [
-        'Önce e-posta doğrulamalı bir hesap oluşturursun.',
-        'Giriş yaptıktan sonra kurum başvurunu gönderirsin.',
-        'Başvuru incelenene kadar kurum erişimi açılmaz.',
-        'Onaydan sonra öğretmen ve sınıfları yönetirsin.'
-    ]
-} %}
-<section class="page reg-page reg-page--{{ role }}">
+{% set copy = {
+    ogrenci: {
+        title: 'Öğrenci hesabı',
+        label: 'Öğrenci',
+        lead: 'Dersler, testler ve gelişim takibi için öğrenci hesabı. Kayıttan sonra e-postanı doğrularsın.',
+        benefits: [
+            'MEB müfredatına uygun içeriklerle okul derslerine paralel çalışırsın.',
+            'Anında sonuç analiziyle eksik konularını hemen görürsün.',
+            'Öğretmeninin verdiği ödevlere tek yerden ulaşırsın.',
+            'Gelişim raporlarıyla ilerlemeni her gün takip edersin.'
+        ]
+    },
+    veli: {
+        title: 'Veli hesabı',
+        label: 'Veli',
+        lead: 'Çocuğunun öğrenme özetini takip etmek için veli hesabı. Çocuk bağlantısını kayıttan sonra eklersin.',
+        benefits: [
+            'Çocuğunun test özetini kendi hesabından izlersin.',
+            'Hangi konularda desteğe ihtiyaç olduğunu görürsün.',
+            'Çocuk bağlantısını kayıttan sonra kodla eklersin.',
+            'Veli telefonu öğrenci hesabına yazılmaz.'
+        ]
+    },
+    ogretmen: {
+        title: 'Öğretmen başvurusu',
+        label: 'Öğretmen',
+        lead: 'Önce hesabını oluştur, e-postanı doğrula; giriş yaptıktan sonra öğretmen başvurunu gönder. Başvurun incelenene kadar öğretmen erişimi açılmaz.',
+        benefits: [
+            'Sınıflarına test ve ödev atarsın.',
+            'Öğrencilerinin gelişimini tek ekranda görürsün.',
+            'Kendi soru bankanı ve testlerini hazırlarsın.',
+            'Başvurun onaylanınca tüm araçlar açılır.'
+        ]
+    },
+    kurum: {
+        title: 'Kurum başvurusu',
+        label: 'Kurum',
+        lead: 'Kurum yetkilisi olarak hesabını oluştur, e-postanı doğrula; giriş yaptıktan sonra kurum başvurunu gönder. Başvurun incelenene kadar kurum erişimi açılmaz.',
+        benefits: [
+            'Sınıfları, öğretmenleri ve öğrencileri yönetirsin.',
+            'Kurumuna özel soru ve testler hazırlarsın.',
+            'Kazanım raporlarıyla sınıfları karşılaştırırsın.',
+            'Başvurun onaylanınca kurum paneli açılır.'
+        ]
+    }
+}[flow.value] %}
+{% set application_href = flow.value == 'ogretmen' ? path('app_teacher_application') : (flow.value == 'kurum' ? path('app_institution_application') : null) %}
+<section class="page reg-page reg-page--{{ role }} regv3-page">
     <div class="reg-layout">
         <div class="reg-form-card">
+            <div class="regv3-head">
+                <span class="regv3-eyebrow">Ücretsiz kayıt</span>
+                <h1>{{ copy.title }}</h1>
+                <p class="muted">{{ copy.lead }}</p>
+            </div>
+
             {% include 'security/_register_role_tabs.html.twig' with { current: flow.value } only %}
-            <h1>{{ flow.title }}</h1>
 
             {% if flow.requiresApplicationFollowUp %}
-                <p class="muted">Önce e-posta doğrulamalı bir hesap oluşturursunuz. Doğrulayıp giriş yaptıktan sonra başvurunuzu gönderirsiniz. Başvuru inceleme tamamlanana kadar özel erişim açılmaz.</p>
-            {% elseif flow.value == 'veli' %}
-                <p class="muted">Veli hesabı e-posta ile oluşur. Çocuk bağlantısı bu adımda kurulmaz; veli telefonu öğrenci hesabına yazılmaz.</p>
-            {% else %}
-                <p class="muted">Öğrenci hesabı e-posta ile oluşur. Kayıt sonrası e-posta doğrulaması gerekir.</p>
+                <ol class="regv3-appsteps" aria-label="Başvuru adımları">
+                    <li><span aria-hidden="true">1</span>Hesap oluştur</li>
+                    <li><span aria-hidden="true">2</span>E-postanı doğrula</li>
+                    <li><span aria-hidden="true">3</span>Başvurunu gönder</li>
+                </ol>
             {% endif %}
 
             {% if rateLimitMessage is defined and rateLimitMessage %}
@@ -56,20 +83,15 @@
             {% if gs or ms %}
                 <div class="reg-social">
                     {% if gs %}
-                <a class="btn btn--ghost reg-google" href="{{ path('app_register_google') }}" data-testid="register-google">
-                    <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-                    Google ile kayıt ol
-                </a>
+                        <a class="btn btn--ghost reg-google" href="{{ path('app_register_google') }}" data-testid="register-google">{% include 'security/_social_icons.html.twig' with { icon: 'google' } only %}Google ile kayıt ol</a>
                     {% endif %}
                     {% if ms %}
-                <a class="btn btn--ghost reg-google" href="{{ path('app_register_microsoft') }}" data-testid="register-microsoft">
-                    <svg viewBox="0 0 23 23" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#F35325" d="M1 1h10v10H1z"/><path fill="#81BC06" d="M12 1h10v10H12z"/><path fill="#05A6F0" d="M1 12h10v10H1z"/><path fill="#FFBA08" d="M12 12h10v10H12z"/></svg>
-                    Hotmail / Outlook ile kayıt ol
-                </a>
+                        <a class="btn btn--ghost reg-google" href="{{ path('app_register_microsoft') }}" data-testid="register-microsoft">{% include 'security/_social_icons.html.twig' with { icon: 'microsoft' } only %}Hotmail / Outlook ile kayıt ol</a>
                     {% endif %}
                 </div>
                 <p class="reg-divider" aria-hidden="true">ya da e-posta ile</p>
             {% endif %}
+
             {{ form_start(registrationForm, {attr: {novalidate: 'novalidate', class: 'reg-form'}}) }}
                 {{ form_errors(registrationForm) }}
                 <div class="reg-form__names">
@@ -89,45 +111,58 @@
                     {{ form_widget(registrationForm.email) }}
                     {{ form_errors(registrationForm.email) }}
                 </div>
-                <div class="form-row">
-                    {{ form_label(registrationForm.plainPassword.first) }}
-                    {{ form_widget(registrationForm.plainPassword.first) }}
-                    <p class="form-help">{{ registrationForm.plainPassword.first.vars.help }}</p>
-                    {{ form_errors(registrationForm.plainPassword.first) }}
-                </div>
-                <div class="form-row">
-                    {{ form_label(registrationForm.plainPassword.second) }}
-                    {{ form_widget(registrationForm.plainPassword.second) }}
-                    {{ form_errors(registrationForm.plainPassword.second) }}
+                <div class="regv3-passwords" data-controller="password-strength">
+                    <div class="reg-form__names">
+                        <div class="form-row">
+                            {{ form_label(registrationForm.plainPassword.first) }}
+                            {{ form_widget(registrationForm.plainPassword.first, {attr: {'data-password-strength-target': 'first', 'data-action': 'input->password-strength#update'}}) }}
+                            <p class="form-help">{{ registrationForm.plainPassword.first.vars.help }}</p>
+                            {{ form_errors(registrationForm.plainPassword.first) }}
+                        </div>
+                        <div class="form-row">
+                            {{ form_label(registrationForm.plainPassword.second) }}
+                            {{ form_widget(registrationForm.plainPassword.second, {attr: {'data-password-strength-target': 'second', 'data-action': 'input->password-strength#update'}}) }}
+                            {{ form_errors(registrationForm.plainPassword.second) }}
+                        </div>
+                    </div>
                     {{ form_errors(registrationForm.plainPassword) }}
+                    <div class="regv3-strength" data-password-strength-target="meter" data-level="0" hidden>
+                        <span class="regv3-strength__track" aria-hidden="true"><span class="regv3-strength__bar"></span></span>
+                        <span class="regv3-strength__text" data-password-strength-target="text" aria-live="polite"></span>
+                    </div>
                 </div>
-                <div class="form-row checkbox-row">
+                <div class="form-row checkbox-row regv3-terms">
                     {{ form_widget(registrationForm.agreeTerms) }}
-                    {{ form_label(registrationForm.agreeTerms) }}
+                    <label for="{{ registrationForm.agreeTerms.vars.id }}"><a href="{{ path('app_legal_terms') }}" target="_blank" rel="noopener">Kullanım koşullarını</a> ve <a href="{{ path('app_legal_privacy') }}" target="_blank" rel="noopener">gizlilik metnini</a> okudum, kabul ediyorum.</label>
                 </div>
                 {{ form_errors(registrationForm.agreeTerms) }}
                 {{ form_rest(registrationForm) }}
                 {% include 'components/turnstile_widget.html.twig' with { action: 'register' } only %}
-                <button class="btn btn--cta" type="submit">
+                <button class="btn btn--cta regv3-submit" type="submit">
                     {% if flow.requiresApplicationFollowUp %}Hesap oluştur{% else %}Kayıt ol{% endif %}
                 </button>
             {{ form_end(registrationForm) }}
 
+            <div class="reg-account-card regv3-foot">
+                <p>Zaten hesabın var mı? <a class="reg-account-card__login" href="{{ path('app_login') }}">Giriş yap →</a></p>
+                {% if application_href %}
+                    <p class="regv3-foot__app">Hesabın varsa başvuruyu hesabından yap: <a href="{{ application_href }}">Hesabımla başvur →</a></p>
+                {% endif %}
+            </div>
         </div>
 
-        <aside class="reg-side">
-            <img src="/images/homepage/v3/{{ image }}.webp" alt="{{ flow.title }} için Testlig görseli" width="560" height="560" loading="lazy" decoding="async">
+        <aside class="reg-side regv3-side" aria-label="Neler kazanırsın">
+            <span class="regv3-side__chip">{{ copy.label }} olarak</span>
             <h2>Neler kazanırsın?</h2>
             <ul>
-                {% for item in benefits[flow.value] %}
+                {% for item in copy.benefits %}
                     <li>{{ item }}</li>
                 {% endfor %}
             </ul>
+            <div class="regv3-side__trust">
+                {% include 'security/_register_trust.html.twig' %}
+            </div>
         </aside>
     </div>
-    {% include 'security/_register_account_card.html.twig' with {
-        application: flow.requiresApplicationFollowUp,
-        application_href: flow.value == 'ogretmen' ? path('app_teacher_application') : (flow.value == 'kurum' ? path('app_institution_application') : null)
-    } %}
 </section>
 {% endblock %}
