@@ -165,9 +165,20 @@ final class AdminCatalogController extends AdminBaseController
             $selected['test_count'] = $testCount;
         }
 
+        // Sınıf düğmeleri: 1–8 her zaman, ağaçta daha üst sınıf varsa o da. Her düğme o sınıfın ilk dersine gider.
+        $gradeLinks = [];
+        foreach (array_unique(array_merge(range(1, 8), array_keys($tree))) as $grade) {
+            $firstRow = $tree[$grade][0] ?? null;
+            $gradeLinks[$grade] = null === $firstRow ? null : $firstRow['subject']->getId()->toRfc4122();
+        }
+        ksort($gradeLinks, \SORT_NUMERIC);
+        $currentGrade = \is_array($selected) ? $selected['subject']->getGradeLevel()->value : null;
+
         return $this->renderAdmin('admin/catalog/index.html.twig', [
             'subjects' => $subjects,
             'tree' => $tree,
+            'grade_links' => $gradeLinks,
+            'current_grade' => $currentGrade,
             'selected' => $selected,
             'search' => $request->query->getString('q'),
             'search_normalized' => $search,
