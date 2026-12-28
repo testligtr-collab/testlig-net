@@ -52,6 +52,39 @@ final class AdminCatalogControllerTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Taslak');
     }
 
+    public function testTreeShowsGradeAndSubjectPickersWithNumberedUnits(): void
+    {
+        $this->createPrivileged('cat-tree-admin@example.com', UserRole::Admin);
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        /** @var CatalogWriteService $writer */
+        $writer = static::getContainer()->get(CatalogWriteService::class);
+        $subject = $writer->createSubject(GradeLevel::Grade7, 'Ağaç Matematik '.bin2hex(random_bytes(3)), null, 1);
+        $unit = $writer->createUnit($subject->getId(), 'Ağaç Ünitesi Uzun Bir Ad', null, 1);
+        $live = $writer->createTopic($unit->getId(), 'Yayındaki Konu', null, 1, null);
+        $writer->createTopic($unit->getId(), 'Taslak Konu', null, 2, null);
+        $writer->publishTopic($live->getId());
+        $subjectId = $subject->getId()->toRfc4122();
+        self::ensureKernelShutdown();
+
+        $client = static::createClient();
+        $this->login($client, 'cat-tree-admin@example.com');
+        $crawler = $client->request('GET', '/yonetim/mufredat?ders='.$subjectId);
+        self::assertResponseIsSuccessful();
+
+        self::assertGreaterThanOrEqual(8, $crawler->filter('.tl-cat3__grades .tl-cat3__grade')->count());
+        self::assertSelectorTextSame('.tl-cat3__grade.is-current[aria-current="page"]', '7');
+        self::assertSelectorExists('.tl-cat3__subject.is-current[href="/yonetim/mufredat?ders='.$subjectId.'"]');
+        self::assertSelectorTextContains('.tl-cat3__head', '7. sınıf');
+        self::assertCount(1, $crawler->filter('.tl-cat3__units > li'));
+        self::assertSelectorTextSame('.tl-cat3__units .tl-cat3__num', '1');
+        self::assertSelectorTextContains('.tl-cat3__unit-meta', '2 konu');
+        self::assertSelectorTextContains('.tl-cat3__unit-meta', '1 taslak');
+        self::assertSelectorExists('.tl-cat3__unit-row .tl-cat3__status--draft');
+        self::assertCount(2, $crawler->filter('.tl-cat3__topics li'));
+        self::assertSelectorExists('details.tl-cat3__unit[name="catalog-units"]');
+    }
+
     public function testPublishRequiresValidCsrf(): void
     {
         $this->createPrivileged('cat-admin-csrf@example.com', UserRole::Admin);

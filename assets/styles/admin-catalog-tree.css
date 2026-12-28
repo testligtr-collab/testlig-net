@@ -1,0 +1,81 @@
+/* Öğrenci kataloğu ağacı sürüm 3 (onaylı tuval AdmCatalogTree). CSP: satır içi stil yok. */
+body.is-admin-panel .tl-cat3 { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+body.is-admin-panel .tl-cat3__top { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-bottom: 1px solid #EEF1F6; }
+body.is-admin-panel .tl-cat3 .tl-cat2-tree__search { padding: 0; border: 0; background: transparent; }
+body.is-admin-panel .tl-cat3 .tl-cat2-tree__search-icon { left: 12px; }
+body.is-admin-panel .tl-cat3 .tl-cat2-tree__search .form-control { padding-left: 36px; background: #F8FAFC; border-radius: 12px; }
+body.is-admin-panel .tl-cat3__pick { display: flex; flex-direction: column; gap: 6px; }
+body.is-admin-panel .tl-cat3__pick-label { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #94A3B8; }
+body.is-admin-panel .tl-cat3__grades { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+body.is-admin-panel .tl-cat3__grade {
+    display: flex; align-items: center; justify-content: center; min-height: 34px;
+    border: 1px solid #E5E9F2; border-radius: 9px; background: #fff; color: #334155;
+    font-weight: 800; font-size: 13px; text-decoration: none;
+}
+body.is-admin-panel a.tl-cat3__grade:hover { border-color: #FDBA74; color: #C2410C; }
+body.is-admin-panel .tl-cat3 .tl-cat3__grades .tl-cat3__grade.is-current,
+body.is-admin-panel .tl-cat3 .tl-cat3__grades .tl-cat3__grade.is-current:hover { background: #0F172A; border-color: #0F172A; color: #fff; }
+body.is-admin-panel .tl-cat3__grade.is-empty { color: #CBD5E1; background: #F8FAFC; cursor: not-allowed; }
+body.is-admin-panel .tl-cat3__subjects { display: flex; flex-wrap: wrap; gap: 6px; }
+body.is-admin-panel .tl-cat3__subject {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 11px;
+    border: 1px solid #E5E9F2; border-radius: 999px; background: #fff; color: #0F172A;
+    font-weight: 700; font-size: 13px; text-decoration: none;
+}
+body.is-admin-panel .tl-cat3__subject:hover { border-color: #FDBA74; }
+body.is-admin-panel .tl-cat3__subject.is-current { background: #FFF7ED; border-color: #FDBA74; }
+body.is-admin-panel .tl-cat3__dot { width: 8px; height: 8px; border-radius: 50%; background: #f97316; }
+body.is-admin-panel .tl-cat3__dot[data-color="1"] { background: #2563eb; }
+body.is-admin-panel .tl-cat3__dot[data-color="2"] { background: #16a34a; }
+body.is-admin-panel .tl-cat3__dot[data-color="3"] { background: #7c3aed; }
+body.is-admin-panel .tl-cat3__dot[data-color="4"] { background: #db2777; }
+body.is-admin-panel .tl-cat3__dot[data-color="5"] { background: #0d9488; }
+body.is-admin-panel .tl-cat3__dot[data-color="6"] { background: #ca8a04; }
+body.is-admin-panel .tl-cat3__dot[data-color="7"] { background: #475569; }
+
+body.is-admin-panel .tl-cat3__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 12px 14px 4px; }
+body.is-admin-panel .tl-cat3__head-title { font-size: 13px; font-weight: 800; color: #0F172A; text-decoration: none; }
+body.is-admin-panel .tl-cat3__head-title.is-current,
+body.is-admin-panel .tl-cat3__head-title:hover { color: #C2410C; }
+body.is-admin-panel .tl-cat3__head-meta { font-size: 12px; color: #64748B; white-space: nowrap; }
+
+body.is-admin-panel .tl-cat3__units { list-style: none; margin: 0; padding: 4px 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+body.is-admin-panel .tl-cat3__unit > summary { list-style: none; }
+body.is-admin-panel .tl-cat3__unit > summary::-webkit-details-marker { display: none; }
+body.is-admin-panel .tl-cat3__unit-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; cursor: pointer; }
+body.is-admin-panel .tl-cat3__unit-row:hover { background: #F8FAFC; }
+body.is-admin-panel .tl-cat3__unit[open] > .tl-cat3__unit-row { background: #FFF7ED; }
+body.is-admin-panel .tl-cat3__num {
+    flex: none; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+    border-radius: 8px; background: #F1F5F9; color: #475569; font-size: 12px; font-weight: 800;
+}
+body.is-admin-panel .tl-cat3__unit[open] .tl-cat3__num { background: #F97316; color: #fff; }
+body.is-admin-panel .tl-cat3__unit-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+body.is-admin-panel .tl-cat3__unit-name {
+    font-size: 14px; font-weight: 600; color: #0F172A; text-decoration: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+body.is-admin-panel .tl-cat3__unit[open] .tl-cat3__unit-name,
+body.is-admin-panel .tl-cat3__unit-name.is-current { font-weight: 800; }
+body.is-admin-panel .tl-cat3__unit-name:hover { color: #C2410C; }
+body.is-admin-panel .tl-cat3__unit-meta { font-size: 12px; color: #64748B; }
+body.is-admin-panel .tl-cat3__status { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22C55E; }
+body.is-admin-panel .tl-cat3__status--draft { background: #F59E0B; }
+body.is-admin-panel .tl-cat3__status--archived { background: #94A3B8; }
+body.is-admin-panel .tl-cat3__chev { flex: none; width: 8px; height: 8px; border-right: 2px solid #94A3B8; border-bottom: 2px solid #94A3B8; transform: rotate(45deg); margin: 0 4px 4px 2px; transition: transform .15s; }
+body.is-admin-panel .tl-cat3__unit[open] .tl-cat3__chev { transform: rotate(-135deg); margin: 4px 4px 0 2px; }
+
+body.is-admin-panel .tl-cat3__topics { list-style: none; margin: 2px 0 6px 46px; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+body.is-admin-panel .tl-cat3__topic { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; font-size: 13px; color: #334155; text-decoration: none; }
+body.is-admin-panel .tl-cat3__topic:hover { background: #F8FAFC; color: #0F172A; }
+body.is-admin-panel .tl-cat3__topic.is-current { background: #FFEDD5; color: #9A3412; font-weight: 800; }
+body.is-admin-panel .tl-cat3__topic-num { width: 16px; flex: none; font-size: 12px; color: #94A3B8; }
+body.is-admin-panel .tl-cat3__topic-name { flex: 1; min-width: 0; }
+body.is-admin-panel .tl-cat3__empty { margin: 8px 14px 12px; font-size: 13px; color: #64748B; }
+body.is-admin-panel .tl-cat3__empty--sub { margin: 4px 0 8px 46px; }
+body.is-admin-panel .tl-cat3__legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: auto 0 0; padding: 10px 14px; border-top: 1px solid #EEF1F6; font-size: 11px; font-weight: 700; color: #64748B; }
+body.is-admin-panel .tl-cat3__legend > span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Yönetimdeki genel bağlantı rengi kuralı (:not zinciri) seçili sınıf düğmesinin beyaz yazısını ezmesin. */
+body.is-admin-panel .aui-page .tl-cat3 .tl-cat3__grades a.tl-cat3__grade.is-current:not(.btn):not(.aui-btn):not(.aui-chip):not(.badge):not(.nav-link):not(.page-link),
+body.is-admin-panel .aui-page .tl-cat3 .tl-cat3__grades a.tl-cat3__grade.is-current:not(.btn):not(.aui-btn):not(.aui-chip):not(.badge):not(.nav-link):not(.page-link):hover { color: #fff; }
