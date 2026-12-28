@@ -385,3 +385,39 @@ body.public-v3 .regv3-page .reg-form .form-row.regv3-terms label { font-weight: 
 body.public-v3 .regv3-page .reg-role-tabs__item--parent.is-selected .reg-role-tabs__icon { color: #1D4ED8; }
 body.public-v3 .regv3-page .reg-role-tabs__item--teacher.is-selected .reg-role-tabs__icon { color: #15803D; }
 body.public-v3 .regv3-page .reg-role-tabs__item--institution.is-selected .reg-role-tabs__icon { color: #6D28D9; }
+
+/* Renkli rol kartları: her rol kendi renginde; seçilmeyenler açık tonda, seçili kart çerçeve + gölge + ✓. */
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item {
+    --rc: var(--v3-student); --rc-soft: #FFF7ED; --rc-mid: #FED7AA; --rc-ink: #C2410C;
+    position: relative;
+    gap: 0.45rem;
+    border: 1px solid var(--rc-mid);
+    background: var(--rc-soft);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    transition: box-shadow .15s ease, border-color .15s ease, background-color .15s ease;
+}
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item--parent { --rc: var(--v3-parent); --rc-soft: #EFF6FF; --rc-mid: #BFDBFE; --rc-ink: #1D4ED8; }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item--teacher { --rc: var(--v3-teacher); --rc-soft: #F0FDF4; --rc-mid: #BBF7D0; --rc-ink: #15803D; }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item--institution { --rc: var(--v3-institution); --rc-soft: #F5F3FF; --rc-mid: #DDD6FE; --rc-ink: #6D28D9; }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item:hover { border-color: var(--rc); }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: #fff; color: var(--rc-ink);
+}
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected {
+    border: 2px solid var(--rc);
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected .reg-role-tabs__icon { background: var(--rc-soft); color: var(--rc-ink); }
+body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__item.is-selected::after {
+    content: "✓";
+    position: absolute; top: 0.6rem; right: 0.6rem;
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--rc); color: #fff; font-size: 0.7rem; font-weight: 900;
+}
+@media (max-width: 639.98px) {
+    body.public-v3 .regv3-page .reg-role-tabs .reg-role-tabs__desc { display: block; }
+}
