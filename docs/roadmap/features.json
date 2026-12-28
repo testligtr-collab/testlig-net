@@ -328,7 +328,8 @@
       "evidence": [
         "src/Controller/InstitutionWorkspaceController.php",
         "Süper yönetici sınıf listesi, oluşturma, detay, ad/kontenjan güncelleme ve arşiv /yonetim/siniflar adresindedir. Kayıt mevcut Classroom modelini kullanır ve aktif oluşur. Kurum ile akademik yıl sunucuda aynı kuruma ait olacak şekilde yeniden çözülür. Oluşturma üyelik, rol, öğretmen ataması veya öğrenci kaydı vermez. Kurum paneli ve öğretmen Sınıflarım aynı kalır. Bu ekran M06 modülünü tamamlamaz. Ekran görüntüsü canlı görsel kabulü değildir.",
-        "2026-12-27: kurum sınıf detayında 'Dersler ve öğretmenleri' (mevcut classroom_courses + course_teacher_assignments, salt okunur, kurum+sınıf kapsamlı); öğretmeni olmayan dersler turuncu uyarıyla adlarıyla listelenir; başka kurumun aynı referansla okuyamadığı test edildi. Şema değişikliği yok."
+        "2026-12-27: kurum sınıf detayında 'Dersler ve öğretmenleri' (mevcut classroom_courses + course_teacher_assignments, salt okunur, kurum+sınıf kapsamlı); öğretmeni olmayan dersler turuncu uyarıyla adlarıyla listelenir; başka kurumun aynı referansla okuyamadığı test edildi. Şema değişikliği yok.",
+        "2026-12-29: öğrenci/öğretmen davet kabul sayfaları v3 (kurum/öğretmen rengi, davet bilgi kutusu, giriş yapmamışa iki seçenek, geçersiz davet ipuçları)."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/173"
@@ -366,7 +367,8 @@
         "V1: TeacherClass / TeacherClassJoinService",
         "Görev 83 PR T1 (24.12.2026): InstitutionType::Personal, PersonalTeacherWorkspace (açılış, aktif eğitim yılı), sınıf/öğrenci sınırı, öğretmen paneli 'Kişisel sınıflarım'. Katılım kodu ayrı PR. Kod + yerel test.",
         "Görev 83 PR T2 (24.12.2026): sınıf katılım kodu (classroom_join_codes; 6 karakter, karışan harf yok), öğretmen kodu görür/yeniler, öğrenci /ogrenci/sinifa-katil ile katılır (sınıf düzeyi eşleşmesi, hız sınırı, denetim), giriş sonrası koda dönüş. Kod + yerel test.",
-        "Görev 83 (24.12.2026): öğretmen kişisel alanını kapatır (90 gün içinde yeniden açılabilir); süre dolunca app:personal-workspace:purge --apply kullanılmayan test/soru/görselleri siler, öğrenci sonuçlarına bağlı satırları korur, alanı arşivler. Sunucuda zamanlanmış çalıştırma ayrı onaylı deploy işi."
+        "Görev 83 (24.12.2026): öğretmen kişisel alanını kapatır (90 gün içinde yeniden açılabilir); süre dolunca app:personal-workspace:purge --apply kullanılmayan test/soru/görselleri siler, öğrenci sonuçlarına bağlı satırları korur, alanı arşivler. Sunucuda zamanlanmış çalıştırma ayrı onaylı deploy işi.",
+        "2026-12-29: öğrenci 'sınıfa katıl' kartı v3 (büyük kod kutusu, sınıf önizlemesi)."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -518,7 +520,8 @@
         "src/Controller/ParentDashboardController.php",
         "2026-12-10 kod (Görev 19): Veli layoutu ortak panel kabuğuna alındı (Panel, Test sonuçları, Çocuklarım, Hesabım). Veli paneli kartları yalnız bağlı çocuk özetini gösterir; çocuk erişim kontrolleri değişmedi. CI ve production kabulü ayrı kanıt ister.",
         "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
-        "2026-12-10 kod (Görev 25): /veli iki ve daha fazla doğrulanmış çocukta Çocuk seçimi düğmeleri gösterir; seçim mevcut opak 20 hex reference değeriyle ?cocuk= üzerinden yapılır, kullanıcı UUID kullanılmaz. Değer yalnız zaten yüklenmiş kendi doğrulanmış çocuklarıyla hash_equals ile eşleşir; yabancı veya geçersiz reference 404 döner (tests/Controller/ParentPanelControllerTest.php). Son testler kartı korunur. Veli ödev/Dikkat kartı X01 kapsamında veli dışarıda olduğu için, haftalık bant ve ders ilerlemesi veri kaynağı olmadığı için eklenmedi (M09-parent-activity partial). CI, merge ve production kabulü ayrı kanıt ister."
+        "2026-12-10 kod (Görev 25): /veli iki ve daha fazla doğrulanmış çocukta Çocuk seçimi düğmeleri gösterir; seçim mevcut opak 20 hex reference değeriyle ?cocuk= üzerinden yapılır, kullanıcı UUID kullanılmaz. Değer yalnız zaten yüklenmiş kendi doğrulanmış çocuklarıyla hash_equals ile eşleşir; yabancı veya geçersiz reference 404 döner (tests/Controller/ParentPanelControllerTest.php). Son testler kartı korunur. Veli ödev/Dikkat kartı X01 kapsamında veli dışarıda olduğu için, haftalık bant ve ders ilerlemesi veri kaynağı olmadığı için eklenmedi (M09-parent-activity partial). CI, merge ve production kabulü ayrı kanıt ister.",
+        "2026-12-29: veli 'çocuğunu bağla' kartı v3 (büyük kod kutusu, nereden oluşturulur ipucu)."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/265",

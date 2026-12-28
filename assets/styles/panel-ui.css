@@ -2146,3 +2146,16 @@ body.is-admin-panel .aui-page.account-admin a.pui-btn--ghost:not(.btn):not(.aui-
 body.is-admin-panel .aui-page.account-admin { --pui-accent: #EA580C; --pui-accent-soft: #FFF4EA; --pui-accent-strong: #C2410C; }
 .inst-class-row .v3-row__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
 .inst-class-row .pui-progress-wrap { max-width: 320px; }
+
+/* Kodla bağlanma kartları (veli: çocuğunu bağla, öğrenci: sınıfa katıl). */
+.pcode { --pc1: #fb923c; --pc2: #ea580c; --pcs: #fff7ed; --pci: #c2410c; max-width: 560px; display: flex; flex-direction: column; gap: 16px; }
+.pcode--parent { --pc1: #3b82f6; --pc2: #1d4ed8; --pcs: #eff6ff; --pci: #1d4ed8; }
+.pcode__head { display: flex; align-items: center; gap: 14px; }
+.pcode__icon { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 16px; color: #fff; background: linear-gradient(135deg, var(--pc1), var(--pc2)); box-shadow: 0 8px 18px rgba(15, 23, 42, .15); }
+.pcode__head h2 { margin: 0; font-size: 1.2rem; }
+.pcode__head p { margin: 2px 0 0; color: #64748b; font-size: .9rem; }
+.pcode .pcode__input { padding: 14px; border: 2px solid var(--pc2); border-radius: 14px; background: var(--pcs); font-size: 1.6rem; font-weight: 800; letter-spacing: .18em; text-align: center; text-transform: uppercase; }
+.pcode .pcode__input::placeholder { color: #cbd5e1; }
+.pcode__hint { margin: 0; padding: 12px 14px; border-radius: 14px; background: #f8fafc; color: #475569; font-size: .85rem; }
+.pcode__preview { margin: 0; padding: 12px 14px; border-radius: 14px; background: #f5f3ff; color: #4c1d95; }
+.pcode .pcode__btn { width: 100%; justify-content: center; border: 0; border-radius: 14px; background: linear-gradient(135deg, var(--pc1), var(--pc2)); color: #fff; }

@@ -9,16 +9,21 @@
         description: 'Öğrencinin oluşturduğu bağlantı kodunu gir. E-posta veya ad ile arama yapılmaz.',
     } only %}
 
-    <section class="pui-card pui-card--pad">
+    <section class="pui-card pui-card--pad pcode pcode--parent">
+        <div class="pcode__head">
+            <span class="pcode__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></span>
+            <div><h2>Çocuğunu bağla</h2><p>Çocuğunun ekranındaki kodu yaz.</p></div>
+        </div>
         <form method="post" action="{{ path('app_parent_link') }}" class="pui-form">
             <input type="hidden" name="_token" value="{{ csrf_token('parent_link_redeem') }}">
             <div class="pui-field">
                 <label for="parent-link-code">Bağlantı kodu</label>
-                <input id="parent-link-code" name="code" autocomplete="off" required>
+                <input id="parent-link-code" class="pcode__input" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="K7P-42M" required>
                 <p class="pui-field-help">Kod 15 dakika geçerlidir ve yalnız bir kez kullanılır.</p>
             </div>
+            <p class="pcode__hint">Kodu çocuğun <strong>Profil → Veline bağlan</strong> bölümünden oluşturur.</p>
             <div class="pui-form__actions">
-                <button type="submit" class="pui-btn pui-btn--solid">Bağlantı kodunu gir</button>
+                <button type="submit" class="pui-btn pui-btn--solid pcode__btn">Bağlantı kodunu gir</button>
             </div>
         </form>
     </section>
