@@ -35,7 +35,7 @@ final class AdminDataImports
     public const KINDS = ['tymm', 'catalog', 'interactive', 'tigi', 'schools'];
     /** Kinds that write in batches and continue by themselves after one password confirmation. */
     public const BATCHED = ['tymm', 'catalog'];
-    public const CATALOG_BATCH = 120;
+    public const CATALOG_BATCH = 40;
     public const SCHOOL_LIST_FILE = 'data/schools/meb/okul-listesi.csv';
     /** Programs written per request; the panel continues automatically until none are left. */
     public const TYMM_BATCH = 20;
