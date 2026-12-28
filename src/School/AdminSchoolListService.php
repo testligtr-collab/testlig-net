@@ -349,13 +349,6 @@ final class AdminSchoolListService
     }
 
     /**
-     * Imports rows with columns İl, İlçe, Okul adı, Tür, Kademe, MEB kodu.
-     * A row whose MEB code already exists updates that school; otherwise the row is added,
-     * unless a school with the same name already exists in the same district (then it is updated).
-     *
-     * @return array{inserted: int, updated: int, errors: list<array{row: int, message: string}>}
-     */
-    /**
      * MEB codes of schools already in the list (any status); used by the committed MEB list preview.
      *
      * @return array<string, true>
@@ -368,6 +361,13 @@ final class AdminSchoolListService
         return array_fill_keys($codes, true);
     }
 
+    /**
+     * Imports rows with columns İl, İlçe, Okul adı, Tür, Kademe, MEB kodu.
+     * A row whose MEB code already exists updates that school; otherwise the row is added,
+     * unless a school with the same name already exists in the same district (then it is updated).
+     *
+     * @return array{inserted: int, updated: int, errors: list<array{row: int, message: string}>}
+     */
     public function import(User $actor, string $path, string $originalName): array
     {
         try {
