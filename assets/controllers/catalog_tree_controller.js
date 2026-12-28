@@ -1,5 +1,6 @@
 import { Controller } from '@hotwired/stimulus';
 
+// Katalog ağacı araması: seçili dersin ünite ve konularında süzer; eşleşen konunun ünitesini açar.
 export default class extends Controller {
     static targets = ['query', 'node'];
 
@@ -8,9 +9,11 @@ export default class extends Controller {
         this.nodeTargets.forEach((node) => {
             const label = (node.dataset.label || node.textContent || '').toLocaleLowerCase('tr');
             const match = needle === '' || label.includes(needle);
-            node.hidden = !match && needle !== '' && !this.hasMatchingChild(node, needle);
-            if (needle !== '' && node instanceof HTMLDetailsElement && match) {
-                node.open = true;
+            const childMatch = needle !== '' && this.hasMatchingChild(node, needle);
+            node.hidden = needle !== '' && !match && !childMatch;
+            const details = node instanceof HTMLDetailsElement ? node : node.querySelector(':scope > details');
+            if (details instanceof HTMLDetailsElement && childMatch) {
+                details.open = true;
             }
         });
     }
