@@ -1,0 +1,86 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_baglama
+subject_name: Bireysel Çalgı Eğitimi – Bağlama (Müzik okulları)
+program:
+  code: mo_calgi_baglama_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 4
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: bagl_6_1_1
+  official_code: BAĞL.6.1.1
+  description: Bağlama ile türkü söyleyebilme
+- position: 2
+  code: bagl_6_2_1
+  official_code: BAĞL.6.2.1
+  description: Bağlamada çarpma ve çekme tekniğini çalabilme
+- position: 3
+  code: bagl_6_3_1
+  official_code: BAĞL.6.3.1
+  description: Bağlamada yedi zamanlı usullerle eser çalabilme
+- position: 4
+  code: bagl_6_3_2
+  official_code: BAĞL.6.3.2
+  description: Bağlamada dokuz zamanlı usullerle eser çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Bağlama İle Türkü Söyleme Tekniğini Öğreniyorum
+  hours: 36
+  tymm_unit_id: 1137
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1137
+  summary: null
+  content_framework:
+  - Bağlama ile Türkü Söyleme Tekniği
+  outcomes:
+  - official_code: BAĞL.6.1.1
+    components:
+    - a) Bağlama ile türkü söylemeye bedenini hazır hâle getirir.
+    - b) Bağlamaya ile çalmada uygun söyleme tekniklerini kullanır.
+    - c) Bağlama ile türkü söylemenin müziksel bileşenlerini uygular.
+- position: 2
+  theme_number: 2
+  title: Bağlamada Çarpma Ve Çekme Tekniğini Uyguluyorum
+  hours: 16
+  tymm_unit_id: 1138
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1138
+  summary: null
+  content_framework:
+  - Bağlamada Çarpma ve Çekme Tekniği
+  outcomes:
+  - official_code: BAĞL.6.2.1
+    components:
+    - a) Bağlamada çarpma ve çekme tekniklerini çözümler.
+    - b) Bağlama ile çarpma ve çekme tekniklerini çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlama ile çarpma ve çekme tekniklerini çalmada çalgıya özgü tekniklerini kullanır.
+    - ç) Bağlama ile çarpma ve çekme tekniklerini müziksel bileşenlerini uygular.
+- position: 3
+  theme_number: 3
+  title: Bağlamada 7 Ve 9 Zamanlı Usulleri Öğreniyorum
+  hours: 16
+  tymm_unit_id: 1139
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1139
+  summary: null
+  content_framework:
+  - Bağlamada Yedi ve Dokuz Zamanlı Usuller
+  outcomes:
+  - official_code: BAĞL.6.3.1
+    components:
+    - a) Bağlamada yedi zamanlı usulleri çözümler.
+    - b) Bağlamada yedi zamanlı usulleri çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada yedi zamanlı usullerin çalgıya özgü tekniklerini kullanır.
+    - ç) Bağlamada yedi zamanlı usullerin müziksel bileşenlerini uygular.
+  - official_code: BAĞL.6.3.2
+    components:
+    - a) Bağlamada dokuz zamanlı usulleri çözümler.
+    - b) Bağlamada dokuz zamanlı usulleri çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada dokuz zamanlı usullerin çalgıya özgü tekniklerini kullanır.
+    - ç) Bağlamada dokuz zamanlı usullerin müziksel bileşenlerini uygular.

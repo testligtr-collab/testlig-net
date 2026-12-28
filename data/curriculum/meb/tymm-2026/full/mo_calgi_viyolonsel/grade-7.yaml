@@ -1,0 +1,118 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyolonsel
+subject_name: Bireysel Çalgı Eğitimi – Viyolonsel (Müzik okulları)
+program:
+  code: mo_calgi_viyolonsel_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 7
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: vls_7_1_1
+  official_code: VLS.7.1.1
+  description: Staccato tekniğini kullanarak etüt çalabilme
+- position: 2
+  code: vls_7_1_2
+  official_code: VLS.7.1.2
+  description: Pizzicato tekniğini kullanarak etüt çalabilme
+- position: 3
+  code: vls_7_1_3
+  official_code: VLS.7.1.3
+  description: Karma yay tekniklerini kullanarak eser çalabilme
+- position: 4
+  code: vls_7_2_1
+  official_code: VLS.7.2.1
+  description: Segâh makamında etüt çalabilme
+- position: 5
+  code: vls_7_2_2
+  official_code: VLS.7.2.2
+  description: Hüseyni makamında etüt çalabilme
+- position: 6
+  code: vls_7_3_1
+  official_code: VLS.7.3.1
+  description: Türk aksağı usulünde Türk müziği eserlerini çalabilme
+- position: 7
+  code: vls_7_3_2
+  official_code: VLS.7.3.2
+  description: Yürük semai usulünde Türk müziği eserlerini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Yay Teknikleri-2
+  hours: 24
+  tymm_unit_id: 1429
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1429
+  summary: null
+  content_framework:
+  - Staccato Tekniği
+  - Pizzicato Tekniği
+  outcomes:
+  - official_code: VLS.7.1.1
+    components:
+    - a) Staccato tekniğinin kullanıldığı etüdü çözümler.
+    - b) Staccato tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Staccato tekniğini çalgıya özgü tekniklerle kullanır.
+    - ç) Staccato tekniğini kullanarak etüt çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.7.1.2
+    components:
+    - a) Pizzicato tekniğinin kullanıldığı etüdü çözümler.
+    - b) Pizzicato tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Pizzicato tekniğini çalgıya özgü tekniklerle kullanır.
+    - ç) Pizzicato tekniğini kullanarak etüt çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.7.1.3
+    components:
+    - a) Karma yay tekniklerinin kullanıldığı eseri çözümler.
+    - b) Karma yay tekniklerine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Karma yay tekniklerini çalgıya özgü tekniklerle kullanır.
+    - ç) Karma yay tekniklerini kullanarak eser çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Dizi Ve Etüt Uygulamaları-3
+  hours: 24
+  tymm_unit_id: 1430
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1430
+  summary: null
+  content_framework:
+  - Makamsal Diziler
+  outcomes:
+  - official_code: VLS.7.2.1
+    components:
+    - a) Segâh makamı dizisinin kullanıldığı etüdü çözümler.
+    - b) Segâh makamını çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Segâh makamını çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Segâh makamını çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.7.2.2
+    components:
+    - a) Hüseyni makamı dizisinin kullanıldığı etüdü çözümler.
+    - b) Hüseyni makamını çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Hüseyni makamını çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Hüseyni makamını çalarken müziksel bileşenleri uygular
+- position: 3
+  theme_number: 3
+  title: Küçük Usullerle Eser Uygulamaları-2
+  hours: 20
+  tymm_unit_id: 1431
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1431
+  summary: null
+  content_framework:
+  - Türk Müziği Usulleri
+  outcomes:
+  - official_code: VLS.7.3.1
+    components:
+    - a) Türk aksağı usulünün kullanıldığı eseri çözümler.
+    - b) Türk aksağı usulünde eser çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Türk aksağı usulünde eser çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Türk aksağı usulünde eser çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.7.3.2
+    components:
+    - a) Yürük semai usulünün kullanıldığı eseri çözümler.
+    - b) Yürük semai usulünde eser çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Yürük semai usulünde eser çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Yürük semai usulünde eser çalarken müziksel bileşenleri uygular.

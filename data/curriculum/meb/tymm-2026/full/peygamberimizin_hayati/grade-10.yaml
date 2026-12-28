@@ -1,0 +1,151 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: peygamberimizin_hayati
+subject_name: Peygamberimizin Hayatı
+program:
+  code: peygamberimizin_hayati_grade10_tymm
+  version: TYMM-2026
+  grade_level: 10
+expected_outcome_count: 9
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ph_10_1_1
+  official_code: PH.10.1.1
+  description: Hz. Peygamber’in Taif yolculuğuna dair tarihsel empati kurabilme
+- position: 2
+  code: ph_10_1_2
+  official_code: PH.10.1.2
+  description: Taif’in İslamlaşması olayını sentezleyebilme
+- position: 3
+  code: ph_10_2_1
+  official_code: PH.10.2.1
+  description: Hz. Ebu Bekir’in kişilik özelliklerini yorumlayabilme
+- position: 4
+  code: ph_10_2_2
+  official_code: PH.10.2.2
+  description: Hz. Ebu Bekir’in çocukları ile ilgili bilgi toplayabilme
+- position: 5
+  code: ph_10_2_3
+  official_code: PH.10.2.3
+  description: Hz. Ebu Bekir’in tebliğ sürecindeki rolünü özetleyebilme
+- position: 6
+  code: ph_10_3_1
+  official_code: PH.10.3.1
+  description: Askerî mücadeleyi gerektiren durumlar konusunda genelleme yapabilme
+- position: 7
+  code: ph_10_3_2
+  official_code: PH.10.3.2
+  description: Bedir Savaşı’nın taraflarını karşılaştırabilme
+- position: 8
+  code: ph_10_3_3
+  official_code: PH.10.3.3
+  description: Bedir Savaşı’nın önemini sorgulayabilme
+- position: 9
+  code: ph_10_4_1
+  official_code: PH.10.4.1
+  description: Hz. Peygamber’in ilk vahyi alma sürecini çözümleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: 'Peygamberimizin Hayatında Önemli Bir Şehir: Taif'
+  hours: 22
+  tymm_unit_id: 222
+  tymm_url: https://tymm.meb.gov.tr/x/unite/222
+  summary: null
+  content_framework:
+  - Taif Yolculuğu
+  - İslam Davetine Taiflilerin Tepkisi
+  - Taif’te İslam’ın Yayılma Süreci
+  - Genellemeler:Taiflilerin Mekkeli müşriklerle kurduğu siyasi ve ticari ilişkiler, İslam’a karşı çıkışlarında belirleyiciolmuştur
+  outcomes:
+  - official_code: PH.10.1.1
+    components:
+    - a) Hz. Peygamber’in Taif yolculuğunu yorumlar.
+    - b) Hz. Peygamber’in Taif yolculuğuna dair tarihsel bağlamsallaştırma yapar.
+    - c) Hz. Peygamber’in Taif yolculuğunu yapılandırır.
+  - official_code: PH.10.1.2
+    components:
+    - a) Taif’in İslamlaşması sürecine dair unsurları araştırır.
+    - b) Taif’in İslamlaşması sürecine dair unsurlar arasında ilişki kurar.
+    - c) Taif’in İslamlaşması sürecine dair unsurları birleştirerek özgün bir bütün oluşturur.
+- position: 2
+  theme_number: 2
+  title: 'Peygamberimizin Hayatında Önemli Bir Şahsiyet: Hz. Ebu Bekir'
+  hours: 18
+  tymm_unit_id: 223
+  tymm_url: https://tymm.meb.gov.tr/x/unite/223
+  summary: null
+  content_framework:
+  - Hz. Ebu Bekir’in Hayatı ve Şahsiyeti
+  - Hz. Ebu Bekir’in Tebliğ Sürecindeki Rolü
+  - Hz. Ebu Bekir’in Hicrette Yol Arkadaşlığı
+  - Genellemeler:Hz. Ebu Bekir hem Hz. Peygamber hem de İslam toplumu için önemli bir şahsiyettir
+  outcomes:
+  - official_code: PH.10.2.1
+    components:
+    - a) Hz. Ebu Bekir’in kişilik özelliklerini inceler.
+    - b) Hz. Ebu Bekir’in kişilik özelliklerinin onun sosyal hayatına etkisini bağlamından kopmadan dönüştürür.
+    - c) Hz. Ebu Bekir’in kişilik özelliklerinin onun sosyal hayatına etkisini nesnel ve doğru bir şekilde yeniden ifade eder.
+  - official_code: PH.10.2.2
+    components:
+    - a) Hz. Ebu Bekir’in çocukları ile ilgili bilgilere ulaşmak için kullanacağı araçları araştırır.
+    - b) Ulaştığı araçları kullanarak Hz. Ebu Bekir’in çocukları ile ilgili bilgileri bulur.
+    - c) Hz. Ebu Bekir’in çocukları ile ilgili ulaştığı bilgileri doğrular.
+    - ç) Hz. Ebu Bekir’in çocukları ile ilgili ulaştığı bilgileri kaydeder.
+  - official_code: PH.10.2.3
+    components:
+    - a) Hz. Ebu Bekir’in tebliğ sürecindeki rolü ile ilgili çözümleme yapar.
+    - b) Hz. Ebu Bekir’in tebliğ sürecindeki rolü ile ilgili sınıflandırma yapar.
+    - c) Hz. Ebu Bekir’in tebliğ sürecindeki rolünü yorumlar.
+- position: 3
+  theme_number: 3
+  title: 'Peygamberimizin Hayatında Önemli Bir Hadise: Bedir Savaşı'
+  hours: 22
+  tymm_unit_id: 224
+  tymm_url: https://tymm.meb.gov.tr/x/unite/224
+  summary: null
+  content_framework:
+  - Savaşa İzin Verilmesi
+  - 'İlk Askerî Karşılaşma: Bedir Savaşı'
+  - Genellemeler:Bedir, Arap Yarımadası’nda Müslümanlara itibar kazandıran bir savaştır
+  outcomes:
+  - official_code: PH.10.3.1
+    components:
+    - a) Askerî mücadeleyi gerektiren durumlar hakkında bilgi toplar.
+    - b) Askerî mücadeleyi gerektiren durumların ortak özelliklerini belirler.
+    - c) Askerî mücadeleyi gerektiren durumların ortak olmayan özelliklerini belirler.
+    - ç) Askerî mücadeleyi gerektiren durumlar konusunda örüntüler üzerinden önermede bulunur.
+  - official_code: PH.10.3.2
+    components:
+    - a) İslam ordusu ile müşrik ordusuna ilişkin özellikleri araştırır.
+    - b) İslam ordusu ile müşrik ordusuna dair öğrendiği özelliklere ilişkin benzerlikleri listeler.
+    - c) İslam ordusu ile müşrik ordusuna dair öğrendiği özelliklere ilişkin farklılıkları listeler.
+  - official_code: PH.10.3.3
+    components:
+    - a) Bedir Savaşı ile ilgili merak ettiği hususları tanımlar.
+    - b) Bedir Savaşı hakkında sorular sorar.
+    - c) Bedir Savaşı hakkında bilgi toplar.
+    - ç) Bedir Savaşı hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Bedir Savaşı hakkında topladığı bilgiler üzerinde çıkarım yapar.
+- position: 4
+  theme_number: 4
+  title: İlahi Mesaj
+  hours: 6
+  tymm_unit_id: 225
+  tymm_url: https://tymm.meb.gov.tr/x/unite/225
+  summary: null
+  content_framework:
+  - İlk Vahiy
+  - Hz. Peygamber’in İlk Vahye Tepkisi
+  - Genellemeler:Allah’ın (cc) insanlığa son mesajı, Hz. Peygamber’e inzal olan ilk vahiyle başlamıştır
+  outcomes:
+  - official_code: PH.10.4.1
+    components:
+    - a) Hz. Peygamber’in ilk vahyi alma sürecine ilişkin unsurları araştırır.
+    - b) Hz. Peygamber’in ilk vahyi alma sürecine dair unsurlar arasındaki ilişkileri belirler.

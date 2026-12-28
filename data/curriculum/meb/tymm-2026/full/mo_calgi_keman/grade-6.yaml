@@ -1,0 +1,106 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_keman
+subject_name: Bireysel Çalgı Eğitimi – Keman (Müzik okulları)
+program:
+  code: mo_calgi_keman_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kmn_6_1_1
+  official_code: KMN.6.1.1
+  description: Kürdi dizisi eserlerini akıcı ve bütünsel şekilde okuyabilme
+- position: 2
+  code: kmn_6_1_2
+  official_code: KMN.6.1.2
+  description: Kürdi dizisinde etüt ve eser çalabilme
+- position: 3
+  code: kmn_6_2_1
+  official_code: KMN.6.2.1
+  description: Hicaz dizisinde etüt ve eser çalabilme
+- position: 4
+  code: kmn_6_3_1
+  official_code: KMN.6.3.1
+  description: Mahur dizisinde etüt ve eser çalabilme
+- position: 5
+  code: kmn_6_4_1
+  official_code: KMN.6.4.1
+  description: Kürdi, hicaz, mahur dizilerinde etüt ve eserleri çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kürdi Dizisi
+  hours: 18
+  tymm_unit_id: 1318
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1318
+  summary: null
+  content_framework:
+  - Diziler
+  outcomes:
+  - official_code: KMN.6.1.1
+    components:
+    - a) Kürdi dizisinde bona ve solfej yaparken ritmik veya ezgisel bileşenleri tanır.
+    - b) Kürdi dizisinde ritmik veya ezgisel bileşenleri ayırt eder.
+    - c) Kürdi dizisinde ritmik veya ezgisel bileşenleri uygular.
+  - official_code: KMN.6.1.2
+    components:
+    - a) Kürdi dizisinde çalacağı eseri çözümler.
+    - b) Kürdi dizisini kemanda çalarken duruş ve tutuş pozisyonu alır.
+    - c) Kürdi dizisini kemanda çalarken kemana özgü teknikleri kullanır.
+    - ç) Kürdi dizisini kemanda çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Hicaz Dizisi
+  hours: 12
+  tymm_unit_id: 1319
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1319
+  summary: null
+  content_framework:
+  - Hicaz Dizisine Dair Etüt ve Eserler Çalma
+  outcomes:
+  - official_code: KMN.6.2.1
+    components:
+    - a) Hicaz dizisinde çalınacak eser veya etüdü çözümler.
+    - b) Duruş ve tutuş pozisyonu alarak hicaz dizisinde eser ve etüt çalar.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak hicaz dizisinde etüt ve eser çalar.
+- position: 3
+  theme_number: 3
+  title: Mahur Dizisi
+  hours: 12
+  tymm_unit_id: 1320
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1320
+  summary: null
+  content_framework:
+  - Mahur Dizisi ile İlgili Etüt ve Eserler Çalma
+  outcomes:
+  - official_code: KMN.6.3.1
+    components:
+    - a) Mahur dizisinde çalınacak eseri çözümler.
+    - b) Duruş ve tutuş pozisyonu alarak mahur dizisinde eser ve etütler çalar.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak mahur dizisinde etüt ve eserler çalar.
+- position: 4
+  theme_number: 4
+  title: Kürdi, Hicaz Ve Mahur Dizelerinde Etüt Ve Eser Çalışmaları
+  hours: 26
+  tymm_unit_id: 1321
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1321
+  summary: null
+  content_framework:
+  - Kemanda Kürdi, Hicaz, Mahur Dizilerinde Yer Alan Etüt ve Eserler
+  outcomes:
+  - official_code: KMN.6.4.1
+    components:
+    - a) Kürdi, hicaz, mahur dizilerinde bulunan etüt ve eserleri çözümler.
+    - b) Duruş ve tutuş pozisyonu alarak kürdi, hicaz, mahur dizilerinde bulunan etüt ve eserleri çalar.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak kürdi, hicaz, mahur dizilerinde bulunan etüt ve eserleri çalar.

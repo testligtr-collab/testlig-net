@@ -1,0 +1,107 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_ud
+subject_name: Bireysel Çalgı Eğitimi – Ud (Müzik okulları)
+program:
+  code: mo_calgi_ud_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: ud_7_1_1
+  official_code: UD.7.1.1
+  description: Farklı nota sürelerinde yazılmış etütleri bağsız çalabilme
+- position: 2
+  code: ud_7_1_2
+  official_code: UD.7.1.2
+  description: Farklı nota sürelerinde yazılmış, etütleri bağlı çalabilme
+- position: 3
+  code: ud_7_1_3
+  official_code: UD.7.1.3
+  description: Farklı nota sürelerinde yazılmış, etütleri kısa-kesik çalabilme
+- position: 4
+  code: ud_7_1_4
+  official_code: UD.7.1.4
+  description: Farklı nota sürelerinde yazılmış etütlerde parmak ile vibrato tekniğini uygulayarak çalabilme
+- position: 5
+  code: ud_7_2_1
+  official_code: UD.7.2.1
+  description: Nikriz makamında etütleri ve Türk müziği eserlerini çalabilme
+- position: 6
+  code: ud_7_3_1
+  official_code: UD.7.3.1
+  description: Hicaz makamında etütleri ve Türk müziği eserlerini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Vibrato, Bağlı, Bağsız, Kısa-Kesik Çalma Uygulamaları
+  hours: 40
+  tymm_unit_id: 1377
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1377
+  summary: null
+  content_framework:
+  - Udda Nüans ve Vibrato Teknikleri
+  outcomes:
+  - official_code: UD.7.1.1
+    components:
+    - a) Farklı nota sürelerinde yazılmış etütleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak etütleri bağsız çalar.
+    - c) Çalgıya özgü teknikleri doğru kullanır.
+    - ç) Seslendireceği seslerin yapısına uygun olarak etütleri bağsız çalar.
+  - official_code: UD.7.1.2
+    components:
+    - a) Farklı nota sürelerinde yazılmış etütleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak etütleri bağlı çalar.
+    - c) Çalgıya özgü teknikleri doğru kullanır.
+    - ç) Seslendireceği seslerin yapısına uygun olarak etütleri bağlı çalar.
+  - official_code: UD.7.1.3
+    components:
+    - a) Farklı nota sürelerinde yazılmış etütleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak etütleri kısa-kesik çalar.
+    - c) Çalgıya özgü teknikleri doğru kullanır.
+    - ç) Seslendireceği seslerin yapısına uygun olarak etütleri kısa-kesik çalar.
+  - official_code: UD.7.1.4
+    components:
+    - a) Farklı nota sürelerinde yazılmış etütleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak etütleri vibrato tekniğini kullanarak çalar.
+    - c) Çalgıya özgü teknikleri doğru kullanır.
+    - ç) Seslendireceği seslerin yapısına uygun olarak etütleri vibrato tekniğini kullanarak çalar.
+- position: 2
+  theme_number: 2
+  title: Nikriz Dizisinde Etüt Ve Eser Uygulamaları
+  hours: 14
+  tymm_unit_id: 1378
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1378
+  summary: null
+  content_framework:
+  - Nikriz Makamı Dizisi
+  outcomes:
+  - official_code: UD.7.2.1
+    components:
+    - a) Nikriz makamında yazılmış etüt ve egzersizleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak nikriz makamında etütleri ve Türk müziği eserlerini çalar.
+    - c) Çalgıya özgü teknikleri doğru kullanır.
+    - ç) Ezgisel yapıya uygun olarak nikriz makamında etütleri ve Türk müziği eserlerini çalar.
+- position: 3
+  theme_number: 3
+  title: Hicaz Dizisinde Etüt Ve Eser Uygulamaları
+  hours: 14
+  tymm_unit_id: 1379
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1379
+  summary: null
+  content_framework:
+  - Hicaz Makamı Dizisi
+  outcomes:
+  - official_code: UD.7.3.1
+    components:
+    - a) Hicaz makamında etüt ve eserleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak hicaz makamında etütleri ve Türk müziği eserlerini çalar.
+    - c) Çalgıya özgü teknikleri doğru kullanır.
+    - ç) Ezgisel yapıya uygun olarak hicaz makamında etütleri ve Türk müziği eserlerini çalar.

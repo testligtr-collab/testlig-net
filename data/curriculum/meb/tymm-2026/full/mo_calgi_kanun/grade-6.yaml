@@ -1,0 +1,117 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_kanun
+subject_name: Bireysel Çalgı Eğitimi – Kanun (Müzik okulları)
+program:
+  code: mo_calgi_kanun_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 5
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: knn_6_1_1
+  official_code: KNN.6.1.1
+  description: Uşşak dizisi ve özelliklerini örnek etüt ve eserlerle çalabilme
+- position: 2
+  code: knn_6_2_1
+  official_code: KNN.6.2.1
+  description: Hicaz dizisini ve özelliklerini örnek etüt ve eserlerle çalabilme
+- position: 3
+  code: knn_6_3_1
+  official_code: KNN.6.3.1
+  description: Zirgüleli hicaz dizisini ve özelliklerini örnek etüt ve eserlerle birlikte çalabilme
+- position: 4
+  code: knn_6_4_1
+  official_code: KNN.6.4.1
+  description: Uzzal dizisini ve özelliklerini örnek etüt ve eserlerle birlikte çalabilme
+- position: 5
+  code: knn_6_5_1
+  official_code: KNN.6.5.1
+  description: Hicaz hümayun dizisini ve özelliklerini örnek etüt ve eserlerle birlikte çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kanunda Uşşak Dizisini Öğreniyorum
+  hours: 16
+  tymm_unit_id: 1285
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1285
+  summary: null
+  content_framework:
+  - Uşşak Dizisinin ve Özelliklerinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.6.1.1
+    components:
+    - a) Uşşak dizisini, seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Uşşak dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü duruş pozisyonu alır.
+    - c) Uşşak dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü teknikleri kullanır.
+    - ç) Uşşak dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü müziksel bileşenleri kullanır.
+- position: 2
+  theme_number: 2
+  title: Kanunda Hicaz Dizisini Öğreniyorum
+  hours: 13
+  tymm_unit_id: 1286
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1286
+  summary: null
+  content_framework:
+  - Hicaz Dizisinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.6.2.1
+    components:
+    - a) Hicaz dizisini, seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Hicaz dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü duruş pozisyonu alır.
+    - c) Hicaz dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü teknikleri kullanır.
+    - ç) Hicaz dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü müziksel bileşenleri kullanır.
+- position: 3
+  theme_number: 3
+  title: Hicaz Dizisi Ailesinden Zirgüleli Hicaz Dizisini Öğreniyorum
+  hours: 13
+  tymm_unit_id: 1287
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1287
+  summary: null
+  content_framework:
+  - Zirgüleli Hicaz Dizisinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.6.3.1
+    components:
+    - a) Zirgüleli hicaz dizisini, seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Zirgüleli hicaz dizisini, seslerini ve mandal sayılarını öğrenip kanuna özgü duruş pozisyonu alır.
+    - c) Zirgüleli hicaz dizisini, seslerini ve mandal sayılarını öğrenip kanuna özgü teknikleri kullanır.
+    - ç) Zirgüleli hicaz dizisini, seslerini ve mandal sayılarını öğrenip kanuna özgü müziksel bileşenleri kullanır.
+- position: 4
+  theme_number: 4
+  title: Hicaz Dizisi Ailesinden Uzzal Dizisini Öğreniyorum
+  hours: 13
+  tymm_unit_id: 1288
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1288
+  summary: null
+  content_framework:
+  - Uzzal Dizisinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.6.4.1
+    components:
+    - a) Uzzal dizisini, seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Uzzal dizisini, seslerini ve mandal sayılarını öğrenip kanuna özgü duruş pozisyonu alır.
+    - c) Uzzal dizisini, seslerini ve mandal sayılarını öğrenip kanuna özgü teknikleri kullanır.
+    - ç) Uzzal dizisini, seslerini ve mandal sayılarını öğrenip kanuna özgü müziksel bileşenleri kullanır.
+- position: 5
+  theme_number: 5
+  title: Hicaz Dizisi Ailesinden Hümayun Dizisini Öğreniyorum
+  hours: 13
+  tymm_unit_id: 1289
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1289
+  summary: null
+  content_framework:
+  - Hicaz Hümayun Dizisinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.6.5.1
+    components:
+    - a) Hicaz hümayun dizisini, seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Hicaz hümayun dizisini, seslerini ve mandal sayılarını öğrenip kanuna özgü duruş pozisyonu alır.
+    - c) Hicaz hümayun dizisini, seslerini ve mandal sayılarını öğrenip kanuna özgü teknikleri kullanır.
+    - ç) Hicaz hümayun dizisini, seslerini ve mandal sayılarını öğrenip kanuna özgü müziksel bileşenleri kullanır.

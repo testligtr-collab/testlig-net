@@ -1,0 +1,227 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: din_kulturu
+subject_name: Din Kültürü ve Ahlak Bilgisi
+program:
+  code: din_kulturu_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+expected_outcome_count: 16
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: dkab_11_1_1
+  official_code: DKAB.11.1.1
+  description: Kader ve kaderle ilgili kavramları yapılandırabilme
+- position: 2
+  code: dkab_11_1_2
+  official_code: DKAB.11.1.2
+  description: İnsan, akıl, irade ve sorumluluk kavramları arasındaki ilişki hakkında eleştirel düşünebilme
+- position: 3
+  code: dkab_11_1_3
+  official_code: DKAB.11.1.3
+  description: Bakara suresi 286. ayetin mesajlarını özetleyebilme
+- position: 4
+  code: dkab_11_2_1
+  official_code: DKAB.11.2.1
+  description: Din tanımlarını ve din ile ilgili yaklaşımları genelleyebilme
+- position: 5
+  code: dkab_11_2_2
+  official_code: DKAB.11.2.2
+  description: Dinin felsefe ve bilimle ilişkisini sorgulayabilme
+- position: 6
+  code: dkab_11_2_3
+  official_code: DKAB.11.2.3
+  description: Din ve sanat arasındaki ilişkiyi çözümleyebilme
+- position: 7
+  code: dkab_11_2_4
+  official_code: DKAB.11.2.4
+  description: Al-i İmran suresi 190-191. ayetlerin mesajlarını özetleyebilme
+- position: 8
+  code: dkab_11_3_1
+  official_code: DKAB.11.3.1
+  description: Medeniyetin oluşumuna etki eden unsurları çözümleyebilme
+- position: 9
+  code: dkab_11_3_2
+  official_code: DKAB.11.3.2
+  description: İslam medeniyetinin izlerini özetleyebilme
+- position: 10
+  code: dkab_11_3_3
+  official_code: DKAB.11.3.3
+  description: İslam medeniyetinin bugünü ve geleceği hakkında akıl yürütebilme
+- position: 11
+  code: dkab_11_3_4
+  official_code: DKAB.11.3.4
+  description: Rum suresi 9. ayetin mesajlarını özetleyebilme
+- position: 12
+  code: dkab_11_4_1
+  official_code: DKAB.11.4.1
+  description: İnançla ilgili felsefi yaklaşımları sorgulayabilme
+- position: 13
+  code: dkab_11_4_2
+  official_code: DKAB.11.4.2
+  description: Kötülük problemi hakkında eleştirel düşünebilme
+- position: 14
+  code: dkab_11_4_3
+  official_code: DKAB.11.4.3
+  description: Din istismarının ve yeni dinî hareketlerin ortaya çıkış sebeplerinisonuçlarını sorgulayabilme
+- position: 15
+  code: dkab_11_4_4
+  official_code: DKAB.11.4.4
+  description: Hadid suresi 1-5. ayetlerin mesajlarını özetleyebilme
+- position: 16
+  code: dkab_11_5_1
+  official_code: DKAB.11.5.1
+  description: Yahudilik ve Hristiyanlık dinlerinin tarihini ve temel özelliklerini özetleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kader, İrade Ve Sorumluluk
+  hours: 14
+  tymm_unit_id: 149
+  tymm_url: https://tymm.meb.gov.tr/x/unite/149
+  summary: null
+  content_framework:
+  - İnsan ve Kader
+  - Akıl, İrade ve Sorumluluk Sahibi Bir Varlık Olarak İnsan
+  - Kur’an’dan Mesajlar
+  outcomes:
+  - official_code: DKAB.11.1.1
+    components:
+    - a) Kader ve kaderle ilgili kavramları inceleyerek nedensel ilişkiler ortaya koyar.
+    - b) Kader ve kaderle ilgili kavramlara dair elde ettiği bilgilere dayalı olarak bütüncül bir bakış açısı ortaya koyar.
+  - official_code: DKAB.11.1.2
+    components:
+    - a) İnsan, akıl, irade ve sorumluluk arasındaki ilişkiyi sorgular.
+    - b) İnsan, akıl, irade ilişkisi bağlamında insanın özgür ve sorumlu bir varlık olduğu ile ilgili akıl yürütür.
+    - c) İnsanın özgürlüğü ve sorumluluğu konusunda akıl yürütmeyle ulaştığı çıkarımları yansıtır.
+  - official_code: DKAB.11.1.3
+    components:
+    - a) Ayette verilen mesajlarla ilgili çözümleme yapar.
+    - b) Ayette geçen konuları sınıflandırır.
+    - c) Ayette verilen mesajları açıklar
+- position: 2
+  theme_number: 2
+  title: Din, Felsefe, Bilim Ve Sanat
+  hours: 14
+  tymm_unit_id: 150
+  tymm_url: https://tymm.meb.gov.tr/x/unite/150
+  summary: null
+  content_framework:
+  - Din
+  - Din, Felsefe ve Bilim
+  - Din ve Sanat
+  - Kur’an’dan Mesajlar
+  outcomes:
+  - official_code: DKAB.11.2.1
+    components:
+    - a) Din tanımları ve farklı disiplinlerin dine yaklaşımları hakkında bilgi toplar.
+    - b) Din tanımlarının ve farklı disiplinlerin dine yaklaşımları hakkında ortak özelliklerini belirler.
+    - c) Din tanımlarının ve farklı disiplinlerin dine yaklaşımları hakkında ortak olmayan özelliklerini belirler.
+    - ç) Din tanımları ve farklı disiplinlerin dine yaklaşımları hakkındaki örüntüler üzerinden önermede bulunur.
+  - official_code: DKAB.11.2.2
+    components:
+    - a) Dinin felsefe ve bilimle ilişkisi hakkında merak ettiklerini tanımlar.
+    - b) Dinin felsefe ve bilimle ilişkisi hakkında sorular sorar.
+    - c) Dinin felsefe ve bilimle ilişkisi hakkında bilgi toplar.
+    - ç) Dinin felsefe ve bilimle ilişkisine yönelik elde ettiği bilgilerin doğruluğunu değerlendirir.
+    - d) Felsefe ve bilimin İslam kültüründeki yerine ve İslam düşüncesine katkılarına dair çıkarımda bulunur.
+  - official_code: DKAB.11.2.3
+    components:
+    - a) Din ve sanat ilişkisinin temel unsurlarını araştırır.
+    - b) Belirlediği unsurlar arasındaki ilişkileri tespit eder.
+  - official_code: DKAB.11.2.4
+    components:
+    - a) Ayetlerde verilen mesajlarla ilgili çözümleme yapar.
+    - b) Ayetlerde geçen konuları sınıflandırır.
+    - c) Ayetlerde verilen mesajları açıklar.
+- position: 3
+  theme_number: 3
+  title: İslam Medeniyeti Ve Gönül Coğrafyamız
+  hours: 14
+  tymm_unit_id: 151
+  tymm_url: https://tymm.meb.gov.tr/x/unite/151
+  summary: null
+  content_framework:
+  - Medeniyetin Oluşumu
+  - İslam Medeniyetinin İzleri
+  - İslam Medeniyetinin Bugünü ve Geleceği
+  - Kur’an’dan Mesajlar
+  outcomes:
+  - official_code: DKAB.11.3.1
+    components:
+    - a) Medeniyetin oluşumuna ilişkin unsurları araştırır.
+    - b) Medeniyetin oluşumuna etki eden unsurlar arasındaki ilişkileri belirler.
+  - official_code: DKAB.11.3.2
+    components:
+    - a) İslam medeniyetinin mimari, musiki, dil ve edebiyata olan etkisini çözümler.
+    - b) İslam medeniyetinin izlerini bölgelere göre sınıflandırır.
+    - c) İslam medeniyetinin Anadolu ve Balkanlara taşınmasında Horasan, Anadolu ve Rumeli erenlerinin rolünü açıklar.
+  - official_code: DKAB.11.3.3
+    components:
+    - a) Türk İşbirliği ve Koordinasyon Ajansı Başkanlığı (TİKA), Yurtdışı Türkler ve Akraba Topluluklar Başkanlığı (YTB), Yunus Emre Enstitüsü (YEE),Türkiye Maarif Vakfı (TMV), Türkiye Diyanet Vakfı (TDV) gibi kurumların gönül coğrafyamızda gerçekleştirdiği çalışmaları gözlemler.
+    - b) Bu kurumların gönül coğrafyamızda yaptıkları çalışmaların niteliklerini tespit eder.
+    - c) Gönül coğrafyamızda yapılan çalışmaların birliğe, beraberliğe, yardımlaşma ve dayanışmaya olan katkısıyla ilgili çıkarım yapar.
+  - official_code: DKAB.11.3.4
+    components:
+    - a) Ayette verilen mesajlarla ilgili çözümleme yapar.
+    - b) Ayette geçen konuları sınıflandırır.
+    - c) Ayette verilen mesajları açıklar.
+- position: 4
+  theme_number: 4
+  title: İnançla İlgili Meseleler
+  hours: 16
+  tymm_unit_id: 152
+  tymm_url: https://tymm.meb.gov.tr/x/unite/152
+  summary: null
+  content_framework:
+  - İnançla İlgili Felsefi Yaklaşımlar
+  - Kötülük Problemi
+  - Yeni Dinî Hareketler ve Din İstismarı
+  - Kur’an’dan Mesajlar
+  outcomes:
+  - official_code: DKAB.11.4.1
+    components:
+    - a) İnançla ilgili felsefi yaklaşımlar hakkında merak ettiklerini tanımlar.
+    - b) İnançla ilgili felsefi yaklaşımlar hakkında soru sorar.
+    - c) İnançla ilgili felsefi yaklaşımlar hakkında bilgi toplar.
+    - ç) Topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Toplanan bilgiler üzerinde çıkarım yapar.
+  - official_code: DKAB.11.4.2
+    components:
+    - a) Kötülük problemini sorgular.
+    - b) Kötülük problemi ve tanrı inancıyla ilgili akıl yürütür.
+    - c) Akıl yürütmeyle ulaştığı çıkarımları yansıtır.
+  - official_code: DKAB.11.4.3
+    components:
+    - a) Din istismarı ve yeni dinî hareketlerle ilgili merak ettiklerini tanımlar.
+    - b) Din istismarı ve yeni dinî hareketlerle ilgili sorular sorar.
+    - c) Din istismarı ve yeni dinî hareketlerle ilgili bilgi toplar.
+    - ç) Toplanan bilgilerin doğruluğunu temel kaynakları dikkate alarak değerlendirir.
+    - d) Toplanan bilgiler üzerinde çıkarım yapar.
+  - official_code: DKAB.11.4.4
+    components:
+    - a) Ayetlerde verilen mesajlarla ilgili çözümleme yapar.
+    - b) Ayetlerde geçen konuları sınıflandırır.
+    - c) Ayetlerde verilen mesajları açıklar.
+- position: 5
+  theme_number: 5
+  title: Yahudilik Ve Hristiyanlık
+  hours: 10
+  tymm_unit_id: 153
+  tymm_url: https://tymm.meb.gov.tr/x/unite/153
+  summary: null
+  content_framework:
+  - Yahudilik
+  - Hristiyanlık
+  outcomes:
+  - official_code: DKAB.11.5.1
+    components:
+    - a) Yahudilik ve Hristiyanlığın tarihi ve temel özellikleriyle ilgili çözümleme yapar.
+    - b) Yahudilik ve Hristiyanlığın tarihi ve temel özellikleriyle ilgili sınıflandırma yapar.
+    - c) Yahudilik ve Hristiyanlığın tarihini ve temel özelliklerini açıklar.

@@ -1,0 +1,340 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_lazca
+subject_name: Yaşayan Dil ve Lehçeler (Lazca)
+program:
+  code: yasayan_dil_lazca_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: laz_6_1_d
+  official_code: LAZ.6.1.D
+  description: '"Vücudum" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 2
+  code: laz_6_1_o
+  official_code: LAZ.6.1.O
+  description: '"Vücudum" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme'
+- position: 3
+  code: laz_6_1_k
+  official_code: LAZ.6.1.K
+  description: '"Vücudum" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme'
+- position: 4
+  code: laz_6_1_y
+  official_code: LAZ.6.1.Y
+  description: '"Vücudum" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme'
+- position: 5
+  code: laz_6_1
+  official_code: LAZ.6.1
+  description: DBS. "Vücudum" temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 6
+  code: laz_6_2_d
+  official_code: LAZ.6.2.D
+  description: '"Ailem ve Evim" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 7
+  code: laz_6_2_o
+  official_code: LAZ.6.2.O
+  description: '"Ailem ve Evim" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 8
+  code: laz_6_2_k
+  official_code: LAZ.6.2.K
+  description: '"Ailem ve Evim" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 9
+  code: laz_6_2_y
+  official_code: LAZ.6.2.Y
+  description: '"Ailem ve Evim" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 10
+  code: laz_6_2
+  official_code: LAZ.6.2
+  description: DBS. "Ailem ve Evim" temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 11
+  code: laz_6_3_d
+  official_code: LAZ.6.3.D
+  description: '"Bugün Hava Nasıl?" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 12
+  code: laz_6_3_o
+  official_code: LAZ.6.3.O
+  description: '"Bugün Hava Nasıl?" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 13
+  code: laz_6_3_k
+  official_code: LAZ.6.3.K
+  description: '"Bugün Hava Nasıl?" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 14
+  code: laz_6_3_y
+  official_code: LAZ.6.3.Y
+  description: '"Bugün Hava Nasıl?" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 15
+  code: laz_6_3
+  official_code: LAZ.6.3
+  description: DBS. "Bugün Hava Nasıl?" temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 16
+  code: laz_6_4_d
+  official_code: LAZ.6.4.D
+  description: '"Köy Yaşamı ve Kültürüm" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 17
+  code: laz_6_4_o
+  official_code: LAZ.6.4.O
+  description: '"Köy Yaşamı ve Kültürüm" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 18
+  code: laz_6_4_k
+  official_code: LAZ.6.4.K
+  description: '"Köy Yaşamı ve Kültürüm" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 19
+  code: laz_6_4_y
+  official_code: LAZ.6.4.Y
+  description: '"Köy Yaşamı ve Kültürüm" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 20
+  code: laz_6_4
+  official_code: LAZ.6.4
+  description: DBS. "Köy Yaşamı ve Kültürüm" temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+themes:
+- position: 1
+  theme_number: 1
+  title: Vücudum
+  hours: 16
+  tymm_unit_id: 1734
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1734
+  summary: null
+  content_framework:
+  - 'Tema: Vücudum'
+  - Alt Temalar
+  - Vücudun Bölümleri
+  - Kıyafetler
+  - Sağlık
+  - İşlevsel Cümle Yapıları
+  - 'Kendini Tanıtma ve Betimleme: "Ma gundze do uça tomalepe miğun."'
+  - 'Vücut Bölümlerini ve Fiziksel Özellikleri İfade Etme: "Jur xe miğun, Gundze boi miğun."'
+  - 'Kıyafetleri ve Sahip Olunan Eşyaları İfade Etme: "Uça tişorťi miğun, Mç̌ita modvalu miğun."'
+  - 'Soru Sorma ve Cevap Verme: "So gatzǩunen?", "Ti matzǩunen."'
+  - 'Basit Diyaloglar Kurma: "Si xeşťaťi giğuni?", "Jur xeşťaťi miğun."'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Vücut Bölümlerini İfade Etmede Kullanılan Yapı: "Jur xe miğun.", "Gundze boi miğun."'
+  - 'Fiziksel Özellikleri Belirtme Yapısı: "Gundze boi miğun.", "Mçxu toli miğun."'
+  - 'Sahiplik Bildirme Yapısı (Kıyafet ve Eşyalar): "Uça tişorťi miğun.", "Si modvalu giğun."'
+  - 'Tekil-Çoğul Kullanımı: "Xe-xepe, Toli-tolepe"'
+  - 'Soru Oluşturma Yapıları: "So gatzǩunen?"'
+  - 'Basit Yanıt Yapıları: "Ti matzǩunen.", "Jur xe miğun."'
+  - Sesletim
+  - 'Lazcaya Özgü Seslerin Telaffuzu: "ǩ, ç̌, p̌, x"'
+  - 'Farklı Seslerin Kelime İçinde Kullanımı: "nuǩu, p̌ici, çxindi, uciǩumbi, xeşťaťi"'
+  - Hedef Sözcükler
+  outcomes:
+  - official_code: LAZ.6.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.1.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Ailem Ve Evim
+  hours: 18
+  tymm_unit_id: 1737
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1737
+  summary: null
+  content_framework:
+  - 'Tema: Ailem ve Evim'
+  - Alt Temalar
+  - Aile ve Günlük Yaşam
+  - Evin Bölümleri ve Ev Eşyaları
+  - Konum İfadeleri
+  - İşlevsel Cümle Yapıları
+  - 'Aile Bireylerini Tanıtma ve Günlük Yaşamdan Bahsetme: "Haya nanaçkimi ren.", "Babaç- kimi muendisi ren."'
+  - 'Günlük Eylemleri İfade Etme: "Cuma çkimis internetis goxtimu ǩai utzons.", "Ma ǩaťa nd- ğaz vigzal."'
+  - 'Kişisel Özellikleri Betimleme: "Nanaçkimi dido pelaperi ren.", "Daçkimi xeleri bozo ren."'
+  - 'Ev ve Eşyaları Tanıtma: "Haya çkimi oxori ren.", "Muťvağis ordzo do masa ren."'
+  - 'Nesnelerin Konumunu İfade Etme: "Çanta dolabişi doloxe ren.", "Masaşi jin ǩartali ren."'
+  - 'Soru Sorma ve Cevap Verme: "Haya mu oren?", "Haya masa ren."'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Aile Bireylerini Tanıtma: "Haya nanaçkimi ren.", "Babaçkimi muendisi ren."'
+  - 'Meslek ve Günlük Eylemi Birlikte İfade Etme: "Babaçkimi muendisi ren do şantiyes içali- şams.", "Cumaçkimis internetis goxtimu kai utzons."'
+  - 'Kişisel Özellikleri İfade Etme: "Nanaçkimi dido pelaperi ren.", "Daçkimi xeleri bozo ren."'
+  - 'Ev ve Eşyaları İfade Etme: "Haya çkimi oxori ren.", "Muťvağis ordzo do masa ren.", "Onaxu- le obonales ren."'
+  - 'Konum Bildirme: "Çanta dolabişi doloxe ren.", "Masaşi jin kartali ren." "Xop̌e memsofaşi ǩapulas ren."'
+  - 'Soru Sorma: "Babaskanik mu ikoms?", "Haya mu ren?", "Bere so ren?"'
+  - 'Kısa Yanıt Verme: "Haya masa ren.", "Bere masa ǩala ren."'
+  - Sesletim
+  - 'Lazcaya Özgü Seslerin Telaffuzu: ǩ, ç̌, x Farklı Seslerin Kelime İçinde Kullanımı: Doloxe, ǩapula'
+  outcomes:
+  - official_code: LAZ.6.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Bugün Hava Nasıl?
+  hours: 16
+  tymm_unit_id: 1743
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1743
+  summary: null
+  content_framework:
+  - 'Tema: Bugün Hava Nasıl?'
+  - Alt Temalar
+  - Mevsimler ve Aylar
+  - Hava Durumu
+  - Mevsimine Göre Giyinme ve Etkinlikler
+  - İşlevsel Cümle Yapıları
+  - 'Mevsimleri ve Hava Durumunu İfade Etme: "Ťaroni murecun.", "Purkinoras ťaroni çuçuna iven."'
+  - 'Hava Durumuna Göre Günlük Etkinlikleri İfade Etme: "Monç̌inora zuğaşa vulur.". "İnoras kayağişa vulur."'
+  - 'Mevsimlere Göre Giyinme Durumunu İfade Etme: "İnis monti dolobikunam.", "Modvalu mobidume."'
+  - 'Günlük Yaşam ile Mevsim Arasındaki İlişkiyi İfade Etme: "Purkinoras golaşa bulur." "Stvelis boret."'
+  - 'Soru Sorma ve Cevap Verme: "Handğa ťaroni muço ren?", "İni ren."'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Hava Durumu Bildirme: "Ťaroni murecun.", "Purkinoras ťaroni çuçuna ren.", "Monç̌inoras ťaroni mçxapa ren.", "Stvelis ťaroni serini ren.", "İnoras ťaroni ini ren."'
+  - 'Mevsim Adıyla Zaman Bağlamı Kurma: "Monç̌inoras zuğaşa vulur.", "İnoras kayağişa vulur.", "Purkinoras golaşa bulur."'
+  - 'Giyinme Fiilleriyle İfade Oluşturma: "İnis monťi dolobikunam.", "İnoras kudi gebitume.", "Modvalu mobidume"'
+  - 'Muço, Nam Tutas, Nam Tuta ile Soru Kurma: "Handğa ťaroni muç̌o ren?", "Nam tutas boret?", "Si nam tuta ǩai dogatzonen?"'
+  - Sesletim
+  - 'Lazcaya Özgü Seslerin Telaffuzu: "ç̌, ǩ, x"'
+  - 'Farklı Seslerin Kelime İçinde Kullanımı: Mçxapa, çuçuna, kç̌apa, xristona'
+  outcomes:
+  - official_code: LAZ.6.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Köy Yaşamı Ve Kültürüm
+  hours: 18
+  tymm_unit_id: 1747
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1747
+  summary: null
+  content_framework:
+  - Köy Yaşamı ve Kültürüm
+  - Alt Temalar
+  - Köyde Mekânlar ve Doğal Çevre
+  - Günlük Yaşam ve Üretim Faaliyetleri
+  - Kültürel Yaşam, Kimlik ve Topluluk Etkileşimi
+  - İşlevsel Cümle Yapıları
+  - 'Köydeki Mekânları ve Doğal Çevreyi Tanıtma: "Haya karmaťe ren.", "Haya getasule ren."'
+  - 'Yaşadığı Yeri ve Köyünü İfade Etme: "Ma kyoişa vulur.", "Kyoi çkunis ar xinci ren."'
+  - 'Günlük İşleri ve Üretim Faaliyetlerini Anlatma: "P̌ap̌uli çxomi ç̌ opums.", "Monç̌inoras nçai ptzilomt."'
+  - 'Aile İçindeki Sorumlulukları İfade Etme: "Kyois ordo ebiselt."'
+  - 'Kültürel Etkinliklerden ve Birlikte Yaşamdan Bahsetme: "Çku meci bikomt.", "Misafiri momixtes."'
+  - 'Soru Sorma ve Cevap Verme: "Si mipeşi ore?", "Ma Ǩuepeşi bore.", "Si noğaşa mundes ulur?", " Ç̌umanişe vulur."'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Yönelme Yapısı: "Ma kyoişa vulur.", "Si noğaşa mundes ulur?"'
+  - 'Tanımlama Yapısı: "Haya karmaťe ren.", "Haya getasule ren.", "Kyoi çkunis ar xinci ren."'
+  - Günlük İş İfade Etme Yapısı
+  - P̌ap̌uli çxomi ç̌opums
+  - Monç̌inoras nçai ptzilomt
+  - Kyois ordo ebiselt
+  - 'Soru Yapıları: "Si mipeşi ore?", "Si nam kyoişe ore?", "Si nçai tzilarei?"'
+  - Sesletim
+  - 'Lazcaya Özgü Seslerin Telaffuzu: ç̌, ǩ, x, ğ'
+  - 'Lazcaya Özgü Seslerin Kelime İçinde Kullanımı: Çxomi, kyoişa, nçaişi, ğali, xinci'
+  - Hedef Sözcükler
+  outcomes:
+  - official_code: LAZ.6.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.6.4
+    components: []

@@ -1,0 +1,103 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyolonsel
+subject_name: Bireysel Çalgı Eğitimi – Viyolonsel (Müzik okulları)
+program:
+  code: mo_calgi_viyolonsel_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: vls_3_1_1
+  official_code: VLS.3.1.1
+  description: Viyolonseldeki boş teller üzerindeki notaların yerlerini çözümleyebilme
+- position: 2
+  code: vls_3_2_1
+  official_code: VLS.3.2.1
+  description: Re ve la telleri üzerindeki notaları temel parmak pozisyonlarında çalabilme
+- position: 3
+  code: vls_3_2_2
+  official_code: VLS.3.2.2
+  description: Notaların fa anahtarı üzerindeki yerini çözümleyebilme
+- position: 4
+  code: vls_3_3_1
+  official_code: VLS.3.3.1
+  description: Sol ve do telleri üzerindeki notaları temel parmak pozisyonlarında çalabilme
+- position: 5
+  code: vls_3_3_2
+  official_code: VLS.3.3.2
+  description: Notaların fa anahtarı üzerindeki yerini çözümleyebilme
+- position: 6
+  code: vls_3_3_3
+  official_code: VLS.3.3.3
+  description: Viyolonselde boş tellerde temel notalarla oluşturulan etütleri çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Notaları Keşfet
+  hours: 10
+  tymm_unit_id: 1417
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1417
+  summary: null
+  content_framework:
+  - Boş Teller
+  - Nota Yerleri
+  outcomes:
+  - official_code: VLS.3.1.1
+    components:
+    - a) Viyolonselin boş tellerindeki notaları ve fiziksel yerlerini belirler.
+    - b) Boş teller üzerindeki notaların yerleri arasındaki sıralamayı ve ilişkileri belirler.
+- position: 2
+  theme_number: 2
+  title: Re Ve La Tellerinde Seslerin İzinde
+  hours: 24
+  tymm_unit_id: 1418
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1418
+  summary: null
+  content_framework:
+  - Re ve La Telleri Üzerindeki Notalar
+  outcomes:
+  - official_code: VLS.3.2.1
+    components:
+    - a) Re ve la tellerinde çalınacak etüdü çözümler.
+    - b) Re ve la tellerindeki notaları çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Re ve la tellerindeki notaları çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Re ve la telleri üzerindeki notaları çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.3.2.2
+    components:
+    - a) Notaların fa anahtarı üzerindeki yerlerini çözümlemek için bileşenleri belirler.
+    - b) Notaların fa anahtarı üzerindeki yerlerini çözümlemek için ilişkileri belirler.
+- position: 3
+  theme_number: 3
+  title: Sol Ve Do Tellerinde Seslerin İzinde
+  hours: 34
+  tymm_unit_id: 1419
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1419
+  summary: null
+  content_framework:
+  - Do-Sol Telleri Üzerindeki Notalar
+  - Fa Anahtarı
+  outcomes:
+  - official_code: VLS.3.3.1
+    components:
+    - a) Sol ve do tellerinde çalınacak etüdü çözümler.
+    - b) Sol ve do tellerindeki notaları çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Sol ve do tellerindeki notaları çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Sol ve do tellerindeki notaları çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.3.3.2
+    components:
+    - a) Notaların fa anahtarı üzerindeki yerlerini çözümlemek için bileşenleri belirler.
+    - b) Notaların fa anahtarı üzerindeki yerlerini çözümlemek için ilişkileri belirler.
+  - official_code: VLS.3.3.3
+    components:
+    - a) Temel notalardan oluşan etütleri çözümler.
+    - b) Temel notaları çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Temel notaları çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Temel notaları çalarken müziksel bileşenleri uygular.

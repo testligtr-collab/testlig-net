@@ -1,0 +1,185 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: felsefe
+subject_name: Felsefe
+program:
+  code: felsefe_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+expected_outcome_count: 12
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: fel_11_1_1
+  official_code: FEL.11.1.1
+  description: Çevre ile ilgili felsefi soru ve problemleri anlayabilme
+- position: 2
+  code: fel_11_1_2
+  official_code: FEL.11.1.2
+  description: Çevre sorunlarıyla ilgili felsefi düşünce ortaya koyabilme
+- position: 3
+  code: fel_11_2_1
+  official_code: FEL.11.2.1
+  description: Teknoloji ile ilgili felsefi soru ve problemleri anlayabilme
+- position: 4
+  code: fel_11_2_2
+  official_code: FEL.11.2.2
+  description: Teknoloji ve hayat ilişkisiyle ilgili felsefi düşünce ortaya koyabilme
+- position: 5
+  code: fel_11_3_1
+  official_code: FEL.11.3.1
+  description: Akıl-inanç ilişkisiyle ilgili felsefi soru ve problemleri anlayabilme
+- position: 6
+  code: fel_11_3_2
+  official_code: FEL.11.3.2
+  description: Akıl-inanç ilişkisiyle ilgili felsefi düşünce ortaya koyabilme
+- position: 7
+  code: fel_11_4_1
+  official_code: FEL.11.4.1
+  description: Edebiyat felsefe ilişkisi ile ilgili soru ve problemleri anlayabilme
+- position: 8
+  code: fel_11_4_2
+  official_code: FEL.11.4.2
+  description: Edebiyat felsefe ilişkisi ile ilgili felsefi düşünce ortaya koyabilme
+- position: 9
+  code: fel_11_5_1
+  official_code: FEL.11.5.1
+  description: Hayatın anlamına ilişkin felsefi soru ve problemleri anlayabilme
+- position: 10
+  code: fel_11_5_2
+  official_code: FEL.11.5.2
+  description: Hayatın anlamına ilişkin felsefi düşünce ortaya koyabilme
+- position: 11
+  code: fel_11_6_1
+  official_code: FEL.11.6.1
+  description: Hukukun doğasına yönelik soru ve felsefi problemleri anlayabilme
+- position: 12
+  code: fel_11_6_2
+  official_code: FEL.11.6.2
+  description: Hukuk sorunları üzerine felsefi düşünce ortaya koyabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Çevre Sorunları Ve Felsefe
+  hours: 12
+  tymm_unit_id: 66
+  tymm_url: https://tymm.meb.gov.tr/x/unite/66
+  summary: null
+  content_framework:
+  - Çevre ve İnsan İlişkisi
+  - Çevre Etiği (İnsan Merkezci Etik, Canlı Merkezci Etik, Çevre Merkezci Etik)
+  outcomes:
+  - official_code: FEL.11.1.1
+    components:
+    - a) Çevre ile ilgili felsefi soru ve problemleri açıklar.
+    - b) Çevre ile ilgili felsefi soru ve problemleri hayatla ilişkilendirerek değerlendirir.
+  - official_code: FEL.11.1.2
+    components:
+    - a) Çevre sorunlarıyla ile ilgili felsefi argümanları çözümler.
+    - b) Çevre sorunları ile ilgili görüş ve argüman oluşturur.
+    - c) Çevre sorunları ile ilgili felsefi bir metin yazar.
+- position: 2
+  theme_number: 2
+  title: Teknoloji Ve Hayat
+  hours: 12
+  tymm_unit_id: 69
+  tymm_url: https://tymm.meb.gov.tr/x/unite/69
+  summary: null
+  content_framework:
+  - Teknoloji ve İnsan Hayatı
+  - Teknoloji Bağlamında Ontolojik Problemler (Ontolojik Anlam Kaybı, Yabancılaşma)
+  - Teknoloji Bağlamında Aksiyolojik Problemler (Güvenlik Sorunları, Değerlerin Tahribatı, Ahlaki Eylemin İmkânı)
+  outcomes:
+  - official_code: FEL.11.2.1
+    components:
+    - a) Teknoloji ile ilgili felsefi soru ve problemleri açıklar.
+    - b) Teknoloji ile ilgili felsefi soru ve problemleri hayatla ilişkilendirerek değerlendirir.
+  - official_code: FEL.11.2.2
+    components:
+    - a) Teknoloji ve hayat ilişkisiyle ilgili felsefi argümanları çözümler.
+    - b) Teknoloji ve hayat ilişkisiyle ilgili görüş ve argüman oluşturur.
+    - c) Teknoloji ve hayat ilişkisiyle ilgili felsefi metin yazar.
+- position: 3
+  theme_number: 3
+  title: Akıl Ve İnanç
+  hours: 10
+  tymm_unit_id: 77
+  tymm_url: https://tymm.meb.gov.tr/x/unite/77
+  summary: null
+  content_framework:
+  - Akıl-İnanç İlişkisine Yönelik Felsefi Sorular ve Problemler
+  - Akıl-İnanç İlişkisine Yönelik Felsefi Görüş ve Argümanlar
+  outcomes:
+  - official_code: FEL.11.3.1
+    components:
+    - a) Akıl-inanç ilişkisiyle ilgili felsefi soru ve problemleri açıklar.
+    - b) Akıl-inanç ilişkisiyle ilgili felsefi soru ve problemleri hayatla ilişkilendirerek değerlendirir.
+  - official_code: FEL.11.3.2
+    components:
+    - a) Akıl-inanç ilişkisiyle ilgili felsefi argümanları çözümler.
+    - b) Akıl-inanç ilişkisiyle ilgili görüş ve argüman oluşturur.
+    - c) Akıl-inanç ilişkisiyle ilgili felsefi metin yazar.
+- position: 4
+  theme_number: 4
+  title: Edebiyat Ve Felsefe
+  hours: 12
+  tymm_unit_id: 85
+  tymm_url: https://tymm.meb.gov.tr/x/unite/85
+  summary: null
+  content_framework:
+  - Edebiyat Felsefe İlişkisi
+  - Edebiyat Felsefe İlişkisi Problemleri (Edebî Unsurlara Felsefi Bakış, Edebî Unsurlarla Felsefe Yapma)
+  outcomes:
+  - official_code: FEL.11.4.1
+    components:
+    - a) Edebiyat felsefe ilişkisi ile ilgili felsefi soru ve problemleri açıklar.
+    - b) Edebiyat felsefe ilişkisi temelinde oluşan soru ve problemlerin hayatla ilişkisini değerlendirir.
+  - official_code: FEL.11.4.2
+    components:
+    - a) Edebiyat felsefe ilişkisi ile ilgili felsefi argümanları çözümler.
+    - b) Edebiyat felsefe ilişkisi ile ilgili felsefi görüş ve argüman oluşturur.
+    - c) Edebiyat felsefe ilişkisi ile ilgili felsefi metin yazar.
+- position: 5
+  theme_number: 5
+  title: Hayatın Anlamı
+  hours: 12
+  tymm_unit_id: 93
+  tymm_url: https://tymm.meb.gov.tr/x/unite/93
+  summary: null
+  content_framework:
+  - Hayatın Anlamına Yönelik Felsefi Sorular ve Problemler (Mutluluk ve Hayat İlişkisi, Varoluş ve Kendi Olma) Hayatın Anlamına Yönelik Felsefi Görüş ve Argümanlar
+  outcomes:
+  - official_code: FEL.11.5.1
+    components:
+    - a) Hayatın anlamına ilişkin felsefi soru ve problemleri açıklar.
+    - b) Hayatın anlamına ilişkin felsefi soru ve problemleri hayatıyla ilişkilendirerek değerlendirir.
+  - official_code: FEL.11.5.2
+    components:
+    - a) Hayatın anlamına ilişkin felsefi argümanları çözümler.
+    - b) Hayatın anlamına ilişkin felsefi görüş ve argüman oluşturur.
+    - c) Hayatın anlamına ilişkin felsefi metin yazar.
+- position: 6
+  theme_number: 6
+  title: Hukuk Ve Felsefe
+  hours: 10
+  tymm_unit_id: 103
+  tymm_url: https://tymm.meb.gov.tr/x/unite/103
+  summary: null
+  content_framework:
+  - Hukuk ve İnsan
+  - Hukukun Doğasına Yönelik Felsefi Problemler [Hukukun Gereği ve Önemi, Hukukun Kaynağı (Doğal Hukuk, Pozitif Hukuk), Ahlak-Hukuk İlişkisi]
+  outcomes:
+  - official_code: FEL.11.6.1
+    components:
+    - a) Hukukun doğasına yönelik felsefi soru ve problemleri açıklar.
+    - b) Hukukun doğasına yönelik felsefi soru ve problemleri toplumsal hayat ile ilişkilendirerek değerlendirir.
+  - official_code: FEL.11.6.2
+    components:
+    - a) Hak ve özgürlüklerin hukuksal temellerini çözümler.
+    - b) Temel hukuk sorunlarına yönelik görüş ve argüman oluşturur.
+    - c) Hukuk sorunlarına ilişkin felsefi bir metin yazar.

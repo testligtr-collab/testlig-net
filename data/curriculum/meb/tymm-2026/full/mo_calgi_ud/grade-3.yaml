@@ -1,0 +1,75 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_ud
+subject_name: Bireysel Çalgı Eğitimi – Ud (Müzik okulları)
+program:
+  code: mo_calgi_ud_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 3
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: ud_3_1_1
+  official_code: UD.3.1.1
+  description: Seslendireceği egzersizleri okuyabilme
+- position: 2
+  code: ud_3_2_1
+  official_code: UD.3.2.1
+  description: Seslendireceği egzersizleri yazabilme
+- position: 3
+  code: ud_3_3_1
+  official_code: UD.3.3.1
+  description: Gerdaniye, neva ve dügâh tellerini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Ritim Kalıplarını Okuma
+  hours: 23
+  tymm_unit_id: 1365
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1365
+  summary: null
+  content_framework:
+  - Temel Ritmik Kalıplar, Usul ve Ölçüler
+  outcomes:
+  - official_code: UD.3.1.1
+    components:
+    - a) Ritmik bileşenleri tanır.
+    - b) Ritmik bileşenleri ayırt eder.
+    - c) Ritmik bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Ritim Kalıplarını Yazma
+  hours: 23
+  tymm_unit_id: 1366
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1366
+  summary: null
+  content_framework:
+  - Temel Ritmik Kalıplar, Usul ve Ölçüler
+  outcomes:
+  - official_code: UD.3.2.1
+    components:
+    - a) Ritmik bileşenleri tanır.
+    - b) Ritmik bileşenleri işitsel olarak ayırt eder.
+    - c) Ritmik ve ezgisel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Ana Kolonları Tanıyorum
+  hours: 22
+  tymm_unit_id: 1367
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1367
+  summary: null
+  content_framework:
+  - Gerdaniye, Neva ve Dügâh Telleri Üzerinde Egzersizler
+  outcomes:
+  - official_code: UD.3.3.1
+    components:
+    - a) Çalacağı egzersizleri çözümler.
+    - b) Çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Müziksel bileşenleri uygular.

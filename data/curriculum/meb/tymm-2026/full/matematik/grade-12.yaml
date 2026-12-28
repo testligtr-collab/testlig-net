@@ -1,0 +1,378 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: matematik_grade12_tymm
+  version: TYMM-2026
+  grade_level: 12
+expected_outcome_count: 21
+expected_theme_count: 8
+outcomes:
+- position: 1
+  code: mat_12_1_1
+  official_code: MAT.12.1.1
+  description: Aritmetik ve geometrik dizilerin özelliklerine ilişkin muhakeme yapabilme
+- position: 2
+  code: mat_12_1_2
+  official_code: MAT.12.1.2
+  description: Gerçek sayılarda tanımlı fonksiyonlar ile gerçek sayı dizilerini karşılaştırabilme
+- position: 3
+  code: mat_12_1_3
+  official_code: MAT.12.1.3
+  description: Gerçek sayılarda tanımlı doğrusal ve karesel fonksiyonlar ile polinom fonksiyonlar arasındaki ilişkiyi ifade etmede analojik akıl yürütebilme
+- position: 4
+  code: mat_12_1_4
+  official_code: MAT.12.1.4
+  description: Gerçek katsayılı tek değişkenli polinom fonksiyonların nitel özelliklerine dair çıkarım yapabilme
+- position: 5
+  code: mat_12_1_5
+  official_code: MAT.12.1.5
+  description: Polinom ve rasyonel fonksiyonlarla ifade edilebilen denklem ve eşitsizlikleri içeren problemleri çözebilme
+- position: 6
+  code: mat_12_2_1
+  official_code: MAT.12.2.1
+  description: Çemberle ilişkili elemanları (kesen, kiriş, teğet, çap, yay) çözümleyebilme
+- position: 7
+  code: mat_12_2_2
+  official_code: MAT.12.2.2
+  description: Çemberin açı, kiriş ve teğet özellikleri ile ilgili çıkarım yapabilme
+- position: 8
+  code: mat_12_2_3
+  official_code: MAT.12.2.3
+  description: Çemberin açı, kiriş, teğet özelliklerini ve dairenin alanını kullanarak problemçözme
+- position: 9
+  code: mat_12_3_1
+  official_code: MAT.12.3.1
+  description: Dik prizma ve dik dairesel silindirin elemanlarını çözümleyebilme
+- position: 10
+  code: mat_12_3_2
+  official_code: MAT.12.3.2
+  description: Dik prizma ile dik dairesel silindirden yararlanarak dik piramit, dik dairesel koni ve kürenin elemanları, yüzey alanları ve hacimleri arasındaki ilişkilere dair analojik akıl yürütebilme
+- position: 11
+  code: mat_12_3_3
+  official_code: MAT.12.3.3
+  description: Geometrik cisimlerin elemanları, yüzey alanı ve hacim bağıntılarını içeren problemleri çözebilme
+- position: 12
+  code: mat_12_4_1
+  official_code: MAT.12.4.1
+  description: Fonksiyonların belirli bir nokta civarındaki veya sonsuzdaki davranışını limit kavramını kullanarak grafikler üzerinden yorumlayabilme
+- position: 13
+  code: mat_12_4_2
+  official_code: MAT.12.4.2
+  description: Cebirsel temsili verilen bir fonksiyonun belirli bir noktadaki veya sonsuzdaki limiti hakkında muhakeme yapabilme
+- position: 14
+  code: mat_12_4_3
+  official_code: MAT.12.4.3
+  description: Bir fonksiyonun bir noktadaki limitinin belirsizlik durumunu yorumlayabilme
+- position: 15
+  code: mat_12_4_4
+  official_code: MAT.12.4.4
+  description: Bir fonksiyonun tanımlı olduğu noktalardaki sürekliliğini yorumlayabilme
+- position: 16
+  code: mat_12_4_5
+  official_code: MAT.12.4.5
+  description: Bir fonksiyonun belirli bir nokta civarındaki değişim oranına ilişkin muhakeme yapabilme
+- position: 17
+  code: mat_12_4_6
+  official_code: MAT.12.4.6
+  description: Fonksiyonların türevinin olmadığı noktalar hakkında çıkarım yapabilme
+- position: 18
+  code: mat_12_4_7
+  official_code: MAT.12.4.7
+  description: Türevin limit gösteriminden faydalanarak iki fonksiyonun toplamı, farkı, çarpımı, bölümü ve bileşkesinin türevine ilişkin muhakeme yapabilme
+- position: 19
+  code: mat_12_4_8
+  official_code: MAT.12.4.8
+  description: Bir fonksiyonun ve onun türev fonksiyonunun matematiksel temsillerine ve bunlar arasındaki ilişkilere dair çıkarımlar yapabilme
+- position: 20
+  code: mat_12_4_9
+  official_code: MAT.12.4.9
+  description: Gerçek yaşam durumlarında türevi kullanarak problemler çözebilme
+- position: 21
+  code: mat_12_5_1
+  official_code: MAT.12.5.1
+  description: Toplumsal ve bilimsel durumlara ilişkin hazır veri ile çalışabilme ve hazır veriye dayalı karar verebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Nicelikler Ve Değişimler (1)
+  hours: 14
+  tymm_unit_id: 305
+  tymm_url: https://tymm.meb.gov.tr/x/unite/305
+  summary: null
+  content_framework:
+  - Aritmetik ve Geometrik Diziler
+  - Gerçek Sayı Dizileri
+  - Aritmetik ve geometrik diziler, örüntü belirten fonksiyonlardır
+  - Dizi, örüntüleri incelemenin matematiksel araçlarından biridir
+  outcomes:
+  - official_code: MAT.12.1.1
+    components:
+    - a) Sayı örüntülerinin ardışık terimlerini belirler.
+    - b) Ardışık terimler arasındaki ortak fark/oran (çarpan) ilişkisini belirler.
+    - c) Sayı örüntülerinin her bir terimini belirlediği ortak farkı/oranı kullanarak ifade eder.
+    - ç) Ortak farkı/oranı kullanarak örüntülerin genel terimini belirler.
+    - d) Aritmetik/geometrik dizilerin sonlu toplamlarına ilişkin varsayımlarda bulunur.
+    - e) Varsayımlarından yararlanıp aritmetik/geometrik dizilerin sonlu toplamları ile ilgili örüntüleri geneller.
+    - f) Aritmetik/geometrik dizilerin sonlu toplamlarına ilişkin genellemeleri ile varsayımlarını karşılaştırır.
+    - g) Elde ettiği genellemelerden aritmetik/geometrik dizilerin sonlu toplamlarına ilişkin önermeler sunar.
+    - ğ) Sunduğu önermelerin faydasını gerçek yaşam problemleri bağlamında değerlendirir.
+    - h) Aritmetik ve geometrik dizilerin sonlu toplamlarına ilişkin elde edilen önermeleri görsel olarak doğrular ve cebirsel olarak ispatlar.
+    - ı) Aritmetik ve geometrik dizilerin sonlu toplamlarına ilişkin uyguladığı ispat yöntemlerini kullanışlılık açısından değerlendirir.
+  - official_code: MAT.12.1.2
+    components:
+    - a) Gerçek sayı dizileri ve gerçek sayılarda tanımlı fonksiyonların özelliklerini belirler.
+    - b) Gerçek sayı dizileri ve gerçek sayılarda tanımlı fonksiyonların özelliklerine ilişkin benzerlikleri listeler.
+    - c) Gerçek sayı dizileri ve gerçek sayılarda tanımlı fonksiyonların özelliklerine ilişkin farklılıkları listeler.
+- position: 2
+  theme_number: 1
+  title: Nicelikler Ve Değişimler (2)
+  hours: 22
+  tymm_unit_id: 306
+  tymm_url: https://tymm.meb.gov.tr/x/unite/306
+  summary: null
+  content_framework:
+  - Doğrusal ve Karesel Fonksiyonlar ile Polinom Fonksiyonlar Arasındaki İlişki
+  - Polinom Fonksiyonlar ve Nitel Özellikleri
+  - Polinom ve Rasyonel Fonksiyonlarla İfade Edilebilen Denklem ve Eşitsizlikler İçeren Problemler
+  - Polinom fonksiyonlar, cebirsel ifadesi polinom olan fonksiyonlardır
+  - Doğrusal ve karesel fonksiyonlarla polinom fonksiyonlar aynı fonksiyon ailesindendir
+  outcomes:
+  - official_code: MAT.12.1.3
+    components:
+    - a) Gerçek sayılarda tanımlı doğrusal ve karesel fonksiyonlarla formundaki gerçek katsayılı tek değişkenli polinom fonksiyonların sayısal, cebirsel ve grafiksel özelliklerini gözlemler.
+    - b) Gözlemlerinden yola çıkarak gerçek sayılarda tanımlı doğrusal ve karesel fonksiyonlarla gerçek katsayılı tek değişkenli formundaki polinom fonksiyonların tanım ve değer kümesi ile işlem özelliklerinin benzer yanlarını tespit eder.
+    - c) Tespit ettiği özelliklerden hareketle gerçek sayılarda tanımlı doğrusal ve karesel fonksiyonlarla formundaki polinom fonksiyonların aynı aileden olduğuna ve benzer nitel özelliklere sahip olabileceklerine dair çıkarım yapar.
+  - official_code: MAT.12.1.4
+    components:
+    - a) Gerçek katsayılı tek değişkenli polinom fonksiyonların nitel özelliklerine (tanım kümesi, görüntü kümesi, derecesi, bire birliği, örtenliği, işareti, sıfırları, tekliği-çiftliği) dair varsayımlarda bulunur.
+    - b) Gerçek katsayılı tek değişkenli polinom fonksiyonların nitel özelliklerine dair varsayımlardan ulaştığı örüntüleri geneller.
+    - c) Gerçek katsayılı tek değişkenli polinom fonksiyonların nitel özelliklerine dair genellemeleri ile varsayımlarını karşılaştırır.
+    - ç) Gerçek katsayılı tek değişkenli polinom fonksiyonların nitel özelliklerine dair genellemelerinden önermeler sunar.
+    - d) Gerçek katsayılı tek değişkenli polinom fonksiyonların nitel özelliklerine dair önermelerin faydasını gerçek yaşam durumlarında değerlendirir.
+  - official_code: MAT.12.1.5
+    components:
+    - a) Polinom ve rasyonel fonksiyonlarla ifade edilebilen denklem ve eşitsizlikleri içeren gerçek yaşam problemlerinin çözümü için stratejiler oluşturur.
+    - b) Oluşturduğu stratejiyi kullanarak problemi çözer.
+    - c) Problemin çözümünü kontrol eder.
+    - ç) Problemin olası çözüm stratejilerini gözden geçirir.
+    - d) Problemin olası çözüm stratejilerinin farklı problem durumlarında kullanımı ile ilgili çıkarımlar yapar.
+    - e) Çıkarımlarının geçerliliğini sözel, cebirsel ve grafiksel argümanlarla değerlendirir.
+- position: 3
+  theme_number: 2
+  title: Geometrik Şekiller
+  hours: 26
+  tymm_unit_id: 325
+  tymm_url: https://tymm.meb.gov.tr/x/unite/325
+  summary: null
+  content_framework:
+  - Çemberin Elemanları
+  - Çemberin Açı, Kiriş ve Teğet Özellikleri
+  - Çember ve Daire ile İlgili Problemler
+  - Yarıçap, teğet doğrusuna teğetin çembere değme noktasında diktir
+  - Çapı gören çevre açının ölçüsü 90ᵒdir
+  - Merkezden kirişe indirilen dikme, kirişi iki eş parçaya ayırır
+  - Teğet çemberlerin birbirine değme noktası ve merkezleri doğrusaldır
+  outcomes:
+  - official_code: MAT.12.2.1
+    components:
+    - a) Kesen, kiriş, teğet, çap ve yayı çemberin elemanları olarak belirler.
+    - b) Çemberde kesen, kiriş, teğet, çap ve yay arasındaki ilişkileri belirler.
+  - official_code: MAT.12.2.2
+    components:
+    - a) Çemberde açı, kiriş ve teğetin özelliklerine ilişkin varsayımlarda bulunur.
+    - b) Varsayımlarından yararlanarak çemberde açı, kiriş ve teğetin özelliklerine ilişkin örüntüleri geneller.
+    - c) Genellemelerini varsayımlarıyla karşılaştırır.
+    - ç) Elde ettiği genellemelerden önermeler sunar.
+    - d) Önermelerinin farklı problem durumlarındaki kullanışlılığını değerlendirir.
+  - official_code: MAT.12.2.3
+    components:
+    - a) Çemberde açı, kiriş, teğetin özelliklerini ve dairenin alanını içeren problemlerin bileşenlerini (nicelik, şekil gibi) belirler.
+    - b) Problemlerde verilen bileşenler arasındaki ilişkileri belirler.
+    - c) Problemin bileşenlerini ve bileşenlerin aralarındaki ilişkileri uygun matematiksel temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemin öncüllerini ve problemde ulaşmak istediği sonucu kendi ifadeleri ile açıklar.
+    - d) Problemlerin çözümü için stratejiler geliştirir.
+    - e) Geliştirdiği stratejileri kullanarak problemi çözer .
+    - f) Çözümünü kontrol eder ve çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problem çözme sürecini gözden geçirir.
+    - ğ) Çözüme ulaştıran stratejilerin hangi problemlere uyarlanabileceğine yönelik çıkarımlar yapar.
+    - h) Ulaştığı çıkarımları değerlendirir.
+- position: 4
+  theme_number: 3
+  title: Geometrik Cisimler
+  hours: 30
+  tymm_unit_id: 329
+  tymm_url: https://tymm.meb.gov.tr/x/unite/329
+  summary: null
+  content_framework:
+  - Dik Prizma ve Dik Dairesel Silindir
+  - Dik Piramit, Dik Dairesel Koni ve Küre
+  - Geometrik Cisimlerle İlgili Problemler
+  - Tabanları ve yükseklikleri eş olan dik prizma ile dik piramidin hacim bağıntıları ilişkilidir
+  - Tabanları ve yükseklikleri eş olan dik dairesel silindir ile dik dairesel koninin hacim bağıntıları ilişkilidir
+  outcomes:
+  - official_code: MAT.12.3.1
+    components:
+    - a) Dik prizma ve dik dairesel silindirin elemanlarını belirler.
+    - b) Dik prizma ve dik dairesel silindirin elemanları arasındaki ilişkileri belirler.
+  - official_code: MAT.12.3.2
+    components:
+    - a) Dik prizma ile dik dairesel silindirden yararlanarak dik piramit, dik dairesel koni ve kürenin elemanları, yüzey alanları ve hacimleri arasındaki ilişkileri inceleyebileceği örnekleri gözlemler.
+    - b) Dik prizma ile dik dairesel silindirden yararlanarak dik piramit, dik dairesel koni ve kürenin elemanları, yüzey alanları ve hacimlerine yönelik örneklerin niteliklerini belirler.
+    - c) Gözlemlediği benzerliklerden yararlanarak dik piramit, dik dairesel koni ve kürenin elemanları, yüzey alanları ve hacim bağıntılarına yönelik çıkarım yapar.
+  - official_code: MAT.12.3.3
+    components:
+    - a) Geometrik cisimleri içeren problemlerin bileşenlerini (nicelik, şekil gibi) belirler.
+    - b) Bileşenler arasındaki ilişkileri belirler.
+    - c) Problemin bileşenlerini ve aralarındaki ilişkileri uygun matematiksel temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Problemin çözümü için gerekli işlemleri ve çözümü gerçekleştirebilmek için stratejiler geliştirir.
+    - e) Belirlediği stratejileri çözüm için uygulayarak problemi çözer.
+    - f) Çözümü kontrol eder ve çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin çözümü için kullandığı veya geliştirdiği stratejileri ve olası farklı stratejileri gözden geçirir.
+    - ğ) Çözüme ulaştıran stratejilerin hangi problemlere uyarlanabileceğine ilişkin çıkarımda bulunur.
+    - h) Ulaştığı çıkarımların geçerliliğini matematiksel örneklerle değerlendirir.
+- position: 5
+  theme_number: 4
+  title: Değişimin Matematiği (1)
+  hours: 28
+  tymm_unit_id: 307
+  tymm_url: https://tymm.meb.gov.tr/x/unite/307
+  summary: null
+  content_framework:
+  - Grafik Temsili Verilen Fonksiyonların Limiti
+  - Cebirsel Temsili Verilen Fonksiyonların Limiti
+  - Fonksiyonların Limitinde Belirsizlik Durumları
+  - Fonksiyonların Sürekliliği
+  - Limit ve süreklilik, fonksiyonların belirli bir nokta civarındaki veya sonsuzdaki değişimlerini inceleme araçlarıdır
+  outcomes:
+  - official_code: MAT.12.4.1
+    components:
+    - a) Bir fonksiyonun belirli bir nokta civarındaki veya sonsuzdaki davranışını grafiği üzerinden inceler.
+    - b) Grafikten elde ettiği bilgileri tablo veya sözel temsiller yoluyla yaklaşma fikrine ulaşacak şekilde dönüştürür.
+    - c) Bir fonksiyonun belirli bir nokta civarındaki veya sonsuzdaki limitini sözel olarak yeniden ifade eder.
+  - official_code: MAT.12.4.2
+    components:
+    - a) Bir fonksiyonun tablo, grafik ve cebirsel temsili üzerinde belirli bir nokta civarında veya sonsuzda aldığı değerleri belirler.
+    - b) Bir fonksiyonun belirli bir nokta civarında veya sonsuzda aldığı değerler arasındaki ilişkileri tablo, cebirsel ve grafik temsili üzerinde belirler.
+    - c) Bir fonksiyonun belirli bir nokta civarında veya sonsuzda aldığı değerler arasındaki ilişkileri limit tanımını kullanarak dönüştürür.
+    - ç) Bir fonksiyonun belirli bir noktadaki veya sonsuzdaki limitini matematiksel temsillerle yeniden ifade eder.
+    - d) Farklı fonksiyonların ve bu fonksiyonlarla yapılan işlemlerin belirli bir noktadaki veya sonsuzdaki limitlerine yönelik varsayımlarda bulunur.
+    - e) Varsayımlarına dayalı örüntüleri geneller.
+    - f) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - g) Genellemelerini önerme olarak ifade eder.
+    - ğ) Önermelerini farklı problem durumlarında değerlendirir.
+  - official_code: MAT.12.4.3
+    components:
+    - a) Bir fonksiyonun bir noktadaki limitinin belirsizlik durumunu grafik veya tablo kullanarak inceler.
+    - b) İncelediği fonksiyonun cebirsel ifadesini belirsizlik durumunu ortadan kaldıracak şekilde dönüştürür.
+    - c) Hesapladığı limit değerini, dönüştürdüğü fonksiyon ile başlangıç fonksiyonunun grafiklerini karşılaştırarak yeniden ifade eder.
+  - official_code: MAT.12.4.4
+    components:
+    - a) Fonksiyonların tanımlı olduğu bir noktadaki değeri ile o noktadaki limitini inceler.
+    - b) Fonksiyonların tanımlı olduğu bir noktadaki değeri ile o noktadaki limitini sürekliliğin cebirsel ifadesine dönüştürür.
+    - c) Fonksiyonların tanımlı olduğu bir noktadaki sürekliliğini o noktadaki değerinin limitine eşitliği olarak ifade eder.
+- position: 6
+  theme_number: 4
+  title: Değişimin Matematiği (2)
+  hours: 28
+  tymm_unit_id: 318
+  tymm_url: https://tymm.meb.gov.tr/x/unite/318
+  summary: null
+  content_framework:
+  - Fonksiyonların Türevi
+  - Fonksiyonun Türevinin Olmadığı Noktalar
+  - Fonksiyonel İşlemlerin Türevi
+  - Türev kavramı ve türevin özellikleri yardımıyla gerçek sayılarda tanımlı ve değerli fonksiyonların nitel özellikleri incelenebilir/yorumlanabilir
+  - Türev, niceliklerdeki değişimleri modellemek için kullanılan matematiksel bir araçtır
+  - Gerçek sayılarda tanımlı ve değerli fonksiyonlarda bağımlı ve bağımsız değişkenlerdeki değişim oranlarının yaklaştığı değerler diferansiyel kavramı yardımıyla açıklanabilir
+  outcomes:
+  - official_code: MAT.12.4.5
+    components:
+    - a) Bir fonksiyonun belirli bir nokta civarındaki değişim oranı ile ilgili bileşenleri (fonksiyonun nitel özellikleri ile cebirsel ve grafik temsili) belirler.
+    - b) Bir fonksiyonun belirli bir nokta civarındaki değişim oranı ile ilgili bileşenleri arasındaki ilişkileri belirler.
+    - c) Bir fonksiyonun belirli bir nokta civarındaki değişim oranını tablo, grafik ve limit gösteriminden yararlanarak fonksiyonun o noktadaki anlık değişimi olarak ifade eder.
+    - ç) Bir fonksiyonun belirli bir noktadaki anlık değişimini fonksiyonun o noktadaki türevi olarak ifade eder.
+    - d) Uygun koşullarda tanımlı fonksiyonların belirli bir noktadaki anlık değişimlerini inceleyerek o noktadaki türevlerine yönelik varsayımlarda bulunur.
+    - e) Varsayımlarına dayalı örüntüleri geneller.
+    - f) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - g) Genellemelerini önerme olarak ifade eder.
+    - ğ) Önermelerini anlık değişim oranını yorumlamayı gerektiren problem durumlarında değerlendirir.
+    - h) Fonksiyonun bir noktadaki türevini limit gösteriminden faydalanarak ispatlar.
+    - ı) Uyguladığı ispatı kullanışlılık açısından değerlendirir.
+  - official_code: MAT.12.4.6
+    components:
+    - a) Fonksiyonlar ve türevin limit tanımı ile ilgili önceki bilgilerinden yararlanarak bir fonksiyonun herhangi bir noktasında hangi durumlarda türevinin olmadığına ilişkin varsayımlarda bulunur.
+    - b) Varsayımlarından yararlanıp farklı durumlarla ilgili örüntüleri listeleyerek bir fonksiyonun herhangi bir noktasında hangi durumlarda türevinin olmadığı ile ilgili örüntüleri geneller.
+    - c) Bir fonksiyonun herhangi bir noktasında hangi durumlarda türevinin olmadığına ilişkin genellemeleri ile varsayımlarını karşılaştırır.
+    - ç) Bir fonksiyonun herhangi bir noktasında hangi durumlarda türevinin olmadığına ilişkin elde ettiği genellemelerden önermeler sunar.
+    - d) Bir fonksiyonun herhangi bir noktasında hangi durumlarda türevinin olmadığına ilişkin önermeleri türev-süreklilik ilişkisi bağlamında değerlendirir.
+  - official_code: MAT.12.4.7
+    components:
+    - a) Fonksiyonların toplamı, farkı, çarpımı, bölümü ve bileşkesinin türevine ilişkin varsayımlar geliştirir.
+    - b) Varsayımlarına dayalı örüntüleri geneller.
+    - c) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - ç) Genellemelerini önerme olarak ifade eder.
+    - d) Önermelerini farklı problem durumlarında değerlendirir.
+    - e) İki fonksiyonun toplamı, farkı, çarpımı ve bölümünün bir noktadaki türevine dair kuralları limit gösteriminden faydalanarak ispatlar.
+    - f) Uyguladığı ispatı kullanışlılık açısından değerlendirir.
+- position: 7
+  theme_number: 4
+  title: Değişimin Matematiği (3)
+  hours: 28
+  tymm_unit_id: 321
+  tymm_url: https://tymm.meb.gov.tr/x/unite/321
+  summary: null
+  content_framework:
+  - Türevin Geometrik Yorumu
+  - Türev Uygulamaları
+  - Türev, gerçek yaşam problemlerinde karşılaşılan niceliklerdeki (eğim, hız, alan, hacim gibi) değişimleri modellemek için kullanılabilen matematiksel bir araçtır
+  outcomes:
+  - official_code: MAT.12.4.8
+    components:
+    - a) Referans fonksiyonlar, türevin limit tanımı, fonksiyonlarda türev alma kuralları ile ilgili önceki bilgilerinden faydalanarak bir fonksiyonun ve onun türev fonksiyonunun matematiksel temsilleri ve bunlar arasındaki ilişkiye dair varsayımlarda bulunur.
+    - b) Varsayımlarından yararlanıp farklı durumlarla ilgili örüntüleri listeleyerek bir fonksiyonun ve onun türev fonksiyonunun matematiksel temsilleri ve bunlar arasındaki ilişkiye yönelik örüntüleri geneller.
+    - c) Bir fonksiyonun ve onun türev fonksiyonunun matematiksel temsilleri ve bunlar arasındaki ilişkiye dair genellemeleri ile varsayımlarını karşılaştırır.
+    - ç) Elde ettiği genellemelerden önermeler sunar.
+    - d) Bir fonksiyonun ve onun türev fonksiyonunun matematiksel temsilleri ve bunlar arasındaki ilişkiye dair önermeleri polinom fonksiyonların grafik temsilini incelemede ve elde etmede değerlendirir.
+  - official_code: MAT.12.4.9
+    components:
+    - a) Türev bilgisininkullanılabileceği problemlerdeki matematiksel bileşenleri (problemi temsil eden fonksiyonun nitel özellikleri ile cebirsel ve grafik temsilleri) belirler.
+    - b) Problemlerdeki matematiksel bileşenler arasındaki ilişkileri türev bağlamında inceler.
+    - c) Problemlerdeki değişim bağlamını fonksiyon, denklem ve türev temsillerine dönüştürür.
+    - ç) Dönüştürdüğü temsillerin problem bağlamındaki anlamını ifade eder.
+    - d) Elde ettiği ve yorumladığı farklı temsillere dayalı olarak problemin çözümü için strateji oluşturur.
+    - e) Belirlediği stratejiyi kullanarak problemi çözer.
+    - f) Elde ettiği çözümü farklı yöntemleri kullanarak doğrular.
+    - g) Problemin olası çözüm stratejilerini gözden geçirir.
+    - ğ) Problemin olası çözüm stratejilerinin maksimum-minimum değer hesaplamayı içeren farklı problem durumlarında kullanımı ile ilgili çıkarımlar yapar.
+    - h) Çıkarımlarının geçerliliğini sözel, cebirsel ve grafiksel argümanlarla değerlendirir.
+- position: 8
+  theme_number: 5
+  title: Hazır Veriler Üzerinde Çalışma
+  hours: 30
+  tymm_unit_id: 333
+  tymm_url: https://tymm.meb.gov.tr/x/unite/333
+  summary: null
+  content_framework:
+  - Toplumsal ve Bilimsel Durumlara İlişkin Hazır Veriler
+  - Veri dağılımları, verilerin değişebilirliği hakkında bilgi verir
+  - Örneklemin dağılımı, evrenin dağılımına ilişkin fikir verir
+  - İki değişkenin ilişkili olması, bu iki değişken arasında bir neden-sonuç ilişkisi olduğu anlamına gelmez
+  outcomes:
+  - official_code: MAT.12.5.1
+    components:
+    - a) İstatistiksel araştırma tasarlamayı gerektiren toplumsal ve/veya bilimsel durumları belirler.
+    - b) Bağlam içerisinde ve tasarladığı istatistiksel araştırmaya yönelik veri dağılımlarını betimleyen, karşılaştıran ve/veya değişkenler arasındaki ilişkililiğe odaklanan araştırma soruları oluşturur.
+    - c) Verileri elde etmeye yönelik plan yapar.
+    - ç) Verileri elde ederek analize hazırlar.
+    - d) Araştırma sorusu bağlamında verileri analiz etmek için görselleştirme ve/veya özetleme araçlarından uygun olanları seçer.
+    - e) Araştırma sorusu bağlamındaki verileri belirlediği araçlarla analiz eder.
+    - f) Tasarladığı istatistiksel araştırmadan elde ettiği çıktılardan hareketle yorumlayarak sonuç çıkarır.
+    - g) Tasarladığı istatistiksel araştırmadan elde edilen sonuçları araştırma sorusu bağlamında değerlendirir.

@@ -1,0 +1,144 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_koro_repertuvar
+subject_name: Koro ve Repertuvar (Müzik okulları)
+program:
+  code: mo_koro_repertuvar_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 10
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: korep_4_1_1
+  official_code: KOREP.4.1.1
+  description: Kuruluş amacına göre koroları açıklayabilme
+- position: 2
+  code: korep_4_1_2
+  official_code: KOREP.4.1.2
+  description: Sayısal oluşumlarına göre koroları açıklayabilme
+- position: 3
+  code: korep_4_2_1
+  official_code: KOREP.4.2.1
+  description: Diyaframın yapısını ve önemini açıklayabilme
+- position: 4
+  code: korep_4_3_1
+  official_code: KOREP.4.3.1
+  description: İstiklal Marşı’nı anlamsal bütünlüğe dikkat ederek söyleyebilme
+- position: 5
+  code: korep_4_3_2
+  official_code: KOREP.4.3.2
+  description: Belirli gün ve haftalarla ilgili eserleri söyleyebilme
+- position: 6
+  code: korep_4_3_3
+  official_code: KOREP.4.3.3
+  description: Okul şarkıları repertuvarında bulunan eserleri söyleyebilme
+- position: 7
+  code: korep_4_3_4
+  official_code: KOREP.4.3.4
+  description: Türk müziğinden basit eserleri söyleyebilme
+- position: 8
+  code: korep_4_3_5
+  official_code: KOREP.4.3.5
+  description: Atatürk’ün sevdiği şarkı ve türküleri söyleyebilme
+- position: 9
+  code: korep_4_4_1
+  official_code: KOREP.4.4.1
+  description: Türk müziği etkinliklerine katılmanın önemini yansıtabilme
+- position: 10
+  code: korep_4_4_2
+  official_code: KOREP.4.4.2
+  description: Koro eserlerini sınıf korosu konserinde söyleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Koroyu Tanıyalım
+  hours: 6
+  tymm_unit_id: 1026
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1026
+  summary: null
+  content_framework:
+  - Kuruluş Amacına Göre Korolar
+  - Sayısal Oluşumlarına Göre Korolar
+  outcomes:
+  - official_code: KOREP.4.1.1
+    components: []
+  - official_code: KOREP.4.1.2
+    components: []
+- position: 2
+  theme_number: 2
+  title: Koro Oluşturalım
+  hours: 4
+  tymm_unit_id: 1027
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1027
+  summary: null
+  content_framework:
+  - Diyaframın Yapısı ve Önemi
+  outcomes:
+  - official_code: KOREP.4.2.1
+    components: []
+- position: 3
+  theme_number: 3
+  title: Koroda Söyleyelim
+  hours: 52
+  tymm_unit_id: 1028
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1028
+  summary: null
+  content_framework:
+  - İstiklal Marşı
+  - Belirli Gün ve Haftalarla İlgili Eserler
+  - Okul Şarkıları Repertuvarı
+  - Türk Müziği Eserleri
+  - Atatürk’ün Sevdiği Şarkı ve Türküler
+  outcomes:
+  - official_code: KOREP.4.3.1
+    components:
+    - a) İstiklal Marşı’nı anlamsal bütünlüğe dikkat ederek söylemeye hazırlanır.
+    - b) İstiklal Marşı’nı anlamsal bütünlüğe dikkat ederek söylerken uygun teknikleri kullanır.
+    - c) İstiklal Marşı’nı anlamsal bütünlüğe dikkat ederek söylerken müziksel bileşenleri uygular.
+  - official_code: KOREP.4.3.2
+    components:
+    - a) Belirli gün ve haftalarla ilgili eserleri söylemeye hazırlanır.
+    - b) Belirli gün ve haftalarla ilgili eserleri söylerken uygun teknikleri kullanır.
+    - c) Belirli gün ve haftalarla ilgili eserleri söylerken müziksel bileşenleri uygular.
+  - official_code: KOREP.4.3.3
+    components:
+    - a) Okul şarkıları repertuvarında bulunan eserleri söylemeye hazırlanır.
+    - b) Okul şarkıları repertuvarında bulunan eserleri söylerken uygun teknikleri kullanır.
+    - c) Okul şarkıları repertuvarında bulunan eserleri söylerken müziksel bileşenleri uygular.
+  - official_code: KOREP.4.3.4
+    components:
+    - a) Türk müziğinden basit eserleri söylemeye hazırlanır.
+    - b) Türk müziğinden basit eserleri söylerken uygun teknikleri kullanır.
+    - c) Türk müziğinden basit eserleri söylerken müziksel bileşenleri uygular.
+  - official_code: KOREP.4.3.5
+    components:
+    - a) Atatürk’ün sevdiği şarkı ve türküleri söylemeye hazırlanır.
+    - b) Atatürk’ün sevdiği şarkı ve türküleri söylerken uygun teknikleri kullanır.
+    - c) Atatürk'ün sevdiği şarkı ve türküleri söylerken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Konser Etkinlikleri
+  hours: 6
+  tymm_unit_id: 1029
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1029
+  summary: null
+  content_framework:
+  - Türk Müziği Etkinliklerine Katılmanın Önemi
+  - Konser Etkinlikleri
+  outcomes:
+  - official_code: KOREP.4.4.1
+    components:
+    - a) Katıldığı Türk müziği etkinlikleri ile ilgili deneyimlerini gözden geçirir.
+    - b) Katıldığı Türk müziği etkinlikleri ile ilgili deneyimlerinden hareketle çıkarım yapar.
+    - c) Ulaştığı çıkarımları değerlendirir.
+  - official_code: KOREP.4.4.2
+    components:
+    - a) Koro eserlerini sınıf korosu konserinde söylemeye hazırlanır.
+    - b) Koro eserlerini sınıf korosu konserinde söylerken uygun teknikleri kullanır.
+    - c) Koro eserlerini sınıf korosu konserinde söylerken müziksel bileşenleri uygular.

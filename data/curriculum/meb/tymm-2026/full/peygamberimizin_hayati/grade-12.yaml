@@ -1,0 +1,137 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: peygamberimizin_hayati
+subject_name: Peygamberimizin Hayatı
+program:
+  code: peygamberimizin_hayati_grade12_tymm
+  version: TYMM-2026
+  grade_level: 12
+expected_outcome_count: 8
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ph_12_1_1
+  official_code: PH.12.1.1
+  description: Kudüs’ün tarihî önemini sentezleyebilme
+- position: 2
+  code: ph_12_1_2
+  official_code: PH.12.1.2
+  description: Mescid-i Aksa, Mescid-i Haram ve Mescid-i Nebevi’yi karşılaştırabilme
+- position: 3
+  code: ph_12_1_3
+  official_code: PH.12.1.3
+  description: Kudüs’ün İslam tarihi açısından önemini sorgulayabilme
+- position: 4
+  code: ph_12_2_1
+  official_code: PH.12.2.1
+  description: Hz. Aişe’nin Peygamber Efendimiz’in hayatındaki yerini sentezleyebilme
+- position: 5
+  code: ph_12_2_2
+  official_code: PH.12.2.2
+  description: Hz. Aişe’nin ilmî yönünü ve kadınların eğitimindeki rolünü yorumlayabilme
+- position: 6
+  code: ph_12_3_1
+  official_code: PH.12.3.1
+  description: Veda Haccı’nın önemini çözümleyebilme
+- position: 7
+  code: ph_12_3_2
+  official_code: PH.12.3.2
+  description: Veda Hutbesi’ndeki evrensel mesajları özetleyebilme
+- position: 8
+  code: ph_12_4_1
+  official_code: PH.12.4.1
+  description: Uhud Savaşı’nda yaşanan süreci yapılandırabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: 'Peygamberimizin Hayatında Önemli Bir Şehir: Kudüs'
+  hours: 22
+  tymm_unit_id: 230
+  tymm_url: https://tymm.meb.gov.tr/x/unite/230
+  summary: null
+  content_framework:
+  - Peygamberler Şehri Kudüs
+  - İslam’ın İlk Kıblesi Mescid-i Aksa
+  - İslam Tarihinde Kudüs
+  - Genellemeler:Tarih boyunca pek çok peygamberin yaşadığı Kudüs, mukaddes bir şehirdir
+  outcomes:
+  - official_code: PH.12.1.1
+    components:
+    - a) Kudüs’ün tarihî önemine dair bilgileri araştırır.
+    - b) Kudüs’ün tarihî önemine dair bilgiler arasında ilişki kurar.
+    - c) Kudüs’ün tarihî önemine dair bilgileri birleştirerek özgün bir bütün oluşturur.
+  - official_code: PH.12.1.2
+    components:
+    - a) Mescid-i Aksa, Mescid-i Haram ve Mescid-i Nebevi’ye ilişkin özellikleri araştırır.
+    - b) Mescid-i Aksa, Mescid-i Haram ve Mescid-i Nebevi’ye dair öğrendiği özelliklere ilişkin benzerlikleri listeler.
+    - c) Mescid-i Aksa, Mescid-i Haram ve Mescid-i Nebevi’ye dair öğrendiği özelliklere ilişkin farklılıkları listeler.
+  - official_code: PH.12.1.3
+    components:
+    - a) Kudüs’ün İslam tarihindeki önemiyle ilgili merak ettiği konuları tanımlar.
+    - b) Kudüs’ün İslam tarihindeki önemi ile ilgili sorular sorar.
+    - c) Kudüs’ün İslam tarihindeki önemi hakkında bilgi toplar.
+    - ç) Kudüs’ün İslam tarihindeki önemi hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Kudüs’ün İslam tarihindeki önemi hakkında topladığı bilgiler üzerinde çıkarım yapar.
+- position: 2
+  theme_number: 2
+  title: 'Peygamberimizin Hayatında Önemli Bir Şahsiyet: Hz. Aişe'
+  hours: 18
+  tymm_unit_id: 231
+  tymm_url: https://tymm.meb.gov.tr/x/unite/231
+  summary: null
+  content_framework:
+  - 'Hz. Aişe’nin Hayatı ve ŞahsiyetiÂlim Kadınların Öncüsü: Hz. Aişe'
+  - Genellemeler:Hz. Aişe, İslam dünyasında ilmî yönüyle öne çıkmış en önemli isimlerden biridir
+  outcomes:
+  - official_code: PH.12.2.1
+    components:
+    - a) Hz. Aişe’nin Peygamber Efendimiz’in hayatındaki yeri ile ilgili bilgileri araştırır.
+    - b) Hz. Aişe’nin Peygamber Efendimiz’in hayatındaki yeri ile ilgili bilgiler arasında ilişki kurar.
+    - c) Hz. Aişe’nin Peygamber Efendimiz’in hayatındaki yeri ile ilgili bilgileri birleştirerek özgün bir bütün oluşturur.
+  - official_code: PH.12.2.2
+    components:
+    - a) Hz. Aişe’nin ilmî yönünü ve kadınların eğitimindeki rolünü inceler.
+    - b) Hz. Aişe’nin ilmî yönünü ve kadınların eğitimindeki rolünü bağlamından kopmadan dönüştürür.
+    - c) Hz. Aişe’nin ilmî yönünü ve kadınların eğitimindeki rolünü nesnel ve doğru bir şekilde yeniden ifade eder.
+- position: 3
+  theme_number: 3
+  title: 'Peygamberimizin Hayatında Önemli Bir Hadise: Veda Haccı'
+  hours: 22
+  tymm_unit_id: 232
+  tymm_url: https://tymm.meb.gov.tr/x/unite/232
+  summary: null
+  content_framework:
+  - Veda Haccı
+  - 'Tüm İnsanlığa Mesaj: Veda Hutbesi'
+  - Genellemeler:Hz. Peygamber, Veda Hutbesi’nde ümmetine Kur’an ve sünneti emanet bırakmıştır
+  outcomes:
+  - official_code: PH.12.3.1
+    components:
+    - a) Veda Haccı’nın önemine ilişkin unsurları araştırır.
+    - b) Veda Haccı’nın önemine ilişkin unsurlar arasındaki ilişkileri belirler.
+  - official_code: PH.12.3.2
+    components:
+    - a) Veda Hutbesi’ndeki evrensel mesajlarla ilgili çözümleme yapar.
+    - b) Veda Hutbesi’ndeki evrensel mesajlarla ilgili sınıflandırma yapar.
+    - c) Veda Hutbesi’ndeki evrensel mesajları yorumlar.
+- position: 4
+  theme_number: 4
+  title: Çetin Bir İmtihan
+  hours: 6
+  tymm_unit_id: 233
+  tymm_url: https://tymm.meb.gov.tr/x/unite/233
+  summary: null
+  content_framework:
+  - Okçular Tepesi
+  - Uhud Şehitleri
+  - Genellemeler:Uhud Savaşı, Müslümanlar için ibret niteliği taşıyan bir tecrübedir
+  outcomes:
+  - official_code: PH.12.4.1
+    components:
+    - a) Uhud Savaşı’nın seyrini inceleyerek nedensel ilişkiler ortaya koyar.
+    - b) Uhud Savaşı’ndaki olaylarla kendi öz bilgisi ile elde ettiği ilişkilere dayalı unsurlardan uyumlu bir bütün ortaya koyar.

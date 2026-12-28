@@ -1,0 +1,118 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyolonsel
+subject_name: Bireysel Çalgı Eğitimi – Viyolonsel (Müzik okulları)
+program:
+  code: mo_calgi_viyolonsel_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 7
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: vls_8_1_1
+  official_code: VLS.8.1.1
+  description: Hicaz makamında etüt çalabilme
+- position: 2
+  code: vls_8_1_2
+  official_code: VLS.8.1.2
+  description: Nikriz makamında etüt çalabilme
+- position: 3
+  code: vls_8_2_1
+  official_code: VLS.8.2.1
+  description: Düyek usulünde Türk müziği eserlerini çalabilme
+- position: 4
+  code: vls_8_2_2
+  official_code: VLS.8.2.2
+  description: Aksak usulünde Türk müziği eserlerini çalabilme
+- position: 5
+  code: vls_8_2_3
+  official_code: VLS.8.2.3
+  description: Aksak semai usulünde Türk müziği eserlerini çalabilme
+- position: 6
+  code: vls_8_3_1
+  official_code: VLS.8.3.1
+  description: Flageolet tekniğini kullanarak etüt çalabilme
+- position: 7
+  code: vls_8_3_2
+  official_code: VLS.8.3.2
+  description: Vibrato tekniğini kullanarak etüt çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Dizi Ve Etüt Uygulamaları-4
+  hours: 24
+  tymm_unit_id: 1432
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1432
+  summary: null
+  content_framework:
+  - Türk Müziği Makamları
+  outcomes:
+  - official_code: VLS.8.1.1
+    components:
+    - a) Hicaz makamı dizisinin kullanıldığı etüdü çözümler.
+    - b) Hicaz makamını çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Hicaz makamını çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Hicaz makamını çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.8.1.2
+    components:
+    - a) Nikriz makamı dizisinin kullanıldığı etüdü çözümler.
+    - b) Nikriz makamını çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Nikriz makamını çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Nikriz makamını çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Küçük Usullerle Eser Uygulamaları-3
+  hours: 26
+  tymm_unit_id: 1433
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1433
+  summary: null
+  content_framework:
+  - Türk Müziği Usulleri
+  outcomes:
+  - official_code: VLS.8.2.1
+    components:
+    - a) Düyek usulünün kullanıldığı eseri çözümler.
+    - b) Düyek usulünde eser çalarken duruş ve tutuş pozisyonlarını alır.
+    - c) Düyek usulünde eser çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Düyek usulünde eser çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.8.2.2
+    components:
+    - a) Aksak usulünün kullanıldığı eseri çözümler.
+    - b) Aksak usulünde eser çalarken duruş ve tutuş pozisyonlarını alır.
+    - c) Aksak usulünde eser çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Aksak usulünde eser çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.8.2.3
+    components:
+    - a) Aksak usulünün kullanıldığı eseri çözümler.
+    - b) Aksak semai usulünde eser çalarken duruş ve tutuş pozisyonlarını alır.
+    - c) Aksak semai usulünde eser çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Aksak semai usulünde eser çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Seslendirme Ve Yorumlama Teknikleri
+  hours: 18
+  tymm_unit_id: 1434
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1434
+  summary: null
+  content_framework:
+  - Seslendirme Teknikleri
+  - Yorumlama Teknikleri
+  outcomes:
+  - official_code: VLS.8.3.1
+    components:
+    - a) Flageolet tekniğinin kullanıldığı etüdü çözümler.
+    - b) Flageolet tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Flageolet tekniğini çalgıya özgü tekniklerle kullanır.
+    - ç) Flageolet tekniğini kullanarak etüt çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.8.3.2
+    components:
+    - a) Vibrato tekniğinin kullanıldığı etüdü çözümler.
+    - b) Vibrato tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Vibrato tekniğini çalgıya özgü tekniklerle kullanır.
+    - ç) Vibrato tekniğini kullanarak etüt çalarken müziksel bileşenleri uygular.

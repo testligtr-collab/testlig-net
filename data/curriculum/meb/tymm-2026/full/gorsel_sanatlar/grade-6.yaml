@@ -1,0 +1,179 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 10
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: gs_6_1_1
+  official_code: GS.6.1.1
+  description: Doğadaki çözümlerden hareketle biyomimetik yapabilme
+- position: 2
+  code: gs_6_2_1
+  official_code: GS.6.2.1
+  description: Farklı kültürlere ait günlük eşyalar, kıyafetler ve mimarideki görsel mesajları okuyabilme
+- position: 3
+  code: gs_6_2_2
+  official_code: GS.6.2.2
+  description: Farklı kültürlere ait estetik motiflerle ileri dönüşüm ürünü yapabilme
+- position: 4
+  code: gs_6_3_1
+  official_code: GS.6.3.1
+  description: Kaligrafik unsurlar içeren sanat eserini inceleyebilme
+- position: 5
+  code: gs_6_3_2
+  official_code: GS.6.3.2
+  description: Modern tasarım anlayışına uygun kaligrafik kompozisyon yapabilme
+- position: 6
+  code: gs_6_4_1
+  official_code: GS.6.4.1
+  description: Simetrik üçgen kompozisyon yapısına uygun natürmort yapabilme
+- position: 7
+  code: gs_6_5_1
+  official_code: GS.6.5.1
+  description: Merkezî kompozisyon yapısına uygun portre yapabilme
+- position: 8
+  code: gs_6_6_1
+  official_code: GS.6.6.1
+  description: Cumhuriyet’in özgürlük, eşitlik, adalet ve bağımsızlık değerlerini yansıtan sanatsal üretim yapabilme
+- position: 9
+  code: gs_6_7_1
+  official_code: GS.6.7.1
+  description: Müze türleri ve koleksiyonları hakkında genelleme yapabilme
+- position: 10
+  code: gs_6_7_2
+  official_code: GS.6.7.2
+  description: Okulunda geri dönüşüm müzesi yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hayat Ve Sanat
+  hours: 4
+  tymm_unit_id: 902
+  tymm_url: https://tymm.meb.gov.tr/x/unite/902
+  summary: null
+  content_framework:
+  - Doğal Formların Yapısal Nitelikleri
+  - Doğadaki Çözümler ve Biyomimetik İlişkisi
+  outcomes:
+  - official_code: GS.6.1.1
+    components:
+    - a) Doğal formların nokta, çizgi, doku etkileri ve ritmik yapılarını analiz ederek biyomimetik tasarlar.
+    - b) Doğal formların nokta, çizgi, doku etkileri ve ritmik yapılarından yararlanarak biyomimetik oluşturur.
+- position: 2
+  theme_number: 2
+  title: Sanatın Görsel Dili
+  hours: 4
+  tymm_unit_id: 903
+  tymm_url: https://tymm.meb.gov.tr/x/unite/903
+  summary: null
+  content_framework:
+  - Uluslararası Motifler
+  - Stilizasyon
+  - İleri Dönüşüm
+  outcomes:
+  - official_code: GS.6.2.1
+    components:
+    - a) Farklı kültürlere ait görsel göstergelerin sembolik ve estetik özelliklerini algılar.
+    - b) Farklı kültürlere ait görsel göstergelerdeki mesajları, yerel ve evrensel değerler açısından anlamlandırır.
+  - official_code: GS.6.2.2
+    components:
+    - a) Farklı kültürlere ait günlük eşyalar, kıyafetler ve mimarideki motifleri stilize ederek ileri dönüşüm ürünü tasarlar.
+    - b) Farklı kültürlere ait günlük eşyalar, kıyafetler ve mimarideki stilize edilmiş motiflerden esinlenerek ileri dönüşüm ürünü oluşturur.
+- position: 3
+  theme_number: 3
+  title: Sanatçılar Ve Eserleri
+  hours: 5
+  tymm_unit_id: 904
+  tymm_url: https://tymm.meb.gov.tr/x/unite/904
+  summary: null
+  content_framework:
+  - Çağdaş Türk Resim Sanatında Hat
+  - Kaligrafi ve Ritmik İlişkiler
+  outcomes:
+  - official_code: GS.6.3.1
+    components:
+    - a) Kaligrafik unsurlar içeren eseri sanatsal açıdan betimler.
+    - b) Kaligrafik unsurlar içeren eseri sanatsal açıdan çözümler.
+    - c) Kaligrafik unsurlar içeren eseri sanatsal açıdan yorumlar.
+    - ç) Kaligrafik unsurlar içeren eser hakkında sanatsal yargıda bulunur.
+  - official_code: GS.6.3.2
+    components:
+    - a) Ritmik ilişkileri kullanarak modern tasarım anlayışına uygun kaligrafik kompozisyon tasarlar.
+    - b) Ritmik ilişkileri kullanarak modern tasarım anlayışına uygun kaligrafik kompozisyon oluşturur.
+- position: 4
+  theme_number: 4
+  title: Çizim Ve Görsel İfade
+  hours: 5
+  tymm_unit_id: 905
+  tymm_url: https://tymm.meb.gov.tr/x/unite/905
+  summary: null
+  content_framework:
+  - Simetrik Üçgen Kompozisyon ve Natürmort
+  - Kompozisyonda Oran-Orantı ve Yerleştirme
+  outcomes:
+  - official_code: GS.6.4.1
+    components:
+    - a) Simetrik üçgen kompozisyon yapısına uygun natürmort tasarlar.
+    - b) Oran-orantı ve yerleştirme kurallarını kullanarak natürmort oluşturur.
+- position: 5
+  theme_number: 5
+  title: Renk Ve Estetik
+  hours: 5
+  tymm_unit_id: 906
+  tymm_url: https://tymm.meb.gov.tr/x/unite/906
+  summary: null
+  content_framework:
+  - Resim Sanatında Portre
+  - Merkezî Kompozisyon
+  outcomes:
+  - official_code: GS.6.5.1
+    components:
+    - a) Merkezî kompozisyon yapısına uygun portre tasarlar.
+    - b) Yüz oranlarına ve yerleştirme kurallarına uygun şekilde portre oluşturur.
+- position: 6
+  theme_number: 6
+  title: Millî Değerler Ve Sanat
+  hours: 4
+  tymm_unit_id: 907
+  tymm_url: https://tymm.meb.gov.tr/x/unite/907
+  summary: null
+  content_framework:
+  - Cumhuriyet’in Temel Değerleri
+  - Özgürlük, Eşitlik, Adalet ve Bağımsızlık
+  outcomes:
+  - official_code: GS.6.6.1
+    components:
+    - a) Cumhuriyet’in özgürlük, eşitlik, adalet ve bağımsızlık değerlerini yansıtan kompozisyon tasarlar.
+    - b) Cumhuriyet’in özgürlük, eşitlik, adalet ve bağımsızlık değerlerini yansıtan kompozisyon oluşturur.
+- position: 7
+  theme_number: 7
+  title: Müze Ve Kültür
+  hours: 6
+  tymm_unit_id: 908
+  tymm_url: https://tymm.meb.gov.tr/x/unite/908
+  summary: null
+  content_framework:
+  - Müze Türleri ve Koleksiyonları
+  - Geri Dönüşüm Müzesi
+  outcomes:
+  - official_code: GS.6.7.1
+    components:
+    - a) Farklı müze türlerine ve koleksiyonlarına ilişkin bilgi toplar.
+    - b) Müzelerin ortak özelliklerini belirler.
+    - c) Müzelerin ortak olmayan özelliklerini belirler.
+    - ç) Müze türlerine ve koleksiyonlarına ilişkin önermelerde bulunur.
+  - official_code: GS.6.7.2
+    components:
+    - a) Geri dönüşüm müzesi koleksiyonuna uygun malzemelerle sergilenebilir ürün tasarlar.
+    - b) Geri dönüşüm müzesi koleksiyonuna uygun eserlerle müze oluşturur.

@@ -1,0 +1,209 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: beden_egitimi_spor
+subject_name: Beden Eğitimi ve Spor
+program:
+  code: beden_egitimi_spor_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 15
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: bes_7_1_1
+  official_code: BES.7.1.1
+  description: Egzersiz ve beslenme ilişkisini yorumlayabilme
+- position: 2
+  code: bes_7_1_2
+  official_code: BES.7.1.2
+  description: Performansla ilgili fiziksel uygunluğu sağlayabilme
+- position: 3
+  code: bes_7_1_3
+  official_code: BES.7.1.3
+  description: Egzersiz ve beslenme konusunda medyada yer alan kaynakların güvenirliğinisorgulayabilme
+- position: 4
+  code: bes_7_2_1
+  official_code: BES.7.2.1
+  description: File ve duvar oyunlarına ilişkin hareket kavramlarını uygulayabilme
+- position: 5
+  code: bes_7_2_2
+  official_code: BES.7.2.2
+  description: File ve duvar oyunlarına ilişkin hareket becerilerini sergileyebilme
+- position: 6
+  code: bes_7_2_3
+  official_code: BES.7.2.3
+  description: File ve duvar oyunlarına ilişkin taktik ve strateji geliştirebilme
+- position: 7
+  code: bes_7_3_1
+  official_code: BES.7.3.1
+  description: Açık alan ve macera etkinliklerinde güvenli ortam oluşturabilme
+- position: 8
+  code: bes_7_3_2
+  official_code: BES.7.3.2
+  description: Açık alan ve macera etkinliklerine ilişkin hareket becerilerini sergileyebilme
+- position: 9
+  code: bes_7_3_3
+  official_code: BES.7.3.3
+  description: Açık alan ve macera etkinliklerinde grup liderliği sergileyebilme
+- position: 10
+  code: bes_7_4_1
+  official_code: BES.7.4.1
+  description: Beden eğitimi ve spor alanının öncülerini tanıyabilme
+- position: 11
+  code: bes_7_4_2
+  official_code: BES.7.4.2
+  description: Halk oyununa ilişkin hareket örüntülerini sergileyebilme
+- position: 12
+  code: bes_7_4_3
+  official_code: BES.7.4.3
+  description: Geleneksel oyunlara ilişkin hareket becerilerini sergileyebilme
+- position: 13
+  code: bes_7_5_1
+  official_code: BES.7.5.1
+  description: Hücum oyunlarına ilişkin hareket kavramlarını uygulayabilme
+- position: 14
+  code: bes_7_5_2
+  official_code: BES.7.5.2
+  description: Hücum oyunlarına ilişkin hareket becerilerini sergileyebilme
+- position: 15
+  code: bes_7_5_3
+  official_code: BES.7.5.3
+  description: Hücum oyunlarına ilişkin farklı zorluk seviyelerinde taktik ve stratejigeliştirebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Performansla İlgılı Fızıksel Uygunluk
+  hours: 12
+  tymm_unit_id: 709
+  tymm_url: https://tymm.meb.gov.tr/x/unite/709
+  summary: null
+  content_framework:
+  - Egzersiz ve Beslenme İlişkisi
+  - Performansla İlgili Fiziksel Uygunluk Bileşenleri
+  - Egzersiz ve Beslenme Konusunda Medyada Yer Alan Kaynaklar
+  outcomes:
+  - official_code: BES.7.1.1
+    components:
+    - a) Egzersiz ve beslenme ilişkisini inceler.
+    - b) Egzersiz ve beslenme ilişkisini kurar.
+    - c) Egzersiz ve beslenme ilişkisini yeniden ifade eder.
+  - official_code: BES.7.1.2
+    components:
+    - a) Performansla ilgili fiziksel uygunluğu açıklar.
+    - b) Performansla ilgili fiziksel uygunluk bileşenlerini içeren hareketleri uygular.
+    - c) Performansla ilgili fiziksel uygunluk bileşenlerini geliştirir.
+  - official_code: BES.7.1.3
+    components:
+    - a) Medyada egzersiz ve beslenme ile ilgili merak ettiği konuyu tanımlar.
+    - b) Medyada egzersiz ve beslenme ile ilgili konu hakkında sorular sorar.
+    - c) İlgili konu hakkında bilgi toplar.
+    - ç) Toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Toplanan bilgiler üzerinde çıkarım yapar.
+- position: 2
+  theme_number: 2
+  title: Fıle Ve Duvar Oyunları
+  hours: 20
+  tymm_unit_id: 710
+  tymm_url: https://tymm.meb.gov.tr/x/unite/710
+  summary: null
+  content_framework:
+  - File ve Duvar Oyunlarına İlişkin Kavramlar
+  - File ve Duvar Oyunlarına İlişkin Beceriler
+  - File ve Duvar Oyunlarına İlişkin Taktik ve Stratejiler
+  outcomes:
+  - official_code: BES.7.2.1
+    components:
+    - a) File ve duvar oyunlarına ilişkin hareket kavramlarını ayırt eder.
+    - b) File ve duvar oyunlarına ilişkin hareket becerileri ile hareket kavramları arasındailişki kurar.
+    - c) File ve duvar oyunlarına ilişkin hareket kavramlarına uygun olarak hareketeder.
+  - official_code: BES.7.2.2
+    components:
+    - a) File ve duvar oyunlarına ilişkin hareket becerilerini algılar.
+    - b) File ve duvar oyunlarına ilişkin hareket becerilerinin basamaklarını gösterir.
+    - c) File ve duvar oyunlarına ilişkin hareket becerilerini farklı ortamlarda uygular.
+  - official_code: BES.7.2.3
+    components:
+    - a) File ve duvar oyunlarına ilişkin verilen taktiksel problemi belirler.
+    - b) File ve duvar oyunlarına ilişkin verilen problemin çözümüne ilişkin önerisunar.
+    - c) File ve duvar oyunlarına ilişkin seçilen taktik veya stratejiyi uygular.
+- position: 3
+  theme_number: 3
+  title: Açık Alan Ve Macera Etkınlıklerı
+  hours: 14
+  tymm_unit_id: 711
+  tymm_url: https://tymm.meb.gov.tr/x/unite/711
+  summary: null
+  content_framework:
+  - Açık Alan ve Macera Etkinliklerinde Güvenli Ortam
+  - Açık Alan ve Macera Etkinliklerine İlişkin Hareket Becerileri
+  - Açık Alan ve Macera Etkinliklerinde Liderlik
+  outcomes:
+  - official_code: BES.7.3.1
+    components:
+    - a) Açık alan ve macera etkinliklerine özgü riskleri belirler.
+    - b) Açık alan ve macera etkinliklerinde önleyici tedbirler alır.
+  - official_code: BES.7.3.2
+    components:
+    - a) Açık alan ve Macera etkinliklerine ilişkin hareket becerilerini algılar.
+    - b) Açık alan ve Macera etkinliklerine ilişkin hareket becerilerinin basamaklarınıgösterir.
+    - c) Açık alan ve Macera etkinliklerine ilişkin hareket becerilerini farklı durumlardauygular.
+  - official_code: BES.7.3.3
+    components:
+    - a) Açık alan ve macera etkinliklerinde grup liderliği özelliklerini tanımlar.
+    - b) Açık alan ve macera etkinliklerinde grup liderliği özelliklerini davranışlarıylagösterir.
+- position: 4
+  theme_number: 4
+  title: Kültürel Bırıkımlerımız Ve Oyun
+  hours: 10
+  tymm_unit_id: 712
+  tymm_url: https://tymm.meb.gov.tr/x/unite/712
+  summary: null
+  content_framework:
+  - Ülkemizin Spor Öncüleri
+  - Halk Oyunları
+  - Geleneksel Oyunlar
+  outcomes:
+  - official_code: BES.7.4.1
+    components: []
+  - official_code: BES.7.4.2
+    components:
+    - a) Seçili halk oyununa ilişkin hareket örüntülerini algılar.
+    - b) Seçili halk oyununa ilişkin hareket örüntülerinin basamaklarını gösterir.
+    - c) Seçili halk oyununa ilişkin hareket örüntülerini uygular.
+  - official_code: BES.7.4.3
+    components:
+    - a) Geleneksel oyunlara ilişkin verilen hareket becerilerini algılar.
+    - b) Geleneksel oyunlara ilişkin verilen hareket becerilerinin basamaklarını gösterir.
+    - c) Geleneksel oyunlara ilişkin seçilen hareket becerilerini farklı ortamlarda uygular.
+- position: 5
+  theme_number: 5
+  title: Hücum Oyunları
+  hours: 12
+  tymm_unit_id: 713
+  tymm_url: https://tymm.meb.gov.tr/x/unite/713
+  summary: null
+  content_framework:
+  - Hücum Oyunlarına İlişkin Kavramlar
+  - Hücum Oyunları İlişkin Beceriler
+  - Hücum Oyunları İlişkin Taktik ve Stratejiler
+  outcomes:
+  - official_code: BES.7.5.1
+    components:
+    - a) Hücum oyunlarına ilişkin hareket kavramlarını ayırt eder.
+    - b) Hücum oyunlarına ilişkin hareket becerileri ile hareket kavramları arasındailişki kurar.
+    - c) Hücum oyunlarına ilişkin hareket kavramlarına uygun hareket eder.
+  - official_code: BES.7.5.2
+    components:
+    - a) Hücum oyunlarına ilişkin hareket becerilerini algılar.
+    - b) Hücum oyunlarına ilişkin hareket becerilerinin basamaklarını gösterir.
+    - c) Hücum oyunlarına ilişkin hareket becerilerini farklı ortamlarda uygular.
+  - official_code: BES.7.5.3
+    components:
+    - a) Hücum oyunlarına ilişkin taktiksel problemi belirler.
+    - b) Hücum oyunlarına ilişkin problemin çözümüne ilişkin öneri sunar.
+    - c) Hücum oyunlarına ilişkin seçilen taktik veya stratejiyi uygular.

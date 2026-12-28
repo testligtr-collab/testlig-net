@@ -1,0 +1,226 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_muzik_tarihi
+subject_name: Müzik Tarihi (Müzik okulları)
+program:
+  code: mo_muzik_tarihi_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 17
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: mt_7_1_1
+  official_code: MT.7.1.1
+  description: Türk sanat müziğinin yapısal özellikleri hakkında bilgi toplayabilme
+- position: 2
+  code: mt_7_1_2
+  official_code: MT.7.1.2
+  description: Türk sanat müziği türlerini sınıflandırabilme
+- position: 3
+  code: mt_7_1_3
+  official_code: MT.7.1.3
+  description: Türk sanat müziğinde kullanılan çalgıları sınıflandırabilme
+- position: 4
+  code: mt_7_2_1
+  official_code: MT.7.2.1
+  description: İslamiyetin etkisiyle Türk sanat müziğinde meydana gelen değişimi dönemin koşulları içinde değerlendirebilme
+- position: 5
+  code: mt_7_2_2
+  official_code: MT.7.2.2
+  description: Hazırlık ve Oluşum Dönemi’nde müzikle tedavi konusundaki çalışmalar hakkında bilgi toplayabilme
+- position: 6
+  code: mt_7_2_3
+  official_code: MT.7.2.3
+  description: Türk sanat müziği kuramcılarının yaptıkları çalışmalarla Türk sanat müziğine katkılarını yorumlayabilme
+- position: 7
+  code: mt_7_2_4
+  official_code: MT.7.2.4
+  description: Türk sanat müziğinde ebced notası hakkında bilgi toplayabilme
+- position: 8
+  code: mt_7_3_1
+  official_code: MT.7.3.1
+  description: Türk sanat müziğinin Klasik Öncesi Dönem’deki gelişimi hakkında bilgi toplayabilme
+- position: 9
+  code: mt_7_3_2
+  official_code: MT.7.3.2
+  description: Abdülkâdir Merâgî’nin Türk sanat müziğine katkılarını çözümleyebilme
+- position: 10
+  code: mt_7_3_3
+  official_code: MT.7.3.3
+  description: Klasik Öncesi Dönem’deki Türk sanat müziği bestecilerinin isimlerini kronolojik olarak sıralayabilme
+- position: 11
+  code: mt_7_3_4
+  official_code: MT.7.3.4
+  description: Hazırlık ve Oluşum Dönemi eserlerini Klasik Öncesi Dönem eserleri ile karşılaştırabilme
+- position: 12
+  code: mt_7_4_1
+  official_code: MT.7.4.1
+  description: Türk sanat müziğinin Klasik Dönem’deki gelişimi hakkında bilgi toplayabilme
+- position: 13
+  code: mt_7_4_2
+  official_code: MT.7.4.2
+  description: Buhurizade Mustafa Itri’nin Türk sanat müziğinin Klasik Dönem’ine katkılarını çözümleyebilme
+- position: 14
+  code: mt_7_4_3
+  official_code: MT.7.4.3
+  description: Klasik Dönem’de geliştirilen nota sistemlerini karşılaştırabilme
+- position: 15
+  code: mt_7_4_4
+  official_code: MT.7.4.4
+  description: III. Selim’in Türk sanat müziğindeki yeniliklerini dönemin koşullarıyla birlikte değerlendirebilme
+- position: 16
+  code: mt_7_4_5
+  official_code: MT.7.4.5
+  description: Klasik Dönem’deki Türk sanat müziği bestecilerinin isimlerini kronolojik olarak sıralayabilme
+- position: 17
+  code: mt_7_4_6
+  official_code: MT.7.4.6
+  description: Dinlediği Klasik Öncesi Dönem eserleri ile Klasik Dönem eserlerini karşılaştırabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Türk Sanat Müziğinin Genel Yapısı
+  hours: 8
+  tymm_unit_id: 1088
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1088
+  summary: null
+  content_framework:
+  - Türk Sanat Müziğinin Yapısal Özellikleri
+  - Türk Sanat Müziği Türleri
+  - Türk Sanat Müziğinde Kullanılan Çalgılar
+  outcomes:
+  - official_code: MT.7.1.1
+    components:
+    - a) Türk sanat müziğinin yapısal özellikleri hakkında bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği aracı kullanarak Türk sanat müziğinin yapısal özellikleri hakkında bilgileri bulur.
+    - c) Türk sanat müziğinin yapısal özellikleri hakkında ulaştığı bilgileri doğrular.
+    - ç) Türk sanat müziğinin yapısal özellikleri hakkında ulaştığı bilgileri kaydeder.
+  - official_code: MT.7.1.2
+    components:
+    - a) Türk sanat müziği türlerini sınıflandırmak için ölçütleri belirler.
+    - b) Türk sanat müziği türlerini belirlediği ölçütlere göre ayırır.
+    - c) Türk sanat müziği türlerini gruplandırır.
+    - ç) Türk sanat müziği türlerini etiketler.
+  - official_code: MT.7.1.3
+    components:
+    - a) Türk sanat müziğinde kullanılan çalgıların ses üretme biçimlerini belirler.
+    - b) Türk sanat müziğinde kullanılan çalgıları ses üretme biçimlerine göre ayırır.
+    - c) Türk sanat müziğinde kullanılan çalgıları ses üretme biçimlerine göre gruplandırır.
+    - ç) Türk sanat müziği çalgı gruplarını etiketler.
+- position: 2
+  theme_number: 2
+  title: Türk Sanat Müziğinde Hazırlık Ve Oluşum Dönemi
+  hours: 9
+  tymm_unit_id: 1089
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1089
+  summary: null
+  content_framework:
+  - İslamiyetin Etkisindeki Türk Sanat Müziği
+  - Müzikle Tedavi
+  - Türk Sanat Müziği Kuramcıları
+  - Ebced Notası
+  outcomes:
+  - official_code: MT.7.2.1
+    components:
+    - a) İslamiyetin etkisiyle Türk sanat müziğinde meydana gelen değişime ilişkin dönemin koşullarını analiz eder.
+    - b) İslamiyetin etkisiyle Türk sanat müziğinde meydana gelen değişimi fark eder.
+    - c) İslamiyetin etkisiyle Türk sanat müziğinde meydana gelen değişimi günümüz koşullarıyla karşılaştırır.
+    - ç) İslamiyetin etkisiyle Türk sanat müziğinde meydana gelen değişimi dönemin koşulları içerisinde açıklar.
+  - official_code: MT.7.2.2
+    components:
+    - a) Hazırlık ve Oluşum Dönemi’nde müzikle tedavi konusundaki çalışmalar hakkında bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği aracı kullanarak Hazırlık ve Oluşum Dönemi’nde müzikle tedavi konusundaki çalışmalar hakkındaki bilgileri bulur.
+    - c) Hazırlık ve Oluşum Dönemi’nde müzikle tedavi konusundaki çalışmalar hakkında ulaşılan bilgileri doğrular.
+    - ç) Hazırlık ve Oluşum Dönemi’nde müzikle tedavi konusundaki çalışmalar hakkında ulaşılan bilgileri kaydeder.
+  - official_code: MT.7.2.3
+    components:
+    - a) Türk sanat müziği kuramcılarının yaptıkları çalışmaları inceleyerek bu çalışmaların Türk sanat müziğine katkılarını belirler.
+    - b) Türk sanat müziği kuramcılarının yaptıkları çalışmalarla Türk sanat müziğine katkılarını açıklar.
+    - c) Türk sanat müziği kuramcılarının yaptıkları çalışmalarla Türk sanat müziğine katkılarını yeniden ifade eder.
+  - official_code: MT.7.2.4
+    components:
+    - a) Türk sanat müziğinde ebced notası hakkında bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği aracı kullanarak Türk sanat müziğinde ebced notası hakkındaki bilgileri bulur.
+    - c) Türk sanat müziğinde ebced notası hakkında ulaşılan bilgileri doğrular.
+    - ç) Türk sanat müziğinde ebced notası hakkında ulaşılan bilgileri kaydeder.
+- position: 3
+  theme_number: 3
+  title: Türk Sanat Müziğinde Klasik Öncesi Dönem
+  hours: null
+  tymm_unit_id: 1090
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1090
+  summary: null
+  content_framework:
+  - Klasik Öncesi Dönem’in Genel Özellikleri
+  - Abdülkâdir Merâgî’nin Türk Sanat Müziğine Katkıları
+  - Klasik Öncesi Dönem' in Türk Sanat Müziği Bestecileri
+  - Hazırlık ve Oluşum Dönemi İle Klasik Öncesi Dönem Eserleri
+  outcomes:
+  - official_code: MT.7.3.1
+    components:
+    - a) Türk sanat müziğinin Klasik Öncesi Dönem’deki gelişimi hakkında bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği aracı kullanarak Türk sanat müziğinin Klasik Öncesi Dönem’deki gelişimi hakkında bilgileri bulur.
+    - c) Türk sanat müziğinin Klasik Öncesi Dönem’deki gelişimi hakkında ulaşılan bilgiler doğrular.
+    - ç) Türk sanat müziğinin Klasik Öncesi Dönem’deki gelişimi hakkında ulaşılan bilgileri kaydeder.
+  - official_code: MT.7.3.2
+    components:
+    - a) Abdülkâdir Merâgî’nin çalışmalarını belirler.
+    - b) Abdülkâdir Merâgî’nin çalışmalarıyla Türk sanat müziğine katkılarını belirler.
+  - official_code: MT.7.3.3
+    components:
+    - a) Klasik Öncesi Dönem bestecilerinin isimlerini kronolojik olarak sıralar.
+  - official_code: MT.7.3.4
+    components:
+    - a) Dinlediği Hazırlık ve Oluşum Dönemi ile Klasik Dönem’e ait eserlerin özelliklerini belirler.
+    - b) Dinlediği eserlerdeki benzerlikleri listeler.
+    - c) Dinlediği eserlerdeki farklılıkları listeler.
+- position: 4
+  theme_number: 4
+  title: Türk Sanat Müziğinde Klasik Dönem
+  hours: 8
+  tymm_unit_id: 1091
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1091
+  summary: null
+  content_framework:
+  - Klasik Dönem’in Özellikleri
+  - Buhurizade Mustafa Itri' nin Türk Sanat Müziğine Katkısı
+  - Klasik Dönem Nota Sistemleri
+  - III. Selim' in Türk Sanat Müziğine Katkısı
+  - Klasik Dönem Türk Sanat Müziği Bestecileri
+  - Klasik Öncesi Dönem ve Klasik Dönem Eserleri
+  outcomes:
+  - official_code: MT.7.4.1
+    components:
+    - a) Türk sanat müziğinin Klasik Dönem’deki gelişimi hakkında bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği aracı kullanarak Türk sanat müziğinin Klasik Dönem’deki gelişimi hakkındaki bilgileri bulur.
+    - c) Türk sanat müziğinin Klasik Dönem’deki gelişimi hakkında ulaşılan bilgileri doğrular.
+    - ç) Türk sanat müziğinin Klasik Dönem’deki gelişimi hakkında ulaşılan bilgileri kaydeder.
+  - official_code: MT.7.4.2
+    components:
+    - a) Buhurizade Mustafa Itri’nin eserlerini belirler.
+    - b) Buhurizade Mustafa Itri’nin eserleriyle Türk sanat müziğinin Klasik Dönem’ine katkılarını belirler.
+  - official_code: MT.7.4.3
+    components:
+    - a) Klasik Dönem’de geliştirilen nota sistemlerinin özelliklerini belirler.
+    - b) Klasik Dönem’de geliştirilen nota sistemlerinin benzerliklerini listeler.
+    - c) Klasik Dönem’de geliştirilen nota sistemlerinin farklılıklarını listeler.
+  - official_code: MT.7.4.4
+    components:
+    - a) III. Selim’in Türk sanat müziğindeki yeniliklerini kanıtlara dayalı analiz eder.
+    - b) III. Selim’in yaşadığı dönemin koşullarını fark eder.
+    - c) III. Selim dönemindeki yenilikleri günümüz Türk sanat müziği ile karşılaştırır.
+    - ç) III. Selim’in çalışmalarını ait olduğu dönemin koşulları içerisinde açıklar.
+  - official_code: MT.7.4.5
+    components:
+    - a) Klasik Dönem bestecilerinin isimlerini kronolojik olarak sıralar.
+  - official_code: MT.7.4.6
+    components:
+    - a) Dinlediği Klasik Öncesi Dönem ile Klasik Dönem’e ait eserlerin özelliklerini belirler.
+    - b) Dinlediği eserlerdeki benzerlikleri listeler.
+    - c) Dinlediği eserlerdeki farklılıkları listeler.

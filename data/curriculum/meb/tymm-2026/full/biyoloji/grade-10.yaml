@@ -1,0 +1,216 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: biyoloji
+subject_name: Biyoloji
+program:
+  code: biyoloji_grade10_tymm
+  version: TYMM-2026
+  grade_level: 10
+expected_outcome_count: 19
+expected_theme_count: 2
+outcomes:
+- position: 1
+  code: biy_10_1_1
+  official_code: BİY.10.1.1
+  description: Canlıların yaşamına devam edebilmesi için enerjinin gerekliliğini sorgulayabilme
+- position: 2
+  code: biy_10_1_2
+  official_code: BİY.10.1.2
+  description: Fotosentez reaksiyonlarıyla ilgili bilimsel model oluşturabilme
+- position: 3
+  code: biy_10_1_3
+  official_code: BİY.10.1.3
+  description: Fotosentezde kullanılan ve üretilen maddelerle ilgili deney yapabilme
+- position: 4
+  code: biy_10_1_4
+  official_code: BİY.10.1.4
+  description: Kemosentez hakkında bilgi toplayabilme
+- position: 5
+  code: biy_10_1_5
+  official_code: BİY.10.1.5
+  description: Canlılarda sindirim çeşitlerini ve yapılarını sınıflandırabilme
+- position: 6
+  code: biy_10_1_6
+  official_code: BİY.10.1.6
+  description: İnsanda enerji eldesi için sindirim, emilim ve taşıma süreçlerinin gerekliliği ile ilgili bilimsel çıkarım yapabilme
+- position: 7
+  code: biy_10_1_7
+  official_code: BİY.10.1.7
+  description: Hücresel solunum reaksiyonlarıyla ilgili bilimsel model oluşturabilme
+- position: 8
+  code: biy_10_1_8
+  official_code: BİY.10.1.8
+  description: Farklı besin gruplarından enerji eldesi süreçlerini karşılaştırabilme
+- position: 9
+  code: biy_10_1_9
+  official_code: BİY.10.1.9
+  description: Fermantasyon ile ilgili deney yapabilme
+- position: 10
+  code: biy_10_1_10
+  official_code: BİY.10.1.10
+  description: Besinlerden elde edilen enerjinin canlının metabolik süreçlerine katkısı ile ilgili bilimsel çıkarım yapabilme
+- position: 11
+  code: biy_10_2_1
+  official_code: BİY.10.2.1
+  description: Ekosistemin cansız ve canlı bileşenleri arasındaki ilişkileri çözümleyebilme
+- position: 12
+  code: biy_10_2_2
+  official_code: BİY.10.2.2
+  description: Komünitelerde ve popülasyonlarda görülen etkileşimleri ve değişimleri sorgulayabilme
+- position: 13
+  code: biy_10_2_3
+  official_code: BİY.10.2.3
+  description: Ekosistemdeki enerji akışıyla ilgili tümevarımsal akıl yürütebilme
+- position: 14
+  code: biy_10_2_4
+  official_code: BİY.10.2.4
+  description: Madde döngüleri ile ilgili bilimsel model oluşturabilme
+- position: 15
+  code: biy_10_2_5
+  official_code: BİY.10.2.5
+  description: Ekolojik sürdürülebilirliğin önemini yorumlayabilme
+- position: 16
+  code: biy_10_2_6
+  official_code: BİY.10.2.6
+  description: Çevresinde sürdürülebilirliği kısıtlayan durumlarla ilgili gözleme dayalı tahmin yapabilme
+- position: 17
+  code: biy_10_2_7
+  official_code: BİY.10.2.7
+  description: Ekolojik ayak izini küçültebilme yollarını bilimsel olarak sorgulayabilme
+- position: 18
+  code: biy_10_2_8
+  official_code: BİY.10.2.8
+  description: Doğal kaynakların ve biyoçeşitliliğin korunması için alınan önlemleri sorgulayabilme
+- position: 19
+  code: biy_10_2_9
+  official_code: BİY.10.2.9
+  description: Çevresinde atık yönetimi konusunda yapılan çalışmalarla ilgili bilgi toplayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Enerji
+  hours: 34
+  tymm_unit_id: 8
+  tymm_url: https://tymm.meb.gov.tr/x/unite/8
+  summary: null
+  content_framework:
+  - Güneşten Besinlere
+  - Besinlerden Enerjiye
+  outcomes:
+  - official_code: BİY.10.1.1
+    components:
+    - a) Canlıların yaşamına devam edebilmesi için enerjinin gerekliliğiyle ilgili merakını ifade eder.
+    - b) Canlıların yaşamına devam edebilmesi için enerjinin gerekliliğiyle ilgili sorular sorar.
+    - c) Canlıların yaşamına devam edebilmesi için enerjinin gerekliliğiyle ilgili bilgileri toplar.
+    - ç) Canlıların yaşamına devam edebilmesi için enerjinin gerekliliğiyle ilgili topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Canlıların yaşamına devam edebilmesi için enerjinin gerekliliğiyle ilgili topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: BİY.10.1.2
+    components:
+    - a) Fotosentez reaksiyonlarının işleyişini açıklamak için model önerir.
+    - b) Fotosentez reaksiyonlarının işleyişi ile ilgili önerdiği modeli bilimsel modellerle karşılaştır ve elde ettiği kanıtlarla modelini yeniler.
+  - official_code: BİY.10.1.3
+    components:
+    - a) Fotosentezde kullanılan ve üretilen maddelerle ilgili deney tasarlar.
+    - b) Tasarladığı deneyden elde ettiği sonuçların analizini yapar ve bu sonuçları fotosentezi açıklamak için kullanır.
+  - official_code: BİY.10.1.4
+    components:
+    - a) Kemosentez hakkında bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak kemosentez ile ilgili bilgilere ulaşır.
+    - c) Kemosentez ile ilgili ulaştığı bilgileri doğrular.
+    - ç) Kemosentez ile ilgili ulaştığı bilgileri kaydeder.
+  - official_code: BİY.10.1.5
+    components:
+    - a) Canlılarda sindirim çeşitleri ve yapılarını sınıflandırmak için ölçütler belirler.
+    - b) Canlılarda sindirim çeşitleri ve yapılarını oluşturduğu ölçütlere göre ayrıştırır.
+    - c) Canlılarda sindirim çeşitleri ve yapılarını gruplandırır.
+    - ç) Canlılarda sindirim çeşitleri ve yapılarını isimlendirir.
+  - official_code: BİY.10.1.6
+    components:
+    - a) İnsanda sindirim, emilim ve taşıma süreçlerinin niteliklerini tanımlar.
+    - b) İnsanda sindirim, emilim ve taşıma süreçlerinin besinlerden enerji eldesi için gerekliliğiyle ilgili bilgileri/verileri toplar ve kaydeder.
+    - c) İnsanda sindirim, emilim ve taşıma süreçlerinin besinlerden enerji eldesi için gerekliliğiyle ilgili topladığı bilgileri/verileri yorumlar ve değerlendirir.
+  - official_code: BİY.10.1.7
+    components:
+    - a) Hücresel solunum reaksiyonlarının işleyişini açıklamak için model önerir.
+    - b) Hücresel solunum reaksiyonlarının işleyişi ile ilgili oluşturduğu modeli bilimsel modellerle karşılaştır ve elde ettiği kanıtlarla modelini yeniden yapılandırır.
+  - official_code: BİY.10.1.8
+    components:
+    - a) Farklı besin gruplarından enerji eldesi süreçlerine ilişkin özellikleri belirler.
+    - b) Farklı besin gruplarından enerji eldesi süreçlerine ilişkin benzerlikleri listeler.
+    - c) Farklı besin gruplarından enerji eldesi süreçlerine ilişkin farklılıkları listeler.
+  - official_code: BİY.10.1.9
+    components:
+    - a) Fermantasyon ile ilgili deney tasarlar.
+    - b) Tasarladığı deneyden elde ettiği sonuçların analizini yapar ve bu sonuçları fermantasyonu açıklamak için kullanır.
+  - official_code: BİY.10.1.10
+    components:
+    - a) Besinlerden elde edilen enerjinin özelliklerini tanımlar.
+    - b) Besinlerden elde edilen enerjinin canlının metabolik süreçlerine katkısı ile ilgili bilgileri/verileri toplar ve kaydeder.
+    - c) Besinlerden elde edilen enerjinin canlının metabolik süreçlerine katkısı ile ilgili topladığı bilgileri/verileri yorumlar ve değerlendirir.
+- position: 2
+  theme_number: 2
+  title: Ekoloji
+  hours: 34
+  tymm_unit_id: 10
+  tymm_url: https://tymm.meb.gov.tr/x/unite/10
+  summary: null
+  content_framework:
+  - Ekosistemler
+  - Ekolojik Sürdürülebilirlik
+  outcomes:
+  - official_code: BİY.10.2.1
+    components:
+    - a) Ekosistemi oluşturan cansız ve canlı bileşenleri belirler.
+    - b) Ekosistemin cansız ve canlı bileşenleri arasındaki ilişkileri belirler.
+  - official_code: BİY.10.2.2
+    components:
+    - a) Komünitelerde ve popülasyonlarda görülen etkileşimleri ve değişimleri tanımlar.
+    - b) Komünitelerde ve popülasyonlarda görülen etkileşimler ve değişimlerle ilgili sorular sorar.
+    - c) Komünitelerde ve popülasyonlarda görülen etkileşimler ve değişimlerle ilgili bilgi toplar.
+    - ç) Komünitelerde ve popülasyonlarda görülen etkileşimler ve değişimlerle ilgili topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Komünitelerde ve popülasyonlarda görülen etkileşimler ve değişimlerle ilgili topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: BİY.10.2.3
+    components:
+    - a) Ekosistemdeki enerji akışıyla ilgili gözlem yapar.
+    - b) Ekosistemdeki enerji akışıyla ilgili örüntüleri oluşturur.
+    - c) Oluşturduğu örüntülerden yola çıkarak ekosistemdeki enerji akışıyla ilgili genelleme yapar.
+  - official_code: BİY.10.2.4
+    components:
+    - a) Madde döngülerinin işleyişini açıklamak için model önerir.
+    - b) Madde döngülerinin işleyişi ile ilgili önerdiği modeli bilimsel modellerle karşılaştırır ve elde ettiği kanıtlarla modelini yeniler.
+  - official_code: BİY.10.2.5
+    components:
+    - a) Ekolojik sürdürülebilirliğin önemini inceler.
+    - b) Ekolojik sürdürülebilirliğin önemini bağlamdan kopmadan dönüştürür.
+    - c) Ekolojik sürdürülebilirliğin önemini anlamı değiştirmeyecek şekilde yeniden ifade eder.
+  - official_code: BİY.10.2.6
+    components:
+    - a) Çevresinde sürdürülebilirliği kısıtlayan durumları gözlem ve deneyimleriyle ilişkilendirir.
+    - b) Çevresinde sürdürülebilirliği kısıtlayan durumlara ilişkin çıkarım yapar.
+    - c) Çevresinde sürdürülebilirliği kısıtlayan durumlara ilişkin yargıda bulunur.
+  - official_code: BİY.10.2.7
+    components:
+    - a) Ekolojik ayak izini küçültebilme yollarıyla ilgili araştırma sorusu belirler.
+    - b) Ekolojik ayak izini küçültebilme yollarıyla ilgili araştırma sorusunu cevaplamak için bir tablo/model oluşturur.
+    - c) Ekolojik ayak izini küçültebilme yollarıyla ilgili araştırma planlar.
+    - ç) Ekolojik ayak izini küçültebilme yollarıyla ilgili elde ettiği verileri analiz eder ve yorumlar.
+    - d) Ekolojik ayak izini küçültebilme yollarıyla ilgili elde ettiği kanıtlara dayalı açıklama yapar ve ekolojik ayak izini küçültebilmeye yönelik çözüm üretir.
+    - e) Ekolojik ayak izini küçültebilme yollarıyla ilgili elde ettiği bilgileri değerlendirir ve paylaşır.
+  - official_code: BİY.10.2.8
+    components:
+    - a) Doğal kaynakların ve biyoçeşitliliğin korunması için alınan önlemlere ilişkin merakını ifade eder.
+    - b) Doğal kaynakların ve biyoçeşitliliğin korunması için alınan önlemler ile ilgili sorular sorar.
+    - c) Doğal kaynakların ve biyoçeşitliliğin korunması için alınan önlemler ile ilgili bilgi toplar.
+    - ç) Doğal kaynakların ve biyoçeşitliliğin korunması için alınan önlemler ile ilgili topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Doğal kaynakların ve biyoçeşitliliğin korunması için alınan önlemler ile ilgili topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: BİY.10.2.9
+    components:
+    - a) Çevresinde atık yönetimi konusunda yapılan çalışmalarla ilgili bilgilere ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak çevresinde atık yönetimi konusunda yapılan çalışmalarla ilgili bilgilere ulaşır.
+    - c) Çevresinde atık yönetimi konusunda yapılan çalışmalarla ilgili ulaştığı bilgileri doğrular.
+    - ç) Çevresinde atık yönetim konusunda yapılan çalışmalarla ilgili ulaştığı bilgileri kaydeder.

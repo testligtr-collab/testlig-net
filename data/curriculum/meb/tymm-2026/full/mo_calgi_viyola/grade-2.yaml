@@ -1,0 +1,108 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyola
+subject_name: Bireysel Çalgı Eğitimi – Viyola (Müzik okulları)
+program:
+  code: mo_calgi_viyola_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: viy_2_1_1
+  official_code: VİY.2.1.1
+  description: Viyolanın korunması ve bakımını gözlemleyebilme
+- position: 2
+  code: viy_2_2_1
+  official_code: VİY.2.2.1
+  description: Boş tellerde yay çekme-itme hareketleriyle çalabilme
+- position: 3
+  code: viy_2_3_1
+  official_code: VİY.2.3.1
+  description: Viyoladaki boş teller üzerindeki notaların yerlerini çözümleyebilme ,
+- position: 4
+  code: viy_2_3_2
+  official_code: VİY.2.3.2
+  description: Viyolada 1. pozisyonda çalabilme
+- position: 5
+  code: viy_2_4_1
+  official_code: VİY.2.4.1
+  description: Viyolada 1. pozisyon etütleri çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Çalgının Korunması Ve Bakımı
+  hours: null
+  tymm_unit_id: 1386
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1386
+  summary: null
+  content_framework:
+  - Viyolanın Korunması ve Bakımı
+  outcomes:
+  - official_code: VİY.2.1.1
+    components:
+    - a) Viyolanın korunması ve bakımını gözlemlemek için amaç belirler.
+    - b) Koruma ve bakıma ilişkin veri toplar.
+    - c) Gözlemleri doğrultusunda topladığı verileri kaydeder.
+- position: 2
+  theme_number: 2
+  title: Boş Tellerde Yay Çekme-İtme
+  hours: 7
+  tymm_unit_id: 1387
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1387
+  summary: null
+  content_framework:
+  - Boş Tellerde Yay Çekme-İtme Hareketleri
+  outcomes:
+  - official_code: VİY.2.2.1
+    components:
+    - a) Yay çekme-itme hareketlerini çözümler.
+    - b) Boş tellerde yay çekme ve itme hareketlerini uygularken duruş ve tutuş pozisyonunu alır.
+    - c) Boş tellerde yay çekme-itme hareketlerini çalgıya özgü tekniklerle kullanır.
+    - ç) Boş tellerde yay çekme-itme hareketlerini müziksel bileşenlerle ilişkilendirerek uygular.
+- position: 3
+  theme_number: 3
+  title: Pozisyon Ve Açık Tel Çalışmaları
+  hours: 9
+  tymm_unit_id: 1388
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1388
+  summary: null
+  content_framework:
+  - Boş Teller
+  - 1. Pozisyon
+  - Açık Tel Çalışmaları
+  outcomes:
+  - official_code: VİY.2.3.1
+    components:
+    - a) Viyolanın boş tellerindeki notaları ve fiziksel yerlerini belirler.
+    - b) Boş teller üzerindeki notaların yerleri arasındaki sıralamayı ve ilişkileri belirler.
+  - official_code: VİY.2.3.2
+    components:
+    - a) Viyolada 1. pozisyonu çözümler.
+    - b) Viyolada 1. pozisyonda çalabilmek için çalgıya özgü duruş ve tutuş pozisyonunu alır.
+    - c) Viyolada 1. pozisyonu çalabilmek için uygun parmak ve yay tekniklerini kullanır.
+    - ç) Viyolada 1. pozisyonu müziksel bileşenlere uygun şekilde çalar.
+- position: 4
+  theme_number: 4
+  title: Düzeyime Uygun Etüt Çalışmaları Yapıyorum
+  hours: 12
+  tymm_unit_id: 1389
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1389
+  summary: null
+  content_framework:
+  - 1.Pozisyon
+  - Yay Kullanımı
+  - Etüt Çalışmaları
+  outcomes:
+  - official_code: VİY.2.4.1
+    components:
+    - a) Viyolada 1. pozisyon etütleri çözümler.
+    - b) Viyolada 1. pozisyon etütleri çalabilmek için çalgıya özgü duruş ve tutuş pozisyonunu alır.
+    - c) Viyolada 1. pozisyon etütleri çalabilmek için uygun parmak ve yay tekniklerini kullanır.
+    - ç) Viyolada 1. pozisyon etütleri müziksel bileşenlere uygun şekilde çalar.

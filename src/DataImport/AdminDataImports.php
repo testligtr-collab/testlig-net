@@ -33,6 +33,8 @@ final class AdminDataImports
 {
     public const KINDS = ['tymm', 'interactive', 'tigi', 'schools'];
     public const SCHOOL_LIST_FILE = 'data/schools/meb/okul-listesi.csv';
+    /** Programs written per request; the panel continues automatically until none are left. */
+    public const TYMM_BATCH = 20;
 
     public function __construct(
         private readonly OfficialTymmProgramYamlLoader $tymmLoader,
@@ -146,7 +148,7 @@ final class AdminDataImports
     }
 
     /**
-     * @return array{created: int, skipped: int}
+     * @return array{created: int, skipped: int, remaining: int}
      *
      * @throws AdminDataImportException
      */
@@ -193,11 +195,39 @@ final class AdminDataImports
             captureRequestHashes: false,
         ));
 
-        return $result;
+        return $result + ['remaining' => 0];
     }
 
     /**
-     * @return array{created: int, skipped: int}
+     * Next batch of an import the actor already confirmed with the password (the controller keeps that
+     * short-lived confirmation in the session). Re-plans from the committed files; never asks again.
+     *
+     * @return array{created: int, skipped: int, remaining: int}
+     *
+     * @throws AdminDataImportException
+     */
+    public function continueTymm(User $actor): array
+    {
+        if (!$this->activeUsers->isActiveVerifiedSuperAdmin($actor)) {
+            throw new AdminDataImportException('Veri aktarımını yalnız Süper Yönetici çalıştırabilir.');
+        }
+        try {
+            [$documents, $paths] = $this->tymmDocuments();
+            $plan = $this->tymm->plan($documents, $paths);
+
+            return $this->applyTymm($plan['plan']);
+        } catch (AdminDataImportException $exception) {
+            throw $exception;
+        } catch (CurriculumImportException $exception) {
+            throw new AdminDataImportException($exception->getMessage(), 0, $exception);
+        } catch (\InvalidArgumentException|\RuntimeException $exception) {
+            $this->logger->error('Admin data import continuation failed.', ['exception' => $exception]);
+            throw new AdminDataImportException('Aktarım tamamlanamadı. Ayrıntı sistem günlüğüne yazıldı.', 0, $exception);
+        }
+    }
+
+    /**
+     * @return array{created: int, skipped: int, remaining: int}
      */
     private function applyTymm(string $expectedPlan): array
     {
@@ -205,9 +235,9 @@ final class AdminDataImports
             throw new AdminDataImportException('Önizleme bilgisi eksik; sayfayı yenileyip tekrar dene.');
         }
         [$documents, $paths] = $this->tymmDocuments();
-        $result = $this->tymm->apply($documents, $paths, $expectedPlan);
+        $result = $this->tymm->apply($documents, $paths, $expectedPlan, self::TYMM_BATCH);
 
-        return ['created' => $result['counts']['program'], 'skipped' => 0];
+        return ['created' => $result['counts']['program'], 'skipped' => 0, 'remaining' => $result['remaining']];
     }
 
     /**

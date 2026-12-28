@@ -1,0 +1,102 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: spor_temelleri
+subject_name: Beden Eğitimi ve Sporun Temelleri
+program:
+  code: spor_temelleri_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 4
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: best_7_1_1
+  official_code: BEST.7.1.1
+  description: Özel gereksinimli bireylerin spora katılımını ve spor faaliyetlerini özetleyebilme
+- position: 2
+  code: best_7_2_1
+  official_code: BEST.7.2.1
+  description: Spor sakatlanmalarına ilişkin bilgileri özetleyebilme
+- position: 3
+  code: best_7_3_1
+  official_code: BEST.7.3.1
+  description: Egzersiz ve beslenme arasındaki ilişkiyi yansıtabilme
+- position: 4
+  code: best_7_4_1
+  official_code: BEST.7.4.1
+  description: Spor teknolojisini genelleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Özel Gereksinimli Bireylerde Spor
+  hours: 16
+  tymm_unit_id: 880
+  tymm_url: https://tymm.meb.gov.tr/x/unite/880
+  summary: null
+  content_framework:
+  - Özel Gereksinimlilik Nedenleri ve Türleri
+  - Dünya ve Türkiye'de İz Bırakmış Özel Gereksinimli Sporcular
+  - Özel Gereksinimli Spor Branşları
+  - Sporun Özel Gereksinimli Bireylerin Sosyalleşmelerine Olan Katkıları
+  outcomes:
+  - official_code: BEST.7.1.1
+    components:
+    - a) Farklı özel gereksinim gruplarındaki bireylerin spora katılımı hakkında çözümleme yapar.
+    - b) Özel gereksinimli bireylerin katıldığı spor branşlarının geçmişten günümüze gelişimi hakkında sınıflandırma yapar.
+    - c) Sporun bireylerin özelliklerinden bağımsız olarak toplumu bir araya getirme gücünü yorumlar.
+- position: 2
+  theme_number: 2
+  title: Spor Sakatlanmalarında İlk Yardım Bilgisi
+  hours: 18
+  tymm_unit_id: 881
+  tymm_url: https://tymm.meb.gov.tr/x/unite/881
+  summary: null
+  content_framework:
+  - Spor Sakatlanmaları ve Korunma Yolları, Sakatlanmalarında Yapılması Gereken İlk Yardım Uygulamaları
+  outcomes:
+  - official_code: BEST.7.2.1
+    components:
+    - a) Spor sakatlanmalarının nedenleri ile ilgili çözümleme yapar.
+    - b) Spor sakatlanmalarına ilişkin sınıflandırma yapar.
+    - c) Sakatlanmalardan korunmanın yollarını yorumlar.
+- position: 3
+  theme_number: 3
+  title: Sporcu Beslenmesi
+  hours: 18
+  tymm_unit_id: 882
+  tymm_url: https://tymm.meb.gov.tr/x/unite/882
+  summary: null
+  content_framework:
+  - Beslenmenin Egzersize Katkısı
+  - Sporcu Beslenmesinin Önemi
+  - Sağlıklı Yaşam Alışkanlıklarının Geliştirilmesi
+  outcomes:
+  - official_code: BEST.7.3.1
+    components:
+    - a) Egzersiz ve beslenme deneyimlerini gözden geçirir.
+    - b) Egzersiz ve beslenme deneyimine dayalı çıkarım yapar.
+    - c) Egzersiz ve beslenme ilişkisi hakkında ulaşılan çıkarımları değerlendirir.
+- position: 4
+  theme_number: 4
+  title: Spor Teknolojisi
+  hours: 16
+  tymm_unit_id: 883
+  tymm_url: https://tymm.meb.gov.tr/x/unite/883
+  summary: null
+  content_framework:
+  - Spor Teknolojisinin Unsurlarını Anlama
+  - Spor Teknolojisine Etki Eden Unsurlar ve Teknolojik Gelişmeler
+  - İnovasyon Kavramı
+  - Spor Teknolojisi ve İnovasyon Arasındaki İlişki
+  outcomes:
+  - official_code: BEST.7.4.1
+    components:
+    - a) Spor teknolojisi ile ilgili bilgi toplar.
+    - b) Spor teknolojisinde kullanılan materyallerin ortak özelliklerini belirler.
+    - c) Spor teknolojisinde kullanılan materyallerin ortak olmayan özelliklerini belirler.
+    - ç) Spor teknolojisinde kullanılan materyaller üzerinden önermede bulunur.

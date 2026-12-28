@@ -9,7 +9,7 @@ use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
 
 /**
- * Reads TYMM-2026 grade 1-8 program files. Read-only: it never touches the database.
+ * Reads TYMM-2026 grade 1-12 program files. Read-only: it never touches the database.
  */
 final class OfficialTymmProgramYamlLoader
 {

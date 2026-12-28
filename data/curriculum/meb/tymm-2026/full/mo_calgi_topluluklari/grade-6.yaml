@@ -1,0 +1,97 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_topluluklari
+subject_name: Çalgı Toplulukları (Müzik okulları)
+program:
+  code: mo_calgi_topluluklari_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 4
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ct_6_1_1
+  official_code: ÇT.6.1.1
+  description: 5/8, 7/8, 9/8'lik usullerdeki eserleri toplu olarak birlikte çalabilme
+- position: 2
+  code: c_t_6_2_1
+  official_code: Ç.T.6.2.1
+  description: Kürdi makam dizisindeki eserleri toplu çalabilme
+- position: 3
+  code: c_t_6_3_1
+  official_code: Ç.T.6.3.1
+  description: Hicaz makamı dizisindeki eserleri toplu çalabilme
+- position: 4
+  code: ct_6_4_1
+  official_code: ÇT.6.4.1
+  description: Nihavend makamı dizisindeki eserleri toplu çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: 5/8, 7/8, 9/8'lık Usullerle Toplu İcra
+  hours: 16
+  tymm_unit_id: 935
+  tymm_url: https://tymm.meb.gov.tr/x/unite/935
+  summary: null
+  content_framework:
+  - 5/8, 7/8, 9/8 Usulleri
+  outcomes:
+  - official_code: ÇT.6.1.1
+    components:
+    - a) 5/8, 7/8, 9/8'lik usullerdeki eserleri çözümler.
+    - b) 5/8, 7/8, 9/8'lik usullerdeki eserleri toplu çalmada çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) 5/8, 7/8, 9/8'lik usullerdeki eserleri toplu icra ederken çalgılara özgü teknikleri kullanır.
+    - ç) 5/8, 7/8, 9/8'lik usullerdeki eserleri toplu icra ederken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Kürdi Makamı Dizisiyle Toplu İcra
+  hours: 16
+  tymm_unit_id: 936
+  tymm_url: https://tymm.meb.gov.tr/x/unite/936
+  summary: null
+  content_framework:
+  - Kürdi Makam Dizisi
+  outcomes:
+  - official_code: Ç.T.6.2.1
+    components:
+    - a) Kürdi makam dizisindeki çalınacak eseri çözümler.
+    - b) Kürdi makam dizisindeki eserleri toplu çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Kürdi makam dizisindeki eserleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Kürdi makam dizisindeki eserleri toplu çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Hicaz Makamı Dizisiyle Toplu İcra
+  hours: 18
+  tymm_unit_id: 937
+  tymm_url: https://tymm.meb.gov.tr/x/unite/937
+  summary: null
+  content_framework:
+  - Hicaz Makamı
+  outcomes:
+  - official_code: Ç.T.6.3.1
+    components:
+    - a) Hicaz makamı dizisindeki çalınacak eseri çözümler.
+    - b) Hicaz makamı dizisindeki eserleri toplu çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Hicaz makamı dizisindeki eserleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Hicaz makamı dizisindeki eserleri toplu çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Nihavend Makamı Dizisiyle Toplu İcra
+  hours: 18
+  tymm_unit_id: 938
+  tymm_url: https://tymm.meb.gov.tr/x/unite/938
+  summary: null
+  content_framework:
+  - Nihavend Makamı
+  outcomes:
+  - official_code: ÇT.6.4.1
+    components:
+    - a) Nihavend makamı dizisindeki çalınacak eserleri çözümler.
+    - b) Nihavend makamı dizisindeki eserleri toplu çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Nihavend makamı dizisindeki eserleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Nihavend makamı dizisindeki eserleri toplu çalarken müziksel bileşenleri uygular.

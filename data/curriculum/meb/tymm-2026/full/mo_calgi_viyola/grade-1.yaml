@@ -1,0 +1,82 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyola
+subject_name: Bireysel Çalgı Eğitimi – Viyola (Müzik okulları)
+program:
+  code: mo_calgi_viyola_grade1_tymm
+  version: TYMM-2026
+  grade_level: 1
+expected_outcome_count: 4
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: viy_1_1_1
+  official_code: VİY.1.1.1
+  description: Çalgıları tanıyabilme
+- position: 2
+  code: viy_1_2_1
+  official_code: VİY.1.2.1
+  description: Çalgıların seslerini ayırt edebilme
+- position: 3
+  code: viy_1_3_1
+  official_code: VİY.1.3.1
+  description: Viyola çalgısını tanıyabilme
+- position: 4
+  code: viy_1_4_1
+  official_code: VİY.1.4.1
+  description: Viyolada duruş-tutuş pozisyonunu tanıyabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Çalgıları Tanıyorum
+  hours: 4
+  tymm_unit_id: 1382
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1382
+  summary: null
+  content_framework:
+  - Çalgıların Tanıtımı
+  outcomes:
+  - official_code: VİY.1.1.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Çalgı Seslerini Ayırt Ediyorum
+  hours: null
+  tymm_unit_id: 1383
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1383
+  summary: null
+  content_framework:
+  - Çalgılara Özgü Tınıları Ayırt Etme
+  - Sesin Oluşumunu Anlama
+  outcomes:
+  - official_code: VİY.1.2.1
+    components: []
+- position: 3
+  theme_number: 3
+  title: Çalgımı Tanıyorum (Viyola)
+  hours: 15
+  tymm_unit_id: 1384
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1384
+  summary: null
+  content_framework:
+  - Çalgımı Tanıyorum
+  outcomes:
+  - official_code: VİY.1.3.1
+    components: []
+- position: 4
+  theme_number: 4
+  title: Çalgımda Temel Davranışlar (Viyola)
+  hours: 10
+  tymm_unit_id: 1385
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1385
+  summary: null
+  content_framework:
+  - Viyolada Duruş ve Tutuş Pozisyonu
+  outcomes:
+  - official_code: VİY.1.4.1
+    components: []

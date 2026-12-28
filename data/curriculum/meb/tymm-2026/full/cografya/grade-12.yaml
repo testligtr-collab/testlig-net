@@ -1,0 +1,293 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: cografya
+subject_name: Coğrafya
+program:
+  code: cografya_grade12_tymm
+  version: TYMM-2026
+  grade_level: 12
+expected_outcome_count: 20
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: cog_12_1_1
+  official_code: COĞ.12.1.1
+  description: Geleceğin dünyasında coğrafya biliminin etkilerine ilişkin öngörüde bulunabilme
+- position: 2
+  code: cog_12_2_1
+  official_code: COĞ.12.2.1
+  description: Web tabanlı CBS ile oluşturulan tematik haritaları kullanarak uygulamalar yapabilme
+- position: 3
+  code: cog_12_3_1
+  official_code: COĞ.12.3.1
+  description: Toprak oluşum sürecini toprak türleri açısından yapılandırabilme
+- position: 4
+  code: cog_12_3_2
+  official_code: COĞ.12.3.2
+  description: Türkiye’de toprak kullanımının etkilerini sorgulayabilme
+- position: 5
+  code: cog_12_3_3
+  official_code: COĞ.12.3.3
+  description: Coğrafi faktörlerin dünya ve Türkiye’deki bitki örtüsünün çeşitliliği ve dağılışı üzerindeki etkisi hakkında haritalardan çıkarım yapabilmeDünya ve Türkiye’deki bitki örtüsünün dağılışını etkileyen coğrafi faktörlerin gösterildiği haritalarla bitki örtüsü dağılış haritalarını karşılaştırarak çıkarımlar yapar
+- position: 6
+  code: cog_12_4_1
+  official_code: COĞ.12.4.1
+  description: Kültür-mekân etkileşimini coğrafi açıdan sorgulayabilme
+- position: 7
+  code: cog_12_4_2
+  official_code: COĞ.12.4.2
+  description: Kültürel peyzajı sürdürülebilirlik açısından karşılaştırabilme
+- position: 8
+  code: cog_12_5_1
+  official_code: COĞ.12.5.1
+  description: Dünya ve Türkiye’deki ulaşım sistemlerinin gelişim sürecinde meydana gelen değişim ve sürekliliği algılayabilme
+- position: 9
+  code: cog_12_5_2
+  official_code: COĞ.12.5.2
+  description: Küresel ticaretin mekânsal bağlantılarını çözümleyebilme
+- position: 10
+  code: cog_12_5_3
+  official_code: COĞ.12.5.3
+  description: Turizm faaliyetlerinin dünya ve Türkiye’deki sosyal, kültürel, ekonomik, politik ve çevresel etkilerini sorgulayabilme
+- position: 11
+  code: cog_12_6_1
+  official_code: COĞ.12.6.1
+  description: Türkiye’de toprağın sürdürülebilir kullanımını sorgulayabilme
+- position: 12
+  code: cog_12_6_2
+  official_code: COĞ.12.6.2
+  description: Türkiye’deki bitki topluluklarında görülen değişim ve sürekliliği algılayabilme
+- position: 13
+  code: cog_12_6_3
+  official_code: COĞ.12.6.3
+  description: Türkiye ve farklı gelişmişlik seviyesine sahip ülkelerde çevre sorunlarının önlenmesi amacıyla hazırlanan politika ve uygulamaları karşılaştırabilme
+- position: 14
+  code: cog_12_6_4
+  official_code: COĞ.12.6.4
+  description: Doğal çevrenin korunması amacıyla yapılan organizasyon ve anlaşmaların etkisine ilişkin bilgi toplayabilme
+- position: 15
+  code: cog_12_6_5
+  official_code: COĞ.12.6.5
+  description: Dünya veya Türkiye’den örnek bir çevre sorununa yönelik çözüm önerisi geliştirebilme
+- position: 16
+  code: cog_12_6_6
+  official_code: COĞ.12.6.6
+  description: Doğal ve kültürel mirasa yönelik tehditleri ortadan kaldırmak için ihtiyaç duyulan uygulamalara karar verebilme
+- position: 17
+  code: cog_12_7_1
+  official_code: COĞ.12.7.1
+  description: Uluslararası birlikteliklerin anlaşmazlıklara sunduğu çözümleri tartışabilme
+- position: 18
+  code: cog_12_7_2
+  official_code: COĞ.12.7.2
+  description: Örnek ülkelerin ulaşım sistemlerini karşılaştırabilme
+- position: 19
+  code: cog_12_7_3
+  official_code: COĞ.12.7.3
+  description: Örnek bir ülkeyi ticari faaliyetleri açısından sentezleyebilme
+- position: 20
+  code: cog_12_7_4
+  official_code: COĞ.12.7.4
+  description: Örnek ülkelerin turizm faaliyetlerini karşılaştırabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Coğrafyanın Doğası
+  hours: 6
+  tymm_unit_id: 258
+  tymm_url: https://tymm.meb.gov.tr/x/unite/258
+  summary: null
+  content_framework:
+  - Geleceğin Dünyasında Coğrafya Bilimi
+  outcomes:
+  - official_code: COĞ.12.1.1
+    components:
+    - a) Coğrafya bilimiyle ilgili kanıtları ve kendi deneyimlerini bu bilimin gelecekteki etkileriyle ilişkilendirir.
+    - b) Coğrafya bilimiyle ilgili kanıtları ve kendi deneyimlerini bu bilimin gelecekteki etkileriyle ilişkilendirerek çıkarımda bulunur.
+- position: 2
+  theme_number: 2
+  title: Mekânsal Bilgi Teknolojileri
+  hours: 12
+  tymm_unit_id: 262
+  tymm_url: https://tymm.meb.gov.tr/x/unite/262
+  summary: null
+  content_framework:
+  - Web Tabanlı CBS Uygulamaları ve Tematik Haritalar
+  outcomes:
+  - official_code: COĞ.12.2.1
+    components:
+    - a) Web tabanlı CBS ile oluşturulan tematik haritaları okur.
+    - b) Web tabanlı CBS ile oluşturulan tematik haritaları çözümler.
+    - c) Web tabanlı CBS ile oluşturulan tematik haritalardan çıkarım yapar.
+    - ç) Web tabanlı CBS ile tematik haritalar oluşturur.
+- position: 3
+  theme_number: 3
+  title: Doğal Sistemler Ve Süreçler
+  hours: 18
+  tymm_unit_id: 272
+  tymm_url: https://tymm.meb.gov.tr/x/unite/272
+  summary: null
+  content_framework:
+  - Toprak Oluşumu
+  - Türkiye’de Toprakların Kullanımı
+  - Coğrafi Faktörlerin Bitki Türlerinin Çeşitliliği ve Dağılışına Etkisi
+  outcomes:
+  - official_code: COĞ.12.3.1
+    components:
+    - a) Toprak oluşumunu etkileyen faktörlerle toprak grupları arasındaki ilişkiyi ortaya koyar.
+    - b) Toprak oluşumunu etkileyen faktörler ve toprak gruplarıyla ilgili edindiği bilgilerden uyumlu bir bütün oluşturur.
+  - official_code: COĞ.12.3.2
+    components:
+    - a) Türkiye’de toprak kullanımının ekonomik, çevresel ve sosyokültürel etkilerine yönelik sorular sorar.
+    - b) Türkiye’de toprak kullanımının ekonomik, çevresel ve sosyokültürel etkilerine yönelik bilgi toplar.
+    - c) Türkiye’de toprak kullanımının ekonomik, çevresel ve sosyokültürel etkilerine yönelik topladığı bilgileri düzenler.
+    - ç) Türkiye’de toprak kullanımının ekonomik, çevresel ve sosyokültürel etkilerine yönelik düzenlediği bilgileri çözümler.
+    - d) Türkiye’de toprak kullanımının ekonomik, çevresel ve sosyokültürel etkilerine yönelik çözümlediği bilgilerden çıkardığı sonuçları paylaşır.
+  - official_code: COĞ.12.3.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Beşerî Sistemler Ve Süreçler
+  hours: 16
+  tymm_unit_id: 277
+  tymm_url: https://tymm.meb.gov.tr/x/unite/277
+  summary: null
+  content_framework:
+  - Kültür-Mekân Etkileşimi
+  - Kültürel Peyzaj ve Sürdürülebilirlik
+  outcomes:
+  - official_code: COĞ.12.4.1
+    components:
+    - a) Kültür-mekân etkileşimiyle ilgili sorular sorar.
+    - b) Kültür-mekân etkileşimiyle ilgili bilgi toplar.
+    - c) Kültür-mekân etkileşimiyle ilgili topladığı bilgileri düzenler.
+    - ç) Kültür-mekân etkileşimiyle ilgili düzenlediği bilgileri çözümler.
+    - d) Kültür-mekân etkileşimiyle ilgili çözümlediği bilgilerden sonuçlar çıkarır ve bu sonuçları paylaşır.
+  - official_code: COĞ.12.4.2
+    components:
+    - a) Farklı kültürel peyzajlara sahip yerleşmelerin mekânsal koşulları ve sürdürülebilirlik ölçütlerini tanımlar.
+    - b) Farklı kültürel peyzajlara sahip yerleşmelerin sürdürülebilirlik ölçütleriyle ilgili benzerliklerini listeler.
+    - c) Farklı kültürel peyzajlara sahip yerleşmelerin sürdürülebilirlik ölçütleriyle ilgili farklılıklarını listeler.
+- position: 5
+  theme_number: 5
+  title: Ekonomik Faaliyetler Ve Etkileri
+  hours: 20
+  tymm_unit_id: 280
+  tymm_url: https://tymm.meb.gov.tr/x/unite/280
+  summary: null
+  content_framework:
+  - Ulaşım Sistemleri
+  - Küresel Ticaret
+  - Turizm Faaliyetleri
+  outcomes:
+  - official_code: COĞ.12.5.1
+    components:
+    - a) Dünya ve Türkiye’deki ulaşım sistemlerinin gelişim sürecinde meydana gelen değişim ve sürekliliği coğrafi temsil ve veriler aracılığıyla karşılaştırır.
+    - b) Dünya ve Türkiye’deki ulaşım sistemlerinin gelişim sürecinde meydana gelen değişim ve sürekliliği sıralar.
+    - c) Dünya ve Türkiye’deki ulaşım sistemlerinin gelişim sürecinin neden ve sonuçlarını yorumlar.
+    - ç) Dünya ve Türkiye’deki ulaşım sistemlerinin gelişim sürecini sentezler.
+    - d) Dünya ve Türkiye’deki ulaşım sistemlerinin gelişim süreciyle ilgili kanıt ve gözlemlere dayalı öngörüde bulunur.
+  - official_code: COĞ.12.5.2
+    components:
+    - a) Küresel ticaret merkezlerini belirler.
+    - b) Küresel ticaret merkezleri arasındaki bağlantıları belirler.
+  - official_code: COĞ.12.5.3
+    components:
+    - a) Turizm faaliyetlerinin dünya ve Türkiye’deki sosyal, kültürel, ekonomik, politik ve çevresel etkilerine yönelik merak ettiği soruları sorar.
+    - b) Turizm faaliyetlerinin dünya ve Türkiye’deki sosyal, kültürel, ekonomik, politik ve çevresel etkilerine yönelik bilgi toplar.
+    - c) Turizm faaliyetlerinin dünya ve Türkiye’deki sosyal, kültürel, ekonomik, politik ve çevresel etkilerine yönelik topladığı bilgileri düzenler.
+    - ç) Turizm faaliyetlerinin dünya ve Türkiye’deki sosyal, kültürel, ekonomik, politik ve çevresel etkilerine yönelik düzenlediği bilgileri çözümler.
+    - d) Turizm faaliyetlerinin dünya ve Türkiye’deki sosyal, kültürel, ekonomik, politik ve çevresel etkilerine yönelik çözümlediği bilgilerden çıkardığı sonuçları paylaşır.
+- position: 6
+  theme_number: 6
+  title: Afetler Ve Sürdürülebilir Çevre
+  hours: 32
+  tymm_unit_id: 283
+  tymm_url: https://tymm.meb.gov.tr/x/unite/283
+  summary: null
+  content_framework:
+  - Türkiye’de Toprağın Sürdürülebilir Kullanımı
+  - Türkiye’de Bitki Türlerinin Değişim ve Sürekliliği
+  - Çevre Sorunlarının Önlenmesine Yönelik Politika ve Uygulamalar
+  - Çevresel Organizasyonlar ve Anlaşmalar
+  - Çevre Sorunlarına Çözümler
+  - Ortak Doğal ve Kültürel Miras
+  outcomes:
+  - official_code: COĞ.12.6.1
+    components:
+    - a) Türkiye’de toprağın sürdürülebilir kullanımıyla ilgili merak ettiği soruları sorar.
+    - b) Türkiye’de toprağın sürdürülebilir kullanımıyla ilgili bilgi toplar.
+    - c) Türkiye’de toprağın sürdürülebilir kullanımıyla ilgili topladığı bilgileri düzenler.
+    - ç) Türkiye’de toprağın sürdürülebilir kullanımıyla ilgili düzenlediği bilgileri çözümler.
+    - d) Türkiye’de toprağın sürdürülebilir kullanımıyla ilgili çözümlediği bilgilerden sonuçlar çıkararak bu sonuçları paylaşır.
+  - official_code: COĞ.12.6.2
+    components:
+    - a) Türkiye’de görülen bitki topluluklarını çeşitlilik ve mekânsal dağılış açısından karşılaştırır.
+    - b) Türkiye’de görülen bitki topluluklarını çeşitlilik ve mekânsal dağılış açısından sıralar.
+    - c) Türkiye’de görülen bitki topluluklarının zamansal değişimini neden ve sonuçlarıyla yorumlar.
+    - ç) Türkiye’de görülen bitki topluluklarını çeşitlilik ve mekânsal dağılış açısından sentezler.
+    - d) Türkiye’de görülen bitki topluluklarının geçmişteki ve bugünkü yapısına ilişkin bilgilere ve kendi gözlemlerine dayanarak öngörülerde bulunur.
+  - official_code: COĞ.12.6.3
+    components:
+    - a) Türkiye ve farklı gelişmişlik düzeyine sahip ülkelerdeki çevre sorunlarının önlenmesi amacıyla hazırlanan politika ve uygulamaları belirler.
+    - b) Türkiye ve farklı gelişmişlik düzeyine sahip ülkelerdeki çevre sorunlarının önlenmesi amacıyla hazırlanan politika ve uygulamaların benzerliklerini listeler.
+    - c) Türkiye ve farklı gelişmişlik düzeyine sahip ülkelerdeki çevre sorunlarının önlenmesi amacıyla hazırlanan politika ve uygulamaların farklılıklarını listeler.
+  - official_code: COĞ.12.6.4
+    components:
+    - a) Doğal çevrenin korunması ve yönetilmesi amacıyla yapılan organizasyon ve anlaşmaların etkilerine ilişkin bilgi toplamada kullanacağı araçları belirler.
+    - b) Doğal çevrenin korunması ve yönetilmesi amacıyla yapılan organizasyon ve anlaşmaların etkilerine ilişkin bilgi toplar.
+    - c) Doğal çevrenin korunması ve yönetilmesi amacıyla yapılan organizasyon ve anlaşmaların etkilerine ilişkin topladığı bilgileri doğrular.
+    - ç) Doğal çevrenin korunması ve yönetilmesi amacıyla yapılan organizasyon ve anlaşmaların etkilerine ilişkin doğruladığı bilgileri kaydeder.
+  - official_code: COĞ.12.6.5
+    components:
+    - a) Dünya veya Türkiye’den örnek bir çevre sorununun nedenlerini yapılandırır.
+    - b) Dünya veya Türkiye’den örnek bir çevre sorununun nedenlerini özetler.
+    - c) Dünya veya Türkiye’den örnek bir çevre sorununun çözümüne ilişkin gözlem, bilgi veya verilere dayalı tahminde bulunur.
+    - ç) Dünya veya Türkiye’den örnek bir çevre sorununun çözümüne yönelik önermeler üzerinden akıl yürütür.
+    - d) Dünya veya Türkiye’den örnek bir çevre sorununun çözümüne ilişkin değerlendirmelerde bulunur.
+  - official_code: COĞ.12.6.6
+    components:
+    - a) Doğal ve kültürel mirasa yönelik tehditleri ortadan kaldırma sürecinde amacını belirler.
+    - b) Doğal ve kültürel mirasa yönelik tehditleri ortadan kaldırmak için neler yapılması gerektiği konusunda bilgi toplar.
+    - c) Doğal ve kültürel mirasa yönelik tehditleri ortadan kaldırmak için neler yapılması gerektiği konusunda alternatif önermeler oluşturur.
+    - ç) Doğal ve kültürel mirasa yönelik tehditleri ortadan kaldırmak için oluşturduğu alternatif önermeler üzerinde mantıksal denetleme yapar.
+    - d) Doğal ve kültürel mirasa yönelik tehditleri ortadan kaldırmak için ihtiyaç duyduğu uygulamalarla ilgili seçim yapar.
+    - e) Doğal ve kültürel mirasa yönelik tehditleri ortadan kaldırmak için seçtiği uygulamalar üzerinde yansıtma yapar.
+- position: 7
+  theme_number: 7
+  title: Bölgeler, Ülkeler Ve Küresel Bağlantılar
+  hours: 34
+  tymm_unit_id: 285
+  tymm_url: https://tymm.meb.gov.tr/x/unite/285
+  summary: null
+  content_framework:
+  - Uluslararası Birliktelik ve Anlaşmazlıklar
+  - 'Ulaşım Sistemleri: Örnek Ülkeler'
+  - 'Ticari Faaliyetler: Örnek Ülke'
+  - 'Turizm Faaliyetleri: Örnek Ülkeler'
+  outcomes:
+  - official_code: COĞ.12.7.1
+    components:
+    - a) Uluslararası birlikteliklerin anlaşmazlıklara sunduğu çözümlerle ilgili mantıksal temellendirme yapar.
+    - b) Uluslararası birlikteliklerin anlaşmazlıklara sunduğu çözümlerle ilgili mantıksal tutarsızlık ve geçersizlikleri tespit eder.
+    - c) Uluslararası birlikteliklerin anlaşmazlıklara sunduğu çözümleri kabul eder veya çürütür.
+  - official_code: COĞ.12.7.2
+    components:
+    - a) Örnek ülkelerin ulaşım sistemlerinin genel özelliklerini tanımlar.
+    - b) Örnek ülkelerin ulaşım sistemlerinin benzerliklerini listeler.
+    - c) Örnek ülkelerin ulaşım sistemlerinin farklılıklarını listeler.
+  - official_code: COĞ.12.7.3
+    components:
+    - a) Örnek verilen ülkenin ticari faaliyetlerini belirler.
+    - b) Örnek verilen ülke ile diğer ülkeler arasında ticari faaliyetler yönünden ilişki kurar.
+    - c) Örnek verilen ülkenin ticari faaliyetlerine yönelik özgün bir ürün oluşturur.
+  - official_code: COĞ.12.7.4
+    components:
+    - a) Örnek ülkelerin turizm faaliyetlerinin genel özelliklerini tanımlar.
+    - b) Örnek ülkelerin turizm faaliyetlerinin benzerliklerini listeler.
+    - c) Örnek ülkelerin turizm faaliyetlerinin farklılıklarını listeler.

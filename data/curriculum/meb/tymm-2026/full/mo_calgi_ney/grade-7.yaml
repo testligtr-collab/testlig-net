@@ -1,0 +1,148 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_ney
+subject_name: Bireysel Çalgı Eğitimi – Ney (Müzik okulları)
+program:
+  code: mo_calgi_ney_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 9
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ney_7_1_1
+  official_code: NEY.7.1.1
+  description: Farklı nota sürelerinde yazılmış etütleri non legato çalabilme
+- position: 2
+  code: ney_7_1_2
+  official_code: NEY.7.1.2
+  description: Farklı nota sürelerinde yazılmış, etütleri legato çalabilme
+- position: 3
+  code: ney_7_1_3
+  official_code: NEY.7.1.3
+  description: Farklı nota sürelerinde yazılmış, etütleri staccato, çalabilme
+- position: 4
+  code: ney_7_2_1
+  official_code: NEY.7.2.1
+  description: Farklı nota sürelerinde yazılmış, etütlerde el-kol ile vibrato tekniğini uygulayarak çalabilme
+- position: 5
+  code: ney_7_2_2
+  official_code: NEY.7.2.2
+  description: Farklı nota sürelerinde yazılmış, etütlerde parmak ile vibrato tekniğini uygulayarak çalabilme
+- position: 6
+  code: ney_7_2_3
+  official_code: NEY.7.2.3
+  description: Farklı nota sürelerinde yazılmış, etütlerde nefes ile vibrato tekniğini uygulayarak çalabilme
+- position: 7
+  code: ney_7_3_1
+  official_code: NEY.7.3.1
+  description: Hüseyni makamında Türk müziği eserlerini çalabilme
+- position: 8
+  code: ney_7_3_2
+  official_code: NEY.7.3.2
+  description: Hicaz makamında Türk müziği eserlerini çalabilme
+- position: 9
+  code: ney_7_4_1
+  official_code: NEY.7.4.1
+  description: Nim hisar, eviç ve nim şehnaz notalarını çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Neyde Nüanslar Ve Uygulamaları 1
+  hours: 18
+  tymm_unit_id: 1229
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1229
+  summary: null
+  content_framework:
+  - Neyde nüans ve vibrato teknikleri kullanılır
+  outcomes:
+  - official_code: NEY.7.1.1
+    components:
+    - a) Non legato tekniğini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Etütleri yapısına uygun olarak non legato çalar.
+  - official_code: NEY.7.1.2
+    components:
+    - a) Legato tekniğini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Etütleri yapısına uygun olarak legato çalar.
+  - official_code: NEY.7.1.3
+    components:
+    - a) Staccato tekniğini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Etütleri yapısına uygun olarak staccato çalar.
+- position: 2
+  theme_number: 2
+  title: Neyde Nüanslar Ve Uygulamaları 2
+  hours: 18
+  tymm_unit_id: 1230
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1230
+  summary: null
+  content_framework:
+  - Neyde Nüans ve Vibrato Teknikleri
+  outcomes:
+  - official_code: NEY.7.2.1
+    components:
+    - a) El-kol ile vibrato tekniğini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Etütleri çalarken yapısına uygun şekilde el ve kol kullanarak vibrato tekniğini kullanır.
+  - official_code: NEY.7.2.2
+    components:
+    - a) Parmak ile vibrato tekniğini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Etütleri yapısına uygun olarak parmak ile vibrato tekniğini uygulayarak çalar.
+  - official_code: NEY.7.2.3
+    components:
+    - a) Nefes ile vibrato tekniğini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Etütleri yapısına uygun olarak nefes ile vibrato tekniğini uygulayarak çalar
+- position: 3
+  theme_number: 3
+  title: Neyde Makamlar Ve Uygulamaları 4
+  hours: 16
+  tymm_unit_id: 1231
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1231
+  summary: null
+  content_framework:
+  - Hüseyni ve Hicaz Makamlarında Türk Müziği Eserleri
+  outcomes:
+  - official_code: NEY.7.3.1
+    components:
+    - a) Hüseyni makamında Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak hüseyni makamında Türk müziği eserlerini çalar.
+  - official_code: NEY.7.3.2
+    components:
+    - a) Hicaz makamında Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak hicaz makamında Türk müziği eserlerini çalar.
+- position: 4
+  theme_number: 4
+  title: Neyde İkinci Ve Üçüncü Kademe Ses Alanında Ara Sesler
+  hours: 16
+  tymm_unit_id: 1232
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1232
+  summary: null
+  content_framework:
+  - Neyde İkinci ve Üçüncü Kademede Yer Alan Ara Sesler
+  - İkinci ve Üçüncü Kademede Yer Alan Ara Seslerin Çalınması
+  outcomes:
+  - official_code: NEY.7.4.1
+    components:
+    - a) Nim hisar, eviç ve nim şehnaz notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.

@@ -1,0 +1,97 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_baglama
+subject_name: Bireysel Çalgı Eğitimi – Bağlama (Müzik okulları)
+program:
+  code: mo_calgi_baglama_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 5
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: bagl_4_1_1
+  official_code: BAĞL.4.1.1
+  description: Bağlamada oktav sesleri çalabilme
+- position: 2
+  code: bagl_4_2_1
+  official_code: BAĞL.4.2.1
+  description: Bağlamada koma seslerini çalabilme
+- position: 3
+  code: bagl_4_3_1
+  official_code: BAĞL.4.3.1
+  description: Bağlamada hüseyni makamını çalabilme
+- position: 4
+  code: bagl_4_3_2
+  official_code: BAĞL.4.3.2
+  description: Bağlamada kürdi makamını çalabilme
+- position: 5
+  code: bagl_4_3_3
+  official_code: BAĞL.4.3.3
+  description: Bağlamada hicaz makamını çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Bağlamada Oktav Notaları Öğreniyorum
+  hours: 1
+  tymm_unit_id: 1130
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1130
+  summary: null
+  content_framework:
+  - Bağlamada Oktav Sesler
+  outcomes:
+  - official_code: BAĞL.4.1.1
+    components:
+    - a) Bağlama ile oktav sesleri çözümler.
+    - b) Bağlama ile oktav seslerini çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlama ile oktav seslerini çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Bağlama ile oktav seslerin müziksel bileşenlerini uygular.
+- position: 2
+  theme_number: 2
+  title: Bağlamada Koma Perdeleri Öğreniyorum
+  hours: 10
+  tymm_unit_id: 1132
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1132
+  summary: null
+  content_framework:
+  - Bağlamada Koma Sesler
+  outcomes:
+  - official_code: BAĞL.4.2.1
+    components:
+    - a) Bağlamadaki koma sesleri çözümler.
+    - b) Bağlama ile koma seslerini çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlama ile koma seslerini çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Bağlama ile koma seslerinin müziksel bileşenlerini uygular.
+- position: 3
+  theme_number: 3
+  title: Bağlamada Temel Makamları Öğreniyorum
+  hours: 48
+  tymm_unit_id: 1133
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1133
+  summary: null
+  content_framework:
+  - Bağlamada Makamlar
+  outcomes:
+  - official_code: BAĞL.4.3.1
+    components:
+    - a) Bağlamada hüseyni makamını çözümler.
+    - b) Bağlama ile hüseyni makamını çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlama ile hüseyni makamını çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Bağlama ile hüseyni makamının müziksel bileşenlerini uygular.
+  - official_code: BAĞL.4.3.2
+    components:
+    - a) Bağlamada kürdi makamını çözümler.
+    - b) Bağlama ile kürdi makamını çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlama ile kürdi makamını çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Bağlama ile kürdi makamının müziksel bileşenlerini uygular.
+  - official_code: BAĞL.4.3.3
+    components:
+    - a) Bağlamada hicaz makamını çözümler.
+    - b) Bağlama ile hicaz makamını çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlama ile hicaz makamını çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Bağlama ile hicaz makamının müziksel bileşenlerini uygular.

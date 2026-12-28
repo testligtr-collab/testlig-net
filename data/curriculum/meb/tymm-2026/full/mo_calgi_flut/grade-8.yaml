@@ -1,0 +1,161 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_flut
+subject_name: Bireysel Çalgı Eğitimi – Flüt (Müzik okulları)
+program:
+  code: mo_calgi_flut_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 10
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: flt_8_1_1
+  official_code: FLT.8.1.1
+  description: Çarpma süslemesiyle çalabilme
+- position: 2
+  code: flt_8_1_2
+  official_code: FLT.8.1.2
+  description: Trill süslemesiyle çalabilme
+- position: 3
+  code: flt_8_2_1
+  official_code: FLT.8.2.1
+  description: Flütte “3. oktav do diyez, 3. oktav re“ seslerini çalabilme
+- position: 4
+  code: flt_8_2_2
+  official_code: FLT.8.2.2
+  description: Flütte “3. oktav mi, 3. oktav mi bemol“ seslerini çalabilme
+- position: 5
+  code: flt_8_2_3
+  official_code: FLT.8.2.3
+  description: Flütte “3. oktav fa, 3. oktav fa diyez“ seslerini çalabilme
+- position: 6
+  code: flt_8_2_4
+  official_code: FLT.8.2.4
+  description: Flütte “3. oktav sol“ seslerini çalabilme
+- position: 7
+  code: flt_8_3_1
+  official_code: FLT.8.3.1
+  description: Dört diyez ve dört bemole kadar alan gam ve arpejleri çalabilme
+- position: 8
+  code: flt_8_4_1
+  official_code: FLT.8.4.1
+  description: Flütte “3. oktav sol diyez/la bemol“ sesini çalabilme
+- position: 9
+  code: flt_8_4_2
+  official_code: FLT.8.4.2
+  description: Flütte “3. oktav la, 3. oktav la diyez/si bemol“ seslerini çalabilme
+- position: 10
+  code: flt_8_4_3
+  official_code: FLT.8.4.3
+  description: Flütte “3. oktav si ve 3. oktav do“ seslerini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Süsleme Çeşitleri
+  hours: 12
+  tymm_unit_id: 1260
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1260
+  summary: null
+  content_framework:
+  - Çarpma Süslemesi Öğretimi ve Uygulanması
+  - Tril Süslemesinin Öğretimi ve Uygulanması
+  outcomes:
+  - official_code: FLT.8.1.1
+    components:
+    - a) Çarpma süslemesi içeren etüt, egzersiz ve eserleri çözümler.
+    - b) Çarpma süslemesi içeren etüt, egzersiz ve eserleri çalabilmek için doğru duruş ve tutuş pozisyonu alır.
+    - c) Çarpma süslemesi içeren etüt, egzersiz ve eserleri çalarken flüte özgü teknikleri kullanır.
+    - ç) Çarpma süslemesi içeren etüt, egzersiz ve eserlerde müziksel bileşenleri uygular.
+  - official_code: FLT.8.1.2
+    components:
+    - a) Trill süslemesi içeren etüt, egzersiz ve eserleri çözümler.
+    - b) Trill süslemesi içeren etüt, egzersiz ve eserleri çalabilmek için doğru duruş ve tutuş pozisyonu alır.
+    - c) Trill süslemesi içeren etüt, egzersiz ve eserleri çalarken flüte özgü teknikleri kullanır.
+    - ç) Trill süslemesi içeren etüt, egzersiz ve eserlerde müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Flütte 3. Oktav Sesler-1
+  hours: 15
+  tymm_unit_id: 1261
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1261
+  summary: null
+  content_framework:
+  - 3. oktav Do Diyez, Re, Mi, Mi Bemol, Fa, Fa Diyez, Sol Seslerinin Doğru Çalınması
+  - Nefes Basıncının Ses Üzerindeki Etkileri
+  outcomes:
+  - official_code: FLT.8.2.1
+    components:
+    - a) 3. oktav do diyez, 3. oktav re seslerini çözümler.
+    - b) 3. oktav do diyez, 3. oktav re seslerini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) 3. oktav do diyez, 3. oktav re seslerini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Etüt, egzersiz ve eser çalarken müziksel bileşenleri uygular.
+  - official_code: FLT.8.2.2
+    components:
+    - a) 3. oktav mi, 3. oktav mi bemol seslerini çözümler.
+    - b) 3. oktav mi, 3. oktav mi bemol seslerini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) 3. oktav mi, 3. oktav mi bemol seslerini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Etüt, egzersiz ve eser çalarken müziksel bileşenleri uygular.
+  - official_code: FLT.8.2.3
+    components:
+    - a) 3. oktav fa, 3. oktav fa diyez seslerini çözümler.
+    - b) 3. oktav fa, 3. oktav fa diyez seslerini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) 3. oktav fa, 3. oktav fa diyez seslerini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Etüt, egzersiz ve eser çalarken müziksel bileşenleri uygular.
+  - official_code: FLT.8.2.4
+    components:
+    - a) 3. oktav sol sesini çözümler.
+    - b) 3. oktav sol sesini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) 3. oktav sol sesini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Etüt, egzersiz ve eser çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Gamlar Ve Arpejler
+  hours: 10
+  tymm_unit_id: 1262
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1262
+  summary: null
+  content_framework:
+  - Gam ve Arpejlerdeki Ton Değişimleri ve Karakteristik Özellikleri
+  - Farklı Gamların Tınısal Farklarını Gözlemleme
+  - Gam ve Arpej Çalışmalarını Kısa Etütler ve Eserlerde Uygulama
+  outcomes:
+  - official_code: FLT.8.3.1
+    components:
+    - a) Dört diyez ve dört bemole kadar alan gam ve arpejleri çözümler.
+    - b) Dört diyez ve dört bemole kadar alan gam ve arpejleri çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) Dört diyez ve dört bemole kadar alan gam ve arpejleri çalarken flüte özgü teknikleri kullanır.
+    - ç) Dört diyez ve dört bemole kadar alan gam ve arpejleri çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Flütte 3. Oktav Sesler-2
+  hours: 18
+  tymm_unit_id: 1263
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1263
+  summary: null
+  content_framework:
+  - 3. Oktav Sol Diyez/La Bemol, La, La Diyez/Si Bemol, Si ve Do Seslerinin Doğru Teknikle Çalınması
+  outcomes:
+  - official_code: FLT.8.4.1
+    components:
+    - a) 3. oktav sol diyez/la bemol sesini çözümler.
+    - b) 3. oktav sol diyez/la bemol sesini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) 3. oktav sol diyez/la bemol sesini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Etüt, egzersiz ve eser çalarken müziksel bileşenleri uygular.
+  - official_code: FLT.8.4.2
+    components:
+    - a) 3. oktav la, 3. oktav la diyez/si bemol seslerini çözümler.
+    - b) 3. oktav la, 3. oktav la diyez/si bemol seslerini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) 3. oktav la, 3. oktav la diyez/si bemol seslerini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Etüt, egzersiz ve eser çalarken müziksel bileşenleri uygular.
+  - official_code: FLT.8.4.3
+    components:
+    - a) 3. oktav si ve 3. oktav do seslerini çözümler.
+    - b) 3. oktav si ve 3. oktav do seslerini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) 3. oktav si ve 3. oktav do seslerini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Etüt, egzersiz ve eser çalarken müziksel bileşenleri uygular.

@@ -1,0 +1,123 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: spor_temelleri
+subject_name: Beden Eğitimi ve Sporun Temelleri
+program:
+  code: spor_temelleri_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 6
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: best_6_1_1
+  official_code: BEST.6.1.1
+  description: İnsan vücudunun temel anatomik yapılarını sorgulayabilme
+- position: 2
+  code: best_6_1_2
+  official_code: BEST.6.1.2
+  description: Egzersizin insan vücudu üzerine olan etkilerini sorgulayabilme
+- position: 3
+  code: best_6_2_1
+  official_code: BEST.6.2.1
+  description: Yaşam boyu sporun etkilerini özetleyebilme
+- position: 4
+  code: best_6_2_2
+  official_code: BEST.6.2.2
+  description: Fiziksel uygunluk kavramlarını sorgulayabilme
+- position: 5
+  code: best_6_3_1
+  official_code: BEST.6.3.1
+  description: Sporun birey ve toplum üzerindeki sosyolojik etkilerini yorumlayabilme
+- position: 6
+  code: best_6_4_1
+  official_code: BEST.6.4.1
+  description: Spor psikolojisinin sporcu performansı üzerindeki etkilerini sorgulayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: İnsan Vücudunun Temel Anatomisi
+  hours: 20
+  tymm_unit_id: 876
+  tymm_url: https://tymm.meb.gov.tr/x/unite/876
+  summary: null
+  content_framework:
+  - İnsanın temel anatomi ve fizyolojisini anlama
+  - Egzersizin vücuda etkisini analiz etme
+  outcomes:
+  - official_code: BEST.6.1.1
+    components:
+    - a) İnsan vücudunun temel anatomik yapılarını tanımlar.
+    - b) İnsan vücudunun temel anatomik yapıları hakkında sorular sorar.
+    - c) İnsan vücudunun temel anatomik yapıları hakkında bilgi toplar.
+    - ç) İnsan vücudunun temel anatomik yapıları hakkında toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) İnsan vücudunun temel anatomik yapıları hakkında toplanan bilgiler üzerinde çıkarım yapar.
+  - official_code: BEST.6.1.2
+    components:
+    - a) Egzersizin vücudun sistemleri üzerine olan etkileri hakkında mevcut bilgisi dâhilinde varsayımda bulunur.
+    - b) Egzersizin vücudun sistemleri üzerine olan etkileri hakkında örüntüleri listeler.
+    - c) Egzersizin vücudun sistemleri üzerine olan etkilerini karşılaştırır.
+    - ç) Egzersizin vücudun sistemleri üzerine olan etkileri hakkında önerme sunar.
+    - d) Egzersizin vücudun sistemleri üzerine olan etkilerini değerlendirir.
+- position: 2
+  theme_number: 2
+  title: Aktif Yaşam Ve Zindelik
+  hours: 18
+  tymm_unit_id: 877
+  tymm_url: https://tymm.meb.gov.tr/x/unite/877
+  summary: null
+  content_framework:
+  - Yaşam Boyu Spor
+  - Fiziksel Uygunluk
+  outcomes:
+  - official_code: BEST.6.2.1
+    components:
+    - a) Yaşam boyu spor kavramı ile ilgili çözümleme yapar.
+    - b) Yaşam boyu sporun psikolojik, fiziksel ve sosyal etkilerini sınıflandırır.
+    - c) Yaşam boyu sporun birey ve toplum üzerine etkilerini yorumlar.
+  - official_code: BEST.6.2.2
+    components:
+    - a) Fiziksel uygunluk kavramlarını tanımlar.
+    - b) Fiziksel uygunluk kavramları hakkında sorular sorar.
+    - c) Fiziksel uygunluk kavramları hakkında bilgi toplar.
+    - ç) Fiziksel uygunluk kavramları hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Fiziksel uygunluk kavramları hakkında çıkarım yapar.
+- position: 3
+  theme_number: 3
+  title: Toplum Ve Spor
+  hours: 12
+  tymm_unit_id: 878
+  tymm_url: https://tymm.meb.gov.tr/x/unite/878
+  summary: null
+  content_framework:
+  - Toplum ve Sporun Temel Kavramları
+  - Sporun Toplumdaki Yeri
+  outcomes:
+  - official_code: BEST.6.3.1
+    components:
+    - a) Sporun birey ve toplum üzerindeki sosyolojik etkilerini inceler.
+    - b) Sporun birey ve toplum üzerindeki sosyolojik önemini bağlamdan kopmadan dönüştürür.
+    - c) Kendi cümleleriyle sporun birey ve toplum üzerindeki sosyolojik etkilerini yeniden ifade eder.
+- position: 4
+  theme_number: 4
+  title: Birey Ve Spor
+  hours: 18
+  tymm_unit_id: 879
+  tymm_url: https://tymm.meb.gov.tr/x/unite/879
+  summary: null
+  content_framework:
+  - Spor Psikolojisinin Temel Kavramları
+  - Spor Psikolojisinin Sporcu Performansı Üzerindeki Etkileri
+  outcomes:
+  - official_code: BEST.6.4.1
+    components:
+    - a) Psikoloji ve spor psikolojisi kavramlarını tanımlar.
+    - b) Spor psikolojisinin temel kavramları hakkında sorular sorar.
+    - c) Spor psikolojisinin sporcu performansı üzerine etkileri ile ilgili bilgi toplar.
+    - ç) Spor psikolojisinin sporcu performansı üzerine etkileri ile ilgili topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Spor psikolojisinin sporcu performansı üzerine etkileri ile ilgili topladığı bilgiler üzerinde çıkarım yapar.

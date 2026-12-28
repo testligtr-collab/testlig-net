@@ -1,0 +1,108 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyolonsel
+subject_name: Bireysel Çalgı Eğitimi – Viyolonsel (Müzik okulları)
+program:
+  code: mo_calgi_viyolonsel_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: vls_4_1_1
+  official_code: VLS.4.1.1
+  description: Yayın farklı bölümlerini kullanarak etüt çalabilme
+- position: 2
+  code: vls_4_2_1
+  official_code: VLS.4.2.1
+  description: Detaşe tekniğini kullanarak etüt çalabilme
+- position: 3
+  code: vls_4_2_2
+  official_code: VLS.4.2.2
+  description: Legato tekniğini kullanarak etüt çalabilme
+- position: 4
+  code: vls_4_3_1
+  official_code: VLS.4.3.1
+  description: Diyez, bemol ve natürel işaretlerinin görevlerini karşılaştırabilme
+- position: 5
+  code: vls_4_3_2
+  official_code: VLS.4.3.2
+  description: Diyez, bemol ve natürel işaretlerinin klavye üzerindeki yerlerine göre çalabilme
+- position: 6
+  code: vls_4_3_3
+  official_code: VLS.4.3.3
+  description: Batı müziğindeki ses değiştirici işaretlerle eser çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Yayın Bölümleri
+  hours: 14
+  tymm_unit_id: 1420
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1420
+  summary: null
+  content_framework:
+  - Yayın Bölümleri
+  outcomes:
+  - official_code: VLS.4.1.1
+    components:
+    - a) Yayın farklı bölümlerini kullanacağı etüdü çözümler.
+    - b) Yayın farklı bölümlerini kullanmak için duruş ve tutuş pozisyonunu alır.
+    - c) Yayın uç, orta ve dip bölümlerini çalgıya özgü teknikle kullanır.
+    - ç) Yayın farklı bölgelerini kullanarak etüt çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Yay Teknikleri 1
+  hours: 24
+  tymm_unit_id: 1421
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1421
+  summary: null
+  content_framework:
+  - Detaşe Tekniği
+  - Legato Tekniği
+  outcomes:
+  - official_code: VLS.4.2.1
+    components:
+    - a) Detaşe tekniğini kullanacağı etüdü çözümler.
+    - b) Detaşe tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Detaşe tekniğini çalgıya özgü teknikle kullanır.
+    - ç) Detaşe tekniği ile etüt çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.4.2.2
+    components:
+    - a) Legato tekniğini kullanacağı etüdü çözümler.
+    - b) Legato tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Legato tekniğini çalgıya özgü teknikle kullanır.
+    - ç) Legato tekniği ile etüt çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Tellerdeki Yolculuğum Genişliyor
+  hours: 30
+  tymm_unit_id: 1422
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1422
+  summary: null
+  content_framework:
+  - Diyez/Bemol/Natürel İşaretleri
+  - Müzikal İfade
+  outcomes:
+  - official_code: VLS.4.3.1
+    components:
+    - a) Diyez, bemol ve natürel işaretlerinin özelliklerini belirler.
+    - b) Diyez, bemol ve natürel işaretlerinin benzerliklerini listeler.
+    - c) Diyez, bemol ve natürel işaretlerinin farklılıklarını listeler.
+  - official_code: VLS.4.3.2
+    components:
+    - a) Diyez, bemol ve natürel işaretlerini çalacağı etüdü çözümler.
+    - b) Diyez, bemol ve natürel işaretlerini çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Diyez, bemol ve natürel işaretlerini çalgıya özgü tekniklerle kullanır.
+    - ç) Diyez, bemol ve natürel işaretlerini çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.4.3.3
+    components:
+    - a) Batı müziğindeki ses değiştirici işaretlerin kullanıldığı eseri çözümler.
+    - b) Batı müziğindeki ses değiştirici işaretleri çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) Batı müziğindeki ses değiştirici işaretleri çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Batı müziğindeki ses değiştirici işaretleri çalarken müziksel bileşenleri uygular.

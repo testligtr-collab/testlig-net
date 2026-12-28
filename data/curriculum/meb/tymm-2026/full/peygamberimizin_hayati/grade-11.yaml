@@ -1,0 +1,160 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: peygamberimizin_hayati
+subject_name: Peygamberimizin Hayatı
+program:
+  code: peygamberimizin_hayati_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+expected_outcome_count: 10
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ph_11_1_1
+  official_code: PH.11.1.1
+  description: İslam Öncesi Dönem’deki Yesrib ile Hicaz bölgesinin önemli şehirlerini karşılaştırabilme
+- position: 2
+  code: ph_11_1_2
+  official_code: PH.11.1.2
+  description: Akabe Biatleri konusunda genelleme yapabilme
+- position: 3
+  code: ph_11_1_3
+  official_code: PH.11.1.3
+  description: Medine’nin İslam devletinin merkezi olma sürecini özetleyebilme
+- position: 4
+  code: ph_11_1_4
+  official_code: PH.11.1.4
+  description: Hz. Peygamber’in toplumun diğer kesimleriyle ilişkilerini değerlendirebilme
+- position: 5
+  code: ph_11_2_1
+  official_code: PH.11.2.1
+  description: Hz. Ali’nin hayatı ve şahsiyeti hakkında çözümleme yapabilme
+- position: 6
+  code: ph_11_2_2
+  official_code: PH.11.2.2
+  description: Hz. Ali’nin tebliğ sürecindeki rolünü yorumlayabilme
+- position: 7
+  code: ph_11_3_1
+  official_code: PH.11.3.1
+  description: Mekke’nin fethine giden süreci yapılandırabilme
+- position: 8
+  code: ph_11_3_2
+  official_code: PH.11.3.2
+  description: Hz. Peygamber’in Mekke’nin fethi sırasındaki tutumu konusunda sentez yapabilme
+- position: 9
+  code: ph_11_3_3
+  official_code: PH.11.3.3
+  description: Mekke’nin fethinin İslam tarihi açısından önemini sorgulayabilme
+- position: 10
+  code: ph_11_4_1
+  official_code: PH.11.4.1
+  description: İsra ve miraç hadiselerine verilen tepkilerle ilgili eleştirel düşünebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: 'Peygamberimizin Hayatında Önemli Bir Şehir: Medine'
+  hours: 22
+  tymm_unit_id: 226
+  tymm_url: https://tymm.meb.gov.tr/x/unite/226
+  summary: null
+  content_framework:
+  - Hicaz’ın Önemli Şehirlerinden Yesrib
+  - Yesrib’den Medine’ye
+  - İslam Devleti’nin Merkezi
+  - Toplumun Diğer Kesimleriyle İlişkiler
+  - Genellemeler:Yesrib’in Medine’ye dönüşmesi Hicret’ten sonra gerçekleşmiştir
+  outcomes:
+  - official_code: PH.11.1.1
+    components:
+    - a) Yesrib, Mekke ve Taif’e ilişkin özellikleri araştırır.
+    - b) Yesrib, Mekke ve Taif’e dair öğrendiği özelliklere ilişkin benzerlikleri listeler.
+    - c) Yesrib, Mekke ve Taif’e dair öğrendiği özelliklere ilişkin farklılıkları listeler.
+  - official_code: PH.11.1.2
+    components:
+    - a) Akabe Biatleri hakkında bilgi toplar.
+    - b) Akabe Biatlerinin ortak özelliklerini belirler.
+    - c) Akabe Biatlerinin ortak olmayan özelliklerini belirler.
+    - ç) Akabe Biatleri konusunda örüntüler üzerinden önermede bulunur.
+  - official_code: PH.11.1.3
+    components:
+    - a) Medine’nin İslam devletinin merkezi olma süreci ile ilgili çözümleme yapar.
+    - b) Medine’nin İslam devletinin merkezi olma süreciyle ilgili sınıflandırma yapar.
+    - c) Medine’nin İslam devletinin merkezi olma sürecini yorumlar.
+  - official_code: PH.11.1.4
+    components:
+    - a) Hz. Peygamber’in toplumun diğer kesimlerine yaklaşımına ilişkin ölçüt seçer.
+    - b) Hz. Peygamber’in toplumun diğer kesimlerine yaklaşımına ilişkin ölçme yapar.
+    - c) Hz. Peygamber’in toplumun diğer kesimlerine yaklaşımına ilişkin ölçme sonuçlarını seçtiği ölçütlerle karşılaştırır.
+    - ç) Hz. Peygamber’in toplumun diğer kesimlerine yaklaşımına dair karşılaştırmalarına ilişkin yargıda bulunur.
+- position: 2
+  theme_number: 2
+  title: 'Peygamberimizin Hayatında Önemli Bir Şahsiyet: Hz. Ali'
+  hours: 18
+  tymm_unit_id: 227
+  tymm_url: https://tymm.meb.gov.tr/x/unite/227
+  summary: null
+  content_framework:
+  - Hz. Ali’nin Hayatı ve Şahsiyeti
+  - Hz. Ali’nin Tebliğ Sürecine Katkıları
+  - Genellemeler:Hz. Ali’nin çocukluğundan itibaren üstlenmiş olduğu görev ve sorumluluklar, onu Hz. Peygamber’in hayatında önemli bir konuma yükseltmiştir
+  outcomes:
+  - official_code: PH.11.2.1
+    components:
+    - a) Hz. Ali’nin hayatı ve şahsiyetine dair unsurları araştırır.
+    - b) Hz. Ali’nin hayatı ve şahsiyetine dair unsurlar arasındaki ilişkileri belirler.
+  - official_code: PH.11.2.2
+    components:
+    - a) Hz. Ali’nin tebliğ sürecindeki rolünü inceler.
+    - b) Hz. Ali’nin tebliğ sürecindeki rolünü bağlamından kopmadan dönüştürür.
+    - c) Hz. Ali’nin tebliğ sürecindeki rolünü nesnel ve doğru bir şekilde yeniden ifade eder.
+- position: 3
+  theme_number: 3
+  title: 'Peygamberimizin Hayatında Önemli Bir Hadise: Mekke’nin Fethi'
+  hours: 22
+  tymm_unit_id: 228
+  tymm_url: https://tymm.meb.gov.tr/x/unite/228
+  summary: null
+  content_framework:
+  - Mekke’nin Fethini Hazırlayan Süreç
+  - Mekke’nin Fethi
+  - Mekke’nin Fethinin İslam Tarihi Açısından Önemi
+  - Genellemeler:Mekke’nin fethi, Hicaz’da Müslümanların hâkimiyetini tesis eden bir dönüm noktasıdır
+  outcomes:
+  - official_code: PH.11.3.1
+    components:
+    - a) Mekke’nin fethine giden süreci inceleyerek nedensel ilişkiler ortaya koyar.
+    - b) Mekke’nin fethine giden süreçle ilgili kendi öz bilgisi ile elde ettiği ilişkilere dayalı unsurlardan uyumlu bir bütün ortaya koyar.
+  - official_code: PH.11.3.2
+    components:
+    - a) Hz. Peygamber’in Mekke’nin fethi sırasındaki tutumu hakkında bilgileri araştırır.
+    - b) Hz. Peygamber’in Mekke’nin fethi sırasındaki tutumu hakkında bilgiler arasında ilişki kurar.
+    - c) Hz. Peygamber’in Mekke’nin fethi sırasındaki tutumuyla ilgili bilgileri birleştirerek özgün bir bütün oluşturur.
+  - official_code: PH.11.3.3
+    components:
+    - a) Mekke’nin fethinin İslam tarihi açısından önemiyle ilgili merak ettiği konuları tanımlar.
+    - b) Mekke’nin fethinin İslam tarihi açısından önemi hakkında sorular sorar.
+    - c) Mekke’nin fethinin İslam tarihi açısından önemi hakkında bilgi toplar.
+    - ç) Mekke’nin fethinin İslam tarihi açısından önemi hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Mekke’nin fethinin İslam tarihi açısından önemi hakkında topladığı bilgiler üzerinde çıkarım yapar.
+- position: 4
+  theme_number: 4
+  title: İlahi Bir Teselli
+  hours: 6
+  tymm_unit_id: 229
+  tymm_url: https://tymm.meb.gov.tr/x/unite/229
+  summary: null
+  content_framework:
+  - İsra ve Miraç
+  - Miraç Hadisesine Verilen Tepkiler
+  - Genellemeler:İsra ve miraç hadiseleri, Hz. Peygamber Dönemi’ndeki Müslümanlar için bir imtihan vesilesi olmuştur
+  outcomes:
+  - official_code: PH.11.4.1
+    components:
+    - a) İsra ve miraç hadiselerine verilen tepkileri sorgular.
+    - b) Sorguladığı tepkilerle ilgili akıl yürütür.
+    - c) İsra ve miraç hadiselerine verilen tepkilere dair akıl yürütmeyle ulaştığı çıkarımları yansıtır.

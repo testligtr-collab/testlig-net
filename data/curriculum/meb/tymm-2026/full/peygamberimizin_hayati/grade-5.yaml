@@ -1,0 +1,137 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: peygamberimizin_hayati
+subject_name: Peygamberimizin Hayatı
+program:
+  code: peygamberimizin_hayati_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 8
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ph_5_1_1
+  official_code: PH.5.1.1
+  description: Peygamberimizin doğduğu dönemi etkileyen Fil Vakası’na ilişkin bilgileri toplayabilme
+- position: 2
+  code: ph_5_1_2
+  official_code: PH.5.1.2
+  description: Peygamberimizin çocukluk yıllarında aile büyükleriyle kurduğu ilişkileri çözümleyebilme
+- position: 3
+  code: ph_5_2_1
+  official_code: PH.5.2.1
+  description: Peygamberimizin çocuklarla kurduğu iletişimi sentezleyebilme
+- position: 4
+  code: ph_5_2_2
+  official_code: PH.5.2.2
+  description: Asrısaadet’teki çocukların Peygamberimize olan sevgisini çözümleyebilme
+- position: 5
+  code: ph_5_2_3
+  official_code: PH.5.2.3
+  description: Peygamberimizin yanında yetişen çocukların onu rehber edinmeleri konusunda sorgulamalar yapabilme
+- position: 6
+  code: ph_5_3_1
+  official_code: PH.5.3.1
+  description: Peygamberimizin temizliğe verdiği öneme dair akıl yürütebilme
+- position: 7
+  code: ph_5_3_2
+  official_code: PH.5.3.2
+  description: Peygamberimizin yeme içme ve giyim kuşam adabına yönelik ilkeleri yapılandırabilme
+- position: 8
+  code: ph_5_4_1
+  official_code: PH.5.4.1
+  description: Peygamberimizin aile hayatına dair akıl yürütebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Çocukluk Yıllarında Peygamberimiz
+  hours: 20
+  tymm_unit_id: 202
+  tymm_url: https://tymm.meb.gov.tr/x/unite/202
+  summary: null
+  content_framework:
+  - Peygamberimizin Doğduğu Çevre
+  - Peygamberimizin Doğumu
+  - Peygamberimizin Çocukluğu
+  outcomes:
+  - official_code: PH.5.1.1
+    components:
+    - a) Peygamberimizin doğduğu dönemi etkileyen Fil Vakası’na ilişkin bilgilere ulaşmak için kullanacağı kaynakları inceler.
+    - b) Peygamberimizin doğduğu dönemi etkileyen Fil Vakası’na ilişkin bilgileri bulur.
+    - c) Peygamberimizin doğduğu dönemi etkileyen Fil Vakası’na ilişkin bilgileri doğrular.
+    - ç) Peygamberimizin doğduğu dönemi etkileyen Fil Vakası’na ilişkin bilgileri kaydeder.
+  - official_code: PH.5.1.2
+    components:
+    - a) Peygamberimizin çocukluk yıllarında aile büyükleriyle kurduğu ilişkilere yönelik unsurları açıklar.
+    - b) Peygamberimizin çocukluk yıllarında aile büyükleriyle kurduğu ilişkilere yönelik unsurlar arasındaki ilişkileri belirler.
+- position: 2
+  theme_number: 2
+  title: Peygamberimizin Çevresindeki Çocuklar
+  hours: 16
+  tymm_unit_id: 203
+  tymm_url: https://tymm.meb.gov.tr/x/unite/203
+  summary: null
+  content_framework:
+  - Peygamberimizin Çocuklarla İletişimi
+  - Çocukların Dünyasında Peygamberimiz
+  - Peygamberimizin Yanında Yetişen Çocuklar
+  outcomes:
+  - official_code: PH.5.2.1
+    components:
+    - a) Peygamberimizin çocuklarla kurduğu iletişime dair bilgileri araştırır.
+    - b) Peygamberimizin çocuklarla kurduğu iletişime dair bilgiler arasında ilişki kurar.
+    - c) Peygamberimizin çocuklarla kurduğu iletişime dair bilgileri birleştirerek özgün bir bütün oluşturur.
+  - official_code: PH.5.2.2
+    components:
+    - a) Asrısaadet’teki çocukların Peygamberimize olan sevgisine ilişkin unsurları açıklar.
+    - b) Asrısaadet’teki çocukların Peygamberimize olan sevgisine ait unsurlar arasındaki ilişkileri belirler.
+  - official_code: PH.5.2.3
+    components:
+    - a) Peygamberimizin yanında yetişen çocukların onu rehber edinmeleri olgusunu açıklar.
+    - b) Peygamberimizin yanında yetişen çocukların onu rehber edinmeleri hakkında sorular sorar.
+    - c) Peygamberimizin yanında yetişen çocukların onu rehber edinmeleri hakkında bilgi toplar.
+    - ç) Peygamberimizin yanında yetişen çocukların onu rehber edinmeleri hakkında toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Peygamberimizin yanında yetişen çocukların onu rehber edinmeleri hakkında toplanan bilgiler üzerinde çıkarım yapar.
+- position: 3
+  theme_number: 3
+  title: Rehberim Peygamberim
+  hours: 16
+  tymm_unit_id: 204
+  tymm_url: https://tymm.meb.gov.tr/x/unite/204
+  summary: null
+  content_framework:
+  - Peygamberimizin Temizlik Adabı
+  - Peygamberimizin Yeme İçme Adabı
+  - Peygamberimizin Giyim Kuşam Adabı
+  outcomes:
+  - official_code: PH.5.3.1
+    components:
+    - a) Peygamberimizin temizliğe verdiği önemi açıklar.
+    - b) Peygamberimizin temizliğe verdiği öneme dair bütün-parça ilişkisi kurar.
+    - c) Peygamberimizin temizliğe verdiği öneme dair genelden özele çıkarım yapar.
+  - official_code: PH.5.3.2
+    components:
+    - a) Peygamberimizin yeme içme ve giyim kuşam adabına yönelik nedensel ilişkileri ortaya koyar.
+    - b) Peygamberimizin yeme içme ve giyim kuşam adabına yönelik kendi öz bilgisi ile elde ettiği ilişkilerden uyumlu bir bütün oluşturur.
+- position: 4
+  theme_number: 4
+  title: Aile Hayatında Peygamberimiz
+  hours: 16
+  tymm_unit_id: 205
+  tymm_url: https://tymm.meb.gov.tr/x/unite/205
+  summary: null
+  content_framework:
+  - Eş Olarak Peygamberimiz
+  - Baba Olarak Peygamberimiz
+  - Dede Olarak Peygamberimiz
+  outcomes:
+  - official_code: PH.5.4.1
+    components:
+    - a) Peygamberimizin aile hayatının Müslümanlar açısından önemini açıklar.
+    - b) Peygamberimizin aile hayatının Müslümanlar açısından önemine dair bütün-parça ilişkisi kurar.
+    - c) Peygamberimizin aile hayatının Müslümanlar açısından önemine dair genelden özele çıkarım yapar.

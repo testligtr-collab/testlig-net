@@ -1,0 +1,338 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_zazaca
+subject_name: Yaşayan Dil ve Lehçeler (Zazaca)
+program:
+  code: yasayan_dil_zazaca_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: zaz_5_1_d
+  official_code: ZAZ.5.1.D
+  description: '"Okulum" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 2
+  code: zaz_5_1_0
+  official_code: ZAZ.5.1.0
+  description: '"Okulum" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme'
+- position: 3
+  code: zaz_5_1_k
+  official_code: ZAZ.5.1.K
+  description: '"Okulum" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme'
+- position: 4
+  code: zaz_5_1_y
+  official_code: ZAZ.5.1.Y
+  description: '"Okulum" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme'
+- position: 5
+  code: zaz_5_1
+  official_code: ZAZ.5.1
+  description: DBS. "Okulum" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 6
+  code: zaz_5_2_d
+  official_code: ZAZ.5.2.D
+  description: '"Evim" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 7
+  code: zaz_5_2_o
+  official_code: ZAZ.5.2.O
+  description: '"Evim" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme'
+- position: 8
+  code: zaz_5_2_k
+  official_code: ZAZ.5.2.K
+  description: '"Evim" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme'
+- position: 9
+  code: zaz_5_2_y
+  official_code: ZAZ.5.2.Y
+  description: '"Evim" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme'
+- position: 10
+  code: zaz_5_2
+  official_code: ZAZ.5.2
+  description: DBS. "Evim" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 11
+  code: zaz_5_3_d
+  official_code: ZAZ.5.3.D
+  description: '"Mevsim ve Takvim" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 12
+  code: zaz_5_3_o
+  official_code: ZAZ.5.3.O
+  description: '"Mevsim ve Takvim" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 13
+  code: zaz_5_3_k
+  official_code: ZAZ.5.3.K
+  description: '"Mevsim ve Takvim" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 14
+  code: zaz_5_3_y
+  official_code: ZAZ.5.3.Y
+  description: '"Mevsim ve Takvim" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 15
+  code: zaz_5_3
+  official_code: ZAZ.5.3
+  description: DBS. "Mevsim ve Takvim" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 16
+  code: zaz_5_4_d
+  official_code: ZAZ.5.4.D
+  description: '"Beden ve Sağlık" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 17
+  code: zaz_5_4_o
+  official_code: ZAZ.5.4.O
+  description: '"Beden ve Sağlık" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 18
+  code: zaz_5_4_k
+  official_code: ZAZ.5.4.K
+  description: '"Beden ve Sağlık" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 19
+  code: zaz_5_4_y
+  official_code: ZAZ.5.4.Y
+  description: '"Beden ve Sağlık" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 20
+  code: zaz_5_4
+  official_code: ZAZ.5.4
+  description: DBS. "Beden ve Sağlık" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+themes:
+- position: 1
+  theme_number: 1
+  title: Okulum
+  hours: 16
+  tymm_unit_id: 1752
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1752
+  summary: null
+  content_framework:
+  - 'Tema: Okulum'
+  - Alt Temalar
+  - 1.Alfabe ve Tanışma
+  - 2.Sayılar
+  - 3.Sınıfım
+  - İşlevsel Cümle Yapıları
+  - '1.Selamlaşma ve Vedalaşma: Merheba, tı senin i, tı senin a, şıma senin i, ez hol a, ez hol o, ma hol i, xatırê tu bo, xeyr u weşi ser bımanên'
+  - '2. Kendini Tanıtma: Ez... a, ez ... o, ma ... yi, nameyê mı ...o, nameyê mı ... ya, ez şarıstanê ...ra ya, ez dewa ... ra ya, ez ... dı cuyena, ma ... dı ronışeni'
+  - '4.Sayı ve Temel Bilgiler: Ez des serre ya, ez şına sınıfa pancın, ez sınıfa pancın dı waneno'
+  - '5.Basit Tanımlama ve Gösterme: Ino kıtab o, ına embaza mı ya, ıni sayi rınd i, ıno mektebê mı yo, ez ına sınıf dı wanena'
+  - '6.Basit Duygu ve Durum İfadeleri: Ez hol a, ez hol o, ma hol i, ma eyro şıni mekteb'
+  - Hedef Dil Bilgisi Yapıları
+  - '1.Kişi Zamirleri: Ez / mı, tı / tu, o / ey, a / aye, ma, şıma, ê / inan'
+  - '2. Temel Fiil Çekimleri: Ez mekteb waneno, tı mekteb waneni, a şına sınıfa pancın, tı keye ra ameyi'
+  - '3. Olumlu ve Olumsuz Cümleler: Ez hol a, ma hol i, ez hol niyo, ez nereheti nêkeno'
+  - '4. Basit Soru Yapıları: Kam, çı, çı ra, ça dı, kamca dı, nameyê tu çi yo, tı ça ra yi'
+  - '5. "Olmak" Fiilinin Kullanımı: Ez talebe ya, ez melım o, şıma wendekar i'
+  - '6. Sahiplik Yapıları: Nameyê mı ... o, kıtabê mı; kıtab, ê mı yo'
+  - Sesletim
+  - '2. Farklı Seslerin Sesletimi ve Telaffuzu: ê, q, w, x; lêl, bırayê mı, qelem, qela, wer, ware, xela, xox'
+  - '3. Vurgu ve Tonlama: Basit cümlelerde soru, olumlu ve olumsuz ifadelerde tonlamayı ayırt edebilme'
+  - '4. Tekrar ve Taklit Yoluyla Otomatikleştirme: Kısa diyalog ve sözlük örneklerinin doğru sesletimle tekrarı, basit cümle ve kelimelerin farklı bağlamlarda doğal telaffuzla kullanımı'
+  - '5. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses–harf eşleşmesini fark etme'
+  outcomes:
+  - official_code: ZAZ.5.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.1.0
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Evim
+  hours: 18
+  tymm_unit_id: 1757
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1757
+  summary: null
+  content_framework:
+  - 'Tema: Evim'
+  - Alt Temalar
+  - 1.Aile Bireyleri
+  - 2. Mahallem
+  - 3. Meslekler
+  - İşlevsel Cümle Yapıları
+  - '3. Meslek ve Yaş Bilgisi Verme: Waya mı mimar a, xalê mı deyirbaz o, pirıkê ma cıtyer o, waya mı ya qıc wendekar a, bırayê mı vist serre yo, ez melım a'
+  - '6. Birlikte Yapılan Aktiviteler: Ez embazanê xu dır kuçe dı kay kena, ma arayi keni, ma mekteb dı deyiran vani, ez u waya xu ma piya şıni mekteb'
+  - '7. Temel Bilgiler: Ez des serre ya, ez şına sınıfa pancın, ma hiri bıra yi, mehlaya ma pil a'
+  - '8. Basit Tanımlama ve Gösterme: Ino babiyê mı yo, ına embaza mı ya, ıni bırayê mı yi, ıno mektebê mı yo, ıno toxtor o, ıno kuçeyê ma yo'
+  - '9. Basit Duygu ve Durum İfadeleri: Ez melımê xu ra zaf hes kena, melımi hol i, ez eyro zaf keyweş o, ez hol a, ez hol o, ıni sayi weş i'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Kişi Zamirleri: Ez / mı, tı / tu, o / ey, a / aye, ma, şıma, ê / inan'
+  - '2. İşaret Sıfatları: Ina, ıno, ıni, o, a'
+  - '3. Temel Fiil Çekimleri: Ez mekteb waneno, tı mekteb waneni, a bena melım, ma şıni nêweşxane, ma piya şam weni'
+  - '4. Olumlu ve Olumsuz Cümleler: Ez hol a, ma hol i, ez hol niyo, ez nereheti nêkeno'
+  - '5. Basit Soru Yapıları: Kam, çı, çı ra, ça dı, kamca dı, nameyê tu çi yo, tı ça ra yi?'
+  - '6. "Olmak" Fiilinin Kullanımı: Ez talebe ya, ez melım o, şıma wendekar i'
+  - '7. Sahiplik Yapıları: Nameyê mı ... o, kıtabê mı; kıtab, ê mı yo'
+  - Sesletim
+  - '2. Farklı Seslerin Sesletimi ve Telaffuzu: ê, q, w, x; lêl, bırayê mı, qelem, qela, wer, ware, xela, xox'
+  - '5. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses-harf eşleşmesini fark etme'
+  outcomes:
+  - official_code: ZAZ.5.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Mevsim Ve Takvim
+  hours: 18
+  tymm_unit_id: 1758
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1758
+  summary: null
+  content_framework:
+  - 'Tema: Mevsim ve Takvim'
+  - Alt Temalar
+  - 1. Günler ve Aylar
+  - 2. Mevsimler
+  - 3. Hava Olayları
+  - İşlevsel Cümle Yapıları
+  - '1.Mevsimleri Tanımlama ve Tercih Belirtme: Yo serr dı çar mewsimi esti, ez aşma edar ra zaf heskena, amnan roci beni derg, zımıstan vor varena, payiz şıli esta'
+  - '6. Temel Bilgiler: Edar aşma wesari ya, çar mewsimi esti, duyes aşmi esti, hefte dı hot roci esti, payiz şıli varena'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Kişi Zamirleri: Ez / mı, tı / tu, o / ey, a / aye, ma, şıma, ê / inan'
+  - '2. İşaret Sıfatları: Ina, ıno, o, ına qelem, ıno kıtab 3. Bulunma Durumu: Mekteb dı, keye dı, çarşu dı, dew dı'
+  - '4. Karşılaştırma Yapıları: Ehmed, Eli dergiyer o, aşma heziran germa sey aşma gulan'
+  - '5. Geniş Zaman ve Şimdiki Zaman: Tic akuwena, mektebi abeni, zımıstan serd o, vor varena'
+  - '6. Temel Fiil Çekimleri: Ez roco dışeme şına, ma amnan asnaw keni, ma wesar şıni dew, qıci zımıstan gudvor kay keni'
+  - '7. Olumlu ve Olumsuz Cümleler: Wesar vıli abeni, ma amnan nêşıni mekteb, payiz mektebi abeni, roco kıri mekteb çin o, ma hol i, ez hol niyo, ez asnaw nêzana'
+  - '8. Basit Soru Yapıları: Kam, çend, çı wext, çı, çı ra, ça dı, kamca dı, saet çend a'
+  - Sesletim
+  - '2. Farklı Seslerin Sesletimi ve Telaffuzu: ê, q, w, x; lêl, bırayê mı, qelem, qela, wer, ware, xela, xox'
+  - '3. Vurgu ve Tonlama: Basit cümlelerde soru, olumlu ve olumsuz ifadelerdeki tonlamayı ayırt edebilme'
+  - '4. Tekrar ve Taklit Yoluyla Otomatikleştirme: Kısa diyalog ve sözcük örneklerinin doğru sesletimle tekrarı. Basit cümle ve kelimelerin farklı bağlamlarda doğal telaffuzla kullanımı'
+  - '5. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken ses-harf eşleşmesini fark etme'
+  outcomes:
+  - official_code: ZAZ.5.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Beden Ve Sağlık
+  hours: 16
+  tymm_unit_id: 1759
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1759
+  summary: null
+  content_framework:
+  - 'Tema: Beden ve Sağlık'
+  - Alt Temalar
+  - 1. Vücudumuz
+  - 2. Temizlik
+  - 3. Sağlık ve Spor
+  - İşlevsel Cümle Yapıları
+  - '1. Bedeni Tanıma: Ino goş o, ıno çım o, ına pırnık a, ıno dest o, ıno zıwan o, ına gışt a'
+  - '2. Sağlık Durumu İfade Etme: Ez nêweş a, mı sare gırot, ez weş o, sareyê mı deceno, dındanê mı deceno, zerreyê mı deceno'
+  - '5. Soru Kalıpları: Ma seni xu nêweşi ra paweni, ma seni bedenê xu pak geni, wezifeyê zoni çıta yo, sare u riyê ma dı kamci weslayi esti'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Eril / Dişil İfadeler: desto raşt, zono derg, goşo çep, gırıka derg, alışka sur, gışta pil'
+  - '2. Kişi Zamirleri: Ez / mı, tı / tu, o / ey, a / aye, ma, şıma, ê / inan'
+  - '3. İşaret Zamirleri: Ina, ıno, ıni, o, a'
+  - '4. Olumlu / Olumsuz Cümleler: Sareyê mı deceno, sareyê mı nêdeceno, ma şıni, ma nêşıni, vicneno, nêvicneno, ez arayi wena, ez arayi nêwena'
+  - '5. İsim Cümlelerinde Olumsuzluk (niyo / niya): Ez nêweş o / ez nêweş niyo, ez hol a / ez hol niya, germ o / germ niyo, ına qelem a / ına qelem niya'
+  - Sesletim
+  - '1. Ünlem: Teq teq!, Req, req!, Heywax'
+  - '2. "V" ve "W" Sesleri: Vir, wasla, weşi'
+  - '3. "X" ve "H" Sesi: Xu, xort, xırab, xebat'
+  outcomes:
+  - official_code: ZAZ.5.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.5.4
+    components: []

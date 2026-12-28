@@ -1,0 +1,185 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 11
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: gs_8_1_1
+  official_code: GS.8.1.1
+  description: Tasarım ilkelerini kullanarak sanatsal ve işlevsel yerleştirme yapabilme
+- position: 2
+  code: gs_8_2_1
+  official_code: GS.8.2.1
+  description: Dijital ekosistemdeki göstergelerin mesajlarını eleştirel bakış açısıyla okuyabilme
+- position: 3
+  code: gs_8_2_2
+  official_code: GS.8.2.2
+  description: Dijital veya geleneksel araçları kullanarak sanatsal üretim yapabilme
+- position: 4
+  code: gs_8_3_1
+  official_code: GS.8.3.1
+  description: Modern sanat akımlarındaki estetik yaklaşımların, toplumsal ve kültürel değişimlerleilişkisi hakkında eleştirel düşünebilme
+- position: 5
+  code: gs_8_3_2
+  official_code: GS.8.3.2
+  description: Fovizm, kübizm ve pop sanat dönemlerinde üretilmiş sanat eserlerini inceleyebilme
+- position: 6
+  code: gs_8_3_3
+  official_code: GS.8.3.3
+  description: Modern sanat akımlarındaki estetik yaklaşımlardan hareketle temellük sanatı yapabilme
+- position: 7
+  code: gs_8_4_1
+  official_code: GS.8.4.1
+  description: Figür ve mekân ilişkisini yansıtan fotoroman yapabilme
+- position: 8
+  code: gs_8_5_1
+  official_code: GS.8.5.1
+  description: Renk perspektifine uygun dış mekân resmi yapabilme
+- position: 9
+  code: gs_8_6_1
+  official_code: GS.8.6.1
+  description: Bağımsızlığın uluslararası önemini kavrayarak millî mücadele değerlerini yansıtan sanatsal üretim yapabilme
+- position: 10
+  code: gs_8_7_1
+  official_code: GS.8.7.1
+  description: Kent kültürü ve müzeler arasındaki ilişkileri sorgulayabilme
+- position: 11
+  code: gs_8_7_2
+  official_code: GS.8.7.2
+  description: Kentin tarihî dokusunu yansıtan katalog yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hayat Ve Sanat
+  hours: 4
+  tymm_unit_id: 916
+  tymm_url: https://tymm.meb.gov.tr/x/unite/916
+  summary: null
+  content_framework:
+  - Yerleştirme Sanatı
+  outcomes:
+  - official_code: GS.8.1.1
+    components:
+    - a) Tasarım ilkelerini kullanarak alanın estetik ve işlevsel ihtiyaçlarına uygun yerleştirme tasarlar.
+    - b) Tasarım ilkelerini kullanarak alanın estetik ve işlevsel ihtiyaçlarına uygun yerleştirme oluşturur.
+- position: 2
+  theme_number: 2
+  title: Sanatın Görsel Dili
+  hours: 4
+  tymm_unit_id: 917
+  tymm_url: https://tymm.meb.gov.tr/x/unite/917
+  summary: null
+  content_framework:
+  - Dijital Ortamdaki Göstergeler
+  outcomes:
+  - official_code: GS.8.2.1
+    components:
+    - a) Dijital göstergelerde kullanılan metaforlar, semboller ve kültürel referansların mesajlarını algılar.
+    - b) Dijital göstergelerin sosyal, tarihî, ekonomik ve teknolojik mesajlarını anlamlandırır.
+  - official_code: GS.8.2.2
+    components:
+    - a) Göstergeleri, sembolleri, renkleri, tipografiyi ve kompozisyonu estetik ve anlam bütünlüğüneuygun bir şekilde kullanarak kısa film, animasyon, yerleştirme, arayüz gibi sanatsal ürün tasarlar.
+    - b) Dijital veya geleneksel araçları kullanarak kısa film, animasyon, yerleştirme, arayüz gibi sanatsal ürün oluşturur.
+- position: 3
+  theme_number: 3
+  title: Sanatçılar Ve Eserleri
+  hours: 5
+  tymm_unit_id: 918
+  tymm_url: https://tymm.meb.gov.tr/x/unite/918
+  summary: null
+  content_framework:
+  - Modern Sanat Akımlarının Toplumsal ve Kültürel Değerlerle İlişkisi
+  - Fovizm, Kübizm ve Pop Sanat Dönemi Eserleri
+  - Temellük Sanatı
+  outcomes:
+  - official_code: GS.8.3.1
+    components:
+    - a) Fovizm, kübizm ve pop sanat akımlarındaki estetik yaklaşımların toplumsal yapılar, teknolojik değişimler, bireyselleşme ve tüketim kültürüyle ilişkisini sorgular.
+    - b) Fovizm, kübizm ve pop sanat akımlarındaki estetik yaklaşımların dönemin toplumsalyapıları, teknolojik değişimler, bireyselleşme ve tüketim kültürü ile ilişkisi hakkında akıl yürütür.
+    - c) Akıl yürütme süreci sonunda ulaştığı çıkarımları, modern sanat eserlerindeki toplumsal ve kültürel değişimler bağlamında yansıtır.
+  - official_code: GS.8.3.2
+    components:
+    - a) Fovizm, kübizm ve pop sanat dönemlerine ait eserleri sanatsal açıdan betimler.
+    - b) Fovizm, kübizm ve pop sanat dönemlerine ait eserleri sanatsal açıdan çözümler.
+    - c) Fovizm, kübizm ve pop sanat dönemlerine ait eserleri sanatsal açıdan yorumlar.
+    - ç) Fovizm, kübizm ve pop sanat dönemlerine ait eserler hakkında sanatsal yargıda bulunur.
+  - official_code: GS.8.3.3
+    components:
+    - a) Modern sanat akımlarındaki estetik yaklaşımlardan hareketle temellük sanatına uygun kompozisyon tasarlar.
+    - b) Modern sanat akımlarındaki estetik yaklaşımlardan hareketle temellük sanatına uygun kompozisyon oluşturur.
+- position: 4
+  theme_number: 4
+  title: Çizim Ve Görsel İfade
+  hours: 5
+  tymm_unit_id: 919
+  tymm_url: https://tymm.meb.gov.tr/x/unite/919
+  summary: null
+  content_framework:
+  - Figür ve Mekân İlişkisi
+  - Karakter Tasarımı ve Fotoroman
+  outcomes:
+  - official_code: GS.8.4.1
+    components:
+    - a) Hikâyeye uygun sahneler ve karakterler tasarlar.
+    - b) Figürlerin mekândaki hareketlerini, duruşlarını ve yerleşimlerini vurgulayan fotoroman oluşturur.
+- position: 5
+  theme_number: 5
+  title: Renk Ve Estetik
+  hours: 5
+  tymm_unit_id: 920
+  tymm_url: https://tymm.meb.gov.tr/x/unite/920
+  summary: null
+  content_framework:
+  - Renk Perspektifi ve Dış Mekân
+  outcomes:
+  - official_code: GS.8.5.1
+    components:
+    - a) Dış mekândaki nesnelerin boyut, yerleşim ve renk tonlarını perspektif kurallarına uygun şekilde tasarlar.
+    - b) Renk perspektifini kullanarak derinlik etkisini vurgulayan dış mekân resmi oluşturur.
+- position: 6
+  theme_number: 6
+  title: Millî Değerler Ve Sanat
+  hours: 4
+  tymm_unit_id: 921
+  tymm_url: https://tymm.meb.gov.tr/x/unite/921
+  summary: null
+  content_framework:
+  - Millî Mücadele ve Bağımsızlığa İlişkin Uluslararası Değerler
+  outcomes:
+  - official_code: GS.8.6.1
+    components:
+    - a) Millî Mücadele’nin değerlerini yansıtan kompozisyon tasarlar.
+    - b) Millî Mücadele’nin değerlerini yansıtan kompozisyon oluşturur.
+- position: 7
+  theme_number: 7
+  title: Müze Ve Kültür
+  hours: 6
+  tymm_unit_id: 922
+  tymm_url: https://tymm.meb.gov.tr/x/unite/922
+  summary: null
+  content_framework:
+  - Müzelerin Kent Kimliği ve Kültüründeki Rolü
+  - Kent Tarihi Müzesi
+  outcomes:
+  - official_code: GS.8.7.1
+    components:
+    - a) Yaşadıkları veya doğdukları kentin kültürel kimliği, tarihî geçmişi ve güncel durumuna ilişkin merak ettiği konuları tanımlar.
+    - b) Kentin mevcut durumu, geleceği ve müzelerin kent kültüründeki rolü hakkında sorular sorar.
+    - c) Kentin sosyal, kültürel, tarihî ve ekonomik değişimi ile müzelerin bu değişimdeki etkisine yönelik bilgi toplar.
+    - ç) Kentin sosyal, kültürel, tarihî ve ekonomik değişimi ile müzelerin bu değişimdeki etkisi hakkında topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Müzelerin gelecekteki rolü hakkında çıkarım yapar.
+  - official_code: GS.8.7.2
+    components:
+    - a) Yaşadıkları veya doğdukları kentin arkeolojisini, etnografyasını ve mimari dokusunu yansıtan katalog tasarlar.
+    - b) Yaşadıkları veya doğdukları kentin arkeolojisini, etnografyasını ve mimari unsurlarını derleyerek katalog oluşturur.

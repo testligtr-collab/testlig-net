@@ -1,0 +1,183 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 11
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: gs_2_1_1
+  official_code: GS.2.1.1
+  description: Çevresindeki nesnelerin ana renklerini, ara renklerini ve doğadaki tekrarlarını algılayabilme
+- position: 2
+  code: gs_2_1_2
+  official_code: GS.2.1.2
+  description: Renk ve biçim ilişkisini kurarak insan ve çevre bağlamındaki düşüncelerine yönelik sanatsal üretim yapabilme
+- position: 3
+  code: gs_2_2_1
+  official_code: GS.2.2.1
+  description: Türk devletlerinin bayraklarındaki görsel mesajları okuyabilme
+- position: 4
+  code: gs_2_2_2
+  official_code: GS.2.2.2
+  description: Millî kültüre ait motiflerle birim ve biçim ilişkisi kurarak sanatsal üretim yapabilme
+- position: 5
+  code: gs_2_3_1
+  official_code: GS.2.3.1
+  description: Çağdaş Türk resim sanatında natürmort temalı eserleri inceleyebilme
+- position: 6
+  code: gs_2_3_2
+  official_code: GS.2.3.2
+  description: Ana renkler, ara renkler ve biçim zıtlıklarıyla natürmort yapabilme
+- position: 7
+  code: gs_2_4_1
+  official_code: GS.2.4.1
+  description: Farklı çizgi türlerini kullanarak doğa peyzajı yapabilme
+- position: 8
+  code: gs_2_5_1
+  official_code: GS.2.5.1
+  description: Ana, ara renkleri ve farklı çizgi türlerini kullanarak kent peyzajı yapabilme
+- position: 9
+  code: gs_2_6_1
+  official_code: GS.2.6.1
+  description: Doğa ve vatan sevgisini ilişkilendirerek sanatsal üretim yapabilme
+- position: 10
+  code: gs_2_7_1
+  official_code: GS.2.7.1
+  description: Oyuncak müzesi koleksiyonunu sınıflandırabilme
+- position: 11
+  code: gs_2_7_2
+  official_code: GS.2.7.2
+  description: Okulunda oyuncak müzesi yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hayat Ve Sanat
+  hours: 4
+  tymm_unit_id: 829
+  tymm_url: https://tymm.meb.gov.tr/x/unite/829
+  summary: null
+  content_framework:
+  - Ana Renkler ve Ara Renkler
+  - Doğadaki Renk ve Biçim İlişkisi
+  outcomes:
+  - official_code: GS.2.1.1
+    components:
+    - a) Çevresindeki nesnelerin ana renklerini, ara renklerini ve doğadaki tekrarlarını gözlemler.
+    - b) Yapay nesnelerdeki ana ve ara renk tekrarlarını, doğal nesnelerdeki örnekleriyle karşılaştırır.
+  - official_code: GS.2.1.2
+    components:
+    - a) Renk ve biçim ilişkisini kurarak hayal ettiği çevreye ilişkin düşüncelerini yansıtankompozisyon tasarlar.
+    - b) Renk ve biçim ilişkisini kurarak hayal ettiği çevreye ilişkin düşüncelerini yansıtan kompozisyon oluşturur.
+- position: 2
+  theme_number: 2
+  title: Sanatın Görsel Dili
+  hours: 4
+  tymm_unit_id: 830
+  tymm_url: https://tymm.meb.gov.tr/x/unite/830
+  summary: null
+  content_framework:
+  - Türk Bayrağındaki Semboller
+  - Eski Türk Devletlerinin Bayraklarındaki Semboller
+  - Millî Kültüre Ait Motifler
+  outcomes:
+  - official_code: GS.2.2.1
+    components:
+    - a) Türkiye Cumhuriyeti’nin ve eski Türk devletlerinin bayraklarındaki sembollerin görsel mesajlarını algılar.
+    - b) Türkiye Cumhuriyeti’nin ve eski Türk devletlerinin bayraklarındaki sembollerin görsel mesajlarını anlamlandırır.
+  - official_code: GS.2.2.2
+    components:
+    - a) Millî kültüre ait motiflerle birim ve biçim ilişkisi kurarak kompozisyon tasarlar.
+    - b) Millî kültüre ait motiflerle birim ve biçim ilişkisi kurarak kompozisyon oluşturur.
+- position: 3
+  theme_number: 3
+  title: Sanatçılar Ve Eserleri
+  hours: 5
+  tymm_unit_id: 831
+  tymm_url: https://tymm.meb.gov.tr/x/unite/831
+  summary: null
+  content_framework:
+  - Çağdaş Türk Resim Sanatında Natürmort
+  - Sanat Eserlerindeki Renk ve Biçim Zıtlıkları
+  outcomes:
+  - official_code: GS.2.3.1
+    components:
+    - a) Natürmort temalı eseri sanatsal açıdan betimler.
+    - b) Natürmort temalı eseri sanatsal açıdan çözümler.
+    - c) Natürmort temalı eseri sanatsal açıdan yorumlar.
+    - ç) Natürmort temalı eser hakkında sanatsal yargıda bulunur.
+  - official_code: GS.2.3.2
+    components:
+    - a) Ana, ara renkler ve biçim zıtlıklarıyla natürmort tasarlar.
+    - b) Ana, ara renkler ve biçim zıtlıklarıyla natürmort oluşturur.
+- position: 4
+  theme_number: 4
+  title: Çizim Ve Görsel İfade
+  hours: 5
+  tymm_unit_id: 832
+  tymm_url: https://tymm.meb.gov.tr/x/unite/832
+  summary: null
+  content_framework:
+  - Farklı Çizgi Türleriyle Doğa Peyzajı
+  outcomes:
+  - official_code: GS.2.4.1
+    components:
+    - a) Farklı çizgi türlerini kullanarak doğa peyzajı tasarlar.
+    - b) Farklı çizgi türlerini kullanarak doğa peyzajı oluşturur.
+- position: 5
+  theme_number: 5
+  title: Renk Ve Estetik
+  hours: 5
+  tymm_unit_id: 833
+  tymm_url: https://tymm.meb.gov.tr/x/unite/833
+  summary: null
+  content_framework:
+  - Ana, Ara Renkler ve Farklı Çizgi Türleriyle Kent Peyzajı
+  outcomes:
+  - official_code: GS.2.5.1
+    components:
+    - a) Ana, ara renkleri ve farklı çizgi türlerini kullanarak binaları ve doğa unsurlarını içeren kent peyzajı tasarlar.
+    - b) Ana, ara renkleri ve farklı çizgi türlerini kullanarak binaları ve doğa unsurlarını içeren kent peyzajı oluşturur.
+- position: 6
+  theme_number: 6
+  title: Millî Değerler Ve Sanat
+  hours: 4
+  tymm_unit_id: 834
+  tymm_url: https://tymm.meb.gov.tr/x/unite/834
+  summary: null
+  content_framework:
+  - Doğa ile Vatan Sevgisi
+  outcomes:
+  - official_code: GS.2.6.1
+    components:
+    - a) Doğa ve vatan sevgisini ilişkilendirerek kompozisyon tasarlar.
+    - b) Doğa ve vatan sevgisini ilişkilendirerek kompozisyon oluşturur.
+- position: 7
+  theme_number: 7
+  title: Müze Ve Kültür
+  hours: 6
+  tymm_unit_id: 835
+  tymm_url: https://tymm.meb.gov.tr/x/unite/835
+  summary: null
+  content_framework:
+  - Müzelerin Toplama, Arşivleme ve Belgeleme İşlevi Oyuncak Müzesi
+  outcomes:
+  - official_code: GS.2.7.1
+    components:
+    - a) Oyuncak müzesindeki eserlere ait özellikleri belirler.
+    - b) Oyuncak müzesinde bulunan eserleri tarihlerine, kültürel kökenlerine veya kullanım amaçlarına göre ayrıştırır.
+    - c) Oyuncak müzesindeki eserleri malzemelerine göre tasnif eder.
+    - ç) Oyuncak müzesinde tasnif ettiği eserleri etiketler.
+  - official_code: GS.2.7.2
+    components:
+    - a) Oyuncak müzesi koleksiyonuna uygun oyuncaklarla müze tasarlar.
+    - b) Oyuncak müzesi koleksiyonuna uygun eserlerle müze oluşturur.

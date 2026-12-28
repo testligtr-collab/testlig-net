@@ -1,0 +1,115 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_topluluklari
+subject_name: Çalgı Toplulukları (Müzik okulları)
+program:
+  code: mo_calgi_topluluklari_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 8
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: c_t_3_1_1
+  official_code: Ç.T.3.1.1
+  description: Birlikte müzik çalmanın eski çağlara dayandığını açıklayabilme
+- position: 2
+  code: c_t_3_1_2
+  official_code: Ç.T.3.1.2
+  description: Farklı tür ve stillerdeki çalgı topluluklarının özelliklerini çözümleyebilme
+- position: 3
+  code: ct_3_2_1
+  official_code: ÇT.3.2.1
+  description: Çalgılar ve özelliklerini açıklayabilme
+- position: 4
+  code: c_t_3_2_2
+  official_code: Ç.T.3.2.2
+  description: Çalgı türlerini sınıflandırabilme
+- position: 5
+  code: c_t_3_3_1
+  official_code: Ç.T.3.3.1
+  description: Türk müziği çalgılarını tanıyabilme
+- position: 6
+  code: c_t_3_3_2
+  official_code: Ç.T.3.3.2
+  description: Türk müziği çalgılarını sınıflandırabilme
+- position: 7
+  code: c_t_3_4_1
+  official_code: Ç.T.3.4.1
+  description: Birlikte çalmanın önemini açıklayabilme
+- position: 8
+  code: c_t_3_4_2
+  official_code: Ç.T.3.4.2
+  description: Birlikte çalmada dikkat edilecek hususları belirleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Çalgı Topluluklarının Tarihi
+  hours: 14
+  tymm_unit_id: 923
+  tymm_url: https://tymm.meb.gov.tr/x/unite/923
+  summary: null
+  content_framework:
+  - Çalgı Topluluklarının Temelleri
+  outcomes:
+  - official_code: Ç.T.3.1.1
+    components: []
+  - official_code: Ç.T.3.1.2
+    components:
+    - a) Farklı tür ve stillerdeki çalgı topluluklarını belirler.
+    - b) Farklı tür ve stillerdeki çalgı toplulukları arasındaki ilişkileri belirler.
+- position: 2
+  theme_number: 2
+  title: Çalgı Türleri
+  hours: 16
+  tymm_unit_id: 924
+  tymm_url: https://tymm.meb.gov.tr/x/unite/924
+  summary: null
+  content_framework:
+  - Çalgı Türlerinin Özellikleri
+  outcomes:
+  - official_code: ÇT.3.2.1
+    components: []
+  - official_code: Ç.T.3.2.2
+    components:
+    - a) Dinlediği müziklerdeki çalgıları belirler.
+    - b) Dinlediği müziklerdeki çalgıları ayırır.
+    - c) Dinlediği müziklerdeki çalgıları tasnif eder.
+    - ç) Dinlediği müziklerdeki çalgıları belirleyerek adlandırır.
+- position: 3
+  theme_number: 3
+  title: Türk Müziğindeki Çalgıları Tanıyorum
+  hours: 20
+  tymm_unit_id: 925
+  tymm_url: https://tymm.meb.gov.tr/x/unite/925
+  summary: null
+  content_framework:
+  - Türk Müziği Çalgı Özellikleri
+  outcomes:
+  - official_code: Ç.T.3.3.1
+    components: []
+  - official_code: Ç.T.3.3.2
+    components:
+    - a) Türk müziğindeki çalgıları belirler.
+    - b) Türk müziğindeki çalgıları ayırır.
+    - c) Türk müziğindeki çalgıları tasnif eder.
+    - ç) Türk müziğindeki çalgıları adlandırır.
+- position: 4
+  theme_number: 4
+  title: Birlikte Çalmaya Giriş
+  hours: 18
+  tymm_unit_id: 926
+  tymm_url: https://tymm.meb.gov.tr/x/unite/926
+  summary: null
+  content_framework:
+  - Birlikte Çalma
+  outcomes:
+  - official_code: Ç.T.3.4.1
+    components: []
+  - official_code: Ç.T.3.4.2
+    components: []

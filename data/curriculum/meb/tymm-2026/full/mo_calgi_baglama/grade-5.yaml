@@ -1,0 +1,76 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_baglama
+subject_name: Bireysel Çalgı Eğitimi – Bağlama (Müzik okulları)
+program:
+  code: mo_calgi_baglama_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 3
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: bagl_5_1_1
+  official_code: BAĞL.5.1.1
+  description: Bağlamanın tarihsel gelişimini yorumlayabilme
+- position: 2
+  code: bagl_5_2_1
+  official_code: BAĞL.5.2.1
+  description: Bağlamada süsleme tekniğini çalabilme
+- position: 3
+  code: bagl_5_3_1
+  official_code: BAĞL.5.3.1
+  description: Bağlamada nihavent makamını çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Bağlamanın Tarihî Gelişimini Öğreniyorum
+  hours: 8
+  tymm_unit_id: 1134
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1134
+  summary: null
+  content_framework:
+  - Bağlamanın Tarihî Gelişimi
+  outcomes:
+  - official_code: BAĞL.5.1.1
+    components:
+    - a) Bağlamanın tarihsel gelişimini inceler.
+    - b) Bağlamanın tarihsel gelişimini bağlamdan kopmadan dönüştürür.
+    - c) Bağlamanın tarihsel gelişimini nesnel, doğru anlamı değiştirmeyecek bir şekilde yeniden ifade eder.
+- position: 2
+  theme_number: 2
+  title: Bağlamada Süsleme Tekniğini Öğreniyorum
+  hours: 24
+  tymm_unit_id: 1135
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1135
+  summary: null
+  content_framework:
+  - Bağlamada Süsleme Tekniği
+  outcomes:
+  - official_code: BAĞL.5.2.1
+    components:
+    - a) Bağlamadaki süsleme tekniğini çözümler.
+    - b) Bağlama ile süsleme tekniğini çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlama ile süsleme tekniğini çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Bağlama ile süsleme tekniğinin müziksel bileşenlerini uygular.
+- position: 3
+  theme_number: 3
+  title: Bağlamada Nihavent Makamını Öğreniyorum
+  hours: 36
+  tymm_unit_id: 1136
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1136
+  summary: null
+  content_framework:
+  - Bağlamada Nihavent Makamı
+  outcomes:
+  - official_code: BAĞL.5.3.1
+    components:
+    - a) Bağlamada nihavent makamını çözümler.
+    - b) Bağlama ile nihavent makamını çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlama ile nihavent makamını çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Bağlama ile nihavent makamının müziksel bileşenlerini uygular.

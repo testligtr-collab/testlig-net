@@ -1,0 +1,110 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_ney
+subject_name: Bireysel Çalgı Eğitimi – Ney (Müzik okulları)
+program:
+  code: mo_calgi_ney_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ney_6_1_1
+  official_code: NEY.6.1.1
+  description: Kaba kürdi ve kaba nim hicaz notalarını çalabilme
+- position: 2
+  code: ney_6_1_2
+  official_code: NEY.6.1.2
+  description: Kaba segâh notasını çalabilme
+- position: 3
+  code: ney_6_2_1
+  official_code: NEY.6.2.1
+  description: Eviç ve nim şehnaz notalarını çalabilme
+- position: 4
+  code: ney_6_3_1
+  official_code: NEY.6.3.1
+  description: Tiz buselik, tiz çargâh ve tiz neva notalarını çalabilme
+- position: 5
+  code: ney_6_4_1
+  official_code: NEY.6.4.1
+  description: Uşşak makamında Türk müziği eserlerini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Neyde Birinci Kademe Ses Alanında Ara Sesler
+  hours: 17
+  tymm_unit_id: 1225
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1225
+  summary: null
+  content_framework:
+  - Neyde Birinci Kademede Yer Alan Ara Sesler
+  - Birinci Kademede Yer Alan Ara Seslerin Çalınması
+  outcomes:
+  - official_code: NEY.6.1.1
+    components:
+    - a) Kaba kürdi ve kaba nim hicaz notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+  - official_code: NEY.6.1.2
+    components:
+    - a) Kaba segâh notasını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notayı yapısına uygun olarak çalar.
+- position: 2
+  theme_number: 2
+  title: Neyde Üçüncü Kademe Ses Alanında Ara Sesler
+  hours: 17
+  tymm_unit_id: 1226
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1226
+  summary: null
+  content_framework:
+  - Neyde Üçüncü Kademede Yer Alan Ara Sesler
+  - Üçüncü Kademede Yer Alan Ara Seslerin Çalınması
+  outcomes:
+  - official_code: NEY.6.2.1
+    components:
+    - a) Eviç ve nim şehnaz notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+- position: 3
+  theme_number: 3
+  title: Neyde Dördüncü Kademe Ses Alanında Ana Sesler
+  hours: 17
+  tymm_unit_id: 1227
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1227
+  summary: null
+  content_framework:
+  - Neyde Dördüncü Kademede Yer Alan Ana Sesler
+  - Dördüncü Kademede Yer Alan Ana Seslerin Çalınması
+  outcomes:
+  - official_code: NEY.6.3.1
+    components:
+    - a) Tiz buselik, tiz çargâh ve tiz neva notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+- position: 4
+  theme_number: 4
+  title: Neyde Makamlar Ve Uygulamaları 3
+  hours: 17
+  tymm_unit_id: 1228
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1228
+  summary: null
+  content_framework:
+  - Uşşak Makamında Türk Müziği Eserlerinin Çalınması
+  outcomes:
+  - official_code: NEY.6.4.1
+    components:
+    - a) Uşşak makamında Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak uşşak makamında Türk müziği eserlerini çalar.

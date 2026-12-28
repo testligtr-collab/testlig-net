@@ -1,0 +1,161 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_kanun
+subject_name: Bireysel Çalgı Eğitimi – Kanun (Müzik okulları)
+program:
+  code: mo_calgi_kanun_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 9
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: knn_3_1_1
+  official_code: KNN.3.1.1
+  description: Türk müziği ana perdelerini ve Batı müziğindeki isimleri hakkında bilgi toplayabilme
+- position: 2
+  code: knn_3_1_2
+  official_code: KNN.3.1.2
+  description: Sağ ve sol eli doğru konumlandırıp mızrapla doğru vuruş yaparak eser veya etüt çalabilme
+- position: 3
+  code: knn_3_2_1
+  official_code: KNN.3.2.1
+  description: Kaba çargâh ve acemaşiran perdelerini pekiştirerek çalabilme
+- position: 4
+  code: knn_3_2_2
+  official_code: KNN.3.2.2
+  description: Kaba çargâh ve acemaşiran seslerini içeren etütleri çalabilme
+- position: 5
+  code: knn_3_3_1
+  official_code: KNN.3.3.1
+  description: Yegâh, hüseyniaşiran seslerini çalabilme
+- position: 6
+  code: knn_3_3_2
+  official_code: KNN.3.3.2
+  description: Rast, dügâh ve buselik seslerini çalabilme
+- position: 7
+  code: knn_3_4_1
+  official_code: KNN.3.4.1
+  description: Çargâh dizisi ve dizisinin özelliklerini örnek etüt ve eserlerle çalabilme
+- position: 8
+  code: knn_3_4_2
+  official_code: KNN.3.4.2
+  description: Buselik dizisini, dizinin özelliklerini örnek etüt ve eserlerle çalabilme
+- position: 9
+  code: knn_3_5_1
+  official_code: KNN.3.5.1
+  description: Nim sofyan ve semai usullerini usul vurarak çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Türk Müziği Perdelerini Öğrenerek Kanundan Ses Çıkarıyorum
+  hours: 12
+  tymm_unit_id: 1271
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1271
+  summary: null
+  content_framework:
+  - Kanunun Üzerinde Türk Müziği Seslerinin Öğretilmesi
+  - Doğru Oturuş, Duruş ve Doğru Mızrap Vuruşlarının Öğretilmesi
+  outcomes:
+  - official_code: KNN.3.1.1
+    components:
+    - a) Türk müziği seslerini kaba yegâhtan başlayarak yukarıya doğru iki oktav olacak şekilde perdelerin isimlerini belirler.
+    - b) Ana perdelerin porte üzerindeki yerlerini bulur.
+    - c) Bulduğu bu ana perdelerin yerlerini doğrular.
+    - ç) Ana perdelerin yerlerini kaydeder.
+  - official_code: KNN.3.1.2
+    components:
+    - a) Çalınacak eser veya etütleri çözümler.
+    - b) Sağ ve sol el tellerin üzerinde doğru pozisyonu alır.
+    - c) Sağ ve sol el tellerde çalgıya özgü teknikleri kullanır.
+    - ç) Sağ sol el ile beraber müzik bileşenlerini uygular.
+- position: 2
+  theme_number: 2
+  title: Kaba Çargâh Ve Acemaşiran Perdelerini Öğreniyorum
+  hours: 14
+  tymm_unit_id: 1272
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1272
+  summary: null
+  content_framework:
+  - Türk Müziği Seslerinin Öğretilmesi, Kanunun Üzerinde Türk Müziği Seslerinin Öğretilmesi
+  - Doğru Oturuş, Duruş ve Doğru Mızrap Vuruşlarının Öğretilmesi
+  outcomes:
+  - official_code: KNN.3.2.1
+    components:
+    - a) Kaba çargâh ve acemaşiran notalarını çalmak için yazılmış eser veya etütleri çözümler.
+    - b) Kaba çargâh ve acemaşiran notalarını çalmak için kanuna özgü duruş ve tutuş pozisyonu alır.
+    - c) Kaba çargâh ve acemaşiran notalarını çalmak için kanuna özgü teknikleri kullanır.
+    - ç) Kaba çargâh ve acemaşiran notalarını çalmak için kanunda müzik bileşenlerini uygular.
+  - official_code: KNN.3.2.2
+    components:
+    - a) Kaba çargâh ve acemaşiran seslerinde yazılmış etütleri çözümler.
+    - b) Kaba çargâh ve acemaşiran seslerinde yazılmış etütleri çalmak için kanuna özgü duruş ve tutuş pozisyonu alır.
+    - c) Kaba çargâh ve acemaşiran seslerinde yazılmış etütleri çalmak için kanuna özgü teknikleri kullanır.
+    - ç) Kaba çargâh ve acemaşiran seslerinde yazılmış etütleri çalmak için kanuna özgü müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Kanunda Yegâh Ve Hüseynîaşiran Perdelerini Öğreniyorum
+  hours: 14
+  tymm_unit_id: 1273
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1273
+  summary: null
+  content_framework:
+  - Türk Müziği Seslerinin Öğretilmesi
+  - Kanunun Üzerinde Türk Müziği Seslerinin Öğretilmesi
+  - Doğru Oturuş, Duruş ve Doğru Mızrap Vuruşlarının Öğretilmesi
+  outcomes:
+  - official_code: KNN.3.3.1
+    components:
+    - a) Yegâh, hüseyniaşiran seslerini çalmak için yazılmış eser veya etütleri çözümler.
+    - b) Yegâh, hüseyniaşiran seslerini çalmak için kanuna özgü duruş ve tutuş pozisyonu alır.
+    - c) Yegâh, hüseyniaşiran seslerini çalmak için kanuna özgü teknikleri kullanır.
+    - ç) Yegâh, hüseyniaşiran, seslerini çalmak için müziksel bileşenleri uygular.
+  - official_code: KNN.3.3.2
+    components:
+    - a) Rast, dügâh ve buselik seslerini çalmak için yazılmış eser veya etütleri çözümler.
+    - b) Rast, dügâh ve buselik seslerini çalmak için kanuna özgü duruş ve tutuş pozisyonu alır.
+    - c) Rast, dügâh ve buselik seslerini çalmak için kanuna özgü teknikle-ri kullanır.
+    - ç) Rast, dügâh ve buselik seslerini çalmak için kanuna özgü müzik-sel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Kanunda Çargâh Dizisini Öğreniyorum
+  hours: 14
+  tymm_unit_id: 1274
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1274
+  summary: null
+  content_framework:
+  - Çargâh ve Buselik Dizisinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.3.4.1
+    components:
+    - a) Çargâh dizisi seslerini ve mandal sayılarını öğrenmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Çargâh dizisini çalarken kanuna özgü duruş pozisyonu alır.
+    - c) Çargâh dizisini çalarken kanuna özgü teknikleri kullanır.
+    - ç) Çargâh dizisini çalarken müziksel bileşenleri uygular.
+  - official_code: KNN.3.4.2
+    components:
+    - a) Buselik dizisinin seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Buselik dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü duruş pozisyonu alır.
+    - c) Buselik dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü teknikleri kullanır.
+    - ç) Buselik dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü müziksel bileşenleri kullanır.
+- position: 5
+  theme_number: 5
+  title: Kanun Çalarken Nim Sofyan Ve Semai Usullerini Öğreniyorum
+  hours: 14
+  tymm_unit_id: 1275
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1275
+  summary: null
+  content_framework:
+  - Nim Sofyan ve Semai Usullerini Vurma Çalışmaları
+  outcomes:
+  - official_code: KNN.3.5.1
+    components:
+    - a) Nim sofyan ve semai usullerini dizlerinin üstüne vurarak çalmak için yazılmış etüt veya eserleri çözümler.
+    - b) Nim sofyan ve semai usullerini dizlerinin üstüne vurarak çalmak için duruş pozisyonu alır.
+    - c) Nim sofyan ve semai usullerini dizlerinin üstüne vurarak çalmak için usule uygun teknikleri kullanır.
+    - ç) Nim sofyan ve semai usullerini dizlerinin üstüne vurarak çalmak için usulün bileşenlerini uygular.

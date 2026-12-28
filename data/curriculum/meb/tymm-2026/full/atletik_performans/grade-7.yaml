@@ -1,0 +1,106 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: atletik_performans
+subject_name: Çocuklarda Atletik Performans Uygulamaları
+program:
+  code: atletik_performans_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 7
+expected_theme_count: 2
+outcomes:
+- position: 1
+  code: capu_7_1_1
+  official_code: ÇAPU.7.1.1
+  description: Kuvvet ile ilgili bilgileri sorgulayabilme
+- position: 2
+  code: capu_7_1_2
+  official_code: ÇAPU.7.1.2
+  description: Hareket aralığı (mobilizasyon) ve sabitleme (stabilizasyon) hareketlerini karşılaştırabilme
+- position: 3
+  code: capu_7_1_3
+  official_code: ÇAPU.7.1.3
+  description: Kuvvet testleri sonuçlarına dayanarak performans seviyesini değerlendirebilme
+- position: 4
+  code: capu_7_2_1
+  official_code: ÇAPU.7.2.1
+  description: Sabitleme(stabilizasyon) egzersizleri ile fiziksel uygunluğunu sağlayabilme
+- position: 5
+  code: capu_7_2_2
+  official_code: ÇAPU.7.2.2
+  description: Hareket aralığı (mobilizasyon) egzersizleri ile fiziksel uygunluğunu sağlayabilme
+- position: 6
+  code: capu_7_2_3
+  official_code: ÇAPU.7.2.3
+  description: Temel kuvvet egzersizleri ile fiziksel uygunluğunu sağlayabilme
+- position: 7
+  code: capu_7_2_4
+  official_code: ÇAPU.7.2.4
+  description: Patlayıcı kuvvet egzersizleri ile fiziksel uygunluğunu sağlayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kuvvet Kavramları
+  hours: 12
+  tymm_unit_id: 866
+  tymm_url: https://tymm.meb.gov.tr/x/unite/866
+  summary: null
+  content_framework:
+  - Kuvvet Kavramları
+  - Kuvvetin Değerlendirmesi
+  - Kuvvetin Sportif Performans Üzerindeki Etkileri
+  outcomes:
+  - official_code: ÇAPU.7.1.1
+    components:
+    - a) Kuvvet konusunu tanımlar.
+    - b) Kuvvet hakkında sorular sorar.
+    - c) Kuvvet hakkında bilgi toplar.
+    - ç) Kuvvet ile ilgili toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Kuvvet ile ilgili toplanan bilgiler üzerinde çıkarım yapar.
+  - official_code: ÇAPU.7.1.2
+    components:
+    - a) Hareket aralığı (mobilizasyon) ve sabitleme (stabilizasyon) hareketlerinin özelliklerini belirler.
+    - b) Hareket aralığı (mobilizasyon) ve sabitleme (stabilizasyon) hareketlerinin benzerliklerini listeler.
+    - c) Hareket aralığı (mobilizasyon) ve sabitleme (stabilizasyon) hareketlerinin farklılıklarını listeler.
+  - official_code: ÇAPU.7.1.3
+    components:
+    - a) Kuvvet düzeyine ilişkin ölçütleri belirler.
+    - b) Kuvvet düzeyine ilişkin ölçme yapar.
+    - c) Test sonuçlarını belirlediği ölçütlerle karşılaştırır.
+    - ç) Karşılaştırmalarına ilişkin yargıda bulunur.
+- position: 2
+  theme_number: 2
+  title: Kuvvet Uygulamaları
+  hours: 56
+  tymm_unit_id: 867
+  tymm_url: https://tymm.meb.gov.tr/x/unite/867
+  summary: null
+  content_framework:
+  - Sabitleme ve Hareket Aralığı Uygulamaları
+  - Farklı Bölgelerin Gelişimi için Temel Kuvvet Egzersizleri Patlayıcı Kuvvet Egzersizleri
+  outcomes:
+  - official_code: ÇAPU.7.2.1
+    components:
+    - a) Sabitleme hareketi bileşenlerini açıklar.
+    - b) Sabitleme hareketi bileşeninin egzersizlerini uygular.
+    - c) Sabitleme hareketleri ile fiziksel uygunluğunu geliştirir.
+  - official_code: ÇAPU.7.2.2
+    components:
+    - a) Hareket aralığı bileşenlerini açıklar.
+    - b) Hareket aralığı bileşenininin egzersizlerini uygular.
+    - c) Hareket aralığı hareketleri ile fiziksel uygunluğunu geliştirir.
+  - official_code: ÇAPU.7.2.3
+    components:
+    - a) Temel kuvvet bileşenlerini açıklar.
+    - b) Temel kuvvet bileşeni egzersizlerini uygular.
+    - c) Temel kuvvet egzersizleri ile fiziksel uygunluğunu geliştirir.
+  - official_code: ÇAPU.7.2.4
+    components:
+    - a) Patlayıcı kuvvet bileşenlerini açıklar.
+    - b) Patlayıcı kuvvet bileşeni egzersizlerini uygular.
+    - c) Patlayıcı kuvvet egzersizleri ile fiziksel uygunluğunu geliştirir.

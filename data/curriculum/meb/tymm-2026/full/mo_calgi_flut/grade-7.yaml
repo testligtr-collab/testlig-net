@@ -1,0 +1,137 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_flut
+subject_name: Bireysel Çalgı Eğitimi – Flüt (Müzik okulları)
+program:
+  code: mo_calgi_flut_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 8
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: flt_7_1_1
+  official_code: FLT.7.1.1
+  description: Flütte “2. oktav la, si, do“ seslerini çalabilme
+- position: 2
+  code: flt_7_1_2
+  official_code: FLT.7.1.2
+  description: Flütte “2. oktav si bemol/la diyez“ sesini çalabilme
+- position: 3
+  code: flt_7_2_1
+  official_code: FLT.7.2.1
+  description: 12/8’lik ölçüleri çalabilme
+- position: 4
+  code: flt_7_3_1
+  official_code: FLT.7.3.1
+  description: Flütte “kalın do ve do diyez“ seslerini çalabilme
+- position: 5
+  code: flt_7_5_1
+  official_code: FLT.7.5.1
+  description: Hicaz makamının melodik motiflerini ayırt ederek dinleyebilme
+- position: 6
+  code: flt_7_5_2
+  official_code: FLT.7.5.2
+  description: Hicaz makamında eserler çalabilme
+- position: 7
+  code: flt_7_5_3
+  official_code: FLT.7.5.3
+  description: Nikriz makamının melodik motiflerini ayırt ederek dinleyebilme
+- position: 8
+  code: flt_7_5_4
+  official_code: FLT.7.5.4
+  description: Nikriz makamında eserler çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Flütte İkinci Oktav La, Si, Do Ve Si Bemol/La Diyez Sesleri
+  hours: 12
+  tymm_unit_id: 1256
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1256
+  summary: null
+  content_framework:
+  - 2. Oktav La, Si, Do ve Si Bemol/La Diyez Seslerinin Öğretimi
+  outcomes:
+  - official_code: FLT.7.1.1
+    components:
+    - a) 2. oktav la, si, do seslerini çözümler.
+    - b) 2. oktav la, si, do seslerini çalabilmek için duruş, tutuş pozisyonu alır.
+    - c) 2. oktav la, si, do seslerini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Öğrendiği seslerden oluşan egzersizleri çalarken müziksel bileşenleri uygular.
+  - official_code: FLT.7.1.2
+    components:
+    - a) 2. oktav si bemol/la diyez sesinden oluşan egzersizleri çözümler.
+    - b) 2. oktav si bemol/la diyez sesini çalabilmek için duruş, tutuş pozisyonu alır.
+    - c) 2. oktav si bemol/la diyez sesini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Öğrendiği seslerden oluşan etüt, egzersiz ve eserleri çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: 12/8’lik Ölçü
+  hours: 10
+  tymm_unit_id: 1257
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1257
+  summary: null
+  content_framework:
+  - Bileşik Ölçülerin Temel Özellikleri
+  - 2/8’lik Ölçünün Diğer Bileşik Ölçülerle Karşılaştırılması
+  outcomes:
+  - official_code: FLT.7.2.1
+    components:
+    - a) 12/8’lik ölçülerde etüt, egzersiz ve eserleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak 12/8’lik ölçülerde etüt, egzersiz ve eser çalar.
+    - c) 12/8’lik ölçülerde etüt, egzersiz ve eser çalarken flüte özgü teknikleri kullanır.
+    - ç) 12/8’lik ölçülerde etüt, egzersiz ve eser çalarken müziksel bileşenleri kullanır
+- position: 3
+  theme_number: 3
+  title: Flütte Kalın Do Ve Do Diyez
+  hours: 15
+  tymm_unit_id: 1258
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1258
+  summary: null
+  content_framework:
+  - Flütte Do ve Do Diyez Seslerinin Teknik Özellikleri
+  outcomes:
+  - official_code: FLT.7.3.1
+    components:
+    - a) Kalın do ve do diyez seslerini çözümler.
+    - b) Kalın do ve do diyez seslerini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) Kalın do ve do diyez seslerini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Egzersizleri ve etütleri çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Makamsal Diziler-3 (Hicaz-Nikriz)
+  hours: 31
+  tymm_unit_id: 1259
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1259
+  summary: null
+  content_framework:
+  - Hicaz ve Nikriz Makamlarının Genel Özellikleri
+  - Karar Sesleri
+  outcomes:
+  - official_code: FLT.7.5.1
+    components:
+    - a) Hicaz makamının motiflerini tanır.
+    - b) Hicaz makamının karar sesini ve müziksel bileşenlerini ayırt eder.
+    - c) Hicaz makamının müziksel bileşenlerini açıklar.
+  - official_code: FLT.7.5.2
+    components:
+    - a) Hicaz makamındaki eserleri çözümler.
+    - b) Hicaz makamında eserler çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) Hicaz makamında eserler çalarken flüte özgü teknikleri kullanır.
+    - ç) Hicaz makamında eserler çalarken müziksel bileşenleri uygular.
+  - official_code: FLT.7.5.3
+    components:
+    - a) Nikriz makamının motiflerini tanır.
+    - b) Nikriz makamının karar sesini ve müziksel bileşenlerini ayırt eder.
+    - c) Nikriz makamının müziksel bileşenlerini açıklar.
+  - official_code: FLT.7.5.4
+    components:
+    - a) Nikriz makamındaki eserleri çözümler.
+    - b) Nikriz makamında eserler çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) Nikriz makamında eserler çalarken flüte özgü teknikleri kullanır.
+    - ç) Nikriz makamında eserler çalarken müziksel bileşenleri uygular.

@@ -1,0 +1,129 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyola
+subject_name: Bireysel Çalgı Eğitimi – Viyola (Müzik okulları)
+program:
+  code: mo_calgi_viyola_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 7
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: viy_7_1_1
+  official_code: VİY.7.1.1
+  description: Detaşe tekniğini kullanarak etüt çalabilme
+- position: 2
+  code: viy_7_1_2
+  official_code: VİY.7.1.2
+  description: Legato tekniğini kullanarak etüt çalabilme
+- position: 3
+  code: viy_7_2_1
+  official_code: VİY.7.2.1
+  description: Makam dizilerinde etüt çalışmaları yapabilme
+- position: 4
+  code: viy_7_3_1
+  official_code: VİY.7.3.1
+  description: Staccato tekniğini kullanarak etüt çalabilme
+- position: 5
+  code: viy_7_3_2
+  official_code: VİY.7.3.2
+  description: Pizzicato tekniğini kullanarak etüt çalabilme
+- position: 6
+  code: viy_7_3_3
+  official_code: VİY.7.3.3
+  description: Karma yay tekniklerini kullanarak eser çalabilme
+- position: 7
+  code: viy_7_4_1
+  official_code: VİY.7.4.1
+  description: Çargâh, buselik, kürdi ve hicaz makam dizilerine uygun eserleri icra edebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Arşe Teknikleri
+  hours: 16
+  tymm_unit_id: 1402
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1402
+  summary: null
+  content_framework:
+  - Detaşe Tekniği
+  - Legato Tekniği
+  outcomes:
+  - official_code: VİY.7.1.1
+    components:
+    - a) Detaşe tekniğini kullanacağı etüdü çözümler.
+    - b) Detaşe tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Detaşe tekniğini çalgıya özgü teknikle kullanır.
+    - ç) Detaşe tekniği ile etüt çalarken müziksel bileşenleri uygular.
+  - official_code: VİY.7.1.2
+    components:
+    - a) Legato tekniğini kullanacağı etüdü çözümler.
+    - b) Legato tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Legato tekniğini çalgıya özgü teknikle kullanır.
+    - ç) Legato tekniği ile etüt çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Makam Dizileri İle Etütler-1
+  hours: 16
+  tymm_unit_id: 1403
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1403
+  summary: null
+  content_framework:
+  - Etüt çalışmaları
+  outcomes:
+  - official_code: VİY.7.2.1
+    components:
+    - a) Çargâh, buselik, kürdi makamı dizilerine uygun etütleri çözümler.
+    - b) Makam dizilerine uygun etütleri çalarken doğru duruş ve tutuş pozisyonlarını alır.
+    - c) Makam dizilerine uygun etütleri çalarken viyolaya özgü teknikleri kullanır.
+    - ç) Makam dizilerine uygun etütleri çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: İleri Düzey Yay Teknikleri
+  hours: 20
+  tymm_unit_id: 1404
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1404
+  summary: null
+  content_framework:
+  - Staccato Tekniği
+  - Pizzicato Tekniği
+  outcomes:
+  - official_code: VİY.7.3.1
+    components:
+    - a) Staccato tekniğinin kullanıldığı etüdü çözümler.
+    - b) Staccato tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Staccato tekniğini çalgıya özgü tekniklerle kullanır.
+    - ç) Staccato tekniğini kullanarak etüt çalarken müziksel bileşenleri uygular.
+  - official_code: VİY.7.3.2
+    components:
+    - a) Pizzicato tekniğinin kullanıldığı etüdü çözümler.
+    - b) Pizzicato tekniğine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Pizzicato tekniğini çalgıya özgü tekniklerle kullanır.
+    - ç) Pizzicato tekniğini kullanarak etüt çalarken müziksel bileşenleri uygular.
+  - official_code: VİY.7.3.3
+    components:
+    - a) Karma yay tekniklerinin kullanıldığı eseri çözümler.
+    - b) Karma yay tekniklerine yönelik duruş ve tutuş pozisyonunu alır.
+    - c) Karma yay tekniklerini çalgıya özgü tekniklerle kullanır.
+    - ç) Karma yay tekniklerini kullanarak eser çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Eser İcra
+  hours: 16
+  tymm_unit_id: 1405
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1405
+  summary: null
+  content_framework:
+  - Çargâh, Buselik, Kürdi ve Hicaz Makamlarında Eser Çalabilme
+  outcomes:
+  - official_code: VİY.7.4.1
+    components:
+    - a) Verilen eserleri çözümler.
+    - b) Eserleri çalarken doğru duruş ve tutuş pozisyonlarını alır.
+    - c) Eserleri çalarken viyolaya özgü teknikleri uygular.
+    - ç) Eserleri müziksel bileşenlere uygun şekilde icra eder.

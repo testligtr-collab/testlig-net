@@ -1,0 +1,130 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_topluluklari
+subject_name: Çalgı Toplulukları (Müzik okulları)
+program:
+  code: mo_calgi_topluluklari_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 8
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: c_t_4_1_1
+  official_code: Ç.T.4.1.1
+  description: Oda ve fasıl müziği ile oda müziği toplulukları özelliklerini açıklayabilme
+- position: 2
+  code: c_t_4_1_2
+  official_code: Ç.T.4.1.2
+  description: Oda ve fasıl müziği toplulukları özelliklerini çözümleyebilme
+- position: 3
+  code: c_t_4_1_3
+  official_code: Ç.T.4.1.3
+  description: Oda müziği topluluklarını sınıflandırabilme
+- position: 4
+  code: ct_4_2_1
+  official_code: ÇT.4.2.1
+  description: Tek sesli eserleri toplu çalabilme
+- position: 5
+  code: ct_4_3_1
+  official_code: ÇT.4.3.1
+  description: İkili eserler dinleyebilme
+- position: 6
+  code: ct_4_3_2
+  official_code: ÇT.4.3.2
+  description: İkili şarkılar çalabilme
+- position: 7
+  code: ct_4_4_1
+  official_code: ÇT.4.4.1
+  description: Üçlü grup eserleri dinleyebilme
+- position: 8
+  code: ct_4_4_2
+  official_code: ÇT.4.4.2
+  description: Üçlü şarkılar çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Oda Müziği Ve Fasıl Müziği
+  hours: 14
+  tymm_unit_id: 927
+  tymm_url: https://tymm.meb.gov.tr/x/unite/927
+  summary: null
+  content_framework:
+  - Oda Müziği Toplulukları
+  - Fasıl Müziği Toplulukları
+  outcomes:
+  - official_code: Ç.T.4.1.1
+    components: []
+  - official_code: Ç.T.4.1.2
+    components:
+    - a) Oda ve fasıl müziği topluluklarının özelliklerini belirler.
+    - b) Oda müziği ve fasıl müziği özellikleri arasında ilişki kurar.
+  - official_code: Ç.T.4.1.3
+    components:
+    - a) Oda müziği topluluklarını belirler.
+    - b) Oda müziği topluluklarını ayırır.
+    - c) Oda müziği topluluklarını tasnif eder.
+    - ç) Oda müziği topluluklarını adlandırır.
+- position: 2
+  theme_number: 2
+  title: Tek Sesli Toplu İcra
+  hours: 18
+  tymm_unit_id: 928
+  tymm_url: https://tymm.meb.gov.tr/x/unite/928
+  summary: null
+  content_framework:
+  - Tek sesli icra
+  outcomes:
+  - official_code: ÇT.4.2.1
+    components:
+    - a) Tek sesli toplu icrada çalınacak eseri çözümler.
+    - b) Tek sesli toplu icrada çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Tek sesli toplu icrada çalgılara özgü teknikleri kullanır.
+    - ç) Tek sesli toplu icrada müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Toplu İcra (İkili Grup)
+  hours: 18
+  tymm_unit_id: 929
+  tymm_url: https://tymm.meb.gov.tr/x/unite/929
+  summary: null
+  content_framework:
+  - İkili Çalgı Toplulukları
+  outcomes:
+  - official_code: ÇT.4.3.1
+    components:
+    - a) Dinlediği ikili eserlerin müziksel bileşenlerini tanır.
+    - b) Dinlediği ikili eserlerin müziksel bileşenlerini ayırt eder.
+    - c) Dinlediği ikili eserlerin müziksel bileşenlerini açıklar.
+  - official_code: ÇT.4.3.2
+    components:
+    - a) İkili şarkılarda çalacağı eseri çözümler.
+    - b) İkili şarkılar çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) İkili şarkılar çalarken çalgıya özgü teknikleri kullanır.
+    - ç) İkili şarkılar çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Toplu İcra (Üçlü Grup)
+  hours: 18
+  tymm_unit_id: 930
+  tymm_url: https://tymm.meb.gov.tr/x/unite/930
+  summary: null
+  content_framework:
+  - Üçlü Çalgı Toplulukları
+  outcomes:
+  - official_code: ÇT.4.4.1
+    components:
+    - a) Dinlediği üçlü eserlerin müziksel bileşenlerini tanır.
+    - b) Dinlediği üçlü eserlerin müziksel bileşenlerini ayırt eder.
+    - c) Dinlediği üçlü eserlerin müziksel bileşenlerini açıklar.
+  - official_code: ÇT.4.4.2
+    components:
+    - a) Üçlü şarkılarda çalınacak eseri çözümler.
+    - b) Üçlü şarkı çalışmalarında çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Üçlü şarkılar çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Üçlü şarkılar çalarken müziksel bileşenleri uygular.

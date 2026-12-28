@@ -1,0 +1,157 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: beden_egitimi_oyun
+subject_name: Beden Eğitimi ve Oyun
+program:
+  code: beden_egitimi_oyun_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 12
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: beo_2_1_1
+  official_code: BEO.2.1.1
+  description: Temel hareket becerilerini sergileyebilme
+- position: 2
+  code: beo_2_1_2
+  official_code: BEO.2.1.2
+  description: Oyunlarda grupla hareket edebilme
+- position: 3
+  code: beo_2_2_1
+  official_code: BEO.2.2.1
+  description: Oyunlarda hareket kavramlarını uygulayabilme
+- position: 4
+  code: beo_2_2_2
+  official_code: BEO.2.2.2
+  description: Oyun kurallarını uygulayabilme
+- position: 5
+  code: beo_2_2_3
+  official_code: BEO.2.2.3
+  description: Oyunlarda belirlenen taktik ve stratejiyi geliştirebilme
+- position: 6
+  code: beo_2_3_1
+  official_code: BEO.2.3.1
+  description: Belirlenen tempodaki müziğe uygun hareket edebilme
+- position: 7
+  code: beo_2_3_2
+  official_code: BEO.2.3.2
+  description: Eşle veya grupla ritmik hareket etme becerisini sergileyebilme
+- position: 8
+  code: beo_2_4_1
+  official_code: BEO.2.4.1
+  description: Fiziksel aktivite sırasında vücudunda meydana gelen değişimleri açıklayabilme
+- position: 9
+  code: beo_2_4_2
+  official_code: BEO.2.4.2
+  description: Kendisinin ve yakın çevresinin fiziksel aktiviteye katılımlarını karşılaştırabilme
+- position: 10
+  code: beo_2_4_3
+  official_code: BEO.2.4.3
+  description: Fiziksel aktiviteye katılım hedefleri belirleyebilme
+- position: 11
+  code: beo_2_4_4
+  official_code: BEO.2.4.4
+  description: Fiziksel aktivite ve sağlık arasındaki ilişkiyi açıklayabilme
+- position: 12
+  code: beo_2_4_5
+  official_code: BEO.2.4.5
+  description: Oyun ve fiziksel aktiviteler sırasında güvenli ortam oluşturabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hareketimi Geliştiriyorum
+  hours: 65
+  tymm_unit_id: 619
+  tymm_url: https://tymm.meb.gov.tr/x/unite/619
+  summary: null
+  content_framework:
+  - Temel Hareket Becerileri
+  - Oyunlarda Grupla Hareket
+  outcomes:
+  - official_code: BEO.2.1.1
+    components:
+    - a) Yer değiştirme, nesne kontrolü ve denge becerileri arasındaki farkları algılar.
+    - b) Yer değiştirme, nesne kontrolü ve denge becerilerinin basamaklarını gösterir.
+    - c) Yer değiştirme, nesne kontrolü ve denge becerilerini farklı durumlarda uygular.
+  - official_code: BEO.2.1.2
+    components:
+    - a) Grupla hareket ederken rolleri tanımlar.
+    - b) Grupla hareket ederken rolleri yerine getirir.
+    - c) Grupla uyumlu hareket eder.
+- position: 2
+  theme_number: 2
+  title: Oyunun Kurallarını Uyguluyorum
+  hours: 30
+  tymm_unit_id: 620
+  tymm_url: https://tymm.meb.gov.tr/x/unite/620
+  summary: null
+  content_framework:
+  - Oyunlarda Hareket Kavramları
+  - Oyun Kuralları
+  - Oyunlarda Taktik ve Strateji
+  outcomes:
+  - official_code: BEO.2.2.1
+    components:
+    - a) Beden farkındalığı, alan farkındalığı, efor ve hareket ilişkileri kavram bileşenlerini ayırt eder.
+    - b) Temel hareket becerileri ile hareket kavramları arasında ilişki kurar.
+    - c) Oyunlarda hareket kavramlarına ve temel hareket becerilerine uygun olarak hareket eder.
+  - official_code: BEO.2.2.2
+    components: []
+  - official_code: BEO.2.2.3
+    components:
+    - a) Oyunlarda taktiksel problemi belirler.
+    - b) Oyunlarda belirlenen problemin çözümüne ilişkin öneri sunar.
+    - c) Oyunlarda taktik ve stratejiyi uygular.
+- position: 3
+  theme_number: 3
+  title: Ritimle Hareket Ediyorum
+  hours: 27
+  tymm_unit_id: 621
+  tymm_url: https://tymm.meb.gov.tr/x/unite/621
+  summary: null
+  content_framework:
+  - Belirlenen Tempodaki Müziğe Uygun Hareket Etme
+  - Eşle veya Grupla Ritmik Hareket
+  outcomes:
+  - official_code: BEO.2.3.1
+    components: []
+  - official_code: BEO.2.3.2
+    components:
+    - a) Eşle veya grupla temel hareket becerilerini kullanarak verilen ritmi algılar.
+    - b) Eşle veya grupla temel hareket becerilerini kullanarak ritme uygun hareket eder.
+    - c) Eşle veya grupla temel hareket becerilerini kullanarak ritmik hareket becerilerini sergiler.
+- position: 4
+  theme_number: 4
+  title: Sağlığım İçin Fiziksel Aktiviteye Katılıyorum
+  hours: 50
+  tymm_unit_id: 623
+  tymm_url: https://tymm.meb.gov.tr/x/unite/623
+  summary: null
+  content_framework:
+  - Fiziksel Aktiviteye Katılım Sırasında Vücutta Meydana Gelen Değişimler
+  - Fiziksel Aktiviteye Katılım
+  - Fiziksel Aktiviteye Katılım Hedefleri
+  - Fiziksel Aktivite ve Sağlık İlişkisi
+  - Oyun ve Fiziksel Aktivitelerde Güvenli Ortam
+  outcomes:
+  - official_code: BEO.2.4.1
+    components: []
+  - official_code: BEO.2.4.2
+    components:
+    - a) Kendisinin ve yakın çevresinin fiziksel aktivite katılım durumlarını belirler.
+    - b) Kendisinin ve yakın çevresinin fiziksel aktivite katılım durumları arasındaki benzerlikleri listeler.
+    - c) Kendisinin ve yakın çevresinin fiziksel aktivite katılım durumları arasındaki farklılıkları listeler.
+  - official_code: BEO.2.4.3
+    components: []
+  - official_code: BEO.2.4.4
+    components: []
+  - official_code: BEO.2.4.5
+    components:
+    - a) Oyun ve fiziksel aktiviteler sırasında ortaya çıkabilecek riskleri tanımlar.
+    - b) Oyun ve fiziksel aktiviteler sırasında ortaya çıkabilecek riskler karşısında önleyici tedbirler alır.

@@ -1,0 +1,109 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_piyano
+subject_name: Bireysel Çalgı Eğitimi – Piyano (Müzik okulları)
+program:
+  code: mo_calgi_piyano_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 7
+expected_theme_count: 2
+outcomes:
+- position: 1
+  code: pyn_8_1_1
+  official_code: PYN.8.1.1
+  description: 7/8‘lik ve 8/8‘lik ölçü birimlerinde eser çalabilme
+- position: 2
+  code: pyn_8_1_2
+  official_code: PYN.8.1.2
+  description: Seslendirme becerilerini etüt veya eserlerde çalabilme
+- position: 3
+  code: pyn_8_1_3
+  official_code: PYN.8.1.3
+  description: Geniş aralıklarda çift sesli etütleri çalabilme
+- position: 4
+  code: pyn_8_2_1
+  official_code: PYN.8.2.1
+  description: La majör tonalitesinde eser veya etüt çalabilme
+- position: 5
+  code: pyn_8_2_2
+  official_code: PYN.8.2.2
+  description: Fa diyez minör tonalitesinde eser veya etüt çalabilme
+- position: 6
+  code: pyn_8_2_3
+  official_code: PYN.8.2.3
+  description: Mi bemol majör tonalitesinde eser veya etüt çalabilme
+- position: 7
+  code: pyn_8_2_4
+  official_code: PYN.8.2.4
+  description: Do minör tonalitesinde eser veya etüt çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Piyanoda Teknik 4
+  hours: 24
+  tymm_unit_id: 1354
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1354
+  summary: null
+  content_framework:
+  - Piyanoda Farklı Ölçü Birimlerini Kavrama
+  - Piyanoda Seslendirme Becerisi
+  - Piyanoda Geniş Aralıklı Çift Ses Etüt Çalma
+  outcomes:
+  - official_code: PYN.8.1.1
+    components:
+    - a) 7/8‘lik ve 8/8‘lik ölçü birimlerinde eseri çözümler.
+    - b) 7/8‘lik ve 8/8‘lik ölçü birimlerinde eser çalmada duruş ve tutuş pozisyonu alır.
+    - c) 7/8‘lik ve 8/8‘lik ölçü birimlerinde eser çalmada çalgıya özgü teknikleri kullanır.
+    - ç) 7/8‘lik ve 8/8‘lik ölçü birimlerindeki eserin müziksel bileşenlerini uygular.
+  - official_code: PYN.8.1.2
+    components:
+    - a) Seslendirme becerilerinin yer aldığı etüt veya eseri çözümler.
+    - b) Seslendirme becerilerini çalmada duruş ve tutuş pozisyonu alır.
+    - c) Seslendirme becerilerini çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Seslendirme becerilerin müziksel bileşenlerini uygular.
+  - official_code: PYN.8.1.3
+    components:
+    - a) Geniş aralıklarda çift sesli etütleri çözümler.
+    - b) Geniş aralıklarda çift sesli etütlere yönelik duruş ve tutuş pozisyonu alır.
+    - c) Geniş aralıklarda çift sesli etütlerin çalgıya özgü tekniklerini kullanır.
+    - ç) Geniş aralıklarda çift sesli etütlerin müziksel bileşenlerini uygular.
+- position: 2
+  theme_number: 2
+  title: Piyanoda Tonalite 4
+  hours: 26
+  tymm_unit_id: 1355
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1355
+  summary: null
+  content_framework:
+  - Piyanoda Majör ve Minör
+  outcomes:
+  - official_code: PYN.8.2.1
+    components:
+    - a) La majör tonalitesinde eser veya etüdü çözümler.
+    - b) La majör tonalitesinde çalmada duruş ve tutuş pozisyonu alır.
+    - c) La majör tonalitesinde çalmada çalgıya özgü teknikleri kullanır.
+    - ç) La majör tonalitesinde müziksel bileşenlerini uygular.
+  - official_code: PYN.8.2.2
+    components:
+    - a) Fa diyez minör tonalitesinde eser veya etüdü çözümler.
+    - b) Fa diyez minör tonalitesinde çalmada duruş ve tutuş pozisyonu alır.
+    - c) Fa diyez minör tonalitesinde çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Fa diyez minör tonalitesinde müziksel bileşenlerini uygular.
+  - official_code: PYN.8.2.3
+    components:
+    - a) Mi bemol majör tonalitesinde eser veya etüdü çözümler.
+    - b) Mi bemol majör tonalitesinde çalmada duruş ve tutuş pozisyonu alır.
+    - c) Mi bemol majör tonalitesinde çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Mi bemol majör tonalitesinde müziksel bileşenlerini uygular.
+  - official_code: PYN.8.2.4
+    components:
+    - a) Do minör tonalitesinde eser veya etüdü çözümler.
+    - b) Do minör tonalitesinde çalmada duruş ve tutuş pozisyonu alır.
+    - c) Do minör tonalitesinde çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Do minör tonalitesinde müziksel bileşenlerini uygular.

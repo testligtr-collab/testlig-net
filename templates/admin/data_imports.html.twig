@@ -58,7 +58,7 @@
                 <span class="dimp-step__num" aria-hidden="true">1</span>
                 <div>
                     <h2 class="dimp-step__title">TYMM-2026 müfredatı</h2>
-                    <p class="dimp-step__sub">1–8. sınıf dersleri, üniteleri ve kazanımları · yaklaşık 3 dakika sürer</p>
+                    <p class="dimp-step__sub">1–12. sınıf dersleri, üniteleri ve kazanımları · parolayı bir kez girersin, 20'şer program hâlinde kendiliğinden devam eder</p>
                 </div>
                 <span class="dimp-badge{{ tymm_done ? ' dimp-badge--done' : (errors.tymm is defined ? ' dimp-badge--error' : '') }}">{{ tymm_done ? 'Tamamlandı' : (errors.tymm is defined ? 'Okunamadı' : 'Hazır') }}</span>
             </div>
@@ -73,7 +73,13 @@
                     {{ _self.stat(p.outcomes, 'kazanım', 'orange') }}
                 </div>
                 <p class="dimp-note">Zaten olan: {{ p.existing }} · atlanan: {{ p.skipped }}{% if p.conflicts > 0 %} · <strong>çakışan: {{ p.conflicts }}</strong> (dokunulmaz){% endif %}</p>
-                {% if p.programs > 0 %}{{ _self.applyForm('tymm', p.plan, 'Müfredatı taslak olarak ekle') }}{% else %}<p class="dimp-done" data-testid="data-import-tymm-done">Eklenecek program yok.</p>{% endif %}
+                {% if p.programs > 0 and tymm_continue|default(false) %}
+                    <form method="post" action="{{ path('app_admin_data_import_continue') }}" class="dimp-form dimp-form--continue" data-testid="data-import-tymm-continue" data-controller="auto-submit" data-auto-submit-delay-value="1500">
+                        <input type="hidden" name="_token" value="{{ csrf_token('admin_data_import_tymm_continue') }}">
+                        <p class="dimp-note" role="status">Aktarım sürüyor: kalan {{ p.programs }} program. Bu sayfa kendiliğinden devam eder; kapatırsan kaldığı yerden yeniden başlatabilirsin.</p>
+                        <button type="submit" class="edu-btn edu-btn--primary">Devam et</button>
+                    </form>
+                {% elseif p.programs > 0 %}{{ _self.applyForm('tymm', p.plan, 'Müfredatı taslak olarak ekle') }}{% else %}<p class="dimp-done" data-testid="data-import-tymm-done">Eklenecek program yok.</p>{% endif %}
             {% endif %}
         </section>
 

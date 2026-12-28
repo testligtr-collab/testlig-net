@@ -1,0 +1,125 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: temel_matematik
+subject_name: Temel Matematik
+program:
+  code: temel_matematik_grade12_tymm
+  version: TYMM-2026
+  grade_level: 12
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: mat_t_12_1_1
+  official_code: MAT.T.12.1.1
+  description: Aritmetik ve geometrik dizilerin özelliklerine ilişkin muhakeme yapabilme
+- position: 2
+  code: mat_t_12_1_2
+  official_code: MAT.T.12.1.2
+  description: Gerçek sayılarda tanımlı fonksiyonlar ile gerçek sayı dizilerini karşılaştırabilme
+- position: 3
+  code: mat_t_12_1_3
+  official_code: MAT.T.12.1.3
+  description: Aritmetik ve geometrik diziler ile ifade edilebilen problemleri çözebilme
+- position: 4
+  code: mat_t_12_2_1
+  official_code: MAT.T.12.2.1
+  description: Çemberle ilişkili elemanları (kesen, kiriş, teğet, çap, yay) çözümleyebilme
+- position: 5
+  code: mat_t_12_2_2
+  official_code: MAT.T.12.2.2
+  description: Çemberin açı, kiriş, teğet özellikleri ile ilgili çıkarım yapabilme
+- position: 6
+  code: mat_t_12_3_1
+  official_code: MAT.T.12.3.1
+  description: Toplumsal veya bilimsel durumlara ilişkin hazır veri ile çalışabilme ve hazır veriye dayalı karar verebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Nicelikler Ve Değişimler
+  hours: 26
+  tymm_unit_id: 1667
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1667
+  summary: null
+  content_framework:
+  - Diziler
+  - Aritmetik Diziler
+  - Geometrik Diziler
+  - Dizi; örüntü belirten, pozitif doğal sayılarda tanımlı bir fonksiyondur
+  - Dizi, örüntüleri incelemenin matematiksel araçlarından biridir
+  - Fonksiyonlar, niceliklerin birbirine bağlı değişimlerini temsil eder
+  outcomes:
+  - official_code: MAT.T.12.1.1
+    components:
+    - a) Sayı örüntülerinin ardışık terimlerini belirler.
+    - b) Ardışık terimler arasındaki ortak fark/oran ilişkisini belirler.
+    - c) Sayı örüntülerinin her bir terimini belirlediği ortak farkı/oranı kullanarak ifade eder.
+    - ç) Ardışık terimler arasındaki ortak farkı/oranı sabit olan örüntülerin genel terimini aritmetik/geometrik dizi olarak açıklar.
+  - official_code: MAT.T.12.1.2
+    components:
+    - a) Gerçek sayı dizileri ve gerçek sayılarda tanımlı fonksiyonların özelliklerini belirler.
+    - b) Gerçek sayı dizileri ve gerçek sayılarda tanımlı fonksiyonların özelliklerine ilişkin benzerlikleri listeler.
+    - c) Gerçek sayı dizileri ve gerçek sayılarda tanımlı fonksiyonların özelliklerine ilişkin farklılıkları listeler.
+  - official_code: MAT.T.12.1.3
+    components:
+    - a) Aritmetik ve geometrik diziler ile ifade edilebilen problemlere ilişkin matematiksel bileşenleri (ardışık terimlerin ortak farkı veya ortak oranı gibi) tablo temsili kullanarak belirler.
+    - b) Aritmetik ve geometrik diziler ile ifade edilebilen problemlere ilişkin matematiksel bileşenlerin aralarındaki ilişkileri belirler.
+    - c) Aritmetik ve geometrik dizilerin problem bağlamındaki temsillerini farklı temsillere dönüştürür.
+    - ç) Dönüştürdüğü temsillerin problem bağlamındaki anlamını ifade eder.
+    - d) Elde ettiği ve yorumladığı farklı temsillere dayalı olarak problemin çözümü için strateji oluşturur.
+    - e) Belirlediği stratejiyi uygulayarak problemi çözer.
+    - f) Elde ettiği çözümü uygun yöntemleri seçerek doğrular.
+- position: 2
+  theme_number: 2
+  title: Geometrik Şekiller
+  hours: 26
+  tymm_unit_id: 1668
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1668
+  summary: null
+  content_framework:
+  - Çemberde Açı, Kiriş, Teğet ve Bunların Özellikleri
+  - Yarıçap, teğet doğrusuna teğet noktasında diktir
+  - Çapı gören çevre açının ölçüsü 90°dir
+  - Merkezden kirişe indirilen dikme, kirişi eşit uzunlukta iki parçaya ayırır
+  outcomes:
+  - official_code: MAT.T.12.2.1
+    components:
+    - a) Kesen, kiriş, teğet, çap ve yayı çemberin elemanları olarak belirler.
+    - b) Çemberde kesen, kiriş, teğet, çap ve yay arasındaki ilişkileri belirler.
+  - official_code: MAT.T.12.2.2
+    components:
+    - a) Çemberde açı, kiriş ve teğetin özelliklerine ilişkin varsayımlarda bulunur.
+    - b) Varsayımlarından yararlanarak çemberde açı, kiriş ve teğetin özelliklerine ilişkin örüntüleri geneller.
+    - c) Genellemelerini varsayımlarıyla karşılaştırır.
+    - ç) Elde ettiği genellemelerden önermeler sunar.
+    - d) Önermelerini farklı problemlere ve yeni durumlara uyarlayarak kullanışlılığını değerlendirir.
+- position: 3
+  theme_number: 3
+  title: İstatistiksel Araştırma Süreci
+  hours: 16
+  tymm_unit_id: 1671
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1671
+  summary: null
+  content_framework:
+  - Betimleyen, Karşılaştıran ve İlişkililiği İçeren İstatistiksel Problemler Oluşturma
+  - Verileri Toplama ve Analize Hazır Hâle Getirme
+  - Bulgulara Ulaşma ve Bulguları Yorumlama
+  - Veri dağılımları, verilerin değişebilirliği hakkında bilgi verir
+  - Örneklemin dağılımı, evrenin dağılımına ilişkin fikir verir
+  - İki değişkenin ilişkili olması, bu iki değişken arasında bir neden-sonuç ilişkisi olduğu anlamına gelmez
+  outcomes:
+  - official_code: MAT.T.12.3.1
+    components:
+    - a) İstatistiksel araştırma tasarlamayı gerektiren toplumsal veya bilimsel durumları belirler.
+    - b) Bağlam içerisinde ve tasarladığı istatistiksel araştırmaya yönelik veri dağılımlarını betimleyen, karşılaştıran veya değişkenler arasındaki ilişkililiğe odaklanan araştırma soruları oluşturur.
+    - c) Elde edilen/verilen hazır veri setinin nasıl elde edilmiş olabileceğini sorgular.
+    - ç) Elde edilen/verilen hazır veri setini analize hazırlar.
+    - d) Araştırma sorusu bağlamında verileri analiz etmek için görselleştirme ve/veya özetleme araçlarından uygun olanları seçer.
+    - e) Araştırma sorusu bağlamındaki verileri belirlediği araçlarla analiz eder.
+    - f) Tasarladığı istatistiksel araştırmadan elde ettiği çıktılardan hareketle sonuçları yorumlar.
+    - g) Tasarladığı istatistiksel araştırmadan elde edilen sonuçları araştırma sorusu bağlamında değerlendirir.

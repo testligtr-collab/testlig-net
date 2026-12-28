@@ -1,0 +1,117 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyolonsel
+subject_name: Bireysel Çalgı Eğitimi – Viyolonsel (Müzik okulları)
+program:
+  code: mo_calgi_viyolonsel_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 7
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: vls_6_1_1
+  official_code: VLS.6.1.1
+  description: Türk müziğindeki ses değiştirici işaretleri sınıflandırabilme
+- position: 2
+  code: vls_6_1_2
+  official_code: VLS.6.1.2
+  description: Türk müziğindeki ses değiştirici işaretleri kullanarak etüt çalabilme
+- position: 3
+  code: vls_6_2_1
+  official_code: VLS.6.2.1
+  description: Rast makamında etüt çalabilme
+- position: 4
+  code: vls_6_2_2
+  official_code: VLS.6.2.2
+  description: Uşşak makamında etüt çalabilme
+- position: 5
+  code: vls_6_3_1
+  official_code: VLS.6.3.1
+  description: Nim sofyan usulünde Türk müziği eserlerini çalabilme
+- position: 6
+  code: vls_6_3_2
+  official_code: VLS.6.3.2
+  description: Semai usulünde Türk müziği eserlerini çalabilme
+- position: 7
+  code: vls_6_3_3
+  official_code: VLS.6.3.3
+  description: Sofyan usulünde Türk müziği eserlerini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Türk Müziğinde Ses Değiştirici İşaretler
+  hours: 14
+  tymm_unit_id: 1426
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1426
+  summary: null
+  content_framework:
+  - Türk Müziğinde Ses Değiştirici İşaretler
+  outcomes:
+  - official_code: VLS.6.1.1
+    components:
+    - a) Türk müziğindeki ses değiştirici işaretlere ilişkin ölçütleri belirler.
+    - b) Belirlenen ölçütlere göre ses değiştirici işaretleri özelliklerine göre ayırır.
+    - c) Ayırdığı ses değiştirici işaretleri tasnif eder.
+    - ç) Sınıflandırdığı ses değiştirici işaretleri adlandırır.
+  - official_code: VLS.6.1.2
+    components:
+    - a) Türk müziğindeki ses değiştirici işaretlerin kullanıldığı etüdü çözümler.
+    - b) Türk müziğindeki ses değiştirici işaretleri çalarken duruş ve tutuş pozisyonu alır.
+    - c) Türk müziğindeki ses değiştirici işaretleri çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Türk müziğindeki ses değiştirici işaretleri çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Dizi Ve Etüt Uygulamaları-2
+  hours: 24
+  tymm_unit_id: 1427
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1427
+  summary: null
+  content_framework:
+  - Makamsal Diziler
+  outcomes:
+  - official_code: VLS.6.2.1
+    components:
+    - a) Rast makamı dizisinin kullanıldığı etüdü çözümler.
+    - b) Rast makamını çalarken duruş ve tutuş pozisyonu alır.
+    - c) Rast makamını çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Rast makamını çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.6.2.2
+    components:
+    - a) Uşşak makamı dizisinin kullanıldığı etüdü çözümler.
+    - b) Uşşak makamını çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Uşşak makamını çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Uşşak makamını çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Küçük Usullerle Eser Uygulamaları-1
+  hours: 30
+  tymm_unit_id: 1428
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1428
+  summary: null
+  content_framework:
+  - Türk Müziği Usulleri
+  outcomes:
+  - official_code: VLS.6.3.1
+    components:
+    - a) Nim sofyan usulünün kullanıldığı eseri çözümler.
+    - b) Nim sofyan usulünde eser çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Nim sofyan usulünde eser çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Nim sofyan usulünde eser çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.6.3.2
+    components:
+    - a) Semai usulünün kullanıldığı eseri çözümler.
+    - b) Semai usulünde eser çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Semai usulünde eser çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Semai usulünde eser çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.6.3.3
+    components:
+    - a) Sofyan usulünün kullanıldığı eseri çözümler.
+    - b) Sofyan usulünde eser çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Sofyan usulünde eser çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Sofyan usulünde eser çalarken müziksel bileşenleri uygular.

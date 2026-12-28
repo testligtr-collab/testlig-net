@@ -1,0 +1,111 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_topluluklari
+subject_name: Çalgı Toplulukları (Müzik okulları)
+program:
+  code: mo_calgi_topluluklari_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 6
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ct_8_1_1
+  official_code: ÇT.8.1.1
+  description: Altılı grup eserleri dinleyebilme
+- position: 2
+  code: ct_8_1_2
+  official_code: ÇT.8.1.2
+  description: Altılı şarkıları toplu çalabilme
+- position: 3
+  code: c_t_8_1_2
+  official_code: Ç.T.8.1.2
+  description: Popüler ve güncel müzikleri toplu çalabilme
+- position: 4
+  code: c_t_8_3_1
+  official_code: Ç.T.8.3.1
+  description: Repertuvarını belirleyebilme
+- position: 5
+  code: c_t_8_3_2
+  official_code: Ç.T.8.3.2
+  description: Repertuvarını çalabilme
+- position: 6
+  code: c_t_8_4_1
+  official_code: Ç.T.8.4.1
+  description: Çalgı toplulukları dersinde müziksel yaratıcılık becerisini gösterebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Toplu İcra (Altılı Grup)
+  hours: 18
+  tymm_unit_id: 944
+  tymm_url: https://tymm.meb.gov.tr/x/unite/944
+  summary: null
+  content_framework:
+  - Altılı İcra
+  outcomes:
+  - official_code: ÇT.8.1.1
+    components:
+    - a) Dinlediği altılı eserlerin müziksel bileşenlerini fark eder.
+    - b) Dinlediği altılı eserlerin müziksel bileşenlerini ayırt eder.
+    - c) Dinlediği altılı eserin müziksel bileşenlerini açıklar.
+  - official_code: ÇT.8.1.2
+    components:
+    - a) Altılı çalınacak eserleri çözümler.
+    - b) Altılı şarkılar çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Altılı şarkılar çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Altılı şarkılar çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Güncel Ve Popüler Müziklerle Toplu İcra
+  hours: 18
+  tymm_unit_id: 945
+  tymm_url: https://tymm.meb.gov.tr/x/unite/945
+  summary: null
+  content_framework:
+  - Popüler ve Güncel Müzikler
+  outcomes:
+  - official_code: Ç.T.8.1.2
+    components:
+    - a) Popüler ve güncel müzikleri toplu eserleri çözümler.
+    - b) Popüler ve güncel müzikleri toplu çalarken duruş ve tutuş pozisyonu alır.
+    - c) Popüler ve güncel müzikleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Popüler ve güncel müzikleri toplu çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Repertuvar Oluşturuyorum
+  hours: 16
+  tymm_unit_id: 946
+  tymm_url: https://tymm.meb.gov.tr/x/unite/946
+  summary: null
+  content_framework:
+  - Çalgı Toplulukları Repertuvarı
+  outcomes:
+  - official_code: Ç.T.8.3.1
+    components: []
+  - official_code: Ç.T.8.3.2
+    components:
+    - a) Repertuvarındaki çalınacak eserleri çözümler.
+    - b) Repertuvarını çalarken duruş ve tutuş pozisyonu alır.
+    - c) Repertuvarını çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Repertuvarını çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Projemi Seslendiriyorum
+  hours: 16
+  tymm_unit_id: 949
+  tymm_url: https://tymm.meb.gov.tr/x/unite/949
+  summary: null
+  content_framework:
+  - Toplu Çalmada Yaratıcılık
+  outcomes:
+  - official_code: Ç.T.8.4.1
+    components:
+    - a) Çalgı topluluklarında oluşturacağı ürünün amacını belirler.
+    - b) Çalgı topluluklarında ürün oluşturmak için gerekli ögeleri seçer.
+    - c) Çalgı topluluklarında seçtiği ögelerle ürün oluşturur.

@@ -1,0 +1,319 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_zazaca
+subject_name: Yaşayan Dil ve Lehçeler (Zazaca)
+program:
+  code: yasayan_dil_zazaca_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: zaz_7_1_d
+  official_code: ZAZ.7.1.D
+  description: '"Şehrim" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 2
+  code: zaz_7_1_o
+  official_code: ZAZ.7.1.O
+  description: '"Şehrim" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme'
+- position: 3
+  code: zaz_7_1_k
+  official_code: ZAZ.7.1.K
+  description: '"Şehrim" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme'
+- position: 4
+  code: zaz_7_1_y
+  official_code: ZAZ.7.1.Y
+  description: '"Şehrim" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme'
+- position: 5
+  code: zaz_7_1
+  official_code: ZAZ.7.1
+  description: DBS. "Şehrim" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 6
+  code: zaz_7_2_d
+  official_code: ZAZ.7.2.D
+  description: '" Oyun ve Hayal" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 7
+  code: zaz_7_2_o
+  official_code: ZAZ.7.2.O
+  description: '"Oyun ve Hayal" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 8
+  code: zaz_7_2_k
+  official_code: ZAZ.7.2.K
+  description: '"Oyun ve Hayal" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 9
+  code: zaz_7_2_y
+  official_code: ZAZ.7.2.Y
+  description: '"Oyun ve Hayal" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 10
+  code: zaz_7_2
+  official_code: ZAZ.7.2
+  description: DBS. "Oyun ve Hayal" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 11
+  code: zaz_7_3_d
+  official_code: ZAZ.7.3.D
+  description: '"Kitapların Dünyası" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 12
+  code: zaz_7_3_o
+  official_code: ZAZ.7.3.O
+  description: '"Kitapların Dünyası" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 13
+  code: zaz_7_3_k
+  official_code: ZAZ.7.3.K
+  description: '"Kitapların Dünyası" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 14
+  code: zaz_7_3_y
+  official_code: ZAZ.7.3.Y
+  description: '"Kitapların Dünyası" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 15
+  code: zaz_7_3
+  official_code: ZAZ.7.3
+  description: DBS. "Kitapların Dünyası" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 16
+  code: zaz_7_4_d
+  official_code: ZAZ.7.4.D
+  description: '"Yaşam ve Spor" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 17
+  code: zaz_7_4_o
+  official_code: ZAZ.7.4.O
+  description: '"Yaşam ve Spor" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 18
+  code: zaz_7_4_k
+  official_code: ZAZ.7.4.K
+  description: '"Yaşam ve Spor" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 19
+  code: zaz_7_4_y
+  official_code: ZAZ.7.4.Y
+  description: '"Yaşam ve Spor" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 20
+  code: zaz_7_4
+  official_code: ZAZ.7.4
+  description: DBS. "Yaşam ve Spor" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+themes:
+- position: 1
+  theme_number: 1
+  title: Şehrim
+  hours: 16
+  tymm_unit_id: 1774
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1774
+  summary: null
+  content_framework:
+  - 'Tema: Şehrim'
+  - Alt Temalar
+  - 1. Şehir Hayatı
+  - 2. Tarihî ve Turistik Yerler
+  - 3. Gezi Kültürü
+  - İşlevsel Cümle Yapıları
+  - '1. Şehri Tanıma: Ino şarıstan o, ıtya suk a, ıni dıkan i, mehleyi şarıstani, uca dı cehdeyi gırdi esti, kuçeyi dergi'
+  - '2. Basit Soru Sorma ve Cevap Verme: Şıma şarıstan dı geyrayi, şarıstan dı çend mehleyi esti, cadeyo pil dı zaf wesayiti esti, dıkani her roc akerde yi'
+  - '3. Sayı ve Temel Bilgiler: Vist panc dıkani, zereyê parka şarıstan dı pansey dari esti'
+  - '4. Basit Tanımlama ve Gösterme: Ino dıkan o, oca pasaj o, o perr dı kuçeyi esti, ına camiya tarixi ya, oca Qonaxê Wali yo'
+  - '5. Basit Duygu ve Durum İfadeleri: Şarıstanê ma rınd o. A, park dı runıştış ra hes kena'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Geniş Zaman: Ez her roc kıtab wanena. Ma tımotım ders xebıtiyeni'
+  - '2. Şimdiki Zaman: Ez ha şına mekteb. Melım ho yeno sınıf. Qıci hê kay keni. Sesletim 1. Kalın ve İnce Harf Ayrımı: tele-tole, serd-say,'
+  - '2. Kalın ve İnce Harflerin Sesletimi ve Telaffuzu: her-herr, ser, serr'
+  - '5. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses–harf ve kelime eşleşmesini fark etme'
+  outcomes:
+  - official_code: ZAZ.7.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.1.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Oyun Ve Hayal
+  hours: null
+  tymm_unit_id: 1776
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1776
+  summary: null
+  content_framework:
+  - 'Tema: Oyun ve Hayal'
+  - Alt Temalar
+  - 1. Oyunlarımız
+  - 2. Takımdaşlık
+  - 3. Yeteneklerim ve Hayallerim
+  - İşlevsel Cümle Yapıları
+  - '1. Oyun kurabilme: Ma eşkeni kay bıker, Kayi tutan rınd i, Kaykeri hê futbol kay keni, palıwani gulaş geni'
+  - '2. Hayal edebilme: O wazeno bıbo doxtor, Ez çı wext biya pil, icadanê neweyan vırazena. Tı çı ğıyal keni?'
+  - '3. Basit soru sorma ve cevap verme: Ma kamci kay kay bıker? Şıma ça dı futbol kay keni?'
+  - '4. Sayı ve temel bilgiler: Çoras kerra, des teni, heşt kaykeri'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Gelecek Zaman: Ma sıba futbol kay keni. Ma do futbol kay bıker, şıma do ma bıvini'
+  - Sesletim
+  - '1. Kalın ve İnce sesliler: a, ı, o, u; e, ê, i…'
+  - '2. Çift r sesi bulunan kelimeler: Zerr, serr, kerra, herr'
+  - '3. Vurgu ve tonlama: Günlük konuşma cümlelerinde ince ve kalın sesli harflerin nasıl kullanıldıklarını ayırt edebilme'
+  - '4. Tekrar ve taklit yoluyla otomatikleştirme: Kısa diyalog ve sözlük örneklerinin doğru sesletimle tekrarı. Basit cümle ve kelimelerin farklı bağlamlarda doğal telaffuzla kullanımı'
+  - '5. Sesletim ve yazım ilişkisi: Sözcükleri doğru okuyup yazarken, ses-harf ve kelime eşleşmesini fark etme'
+  outcomes:
+  - official_code: ZAZ.7.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır
+  - official_code: ZAZ.7.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Kitapların Dünyası
+  hours: 18
+  tymm_unit_id: 1778
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1778
+  summary: null
+  content_framework:
+  - 'Tema: Kitapların Dünyası'
+  - Alt Temalar
+  - 1. Okuma Sevgisi ve Okuma Kültürü
+  - 2. Kütüphane
+  - 3. Yazarlar ve Eserleri
+  - İşlevsel Cümle Yapıları
+  - '1. Tanıtma ve Bilgi Cümleleri: Ino kıtab o, O kıtab dı melumati holi esti, Kıtab dosto hol o'
+  - '2. Sahiplik ve Şahıs ekleri: Ê kıtabi ê mı yi, kıtabê tu, Şıma xu ri kıtab bıwanên, êy kıtab gureto'
+  - '3. Yer Bildirme Zarfları: Kıtab serê masa dı yo, Kıtabi Zazaki rafa verina kıtabxaneyi dı yi'
+  - '4. Sıra Sayılar ve Üleştirme Sayıları: Ez, rıpelê dısê u hirıs u çarın dı menda. Şıma, ıni kıtaban şeş bı şeş bar bıkerên. Tu kıtabê şairi ê duyesın wendo'
+  - '5. Basit tanımlama ve gösterme: Ino kıtab o, Uca kıtabxane yo, Ini kıtabi şiir i'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Zarflar: ver, pey, kışt, miyan, ser, bın, cêr, cor, diyar, zerre, teber, lewe'
+  - Sesletim
+  - '1. Ses Yakınlığı Olan Harfler: ware / vare, kal / qal, xela / ğela…'
+  - '2. Eş Sesli Kelimeler: veng (ses) / veng (boş), vay (pahalı) / vay (su arkı), kal (ihtiyar) / kal (ham)'
+  - '3. Vurgu ve tonlama: Günlük konuşma cümlelerinde ses yakınlığı olan harflerin ve eş sesli kelimelerin nasıl kullanıldıklarını ayırt edebilme'
+  - '5. Sesletim ve yazım ilişkisi: Sözcükleri doğru okuyup yazarken, ses–harf ve kelime eşleşmesini fark etme'
+  outcomes:
+  - official_code: ZAZ.7.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Yaşam Ve Spor
+  hours: 16
+  tymm_unit_id: 1780
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1780
+  summary: null
+  content_framework:
+  - 'Tema: Yaşam ve Spor'
+  - Alt Temalar
+  - 1. Sağlıklı Yaşam ve Sağlıklı Beslenme
+  - 2. Fiziksel Gelişim
+  - 3. Spor ve Doğa
+  - İşlevsel Cümle Yapıları
+  - '1. Spor ve Fiziksel Aktivite: Ez her roc spor kena, ma futbol kay keni, a zaf hol kay kena, ez zaf lez vazdana'
+  - '2. Sağlıklı Yaşam ve Beslenme: A her roc zaf aw wena, ez ro wırzena, Ma qey weşiya xo spor keni u fêki weni'
+  - '3. Fiziksel Gelişim: Adem arayi dı şıt weno. Ehmedo qamderg basketbol kay keno. Spor merdımi keno zıxm'
+  - '6. Günlük Rutin Anlatma: Ez ro wırzena, Ez arayi kena, ma pê lıngan şıni mekteb, ez spor kena, ma her roc fêki weni, ez kar u gureyê xu kena, şıma ro rakuweni'
+  - '7. Alışkanlıklar ve Yaşam Tarzı: Ez bê arayi nêşına teber, ez pê lıngan şıno mekteb, ma tımotım spor keni, ma her roc gêreni,'
+  - '8. Yetenek ve Beceriler: Destê tu ra her gure yeno, O tenis dı zaf serfıraz o, Şıma eşkeni vırazi, A zaf weş asnaw kena, Mı tenis dı derece gırot'
+  - Hedef Dil Bilgisi Yapıları
+  - '2. Sesletim Pratiği: "Ez her roc spor kena." (Ez her roc spor ke-na)'
+  outcomes:
+  - official_code: ZAZ.7.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.7.4
+    components: []

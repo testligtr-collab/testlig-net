@@ -1,0 +1,106 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_flut
+subject_name: Bireysel Çalgı Eğitimi – Flüt (Müzik okulları)
+program:
+  code: mo_calgi_flut_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: flt_6_1_1
+  official_code: FLT.6.1.1
+  description: 3/8, 6/8 ve 9/8’lik ölçüleri çalabilme
+- position: 2
+  code: flt_6_2_1
+  official_code: FLT.6.2.1
+  description: Flütte 2. oktav sol diyez/la bemol sesini çalabilme
+- position: 3
+  code: flt_6_3_1
+  official_code: FLT.6.3.1
+  description: Buselik makamının melodik motiflerini ayırt ederek dinleyebilme
+- position: 4
+  code: flt_6_3_2
+  official_code: FLT.6.3.2
+  description: Buselik makamında eserler çalabilme
+- position: 5
+  code: flt_6_3_3
+  official_code: FLT.6.3.3
+  description: Kürdi makamının melodik motiflerini ayırt ederek dinleyebilme
+- position: 6
+  code: flt_6_3_4
+  official_code: FLT.6.3.4
+  description: Kürdi makamında eserler çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Üç Zamanlı Ölçüler
+  hours: 14
+  tymm_unit_id: 1253
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1253
+  summary: null
+  content_framework:
+  - Bileşik Ölçülerin Ritmik Yapıları
+  - Flüt Üzerinde Bileşik Ölçülerin Uygulanması
+  outcomes:
+  - official_code: FLT.6.1.1
+    components:
+    - a) 3/8, 6/8 ve 9/8’lik ölçülerde etüt, egzersiz ve eserleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak 3/8, 6/8 ve 9/8’lik ölçülerde etüt, egzersiz ve eser çalar.
+    - c) 3/8, 6/8 ve 9/8’lik ölçülerde etüt, egzersiz ve eser çalarken flüte özgü teknikleri kullanır.
+    - ç) 3/8, 6/8 ve 9/8’lik ölçülerde etüt, egzersiz ve eser çalarken müziksel bileşenleri kullanır.
+- position: 2
+  theme_number: 2
+  title: Flütte 2. Oktav Sol Diyez/La Bemol Sesleri
+  hours: 16
+  tymm_unit_id: 1254
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1254
+  summary: null
+  content_framework:
+  - İkinci Oktav Sol Diyez/La Bemol Sesinin Öğretimi
+  outcomes:
+  - official_code: FLT.6.2.1
+    components:
+    - a) 2. oktav sol diyez/la bemol sesini etüt, egzersiz ve eser içerisinde çözümler.
+    - b) 2. oktav sol diyez/la bemol sesini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) 2. oktav sol diyez/la bemol sesini çalabilmek için flüte özgü teknikleri kullanır.
+    - ç) Etüt, egzersiz ve eser çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Makamsal Diziler-2 (Buselik-Kürdi)
+  hours: 38
+  tymm_unit_id: 1255
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1255
+  summary: null
+  content_framework:
+  - Buselik ve Kürdi Makamlarının Öğretimi Karar Sesleri
+  outcomes:
+  - official_code: FLT.6.3.1
+    components:
+    - a) Buselik makamının motiflerini tanır.
+    - b) Buselik makamının karar sesini ve müziksel bileşenlerini ayırt eder.
+    - c) Buselik makamının müziksel bileşenlerini açıklar.
+  - official_code: FLT.6.3.2
+    components:
+    - a) Buselik makamındaki eserleri çözümler.
+    - b) Buselik makamında eserler çalabilmek için duruş, tutuş pozisyonu alır.
+    - c) Buselik makamında eserler çalarken flüte özgü teknikleri kullanır.
+    - ç) Buselik makamında eserler çalarken müziksel bileşenleri uygular.
+  - official_code: FLT.6.3.3
+    components:
+    - a) Kürdi makamının motiflerini tanır.
+    - b) Kürdi makamının karar sesini ve müziksel bileşenlerini ayırt eder.
+    - c) Kürdi makamının müziksel bileşenlerini açıklar.
+  - official_code: FLT.6.3.4
+    components:
+    - a) Kürdi makamındaki eserleri çözümler.
+    - b) Kürdi makamında eserler çalabilmek için duruş, tutuş pozisyonu alır.
+    - c) Kürdi makamında eserler çalarken flüte özgü teknikleri kullanır.
+    - ç) Kürdi makamında eserler çalarken müziksel bileşenleri uygular.

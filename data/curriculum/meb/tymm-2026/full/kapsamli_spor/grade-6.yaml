@@ -1,0 +1,224 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: kapsamli_spor
+subject_name: Kapsamlı Spor Eğitimi
+program:
+  code: kapsamli_spor_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+codes_without_grade: true
+expected_outcome_count: 14
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: kse_1_1
+  official_code: KSE.1.1
+  description: Bireysel sporlarda seçilen spor branşının geçmişten günümüze gelişimini ve tarihçesini açıklayabilme
+- position: 2
+  code: kse_1_2
+  official_code: KSE.1.2
+  description: Bireysel sporlarda seçilen spor branşının oyun kurallarını ifade edebilme
+- position: 3
+  code: kse_1_3
+  official_code: KSE.1.3
+  description: Seçilen spor branşına ilişkin hareket becerileri sergileyebilme
+- position: 4
+  code: kse_1_4
+  official_code: KSE.1.4
+  description: Bireysel sporlarda seçilen spor branşına ilişkin taktik ve strateji geliştirebilme
+- position: 5
+  code: kse_2_1
+  official_code: KSE.2.1
+  description: Takım sporlarında seçilen spor branşının geçmişten günümüze gelişimini ve tarihçesini açıklayabilme
+- position: 6
+  code: kse_2_2
+  official_code: KSE.2.2
+  description: Takım sporlarında seçilen spor branşının oyun kurallarını ifade edebilme
+- position: 7
+  code: kse_2_3
+  official_code: KSE.2.3
+  description: Takım sporlarında seçilen spor branşına ilişkin hareket becerileri sergileyebilme
+- position: 8
+  code: kse_2_4
+  official_code: KSE.2.4
+  description: Takım sporlarında grupla hareket edebilme
+- position: 9
+  code: kse_2_5
+  official_code: KSE.2.5
+  description: Grup liderliği sergileme
+- position: 10
+  code: kse_2_6
+  official_code: KSE.2.6
+  description: Takım sporlarında seçilen branşlara ilişkin taktik ve strateji geliştirebilme
+- position: 11
+  code: kse_3_1
+  official_code: KSE.3.1
+  description: Doğa sporlarını tarihsel gelişimi ve genel özelliklerini açıklayabilme
+- position: 12
+  code: kse_3_2
+  official_code: KSE.3.2
+  description: Seçilen doğa sporlarında güvenli ortam oluşturabilme
+- position: 13
+  code: kse_3_3
+  official_code: KSE.3.3
+  description: Doğa sporlarında grup liderliği sergileyebilme
+- position: 14
+  code: kse_3_4
+  official_code: KSE.3.4
+  description: Seçilen doğa sporlarına özgü hareketleri sergileyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Bireysel Sporlar (Yüzme)
+  hours: 36
+  tymm_unit_id: 813
+  tymm_url: https://tymm.meb.gov.tr/x/unite/813
+  summary: null
+  content_framework:
+  - Seçilen Spor Branşının Tarihçesi ve Oyun Kuralları
+  - Hareket Becerileri
+  - Taktik ve Strateji Geliştirme
+  outcomes:
+  - official_code: KSE.1.1
+    components: []
+  - official_code: KSE.1.2
+    components: []
+  - official_code: KSE.1.3
+    components:
+    - a) Seçilen spor branşına ilişkin hareket becerilerini algılar.
+    - b) Seçilen spor branşına ilişkin hareket becerilerinin basamaklarını gösterir.
+    - c) Seçilen spor branşına ilişkin hareket becerilerini farklı ortamlarda uygular.
+  - official_code: KSE.1.4
+    components:
+    - a) Bireysel sporlarda seçilen spor branşına ilişkin taktiksel problemi belirler.
+    - b) Bireysel sporlarda seçilen spor branşına ilişkin taktiksel problemin çözümüne yönelik öneri sunar.
+    - c) Bireysel sporlarda seçilen spor branşına ilişkin taktik ve stratejileri uygular.
+- position: 2
+  theme_number: 2
+  title: Bireysel Sporlar (Seçmeli 3)
+  hours: 36
+  tymm_unit_id: 814
+  tymm_url: https://tymm.meb.gov.tr/x/unite/814
+  summary: null
+  content_framework:
+  - Seçilen Spor Branşının Tarihçesi ve Oyun Kuralları
+  - Hareket Becerileri
+  - Taktik ve Strateji Geliştirme
+  outcomes:
+  - official_code: KSE.1.1
+    components: []
+  - official_code: KSE.1.2
+    components: []
+  - official_code: KSE.1.3
+    components:
+    - a) Seçilen spor branşına ilişkin hareket becerilerini algılar.
+    - b) Seçilen spor branşına ilişkin hareket becerilerinin basamaklarını gösterir.
+    - c) Seçilen spor branşına ilişkin hareket becerilerini farklı ortamlarda uygular.
+  - official_code: KSE.1.4
+    components:
+    - a) Bireysel sporlarda seçilen spor branşına ilişkin taktiksel problemi belirler.
+    - b) Bireysel sporlarda seçilen spor branşına ilişkin taktiksel problemin çözümüne yönelik öneri sunar.
+    - c) Bireysel sporlarda seçilen spor branşına ilişkin taktik ve stratejileri uygular.
+- position: 3
+  theme_number: 3
+  title: Takım Sporları (Basketbol)
+  hours: 28
+  tymm_unit_id: 815
+  tymm_url: https://tymm.meb.gov.tr/x/unite/815
+  summary: null
+  content_framework:
+  - Seçilen Spor Branşının Tarihçesi ve Kuralları
+  - Temel Hareket Becerileri
+  - Grupla Hareket Etme
+  - Taktik ve Strateji Geliştirme
+  outcomes:
+  - official_code: KSE.2.1
+    components: []
+  - official_code: KSE.2.2
+    components: []
+  - official_code: KSE.2.3
+    components:
+    - a) Seçilen spor branşına ilişkin hareket becerilerini algılar.
+    - b) Seçilen spor branşına ilişkin hareket becerilerinin basamaklarını gösterir.
+    - c) Seçilen spor branşına ilişkin hareket becerilerini farklı ortamlarda uygular.
+  - official_code: KSE.2.4
+    components:
+    - a) Takım sporlarında grupla hareket ederken rollerini tanımlar.
+    - b) Takım sporlarında grupla hareket ederken rollerini yerine getirir.c ) Takım sporlarında grupla uyumlu hareket eder.
+  - official_code: KSE.2.5
+    components:
+    - a) Takım sporlarında grup liderliği özelliklerini tanır.
+    - b) Takım sporlarında grup liderliği özelliklerini gösterir.
+  - official_code: KSE.2.6
+    components:
+    - a) Seçilen branşlara ilişkin taktiksel problemi belirler.
+    - b) Seçilen branşlara ilişkin taktiksel problemin çözümüne yönelik öneri sunar.
+    - c) Seçilen branşlara ilişkin belirlenen taktik ve stratejiyi uygular.
+- position: 4
+  theme_number: 4
+  title: Takım Sporları (Seçmeli 4)
+  hours: 28
+  tymm_unit_id: 816
+  tymm_url: https://tymm.meb.gov.tr/x/unite/816
+  summary: null
+  content_framework:
+  - Seçilen Spor Branşının Tarihçesi ve Kuralları
+  - Temel Hareket Becerileri
+  - Grupla Hareket Etme
+  - Taktik ve Strateji Geliştirme
+  outcomes:
+  - official_code: KSE.2.1
+    components: []
+  - official_code: KSE.2.2
+    components: []
+  - official_code: KSE.2.3
+    components:
+    - a) Seçilen spor branşına ilişkin hareket becerilerini algılar.
+    - b) Seçilen spor branşına ilişkin hareket becerilerinin basamaklarını gösterir.
+    - c) Seçilen spor branşına ilişkin hareket becerilerini farklı ortamlarda uygular.
+  - official_code: KSE.2.4
+    components:
+    - a) Takım sporlarında grupla hareket ederken rollerini tanımlar.
+    - b) Takım sporlarında grupla hareket ederken rollerini yerine getirir.c ) Takım sporlarında grupla uyumlu hareket eder.
+  - official_code: KSE.2.5
+    components:
+    - a) Takım sporlarında grup liderliği özelliklerini tanır.
+    - b) Takım sporlarında grup liderliği özelliklerini gösterir.
+  - official_code: KSE.2.6
+    components:
+    - a) Seçilen branşlara ilişkin taktiksel problemi belirler.
+    - b) Seçilen branşlara ilişkin taktiksel problemin çözümüne yönelik öneri sunar.
+    - c) Seçilen branşlara ilişkin belirlenen taktik ve stratejiyi uygular.
+- position: 5
+  theme_number: 5
+  title: Doğa Sporları
+  hours: 12
+  tymm_unit_id: 817
+  tymm_url: https://tymm.meb.gov.tr/x/unite/817
+  summary: null
+  content_framework:
+  - Doğa Sporları Tarihi
+  - Güvenlik Önlemleri
+  - Liderlik
+  - Doğa Sporları
+  outcomes:
+  - official_code: KSE.3.1
+    components: []
+  - official_code: KSE.3.2
+    components:
+    - a) Seçilen doğa sporunda olası riskleri belirler.
+    - b) Seçilen doğa sporunda yaparken risklere karşı önleyici tedbirler alır.
+  - official_code: KSE.3.3
+    components:
+    - a) Doğa sporlarında grup liderliği özelliklerini tanır.
+    - b) Doğa sporlarında grup liderliği özelliklerini gösterir.
+  - official_code: KSE.3.4
+    components:
+    - a) Seçilen doğa sporlarına özgü hareket becerilerini algılar.
+    - b) Seçilen doğa sporlarına özgü hareket becerilerinin basamaklarını gösterir.
+    - c) Seçilen doğa sporlarına özgü hareket becerilerini farklı ortamlarda uygular.

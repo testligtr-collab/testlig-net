@@ -1,0 +1,274 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: fizik
+subject_name: Fizik
+program:
+  code: fizik_grade10_tymm
+  version: TYMM-2026
+  grade_level: 10
+expected_outcome_count: 22
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: fiz_10_1_1
+  official_code: FİZ.10.1.1
+  description: Yatay doğrultuda sabit hızlı hareket ile ilgili tümevarımsal akıl yürütebilme
+- position: 2
+  code: fiz_10_1_2
+  official_code: FİZ.10.1.2
+  description: İvme ve hız değişimi arasındaki ilişkiye yönelik tümevarımsal akıl yürütebilme
+- position: 3
+  code: fiz_10_1_3
+  official_code: FİZ.10.1.3
+  description: Yatay doğrultuda sabit ivmeyle hareket eden cisimlerin hareket grafiklerinden elde edilen matematiksel modelleri yorumlayabilme
+- position: 4
+  code: fiz_10_2_1
+  official_code: FİZ.10.2.1
+  description: Kuvvet-yer değiştirme grafiği kullanılarak iş ile ilgili tümevarımsal akıl yürütebilme
+- position: 5
+  code: fiz_10_2_2
+  official_code: FİZ.10.2.2
+  description: İş, enerji ve güç kavramlarına ilişkin çıkarım yapabilme
+- position: 6
+  code: fiz_10_2_3
+  official_code: FİZ.10.2.3
+  description: Enerji biçimlerini karşılaştırabilme
+- position: 7
+  code: fiz_10_2_4
+  official_code: FİZ.10.2.4
+  description: Mekanik enerjiyi çözümleyebilme
+- position: 8
+  code: fiz_10_2_5
+  official_code: FİZ.10.2.5
+  description: Yenilenebilen ve yenilenemeyen enerji kaynaklarını karşılaştırabilme
+- position: 9
+  code: fiz_10_3_1
+  official_code: FİZ.10.3.1
+  description: Basit elektrik devresinde potansiyel fark, elektrik akımı ve direnç kavramlarının tanımına ilişkin analojik akıl yürütebilme
+- position: 10
+  code: fiz_10_3_2
+  official_code: FİZ.10.3.2
+  description: Elektrik yükünün hareketi üzerinden elektrik akımı kavramını çözümleyebilme
+- position: 11
+  code: fiz_10_3_3
+  official_code: FİZ.10.3.3
+  description: Ohm Yasası ile ilgili tümevarımsal akıl yürütebilme
+- position: 12
+  code: fiz_10_3_4
+  official_code: FİZ.10.3.4
+  description: Dirençlerin bağlanma türüne göre eşdeğer dirence ilişkin bilimsel çıkarım yapabilme
+- position: 13
+  code: fiz_10_3_5
+  official_code: FİZ.10.3.5
+  description: Üreteçlerin bağlanma türüne göre devreye sağladıkları potansiyel farka ilişkin bilimsel çıkarım yapabilme
+- position: 14
+  code: fiz_10_3_6
+  official_code: FİZ.10.3.6
+  description: Elektrik akımının oluşturabileceği tehlikelere karşı alınması gereken önlemlerle ilgili bilgi toplayabilme
+- position: 15
+  code: fiz_10_3_7
+  official_code: FİZ.10.3.7
+  description: Topraklama olayının önemini sorgulayabilme
+- position: 16
+  code: fiz_10_4_1
+  official_code: FİZ.10.4.1
+  description: Periyodik hareketlere ilişkin deneyimlerini yansıtabilme
+- position: 17
+  code: fiz_10_4_2
+  official_code: FİZ.10.4.2
+  description: Dalgaların temel kavramlarına ilişkin operasyonel tanımlama yapabilme
+- position: 18
+  code: fiz_10_4_3
+  official_code: FİZ.10.4.3
+  description: Dalgaları özelliklerine göre sınıflandırabilme
+- position: 19
+  code: fiz_10_4_4
+  official_code: FİZ.10.4.4
+  description: Dalgaların yayılma süratini etkileyen etmenlere ilişkin bilimsel gözleme dayalı tahmin yapabilme
+- position: 20
+  code: fiz_10_4_5
+  official_code: FİZ.10.4.5
+  description: Su dalgalarında yansıma ve kırılma ile ilgili tümevarımsal akıl yürütebilme
+- position: 21
+  code: fiz_10_4_6
+  official_code: FİZ.10.4.6
+  description: Rezonans ve depreme ilişkin kavramlar üzerinden depremi sorgulayabilme
+- position: 22
+  code: fiz_10_4_7
+  official_code: FİZ.10.4.7
+  description: Depremle ilgili bilimsel model oluşturabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kuvvet Ve Hareket
+  hours: 14
+  tymm_unit_id: 100
+  tymm_url: https://tymm.meb.gov.tr/x/unite/100
+  summary: null
+  content_framework:
+  - Sabit Hızlı Hareket
+  - Bir Boyutta Sabit İvmeli Hareket
+  outcomes:
+  - official_code: FİZ.10.1.1
+    components:
+    - a) Yatay doğrultuda sabit hızlı hareket eden cisimlerin konum, yer değiştirme, hız ve zaman değişkenlerine yönelik gözlemler yapar.
+    - b) Yatay doğrultuda sabit hızlı hareket eden cisimlerin hareket grafiklerinden yararlanarak hız, sürat, yer değiştirme ve alınan yol değişkenlerinin matematiksel modelini bulur.
+    - c) Yatay doğrultuda sabit hızlı hareket eden cisimlerin hız, sürat, yer değiştirme ve alınan yol değişkenlerine ilişkin matematiksel modelleri geneller.
+  - official_code: FİZ.10.1.2
+    components:
+    - a) İvme ve hız değişimi arasındaki ilişkiyi keşfeder.
+    - b) İvme ve hız değişimi arasındaki ilişkiyi geneller.
+  - official_code: FİZ.10.1.3
+    components:
+    - a) Yatay doğrultuda sabit ivmeli hareket grafiklerini inceler.
+    - b) Yatay doğrultuda sabit ivmeli hareket grafiklerini birbirine dönüştürerek matematiksel modellere ulaşır.
+    - c) Yatay doğrultuda sabit ivmeyle hareket eden cisimlerin hareketine ilişkin grafikleri ve matematiksel modeller arasındaki ilişkiyi kendi cümleleriyle yeniden ifade eder.
+- position: 2
+  theme_number: 2
+  title: Enerji
+  hours: 16
+  tymm_unit_id: 108
+  tymm_url: https://tymm.meb.gov.tr/x/unite/108
+  summary: null
+  content_framework:
+  - İş, Enerji ve Güç
+  - Enerji Biçimleri
+  - Mekanik Enerji
+  - Enerji Kaynakları
+  outcomes:
+  - official_code: FİZ.10.2.1
+    components:
+    - a) Kuvvet, yer değiştirme ve iş arasındaki ilişkiyi matematiksel olarak modeller.
+    - b) Kuvvet, yer değiştirme ve iş arasındaki ilişki hakkında genelleme yapar.
+  - official_code: FİZ.10.2.2
+    components:
+    - a) İş, enerji ve güç kavramları hakkında mevcut bilgisi dâhilinde hipotez kurar.
+    - b) İş, enerji ve güç kavramlarına yönelik ilişkileri listeler.
+    - c) İş, enerji ve güç kavramlarını karşılaştırır.
+    - ç) İş ve güç kavramları arasındaki ilişkiye yönelik önermelerde bulunur.
+    - d) Önermelerini matematiksel modele dönüştürerek değerlendirir.
+  - official_code: FİZ.10.2.3
+    components:
+    - a) Enerji biçimlerine ilişkin özellikleri belirler.
+    - b) Enerji biçimlerine ilişkin benzerlikleri listeler.
+    - c) Enerji biçimlerine ilişkin farklılıkları listeler.
+  - official_code: FİZ.10.2.4
+    components:
+    - a) Mekanik enerjiye ilişkin bileşenleri belirler.
+    - b) Mekanik enerjiyle ilgili bileşenler arasındaki matematiksel ilişkiyi belirler.
+  - official_code: FİZ.10.2.5
+    components:
+    - a) Yenilenebilen ve yenilenemeyen enerji kaynaklarına ilişkin özellikleri belirler.
+    - b) Yenilenebilen ve yenilenemeyen enerji kaynaklarının avantajlarını listeler.
+    - c) Yenilenebilen ve yenilenemeyen enerji kaynaklarının dezavantajlarını listeler.
+- position: 3
+  theme_number: 3
+  title: Elektrik
+  hours: 22
+  tymm_unit_id: 111
+  tymm_url: https://tymm.meb.gov.tr/x/unite/111
+  summary: null
+  content_framework:
+  - Basit Elektrik Devreleri
+  - Elektrik Akımı
+  - Ohm Yasası
+  - Dirençlerin Bağlanması
+  - Üreteçlerin Bağlanması
+  - Elektrik Akımının Oluşturabileceği Tehlikelere Karşı Alınması Gereken Önlemler
+  - Topraklamanın Önemi
+  outcomes:
+  - official_code: FİZ.10.3.1
+    components:
+    - a) Basit elektrik devresi ile su tesisatının bileşenlerini gözlemler.
+    - b) Basit elektrik devresi ile su tesisatının bileşenleri arasındaki benzerlikleri ve farklılıkları tespit eder.
+    - c) Benzerliklere dayalı olarak basit elektrik devresindeki potansiyel fark, elektrik akımı ve direncin tanımı hakkında çıkarım yapar.
+  - official_code: FİZ.10.3.2
+    components:
+    - a) Bir iletkende elektrik akımı oluşması ile ilgili değişkenleri belirler.
+    - b) Elektrik akımını oluşturan değişkenler arasındaki ilişkiyi belirler.
+  - official_code: FİZ.10.3.3
+    components:
+    - a) Elektrik akımı, direnç ve potansiyel fark arasındaki ilişkiyi deney yoluyla keşfederek Ohm Yasası'nın matematiksel modeline ulaşır.
+    - b) Ohm Yasası'nın matematiksel modeli üzerinden genelleme yapar.
+  - official_code: FİZ.10.3.4
+    components:
+    - a) Dirençlerin seri, paralel ve birleşik bağlanma türlerini tanımlar.
+    - b) Dirençlerin seri, paralel ve birleşik bağlanması ile eşdeğer direnç arasındaki ilişkiyi belirlemek üzere veri toplar ve kaydeder.
+    - c) Elde ettiği verileri yorumlayarak ulaştığı çıkarımları matematiksel modellemeleri kullanarak test eder.
+  - official_code: FİZ.10.3.5
+    components:
+    - a) Üreteçlerin seri ve paralel bağlanma türlerini tanımlar.
+    - b) Üreteçlerin seri ve paralel bağlanması durumunda devrenin potansiyel fark, ana kol akımı ve üreteçlerin tükenme süreleri arasındaki ilişkiyi belirlemek üzere veri toplayarak kaydeder.
+    - c) Elde ettiği verileri yorumlayarak değerlendirir.
+  - official_code: FİZ.10.3.6
+    components:
+    - a) Elektrik akımının oluşturabileceği tehlikelere karşı alınması gereken önlemlere ilişkin bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği aracı kullanarak elektrik akımının oluşturabileceği tehlikelere karşı alınması gereken önlemler ile ilgili bilgileri bulur.
+    - c) Elektrik akımının oluşturabileceği tehlikelere karşı alınması gereken önlemler hakkında ulaşılan bilgileri doğrular.
+    - ç) Elektrik akımının oluşturabileceği tehlikelere karşı alınması gereken önlemler hakkındaki ulaştığı bilgileri kaydeder.
+  - official_code: FİZ.10.3.7
+    components:
+    - a) Topraklama olayını tanımlar.
+    - b) Topraklama olayıyla ilgili sorular sorar.
+    - c) Topraklama olayı hakkında bilgi toplar.
+    - ç) Topraklama olayı ile ilgili topladığı bilgilerin doğru olup olmadığını değerlendirir.
+    - d) Topraklama olayının önemi hakkında çıkarım yapar.
+- position: 4
+  theme_number: 4
+  title: Dalgalar
+  hours: 16
+  tymm_unit_id: 122
+  tymm_url: https://tymm.meb.gov.tr/x/unite/122
+  summary: null
+  content_framework:
+  - Periyodik Hareketler
+  - Dalgaların Temel Kavramları
+  - Dalgaların Sınıflandırılması
+  - Dalgaların Yayılma Süratini Etkileyen Etmenler
+  - Su Dalgalarında Yansıma ve Kırılma
+  - Rezonans ve Deprem
+  outcomes:
+  - official_code: FİZ.10.4.1
+    components:
+    - a) Periyodik hareketlere ilişkin deneyimlerini gözden geçirir.
+    - b) Periyodik hareketlere ilişkin deneyimlerinden çıkarım yapar.
+    - c) Periyodik hareketlere ilişkin deneyimlerinden ulaştığı çıkarımı değerlendirir.
+  - official_code: FİZ.10.4.2
+    components:
+    - a) Dalgaların temel kavramlarına ilişkin nitelikleri tanımlar.
+    - b) Dalgaların temel kavramlarına ilişkin niteliklerin ölçümünü yapar.
+    - c) Dalgaların temel kavramlarını niteliklerine bağlı olarak tanımlar.
+  - official_code: FİZ.10.4.3
+    components:
+    - a) Dalgaların özelliklerini belirler.
+    - b) Dalgaları titreşim doğrultusu ve taşıdığı enerjiye göre ayrıştırır.
+    - c) Dalgaları titreşim doğrultusu ve taşıdığı enerjiye göre gruplandırır.
+    - ç) Dalgaları enine, boyuna, hem enine hem boyuna, mekanik ve elektromanyetik olarak adlandırır.
+  - official_code: FİZ.10.4.4
+    components:
+    - a) Dalgaların yayılma süratine etki eden etmenleri tahmin eder.
+    - b) Dalgaların farklı ortamlardaki yayılma süratini karşılaştırır.
+    - c) Dalgaların farklı ortamlardaki yayılma süratlerine ilişkin sonuç çıkarır.
+    - ç) Elektromanyetik dalgaların yayılma sürati ile ilgili tahminlerde bulunur.
+    - d) Elektromanyetik dalgaların yayılma sürati ile ilgili tahminlerinin geçerliliğini sorgular.
+  - official_code: FİZ.10.4.5
+    components:
+    - a) Su dalgalarında yansıma ve kırılma olaylarına ilişkin gözlemler yapar.
+    - b) Su dalgalarında yansıma ve kırılma olayları sırasındaki açılar arasında ilişki kurar.
+    - c) Su dalgalarında yansıma ve kırılma olaylarına ilişkin genellemeler yapar.
+  - official_code: FİZ.10.4.6
+    components:
+    - a) Rezonans ve depremle ilişkili olan kavramları tanımlar.
+    - b) Rezonans ve depremle ilişkili olan kavramlar ile ilgili sorular sorar.
+    - c) Rezonans ve depremle ilişkili olan kavramlar hakkında bilgi toplar.
+    - ç) Rezonans ve depremle ilişkili olan kavramlar ile ilgili toplanan bilgilerin doğru olup olmadığını değerlendirir.
+    - d) Rezonans ve depreme ilişkin kavramlar üzerinden depreme yönelik çıkarımlar yapar.
+  - official_code: FİZ.10.4.7
+    components:
+    - a) Depremle ilgili bir model önerir.
+    - b) Depremle ilgili önerilen modeli geliştirir.

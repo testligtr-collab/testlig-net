@@ -1,0 +1,240 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: kimya
+subject_name: Kimya
+program:
+  code: kimya_grade10_tymm
+  version: TYMM-2026
+  grade_level: 10
+expected_outcome_count: 21
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: kim_10_1_1
+  official_code: KİM.10.1.1
+  description: Kimyasal değişimlere ilişkin kanıtları belirlemeye yönelik bilimsel gözlem yapabilme
+- position: 2
+  code: kim_10_1_2
+  official_code: KİM.10.1.2
+  description: Kimyasal tepkimelerin oluşumunu açıklamak için bilimsel model oluşturabilme
+- position: 3
+  code: kim_10_1_3
+  official_code: KİM.10.1.3
+  description: Kimyasal tepkime türlerinin oluşum sürecine ilişkin bilimsel gözlem yapabilme
+- position: 4
+  code: kim_10_1_4
+  official_code: KİM.10.1.4
+  description: Mol kavramına ilişkin operasyonel tanımlama yapabilme
+- position: 5
+  code: kim_10_1_5
+  official_code: KİM.10.1.5
+  description: Saf maddelerin ölçülebilir özellikleri arasındaki ilişkileri belirlemeye yönelik tümdengelimsel akıl yürütebilme
+- position: 6
+  code: kim_10_1_6
+  official_code: KİM.10.1.6
+  description: Kimyasal tepkime denklemlerinde tanecik sayılarının tutarsızlıklarına ilişkin çelişkiyi giderebilme
+- position: 7
+  code: kim_10_1_7
+  official_code: KİM.10.1.7
+  description: Kimyasal tepkimelerde stokiyometrik ilişkilere yönelik tümdengelimsel akıl yürütebilme
+- position: 8
+  code: kim_10_1_8
+  official_code: KİM.10.1.8
+  description: Gazların özelliklerine ilişkin bilimsel gözlem yapabilme
+- position: 9
+  code: kim_10_1_9
+  official_code: KİM.10.1.9
+  description: Gazların özellikleri arasındaki ilişkileri bilimsel sorgulayabilme
+- position: 10
+  code: kim_10_1_10
+  official_code: KİM.10.1.10
+  description: İdeal gaz denklemini tümevarımsal akıl yürütme yoluyla oluşturabilme
+- position: 11
+  code: kim_10_1_11
+  official_code: KİM.10.1.11
+  description: Gazların farklı ortamlarda yayılmasına ilişkin deney yapabilme
+- position: 12
+  code: kim_10_2_1
+  official_code: KİM.10.2.1
+  description: Çözünme sürecine ilişkin bilimsel model oluşturabilme
+- position: 13
+  code: kim_10_2_2
+  official_code: KİM.10.2.2
+  description: Farklı maddelerin birbiri içinde çözünebilirliğini kanıt kullanarak açıklayabilme
+- position: 14
+  code: kim_10_2_3
+  official_code: KİM.10.2.3
+  description: Çözünme olayını sınıflandırabilme
+- position: 15
+  code: kim_10_2_4
+  official_code: KİM.10.2.4
+  description: Çözünürlük kavramına ilişkin operasyonel tanımlama yapabilme
+- position: 16
+  code: kim_10_2_5
+  official_code: KİM.10.2.5
+  description: Çözünürlüğe etki eden faktörleri belirlemeye yönelik kanıt kullanabilme
+- position: 17
+  code: kim_10_2_6
+  official_code: KİM.10.2.6
+  description: Çözeltileri sınıflandırabilme
+- position: 18
+  code: kim_10_2_7
+  official_code: KİM.10.2.7
+  description: Çözeltilerin molar derişimine ilişkin tümevarımsal akıl yürütebilme
+- position: 19
+  code: kim_10_2_8
+  official_code: KİM.10.2.8
+  description: Çözünen maddenin tanecik sayısının çözeltilerin kaynama ve donma noktasına etkisini belirlemeye yönelik hipotez oluşturabilme
+- position: 20
+  code: kim_10_3_1
+  official_code: KİM.10.3.1
+  description: Kimya dersinde mikro ölçekli deney tercih etmenin sonuçlarını ekosistem açısından değerlendirebilme
+- position: 21
+  code: kim_10_3_2
+  official_code: KİM.10.3.2
+  description: Kimyasal tepkimeler sonucunda atmosferin doğasındaki değişimin ekosisteme etkilerine yönelik problem çözebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Etkileşim
+  hours: 32
+  tymm_unit_id: 138
+  tymm_url: https://tymm.meb.gov.tr/x/unite/138
+  summary: null
+  content_framework:
+  - 'Gazlar: Gazların Özellikleri ve Kinetik Moleküler Teori, Gaz Yasaları, İdeal Gaz Yasası, Graham Difüzyon ve Efüzyon Yasası'
+  outcomes:
+  - official_code: KİM.10.1.1
+    components:
+    - a) Kimyasal değişimlerin gözlemlenebilir göstergelerini (enerji değişimi, gaz çıkışı, renk değişimi veya yeni bir katının oluşumu) tanımlar.
+    - b) Kimyasal değişimlerin gözlemlenebilir göstergelerine ilişkin veri toplar ve kaydeder.
+    - c) Kimyasal değişimlerin gözlemlenebilir göstergelerine ilişkin topladığı verileri tepkenlerin alt mikro seviyedeki değişimi temelinde açıklar.
+  - official_code: KİM.10.1.2
+    components:
+    - a) Taneciklerin yeniden düzenlenmesi temelinde kimyasal tepkimelerin oluşumu için önerdiği modeli farklı kimyasal tepkimelerin oluşum süreçlerini inceleyerek sınar.
+    - b) Sınama sürecinde elde ettiği kanıtlara uygun olarak modelini geliştirir.
+  - official_code: KİM.10.1.3
+    components:
+    - a) Tepkime türlerinin (çökelme, indirgenme-yükseltgenme, asit-baz) oluşum sürecine ilişkin gözlemlenebilir göstergeleri (renk değişimi, çökelek oluşumu, enerji değişimi, gaz çıkışı) tanımlar.
+    - b) Tepkime türlerinin oluşum sürecine ilişkin gözlemlenebilir göstergelere yönelik veri toplar ve kaydeder.
+    - c) Tepkimelerin oluşum sürecine ilişkin verileri sembolik ve alt mikro seviyedeki gösterimlerle açıklar.
+  - official_code: KİM.10.1.4
+    components:
+    - a) Maddelerin miktarını ifade etmek için ölçülebilir (kütle, tanecik sayısı vb.) özellikleri belirler.
+    - b) Maddelerin aynı sayıda tanecik içeren örneklerinin kütlesini ölçer.
+    - c) Maddelerin tanecik sayısını ifade etmek için yaptığı işlemlere uygun tanım yapar.
+  - official_code: KİM.10.1.5
+    components:
+    - a) Atom sayısı, molekül sayısı, kütle ile mol sayısı arasındaki ilişkiyi kuramsal temele dayalı kurduğu hipotezleri ile test eder.
+    - b) Değişkenler arasındaki orantısal ilişkilere yönelik hipotezlerini yeni durumları açıklamak için kullanır.
+  - official_code: KİM.10.1.6
+    components:
+    - a) Kimyasal tepkime denklemlerinde tepken ve ürünlerin tanecik sayılarındaki tutarsızlıkların nerede olduğunu belirler.
+    - b) Kimyasal tepkime denklemlerinde tepken ve ürünlerin tanecik sayılarının denkleştirilmesi için olası yolları araştırır.
+    - c) Kimyasal tepkime denklemlerinde tepken ve ürünlerin tanecik sayılarının denkleştirilmesi için uygun yolu seçerek uygular.
+    - ç) Kimyasal tepkime denklemlerinde tanecik sayılarının denkliğini değerlendirir.
+  - official_code: KİM.10.1.7
+    components:
+    - a) Denkleştirilmiş kimyasal tepkimelerde tepken ve ürünlerin katsayıları ile mol sayıları arasındaki ilişkileri belirler.
+    - b) Denkleştirilmiş kimyasal tepkimelerde tepken ve ürünler arasındaki stokiyometrik ilişkileri kurar.
+    - c) Denkleştirilmiş kimyasal tepkimelerde tepken ve ürünler arasındaki stokiyometrik ilişkilere yönelik çıkarım yapar.
+  - official_code: KİM.10.1.8
+    components:
+    - a) Gazların özelliklerinin (hacim, basınç, genleşme, sıkıştırılabilirlik, karışabilirlik, yoğunluk) farkını ortaya koyar.
+    - b) Gazların özelliklerine ilişkin veri toplar ve kaydeder.
+    - c) Topladığı veriler üzerinden gazların özelliklerine (basınç, hacim, sıcaklık ve madde miktarı) ilişkin keşfettiği örüntüleri tanecikli model ile açıklar.
+  - official_code: KİM.10.1.9
+    components:
+    - a) Gazların hacim, basınç, sıcaklık ve madde miktarı değişkenleri arasındaki ilişkilere yönelik araştırılabilir sorular oluşturur.
+    - b) Değişkenler arasındaki ilişkiyi belirlemek üzere hipotez kurar.
+    - c) Basınç, hacim, sıcaklık ve madde miktarı arasındaki ikili ilişkileri gösteren gaz yasalarına yönelik araştırma planlar ve planladığı araştırmayı gerçekleştirir.
+    - ç) Çizdiği grafikler üzerinden matematiksel modeller önerir.
+    - d) Elde ettiği grafiksel ve matematiksel modelleri kullanarak gazlara ilişkin değişkenler (P, V, T, n) arasındaki ilişkileri açıklar.
+    - e) Gaz yasalarını kinetik moleküler teori ile değerlendirir.
+  - official_code: KİM.10.1.10
+    components:
+    - a) Boyle, Charles ve Avogadro yasaları arasında örüntü oluşturur.
+    - b) Gazların basınç, hacim, sıcaklık ve mol sayısı değişkenleri arasındaki ilişkiyi genel matematiksel bir eşitlikle ifade eder.
+  - official_code: KİM.10.1.11
+    components:
+    - a) Efüzyon ve difüzyon ile ilgili deney tasarlar.
+    - b) Deney sonuçlarını günlük hayattaki durumları açıklamak için kullanır.
+- position: 2
+  theme_number: 2
+  title: Çeşitlilik
+  hours: 26
+  tymm_unit_id: 159
+  tymm_url: https://tymm.meb.gov.tr/x/unite/159
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: KİM.10.2.1
+    components:
+    - a) Çözünme sürecini temsil etmek için basit tanecik modelleri geliştirir.
+    - b) Çözünme sürecine ilişkin modelleri bilimsel modellerle karşılaştırır.
+  - official_code: KİM.10.2.2
+    components:
+    - a) Farklı maddelerin birbiri içinde çözünmesi ya da çözünmemesi durumuna ilişkin ölçütler (çözücü ve çözünenin polar/apolar veya iyonik/moleküler olması) belirler.
+    - b) Çözünme sürecine yönelik verileri kullanarak çözünme ya da çözünmeme durumlarını açıklayacak şekilde veri seti oluşturur.
+    - c) Farklı maddelerin birbiri içinde çözünme ya da çözünmeme durumunu kanıtlara dayalı olarak açıklar.
+  - official_code: KİM.10.2.3
+    components:
+    - a) Çeşitli maddelerin suda çözünme olayını ayırt etmek için ölçütler (çözücü ve çözünenin etkileşimleri ve sembolik gösterimleri) belirler.
+    - b) Çözünme olayını belirlediği ölçütlere (iyonik veya moleküler, fiziksel veya kimyasal) göre ayrıştırır.
+    - c) Belirlediği ölçütleri kullanarak çözünme olaylarını gruplandırır.
+    - ç) Oluşturduğu grup adlandırmalarını bilimsel karşılığı ile kıyaslar.
+  - official_code: KİM.10.2.4
+    components:
+    - a) Katıların saf sudaki çözünürlüğüne ilişkin ölçütler (maddde cinsi ve sıcaklık) belirler.
+    - b) Çözünürlüğe ilişkin belirlediği ölçütleri test eder.
+    - c) Çözünürlüğün tanımını yaparak kendi tanımı ile bilimsel tanım arasındaki farkı açıklar.
+  - official_code: KİM.10.2.5
+    components:
+    - a) Katı ve gazların saf sudaki çözünürlüğüne etki eden faktörlere ilişkin ölçütler (madde cinsi, sıcaklık ve basınç) belirler.
+    - b) Çözünürlük ile ilgili seçtiği verileri değişkenler arası ilişkileri belirleyecek şekilde düzenler.
+    - c) Çözünürlüğe etki eden faktörleri veriye dayalı açıklar.
+  - official_code: KİM.10.2.6
+    components:
+    - a) Çözeltileri ayırt etmek için ölçütler (içerdiği çözünenin miktarı üzerinden doymuş, doymamış, aşırı doymuş; içerdiği çözünenin iyonik karakteri üzerinden elektrolit olan, elektrolit olmayan) belirler.
+    - b) Çözeltileri belirlediği ölçütlere göre ayrıştırır.
+    - c) Çözeltileri farklı biçimlerde gruplandırır.
+    - ç) Oluşturduğu grup adlandırmalarını bilimsel karşılığı ile kıyaslar.
+  - official_code: KİM.10.2.7
+    components:
+    - a) Çözeltilerin molar derişimine ilişkin keşfettiği örüntüyü matematiksel olarak modelleyip bu modeli yeni çözeltilerin verileri üzerinde test eder.
+    - b) Çözeltilerin molar derişimini, kurduğu matematiksel model üzerinden geneller.
+  - official_code: KİM.10.2.8
+    components:
+    - a) Katı-sıvı çözeltilerin kaynama ve donma noktasının saf suya göre değişimine yönelik araştırma sorusu belirler.
+    - b) Çözeltilerin kaynama ve donma noktasının değişimine yönelik neden-sonuç ilişkilerini belirtir.
+    - c) Neden-sonuç ilişkilerini araştırabilmek için bağımlı-bağımsız değişkenleri ve kontrol değişkenlerini belirler.
+    - ç) Değişkenler arasındaki ilişkiyi belirlemek üzere deneyler yaparak elde ettiği verilere dayalı önermeler sunar.
+    - d) Çözeltilerin kaynama noktasının yükselmesi ve donma noktasının düşmesine neden olan faktörlere yönelik sunduğu önermeleri bilimsel kuramlar ile destekler.
+- position: 3
+  theme_number: 3
+  title: Sürdürülebilirlik
+  hours: 10
+  tymm_unit_id: 160
+  tymm_url: https://tymm.meb.gov.tr/x/unite/160
+  summary: null
+  content_framework:
+  - 'Yeşil Kimya, Çevresel ve Ekolojik Sürdürülebilirlik: Makro ve Mikro Ölçekli Deneyler, Atmosferdeki Tepkimeler ve Küresel Sorunlar'
+  outcomes:
+  - official_code: KİM.10.3.1
+    components:
+    - a) Makro ve mikro ölçekli deneylerin ekosisteme etkilerine ilişkin ölçütler (kimyasal madde miktarı, su miktarı ve kimyasal kirlilik miktarı) belirler.
+    - b) Kimyasal tepkimelerle ilgili makro ve mikro ölçekli deneyleri gerçekleştirirken belirlediği ölçütler temelinde ölçümler yapar.
+    - c) Ölçme sonuçlarından hareketle makro ve mikro ölçekli deneylerin etkilerine ilişkin belirlediği ölçütleri karşılaştırır.
+    - ç) Makro ve mikro ölçekli deneylerin ekosisteme etkileri hakkında yargıya varır.
+  - official_code: KİM.10.3.2
+    components:
+    - a) Kimyasal tepkimeler sonucunda atmosferin doğasındaki değişimin ekosisteme etkilerine yönelik problemleri (hava kirliliği, ozon azalımı, asit yağmurları, sera etkisi, küresel ısınma vb.) belirler.
+    - b) Belirlediği problemlerin ekosistem (canlı, cansız, sucul sistem, toprak, hava, sağlık vb.) üzerindeki etkilerini özetler.
+    - c) Problemlerin çözümüne yönelik veriye dayalı tahminlerde bulunur.
+    - ç) Problemin çözümüne yönelik önermeler üzerinden akıl yürütür.
+    - d) Problemin çözümüne ilişkin değerlendirmelerde bulunur.

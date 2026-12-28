@@ -1,0 +1,93 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_turk_muzigi
+subject_name: Türk Müziği Teori ve Uygulaması (Müzik okulları)
+program:
+  code: mo_turk_muzigi_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 5
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: tmt_6_1_1
+  official_code: TMT.6.1.1
+  description: Türk müziği ses dizilerini işitebilme
+- position: 2
+  code: tmt_6_2_1
+  official_code: TMT.6.2.1
+  description: Türk müziği ses sistemini oluşturan unsurları işitebilme
+- position: 3
+  code: tmt_6_3_1
+  official_code: TMT.6.3.1
+  description: Türk müziğinde üçlüleri işitebilme
+- position: 4
+  code: tmt_6_3_2
+  official_code: TMT.6.3.2
+  description: Türk müziğinde üçlüleri yazabilme
+- position: 5
+  code: tmt_6_3_3
+  official_code: TMT.6.3.3
+  description: TTürk müziği ses dizilerinde üçlüleri okuyabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Türk Müziğinde Dizi
+  hours: 10
+  tymm_unit_id: 1111
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1111
+  summary: null
+  content_framework:
+  - Türk Müziği Ses Sisteminin Temel Ögelerinin Öğrenilmesi, İşitilmesi ve Yazılması
+  outcomes:
+  - official_code: TMT.6.1.1
+    components:
+    - a) Türk müziği ses dizilerinin bileşenlerini tanır.
+    - b) Türk müziği ses dizilerinin bileşenlerini işitsel olarak ayırt eder.
+    - c) Türk müziği ses dizilerinin bileşenlerini ifade eder.
+- position: 2
+  theme_number: 2
+  title: Türk Müziği Ses Sistemi
+  hours: 10
+  tymm_unit_id: 1112
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1112
+  summary: null
+  content_framework:
+  - Arel Ezgi Uzdilek Ses Sistemi
+  - Yirmi Dörtlü Ses Sistemi, Perde
+  outcomes:
+  - official_code: TMT.6.2.1
+    components:
+    - a) Türk müziği ses sistemini tanır.
+    - b) Türk müziği ses sistemin bileşenlerini ayırt eder.
+    - c) Türk müziği ses sistemini işitsel olarak ifade eder.
+- position: 3
+  theme_number: 3
+  title: Türk Müziğinde Üçlüler
+  hours: 12
+  tymm_unit_id: 1113
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1113
+  summary: null
+  content_framework:
+  - Türk Müziği Ses Sisteminin Temel Ögelerinin Öğrenilmesi, İşitilmesi ve Yazılması
+  outcomes:
+  - official_code: TMT.6.3.1
+    components:
+    - a) Türk müziğinde üçlüleri tanır.
+    - b) Türk müziğinde üçlüleri ayırt eder.
+    - c) Türk müziğinde üçlüleri işitsel olarak ifade eder.
+  - official_code: TMT.6.3.2
+    components:
+    - a) Türk müziğinde üçlüleri yazılı olarak tanır.
+    - b) Türk müziğinde üçlüleri yazılı olarak ayırt eder
+    - c) Türk müziğinde üçlüleri yazarak uygular.
+  - official_code: TMT.6.3.3
+    components:
+    - a) Türk müziğinde üçlüler ile ilgili yazılan ezgileri tanır.
+    - b) Türk müziğinde üçlüler ile ilgili yazılan ezgileri ayırt eder.
+    - c) Türk müziğinde üçlüler ile ilgili yazılan ezgileri okur.

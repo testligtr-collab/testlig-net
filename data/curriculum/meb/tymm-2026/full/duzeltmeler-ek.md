@@ -1,0 +1,110 @@
+# Biçim düzeltmeleri (ek dersler)
+
+Kaynak: tymm.meb.gov.tr tema sayfaları, 2026-12-28.
+
+- Din Kültürü ve Ahlak Bilgisi 12. sınıf: tema 3 (Güncel Dinî Meseleler) sayfasında kazanım bulunamadı, alınmadı (id 156)
+- İngilizce 9: `ENG.9.1.P1` metni 500 karakter sınırı için kısaltıldı (535 → 496); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce 10: `ENG.10.1.P1` metni 500 karakter sınırı için kısaltıldı (526 → 494); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce 10: `ENG.10.3.P1` metni 500 karakter sınırı için kısaltıldı (502 → 496); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce 10: `ENG.10.4.P1` metni 500 karakter sınırı için kısaltıldı (527 → 495); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce 10: `ENG.10.5.P1` metni 500 karakter sınırı için kısaltıldı (588 → 494); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce 10: `ENG.10.5.G1` metni 500 karakter sınırı için kısaltıldı (546 → 497); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce 10: `ENG.10.6.P1` metni 500 karakter sınırı için kısaltıldı (508 → 499); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce 11: `ENG.11.4.P1` metni 500 karakter sınırı için kısaltıldı (517 → 491); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 9: `ENG.9.1.P1` metni 500 karakter sınırı için kısaltıldı (537 → 498); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 9: `ENG.9.3.P1` metni 500 karakter sınırı için kısaltıldı (516 → 490); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 9: `ENG.9.4.P1` metni 500 karakter sınırı için kısaltıldı (527 → 495); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 9: `ENG.9.6.P1` metni 500 karakter sınırı için kısaltıldı (516 → 490); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 9: `ENG.9.7.P1` metni 500 karakter sınırı için kısaltıldı (519 → 493); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 10: `ENG.10.3.P1` metni 500 karakter sınırı için kısaltıldı (531 → 499); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 10: `ENG.10.5.P1` metni 500 karakter sınırı için kısaltıldı (567 → 491); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 10: `ENG.10.5.G1` metni 500 karakter sınırı için kısaltıldı (524 → 491); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 10: `ENG.10.6.P1` metni 500 karakter sınırı için kısaltıldı (515 → 489); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 10: `ENG.10.7.P1` metni 500 karakter sınırı için kısaltıldı (521 → 495); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 10: `ENG.10.8.P1` metni 500 karakter sınırı için kısaltıldı (513 → 499); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 11: `ENG.11.1.P1` metni 500 karakter sınırı için kısaltıldı (506 → 497); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 11: `ENG.11.3.P1` metni 500 karakter sınırı için kısaltıldı (511 → 497); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 11: `ENG.11.5.P1` metni 500 karakter sınırı için kısaltıldı (536 → 497); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 11: `ENG.11.6.P1` metni 500 karakter sınırı için kısaltıldı (533 → 494); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 11: `ENG.11.7.P1` metni 500 karakter sınırı için kısaltıldı (513 → 499); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 11: `ENG.11.8.P1` metni 500 karakter sınırı için kısaltıldı (530 → 498); tam metin tema bileşenlerinde ve kaynak sayfada
+- İngilizce (Hazırlık sınıflı okullar) 12: `ENG.12.8.S6` metni 500 karakter sınırı için kısaltıldı (655 → 494); tam metin tema bileşenlerinde ve kaynak sayfada
+- Kapsamlı Spor Eğitimi 6: `KSE.1.2` sitede 2 farklı yazımla geçiyor; en sık geçen alındı
+- Bireysel Çalgı Eğitimi – Flüt (Müzik okulları) 4. sınıf: tema 3 (Tonal Pozisyonlar) sayfasında kazanım bulunamadı, alınmadı (id 1249)
+- Bireysel Çalgı Eğitimi – Ney (Müzik okulları) 3. sınıf: tema 2 (Neyden Ses Elde Ediş) sayfasında kazanım bulunamadı, alınmadı (id 1215)
+- Bireysel Çalgı Eğitimi – Piyano (Müzik okulları) 8. sınıf: tema 3 (Piyanoda Hicaz Makamı) sayfasında kazanım bulunamadı, alınmadı (id 1356)
+- `KOREP.1.4.1.T` kodunun sonuna yapışan harf metne geri alındı (Türk mü…)
+- Türk Dili ve Edebiyatı 9: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.1`
+- Türk Dili ve Edebiyatı 9: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.2`
+- Türk Dili ve Edebiyatı 9: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.1`
+- Türk Dili ve Edebiyatı 9: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.2`
+- Türk Dili ve Edebiyatı 9: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.3`
+- Türk Dili ve Edebiyatı 9: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.3`
+- Türk Dili ve Edebiyatı 9: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.4`
+- Türk Dili ve Edebiyatı 9: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.4`
+- Türk Dili ve Edebiyatı 9: `TDE.1.1` sitede 2 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.2.2` sitede 3 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.3.1` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.3.2` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.3.3` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.3.4` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.4.1` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.4.2` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.4.3` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.4.4` sitede 3 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 9: `TDE.2.3` sitede 2 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 10: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.1`
+- Türk Dili ve Edebiyatı 10: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.2`
+- Türk Dili ve Edebiyatı 10: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.3`
+- Türk Dili ve Edebiyatı 10: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.4`
+- Türk Dili ve Edebiyatı 10: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.1`
+- Türk Dili ve Edebiyatı 10: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.2`
+- Türk Dili ve Edebiyatı 10: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.3`
+- Türk Dili ve Edebiyatı 10: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.4`
+- Türk Dili ve Edebiyatı 10: `TDE.1.4` sitede 2 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 10: `TDE.3.1` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 10: `TDE.3.2` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 10: `TDE.3.3` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 10: `TDE.3.4` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 10: `TDE.4.1` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 10: `TDE.4.2` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 10: `TDE.4.3` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 10: `TDE.4.4` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.1`
+- Türk Dili ve Edebiyatı 11: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.2`
+- Türk Dili ve Edebiyatı 11: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.3`
+- Türk Dili ve Edebiyatı 11: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.4`
+- Türk Dili ve Edebiyatı 11: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.1`
+- Türk Dili ve Edebiyatı 11: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.2`
+- Türk Dili ve Edebiyatı 11: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.3`
+- Türk Dili ve Edebiyatı 11: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.4`
+- Türk Dili ve Edebiyatı 11: `TDE.1.4` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: `TDE.2.4` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: `TDE.3.1` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: `TDE.3.2` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: `TDE.3.3` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: `TDE.3.4` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: `TDE.4.1` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: `TDE.4.2` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: `TDE.4.3` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 11: `TDE.4.4` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.1`
+- Türk Dili ve Edebiyatı 12: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.2`
+- Türk Dili ve Edebiyatı 12: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.3`
+- Türk Dili ve Edebiyatı 12: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.1.4`
+- Türk Dili ve Edebiyatı 12: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.1`
+- Türk Dili ve Edebiyatı 12: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.2`
+- Türk Dili ve Edebiyatı 12: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.3`
+- Türk Dili ve Edebiyatı 12: tema adı geçen kazanım metinleri genelleştirildi (“…” temasında → Temada), ör. `TDE.2.4`
+- Türk Dili ve Edebiyatı 12: `TDE.1.1` sitede 3 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.1.4` sitede 2 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.2.3` sitede 2 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.2.4` sitede 2 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.3.1` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.3.2` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.3.3` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.3.4` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.4.1` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.4.2` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.4.3` sitede 4 farklı yazımla geçiyor; en sık geçen alındı
+- Türk Dili ve Edebiyatı 12: `TDE.4.4` sitede 4 farklı yazımla geçiyor; en sık geçen alındı

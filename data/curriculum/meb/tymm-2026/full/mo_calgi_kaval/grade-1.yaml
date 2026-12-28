@@ -1,0 +1,123 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_kaval
+subject_name: Bireysel Çalgı Eğitimi – Kaval (Müzik okulları)
+program:
+  code: mo_calgi_kaval_grade1_tymm
+  version: TYMM-2026
+  grade_level: 1
+expected_outcome_count: 9
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kvl_1_1_1
+  official_code: KVL.1.1.1
+  description: Çalgıları tanıyabilme
+- position: 2
+  code: kvl_1_2_2
+  official_code: KVL.1.2.2
+  description: Çalgıların seslerini ayırt edebilme
+- position: 3
+  code: kvl_1_3_1
+  official_code: KVL.1.3.1
+  description: Kaval sesini dinleyebilme
+- position: 4
+  code: kvl_1_3_2
+  official_code: KVL.1.3.2
+  description: Kavalı tanıyabilme
+- position: 5
+  code: kvl_1_3_3
+  official_code: KVL.1.3.3
+  description: Farklı boyutlarda yapılan kavalları tanıyabilme
+- position: 6
+  code: kvl_1_3_4
+  official_code: KVL.1.3.4
+  description: Farklı materyallerden yapılan kavalları çözümleyebilme
+- position: 7
+  code: kvl_1_3_5
+  official_code: KVL.1.3.5
+  description: Kavalın tarihini ve gelişim sürecini yorumlayabilme
+- position: 8
+  code: kvl_1_4_1
+  official_code: KVL.1.4.1
+  description: Müzik dinleyebilme
+- position: 9
+  code: kvl_1_4_2
+  official_code: KVL.1.4.2
+  description: Dinlediği Türk halk müziği eserleri içerisinde nefesli çalgıları seçebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Çalgıları Tanıyorum
+  hours: 4
+  tymm_unit_id: 1176
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1176
+  summary: null
+  content_framework:
+  - Çalgıların Tanıtımı
+  outcomes:
+  - official_code: KVL.1.1.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Çalgı Seslerini Ayırt Ediyorum
+  hours: 4
+  tymm_unit_id: 1177
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1177
+  summary: null
+  content_framework:
+  - Çalgılara Özgü Tınıları Ayırt Etme
+  - Sesin Oluşumunu Anlama
+  outcomes:
+  - official_code: KVL.1.2.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Çalgımı Tanıyorum (Kaval)
+  hours: 13
+  tymm_unit_id: 1178
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1178
+  summary: null
+  content_framework:
+  - Kavalı Tanıma, Kavalın Tanımı, Kavalın Tarihi
+  outcomes:
+  - official_code: KVL.1.3.1
+    components:
+    - a) Kaval sesini tanır.
+    - b) Kaval sesini diğer çalgıların sesinden ayırt eder.
+    - c) Kaval sesini kendi cümleleriyle açıklar.
+  - official_code: KVL.1.3.2
+    components: []
+  - official_code: KVL.1.3.3
+    components: []
+  - official_code: KVL.1.3.4
+    components:
+    - a) Farklı materyallerden yapılan kavala ilişkin özellikleri belirler.
+    - b) Farklı materyallerden yapılan kavalların özellikleri arasındaki ilişkileri belirler.
+  - official_code: KVL.1.3.5
+    components:
+    - f) Kavalın tarihsel dönemlerdeki görsellerini inceler.
+    - g) Kavalın tarihsel dönemlerdeki görsellerini yorumlar.
+    - h) Kavalın tarihsel dönemlerdeki görsellerin içeriğini yeniden ifade eder.
+- position: 4
+  theme_number: 4
+  title: Müzik Dinliyorum
+  hours: 12
+  tymm_unit_id: 1179
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1179
+  summary: null
+  content_framework:
+  - Dinlemenin Önemi
+  outcomes:
+  - official_code: KVL.1.4.1
+    components:
+    - a) Dinlediği eserin müziksel bileşenlerini tanır.
+    - b) Dinlediği eserin müziksel bileşenlerini ayırt eder.
+    - c) Dinlediği eserin müziksel bileşenlerini açıklar.
+  - official_code: KVL.1.4.2
+    components: []

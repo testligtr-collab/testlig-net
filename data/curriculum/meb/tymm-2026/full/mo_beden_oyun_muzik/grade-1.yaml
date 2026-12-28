@@ -1,0 +1,218 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_beden_oyun_muzik
+subject_name: Beden Eğitimi, Oyun ve Müzik (Müzik okulları)
+program:
+  code: mo_beden_oyun_muzik_grade1_tymm
+  version: TYMM-2026
+  grade_level: 1
+expected_outcome_count: 21
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: bom_1_1_1
+  official_code: BOM.1.1.1
+  description: Isınma ve hazırlık çalışmaları yapabilme
+- position: 2
+  code: bom_1_1_2
+  official_code: BOM.1.1.2
+  description: Nefes çalışmaları yapabilme
+- position: 3
+  code: bom_1_1_3
+  official_code: BOM.1.1.3
+  description: Kişisel ve genel alanını çözümleyebilme
+- position: 4
+  code: bom_1_1_4
+  official_code: BOM.1.1.4
+  description: Yer değiştirme hareketlerini gözlemleyebilme
+- position: 5
+  code: bom_1_1_5
+  official_code: BOM.1.1.5
+  description: Dengeleme hareketlerini gözlemleyebilme
+- position: 6
+  code: bom_1_1_6
+  official_code: BOM.1.1.6
+  description: Nesne kontrolü gerektiren hareketleri gözlemleyebilme
+- position: 7
+  code: bom_1_1_7
+  official_code: BOM.1.1.7
+  description: Fiziksel etkinlikler yapılırken vücudunda meydana gelen değişiklikleri gözlemleyebilme
+- position: 8
+  code: bom_1_1_8
+  official_code: BOM.1.1.8
+  description: Dengeli ve düzenli beslenmenin önemini açıklayabilme
+- position: 9
+  code: bom_1_2_1
+  official_code: BOM.1.2.1
+  description: Tekerleme ve sayışmacaların ritmine uygun hareket edebilme
+- position: 10
+  code: bom_1_2_2
+  official_code: BOM.1.2.2
+  description: Vücudunu ritim çalgısı gibi kullanarak müziklere uygun hareketler sergileyebilme
+- position: 11
+  code: bom_1_2_3
+  official_code: BOM.1.2.3
+  description: Dinlediği müziklerin ritmine uygun hareketler sergileyebilme
+- position: 12
+  code: bom_1_2_4
+  official_code: BOM.1.2.4
+  description: Tekerleme ve sayışmacalara ritim çalgıları ile eşlik edebilme
+- position: 13
+  code: bom_1_2_5
+  official_code: BOM.1.2.5
+  description: Dinlediği öyküdeki varlıkların seslerini farklı ses kaynakları kullanarak taklit edebilme
+- position: 14
+  code: bom_1_3_1
+  official_code: BOM.1.3.1
+  description: Oyunu kurallara uygun oynayabilme
+- position: 15
+  code: bom_1_3_2
+  official_code: BOM.1.3.2
+  description: Oyun ile ilgili basit stratejilerini oyuna yansıtabilme
+- position: 16
+  code: bom_1_3_3
+  official_code: BOM.1.3.3
+  description: Oyun ve etkinlikler sırasında iletişim kurmanın önemini yorumlayabilme
+- position: 17
+  code: bom_1_3_4
+  official_code: BOM.1.3.4
+  description: Müzikli geleneksel çocuk oyunlarını oynayabilme
+- position: 18
+  code: bom_1_4_1
+  official_code: BOM.1.4.1
+  description: Halk oyunları türlerinden halayın tanımını yapabilme
+- position: 19
+  code: bom_1_4_2
+  official_code: BOM.1.4.2
+  description: Halk oyunları türlerinden halayın geleneksel giyim kuşam özelliklerini açıklayabilme
+- position: 20
+  code: bom_1_4_3
+  official_code: BOM.1.4.3
+  description: Halay müziklerinin özelliklerini fark edebilme
+- position: 21
+  code: bom_1_4_4
+  official_code: BOM.1.4.4
+  description: Halay adımlarını sergileyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hareket Ediyorum, Sağlığımı Koruyorum
+  hours: 34
+  tymm_unit_id: 948
+  tymm_url: https://tymm.meb.gov.tr/x/unite/948
+  summary: null
+  content_framework:
+  - Hareket
+  - Sağlık
+  outcomes:
+  - official_code: BOM.1.1.1
+    components: []
+  - official_code: BOM.1.1.2
+    components: []
+  - official_code: BOM.1.1.3
+    components:
+    - a) Kişisel ve genel alanını belirler.
+    - b) Kişisel ve genel alanı arasındaki ilişkileri belirler.
+  - official_code: BOM.1.1.4
+    components:
+    - a) Yer değiştirme hareketlerini gözlemleyerek belirler.
+    - b) Yer değiştirme hareketlerini gözlemleyerek veri toplar.
+    - c) Yer değiştirme hareketlerinin nasıl yapıldığını kaydeder.
+  - official_code: BOM.1.1.5
+    components:
+    - a) Dengeleme hareketlerini gözlemleyerek belirler.
+    - b) Gözlemlediği dengeleme hareketleri ile ilgili veri toplar.
+    - c) Dengeleme hareketlerinin nasıl yapıldığını kaydeder.
+  - official_code: BOM.1.1.6
+    components:
+    - a) Nesne kontrolü gerektiren hareketleri gözlemleyerek belirler.
+    - b) Nesne kontrolü gerektiren hareketleri gözlemleyerek veri toplar.
+    - c) Nesne kontrolü gerektiren hareketlerin nasıl yapıldığını kaydeder.
+  - official_code: BOM.1.1.7
+    components:
+    - a) Fiziksel etkinlik yaparken vücudunda meydana gelecek değişiklikleri belirler.
+    - b) Fiziksel etkinlikler sırasında vücudunda meydana gelecek değişikliklerle ilgili veri toplar.
+    - c) Fiziksel etkinlik sırasında vücudunda meydana gelen değişiklikler ile ilgili topladığı verileri kaydeder.
+  - official_code: BOM.1.1.8
+    components: []
+- position: 2
+  theme_number: 2
+  title: Ritimle Hareket Ediyorum
+  hours: 56
+  tymm_unit_id: 950
+  tymm_url: https://tymm.meb.gov.tr/x/unite/950
+  summary: null
+  content_framework:
+  - Hareket
+  - Ritim
+  outcomes:
+  - official_code: BOM.1.2.1
+    components:
+    - a) Tekerleme ve sayışmacaların ritmini algılar.
+    - b) Tekerleme ve sayışmacaların ritmine uygun hareket eder.
+    - c) Tekerleme ve sayışmacalar yoluyla ritmik hareket becerilerini sergiler.
+  - official_code: BOM.1.2.2
+    components:
+    - a) Vücudunu ritim çalgısı gibi kullanarak müziklere uygun hareket belirler.
+    - b) Vücudunu ritim çalgısı gibi kullanarak belirlediği hareketleri sergiler.
+  - official_code: BOM.1.2.3
+    components:
+    - a) Dinlediği müziklerin ritmik yapısına uygun hareketler belirler.
+    - b) Dinlediği müziklerin ritmik yapısına uygun hareketler sergiler.
+  - official_code: BOM.1.2.4
+    components: []
+  - official_code: BOM.1.2.5
+    components: []
+- position: 3
+  theme_number: 3
+  title: Müzikli Oyunlar Oynuyorum
+  hours: 44
+  tymm_unit_id: 951
+  tymm_url: https://tymm.meb.gov.tr/x/unite/951
+  summary: null
+  content_framework:
+  - Müzikli Oyun
+  - Oyun
+  outcomes:
+  - official_code: BOM.1.3.1
+    components: []
+  - official_code: BOM.1.3.2
+    components:
+    - a) Oyun ile ilgili stratejik durumu belirler.
+    - b) Oyun ile ilgili stratejik durumun çözümüne ilişkin öneri sunar.
+    - c) Oyun ile ilgili stratejisini uygular.
+  - official_code: BOM.1.3.3
+    components:
+    - a) Oyun ve etkinlikler sırasındaki iletişimi inceler.
+    - b) Oyun ve etkinlikler sırasında iletişim kurmanın önemini yorumlar.
+    - c) Oyun ve etkinlikler sırasında iletişim kurmanın önemini kendi cümleleriyle ifade eder.
+  - official_code: BOM.1.3.4
+    components: []
+- position: 4
+  theme_number: 4
+  title: Halay Öğreniyorum
+  hours: 38
+  tymm_unit_id: 952
+  tymm_url: https://tymm.meb.gov.tr/x/unite/952
+  summary: null
+  content_framework:
+  - Halay
+  outcomes:
+  - official_code: BOM.1.4.1
+    components: []
+  - official_code: BOM.1.4.2
+    components: []
+  - official_code: BOM.1.4.3
+    components:
+    - a) Halay müziklerinin müziksel bileşenlerini tanır.
+    - b) Halay müziklerinin müziksel bileşenlerini ayırt eder.
+    - c) Halay müziklerin müziksel bileşenlerini açıklar
+  - official_code: BOM.1.4.4
+    components:
+    - a) Halayın ritmik yapısına uygun hareketler belirler.
+    - b) Halayı ritimsel ve ezgisel yapısına uygun olarak sergiler.

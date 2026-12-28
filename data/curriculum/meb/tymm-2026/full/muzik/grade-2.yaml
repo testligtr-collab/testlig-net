@@ -1,0 +1,152 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: muzik
+subject_name: Müzik
+program:
+  code: muzik_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 12
+expected_theme_count: 2
+outcomes:
+- position: 1
+  code: muz_2_1_1
+  official_code: MÜZ.2.1.1
+  description: İstiklâl Marşı’nın sözcüklerini yorumlayabilme
+- position: 2
+  code: muz_2_1_2
+  official_code: MÜZ.2.1.2
+  description: Doğadan/çevreden/nesnelerden duyulan seslerin incelik-kalınlık özelliklerini karşılaştırabilme
+- position: 3
+  code: muz_2_1_3
+  official_code: MÜZ.2.1.3
+  description: Farklı türdeki eserleri söyleyebilme
+- position: 4
+  code: muz_2_1_4
+  official_code: MÜZ.2.1.4
+  description: Belirli gün ve haftalarla ilgili eserleri söyleyebilme
+- position: 5
+  code: muz_2_1_5
+  official_code: MÜZ.2.1.5
+  description: Ortak repertuvardaki eserleri söyleyebilme
+- position: 6
+  code: muz_2_1_6
+  official_code: MÜZ.2.1.6
+  description: Müzik eserlerine bedensel hareketlerle eşlik edebilme
+- position: 7
+  code: muz_2_2_1
+  official_code: MÜZ.2.2.1
+  description: İstiklâl Marşı’nın başlıca ögelerini çözümleyebilme
+- position: 8
+  code: muz_2_2_2
+  official_code: MÜZ.2.2.2
+  description: Ezgi veren vurmalı çalgıların özelliklerini karşılaştırabilme
+- position: 9
+  code: muz_2_2_3
+  official_code: MÜZ.2.2.3
+  description: Farklı türdeki eserleri söyleyebilme
+- position: 10
+  code: muz_2_2_4
+  official_code: MÜZ.2.2.4
+  description: Belirli gün ve haftalarla ilgili eserleri söyleyebilme
+- position: 11
+  code: muz_2_2_5
+  official_code: MÜZ.2.2.5
+  description: Ortak repertuvardaki eserleri söyleyebilme
+- position: 12
+  code: muz_2_2_6
+  official_code: MÜZ.2.2.6
+  description: Müzik eserlerine bedensel hareketlerle eşlik edebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Müzik Dili
+  hours: 16
+  tymm_unit_id: 636
+  tymm_url: https://tymm.meb.gov.tr/x/unite/636
+  summary: null
+  content_framework:
+  - İstiklâl Marşı
+  - Doğadan/çevreden/nesnelerden duyulan ince-kalın sesler
+  - Farklı türdeki eserler
+  - Belirli gün ve haftalarla ilgili eserler
+  - Ortak repertuvar
+  - Bedensel hareketler
+  outcomes:
+  - official_code: MÜZ.2.1.1
+    components:
+    - a) İstiklâl Marşı’nı oluşturan sözcükleri ve heceleri inceler.
+    - b) İstiklâl Marşı’nı oluşturan heceleri bağlamdan kopmadan birleştirerek sözcüklere dönüştürür.
+    - c) İstiklâl Marşı’nın sözcüklerini ritmine uygun olarak yeniden sözlü olarak ifade eder.
+  - official_code: MÜZ.2.1.2
+    components:
+    - a) Doğadan/çevreden/nesnelerden duyulan seslerin incelik-kalınlık özelliklerini ifade eder.
+    - b) Doğadan/çevreden/nesnelerden duyulan seslerin incelik-kalınlık özelliklerine ilişkin benzerlikleri ifade eder.
+    - c) Doğadan/çevreden/nesnelerden duyulan seslerin incelik-kalınlık özelliklerine ilişkin farklılıkları ifade eder.
+  - official_code: MÜZ.2.1.3
+    components:
+    - a) Bedenini söylemeye hazır hâle getirir.
+    - b) Uygun söyleme tekniklerini kullanır.
+    - c) Eserin müziksel bileşenlerini uygular.
+  - official_code: MÜZ.2.1.4
+    components:
+    - a) Bedenini söylemeye hazır hâle getirir.
+    - b) Uygun söyleme tekniklerini kullanır.
+    - c) Eserin müziksel bileşenlerini uygular.
+  - official_code: MÜZ.2.1.5
+    components:
+    - a) Bedenini söylemeye hazır hâle getirir.
+    - b) Uygun söyleme tekniklerini kullanır.
+    - c) Eserin müziksel bileşenlerini uygular.
+  - official_code: MÜZ.2.1.6
+    components:
+    - a) Ritmik yapıya/eserin anlamına uygun hareketler belirler.
+    - b) Ritmik yapıya/eserin anlamına uygun hareketler sergiler.
+- position: 2
+  theme_number: 2
+  title: Müzik Kültürü
+  hours: 16
+  tymm_unit_id: 638
+  tymm_url: https://tymm.meb.gov.tr/x/unite/638
+  summary: null
+  content_framework:
+  - İstiklâl Marşı
+  - Ezgi veren vurmalı çalgılar
+  - Farklı türdeki eserler
+  - Belirli gün ve haftalarla ilgili eserler
+  - Ortak repertuvar
+  - Bedensel hareketler
+  outcomes:
+  - official_code: MÜZ.2.2.1
+    components:
+    - a) İstiklâl Marşı’nın başlıca ögelerini sözlü olarak ifade eder.
+    - b) İstiklâl Marşı’nın başlıca ögeleri arasındaki ilişkileri sözlü olarak ifade eder.
+  - official_code: MÜZ.2.2.2
+    components:
+    - a) Ezgi veren vurmalı çalgıların özelliklerini ifade eder.
+    - b) Ezgi veren vurmalı çalgıların özelliklerine ilişkin benzerlikleri ifade eder.
+    - c) Ezgi veren vurmalı çalgıların özelliklerine ilişkin farklılıkları ifade eder.
+  - official_code: MÜZ.2.2.3
+    components:
+    - a) Bedenini söylemeye hazır hâle getirir.
+    - b) Uygun söyleme tekniklerini kullanır.
+    - c) Eserin müziksel bileşenlerini uygular.
+  - official_code: MÜZ.2.2.4
+    components:
+    - a) Bedenini söylemeye hazır hâle getirir.
+    - b) Uygun söyleme tekniklerini kullanır.
+    - c) Eserin müziksel bileşenlerini uygular.
+  - official_code: MÜZ.2.2.5
+    components:
+    - a) Bedenini söylemeye hazır hâle getirir.
+    - b) Uygun söyleme tekniklerini kullanır.
+    - c) Eserin müziksel bileşenlerini uygular.
+  - official_code: MÜZ.2.2.6
+    components:
+    - a) Ritmik yapıya/eserin anlamına uygun hareketler belirler.
+    - b) Ritmik yapıya/eserin anlamına uygun hareketler sergiler.

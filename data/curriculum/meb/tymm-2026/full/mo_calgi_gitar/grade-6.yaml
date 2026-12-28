@@ -1,0 +1,97 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_gitar
+subject_name: Bireysel Çalgı Eğitimi – Gitar (Müzik okulları)
+program:
+  code: mo_calgi_gitar_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 4
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: gtr_6_1_1
+  official_code: GTR.6.1.1
+  description: Gitarda 5/8, 6/8, 7/8’lik ritimlerle şarkı çalabilme
+- position: 2
+  code: gtr_6_2_1
+  official_code: GTR.6.2.1
+  description: Gitarda bareli akorlarla şarkılar çalabilme
+- position: 3
+  code: gtr_6_3_1
+  official_code: GTR.6.3.1
+  description: Gitarda kürdi makamındaki şarkıları çalabilme
+- position: 4
+  code: gtr_6_4_1
+  official_code: GTR.6.4.1
+  description: Gitarda hicaz makamındaki şarkıları çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Gitarda Küçük Usullerle Ritim Çalışmaları 2
+  hours: 18
+  tymm_unit_id: 1164
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1164
+  summary: null
+  content_framework:
+  - Gitarda Başlangıç Seviyesinde Türküler
+  outcomes:
+  - official_code: GTR.6.1.1
+    components:
+    - a) 5/8, 6/8, 7/8 ’lik usullerdeki şarkıları çözümler.
+    - b) 5/8, 6/8, 7/8 ’lik usullerdeki şarkıları çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) 5/8, 6/8, 7/8 ’lik usullerdeki şarkıları çalarken çalgıya özgü teknikleri kullanır.
+    - ç) 5/8, 6/8, 7/8 ’lik usullerdeki şarkıları çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Gitarda Bare Çalışmaları
+  hours: 14
+  tymm_unit_id: 1165
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1165
+  summary: null
+  content_framework:
+  - Gitarda Bare
+  outcomes:
+  - official_code: GTR.6.2.1
+    components:
+    - a) Gitarda bareli akorları çözümler.
+    - b) Gitarda şarkıları çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Gitarda şarkıları çalarken çalgıya özgü teknikleri kullanır.
+    - d) Gitarda şarkıları çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Kürdi Makam Dizisiyle İcra
+  hours: 18
+  tymm_unit_id: 1166
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1166
+  summary: null
+  content_framework:
+  - Kürdi Makam Dizisi
+  outcomes:
+  - official_code: GTR.6.3.1
+    components:
+    - a) Gitarda kürdi makamındaki şarkıları çözümler.
+    - b) Gitarda kürdi makamındaki şarkıları çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Gitarda kürdi makamındaki şarkıları çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Gitarda kürdi makamındaki şarkıları çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Hicaz Makam Dizisiyle İcra
+  hours: 18
+  tymm_unit_id: 1167
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1167
+  summary: null
+  content_framework:
+  - Hicaz Makam Dizisi
+  outcomes:
+  - official_code: GTR.6.4.1
+    components:
+    - a) Gitarda hicaz makamındaki şarkıları çözümler. ,
+    - b) Gitarda hicaz makamındaki şarkıları çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Gitarda hicaz makamındaki şarkıları çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Gitarda hicaz makamındaki şarkıları çalarken müziksel bileşenleri uygular.

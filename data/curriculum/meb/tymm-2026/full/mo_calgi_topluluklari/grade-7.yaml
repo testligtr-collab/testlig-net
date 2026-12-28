@@ -1,0 +1,106 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_topluluklari
+subject_name: Çalgı Toplulukları (Müzik okulları)
+program:
+  code: mo_calgi_topluluklari_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ct_7_1_1
+  official_code: ÇT.7.1.1
+  description: Beşli grup eserleri dinleyebilme
+- position: 2
+  code: ct_7_1_2
+  official_code: ÇT.7.1.2
+  description: Beşli şarkıları toplu çalabilme
+- position: 3
+  code: c_t_7_2_1
+  official_code: Ç.T.7.2.1
+  description: Rast makamı dizisindeki eserleri çalabilme
+- position: 4
+  code: c_t_7_3_1
+  official_code: Ç.T.7.3.1
+  description: Uşşak makam dizisindeki eserleri toplu çalabilme
+- position: 5
+  code: ct_7_4_1
+  official_code: ÇT.7.4.1
+  description: Hüseyni makam dizisindeki eserleri toplu çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Toplu İcra (Beşli Grup)
+  hours: 16
+  tymm_unit_id: 939
+  tymm_url: https://tymm.meb.gov.tr/x/unite/939
+  summary: null
+  content_framework:
+  - Beşli İcra
+  outcomes:
+  - official_code: ÇT.7.1.1
+    components:
+    - a) Dinlediği beşli eserlerin müziksel bileşenlerini fark eder.
+    - b) Dinlediği beşli eserlerin müziksel bileşenlerini ayırt eder.
+    - c) Dinlediği beşli eserin müziksel bileşenlerini açıklar.
+  - official_code: ÇT.7.1.2
+    components:
+    - a) Beşli çalınacak eserleri çözümler.
+    - b) Beşli şarkılar çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Beşli şarkılar çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Beşli şarkılar çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Rast Makamı Dizisiyle Toplu İcra
+  hours: 16
+  tymm_unit_id: 940
+  tymm_url: https://tymm.meb.gov.tr/x/unite/940
+  summary: null
+  content_framework:
+  - Rast Makamı Dizisi
+  outcomes:
+  - official_code: Ç.T.7.2.1
+    components:
+    - a) Rast makamı dizisindeki çalınacak eserleri çözümler.
+    - b) Rast makamı dizisindeki eserleri toplu çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Rast makamı dizisindeki eserleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Rast makamı dizisindeki eserleri toplu çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Uşşak Makamı Dizisiyle Toplu İcra
+  hours: 18
+  tymm_unit_id: 941
+  tymm_url: https://tymm.meb.gov.tr/x/unite/941
+  summary: null
+  content_framework:
+  - Uşşak Makam Dizisi
+  outcomes:
+  - official_code: Ç.T.7.3.1
+    components:
+    - a) Uşşak makam dizisindeki çalınacak eserleri çözümler.
+    - b) Uşşak makam dizisindeki eserleri toplu çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Uşşak makam dizisindeki eserleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Uşşak makam dizisindeki toplu çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Hüseyni Makamı Dizisiyle Toplu İcra
+  hours: 18
+  tymm_unit_id: 942
+  tymm_url: https://tymm.meb.gov.tr/x/unite/942
+  summary: null
+  content_framework:
+  - Hüseyni Makamı
+  outcomes:
+  - official_code: ÇT.7.4.1
+    components:
+    - a) Hüseyni makam dizisindeki eserleri çözümler.
+    - b) Hüseyni makam dizisindeki eserleri toplu çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Hüseyni makam dizisindeki eserleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Hüseyni makam dizisindeki eserleri toplu çalarken müziksel bileşenleri uygular.

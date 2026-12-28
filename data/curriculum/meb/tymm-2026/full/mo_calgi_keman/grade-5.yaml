@@ -1,0 +1,115 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_keman
+subject_name: Bireysel Çalgı Eğitimi – Keman (Müzik okulları)
+program:
+  code: mo_calgi_keman_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 6
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kmn_5_1_1
+  official_code: KMN.5.1.1
+  description: Dizi ile ilgili bilgi toplayabilme
+- position: 2
+  code: kmn_5_1_2
+  official_code: KMN.5.1.2
+  description: Türk müziğindeki perde ve Batı müziğindeki nota isimlerini karşılaştırabilme
+- position: 3
+  code: kmn_5_2_1
+  official_code: KMN.5.2.1
+  description: Çargâh dizisinde eser ve etüt çalabilme
+- position: 4
+  code: kmn_5_3_1
+  official_code: KMN.5.3.1
+  description: Buselik dizisinde ritmik bileşenleri ayırt ederek akıcı ve bütünsel şekilde okuyabilme
+- position: 5
+  code: kmn_5_3_2
+  official_code: KMN.5.3.2
+  description: Buselik dizisinde eser ve etüt çalabilme
+- position: 6
+  code: kmn_5_4_1
+  official_code: KMN.5.4.1
+  description: Çargâh ve buselik dizilerinde etüt ve eserleri çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Dizi Ve Kavramlar
+  hours: 10
+  tymm_unit_id: 1314
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1314
+  summary: null
+  content_framework:
+  - Türk Müziğinde Perde İsimleri, Dizi ve Makam İçerikleri
+  outcomes:
+  - official_code: KMN.5.1.1
+    components:
+    - a) Dizi kavramlarına ait bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Diziyle ilgili araçları kullanılarak gereken bilgileri bulur.
+    - c) Diziyle ilgili bilgileri doğrular.
+    - ç) Dizi ile ilgili bulduğu bilgileri kaydeder.
+  - official_code: KMN.5.1.2
+    components:
+    - a) Batı ve Türk müziği nota ve perde isimlerinin özelliklerini belirler.
+    - b) Belirlenen özelliklere göre Batı ve Türk müziğindeki seslerin benzerliklerini listeler.
+    - c) Batı ve Türk müziğine ilişkin nota ve perdenin farklılıklarını listeler.
+- position: 2
+  theme_number: 2
+  title: Çargâh Dizisi
+  hours: 20
+  tymm_unit_id: 1315
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1315
+  summary: null
+  content_framework:
+  - Dizi Çalışmaları
+  outcomes:
+  - official_code: KMN.5.2.1
+    components:
+    - a) Çargâh dizisinde çalınacak eseri çözümler.
+    - b) Çargâh dizisini çalarken uygun duruş ve tutuş pozisyonu sergiler.
+    - c) Çargâh dizisini çalarken kemana özgü teknikleri kullanır.
+    - ç) Çargâh dizisini çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Buselik Dizisi
+  hours: 20
+  tymm_unit_id: 1316
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1316
+  summary: null
+  content_framework:
+  - Buselik Dizisi
+  outcomes:
+  - official_code: KMN.5.3.1
+    components:
+    - a) Buselik dizisinde ritmik ve ezgisel bileşenleri tanır.
+    - b) Buselik dizisinde ritmik ve ezgisel bileşenleri ayırt eder.
+    - c) Buselik dizisinde ritmik veya ezgisel bileşenleri uygular.
+  - official_code: KMN.5.3.2
+    components:
+    - a) Buselik dizisinde çalınacak eseri çözümler.
+    - b) Buselik dizisini çalarken uygun duruş ve tutuş pozisyonu sergiler.
+    - c) Buselik dizisini çalarken kemana özgü teknikleri kullanır.
+    - ç) Buselik dizisini çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Çargâh Ve Buselik Dizilerinde Etüt Ve Eser Çalışmaları
+  hours: 18
+  tymm_unit_id: 1317
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1317
+  summary: null
+  content_framework:
+  - Kemanda Çargâh ve Buselik Dizilerinde Yer Alan Etüt ve Eserler
+  outcomes:
+  - official_code: KMN.5.4.1
+    components:
+    - a) Çargâh ve buselik dizilerinde bulunan etüt ve eserleri çözümler.
+    - b) Duruş ve tutuş pozisyonu alarak çargâh ve buselik dizilerinde bulunan etüt ve eserleri çalar.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak etüt ve eserleri çalar.

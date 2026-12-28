@@ -1,0 +1,128 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_ney
+subject_name: Bireysel Çalgı Eğitimi – Ney (Müzik okulları)
+program:
+  code: mo_calgi_ney_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 7
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ney_5_1_1
+  official_code: NEY.5.1.1
+  description: Nim sofyan usulünde Türk müziği eserleri çalabilme
+- position: 2
+  code: ney_5_1_2
+  official_code: NEY.5.1.2
+  description: Semai usulünde Türk müziği eserleri çalabilme
+- position: 3
+  code: ney_5_1_3
+  official_code: NEY.5.1.3
+  description: Sofyan usulünde Türk müziği eserleri çalabilme
+- position: 4
+  code: ney_5_2_1
+  official_code: NEY.5.2.1
+  description: Çargâh makamında Türk müziği eserlerini çalabilme
+- position: 5
+  code: ney_5_3_1
+  official_code: NEY.5.3.1
+  description: Kürdi makamında Türk müziği eserlerini çalabilme
+- position: 6
+  code: ney_5_4_1
+  official_code: NEY.5.4.1
+  description: Yegâh, kaba çargâh ve kaba buselik notalarını çalabilme
+- position: 7
+  code: ney_5_4_2
+  official_code: NEY.5.4.2
+  description: Kaba dügâh ve kaba rast notalarını çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Neyde Usul (Ritm) Uygulamaları
+  hours: 17
+  tymm_unit_id: 1221
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1221
+  summary: null
+  content_framework:
+  - Nim Sofyan, Semai ve Sofyan Usullerinde Türk Müziği Eserlerinin Çalınması
+  outcomes:
+  - official_code: NEY.5.1.1
+    components:
+    - a) Nim sofyan usulünde Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak nim sofyan usulünde Türk müziği eserlerini çalar.
+  - official_code: NEY.5.1.2
+    components:
+    - a) Semai usulünde Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak semai usulünde Türk müziği eserlerini çalar.
+  - official_code: NEY.5.1.3
+    components:
+    - a) Sofyan usulünde Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak semai usulünde Türk müziği eserlerini çalar.
+- position: 2
+  theme_number: 2
+  title: Neyde Makamlar Ve Uygulamaları 1
+  hours: 17
+  tymm_unit_id: 1222
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1222
+  summary: null
+  content_framework:
+  - Çargâh Makamında Türk Müziği Eserlerinin Çalınması
+  outcomes:
+  - official_code: NEY.5.2.1
+    components:
+    - a) Çargâh makamında Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak çargâh makamında Türk müziği eserlerini çalar.
+- position: 3
+  theme_number: 3
+  title: Neyde Makamlar Ve Uygulamaları 2
+  hours: 17
+  tymm_unit_id: 1223
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1223
+  summary: null
+  content_framework:
+  - Kürdi Makamında Türk Müziği Eserlerinin Çalınması
+  outcomes:
+  - official_code: NEY.5.3.1
+    components:
+    - a) Kürdi makamında Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak çargâh makamında Türk müziği eserlerini çalar.
+- position: 4
+  theme_number: 4
+  title: Neyde Birinci Kademe Ses Alanında Ana Sesler
+  hours: 17
+  tymm_unit_id: 1224
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1224
+  summary: null
+  content_framework:
+  - Neyde Birinci Kademede Yer Alan Ana Sesler
+  - Birinci Kademede Yer Alan Ana Seslerin Çalınması
+  outcomes:
+  - official_code: NEY.5.4.1
+    components:
+    - a) Yegah, kaba çargâh ve kaba buselik notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+  - official_code: NEY.5.4.2
+    components:
+    - a) Kaba dügâh ve kaba rast notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Seslendireceği seslerin yapısına uygun olarak kaba dügâh ve kaba rast notalarını çalar.

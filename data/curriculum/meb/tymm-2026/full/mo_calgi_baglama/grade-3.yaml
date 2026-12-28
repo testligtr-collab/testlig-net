@@ -1,0 +1,107 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_baglama
+subject_name: Bireysel Çalgı Eğitimi – Bağlama (Müzik okulları)
+program:
+  code: mo_calgi_baglama_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: bagl_3_1_1
+  official_code: BAĞL.3.1.1
+  description: Bağlamada tartım kalıplarını çalabilme
+- position: 2
+  code: bagl_3_2_1
+  official_code: BAĞL.3.2.1
+  description: Bağlamada si ve do perdelerini çalabilme
+- position: 3
+  code: bagl_3_3_1
+  official_code: BAĞL.3.3.1
+  description: Bağlamada üç zamanlı usulde eserler çalabilme
+- position: 4
+  code: bagl_3_3_2
+  official_code: BAĞL.3.3.2
+  description: Bağlamada beş zamanlı usulde çalabilme
+- position: 5
+  code: bagl_3_4_1
+  official_code: BAĞL.3.4.1
+  description: Bağlamada senkop vuruşları çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Bağlamada Tartımları Uyguluyorum
+  hours: 20
+  tymm_unit_id: 1127
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1127
+  summary: null
+  content_framework:
+  - Bağlamada Tartımlar
+  outcomes:
+  - official_code: BAĞL.3.1.1
+    components:
+    - a) Bağlamada tartımların tezene vuruş tekniklerini çözümler.
+    - b) Bağlamada tartımların tezene vuruş tekniklerini uygulamak için duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada tartımların tezene vuruşlarını ve çalgıya özgü teknikleri kullanır.
+    - ç) Bağlamada tartımlar ile müziksel bileşenlerini uygular.
+- position: 2
+  theme_number: 2
+  title: Bağlamada Si Ve Do Perdelerini Öğreniyorum
+  hours: 20
+  tymm_unit_id: 1128
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1128
+  summary: null
+  content_framework:
+  - Bağlamada Si ve Do Perdesi
+  outcomes:
+  - official_code: BAĞL.3.2.1
+    components:
+    - a) Bağlamada si ve do perdelerini çözümler.
+    - b) Bağlamada si ve do perdelerinde duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada si ve do perdelerinde çalgıya özgü teknikleri kullanır.
+    - ç) Bağlamada si ve do perdelerinde müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Bağlamada 3 Ve 5 Zamanlı Usulleri Öğreniyorum
+  hours: 18
+  tymm_unit_id: 1129
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1129
+  summary: null
+  content_framework:
+  - Bağlamada Usuller
+  outcomes:
+  - official_code: BAĞL.3.3.1
+    components:
+    - a) Bağlamada üç zamanlı usuldeki eserleri çözümler.
+    - b) Bağlamada üç zamanlı usulde eser çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada üç zamanlı usuldeki eserlerde çalgıya özgü teknikleri kullanır.
+    - ç) Bağlamada üç zamanlı usuldeki eserlerde müziksel bileşenleri uygular.
+  - official_code: BAĞL.3.3.2
+    components:
+    - a) Bağlamada beş zamanlı usuldeki eserleri çözümler.
+    - b) Bağlamada beş zamanlı usulde eser çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada beş zamanlı usuldeki eserlerde çalgıya özgü teknikleri kullanır.
+    - ç) Bağlamada beş zamanlı usuldeki eserlerde müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Bağlamada Senkoplu Vuruşları Öğreniyorum
+  hours: 10
+  tymm_unit_id: 1131
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1131
+  summary: null
+  content_framework:
+  - Bağlamada Senkop Vuruşlar
+  outcomes:
+  - official_code: BAĞL.3.4.1
+    components:
+    - a) Bağlamada senkop çalmayı çözümler.
+    - b) Bağlamada senkop çalmada duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada senkoplu tezene ile çalgıya özgü teknikleri kullanır.
+    - ç) Bağlamada senkoplu tezene tekniği ile müziksel bileşenleri uygular.

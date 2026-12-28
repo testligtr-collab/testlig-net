@@ -1,0 +1,238 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: kuran_i_kerim
+subject_name: Kur'an-ı Kerim
+program:
+  code: kuran_i_kerim_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 22
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kk_7_1_1
+  official_code: KK.7.1.1
+  description: Kur’an-ı Kerim’i okuma ile ilgili kavramları çözümleyebilme
+- position: 2
+  code: kk_7_1_2
+  official_code: KK.7.1.2
+  description: Durakları Kur’an-ı Kerim’den bulabilme
+- position: 3
+  code: kk_7_1_3
+  official_code: KK.7.1.3
+  description: Boğaz harflerini seslendirebilme
+- position: 4
+  code: kk_7_1_4
+  official_code: KK.7.1.4
+  description: Bakara suresinin 164-186. ayetlerini yüzünden okuyabilme
+- position: 5
+  code: kk_7_1_5
+  official_code: KK.7.1.5
+  description: Kunut dualarının anlamlarını yorumlayabilme
+- position: 6
+  code: kk_7_1_6
+  official_code: KK.7.1.6
+  description: Kunut dualarını ezberleyebilme
+- position: 7
+  code: kk_7_2_1
+  official_code: KK.7.2.1
+  description: İdgam misleyni sınıflandırabilme
+- position: 8
+  code: kk_7_2_2
+  official_code: KK.7.2.2
+  description: Sakin mimi sınıflandırabilme
+- position: 9
+  code: kk_7_2_3
+  official_code: KK.7.2.3
+  description: Bakara suresi 187-210. ayetleri yüzünden okuyabilme
+- position: 10
+  code: kk_7_2_4
+  official_code: KK.7.2.4
+  description: Yeniden dirilme kıssasını çözümleyebilme
+- position: 11
+  code: kk_7_2_5
+  official_code: KK.7.2.5
+  description: Fil suresinin anlamını yorumlayabilme
+- position: 12
+  code: kk_7_2_6
+  official_code: KK.7.2.6
+  description: Fil suresini ezberleyebilme
+- position: 13
+  code: kk_7_3_1
+  official_code: KK.7.3.1
+  description: İdgam mütecaniseyn ve idgam mütekaribeyni sınıflandırabilme
+- position: 14
+  code: kk_7_3_2
+  official_code: KK.7.3.2
+  description: Bakara suresi 211-230. ayetleri yüzünden okuyabilme
+- position: 15
+  code: kk_7_3_3
+  official_code: KK.7.3.3
+  description: Nahl suresinin 68-69. ayetleriyle ilgili bilgi toplayabilme
+- position: 16
+  code: kk_7_3_4
+  official_code: KK.7.3.4
+  description: Nasr suresinin anlamını yorumlayabilme
+- position: 17
+  code: kk_7_3_5
+  official_code: KK.7.3.5
+  description: Nasr suresini ezberleyebilme
+- position: 18
+  code: kk_7_4_1
+  official_code: KK.7.4.1
+  description: Kalkaleyi seslendirebilme
+- position: 19
+  code: kk_7_4_2
+  official_code: KK.7.4.2
+  description: Duha-Hümeze dahil sureleri yüzünden okuyabilme
+- position: 20
+  code: kk_7_4_3
+  official_code: KK.7.4.3
+  description: Hz. Musa’nın duasını yorumlayabilme
+- position: 21
+  code: kk_7_4_4
+  official_code: KK.7.4.4
+  description: Tebbet suresinin anlamını yorumlayabilme
+- position: 22
+  code: kk_7_4_5
+  official_code: KK.7.4.5
+  description: Tebbet suresini ezberleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kur’an-ı Kerim’i Tanıyorum
+  hours: 16
+  tymm_unit_id: 178
+  tymm_url: https://tymm.meb.gov.tr/x/unite/178
+  summary: null
+  content_framework:
+  - Kur’an-ı Kerim’i Okuma ile İlgili Kavramlar
+  - Durakları Öğreniyorum
+  - Boğaz Harfleri
+  - Bakara Suresinin 164-186. Ayetleri
+  - Kunut Duaları ve Anlamları
+  outcomes:
+  - official_code: KK.7.1.1
+    components:
+    - a) Kur’an-ı Kerim’i okuma ile ilgili kavramları açıklar.
+    - b) Kur’an-ı Kerim’i okuma ile ilgili kavramlar arasındaki ilişkileri belirler.
+  - official_code: KK.7.1.2
+    components: []
+  - official_code: KK.7.1.3
+    components: []
+  - official_code: KK.7.1.4
+    components: []
+  - official_code: KK.7.1.5
+    components:
+    - a) Kunut dualarının anlamlarını inceler.
+    - b) Kunut dualarını kendi hayatı için anlamlı hâle getirir.
+    - c) Kunut dualarını anlamlarını değiştirmeyecek şekilde yeniden ifade eder.
+  - official_code: KK.7.1.6
+    components: []
+- position: 2
+  theme_number: 2
+  title: Kur’an-ı Kerim’i Okumaya Giriş
+  hours: 18
+  tymm_unit_id: 179
+  tymm_url: https://tymm.meb.gov.tr/x/unite/179
+  summary: null
+  content_framework:
+  - İdgam Misleyn
+  - Sakin Mimin Hâlleri
+  - Bakara Suresinin 187-210. Ayetleri
+  - 'Kur’an Kıssalarından Hayata: Yeniden Dirilme'
+  - Fil Suresi ve Anlamı
+  outcomes:
+  - official_code: KK.7.2.1
+    components:
+    - a) İdgam misleyni belirler.
+    - b) Mahreç ve sıfatlarının aynı olduğu harfleri ayrıştırır.
+    - c) İdgam misleyni tasnif eder.
+    - ç) Kur’an-ı Kerim’de okuduğu bölümlerden idgam misleyni etiketler.
+  - official_code: KK.7.2.2
+    components:
+    - d) Sakin mimi açıklar.
+    - e) Sakin mimden sonra gelen harfleri ayrıştırır.
+    - f) Sakin mimden sonra gelen harfleri tasnif eder.ç) Kur’an-ı Kerim’de okuduğu bölümlerden sakin mimi etiketler.
+  - official_code: KK.7.2.3
+    components: []
+  - official_code: KK.7.2.4
+    components:
+    - a) Yeniden dirilme kıssasında geçen olayları açıklar.
+    - b) Yeniden dirilme kıssasında geçen olaylar arasında ilişki kurar.
+  - official_code: KK.7.2.5
+    components:
+    - a) Fil suresinin anlamını inceler.
+    - b) Fil suresini kendi hayatı için anlamlı hâle getirir.
+    - c) Fil suresinin anlamını değiştirmeyecek şekilde yeniden ifade eder.
+  - official_code: KK.7.2.6
+    components: []
+- position: 3
+  theme_number: 3
+  title: Kur’an-ı Kerim’i Öğreniyorum
+  hours: 18
+  tymm_unit_id: 180
+  tymm_url: https://tymm.meb.gov.tr/x/unite/180
+  summary: null
+  content_framework:
+  - İdgam mütecaniseyn
+  - İdgam mütekaribeyn
+  - Bakara Suresinin 211-230. Ayetleri
+  - 'Sureleri Tanıyorum: Nahl Suresi'
+  - Nasr Suresi ve Anlamı
+  outcomes:
+  - official_code: KK.7.3.1
+    components:
+    - a) İdgam mütecaniseyn ve idgam mütekaribeyni açıklar.
+    - b) İdgam mütecaniseyn ve idgam mütekaribeyni ayrıştırır.
+    - c) İdgam mütecaniseyn ve idgam mütekaribeyni tasnif eder.
+    - ç) Kur’an-ı Kerim’de okuduğu bölümlerden idgam mütecaniseyn ve idgam mütekaribeyni etiketler.
+  - official_code: KK.7.3.2
+    components: []
+  - official_code: KK.7.3.3
+    components:
+    - a) Nahl suresinin 68-69. ayetleriyle ilgili bilgi toplayacağı araçları araştırır.
+    - b) Nahl suresinin 68-69. ayetleriyle ilgili bilgileri bulur.
+    - c) Nahl suresinin 68-69. ayetleriyle ilgili ulaşılan bilgileri doğrular.
+    - ç) Nahl suresinin 68-69. ayetleriyle ilgili ulaşılan bilgileri kaydeder.
+  - official_code: KK.7.3.4
+    components:
+    - a) Nasr suresinin anlamını inceler.
+    - b) Nasr suresini kendi hayatı için anlamlı hâle getirir.
+    - c) Nasr suresinin anlamını değiştirmeyecek şekilde yeniden ifade eder.
+  - official_code: KK.7.3.5
+    components: []
+- position: 4
+  theme_number: 4
+  title: Kur’an-ı Kerim’i Okuyorum
+  hours: 16
+  tymm_unit_id: 181
+  tymm_url: https://tymm.meb.gov.tr/x/unite/181
+  summary: null
+  content_framework:
+  - Kalkale
+  - Duha-Hümeze Dahil Sureler
+  - 'Peygamber Duaları: Hz. Musa’nın Duası'
+  - Tebbet Suresi ve Anlamı
+  outcomes:
+  - official_code: KK.7.4.1
+    components: []
+  - official_code: KK.7.4.2
+    components: []
+  - official_code: KK.7.4.3
+    components:
+    - a) Hz. Musa’nın duasını inceler.
+    - b) Hz. Musa’nın duasını kendi hayatı için anlamlı hâle getirir.
+    - c) Hz. Musa’nın duasını anlamını değiştirmeyecek şekilde yeniden ifade eder.
+  - official_code: KK.7.4.4
+    components:
+    - a) Tebbet suresinin anlamını inceler.
+    - b) Tebbet suresini kendi hayatı için anlamlı hâle getirir.
+    - c) Tebbet suresini anlamını değiştirmeyecek şekilde yeniden ifade eder.
+  - official_code: KK.7.4.5
+    components: []

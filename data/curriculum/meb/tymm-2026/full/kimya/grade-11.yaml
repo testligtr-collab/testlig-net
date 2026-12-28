@@ -1,0 +1,289 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: kimya
+subject_name: Kimya
+program:
+  code: kimya_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+expected_outcome_count: 25
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: kim_11_1_1
+  official_code: KİM.11.1.1
+  description: Fiziksel ve kimyasal olaylardaki enerji değişimine ilişkin deney yapabilme
+- position: 2
+  code: kim_11_1_2
+  official_code: KİM.11.1.2
+  description: Maddelerin enerji kaynağı olma potansiyeline ilişkin hipotezler oluşturabilme
+- position: 3
+  code: kim_11_1_3
+  official_code: KİM.11.1.3
+  description: Bağ enerjileri temelinde tepkimelerin entalpi değişimine ilişkin tümevarımsal akıl yürütebilme
+- position: 4
+  code: kim_11_1_4
+  official_code: KİM.11.1.4
+  description: Kimyasal tepkimelerin standart tepkime entalpilerini standart oluşum entalpi verilerini kullanarak tahmin edebilme
+- position: 5
+  code: kim_11_1_5
+  official_code: KİM.11.1.5
+  description: Kimyasal tepkimelerin gerçekleşme şartlarını açıklamak için kanıt kullanabilme
+- position: 6
+  code: kim_11_1_6
+  official_code: KİM.11.1.6
+  description: Tepkime hızının zamanla değişimini bilimsel veriye dayalı tahmin edebilme
+- position: 7
+  code: kim_11_1_7
+  official_code: KİM.11.1.7
+  description: Tepkime hızına etki eden faktörleri bilimsel sorgulayabilme
+- position: 8
+  code: kim_11_1_8
+  official_code: KİM.11.1.8
+  description: Kimyasal tepkimelerin hız denklemini bilimsel veriye dayalı tahmin edebilme
+- position: 9
+  code: kim_11_2_1
+  official_code: KİM.11.2.1
+  description: Tepkimelerin tersinir olabileceğine ilişkin bilimsel gözlem yapabilme
+- position: 10
+  code: kim_11_2_2
+  official_code: KİM.11.2.2
+  description: Tepkimelerdeki denge sürecine ilişkin bilimsel gözleme dayalı tahminde bulunabilme
+- position: 11
+  code: kim_11_2_3
+  official_code: KİM.11.2.3
+  description: Denge sabiti ifadesinin oluşturulmasına ilişkin tümevarımsal akıl yürütebilme
+- position: 12
+  code: kim_11_2_4
+  official_code: KİM.11.2.4
+  description: Tersinir tepkimelerin dengeye ulaşıp ulaşmadığını bilimsel veriye dayalı tahmin edebilme
+- position: 13
+  code: kim_11_2_5
+  official_code: KİM.11.2.5
+  description: Dengeye etki eden faktörleri bilimsel sorgulayabilme
+- position: 14
+  code: kim_11_2_6
+  official_code: KİM.11.2.6
+  description: Saf suyun otoiyonizasyonuna ilişkin bilimsel gözlem yapabilme
+- position: 15
+  code: kim_11_2_7
+  official_code: KİM.11.2.7
+  description: Asit ve baz teorilerini karşılaştırabilme
+- position: 16
+  code: kim_11_2_8
+  official_code: KİM.11.2.8
+  description: Asitlerin ve bazların kuvvetlerine ilişkin bilimsel sorgulama yapabilme
+- position: 17
+  code: kim_11_2_9
+  official_code: KİM.11.2.9
+  description: Kuvvetli asit-zayıf asit ve kuvvetli baz-zayıf baz sulu çözeltilerindeki pH hesaplamalarını karşılaştırabilme
+- position: 18
+  code: kim_11_2_10
+  official_code: KİM.11.2.10
+  description: Nötralleşme olayını operasyonel tanımlayabilme
+- position: 19
+  code: kim_11_2_11
+  official_code: KİM.11.2.11
+  description: Kuvvetli asit ve kuvvetli baz çözeltilerinin derişimlerini titrasyon yöntemiyle belirlemeye yönelik deney yapabilme
+- position: 20
+  code: kim_11_2_12
+  official_code: KİM.11.2.12
+  description: Asidik ya da bazik ürünlerin en uygun olanına karar verebilme
+- position: 21
+  code: kim_11_2_13
+  official_code: KİM.11.2.13
+  description: Suda az çözünen tuzların çözünürlüğüne ilişkin bilimsel model oluşturabilme
+- position: 22
+  code: kim_11_2_14
+  official_code: KİM.11.2.14
+  description: Suda az çözünen tuzların çözünürlüğüne etki eden faktörlere ilişkin bilimsel çıkarım yapabilme
+- position: 23
+  code: kim_11_3_1
+  official_code: KİM.11.3.1
+  description: Evsel atıklardan fermantasyon yöntemi ile yeşil hidrojen enerjisi elde etme sürecine yönelik hipotez oluşturabilme
+- position: 24
+  code: kim_11_3_2
+  official_code: KİM.11.3.2
+  description: Nanoteknolojik ürünlerin seçimine yönelik eleştirel düşünebilme
+- position: 25
+  code: kim_11_3_3
+  official_code: KİM.11.3.3
+  description: Mikroplastik ve nanoplastiklerin etkilerini sorgulayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Etkileşim
+  hours: 48
+  tymm_unit_id: 161
+  tymm_url: https://tymm.meb.gov.tr/x/unite/161
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: KİM.11.1.1
+    components:
+    - a) Fiziksel ve kimyasal olaylardaki enerji değişimini gözlemlemek amacıyla deney tasarlar ve tasarladığı deneyi gerçekleştirir.
+    - b) Fiziksel ve kimyasal olaylardaki enerji değişimine ilişkin elde ettiği sonuçları günlük hayattaki olayları açıklamak için kullanır.
+  - official_code: KİM.11.1.2
+    components:
+    - a) Yanma tepkimeleri temelinde maddelerin enerji kaynağı olma potansiyeline ilişkin problemleri tanımlar.
+    - b) Yanma tepkimeleri temelinde maddelerin enerji kaynağı olma potansiyeline ilişkin neden-sonuç ilişkilerini belirler.
+    - c) Maddelerin enerji kaynağı olma potansiyellerinin tespitine yönelik oluşturduğu neden-sonuç ilişkileri temelinde bağımlı-bağımsız değişkenleri ve kontrol değişkenlerini belirler.
+    - ç) Değişkenler arasındaki ilişkiyi belirlemek üzere deneyler yapar.
+    - d) Deneyler sonucunda yakıtların veya canlılara enerji veren maddelerin enerji kaynağı olma potansiyeline ilişkin önermelerini bilimsel veriler temelinde geliştirir.
+  - official_code: KİM.11.1.3
+    components:
+    - a) Farklı tepkimelerde kırılan ve oluşan bağların enerjileri ile tepkimelerin entalpi değişimi arasında keşfettiği örüntüyü matematiksel olarak modeller.
+    - b) Matematiksel modelini kullanarak bir tepkimenin endotermik ya da ekzotermik olma durumuna ilişkin genellemeler yapar.
+  - official_code: KİM.11.1.4
+    components:
+    - a) Standart oluşum entalpi verileri üzerinden kimyasal tepkimelerin standart tepkime entalpilerinin hesaplanmasına ilişkin önermeler oluşturur.
+    - b) Entalpi değişimine ilişkin veriye dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Standart oluşum entalpi verileriyle farklı tepkimelerin standart tepkime entalpilerini hesaplar.
+    - ç) Standart tepkime entalpi hesaplamalarının sonuçlarını önermelerinin geçerliliğini sorgulamak için kullanır.
+  - official_code: KİM.11.1.5
+    components:
+    - a) Kimyasal tepkimelerin gerçekleşmesi için gerekli şartları belirlemeye yönelik ölçütler (gerekli enerji ve uygun doğrultuda çarpışma) oluşturur.
+    - b) Kimyasal tepkimelerin oluşum sürecine ilişkin alt mikro seviyedeki gösterimlerden seçtiği verilerden örüntüler oluşturur.
+    - c) Kimyasal tepkimelerin gerçekleşme şartlarına yönelik iddialarını veriye dayalı olarak açıklayarak bu açıklamalarını desteklemek için çarpışma teorisi ile sembolik modelleri kullanır.
+  - official_code: KİM.11.1.6
+    components:
+    - a) Bir kimyasal tepkimede tepken ve ürünlerin derişimlerinin zamanla değişimi ile ilgili hazır verileri kullanarak tepkime hızının zamanla değişimine ilişkin önermeler oluşturur.
+    - b) Tepkime hızının zamanla değişimine ilişkin veriye dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Bir tepkimenin farklı zaman aralıklarındaki ortalama hızlarına ilişkin hesaplamalar yapar.
+    - ç) Tepkime hızının zamanla değişimine ilişkin çıkarımlarının geçerliliğini çarpışma teorisi temelinde sorgular.
+  - official_code: KİM.11.1.7
+    components:
+    - a) Tepken cinsinin, fiziksel hâlin, tepken derişiminin, sıcaklığın, katı tepkenin temas yüzeyinin ve katalizörün tepkime hızına etkisine ilişkin araştırılabilir sorular oluşturur.
+    - b) İlgili değişkenlerin tepkime hızına etkisini belirlemek üzere hipotezler oluşturur.
+    - c) Tepken cinsinin, fiziksel hâlinin ve derişiminin, sıcaklığın, katı tepkenin temas yüzeyinin ve katalizörün tepkime hızına etkisine ilişkin bir deney planlar ve deneyi gerçekleştirir.
+    - ç) Deney verilerini analiz ederek yorumlar.
+    - d) Deney sonuçlarını kullanarak her bir değişkenin tepkime hızına etkisini alt mikro seviyede açıklar.
+    - e) Tepkime hızına etki eden faktörleri çarpışma teorisi ile ilişkilendirir.
+  - official_code: KİM.11.1.8
+    components:
+    - a) Bir tepkimenin tepken derişimlerine ve başlangıç hızlarına ait hazır veri seti kullanarak tepken derişiminin tepkime hızına etkisine ilişkin önermeler oluşturur.
+    - b) Tepken derişiminin tepkime hızına etkisine ilişkin veriye dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Veri setini kullanarak belirlediği tepkimenin hız denkleminden hareketle tepken derişiminin tepkime hızına etkisine ilişkin tahminlerde bulunur.
+    - ç) Kimyasal tepkimelerin hız denklemine ilişkin tahminlerinin geçerliliğini sorgular
+- position: 2
+  theme_number: 2
+  title: Çeşitlilik
+  hours: 70
+  tymm_unit_id: 162
+  tymm_url: https://tymm.meb.gov.tr/x/unite/162
+  summary: null
+  content_framework:
+  - 'Çözünürlük Dengesi: Suda Az Çözünen Tuzların Molar Çözünürlükleri, Çözünürlük Çarpımı (Kçç), Tuzların Çözünürlüğüne Etki Eden Faktörler (Sıcaklık ve Ortak İyon)'
+  outcomes:
+  - official_code: KİM.11.2.1
+    components:
+    - a) Tersinir tepkimelerin oluşumuna kanıt oluşturacak gözlemlenebilir nitelikler belirler.
+    - b) Tersinir tepkimelerde gözlemlenebilir niteliklere ilişkin veri toplar ve topladığı verileri kaydeder.
+    - c) Tepkimelerin tersinir olabileceğini verilere dayalı olarak açıklar.
+  - official_code: KİM.11.2.2
+    components:
+    - a) Denge sürecine ilişkin önermeler oluşturur.
+    - b) Denge sürecine ilişkin gözleme dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Denge sürecine ilişkin önermelerini temellendirmek için gözlem verilerinden hareketle sonuç çıkarır.
+    - ç) İleri ve geri tepkime hızlarının eşitliğine ilişkin tahminlerde bulunur.
+    - d) Bilimsel verilerden hareketle tahminlerinin geçerliliğini sorgular.
+  - official_code: KİM.11.2.3
+    components:
+    - a) Homojen ve heterojen denge tepkimelerinin denge sabiti ifadelerinde keşfettiği örüntüyü matematiksel olarak modeller.
+    - b) Denge sabiti ifadesinin matematiksel modelini geneller.
+  - official_code: KİM.11.2.4
+    components:
+    - a) Tersinir tepkimelerin dengeye ulaşıp ulaşmadığına ilişkin önermeler oluşturur.
+    - b) Tersinir tepkimelere ilişkin veriye dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Tepkime oranını hesaplayarak denge durumuna ilişkin tahminde bulunur.
+    - ç) Tahminlerinin geçerliliğini sorgular.
+  - official_code: KİM.11.2.5
+    components:
+    - a) Derişim, hacim, basınç, sıcaklık ve katalizör değişkenlerinin dengeye etkisine ilişkin araştırılabilir sorular oluşturur.
+    - b) Değişkenlerin dengeye etkisini belirlemek üzere hipotezler kurar.
+    - c) Derişim, hacim, basınç, sıcaklık ve katalizör değişkenlerinin dengeye etkisine yönelik deney gerçekleştirir.
+    - ç) Deneyden elde ettiği verileri analiz ederek yorumlar.
+    - d) Deney sonuçlarını çarpışma kuramını kullanarak açıklar.
+    - e) Dengeye etki eden faktörleri Le Chatelier ilkesi ile ilişkilendirir.
+  - official_code: KİM.11.2.6
+    components:
+    - a) Saf suyun otoiyonizasyonunu gözlemleyebileceği nitelikleri tanımlar.
+    - b) Saf suyun otoiyonizasyonuna ilişkin gözlem yoluyla veri toplar ve kaydeder.
+    - c) Saf suyun otoiyonizasyonunu suyun iyonlaşma sabitini kullanarak açıklar.
+  - official_code: KİM.11.2.7
+    components:
+    - a) Arrhenius ve Brønsted-Lowry asit ve baz teorilerinin varsayımlarına ilişkin özellikleri belirler.
+    - b) Belirlediği özelliklerin benzerliklerini listeler.
+    - c) Belirlediği özelliklerdeki farklılıkları listeler.
+  - official_code: KİM.11.2.8
+    components:
+    - a) Asitlerin ve bazların kuvvetlerine ilişkin araştırma soruları oluşturur.
+    - b) Asitlerin ve bazların kuvvetlerine ilişkin sembolik ve alt mikro seviyede modeller geliştirir.
+    - c) Farklı asitlerin ve bazların kuvvetlerini karşılaştırmak üzere araştırma gerçekleştirir.
+    - ç) Araştırma verilerini asitlerin ve bazların saf suda iyonlaşma yüzdelerini kullanarak yorumlar.
+    - d) Açıklamalarında alt mikro ve sembolik seviyede gösterimler kullanır.
+    - e) Açıklamalarını bilimsel bilgiler ile değerlendirir.
+  - official_code: KİM.11.2.9
+    components:
+    - a) Derişimleri aynı olan kuvvetli asit-zayıf asit ve kuvvetli baz-zayıf baz sulu çözeltilerinin pH değerine ilişkin özellikleri belirler.
+    - b) Kuvvetli asit-zayıf asit ve kuvvetli baz-zayıf baz çözeltilerinin pH hesaplamalarına ilişkin benzerlikleri listeler.
+    - c) Kuvvetli asit-zayıf asit ve kuvvetli baz-zayıf baz çözeltilerindeki pH hesaplamalarına ilişkin farklılıkları listeler.
+  - official_code: KİM.11.2.10
+    components:
+    - a) Kuvvetli asit ve kuvvetli baz sulu çözeltileri arasında gerçekleşen nötralleşme tepkimelerini gözlemleyebilmek için ölçütler (iletkenlik, pH değişimi ve indikatörün renk değişimi) belirler.
+    - b) Nötralleşme olayına ilişkin belirlediği ölçütleri test eder.
+    - c) Nötralleşme olayına ilişkin matematiksel ilişkiler içeren tanımlar yapar.
+  - official_code: KİM.11.2.11
+    components:
+    - a) Derişimi bilinmeyen kuvvetli asit ya da kuvvetli baz çözeltilerinin derişimlerini belirlemeye ilişkin deney planlar.
+    - b) Derişimi bilinmeyen kuvvetli asit ya da kuvvetli baz çözeltisinin derişimini belirler.
+  - official_code: KİM.11.2.12
+    components:
+    - a) Mide, ağız, diş ve cilt sağlığı için kullanılan asidik ya da bazik özellik gösteren ürünlerin seçimine yönelik amaç belirler.
+    - b) Amaçlarına yönelik deneyler gerçekleştirerek bilgi elde eder.
+    - c) Deneydeki gözlemlerine dayanarak asit-baz tepkimelerinin sonucuna ilişkin önermeler oluşturur.
+    - ç) Oluşturduğu önermeler üzerinde mantıksal denetleme yapar.
+    - d) Mide, ağız, diş ve cilt sağlığı açısından asidik ya da bazik özellik gösteren uygun ürünleri seçer.
+    - e) Mide, ağız, diş ve cilt sağlığı için seçtiği ürünlerin sağlık açısından etkisine yönelik yansıtma yapar.
+  - official_code: KİM.11.2.13
+    components:
+    - a) Suda az çözünen tuzların çözünürlüğünü açıklamak için model önerir.
+    - b) Modelini bilim insanlarının modelleriyle karşılaştırır.
+  - official_code: KİM.11.2.14
+    components:
+    - a) Suda az çözünen tuzların çözünürlüğüne etki eden faktörlere ilişkin farklı gözlem ortamları oluşturur.
+    - b) Ortak iyon ve sıcaklığın bir tuzun sudaki çözünürlüğüne etkisini belirlemek için molar çözünürlük ve Kçç değerlerini içeren hazır veri seti kullanır.
+    - c) Çıkarımlarını Le Chatelier ilkesi ile açıklar.
+- position: 3
+  theme_number: 3
+  title: Sürdürülebilirlik
+  hours: 20
+  tymm_unit_id: 163
+  tymm_url: https://tymm.meb.gov.tr/x/unite/163
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: KİM.11.3.1
+    components:
+    - a) Evsel atıklardan fermantasyon yöntemi ile yeşil hidrojen enerjisi elde etme sürecini etkileyen faktörlere yönelik araştırma soruları belirler.
+    - b) Yeşil hidrojen enerjisi elde etmek üzere seçilen evsel atık türünün hidrojen gazı miktarının değişimine etkisine yönelik neden-sonuç ilişkilerini belirler.
+    - c) Neden-sonuç ilişkilerini araştırabilmek için yeşil hidrojen gazı eldesine yönelik bağımlı-bağımsız değişkenleri ve kontrol değişkenlerini belirler.
+    - ç) Değişkenler arasındaki ilişkiyi belirlemek üzere deneyler yapar.
+    - d) Hidrojen gazı miktarının değişimine neden olan faktörlere yönelik önermeler sunar.
+  - official_code: KİM.11.3.2
+    components:
+    - a) Nanoteknolojik ürünlerin potansiyel faydalarını ve olası zararlarını sorgular.
+    - b) Sağlık, etik, güvenlik ve sürdürülebilirlik açılarından nanoteknolojik ürünlerin etkileri hakkında akıl yürütür.
+    - c) Akıl yürütmeyle ulaştığı çıkarımları yansıtır.
+  - official_code: KİM.11.3.3
+    components:
+    - a) Mikroplastik ve nanoplastiklerin etkilerine ilişkin merak ettiği konuyu tanımlar.
+    - b) Mikroplastik ve nanoplastiklerin çevre, sağlık, gıda, enerji, malzeme bilimi, kozmetik ve kişisel bakıma etkileri hakkında araştırma soruları sorar.
+    - c) Mikroplastik ve nanoplastiklerin çevre, sağlık, gıda, enerji, malzeme bilimi, kozmetik ve kişisel bakıma etkileri hakkında bilgi toplar.
+    - ç) Topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Topladığı bilgileri kullanarak mikroplastik ve nanoplastiklerin çevre, sağlık, gıda, enerji, malzeme bilimi, kozmetik ve kişisel bakıma etkilerine ilişkin çıkarımlar yapar

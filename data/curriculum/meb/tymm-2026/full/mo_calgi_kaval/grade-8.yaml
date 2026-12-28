@@ -1,0 +1,128 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_kaval
+subject_name: Bireysel Çalgı Eğitimi – Kaval (Müzik okulları)
+program:
+  code: mo_calgi_kaval_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 7
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kvl_8_1_1
+  official_code: KVL.8.1.1
+  description: Sol#, fa ve fa# notalarını çalabilme
+- position: 2
+  code: kvl_8_2_1
+  official_code: KVL.8.2.1
+  description: Rast makamında Türk Halk Müziği eserlerini çalabilme
+- position: 3
+  code: kvl_8_2_2
+  official_code: KVL.8.2.2
+  description: Nihavent makamında Türk halk müziği eserlerini çalabilme
+- position: 4
+  code: kvl_8_2_3
+  official_code: KVL.8.2.3
+  description: Nikriz makamında Türk halk müziği eserlerini çalabilme
+- position: 5
+  code: kvl_8_3_1
+  official_code: KVL.8.3.1
+  description: Buselik makamında Türk halk müziği eserlerini çalabilme
+- position: 6
+  code: kvl_8_3_2
+  official_code: KVL.8.3.2
+  description: Karcığar makamında Türk halk müziği eserlerini çalabilme
+- position: 7
+  code: kvl_8_4_1
+  official_code: KVL.8.4.1
+  description: Kaval ile açış ve taksim yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kavalda İkinci Ve Üçüncü Kademe Ses Alanında Ana Ve Ara Sesler
+  hours: 16
+  tymm_unit_id: 1202
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1202
+  summary: null
+  content_framework:
+  - Kavalda Birinci ve İkinci Kademede Yer Alan Ana ve Ara Sesler
+  - Birinci ve İkinci Kademede Yer Alan Ana ve Ara Seslerin Çalınması
+  outcomes:
+  - official_code: KVL.8.1.1
+    components:
+    - a) Sol#, fa ve fa# notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+- position: 2
+  theme_number: 2
+  title: Kavalda Makamlar Ve Uygulamaları 5.
+  hours: 18
+  tymm_unit_id: 1203
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1203
+  summary: null
+  content_framework:
+  - Rast, Nihavent ve Nikriz Makamlarında Türk Halk Müziği Eserlerinin Çalınması
+  outcomes:
+  - official_code: KVL.8.2.1
+    components:
+    - a) Rast makamında Türk halk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak rast makamında Türk halk müziği eserlerini çalar.
+  - official_code: KVL.8.2.2
+    components:
+    - a) Nihavent makamında Türk halk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak nihavent makamında Türk halk müziği eserlerini çalar.
+  - official_code: KVL.8.2.3
+    components:
+    - a) Nikriz makamında Türk halk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak nikriz makamında Türk halk müziği eserlerini çalar.
+- position: 3
+  theme_number: 3
+  title: Kavalda Makamlar Ve Uygulamaları-6.
+  hours: 18
+  tymm_unit_id: 1204
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1204
+  summary: null
+  content_framework:
+  - Buselik ve Karcığar Makamlarında Türk Halk Müziği Eserlerinin Çalınması
+  outcomes:
+  - official_code: KVL.8.3.1
+    components:
+    - a) Buselik makamında Türk halk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak buselik makamında Türk halk müziği eserlerini çalar.
+  - official_code: KVL.8.3.2
+    components:
+    - a) Karcığar makamında Türk halk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak karcığar makamında Türk halk müziği eserlerini çalar.
+- position: 4
+  theme_number: 4
+  title: Kavalda Açış Ve Taksim Uygulamaları
+  hours: 16
+  tymm_unit_id: 1205
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1205
+  summary: null
+  content_framework:
+  - Türk Müziği Makamlarında Açış ve Taksim Yapabilme
+  outcomes:
+  - official_code: KVL.8.4.1
+    components:
+    - b) Kaval ile açış ve taksim yapacağı makamı belirler.
+    - c) Kaval ile yapacağı makam dizisine göre duruş ve tutuş pozisyonunu alır.
+    - d) Seçtiği makamlar ile açış ve taksim çalışmalarında kavala özgü çalma tekniklerini kullanır.
+    - e) Kaval ile yapılacak açış ve taksimlerde müziksel bileşenleri kullanır.

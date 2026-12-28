@@ -1,0 +1,189 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik_uygulamalari
+subject_name: Matematik Uygulamaları
+program:
+  code: matematik_uygulamalari_grade12_tymm
+  version: TYMM-2026
+  grade_level: 12
+codes_without_grade: true
+expected_outcome_count: 12
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: mat_u_2_1_1
+  official_code: MAT.U.2.1.1
+  description: Sağlıklı yaşam bileşenlerini ilişkilendirmede matematiksel temsillerden yararlanabilme
+- position: 2
+  code: mat_u_2_1_2
+  official_code: MAT.U.2.1.2
+  description: Yaşam alışkanlıklarına bağlı olarak sağlıklı yaşam seçimleri konusunda matematiksel temsillerden yararlanarak karar verebilme
+- position: 3
+  code: mat_u_2_2_1
+  official_code: MAT.U.2.2.1
+  description: Çizge teoreminden yararlanarak günlük hayat problemlerini çözebilme
+- position: 4
+  code: mat_u_2_3_1
+  official_code: MAT.U.2.3.1
+  description: Bir seyahat rotası planlama sürecini çözümleyebilme
+- position: 5
+  code: mat_u_2_3_2
+  official_code: MAT.U.2.3.2
+  description: Gerçek hayat bağlamında karşılaşılan problem durumlarında rota belirleyebilmek için matematik temsillerden yararlanabilme
+- position: 6
+  code: mat_u_2_4_1
+  official_code: MAT.U.2.4.1
+  description: Türlerine göre sigorta poliçelerinin kapsamlarını çözümleyebilme
+- position: 7
+  code: mat_u_2_4_2
+  official_code: MAT.U.2.4.2
+  description: Sigorta poliçesi prim hesabında matematiksel temsillerden yararlanabilme
+- position: 8
+  code: mat_u_2_4_3
+  official_code: MAT.U.2.4.3
+  description: Aynı tür sigorta poliçelerini kapsamlarına göre karşılaştırabilme
+- position: 9
+  code: mat_u_2_5_1
+  official_code: MAT.U.2.5.1
+  description: Doğadaki örüntüleri ve sanatsal tasarımlardaki altın oranı ifade etmede Fibonacci sayılarından ve altın orandan yararlanabilme
+- position: 10
+  code: mat_u_2_5_2
+  official_code: MAT.U.2.5.2
+  description: Türk bayrağının tasarımında matematiksel araç ve teknolojilerden yararlanabilme
+- position: 11
+  code: mat_u_2_5_3
+  official_code: MAT.U.2.5.3
+  description: Origami uygulamalarında oluşan yapıların geometrik şekillerini ve ilişkilerini çözümleyebilme
+- position: 12
+  code: mat_u_2_5_4
+  official_code: MAT.U.2.5.4
+  description: Tangram uygulamalarında şekli oluşturan parçaları belirleyerek bu parçalar arasındaki geometrik ilişkileri çözümleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sağlıklı Yaşamın Matematiği
+  hours: 12
+  tymm_unit_id: 1636
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1636
+  summary: null
+  content_framework:
+  - Sağlıklı Yaşam Bileşenleri
+  - Sağlıklı Yaşam Seçimleri
+  outcomes:
+  - official_code: MAT.U.2.1.1
+    components:
+    - a) Beslenme alışkanlıkları ve fiziksel aktivitenin bileşenlerini matematiksel temsil bağlamındaki anlamı ile tanır.
+    - b) Besinlerin kalori, glisemik yük değerini ve fiziksel aktivitelerde metabolizma hızı (ME), PAL (fiziksel aktivite hızı), BMH değerlerinin (bazal metabolizma hızı) kullanılmasında uygun matematiksel temsilleri belirler.
+    - c) Yaşam seçimlerine bağlı olarak beslenme ve fiziksel aktivite bileşenlerinin matematiksel temsillerini oluşturur.
+  - official_code: MAT.U.2.1.2
+    components:
+    - a) Yaşam alışkanlıklarına uygun sağlıklı yaşam seçimleri için amacını belirler.
+    - b) Hangi besin türünden ne kadar beslenebileceği veya fiziksel aktivitenin hangi oranda olması gerekliliği üzerine bilgi toplar.
+    - c) Topladığı bilgileri kullanarak amacına yönelik alternatif önermeler/seçenekler oluşturur.
+    - ç) Oluşturduğu alternatif önermeler/seçenekler üzerinde mantıksal denetlemeler yapar.
+    - d) Ortaya konulan önermeler/seçenekler arasından seçim yapar.
+    - e) Kararının sonuçları üzerinden yansıtma yapar.
+- position: 2
+  theme_number: 2
+  title: Bilişimin Matematiği
+  hours: 12
+  tymm_unit_id: 1639
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1639
+  summary: null
+  content_framework:
+  - Günlük Hayat Problemlerinde Çizge Teorisi
+  outcomes:
+  - official_code: MAT.U.2.2.1
+    components:
+    - a) Çizgeyi oluşturan parçaları belirler.
+    - b) Çizgeyi oluşturan parçalar arasındaki ilişkileri belirler.
+    - c) Çizge teoremini oluşturan kavramları bağlamdan kopmadan matematiksel temsillere dönüştürür.
+    - ç) Çizge teoremi ve matematiksel temsillerinden yararlanarak günlük hayat problemlerini yorumlar.
+    - d) Çizge teoremi ve matematiksel temsilleri kullanarak günlük hayat problemlerinde stratejiler oluşturur.
+    - e) Çizge teoremi ve matematiksel temsilleri kullanarak günlük hayat problemlerinde oluşturulan stratejileri kullanarak problemi çözer.
+    - f) Kullandığı çözüm stratejilerini kontrol eder.
+    - g) Günlük hayat problemlerinde çizge teoreminde kullandığı matematiksel temsilleri ve çözüm stratejilerini gözden geçirir.
+    - ğ) Problem çözümlerinde kullandığı stratejilere yönelik çıkarım yapar.
+    - h) Çizge teoreminden yararlanarak geliştirdiği çözümleri değerlendirir.
+- position: 3
+  theme_number: 3
+  title: Rota Belirlemenin Matematiği
+  hours: 12
+  tymm_unit_id: 1641
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1641
+  summary: null
+  content_framework:
+  - Seyahat Rotası Planlama
+  - Rota ve Pusula Açısı Hesaplama
+  outcomes:
+  - official_code: MAT.U.2.3.1
+    components:
+    - a) Bir seyahat rotası planında kullanılan temel bileşenleri (yön, açı, mesafe vb.) belirler.
+    - b) Seyahat rotasını oluşturan bileşenler arasındaki ilişkileri belirler.
+  - official_code: MAT.U.2.3.2
+    components:
+    - a) Rota belirlemede kullanılan yön, konum ve açı bilgilerinin matematiksel temsillerini (dik koordinat sistemi, doğru, açı, dik üçgen, trigonometrik oranlar vb.) bağlam içerisindeki anlamları ile tanır.
+    - b) Rota belirleme problemlerinde kullanılabilecek matematiksel temsilleri belirler.
+    - c) Rota belirleme problemlerinin çözümünde matematiksel temsilleri kullanır.
+- position: 4
+  theme_number: 4
+  title: Finansın Matematiği
+  hours: 16
+  tymm_unit_id: 1642
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1642
+  summary: null
+  content_framework:
+  - Türü ve Kapsamına Göre Sigorta Poliçeleri
+  - Sigorta Poliçesi Prim Hesabı
+  - Aynı Tür Sigorta Poliçelerini Kapsamlarına Göre Karşılaştırma
+  outcomes:
+  - official_code: MAT.U.2.4.1
+    components:
+    - a) Farklı sigorta türlerine (sağlık, trafik, deprem, seyahat ve tarım) göre sigorta poliçelerinde yer alan kapsamları belirler.
+    - b) Bir sigorta poliçesinde yer alan kapsamlar arasındaki ilişkileri belirler.
+  - official_code: MAT.U.2.4.2
+    components:
+    - a) Sigorta poliçesi prim hesabında yer alan kapsamların (risk primi, yük primi, teminat, süre vb.) matematiksel temsillerini bağlamlarındaki anlamları ile tanır.
+    - b) Farklı sigorta türlerine ait poliçe prim hesaplamasında kullanılacak uygun matematiksel temsilleri belirler.
+    - c) Farklı sigorta türlerinin poliçe prim hesaplamasında matematiksel temsilleri kullanır.
+  - official_code: MAT.U.2.4.3
+    components:
+    - a) Aynı tür sigorta poliçelerine ait teminat kapsamı, prim tutarları, ödeme seçenekleri, ek hizmetler gibi özellikleri belirler.
+    - b) Belirlenen özelliklere göre poliçeler arasındaki benzerlikleri listeler.
+    - c) Belirlenen özelliklere göre poliçeler arasındaki farklılıkları listeler.
+- position: 5
+  theme_number: 5
+  title: Sanatın Matematiği
+  hours: 18
+  tymm_unit_id: 1644
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1644
+  summary: null
+  content_framework:
+  - Doğadaki Örüntüler ve Sanatsal Tasarımlardaki Fibonacci Sayıları ve Altın Oran
+  - Türk Bayrağı Tasarımında Matematiksel Araç ve Teknolojiler
+  - Origami Uygulamalarında Geometrik Şekiller
+  - Tangram Uygulamalarında Geometrik Şekiller
+  outcomes:
+  - official_code: MAT.U.2.5.1
+    components:
+    - a) Doğadaki örüntüleri ve sanatsal tasarımlardaki altın oranı ifade etmede Fibonacci sayılarını ve altın oranı bağlamlarındaki anlamı ile tanır.
+    - b) Doğadaki örüntüleri ve sanatsal tasarımlardaki altın oranı ifade etmede Fibonacci sayıları ve altın oranın matematiksel temsillerinden uygun olanı belirler.
+    - c) Doğadaki örüntüleri ve sanatsal tasarımlardaki altın oranı ifade etmede Fibonacci sayılarının ve altın oranın matematiksel temsillerini kullanır.
+  - official_code: MAT.U.2.5.2
+    components:
+    - a) Türk bayrağının tasarımında kullanılabilecek matematiksel araç ve teknolojileri tanır.
+    - b) Türk bayrağının tasarımında kullanılabilecek matematiksel araç ve teknolojilerden uygun olanı belirler.
+    - c) Türk bayrağının tasarımında belirlediği matematiksel araç veya teknolojiyi kullanır.
+  - official_code: MAT.U.2.5.3
+    components:
+    - a) Origami uygulama aşamalarında oluşan yapıların geometrik şekillerini ve özelliklerini belirler.
+    - b) Origami yapılarındaki geometrik şekiller arasındaki ilişkileri belirler.
+  - official_code: MAT.U.2.5.4
+    components:
+    - a) Tangramı oluşturan parçaları belirler.
+    - b) Şekiller oluşturmak için parçalar arasındaki geometrik ilişkileri belirler.
