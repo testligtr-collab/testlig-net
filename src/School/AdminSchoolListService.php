@@ -355,6 +355,19 @@ final class AdminSchoolListService
      *
      * @return array{inserted: int, updated: int, errors: list<array{row: int, message: string}>}
      */
+    /**
+     * MEB codes of schools already in the list (any status); used by the committed MEB list preview.
+     *
+     * @return array<string, true>
+     */
+    public function existingMebCodes(): array
+    {
+        /** @var list<string> $codes */
+        $codes = $this->connection->fetchFirstColumn('SELECT meb_code FROM locations WHERE level = ? AND meb_code IS NOT NULL', [LocationLevel::School->value]);
+
+        return array_fill_keys($codes, true);
+    }
+
     public function import(User $actor, string $path, string $originalName): array
     {
         try {

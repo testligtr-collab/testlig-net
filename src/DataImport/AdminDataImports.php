@@ -11,6 +11,8 @@ use App\Enum\SecurityAuditActorType;
 use App\Enum\SecurityAuditOutcome;
 use App\Exception\CurriculumImportException;
 use App\Interactive\InteractiveImportService;
+use App\School\AdminSchoolListService;
+use App\School\SchoolListException;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\CurriculumImport\OfficialTymmImportService;
 use App\Service\CurriculumImport\OfficialTymmProgramYamlLoader;
@@ -23,19 +25,21 @@ use Symfony\Component\RateLimiter\RateLimiterFactory;
 
 /**
  * Lets a SuperAdmin run the committed one-time data imports from the admin panel instead of the
- * server console: TYMM-2026 official programs, interactive game/simulation packages and the Tigi
- * knowledge base. Every import only adds missing rows as drafts (nothing is published), is safe to
- * run twice, and asks for the current password before writing.
+ * server console: TYMM-2026 official programs, interactive game/simulation packages, the Tigi
+ * knowledge base and the MEB school list. Every import only adds missing rows (curriculum rows as
+ * drafts), is safe to run twice, and asks for the current password before writing.
  */
 final class AdminDataImports
 {
-    public const KINDS = ['tymm', 'interactive', 'tigi'];
+    public const KINDS = ['tymm', 'interactive', 'tigi', 'schools'];
+    public const SCHOOL_LIST_FILE = 'data/schools/meb/okul-listesi.csv';
 
     public function __construct(
         private readonly OfficialTymmProgramYamlLoader $tymmLoader,
         private readonly OfficialTymmImportService $tymm,
         private readonly InteractiveImportService $interactive,
         private readonly TigiSeedService $tigi,
+        private readonly AdminSchoolListService $schools,
         private readonly ActiveVerifiedUserPolicy $activeUsers,
         private readonly UserPasswordHasherInterface $passwords,
         private readonly SecurityAuditRecorder $audit,
@@ -105,6 +109,43 @@ final class AdminDataImports
     }
 
     /**
+     * @return array{rows: int, provinces: int, districts: int, new: int, existing: int}
+     */
+    public function schoolsPreview(): array
+    {
+        $handle = fopen($this->schoolListPath(), 'r');
+        if (false === $handle) {
+            throw new \RuntimeException('School list file is missing.');
+        }
+        $existing = $this->schools->existingMebCodes();
+        $summary = ['rows' => 0, 'provinces' => 0, 'districts' => 0, 'new' => 0, 'existing' => 0];
+        $provinces = [];
+        $districts = [];
+        try {
+            fgetcsv($handle, null, ',', '"', '');
+            while (false !== ($row = fgetcsv($handle, null, ',', '"', ''))) {
+                if (\count($row) < 6) {
+                    continue;
+                }
+                ++$summary['rows'];
+                $provinces[(string) $row[0]] = true;
+                $districts[$row[0].'|'.$row[1]] = true;
+                if (isset($existing[(string) $row[5]])) {
+                    ++$summary['existing'];
+                } else {
+                    ++$summary['new'];
+                }
+            }
+        } finally {
+            fclose($handle);
+        }
+        $summary['provinces'] = \count($provinces);
+        $summary['districts'] = \count($districts);
+
+        return $summary;
+    }
+
+    /**
      * @return array{created: int, skipped: int}
      *
      * @throws AdminDataImportException
@@ -128,6 +169,7 @@ final class AdminDataImports
             $result = match ($kind) {
                 'tymm' => $this->applyTymm($expectedPlan),
                 'interactive' => $this->applyInteractive($actor),
+                'schools' => $this->applySchools($actor),
                 default => $this->applyTigi($actor),
             };
         } catch (AdminDataImportException $exception) {
@@ -192,6 +234,28 @@ final class AdminDataImports
             'created' => $counts['answers_created'] + $counts['chips_created'] + $counts['settings_created'],
             'skipped' => $counts['answers_skipped'] + $counts['chips_skipped'] + $counts['settings_skipped'],
         ];
+    }
+
+    /**
+     * @return array{created: int, skipped: int}
+     */
+    private function applySchools(User $actor): array
+    {
+        try {
+            $result = $this->schools->import($actor, $this->schoolListPath(), 'okul-listesi.csv');
+        } catch (SchoolListException $exception) {
+            throw new AdminDataImportException($exception->getMessage(), 0, $exception);
+        }
+        if ([] !== $result['errors']) {
+            $this->logger->warning('MEB school list rows skipped.', ['count' => \count($result['errors']), 'first' => \array_slice($result['errors'], 0, 5)]);
+        }
+
+        return ['created' => $result['inserted'], 'skipped' => $result['updated'] + \count($result['errors'])];
+    }
+
+    private function schoolListPath(): string
+    {
+        return $this->projectDir.'/'.self::SCHOOL_LIST_FILE;
     }
 
     /**

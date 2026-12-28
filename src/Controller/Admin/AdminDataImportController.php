@@ -35,7 +35,7 @@ final class AdminDataImportController extends AdminBaseController
         }
         $previews = [];
         $errors = [];
-        foreach (['tymm' => fn (): array => $this->imports->tymmPreview(), 'interactive' => fn (): array => $this->imports->interactivePreview(), 'tigi' => fn (): array => $this->imports->tigiPreview()] as $kind => $preview) {
+        foreach (['tymm' => fn (): array => $this->imports->tymmPreview(), 'interactive' => fn (): array => $this->imports->interactivePreview(), 'tigi' => fn (): array => $this->imports->tigiPreview(), 'schools' => fn (): array => $this->imports->schoolsPreview()] as $kind => $preview) {
             try {
                 $previews[$kind] = $preview();
             } catch (\Throwable $exception) {
@@ -49,7 +49,7 @@ final class AdminDataImportController extends AdminBaseController
         return $response;
     }
 
-    #[Route('/yonetim/veri-aktarimlari/{kind}', name: 'app_admin_data_import_apply', methods: ['POST'], requirements: ['kind' => 'tymm|interactive|tigi'])]
+    #[Route('/yonetim/veri-aktarimlari/{kind}', name: 'app_admin_data_import_apply', methods: ['POST'], requirements: ['kind' => 'tymm|interactive|tigi|schools'])]
     #[IsGranted(AdminPermission::ADMIN_PLATFORM_SETTINGS_MANAGE)]
     public function apply(Request $request, string $kind): Response
     {
@@ -64,7 +64,7 @@ final class AdminDataImportController extends AdminBaseController
         set_time_limit(900);
         try {
             $result = $this->imports->apply($actor, $request->request->getString('current_password'), $kind, $request->request->getString('plan'));
-            $this->addFlash('success', \sprintf('Aktarım tamamlandı: %d kayıt taslak olarak eklendi, %d kayıt zaten vardı ya da atlandı.', $result['created'], $result['skipped']));
+            $this->addFlash('success', \sprintf('schools' === $kind ? 'Aktarım tamamlandı: %d okul eklendi, %d okul zaten vardı ya da güncellendi.' : 'Aktarım tamamlandı: %d kayıt taslak olarak eklendi, %d kayıt zaten vardı ya da atlandı.', $result['created'], $result['skipped']));
         } catch (AdminDataImportException $exception) {
             $this->addFlash('error', $exception->getMessage());
         }

@@ -33,7 +33,8 @@
         {% set interactive_done = errors.interactive is not defined and previews.interactive.pending == 0 and previews.interactive.unmatchedSubjects is empty %}
         {% set tigi_adds = errors.tigi is defined ? 0 : previews.tigi.answers_created + previews.tigi.chips_created + previews.tigi.settings_created %}
         {% set tigi_done = errors.tigi is not defined and tigi_adds == 0 %}
-        {% set steps_done = (tymm_done ? 1 : 0) + (interactive_done ? 1 : 0) + (tigi_done ? 1 : 0) %}
+        {% set schools_done = errors.schools is not defined and previews.schools.new == 0 %}
+        {% set steps_done = (tymm_done ? 1 : 0) + (interactive_done ? 1 : 0) + (tigi_done ? 1 : 0) + (schools_done ? 1 : 0) %}
         <section class="edu-hero dimp-hero" aria-labelledby="dimp-title">
             <div class="edu-hero__text">
                 <span class="edu-chip">Sistem</span>
@@ -41,12 +42,13 @@
                 <p class="edu-hero__lead dimp-hero__lead">Depodaki hazır verileri bir kez içeri alır. Yalnız eksik kayıtlar <strong>taslak</strong> olarak eklenir; hiçbir şey kendiliğinden yayınlanmaz, ikinci çalıştırma bir şey değiştirmez. Her adım mevcut parolanla onaylanır.</p>
             </div>
             <div class="edu-facts">
-                <div class="edu-fact"><span>Tamamlanan adım</span><strong>{{ steps_done }} / 3</strong></div>
+                <div class="edu-fact"><span>Tamamlanan adım</span><strong>{{ steps_done }} / 4</strong></div>
             </div>
             <ol class="dimp-hero__steps" aria-label="Önerilen sıra">
                 <li class="{{ tymm_done ? 'is-done' : 'is-next' }}">Müfredat</li>
                 <li class="{{ interactive_done ? 'is-done' : (tymm_done ? 'is-next' : '') }}">Oyun ve simülasyonlar</li>
                 <li class="{{ tigi_done ? 'is-done' : '' }}">Tigi</li>
+                <li class="{{ schools_done ? 'is-done' : '' }}">Okul listesi</li>
             </ol>
         </section>
 
@@ -130,6 +132,30 @@
                     {{ _self.stat(p.needs_review, 'onay bekleyecek', 'orange') }}
                 </div>
                 {% if tigi_adds > 0 %}{{ _self.applyForm('tigi', null, 'Tigi bilgi tabanını ekle') }}{% else %}<p class="dimp-done" data-testid="data-import-tigi-done">Eklenecek kayıt yok.</p>{% endif %}
+            {% endif %}
+        </section>
+
+        <section class="dimp-step{% if schools_done %} is-done{% endif %}" data-testid="data-import-schools">
+            <div class="dimp-step__head">
+                <span class="dimp-step__num" aria-hidden="true">4</span>
+                <div>
+                    <h2 class="dimp-step__title">Okul listesi (MEB)</h2>
+                    <p class="dimp-step__sub">İl, ilçe ve okullar · kaynak: MEB "Okullar ve Diğer Kurumlar" listesi · tek tek düzenlemek <a href="{{ path('app_admin_school_list') }}">Okul listesi ekranından</a> yapılır · yaklaşık 1 dakika sürer</p>
+                </div>
+                <span class="dimp-badge{{ schools_done ? ' dimp-badge--done' : (errors.schools is defined ? ' dimp-badge--error' : '') }}">{{ schools_done ? 'Tamamlandı' : (errors.schools is defined ? 'Okunamadı' : 'Hazır') }}</span>
+            </div>
+            {% if errors.schools is defined %}
+                <p class="dimp-error">{{ errors.schools }}</p>
+            {% else %}
+                {% set p = previews.schools %}
+                <div class="dimp-stats">
+                    {{ _self.stat(p.provinces, 'il', 'blue') }}
+                    {{ _self.stat(p.districts, 'ilçe', 'purple') }}
+                    {{ _self.stat(p.new, 'yeni okul', 'green') }}
+                    {{ _self.stat(p.existing, 'zaten listede', 'orange') }}
+                </div>
+                <p class="dimp-note">Okullar MEB kurum koduyla eşleşir: yeniden çalıştırmak kayıtları yinelemez, adlarını ve ilçelerini günceller. Okullar öğrenci ve öğretmen formlarındaki okul seçiminde hemen görünür.</p>
+                {% if p.new > 0 %}{{ _self.applyForm('schools', null, 'Okul listesini ekle') }}{% else %}<p class="dimp-done" data-testid="data-import-schools-done">Eklenecek okul yok.</p>{% endif %}
             {% endif %}
         </section>
     </div>
