@@ -16,7 +16,6 @@ use App\Service\CatalogImport\CatalogImportUnitNode;
 use App\Service\CatalogPublish\CatalogPublishTreeService;
 use App\Service\CatalogSlugger;
 use App\Service\CurriculumImport\OfficialTymmProgramDocument;
-use Doctrine\ORM\EntityManagerInterface;
 
 /**
  * Builds the student catalog (ders → ünite → konu) from the committed TYMM program files and publishes
@@ -44,7 +43,6 @@ final class TymmCatalogImport
         private readonly CatalogPublishTreeService $publishTree,
         private readonly CatalogSubjectRepository $subjects,
         private readonly CatalogSlugger $slugger,
-        private readonly EntityManagerInterface $em,
     ) {
     }
 
@@ -103,7 +101,6 @@ final class TymmCatalogImport
                 true,
                 $document->gradeLevel,
             );
-            $this->em->clear();
             ++$created;
         }
 

@@ -116,7 +116,6 @@ final class OfficialTymmImportService
 
             $counts = ['ders' => 0, 'program' => 0, 'unite' => 0, 'konu' => 0, 'kazanim' => 0, 'bag' => 0];
             $created = [];
-            $actorId = $actor->getId();
             $remaining = 0;
             foreach ($plan['rows'] as $row) {
                 if (self::STATE_NEW !== $row['state']) {
@@ -125,14 +124,6 @@ final class OfficialTymmImportService
                 if ($counts['program'] >= $limit) {
                     ++$remaining;
                     continue;
-                }
-                if ($counts['program'] > 0) {
-                    // Keep memory flat across hundreds of programs: each program is its own transaction.
-                    $this->entityManager->clear();
-                    $actor = $this->users->find($actorId);
-                    if (!$actor instanceof User) {
-                        throw CurriculumImportException::notFound('Aktif doğrulanmış SuperAdmin bulunamadı.');
-                    }
                 }
                 $document = $row['document'];
                 $subject = $this->subjects->findOneByCode($document->subjectCode);
