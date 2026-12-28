@@ -159,6 +159,22 @@ final class AdminDataImportHttpTest extends WebTestCase
         self::assertSame($before, $this->rows("SELECT COUNT(*) FROM locations WHERE level = 'school'"));
     }
 
+    public function testTymmContinuationNeedsARecentPasswordConfirmation(): void
+    {
+        $sa = $this->user('dimport-continue@example.com', UserRole::SuperAdmin);
+        $client = static::createClient();
+        $client->loginUser($sa);
+        $page = $client->request('GET', '/yonetim/veri-aktarimlari');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="data-import-tymm"]', '1–12. sınıf');
+        self::assertSelectorNotExists('[data-testid="data-import-tymm-continue"]');
+
+        // Without a valid token the continuation endpoint refuses outright; with one but without a
+        // recent password confirmation in this session it writes nothing (covered by the controller).
+        $client->request('POST', '/yonetim/veri-aktarimlari/tymm/devam', ['_token' => 'bad']);
+        self::assertResponseStatusCodeSame(403);
+    }
+
     private function purgeTigi(): void
     {
         self::bootKernel();

@@ -21,7 +21,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
  */
 final class AdminDataImportController extends AdminBaseController
 {
-    private const CONTINUE_KEY = 'admin_data_import_tymm_continue';
+    private const CONTINUE_KEY = 'admin_data_import_continue';
     private const CONTINUE_TTL = 600;
 
     public function __construct(AdminNavBuilder $adminNavBuilder, private readonly AdminDataImports $imports, private readonly LoggerInterface $logger)
@@ -39,7 +39,7 @@ final class AdminDataImportController extends AdminBaseController
         }
         $previews = [];
         $errors = [];
-        foreach (['tymm' => fn (): array => $this->imports->tymmPreview(), 'interactive' => fn (): array => $this->imports->interactivePreview(), 'tigi' => fn (): array => $this->imports->tigiPreview(), 'schools' => fn (): array => $this->imports->schoolsPreview()] as $kind => $preview) {
+        foreach (['tymm' => fn (): array => $this->imports->tymmPreview(), 'interactive' => fn (): array => $this->imports->interactivePreview(), 'tigi' => fn (): array => $this->imports->tigiPreview(), 'catalog' => fn (): array => $this->imports->catalogPreview(), 'schools' => fn (): array => $this->imports->schoolsPreview()] as $kind => $preview) {
             try {
                 $previews[$kind] = $preview();
             } catch (\Throwable $exception) {
@@ -48,15 +48,15 @@ final class AdminDataImportController extends AdminBaseController
             }
         }
         $grant = $request->getSession()->get(self::CONTINUE_KEY);
-        $continueTymm = \is_array($grant) && ($grant['user'] ?? null) === $actor->getId()->toRfc4122() && ($grant['until'] ?? 0) >= time()
-            && isset($previews['tymm']) && $previews['tymm']['programs'] > 0;
-        $response = $this->renderAdmin('admin/data_imports.html.twig', ['previews' => $previews, 'errors' => $errors, 'tymm_continue' => $continueTymm]);
+        $continueKind = \is_array($grant) && ($grant['user'] ?? null) === $actor->getId()->toRfc4122() && ($grant['until'] ?? 0) >= time()
+            && \is_string($grant['kind'] ?? null) ? $grant['kind'] : null;
+        $response = $this->renderAdmin('admin/data_imports.html.twig', ['previews' => $previews, 'errors' => $errors, 'continue_kind' => $continueKind]);
         $response->headers->set('Cache-Control', 'no-store, private');
 
         return $response;
     }
 
-    #[Route('/yonetim/veri-aktarimlari/{kind}', name: 'app_admin_data_import_apply', methods: ['POST'], requirements: ['kind' => 'tymm|interactive|tigi|schools'])]
+    #[Route('/yonetim/veri-aktarimlari/{kind}', name: 'app_admin_data_import_apply', methods: ['POST'], requirements: ['kind' => 'tymm|catalog|interactive|tigi|schools'])]
     #[IsGranted(AdminPermission::ADMIN_PLATFORM_SETTINGS_MANAGE)]
     public function apply(Request $request, string $kind): Response
     {
@@ -72,7 +72,12 @@ final class AdminDataImportController extends AdminBaseController
         try {
             $result = $this->imports->apply($actor, $request->request->getString('current_password'), $kind, $request->request->getString('plan'));
             $this->rememberContinuation($request, $actor, $kind, $result['remaining']);
-            $this->addFlash('success', \sprintf('schools' === $kind ? 'Aktarım tamamlandı: %d okul eklendi, %d okul zaten vardı ya da güncellendi.' : 'Aktarım tamamlandı: %d kayıt taslak olarak eklendi, %d kayıt zaten vardı ya da atlandı.', $result['created'], $result['skipped']).($result['remaining'] > 0 ? \sprintf(' Kalan %d program sırayla ekleniyor…', $result['remaining']) : ''));
+            $message = match ($kind) {
+                'schools' => 'Aktarım tamamlandı: %d okul eklendi, %d okul zaten vardı ya da güncellendi.',
+                'catalog' => 'Aktarım tamamlandı: %d ders öğrenci kataloğuna eklendi ve aktif, %d kayıt atlandı.',
+                default => 'Aktarım tamamlandı: %d kayıt taslak olarak eklendi, %d kayıt zaten vardı ya da atlandı.',
+            };
+            $this->addFlash('success', \sprintf($message, $result['created'], $result['skipped']).($result['remaining'] > 0 ? \sprintf(' Kalan %d kayıt sırayla ekleniyor…', $result['remaining']) : ''));
         } catch (AdminDataImportException $exception) {
             $this->addFlash('error', $exception->getMessage());
         }
@@ -83,32 +88,33 @@ final class AdminDataImportController extends AdminBaseController
     }
 
     /**
-     * Writes the next batch of a TYMM import the same Süper Yönetici confirmed with the password in
+     * Writes the next batch of a batched import (TYMM programs, student catalog) the same Süper Yönetici confirmed with the password in
      * this session during the last few minutes; the page posts here by itself until nothing is left.
      */
-    #[Route('/yonetim/veri-aktarimlari/tymm/devam', name: 'app_admin_data_import_continue', methods: ['POST'])]
+    #[Route('/yonetim/veri-aktarimlari/{kind}/devam', name: 'app_admin_data_import_continue', methods: ['POST'], requirements: ['kind' => 'tymm|catalog'])]
     #[IsGranted(AdminPermission::ADMIN_PLATFORM_SETTINGS_MANAGE)]
-    public function continue(Request $request): Response
+    public function continue(Request $request, string $kind): Response
     {
         $actor = $this->requireActorUser();
         if (!$this->isGranted('ROLE_SUPER_ADMIN')) {
             throw new AccessDeniedHttpException();
         }
-        if (!$this->isCsrfTokenValid('admin_data_import_tymm_continue', $request->request->getString('_token'))) {
+        if (!$this->isCsrfTokenValid('admin_data_import_continue_'.$kind, $request->request->getString('_token'))) {
             throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
         }
         $session = $request->getSession();
         $grant = $session->get(self::CONTINUE_KEY);
-        if (!\is_array($grant) || ($grant['user'] ?? null) !== $actor->getId()->toRfc4122() || ($grant['until'] ?? 0) < time()) {
+        if (!\is_array($grant) || ($grant['user'] ?? null) !== $actor->getId()->toRfc4122() || ($grant['until'] ?? 0) < time() || ($grant['kind'] ?? null) !== $kind) {
             $session->remove(self::CONTINUE_KEY);
             $this->addFlash('error', 'Devam onayının süresi doldu. Kalan programlar için adımı parolanla yeniden başlat.');
         } else {
             ignore_user_abort(true);
             set_time_limit(900);
             try {
-                $result = $this->imports->continueTymm($actor);
-                $this->rememberContinuation($request, $actor, 'tymm', $result['remaining']);
-                $this->addFlash('success', \sprintf('%d program daha eklendi.%s', $result['created'], $result['remaining'] > 0 ? \sprintf(' Kalan %d program sırayla ekleniyor…', $result['remaining']) : ' Müfredat aktarımı bitti.'));
+                $result = $this->imports->continueBatch($actor, $kind);
+                $this->rememberContinuation($request, $actor, $kind, $result['remaining']);
+                $label = 'catalog' === $kind ? 'ders' : 'program';
+                $this->addFlash('success', \sprintf('%d %s daha eklendi.%s', $result['created'], $label, $result['remaining'] > 0 ? \sprintf(' Kalan %d %s sırayla ekleniyor…', $result['remaining'], $label) : ' Aktarım bitti.'));
             } catch (AdminDataImportException $exception) {
                 $session->remove(self::CONTINUE_KEY);
                 $this->addFlash('error', $exception->getMessage());
@@ -122,13 +128,14 @@ final class AdminDataImportController extends AdminBaseController
 
     private function rememberContinuation(Request $request, User $actor, string $kind, int $remaining): void
     {
-        if ('tymm' === $kind && $remaining > 0) {
-            $request->getSession()->set(self::CONTINUE_KEY, ['user' => $actor->getId()->toRfc4122(), 'until' => time() + self::CONTINUE_TTL]);
+        if (!\in_array($kind, AdminDataImports::BATCHED, true)) {
+            return;
+        }
+        if ($remaining > 0) {
+            $request->getSession()->set(self::CONTINUE_KEY, ['user' => $actor->getId()->toRfc4122(), 'until' => time() + self::CONTINUE_TTL, 'kind' => $kind]);
 
             return;
         }
-        if ('tymm' === $kind) {
-            $request->getSession()->remove(self::CONTINUE_KEY);
-        }
+        $request->getSession()->remove(self::CONTINUE_KEY);
     }
 }

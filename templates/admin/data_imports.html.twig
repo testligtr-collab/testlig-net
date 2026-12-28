@@ -8,6 +8,14 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Veri aktarımları' } only %}
 {% endblock %}
 
+{% macro continueForm(kind, remaining, noun) %}
+    <form method="post" action="{{ path('app_admin_data_import_continue', {kind: kind}) }}" class="dimp-form dimp-form--continue" data-testid="data-import-{{ kind }}-continue" data-controller="auto-submit" data-auto-submit-delay-value="1500">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin_data_import_continue_' ~ kind) }}">
+        <p class="dimp-note" role="status">Aktarım sürüyor: kalan {{ remaining }} {{ noun }}. Bu sayfa kendiliğinden devam eder; kapatırsan adımı parolanla yeniden başlatıp kaldığı yerden sürdürebilirsin.</p>
+        <button type="submit" class="edu-btn edu-btn--primary">Devam et</button>
+    </form>
+{% endmacro %}
+
 {% macro applyForm(kind, plan, label) %}
     <form method="post" action="{{ path('app_admin_data_import_apply', {kind: kind}) }}" class="dimp-form" data-testid="data-import-{{ kind }}-form" autocomplete="off">
         <input type="hidden" name="_token" value="{{ csrf_token('admin_data_import_' ~ kind) }}">
@@ -34,7 +42,8 @@
         {% set tigi_adds = errors.tigi is defined ? 0 : previews.tigi.answers_created + previews.tigi.chips_created + previews.tigi.settings_created %}
         {% set tigi_done = errors.tigi is not defined and tigi_adds == 0 %}
         {% set schools_done = errors.schools is not defined and previews.schools.new == 0 %}
-        {% set steps_done = (tymm_done ? 1 : 0) + (interactive_done ? 1 : 0) + (tigi_done ? 1 : 0) + (schools_done ? 1 : 0) %}
+        {% set catalog_done = errors.catalog is not defined and previews.catalog.subjects == 0 %}
+        {% set steps_done = (tymm_done ? 1 : 0) + (catalog_done ? 1 : 0) + (interactive_done ? 1 : 0) + (tigi_done ? 1 : 0) + (schools_done ? 1 : 0) %}
         <section class="edu-hero dimp-hero" aria-labelledby="dimp-title">
             <div class="edu-hero__text">
                 <span class="edu-chip">Sistem</span>
@@ -42,10 +51,11 @@
                 <p class="edu-hero__lead dimp-hero__lead">Depodaki hazır verileri bir kez içeri alır. Yalnız eksik kayıtlar <strong>taslak</strong> olarak eklenir; hiçbir şey kendiliğinden yayınlanmaz, ikinci çalıştırma bir şey değiştirmez. Her adım mevcut parolanla onaylanır.</p>
             </div>
             <div class="edu-facts">
-                <div class="edu-fact"><span>Tamamlanan adım</span><strong>{{ steps_done }} / 4</strong></div>
+                <div class="edu-fact"><span>Tamamlanan adım</span><strong>{{ steps_done }} / 5</strong></div>
             </div>
             <ol class="dimp-hero__steps" aria-label="Önerilen sıra">
                 <li class="{{ tymm_done ? 'is-done' : 'is-next' }}">Müfredat</li>
+                <li class="{{ catalog_done ? 'is-done' : '' }}">Öğrenci kataloğu</li>
                 <li class="{{ interactive_done ? 'is-done' : (tymm_done ? 'is-next' : '') }}">Oyun ve simülasyonlar</li>
                 <li class="{{ tigi_done ? 'is-done' : '' }}">Tigi</li>
                 <li class="{{ schools_done ? 'is-done' : '' }}">Okul listesi</li>
@@ -73,13 +83,35 @@
                     {{ _self.stat(p.outcomes, 'kazanım', 'orange') }}
                 </div>
                 <p class="dimp-note">Zaten olan: {{ p.existing }} · atlanan: {{ p.skipped }}{% if p.conflicts > 0 %} · <strong>çakışan: {{ p.conflicts }}</strong> (dokunulmaz){% endif %}</p>
-                {% if p.programs > 0 and tymm_continue|default(false) %}
-                    <form method="post" action="{{ path('app_admin_data_import_continue') }}" class="dimp-form dimp-form--continue" data-testid="data-import-tymm-continue" data-controller="auto-submit" data-auto-submit-delay-value="1500">
-                        <input type="hidden" name="_token" value="{{ csrf_token('admin_data_import_tymm_continue') }}">
-                        <p class="dimp-note" role="status">Aktarım sürüyor: kalan {{ p.programs }} program. Bu sayfa kendiliğinden devam eder; kapatırsan kaldığı yerden yeniden başlatabilirsin.</p>
-                        <button type="submit" class="edu-btn edu-btn--primary">Devam et</button>
-                    </form>
+                {% if p.programs > 0 and continue_kind|default(null) == 'tymm' %}
+                    {{ _self.continueForm('tymm', p.programs, 'program') }}
                 {% elseif p.programs > 0 %}{{ _self.applyForm('tymm', p.plan, 'Müfredatı taslak olarak ekle') }}{% else %}<p class="dimp-done" data-testid="data-import-tymm-done">Eklenecek program yok.</p>{% endif %}
+            {% endif %}
+        </section>
+
+        <section class="dimp-step{% if catalog_done %} is-done{% endif %}" data-testid="data-import-catalog">
+            <div class="dimp-step__head">
+                <span class="dimp-step__num dimp-step__num--sub" aria-hidden="true">1b</span>
+                <div>
+                    <h2 class="dimp-step__title">Öğrenci kataloğu</h2>
+                    <p class="dimp-step__sub">Her sınıf ve ders için ders → ünite → konu ağacı · eklenen dersler hemen <strong>aktif</strong> olur, öğrenciler görür · lise, Platform ayarlarındaki “Lise (9–12)” açılana kadar gizli kalır · istemediğin dersi <a href="{{ path('app_admin_catalog') }}">Öğrenci kataloğu</a> ekranından pasif yaparsın</p>
+                </div>
+                <span class="dimp-badge{{ catalog_done ? ' dimp-badge--done' : (errors.catalog is defined ? ' dimp-badge--error' : '') }}">{{ catalog_done ? 'Tamamlandı' : (errors.catalog is defined ? 'Okunamadı' : 'Hazır') }}</span>
+            </div>
+            {% if errors.catalog is defined %}
+                <p class="dimp-error">{{ errors.catalog }}</p>
+            {% else %}
+                {% set p = previews.catalog %}
+                <div class="dimp-stats">
+                    {{ _self.stat(p.subjects, 'yeni ders', 'blue') }}
+                    {{ _self.stat(p.units, 'ünite', 'purple') }}
+                    {{ _self.stat(p.topics, 'konu', 'green') }}
+                    {{ _self.stat(p.existing, 'zaten katalogda', 'orange') }}
+                </div>
+                {% if p.skipped > 0 %}<p class="dimp-note">Aynı sınıfta aynı adlı ders zaten olduğu için dokunulmayan: {{ p.skipped }} (ör. elle eklenmiş 1. sınıf Matematik).</p>{% endif %}
+                {% if p.subjects > 0 and continue_kind|default(null) == 'catalog' %}
+                    {{ _self.continueForm('catalog', p.subjects, 'ders') }}
+                {% elseif p.subjects > 0 %}{{ _self.applyForm('catalog', null, 'Öğrenci kataloğuna ekle ve aktif et') }}{% else %}<p class="dimp-done" data-testid="data-import-catalog-done">Eklenecek ders yok.</p>{% endif %}
             {% endif %}
         </section>
 

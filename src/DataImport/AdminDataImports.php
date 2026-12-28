@@ -9,6 +9,7 @@ use App\Entity\User;
 use App\Enum\SecurityAuditAction;
 use App\Enum\SecurityAuditActorType;
 use App\Enum\SecurityAuditOutcome;
+use App\Exception\CatalogException;
 use App\Exception\CurriculumImportException;
 use App\Interactive\InteractiveImportService;
 use App\School\AdminSchoolListService;
@@ -31,7 +32,10 @@ use Symfony\Component\RateLimiter\RateLimiterFactory;
  */
 final class AdminDataImports
 {
-    public const KINDS = ['tymm', 'interactive', 'tigi', 'schools'];
+    public const KINDS = ['tymm', 'catalog', 'interactive', 'tigi', 'schools'];
+    /** Kinds that write in batches and continue by themselves after one password confirmation. */
+    public const BATCHED = ['tymm', 'catalog'];
+    public const CATALOG_BATCH = 120;
     public const SCHOOL_LIST_FILE = 'data/schools/meb/okul-listesi.csv';
     /** Programs written per request; the panel continues automatically until none are left. */
     public const TYMM_BATCH = 20;
@@ -42,6 +46,7 @@ final class AdminDataImports
         private readonly InteractiveImportService $interactive,
         private readonly TigiSeedService $tigi,
         private readonly AdminSchoolListService $schools,
+        private readonly TymmCatalogImport $catalog,
         private readonly ActiveVerifiedUserPolicy $activeUsers,
         private readonly UserPasswordHasherInterface $passwords,
         private readonly SecurityAuditRecorder $audit,
@@ -111,6 +116,14 @@ final class AdminDataImports
     }
 
     /**
+     * @return array{subjects: int, units: int, topics: int, existing: int, skipped: int}
+     */
+    public function catalogPreview(): array
+    {
+        return $this->catalog->preview($this->tymmDocuments()[0]);
+    }
+
+    /**
      * @return array{rows: int, provinces: int, districts: int, new: int, existing: int}
      */
     public function schoolsPreview(): array
@@ -172,10 +185,13 @@ final class AdminDataImports
                 'tymm' => $this->applyTymm($expectedPlan),
                 'interactive' => $this->applyInteractive($actor),
                 'schools' => $this->applySchools($actor),
+                'catalog' => $this->catalog->apply($this->tymmDocuments()[0], self::CATALOG_BATCH),
                 default => $this->applyTigi($actor),
             };
         } catch (AdminDataImportException $exception) {
             throw $exception;
+        } catch (CatalogException $exception) {
+            throw new AdminDataImportException('Katalog aktarımı durdu: '.$exception->getMessage(), 0, $exception);
         } catch (CurriculumImportException $exception) {
             if (str_starts_with($exception->getMessage(), 'Plan değişti')) {
                 throw new AdminDataImportException('Plan değişti: önizleme açıldıktan sonra müfredat verisi değişti. Sayfayı yenile, yeni önizlemeye bakıp tekrar dene.', 0, $exception);
@@ -206,19 +222,25 @@ final class AdminDataImports
      *
      * @throws AdminDataImportException
      */
-    public function continueTymm(User $actor): array
+    public function continueBatch(User $actor, string $kind): array
     {
         if (!$this->activeUsers->isActiveVerifiedSuperAdmin($actor)) {
             throw new AdminDataImportException('Veri aktarımını yalnız Süper Yönetici çalıştırabilir.');
         }
+        if (!\in_array($kind, self::BATCHED, true)) {
+            throw new AdminDataImportException('Bilinmeyen aktarım.');
+        }
         try {
             [$documents, $paths] = $this->tymmDocuments();
+            if ('catalog' === $kind) {
+                return $this->catalog->apply($documents, self::CATALOG_BATCH);
+            }
             $plan = $this->tymm->plan($documents, $paths);
 
             return $this->applyTymm($plan['plan']);
         } catch (AdminDataImportException $exception) {
             throw $exception;
-        } catch (CurriculumImportException $exception) {
+        } catch (CurriculumImportException|CatalogException $exception) {
             throw new AdminDataImportException($exception->getMessage(), 0, $exception);
         } catch (\InvalidArgumentException|\RuntimeException $exception) {
             $this->logger->error('Admin data import continuation failed.', ['exception' => $exception]);

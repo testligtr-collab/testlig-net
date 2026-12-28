@@ -136,6 +136,17 @@ final class CatalogWriteService
         });
     }
 
+    public function reactivateSubject(Uuid $subjectId): CatalogSubject
+    {
+        return $this->em->wrapInTransaction(function () use ($subjectId): CatalogSubject {
+            $subject = $this->lockSubject($subjectId);
+            $subject->reactivate($this->clock->now());
+            $this->em->flush();
+
+            return $subject;
+        });
+    }
+
     public function archiveSubject(Uuid $subjectId): CatalogSubject
     {
         return $this->em->wrapInTransaction(function () use ($subjectId): CatalogSubject {

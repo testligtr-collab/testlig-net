@@ -347,7 +347,25 @@ final class AdminCatalogController extends AdminBaseController
         }
         try {
             $this->writer->archiveSubject(Uuid::fromString($id));
-            $this->addFlash('success', 'Ders arşivlendi.');
+            $this->addFlash('success', 'Ders pasif yapıldı; öğrenciler artık görmüyor. İstediğinde yeniden aktif edebilirsin.');
+        } catch (CatalogException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
+
+        return $this->redirectToRoute('app_admin_catalog_subject', ['id' => $id]);
+    }
+
+    #[Route('/yonetim/mufredat/ders/{id}/aktif-et', name: 'app_admin_catalog_subject_reactivate', methods: ['POST'], requirements: ['id' => '[0-9a-fA-F-]{36}'])]
+    #[IsGranted(AdminPermission::ADMIN_CATALOG_MANAGE)]
+    public function subjectReactivate(Request $request, string $id): Response
+    {
+        $this->requireCsrfTokenPresent($request->request->all());
+        if (!$this->isCsrfTokenValid('catalog_reactivate_'.$id, (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
+        }
+        try {
+            $this->writer->reactivateSubject(Uuid::fromString($id));
+            $this->addFlash('success', 'Ders yeniden aktif; öğrenciler görüyor.');
         } catch (CatalogException $e) {
             $this->addFlash('error', $e->getMessage());
         }
