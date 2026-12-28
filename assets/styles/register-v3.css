@@ -1,0 +1,387 @@
+/* Kayıt sayfaları sürüm 3 (onaylı tuval AuthChoose + AuthRegister). CSP: satır içi stil yok. */
+
+body.public-v3 .regv3-eyebrow {
+    display: inline-flex;
+    align-self: flex-start;
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    background: var(--v3-orange-soft);
+    color: #C2410C;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* ---------- /kayit rol seçimi ---------- */
+body.public-v3 .regv3-choose .reg-choose__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 42rem;
+}
+body.public-v3 .regv3-choose .reg-choose__head .regv3-eyebrow { align-self: center; }
+body.public-v3 .regv3-choose .reg-choose__head h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.1rem); }
+body.public-v3 .regv3-choose .reg-choose__head p { margin: 0; color: var(--v3-muted); line-height: 1.55; }
+
+body.public-v3 .regv3-choose .reg-role {
+    gap: 0.5rem;
+    padding: 1.35rem 1.2rem 1.1rem;
+    border-top: 6px solid var(--v3-student);
+    border-radius: 22px;
+}
+body.public-v3 .regv3-choose .reg-role--parent { border-top-color: var(--v3-parent); }
+body.public-v3 .regv3-choose .reg-role--teacher { border-top-color: var(--v3-teacher); }
+body.public-v3 .regv3-choose .reg-role--institution { border-top-color: var(--v3-institution); }
+body.public-v3 .regv3-choose .reg-role__photo { margin-bottom: 0.25rem; }
+body.public-v3 .regv3-choose .register-choice__title { margin: 0.15rem 0 0; font-size: 1.15rem; color: var(--v3-navy); }
+body.public-v3 .regv3-choose .register-choice__summary { color: var(--v3-muted); font-size: 0.9rem; line-height: 1.5; }
+
+body.public-v3 .reg-role__tag {
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: #FFF7ED;
+    color: #C2410C;
+}
+body.public-v3 .reg-role--parent .reg-role__tag { background: #EFF6FF; color: #1D4ED8; }
+body.public-v3 .reg-role--teacher .reg-role__tag { background: #F0FDF4; color: #15803D; }
+body.public-v3 .reg-role--institution .reg-role__tag { background: #F5F3FF; color: #6D28D9; }
+
+body.public-v3 .regv3-choose .reg-role__cta {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    align-items: center;
+}
+body.public-v3 .reg-role__note { font-size: 0.75rem; font-weight: 700; color: #94A3B8; }
+
+body.public-v3 .regv3-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+body.public-v3 .regv3-how {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.35rem;
+    background: #fff;
+    border: 1px solid var(--v3-line);
+    border-radius: 22px;
+    box-shadow: var(--v3-shadow);
+}
+body.public-v3 .regv3-how__title { margin: 0; font-size: 1.05rem; color: var(--v3-navy); font-weight: 900; }
+body.public-v3 .regv3-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+body.public-v3 .regv3-steps li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.85rem; color: #475569; line-height: 1.45; }
+body.public-v3 .regv3-steps strong { display: block; color: var(--v3-navy); }
+body.public-v3 .regv3-steps__num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 50%;
+    background: var(--v3-orange-soft);
+    color: #C2410C;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+body.public-v3 .regv3-how .reg-trust {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.2rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #EEF1F6;
+    font-size: 0.85rem;
+}
+body.public-v3 .reg-trust__icon {
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 10px;
+    background: #F1F5F9;
+}
+
+body.public-v3 .regv3-choose .reg-account-card.regv3-dark {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1.35rem;
+    border: 0;
+    text-align: left;
+    border-radius: 22px;
+    color: #fff;
+    background: linear-gradient(150deg, #0F172A, #1E293B);
+}
+body.public-v3 .regv3-dark .reg-account-card__title { color: #fff; font-size: 1.15rem; }
+body.public-v3 .regv3-dark .reg-account-card__lead { margin: 0; color: rgba(255, 255, 255, 0.82); }
+body.public-v3 .regv3-dark__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+body.public-v3 .regv3-dark .reg-account-card__login {
+    min-height: 44px;
+    align-items: center;
+    border-color: var(--v3-orange);
+    background: var(--v3-orange);
+    color: #fff;
+}
+body.public-v3 .regv3-dark .reg-account-card__login:hover { background: var(--v3-orange-hover); border-color: var(--v3-orange-hover); }
+body.public-v3 .regv3-dark__social {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    background: transparent;
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+}
+body.public-v3 .regv3-dark__social:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* ---------- /kayit/{rol} kayıt formu ---------- */
+body.public-v3 .regv3-page .reg-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+    gap: 1.75rem;
+    align-items: stretch;
+}
+body.public-v3 .regv3-page .reg-form-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+body.public-v3 .regv3-head { display: flex; flex-direction: column; gap: 0.35rem; }
+body.public-v3 .regv3-page .reg-form-card h1 { margin: 0; font-size: 1.65rem; }
+body.public-v3 .regv3-head .muted { margin: 0; line-height: 1.5; }
+
+body.public-v3 .regv3-page .reg-role-tabs { margin: 0; gap: 0.5rem; }
+body.public-v3 .regv3-page .reg-role-tabs__item {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.15rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 14px;
+    color: var(--v3-navy);
+    text-align: left;
+}
+body.public-v3 .reg-role-tabs__text { display: flex; flex-direction: column; }
+body.public-v3 .reg-role-tabs__text strong { font-size: 0.9rem; }
+body.public-v3 .reg-role-tabs__desc { font-size: 0.72rem; font-weight: 600; color: var(--v3-muted); }
+body.public-v3 .regv3-page .reg-role-tabs__item.is-selected {
+    border: 2px solid var(--v3-orange);
+    background: #FFF7ED;
+    color: var(--v3-navy);
+}
+body.public-v3 .regv3-page .reg-role-tabs__item--parent.is-selected { border-color: var(--v3-parent); background: #EFF6FF; }
+body.public-v3 .regv3-page .reg-role-tabs__item--teacher.is-selected { border-color: var(--v3-teacher); background: #F0FDF4; }
+body.public-v3 .regv3-page .reg-role-tabs__item--institution.is-selected { border-color: var(--v3-institution); background: #F5F3FF; }
+body.public-v3 .regv3-page .reg-role-tabs__item.is-selected .reg-role-tabs__icon { color: #C2410C; }
+
+body.public-v3 .regv3-appsteps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #FED7AA;
+    border-radius: 14px;
+    background: #FFF7ED;
+    color: #9A3412;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+body.public-v3 .regv3-appsteps li { display: inline-flex; align-items: center; gap: 0.4rem; }
+body.public-v3 .regv3-appsteps span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #FDBA74;
+    font-size: 0.72rem;
+}
+
+body.public-v3 .regv3-page .reg-divider { margin: 0; }
+body.public-v3 .regv3-page .reg-form { display: flex; flex-direction: column; gap: 0.85rem; }
+body.public-v3 .regv3-page .reg-form .form-row { margin: 0; }
+body.public-v3 .regv3-page .reg-form .form-row label { font-size: 0.85rem; font-weight: 800; color: #334155; }
+body.public-v3 .regv3-page .reg-form .form-row input:not([type="checkbox"]) {
+    min-height: 46px;
+    border-radius: 14px;
+    background-color: #F8FAFC;
+    box-sizing: border-box;
+}
+body.public-v3 .regv3-page .reg-form .form-row input:not([type="checkbox"]):focus {
+    outline: none;
+    border-color: var(--v3-orange);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px var(--v3-orange-soft);
+}
+body.public-v3 .regv3-page .form-help { margin: 0.3rem 0 0; font-size: 0.75rem; color: #94A3B8; font-weight: 600; }
+body.public-v3 .regv3-passwords { display: flex; flex-direction: column; gap: 0.5rem; }
+
+body.public-v3 .regv3-strength { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; font-weight: 700; color: #B45309; }
+body.public-v3 .regv3-strength[hidden] { display: none; }
+body.public-v3 .regv3-strength__track { flex: 1; height: 6px; border-radius: 999px; background: #EEF1F6; overflow: hidden; display: flex; }
+body.public-v3 .regv3-strength__bar { width: 0; background: #F59E0B; transition: width 0.2s ease; }
+body.public-v3 .regv3-strength[data-level="1"] .regv3-strength__bar { width: 20%; background: #EF4444; }
+body.public-v3 .regv3-strength[data-level="1"] { color: #B91C1C; }
+body.public-v3 .regv3-strength[data-level="2"] .regv3-strength__bar { width: 50%; background: #F59E0B; }
+body.public-v3 .regv3-strength[data-level="3"] .regv3-strength__bar { width: 80%; background: #22C55E; }
+body.public-v3 .regv3-strength[data-level="4"] .regv3-strength__bar { width: 100%; background: #16A34A; }
+body.public-v3 .regv3-strength[data-level="3"],
+body.public-v3 .regv3-strength[data-level="4"] { color: #15803D; }
+
+body.public-v3 .regv3-terms { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: #475569; font-weight: 600; line-height: 1.45; }
+body.public-v3 .regv3-terms a { color: #C2410C; font-weight: 800; text-decoration: none; }
+body.public-v3 .regv3-terms a:hover { text-decoration: underline; }
+
+body.public-v3 .regv3-page .regv3-submit {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 1rem;
+    box-shadow: 0 10px 20px rgba(249, 115, 22, 0.25);
+}
+
+body.public-v3 .regv3-page .reg-account-card.regv3-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.9rem 0 0;
+    border: 0;
+    border-top: 1px solid #EEF1F6;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    text-align: center;
+}
+body.public-v3 .regv3-foot p { margin: 0; color: var(--v3-muted); font-size: 0.9rem; }
+body.public-v3 .regv3-foot .regv3-foot__app { font-size: 0.8rem; color: #94A3B8; }
+body.public-v3 .regv3-foot a,
+body.public-v3 .regv3-page .regv3-foot .reg-account-card__login {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #C2410C;
+    font-weight: 800;
+    text-decoration: none;
+}
+body.public-v3 .regv3-foot a:hover { text-decoration: underline; }
+
+body.public-v3 .regv3-page .reg-side.regv3-side {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2.2rem;
+    border: 0;
+    border-radius: 28px;
+    color: #fff;
+    background: linear-gradient(150deg, #F97316 0%, #EA580C 55%, #C2410C 100%);
+}
+body.public-v3 .regv3-page.reg-page--parent .reg-side.regv3-side { background: linear-gradient(150deg, #3B82F6 0%, #2563EB 55%, #1D4ED8 100%); }
+body.public-v3 .regv3-page.reg-page--teacher .reg-side.regv3-side { background: linear-gradient(150deg, #22C55E 0%, #16A34A 55%, #15803D 100%); }
+body.public-v3 .regv3-page.reg-page--institution .reg-side.regv3-side { background: linear-gradient(150deg, #8B5CF6 0%, #7C3AED 55%, #6D28D9 100%); }
+body.public-v3 .regv3-side::before {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+}
+body.public-v3 .regv3-side__chip {
+    align-self: flex-start;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+body.public-v3 .regv3-side h2 { margin: 0; color: #fff; font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1.15; font-weight: 800; }
+body.public-v3 .regv3-page .regv3-side ul:not(.reg-trust) { display: flex; flex-direction: column; gap: 0.75rem; }
+body.public-v3 .regv3-page .regv3-side ul:not(.reg-trust) li { margin: 0; padding-left: 2rem; font-size: 0.92rem; line-height: 1.5; }
+body.public-v3 .regv3-page .regv3-side ul:not(.reg-trust) li::before {
+    left: 0;
+    top: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 50%;
+    transform: none;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C2410C' stroke-width='3'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 0.85rem no-repeat;
+}
+body.public-v3 .regv3-side__trust { margin-top: auto; }
+body.public-v3 .regv3-side .reg-trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    color: #fff;
+    font-size: 0.75rem;
+}
+body.public-v3 .regv3-side .reg-trust li {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.65rem 0.4rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    text-align: center;
+    margin: 0;
+}
+body.public-v3 .regv3-side .reg-trust__icon { background: rgba(255, 255, 255, 0.18); color: #fff; }
+
+@media (max-width: 1023.98px) {
+    body.public-v3 .regv3-bottom,
+    body.public-v3 .regv3-page .reg-layout { grid-template-columns: 1fr; }
+    body.public-v3 .regv3-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 639.98px) {
+    body.public-v3 .regv3-page .reg-form-card { padding: 1.25rem; }
+    body.public-v3 .regv3-page .reg-side.regv3-side { padding: 1.4rem; }
+    body.public-v3 .regv3-page .reg-role-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.public-v3 .reg-role-tabs__desc { display: none; }
+    body.public-v3 .regv3-dark__actions .btn { width: 100%; justify-content: center; }
+}
+
+/* Düzeltmeler: eski yan panel kuralları (sticky üst boşluk, liste tik işareti) yeni panelde kapalı. */
+body.public-v3 .regv3-page .reg-side.regv3-side { top: auto; }
+body.public-v3 .regv3-page .regv3-side .reg-trust li::before { content: none; }
+body.public-v3 .regv3-page .reg-form .form-row.regv3-terms label { font-weight: 600; color: #475569; }
+body.public-v3 .regv3-page .reg-role-tabs__item--parent.is-selected .reg-role-tabs__icon { color: #1D4ED8; }
+body.public-v3 .regv3-page .reg-role-tabs__item--teacher.is-selected .reg-role-tabs__icon { color: #15803D; }
+body.public-v3 .regv3-page .reg-role-tabs__item--institution.is-selected .reg-role-tabs__icon { color: #6D28D9; }

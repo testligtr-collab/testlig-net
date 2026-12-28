@@ -57,9 +57,9 @@ enum RegistrationFlow: string
     {
         return match ($this) {
             self::Student => 'Dersler, testler ve gelişim takibi için öğrenci hesabı.',
-            self::Parent => 'Çocuğunuzun öğrenme özetini takip etmek için veli hesabı.',
-            self::TeacherApplication => 'Öğretmen erişimi için hesap oluşturup inceleme başvurusu gönderin.',
-            self::InstitutionApplication => 'Kurum yetkilisi olarak hesap oluşturup inceleme başvurusu gönderin.',
+            self::Parent => 'Çocuğunun öğrenme özetini takip etmek için veli hesabı.',
+            self::TeacherApplication => 'Öğretmen erişimi için hesap oluştur, inceleme başvurusu gönder.',
+            self::InstitutionApplication => 'Kurum yetkilisi olarak hesap oluştur, inceleme başvurusu gönder.',
         };
     }
 

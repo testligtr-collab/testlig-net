@@ -40,18 +40,30 @@ final class RegistrationControllerTest extends WebTestCase
         self::assertSelectorExists('.reg-trust__icon');
         self::assertSelectorTextContains('.reg-account-card a[href="/giris"]', 'Giriş yap');
         self::assertStringNotContainsString('hesabınız', (string) $client->getResponse()->getContent());
+        self::assertSelectorTextContains('.regv3-how', 'Nasıl çalışır?');
+        self::assertCount(3, $crawler->filter('.regv3-steps li'));
+        self::assertCount(4, $crawler->filter('.reg-role__tag'));
+        self::assertSelectorNotExists('.regv3-dark a[href="/giris/google"], .regv3-dark a[href="/giris/microsoft"]');
 
         $student = $client->request('GET', '/kayit/ogrenci');
         self::assertResponseIsSuccessful();
         self::assertCount(4, $student->filter('.reg-role-tabs a'));
         self::assertSelectorExists('.reg-role-tabs a[aria-current="page"][href="/kayit/ogrenci"]');
         self::assertSelectorNotExists('a[href="/basvuru/ogretmen"], a[href="/basvuru/kurum"]');
+        self::assertSelectorTextContains('h1', 'Öğrenci hesabı');
+        self::assertSelectorNotExists('.regv3-appsteps');
+        self::assertSelectorTextContains('.regv3-side', 'Neler kazanırsın?');
+        self::assertSelectorExists('.regv3-terms a[href="/kullanim-kosullari"]');
+        self::assertSelectorExists('.regv3-terms a[href="/gizlilik"]');
+        self::assertSelectorExists('[data-controller="password-strength"] input[data-password-strength-target="first"]');
+        self::assertSelectorExists('.regv3-foot a[href="/giris"]');
         self::assertStringNotContainsString('Kayıt seçenekleri', (string) $client->getResponse()->getContent());
 
         $teacher = $client->request('GET', '/kayit/ogretmen');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('.reg-account-card a[href="/basvuru/ogretmen"]');
         self::assertSelectorTextContains('.reg-account-card', 'Hesabımla başvur');
+        self::assertCount(3, $teacher->filter('.regv3-appsteps li'));
         self::assertGreaterThanOrEqual(1, $teacher->filter('button')->count());
     }
 

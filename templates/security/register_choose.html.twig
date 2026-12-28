@@ -4,11 +4,20 @@
 
 {% block body_class %}public-v3{% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/register-v3.css') }}">{% endblock %}
+
 {% block body %}
-<section class="page page--wide reg-choose">
+{% set meta = {
+    ogrenci: { tag: 'Hemen başla', note: '1 dakikada hesap' },
+    veli: { tag: 'Hemen başla', note: 'Çocuğunu sonra bağla' },
+    ogretmen: { tag: 'Başvuru', note: 'İnceleme sonrası açılır' },
+    kurum: { tag: 'Başvuru', note: 'İnceleme sonrası açılır' }
+} %}
+<section class="page page--wide reg-choose regv3-choose">
     <header class="reg-choose__head">
+        <span class="regv3-eyebrow">Ücretsiz kayıt</span>
         <h1>Testlig'e hoş geldin!</h1>
-        <p>Başlamak için sana uygun rolü seç. Öğretmen ve kurum yollarında erişim, başvurunuz incelenmeden açılmaz.</p>
+        <p>Başlamak için sana uygun rolü seç. Öğretmen ve kurum yollarında erişim, başvurun incelendikten sonra açılır.</p>
     </header>
 
     <div class="register-choices reg-roles" role="list">
@@ -19,13 +28,38 @@
                 <div class="reg-role__photo">
                     <img src="/images/homepage/v3/{{ image }}.webp" alt="{{ choice.title }}" width="560" height="560" loading="lazy" decoding="async">
                 </div>
+                <span class="reg-role__tag">{{ meta[choice.value].tag }}</span>
                 <h2 class="register-choice__title">{{ choice.title }}</h2>
                 <p class="register-choice__summary">{{ choice.summary }}</p>
                 <a class="btn reg-role__cta" href="{{ path('app_register_flow', {flow: choice.value}) }}">Kayıt ol</a>
+                <span class="reg-role__note">{{ meta[choice.value].note }}</span>
             </article>
         {% endfor %}
     </div>
 
-    {% include 'security/_register_account_card.html.twig' %}
+    <section class="regv3-bottom" aria-label="Kayıt hakkında">
+        <div class="regv3-how">
+            <h2 class="regv3-how__title">Nasıl çalışır?</h2>
+            <ol class="regv3-steps">
+                <li><span class="regv3-steps__num" aria-hidden="true">1</span><span><strong>Rolünü seç</strong>Öğrenci, veli, öğretmen ya da kurum.</span></li>
+                <li><span class="regv3-steps__num" aria-hidden="true">2</span><span><strong>E-postanı doğrula</strong>Gelen bağlantıya tıkla.</span></li>
+                <li><span class="regv3-steps__num" aria-hidden="true">3</span><span><strong>Paneline gir</strong>Öğretmen ve kurumda önce başvuru incelenir.</span></li>
+            </ol>
+            {% include 'security/_register_trust.html.twig' %}
+        </div>
+        <div class="reg-account-card regv3-dark">
+            <p class="reg-account-card__title">Zaten hesabın var mı?</p>
+            <p class="reg-account-card__lead">Kaldığın yerden devam et. Üye kodunla da giriş yapabilirsin.</p>
+            <div class="regv3-dark__actions">
+                <a class="btn reg-account-card__login" href="{{ path('app_login') }}">Giriş yap →</a>
+                {% if google_login_available() %}
+                    <a class="btn regv3-dark__social" href="{{ path('app_login_google') }}">{% include 'security/_social_icons.html.twig' with { icon: 'google' } only %}Google ile devam et</a>
+                {% endif %}
+                {% if microsoft_login_available() %}
+                    <a class="btn regv3-dark__social" href="{{ path('app_login_microsoft') }}">{% include 'security/_social_icons.html.twig' with { icon: 'microsoft' } only %}Hotmail / Outlook ile devam et</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
 </section>
 {% endblock %}
