@@ -4,8 +4,9 @@
     margin: 0;
     background: #f3f6fb;
     color: #14213f;
-    font-family: inherit;
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+.onboarding-page button, .onboarding-page input, .onboarding-page select, .onboarding-page textarea { font-family: inherit; }
 
 .onboarding-header {
     display: flex;
@@ -461,4 +462,92 @@
     .school-picker__suggestion-fields {
         grid-template-columns: 1fr;
     }
+}
+
+/* Öğrenci ilk giriş v3: renkli karşılama bandı, renkli sınıf kutuları, yan bilgi paneli. */
+.onb3-layout { display: flex; gap: 22px; align-items: flex-start; width: 100%; max-width: 1040px; justify-content: center; }
+.onboarding-card.onb3 { max-width: 660px; padding: 0; overflow: hidden; border-radius: 24px; }
+.onb3-hero {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px;
+    padding: 22px 28px 50px; color: #fff;
+    background: linear-gradient(135deg, #fb923c 0%, #ea580c 60%, #c2410c 100%);
+}
+.onb3-hero::before, .onb3-hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .12); pointer-events: none; }
+.onb3-hero::before { right: -40px; top: -40px; width: 170px; height: 170px; }
+.onb3-hero::after { right: 70px; bottom: -50px; width: 110px; height: 110px; background: rgba(255, 255, 255, .10); }
+.onb3-steps { position: relative; display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.onb3-steps li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .2); font-size: 12px; font-weight: 800; }
+.onb3-steps li.is-done { background: rgba(255, 255, 255, .95); color: #15803d; }
+.onb3-steps li.is-current { background: #fff; color: #c2410c; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+.onb3-hello { position: relative; display: flex; align-items: center; gap: 14px; }
+.onb3-hello__icon { flex: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 18px; background: rgba(255, 255, 255, .22); }
+.onb3 .onboarding-step { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.onb3 .onb3-hello h1 { margin: 0 0 4px; color: #fff; font-size: 28px; }
+.onb3 .onb3-hello .onboarding-lead { margin: 0; color: rgba(255, 255, 255, .92); font-size: 15px; }
+.onb3-body { position: relative; margin-top: -28px; padding: 24px 28px 26px; background: #fff; border-radius: 24px 24px 0 0; }
+.onb3 .onboarding-form legend { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.onb3-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #fff7ed; color: #c2410c; font-size: 13px; font-weight: 800; }
+
+.onb3-grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.onb3-grade {
+    --g: #f97316;
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 0;
+    padding: 12px 0 10px; border: 1.5px solid color-mix(in srgb, var(--g) 35%, #fff); border-radius: 18px;
+    background: #fff; color: var(--g); cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, .05);
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.onb3-grade input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.onb3-grade__n { font-size: 26px; font-weight: 800; line-height: 1; }
+.onb3-grade__l { font-size: 12px; font-weight: 700; opacity: .85; }
+.onb3-grade:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(15, 23, 42, .1); }
+.onb3-grade:has(input:checked) { background: var(--g); border-color: var(--g); color: #fff; transform: translateY(-2px); box-shadow: 0 10px 20px color-mix(in srgb, var(--g) 40%, transparent); }
+.onb3-grade:has(input:checked)::after { content: "✓"; position: absolute; top: 6px; right: 8px; font-size: 11px; font-weight: 900; }
+.onb3-grade:has(input:focus-visible) { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.onb3-grade.is-soon { --g: #94a3b8; cursor: not-allowed; opacity: .7; }
+.onb3-grade.is-soon:hover { transform: none; box-shadow: none; }
+.onb3-grade--g1 { --g: #c2410c; } .onb3-grade--g2 { --g: #b91c1c; } .onb3-grade--g3 { --g: #be185d; } .onb3-grade--g4 { --g: #6d28d9; }
+.onb3-grade--g5 { --g: #1d4ed8; } .onb3-grade--g6 { --g: #0e7490; } .onb3-grade--g7 { --g: #047857; } .onb3-grade--g8 { --g: #b45309; }
+.onb3-grade--g9, .onb3-grade--g10, .onb3-grade--g11, .onb3-grade--g12 { --g: #334155; }
+.onb3-locked { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 9px 12px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #f8fafc; color: #64748b; font-size: 13px; }
+.onb3-locked strong { color: #334155; }
+.onb3-hidden-grades { display: none; }
+
+.onb3 .school-picker__search { border-color: #fdba74; }
+.onb3-actions { align-items: center; }
+.onb3-submit {
+    border-radius: 14px !important; padding: 14px 22px !important;
+    background: linear-gradient(135deg, #fb923c, #ea580c) !important;
+    box-shadow: 0 10px 22px rgba(234, 88, 12, .3);
+}
+
+.onb3-side {
+    flex: none; width: 320px; display: flex; flex-direction: column; gap: 14px;
+    padding: 26px; border-radius: 24px; color: #fff;
+    background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+}
+.onb3-side__tag { align-self: flex-start; margin: 0; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: 11px; font-weight: 800; }
+.onb3-side h2 { margin: 0; color: #fff; font-size: 22px; }
+.onb3-side ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.onb3-side li { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.onb3-side li span:last-child { display: flex; flex-direction: column; }
+.onb3-side small { color: rgba(255, 255, 255, .75); font-size: 12px; }
+.onb3-side__ic { flex: none; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; }
+.onb3-side__ic--o { background: linear-gradient(135deg, #fb923c, #ea580c); }
+.onb3-side__ic--b { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+.onb3-side__ic--g { background: linear-gradient(135deg, #4ade80, #16a34a); }
+.onb3-side__foot { margin: 0; color: rgba(255, 255, 255, .7); font-size: 12px; }
+
+@media (max-width: 960px) {
+    .onb3-side { display: none; }
+}
+@media (max-width: 560px) {
+    .onb3-hero { padding: 18px 18px 46px; }
+    .onb3-body { padding: 20px 18px 22px; }
+    .onb3 .onb3-hello h1 { font-size: 24px; }
+    .onb3-grade__n { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .onb3-grade { transition: none; }
+    .onb3-grade:hover, .onb3-grade:has(input:checked) { transform: none; }
 }
