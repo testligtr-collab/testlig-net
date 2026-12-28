@@ -1,13 +1,10 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <title>E-posta doğrulama</title>
-</head>
-<body>
-    <p>Merhaba {{ user.firstName }},</p>
-    <p>Testlig hesabını etkinleştirmek için aşağıdaki bağlantıya tıkla:</p>
-    <p><a href="{{ signedUrl }}">E-posta adresimi doğrula</a></p>
-    <p>Bu bağlantının süresi sınırlıdır. İstek sizin tarafınızdan yapılmadıysa bu iletiyi yok sayabilirsiniz.</p>
-</body>
-</html>
+{% extends 'email/_layout.html.twig' %}
+{% block title %}E-posta doğrulama{% endblock %}
+{% block color %}#EA580C{% endblock %}
+{% block heading %}E-postanı doğrula, başlayalım!{% endblock %}
+{% block content %}
+<p style="margin:0 0 12px;">Merhaba <strong>{{ user.firstName }}</strong>,</p>
+<p style="margin:0 0 12px;">Testlig hesabını etkinleştirmek için aşağıdaki bağlantıya tıkla:</p>
+{% include 'email/_button.html.twig' with { href: signedUrl, label: 'E-posta adresimi doğrula', color: '#EA580C' } only %}
+{% include 'email/_note.html.twig' with { text: 'Bu bağlantının süresi sınırlıdır. İstek sizin tarafınızdan yapılmadıysa bu iletiyi yok sayabilirsiniz.' } only %}
+{% endblock %}
