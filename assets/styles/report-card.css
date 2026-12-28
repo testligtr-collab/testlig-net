@@ -33,3 +33,18 @@
     .rcard-page:last-child { break-after: auto; }
     .rcard__table tr, .rcard__list li, .rcard__notes li { break-inside: avoid; }
 }
+
+/* v3 (ekran): koyu başlık kartı ve kutulu özet; yazdırma görünümü değişmez. */
+@media screen {
+    .rcard { border-radius: 20px; padding: 0; overflow: hidden; }
+    .rcard__head { margin: 0; padding: 1.3rem 1.4rem; color: #fff; background: linear-gradient(135deg, #1e293b, #1d4ed8); }
+    .rcard__head .rcard__brand { color: rgba(255, 255, 255, .8); }
+    .rcard__head .rcard__name { color: #fff; font-size: 1.5rem; }
+    .rcard__head .rcard__period { padding: .3rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .16); color: #fff; font-weight: 800; }
+    .rcard__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; margin: 0; padding: 1rem 1.4rem; }
+    .rcard__stats > div { padding: .7rem .8rem; border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; }
+    .rcard__stats dt { color: #64748b; font-size: .78rem; font-weight: 700; }
+    .rcard__stats dd { margin: .15rem 0 0; font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+    .rcard > :not(.rcard__head):not(.rcard__stats) { margin-left: 1.4rem; margin-right: 1.4rem; }
+    .rcard > :last-child { margin-bottom: 1.3rem; }
+}

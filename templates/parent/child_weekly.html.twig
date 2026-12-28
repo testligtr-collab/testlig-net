@@ -20,7 +20,7 @@
         {% if report.previousMonday %}
             <a class="pui-btn pui-btn--ghost" href="{{ path('app_parent_child_weekly', {reference: child_reference, hafta: report.previousMonday}) }}">Önceki hafta</a>
         {% endif %}
-        <p class="weekly-nav__label">{{ report.isCurrent ? 'Bu hafta' : report.label }}</p>
+        <p class="weekly-nav__label">{{ report.label }}{% if report.isCurrent %} <span class="weekly-nav__now">Bu hafta</span>{% endif %}</p>
         {% if report.nextMonday %}
             <a class="pui-btn pui-btn--ghost" href="{{ path('app_parent_child_weekly', {reference: child_reference, hafta: report.nextMonday}) }}">Sonraki hafta</a>
         {% elseif not report.isCurrent %}
@@ -34,18 +34,20 @@
         </section>
     {% else %}
         <section class="weekly-summary" data-testid="weekly-summary">
-            <div class="weekly-summary__item"><strong>{{ report.finishedTests }}</strong><span>Bitirilen test</span></div>
-            <div class="weekly-summary__item"><strong>{{ report.questions }}</strong><span>Toplam soru</span></div>
-            <div class="weekly-summary__item"><strong>{{ report.correct }}</strong><span>Doğru</span></div>
-            <div class="weekly-summary__item"><strong>{{ report.incorrect }}</strong><span>Yanlış</span></div>
-            <div class="weekly-summary__item"><strong>{{ report.unanswered }}</strong><span>Boş</span></div>
-            <div class="weekly-summary__item"><strong>{{ report.averagePercent is null ? '—' : '%' ~ report.averagePercent }}</strong><span>Ortalama başarı</span></div>
+            <div class="weekly-summary__item weekly-summary__item--blue"><span class="weekly-summary__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><strong>{{ report.finishedTests }}</strong><span>Bitirilen test</span></div></div>
+            <div class="weekly-summary__item"><span class="weekly-summary__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><div><strong>{{ report.questions }}</strong><span>Toplam soru</span></div></div>
+            <div class="weekly-summary__item weekly-summary__item--green"><span class="weekly-summary__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg></span><div><strong>{{ report.correct }}</strong><span>Doğru</span></div></div>
+            <div class="weekly-summary__item weekly-summary__item--red"><span class="weekly-summary__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></span><div><strong>{{ report.incorrect }}</strong><span>Yanlış</span></div></div>
+            <div class="weekly-summary__item"><span class="weekly-summary__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></span><div><strong>{{ report.unanswered }}</strong><span>Boş</span></div></div>
+            <div class="weekly-summary__item weekly-summary__item--amber"><span class="weekly-summary__ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><strong>{{ report.averagePercent is null ? '—' : '%' ~ report.averagePercent }}</strong><span>Ortalama başarı</span></div></div>
         </section>
 
-        <section class="pui-card pui-card--pad">
+        <section class="pui-card pui-card--pad weekly-compare">
             <h2>Geçen haftayla kıyas</h2>
             <p data-testid="weekly-comparison">{{ report.comparison }}</p>
         </section>
+
+        <div class="weekly-grid">
 
         <section class="pui-card pui-card--pad">
             <h2>Gün gün etkinlik</h2>
@@ -60,6 +62,7 @@
             </ol>
         </section>
 
+        <div class="weekly-side">
         <section class="pui-card pui-card--pad">
             <h2>En çok çalıştığı dersler</h2>
             {% if report.subjects is empty %}
@@ -85,6 +88,8 @@
                 </ul>
             {% endif %}
         </section>
+        </div>
+        </div>
     {% endif %}
 </div>
 {% endblock %}
