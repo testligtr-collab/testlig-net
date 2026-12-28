@@ -8,11 +8,13 @@
         <meta name="robots" content="noindex">
         <link rel="stylesheet" href="/error-pages.css">
     </head>
-    <body>
-        <main class="card">
-            <h1>Bu sayfaya ulaşılamıyor</h1>
-            <p>İşlem doğrulanamadı veya bu alan sana açık değil. Panele dönebilirsin.</p>
-            <p><a href="{{ path('app_home') }}">Ana sayfa</a> · <a href="{{ path('app_login') }}">Giriş</a></p>
+    <body class="ep ep--purple">
+        <header class="ep__top"><a class="ep__brand" href="{{ path('app_home') }}"><span class="ep__logo" aria-hidden="true">&#10003;</span>testlig<span class="ep__dot">.</span></a></header>
+        <main class="card ep__card">
+            <div class="ep__code" aria-hidden="true"><span>403</span><span class="ep__icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+            <h1>Bu sayfaya erişimin yok</h1>
+            <p>İşlem doğrulanamadı veya bu alan sana açık değil. Doğru hesapla giriş yaptığından emin ol.</p>
+            <p class="ep__actions"><a class="ep__btn" href="{{ path('app_home') }}">Ana sayfa</a><a class="ep__btn ep__btn--ghost" href="{{ path('app_login') }}">Giriş</a></p>
         </main>
     </body>
 </html>
